@@ -34,6 +34,166 @@ offset), and the final sequencer state is identical (index 42, step
 `0x897F`, status/mirror `0x0102`, top/b5_top/b5_opd 1, 43 steps). Console and
 all other devices are untouched.
 
+## 0xF2920000 OTG and av-cam A/E rule windows (2026-11-21 / L0100)
+
+The F-0099 contract splits the `0xF2920000` 64 KiB block across three owners:
+the kernel FUSB/OTG driver (`0x0000..0x2FFF`, udif "otg" size `0x3000`),
+av-cam sub-block A (`0xA000`) and av-cam sub-block E (`0xE000`). A fresh
+120 s certified-env baseline boot of `loop/builds/L0098` (qemu sha256
+`5708b5f9…f43d9`, log sha256 `8a2ddf22…2837e`) logs the same 26 catch-all
+pairs as F-0099: 15 in these three windows (11 distinct offsets) and 11 in
+the unresolved `0x292C000` page.
+
+`sony_a6400.c` now maps a local per-offset rule block at priority -600 in
+three windows: `0xF2920000` (`0x3000`), `0xF292A000` (`0x1000`) and
+`0xF292E000` (`0x1000`). RF (read back the last write) is used only where
+F-0099 shows a read-after-write: OTG `+0x40/+0x50/+0x100`
+(`0x602AD5BC/5E4`, `0x602AD5EC/694`, `0x602AD748/76C`) and A `+0x10`
+(`0x63CEEF86..AE`). Z0 (read 0) covers OTG `+0x10` (VBUS/CID status,
+`0x602AD2AC..`), A `+0x44/+0x70/+0x74/+0x80` (write-only config and
+`0x63CEF038/054` status getters) and E `+0x08/+0x18` (write-only, stored via
+`0x63D99230`). Writes are stored for every offset. An offset without a rule
+inside a mapped window still logs both ways in the `cxd90045.*.unmodelled`
+format with the `0xF0000000` base, so the windows are not blanket zeroes.
+The unresolved `0xF292C000` page was not mapped by L0100; L0102 maps it
+after F-0101 showed it live (next section).
+
+A fresh 120 s post-change boot (qemu sha256 `b1bd997d…3f3702`, log sha256
+`de8a3e15…c85e4`) has 0 catch-all pairs in all three windows and the
+identical unresolved C-page 11 pairs. Distinct catch-all pairs fall
+730 -> 715 (-15) and the out-of-block set is unchanged at 704 pairs; the
+`stub_regs` count is unchanged (4736). The final sequencer state is identical
+(index 42, step `0x897F`, 0 mismatches, identity and step-table controls
+true). The oracle's own scorer returns admissible with
+`unmodelled_distinct 715`. qtest (`tests/test_qemu_f292.py`) passes 18/18:
+all four RF words read back, all seven Z0 words read 0 after a write, ruled
+offsets are silent, and one unruled offset in each window
+(`+0x44`, `+0xA100`, `+0xE100`) plus the out-of-scope C page still log.
+
+## 0xF292C000 HDMI TX rule window (2026-11-21 / L0102)
+
+F-0101 showed the `0x292C000` page is live: 11 distinct `(read|write, offset)`
+pairs / 41 accesses in a certified boot. `sony_a6400.c` now maps a fourth
+local per-offset rule window `0xF292C000..0xF292CFFF` at priority -600
+(`cxd90045.f292-c`) with one Z0 rule per observed offset and no RF rule,
+because the page has no read-follows-write: the ten write offsets run at PC
+`0x5F519BEC` / LR `0x5F519BE8` and are never read; `+0x160` is a 21-read
+poll at PC `0x5F519B34` / LR `0x5F519F94`, never written, so 0 is the
+observed catch-all value (F-0101). Writes are stored for every offset; an
+unruled offset in the page still logs both ways as
+`cxd90045.f292-c.unmodelled` with the `0xF0000000` base.
+
+A fresh 120 s certified-env boot of `loop/builds/L0102` (qemu sha256
+`59eaf180…79c82`, model sha256 `11929b07…bd148`, log sha256
+`9a210aea…a3511`) has 0 catch-all pairs in the page and 704 distinct
+catch-all pairs (715 -> 704: exactly the 11 page pairs, nothing added).
+The final sequencer state is identical (index 42, step `0x897F`, status and
+mirror `0x0102`, top/b5_top/b5_opd 1, 43 steps, 0 mismatches, identity and
+step-table controls true). qtest (`tests/test_qemu_f292c.py`) passes 16/16:
+all 11 page offsets read 0 after a write, the shared rule block's RF path
+still reads back the last write at OTG `+0x40` (code-path control; no page
+offset is RF), and an unruled `+0x200` still logs read and write.
+
+## 0xF3030000 RCRAW/IDT compressor page (2026-11-21 / L0105)
+
+The `0xF3030000..0xF303FFFF` page is the IDT/RCRAW hardware compressor
+block (E0629 names `0xF30310B0`, `0xF3031570`, `0xF303159C`, `0xF30315A0`,
+`0xF30317B0`, `0xF30317C0..0xF30317CC`). The brief counted **112** pairs
+because the oracle's `unmodelled_top` list is capped at 200 entries (L0102
+score: 112 F303 entries = 13 reads + 99 writes). The full `-d unimp` log of
+the certified 120 s boot is the ground truth: **547 distinct pairs / 9471
+accesses** in the page, i.e. 532 write offsets and 15 read offsets, 13 of
+which are written too (534 distinct offsets). A fresh boot of the baseline
+`loop/builds/L0102` (qemu sha256 `59eaf180…79c82`, model `11929b07…bd148`,
+`qemu-d.log` sha256 `3584debc…bbb93`) reproduces those 547 pairs exactly;
+`loop/scratch/L0105/before-pairs.txt` lists every offset, count, size and
+write value.
+
+A gdbstub first-hit pass names every reader (Z3,
+`loop/runs/L0105/readwatch-120/watch.json`, 15/15, state still index 42) and
+a matching writer pass names the writers (Z2,
+`loop/runs/L0105/writewatch-120/watch.json`, 13/13). The page's readers are
+`0xF3030000/004` (`0x63787F6A/7A`, the register self-test at `0x63787F70/80`),
+`0xF3030084` (`0x63787F96`/LR `0x63773487`, never written),
+`0xF303000C` (`0x63787B2E`, RMW with `0x63787B34`), `0xF3030220`
+(`0x63787FEA`, never written), the bulk status words `0xF3031090/94`
+(`0x63B3FFF0/F4`), `0xF30310A8/AC` (`0x63B3AFF8/FA`), `0xF30310B8`
+(`0x6378801A`), `0xF30310C0/C4` (`0x63B3CA9A/A0`), `0xF30310F8`
+(`0x63B4EAAC`), and `0xF30317C0/C8` (`0x63B48C5C/60`). The 512-word bulk
+block `0xF3031000..0xF30317FC` is written by `0x63788006`/LR `0x63B50B0F`;
+the scattered config words `0xF3030104/108/110/144/148/204/208/304/308/404/408/504/508/604/608`
+by `0x63787B4E..0x63787C7A` with LR `0x63CE77xx`/`0x63B50493`, and
+`0xF3030008/030` by the self-test at `0x63787F8A/A2`.
+
+`sony_a6400.c` now maps one local per-offset rule window
+`0xF3030000..0xF303FFFF` at priority -600 (`cxd90045.f303`), above the
+`cxd90045.unmodelled` catch-all (-1000); the CAMPIG windows end below it.
+There is one rule for every one of the 534 distinct offsets: 12 RF where a
+read follows a write (`+0x004/00C/1090/1094/10A8/10AC/10B8/10C0/10C4/10F8/17C0/17C8`)
+and 522 ZERO for the two read-only status words and the 520 non-RF write
+offsets (0 is the certified catch-all read reply). Writes are stored for
+every offset. An unruled offset inside the window still logs both ways as
+`cxd90045.f303.unmodelled` with the `0xF0000000` base, so the window is not
+a blanket zero.
+
+A fresh 120 s boot of `loop/builds/L0105` (qemu sha256 `dea94742…517e5`,
+model sha256 `b91db92f…7dfd`, log sha256 `59b6a6a3…8ac5`) has **0**
+catch-all pairs in the page and **0 added** pairs elsewhere. Against the
+same-run baseline, distinct catch-all pairs fall **680 -> 133** (exactly
+the 547 page pairs retire; no other page changes); against the accepted
+L0102 oracle score of 704 the expected page-free count is 157. The final
+sequencer state is identical (index 42, step `0x897F`, status/mirror
+`0x0102`, top/b5_top/b5_opd 1, 43 steps, 0 mismatches, identity and
+step-table controls true). qtest (`tests/test_qemu_rcraw.py`) passes 41/41:
+all 12 RF words read back the exact write, all 25 sampled ZERO words read 0
+after a write, ruled offsets are silent, and an unruled `+0x1800` still
+logs read and write.
+
+## 0xF3040000 page rule window (2026-11-21 / L0108)
+
+A fresh 120 s certified-env boot of the baseline `loop/builds/L0105` (qemu
+sha256 `dea94742…517e5`, model `b91db92f…7dfd`, `qemu-d.log` sha256
+`1857c00b…7b3f`) logs **17** distinct `cxd90045.unmodelled` (read|write,
+offset) pairs / 67 accesses in PA `0xF3040000..0xF304FFFF`: 4 read offsets
+and 13 write offsets, 3 of which are both (`+0x108/110/120`).
+`loop/scratch/L0108/page-pairs.txt` lists every offset, count, size and write
+value. The AIF group at `0xF3041000` (2 channels, `0x800` bytes) belongs to
+the live-view pipeline and is not touched by the pairs.
+
+A gdbstub first-hit pass names the readers (Z3,
+`loop/runs/L0108/watch-120/watch.json` plus the late `+0x004` read in
+`readwatch-004/watch.json`) and the writers (Z2). Readers: `+0x004`
+(`0x637884F2`/LR `0x63788201`, never written), `+0x108`
+(`0x637883A6`/LR `0x63CE78FF`), `+0x110` (`0x637883C6`/LR `0x637882A5`) and
+`+0x120` (`0x637883F0`/LR `0x637885D3`, the repeated poll). Writers:
+`+0x100` (`0x6378839A`/LR `0x6378818B`), `+0x108` (`0x637883AC`/LR
+`0x63CE78FF`), `+0x110` (`0x637883CC`/LR `0x637882A5`), `+0x11C`
+(`0x637883E2`/LR `0x6378817F`), `+0x120` (`0x637883F6`/LR `0x637885D3`),
+`+0x124` (`0x63788422`/LR `0x63788279`), the address words
+`+0x128..+0x138` (`0x6378842E..0x6378845E`, LR `0x63CE79xx`), `+0x13C`
+(`0x6378846A`/LR `0x63CE7A1B`) and `+0x008` (`0x63788506`/LR `0x63788297`).
+
+`sony_a6400.c` maps one local per-offset rule window
+`0xF3040000..0xF304FFFF` at priority -600 (`cxd90045.f304`), above the
+`cxd90045.unmodelled` catch-all (-1000) and below the live-view AIF group at
+`0xF3041000` (-300), which keeps its register block. There is one rule for
+each of the 14 distinct offsets: 3 RF where a read follows a write
+(`+0x108/110/120`) and 11 ZERO (`+0x004` plus the 10 write-only words; 0 is
+the certified catch-all read reply). Writes are stored for every offset. An
+unruled offset inside the window still logs both ways as
+`cxd90045.f304.unmodelled` with the `0xF0000000` base, so the window is not a
+blanket zero.
+
+A fresh 120 s boot of `loop/builds/L0108` (qemu sha256 `e16e40ae…f3da`,
+model sha256 `c154be84…292a`, log sha256 `4b8dc7a1…4ead`) has **0**
+catch-all pairs in the page and **0 added** pairs anywhere: distinct catch-all
+pairs fall **157 -> 140** and every other page keeps its exact pair set. The
+final sequencer state is identical (index 42, step `0x897F`, status/mirror
+`0x0102`, top/b5_top/b5_opd 1, 43 steps; 0 mismatches). qtest
+(`tests/test_qemu_f304.py`) passes 18/18: all 3 RF words read back the exact
+write, all 11 ZERO words read 0 after a write, ruled offsets are silent, and
+the unruled `+0x1800` still logs read and write.
+
 ## Opt-in bus error in the reserved first MiB (2026-11-19 / E0647)
 
 What the option does:
@@ -70,7 +230,7 @@ guard's `trace_ram=1` adds RAM tracing. See
 
 `-M sony-a6400,work-dma=on` (`WORK_DMA=1`) performs the av-cam work DMA copies at
 `0xF0102000` (channel `+0x1C0`, config `0x1C491000 | words`, 0 = 4096); any other mode is
-refused and logged under `-d unimp`. A stock boot copies 52 chunks (847,460 B, an embedded ARM
+refused and logged under `-d unimp`. Both 4 KiB channel banks are modelled (`0xF0102000` channels 0-7, `0xF0103000` channels 8-15, L0088/L0089); only a bank A start copies, every bank B start is refused and logged, and a start clears only `+0x1D0` bit 0 so firmware bits such as `0x40000` read back. A stock boot copies 52 chunks (847,460 B, an embedded ARM
 program from `av-cam.bin`) to `0x045ACF00` with the same console output as without the model.
 See [E0641](../docs/evidence/0641-qemu-work-dma-copy-model-opt-in.md).
 

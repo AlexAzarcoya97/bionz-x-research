@@ -650,6 +650,8 @@ static void cxd90045_create_xdmac(MemoryRegion *sysmem, hwaddr base,
  *   0 = 4096: av-cam writes 0x1C491000 for its 16 KiB chunks and
  *   0x1C491000 | rest for the last one), +0x10 = 1 start
  *   +0x01C bit6 busy for that channel; av-cam polls until it clears.
+ *   +0x1D0 also carries firmware bits (the channel dump/restore path ORs
+ *   0x40000 into it), so a start clears bit 0 only and keeps the rest.
  * Only that configuration is executed, as a plain word copy [I: the source
  * is an ARM vector table copied out of the av-cam image to a run address].
  * Any other config, a start while disabled, or a start on another offset is
@@ -657,8 +659,20 @@ static void cxd90045_create_xdmac(MemoryRegion *sysmem, hwaddr base,
  * reported as done with data.  Executed copies are also logged under -d unimp
  * (first and partial chunks) because the model covers one mode only.  The copy completes synchronously, so busy
  * reads 0 (timing not modelled).  Registers otherwise read back.
+ *
+ * The controller has two 4 KiB channel banks (L0087): 0xF0102000 carries
+ * channels 0-7, 0xF0103000 channels 8-15, with the same register layout
+ * (bank B channel 14 = relative +0x1C0, like bank A channel 6).  Both banks
+ * are modelled with the same ops and one register file each.  The copy
+ * contract stays the single proven configuration at relative +0x1D0 in
+ * bank A (channels 0-7); every bank B start is refused and logged, so the
+ * same words programmed in bank B never copy.  The booted firmware only
+ * programs bank B's engine and per-channel status words, so no bank-B
+ * transfer is expected or invented.
  */
 #define CXD90045_WDMA_BASE       0xF0102000ULL
+#define WDMA_BANK_SIZE           0x1000u
+#define WDMA_BANKS               2
 #define WDMA_EN                  0x030
 #define WDMA_BUSY                0x01C
 #define WDMA_CH_SRC              0x1C0
@@ -670,22 +684,30 @@ static void cxd90045_create_xdmac(MemoryRegion *sysmem, hwaddr base,
 
 static bool sony_a6400_work_dma;
 
-typedef struct CxdWorkDma {
+typedef struct CxdWorkDma CxdWorkDma;
+
+typedef struct CxdWorkDmaBank {
     MemoryRegion mmio;
-    uint32_t regs[0x1000 >> 2];
+    uint32_t regs[WDMA_BANK_SIZE >> 2];
+    CxdWorkDma *dev;
+    unsigned idx;                 /* 0 = bank A ch0-7, 1 = bank B ch8-15 */
+} CxdWorkDmaBank;
+
+struct CxdWorkDma {
+    CxdWorkDmaBank bank[WDMA_BANKS];
     uint64_t copies, bytes, refused;
-} CxdWorkDma;
+};
 
 static uint64_t cxd90045_wdma_read(void *opaque, hwaddr offset, unsigned size)
 {
-    CxdWorkDma *s = opaque;
+    CxdWorkDmaBank *s = opaque;
     if (offset == WDMA_BUSY) {
         return s->regs[WDMA_BUSY >> 2] & ~0x40u;   /* copy already finished */
     }
     return s->regs[offset >> 2];
 }
 
-static void cxd90045_wdma_start(CxdWorkDma *s)
+static void cxd90045_wdma_start(CxdWorkDmaBank *s)
 {
     uint32_t src = s->regs[WDMA_CH_SRC >> 2];
     uint32_t dst = s->regs[WDMA_CH_DST >> 2];
@@ -693,9 +715,17 @@ static void cxd90045_wdma_start(CxdWorkDma *s)
     uint32_t words = (cfg & 0xFFFu) ? (cfg & 0xFFFu) : 0x1000u;
     uint8_t buf[4096];
 
+    /* Only the proven bank A channel copies; a bank B start is not a mode. */
+    if (s->idx != 0) {
+        s->dev->refused++;
+        qemu_log_mask(LOG_UNIMP, "a6400: work-dma bank B start refused en=0x%x "
+                      "cfg=0x%08x src=0x%08x dst=0x%08x (no copy)\n",
+                      s->regs[WDMA_EN >> 2], cfg, src, dst);
+        return;
+    }
     if (!(s->regs[WDMA_EN >> 2] & 1) ||
         (cfg & WDMA_CFG_MODE_MASK) != WDMA_CFG_MODE_COPY || (src | dst) & 3) {
-        s->refused++;
+        s->dev->refused++;
         qemu_log_mask(LOG_UNIMP, "cxd90045.work-dma: refused start en=0x%x "
                       "cfg=0x%08x src=0x%08x dst=0x%08x (unsupported, no copy)\n",
                       s->regs[WDMA_EN >> 2], cfg, src, dst);
@@ -710,26 +740,27 @@ static void cxd90045_wdma_start(CxdWorkDma *s)
         off += chunk;
         rem -= chunk;
     }
-    s->copies++;
-    s->bytes += words * 4;
-    if (s->copies == 1 || (cfg & 0xFFFu)) {
+    s->dev->copies++;
+    s->dev->bytes += words * 4;
+    if (s->dev->copies == 1 || (cfg & 0xFFFu)) {
         qemu_log_mask(LOG_UNIMP, "cxd90045.work-dma: copy #%" PRIu64
                       " 0x%08x -> 0x%08x, %u bytes (total %" PRIu64 ")\n",
-                      s->copies, src, dst, words * 4, s->bytes);
+                      s->dev->copies, src, dst, words * 4, s->dev->bytes);
     }
 }
 
 static void cxd90045_wdma_write(void *opaque, hwaddr offset, uint64_t value,
                                 unsigned size)
 {
-    CxdWorkDma *s = opaque;
+    CxdWorkDmaBank *s = opaque;
     s->regs[offset >> 2] = (uint32_t)value;
     if (offset == WDMA_CH_START && (value & 1)) {
         cxd90045_wdma_start(s);
-        s->regs[WDMA_CH_START >> 2] = 0;
-    } else if (offset >= 0x040 && offset < 0x1000 &&
+        /* start bit self-clears; firmware-set bits (e.g. 0x40000) survive */
+        s->regs[WDMA_CH_START >> 2] = (uint32_t)value & ~1u;
+    } else if (offset >= 0x040 && offset < WDMA_BANK_SIZE &&
                (offset & 0x3F) == 0x10 && offset != WDMA_CH_START && (value & 1)) {
-        s->refused++;
+        s->dev->refused++;
         qemu_log_mask(LOG_UNIMP, "cxd90045.work-dma: start at +0x%03" HWADDR_PRIx
                       " is not a modelled channel (no copy)\n", offset);
     }
@@ -745,9 +776,17 @@ static const MemoryRegionOps cxd90045_wdma_ops = {
 static void cxd90045_create_work_dma(MemoryRegion *sysmem)
 {
     CxdWorkDma *s = g_new0(CxdWorkDma, 1);
-    memory_region_init_io(&s->mmio, NULL, &cxd90045_wdma_ops, s,
-                          "cxd90045.work-dma", 0x1000);
-    memory_region_add_subregion_overlap(sysmem, CXD90045_WDMA_BASE, &s->mmio, 0);
+    for (int i = 0; i < WDMA_BANKS; i++) {
+        CxdWorkDmaBank *bank = &s->bank[i];
+        bank->dev = s;
+        bank->idx = i;
+        memory_region_init_io(&bank->mmio, NULL, &cxd90045_wdma_ops, bank,
+                              i ? "cxd90045.work-dma-b" : "cxd90045.work-dma-a",
+                              WDMA_BANK_SIZE);
+        memory_region_add_subregion_overlap(sysmem,
+                                            CXD90045_WDMA_BASE + i * WDMA_BANK_SIZE,
+                                            &bank->mmio, 0);
+    }
 }
 
 static bool sony_get_work_dma(Object *obj, Error **errp)
@@ -2250,6 +2289,896 @@ static const MemoryRegionOps cxd90045_sif_ops = {
     .impl = { .min_access_size = 1, .max_access_size = 4 },
 };
 
+/*
+ * L0100: 0xF2920000 block, per-offset rule windows for the resolved kernel
+ * OTG and av-cam A/E sub-blocks (F-0099 contract table).  The block is not
+ * CamCore and not one device, so this is a local rule block instead of a
+ * camcore table:
+ *
+ *   0xF2920000 (0x3000)  kernel FUSB/OTG (udif "otg", PC 0x602AD2A8..;
+ *                        4 offsets)
+ *   0xF292A000 (0x1000)  av-cam sub-block A (literals at 0x637989C0..;
+ *                        5 offsets)
+ *   0xF292E000 (0x1000)  av-cam sub-block E (literals at 0x63AA2F18/1C;
+ *                        2 offsets)
+ *
+ * The unresolved 0xF292C000 page is deliberately not mapped (F-0099: no
+ * static owner in the bound images; only a carved emmc module names it).
+ *
+ * Rule kinds: RF reads back the last value written; ZERO reads 0 (F-0099
+ * status words the guest never writes, and write-only config words, for
+ * which 0 is the certified catch-all baseline).  Writes are stored for
+ * every offset.  An offset without a rule is not claimed: it logs through
+ * the same "<name>.unmodelled: unimplemented device ..." format and offset
+ * base (0xF0000000) as the board catch-all, so an unruled gap in a mapped
+ * window still counts as unmodelled.  Each retired offset has its own rule
+ * and the F-0099 reading/writing PC.
+ */
+#define CXD90045_F292_UNMODELLED_BASE 0xF0000000ULL
+
+typedef enum Cxd90045F292Kind {
+    CXD90045_F292_ZERO, /* read 0 (status never written, or write-only) */
+    CXD90045_F292_RF,   /* read back the last value written */
+} Cxd90045F292Kind;
+
+typedef struct Cxd90045F292Rule {
+    uint32_t off;
+    Cxd90045F292Kind kind;
+    const char *why;
+} Cxd90045F292Rule;
+
+/* Kernel FUSB/OTG window 0xF2920000..0xF2922FFF (F-0099). */
+static const Cxd90045F292Rule cxd90045_f292_rules_otg[] = {
+    { 0x0010, CXD90045_F292_ZERO,
+      "status VBUS bit0/CID bit1: read 0x602AD2AC/DB74/DB80/DB330, "
+      "never written (F-0099)" },
+    { 0x0040, CXD90045_F292_RF,
+      "RMW ldr 0x602AD5BC / str 0x602AD5E4 (F-0099)" },
+    { 0x0050, CXD90045_F292_RF,
+      "RMW ldr 0x602AD5EC/0x602AD674 / str 0x602AD694 (F-0099)" },
+    { 0x0100, CXD90045_F292_RF,
+      "RMW ldr 0x602AD748 / str 0x602AD76C (F-0099)" },
+};
+
+/* av-cam sub-block A 0xF292A000..0xF292AFFF (F-0099). */
+static const Cxd90045F292Rule cxd90045_f292_rules_avcam_a[] = {
+    { 0x010, CXD90045_F292_RF,
+      "RMW bfi helper 0x63CEEF86/90/9A/A4/AE; leaf str 0x637989F8 (F-0099)" },
+    { 0x044, CXD90045_F292_ZERO,
+      "write-only config: str 0x63798A10, helper 0x63CEF008/01C; no "
+      "read in the baseline (F-0099)" },
+    { 0x070, CXD90045_F292_ZERO,
+      "status getter 0x63CEF038 (ubfx #8,#5); never written (F-0099)" },
+    { 0x074, CXD90045_F292_ZERO,
+      "write-only config: str 0x63CEF030/040; no read in the baseline "
+      "(F-0099)" },
+    { 0x080, CXD90045_F292_ZERO,
+      "status getter 0x63CEF054 (ubfx #8,#5); never written (F-0099)" },
+};
+
+/* av-cam sub-block E 0xF292E000..0xF292EFFF (F-0099). */
+static const Cxd90045F292Rule cxd90045_f292_rules_avcam_e[] = {
+    { 0x008, CXD90045_F292_ZERO,
+      "write-only config: 0x63AA2F00 stores 1 via 0x63D99230; no read "
+      "in the baseline (F-0099)" },
+    { 0x018, CXD90045_F292_ZERO,
+      "write-only config: 0x63AA2F0A stores 0x100000 via 0x63D99230; "
+      "no read in the baseline (F-0099)" },
+};
+
+/*
+ * HDMI TX page 0xF292C000..0xF292CFFF (F-0101/L0102).  The page is live:
+ * a 120 s certified boot logs 11 distinct (read|write, offset) pairs / 41
+ * accesses.  The ten write offsets run at PC 0x5F519BEC / LR 0x5F519BE8
+ * (module space) and are write-only in the boot (no read of any of them);
+ * +0x160 is a 21-read poll at PC 0x5F519B34 / LR 0x5F519F94 and is never
+ * written, so the catch-all returns 0 and ZERO preserves that observed
+ * value.  There is no read-follows-write on this page, so no offset is RF.
+ * Every rule still stores writes (the shared handler) and reads 0, i.e.
+ * the certified catch-all baseline for these offsets.
+ */
+static const Cxd90045F292Rule cxd90045_f292_rules_c[] = {
+    { 0x004, CXD90045_F292_ZERO,
+      "2 writes 0x00010000/0x00000000 at PC 0x5F519BEC; no read (F-0101)" },
+    { 0x008, CXD90045_F292_ZERO,
+      "2 writes 0x001f0000/0x0000000c at PC 0x5F519BEC; no read (F-0101)" },
+    { 0x104, CXD90045_F292_ZERO,
+      "2 writes 0x1/0x10 at PC 0x5F519BEC; no read (F-0101)" },
+    { 0x108, CXD90045_F292_ZERO,
+      "2 writes 0x1/0x10 at PC 0x5F519BEC; no read (F-0101)" },
+    { 0x114, CXD90045_F292_ZERO,
+      "1 write 0x1 at PC 0x5F519BEC; no read (F-0101)" },
+    { 0x118, CXD90045_F292_ZERO,
+      "1 write 0x1 at PC 0x5F519BEC; no read (F-0101)" },
+    { 0x124, CXD90045_F292_ZERO,
+      "4 writes 0x001f0000/0x2000/0/0 at PC 0x5F519BEC; no read (F-0101)" },
+    { 0x128, CXD90045_F292_ZERO,
+      "4 writes 0x007f0000/0x7f00/0x30/0x0f at PC 0x5F519BEC; no read "
+      "(F-0101)" },
+    { 0x154, CXD90045_F292_ZERO,
+      "1 write 0x0e82 at PC 0x5F519BEC; no read (F-0101)" },
+    { 0x158, CXD90045_F292_ZERO,
+      "1 write 0xffff at PC 0x5F519BEC; no read (F-0101)" },
+    { 0x160, CXD90045_F292_ZERO,
+      "21 reads at PC 0x5F519B34 / LR 0x5F519F94, never written; returns "
+      "0 as the catch-all did (F-0101)" },
+};
+
+/*
+ * L0105: RCRAW/IDT compressor page 0xF3030000..0xF303FFFF.  A 120 s
+ * certified boot (loop/runs/L0105/base-120, qemu sha256 59eaf180...)
+ * logs 547 distinct catch-all (read|write, offset) pairs / 9471
+ * accesses in the page: 532 write offsets and 15 read offsets, of
+ * which 13 are both.  The oracle's `unmodelled_top` list is capped at
+ * 200 entries, so only 112 of these pairs appear there (13 reads + 99
+ * writes); the full -d unimp log is the ground truth used here.
+ *
+ * Reader PCs are gdbstub Z3 first hits (readwatch-120/watch.json),
+ * writer PCs are Z2 first hits (writewatch-120/watch.json).  Kinds:
+ * RF for the 12 offsets where a read follows a write; ZERO for the 2
+ * read-only status words and for the 520 non-RF write offsets (519 never
+ * read, plus 0x000 read only before its write); 0 is the certified reply.  Writes are
+ * stored for every offset.  Unruled offsets in the 64 KiB window still
+ * log as cxd90045.f303.unmodelled, so the window is not a blanket zero.
+ */
+#define CXD90045_F303_BULK(o) \
+    { (o), CXD90045_F292_ZERO, \
+      "bulk zero-fill word, write 0x63788006/LR 0x63B50B0F, no read (F-0105)" }
+
+static const Cxd90045F292Rule cxd90045_f303_rules[] = {
+    { 0x0000, CXD90045_F292_ZERO,
+      "read 0x63787F6A/LR 0x63788095, never written; catch-all reply 0 (F-0105)" },
+    { 0x0004, CXD90045_F292_RF,
+      "write 0x00000001 at 0x63787F80/LR 0x6378808F, read 0x63787F7A/LR 0x6378808F (read-after-write, F-0105)" },
+    { 0x0008, CXD90045_F292_ZERO,
+      "write-only 0x80000000 at 0x63787F8A/LR 0x6378809D, no read (F-0105)" },
+    { 0x000C, CXD90045_F292_RF,
+      "write 0x00000001/0x00000002 at 0x63787B34/LR 0x63775513, read 0x63787B2E/LR 0x63775513 (read-after-write, F-0105)" },
+    { 0x0030, CXD90045_F292_ZERO,
+      "write-only 0x20152000 at 0x63787FA2/LR 0x637880A7, no read (F-0105)" },
+    { 0x0084, CXD90045_F292_ZERO,
+      "read 0x63787F96/LR 0x63773487, never written; catch-all reply 0 (F-0105)" },
+    { 0x0104, CXD90045_F292_ZERO,
+      "write-only 0x000000ff at 0x63787B8A/LR 0x63CE7755, no read (F-0105)" },
+    { 0x0108, CXD90045_F292_ZERO,
+      "write-only 0x000000ff at 0x63787BA2/LR 0x63CE777F, no read (F-0105)" },
+    { 0x0110, CXD90045_F292_ZERO,
+      "write-only 0x00040000 at 0x63787B4E/LR 0x63CE770B, no read (F-0105)" },
+    { 0x0144, CXD90045_F292_ZERO,
+      "write-only 0x000000ff at 0x63787BAE/LR 0x63CE775B, no read (F-0105)" },
+    { 0x0148, CXD90045_F292_ZERO,
+      "write-only 0x000000ff at 0x63787BC6/LR 0x63CE7785, no read (F-0105)" },
+    { 0x0204, CXD90045_F292_ZERO,
+      "write-only 0x000000ff at 0x63787BD2/LR 0x63CE7761, no read (F-0105)" },
+    { 0x0208, CXD90045_F292_ZERO,
+      "write-only 0 at 0x63787BEA/LR 0x63CE778B, no read (F-0105)" },
+    { 0x0220, CXD90045_F292_ZERO,
+      "read 0x63787FEA/LR 0x63B48C71, never written; catch-all reply 0 (F-0105)" },
+    { 0x0304, CXD90045_F292_ZERO,
+      "write-only 0x000000ff at 0x63787BF6/LR 0x63CE7767, no read (F-0105)" },
+    { 0x0308, CXD90045_F292_ZERO,
+      "write-only 0 at 0x63787C0E/LR 0x63CE7791, no read (F-0105)" },
+    { 0x0404, CXD90045_F292_ZERO,
+      "write-only 0x000000ff at 0x63787C1A/LR 0x63CE776D, no read (F-0105)" },
+    { 0x0408, CXD90045_F292_ZERO,
+      "write-only 0 at 0x63787C32/LR 0x63CE7797, no read (F-0105)" },
+    { 0x0504, CXD90045_F292_ZERO,
+      "write-only 0x000000ff at 0x63787C3E/LR 0x63CE7773, no read (F-0105)" },
+    { 0x0508, CXD90045_F292_ZERO,
+      "write-only 0 at 0x63787C56/LR 0x63CE779D, no read (F-0105)" },
+    { 0x0604, CXD90045_F292_ZERO,
+      "write-only 0x000000ff at 0x63787C62/LR 0x63CE7779, no read (F-0105)" },
+    { 0x0608, CXD90045_F292_ZERO,
+      "write-only 0 at 0x63787C7A/LR 0x63B50493, no read (F-0105)" },
+    CXD90045_F303_BULK(0x1000),
+    CXD90045_F303_BULK(0x1004),
+    CXD90045_F303_BULK(0x1008),
+    CXD90045_F303_BULK(0x100C),
+    CXD90045_F303_BULK(0x1010),
+    CXD90045_F303_BULK(0x1014),
+    CXD90045_F303_BULK(0x1018),
+    CXD90045_F303_BULK(0x101C),
+    CXD90045_F303_BULK(0x1020),
+    CXD90045_F303_BULK(0x1024),
+    CXD90045_F303_BULK(0x1028),
+    CXD90045_F303_BULK(0x102C),
+    CXD90045_F303_BULK(0x1030),
+    CXD90045_F303_BULK(0x1034),
+    CXD90045_F303_BULK(0x1038),
+    CXD90045_F303_BULK(0x103C),
+    CXD90045_F303_BULK(0x1040),
+    CXD90045_F303_BULK(0x1044),
+    CXD90045_F303_BULK(0x1048),
+    CXD90045_F303_BULK(0x104C),
+    CXD90045_F303_BULK(0x1050),
+    CXD90045_F303_BULK(0x1054),
+    CXD90045_F303_BULK(0x1058),
+    CXD90045_F303_BULK(0x105C),
+    CXD90045_F303_BULK(0x1060),
+    CXD90045_F303_BULK(0x1064),
+    CXD90045_F303_BULK(0x1068),
+    CXD90045_F303_BULK(0x106C),
+    CXD90045_F303_BULK(0x1070),
+    CXD90045_F303_BULK(0x1074),
+    CXD90045_F303_BULK(0x1078),
+    CXD90045_F303_BULK(0x107C),
+    CXD90045_F303_BULK(0x1080),
+    CXD90045_F303_BULK(0x1084),
+    CXD90045_F303_BULK(0x1088),
+    { 0x108C, CXD90045_F292_ZERO,
+      "write-only 0x1679dd80/0x1679df00 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x1090, CXD90045_F292_RF,
+      "write None at 0x63788006/LR 0x63B50B0F, read 0x63B3FFF0/LR 0x63B3FFED (read-after-write, F-0105)" },
+    { 0x1094, CXD90045_F292_RF,
+      "write None at 0x63788006/LR 0x63B50B0F, read 0x63B3FFF4/LR 0x63B3FFED (read-after-write, F-0105)" },
+    { 0x1098, CXD90045_F292_ZERO,
+      "write-only 0x1679e100/0x1679e180 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x109C, CXD90045_F292_ZERO,
+      "write-only 0x1679e280 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    CXD90045_F303_BULK(0x10A0),
+    { 0x10A4, CXD90045_F292_ZERO,
+      "write-only 0x167a1b80/0x167a1c80 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x10A8, CXD90045_F292_RF,
+      "write None at 0x63788006/LR 0x63B50B0F, read 0x63B3AFF8/LR 0x63B48CBF (read-after-write, F-0105)" },
+    { 0x10AC, CXD90045_F292_RF,
+      "write None at 0x63788006/LR 0x63B50B0F, read 0x63B3AFFA/LR 0x63B48CBF (read-after-write, F-0105)" },
+    { 0x10B0, CXD90045_F292_ZERO,
+      "write-only 0x167a1d80 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    CXD90045_F303_BULK(0x10B4),
+    { 0x10B8, CXD90045_F292_RF,
+      "write None at 0x63788006/LR 0x63B50B0F, read 0x6378801A/LR 0x63778307 (read-after-write, F-0105)" },
+    { 0x10BC, CXD90045_F292_ZERO,
+      "write-only 0x167a1e80/0x167a1f00 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x10C0, CXD90045_F292_RF,
+      "write None at 0x63788006/LR 0x63B50B0F, read 0x63B3CA9A/LR 0x63B48CC3 (read-after-write, F-0105)" },
+    { 0x10C4, CXD90045_F292_RF,
+      "write None at 0x63788006/LR 0x63B50B0F, read 0x63B3CAA0/LR 0x63B48CC3 (read-after-write, F-0105)" },
+    CXD90045_F303_BULK(0x10C8),
+    CXD90045_F303_BULK(0x10CC),
+    CXD90045_F303_BULK(0x10D0),
+    CXD90045_F303_BULK(0x10D4),
+    CXD90045_F303_BULK(0x10D8),
+    CXD90045_F303_BULK(0x10DC),
+    CXD90045_F303_BULK(0x10E0),
+    CXD90045_F303_BULK(0x10E4),
+    CXD90045_F303_BULK(0x10E8),
+    CXD90045_F303_BULK(0x10EC),
+    CXD90045_F303_BULK(0x10F0),
+    CXD90045_F303_BULK(0x10F4),
+    { 0x10F8, CXD90045_F292_RF,
+      "write None at 0x63788006/LR 0x63B50B0F, read 0x63B4EAAC/LR 0x63B48D31 (read-after-write, F-0105)" },
+    CXD90045_F303_BULK(0x10FC),
+    CXD90045_F303_BULK(0x1100),
+    CXD90045_F303_BULK(0x1104),
+    CXD90045_F303_BULK(0x1108),
+    CXD90045_F303_BULK(0x110C),
+    CXD90045_F303_BULK(0x1110),
+    CXD90045_F303_BULK(0x1114),
+    CXD90045_F303_BULK(0x1118),
+    CXD90045_F303_BULK(0x111C),
+    CXD90045_F303_BULK(0x1120),
+    CXD90045_F303_BULK(0x1124),
+    CXD90045_F303_BULK(0x1128),
+    CXD90045_F303_BULK(0x112C),
+    CXD90045_F303_BULK(0x1130),
+    CXD90045_F303_BULK(0x1134),
+    CXD90045_F303_BULK(0x1138),
+    CXD90045_F303_BULK(0x113C),
+    CXD90045_F303_BULK(0x1140),
+    CXD90045_F303_BULK(0x1144),
+    CXD90045_F303_BULK(0x1148),
+    CXD90045_F303_BULK(0x114C),
+    CXD90045_F303_BULK(0x1150),
+    CXD90045_F303_BULK(0x1154),
+    CXD90045_F303_BULK(0x1158),
+    CXD90045_F303_BULK(0x115C),
+    { 0x1160, CXD90045_F292_ZERO,
+      "write-only 0xfe32d500 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x1164, CXD90045_F292_ZERO,
+      "write-only 0x17cbc000 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    CXD90045_F303_BULK(0x1168),
+    CXD90045_F303_BULK(0x116C),
+    CXD90045_F303_BULK(0x1170),
+    CXD90045_F303_BULK(0x1174),
+    { 0x1178, CXD90045_F292_ZERO,
+      "write-only 0x1991f800/0xfe471e80 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x117C, CXD90045_F292_ZERO,
+      "write-only 0x00002300 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    CXD90045_F303_BULK(0x1180),
+    CXD90045_F303_BULK(0x1184),
+    CXD90045_F303_BULK(0x1188),
+    CXD90045_F303_BULK(0x118C),
+    CXD90045_F303_BULK(0x1190),
+    CXD90045_F303_BULK(0x1194),
+    CXD90045_F303_BULK(0x1198),
+    CXD90045_F303_BULK(0x119C),
+    CXD90045_F303_BULK(0x11A0),
+    CXD90045_F303_BULK(0x11A4),
+    CXD90045_F303_BULK(0x11A8),
+    CXD90045_F303_BULK(0x11AC),
+    CXD90045_F303_BULK(0x11B0),
+    CXD90045_F303_BULK(0x11B4),
+    CXD90045_F303_BULK(0x11B8),
+    CXD90045_F303_BULK(0x11BC),
+    CXD90045_F303_BULK(0x11C0),
+    CXD90045_F303_BULK(0x11C4),
+    CXD90045_F303_BULK(0x11C8),
+    CXD90045_F303_BULK(0x11CC),
+    CXD90045_F303_BULK(0x11D0),
+    CXD90045_F303_BULK(0x11D4),
+    CXD90045_F303_BULK(0x11D8),
+    CXD90045_F303_BULK(0x11DC),
+    CXD90045_F303_BULK(0x11E0),
+    CXD90045_F303_BULK(0x11E4),
+    CXD90045_F303_BULK(0x11E8),
+    CXD90045_F303_BULK(0x11EC),
+    CXD90045_F303_BULK(0x11F0),
+    CXD90045_F303_BULK(0x11F4),
+    CXD90045_F303_BULK(0x11F8),
+    CXD90045_F303_BULK(0x11FC),
+    CXD90045_F303_BULK(0x1200),
+    CXD90045_F303_BULK(0x1204),
+    CXD90045_F303_BULK(0x1208),
+    CXD90045_F303_BULK(0x120C),
+    CXD90045_F303_BULK(0x1210),
+    CXD90045_F303_BULK(0x1214),
+    CXD90045_F303_BULK(0x1218),
+    CXD90045_F303_BULK(0x121C),
+    CXD90045_F303_BULK(0x1220),
+    CXD90045_F303_BULK(0x1224),
+    CXD90045_F303_BULK(0x1228),
+    CXD90045_F303_BULK(0x122C),
+    CXD90045_F303_BULK(0x1230),
+    CXD90045_F303_BULK(0x1234),
+    CXD90045_F303_BULK(0x1238),
+    CXD90045_F303_BULK(0x123C),
+    CXD90045_F303_BULK(0x1240),
+    CXD90045_F303_BULK(0x1244),
+    CXD90045_F303_BULK(0x1248),
+    CXD90045_F303_BULK(0x124C),
+    CXD90045_F303_BULK(0x1250),
+    CXD90045_F303_BULK(0x1254),
+    CXD90045_F303_BULK(0x1258),
+    CXD90045_F303_BULK(0x125C),
+    CXD90045_F303_BULK(0x1260),
+    CXD90045_F303_BULK(0x1264),
+    CXD90045_F303_BULK(0x1268),
+    CXD90045_F303_BULK(0x126C),
+    CXD90045_F303_BULK(0x1270),
+    CXD90045_F303_BULK(0x1274),
+    CXD90045_F303_BULK(0x1278),
+    CXD90045_F303_BULK(0x127C),
+    CXD90045_F303_BULK(0x1280),
+    CXD90045_F303_BULK(0x1284),
+    CXD90045_F303_BULK(0x1288),
+    CXD90045_F303_BULK(0x128C),
+    CXD90045_F303_BULK(0x1290),
+    CXD90045_F303_BULK(0x1294),
+    CXD90045_F303_BULK(0x1298),
+    CXD90045_F303_BULK(0x129C),
+    CXD90045_F303_BULK(0x12A0),
+    CXD90045_F303_BULK(0x12A4),
+    CXD90045_F303_BULK(0x12A8),
+    CXD90045_F303_BULK(0x12AC),
+    CXD90045_F303_BULK(0x12B0),
+    CXD90045_F303_BULK(0x12B4),
+    CXD90045_F303_BULK(0x12B8),
+    CXD90045_F303_BULK(0x12BC),
+    CXD90045_F303_BULK(0x12C0),
+    CXD90045_F303_BULK(0x12C4),
+    CXD90045_F303_BULK(0x12C8),
+    CXD90045_F303_BULK(0x12CC),
+    CXD90045_F303_BULK(0x12D0),
+    CXD90045_F303_BULK(0x12D4),
+    CXD90045_F303_BULK(0x12D8),
+    CXD90045_F303_BULK(0x12DC),
+    CXD90045_F303_BULK(0x12E0),
+    CXD90045_F303_BULK(0x12E4),
+    CXD90045_F303_BULK(0x12E8),
+    CXD90045_F303_BULK(0x12EC),
+    CXD90045_F303_BULK(0x12F0),
+    CXD90045_F303_BULK(0x12F4),
+    CXD90045_F303_BULK(0x12F8),
+    CXD90045_F303_BULK(0x12FC),
+    CXD90045_F303_BULK(0x1300),
+    CXD90045_F303_BULK(0x1304),
+    CXD90045_F303_BULK(0x1308),
+    CXD90045_F303_BULK(0x130C),
+    CXD90045_F303_BULK(0x1310),
+    CXD90045_F303_BULK(0x1314),
+    CXD90045_F303_BULK(0x1318),
+    CXD90045_F303_BULK(0x131C),
+    CXD90045_F303_BULK(0x1320),
+    CXD90045_F303_BULK(0x1324),
+    CXD90045_F303_BULK(0x1328),
+    CXD90045_F303_BULK(0x132C),
+    CXD90045_F303_BULK(0x1330),
+    CXD90045_F303_BULK(0x1334),
+    CXD90045_F303_BULK(0x1338),
+    CXD90045_F303_BULK(0x133C),
+    CXD90045_F303_BULK(0x1340),
+    CXD90045_F303_BULK(0x1344),
+    CXD90045_F303_BULK(0x1348),
+    CXD90045_F303_BULK(0x134C),
+    CXD90045_F303_BULK(0x1350),
+    CXD90045_F303_BULK(0x1354),
+    CXD90045_F303_BULK(0x1358),
+    CXD90045_F303_BULK(0x135C),
+    CXD90045_F303_BULK(0x1360),
+    CXD90045_F303_BULK(0x1364),
+    CXD90045_F303_BULK(0x1368),
+    CXD90045_F303_BULK(0x136C),
+    CXD90045_F303_BULK(0x1370),
+    CXD90045_F303_BULK(0x1374),
+    CXD90045_F303_BULK(0x1378),
+    CXD90045_F303_BULK(0x137C),
+    CXD90045_F303_BULK(0x1380),
+    CXD90045_F303_BULK(0x1384),
+    CXD90045_F303_BULK(0x1388),
+    CXD90045_F303_BULK(0x138C),
+    CXD90045_F303_BULK(0x1390),
+    CXD90045_F303_BULK(0x1394),
+    CXD90045_F303_BULK(0x1398),
+    CXD90045_F303_BULK(0x139C),
+    CXD90045_F303_BULK(0x13A0),
+    CXD90045_F303_BULK(0x13A4),
+    CXD90045_F303_BULK(0x13A8),
+    CXD90045_F303_BULK(0x13AC),
+    CXD90045_F303_BULK(0x13B0),
+    CXD90045_F303_BULK(0x13B4),
+    CXD90045_F303_BULK(0x13B8),
+    CXD90045_F303_BULK(0x13BC),
+    CXD90045_F303_BULK(0x13C0),
+    CXD90045_F303_BULK(0x13C4),
+    CXD90045_F303_BULK(0x13C8),
+    CXD90045_F303_BULK(0x13CC),
+    CXD90045_F303_BULK(0x13D0),
+    CXD90045_F303_BULK(0x13D4),
+    CXD90045_F303_BULK(0x13D8),
+    CXD90045_F303_BULK(0x13DC),
+    CXD90045_F303_BULK(0x13E0),
+    CXD90045_F303_BULK(0x13E4),
+    CXD90045_F303_BULK(0x13E8),
+    CXD90045_F303_BULK(0x13EC),
+    CXD90045_F303_BULK(0x13F0),
+    CXD90045_F303_BULK(0x13F4),
+    CXD90045_F303_BULK(0x13F8),
+    CXD90045_F303_BULK(0x13FC),
+    CXD90045_F303_BULK(0x1400),
+    CXD90045_F303_BULK(0x1404),
+    CXD90045_F303_BULK(0x1408),
+    CXD90045_F303_BULK(0x140C),
+    CXD90045_F303_BULK(0x1410),
+    CXD90045_F303_BULK(0x1414),
+    CXD90045_F303_BULK(0x1418),
+    CXD90045_F303_BULK(0x141C),
+    CXD90045_F303_BULK(0x1420),
+    CXD90045_F303_BULK(0x1424),
+    CXD90045_F303_BULK(0x1428),
+    CXD90045_F303_BULK(0x142C),
+    CXD90045_F303_BULK(0x1430),
+    CXD90045_F303_BULK(0x1434),
+    CXD90045_F303_BULK(0x1438),
+    CXD90045_F303_BULK(0x143C),
+    CXD90045_F303_BULK(0x1440),
+    CXD90045_F303_BULK(0x1444),
+    CXD90045_F303_BULK(0x1448),
+    CXD90045_F303_BULK(0x144C),
+    CXD90045_F303_BULK(0x1450),
+    CXD90045_F303_BULK(0x1454),
+    CXD90045_F303_BULK(0x1458),
+    CXD90045_F303_BULK(0x145C),
+    CXD90045_F303_BULK(0x1460),
+    CXD90045_F303_BULK(0x1464),
+    CXD90045_F303_BULK(0x1468),
+    CXD90045_F303_BULK(0x146C),
+    CXD90045_F303_BULK(0x1470),
+    CXD90045_F303_BULK(0x1474),
+    CXD90045_F303_BULK(0x1478),
+    CXD90045_F303_BULK(0x147C),
+    CXD90045_F303_BULK(0x1480),
+    CXD90045_F303_BULK(0x1484),
+    CXD90045_F303_BULK(0x1488),
+    CXD90045_F303_BULK(0x148C),
+    CXD90045_F303_BULK(0x1490),
+    CXD90045_F303_BULK(0x1494),
+    CXD90045_F303_BULK(0x1498),
+    CXD90045_F303_BULK(0x149C),
+    CXD90045_F303_BULK(0x14A0),
+    CXD90045_F303_BULK(0x14A4),
+    CXD90045_F303_BULK(0x14A8),
+    CXD90045_F303_BULK(0x14AC),
+    CXD90045_F303_BULK(0x14B0),
+    CXD90045_F303_BULK(0x14B4),
+    CXD90045_F303_BULK(0x14B8),
+    CXD90045_F303_BULK(0x14BC),
+    CXD90045_F303_BULK(0x14C0),
+    CXD90045_F303_BULK(0x14C4),
+    CXD90045_F303_BULK(0x14C8),
+    CXD90045_F303_BULK(0x14CC),
+    CXD90045_F303_BULK(0x14D0),
+    CXD90045_F303_BULK(0x14D4),
+    CXD90045_F303_BULK(0x14D8),
+    CXD90045_F303_BULK(0x14DC),
+    CXD90045_F303_BULK(0x14E0),
+    CXD90045_F303_BULK(0x14E4),
+    CXD90045_F303_BULK(0x14E8),
+    CXD90045_F303_BULK(0x14EC),
+    CXD90045_F303_BULK(0x14F0),
+    CXD90045_F303_BULK(0x14F4),
+    CXD90045_F303_BULK(0x14F8),
+    CXD90045_F303_BULK(0x14FC),
+    CXD90045_F303_BULK(0x1500),
+    CXD90045_F303_BULK(0x1504),
+    CXD90045_F303_BULK(0x1508),
+    CXD90045_F303_BULK(0x150C),
+    CXD90045_F303_BULK(0x1510),
+    CXD90045_F303_BULK(0x1514),
+    CXD90045_F303_BULK(0x1518),
+    CXD90045_F303_BULK(0x151C),
+    CXD90045_F303_BULK(0x1520),
+    CXD90045_F303_BULK(0x1524),
+    CXD90045_F303_BULK(0x1528),
+    CXD90045_F303_BULK(0x152C),
+    CXD90045_F303_BULK(0x1530),
+    CXD90045_F303_BULK(0x1534),
+    CXD90045_F303_BULK(0x1538),
+    CXD90045_F303_BULK(0x153C),
+    CXD90045_F303_BULK(0x1540),
+    CXD90045_F303_BULK(0x1544),
+    CXD90045_F303_BULK(0x1548),
+    CXD90045_F303_BULK(0x154C),
+    CXD90045_F303_BULK(0x1550),
+    CXD90045_F303_BULK(0x1554),
+    CXD90045_F303_BULK(0x1558),
+    CXD90045_F303_BULK(0x155C),
+    CXD90045_F303_BULK(0x1560),
+    CXD90045_F303_BULK(0x1564),
+    CXD90045_F303_BULK(0x1568),
+    CXD90045_F303_BULK(0x156C),
+    CXD90045_F303_BULK(0x1570),
+    CXD90045_F303_BULK(0x1574),
+    CXD90045_F303_BULK(0x1578),
+    CXD90045_F303_BULK(0x157C),
+    CXD90045_F303_BULK(0x1580),
+    CXD90045_F303_BULK(0x1584),
+    CXD90045_F303_BULK(0x1588),
+    CXD90045_F303_BULK(0x158C),
+    CXD90045_F303_BULK(0x1590),
+    CXD90045_F303_BULK(0x1594),
+    CXD90045_F303_BULK(0x1598),
+    CXD90045_F303_BULK(0x159C),
+    CXD90045_F303_BULK(0x15A0),
+    CXD90045_F303_BULK(0x15A4),
+    CXD90045_F303_BULK(0x15A8),
+    CXD90045_F303_BULK(0x15AC),
+    CXD90045_F303_BULK(0x15B0),
+    CXD90045_F303_BULK(0x15B4),
+    CXD90045_F303_BULK(0x15B8),
+    CXD90045_F303_BULK(0x15BC),
+    CXD90045_F303_BULK(0x15C0),
+    CXD90045_F303_BULK(0x15C4),
+    CXD90045_F303_BULK(0x15C8),
+    CXD90045_F303_BULK(0x15CC),
+    CXD90045_F303_BULK(0x15D0),
+    CXD90045_F303_BULK(0x15D4),
+    CXD90045_F303_BULK(0x15D8),
+    CXD90045_F303_BULK(0x15DC),
+    CXD90045_F303_BULK(0x15E0),
+    CXD90045_F303_BULK(0x15E4),
+    CXD90045_F303_BULK(0x15E8),
+    CXD90045_F303_BULK(0x15EC),
+    CXD90045_F303_BULK(0x15F0),
+    CXD90045_F303_BULK(0x15F4),
+    CXD90045_F303_BULK(0x15F8),
+    CXD90045_F303_BULK(0x15FC),
+    CXD90045_F303_BULK(0x1600),
+    CXD90045_F303_BULK(0x1604),
+    CXD90045_F303_BULK(0x1608),
+    CXD90045_F303_BULK(0x160C),
+    CXD90045_F303_BULK(0x1610),
+    CXD90045_F303_BULK(0x1614),
+    CXD90045_F303_BULK(0x1618),
+    CXD90045_F303_BULK(0x161C),
+    CXD90045_F303_BULK(0x1620),
+    CXD90045_F303_BULK(0x1624),
+    CXD90045_F303_BULK(0x1628),
+    CXD90045_F303_BULK(0x162C),
+    CXD90045_F303_BULK(0x1630),
+    CXD90045_F303_BULK(0x1634),
+    CXD90045_F303_BULK(0x1638),
+    CXD90045_F303_BULK(0x163C),
+    CXD90045_F303_BULK(0x1640),
+    CXD90045_F303_BULK(0x1644),
+    CXD90045_F303_BULK(0x1648),
+    CXD90045_F303_BULK(0x164C),
+    CXD90045_F303_BULK(0x1650),
+    CXD90045_F303_BULK(0x1654),
+    CXD90045_F303_BULK(0x1658),
+    CXD90045_F303_BULK(0x165C),
+    CXD90045_F303_BULK(0x1660),
+    CXD90045_F303_BULK(0x1664),
+    CXD90045_F303_BULK(0x1668),
+    CXD90045_F303_BULK(0x166C),
+    CXD90045_F303_BULK(0x1670),
+    CXD90045_F303_BULK(0x1674),
+    CXD90045_F303_BULK(0x1678),
+    CXD90045_F303_BULK(0x167C),
+    CXD90045_F303_BULK(0x1680),
+    CXD90045_F303_BULK(0x1684),
+    CXD90045_F303_BULK(0x1688),
+    CXD90045_F303_BULK(0x168C),
+    CXD90045_F303_BULK(0x1690),
+    CXD90045_F303_BULK(0x1694),
+    CXD90045_F303_BULK(0x1698),
+    CXD90045_F303_BULK(0x169C),
+    CXD90045_F303_BULK(0x16A0),
+    CXD90045_F303_BULK(0x16A4),
+    CXD90045_F303_BULK(0x16A8),
+    CXD90045_F303_BULK(0x16AC),
+    CXD90045_F303_BULK(0x16B0),
+    CXD90045_F303_BULK(0x16B4),
+    CXD90045_F303_BULK(0x16B8),
+    CXD90045_F303_BULK(0x16BC),
+    CXD90045_F303_BULK(0x16C0),
+    CXD90045_F303_BULK(0x16C4),
+    CXD90045_F303_BULK(0x16C8),
+    CXD90045_F303_BULK(0x16CC),
+    CXD90045_F303_BULK(0x16D0),
+    CXD90045_F303_BULK(0x16D4),
+    CXD90045_F303_BULK(0x16D8),
+    CXD90045_F303_BULK(0x16DC),
+    CXD90045_F303_BULK(0x16E0),
+    CXD90045_F303_BULK(0x16E4),
+    CXD90045_F303_BULK(0x16E8),
+    CXD90045_F303_BULK(0x16EC),
+    CXD90045_F303_BULK(0x16F0),
+    CXD90045_F303_BULK(0x16F4),
+    CXD90045_F303_BULK(0x16F8),
+    CXD90045_F303_BULK(0x16FC),
+    CXD90045_F303_BULK(0x1700),
+    CXD90045_F303_BULK(0x1704),
+    CXD90045_F303_BULK(0x1708),
+    CXD90045_F303_BULK(0x170C),
+    CXD90045_F303_BULK(0x1710),
+    CXD90045_F303_BULK(0x1714),
+    CXD90045_F303_BULK(0x1718),
+    CXD90045_F303_BULK(0x171C),
+    CXD90045_F303_BULK(0x1720),
+    CXD90045_F303_BULK(0x1724),
+    CXD90045_F303_BULK(0x1728),
+    CXD90045_F303_BULK(0x172C),
+    CXD90045_F303_BULK(0x1730),
+    CXD90045_F303_BULK(0x1734),
+    CXD90045_F303_BULK(0x1738),
+    CXD90045_F303_BULK(0x173C),
+    CXD90045_F303_BULK(0x1740),
+    CXD90045_F303_BULK(0x1744),
+    CXD90045_F303_BULK(0x1748),
+    CXD90045_F303_BULK(0x174C),
+    CXD90045_F303_BULK(0x1750),
+    CXD90045_F303_BULK(0x1754),
+    CXD90045_F303_BULK(0x1758),
+    CXD90045_F303_BULK(0x175C),
+    CXD90045_F303_BULK(0x1760),
+    CXD90045_F303_BULK(0x1764),
+    CXD90045_F303_BULK(0x1768),
+    CXD90045_F303_BULK(0x176C),
+    CXD90045_F303_BULK(0x1770),
+    CXD90045_F303_BULK(0x1774),
+    CXD90045_F303_BULK(0x1778),
+    CXD90045_F303_BULK(0x177C),
+    CXD90045_F303_BULK(0x1780),
+    CXD90045_F303_BULK(0x1784),
+    CXD90045_F303_BULK(0x1788),
+    CXD90045_F303_BULK(0x178C),
+    CXD90045_F303_BULK(0x1790),
+    CXD90045_F303_BULK(0x1794),
+    CXD90045_F303_BULK(0x1798),
+    CXD90045_F303_BULK(0x179C),
+    CXD90045_F303_BULK(0x17A0),
+    CXD90045_F303_BULK(0x17A4),
+    CXD90045_F303_BULK(0x17A8),
+    CXD90045_F303_BULK(0x17AC),
+    CXD90045_F303_BULK(0x17B0),
+    CXD90045_F303_BULK(0x17B4),
+    CXD90045_F303_BULK(0x17B8),
+    { 0x17BC, CXD90045_F292_ZERO,
+      "write-only 0x167a1e00 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17C0, CXD90045_F292_RF,
+      "write 0xfe413e80 at 0x63788006/LR 0x63B50B0F, read 0x63B48C5C/LR 0x63B48C15 (read-after-write, F-0105)" },
+    { 0x17C4, CXD90045_F292_ZERO,
+      "write-only 0x16796000 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17C8, CXD90045_F292_RF,
+      "write 0x016000f0 at 0x63788006/LR 0x63B50B0F, read 0x63B48C60/LR 0x63B48C15 (read-after-write, F-0105)" },
+    CXD90045_F303_BULK(0x17CC),
+    CXD90045_F303_BULK(0x17D0),
+    { 0x17D4, CXD90045_F292_ZERO,
+      "write-only 0x1679af28 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17D8, CXD90045_F292_ZERO,
+      "write-only 0x1679aed8 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17DC, CXD90045_F292_ZERO,
+      "write-only 0x64411be0 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17E0, CXD90045_F292_ZERO,
+      "write-only 0x643cf4f4 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17E4, CXD90045_F292_ZERO,
+      "write-only 0x1679f200 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17E8, CXD90045_F292_ZERO,
+      "write-only 0x1679f230 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17EC, CXD90045_F292_ZERO,
+      "write-only 0x1679f2b0 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17F0, CXD90045_F292_ZERO,
+      "write-only 0x00800080 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17F4, CXD90045_F292_ZERO,
+      "write-only 0x00000004 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17F8, CXD90045_F292_ZERO,
+      "write-only 0x00000004 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+    { 0x17FC, CXD90045_F292_ZERO,
+      "write-only 0x00010001 at 0x63788006/LR 0x63B50B0F, no read (F-0105)" },
+};
+#undef CXD90045_F303_BULK
+
+/*
+ * L0108: 0xF3040000 page (PA 0xF3040000..0xF304FFFF).  A 120 s certified
+ * boot of the L0105 baseline (loop/runs/L0108/base-120, qemu sha256
+ * dea94742...) logs 17 distinct catch-all (read|write, offset) pairs / 67
+ * accesses in the low page: 4 read offsets and 13 write offsets, of which
+ * 3 are both.  The AIF group at 0xF3041000 (2 channels, 0x800 bytes) stays
+ * with the live-view pipeline at -300; the window below is at -600, so it
+ * fills only around it.
+ *
+ * Reader PCs are gdbstub Z3 first hits (loop/runs/L0108/watch-120 and
+ * readwatch-004), writer PCs are Z2 first hits.  Kinds: RF for the 3 offsets
+ * where a read follows a write (0x108/0x110/0x120); ZERO for the read-only
+ * status word 0x004 and for the 10 write-only offsets, where 0 is the
+ * certified catch-all reply.  Writes are stored for every offset.  Unruled
+ * offsets inside the window still log as cxd90045.f304.unmodelled, so the
+ * window is not a blanket zero.
+ */
+static const Cxd90045F292Rule cxd90045_f304_rules[] = {
+    { 0x0004, CXD90045_F292_ZERO,
+      "read 0x637884F2/LR 0x63788201, never written; catch-all reply 0 "
+      "(F-0108)" },
+    { 0x0008, CXD90045_F292_ZERO,
+      "write-only 0x00000006/0x00000000 at 0x63788506/LR 0x63788297, no "
+      "read (F-0108)" },
+    { 0x0100, CXD90045_F292_ZERO,
+      "write-only 0x00000001/0x00000000 at 0x6378839A/LR 0x6378818B, no "
+      "read (F-0108)" },
+    { 0x0108, CXD90045_F292_RF,
+      "write 0x00000000/0x00000001 at 0x637883AC/LR 0x63CE78FF, read "
+      "0x637883A6/LR 0x63CE78FF (read-after-write, F-0108)" },
+    { 0x0110, CXD90045_F292_RF,
+      "write 0x00000001 at 0x637883CC/LR 0x637882A5, read 0x637883C6/LR "
+      "0x637882A5 (read-after-write, F-0108)" },
+    { 0x011C, CXD90045_F292_ZERO,
+      "write-only 0x00000000 at 0x637883E2/LR 0x6378817F, no read "
+      "(F-0108)" },
+    { 0x0120, CXD90045_F292_RF,
+      "write 0x00A00000/0x000001AA at 0x637883F6/LR 0x637885D3, read "
+      "0x637883F0/LR 0x637885D3 (read-after-write, F-0108)" },
+    { 0x0124, CXD90045_F292_ZERO,
+      "write-only 0x00000000 at 0x63788422/LR 0x63788279, no read "
+      "(F-0108)" },
+    { 0x0128, CXD90045_F292_ZERO,
+      "write-only 0x167C5200/0x16890A00/0x1695C200/0x16A27A00 at "
+      "0x6378842E/LR 0x63CE799F, no read (F-0108)" },
+    { 0x012C, CXD90045_F292_ZERO,
+      "write-only 0x1685B200/0x16926A00/0x169F2200/0x16ABDA00 at "
+      "0x6378843A/LR 0x63CE79BB, no read (F-0108)" },
+    { 0x0130, CXD90045_F292_ZERO,
+      "write-only 0x16880A00/0x1694C200/0x16A17A00/0x16AE3200 at "
+      "0x63788446/LR 0x63CE79D5, no read (F-0108)" },
+    { 0x0134, CXD90045_F292_ZERO,
+      "write-only 0x1688BE00/0x16957600/0x16A22E00/0x16AEE600 at "
+      "0x63788452/LR 0x63CE79EF, no read (F-0108)" },
+    { 0x0138, CXD90045_F292_ZERO,
+      "write-only 0x1688FA00/0x1695B200/0x16A26A00/0x16AF2200 at "
+      "0x6378845E/LR 0x63CE7A09, no read (F-0108)" },
+    { 0x013C, CXD90045_F292_ZERO,
+      "write-only 0x0000001F at 0x6378846A/LR 0x63CE7A1B, no read "
+      "(F-0108)" },
+};
+
+typedef struct Cxd90045F292 {
+    MemoryRegion mmio;
+    const Cxd90045F292Rule *rules;
+    size_t nrules;
+    uint32_t *regs;      /* one word per 4 bytes of the mapped window */
+    hwaddr base;
+    uint64_t size;
+    const char *name;
+} Cxd90045F292;
+
+static const Cxd90045F292Rule *cxd90045_f292_rule(const Cxd90045F292 *s,
+                                                  uint32_t off)
+{
+    size_t i;
+
+    for (i = 0; i < s->nrules; i++) {
+        if (s->rules[i].off == off) {
+            return &s->rules[i];
+        }
+    }
+    return NULL;
+}
+
+static void cxd90045_f292_log_unlisted(const Cxd90045F292 *s, bool write,
+                                       hwaddr off, unsigned size, uint64_t v)
+{
+    uint64_t o = (s->base + off) - CXD90045_F292_UNMODELLED_BASE;
+
+    if (write) {
+        qemu_log_mask(LOG_UNIMP, "%s.unmodelled: unimplemented device write "
+                      "(size %u, offset 0x%" PRIx64 ", value 0x%" PRIx64 ")\n",
+                      s->name, size, o, v);
+    } else {
+        qemu_log_mask(LOG_UNIMP, "%s.unmodelled: unimplemented device read "
+                      "(size %u, offset 0x%" PRIx64 ")\n",
+                      s->name, size, o);
+    }
+}
+
+static uint64_t cxd90045_f292_read(void *opaque, hwaddr off, unsigned size)
+{
+    Cxd90045F292 *s = opaque;
+    hwaddr w = off & ~3ULL;
+    const Cxd90045F292Rule *r = cxd90045_f292_rule(s, w);
+    uint32_t v = 0;
+
+    if (!r) {
+        cxd90045_f292_log_unlisted(s, false, off, size, 0);
+    } else if (r->kind == CXD90045_F292_RF) {
+        v = s->regs[w >> 2];
+    }
+    /* ZERO and unlisted offsets read 0, as the certified catch-all did. */
+    v >>= (off & 3) * 8;
+    if (size < 4) {
+        v &= (1u << (size * 8)) - 1;
+    }
+    return v;
+}
+
+static void cxd90045_f292_write(void *opaque, hwaddr off, uint64_t v,
+                                unsigned size)
+{
+    Cxd90045F292 *s = opaque;
+    hwaddr w = off & ~3ULL;
+    unsigned sh = (off & 3) * 8;
+    uint32_t mask = size >= 4 ? 0xffffffffu : ((1u << (size * 8)) - 1) << sh;
+    uint32_t old = s->regs[w >> 2];
+
+    if (!cxd90045_f292_rule(s, w)) {
+        cxd90045_f292_log_unlisted(s, true, off, size, v);
+    }
+    s->regs[w >> 2] = (old & ~mask) | (((uint32_t)v << sh) & mask);
+}
+
+static const MemoryRegionOps cxd90045_f292_ops = {
+    .read = cxd90045_f292_read,
+    .write = cxd90045_f292_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = { .min_access_size = 1, .max_access_size = 4 },
+    .impl = { .min_access_size = 1, .max_access_size = 4 },
+};
+
+static void cxd90045_f292_create(MemoryRegion *sysmem, hwaddr base,
+                                 uint64_t size, const char *name,
+                                 const Cxd90045F292Rule *rules,
+                                 size_t nrules)
+{
+    Cxd90045F292 *s = g_new0(Cxd90045F292, 1);
+
+    s->base = base;
+    s->size = size;
+    s->name = name;
+    s->rules = rules;
+    s->nrules = nrules;
+    s->regs = g_new0(uint32_t, size / sizeof(uint32_t));
+    memory_region_init_io(&s->mmio, NULL, &cxd90045_f292_ops, s, name, size);
+    memory_region_add_subregion_overlap(sysmem, base, &s->mmio, -600);
+}
+
 static void sony_a6400_create_liveview_pipeline(MachineState *machine,
                                                 MemoryRegion *sysmem,
                                                 qemu_irq *pic)
@@ -2887,6 +3816,92 @@ static void sony_a6400_init(MachineState *machine)
             sysbus_mmio_map_overlap(SYS_BUS_DEVICE(cc), 0,
                                     cc_windows[k].window, -600);
         }
+    }
+
+    /*
+     * L0100: the 0xF2920000 block's resolved kernel OTG (0x3000) and av-cam
+     * A/E (0x1000 each) windows, from the F-0099 contract.  Each window is a
+     * local per-offset rule block mapped at -600, above the
+     * cxd90045.unmodelled catch-all (-1000); the 0xF292C000 page was not
+     * mapped then (F-0099: no static owner).
+     * L0102: F-0101 found that page live (11 pairs / 41 accesses, PCs in
+     * module space), so it gets its own 0x1000 rule window below.
+     * Unruled offsets inside any of these windows still log as unmodelled
+     * (see cxd90045_f292_* above).
+     */
+    cxd90045_f292_create(sysmem, 0xF2920000ULL, 0x3000,
+                         "cxd90045.f292-otg", cxd90045_f292_rules_otg,
+                         ARRAY_SIZE(cxd90045_f292_rules_otg));
+    cxd90045_f292_create(sysmem, 0xF292A000ULL, 0x1000,
+                         "cxd90045.f292-avcam-a",
+                         cxd90045_f292_rules_avcam_a,
+                         ARRAY_SIZE(cxd90045_f292_rules_avcam_a));
+    cxd90045_f292_create(sysmem, 0xF292E000ULL, 0x1000,
+                         "cxd90045.f292-avcam-e",
+                         cxd90045_f292_rules_avcam_e,
+                         ARRAY_SIZE(cxd90045_f292_rules_avcam_e));
+    cxd90045_f292_create(sysmem, 0xF292C000ULL, 0x1000,
+                         "cxd90045.f292-c", cxd90045_f292_rules_c,
+                         ARRAY_SIZE(cxd90045_f292_rules_c));
+
+    /*
+     * L0105: RCRAW/IDT hardware compressor page 0xF3030000..0xF303FFFF.
+     * The certified 120 s boot logs 547 distinct catch-all pairs here; the
+     * table above rules every one of the 534 distinct offsets, and one
+     * 64 KiB window at -600 (above cxd90045.unmodelled at -1000) retires
+     * them.  The CAMPIG windows at 0xF3000000/0xF3100000 end below this
+     * page.  Unruled offsets inside the window still log (see
+     * cxd90045_f292_* above), so the window is not a blanket zero.
+     */
+    cxd90045_f292_create(sysmem, 0xF3030000ULL, 0x10000ULL,
+                         "cxd90045.f303", cxd90045_f303_rules,
+                         ARRAY_SIZE(cxd90045_f303_rules));
+
+    /*
+     * L0108: 0xF3040000 page.  The certified 120 s boot logs 17 distinct
+     * catch-all pairs (4 reads + 13 writes, 3 both); the table above rules
+     * every one.  One 64 KiB window at -600 sits above the
+     * cxd90045.unmodelled catch-all (-1000) and below the live-view AIF
+     * group at 0xF3041000 (-300), which therefore keeps its 0x800-byte
+     * register block.  Unruled offsets inside the window still log (see
+     * cxd90045_f292_* above), so the window is not a blanket zero.
+     */
+    cxd90045_f292_create(sysmem, 0xF3040000ULL, 0x10000ULL,
+                         "cxd90045.f304", cxd90045_f304_rules,
+                         ARRAY_SIZE(cxd90045_f304_rules));
+
+    /*
+     * I2C controller channel 0 at 0xF2401000 (4 KiB, E0525: i2c-sony driver
+     * /kmod/i2c.ko, channel 0/1 at 0xF2401000/0xF2402000, IRQ 199/200).
+     * Only the driver-defined start/config handshake and the message-setup
+     * writes are modelled (L0036); the addressed-slave phase is not, so no
+     * IRQ is connected and nothing completes.  Mapped at -500, above the
+     * cxd90045.unmodelled catch-all (-1000); nothing else maps this page.
+     */
+    {
+        DeviceState *i2c = qdev_new("cxd90045-i2c");
+
+        sysbus_realize_and_unref(SYS_BUS_DEVICE(i2c), &error_fatal);
+        sysbus_mmio_map_overlap(SYS_BUS_DEVICE(i2c), 0, 0xF2401000ULL, -500);
+    }
+
+    /*
+     * TPU / jog-dial counter block at 0xF2404000 (4 KiB, E0573: the JogTpu
+     * accessor reads the 16-bit counter at 0xF2404014 + (channel << 8)).
+     * Three channels at 0x100 stride; driver-defined 16-bit registers at
+     * +0x00..+0x34 store and read back, the counter holds the last write,
+     * and +0x2c bit 0 is the run bit (L0038, cxd90045_tpu.c).  No IRQ is
+     * connected: the driver polls +0x2c bit 0 / +0x10 bit 7 and names no
+     * completion interrupt.  The opt-in rear-wheel counter (rear-controls=on)
+     * maps its 2 bytes at 0xF2404014 with priority -500, so it overlays this
+     * page's counter when enabled; this model is at -600, above the
+     * cxd90045.unmodelled catch-all (-1000).  Nothing else maps this page.
+     */
+    {
+        DeviceState *tpu = qdev_new("cxd90045-tpu");
+
+        sysbus_realize_and_unref(SYS_BUS_DEVICE(tpu), &error_fatal);
+        sysbus_mmio_map_overlap(SYS_BUS_DEVICE(tpu), 0, 0xF2404000ULL, -600);
     }
 
     /*
