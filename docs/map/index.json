@@ -58,7 +58,7 @@
     "qemu-a6400": {
       "title": "QEMU sony-a6400 machine",
       "doc": "docs/map/qemu-a6400.md",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-11-25",
       "evidence_span": "see record index"
     },
     "storage-sd-backup": {
@@ -834,6 +834,25 @@
       ],
       "inactive_claims": []
     },
+    "mod.wifisync": {
+      "area": "mods",
+      "name": "WiFiSync",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "WiFiSync.mod",
+        "5 GHz transfer",
+        "wifisync"
+      ],
+      "anchor": "mods.md#mod-wifisync",
+      "active_claims": [
+        "C12",
+        "C13",
+        "C14",
+        "C15"
+      ],
+      "inactive_claims": []
+    },
     "tool.native-debugger": {
       "area": "native-debugger",
       "name": "Native root USB debugger (A6400_USB_DEBUG)",
@@ -998,7 +1017,8 @@
         "C11",
         "C14",
         "C16",
-        "C21"
+        "C21",
+        "C22"
       ],
       "inactive_claims": []
     },
@@ -1063,7 +1083,8 @@
         "C10",
         "C15",
         "C19",
-        "C20"
+        "C20",
+        "C22"
       ],
       "inactive_claims": []
     },
@@ -9863,6 +9884,45 @@
         "file": "0689-fotufilm-engine-mobile-gpu-film-roll-architecture.md"
       }
     ],
+    "E0698": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C12",
+        "file": "0698-wifisync-camera-side-mod.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C13",
+        "file": "0698-wifisync-camera-side-mod.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C14",
+        "file": "0698-wifisync-camera-side-mod.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C15",
+        "file": "0698-wifisync-camera-side-mod.md",
+        "status": "open"
+      }
+    ],
+    "E0700": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C22",
+        "file": "0700-qemu-touchscreen-peripherals-and-multimodel.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -12166,6 +12226,42 @@
       "mods",
       "storage-sd-backup",
       "wifi-and-remote"
+    ],
+    "0690-qemu-camcore-f300-f312-register-models-boot-score.md": [
+      "qemu-a6400"
+    ],
+    "0692-qemu-camcore-f291-write-only-rows-boot-score.md": [
+      "qemu-a6400"
+    ],
+    "0693-qemu-gate-force-probe-step-26-stimulus.md": [
+      "qemu-a6400"
+    ],
+    "0695-qemu-camcore-f312-write-only-row-boot-score.md": [
+      "qemu-a6400"
+    ],
+    "0696-qemu-entry-force-probe-declared-stimulus.md": [
+      "qemu-a6400"
+    ],
+    "0697-qemu-uart3-pl011-boot-score.md": [
+      "qemu-a6400"
+    ],
+    "0698-wifisync-camera-side-mod.md": [
+      "mods"
+    ],
+    "0699-qemu-sa-core4-id-window-boot-score.md": [
+      "qemu-a6400"
+    ],
+    "0700-qemu-touchscreen-peripherals-and-multimodel.md": [
+      "qemu-a6400"
+    ],
+    "0701-qemu-f292-otg-avcam-hdmi-windows-boot-score.md": [
+      "qemu-a6400"
+    ],
+    "0702-qemu-rcraw-idt-page-windows-boot-score.md": [
+      "qemu-a6400"
+    ],
+    "0703-qemu-f304-aif-page-windows-boot-score.md": [
+      "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
