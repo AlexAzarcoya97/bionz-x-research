@@ -7,6 +7,12 @@
       "reviewed": "2026-11-22",
       "evidence_span": "see record index"
     },
+    "bionz-xr": {
+      "title": "BIONZ XR (CXD90057) ILCE-6700 offline firmware",
+      "doc": "docs/map/bionz-xr.md",
+      "reviewed": "2026-11-27",
+      "evidence_span": "see record index"
+    },
     "firmware-dumps": {
       "title": "Firmware dump sets and partition identity",
       "doc": "docs/map/firmware-dumps.md",
@@ -163,6 +169,43 @@
       "anchor": "a6400a-acquisition.md#soc-miscreg-efuse",
       "active_claims": [
         "C04"
+      ],
+      "inactive_claims": []
+    },
+    "source.a6700-fw200": {
+      "area": "bionz-xr",
+      "name": "ILCE-6700 Ver.2.00 official update",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "a6700",
+        "ILCE-6700",
+        "BODYDATA.DAT",
+        "CXD90057",
+        "32001_06.2025052401"
+      ],
+      "anchor": "bionz-xr.md#source-a6700-fw200",
+      "active_claims": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "inactive_claims": []
+    },
+    "source.a6700-jiritsu-libs": {
+      "area": "bionz-xr",
+      "name": "ILCE-6700 libJiritsu.so and libsencore.so",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "libJiritsu.so",
+        "libsencore.so",
+        "f515adb30e56"
+      ],
+      "anchor": "bionz-xr.md#source-a6700-jiritsu-libs",
+      "active_claims": [
+        "C04",
+        "C05"
       ],
       "inactive_claims": []
     },
@@ -11249,6 +11292,61 @@
         "file": "9105-a6100-rcraw-aif-w2-and-fopd-gates.md"
       }
     ],
+    "E9200": [
+      {
+        "area": "bionz-xr",
+        "kind": "claim",
+        "id": "C01",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "claim",
+        "id": "C02",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "claim",
+        "id": "C03",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "claim",
+        "id": "C04",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "claim",
+        "id": "C05",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md",
+        "status": "inference"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "hazard",
+        "id": "H02",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md"
+      }
+    ],
     "README": [
       {
         "area": "mods",
@@ -13650,6 +13748,9 @@
     ],
     "9105-a6100-rcraw-aif-w2-and-fopd-gates.md": [
       "imaging-pipeline"
+    ],
+    "9200-a6700-bionz-xr-offline-firmware-decrypt.md": [
+      "bionz-xr"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
