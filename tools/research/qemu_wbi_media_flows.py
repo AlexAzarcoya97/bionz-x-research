@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
-import hashlib
 import io
 import json
 import os
@@ -159,10 +158,11 @@ def export_sd_tree(sd_image: Path, dest_dir: Path) -> list[str]:
         # Empty root directory returns rc=1 with empty stdout in some mtools builds
         if ls_res.stdout.strip():
             raise RuntimeError(f'mdir failed: {ls_res.stderr}')
-    subprocess.run(
-        ['mcopy', '-n', '-s', '-i', spec, '::/*', str(dest_dir)],
-        capture_output=True, text=True, env=mtools_env,
-    )
+    if ls_res.stdout.strip():
+        subprocess.run(
+            ['mcopy', '-n', '-s', '-i', spec, '::/*', str(dest_dir)],
+            check=True, capture_output=True, text=True, env=mtools_env,
+        )
     files: list[str] = []
     for p in sorted(dest_dir.rglob('*')):
         if p.is_file():
@@ -214,17 +214,21 @@ class WbiQemuSession:
         )
         self._stdout_f = open(self.out_dir / 'stdout.log', 'wb')
         self._stderr_f = open(self.out_dir / 'stderr.log', 'wb')
-        self.proc = subprocess.Popen(
-            ['bash', str(PROJECT_ROOT / 'qemu-a6400/run.sh')],
-            env=env,
-            stdout=self._stdout_f,
-            stderr=self._stderr_f,
-        )
-        self.qmp = rear_panel.Qmp(self.qmp_sock, self.proc)
-        self.qmp.socket.settimeout(30.0)
-        ser = self._connect_unix(self.ser_sock)
-        ser.settimeout(0.2)
-        self._ser = ser
+        try:
+            self.proc = subprocess.Popen(
+                ['bash', str(PROJECT_ROOT / 'qemu-a6400/run.sh')],
+                env=env,
+                stdout=self._stdout_f,
+                stderr=self._stderr_f,
+            )
+            self.qmp = rear_panel.Qmp(self.qmp_sock, self.proc)
+            self.qmp.socket.settimeout(30.0)
+            ser = self._connect_unix(self.ser_sock)
+            ser.settimeout(0.2)
+            self._ser = ser
+        except Exception:
+            self.__exit__(None, None, None)
+            raise
 
         def _reader() -> None:
             try:
@@ -387,7 +391,7 @@ def run_capture_flow(out_dir: Path, ulogio: Path, *, verify_reopen: bool = True)
     reopened_arg = None
     reopen_boot = None
     if verify_reopen:
-        sha_after = hashlib.sha256(sd_img.read_bytes()).hexdigest()
+        sha_after = digest(sd_img)
         with WbiQemuSession(out_dir / 'run2_reopen', sd_img, sha_after, ulogio) as sess2:
             reopen_boot = sess2.wait_liveview()
             sess2.insert_sd(settle_s=8.0)
