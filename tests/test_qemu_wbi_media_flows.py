@@ -1,10 +1,13 @@
 """Unit tests for the QEMU WBI media flow runner and clip/SDHC validators."""
 from __future__ import annotations
 
+import io
 from pathlib import Path
 import struct
 import tempfile
 import unittest
+
+from PIL import Image
 
 from tools.research.qemu_media import create_sdhc_fat32_image
 from tools.research.qemu_wbi_media_flows import (
@@ -21,6 +24,21 @@ def _mp4_box(box_type: bytes, body: bytes) -> bytes:
     return struct.pack('>I4s', 8 + len(body), box_type) + body
 
 
+def _jpeg_markers(data: bytes) -> list[tuple[int, bytes]]:
+    if data[:2] != b'\xff\xd8':
+        raise AssertionError('Missing JPEG SOI')
+    markers: list[tuple[int, bytes]] = []
+    pos = 2
+    while pos + 4 <= len(data) and data[pos] == 0xFF:
+        marker = data[pos + 1]
+        if marker == 0xDA:  # SOS
+            break
+        length = struct.unpack_from('>H', data, pos + 2)[0]
+        markers.append((marker, data[pos + 4 : pos + 2 + length]))
+        pos += 2 + length
+    return markers
+
+
 class QemuWbiMediaFlowUnitTests(unittest.TestCase):
     def test_build_wbi_env_sets_f01_contracts_without_force_probes(self):
         env = build_wbi_env(
@@ -30,6 +48,8 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
             qmp_sock=Path('/tmp/qmp.sock'),
             ser_sock=Path('/tmp/ser.sock'),
             ulogio=Path('/tmp/ulogio.bin'),
+            data_dir=Path('/tmp/captured'),
+            idt_cam=Path('/tmp/idt_cam.bin'),
         )
         for key in (
             'STILL_CAPTURE',
@@ -48,10 +68,36 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
             self.assertIn(key, env)
         self.assertEqual(env['HDMI_PLUGGED'], '0')
         self.assertEqual(env['EMOUNT_LENS'], 'none')
+        self.assertEqual(env['A6400_QEMU_DATA_DIR'], '/tmp/captured')
+        self.assertEqual(env['IDT_CAM'], '/tmp/idt_cam.bin')
         self.assertNotIn('GATE_FORCE_PROBE', env)
         self.assertNotIn('ENTRY_FORCE_PROBE', env)
 
-    def test_validate_mp4_clip_accepts_valid_and_rejects_incomplete(self):
+    def test_build_high_contrast_jpeg_emits_dcf_exif_sof0_422_annex_k(self):
+        jpg = build_high_contrast_jpeg(640, 480)
+        markers = _jpeg_markers(jpg)
+        codes = [m for m, _ in markers]
+        # DCF 2.0: APP1 Exif immediately follows SOI; no JFIF APP0, no progressive SOF2.
+        self.assertEqual(codes[0], 0xE1)
+        self.assertNotIn(0xE0, codes)
+        self.assertNotIn(0xC2, codes)
+        self.assertTrue(markers[0][1].startswith(b'Exif\x00\x00'))
+        # Baseline SOF0 with YCbCr 4:2:2 (Y H1V1=0x21, Cb/Cr 0x11)
+        sof0_payloads = [body for m, body in markers if m == 0xC0]
+        self.assertEqual(len(sof0_payloads), 1)
+        sof0 = sof0_payloads[0]
+        self.assertEqual(sof0[5], 3)  # 3 components
+        self.assertEqual(sof0[7], 0x21)  # Y 2x1 -> 4:2:2
+        self.assertEqual(sof0[10], 0x11)  # Cb 1x1
+        self.assertEqual(sof0[13], 0x11)  # Cr 1x1
+        # Standard Annex K DHT lengths (DC=29 payload, AC=179 payload -> marker len 31/181)
+        dht_lens = [len(body) + 2 for m, body in markers if m == 0xC4]
+        self.assertEqual(dht_lens, [31, 181, 31, 181])
+        # Independently decodable in Pillow
+        with Image.open(io.BytesIO(jpg)) as im:
+            self.assertEqual(im.size, (640, 480))
+
+    def test_validate_mp4_clip_accepts_valid_and_rejects_malformed(self):
         valid = (
             _mp4_box(b'ftyp', b'mp42\x00\x00\x00\x00mp42isom')
             + _mp4_box(b'moov', b'\x00' * 16)
@@ -61,10 +107,19 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
         self.assertEqual(res['format'], 'MP4')
         self.assertEqual([b[0] for b in res['boxes']], ['ftyp', 'moov', 'mdat'])
 
+        # Missing required boxes
         with self.assertRaises(ValueError):
             validate_mp4_clip(_mp4_box(b'ftyp', b'mp42\x00\x00\x00\x00'))
+        # Box size < 8
         with self.assertRaises(ValueError):
-            validate_mp4_clip(b'\x00\x00\x00\x04ftyp')
+            validate_mp4_clip(b'\x00\x00\x00\x04ftyp' + b'\x00' * 20)
+        # Trailing garbage (< 8 bytes)
+        with self.assertRaises(ValueError):
+            validate_mp4_clip(valid + b'\x00\x01\x02')
+        # Extended size == 1 with declared 64-bit size < 16
+        bad_ext = struct.pack('>I4sQ', 1, b'free', 12) + valid
+        with self.assertRaises(ValueError):
+            validate_mp4_clip(bad_ext)
 
     def test_validate_avchd_mts_checks_bdav_192b_packets(self):
         pkt = b'\x00\x00\x00\x01\x47' + b'\x00' * 187
@@ -78,27 +133,43 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_avchd_mts(b'\x47' * 188)
 
-    def test_sdhc_seed_and_export_round_trip(self):
+    def test_sdhc_empty_seeded_and_corrupt_export(self):
         jpg = build_high_contrast_jpeg(320, 240)
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            sd_img = root / 'sd.img'
+            empty_img = root / 'empty.img'
+            create_sdhc_fat32_image(empty_img, size_gib=4)
+            self.assertEqual(export_sd_tree(empty_img, root / 'out_empty'), [])
+
+            seeded_img = root / 'seeded.img'
             create_sdhc_fat32_image(
-                sd_img,
+                seeded_img,
                 size_gib=4,
                 files={'DCIM/100MSDCF/DSC00001.JPG': jpg},
             )
-            exported = root / 'export'
-            files = export_sd_tree(sd_img, exported)
+            exported = root / 'out_seeded'
+            files = export_sd_tree(seeded_img, exported)
             self.assertEqual(files, ['DCIM/100MSDCF/DSC00001.JPG'])
             self.assertEqual((exported / 'DCIM/100MSDCF/DSC00001.JPG').read_bytes(), jpg)
 
-    def test_count_nonblack_pixels(self):
+            corrupt_img = root / 'corrupt.img'
+            corrupt_img.write_bytes(b'\x00' * 4096)
+            with self.assertRaises(RuntimeError):
+                export_sd_tree(corrupt_img, root / 'out_corrupt')
+
+    def test_count_nonblack_pixels_handles_comments_whitespace_and_truncation(self):
         with tempfile.TemporaryDirectory() as td:
             ppm = Path(td) / 'frame.ppm'
-            # 2x2 P6 PPM: 1 black pixel, 3 non-black pixels
-            ppm.write_bytes(b'P6\n2 2\n255\n' + b'\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x03')
+            ppm.write_bytes(
+                b'P6\n# generated by test\n2 2 255\n'
+                + b'\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x03'
+            )
             self.assertEqual(count_nonblack_pixels(ppm), 3)
+
+            bad = Path(td) / 'bad.ppm'
+            bad.write_bytes(b'P6\n2 2\n255\n\x01\x02')
+            with self.assertRaises(ValueError):
+                count_nonblack_pixels(bad)
 
 
 if __name__ == '__main__':

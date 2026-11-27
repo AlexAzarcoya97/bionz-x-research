@@ -318,7 +318,7 @@ evidence = ["E0706", "E0715"]
 id = "C25"
 entities = ["qemu.board", "qemu.display"]
 status = "verified-offline"
-text = "F01 WBI media flow runner (tools/research/qemu_wbi_media_flows.py) and unit tests (tests/test_qemu_wbi_media_flows.py, 5/5 + 9/9 test_qemu_media PASS with pillow-13.0.0) are implemented. Live QEMU runs on packaged-updater ILCE-6400 2.00 inputs (qemu-a6400/data/) reach step 42 liveview, empty-slot Play, Menu File Format/Setup5 Format prompt, Linux vfat read/write on /dev/mmca1, and AVIMMGR DCIM detection (DCF[1]), but fail ObjCntMgr LOAD_EVT with SendFsysCommand : [00011002] / Load Err = 0x across all tested SD/flag combinations."
+text = "F01 WBI media flow runner (tools/research/qemu_wbi_media_flows.py) and unit tests (tests/test_qemu_wbi_media_flows.py, 6/6 + 9/9 test_qemu_media PASS with pillow-13.0.0) are implemented. Live QEMU runs on packaged-updater ILCE-6400 2.00 inputs (qemu-a6400/data/) reach step 42 liveview, empty-slot Play, Menu File Format/Setup5 Format prompt, Linux vfat read/write on /dev/mmca1, and libmpr.so AVIMMGR DCIM detection (DCF[1]), but fail ObjCntMgr LOAD_EVT with SendFsysCommand : [00011002] / Load Err = 0x on inspected packaged-input runs."
 evidence = ["E0716"]
 
 [[frontier]]
