@@ -13,7 +13,7 @@ reviewed = "2026-11-26"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0716"]
 records = [
   "E0521",
   "E0522:qemu",
@@ -65,6 +65,7 @@ records = [
   "E0714",
   "E0709",
   "E0715",
+  "E0716",
 ]
 
 [[entity]]
@@ -313,13 +314,20 @@ status = "verified-offline"
 text = "Custom OS (kexec) prerequisites complete in emulation: CXD4115 watchdog is default-on at 0xF2402000, MISCREG 0xF2915040 SWRESET/XRSTREQ + DDR-A/DDR-B self-refresh + SRAM GPIO P10.5 (cfg.poff=10,5) model warm reset and power-off (pmic-reset=on), and handover_guard G13 verifies outer-L2 (PL310 at 0xF8002000) teardown (SCTLR.C==0 before L2 clean+inv via full way-mask 0x7FC or index-by-way 0x7F8 + poll==0, zero lockdown/debug hazards, CACHE_SYNC 0x730, CTRL=0 after sync, and post-disable DSB)."
 evidence = ["E0706", "E0715"]
 
+[[claim]]
+id = "C25"
+entities = ["qemu.board", "qemu.display"]
+status = "verified-offline"
+text = "F01 WBI media flow runner (tools/research/qemu_wbi_media_flows.py) and unit tests (tests/test_qemu_wbi_media_flows.py, 5/5 + 9/9 test_qemu_media PASS with pillow-13.0.0) are implemented. Live QEMU runs on packaged-updater ILCE-6400 2.00 inputs (qemu-a6400/data/) reach step 42 liveview, empty-slot Play, Menu File Format/Setup5 Format prompt, Linux vfat read/write on /dev/mmca1, and AVIMMGR DCIM detection (DCF[1]), but fail ObjCntMgr LOAD_EVT with SendFsysCommand : [00011002] / Load Err = 0x across all tested SD/flag combinations."
+evidence = ["E0716"]
+
 [[frontier]]
 id = "F01"
 title = "Stock playback, still capture and remaining controls in QEMU"
 state = "open"
 entities = ["qemu.board", "qemu.display"]
-evidence = ["E0591", "E0650", "E0651", "E0652", "E0715"]
-next = "Codec/DMA/UHS-I U3/HDMI/ILCE-6400A IDT_CAM contracts are verified (E0715); finish full WBI UI timing automation across ModelRepair/Power-Save windows for interactive end-to-end shutter-to-reopen and XAVC S/AVCHD UI recording sessions."
+evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0716"]
+next = "Codec/DMA/UHS-I U3/HDMI/ILCE-6400A IDT_CAM contracts (E0715) and WBI flow runner (E0716) are implemented; test qemu_wbi_media_flows against captured ILCE-6400 inputs or resolve ObjCntMgr SendFsysCommand 0x00011002 on packaged-updater inputs."
 
 [[hazard]]
 id = "H01"
