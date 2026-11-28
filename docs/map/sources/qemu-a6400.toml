@@ -116,6 +116,7 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1807",
   "E1802",
   "E1801",
   "E1800",
@@ -711,6 +712,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity."
 evidence = ["E1802"]
+
+[[claim]]
+id = "C72"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original VPH lookup loops read 128 halfwords from each packed table. A setup function inserts three 33-entry tables into 11-bit fields. The inner loops matched 768 reads and 396 read-modify-write pairs. With successful coordination supplied as a fixture, six independent caller runs verified direct copying and saturating addition of two banks."
+evidence = ["E1807"]
 
 [[frontier]]
 id = "F01"
