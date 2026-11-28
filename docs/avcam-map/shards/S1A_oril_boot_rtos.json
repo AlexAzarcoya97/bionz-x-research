@@ -1291,7 +1291,7 @@
         "kind": "contract",
         "description": "IRQ delivery: CamPig 0xF3000000 IRQ 36, 0xF3120000 IRQ 35, SIO 201+ch",
         "state": "LOCATED",
-        "notes": "IRQ-table record alignment corrected, IRQ 36 handler (E0569)",
+        "notes": "IRQ-table record alignment corrected, IRQ 36 handler (E0569) E1880 (physical): /proc/interrupts lists 95 liro-N lines forwarded to av-cam, each affine to CPU 0, 1 or 2; in MSC mode liro-35 runs at 60 Hz on CPU 2 and liro-36 is idle.",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
@@ -1321,7 +1321,7 @@
         "kind": "contract",
         "description": "Task create/switch/exit and semaphore/event ABI",
         "state": "LOCATED",
-        "notes": "Loader installs 209 service pointers at 0x635c60d8. Paired liro.ko .rel.init.data identifies cre_tsk/sta_tsk/ext_tsk at +4/+0x18/+0x1c, semaphore create/signal/timed wait at +0x50/+0x5c/+0x60, and event flag create/set/timed wait at +0x6c/+0x78/+0x80. Task lifetime and scheduling behavior remain open. See E0766.",
+        "notes": "Loader installs 209 service pointers at 0x635c60d8. Paired liro.ko .rel.init.data identifies cre_tsk/sta_tsk/ext_tsk at +4/+0x18/+0x1c, semaphore create/signal/timed wait at +0x50/+0x5c/+0x60, and event flag create/set/timed wait at +0x6c/+0x78/+0x80. Task lifetime and scheduling behavior remain open. See E0766. E1880 (physical): the live table at 0x635c60d8 holds these exact liro+offset values (cre_tsk liro+0x264c ... get_tim liro+0x761c); 202 of 209 words read, 0 mismatches against the camera liro.ko relocations.",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
