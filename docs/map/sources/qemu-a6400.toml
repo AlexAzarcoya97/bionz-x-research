@@ -120,6 +120,8 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1857",
+  "E1856",
   "E1833",
   "E1832",
   "E1837",
@@ -962,6 +964,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores."
 evidence = ["E1837"]
+
+[[claim]]
+id = "C117"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four face-record layouts read their score bytes from different source offsets, pack two halfwords, and prepare the score reported by the EXIF code."
+evidence = ["E1856"]
+
+[[claim]]
+id = "C118"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract."
+evidence = ["E1857"]
 
 [[frontier]]
 id = "F01"

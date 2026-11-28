@@ -19,6 +19,8 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1857",
+  "E1856",
   "E1837",
   "E1834",
   "E1810",
@@ -70,6 +72,13 @@ id = "mod.arrivederci"
 kind = "module"
 name = "Arrivederci color mod"
 summary = "RAM-only color mod using a matrix fitted to the official ARRI Classic LUT; CC+8 is refilled every frame."
+
+[[entity]]
+id = "img.fc-exif-face"
+kind = "process"
+name = "FC EXIF face records"
+aliases = ["fc_alg_exif_face_data.cpp", "POWER SCORE"]
+summary = "Score fields and halfword placement in four original face metadata layouts."
 
 [[entity]]
 id = "img.detail-psf"
@@ -350,6 +359,20 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores."
 evidence = ["E1837"]
+
+[[claim]]
+id = "C42"
+entities = ["img.fc-exif-face"]
+status = "verified-offline"
+text = "Four face-record layouts read their score bytes from different source offsets, pack two halfwords, and prepare the score reported by the EXIF code."
+evidence = ["E1856"]
+
+[[claim]]
+id = "C43"
+entities = ["img.fc-exif-face"]
+status = "verified-offline"
+text = "Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract."
+evidence = ["E1857"]
 
 [[frontier]]
 id = "F01"
