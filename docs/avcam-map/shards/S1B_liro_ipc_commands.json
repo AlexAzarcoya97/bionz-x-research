@@ -1202,8 +1202,8 @@
         "handler": "0x63bdd581",
         "checker": "0x63bd7ebd",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "CheckSetPictureProfile: 44 original marker-1 comparison fields and 44 ordered original setter stores verified in direct policy 1/0. Scope ends at the original logger or local return; downstream consumers open. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2294,8 +2294,8 @@
         "handler": "0x63bdc6ad",
         "checker": "0x63bd9555",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "CheckSetColorCorrect: 12 original marker-1 comparison fields and 12 ordered original setter stores verified in direct policy 1/0. Scope ends at the original logger or local return; downstream consumers open. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2814,8 +2814,8 @@
         "handler": "0x63bdad59",
         "checker": "0x63bda0a9",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "CheckSetColorDepth: 6 original marker-1 comparison fields and 6 ordered original setter stores verified in direct policy 1/0. Scope ends at the original logger or local return; downstream consumers open. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2827,8 +2827,8 @@
         "handler": "0x63bdad89",
         "checker": "0x63bda181",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "CheckSetRGBMatrix: 10 original marker-1 comparison fields and 10 ordered original setter stores verified in direct policy 1/0. Scope ends at the original logger or local return; downstream consumers open. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
