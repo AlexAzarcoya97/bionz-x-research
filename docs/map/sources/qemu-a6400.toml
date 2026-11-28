@@ -116,6 +116,7 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1795",
   "E0783",
   "E0784",
   "E0761",
@@ -618,6 +619,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two exact indexed functions translate request format and channel selectors. The original registrar maps 0, 1, 2, 3 and 5 to 2, 0, 1, 3 and 6. The tester verifies six worker examples and ten geometries. The worker and registrar are credited only as evidence for these fields."
 evidence = ["E1790"]
+
+[[claim]]
+id = "C60"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The three packaged face-setting rows use marker zero and bypass the comparison. In private marker-one rows the two internal detection checkers normalize any nonzero request to one, while face-priority tracking requires a request of exactly one. Across 432 CPU fixtures the checker reached the logging boundary in 46 cases."
+evidence = ["E1795"]
 
 [[frontier]]
 id = "F01"
