@@ -1201,7 +1201,7 @@
         "kind": "vector",
         "address": "0x635c6068",
         "state": "DECOMPILED",
-        "notes": "suspend at 0x635c6068 is an ARM wrapper for Thumb 0x635dca88. The latter records (3,0xed), calls 0x635dcc18 and 0x635dd7e0, zeroes BSS with an ARM fill and restores initialized RW data with an ARM copy, then repeats table setup and records (0x13,0xfc). Unicorn verifies entry and first phase boundary. E0642/E0644 independently support the memory operations. See E0765.",
+        "notes": "suspend at 0x635c6068 is an ARM wrapper for Thumb 0x635dca88. The latter records (3,0xed), calls 0x635dcc18 and 0x635dd7e0, zeroes BSS with an ARM fill and copies 0xcee64 bytes from 0x645acf00 to 0x644d3380 with the ARM copy routine, then repeats table setup and records (0x13,0xfc). Unicorn verifies entry and first phase boundary. E0642/E0644 independently support the memory operations. See E0765.",
         "auto": {
           "source": "ORIL header +0x0c"
         }

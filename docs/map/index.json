@@ -1693,9 +1693,11 @@
       "active_claims": [
         "C26",
         "C27",
-        "C29"
+        "C29",
+        "C30"
       ],
       "inactive_claims": [
+        "R06",
         "R05"
       ]
     },
@@ -10589,6 +10591,13 @@
         "id": "C12",
         "file": "0640-a6400-work-dma-0xf0102000-contract.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C30",
+        "file": "0640-a6400-work-dma-0xf0102000-contract.md",
+        "status": "verified-offline"
       }
     ],
     "E0641": [
@@ -10605,6 +10614,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "R01",
+        "file": "0642-a6400-f30a-fill-engine-and-liro-ram-section.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "R06",
         "file": "0642-a6400-f30a-fill-engine-and-liro-ram-section.md",
         "status": "retracted"
       }
@@ -10644,6 +10660,13 @@
         "id": "C13",
         "file": "0644-a6400-liro-ram-section-is-avcam-data.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "R06",
+        "file": "0644-a6400-liro-ram-section-is-avcam-data.md",
+        "status": "retracted"
       }
     ],
     "E0645": [
@@ -11620,6 +11643,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C29",
+        "file": "0765-oril-header-loader-roles.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C30",
         "file": "0765-oril-header-loader-roles.md",
         "status": "verified-offline"
       }

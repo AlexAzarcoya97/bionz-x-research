@@ -9,10 +9,12 @@ The loader supplies the names below. Read the words at image offsets 0x0c throug
 | 0x0c | 0x635c6044 | entry(pre) | ARM BLX to Thumb 0x635dc810. On return the wrapper loads 0x635c6058 into r0. |
 | 0x10 | 0x635c6058 | entry(main) | ARM BLX to 0x635dc9f4. Its two callback loops pass r0=1 and pointers to two stack words. Callback implementations are unresolved. |
 | 0x14 | 0x635c60b4 | descriptor | Four address/length pairs at +4 through +0x20, then the service table. |
-| 0x18 | 0x635c6068 | suspend | ARM BLX to 0x635dca88. The CPU path clears BSS and restores initialized data. |
+| 0x18 | 0x635c6068 | suspend | ARM BLX to 0x635dca88. The CPU path clears BSS and copies 0xcee64 bytes from 0x645acf00 to 0x644d3380. |
 | 0x1c | 0x635c6078 | resume | ARM BLX to 0x63c01d54, which calls the entry(main) implementation between two phase reports. |
 | 0x20 | 0x635c6088 | exit | ARM BLX to 0x63c01d72. The first logger records phase 5 and argument 0x137. |
 | 0x24, 0x28, 0x2c | 0x635c6098, 0x635c609c, 0x635c60a0 | func1, func2, func3 | Each executes a single ARM BX LR. No data access. |
+
+The suspend copy direction corrects the interpretation in E0642 and E0644. At 0x635dcac6 the caller passes r0=0x644d3380, r1=0x645acf00 and r2=0xcee64. The ARM callee at 0x63ab8098 loads through r1 (0x63ab80c8) and stores through r0 (0x63ab80cc). A full-length run on scratch pages at those addresses copied a repeating 251-byte pattern from the high address to the low one, preserving the source and destination guard bytes. The startup DMA trace remains a separate observation.
 
 The descriptor gives RAM (0x644d3380, 0xcee64), BSS (0x63f8a5a7, 0x497a26), tail (0x6467be00, 4), and limit (0x648c5ffc, 4). Its leading word is zero and its meaning is open. The loader passes destination 0x635c60d8, relocated source `.init.data` and byte count 0x344 to memcpy at `.init.text+0x424`. The reported BSS address differs from the actual fill base in [E0642](0642-a6400-f30a-fill-engine-and-liro-ram-section.md). The stock execution trace in [E0644](0644-a6400-liro-ram-section-is-avcam-data.md) corroborates entry(pre) and the initialized-data copy.
 

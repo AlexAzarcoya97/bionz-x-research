@@ -394,6 +394,22 @@ text = "ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers
 evidence = ["E0765"]
 
 [[claim]]
+id = "C30"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA."
+evidence = ["E0765", "E0640"]
+
+[[claim]]
+id = "R06"
+entities = ["qemu.avcam-map"]
+status = "retracted"
+text = "The suspend CPU copy restores the run region in the same direction as the startup DMA copy."
+evidence = ["E0642", "E0644"]
+superseded_by = "C30"
+note = "The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers."
+
+[[claim]]
 id = "R05"
 entities = ["qemu.avcam-map"]
 status = "retracted"
