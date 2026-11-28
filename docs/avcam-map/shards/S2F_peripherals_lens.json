@@ -645,8 +645,8 @@
       {
         "page": "0xf3980000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x637570ec (180 bytes) is a read-only register dump loop over two instances. LDR at 0x637570f2 loads r3 = 0xf3880000 from literal 0x6375718c; LDR at 0x637570f6 loads r5 = 0xf3980000 from literal 0x63757190; CMP r4,#0 / IT EQ / MOVEQ r5,r3 at 0x637570f8-0x637570fc selects 0xf3880000 on the first pass and 0xf3980000 on the second (loop ends at CMP r4,#2 at 0x63757184). The base is then read at +0x2000, +0x3000 and +0x6000 (e.g. ADD.W r1,r5,#0x2000 at 0x63757100, LDR r2,[r1] at 0x63757104, LDR r3,[r1,#8] then LSRS r3,r3,#0x18, plus +0x28 and +0x2c; the RC_HV and RC_H blocks also read +0x20a0/+0x20a8 and +0x30a0/+0x30a8 via ADD.W r1,r5,#0x2080 / #0x3080 at 0x6375710e / 0x6375713a, and RC_V reads +0x60a0/+0x60a8 at 0x63757166/0x6375716c). Each block calls the print helper 0x6393ff0c (BL at 0x63757128, 0x63757158, 0x63757180) with the format strings at 0x63ee951f \"FW: RC%d_HV strt:%d,status:%d,in:%08x,out:%08x,in_cnt:%08x,out_cnt:%08x\", 0x63ee9567 \"FW: RC%d_H  strt:%d,status:%d,in:%08x,out:%08x,in_cnt:%08x,out_cnt:%08x\" and 0x63ee95af \"FW: RC%d_V  strt:%d,status:%d,in:%08x,out:%08x,in_cnt:%08x,out_cnt:%08x\", so offsets +0x2000, +0x3000 and +0x6000 correspond to the RC_HV, RC_H and RC_V blocks of this register group; the %d argument is 0 on the first pass and 2 on the second (r6 = r4<<1 at 0x637570f4). The literal 0xf3980000 also appears as a data word at 0x63e2ea84, 0x63e2eb58 and other addresses in a data table, which were not decoded. Not established: what the RC blocks are functionally, the exact mapping of each printed argument to a register field (only the load order was read), the caller of 0x637570ec, and whether the 0xf3880000/0xf3980000 pair are two instances of the same peripheral.",
         "auto": {
           "domain": "2F"
         }
