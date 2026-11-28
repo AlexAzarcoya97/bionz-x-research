@@ -797,8 +797,9 @@ entities = ["qemu.board", "qemu.display"]
 status = "verified-offline"
 text = "All four interactive stock WBI media flows pass offline on packaged ILCE-6400 2.00 inputs (emulators/qemu-a6400/data/) on a single clean qemu-system-arm binary with zero force probes and preserved default -M sony-a6400, L0108/E0761 0xF304, and E0757 dfe-sensor baselines: 2a Playback (MAE=4.786 <= 12), 2b Setup5->Format (9 Sony DB files, sentinel_present=false), 2c Still Capture + Fresh-Restart Reopen (5/6 overall including 4/4 determinism batch; DSC00001.JPG 6000x4000 819,200 B, reopen MAE=5.793 <= 12) after fixing CAIF SM_STROBE parity and VFX/RC1 AIF channel-pair gating, and 2d XAVC S Movie Recording (C0001.MP4 4,197,977 B + C0001M01.XML + MEDIAPRO.XML via opt-in cxd90045-imola and cxd90045-fe)."
 evidence = ["E0786"]
+
 [[claim]]
-id = "C77"
+id = "C79"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two FACE entries supply start and stop labels. Tracking width selection compares 640, 320 and 192 on three routes. The Staple patch checks horizontal and vertical bounds in order and admits even sizes from 2 through 60 on the tested geometry domain."

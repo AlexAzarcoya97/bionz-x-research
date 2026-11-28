@@ -1798,8 +1798,8 @@
         "C73",
         "C74",
         "C75",
-        "C76"
-        "C77"
+        "C76",
+        "C79"
       ],
       "inactive_claims": [
         "R06",
@@ -12273,11 +12273,14 @@
         "kind": "claim",
         "id": "C76",
         "file": "1812-avcam-high-rate-frame-report-fields.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1813": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C77",
+        "id": "C79",
         "file": "1813-avcam-tracking-frame-and-color-patch.md",
         "status": "verified-offline"
       }
@@ -15583,6 +15586,8 @@
       "qemu-a6400"
     ],
     "1812-avcam-high-rate-frame-report-fields.md": [
+      "qemu-a6400"
+    ],
     "1813-avcam-tracking-frame-and-color-patch.md": [
       "qemu-a6400"
     ],
