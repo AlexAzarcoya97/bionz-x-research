@@ -205,6 +205,26 @@
       ],
       "inactive_claims": []
     },
+    "source.a6700-camera-dump": {
+      "area": "firmware-dumps",
+      "name": "ILCE-6700 camera-read partitions",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "a6700-live",
+        "dumps/a6700-live",
+        "a6700_jiritsu_dump",
+        "E9201"
+      ],
+      "anchor": "firmware-dumps.md#source-a6700-camera-dump",
+      "active_claims": [
+        "C08",
+        "C09",
+        "C10",
+        "C11"
+      ],
+      "inactive_claims": []
+    },
     "proc.dump-integrity": {
       "area": "firmware-dumps",
       "name": "Dump integrity and cross-body comparison",
@@ -218,7 +238,8 @@
       "active_claims": [
         "C01",
         "C02",
-        "C05"
+        "C05",
+        "C08"
       ],
       "inactive_claims": []
     },
@@ -330,10 +351,17 @@
       "name": "Body-lens (BL) interface",
       "kind": "device",
       "address": null,
-      "aliases": [],
+      "aliases": [
+        "BL_LENS_DATA",
+        "0x642FE7B8",
+        "capability gate",
+        "0x63855F94"
+      ],
       "anchor": "hardware-live.md#dev-lens",
       "active_claims": [
         "C08",
+        "C40",
+        "C41",
         "C35",
         "C36",
         "C37"
@@ -1360,7 +1388,8 @@
         "C21",
         "C22",
         "C23",
-        "C25"
+        "C25",
+        "C26"
       ],
       "inactive_claims": []
     },
@@ -1430,7 +1459,7 @@
         "C20",
         "C22",
         "C23",
-        "C25"
+        "C26"
       ],
       "inactive_claims": []
     },
@@ -11090,7 +11119,7 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C25",
+        "id": "C26",
         "file": "0716-qemu-f01-wbi-playback-capture-and-movie-flows.md",
         "status": "verified-offline"
       },
@@ -11099,6 +11128,24 @@
         "kind": "frontier",
         "id": "F01",
         "file": "0716-qemu-f01-wbi-playback-capture-and-movie-flows.md"
+      }
+    ],
+    "E0718": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C40",
+        "file": "0718-ilce6400-bl-gate-bitmap-and-1d-mode.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0719": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C41",
+        "file": "0719-ttartisan-af35-command-surface-and-patch-feasibility.md",
+        "status": "verified-offline"
       }
     ],
     "E9001": [
@@ -11241,12 +11288,57 @@
         "file": "9105-a6100-rcraw-aif-w2-and-fopd-gates.md"
       }
     ],
+    "E9201": [
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C08",
+        "file": "9201-a6700-camera-partition-capture-via-jiritsu.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C09",
+        "file": "9201-a6700-camera-partition-capture-via-jiritsu.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C10",
+        "file": "9201-a6700-camera-partition-capture-via-jiritsu.md",
+        "status": "inference"
+      },
+      {
+        "area": "firmware-dumps",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "9201-a6700-camera-partition-capture-via-jiritsu.md"
+      }
+    ],
+    "E9202": [
+      {
+        "area": "firmware-dumps",
+        "kind": "claim",
+        "id": "C11",
+        "file": "9202-a6700-qemu-first-boot.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "mods",
         "kind": "claim",
         "id": "C07",
         "file": "external-zve10-menu/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C25",
+        "file": "external-a6000-emulator/README.md",
         "status": "verified-offline"
       }
     ],
@@ -13442,6 +13534,12 @@
     "0683-arri-shoulder-and-fujifilm-simulations.md": [
       "imaging-pipeline"
     ],
+    "0684-ilce-6400-ram-only-deadman-handover-bundle.md": [
+      "hardware-live"
+    ],
+    "0685-full-custom-os-camera-handover-and-ui-path.md": [
+      "hardware-live"
+    ],
     "0686-photo-movie-modes-and-dual-variant-presets.md": [
       "imaging-pipeline"
     ],
@@ -13519,6 +13617,15 @@
     "0709-qemu-f30a0-read-back-window-boot-score.md": [
       "qemu-a6400"
     ],
+    "0710-custom-kernel-qemu-gate-f30a-fill-and-liro-contract.md": [
+      "qemu-a6400"
+    ],
+    "0711-qemu-vph-panel-composition-and-ui-buffer-ownership.md": [
+      "qemu-a6400"
+    ],
+    "0712-qemu-ui-liveview-window-and-sdio-cmd5.md": [
+      "qemu-a6400"
+    ],
     "0713-qemu-ntsc-notice-press-and-black-centre.md": [
       "qemu-a6400"
     ],
@@ -13528,7 +13635,76 @@
     "0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md": [
       "qemu-a6400"
     ],
+    "0716-custom-os-usb-dwc3-phase1-diagnosis-and-composite-model.md": [
+      "qemu-a6400"
+    ],
     "0716-qemu-f01-wbi-playback-capture-and-movie-flows.md": [
+      "qemu-a6400"
+    ],
+    "0717-camera-loader-branch-avcam-oops-deadman60.md": [
+      "hardware-live"
+    ],
+    "0718-ilce6400-bl-gate-bitmap-and-1d-mode.md": [
+      "hardware-live"
+    ],
+    "0719-ttartisan-af35-command-surface-and-patch-feasibility.md": [
+      "hardware-live"
+    ],
+    "0720-a6400-squeezed-open-gate-a7iii-port-mapping-and-unicorn-verification.md": [
+      "imaging-pipeline"
+    ],
+    "0721-a6400-squeezed-open-gate-live-ram-preflight-and-test4.md": [
+      "imaging-pipeline"
+    ],
+    "0722-a6400-open-gate-upper-ceiling-static-analysis.md": [
+      "imaging-pipeline"
+    ],
+    "0723-a6400-open-gate-camout-v-plus24-root-cause.md": [
+      "imaging-pipeline"
+    ],
+    "0724-a6400-open-gate-plus8-and-rcv-isolation-live.md": [
+      "imaging-pipeline"
+    ],
+    "0725-a6400-open-gate-fe-input-cap-and-002-mmio-trace.md": [
+      "imaging-pipeline"
+    ],
+    "0726-a6400-open-gate-r4-refutation-live.md": [
+      "imaging-pipeline"
+    ],
+    "0727-a6400-open-gate-r5-r6-and-still-vs-4k-diff.md": [
+      "imaging-pipeline"
+    ],
+    "0728-a6400-open-gate-f3851-mmio-live.md": [
+      "imaging-pipeline"
+    ],
+    "0729-qemu-i2c-driver-busypoll-and-status-reads.md": [
+      "qemu-a6400"
+    ],
+    "0730-grm-service-tuple-import-fix.md": [
+      "qemu-a6400"
+    ],
+    "0731-qemu-ddrb-vmstate-instance-id.md": [
+      "qemu-a6400"
+    ],
+    "0732-qemu-remove-stale-overlay-sd-c.md": [
+      "qemu-a6400"
+    ],
+    "0733-tests-gate-zma1-sidecar-test.md": [
+      "qemu-a6400"
+    ],
+    "0734-qemu-a6400a-gpdmac1-ch4-and-pbl-aic0.md": [
+      "qemu-a6400"
+    ],
+    "0735-tests-direct-unittest-imports.md": [
+      "qemu-a6400"
+    ],
+    "0736-qemu-camcore-unlisted-access-logging.md": [
+      "qemu-a6400"
+    ],
+    "0738-qemu-camcore-f3c04-f2912-register-models-boot-score.md": [
+      "qemu-a6400"
+    ],
+    "0743-qemu-camcore-f302-0800-window-boot-score.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
@@ -13564,6 +13740,12 @@
     ],
     "9105-a6100-rcraw-aif-w2-and-fopd-gates.md": [
       "imaging-pipeline"
+    ],
+    "9201-a6700-camera-partition-capture-via-jiritsu.md": [
+      "firmware-dumps"
+    ],
+    "9202-a6700-qemu-first-boot.md": [
+      "firmware-dumps"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
@@ -13605,6 +13787,12 @@
       "wifi-and-remote"
     ],
     "cross_model/uvc-modules.tsv": [
+      "platform-multidevice"
+    ],
+    "external-a6000-emulator/README.md": [
+      "qemu-a6400"
+    ],
+    "external-ilce7c-usb-ids/README.md": [
       "platform-multidevice"
     ],
     "external-zve10-menu/README.md": [

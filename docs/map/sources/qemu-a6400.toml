@@ -13,7 +13,7 @@ reviewed = "2026-11-26"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0716"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0716:qemu-f01", "E0729"]
 records = [
   "E0521",
   "E0522:qemu",
@@ -64,8 +64,23 @@ records = [
   "E0713",
   "E0714",
   "E0709",
+  "E0710",
+  "E0711",
+  "E0712",
   "E0715",
-  "E0716",
+  "E0716:custom-os",
+  "E0716:qemu-f01",
+  "E0729",
+  "E0730",
+  "E0731",
+  "E0733",
+  "E0735",
+  "E0738",
+  "E0732",
+  "E0734",
+  "E0736",
+  "E0743",
+  "external-a6000-emulator/*",
 ]
 
 [[entity]]
@@ -316,17 +331,24 @@ evidence = ["E0706", "E0715"]
 
 [[claim]]
 id = "C25"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "A contributor port adds a separate sony-a6000 machine for the ILCE-6000 (CXD90014, firmware 3.21) to the QEMU 11.1.3 tree. It boots only from the contributor's own NAND dump and matched the source QEMU 10.1.0 build screen for screen; it makes no CXD90045 claim, and its shared-model changes are opt-in properties whose defaults keep the a6400 behaviour."
+evidence = ["doc:external-a6000-emulator/README.md"]
+
+[[claim]]
+id = "C26"
 entities = ["qemu.board", "qemu.display"]
 status = "verified-offline"
 text = "F01 WBI media flow runner (tools/research/qemu_wbi_media_flows.py) and unit tests (tests/test_qemu_wbi_media_flows.py + tests.test_qemu_media PASS with Pillow) are implemented, with packaged sabin/idt_cam.bin (d21e2c0b..., 176,528 B) extracted in qemu_packaged_inputs.py and wired via A6400_PACKAGED_DATA_DIR + IDT_CAM in run.sh. On packaged ILCE-6400 2.00 inputs (qemu-a6400/data/), stateful Cxd90045Prc (0xF3040000) unblocks EE_STOP (0x010e) and ModelRepair DB creation, ZMA1 raw-ECS decode (op=0x1100) + 2D fill (op=0x1300) + GP-DMAC1 LLI Tile 1 pass live 2a Playback (MAE=4.71 <= 12) and live 2b Setup5->Format (9 Sony DB files), while 2c still capture and 2d movie recording (opt-in cxd90045-imola, IRQ 58) remain WIP."
-evidence = ["E0716"]
+evidence = ["E0716:qemu-f01"]
 
 [[frontier]]
 id = "F01"
 title = "Stock playback, still capture and remaining controls in QEMU"
 state = "open"
 entities = ["qemu.board", "qemu.display"]
-evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0716"]
+evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0716:qemu-f01"]
 next = "Live 2a Playback (MAE=4.71) and 2b Setup5->Format (9 Sony DB files) pass on packaged ILCE-6400 2.00 inputs (qemu-a6400/data/); complete 2c still capture (SGC/P2S/FE-INTC) and 2d movie recording (cxd90045-imola, IRQ 58)."
 
 [[hazard]]

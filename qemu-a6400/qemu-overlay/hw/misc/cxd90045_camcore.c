@@ -69,8 +69,12 @@
  * is the observed one, so this one-shot gate holds 0; no value is invented.
  *
  * All observed reads are in the table, so no read offset depends on a
- * blanket fallback.  An unlisted read returns 0 and is logged with LOG_UNIMP,
- * so a new read offset is never silent.
+ * blanket fallback.  An unlisted read returns 0 and an unlisted write is
+ * stored; both are logged with LOG_UNIMP in the same format and with the
+ * same offset base (0xF0000000) as the board's cxd90045.unmodelled catch-all,
+ * so an offset without a rule still counts as unmodelled: mapping a window
+ * over unknown registers never makes them look modelled.  Only offsets with
+ * a rule (RF or Z0) are treated as modelled.
  *
  * The off-by-default "trace" property logs every access (kind, offset,
  * size, value) with qemu_log, so the guest write stream can be compared
@@ -80,6 +84,7 @@
 #include "qemu/osdep.h"
 #include "hw/core/sysbus.h"
 #include "hw/core/qdev-properties.h"
+#include "migration/vmstate.h"
 #include "qemu/log.h"
 #include "qemu/cutils.h"
 #include "qemu/module.h"
@@ -591,7 +596,29 @@ struct CamCoreState {
     bool trace;
     const CamCoreRule *rules;
     size_t nrules;
+    uint32_t mig_words;
+    uint32_t *mig_kv;
 };
+
+/* Base of the board's catch-all region; unlisted accesses log offsets from it. */
+#define CAMCORE_UNMODELLED_BASE 0xF0000000ULL
+
+static void camcore_log_unlisted(const CamCoreState *s, bool write, hwaddr off,
+                                 unsigned size, uint64_t v)
+{
+    uint64_t pa = (s->window ? s->window : s->base) + off;
+    const char *n = s->name ? s->name : "cxd90045-camcore";
+
+    if (write) {
+        qemu_log_mask(LOG_UNIMP, "%s.unmodelled: unimplemented device write "
+                      "(size %u, offset 0x%" PRIx64 ", value 0x%" PRIx64 ")\n",
+                      n, size, pa - CAMCORE_UNMODELLED_BASE, v);
+    } else {
+        qemu_log_mask(LOG_UNIMP, "%s.unmodelled: unimplemented device read "
+                      "(size %u, offset 0x%" PRIx64 ")\n",
+                      n, size, pa - CAMCORE_UNMODELLED_BASE);
+    }
+}
 
 /* Block-relative offset of a region access (rule tables are block-relative). */
 static uint64_t camcore_key(const CamCoreState *s, hwaddr off)
@@ -623,9 +650,7 @@ static uint64_t camcore_read(void *opaque, hwaddr off, unsigned size)
     uint32_t v = 0;
 
     if (!r) {
-        qemu_log_mask(LOG_UNIMP, "%s: unlisted read offset 0x%05x size %u\n",
-                      s->name ? s->name : "cxd90045-camcore", (unsigned)off,
-                      size);
+        camcore_log_unlisted(s, false, off, size, 0);
     } else if (r->kind == CAM_RF) {
         v = GPOINTER_TO_UINT(g_hash_table_lookup(s->regs,
                               GUINT_TO_POINTER((guint)w)));
@@ -655,6 +680,9 @@ static void camcore_write(void *opaque, hwaddr off, uint64_t v, unsigned size)
     uint32_t mask = size >= 4 ? 0xffffffffu : ((1u << (size * 8)) - 1) << sh;
     uint32_t nv = (old & ~mask) | (((uint32_t)v << sh) & mask);
 
+    if (!camcore_rule(s, w)) {
+        camcore_log_unlisted(s, true, off, size, v);
+    }
     if (s->trace) {
         qemu_log("camcore-trace: %s write off 0x%05x size %u value 0x%08x "
                  "pa 0x%08x\n",
@@ -735,10 +763,75 @@ static const Property camcore_props[] = {
     DEFINE_PROP_BOOL("trace", CamCoreState, trace, false),
 };
 
+static int camcore_cmp_kv(const void *a, const void *b)
+{
+    uint32_t ka = ((const uint32_t *)a)[0];
+    uint32_t kb = ((const uint32_t *)b)[0];
+    return (ka > kb) - (ka < kb);
+}
+
+static int camcore_pre_save(void *opaque)
+{
+    CamCoreState *s = opaque;
+    uint32_t n = g_hash_table_size(s->regs);
+    GHashTableIter iter;
+    gpointer kp, vp;
+
+    g_free(s->mig_kv);
+    s->mig_words = n * 2;
+    s->mig_kv = n ? g_new(uint32_t, s->mig_words) : NULL;
+    uint32_t idx = 0;
+    g_hash_table_iter_init(&iter, s->regs);
+    while (g_hash_table_iter_next(&iter, &kp, &vp)) {
+        s->mig_kv[idx++] = GPOINTER_TO_UINT(kp);
+        s->mig_kv[idx++] = GPOINTER_TO_UINT(vp);
+    }
+    if (n > 1) {
+        qsort(s->mig_kv, n, sizeof(uint32_t) * 2, camcore_cmp_kv);
+    }
+    return 0;
+}
+
+static void camcore_post_save(void *opaque)
+{
+    CamCoreState *s = opaque;
+    g_clear_pointer(&s->mig_kv, g_free);
+    s->mig_words = 0;
+}
+
+static int camcore_post_load(void *opaque, int version_id)
+{
+    CamCoreState *s = opaque;
+    g_hash_table_remove_all(s->regs);
+    for (uint32_t i = 0; i + 1 < s->mig_words; i += 2) {
+        g_hash_table_insert(s->regs, GUINT_TO_POINTER(s->mig_kv[i]),
+                            GUINT_TO_POINTER(s->mig_kv[i + 1]));
+    }
+    g_clear_pointer(&s->mig_kv, g_free);
+    s->mig_words = 0;
+    return 0;
+}
+
+static const VMStateDescription vmstate_cxd90045_camcore = {
+    .name = "cxd90045-camcore",
+    .version_id = 1,
+    .minimum_version_id = 1,
+    .pre_save = camcore_pre_save,
+    .post_save = camcore_post_save,
+    .post_load = camcore_post_load,
+    .fields = (const VMStateField[]) {
+        VMSTATE_UINT32(mig_words, CamCoreState),
+        VMSTATE_VARRAY_UINT32_ALLOC(mig_kv, CamCoreState, mig_words, 0,
+                                    vmstate_info_uint32, uint32_t),
+        VMSTATE_END_OF_LIST()
+    }
+};
+
 static void camcore_class_init(ObjectClass *klass, const void *data)
 {
     DeviceClass *dc = DEVICE_CLASS(klass);
     dc->realize = camcore_realize;
+    dc->vmsd = &vmstate_cxd90045_camcore;
     device_class_set_legacy_reset(dc, camcore_reset);
     device_class_set_props(dc, camcore_props);
 }
