@@ -116,6 +116,9 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1816",
+  "E1815",
+  "E1814",
   "E1802",
   "E1801",
   "E1800",
@@ -711,6 +714,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity."
 evidence = ["E1802"]
+
+[[claim]]
+id = "C78"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original Still RAW code builds a 12-byte crop descriptor, reuses the measured size table and routes the result by mode bits. The 512 routing fixtures cover every low-byte value and distinguish the initial 40-byte write from later field updates."
+evidence = ["E1814"]
+
+[[claim]]
+id = "C79"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original extent helper conditionally halves a panel record field at 852 or above when it exceeds the current limit. A separate rectangle slice copies or pads four coordinates. The 336 fixtures measure the state writes and arithmetic before the next consumer."
+evidence = ["E1815"]
+
+[[claim]]
+id = "C80"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The two original SPICA zoom reports supply tap selection, zoom thresholds and noise values. The noise calculation uses a binary32 product before widening at the reporting call. Three hundred fixtures cover enabled and gated paths."
+evidence = ["E1816"]
 
 [[frontier]]
 id = "F01"

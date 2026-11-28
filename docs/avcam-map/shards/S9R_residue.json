@@ -2432,8 +2432,8 @@
       {
         "tag": "Vol",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Original YC SPICA report at 0x63993db8 with context byte equal to 11 passes widened zoom and noiseY, the widened binary32 noiseC product, and two original record words. This format is shared with Zoom. E1816.",
         "auto": {
           "domain": "9R"
         }
@@ -2522,8 +2522,8 @@
       {
         "tag": "Zoom",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Original YC SPICA reports at 0x639925b0 and 0x63993db8 resolve both formats and pass verified tap, widened zoom/threshold or noise values, and ordered raw word pairs. The reporter and downstream output are outside scope. E1816.",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56363,
-    "located": 16,
+    "unmapped": 56358,
+    "located": 17,
     "decompiled": 399,
-    "spec_ready": 4,
+    "spec_ready": 8,
     "entry_points": []
   },
   "notes": [

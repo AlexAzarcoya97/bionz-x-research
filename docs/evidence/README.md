@@ -31,6 +31,9 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1816](1816-avcam-spica-zoom-and-noise-reports.md) | 2026-11-29 | The original SPICA reporting windows verify both Zoom formats and their shared Vol format, including the noise calculation. |
+| [E1815](1815-avcam-panel-extent-and-rectangle.md) | 2026-11-29 | Two panel routines establish a complete extent update and a bounded rectangle preparation path. |
+| [E1814](1814-avcam-still-crop-descriptors.md) | 2026-11-29 | Three original still-image helpers construct and route crop descriptors. The native traces distinguish the baseline writes from the final contents. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
