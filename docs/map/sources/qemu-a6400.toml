@@ -112,6 +112,7 @@ records = [
   "E1784",
   "E1785",
   "E1786",
+  "E1787",
   "E0783",
   "E0761",
   "E0763",
@@ -585,6 +586,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The packaged ILCE-6400 image writes the selection word on the secondary CamPig front end and reads the secondary AIF W1/W2 and IIF SGC1 timing registers. Ten bounded cases distinguish the paired banks. The secondary timing writer and physical image geometry remain open."
 evidence = ["E1786"]
+
+[[claim]]
+id = "C52"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Eight original OSD setup replays verify forward and reverse stride deltas, last-row relocation and two successive read-modify-writes on one selected mode register. Completed physical scanout and the hardware meaning of the upper halfword remain open."
+evidence = ["E1787"]
 
 [[frontier]]
 id = "F01"

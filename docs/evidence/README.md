@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1787](1787-avcam-display-stride-fields.md) | 2026-11-28 | Original paired display stride deltas, reverse-row relocation and mode-specific 16-bit register fields. |
 | [E1786](1786-avcam-secondary-image-input.md) | 2026-11-28 | Original secondary CamPig plane selection and instance-specific AIF and IIF diagnostic reads. |
 | [E1785](1785-avcam-manual-restoration-and-recall.md) | 2026-11-28 | Restore Manual Value and Memory Recall status writes through their original direct dispatch paths. |
 | [E1784](1784-avcam-rectangle-and-fill-diagnostics.md) | 2026-11-28 | Original nested-rectangle predicate in three imaging callers and status conversions in two fill diagnostics. |
