@@ -2342,8 +2342,8 @@
       {
         "tag": "THM",
         "strings": 13,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1854. The original proxy interlace report at 0x6369e31e passes format 0x63eb93c7, three u64 values at record +0/+8/+0x10 and the zero-extended u8 at +0x18. Twelve other indexed formats are outside this operand proof.",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56262,
-    "located": 59,
+    "unmapped": 56256,
+    "located": 64,
     "decompiled": 423,
-    "spec_ready": 38,
+    "spec_ready": 39,
     "entry_points": []
   },
   "notes": [

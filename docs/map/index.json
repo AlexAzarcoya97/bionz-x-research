@@ -726,6 +726,22 @@
       ],
       "inactive_claims": []
     },
+    "img.yc-coring": {
+      "area": "imaging-pipeline",
+      "name": "YC coring output parameters",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "ModulateCoringSYNC",
+        "ModulateCoringCAP",
+        "CalcCoring"
+      ],
+      "anchor": "imaging-pipeline.md#img-yc-coring",
+      "active_claims": [
+        "C41"
+      ],
+      "inactive_claims": []
+    },
     "img.detail-psf": {
       "area": "imaging-pipeline",
       "name": "Debayer, dcv_psf / spica and detail stages",
@@ -1825,7 +1841,11 @@
         "C96",
         "C97",
         "C98",
-        "C99"
+        "C99",
+        "C112",
+        "C113",
+        "C114",
+        "C115"
       ],
       "inactive_claims": [
         "R06",
@@ -12526,6 +12546,49 @@
         "status": "verified-offline"
       }
     ],
+    "E1851": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C41",
+        "file": "1851-avcam-yc-coring-layout-and-order.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C112",
+        "file": "1851-avcam-yc-coring-layout-and-order.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1852": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C113",
+        "file": "1852-avcam-ydet-cumulative-window-score.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1853": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C114",
+        "file": "1853-avcam-still-extent-and-face-records.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1854": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C115",
+        "file": "1854-avcam-thm-proxy-interlace-metadata.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15916,6 +15979,22 @@
       "qemu-a6400"
     ],
     "1837-avcam-q8-color-gain-and-coefficient-rounding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1851-avcam-yc-coring-layout-and-order.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1852-avcam-ydet-cumulative-window-score.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1853-avcam-still-extent-and-face-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1854-avcam-thm-proxy-interlace-metadata.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
