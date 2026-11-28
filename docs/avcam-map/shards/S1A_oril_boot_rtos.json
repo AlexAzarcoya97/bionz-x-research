@@ -88,7 +88,7 @@
         "page": "0xf0002000",
         "literal_loads": 8,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. All 8 Phase 0 load sites are aligned literal-pool data words misdecoded as `ldr rX,[pc,#k]`, and each \"value\" is the code word at the computed target: a 16-bit Thumb instruction followed by the 0xf000 first halfword of a 32-bit branch. (1) 0x635e2800 in fn 0x635e27bc: pool word 0x00004808 (fn 0x635e2808 starts at 0x635e2808 with push); target 0x635e2824 = 0xf0002101 = `movs r1,#1` + BL at 0x635e2826 inside fn 0x635e2808. (2) 0x637b7020 in fn 0x637b6b00: pool word 0x00004f2c among 0x0000594c/0x0000aa00/0x00009330; target 0x637b70d4 = 0xf000285c = `cmp r0,#0x5c` + beq.w at 0x637b70d6 in fn 0x637b7078. (3) 0x637bf97c in fn 0x637bf934: pool word 0x00a34858 after `pop {r4,r5,r6,pc}`/nop at 0x637bf978; target 0x637bfae0 = 0xf0002800 = `cmp r0,#0` + beq.w at 0x637bfae2 in fn 0x637bfa7c. (4) 0x639c7134 in fn 0x639c6e40: data word 0x00044f68 inside a table of words 0x0057c445, 0x0057e52e, 0x0057c277, 0x0057e3a7; target 0x639c72d8 = 0xf0002800 = `cmp r0,#0` + beq.w at 0x639c72da in fn 0x639c72b0. (5) 0x63a5fc4c in fn 0x63a5fc34: pool word 0x00004eb8 after `pop {r4,pc}` at 0x63a5fc46 and word 0x00b425aa; target 0x63a5ff30 = 0xf0002220 = `movs r2,#0x20` + BL at 0x63a5ff32 in fn 0x63a5fede. (6) 0x63b29e9c in fn 0x63b29d36: pool word 0x00004f58 after `pop.w {r4-r8,pc}` at 0x63b29e94 and word 0x00a784ac; target 0x63b2a000 = 0xf0002800 = `cmp r0,#0` + beq.w at 0x63b2a002 in fn 0x63b29f02. (7) 0x63b49678 in fn 0x63b4938c: data word 0x008f4d50 in a run of words 0x008f4e48, 0x000043f8, 0x008f4d44, 0x008f4d38; target 0x63b497bc = 0xf0002308 = `movs r3,#8` + b.w at 0x63b497be. (8) 0x63b4a7b4 in fn 0x63b4a6f8: pool word 0x00004c54 after `pop {r4-r7,pc}` at 0x63b4a7a6 and words 0x00a57ace/0x00008a3c/0x0000a2a0; target 0x63b4a908 = 0xf0002b13 = `cmp r3,#0x13` + beq.w at 0x63b4a90a in fn 0x63b4a864. No instruction in this image was found that loads an address in 0xf0002000..0xf0002fff and uses it as a memory base. Not established: what the pool words themselves mean (most look like PC-relative or GOT-style offsets), and whether any real 0xf0002xxx MMIO access exists through a path Phase 0 did not index.",
         "auto": {
           "domain": "1A"
         }
@@ -97,7 +97,7 @@
         "page": "0xf0004000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both Phase 0 load sites are literal-pool data words misdecoded as `ldr rX,[pc,#k]`, and each \"value\" is code bytes. (1) 0x638d96cc in fn 0x638d9258: data word 0x00634cc8 in a run of words 0x00642c95, 0x00634d78, 0x00642ba9, 0x00620405; computed target 0x638d99f0 = 0xf00042a8 = `cmp r0,r5` + the 0xf000 first halfword of beq.w at 0x638d99f2 in fn 0x638d99cc. (2) 0x63a5fbd8 in fn 0x63a5fba0: pool word 0x00004eb8 after `pop {r4,pc}`/nop at 0x63a5fbd0 and word 0x00b4263e, with the next routine starting at 0x63a5fbdc; computed target 0x63a5febc = 0xf0004629 = `mov r1,r5` + BL at 0x63a5febe to 0x63a60470 in fn 0x63a5fe6e. No instruction found loads an address in 0xf0004000..0xf0004fff as a memory base. Not established: the meaning of the pool words, and whether a real 0xf0004xxx access exists outside the Phase 0 index.",
         "auto": {
           "domain": "1A"
         }
@@ -106,7 +106,7 @@
         "page": "0xf0006000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The single Phase 0 load site 0x636226c0 (fn 0x6362267c) is a literal-pool data word, not an instruction: the function ends with `pop {r4,r5,r6,pc}` at 0x636226ae, and its pool 0x636226b0..0x636226c7 is read by ldr at 0x6362267e, 0x63622680, 0x6362268e, 0x6362269e, 0x636226a2 and 0x636226aa. The word at 0x636226c0 is 0x00004808, loaded by `ldr r3,[pc,#0x1c]` at 0x636226a2 and used as an index in `ldr r2,[r4,r3]` at 0x636226a4 (r4 = PC-relative base from 0x63622684), before the BL at 0x636226a6 to 0x63ab27c4. Misdecoded as `ldr r0,[pc,#0x20]`, it points at 0x636226e4, whose word 0xf00068c0 is `ldr r0,[r0,#0xc]` + the first halfword of the BL at 0x636226e6 to 0x63622c70 in fn 0x636226e0. Not established: what table r4+0x4808 indexes, and whether a real 0xf0006xxx access exists outside the Phase 0 index.",
         "auto": {
           "domain": "1A"
         }
@@ -115,7 +115,7 @@
         "page": "0xf000a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The single Phase 0 load site 0x63a03a08 (fn 0x63a039d8, last word before fn 0x63a03a0c) is a literal-pool data word, not an instruction: the function tail-calls via `b.w 0x63ab27c4` at 0x63a039f6 followed by nop, and its pool 0x63a039fc..0x63a03a0b is read by ldr at 0x63a039da, 0x63a039dc, 0x63a039e8 and 0x63a039ee. The word at 0x63a03a08 is 0x00004808, loaded by `ldr r3,[pc,#0x18]` at 0x63a039ee and used as an index in `ldr r2,[r4,r3]` at 0x63a039f0 (r4 = PC-relative base from 0x63a039de). Misdecoded as `ldr r0,[pc,#0x20]`, it points at 0x63a03a2c, whose word 0xf000a801 is `add r0,sp,#4` + the first halfword of the BL at 0x63a03a2e to 0x63a0477c in fn 0x63a03a0c. Not established: what table r4+0x4808 indexes, and whether a real 0xf000axxx access exists outside the Phase 0 index.",
         "auto": {
           "domain": "1A"
         }
