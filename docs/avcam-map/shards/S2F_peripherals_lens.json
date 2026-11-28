@@ -384,8 +384,8 @@
       {
         "page": "0xf3800000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Unit 0 of a five-channel register layout (unit 1 is 0xF3900000). Status read: 0x63a20b08 loads 0xF3800000 (LDR 0x63a20b0e, literal 0x63a20b50), reads +0x008 and returns bit 0, 4, 8, 12 or 16 for r0 = 0..4 through the TBB at 0x63a20b18 (0 otherwise); its only caller is the BL at 0x63d72272 (r0 = 4) in 0x63d72232. Channel records 0x41..0x45 of the 12-byte channel table at 0x63e2374c (pointer in GOT slot 0x645ab0bc = 0x645a21e4 + 0x8ed8, loaded e.g. by LDR 0x639afb22 / ADD 0x639afb24 / LDR 0x639afb26) are {word0 0xF3800000, word1 0xF3800200 + 0x80*n, byte 8 flag, byte 9 n} for n = 0..4 (record 0x41 at 0x63e23a58). Accessors on a record: 0x639afb20 returns 4-bit field n of word0 +0x000; 0x639afb4c stores (value & 0xF) << 4n to word0 +0x000; 0x639afad8 read-modify-writes field n of word0 +0x008; 0x639afb84 and 0x639afbd0 write word1 +0x028..+0x044 and +0x050..+0x05C. 0x639b1198, which takes a channel index of this table in r0, logs it as \"[AIF%d]\" (string 0x63f3ded0 \"[AIF%d]BAD startadrs 0x%08X\"). 0x63d72232 (0x63d72233 is word 0 of the 16-byte record {0x63d72233, 1, 0x4e, 0} at 0x64504300) writes 0xF to the fields of records 0x41..0x43 and 0xE to 0x44..0x45 (0x63d4dfbc -> 0x639afb4c), reads field 0x44 (0x63d4dfb8 -> 0x639afb20), then calls 0x63a20b08(4). The data array 0x64556620 (GOT slot 0x645ab650, offset 0x946c) lists the windows 0xF3800200..0xF3800400; 0x63a20a34, 0x63a20a78 and 0x63a20abc select it for r1 = 0, index it by r0 and read window +0x000 (bits 2:1, bit 11, bits 19:16 respectively). Not established: the block's identity, the meaning of the 4-bit fields and the flag byte, what 0x4e in the 0x64504300 record selects, and when 0x63d72232 runs.",
         "auto": {
           "domain": "2F"
         }
@@ -411,8 +411,8 @@
       {
         "page": "0xf3810000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Main register page of SPICA unit 0 (unit 1 is 0xF3910000). Class names from RTTI: constructor 0x63a1b9a8 stores the vptr 0x64500010 ([GOT slot 0x645a5078] + 8); the vtable at 0x64500008 has typeinfo 0x64556584, name 0x63f5da61 \"13SpicaHwAccess\". SpicaControl (constructor 0x63a19dc0, typeinfo name 0x63f5d9cb \"12SpicaControl\") embeds it at +0x3C. The SpicaFactory singleton 0x64393a14 (getter 0x63a1b750, constructor 0x63a1b6e8, typeinfo name 0x63f5da52 \"12SpicaFactory\") holds two SpicaControl objects at +0xC and +0xC0 (BL 0x63a1b700/0x63a1b710 to 0x63a19dc0); 0x63d7095e (BL 0x63a19caa, factory from 0x63a1b750) initialises them with unit 0 (BL 0x63d70968) and unit 1 (B.W 0x63d70976) through 0x63d7068e -> 0x63a1b9f4. In 0x63a1b9f4 unit 0 stores 0xF3810000 (LDR 0x63a1ba02, literal 0x63a1ba3c, STR 0x63a1ba04) to this+0x2C and 0xF3817000 to this+0x30, with 0x1E at +0x34 and 0x27 at +0x38; any other unit logs 0x060102ee through 0x63a1c234 and clears +0x2C. Methods reach the page through this+0x2C: 0x63a1ba50 writes +0x000 := 0xF, +0x008 := 0xFF, +0x014 := 0x111111, +0x018 := 0x111010, +0x020/+0x028/+0x078/+0x0B0 := 0 and, for mode r1 = 0, +0x0BC := 0 and +0x0B8 := 1 (else +0x0B8 := 0) (0x63a1ba7e..0x63a1baec); 0x63a1bd70 reads +0x010 and writes the value to +0x014 (0x63a1bd78/0x63a1bd7c), then tests bit 20; 0x63a1bddc writes +0x014 := 0x111111 and +0x018 := 0; 0x63d70b4c writes +0x020 := 1; 0x63d70b8a writes +0x020 := 0, +0x004 := 8 then 0xF, +0x00C := 0xFF; 0x63a1bba8 writes +0x034, +0x024 (bits 8, 9), +0x028, +0x0B8, +0x0BC, +0x200..+0x27C (loop at 0x63a1bc3c) and +0x204/+0x208/+0x244/+0x248; 0x63a1be30 writes +0x024; 0x63a1bc7c and 0x63a1bcec write +0x040..+0x070; 0x63d709c4 writes +0x100..+0x148 and +0x038; 0x63a1bb24 reads +0x020/+0x028/+0x030 for a log. Callers pass SpicaControl+0x3C (e.g. 0x63a1a2f2/0x63a1a2fa, 0x63a19eba/0x63a19ec2). Not established: what the SPICA block computes, the register meanings, and what the values at +0x34/+0x38 select (they are passed to 0x63d66df8 and 0x63d671aa).",
         "auto": {
           "domain": "2F"
         }
@@ -420,8 +420,8 @@
       {
         "page": "0xf3811000",
         "literal_loads": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Channel windows of SPICA unit 0 (unit 1 is 0xF3911000). The SpicaHwAccess init 0x63a1b9f4 tail-calls 0x63a1b284 (B.W 0x63a1ba36) with r0 = this+4, its SpicaEtcDriverWrapper member (constructor 0x63a1b250 stores the vptr 0x644ffff0; vtable 0x644fffe8, typeinfo 0x64556574, name 0x63f5da3a \"21SpicaEtcDriverWrapper\"). For unit 0, 0x63a1b284 stores +0x04 := 0x35, +0x08 := 0x33, +0x0C := 0x34, +0x1C := 0xF3811280 (LDR 0x63a1b294, literal 0x63a1b2c0), +0x20 := 0xF3811200 (SUBS #0x80 at 0x63a1b298) and +0x24 := 0xF3811300 (LDR 0x63a1b29c, literal 0x63a1b2c4). The three indices are records of the 12-byte channel table at 0x63e2374c (pointer in GOT slot 0x645ab0bc = 0x645a21e4 + 0x8ed8, loaded e.g. by LDR 0x639afb22 / ADD 0x639afb24 / LDR 0x639afb26): 0x33 = {0xF3811000, 0xF3811200, flag 0, field 0} at 0x63e239b0, 0x34 = {0xF3811000, 0xF3811300, flag 0, field 2}, 0x35 = {0xF3811000, 0xF3811280, flag 1, field 1}, so each index names the window the wrapper stores beside it. Wrapper methods pass these indices to 0x639b1198, which logs its r0 index as \"[AIF%d]\" (string 0x63f3ded0): index +0x04 at 0x63a1b3b6 and 0x63a1b536, +0x08 at 0x63a1b352 and 0x63a1b474, +0x0C at 0x63a1b2fa (in 0x63a1b2d0, called from 0x63d709c4). 0x63a1b568 reads +0x000, +0x004, +0x008, +0x010, +0x020 and +0x024 of all three windows for a log (codes 0x070602ee..0x070608ee via 0x63a1c13c); 0x63a1b638 reads the three 4-bit fields of 0xF3811000 +0x000 (0x63d4dfb8 -> 0x639afb20), returns 9 when one equals 2 or 4, then writes 0xF to each (0x63d4dfbc -> 0x639afb4c). The third Phase 0 load of this page (0xF3811828: LDR at 0x639d4a14, literal 0x639d4c38) is a decode artifact: 0x639d4a14 lies in the literal pool whose word 0x639d4a18 the LDR at 0x639d49f0 loads, and the 'literal' is the ADDS at 0x639d4c38 plus the first halfword of the BL at 0x639d4c3a. Not established: what the three channels carry, the meaning of the fields and flag, and the window register meanings.",
         "auto": {
           "domain": "2F"
         }
@@ -429,8 +429,8 @@
       {
         "page": "0xf3817000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Second register page of SPICA unit 0 (unit 1 is 0xF3917000), held in SpicaHwAccess+0x30 (RTTI: vtable 0x64500008, typeinfo name 0x63f5da61 \"13SpicaHwAccess\"; see 0xF3810000). 0x63a1b9f4 stores it for unit 0 (LDR 0x63a1ba06, literal 0x63a1ba40, STR 0x63a1ba08). Writers through this+0x30: 0x63a1be30 (r5 = this, called by the BL at 0x63a1a2fa with SpicaControl+0x3C) stores +0x00C := 1 or 0 (0x63a1bef0/0x63a1bef6), bits 13:0 and 29:16 of +0x014 (0x63a1bf18..0x63a1bf68; fixed 0x3C00/0x117 or 0x3C00/0x129 when the parameter pair at +0x58/+0x5C is 0x7C0/0x870 or 0x840/0x870), bits 29:16 of +0x018 (0x63a1bf78), and +0x01C/+0x024/+0x02C from parameter words +0x100/+0x104/+0x108 (0x63a1bf80/0x63a1bf88/0x63a1bf90); 0x63d70bb0 (BL at 0x63a1bfa0 and 0x63d70f7c) packs a parameter block into +0x000, +0x004, +0x008 and the words +0x034..+0x0D0 except +0x094 (0x63d70bc2..0x63d70e2a). No read of this page was found. Not established: the page's function and the field meanings.",
         "auto": {
           "domain": "2F"
         }
@@ -537,8 +537,8 @@
       {
         "page": "0xf3900000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Unit 1 of the five-channel layout described for 0xF3800000. Status read: 0x63a20b54 loads 0xF3900000 (LDR 0x63a20b5a, literal 0x63a20b9c), reads +0x008 and returns bit 4*r0 for r0 = 0..4 through the TBB at 0x63a20b64 (0 otherwise); its only caller is the BL at 0x63d72338 (r0 = 4) in 0x63d722f8. Channel records 0x46..0x4A of the 12-byte channel table at 0x63e2374c (pointer in GOT slot 0x645ab0bc = 0x645a21e4 + 0x8ed8, loaded e.g. by LDR 0x639afb22 / ADD 0x639afb24 / LDR 0x639afb26) are {word0 0xF3900000, word1 0xF3900200 + 0x80*n, byte 8 flag, byte 9 n} for n = 0..4 (record 0x46 at 0x63e23a94), served by the same accessors (0x639afb20 field read of +0x000, 0x639afb4c field write of +0x000, 0x639afad8 field read-modify-write of +0x008; 0x639b1198 logs the index as \"[AIF%d]\", string 0x63f3ded0). 0x63d722f8 (0x63d722f9 is word 0 of the record {0x63d722f9, 1, 0x4f, 0} at 0x64504310) writes 0xF to the fields of records 0x46..0x48 and 0xE to 0x49..0x4A, reads field 0x49, then calls 0x63a20b54(4). The data array 0x64556634 (GOT slot 0x645aaf70, offset 0x8d8c) lists the windows 0xF3900200..0xF3900400; 0x63a20a34, 0x63a20a78 and 0x63a20abc select it for r1 = 1 and read window +0x000. Not established: the block's identity, the meaning of the fields and the flag byte, what 0x4f selects, and when 0x63d722f8 runs.",
         "auto": {
           "domain": "2F"
         }
@@ -555,8 +555,8 @@
       {
         "page": "0xf3910000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Main register page of SPICA unit 1, the same SpicaHwAccess layout as 0xF3810000 (RTTI: vtable 0x64500008, typeinfo 0x64556584, name 0x63f5da61 \"13SpicaHwAccess\"). 0x63d7095e calls 0x63d7068e with r1 = 1 on the second SpicaControl object, at SpicaFactory+0xC0 (B.W 0x63d70976), which calls 0x63a1b9f4 on SpicaControl+0x3C; for unit 1 0x63a1b9f4 stores 0xF3910000 (LDR 0x63a1ba12, literal 0x63a1ba44, STR 0x63a1ba14) to this+0x2C and 0xF3917000 to this+0x30, with 0x1F at +0x34 and 0x28 at +0x38. The methods listed for 0xF3810000 then address this page through this+0x2C with the same offsets: e.g. 0x63a1ba50 (+0x000 := 0xF, +0x008 := 0xFF, +0x014, +0x018, +0x020, +0x028, +0x078, +0x0B0, +0x0B8, +0x0BC), 0x63a1bd70 (+0x010 read, written back to +0x014), 0x63d70b8a (+0x004, +0x00C, +0x020), 0x63a1bba8 (+0x024, +0x028, +0x034, +0x200..+0x27C), 0x63a1bcec (+0x040..+0x070), 0x63d709c4 (+0x038, +0x100..+0x148). Not established: what the SPICA block computes, the register meanings, and when each unit is used.",
         "auto": {
           "domain": "2F"
         }
@@ -564,8 +564,8 @@
       {
         "page": "0xf3911000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Channel windows of SPICA unit 1, the same layout as 0xF3811000. For unit 1, 0x63a1b284 (tail-called by the SpicaHwAccess init 0x63a1b9f4 with r0 = this+4, the SpicaEtcDriverWrapper member; RTTI name 0x63f5da3a \"21SpicaEtcDriverWrapper\") stores +0x04 := 0x38, +0x08 := 0x36, +0x0C := 0x37, +0x1C := 0xF3911280 (LDR 0x63a1b2b2, literal 0x63a1b2c8), +0x20 := 0xF3911200 (SUBS #0x80 at 0x63a1b2b6) and +0x24 := 0xF3911300 (LDR 0x63a1b2ba, literal 0x63a1b2cc). The indices are records of the 12-byte channel table at 0x63e2374c (pointer in GOT slot 0x645ab0bc = 0x645a21e4 + 0x8ed8, loaded e.g. by LDR 0x639afb22 / ADD 0x639afb24 / LDR 0x639afb26): 0x36 = {0xF3911000, 0xF3911200, flag 0, field 0} at 0x63e239d4, 0x37 = {0xF3911000, 0xF3911300, flag 0, field 2}, 0x38 = {0xF3911000, 0xF3911280, flag 1, field 1}. The wrapper methods listed for 0xF3811000 use them the same way: calls to 0x639b1198 (\"[AIF%d]\", string 0x63f3ded0), the register dump 0x63a1b568 (window words +0x000..+0x024) and the field check/reset 0x63a1b638 on 0xF3911000 +0x000. Not established: what the three channels carry, the meaning of the fields and flag, and the window register meanings.",
         "auto": {
           "domain": "2F"
         }
@@ -582,8 +582,8 @@
       {
         "page": "0xf3917000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Second register page of SPICA unit 1, the same layout as 0xF3817000. For unit 1 the SpicaHwAccess init 0x63a1b9f4 (RTTI name 0x63f5da61 \"13SpicaHwAccess\"; reached from 0x63d7095e through B.W 0x63d70976 with r1 = 1) stores 0xF3917000 to this+0x30 (LDR 0x63a1ba16, literal 0x63a1ba48, STR 0x63a1ba18). The writers listed for 0xF3817000 then address this page through this+0x30: 0x63a1be30 (+0x00C, +0x014 bits 13:0 and 29:16, +0x018 bits 29:16, +0x01C, +0x024, +0x02C) and 0x63d70bb0 (+0x000, +0x004, +0x008, +0x034..+0x0D0 except +0x094). No read of this page was found. Not established: the page's function and the field meanings.",
         "auto": {
           "domain": "2F"
         }
