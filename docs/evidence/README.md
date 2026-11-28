@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E0767](0767-avcam-imaging-handler-stores.md) | 2026-11-28 | 119 imaging command entries, including five prefixes with unresolved calls. |
 | [E0766](0766-oril-loader-command-record-and-time.md) | 2026-11-28 | ORIL handoff, RW copy direction, command-record layout, task service slots and timer readout. |
 | [E0765](0765-oril-header-loader-roles.md) | 2026-11-28 | Eight callable ARM entries and the ORIL loader descriptor. |
 | [E0764](0764-avcam-2a-statecache-cdiag-seqid-pmv-located.md) | 2026-11-28 | `av-cam.bin` shard 2A: tags `STATECACHE` (`sfmc_enc::sfmc_enc_state_cacherec`, `exec_host_msg` `0x6368ee92`, 9-entry `tbh` at `0x6368eedc`), `CDIAG` (`JpegDiag` JPEG codec diagnostic, `0x639ffd68..0x63a01888`), `SEQID` (profile save/load command handlers `0x40ba`/`0x40bb`/`0x40fe`/`0x40ff`) and `PMV` (`[TRK]` PMV parameter checks `0x63769904`) promoted to `LOCATED`; `av-cam.bin` from the public 2.00 updater is byte-identical to the E0759 capture (`90d515cf...`); offline static analysis only, nothing decompiled |
