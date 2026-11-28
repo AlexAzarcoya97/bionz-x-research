@@ -37,8 +37,13 @@ checks the release input offline and performs no device detection.
 **Offline in this integration.** The command above produced a single file
 matching the Phase B core byte for byte. An unrelated archive of the same
 size was refused before output creation. Repeating a valid build into an
-existing directory preserved its contents. To repeat the positive and
-negative tests on a POSIX host, point the fixture variable at the public file.
+existing directory preserved its contents.
+
+Default CI leaves `RX100M7_PHASE_B_TEST_ARCHIVE` unset. On POSIX hosts it
+runs the rejection tests and skips the positive test against the real release.
+A separate local run used the published archive and confirmed that both its
+SHA-256 and the extracted core's SHA-256 matched the pins above. To reproduce
+that check, run the suite on a POSIX host with the same archive.
 
 ```sh
 RX100M7_PHASE_B_TEST_ARCHIVE=/path/to/card.ustar \
