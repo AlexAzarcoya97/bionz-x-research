@@ -1,4 +1,4 @@
-# E1808 — Panorama callback results and report arguments
+# E1809 — Panorama callback results and report arguments
 
 The packaged ILCE-6400 v2.00 ORIL image is 16,674,456 bytes at
 `0x635C6000`, SHA-256

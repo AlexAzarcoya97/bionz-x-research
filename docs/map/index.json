@@ -12127,12 +12127,12 @@
         "status": "verified-offline"
       }
     ],
-    "E1808": [
+    "E1809": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C73",
-        "file": "1808-avcam-panorama-callback-results.md",
+        "file": "1809-avcam-panorama-callback-results.md",
         "status": "verified-offline"
       }
     ],
@@ -15391,7 +15391,7 @@
     "1802-avcam-view-angle-lookup.md": [
       "qemu-a6400"
     ],
-    "1808-avcam-panorama-callback-results.md": [
+    "1809-avcam-panorama-callback-results.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

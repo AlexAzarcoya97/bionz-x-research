@@ -189,7 +189,7 @@ Current knowledge:
 - **C65** `OFFLINE` The app, tgt and vd reporting windows use separate layouts. Two independent encoder reports read a 32-bit frame rate at +0x18, one input report supplies the low and high words of a frame count, and a VGA report reads one word and three halfwords under a bit-2 gate. ([E1800](../evidence/1800-avcam-frame-record-diagnostics.md))
 - **C66** `OFFLINE` Seven CPU fixtures locate one of four formats for each of DRT and CompFace. The DRT fallback writes four halfwords. CompFace increments the byte count and reports it at or below the limit. The subject detector and stabilization outcome remain open. ([E1801](../evidence/1801-avcam-subject-frame-and-stability-count.md))
 - **C67** `OFFLINE` The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity. ([E1802](../evidence/1802-avcam-view-angle-lookup.md))
-- **C73** `OFFLINE` The panorama rotation, stitch and clipping callbacks store their incoming result words. Three distinct report sites forward a later call result when that value is nonzero. Twenty-one bounded slices distinguish these values and preserve both helper boundaries. ([E1808](../evidence/1808-avcam-panorama-callback-results.md))
+- **C73** `OFFLINE` The panorama rotation, stitch and clipping callbacks store their incoming result words. Three distinct report sites forward a later call result when that value is nonzero. Twenty-one bounded slices distinguish these values and preserve both helper boundaries. ([E1809](../evidence/1809-avcam-panorama-callback-results.md))
 
 Do not rely on:
 
@@ -350,4 +350,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1800](../evidence/1800-avcam-frame-record-diagnostics.md) |  | Frame records and encoder rate reports |  |  |
 | [E1801](../evidence/1801-avcam-subject-frame-and-stability-count.md) |  | Subject-frame geometry and stabilization count |  |  |
 | [E1802](../evidence/1802-avcam-view-angle-lookup.md) |  | View Angle Type output lookup |  | This extends the View Angle Type negative control recorded in [E0768](../evidence/0768-avcam-zoom-focus-and-capture-handlers.md), [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) and [E0783](../evi |
-| [E1808](../evidence/1808-avcam-panorama-callback-results.md) |  | Panorama callback results and report arguments |  |  |
+| [E1809](../evidence/1809-avcam-panorama-callback-results.md) |  | Panorama callback results and report arguments |  |  |
