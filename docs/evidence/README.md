@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E0787](0787-avcam-2d-ratecontrol-rc-rch-rcv-located.md) | 2026-11-28 | `av-cam.bin` shard 2D: tags `RATECONTROL` (SFRA still-JPEG size rate control: result handler `0x63a835dc`, q-scale step `0x63a834a8`, option intake `0x63a82740` with keyCode `0x9c9c9c9c`, `fcmdSetJpegParam` `0x63a82ba4`), `RC` (resize/copy/fill/distortion driver `src/RcDriver.cpp`, 48 functions `0x63a06ef0..0x63a18588`), `RCH`/`RCV` (`[RC LOG]` ProcessOverExecute bit merge `0x638e4b84`; `[SDF][RCV]` log `0x636cb64e`) promoted to `LOCATED`; `RC_Acquire` stays `UNMAPPED` (no reference found); `av-cam.bin` `90d515cf...` from the public 2.00 updater; offline static analysis only, nothing decompiled |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
