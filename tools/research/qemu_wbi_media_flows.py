@@ -203,6 +203,7 @@ def build_wbi_env(
 
 def _mbr_part1_offset(sd_image: Path) -> int:
     """Return byte offset of MBR partition 1 after validating the boot signature."""
+    file_size = sd_image.stat().st_size
     with sd_image.open('rb') as f:
         mbr = f.read(512)
     if len(mbr) < 512 or mbr[510:512] != b'\x55\xaa':
@@ -211,7 +212,13 @@ def _mbr_part1_offset(sd_image: Path) -> int:
     part_lba, part_sectors = struct.unpack_from('<II', mbr, 446 + 8)
     if part_type == 0 or part_lba == 0 or part_sectors == 0:
         raise RuntimeError(f'Invalid MBR partition 1 entry in {sd_image}')
-    return part_lba * 512
+    part_offset = part_lba * 512
+    part_end = (part_lba + part_sectors) * 512
+    if part_offset >= file_size or part_end > file_size:
+        raise RuntimeError(
+            f'MBR partition 1 out of bounds ({part_offset}..{part_end} > {file_size}) in {sd_image}'
+        )
+    return part_offset
 
 
 def export_sd_tree(sd_image: Path, dest_dir: Path) -> list[str]:
@@ -370,9 +377,11 @@ class WbiQemuSession:
 
     def __exit__(self, exc_type, exc, tb) -> None:
         self._stop_reader.set()
+        quit_sent = False
         if self.qmp is not None:
             try:
                 self.qmp.command('quit')
+                quit_sent = True
             except Exception:
                 pass
             try:
@@ -381,8 +390,13 @@ class WbiQemuSession:
                 pass
         if self.proc is not None:
             if self.proc.poll() is None:
+                if not quit_sent:
+                    try:
+                        os.killpg(os.getpgid(self.proc.pid), signal.SIGTERM)
+                    except OSError:
+                        self.proc.terminate()
                 try:
-                    self.proc.wait(timeout=10)
+                    self.proc.wait(timeout=10 if quit_sent else 3)
                 except subprocess.TimeoutExpired:
                     try:
                         os.killpg(os.getpgid(self.proc.pid), signal.SIGKILL)
@@ -490,6 +504,12 @@ class WbiQemuSession:
             time.sleep(settle_s)
         return mounted
 
+    def _assert_alive(self, where: str) -> None:
+        if self.proc is not None and self.proc.poll() is not None:
+            raise RuntimeError(
+                f'QEMU exited early (rc={self.proc.returncode}) during {where}'
+            )
+
     def wait_model_repair(self, timeout_s: float = 45.0, step_s: float = 1.5) -> dict:
         """Poll until post-insert ModelRepair finishes and liveview returns."""
         deadline = time.monotonic() + timeout_s
@@ -498,6 +518,7 @@ class WbiQemuSession:
         osd_polls = 0
         while time.monotonic() < deadline:
             time.sleep(step_s)
+            self._assert_alive('wait_model_repair')
             idx += 1
             _, nb = self.screendump(f'repair_{idx:02d}')
             if nb < 100000:
@@ -635,7 +656,7 @@ def run_capture_flow(
         export_sd_tree(sd_img, reopen_dir)
         reopened_arg = reopen_dir
         photo_check = verify_photo(before_dir, after_dir, reopened=reopened_arg)
-        captured_jpg = after_dir / 'DCIM' / photo_check['path'].removeprefix('DCIM/')
+        captured_jpg = after_dir / photo_check['path']
         playback_check = verify_playback(
             captured_jpg, empty_ppm, reopen_ppm, image_box=(0, 0, 622, 480)
         )
@@ -690,8 +711,10 @@ def run_format_flow(
     from PIL import Image, ImageChops
 
     def _mae_rgb(im1: Image.Image, im2: Image.Image) -> float:
+        if im1.size != im2.size:
+            return 999.0
         diff = ImageChops.difference(im1, im2).tobytes()
-        return sum(diff) / len(diff)
+        return (sum(diff) / len(diff)) if diff else 999.0
 
     out_dir.mkdir(parents=True, exist_ok=True)
     sd_img = out_dir / 'sd_format.img'
@@ -737,6 +760,7 @@ def run_format_flow(
         t0 = time.monotonic()
         for _ in range(48):
             time.sleep(5.0)
+            sess._assert_alive('run_format_flow')
             elapsed = int(round(time.monotonic() - t0))
             ppm, nb = sess.screendump(f'fmt_poll_{elapsed:03d}s')
             with Image.open(ppm) as raw_poll:

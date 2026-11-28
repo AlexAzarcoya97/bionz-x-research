@@ -1044,6 +1044,81 @@ class QemuPrerequisitesHardwareTests(unittest.TestCase):
                 io.step(100_000)
                 self.assertEqual(io.read_memory(dst2_pa, 32), b"\xA5" * 32)
 
+    def test_subword_w1c_clkrst_audio_imola_reset_and_rcraw_edge_cases(self):
+        with temporary_media() as root:
+            with qtest_machine(
+                root,
+                "sony-a6400,clkrst-model=on,still-capture=on,movie-codec-hle=on,audio-io=on",
+            ) as (io, _):
+                # 1. ClkRst bank sub-word write respects byte lane and size
+                io.write(0xF2900000, 0x11223344)
+                io.write(0xF2900001, 0xAA, width="b")
+                self.assertEqual(io.read(0xF2900000), 0x1122AA44)
+                io.write(0xF2900006, 0x05, width="b")  # SET byte 2
+                self.assertEqual(io.read(0xF2900000), 0x1127AA44)
+                io.write(0xF290000A, 0x02, width="b")  # CLR byte 2
+                self.assertEqual(io.read(0xF2900000), 0x1125AA44)
+
+                # 2. AudioIp sub-word writes to bytes 1..3 of START/APPLY must not trigger bit 0
+                io.write(0xF3421000, 0x1C800000)
+                io.write(0xF3421004, 0x2000)
+                io.write(0xF3421039, 0x01, width="b")  # byte 1 of START
+                self.assertEqual(io.read(0xF342101C), 0)
+                io.write(0xF3421038, 0x01)  # word START
+                self.assertEqual(io.read(0xF342101C), 1)
+                io.write(0xF3421030, 0x00)
+                io.write(0xF342102D, 0x01, width="b")  # byte 1 of APPLY
+                self.assertEqual(io.read(0xF342101C), 1)
+
+                # 3. RCRAW/IDT clears consumed +0x00C trigger bit and preserves untouched W1C lanes
+                io.write(0xF3030308, 0x01)
+                io.write(0xF303000C, 1 << 2)
+                io.step(1_000_000)
+                self.assertEqual(io.read(0xF3030304) & 1, 1)
+                self.assertEqual(io.read(0xF303000C) & (1 << 2), 0)
+                io.write(0xF3030305, 0xFF, width="b")  # byte 1 W1C must NOT clear bit 0
+                self.assertEqual(io.read(0xF3030304) & 1, 1)
+                io.write(0xF3030304, 0x01)
+                self.assertEqual(io.read(0xF3030304), 0)
+                io.write(0xF3030308, 0x01)  # re-writing mask must NOT re-trigger
+                io.step(1_000_000)
+                self.assertEqual(io.read(0xF3030304), 0)
+
+                # 4. IMOLA VCD re-reset clears res_inflight so next session delivers results
+                pkt_base = 0x1D800000
+                cmd_slot = 0x1D801000
+                res_slot = 0x1D802000
+                hdr = bytearray(0x40)
+                struct.pack_into("<II", hdr, 0x18, cmd_slot, res_slot)
+                io.write_memory(pkt_base + 0xC0, bytes(hdr))
+                cmd = bytearray(64)
+                cmd[0] = 0
+                cmd[1] = 0x0D  # IMOLA_INIT
+                io.write_memory(cmd_slot, bytes(cmd))
+                io.write_memory(res_slot, b"\x00" * 64)
+
+                io.write(0xF4004204, 0x1F0)
+                io.write(0xF4000090, pkt_base)
+                io.write(0xF4000080, 0)
+                io.step(1_000_000)
+                self.assertEqual(io.read(0xF4004030), 0x80000000)
+
+                io.write(0xF4004000, 0x80000000)
+                io.step(1_000_000)
+                self.assertNotEqual(io.read(0xF4004030) & 0x20000000, 0)
+                # Reset VCD WITHOUT acking 0xF4004010 (res_inflight[0] was true)
+                io.write(0xF4000080, 1)
+                self.assertEqual(io.read(0xF4004030), 0)
+                self.assertEqual(io.read(0xF4004208), 0)
+
+                # Re-boot and issue another command -> must deliver result without stalling
+                io.write(0xF4000080, 0)
+                io.step(1_000_000)
+                self.assertEqual(io.read(0xF4004030), 0x80000000)
+                io.write(0xF4004000, 0x80000000)
+                io.step(1_000_000)
+                self.assertNotEqual(io.read(0xF4004030) & 0x20000000, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

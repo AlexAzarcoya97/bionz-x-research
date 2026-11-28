@@ -13,8 +13,13 @@ try:
 except ImportError:
     PIL_AVAILABLE = False
 
-from tools.research.qemu_media import create_sdhc_fat32_image
+from tools.research.qemu_media import (
+    build_sony_exif_app1,
+    create_sdhc_fat32_image,
+    encode_firmware_compliant_jpeg,
+)
 from tools.research.qemu_wbi_media_flows import (
+    _mbr_part1_offset,
     build_high_contrast_jpeg,
     build_wbi_env,
     count_nonblack_pixels,
@@ -254,6 +259,28 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
             verify_format_result(['PRIVATE/M4ROOT/MEDIAPRO.XML'], 'a', 'b', 'returned_to_setup5_at_194s')
         with self.assertRaises(RuntimeError):
             verify_format_result(['AVF_INFO/AVIN0001.BNP'], 'a', 'b', 'returned_to_setup5_at_194s')
+
+    @unittest.skipUnless(PIL_AVAILABLE, 'Pillow not installed in this Python interpreter')
+    def test_build_sony_exif_app1_handles_short_inline_model_names(self):
+        im = Image.new('RGB', (32, 24), (120, 80, 40))
+        for model in ('A7C', 'A1', 'ILCE-6400'):
+            jpg = encode_firmware_compliant_jpeg(im, model=model)
+            with Image.open(io.BytesIO(jpg)) as decoded:
+                exif = decoded.getexif()
+                self.assertEqual(exif.get(0x010F), 'SONY')
+                self.assertEqual(exif.get(0x0110), model)
+        self.assertTrue(build_sony_exif_app1(32, 24, model='A7C').startswith(b'Exif\x00\x00'))
+
+    def test_mbr_part1_offset_rejects_out_of_bounds_partition(self):
+        with tempfile.TemporaryDirectory() as td:
+            img = Path(td) / 'oob.img'
+            mbr = bytearray(1024)
+            mbr[446 + 4] = 0x0C
+            struct.pack_into('<II', mbr, 446 + 8, 10, 100)  # 56 KiB > 1 KiB file
+            mbr[510:512] = b'\x55\xaa'
+            img.write_bytes(bytes(mbr))
+            with self.assertRaisesRegex(RuntimeError, 'out of bounds'):
+                _mbr_part1_offset(img)
 
 
 if __name__ == '__main__':
