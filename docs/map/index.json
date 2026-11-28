@@ -1740,7 +1740,8 @@
         "C30",
         "C31",
         "C32",
-        "C33"
+        "C33",
+        "C34"
       ],
       "inactive_claims": [
         "R06",
@@ -11759,6 +11760,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0769": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C34",
+        "file": "0769-avcam-local-setting-dispatch.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -14829,6 +14839,9 @@
       "qemu-a6400"
     ],
     "0768-avcam-zoom-focus-and-capture-handlers.md": [
+      "qemu-a6400"
+    ],
+    "0769-avcam-local-setting-dispatch.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E0769](0769-avcam-local-setting-dispatch.md) | 2026-11-28 | 59 local message-dispatch contracts with verified checker operands, setter writes and completion effects. |
 | [E0768](0768-avcam-zoom-focus-and-capture-handlers.md) | 2026-11-28 | 87 zoom, focus, exposure and capture handlers, including 11 bounded prefixes. |
 | [E0767](0767-avcam-imaging-handler-stores.md) | 2026-11-28 | 119 imaging command entries, including five prefixes with unresolved calls. |
 | [E0766](0766-oril-loader-command-record-and-time.md) | 2026-11-28 | ORIL handoff, RW copy direction, command-record layout, task service slots and timer readout. |
