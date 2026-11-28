@@ -1208,8 +1208,8 @@
       {
         "tag": "MovieAutoSlowshutMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetMovieAutoSlowShutMode (0x40db) compares u32 at 0x64407ee4 with u8 at message+0x08 at 0x63bd9c3c. Equality branches to 0x63bd9c50. With marker 1, mismatch reaches the original logger with format 0x63f818b2, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2576,8 +2576,8 @@
       {
         "tag": "af_area_point_ctrl",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAfAreaPointCtrl (0x40e4) compares u32 at 0x6440817c with u8 at message+0x08 at 0x63bd9f50. Equality branches to 0x63bd9f64. With marker 1, mismatch reaches the original logger with format 0x63f81caf, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3998,8 +3998,8 @@
       {
         "tag": "movie_af_lock_on_range_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetMovieAFLockOnRange (0x4121) compares u32 at 0x64408200 with u8 at message+0x08 at 0x63bd9948. Equality branches to 0x63bd995c. With marker 1, mismatch reaches the original logger with format 0x63f815fb, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4007,8 +4007,8 @@
       {
         "tag": "movie_af_sensibility",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetMovieAFSensibility (0x40d1) compares u32 at 0x644081ac with u8 at message+0x08 at 0x63bd9914. Equality branches to 0x63bd9928. With marker 1, mismatch reaches the original logger with format 0x63f815ba, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4277,8 +4277,8 @@
       {
         "tag": "s1aelock",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetS1AELock (0x40d5) compares u32 at 0x64407ee0 with u8 at message+0x08 at 0x63bd9b14. Equality branches to 0x63bd9b28. With marker 1, mismatch reaches the original logger with format 0x63f8176d, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5177,8 +5177,8 @@
       {
         "tag": "uc_zoom_drive_asign",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetZoomDriveAssign (0x40dc) compares u32 at 0x644081c4 with u8 at message+0x08 at 0x63bd9c70. Equality branches to 0x63bd9c84. With marker 1, mismatch reaches the original logger with format 0x63f818f4, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5186,8 +5186,8 @@
       {
         "tag": "uc_zoom_speed_type",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetZoomDriveSpeed (0x40dd) compares u32 at 0x644081c8 with u8 at message+0x08 at 0x63bd9ca6. Equality branches to 0x63bd9cb6. With marker 1, mismatch reaches the original logger with format 0x63f81934, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5231,8 +5231,8 @@
       {
         "tag": "ul_zoom_fixed_speed_denom",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetZoomDriveSpeed (0x40dd) compares u32 at 0x644081d0 with u32 at message+0x0d at 0x63bd9cf6. Equality branches to 0x63bd9d0a. With marker 1, mismatch reaches the original logger with format 0x63f819b7, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5240,8 +5240,8 @@
       {
         "tag": "ul_zoom_fixed_speed_num",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetZoomDriveSpeed (0x40dd) compares u32 at 0x644081cc with u32 at message+0x09 at 0x63bd9cce. Equality branches to 0x63bd9cde. With marker 1, mismatch reaches the original logger with format 0x63f81973, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5438,8 +5438,8 @@
       {
         "tag": "view_angle_type",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetViewAngleType (0x40de) compares u32 at 0x64408388 with u8 at message+0x08 at 0x63bd9db0. Equality branches to 0x63bd9dc4. With marker 1, mismatch reaches the original logger with format 0x63f81ab9, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
