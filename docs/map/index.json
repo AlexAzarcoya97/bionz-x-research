@@ -1766,7 +1766,8 @@
         "C51",
         "C52",
         "C53",
-        "C54"
+        "C54",
+        "C55"
       ],
       "inactive_claims": [
         "R06",
@@ -11981,6 +11982,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1790": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C55",
+        "file": "1790-avcam-main-yc-jpeg-request.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15143,6 +15153,9 @@
       "qemu-a6400"
     ],
     "1789-avcam-apsc-and-frame-size-crop.md": [
+      "qemu-a6400"
+    ],
+    "1790-avcam-main-yc-jpeg-request.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
