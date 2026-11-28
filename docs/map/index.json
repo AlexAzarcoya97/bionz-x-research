@@ -1618,8 +1618,8 @@
         "C23",
         "C25",
         "C28",
-        "C65",
-        "C66"
+        "C77",
+        "C78"
       ],
       "inactive_claims": []
     },
@@ -1691,8 +1691,8 @@
         "C20",
         "C22",
         "C23",
-        "C65",
-        "C66"
+        "C77",
+        "C78"
       ],
       "inactive_claims": []
     },
@@ -1793,8 +1793,9 @@
         "C68",
         "C69",
         "C70",
-        "C71"
-        "C73"
+        "C71",
+        "C72",
+        "C73",
         "C74",
         "C75",
         "C76"
@@ -11952,7 +11953,7 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C65",
+        "id": "C77",
         "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md",
         "status": "verified-offline"
       },
@@ -11967,7 +11968,7 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C66",
+        "id": "C78",
         "file": "0786-qemu-f01-packaged-fsys-media-flows.md",
         "status": "verified-offline"
       },
@@ -12178,12 +12179,6 @@
         "kind": "claim",
         "id": "C27",
         "file": "1803-avcam-forward-gamma-and-state-updates.md",
-    "E1810": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C29",
-        "file": "1810-avcam-still-raw-size-pairs-and-alignment.md",
         "status": "verified-offline"
       },
       {
@@ -12225,13 +12220,38 @@
         "kind": "claim",
         "id": "C71",
         "file": "1806-avcam-four-photographic-setting-boundaries.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1807": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C72",
+        "file": "1807-avcam-vph-packed-display-tables.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1809": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C73",
         "file": "1809-avcam-panorama-callback-results.md",
-[[claim]]
+        "status": "verified-offline"
+      }
+    ],
+    "E1810": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C29",
+        "file": "1810-avcam-still-raw-size-pairs-and-alignment.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C74",
         "file": "1810-avcam-still-raw-size-pairs-and-alignment.md",
         "status": "verified-offline"
@@ -15538,10 +15558,16 @@
     ],
     "1806-avcam-four-photographic-setting-boundaries.md": [
       "qemu-a6400"
+    ],
+    "1807-avcam-vph-packed-display-tables.md": [
+      "qemu-a6400"
+    ],
     "1808-avcam-bl-lens-transmit-path-to-uart1-dma.md": [
       "hardware-live"
     ],
     "1809-avcam-panorama-callback-results.md": [
+      "qemu-a6400"
+    ],
     "1810-avcam-still-raw-size-pairs-and-alignment.md": [
       "imaging-pipeline",
       "qemu-a6400"
