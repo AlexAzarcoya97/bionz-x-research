@@ -294,8 +294,8 @@
       {
         "page": "0xfc080000",
         "literal_loads": 27,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SyncSeq sensor timing. Direct BL at 0x6377D884 reaches 0x635C85F0. Original Mode-1 run writes 32-bit +0x028=0x00FFFFFC and +0x038=1,201,200. Preview +0x0F4 is 76,488 ticks with 15,621 us readout or 121,200 ticks with 15,000 us at 72 MHz. Non-preview clears +0x0F4. E0757 supplies separate model evidence for trigger delivery. Physical lock and jitter remain open. (E0778)",
         "auto": {
           "domain": "2B"
         }
@@ -339,8 +339,8 @@
       {
         "page": "0xfc0a0000",
         "literal_loads": 23,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "DfeTop core mask stores. Original 0x63CD84C6 and 0x63CD84D0 pass selectors <=24 to 32-bit writes of 1<<selector at +0x000 and +0x004 respectively (store PCs 0x637822B2 and 0x637822C2). Selector 25 leaves both untouched. E0757 models these addresses as W1S/W1C; the isolated CPU replay checks the firmware stores. (E0778)",
         "auto": {
           "domain": "2B"
         }
