@@ -8,6 +8,7 @@
 - **Deep review:** 67 of 190 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 186 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 188 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 186 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -224,7 +225,7 @@ Current knowledge:
 - **C95** `OFFLINE` Two native signed-frame methods compute center Manhattan distance and extent ratios. Two other routines compare the squared distances of unsigned rectangle centers using distinct input layouts. The 130 cases establish edge-independent arithmetic, output narrowing and strict distance ordering. ([E1832](../evidence/1832-avcam-frame-distance-ratios-and-rectangle-order.md))
 - **C96** `OFFLINE` Three original FACE preparation helpers clip overlapping regions with an extent floor of 26, shift input fields into working dimensions, and apply Q16 scale factors. The 334 native cases include signed negative centers, every shift from zero to seven, and rounding ties. ([E1833](../evidence/1833-avcam-face-region-clip-shift-and-scale.md))
 - **C97** `OFFLINE` Native signed 32-bit and 64-bit coefficient division rounds ties away from zero in the documented bias-safe domain. The matrix routine composes two signed halfword Q10 matrices, rounds ties toward positive infinity and writes nine signed words. The 399 calls include 729 ordered matrix stores. ([E1834](../evidence/1834-avcam-signed-color-rounding-and-matrix-composition.md))
-- **C98** `OFFLINE` Fourteen ordinary encoder report sites identify a local bit-rate conversion, unsigned size numerators, and signed quantizer differences. The 136 fixtures verify the operands at the reporter boundaries. ([E1836](../evidence/1836-avcam-encoder-bitrate-and-quality-fields.md))
+- **C98** `OFFLINE` Fourteen ordinary encoder report sites identify a local bit-rate conversion, unsigned size numerators, and signed quantizer differences. The 136 fixtures verify the operands at the reporter boundaries. The twelve quality formats also locate the SFRA tag (12 of 107 indexed formats). ([E1836](../evidence/1836-avcam-encoder-bitrate-and-quality-fields.md))
 - **C99** `OFFLINE` The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores. ([E1837](../evidence/1837-avcam-q8-color-gain-and-coefficient-rounding.md))
 - **C100** `OFFLINE` The indexed YDET routine contains a verified 40-word normalization and 32-byte output slice. The byte conversion selects the mode-1 table and total. A separate complete helper rebins 40 counts with two original routing and interpolation schedules. The replay covers 145 staged normalizations and 88 native helper returns. ([E1838](../evidence/1838-avcam-luminance-histogram-normalization-and-rebinning.md))
 - **C101** `OFFLINE` The scene-image aspect selector writes five fixed ratios or a supplied pair. The rectangle formatter produces two full-frame rectangles for the tested neighboring dimensions and centers and aligns the second rectangle for a 160-by-120 input. Verification covers 24 selector and 96 formatter returns. ([E1839](../evidence/1839-avcam-scene-aspect-ratios-and-rectangle-formatting.md))
@@ -242,6 +243,7 @@ Current knowledge:
 - **C113** `OFFLINE` The original YDET helper scores an inclusive window of cumulative luminance counts against two Q8 thresholds. The verified score ranges from zero to 256. ([E1852](../evidence/1852-avcam-ydet-cumulative-window-score.md))
 - **C114** `OFFLINE` Ten Still geometry selectors set dimensions and alignment. A separate FACE routine packs selected geometry fields into 24-byte records. ([E1853](../evidence/1853-avcam-still-extent-and-face-records.md))
 - **C115** `OFFLINE` One of 13 THM formats forwards three 64-bit values and a zero-extended marker byte from a proxy interlace record. ([E1854](../evidence/1854-avcam-thm-proxy-interlace-metadata.md))
+- **C116** `OFFLINE` The still-JPEG quantizer uses six size thresholds, a signed delta and two counters before bounding the new value. ([E1855](../evidence/1855-avcam-still-jpeg-quantizer-adjustment.md))
 
 Do not rely on:
 
@@ -252,6 +254,7 @@ Do not rely on:
 ## Record index (190 files)
 ## Record index (186 files)
 ## Record index (188 files)
+## Record index (186 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -459,3 +462,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1852](../evidence/1852-avcam-ydet-cumulative-window-score.md) |  | YDET cumulative-window score |  | Use Python with Unicorn 2.1.4. The independent membership script needs Capstone 5.0.7 and the corrected SQLite index with xrefs. Supply any extra ledger paths after the database to check overlaps. |
 | [E1853](../evidence/1853-avcam-still-extent-and-face-records.md) |  | Still extent selection and FACE record packing |  |  |
 | [E1854](../evidence/1854-avcam-thm-proxy-interlace-metadata.md) |  | THM proxy interlace metadata report |  |  |
+| [E1855](../evidence/1855-avcam-still-jpeg-quantizer-adjustment.md) |  | Still-JPEG quantizer adjustment |  | Run with Python and Unicorn 2.1.4. Membership uses Capstone 5.0.7 and the corrected SQLite index with xrefs. |

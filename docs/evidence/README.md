@@ -56,6 +56,7 @@ snapshot or its recorded test count.
 | [E1852](1852-avcam-ydet-cumulative-window-score.md) | 2026-11-29 | The original YDET helper scores an inclusive window of cumulative luminance counts against two Q8 thresholds. The verified score ranges from zero to 256. |
 | [E1853](1853-avcam-still-extent-and-face-records.md) | 2026-11-29 | Ten Still geometry selectors set dimensions and alignment. A separate FACE routine packs selected geometry fields into 24-byte records. |
 | [E1854](1854-avcam-thm-proxy-interlace-metadata.md) | 2026-11-29 | One of 13 THM formats forwards three 64-bit values and a zero-extended marker byte from a proxy interlace record. |
+| [E1855](1855-avcam-still-jpeg-quantizer-adjustment.md) | 2026-11-29 | The still-JPEG quantizer uses six size thresholds, a signed delta and two counters before bounding the new value. |
 | [E1833](1833-avcam-face-region-clip-shift-and-scale.md) | 2026-11-29 | Three original FACE geometry helpers establish the local overlap, dimension conversion and scale-update contracts. |
 | [E1832](1832-avcam-frame-distance-ratios-and-rectangle-order.md) | 2026-11-29 | Four original routines establish frame metrics and the direction of two rectangle-center comparisons. |
 | [E1837](1837-avcam-q8-color-gain-and-coefficient-rounding.md) | 2026-11-29 | Four original color routines establish Q8 gain composition, three-coefficient application, and two distinct rounded quotient results. |

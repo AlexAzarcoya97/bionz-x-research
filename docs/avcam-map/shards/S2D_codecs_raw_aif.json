@@ -139,8 +139,8 @@
       {
         "tag": "SFRA",
         "strings": 107,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1836 verifies 12 of 107 SFRA formats. Six target-size numerators use unsigned bytes and six quantizer differences use signed bytes. All twelve formats also carry RATECONTROL and OPTION.",
         "auto": {
           "domain": "2D"
         }
@@ -233,8 +233,8 @@
   },
   "functions": {
     "total": 95,
-    "unmapped": 93,
-    "located": 2,
+    "unmapped": 92,
+    "located": 3,
     "decompiled": 0,
     "spec_ready": 0,
     "entry_points": [

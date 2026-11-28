@@ -1931,6 +1931,7 @@
         "C113",
         "C114",
         "C115"
+        "C116"
       ],
       "inactive_claims": [
         "R06",
@@ -12792,6 +12793,12 @@
         "kind": "claim",
         "id": "C115",
         "file": "1854-avcam-thm-proxy-interlace-metadata.md",
+    "E1855": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C116",
+        "file": "1855-avcam-still-jpeg-quantizer-adjustment.md",
         "status": "verified-offline"
       }
     ],
@@ -16318,6 +16325,7 @@
       "qemu-a6400"
     ],
     "1854-avcam-thm-proxy-interlace-metadata.md": [
+    "1855-avcam-still-jpeg-quantizer-adjustment.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

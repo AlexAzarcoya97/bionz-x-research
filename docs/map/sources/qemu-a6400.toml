@@ -137,6 +137,7 @@ records = [
   "E1853",
   "E1852",
   "E1851",
+  "E1855",
   "E1833",
   "E1832",
   "E1837",
@@ -970,7 +971,7 @@ evidence = ["E1834"]
 id = "C98"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
-text = "Fourteen ordinary encoder report sites identify a local bit-rate conversion, unsigned size numerators, and signed quantizer differences. The 136 fixtures verify the operands at the reporter boundaries."
+text = "Fourteen ordinary encoder report sites identify a local bit-rate conversion, unsigned size numerators, and signed quantizer differences. The 136 fixtures verify the operands at the reporter boundaries. The twelve quality formats also locate the SFRA tag (12 of 107 indexed formats)."
 evidence = ["E1836"]
 
 [[claim]]
@@ -1088,6 +1089,12 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "One of 13 THM formats forwards three 64-bit values and a zero-extended marker byte from a proxy interlace record."
 evidence = ["E1854"]
+[[claim]]
+id = "C116"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The still-JPEG quantizer uses six size thresholds, a signed delta and two counters before bounding the new value."
+evidence = ["E1855"]
 
 [[frontier]]
 id = "F01"
