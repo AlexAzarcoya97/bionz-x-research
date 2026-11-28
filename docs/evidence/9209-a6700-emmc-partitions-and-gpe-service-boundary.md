@@ -6,6 +6,12 @@ access. Follows E9208 (boundary: the 73-packet GPE init is queued and the PE-syn
 `vmlinux.bin` (SHA-256 `bf878384...6da`), `av-cam.bin` (`d31bdf03...ad`), the initrd, and the
 local eMMC image built from `partinf.conf`.
 
+**Corrections (E9210).** The GPE handler is already registered by the 58-entry `def_inh`
+sweep; the missing step is the firmware-owned `ena_int` unmask, and task 1 blocks on the
+hwtimer timeout rather than on a missing registration (E9210 sections 1-5). The eMMC section
+is corrected in section 1a: only the 512-byte FAT boot sectors were missing, and the guest
+writes them to zero again after mounting.
+
 ## 1. eMMC image: nflasha3 and nflasha8 were zero
 
 The boot init mounts `/system` from `nflasha3` and `/cp` from `nflasha8`, but both mounts failed
@@ -38,6 +44,39 @@ After the patch the init script's own mounts succeed, and the guest shell report
 `sabin/`, `vmlinux.bin` and `wole_app.bin`. The `mount -t vfat /dev/nflasha3 /system` shell test
 returns `EBUSY` only because the init script has already mounted it. This removes the
 `/system`/`/cp` `EINVAL` lines from the boot log; it does not change the GPE boundary in section 2.
+
+### 1a. Correction (E9210): only the 512-byte boot sectors are missing, and the guest wipes them again
+
+> **Corrected by E9210.** The text above is preserved as the original record. E9210 section 9
+> established the following from a read-only forensic pass over the same image and overlays.
+
+- The image is not a zeroed-partition image. Only the **512-byte FAT boot sectors at LBA 0** of
+  `nflasha3` and `nflasha8` are zero; the partition bodies are byte-identical to
+  `images/nflasha3.bin` and `images/nflasha8.bin`, and `nflasha7`/`nflasha15` are identical in
+  full. Inspecting only the first bytes at a partition offset therefore reports "all zero" even
+  though the filesystem is present, which is why the original diagnosis sounded broader than it
+  was. The dd patch and the successful mounts above are corroborated by
+  `run-serial-mount-3` (UART log last written 17:56:04; its `mount` output names `/system`,
+  `/cp` and `/usr`).
+- The patch is **not durable across a raw boot**: after mounting both partitions, the guest
+  itself writes 512 zero bytes to sector 0 of each. This was reproduced in `run-p-son` over a
+  known-good backing (the overlay gained one 64 KiB cluster at each partition start, and only
+  bytes `0x000-0x1FF` differ from the source). The same raw boot of `emmc.img`
+  (`run-q-gpe-exec-2`) re-damaged the image at 17:56:23, 19 s after the successful mount log.
+- Practical rule: boot from a fresh qcow2 overlay of a known-good image, or re-apply the two
+  sectors before every raw run. `artifacts/a6700-boot/emmc-full.img` (SHA-256
+  `a35527844e76202507ba40e923e868a18f5e20bc343c027db98ccb14e0cdd36d`, byte-identical to the
+  earlier `run/emmc-run.img`) is that known-good image; `mdir` lists `av-cam.bin`,
+  `vmlinux.bin`, `sabin/` and the rest on `/system`, and `DGU.bin`, `cpapp-b.bin`,
+  `cpImg.dat`, `loader_spi.bin` and the rest on `/cp`.
+- The GPE findings of this record are not invalidated: av-cam executes from the host preload at
+  PA `0x401000000`, and no GPE/GIC observation reads `/system` or `/cp`.
+- The guest code that performs the sector-0 write is not identified; the
+  `AL_EMMC_SEQ ... Invalid refresh context CID` message makes the Sony eMMC refresh path a
+  hypothesis, not an established cause.
+
+See `artifacts/a6700-boot/analysis/emmc-image-forensics.md` for the full table, hashes and
+commands.
 
 ## 2. GPE command execution is now modelled (opt-in)
 
