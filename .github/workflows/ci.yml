@@ -26,19 +26,27 @@ jobs:
           LINUX='"ubuntu-latest"'
           WINDOWS='"windows-latest"'
           if [ -n "$RUNNER_STATUS_TOKEN" ]; then
-            RESP=$(curl -fsSL \
+            RESP_FILE=$(mktemp)
+            HTTP_CODE=$(curl -sS -o "$RESP_FILE" -w "%{http_code}" \
               -H "Authorization: Bearer $RUNNER_STATUS_TOKEN" \
               -H "Accept: application/vnd.github+json" \
-              "https://api.github.com/repos/${{ github.repository }}/actions/runners" || true)
-            if [ -n "$RESP" ]; then
-              if echo "$RESP" | jq -e '.runners[] | select(.status == "online" and (.labels | map(.name) | index("self-hosted") and index("Linux") and index("X64")))' >/dev/null; then
+              "https://api.github.com/repos/${{ github.repository }}/actions/runners" || echo "000")
+            echo "Runner API HTTP status: $HTTP_CODE"
+            if [ "$HTTP_CODE" = "200" ]; then
+              if jq -e '.runners[] | select(.status == "online" and (.labels | map(.name) | index("self-hosted") and index("Linux") and index("X64")))' "$RESP_FILE" >/dev/null; then
                 LINUX='["self-hosted", "Linux", "X64"]'
               fi
-              if echo "$RESP" | jq -e '.runners[] | select(.status == "online" and (.labels | map(.name) | index("self-hosted") and index("Windows") and index("X64")))' >/dev/null; then
+              if jq -e '.runners[] | select(.status == "online" and (.labels | map(.name) | index("self-hosted") and index("Windows") and index("X64")))' "$RESP_FILE" >/dev/null; then
                 WINDOWS='["self-hosted", "Windows", "X64"]'
               fi
+            else
+              echo "Runner API lookup did not return 200; falling back to GitHub-hosted runners."
             fi
+            rm -f "$RESP_FILE"
+          else
+            echo "RUNNER_STATUS_TOKEN not set; falling back to GitHub-hosted runners."
           fi
+          echo "Selected linux=$LINUX, windows=$WINDOWS"
           echo "linux=$LINUX" >> "$GITHUB_OUTPUT"
           echo "windows=$WINDOWS" >> "$GITHUB_OUTPUT"
 
