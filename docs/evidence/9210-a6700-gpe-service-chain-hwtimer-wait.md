@@ -413,6 +413,16 @@ errors, almost all `ModuleNotFoundError: unicorn`; that is an environment gap on
 host (missing test dependencies), not a regression, because the PR changes no code or test
 inputs. The docs-only CI job is green.
 
+**Correction (2026-11-28, review of PR #187):** the sentences above describe the first two commits
+of that PR only. The PR now also carries commit `42e93e5`, which adds about 470 lines of C device
+model to `emulators/qemu-a6700/hw/arm/sony-a6700.c` (opt-in `hwtimer-irq` and `adc-complete`
+properties, both default off), so "the PR changes no code" and "docs-only" no longer hold for it.
+The CI jobs listed here (unit suite, `knowledge_map`, status render) do not compile or boot QEMU.
+The build and boot receipts for that code (binary SHA-256 `6a561bf7…`, boot runs with and without
+a gdbstub, a savevm/loadvm roundtrip, an approving read-only diff review) are in
+[E9211](9211-a6700-hwtimer-model-and-refuted-registration-boundary.md). The ADC completion latency
+(1 us) is an assumption, not a captured value; the ADC block is not required for the boot progress.
+
 ## Commands and receipts
 
 ```sh
