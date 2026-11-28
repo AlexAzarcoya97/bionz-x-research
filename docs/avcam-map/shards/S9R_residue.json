@@ -884,8 +884,8 @@
       {
         "tag": "HDRLevel",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetHdrLevel (0x4017) compares u32 at 0x64407e38 with u8 at message+0x08 at 0x63bd6c94. Equality branches to 0x63bd6ca8. With marker 1, mismatch reaches the original logger with format 0x63f7d87a, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2288,8 +2288,8 @@
       {
         "tag": "StrobeMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStrobeMode (0x4021) compares u32 at 0x64408064 with u8 at message+0x08 at 0x63bd6d86. Equality branches to 0x63bd6d96. With marker 1, mismatch reaches the original logger with format 0x63f7d988, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2297,8 +2297,8 @@
       {
         "tag": "StrobeWirelessMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStrobeMode (0x4021) compares u32 at 0x64408068 with u8 at message+0x09 at 0x63bd6d9c. Equality branches to 0x63bd6db0. With marker 1, mismatch reaches the original logger with format 0x63f7d9bf, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2972,8 +2972,8 @@
       {
         "tag": "conv_lens",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetConvertLensMode (0x4018) compares u32 at 0x6440849c with u8 at message+0x08 at 0x63bd6cc8. Equality branches to 0x63bd6cdc. With marker 1, mismatch reaches the original logger with format 0x63f7d8af, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3827,8 +3827,8 @@
       {
         "tag": "iscn_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetIscnMode (0x401e) compares u32 at 0x64408460 with u8 at message+0x08 at 0x63bd6d50. Equality branches to 0x63bd6d64. With marker 1, mismatch reaches the original logger with format 0x63f7d952, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4358,8 +4358,8 @@
       {
         "tag": "sc_PShiftDrive",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPShiftDrive (0x4022) compares s8 at 0x64407e4b with s8 at message+0x08 at 0x63bd6ddc. Equality branches to 0x63bd6dec. With marker 1, mismatch reaches the original logger with format 0x63f7d9fe, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4439,8 +4439,8 @@
       {
         "tag": "scene",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetScnMode (0x401d) compares u32 at 0x64407d7c with u8 at message+0x08 at 0x63bd6cfe. Equality branches to 0x63bd6d0e. With marker 1, mismatch reaches the original logger with format 0x63f7d8e5, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4835,8 +4835,8 @@
       {
         "tag": "stl_mov_select",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetScnMode (0x401d) compares u32 at 0x64407d80 with u8 at message+0x09 at 0x63bd6d14. Equality branches to 0x63bd6d28. With marker 1, mismatch reaches the original logger with format 0x63f7d917, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5060,8 +5060,8 @@
       {
         "tag": "uc_PShiftTimeout",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPShiftDrive (0x4022) compares u8 at 0x64407e4e with u8 at message+0x09 at 0x63bd6df2. Equality branches to 0x63bd6e06. With marker 1, mismatch reaches the original logger with format 0x63f7da39, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
