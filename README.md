@@ -34,7 +34,7 @@ More mods, formats and per-build notes: [mods/README.md](mods/README.md).
 | `ZV-E10` | Touch menu by direct RAM injection verified on camera; Mod Loader untested |
 | `ILCE-7C` | Experimental `sony-a7c` QEMU machine and `mlv2 --target a7c` port ([E9203](docs/evidence/9203-ilce-7c-qemu-and-mlv2-port.md), [E9204](docs/evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md)) |
 | `ILCE-6600` · `ILCE-7M3` · `ILCE-7RM4A` | Reference profiles: symbols and USB IDs mapped offline, waiting for testers |
-| `ILCE-6700` (BIONZ XR) | Research only: its kernel boots on a new QEMU machine, mounts `/system` and `/cp`, reaches `CGL-VERSION` and the GPE init, and an opt-in GPE command model completes the PE sync; the GPE handler is registered but stays masked because task 1 waits on the unmodelled hwtimer IRQ ([E9210](docs/evidence/9210-a6700-gpe-service-chain-hwtimer-wait.md)); the hwtimer compare/IRQ contract is the next boundary |
+| `ILCE-6700` (BIONZ XR) | Research only: its kernel boots on a new QEMU machine, mounts `/system` and `/cp`, reaches `CGL-VERSION` and the GPE init, and an opt-in GPE command model completes the PE sync; the GPE handler is registered ([E9210](docs/evidence/9210-a6700-gpe-service-chain-hwtimer-wait.md)) and, with the opt-in `hwtimer-irq` model, task 1 proceeds, the GPE0 interrupt (INTID 54) is unmasked and the boot continues to userspace ([E9211](docs/evidence/9211-a6700-hwtimer-model-and-refuted-registration-boundary.md)); the firmware wait after GpeInit is the next boundary |
 
 Another Sony body? See [Adding a BIONZ X camera](docs/ADDING_A_BIONZX_CAMERA.md).
 
@@ -86,9 +86,9 @@ pip install -r requirements.txt
 python -m unittest discover -s tests -q
 ```
 
-The last recorded full offline suite had 2856 tests (2026-11-28, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
+The last recorded full offline suite had 2875 tests (2026-11-28, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=4a4e6d3ba63a)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=685bac4df677)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](https://raw.githubusercontent.com/ivica00/bionz-x-research/status-assets/avcam-status.svg) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 

@@ -109,7 +109,15 @@ records = [
   "E0780",
   "E0781",
   "E0782",
+  "E1784",
+  "E1785",
+  "E1786",
+  "E1787",
+  "E1788",
+  "E1789",
+  "E1790",
   "E0783",
+  "E0784",
   "E0761",
   "E0763",
   "E0762",
@@ -561,6 +569,55 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original Picture Effect and Shot Transition Store dispatch use a local flag helper that sets one byte at two distinct addresses. Movie Preview Init runs its original readiness check and format validators, with six stores for a valid matching format. A format change stops at the unresolved original update call."
 evidence = ["E0783"]
+
+[[claim]]
+id = "C49"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original calls use a ten-halfword rectangle record. JPG and Rcrt fills translate the result word before the second diagnostic. The 2,705 runs retain the rendering and logging boundaries."
+evidence = ["E1784"]
+
+[[claim]]
+id = "C50"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "160 original cases establish the local restore marker and the three byte and two halfword memory recall fields through the first logger boundary or normal return. The neighboring AF lock-on range command still reaches an unresolved policy call."
+evidence = ["E1785"]
+
+[[claim]]
+id = "C51"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The packaged ILCE-6400 image writes the selection word on the secondary CamPig front end and reads the secondary AIF W1/W2 and IIF SGC1 timing registers. Ten bounded cases distinguish the paired banks. The secondary timing writer and physical image geometry remain open."
+evidence = ["E1786"]
+
+[[claim]]
+id = "C52"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Eight original OSD setup replays verify forward and reverse stride deltas, last-row relocation and two successive read-modify-writes on one selected mode register. Completed physical scanout and the hardware meaning of the upper halfword remain open."
+evidence = ["E1787"]
+
+[[claim]]
+id = "C53"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original lookup permutation and packer cover 405 grid nodes with three ordered 32-bit writes per node. The gamma helper matched an independent integer interpolation model for 2,154 queries across three 96-point schedules. Physical image response and calibration provenance remain open."
+evidence = ["E1788"]
+
+[[claim]]
+id = "C54"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ILCE-6400 crop helper and the APS-C and frame-size checkers ran in 3,120 bounded cases. Two independently varied full-word settings and a cached byte distinguish primary and derived diagnostic operands. Setter updates remain external call boundaries."
+evidence = ["E1789"]
+
+[[claim]]
+id = "C55"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two exact indexed functions translate request format and channel selectors. The original registrar maps 0, 1, 2, 3 and 5 to 2, 0, 1, 3 and 6. The tester verifies six worker examples and ten geometries. The worker and registrar are credited only as evidence for these fields."
+evidence = ["E1790"]
 
 [[frontier]]
 id = "F01"
