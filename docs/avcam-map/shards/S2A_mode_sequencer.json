@@ -94,8 +94,8 @@
       {
         "tag": "RedEyeReductionMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetRedEyeReductionMode (0x4025) compares u32 at 0x64408070 with u8 at message+0x08 at 0x63bd6eb4. Equality branches to 0x63bd6ec8. With marker 1, mismatch reaches the original logger with format 0x63f7db25, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "2A"
         }
@@ -103,8 +103,8 @@
       {
         "tag": "RefocusPoint_X",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetMovieAFRefocusPoint (0x4122) compares u16 at 0x64408204 with u16 at message+0x08 at 0x63bd9984. Equality branches to 0x63bd9994. With marker 1, mismatch reaches the original logger with format 0x63f81644, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "2A"
         }
@@ -112,8 +112,8 @@
       {
         "tag": "RefocusPoint_Y",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetMovieAFRefocusPoint (0x4122) compares u16 at 0x64408206 with u16 at message+0x0a at 0x63bd99a0. Equality branches to 0x63bd99b4. With marker 1, mismatch reaches the original logger with format 0x63f8167f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "2A"
         }
@@ -148,8 +148,8 @@
       {
         "tag": "rev_af_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAfMode (0x402a) compares u32 at 0x64408178 with u8 at message+0x09 at 0x63bd75b2. Equality branches to 0x63bd75c6. With marker 1, mismatch reaches the original logger with format 0x63f7e527, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "2A"
         }
