@@ -223,7 +223,7 @@
         "page": "0xf3441000",
         "literal_loads": 5,
         "state": "LOCATED",
-        "notes": "VPH ch52 0xF3441280 4K UYVY HDMI (E0715, E0755)",
+        "notes": "Original VPH OSD stride calls at 0x63A47FFA and 0x63A48028 select 0xF3441348 and 0xF34413C8. The bounded CPU replay verifies two ordered 32-bit RMWs that replace low then high halfword with signed stride-derived deltas truncated to 16 bits. Physical effect of the upper halfword remains open. (E1787) Earlier evidence: VPH ch52 0xF3441280 4K UYVY HDMI (E0715, E0755)",
         "auto": {
           "domain": "2E"
         }
