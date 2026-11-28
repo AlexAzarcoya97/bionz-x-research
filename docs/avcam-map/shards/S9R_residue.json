@@ -803,8 +803,8 @@
       {
         "tag": "ExGammaTableOn",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExGammaTableControl (0x40f0) compares u32 at 0x64407f08 with u8 at message+0x08 at 0x63bda3c6. Equality branches to 0x63bda3d6. With marker 1, mismatch reaches the original logger with format 0x63f822c8, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -848,8 +848,8 @@
       {
         "tag": "ForceCapLevelOn",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetForceCapLevelControl (0x40ed) compares u32 at 0x64407f00 with u8 at message+0x08 at 0x63bda320. Equality branches to 0x63bda334. With marker 1, mismatch reaches the original logger with format 0x63f82210, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3557,8 +3557,8 @@
       {
         "tag": "focus_infinity",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetFocusInfinity (0x40e9) compares u8 at 0x644080fc with u8 at message+0x08 at 0x63bda054. Equality branches to 0x63bda068. With marker 1, mismatch reaches the original logger with format 0x63f81de2, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3989,8 +3989,8 @@
       {
         "tag": "movie_af_drive_speed",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetMovieAfDriveSpeed (0x40ea) compares u32 at 0x644081e4 with u8 at message+0x08 at 0x63bda088. Equality branches to 0x63bda09c. With marker 1, mismatch reaches the original logger with format 0x63f81e1d, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4187,8 +4187,8 @@
       {
         "tag": "pre_af",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPreAf (0x40e8) compares u32 at 0x644081e0 with u8 at message+0x08 at 0x63bda020. Equality branches to 0x63bda034. With marker 1, mismatch reaches the original logger with format 0x63f81daf, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4223,8 +4223,8 @@
       {
         "tag": "push_auto_focus_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPushAutoFocusMode (0x40e6) compares u32 at 0x64408180 with u8 at message+0x08 at 0x63bd9fb8. Equality branches to 0x63bd9fcc. With marker 1, mismatch reaches the original logger with format 0x63f81d2f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4763,8 +4763,8 @@
       {
         "tag": "stepzoom_ring_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStepZoomMode (0x40e7) compares u32 at 0x644081d4 with u8 at message+0x08 at 0x63bd9fec. Equality branches to 0x63bda000. With marker 1, mismatch reaches the original logger with format 0x63f81d70, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4772,8 +4772,8 @@
       {
         "tag": "still_af_sensibility",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStillAFSensibility (0x40e5) compares u32 at 0x644081b0 with u8 at message+0x08 at 0x63bd9f84. Equality branches to 0x63bd9f98. With marker 1, mismatch reaches the original logger with format 0x63f81cee, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5267,8 +5267,8 @@
       {
         "tag": "us_ForceCapLevel",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetForceCapLevel (0x40ee) compares u16 at 0x64407f04 with u16 at message+0x08 at 0x63bda35a. Equality branches to 0x63bda36e. With marker 1, mismatch reaches the original logger with format 0x63f8224c, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5276,8 +5276,8 @@
       {
         "tag": "us_ForceCapLevelID",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetForceCapLevelID (0x40ef) compares u16 at 0x64407f06 with u16 at message+0x08 at 0x63bda392. Equality branches to 0x63bda3a6. With marker 1, mismatch reaches the original logger with format 0x63f82289, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
