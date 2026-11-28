@@ -438,8 +438,8 @@
       {
         "page": "0xf3120000",
         "literal_loads": 19,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "SGC1 status acknowledgment word. Original call at 0x6375B0B0 reaches Thumb 0x6375A9D0 and writes the caller word at +0x48 (PC 0x6375A9D2). E0569 records original firmware acknowledging bit 0 under QEMU IRQ 35. The bounded replay checks width, address, and write value only. (E0775)",
         "auto": {
           "domain": "2C"
         }
@@ -456,8 +456,8 @@
       {
         "page": "0xf3122000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "MIF selector 0. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). Value encoding verified on two synthetic records; physical field meanings remain open. (E0775)",
         "auto": {
           "domain": "2C"
         }
@@ -465,8 +465,8 @@
       {
         "page": "0xf3123000",
         "literal_loads": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "MIF selector 1. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). E0695's +0x000 write is a separate observation. (E0775)",
         "auto": {
           "domain": "2C"
         }
