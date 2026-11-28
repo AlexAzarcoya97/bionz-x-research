@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56363,
-    "located": 16,
+    "unmapped": 56356,
+    "located": 19,
     "decompiled": 399,
-    "spec_ready": 4,
+    "spec_ready": 8,
     "entry_points": []
   },
   "notes": [

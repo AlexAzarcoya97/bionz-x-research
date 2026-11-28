@@ -31,6 +31,8 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1827](1827-avcam-display-field-snapshots-and-mode-record.md) | 2026-11-29 | Two display snapshots and a nine-byte mode record have verified local original producer paths. |
+| [E1826](1826-avcam-frame-containment-distance-and-placement.md) | 2026-11-29 | Four original subject-frame methods establish inclusive edge membership, center distance and bounded placement. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
