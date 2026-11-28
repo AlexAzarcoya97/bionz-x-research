@@ -1817,7 +1817,9 @@
         "C91",
         "C92",
         "C93",
-        "C94"
+        "C94",
+        "C95",
+        "C96"
       ],
       "inactive_claims": [
         "R06",
@@ -12459,6 +12461,24 @@
         "status": "verified-offline"
       }
     ],
+    "E1832": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C95",
+        "file": "1832-avcam-frame-distance-ratios-and-rectangle-order.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1833": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C96",
+        "file": "1833-avcam-face-region-clip-shift-and-scale.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15823,6 +15843,12 @@
       "qemu-a6400"
     ],
     "1831-avcam-signed-frame-membership-sizing-and-placement.md": [
+      "qemu-a6400"
+    ],
+    "1832-avcam-frame-distance-ratios-and-rectangle-order.md": [
+      "qemu-a6400"
+    ],
+    "1833-avcam-face-region-clip-shift-and-scale.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
