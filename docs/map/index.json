@@ -15825,6 +15825,9 @@
     "1831-avcam-signed-frame-membership-sizing-and-placement.md": [
       "qemu-a6400"
     ],
+    "1835-avcam-1a-f2a-clock-group-units-and-banks.md": [
+      "qemu-a6400"
+    ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
     ],
