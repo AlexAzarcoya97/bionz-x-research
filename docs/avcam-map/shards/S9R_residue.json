@@ -380,8 +380,8 @@
       {
         "tag": "Calc",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Original FC/aed/result_calculator.cpp reports at 0x63b02c16 and 0x63b02da6 forward exact beta values and start-result operands to 0x63b1d2ec. Both format paths were replayed. E1804.",
         "auto": {
           "domain": "9R"
         }
@@ -4700,8 +4700,8 @@
       {
         "tag": "startCalc",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Original call at 0x63b02da6 reports A and S words plus six record floats widened into 8-byte-aligned binary64 stack slots with format 0x63f6f351. E1804.",
         "auto": {
           "domain": "9R"
         }
@@ -5258,8 +5258,8 @@
       {
         "tag": "updateResultByBeta",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Original call at 0x63b02c16 widens binary32 beta scale, gain and low/high-limit inputs to four ordered binary64 stack operands with format 0x63f6f304. E1804.",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56363,
+    "unmapped": 56357,
     "located": 16,
     "decompiled": 399,
-    "spec_ready": 4,
+    "spec_ready": 10,
     "entry_points": []
   },
   "notes": [

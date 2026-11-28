@@ -31,6 +31,10 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1806](1806-avcam-four-photographic-setting-boundaries.md) | 2026-11-29 | Movie Format, Capture Mode, AF Mode and Focus Hold reach original local branches and known callees. All four retain their earlier command maturity. |
+| [E1805](1805-avcam-cc-matrix-composition-and-gains.md) | 2026-11-29 | Three original color-matrix functions implement signed composition and independent axis gains, including exact in-place output. |
+| [E1804](1804-avcam-subject-result-calculator-reports.md) | 2026-11-29 | Two original report calls supply three distinct diagnostic tags and preserve floating-point signs and argument order. |
+| [E1803](1803-avcam-forward-gamma-and-state-updates.md) | 2026-11-29 | The original 96-word resampler and the signed and unsigned fixed-point updates match independent arithmetic, including word wraparound. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
