@@ -29,8 +29,8 @@
       {
         "tag": "ABB",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Single string 0x63f5579d \"[ABB][RSW][ERR][SetRswConfigExecGard] Err Param\". In the function at 0x639e9152 (62 bytes), LDR r0 at 0x639e9174 loads the PC-relative literal at 0x639e918c and ADD r0,pc at 0x639e9176 resolves r0 to 0x63f5579d. BL at 0x639e9178 calls the stub log helper 0x63c154f4. It is preceded by BL 0x639ed280 at 0x639e9162 and BL 0x63d65a0e at 0x639e9170 (r3=0x1001, r2=0 stored at [sp]); the function then returns r0=0x1001 (MOVW at 0x639e917c). The entry path CMP r3,#2 / BLS at 0x639e9154/0x639e9156 (r3 loaded by LDR r3,[r1] at 0x639e9150, before the PUSH) returns 0 for r3 <= 2 (unsigned). Not established: what RSW/ABB stand for, the meaning of 0x1001, what the callees at 0x639ed280 and 0x63d65a0e do, and the function's name or callers.",
         "auto": {
           "domain": "9R"
         }
@@ -38,8 +38,8 @@
       {
         "tag": "ACTSENS_R_I",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two strings: 0x63f5efa1 \"[ACTSENS_R_I]: %s %d accel x[%06d],y[%06d],z[%06d]\" and 0x63f5efd4 \"[ACTSENS_R_I]: %s %d gyro x[%06d],y[%06d],z[%06d]\". Accel: in the function at 0x63a615f2 (end 0x63a616c8), LDR r3 at 0x63a616a2 loads literal 0x63a616c4 and ADD r3,pc at 0x63a616aa resolves it to 0x63f5efa1; the function-name literal 0x63a616c0 (LDR at 0x63a6168e, ADD at 0x63a61698) resolves to 0x63f5ef87 \"api_get_acc_act_sens_rsrc\". The call is BL 0x63a6137c at 0x63a616b2 with r0=0x197, r1=0, r2=4, name string at [sp], 0x374 at [sp,#4], then three sxth values at [sp,#8..#0x10]. It is reached when the byte at [r3,#0xc7] has bit 0 set (TST at 0x63a61688, BEQ to 0x63a616b6). Gyro: in the function at 0x63a616f2 (end 0x63a617c0), LDR r3 at 0x63a6178a loads literal 0x63a617ac and ADD at 0x63a61792 resolves to 0x63f5efd4; name literal 0x63a617a8 (LDR at 0x63a61776, ADD at 0x63a61780) resolves to 0x63f5f006 \"api_get_gyro_act_sens_rsrc\"; BL to 0x63a6137c follows with the same r0/r1/r2 and 0x3b6 at [sp,#4]; gated by TST.w r3,#2 at 0x63a61770. The accel function also computes three halfwords from masked (0xfff0) inputs and signed byte coefficients at struct offsets 0xb4..0xbc and stores them through r0 (STRH at 0x63a6164c, 0x63a61666, 0x63a61682). Not established: what struct r3 points to, the meaning of 0x197, 0x374 and 0x3b6, whether 0x63a6137c is a logger (it is variadic and calls 0x635dd4ac) or what ACTSENS_R_I abbreviates, and the callers.",
         "auto": {
           "domain": "9R"
         }
@@ -47,8 +47,8 @@
       {
         "tag": "AED",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Three strings, all passed with a source-file path string by BL 0x63b1d2ec. (1) 0x63f6f28b \"[AED][calcScalingRegion] cx < 0 or cy < 0 !!\" in the function at 0x63b02334 (end 0x63b02580): LDR r2 at 0x63b02372 loads literal 0x63b0256c, ADD r2,pc at 0x63b02376 resolves to the string; r1 (literal 0x63b02568, ADD at 0x63b02374) resolves to 0x63f6f270 \"FC/aed/region_provider.cpp\"; r0=0x127 (MOVW at 0x63b0236e); BL at 0x63b02378. (2) 0x63f6f2b8 \"[AED][calcScalingRegion] invalid priority (=0)\" in the same function: LDR r2 at 0x63b02512 loads literal 0x63b0257c, ADD at 0x63b02516; r1 = 0x63f6f270 again (literal 0x63b02578, ADD at 0x63b02514); r0=0x152; BL at 0x63b02518; reached when CBZ r3 at 0x63b02500 sees zero. (3) 0x63f6f3e3 \"[AED] Not Match Search Result Num!\" in the function at 0x63b03a2c (end 0x63b03a6c): LDR r2 at 0x63b03a3a loads literal 0x63b03a68, ADD at 0x63b03a3e; r1 (literal 0x63b03a64) resolves to 0x63f6f3c6 \"FC/aed/search_controller.cpp\"; r0=0xbe; BL 0x63b1d2ec at 0x63b03a40, then BL 0x63b1abb4 and tail B.W 0x63d97f74; taken when the byte at [r0] is zero (CBNZ at 0x63b03a34 skips it). Not established: what AED expands to, what 0x63b1d2ec does with its arguments (assert or log), the meaning of 0x127, 0x152 and 0xbe, and the callers.",
         "auto": {
           "domain": "9R"
         }
@@ -74,8 +74,8 @@
       {
         "tag": "AFmap",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Three strings, all printed through the log helper 0x63763eb4 (r0=3 at each call; the [TRK] prefix is part of the string text; Phase 0 shows 188 callers of this helper): 0x63eebe17 \"[TRK]: [AFmap] Unexpected Interruption : %d\", 0x63eebe43 \"[TRK]: [AFmap] CallBackFunc is NULL\", 0x63eebe67 \"[TRK]: [AFmap] CB Message Alloc Error\". Sites (LDR r1 at, literal, ADD r1,pc at): Unexpected Interruption in the function at 0x6376428a: LDR 0x63764294 / literal 0x637642d0 / ADD 0x63764298, and LDR 0x6376429c / literal 0x637642d4 / ADD 0x637642a0 (both resolve to the same string), BL 0x63763eb4 at 0x637642a2; and in the function at 0x637642de: LDR 0x637642e8 / literal 0x63764328 / ADD 0x637642ec, BL at 0x637642ee. CallBackFunc is NULL: LDR 0x637642c2 / literal 0x637642d8 / ADD 0x637642c6 and LDR 0x6376431a / literal 0x6376432c / ADD 0x6376431e, each followed by a tail B.W 0x63763eb4, reached when CBZ r0 (0x637642b4, 0x6376430c) sees the result of BL 0x63cd3032 as zero (otherwise BLX r0). CB Message Alloc Error: LDR 0x637643fe / literal 0x63764444 / ADD 0x63764402 in the function at 0x6376433c, and LDR 0x6376445a / literal 0x63764494 / ADD 0x6376445e in the function at 0x63764448, after BL 0x63763f3c (r1=8) returns zero. In the function at 0x6376428a, CMP r2,#0x10 / BEQ at 0x6376428c (r2 loaded by LDR r2,[r0,#4] at 0x63764288, before the PUSH) skips the log when [r0,#4]==0x10; in the function at 0x637642de the log is skipped when [r0,#4] is 0x10 or 0x20 (r2 loaded by LDR r2,[r0,#4] at 0x637642dc; CMP/BEQ at 0x637642e0/0x637642e4). Not established: what AFmap means (AF map), what the callback or message objects are, the roles of 0x63cd3032, 0x63cd2fc6 and 0x63763f3c, and the callers.",
         "auto": {
           "domain": "9R"
         }
