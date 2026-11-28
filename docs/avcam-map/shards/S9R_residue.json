@@ -1848,7 +1848,7 @@
         "tag": "RG",
         "strings": 39,
         "state": "LOCATED",
-        "notes": "Four shared frame, second, minute and hour formats of 39 identify zero-extended record bytes +0x0c through +0x0f. The original preparation is common to TCUB and RG. E1845.",
+        "notes": "E1845 and this supplement verify eight distinct shared frame, second, minute and hour formats of 39. The plain formats take four consecutive zero-extended bytes through r6+0x0c or r4+0x18. The dash formats take bytes at SP+0x14..0x17. Remaining formats are outside this proof. E1846.",
         "auto": {
           "domain": "9R"
         }
@@ -2334,7 +2334,7 @@
         "tag": "TCUB",
         "strings": 74,
         "state": "LOCATED",
-        "notes": "Four shared frame, second, minute and hour formats of 74 identify zero-extended record bytes +0x0c through +0x0f. The original preparation is common to TCUB and RG. E1845.",
+        "notes": "E1845 and this supplement verify eight distinct shared frame, second, minute and hour formats of 74. The plain formats take four consecutive zero-extended bytes through r6+0x0c or r4+0x18. The dash formats take bytes at SP+0x14..0x17. Remaining formats are outside this proof. E1846.",
         "auto": {
           "domain": "9R"
         }

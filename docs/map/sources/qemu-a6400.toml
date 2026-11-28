@@ -120,6 +120,7 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1846",
   "E1845",
   "E1844",
   "E1843",
@@ -994,6 +995,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Four original timecode reports pass the zero-extended frame, second, minute and hour bytes from a staged record. The same four distinct formats carry both TCUB and RG. Twelve checks establish operand routing at logger entry."
 evidence = ["E1845"]
+
+[[claim]]
+id = "C108"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four additional shared TCUB/RG formats read timecode bytes from a stack record. A second caller for the earlier four formats reads a distinct record layout. Twenty-four fixtures distinguish eight formats across three caller groups when combined with E1845."
+evidence = ["E1846"]
 
 [[frontier]]
 id = "F01"
