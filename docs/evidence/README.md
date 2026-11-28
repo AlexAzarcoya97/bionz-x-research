@@ -35,6 +35,10 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1883](1883-avcam-reverse-translation-of-camera-build-findings.md) | 2026-11-29 | Reverse translation carries 635 of 672 Open Gate camera-build addresses into the av-cam map. All 186 checkable code translations have identical string references, and E0722's canvas table lands on E0578's address. |
+| [E1882](1882-avcam-indirect-call-edges-and-missed-function-starts.md) | 2026-11-29 | 19,058 indirect call edges (2,274 pointer tables, 96–97 % consistent across builds) reach 4,988 isolated av-cam functions. 7,679 table targets show that the catalogue misses function starts. |
+| [E1881](1881-avcam-cross-build-address-translation.md) | 2026-11-29 | `avcam_xbuild` pairs 51,387 of 58,144 functions between `90d515cf…` and the camera's `dd8f8d0c…`, with 285/285 held-out command handlers and five live BLX targets confirmed. |
+| [E1880](1880-avcam-live-service-table-irq-routing-and-build-identity.md) | 2026-11-28 | The physical camera runs av-cam build `dd8f8d0c…`, not the indexed `90d515cf…`. 202 live service-table words match `liro.ko` relocations with no mismatch, and LIRO forwards 95 IRQ lines to av-cam. |
 | [E1842](1842-avcam-local-distortion-coordinate-arithmetic.md) | 2026-11-29 | Three indexed functions contain verified point scaling, inclusive extents and midpoint-dependent corner ordering. |
 | [E1843](1843-avcam-subject-box-trim-and-face-working-geometry.md) | 2026-11-29 | Two complete routines and one bounded coordinate-scaling slice establish ordinary subject-box and FACE working geometry. |
 | [E1844](1844-avcam-exposure-metering-coordinate-caps.md) | 2026-11-29 | An original EC metering slice caps four image coordinates to width minus one and height minus one, then checks their ordering. |

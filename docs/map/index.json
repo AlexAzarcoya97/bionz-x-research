@@ -381,6 +381,29 @@
       ],
       "inactive_claims": []
     },
+    "dev.liro-avcam": {
+      "area": "hardware-live",
+      "name": "LIRO bridge to the running av-cam image",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "liro.ko",
+        "ORIL service table",
+        "0x635c60d8",
+        "dd8f8d0c"
+      ],
+      "anchor": "hardware-live.md#dev-liro-avcam",
+      "active_claims": [
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "C49"
+      ],
+      "inactive_claims": []
+    },
     "dev.gpio-buspower": {
       "area": "hardware-live",
       "name": "GPIO and USB bus-power drivers",
@@ -610,7 +633,8 @@
       "anchor": "hardware-live.md#sys-camera-memory",
       "active_claims": [
         "C18",
-        "C34"
+        "C34",
+        "C43"
       ],
       "inactive_claims": []
     },
@@ -12613,6 +12637,84 @@
         "status": "verified-offline"
       }
     ],
+    "E1880": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C43",
+        "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C44",
+        "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C45",
+        "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C46",
+        "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1881": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C46",
+        "file": "1881-avcam-cross-build-address-translation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C47",
+        "file": "1881-avcam-cross-build-address-translation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C49",
+        "file": "1881-avcam-cross-build-address-translation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1882": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C47",
+        "file": "1882-avcam-indirect-call-edges-and-missed-function-starts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C48",
+        "file": "1882-avcam-indirect-call-edges-and-missed-function-starts.md",
+        "status": "inference"
+      }
+    ],
+    "E1883": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C49",
+        "file": "1883-avcam-reverse-translation-of-camera-build-findings.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -16023,6 +16125,18 @@
     ],
     "1846-avcam-secondary-timecode-report-fields.md": [
       "qemu-a6400"
+    ],
+    "1880-avcam-live-service-table-irq-routing-and-build-identity.md": [
+      "hardware-live"
+    ],
+    "1881-avcam-cross-build-address-translation.md": [
+      "hardware-live"
+    ],
+    "1882-avcam-indirect-call-edges-and-missed-function-starts.md": [
+      "hardware-live"
+    ],
+    "1883-avcam-reverse-translation-of-camera-build-findings.md": [
+      "hardware-live"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
