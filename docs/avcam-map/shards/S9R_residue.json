@@ -641,8 +641,8 @@
       {
         "tag": "DepthMap",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Thumb 0x63b2d538 owns all three tagged invalid parameter sites and the local configuration update. The r0 record holds u32 mode/scale/aspect at +0/+4/+8, a word at +0xc copied into the selected mode record, a locally unused word read at +0x10, and eight copied bytes at +0x14. Disabled or zero mode clears both selection words and returns zero. Modes 1/2 accept scale/aspect 0..2, write the selected mode record and copy eight bytes through actual ARM 0x63ab8098. Invalid scale/aspect/mode diagnostics use one-shot latch 0x6449a977 masks 1/2/4 and return 1 after a normal logger return. Sixteen cases cover valid, disabled, first diagnostic boundary and already-latched failures. The first-call logger body and effects remain open. (E0776)",
         "auto": {
           "domain": "9R"
         }
@@ -1964,8 +1964,8 @@
       {
         "tag": "SFD_IN_A_SAMPLE",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Both tagged methods are covered. Thumb 0x63653994 zeros object u32 +4/+8 and bytes +0x10 through +0x27 while preserving +0x0c. Thumb 0x636539ec receives r0=object, r1/r2=input words and uses native table at 0x63ddde80: (1,1) -> (5,4004), (4,1) -> (5,8008). It writes +4/+8 only on exact match and forwards input/stored output to the typed logger. Ten fixtures reach both format sites and return via existing logger suppression. Logger transport, singleton construction and sample transformation remain separate dependencies. (E0776)",
         "auto": {
           "domain": "9R"
         }
@@ -3098,8 +3098,8 @@
       {
         "tag": "ddl_idt_fopd_rcraw_calc_sgc",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Thumb 0x63767ec8 consumes r0 packed unsigned low/high halfwords (W,H), r1 rate and r2 writable 12-byte result. Let S=(floor(W / divisor)-1) modulo 65536, divisor 2 for rate=2 and 4 otherwise. After an invalid-rate diagnostic for any rate except 2/4, normal continuation stores six little-endian u16 words (S, H+(S<=15), 0, 0, S, H-1), reduced modulo 65536, and returns zero. Valid rates execute through return. Invalid rates reach the original logger with exact format and rate before any output store. The diagnostic logger is a delegated dependency. (E0776)",
         "auto": {
           "domain": "9R"
         }
