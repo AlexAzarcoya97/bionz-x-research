@@ -120,6 +120,7 @@ records = [
   "E1805",
   "E1804",
   "E1803",
+  "E1807",
   "E1802",
   "E1801",
   "E1800",
@@ -743,6 +744,12 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Twenty-eight local CPU cases trace four photographic settings. The movie-format mapper covers six ordinal values and two variants. AF Mode and Focus Hold share an unresolved release helper. The Capture Mode case ends at the first downstream helper."
 evidence = ["E1806"]
+[[claim]]
+id = "C72"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original VPH lookup loops read 128 halfwords from each packed table. A setup function inserts three 33-entry tables into 11-bit fields. The inner loops matched 768 reads and 396 read-modify-write pairs. With successful coordination supplied as a fixture, six independent caller runs verified direct copying and saturating addition of two banks."
+evidence = ["E1807"]
 
 [[frontier]]
 id = "F01"

@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 | [E1805](1805-avcam-cc-matrix-composition-and-gains.md) | 2026-11-29 | Three original color-matrix functions implement signed composition and independent axis gains, including exact in-place output. |
 | [E1804](1804-avcam-subject-result-calculator-reports.md) | 2026-11-29 | Two original report calls supply three distinct diagnostic tags and preserve floating-point signs and argument order. |
 | [E1803](1803-avcam-forward-gamma-and-state-updates.md) | 2026-11-29 | The original 96-word resampler and the signed and unsigned fixed-point updates match independent arithmetic, including word wraparound. |
+| [E1807](1807-avcam-vph-packed-display-tables.md) | 2026-11-29 | Original display code reads two packed tables and updates three 11-bit table fields in interleaved order. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
