@@ -94,6 +94,14 @@ failures against a baseline run on the unchanged tree.
   at 260 s. The firmware does not re-arm the OSD channel for a static screen.
 - `cxd90014-gpio` `pulse-us`: pin IRQ pulse width. `sony-a6000` uses 1 ms.
 - `cxd90014-adc`: a per-channel idle level for the ILCE-6000 mode-dial ladders.
+- `dmp-smaph-s30` `long-sublists`, `threads`, `async` (2026-11-28 GPU update below): the
+  sub-list call length, host shading threads and a worker thread. Defaults: off, 1, off.
+- For the simulated still capture (last update below), all default off or empty and set
+  by `sony-a6000` only with `still-capture=on`: `cxd90014-gpio` `latch-readback`,
+  `rising-only`, `rearm-pulse` (and a read counter for board models); `cxd90014-sio`
+  `done-us`, `done-byte-us`; `cxd90014-vph` `uyvy-by-shape`; `dmp-smaph-s30` `tex-yuv422`,
+  `shader-accum-bank`; `cxd90014-sa` gets a command hook (`cxd90014_sa_set_command_hle`)
+  that is unused unless a board installs a handler.
 
 ## Boundaries
 
@@ -233,4 +241,192 @@ acknowledged 666,725 and 2,118 times.
   1 ms; a second edge of the same pin inside that time is not a new interrupt.
 - No still capture, EVF, lens or movie behaviour is claimed. A synthetic NAND was not
   tested with this change.
+- These are emulator observations. Nothing was run on a camera for this update.
+
+## Update 2026-11-28: GPU sub-list length, shading threads, worker thread
+
+Contributor: `Kagander`, from [Kagander/a6k-emulator](https://github.com/Kagander/a6k-emulator)
+like the update above, ported to this repository's QEMU 11.1.3 tree. The changes are hunks
+of `emulators/a6000/patches/qemu-v11.1.3-sony-a6000.patch` against the shared
+`hw/display/dmp_smaph.c` and `dmp_shader.c`; nothing under `emulators/qemu-a6400/` changes.
+
+| Change | Gate |
+|---|---|
+| A P3D sub-list call (`header & 1`) takes its length as `header >> 3` instead of `(header >> 3) & 0x1ff`. | property `long-sublists`, default off; `sony-a6000` sets on |
+| Triangle draws covering at least 32768 pixels are shaded by several host threads, each over its own band of rows and running every primitive in order. | property `threads`, default 1; `sony-a6000` sets 4 |
+| PSC fill, PPF and P3D list jobs run on a worker thread in submission order; the kick snapshots the registers, and completion sets the status bit and the IRQ from a bottom half. Reset and migration `pre_save` wait for queued jobs. | property `async`, default off, also on `sony-a6000` |
+| The shader interpreter's X and Y register banks hold the 16 writable registers; reads of registers 16..255 come from the constant file. | none (see Boundaries) |
+| A texture is mapped to host memory once per draw (per band) instead of one address-space read per texel; non-RAM textures still go through the address space. | none (see Boundaries) |
+| The per-draw texture LOD state moved from the device state to a per-thread structure. The old fields stay in the device state and the migration stream, unused. | none |
+
+`sony-a6000` sets its two values as machine defaults (`compat_props`), so
+`-global dmp-smaph-s30.NAME=VALUE` overrides them. The board gives the GPU the id `gpu`.
+
+### Inputs and builds
+
+Same updater (`vmlinux.bin` SHA-256 `1ad249a2…5053`). Two NANDs from the contributor's own
+camera, neither published: the provisioned one of the update above (first-boot dialog),
+and a working copy with [DoomCam](https://github.com/EfelerGibi/A6000-DOOM)
+(`com.doomcam`, release `DoomCam.apk`) installed earlier, in the contributor's fork,
+through Sony-PMCA-RE over `tools/pmca-socket/`. The DoomCam runs used an SD image holding
+Freedoom Phase 1 (`-drive if=sd,format=raw,snapshot=on`). No APK, WAD, NAND or card image
+is part of this change.
+
+Builds of QEMU 11.1.3 on macOS (Apple Silicon), staged by `emulators/a6000/setup-qemu.sh`
+from a clean checkout: **base** (this repository with the update above, before this
+change) and **gpu** (this change). All runs used `nand-snapshot=on` on a copy of the NAND
+and QMP `send-key` / `screendump`.
+
+### What was observed
+
+Regression pass, provisioned NAND, `-icount shift=0,sleep=on`, one run per column, in
+parallel: boot, `ret`, `s` held 3 s, `m`, `dot`, `bracket_right`, `m`, `f`, `f`, `p`, with
+a screendump after each step (9 in all).
+
+| Screendump | base | gpu, `long-sublists=off threads=1` | gpu (defaults) | gpu, `async=on` |
+|---|---|---|---|---|
+| Boot dialog, MENU page 1, page 2 after the dial, cursor after the wheel, Fn menu, Playback "No memory card" (6 dumps) | same MD5 in all four | | | |
+| Area screen after `ret` | differed between two runs of the same build | | | |
+| Shooting screen, after the half press and after leaving MENU (2 dumps) | one of the same two images in every column; which one varied between runs of the same build | | | |
+
+DoomCam, working NAND, `-icount shift=0,sleep=on`: `m` (the menu opens on the Application
+tab), `ret` (Application List), `ret` on the Doom tile, wait 40 s.
+
+| Item | base | gpu |
+|---|---|---|
+| Application List | same screendump | same screendump |
+| LCD 40 s and 55 s after starting Doom | black | Doom's demo, changing between the two dumps |
+| `doomcam` log line in the Android log ring (`0x8345FFC0`) | not read | `fps ~26` and `fps ~29` (guest clock) |
+
+A **gpu** build with one added `fprintf` logged the sub-list call header `0x00001C89`
+(length 913) at list address `0x8F91E0B0` 587 times in such a run; the 9-bit mask reads
+that length as 401.
+
+DoomCam without `-icount`, `-smp 4`, one run per row, two rows at a time, on a host that
+was also running two unrelated emulator instances. The numbers are the app's own
+`fps ~N` log lines:
+
+| `threads` | `async` | fps lines |
+|---|---|---|
+| 1 | off | 8, 8 |
+| 4 | off | 18, 16, 17, 19 |
+| 1 | on | 10, 10 |
+| 4 | on | 23, 24, 25, 24 |
+
+In the `threads=4 async=on` run the demo was left with `ret` presses, a new game started,
+`up` moved the player and `spc` fired (ammo 50 → 49 on the status bar).
+
+During this work a first version crashed in the `long-sublists=off` run: with the list cut
+to 401 entries the vertex program runs into the fragment program and fetches a texture
+before any per-draw texture state existed. The per-draw state now covers the vertex stage.
+
+### Static findings (reported, not re-derived for this change)
+
+From the contributor's analysis of the ILCE-6000 3.21 Android libraries: the call header
+is built as `(8 * len) | 1` in `libGLESv2_dmp.so` `__cnv_generate_command`, and the GLES1
+fixed-function package upload of 913 entries is set up in `libGLESv1_CM_dmp.so`
+`_gl_gles11_initialize_shader`. Android composites an RGB565 SurfaceView with that package
+(colour from the texture, alpha from the vertex colour); with the list cut short every
+layer gets alpha 0. The header value above is the only part observed again here.
+
+### Boundaries
+
+- The ILCE-6400 machine was not run: no ILCE-6400 firmware was available here. The three
+  properties default to the old behaviour. The two ungated changes are meant to be
+  result-identical: the destination register index is 4 bits (`w1[11:8]`), so registers
+  16..255 of X and Y never differ from the constant file they were copied from; and the
+  render target is written through its own buffer, closed after the draw, so texel reads
+  see the same memory either way. Neither argument was tested on an ILCE-6400 guest.
+- `async=on` completes jobs by host time. It was run only without `-icount`; runs with it
+  are not reproducible. No migration or snapshot was taken with `async=on`.
+- One run per configuration, macOS only, no Linux build. The fps numbers are single
+  samples on a loaded host and say nothing about a camera.
+- `tests/test_qemu_a6000_machine.py` passed against the **gpu** build (18 tests: 17 passed,
+  1 skipped for missing dosfstools), including the new check of the three property
+  defaults. A fifth regression run and a second DoomCam run on the final build (after the
+  GPU got its `gpu` id) gave the same six screendumps and Doom on the LCD.
+- Not in this change, although they are in the contributor's fork: the shader's
+  accumulator bank and texture format 24 (Playback index thumbnails), which need the
+  Playback decode path to be testable here.
+- These are emulator observations. Nothing was run on a camera for this update.
+
+## Update 2026-11-28: simulated still capture and Playback (`still-capture=on`)
+
+Contributor: `Kagander`, from [Kagander/a6k-emulator](https://github.com/Kagander/a6k-emulator),
+ported to this repository's QEMU 11.1.3 tree and put behind one machine option,
+`still-capture` (default **off**). The ILCE-6400 machine has an option of the same name.
+
+**This is a simulation, not a hardware model.** It lets the firmware's own capture,
+file-writing and Playback code run to the end. What the option turns on, and what each
+part invents:
+
+| Part | File | Simulated content |
+|---|---|---|
+| Sub-micro capture handshake, link category 3: CaptureStartRes (3,0), poll CaptureSetting (3,1), FocalLength (3,2), PupilPosition (3,10), poll Defocus (3,11), p0.16 exposure edges, ExposureEnd (3,3), CaptureDataComm (3,5), EBC (3,12) | `sony_a6000.c` (`a6k_caif_*`, `a6k_link_*`) | all payloads are **zero**; delays (20 ms, 30 ms, 80 ms, 10 + 50 ms exposure) are guesses |
+| SIO completion 150 us + 1 us per byte after the start | shared `cxd90014_sio.c`, properties | timing value |
+| P10.3 reads back its latch; P0.12 interrupts on the rising edge only; the IRQ line is dropped before each pulse | shared `cxd90014_gpio.c`, properties | pin behaviour fitted to the link task |
+| IDT events not gated by `+0x444`, run bit self-clears | `cxd90014_idt.c` `ungated` | hypothesis |
+| OPD still-pass result grid, 9 x 11 zones | `cxd90014_opd.c` `still-grid` | a flat mid-grey scene |
+| DFE HDMAC completions (sources 4..7) and path-end status (source 9) | `cxd90014_dfe.c` `still`, `cxd90014_campig.c` | completion only, no data moves |
+| Front-end unit `0xF3040000`, still pipeline units `0xF3850000` / `0xF3950000`, ZMA units `0xF3810000` / `0xF3910000` | new `cxd90014_pre.c`, `cxd90014_ppu.c`, `cxd90014_zma.c` | job start and completion status only |
+| VFX and scaler AIF groups: interrupt lines 77 / 78, 100 us completions | `sony_a6000.c` | timing value |
+| ZIMA JPEG codec commands on SA cores 0 / 1: 0x13 fill, 0x16 encode one picture, 0x18 / 0x19 / 0x1A strip encode and sort | new `cxd90014_zima.c`, `cxd90014_jpeg.c`, hook in shared `cxd90014_sa.c` | **the picture**: colour bars or the `still-source` file. No picture data exists in the guest |
+| ZIMA command 0x11 (decode for Playback), memory-to-memory resize jobs, packed 4:2:2 display layers, texture format 24 and the shader accumulator bank | `cxd90014_zima.c`, `cxd90014_aif.c` `m2m`, shared `cxd90014_vph.c` and `dmp_*`, properties | real decode of the emulator's own JPEGs; the resize is nearest neighbour and continues the programmed window to the end of the line (hypothesis) |
+| Black live-view frame without a source; posture ADC channels idle low (Exif orientation 1) | `cxd90014_aif.c` `lv-black`, `sony_a6000.c` | fixed values |
+
+The source comments carry the firmware addresses these are fitted to (av-cam 3.21 link
+task `436BA0E0`, row tables `43C900FE` / `43FE87F0`, message minimum lengths, the SDF
+`CCNR_ENCODE` callback flags). They come from the contributor's earlier analysis and were
+not re-derived for this port.
+
+### Inputs and builds
+
+Same updater (`vmlinux.bin` SHA-256 `1ad249a2…5053`). A working NAND from the
+contributor's own camera (past the first-boot dialog, **Release w/o Lens = Enable**,
+**AF w/ shutter = Off**, RAW & JPEG, single shooting) and a FAT32 SD image holding four
+pictures the emulator took earlier in the fork; neither is published. One build of QEMU
+11.1.3 on macOS (Apple Silicon), re-staged from a clean checkout with this change's patch
+file; the re-staged sources were byte-identical to the tested ones.
+
+### What was observed
+
+All runs: `nand-snapshot=on` on a NAND copy, a writable copy of the SD image, keys over
+QMP (`spc` held 600 ms = full press), LCD read with `screendump`, the card read back from
+the image file afterwards.
+
+| Run | Options | Result |
+|---|---|---|
+| 1 | `still-capture=on`, `-icount shift=0,sleep=on` | one press: handshake messages in the order above, 125 strips, `JPEG 125 strips, 665627 bytes`; the card gained `DCIM/10161128/_DSC6674.JPG` (6000 x 4000, Exif model ILCE-6000) and `.ARW`; the shots-left counter went 118 → 117 |
+| 2 | same | press, then Playback: the new picture as colour bars, `left` shows the previous one, the index view shows five thumbnails, the Fn menu works afterwards |
+| 3 | same | five presses in one session (four, Playback in and out, one more): five encodes, five new JPEGs |
+| 4 | `still-capture=on`, no `-icount`, `-smp 4` | three presses: three new JPEGs; Playback single view and index view (7 pictures) |
+| 5 | same as 4, `spc` held 8 s | one picture (the camera is in single shooting) |
+| 6, 7 | **default** (option off), provisioned NAND, the 9-screendump pass of the GPU update | the six boot, MENU, Fn and Playback dumps have the MD5 of the build before this change; the two shooting-screen dumps are one of the same two images |
+
+11 of 11 presses completed; two more on the final build (after comment-only changes,
+`-icount`) gave two more JPEGs, Playback and the index view. Before the display rule was added, run 1's Playback showed
+the decoded picture as grey stripes (packed 4:2:2 read as a luma plane); that is what
+`uyvy-by-shape` changes.
+
+One earlier default-off pass, run next to four other emulators, had a black frame in the
+dump taken 10 s after the half press; its other dumps matched. Runs 6 and 7 are the
+repeat without other load.
+
+### Boundaries
+
+- Nothing here says how a camera behaves: payloads are zero, the picture is synthetic,
+  the ARW holds no picture, and the delays are guesses.
+- Not tested in this port: continuous shooting, Sweep Panorama, RAW-only, a lens model,
+  movie recording, pictures from a real camera in Playback, zoom, delete and the histogram
+  view. Several of these were exercised only in the contributor's fork on QEMU 10.1.0.
+- The ILCE-6400 machine was not run (no firmware here). Every shared-model change is a
+  property that defaults to the old behaviour, a hook that is unused by default, or a
+  counter.
+- The capture state of the board and the SA command hook are not in the migration
+  stream; no snapshot was taken with `still-capture=on`.
+- `-icount` runs with `still-capture=on`: 7 presses, all completed. This was not
+  measured in the fork before.
+- `tests/test_qemu_a6000_machine.py` passed against the build (19 tests: 18 passed,
+  1 skipped for missing dosfstools), including a check that the still-only devices exist
+  only with the option and that the new properties default to off.
 - These are emulator observations. Nothing was run on a camera for this update.
