@@ -31,6 +31,10 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1799](1799-avcam-still-fill-request.md) | 2026-11-29 | The original fill caller prepares three fixed bytes and merges its status field into the local renderer result. |
+| [E1798](1798-avcam-panorama-margin-and-direction.md) | 2026-11-29 | Two scalar panorama functions reproduce interior-row margins, per-row wrapping and signed offsets at the original call sites. |
+| [E1797](1797-avcam-movie-rate-and-frame-lock-reports.md) | 2026-11-29 | Two original movie checkers distinguish full-word saved values from byte requests and expose three diagnostic formats. |
+| [E1796](1796-avcam-yc-size-and-4k2k-reports.md) | 2026-11-29 | Thirteen YC report words and a selector-indexed 4K2K byte reach the original logging boundary. |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

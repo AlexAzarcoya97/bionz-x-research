@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 65 of 136 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 140 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -177,13 +177,17 @@ Current knowledge:
 - **C53** `OFFLINE` The original lookup permutation and packer cover 405 grid nodes with three ordered 32-bit writes per node. The gamma helper matched an independent integer interpolation model for 2,154 queries across three 96-point schedules. Physical image response and calibration provenance remain open. ([E1788](../evidence/1788-avcam-color-lut-and-gamma-inverse.md))
 - **C54** `OFFLINE` The ILCE-6400 crop helper and the APS-C and frame-size checkers ran in 3,120 bounded cases. Two independently varied full-word settings and a cached byte distinguish primary and derived diagnostic operands. Setter updates remain external call boundaries. ([E1789](../evidence/1789-avcam-apsc-and-frame-size-crop.md))
 - **C55** `OFFLINE` Two exact indexed functions translate request format and channel selectors. The original registrar maps 0, 1, 2, 3 and 5 to 2, 0, 1, 3 and 6. The tester verifies six worker examples and ten geometries. The worker and registrar are credited only as evidence for these fields. ([E1790](../evidence/1790-avcam-main-yc-jpeg-request.md))
+- **C61** `OFFLINE` An original YC block reports 13 words when bit 4 is set. A separate bit-2 path reports the selector and the indexed 4K2K byte. Replay identifies all APL_SIZE and APL_UPDT formats, and one of nine APL_PARM formats. ([E1796](../evidence/1796-avcam-yc-size-and-4k2k-reports.md))
+- **C62** `OFFLINE` The original movie-rate and slow-record quality comparisons require marker 1 and a nonzero enable byte. The frame-lock checker tests the marker alone. In 23 fixtures the original checkers either returned or reached their first logger boundary. ([E1797](../evidence/1797-avcam-movie-rate-and-frame-lock-reports.md))
+- **C63** `OFFLINE` In 876 margin and 544 offset fixtures, original panorama arithmetic checks interior rows, narrows winning values to 16 bits after each comparison and stores a signed offset only on accepted directions or indices. Coverage includes all 256 mode-byte values. ([E1798](../evidence/1798-avcam-panorama-margin-and-direction.md))
+- **C64** `OFFLINE` The original still-image caller passes a 0,128,128 fill triple with selector 3 and reaches the Rcrt branch. An independent selector-5 fixture reaches JPG. The return path preserves an existing bits-16-to-23 field or sets it to 0x53 for nonzero results. The renderers and logger are observation boundaries. ([E1799](../evidence/1799-avcam-still-fill-request.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (136 files)
+## Record index (140 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -325,3 +329,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1788](../evidence/1788-avcam-color-lut-and-gamma-inverse.md) |  | Color LUT node packing and gamma interpolation |  | The replay starts in Thumb state. The leaf and gamma helper end at a dedicated LR sentinel with limits of 128 and 2,200 instructions per invocation. Each interior route stops at `0x63ad0f8a` within 25,000 instructions. E |
 | [E1789](../evidence/1789-avcam-apsc-and-frame-size-crop.md) |  | APS-C and frame-size crop selection |  |  |
 | [E1790](../evidence/1790-avcam-main-yc-jpeg-request.md) |  | Main YCbCr frame and JPEG request selectors |  | Run `0x638e649a` to `0x638e6568` inside `0x638e645c`, with the original local stack layout staged. The window starts after plane mapping and ends before the first descriptor call. The original copies twelve halfwords int / The native harness checks allowlisted code, explicit fixture memory, instruction limits and exact stop PCs. No imported function is stubbed. Repeated final runs produced receipt SHA-256 `d4c52bec54d1b075da832014cf7925c5e |
+| [E1796](../evidence/1796-avcam-yc-size-and-4k2k-reports.md) |  | YC size and 4K2K diagnostic fields |  |  |
+| [E1797](../evidence/1797-avcam-movie-rate-and-frame-lock-reports.md) |  | Movie frame-rate, slow-record quality and frame-lock comparisons |  | The corrected E0759-style index has exactly one format address for / [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) leaves the whole `0x40CC` command outside its qualified |
+| [E1798](../evidence/1798-avcam-panorama-margin-and-direction.md) |  | Panorama margin and signed directional offset |  |  |
+| [E1799](../evidence/1799-avcam-still-fill-request.md) |  | Still-image fill request and result |  |  |
