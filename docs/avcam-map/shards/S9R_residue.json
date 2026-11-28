@@ -2270,8 +2270,8 @@
       {
         "tag": "StrobeControlMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStrobeControlMode (0x407c) compares u32 at 0x6440809c with u8 at message+0x08 at 0x63bd8788. Equality branches to 0x63bd879c. With marker 1, mismatch reaches the original logger with format 0x63f7fe38, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2684,8 +2684,8 @@
       {
         "tag": "auto_advance_cont",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAutoAdvanceCont (0x407f) compares u32 at 0x64407cf4 with u8 at message+0x08 at 0x63bd87f0. Equality branches to 0x63bd8804. With marker 1, mismatch reaches the original logger with format 0x63f7feaf, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3260,8 +3260,8 @@
       {
         "tag": "defocus_cont",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetBackgroundDefocusControl (0x407d) compares u32 at 0x6440814c with u8 at message+0x08 at 0x63bd87bc. Equality branches to 0x63bd87d0. With marker 1, mismatch reaches the original logger with format 0x63f7fe76, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3395,8 +3395,8 @@
       {
         "tag": "exp_comp",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExpCmp (0x4072) compares u32 at 0x64407eb8 with u8 at message+0x08 at 0x63bd8630. Equality branches to 0x63bd8644. With marker 1, mismatch reaches the original logger with format 0x63f7fc8f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3584,8 +3584,8 @@
       {
         "tag": "focus_zoom_caution_req",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetFocusZoomCautionReq (0x4082) compares u32 at 0x64408150 with u8 at message+0x08 at 0x63bd8824. Equality branches to 0x63bd8838. With marker 1, mismatch reaches the original logger with format 0x63f7feed, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4196,8 +4196,8 @@
       {
         "tag": "priority_setup",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPrioritySetupAfRelease (0x4073) compares u32 at 0x64408140 with u8 at message+0x08 at 0x63bd8666. Equality branches to 0x63bd8676. With marker 1, mismatch reaches the original logger with format 0x63f7fcc4, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4205,8 +4205,8 @@
       {
         "tag": "priority_setup_af_c",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPrioritySetupAfRelease (0x4073) compares u32 at 0x64408144 with u8 at message+0x09 at 0x63bd867c. Equality branches to 0x63bd8690. With marker 1, mismatch reaches the original logger with format 0x63f7fcff, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4286,8 +4286,8 @@
       {
         "tag": "s1af",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetS1Af (0x407a) compares u32 at 0x64408148 with u8 at message+0x08 at 0x63bd8720. Equality branches to 0x63bd8734. With marker 1, mismatch reaches the original logger with format 0x63f7fdcc, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4349,8 +4349,8 @@
       {
         "tag": "sc_MShiftDrive",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSyncMShiftDrive (0x407b) compares s8 at 0x64407ebc with s8 at message+0x08 at 0x63bd8756. Equality branches to 0x63bd876a. With marker 1, mismatch reaches the original logger with format 0x63f7fdfd, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
