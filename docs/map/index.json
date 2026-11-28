@@ -15381,6 +15381,9 @@
     "1802-avcam-view-angle-lookup.md": [
       "qemu-a6400"
     ],
+    "1820-avcam-pbl-dmac-two-unit-channel-map.md": [
+      "qemu-a6400"
+    ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
     ],
