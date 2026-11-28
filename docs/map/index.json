@@ -1816,7 +1816,8 @@
         "C90",
         "C91",
         "C92",
-        "C93"
+        "C93",
+        "C94"
       ],
       "inactive_claims": [
         "R06",
@@ -12449,6 +12450,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1831": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C94",
+        "file": "1831-avcam-signed-frame-membership-sizing-and-placement.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15807,6 +15817,9 @@
       "qemu-a6400"
     ],
     "1829-avcam-image-parameter-and-preview-reports.md": [
+      "qemu-a6400"
+    ],
+    "1831-avcam-signed-frame-membership-sizing-and-placement.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
