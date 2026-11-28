@@ -98,6 +98,7 @@ records = [
   "E0769",
   "E0770",
   "E0771",
+  "E0772",
   "E0761",
   "E0763",
   "E0762",
@@ -465,6 +466,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "For 236 named settings diagnostics in the packaged ILCE-6400 image, original Thumb replays identify the old and requested operand widths, equality destination and exact mismatch format. Six tags were reproduced at more than one comparison site. A printed label can be shared by unrelated setting checks."
 evidence = ["E0771"]
+
+[[claim]]
+id = "C37"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "For 73 further ILCE-6400 direct-policy settings, 67 checkers compare full words and six compare bytes to request byte +8. Two handlers write a second field from +9. Bounded replays establish mismatch arguments and ordered stores through dispatcher completion."
+evidence = ["E0772"]
 
 [[frontier]]
 id = "F01"
