@@ -11,6 +11,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Detect changed areas
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.docs.outputs.docs_only }}
+      native_probes: ${{ steps.filter.outputs.native_probes }}
+      look_lab: ${{ steps.filter.outputs.look_lab }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Path filter
+        id: filter
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            non_docs:
+              - '!**/*.md'
+              - '!docs/**'
+              - '!docs'
+            native_probes:
+              - 'research/probes/**'
+              - 'tools/native_camera/**'
+              - 'mods/**'
+              - 'tests/test_probes*'
+              - 'tests/test_a6100_film*'
+              - 'tests/test_focus_bracket*'
+              - 'requirements.txt'
+              - '.github/workflows/ci.yml'
+            look_lab:
+              - 'apps/isp-studio/**'
+              - 'apps/lut-converter/**'
+              - '.github/workflows/ci.yml'
+
+      - name: Compute docs-only flag
+        id: docs
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" && "${{ steps.filter.outputs.non_docs }}" != "true" ]]; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          fi
+
   guardrails:
     name: Guardrails & Layout (stdlib)
     runs-on: ubuntu-latest
@@ -23,12 +67,17 @@ jobs:
         with:
           python-version: "3.15.2"
 
-      - name: Run local/CI parity guardrails
-        run: python -m tools.research.ci_check --summary
+      - name: Run local/CI parity guardrails and knowledge map check
+        run: |
+          python -m tools.research.knowledge_map check
+          python -m tools.research.ci_check --summary
 
   emulator-suite:
     name: Emulator Suite (${{ matrix.os }})
+    needs: [changes]
     runs-on: ${{ matrix.os }}
+    env:
+      BIONZX_QEMU_TEST_BINARY: ""
     strategy:
       fail-fast: false
       matrix:
@@ -45,13 +94,21 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Install dependencies
+        if: needs.changes.outputs.docs_only != 'true'
         run: python -m pip install --disable-pip-version-check -r requirements.txt
 
+      - name: Run doc/status verification (docs-only PR)
+        if: needs.changes.outputs.docs_only == 'true'
+        run: python -m unittest tests.test_knowledge_map tests.test_research_status_sync tests.test_research_status_dashboard tests.test_avcam_status_svg -q
+
       - name: Run full offline test suite
+        if: needs.changes.outputs.docs_only != 'true'
         run: python -m unittest discover -s tests -q
 
   native-probes:
     name: Native Probes (ARMv7 & Host)
+    needs: [changes]
+    if: github.event_name == 'push' || needs.changes.outputs.native_probes == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -118,6 +175,8 @@ jobs:
 
   look-lab:
     name: BIONZ Look Lab
+    needs: [changes]
+    if: github.event_name == 'push' || needs.changes.outputs.look_lab == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -138,6 +197,11 @@ jobs:
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/isp-studio
 
       - name: Test the ISP studio
         working-directory: apps/isp-studio
@@ -164,9 +228,13 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
           if [[ "${{ needs.guardrails.result }}" != "success" || \
-                "${{ needs.emulator-suite.result }}" != "success" || \
-                "${{ needs.native-probes.result }}" != "success" || \
-                "${{ needs.look-lab.result }}" != "success" ]]; then
+                "${{ needs.emulator-suite.result }}" != "success" ]]; then
             echo "One or more required CI jobs failed or were cancelled." >&2
             exit 1
           fi
+          for optional_res in "${{ needs.native-probes.result }}" "${{ needs.look-lab.result }}"; do
+            if [[ "$optional_res" != "success" && "$optional_res" != "skipped" ]]; then
+              echo "Conditional CI job failed or was cancelled ($optional_res)." >&2
+              exit 1
+            fi
+          done
