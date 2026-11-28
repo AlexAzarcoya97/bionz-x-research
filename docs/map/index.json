@@ -64,7 +64,7 @@
     "qemu-a6400": {
       "title": "QEMU sony-a6400 machine",
       "doc": "docs/map/qemu-a6400.md",
-      "reviewed": "2026-11-26",
+      "reviewed": "2026-11-28",
       "evidence_span": "see record index"
     },
     "storage-sd-backup": {
@@ -1389,7 +1389,8 @@
         "C22",
         "C23",
         "C25",
-        "C26"
+        "C26",
+        "C27"
       ],
       "inactive_claims": []
     },
@@ -1459,7 +1460,8 @@
         "C20",
         "C22",
         "C23",
-        "C26"
+        "C26",
+        "C27"
       ],
       "inactive_claims": []
     },
@@ -11148,6 +11150,21 @@
         "status": "verified-offline"
       }
     ],
+    "E0744": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C27",
+        "file": "0744-qemu-f01-packaged-fsys-media-flows.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0744-qemu-f01-packaged-fsys-media-flows.md"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -13705,6 +13722,9 @@
       "qemu-a6400"
     ],
     "0743-qemu-camcore-f302-0800-window-boot-score.md": [
+      "qemu-a6400"
+    ],
+    "0744-qemu-f01-packaged-fsys-media-flows.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

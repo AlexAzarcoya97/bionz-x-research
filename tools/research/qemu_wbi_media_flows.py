@@ -1,12 +1,13 @@
-"""Headless QEMU WBI interactive playback, still capture, and movie recording runner (Frontier F01)."""
+"""Headless QEMU WBI interactive playback, format, still capture, and movie recording runner (Frontier F01)."""
 from __future__ import annotations
 
 import argparse
-import io
+import importlib.util
 import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import socket
 import struct
 import subprocess
@@ -27,11 +28,46 @@ from tools.research.qemu_media import (
     SD_DRIVE,
     SD_NODE,
     create_sdhc_fat32_image,
+    encode_firmware_compliant_jpeg,
     verify_photo,
     verify_playback,
 )
 
 DEFAULT_SUBMICRO_SHA = '7dfdd07a5b9292ec20187c934663f39bc470718372d33a4d9e2a7872fbc664c2'
+_REAR_PANEL_MOD = None
+
+
+def _load_rear_panel():
+    """Load qemu-a6400/tools/rear_panel.py without leaving sys.path mutated."""
+    global _REAR_PANEL_MOD
+    if _REAR_PANEL_MOD is None:
+        rp_path = PROJECT_ROOT / 'qemu-a6400/tools/rear_panel.py'
+        tools_dir = str(rp_path.parent)
+        spec = importlib.util.spec_from_file_location('a6400_rear_panel', rp_path)
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f'Unable to load {rp_path}')
+        mod = importlib.util.module_from_spec(spec)
+        added = tools_dir not in sys.path
+        if added:
+            sys.path.insert(0, tools_dir)
+        try:
+            spec.loader.exec_module(mod)
+        finally:
+            if added and tools_dir in sys.path:
+                sys.path.remove(tools_dir)
+        _REAR_PANEL_MOD = mod
+    return _REAR_PANEL_MOD
+
+
+def _resolve_data_dir(data_dir: Path | None) -> Path:
+    """Resolve QEMU data dir from explicit arg, env vars, or packaged default."""
+    if data_dir is not None:
+        return data_dir.resolve()
+    for var in ('A6400_QEMU_DATA_DIR', 'A6400_PACKAGED_DATA_DIR'):
+        val = os.environ.get(var)
+        if val:
+            return Path(val).resolve()
+    return (PROJECT_ROOT / 'qemu-a6400/data').resolve()
 
 
 def build_high_contrast_jpeg(width: int = 640, height: int = 480) -> bytes:
@@ -43,27 +79,7 @@ def build_high_contrast_jpeg(width: int = 640, height: int = 480) -> bytes:
     draw.rectangle((40, 40, width // 2 - 20, height - 40), fill=(240, 210, 30))
     draw.rectangle((width // 2 + 20, 40, width - 40, height // 2 - 20), fill=(230, 40, 40))
     draw.rectangle((width // 2 + 20, height // 2 + 20, width - 40, height - 40), fill=(30, 220, 90))
-    exif = img.getexif()
-    exif[0x010F] = 'SONY'
-    exif[0x0110] = 'ILCE-6400'
-    exif[0x0112] = 1
-    buf = io.BytesIO()
-    img.save(
-        buf,
-        format='JPEG',
-        quality=92,
-        subsampling=1,
-        optimize=False,
-        progressive=False,
-        exif=exif.tobytes(),
-    )
-    data = buf.getvalue()
-    # Strip JFIF APP0 when Pillow emits it before APP1 so SOI is immediately followed by Exif APP1 (DCF 2.0).
-    if data[:4] == b'\xff\xd8\xff\xe0' and len(data) >= 6:
-        app0_len = struct.unpack_from('>H', data, 4)[0]
-        if 4 + app0_len < len(data) and data[4 + app0_len : 6 + app0_len] == b'\xff\xe1':
-            data = data[:2] + data[4 + app0_len :]
-    return data
+    return encode_firmware_compliant_jpeg(img, quality=92, model='ILCE-6400')
 
 
 def validate_mp4_clip(data: bytes) -> dict:
@@ -123,11 +139,7 @@ def build_wbi_env(
 ) -> dict[str, str]:
     """Build opt-in QEMU environment for F01 WBI capture/playback/movie flows."""
     qdir = qemu_dir or Path(os.environ.get('A6400_QEMU_DIR', str(Path.home() / 'sony-a6400-qemu-11.1.3')))
-    ddir = data_dir or (
-        Path(os.environ['A6400_QEMU_DATA_DIR'])
-        if os.environ.get('A6400_QEMU_DATA_DIR')
-        else (PROJECT_ROOT / 'qemu-a6400/data')
-    )
+    ddir = _resolve_data_dir(data_dir)
     sm_path = submicro_frames or (ddir / 'submicro-frames-powered.bin')
     sm_sha = submicro_sha256 or (
         digest(sm_path) if sm_path.is_file() else DEFAULT_SUBMICRO_SHA
@@ -165,6 +177,9 @@ def build_wbi_env(
         PERIPHERALS='1',
         CLKRST_MODEL='1',
         HDMI_PLUGGED='0',
+        AUDIO_IO='1',
+        P2S_CH1='1',
+        PL330_DMA='1',
         SERIAL=f'unix:{ser_sock},server=on,wait=off',
         QEMU_EXTRA=extra,
     )
@@ -179,6 +194,8 @@ def build_wbi_env(
     )
     if resolved_idt is not None:
         env['IDT_CAM'] = str(resolved_idt)
+    else:
+        env.pop('IDT_CAM', None)
     for forbidden in ('GATE_FORCE_PROBE', 'ENTRY_FORCE_PROBE'):
         env.pop(forbidden, None)
     return env
@@ -278,19 +295,11 @@ class WbiQemuSession:
         self.sd_image = sd_image.resolve()
         self.sd_sha256 = sd_sha256
         self.ulogio = ulogio.resolve() if ulogio is not None else None
-        self.data_dir = (
-            data_dir.resolve()
-            if data_dir is not None
-            else (
-                Path(os.environ['A6400_QEMU_DATA_DIR']).resolve()
-                if os.environ.get('A6400_QEMU_DATA_DIR')
-                else (PROJECT_ROOT / 'qemu-a6400/data').resolve()
-            )
-        )
+        self.data_dir = _resolve_data_dir(data_dir)
         self.idt_cam = idt_cam.resolve() if idt_cam is not None else None
-        self.sock_dir = Path(tempfile.mkdtemp(prefix='a6400-f01-'))
-        self.qmp_sock = self.sock_dir / 'qmp.sock'
-        self.ser_sock = self.sock_dir / 'ser.sock'
+        self.sock_dir: Path | None = None
+        self.qmp_sock: Path | None = None
+        self.ser_sock: Path | None = None
         self.proc: subprocess.Popen | None = None
         self.qmp = None
         self._stdout_f = None
@@ -304,11 +313,11 @@ class WbiQemuSession:
         self._table_va, _ = find_sequencer_table_va(self.data_dir / 'av-cam.bin')
 
     def __enter__(self) -> 'WbiQemuSession':
-        rp_dir = str(PROJECT_ROOT / 'qemu-a6400/tools')
-        if rp_dir not in sys.path:
-            sys.path.insert(0, rp_dir)
-        import rear_panel
+        rear_panel = _load_rear_panel()
         self._rear_panel = rear_panel
+        self.sock_dir = Path(tempfile.mkdtemp(prefix='a6400-f01-'))
+        self.qmp_sock = self.sock_dir / 'qmp.sock'
+        self.ser_sock = self.sock_dir / 'ser.sock'
 
         env = build_wbi_env(
             run_dir=self.out_dir / 'qemu-run',
@@ -328,6 +337,7 @@ class WbiQemuSession:
                 env=env,
                 stdout=self._stdout_f,
                 stderr=self._stderr_f,
+                start_new_session=True,
             )
             self.qmp = rear_panel.Qmp(self.qmp_sock, self.proc)
             self.qmp.socket.settimeout(30.0)
@@ -374,7 +384,10 @@ class WbiQemuSession:
                 try:
                     self.proc.wait(timeout=10)
                 except subprocess.TimeoutExpired:
-                    self.proc.kill()
+                    try:
+                        os.killpg(os.getpgid(self.proc.pid), signal.SIGKILL)
+                    except OSError:
+                        self.proc.kill()
                     self.proc.wait()
         if self._reader_thread is not None:
             self._reader_thread.join(timeout=2.0)
@@ -389,7 +402,8 @@ class WbiQemuSession:
             self._stderr_f.close()
         with self._ser_lock:
             (self.out_dir / 'serial.log').write_bytes(bytes(self._ser_buf))
-        shutil.rmtree(self.sock_dir, ignore_errors=True)
+        if self.sock_dir is not None:
+            shutil.rmtree(self.sock_dir, ignore_errors=True)
 
     def _connect_unix(self, path: Path, timeout: float = 25.0) -> socket.socket:
         deadline = time.monotonic() + timeout
@@ -476,6 +490,28 @@ class WbiQemuSession:
             time.sleep(settle_s)
         return mounted
 
+    def wait_model_repair(self, timeout_s: float = 45.0, step_s: float = 1.5) -> dict:
+        """Poll until post-insert ModelRepair finishes and liveview returns."""
+        deadline = time.monotonic() + timeout_s
+        idx = 0
+        saw_low = False
+        osd_polls = 0
+        while time.monotonic() < deadline:
+            time.sleep(step_s)
+            idx += 1
+            _, nb = self.screendump(f'repair_{idx:02d}')
+            if nb < 100000:
+                saw_low = True
+                if 13000 <= nb <= 17000 and idx >= 24:
+                    osd_polls += 1
+                    if osd_polls >= 4:
+                        return {'nonblack': nb, 'poll': idx}
+                else:
+                    osd_polls = 0
+            elif saw_low and nb >= 200000:
+                return {'nonblack': nb, 'poll': idx}
+        raise TimeoutError('Timed out waiting for post-insert ModelRepair liveview return')
+
     def eject_sd(self, settle_s: float = 1.0) -> None:
         self.qmp.command('blockdev-remove-medium', id=self._sd_qdev())
         time.sleep(settle_s)
@@ -504,17 +540,32 @@ def run_playback_flow(
         empty_ppm, empty_nb = sess.screendump('play_empty')
         sess.press('play', settle_s=3.0)
         sess.screendump('back_to_liveview')
-        sess.insert_sd(settle_s=4.0)
+        sess.insert_sd(settle_s=0.0)
+        sess.wait_model_repair(timeout_s=60.0)
+        time.sleep(6.0)
         sess.screendump('after_sd_insert')
         sess.press('play', settle_s=6.0)
         inserted_ppm, inserted_nb = sess.screendump('play_inserted_1')
-        for idx in range(2, 6):
-            if inserted_nb >= 20000:
+        if inserted_nb < 20000:
+            # Externally seeded cards have no AVF_INFO DB entry, so Play opens Date View;
+            # switch View Mode sidebar to Folder View (Still) and open the image.
+            sess.press('exposure', settle_s=1.5)
+            sess.press('center', settle_s=3.0)
+            sess.press('iso', settle_s=2.0)
+            sess.press('center', settle_s=5.0)
+            inserted_ppm, inserted_nb = sess.screendump('play_folder_open')
+            if inserted_nb < 200000:
+                sess.press('center', settle_s=5.0)
+                inserted_ppm, inserted_nb = sess.screendump('play_inserted_2')
+        for idx in range(3, 6):
+            if inserted_nb >= 200000:
                 break
             time.sleep(3.0)
             inserted_ppm, inserted_nb = sess.screendump(f'play_inserted_{idx}')
         sess.eject_sd()
-    verification = verify_playback(fixture_jpg, empty_ppm, inserted_ppm)
+    verification = verify_playback(
+        fixture_jpg, empty_ppm, inserted_ppm, image_box=(20, 0, 620, 480)
+    )
     receipt = {
         'flow': 'playback',
         'boot': boot,
@@ -546,35 +597,183 @@ def run_capture_flow(
 
     with WbiQemuSession(out_dir / 'run1', sd_img, digest(sd_img), ulogio, data_dir=data_dir, idt_cam=idt_cam) as sess:
         boot = sess.wait_liveview()
-        sess.insert_sd(settle_s=4.0)
+        sess.insert_sd(settle_s=0.0)
+        sess.wait_model_repair(timeout_s=60.0)
+        time.sleep(6.0)
         sess.screendump('before_shutter')
-        sess.hold_shutter(half_s=1.5, full_s=1.5, settle_s=6.0)
+        sess.hold_shutter(half_s=1.5, full_s=1.5, settle_s=22.0)
         sess.screendump('after_shutter')
         sess.eject_sd()
 
     after_files = export_sd_tree(sd_img, after_dir)
     reopened_arg = None
     reopen_boot = None
+    playback_check = None
     if verify_reopen:
         sha_after = digest(sd_img)
         with WbiQemuSession(
             out_dir / 'run2_reopen', sd_img, sha_after, ulogio, data_dir=data_dir, idt_cam=idt_cam
         ) as sess2:
             reopen_boot = sess2.wait_liveview()
-            sess2.insert_sd(settle_s=4.0)
-            sess2.press('play', settle_s=5.0)
-            sess2.screendump('reopen_playback')
+            sess2.press('play', settle_s=4.0)
+            empty_ppm, _ = sess2.screendump('play_empty')
+            sess2.press('play', settle_s=3.0)
+            sess2.insert_sd(settle_s=0.0)
+            try:
+                sess2.wait_model_repair(timeout_s=24.0)
+            except TimeoutError:
+                pass
+            time.sleep(3.0)
+            sess2.press('play', settle_s=6.0)
+            reopen_ppm, reopen_nb = sess2.screendump('reopen_playback')
+            for idx in range(2, 6):
+                if reopen_nb >= 20000:
+                    break
+                time.sleep(3.0)
+                reopen_ppm, reopen_nb = sess2.screendump(f'reopen_playback_{idx}')
             sess2.eject_sd()
         export_sd_tree(sd_img, reopen_dir)
         reopened_arg = reopen_dir
+        photo_check = verify_photo(before_dir, after_dir, reopened=reopened_arg)
+        captured_jpg = after_dir / 'DCIM' / photo_check['path'].removeprefix('DCIM/')
+        playback_check = verify_playback(
+            captured_jpg, empty_ppm, reopen_ppm, image_box=(0, 0, 622, 480)
+        )
+    else:
+        photo_check = verify_photo(before_dir, after_dir, reopened=reopened_arg)
 
-    photo_check = verify_photo(before_dir, after_dir, reopened=reopened_arg)
     receipt = {
         'flow': 'capture',
         'boot': boot,
         'reopen_boot': reopen_boot,
         'after_files': after_files,
         'photo_verification': photo_check,
+        'playback_verification': playback_check,
+    }
+    (out_dir / 'receipt.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
+    return receipt
+
+
+def verify_format_result(
+    files: list[str],
+    sha_before: str,
+    sha_after: str,
+    done_reason: str,
+) -> dict:
+    """Validate that in-camera SD format wiped sentinel files and wrote Sony DB files."""
+    if done_reason == 'timeout':
+        raise RuntimeError('Format did not return to Setup5 or stabilize before timeout')
+    if 'DCIM/100MSDCF/SENTINEL.JPG' in files:
+        raise RuntimeError(f'SENTINEL.JPG survived Format; exported files={files}')
+    if sha_after == sha_before:
+        raise RuntimeError('SD image SHA-256 did not change after Format')
+    avf_files = [f for f in files if f.startswith('AVF_INFO/')]
+    priv_files = [f for f in files if f.startswith('PRIVATE/')]
+    if not avf_files or not priv_files:
+        raise RuntimeError(f'Missing Sony DB directories after Format; exported files={files}')
+    return {
+        'sentinel_present': False,
+        'file_count': len(files),
+        'avf_info_files': len(avf_files),
+        'private_files': len(priv_files),
+    }
+
+
+def run_format_flow(
+    out_dir: Path,
+    ulogio: Path | None,
+    *,
+    data_dir: Path | None = None,
+    idt_cam: Path | None = None,
+) -> dict:
+    """Verify stock WBI Setup5 -> Format wipes seeded sentinel and creates Sony DB."""
+    from PIL import Image, ImageChops
+
+    def _mae_rgb(im1: Image.Image, im2: Image.Image) -> float:
+        diff = ImageChops.difference(im1, im2).tobytes()
+        return sum(diff) / len(diff)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sd_img = out_dir / 'sd_format.img'
+    sd_img.unlink(missing_ok=True)
+    create_sdhc_fat32_image(
+        sd_img, size_gib=4, files={'DCIM/100MSDCF/SENTINEL.JPG': b'sentinel-bytes'},
+    )
+    sha_before = digest(sd_img)
+
+    with WbiQemuSession(
+        out_dir / 'run', sd_img, sha_before, ulogio, data_dir=data_dir, idt_cam=idt_cam
+    ) as sess:
+        boot = sess.wait_liveview()
+        sess.insert_sd(settle_s=0.0)
+        sess.wait_model_repair(timeout_s=60.0)
+        time.sleep(6.0)
+
+        sess.press('menu', settle_s=2.5)
+        sess.press('disp', settle_s=2.0)
+        for _ in range(4):
+            sess.press('iso', settle_s=1.2)
+        sess.press('exposure', settle_s=1.2)
+        for _ in range(4):
+            sess.press('iso', settle_s=1.2)
+        sess.press('disp', settle_s=1.2)
+        sess.press('center', settle_s=2.5)
+        setup5_ppm, setup5_nb = sess.screendump('setup5_menu')
+        with Image.open(setup5_ppm) as raw_im:
+            setup5_im = raw_im.convert('RGB')
+
+        sess.press('disp', settle_s=1.2)
+        sess.press('center', settle_s=2.5)
+        sess.screendump('fmt_dialog')
+        sess.press('disp', settle_s=2.0)
+        sess.screendump('fmt_enter')
+        sess.press('center', settle_s=3.0)
+        _, started_nb = sess.screendump('fmt_started')
+
+        prev_im = None
+        stable_count = 0
+        saw_formatting = started_nb < 50000
+        done_reason = 'timeout'
+        t0 = time.monotonic()
+        for _ in range(48):
+            time.sleep(5.0)
+            elapsed = int(round(time.monotonic() - t0))
+            ppm, nb = sess.screendump(f'fmt_poll_{elapsed:03d}s')
+            with Image.open(ppm) as raw_poll:
+                im = raw_poll.convert('RGB')
+            if nb < 50000:
+                saw_formatting = True
+            if saw_formatting and _mae_rgb(im, setup5_im) < 12.0:
+                done_reason = f'returned_to_setup5_at_{elapsed}s'
+                break
+            diff_prev = _mae_rgb(im, prev_im) if prev_im is not None else 999.0
+            if saw_formatting and nb >= 60000 and diff_prev < 0.5:
+                stable_count += 1
+                if stable_count >= 2:
+                    done_reason = f'menu_stabilized_at_{elapsed}s'
+                    break
+            else:
+                stable_count = 0
+            prev_im = im
+
+        time.sleep(3.0)
+        _, final_nb = sess.screendump('fmt_final')
+        sess.eject_sd(settle_s=2.0)
+
+    files = export_sd_tree(sd_img, out_dir / 'export_after')
+    sha_after = digest(sd_img)
+    verification = verify_format_result(files, sha_before, sha_after, done_reason)
+    receipt = {
+        'flow': 'format',
+        'boot': boot,
+        'done_reason': done_reason,
+        'setup5_nonblack': setup5_nb,
+        'started_nonblack': started_nb,
+        'final_nonblack': final_nb,
+        'sha_before': sha_before,
+        'sha_after': sha_after,
+        'files': files,
+        'verification': verification,
     }
     (out_dir / 'receipt.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
     return receipt
@@ -584,7 +783,8 @@ def run_movie_flow(
     out_dir: Path,
     ulogio: Path | None,
     *,
-    record_s: float = 5.0,
+    record_s: float = 15.0,
+    stop_settle_s: float = 20.0,
     data_dir: Path | None = None,
     idt_cam: Path | None = None,
 ) -> dict:
@@ -597,10 +797,12 @@ def run_movie_flow(
 
     with WbiQemuSession(out_dir / 'run', sd_img, digest(sd_img), ulogio, data_dir=data_dir, idt_cam=idt_cam) as sess:
         boot = sess.wait_liveview()
-        sess.insert_sd(settle_s=4.0)
+        sess.insert_sd(settle_s=0.0)
+        sess.wait_model_repair(timeout_s=60.0)
+        time.sleep(8.0)
         sess.press('movie', settle_s=record_s)
         _, rec_nb = sess.screendump('movie_recording')
-        sess.press('movie', settle_s=5.0)
+        sess.press('movie', settle_s=stop_settle_s)
         _, stop_nb = sess.screendump('movie_stopped')
         sess.eject_sd()
 
@@ -630,7 +832,7 @@ def run_movie_flow(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('flow', choices=('playback', 'capture', 'movie', 'all'))
+    parser.add_argument('flow', choices=('playback', 'format', 'capture', 'movie', 'all'))
     parser.add_argument('--out-dir', type=Path, required=True)
     parser.add_argument('--ulogio', type=Path, default=None)
     parser.add_argument('--data-dir', type=Path, default=None)
@@ -641,6 +843,8 @@ def main() -> int:
     kw = {'data_dir': args.data_dir, 'idt_cam': args.idt_cam}
     if args.flow == 'playback':
         res = run_playback_flow(args.out_dir, args.ulogio, **kw)
+    elif args.flow == 'format':
+        res = run_format_flow(args.out_dir, args.ulogio, **kw)
     elif args.flow == 'capture':
         res = run_capture_flow(args.out_dir, args.ulogio, verify_reopen=args.verify_reopen, **kw)
     elif args.flow == 'movie':
@@ -648,6 +852,7 @@ def main() -> int:
     else:
         res = {
             'playback': run_playback_flow(args.out_dir / 'playback', args.ulogio, **kw),
+            'format': run_format_flow(args.out_dir / 'format', args.ulogio, **kw),
             'capture': run_capture_flow(
                 args.out_dir / 'capture', args.ulogio, verify_reopen=args.verify_reopen, **kw
             ),

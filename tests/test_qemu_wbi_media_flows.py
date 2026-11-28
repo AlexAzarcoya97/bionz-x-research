@@ -7,7 +7,11 @@ import struct
 import tempfile
 import unittest
 
-from PIL import Image
+try:
+    from PIL import Image
+    PIL_AVAILABLE = True
+except ImportError:
+    PIL_AVAILABLE = False
 
 from tools.research.qemu_media import create_sdhc_fat32_image
 from tools.research.qemu_wbi_media_flows import (
@@ -15,8 +19,10 @@ from tools.research.qemu_wbi_media_flows import (
     build_wbi_env,
     count_nonblack_pixels,
     export_sd_tree,
+    run_format_flow,
     validate_avchd_mts,
     validate_mp4_clip,
+    verify_format_result,
 )
 
 
@@ -69,11 +75,14 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
                 'SHUTTER_EDGE_IRQ',
                 'PERIPHERALS',
                 'CLKRST_MODEL',
+                'AUDIO_IO',
+                'P2S_CH1',
+                'PL330_DMA',
             ):
                 self.assertIn(key, env)
             self.assertEqual(env['HDMI_PLUGGED'], '0')
             self.assertEqual(env['EMOUNT_LENS'], 'none')
-            self.assertEqual(env['A6400_QEMU_DATA_DIR'], str(captured_dir))
+            self.assertEqual(env['A6400_QEMU_DATA_DIR'], str(captured_dir.resolve()))
             self.assertNotIn('A6400_PACKAGED_DATA_DIR', env)
             self.assertEqual(env['IDT_CAM'], str(root / 'custom-idt.bin'))
             self.assertNotIn('GATE_FORCE_PROBE', env)
@@ -91,10 +100,34 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
                 ser_sock=root / 'ser.sock',
                 data_dir=packaged_dir,
             )
-            self.assertEqual(pkg_env['A6400_PACKAGED_DATA_DIR'], str(packaged_dir))
+            self.assertEqual(pkg_env['A6400_PACKAGED_DATA_DIR'], str(packaged_dir.resolve()))
             self.assertNotIn('A6400_QEMU_DATA_DIR', pkg_env)
-            self.assertEqual(pkg_env['IDT_CAM'], str(packaged_dir / 'idt_cam.bin'))
+            self.assertEqual(pkg_env['IDT_CAM'], str(packaged_dir.resolve() / 'idt_cam.bin'))
 
+            # Ambient IDT_CAM must not leak when the resolved data_dir has no idt_cam.bin
+            import os
+            no_idt_dir = root / 'no-idt'
+            no_idt_dir.mkdir()
+            (no_idt_dir / 'manifest.json').write_text('{}', encoding='utf-8')
+            old_idt = os.environ.get('IDT_CAM')
+            os.environ['IDT_CAM'] = '/tmp/stale-idt.bin'
+            try:
+                clean_env = build_wbi_env(
+                    run_dir=root / 'run-clean',
+                    sd_image=root / 'sd.img',
+                    sd_sha256='0' * 64,
+                    qmp_sock=root / 'qmp.sock',
+                    ser_sock=root / 'ser.sock',
+                    data_dir=no_idt_dir,
+                )
+            finally:
+                if old_idt is None:
+                    os.environ.pop('IDT_CAM', None)
+                else:
+                    os.environ['IDT_CAM'] = old_idt
+            self.assertNotIn('IDT_CAM', clean_env)
+
+    @unittest.skipUnless(PIL_AVAILABLE, 'Pillow not installed in this Python interpreter')
     def test_build_high_contrast_jpeg_emits_dcf_exif_sof0_422_annex_k(self):
         jpg = build_high_contrast_jpeg(640, 480)
         markers = _jpeg_markers(jpg)
@@ -155,6 +188,7 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_avchd_mts(b'\x47' * 188)
 
+    @unittest.skipUnless(PIL_AVAILABLE, 'Pillow not installed in this Python interpreter')
     def test_sdhc_empty_seeded_and_corrupt_export(self):
         jpg = build_high_contrast_jpeg(320, 240)
         with tempfile.TemporaryDirectory() as td:
@@ -192,6 +226,34 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
             bad.write_bytes(b'P6\n2 2\n255\n\x01\x02')
             with self.assertRaises(ValueError):
                 count_nonblack_pixels(bad)
+
+    def test_verify_format_result_accepts_clean_format_and_rejects_failures(self):
+        self.assertTrue(callable(run_format_flow))
+        clean_files = [
+            'AVF_INFO/AVIN0001.BNP',
+            'PRIVATE/M4ROOT/MEDIAPRO.XML',
+        ]
+        ok = verify_format_result(clean_files, 'sha-before', 'sha-after', 'returned_to_setup5_at_194s')
+        self.assertFalse(ok['sentinel_present'])
+        self.assertEqual(ok['file_count'], 2)
+        self.assertEqual(ok['avf_info_files'], 1)
+        self.assertEqual(ok['private_files'], 1)
+
+        with self.assertRaises(RuntimeError):
+            verify_format_result(clean_files, 'sha-before', 'sha-after', 'timeout')
+        with self.assertRaises(RuntimeError):
+            verify_format_result(
+                ['DCIM/100MSDCF/SENTINEL.JPG', *clean_files],
+                'sha-before',
+                'sha-after',
+                'returned_to_setup5_at_194s',
+            )
+        with self.assertRaises(RuntimeError):
+            verify_format_result(clean_files, 'same-sha', 'same-sha', 'returned_to_setup5_at_194s')
+        with self.assertRaises(RuntimeError):
+            verify_format_result(['PRIVATE/M4ROOT/MEDIAPRO.XML'], 'a', 'b', 'returned_to_setup5_at_194s')
+        with self.assertRaises(RuntimeError):
+            verify_format_result(['AVF_INFO/AVIN0001.BNP'], 'a', 'b', 'returned_to_setup5_at_194s')
 
 
 if __name__ == '__main__':

@@ -645,12 +645,12 @@ bool cxd90045_jpeg_decode_ecs_to_uyvy(const uint8_t *ecs, size_t ecs_len,
                                       uint32_t dst_stride_bytes,
                                       const Cxd90045JpegCrop *crop)
 {
-    if (!ecs || ecs_len == 0 || !src_w || !src_h || src_w > 8192 ||
-        src_h > 8192 || !q_luma || !q_chroma) {
+    if (!ecs || ecs_len == 0 || ecs_len > (32u << 20) || !src_w || !src_h ||
+        src_w > 8192 || src_h > 8192 || !q_luma || !q_chroma) {
         return false;
     }
 
-    GByteArray *arr = g_byte_array_sized_new(256 + ecs_len);
+    g_autoptr(GByteArray) arr = g_byte_array_sized_new(256 + ecs_len);
     const uint8_t soi[2] = { 0xFF, 0xD8 };
     const uint8_t dqt0[5] = { 0xFF, 0xDB, 0x00, 0x43, 0x00 };
     const uint8_t dqt1[5] = { 0xFF, 0xDB, 0x00, 0x43, 0x01 };
@@ -688,7 +688,6 @@ bool cxd90045_jpeg_decode_ecs_to_uyvy(const uint8_t *ecs, size_t ecs_len,
     bool ok = cxd90045_jpeg_decode_to_uyvy(arr->data, arr->len, dst_uyvy,
                                            dst_w, dst_h, dst_stride_bytes,
                                            crop);
-    g_byte_array_free(arr, TRUE);
     return ok;
 }
 

@@ -389,7 +389,13 @@ def encode_firmware_compliant_jpeg(image, *, quality: int = 92, model: str = 'IL
         optimize=False,  # preserves standard ITU-T T.81 Annex K DHT (0x63a08950)
         exif=build_sony_exif_app1(width, height, model=model, thumbnail_jpeg=thumb_buf.getvalue()),
     )
-    return buf.getvalue()
+    data = buf.getvalue()
+    # Strip JFIF APP0 when Pillow emits it before APP1 so SOI is immediately followed by Exif APP1 (DCF 2.0).
+    if data[:4] == b'\xff\xd8\xff\xe0' and len(data) >= 6:
+        app0_len = struct.unpack_from('>H', data, 4)[0]
+        if 4 + app0_len < len(data) and data[4 + app0_len : 6 + app0_len] == b'\xff\xe1':
+            data = data[:2] + data[4 + app0_len :]
+    return data
 
 
 def extract_setting_backup(setting_part_bytes: bytes) -> bytes:
