@@ -12,11 +12,17 @@ reviewed = "2026-11-28"
 records = [
   "E0505",
   "E1788",
+  "E1803",
+  "E1805",
   "E1791",
   "E0555",
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1810",
+  "E1814",
+  "E1817",
+  "E1828",
   "E0612:live",
   "E0620-E0635",
   "0678-dcv-psf-table-layout-and-arrivederci-v5-offset-defect.md",
@@ -290,6 +296,44 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original EC gamma code selects preset and category fields and assembles two built-in 420-byte work tables. Selectors 1 and 2 write 105 words. Other selected values return unchanged without a destination access. The 308 CPU fixtures cover these local operations."
 evidence = ["E1791"]
+
+[[claim]]
+id = "C27"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original forward EC gamma resampler reads two adjacent knots per sample and writes 96 words. Twenty table fixtures reproduced 332 conditional rounding rewrites. Two related signed and unsigned fixed-point functions matched independent arithmetic for signed and unsigned word extrema and all 81 shift pairs in the tested 0 to 8 domain."
+evidence = ["E1803"]
+
+[[claim]]
+id = "C28"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original color-correction functions compose signed Q10 matrices, scale columns with Q16 gains and scale rows with Q8 gains. Their 1,170 coefficient writes in 130 original function calls match the independent oracle. Four caller runs verify optional in-place composition."
+evidence = ["E1805"]
+[[claim]]
+id = "C29"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "The original Still RAW accessor returns the size from each of 66 cells, verified by 132 aligned source reads. The reference-pair selector returns the original packed output in all 16 tested selector and context combinations. A separate caller replay measures eight-pixel alignment and its signed-product and narrowing boundaries."
+evidence = ["E1810"]
+[[claim]]
+id = "C30"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "The original Still RAW code builds a 12-byte crop descriptor, reuses the measured size table and routes the result by mode bits. The 512 routing fixtures cover every low-byte value and distinguish the initial 40-byte write from later field updates."
+evidence = ["E1814"]
+[[claim]]
+id = "C31"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "The original still-image code constructs a crop from two cells in a common row, rounds aspect-scaled height in two stages on the reference-width path, and selects a pair from a populated secondary table. Native replays cover the two numerical contracts and distinguish the staged table values."
+evidence = ["E1817"]
+[[claim]]
+id = "C32"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original color routines convert a 12-bit level to fixed-point gain, apply a signed byte adjustment to a halfword coefficient, and normalize eight groups of three coefficients. Native output checks distinguish unity fallback, rounding and saturation."
+evidence = ["E1828"]
 
 [[frontier]]
 id = "F01"
