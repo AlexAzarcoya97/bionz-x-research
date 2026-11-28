@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E0774](0774-avcam-compound-photo-settings.md) | 2026-11-28 | 23 further local dispatch contracts and two bounded prefixes covering photography settings. |
 | [E0773](0773-avcam-picture-profile-effect-and-stabilization-checks.md) | 2026-11-28 | 71 named diagnostics in picture profiles, picture effects, color depth and SteadyShot. |
 | [E0772](0772-avcam-additional-direct-setting-contracts.md) | 2026-11-28 | 73 further local setting dispatch specifications from 3,419 executions. |
 | [E0771](0771-avcam-imaging-parameter-comparisons.md) | 2026-11-28 | 236 named imaging setting comparisons at 243 original sites, including signed-byte, packed-halfword and full-width fields. |
