@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import io
 from pathlib import Path
+import shutil
 import struct
 import tempfile
 import unittest
@@ -194,6 +195,7 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
             validate_avchd_mts(b'\x47' * 188)
 
     @unittest.skipUnless(PIL_AVAILABLE, 'Pillow not installed in this Python interpreter')
+    @unittest.skipUnless(shutil.which('mdir'), 'mtools is required to list the SDHC image')
     def test_sdhc_empty_seeded_and_corrupt_export(self):
         jpg = build_high_contrast_jpeg(320, 240)
         with tempfile.TemporaryDirectory() as td:
