@@ -94,6 +94,7 @@ records = [
   "E0765",
   "E0766",
   "E0767",
+  "E0768",
   "E0761",
   "E0763",
   "E0762",
@@ -433,6 +434,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The packaged ILCE-6400 image establishes local settings effects for 114 command handlers and prefixes for five more. Scene mode saturates its byte counter at 255, while strobe mode wraps. White balance reads through message offset 0x11. The corrected index matches all 285 original rows by ID."
 evidence = ["E0767"]
+
+[[claim]]
+id = "C33"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "In 87 further ILCE-6400 entries, 76 original handlers have verified local effects and 11 reach unresolved callees. Command 0x4104 assembles mixed-width little-endian fields. Command 0x412e increments a wrapping counter only on a mode change from a previous mode other than 2."
+evidence = ["E0768"]
 
 [[frontier]]
 id = "F01"

@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E0768](0768-avcam-zoom-focus-and-capture-handlers.md) | 2026-11-28 | 87 zoom, focus, exposure and capture handlers, including 11 bounded prefixes. |
 | [E0767](0767-avcam-imaging-handler-stores.md) | 2026-11-28 | 119 imaging command entries, including five prefixes with unresolved calls. |
 | [E0766](0766-oril-loader-command-record-and-time.md) | 2026-11-28 | ORIL handoff, RW copy direction, command-record layout, task service slots and timer readout. |
 | [E0765](0765-oril-header-loader-roles.md) | 2026-11-28 | Eight callable ARM entries and the ORIL loader descriptor. |
