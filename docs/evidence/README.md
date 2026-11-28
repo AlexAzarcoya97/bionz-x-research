@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1850](1850-avcam-1c-f30a-fill-engine-static-contract.md) | 2026-11-29 | Shard 1C: the original code of `0x635DC810` programs the `0xF30A` fill engine exactly as E0642's trace shows (base `+0x12A0` via `0x63C01D7C`, length `+0x12A4`, zero fill words, `0x20`/`0x21` start, wait on `+0x1284` bit 31 after the work-DMA copy); it is the only function that programs the engine, so this image only fills with zero. |
 | [E1833](1833-avcam-face-region-clip-shift-and-scale.md) | 2026-11-29 | Three original FACE geometry helpers establish the local overlap, dimension conversion and scale-update contracts. |
 | [E1832](1832-avcam-frame-distance-ratios-and-rectangle-order.md) | 2026-11-29 | Four original routines establish frame metrics and the direction of two rectangle-center comparisons. |
 | [E1837](1837-avcam-q8-color-gain-and-coefficient-rounding.md) | 2026-11-29 | Four original color routines establish Q8 gain composition, three-coefficient application, and two distinct rounded quotient results. |
