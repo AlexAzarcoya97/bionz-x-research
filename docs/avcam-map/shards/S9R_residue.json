@@ -2873,8 +2873,8 @@
       {
         "tag": "cb",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1863. Two canonical cb JPEG code-length formats, 0x63f58347 and 0x63f583a3, each receive a duplicated saved incoming 32-bit length word at the original reporter boundary. Eight other indexed formats are outside the proof.",
         "auto": {
           "domain": "9R"
         }
@@ -3197,8 +3197,8 @@
       {
         "tag": "ddl_jpeg_tanz_encode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1863. The original nominal code-length tail at 0x639f56f8 supplies format 0x63f58347 and copies the saved incoming 32-bit r1 word to both substitutions. The upstream producer is outside the proof.",
         "auto": {
           "domain": "9R"
         }
@@ -3206,8 +3206,8 @@
       {
         "tag": "ddl_jpeg_tanz_ready",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1863. The original nominal code-length tail at 0x639f5720 supplies format 0x63f583a3 and copies the saved incoming 32-bit r1 word to both substitutions. One other format and the upstream producer are outside the proof.",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56262,
-    "located": 59,
+    "unmapped": 56256,
+    "located": 63,
     "decompiled": 423,
-    "spec_ready": 38,
+    "spec_ready": 40,
     "entry_points": []
   },
   "notes": [

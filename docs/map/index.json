@@ -750,6 +750,21 @@
       ],
       "inactive_claims": []
     },
+    "img.fc-attributes": {
+      "area": "imaging-pipeline",
+      "name": "FC face-attribute and blink estimates",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "fc_alg_attribute.cpp",
+        "fc_alg_blink.cpp"
+      ],
+      "anchor": "imaging-pipeline.md#img-fc-attributes",
+      "active_claims": [
+        "C45"
+      ],
+      "inactive_claims": []
+    },
     "img.detail-psf": {
       "area": "imaging-pipeline",
       "name": "Debayer, dcv_psf / spica and detail stages",
@@ -1849,7 +1864,10 @@
         "C96",
         "C97",
         "C98",
-        "C99"
+        "C99",
+        "C122",
+        "C123",
+        "C124"
       ],
       "inactive_claims": [
         "R06",
@@ -12550,6 +12568,40 @@
         "status": "verified-offline"
       }
     ],
+    "E1861": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C122",
+        "file": "1861-avcam-yc-apgain-quantized-gain.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1862": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C45",
+        "file": "1862-avcam-fc-attributes-and-blink-scoring.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C123",
+        "file": "1862-avcam-fc-attributes-and-blink-scoring.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1863": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C124",
+        "file": "1863-avcam-jpeg-code-length-report-operands.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1880": [
       {
         "area": "hardware-live",
@@ -16018,6 +16070,18 @@
       "qemu-a6400"
     ],
     "1837-avcam-q8-color-gain-and-coefficient-rounding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1861-avcam-yc-apgain-quantized-gain.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1862-avcam-fc-attributes-and-blink-scoring.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1863-avcam-jpeg-code-length-report-operands.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

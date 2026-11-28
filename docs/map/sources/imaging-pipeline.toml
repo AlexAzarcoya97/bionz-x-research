@@ -19,6 +19,9 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1863",
+  "E1862",
+  "E1861",
   "E1837",
   "E1834",
   "E1810",
@@ -70,6 +73,13 @@ id = "mod.arrivederci"
 kind = "module"
 name = "Arrivederci color mod"
 summary = "RAM-only color mod using a matrix fitted to the official ARRI Classic LUT; CC+8 is refilled every frame."
+
+[[entity]]
+id = "img.fc-attributes"
+kind = "process"
+name = "FC face-attribute and blink estimates"
+aliases = ["fc_alg_attribute.cpp", "fc_alg_blink.cpp"]
+summary = "Local face classifications, attribute record fields and numerical blink estimates."
 
 [[entity]]
 id = "img.detail-psf"
@@ -350,6 +360,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores."
 evidence = ["E1837"]
+
+[[claim]]
+id = "C45"
+entities = ["img.fc-attributes"]
+status = "verified-offline"
+text = "Four FC routines contain signed category thresholds, two attribute output layouts and a weighted blink score. The evidence covers 765 bounded interior stops."
+evidence = ["E1862"]
 
 [[frontier]]
 id = "F01"

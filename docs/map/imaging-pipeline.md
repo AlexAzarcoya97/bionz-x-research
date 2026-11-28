@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 74 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 77 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -68,6 +68,18 @@ RAM-only color mod using a matrix fitted to the official ARRI Classic LUT; CC+8 
 Current knowledge:
 
 - **C02** `PHYSICAL` Arrivederci applies without a Color Mode round trip because CC+8 is refilled every frame; it uses a matrix fitted to the official ARRI Classic LUT, and an A/B recording test (C0029 on vs C0030 off) verified it live. ([E0555](../evidence/0555-arrivederci-menu-exit-recompute-and-cc8-refill.md), [E0556](../evidence/0556-arrivederci-classic-fitted-matrix.md), [E0610](../evidence/0610-live-a6400-arrivederci-v4-zebra-ab-test.md))
+
+### <a id="img-fc-attributes"></a>FC face-attribute and blink estimates
+
+`img.fc-attributes` | process
+
+Local face classifications, attribute record fields and numerical blink estimates.
+
+Aliases: `fc_alg_attribute.cpp`, `fc_alg_blink.cpp`
+
+Current knowledge:
+
+- **C45** `OFFLINE` Four FC routines contain signed category thresholds, two attribute output layouts and a weighted blink score. The evidence covers 765 bounded interior stops. ([E1862](../evidence/1862-avcam-fc-attributes-and-blink-scoring.md))
 
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
@@ -169,7 +181,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (74 files)
+## Record index (77 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -248,4 +260,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1828](../evidence/1828-avcam-color-gain-and-coefficient-banks.md) |  | Color gain and coefficient normalization |  | The corrected image index contains all three exact prologue entries. The membership verifier checks 11 original BLs and the deterministic 9R assignment in the 58,144-row denominator. The common clamp at `0x63d8e18c` has  |
 | [E1834](../evidence/1834-avcam-signed-color-rounding-and-matrix-composition.md) |  | Signed coefficient rounding and Q10 matrix composition |  |  |
 | [E1837](../evidence/1837-avcam-q8-color-gain-and-coefficient-rounding.md) |  | Q8 color gain and coefficient rounding |  |  |
+| [E1861](../evidence/1861-avcam-yc-apgain-quantized-gain.md) |  | YC calibrated gain and rounded product |  | Both entries support SPEC_READY for the stated local domains. The 1,420 full native returns include 720 curve cases and 700 bounded products. They verify normal original returns, restored SP, ordered output stores where  |
+| [E1862](../evidence/1862-avcam-fc-attributes-and-blink-scoring.md) |  | FC face-attribute thresholds, record layouts and blink scoring |  |  |
+| [E1863](../evidence/1863-avcam-jpeg-code-length-report-operands.md) |  | JPEG code-length report operands |  | Corrected-index and shard coverage is one of one indexed formats |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
