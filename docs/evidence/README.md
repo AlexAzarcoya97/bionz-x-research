@@ -31,6 +31,8 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1840](1840-avcam-yc-color-interpolation-bracket.md) | 2026-11-29 | One complete numerical helper establishes bracket selection and the local interpolation weights for YC parameters. |
+| [E1841](1841-avcam-stop-frame-report-tag.md) | 2026-11-29 | The STOP tag shares a previously verified frame report with the two high-rate timing labels. One of five STOP formats is located. |
 | [E1839](1839-avcam-scene-aspect-ratios-and-rectangle-formatting.md) | 2026-11-29 | Two complete local scene-image helpers establish aspect pair selection and the 160-by-120 centered rectangle case. |
 | [E1838](1838-avcam-luminance-histogram-normalization-and-rebinning.md) | 2026-11-29 | One bounded YDET slice and one complete table-directed histogram helper distinguish normalization, bin selection, and interpolation. |
 | [E1833](1833-avcam-face-region-clip-shift-and-scale.md) | 2026-11-29 | Three original FACE geometry helpers establish the local overlap, dimension conversion and scale-update contracts. |
