@@ -221,19 +221,20 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-28",
     latest=EvidenceRef(
-        evidence_id="E9208",
-        path="docs/evidence/9208-a6700-timer-pll-and-gpe-init.md",
+        evidence_id="E9209",
+        path="docs/evidence/9209-a6700-emmc-partitions-and-gpe-service-boundary.md",
         date="2026-11-28",
-        title="ILCE-6700 timer counter and SCU PLL lock carry the boot to CGL-VERSION and the GPE init",
+        title="ILCE-6700 /system and /cp mounts fixed; the GPE PE sync is executed but the av-cam IRQ service is not registered",
         demonstrated=(
-            "The 5 M-read stall was the kernel counter reader at 0xffffff8008320410, not the av-cam helper; "
-            "a 1 MHz free-running PBL timer model and a SCU PLL lock readiness contract carry the boot to "
-            "CGL-VERSION and the full 73-packet GPE init. The PE-sync status bit 0x01000000 stays 0."
+            "The local eMMC image had zero bytes at the nflasha3 and nflasha8 offsets; writing the captured partition "
+            "images makes /system and /cp mount, exposing /system/av-cam.bin and the other firmware files. The opt-in "
+            "gpe-execute model executes the 73 C-FIFO register-write packets and completes the PE-unit sync "
+            "(PE[0] <- 1 -> status 0x01000000)."
         ),
         boundary=(
-            "The GPE commands are still not executed, so the PE-sync bit is not injected; the GPE has no VMState, "
-            "the timer compare/capture/IRQ are unmodelled, and the timer rate is an assumption derived from the "
-            "guest's own 10 ms and 1 s values."
+            "GIC INTID 54 is still enabled=0 (target CPU1) and the av-cam handler never runs: FUN_1073518, which "
+            "registers liro init gpe0, is not called during entry_main, and im.elf does not reach the libIMDB GPE "
+            "descriptor. The guest UART still stops at 13.1 s; the next boundary is the av-cam command service start."
         ),
         tier="OFFLINE EMULATION (QEMU, camera-derived inputs)",
     ),
@@ -1203,7 +1204,7 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     DailyTestPoint("2026-11-16", 1905, 2, "E0524", "Captured QEMU boot inputs, eMMC addressing & qualified LIRO waits"),
     DailyTestPoint("2026-11-17", 1992, 87, "E0577", "QEMU Ydet boundary, mod reload and QEMU mod hot reload"),
     DailyTestPoint("2026-11-18", 2091, 99, "E0578", "Integrated upstream, native Unicorn and guarded USB/GPU research"),
-    DailyTestPoint("2026-11-28", 2856, 765, "E9208", "a6700 timer, SCU PLL, GPE init and knowledge-map area"),
+    DailyTestPoint("2026-11-28", 2856, 765, "E9209", "a6700 eMMC partitions, GPE sync execution and command-service boundary"),
 )
 
 
