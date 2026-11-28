@@ -72,7 +72,7 @@
         "checker": "0x63bd6855",
         "flag": 1,
         "state": "SPEC_READY",
-        "notes": "SET_ZM_DRIVE: 3 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_ZM_DRIVE: u8@0x644080d8=u8le(payload+0x9), u32@0x644080dc=u8le(payload+0x8), u32@0x644080e0=u8le(payload+0xa). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_ZM_DRIVE: 3 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_ZM_DRIVE: u8@0x644080d8=u8le(payload+0x9), u32@0x644080dc=u8le(payload+0x8), u32@0x644080e0=u8le(payload+0xa). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -384,7 +384,7 @@
         "checker": "0x63bd6ce9",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_SCN_MODE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_SCN_MODE: u32@0x64407d7c=u8le(payload+0x8), u32@0x64407d80=u8le(payload+0x9), u32@0x64407d84=u8le(payload+0xa), u8@0x64407d88=old8(0x64407d88)+1 only when old8 < 255. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_SCN_MODE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_SCN_MODE: u32@0x64407d7c=u8le(payload+0x8), u32@0x64407d80=u8le(payload+0x9), u32@0x64407d84=u8le(payload+0xa), u8@0x64407d88=old8(0x64407d88)+1 only when old8 < 255. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "1C",
           "handler_domain": "1C",
@@ -423,7 +423,7 @@
         "checker": "0x63bd6d71",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_STROBE_MODE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_STROBE_MODE: u32@0x64408064=u8le(payload+0x8), u32@0x64408068=u8le(payload+0x9), u8@0x6440806c=(old8(0x6440806c)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_STROBE_MODE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_STROBE_MODE: u32@0x64408064=u8le(payload+0x8), u32@0x64408068=u8le(payload+0x9), u8@0x6440806c=(old8(0x6440806c)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "1C",
           "handler_domain": "1C",
@@ -436,7 +436,7 @@
         "checker": "0x63bd6dc5",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_P_SHIFT_DRIVE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_P_SHIFT_DRIVE: u8@0x64407e4b=u8le(payload+0x8), u8@0x64407e4d=0, u8@0x64407e4e=u8le(payload+0x9), u8@0x64407e4c=(old8(0x64407e4c)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_P_SHIFT_DRIVE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_P_SHIFT_DRIVE: u8@0x64407e4b=u8le(payload+0x8), u8@0x64407e4d=0, u8@0x64407e4e=u8le(payload+0x9), u8@0x64407e4c=(old8(0x64407e4c)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -449,7 +449,7 @@
         "checker": "0x63bd6e19",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_SHUT_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_SHUT_DRIVE: u8@0x64407e71=u8le(payload+0x8), u8@0x64407e72=(old8(0x64407e72)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_SHUT_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_SHUT_DRIVE: u8@0x64407e71=u8le(payload+0x8), u8@0x64407e72=(old8(0x64407e72)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -462,7 +462,7 @@
         "checker": "0x63bd6e4d",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_STROBE_EV_SHIFT: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_STROBE_EV_SHIFT: u8@0x64408074=u8le(payload+0x8), u32@0x64408078=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_STROBE_EV_SHIFT: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_STROBE_EV_SHIFT: u8@0x64408074=u8le(payload+0x8), u32@0x64408078=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -501,7 +501,7 @@
         "checker": "0x63bd736d",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_FOCUS_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_FOCUS_DRIVE: u8@0x644080ec=u8le(payload+0x8), u32@0x644080f8=1, u8@0x644080ed=old8 \u00b1 1 mod 256 (subtract for payload[9]=1, add for =2, otherwise leave unchanged). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_FOCUS_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FOCUS_DRIVE: u8@0x644080ec=u8le(payload+0x8), u32@0x644080f8=1, u8@0x644080ed=old8 \u00b1 1 mod 256 (subtract for payload[9]=1, add for =2, otherwise leave unchanged). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -566,7 +566,7 @@
         "checker": "0x63bd70d9",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_STROBE_CHARGE_ENABLE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_STROBE_CHARGE_ENABLE: u8@0x6440807c=(payload[8] != 0). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_STROBE_CHARGE_ENABLE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_STROBE_CHARGE_ENABLE: u8@0x6440807c=(payload[8] != 0). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -579,7 +579,7 @@
         "checker": "0x63bd7111",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_STROBE_POPUP: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_STROBE_POPUP: u8@0x6440807d=(payload[8] != 0). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_STROBE_POPUP: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_STROBE_POPUP: u8@0x6440807d=(payload[8] != 0). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -618,7 +618,7 @@
         "checker": "0x63bd71b1",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_CA_EXT_STROBE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_CA_EXT_STROBE: u32@0x64408088=u8le(payload+0x8), u32@0x6440808c=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_CA_EXT_STROBE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_CA_EXT_STROBE: u32@0x64408088=u8le(payload+0x8), u32@0x6440808c=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -631,7 +631,7 @@
         "checker": "0x63bd7205",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_IRIS_DRIVE: 4 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_IRIS_DRIVE: u8@0x64407e65=u8le(payload+0x8), u8@0x64407e66=(old8(0x64407e66)+1) mod 256, u32@0x64407e68=u8le(payload+0x9), u16@0x64407e6c=u16le(payload+0xa), u16@0x64407e6e=u16le(payload+0xc). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_IRIS_DRIVE: 4 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_IRIS_DRIVE: u8@0x64407e65=u8le(payload+0x8), u8@0x64407e66=(old8(0x64407e66)+1) mod 256, u32@0x64407e68=u8le(payload+0x9), u16@0x64407e6c=u16le(payload+0xa), u16@0x64407e6e=u16le(payload+0xc). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "1C",
           "handler_domain": "1C",
@@ -644,7 +644,7 @@
         "checker": "0x63bd72a1",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_ISO_SPEED_RATE: 6 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_ISO_SPEED_RATE: u32@0x64407e80=u8le(payload+0xb), u32@0x64407e74=u8le(payload+0x8), u32@0x64407e78=u8le(payload+0x9), u32@0x64407e7c=u8le(payload+0xa), u32@0x64407e84=u8le(payload+0xc), u32@0x64407e88=u8le(payload+0xd). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_ISO_SPEED_RATE: 6 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_ISO_SPEED_RATE: u32@0x64407e80=u8le(payload+0xb), u32@0x64407e74=u8le(payload+0x8), u32@0x64407e78=u8le(payload+0x9), u32@0x64407e7c=u8le(payload+0xa), u32@0x64407e84=u8le(payload+0xc), u32@0x64407e88=u8le(payload+0xd). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -709,7 +709,7 @@
         "checker": "0x63bd7649",
         "flag": 1,
         "state": "SPEC_READY",
-        "notes": "SET_AF_REQUEST: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_AF_REQUEST: u32@0x64407d70=u8le(payload+0x8), u32@0x64407d74=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_AF_REQUEST: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_AF_REQUEST: u32@0x64407d70=u8le(payload+0x8), u32@0x64407d74=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -722,7 +722,7 @@
         "checker": "0x63bd7759",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_AE_METER_MODE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_AE_METER_MODE: u32@0x64407ea0=u8le(payload+0x8), u32@0x64407ea4=u8le(payload+0x9), u32@0x64407ea8=u8le(payload+0xa). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_AE_METER_MODE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_AE_METER_MODE: u32@0x64407ea0=u8le(payload+0x8), u32@0x64407ea4=u8le(payload+0x9), u32@0x64407ea8=u8le(payload+0xa). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -865,7 +865,7 @@
         "checker": "0x63bd79b5",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_MANUAL_EXPOSURE_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_MANUAL_EXPOSURE_DRIVE: u8@0x64407e3c=u8le(payload+0x8), u8@0x64407e3d=(old8(0x64407e3d)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_MANUAL_EXPOSURE_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_MANUAL_EXPOSURE_DRIVE: u8@0x64407e3c=u8le(payload+0x8), u8@0x64407e3d=(old8(0x64407e3d)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -982,7 +982,7 @@
         "checker": "0x63bd7b19",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_EXPOSURE_BIAS: 3 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_EXPOSURE_BIAS: u8@0x64407e50=u8le(payload+0x8), u32@0x64407e54=u8le(payload+0x9), u8@0x64407e4f=u8le(payload+0xa). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_EXPOSURE_BIAS: 3 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_EXPOSURE_BIAS: u8@0x64407e50=u8le(payload+0x8), u32@0x64407e54=u8le(payload+0x9), u8@0x64407e4f=u8le(payload+0xa). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1177,7 +1177,7 @@
         "checker": "0x63bd7dfd",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_TOUCH_SPOT_METER: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_TOUCH_SPOT_METER: u16@0x64407e40=u16le(payload+0x8), u16@0x64407e42=u16le(payload+0xa), u8@0x64407e48=(old8(0x64407e48)+1) mod 256, u32@0x64407e44=u32le(payload+0x4). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_TOUCH_SPOT_METER: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_TOUCH_SPOT_METER: u16@0x64407e40=u16le(payload+0x8), u16@0x64407e42=u16le(payload+0xa), u8@0x64407e48=(old8(0x64407e48)+1) mod 256, u32@0x64407e44=u32le(payload+0x4). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1190,7 +1190,7 @@
         "checker": "0x63bd7e5d",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_TOUCH_SPOT_FOCUS: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_TOUCH_SPOT_FOCUS: u32@0x644080e4=3, u32@0x6440805c=u32le(payload+0x4), u16@0x644080e8=u16le(payload+0x8), u8@0x64407e4a=1, u32@0x644080c4=0, u16@0x644080ea=u16le(payload+0xa), u8@0x64407e49=(old8(0x64407e49)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_TOUCH_SPOT_FOCUS: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_TOUCH_SPOT_FOCUS: u32@0x644080e4=3, u32@0x6440805c=u32le(payload+0x4), u16@0x644080e8=u16le(payload+0x8), u8@0x64407e4a=1, u32@0x644080c4=0, u16@0x644080ea=u16le(payload+0xa), u8@0x64407e49=(old8(0x64407e49)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1242,7 +1242,7 @@
         "checker": "0x63bd845d",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_AGC_LIMIT: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_AGC_LIMIT: u8@0x64407e8c=u8le(payload+0x8), u8@0x64407e8e=(old8(0x64407e8e)+1) mod 256, u8@0x64407e8d=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_AGC_LIMIT: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_AGC_LIMIT: u8@0x64407e8c=u8le(payload+0x8), u8@0x64407e8e=(old8(0x64407e8e)+1) mod 256, u8@0x64407e8d=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1359,7 +1359,7 @@
         "checker": "0x63bd8651",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_PRIORITY_SETUP: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_PRIORITY_SETUP: u32@0x64408140=u8le(payload+0x8), u32@0x64408144=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_PRIORITY_SETUP: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_PRIORITY_SETUP: u32@0x64408140=u8le(payload+0x8), u32@0x64408144=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "1C",
           "handler_domain": "1C",
@@ -1463,7 +1463,7 @@
         "checker": "0x63bd8741",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_M_SHIFT_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_M_SHIFT_DRIVE: u8@0x64407ebc=u8le(payload+0x8), u8@0x64407ebd=(old8(0x64407ebd)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_M_SHIFT_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_M_SHIFT_DRIVE: u8@0x64407ebc=u8le(payload+0x8), u8@0x64407ebd=(old8(0x64407ebd)+1) mod 256. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1515,7 +1515,7 @@
         "checker": "0x63bd73a1",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_FOCUS_CONT_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_FOCUS_CONT_DRIVE: u32@0x644080f4=u8le(payload+0x8), u32@0x644080f8=0. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_FOCUS_CONT_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FOCUS_CONT_DRIVE: u32@0x644080f4=u8le(payload+0x8), u32@0x644080f8=0. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1658,7 +1658,7 @@
         "checker": "0x63bd89f1",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_O_U_CRANK_MODE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_O_U_CRANK_MODE: u8@0x64407ec4=u8le(payload+0x8), u8@0x64407ec5=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_O_U_CRANK_MODE: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_O_U_CRANK_MODE: u8@0x64407ec4=u8le(payload+0x8), u8@0x64407ec5=u8le(payload+0x9). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1684,7 +1684,7 @@
         "checker": "0x63dc41df",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_AF_MODE_UPDATE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_AF_MODE_UPDATE: no settings store or payload read. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_AF_MODE_UPDATE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_AF_MODE_UPDATE: no settings store or payload read. Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1723,7 +1723,7 @@
         "checker": "0x63bd8a45",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_DATE_REC_MODE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_DATE_REC_MODE: u32@0x644084ac=u8le(payload+0x8). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_DATE_REC_MODE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_DATE_REC_MODE: u32@0x644084ac=u8le(payload+0x8). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1814,7 +1814,7 @@
         "checker": "0x63bd8cd1",
         "flag": 1,
         "state": "SPEC_READY",
-        "notes": "SET_FACE_RECORD: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_FACE_RECORD: u8@0x644083e8=(payload[8] == 1). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_FACE_RECORD: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FACE_RECORD: u8@0x644083e8=(payload[8] == 1). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1840,7 +1840,7 @@
         "checker": "0x63bd8d41",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_SHADING_CORRECTION: original setter and local correction policy 0x63bdb02c complete. Replayed three policy branches, getter at 0x63bdaffc, both logger boundaries, checker operands and state writes. Sensor/lens consumer remains outside the local contract. (E0777) Earlier handler evidence: SET_SHADING_CORRECTION[%d]. Writes 4-byte input byte +0x8 at 0x64407d94. Stops before unresolved original callee 0x63bdb02c. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Stops at 0x63bdb02c before lens recomputation and any logger call. The label is present in original bytes. (E0768)",
+        "notes": "SET_SHADING_CORRECTION: original setter and local correction policy 0x63bdb02c complete. Replayed three policy branches, getter at 0x63bdaffc, both logger boundaries, checker operands and state writes. Sensor/lens consumer remains outside the local contract. (E1777) Earlier handler evidence: SET_SHADING_CORRECTION[%d]. Writes 4-byte input byte +0x8 at 0x64407d94. Stops before unresolved original callee 0x63bdb02c. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Stops at 0x63bdb02c before lens recomputation and any logger call. The label is present in original bytes. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1853,7 +1853,7 @@
         "checker": "0x63bd8d75",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_CHROMA_ABERR_CORRECTION: original setter and local correction policy 0x63bdb02c complete. Replayed three policy branches, getter at 0x63bdaffc, both logger boundaries, checker operands and state writes. Sensor/lens consumer remains outside the local contract. (E0777) Earlier handler evidence: SET_CHROMA_ABERR_CORRECTION[%d]. Writes 4-byte input byte +0x8 at 0x64407d9c. Stops before unresolved original callee 0x63bdb02c. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Stops at 0x63bdb02c before lens recomputation and any logger call. The label is present in original bytes. (E0768)",
+        "notes": "SET_CHROMA_ABERR_CORRECTION: original setter and local correction policy 0x63bdb02c complete. Replayed three policy branches, getter at 0x63bdaffc, both logger boundaries, checker operands and state writes. Sensor/lens consumer remains outside the local contract. (E1777) Earlier handler evidence: SET_CHROMA_ABERR_CORRECTION[%d]. Writes 4-byte input byte +0x8 at 0x64407d9c. Stops before unresolved original callee 0x63bdb02c. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Stops at 0x63bdb02c before lens recomputation and any logger call. The label is present in original bytes. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1866,7 +1866,7 @@
         "checker": "0x63bd8da9",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_DISTORTION_CORRECTION: original setter and local correction policy 0x63bdb02c complete. Replayed three policy branches, getter at 0x63bdaffc, both logger boundaries, checker operands and state writes. Sensor/lens consumer remains outside the local contract. (E0777) Earlier handler evidence: SET_DISTORTION_CORRECTION[%d]. Writes 4-byte input byte +0x8 at 0x64407d8c. Stops before unresolved original callee 0x63bdb02c. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Stops at 0x63bdb02c before lens recomputation and any logger call. The label is present in original bytes. (E0768)",
+        "notes": "SET_DISTORTION_CORRECTION: original setter and local correction policy 0x63bdb02c complete. Replayed three policy branches, getter at 0x63bdaffc, both logger boundaries, checker operands and state writes. Sensor/lens consumer remains outside the local contract. (E1777) Earlier handler evidence: SET_DISTORTION_CORRECTION[%d]. Writes 4-byte input byte +0x8 at 0x64407d8c. Stops before unresolved original callee 0x63bdb02c. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Stops at 0x63bdb02c before lens recomputation and any logger call. The label is present in original bytes. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1957,7 +1957,7 @@
         "checker": "0x63bd8f15",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_LENS_CORRECTION_DATA: original setter and local correction policy 0x63bdb02c complete. Replayed three policy branches, getter at 0x63bdaffc, both logger boundaries, checker operands and state writes. Sensor/lens consumer remains outside the local contract. (E0777) Earlier handler evidence: SET_LENS_CORRECTION_DATA[%d],[%d],[%d],[%d]. Writes 4-byte input byte +0x8 at 0x64407d90, 4-byte input byte +0x9 at 0x64407d98, 4-byte input byte +0xa at 0x64407da0, 4-byte input byte +0xb at 0x64407da4. Stops before unresolved original callee 0x63bdb02c. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Four byte-to-word stores occur before shared lens recomputation. The four field meanings and resultant image correction remain open. (E0768)",
+        "notes": "SET_LENS_CORRECTION_DATA: original setter and local correction policy 0x63bdb02c complete. Replayed three policy branches, getter at 0x63bdaffc, both logger boundaries, checker operands and state writes. Sensor/lens consumer remains outside the local contract. (E1777) Earlier handler evidence: SET_LENS_CORRECTION_DATA[%d],[%d],[%d],[%d]. Writes 4-byte input byte +0x8 at 0x64407d90, 4-byte input byte +0x9 at 0x64407d98, 4-byte input byte +0xa at 0x64407da0, 4-byte input byte +0xb at 0x64407da4. Stops before unresolved original callee 0x63bdb02c. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Four byte-to-word stores occur before shared lens recomputation. The four field meanings and resultant image correction remain open. (E0768)",
         "auto": {
           "candidate": "2F",
           "handler_domain": null,
@@ -2009,7 +2009,7 @@
         "checker": "0x63bd9041",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_E_TELECON: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_E_TELECON [%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x64407d78. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_E_TELECON: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_E_TELECON [%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x64407d78. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2100,7 +2100,7 @@
         "checker": "0x63bd9185",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_FACE_PRIORITY_TRACKING_MODE: original checker normalizes the stored byte and applies the request predicate. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_FACE_PRIORITY_TRACKING_MODE[%d]. Writes 1-byte Boolean payload[+0x08] == 1 to 0x64408402. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. Boolean is equality to 1, in contrast to the separate nonzero-normalizing handlers. (E0768)",
+        "notes": "SET_FACE_PRIORITY_TRACKING_MODE: original checker normalizes the stored byte and applies the request predicate. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FACE_PRIORITY_TRACKING_MODE[%d]. Writes 1-byte Boolean payload[+0x08] == 1 to 0x64408402. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. Boolean is equality to 1, in contrast to the separate nonzero-normalizing handlers. (E0768)",
         "auto": {
           "candidate": "1C",
           "handler_domain": "1C",
@@ -2139,7 +2139,7 @@
         "checker": "0x63bd9205",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_DIRECT_ZOOM: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_DIRECT_ZOOM[%d]. Writes 4-byte little-endian u32 at input +0x8 at 0x644083a0. Increments u8 0x644083a4 modulo 256. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. Uses the same log label as 0x40CB. Here the handler copies a little-endian word and increments the byte at 0x644083a4. (E0768)",
+        "notes": "SET_DIRECT_ZOOM: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_DIRECT_ZOOM[%d]. Writes 4-byte little-endian u32 at input +0x8 at 0x644083a0. Increments u8 0x644083a4 modulo 256. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. Uses the same log label as 0x40CB. Here the handler copies a little-endian word and increments the byte at 0x644083a4. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2217,7 +2217,7 @@
         "checker": "0x63bd9335",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_SHOT_TRANSITION_MODE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_SHOT_TRANSITION_MODE[%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x64408184, 4-byte input byte +0x8 at 0x64408188. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_SHOT_TRANSITION_MODE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_SHOT_TRANSITION_MODE[%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x64408184, 4-byte input byte +0x8 at 0x64408188. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2243,7 +2243,7 @@
         "checker": "0x63bd939d",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_SHOT_TRANSITION_EXEC: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_SHOT_TRANSITION_EXEC[%d:%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x64408194, 4-byte input byte +0x8 at 0x64408198, 4-byte little-endian u32 at input +0x9 at 0x644081a4. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_SHOT_TRANSITION_EXEC: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_SHOT_TRANSITION_EXEC[%d:%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x64408194, 4-byte input byte +0x8 at 0x64408198, 4-byte little-endian u32 at input +0x9 at 0x644081a4. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2282,7 +2282,7 @@
         "checker": "0x63bd9401",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SetManualLensCorrection: original setter and local correction policy 0x63bdb02c complete. Replayed three policy branches, getter at 0x63bdaffc, both logger boundaries, checker operands and state writes. Sensor/lens consumer remains outside the local contract. (E0777) Earlier handler evidence: SetManualLensCorrection[%d:%d:%d:%d:%d:%d:%d]. Writes 4-byte input byte +0x8 at 0x64407dac. Stops before unresolved original callee 0x63bdb02c. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Only the byte-to-word prefix before 0x63bdb02c ran. Additional payload reads and stores after the call appear in static code and are outside the verified prefix. (E0768)",
+        "notes": "SetManualLensCorrection: original setter and local correction policy 0x63bdb02c complete. Replayed three policy branches, getter at 0x63bdaffc, both logger boundaries, checker operands and state writes. Sensor/lens consumer remains outside the local contract. (E1777) Earlier handler evidence: SetManualLensCorrection[%d:%d:%d:%d:%d:%d:%d]. Writes 4-byte input byte +0x8 at 0x64407dac. Stops before unresolved original callee 0x63bdb02c. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Only the byte-to-word prefix before 0x63bdb02c ran. Additional payload reads and stores after the call appear in static code and are outside the verified prefix. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2373,7 +2373,7 @@
         "checker": "0x63bd9825",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SetShutLowLimit: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SetShutLowLimit[%d]. Writes 4-byte little-endian u32 at input +0x8 at 0x64407edc. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SetShutLowLimit: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SetShutLowLimit[%d]. Writes 4-byte little-endian u32 at input +0x8 at 0x64407edc. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2386,7 +2386,7 @@
         "checker": "0x63bd9869",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_SHOT_TRANSITION_CHECK: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_SHOT_TRANSITION_CHECK[%d:%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x6440819c, 4-byte input byte +0x8 at 0x644081a0, 4-byte little-endian u32 at input +0x9 at 0x644081a4. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_SHOT_TRANSITION_CHECK: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_SHOT_TRANSITION_CHECK[%d:%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x6440819c, 4-byte input byte +0x8 at 0x644081a0, 4-byte little-endian u32 at input +0x9 at 0x644081a4. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2542,7 +2542,7 @@
         "checker": "0x63bd9c91",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "ZOOM_DRIVE_SPEED: 3 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: ZOOM_DRIVE_SPEED[%d,%d/%d]. Writes 4-byte input byte +0x8 at 0x644081c8, 4-byte little-endian u32 at input +0x9 at 0x644081cc, 4-byte little-endian u32 at input +0xd at 0x644081d0. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "ZOOM_DRIVE_SPEED: 3 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: ZOOM_DRIVE_SPEED[%d,%d/%d]. Writes 4-byte input byte +0x8 at 0x644081c8, 4-byte little-endian u32 at input +0x9 at 0x644081cc, 4-byte little-endian u32 at input +0xd at 0x644081d0. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2672,7 +2672,7 @@
         "checker": "0x63bd9fd9",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "StepZoomRing: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: StepZoomRing[%d]. Writes 4-byte constant 0 at 0x644081d8, 4-byte input byte +0x8 at 0x644081d4. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Static post-log path checks the log bit again and can log the cleared word before returning. Wire checker and state consumers are outside this mapping. With logging enabled, execution stops before the first logger at BL PC 0x63bdc24c. The second test and logger argument preparation at PCs 0x63bdc25a through 0x63bdc266 are static. The clear-log return and both state stores ran. (E0768)",
+        "notes": "StepZoomRing: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: StepZoomRing[%d]. Writes 4-byte constant 0 at 0x644081d8, 4-byte input byte +0x8 at 0x644081d4. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Static post-log path checks the log bit again and can log the cleared word before returning. Wire checker and state consumers are outside this mapping. With logging enabled, execution stops before the first logger at BL PC 0x63bdc24c. The second test and logger argument preparation at PCs 0x63bdc25a through 0x63bdc266 are static. The clear-log return and both state stores ran. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2698,7 +2698,7 @@
         "checker": "0x63bda041",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "FocusInfinity: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: FocusInfinity[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644080fc. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "FocusInfinity: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: FocusInfinity[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644080fc. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2763,7 +2763,7 @@
         "checker": "0x63bda341",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_FORCE_CAP_LEVEL: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_FORCE_CAP_LEVEL[0x%x]. Writes 2-byte little-endian u16 at input +0x8 at 0x64407f04. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_FORCE_CAP_LEVEL: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FORCE_CAP_LEVEL[0x%x]. Writes 2-byte little-endian u16 at input +0x8 at 0x64407f04. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2776,7 +2776,7 @@
         "checker": "0x63bda379",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_FORCE_CAP_LEVEL_ID: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_FORCE_CAP_LEVEL_ID[0x%x]. Writes 2-byte little-endian u16 at input +0x8 at 0x64407f06. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_FORCE_CAP_LEVEL_ID: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FORCE_CAP_LEVEL_ID[0x%x]. Writes 2-byte little-endian u16 at input +0x8 at 0x64407f06. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2789,7 +2789,7 @@
         "checker": "0x63bda3b1",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "EX_GAMMA_TABLE_CONTROL: 3 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: EX_GAMMA_TABLE_CONTROL[ON=%d] [ForceOff=%d] [Pointer=0x%x]. Writes 4-byte input byte +0x8 at 0x64407f08, 4-byte input byte +0x9 at 0x64407f0c, 4-byte little-endian u32 at input +0xa at 0x64407f10. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. Copies a word called Pointer by the logger. Handler-local execution never dereferences that value. Consumer pointer semantics remain open. (E0768)",
+        "notes": "EX_GAMMA_TABLE_CONTROL: 3 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: EX_GAMMA_TABLE_CONTROL[ON=%d] [ForceOff=%d] [Pointer=0x%x]. Writes 4-byte input byte +0x8 at 0x64407f08, 4-byte input byte +0x9 at 0x64407f0c, 4-byte little-endian u32 at input +0xa at 0x64407f10. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. Copies a word called Pointer by the logger. Handler-local execution never dereferences that value. Consumer pointer semantics remain open. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2802,7 +2802,7 @@
         "checker": "0x63bda435",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_PICTURE_CONTROL_EV_SHIFT: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_PICTURE_CONTROL_EV_SHIFT[%d]. Writes 2-byte little-endian u16 at input +0x8 at 0x64407f14. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_PICTURE_CONTROL_EV_SHIFT: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_PICTURE_CONTROL_EV_SHIFT[%d]. Writes 2-byte little-endian u16 at input +0x8 at 0x64407f14. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2841,7 +2841,7 @@
         "checker": "0x63bda471",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_SHARPNESS_GAIN: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_SHARPNESS_GAIN[LEVEL=%d] [COLOR_GRADING_SW=%d]. Writes 1-byte input byte +0x8 at 0x6440844d, 4-byte input byte +0x9 at 0x64408450. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_SHARPNESS_GAIN: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_SHARPNESS_GAIN[LEVEL=%d] [COLOR_GRADING_SW=%d]. Writes 1-byte input byte +0x8 at 0x6440844d, 4-byte input byte +0x9 at 0x64408450. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2854,7 +2854,7 @@
         "checker": "0x63bda4c5",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_INTERNAL_FACE_DETECTION_MODE: original checker normalizes the stored byte and applies the request predicate. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_INTERNAL_FACE_DETECTION_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083d6. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_INTERNAL_FACE_DETECTION_MODE: original checker normalizes the stored byte and applies the request predicate. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_INTERNAL_FACE_DETECTION_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083d6. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "2C",
           "handler_domain": null,
@@ -3049,7 +3049,7 @@
         "checker": "0x63bda845",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_ISO_AUTO_MIN_SHUT_SPEED: 3 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_ISO_AUTO_MIN_SHUT_SPEED[%d][%d][%d]. Writes 4-byte input byte +0x8 at 0x64407f2c, 4-byte little-endian u32 at input +0x9 at 0x64407f30, 2-byte little-endian u16 at input +0xd at 0x64407f34. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_ISO_AUTO_MIN_SHUT_SPEED: 3 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_ISO_AUTO_MIN_SHUT_SPEED[%d][%d][%d]. Writes 4-byte input byte +0x8 at 0x64407f2c, 4-byte little-endian u32 at input +0x9 at 0x64407f30, 2-byte little-endian u16 at input +0xd at 0x64407f34. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3075,7 +3075,7 @@
         "checker": "0x63bda901",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_STFMode: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_STFMode[%d,%d]. Writes 4-byte input byte +0x8 at 0x64408524, 4-byte input byte +0x9 at 0x64408528. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. STFMode is the raw label. Both words are byte-derived, and their enum meanings remain open. (E0768)",
+        "notes": "SET_STFMode: 2 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_STFMode[%d,%d]. Writes 4-byte input byte +0x8 at 0x64408524, 4-byte input byte +0x9 at 0x64408528. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. STFMode is the raw label. Both words are byte-derived, and their enum meanings remain open. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3270,7 +3270,7 @@
         "checker": "0x63bdaa59",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_SET_STANDARD_EXPOSURE_STEP: 6 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_SET_STANDARD_EXPOSURE_STEP[%d]. Writes 1-byte input byte +0x8 at 0x64407f36, 1-byte input byte +0x9 at 0x64407f37, 1-byte input byte +0xa at 0x64407f38, 1-byte input byte +0xb at 0x64407f39, 1-byte input byte +0xc at 0x64407f3a, 1-byte input byte +0xd at 0x64407f3b. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Static post-log code tests the bit again before each of five signed-byte log calls and then returns. Wire checker and state consumers are outside this mapping. The clear-log branch and all six byte stores ran. With logging enabled, execution stops before the first logger at BL PC 0x63bdb760. The five later signed-byte log argument blocks are static and call the same logger at PCs 0x63bdb77a, 0x63bdb794, 0x63bdb7ae, 0x63bdb7c8 and 0x63bdb7e2. (E0768)",
+        "notes": "SET_SET_STANDARD_EXPOSURE_STEP: 6 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_SET_STANDARD_EXPOSURE_STEP[%d]. Writes 1-byte input byte +0x8 at 0x64407f36, 1-byte input byte +0x9 at 0x64407f37, 1-byte input byte +0xa at 0x64407f38, 1-byte input byte +0xb at 0x64407f39, 1-byte input byte +0xc at 0x64407f3a, 1-byte input byte +0xd at 0x64407f3b. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Static post-log code tests the bit again before each of five signed-byte log calls and then returns. Wire checker and state consumers are outside this mapping. The clear-log branch and all six byte stores ran. With logging enabled, execution stops before the first logger at BL PC 0x63bdb760. The five later signed-byte log argument blocks are static and call the same logger at PCs 0x63bdb77a, 0x63bdb794, 0x63bdb7ae, 0x63bdb7c8 and 0x63bdb7e2. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3322,7 +3322,7 @@
         "checker": "0x63bda511",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_INTERNAL_FC_FACE_DETECTION_MODE: original checker normalizes the stored byte and applies the request predicate. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_INTERNAL_FC_FACE_DETECTION_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083d7. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_INTERNAL_FC_FACE_DETECTION_MODE: original checker normalizes the stored byte and applies the request predicate. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_INTERNAL_FC_FACE_DETECTION_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083d7. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "2C",
           "handler_domain": null,
@@ -3465,7 +3465,7 @@
         "checker": "0x63dc41d5",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_FACE_AE_MODE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_FACE_AE_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083d9. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_FACE_AE_MODE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FACE_AE_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083d9. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3478,7 +3478,7 @@
         "checker": "0x63dc41d7",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_FACE_FRAME_MODE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_FACE_FRAME_MODE[%d]. Writes 4-byte Boolean payload[+0x08] != 0 to 0x644083dc. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_FACE_FRAME_MODE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FACE_FRAME_MODE[%d]. Writes 4-byte Boolean payload[+0x08] != 0 to 0x644083dc. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3491,7 +3491,7 @@
         "checker": "0x63dc41d9",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_AF_AREA_AUTO_CLEAR_MODE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_AF_AREA_AUTO_CLEAR_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083e0. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_AF_AREA_AUTO_CLEAR_MODE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_AF_AREA_AUTO_CLEAR_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083e0. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3504,7 +3504,7 @@
         "checker": "0x63dc41db",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_FACE_RECORD_PRIORITY_MODE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_FACE_RECORD_PRIORITY_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083e1. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_FACE_RECORD_PRIORITY_MODE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FACE_RECORD_PRIORITY_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083e1. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3517,7 +3517,7 @@
         "checker": "0x63dc41dd",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_FACE_DETECTION_REGARDLESS_OF_MENU_MODE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_FACE_DETECTION_REGARDLESS_OF_MENU_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083e2. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "notes": "SET_FACE_DETECTION_REGARDLESS_OF_MENU_MODE: 0 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FACE_DETECTION_REGARDLESS_OF_MENU_MODE[%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x644083e2. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3569,7 +3569,7 @@
         "checker": "0x63bdab2d",
         "flag": 1,
         "state": "SPEC_READY",
-        "notes": "SET_touch_shooting_mode: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E0777) Earlier handler evidence: SET_touch_shooting_mode[%d]. Reads old mode u8 at 0x64408403. Increments u8 0x64408209 modulo 256 when old mode differs from input and old mode is not 2. Always writes input byte +0x08 to 0x64408403. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. The counter update predicate compares the previously stored mode, not the new mode, with 2. No touch input or capture event was dispatched. (E0768)",
+        "notes": "SET_touch_shooting_mode: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_touch_shooting_mode[%d]. Reads old mode u8 at 0x64408403. Increments u8 0x64408209 modulo 256 when old mode differs from input and old mode is not 2. Always writes input byte +0x08 to 0x64408403. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. The counter update predicate compares the previously stored mode, not the new mode, with 2. No touch input or capture event was dispatched. (E0768)",
         "auto": {
           "candidate": "2F",
           "handler_domain": null,

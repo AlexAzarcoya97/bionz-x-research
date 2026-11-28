@@ -163,7 +163,7 @@ Current knowledge:
 - **C39** `OFFLINE` Across 25 further imaging settings, original replay established 23 local dispatch contracts, including the full picture-profile checker and signed color-depth fields. Picture Effect selector 11 and Frame Lock On SteadyShot retain LOCATED maturity at unresolved calls. ([E0774](../evidence/0774-avcam-compound-photo-settings.md))
 - **C40** `OFFLINE` ILCE-6400 original image routines select paired MIF pages and three APL control/parameter windows. Two fixtures checked 1,024 word accesses over 25 runs. Hardware side effects and full page contracts remain open. ([E0775](../evidence/0775-avcam-camcore-sgc-mif-apl-accesses.md))
 - **C41** `OFFLINE` 42 original image runs exercise the EVF setter/getter, sample-state methods, an FOPD geometry calculation and DepthMap latch behavior. The DepthMap first-occurrence diagnostic remains a logger boundary. The EVF tag specification is confined to its sampled settings byte. ([E0776](../evidence/0776-avcam-display-sample-and-raw-geometry.md))
-- **C42** `OFFLINE` The original direct dispatcher, checkers and handlers for 57 additional imaging settings were exercised in 3,597 cases. Five lens settings use the same three-way correction policy, including an original mode-7 read. Logging and downstream lens processing remain outside these local contracts. ([E0777](../evidence/0777-avcam-compound-imaging-and-lens-correction.md))
+- **C42** `OFFLINE` The original direct dispatcher, checkers and handlers for 57 additional imaging settings were exercised in 3,597 cases. Five lens settings use the same three-way correction policy, including an original mode-7 read. Logging and downstream lens processing remain outside these local contracts. ([E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md))
 
 Do not rely on:
 
@@ -297,4 +297,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0774](../evidence/0774-avcam-compound-photo-settings.md) |  | Compound photo settings and quiet scalar setters |  | The compound cohort includes picture profile, color correction, color depth, |
 | [E0775](../evidence/0775-avcam-camcore-sgc-mif-apl-accesses.md) | 2026-11-28 | CamCore, SGC1, MIF and APL register accesses |  |  |
 | [E0776](../evidence/0776-avcam-display-sample-and-raw-geometry.md) |  | Local display, sample-format and RAW geometry contracts |  |  |
-| [E0777](../evidence/0777-avcam-compound-imaging-and-lens-correction.md) |  | Compound imaging and lens correction |  | Five earlier lens correction prefixes share the original policy helper at / write one word before calling it. Lens Correction Data writes four. |
+| [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) |  | Compound imaging and lens correction |  | Five earlier lens correction prefixes share the original policy helper at / write one word before calling it. Lens Correction Data writes four. |

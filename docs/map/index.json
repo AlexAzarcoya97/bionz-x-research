@@ -11844,12 +11844,12 @@
         "status": "verified-offline"
       }
     ],
-    "E0777": [
+    "E1777": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C42",
-        "file": "0777-avcam-compound-imaging-and-lens-correction.md",
+        "file": "1777-avcam-compound-imaging-and-lens-correction.md",
         "status": "verified-offline"
       }
     ],
@@ -14977,7 +14977,7 @@
     "0776-avcam-display-sample-and-raw-geometry.md": [
       "qemu-a6400"
     ],
-    "0777-avcam-compound-imaging-and-lens-correction.md": [
+    "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

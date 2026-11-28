@@ -1,4 +1,4 @@
-# E0777 — Compound imaging and lens correction
+# E1777 — Compound imaging and lens correction
 
 The pinned input is ILCE-6400 2.00 av-cam.bin (16,674,456 bytes,
 SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e,
