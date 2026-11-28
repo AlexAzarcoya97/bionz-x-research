@@ -5,6 +5,7 @@
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 67 of 173 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 150 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -213,6 +214,8 @@ Current knowledge:
 - **C87** `OFFLINE` The original timecode mismatch report prints a separate current word, the twin-sequence report forwards eight unsigned bytes and one signed byte, and the frame-start report takes two full-width words. The 171 native fixtures verify all three single-format tag paths up to their reporters. ([E1822](../evidence/1822-avcam-timecode-and-frame-report-fields.md))
 - **C85** `OFFLINE` The fill-result call passes the unchanged nonzero status. Three CMR reports update a saved word on change and forward half the unsigned difference. The native replays include wraparound and a zero difference. ([E1819](../evidence/1819-avcam-fill-and-cmr-timing-reports.md))
 - **C88** `OFFLINE` The original SuperStableMovie completion report reads an ID byte from object offset +0x68. The standalone replay verifies the original format pointer, operand width and reporter entry for one of the 25 CMP formats. ([E1823](../evidence/1823-avcam-superstablemovie-completion-report.md))
+- **C90** `OFFLINE` Four native unsigned-frame methods test left-half and center containment, compute Manhattan distance, and place a rectangle within a canvas. The 330 fixtures distinguish inclusive edges, near-edge clipping and far-edge translation. ([E1826](../evidence/1826-avcam-frame-containment-distance-and-placement.md))
+- **C91** `OFFLINE` Two original display routines copy different fields into separate RAM records before tail-calling their consumers. A third constructs a nine-byte mode record. Six snapshot cases and 243 mode cases verify the local data and boundaries. ([E1827](../evidence/1827-avcam-display-field-snapshots-and-mode-record.md))
 
 Do not rely on:
 
@@ -220,6 +223,7 @@ Do not rely on:
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
 ## Record index (173 files)
+## Record index (150 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -398,3 +402,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1823](../evidence/1823-avcam-superstablemovie-completion-report.md) |  | SuperStableMovie completion report |  |  |
 | [E1824](../evidence/1824-avcam-region-scale-halfwords.md) |  | Region halfwords and binary32 scaling |  | The replay uses the packaged ILCE-6400 v2.00 ORIL image, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index includes exact Thumb prologue `0x |
 | [E1825](../evidence/1825-avcam-genlock-console-and-senser-packet.md) | 2026-11-29 | `av-cam.bin` shard 2B tags: the `GENLOCK` console interface and the `[MC][SENS]` Senser packet |  |  |
+| [E1826](../evidence/1826-avcam-frame-containment-distance-and-placement.md) |  | Frame containment, center distance and canvas placement |  |  |
+| [E1827](../evidence/1827-avcam-display-field-snapshots-and-mode-record.md) |  | Display field snapshots and nine-byte mode record |  |  |

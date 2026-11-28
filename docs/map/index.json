@@ -1812,6 +1812,8 @@
         "C87",
         "C85",
         "C88"
+        "C90",
+        "C91"
       ],
       "inactive_claims": [
         "R06",
@@ -12398,6 +12400,21 @@
         "kind": "claim",
         "id": "C89",
         "file": "1824-avcam-region-scale-halfwords.md",
+    "E1826": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C90",
+        "file": "1826-avcam-frame-containment-distance-and-placement.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1827": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C91",
+        "file": "1827-avcam-display-field-snapshots-and-mode-record.md",
         "status": "verified-offline"
       }
     ],
@@ -15746,6 +15763,10 @@
       "qemu-a6400"
     ],
     "1825-avcam-genlock-console-and-senser-packet.md": [
+    "1826-avcam-frame-containment-distance-and-placement.md": [
+      "qemu-a6400"
+    ],
+    "1827-avcam-display-field-snapshots-and-mode-record.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

@@ -138,6 +138,8 @@ records = [
   "E1821",
   "E1823",
   "E1819",
+  "E1827",
+  "E1826",
   "E1802",
   "E1801",
   "E1800",
@@ -883,6 +885,19 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original SuperStableMovie completion report reads an ID byte from object offset +0x68. The standalone replay verifies the original format pointer, operand width and reporter entry for one of the 25 CMP formats."
 evidence = ["E1823"]
+[[claim]]
+id = "C90"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four native unsigned-frame methods test left-half and center containment, compute Manhattan distance, and place a rectangle within a canvas. The 330 fixtures distinguish inclusive edges, near-edge clipping and far-edge translation."
+evidence = ["E1826"]
+
+[[claim]]
+id = "C91"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original display routines copy different fields into separate RAM records before tail-calling their consumers. A third constructs a nine-byte mode record. Six snapshot cases and 243 mode cases verify the local data and boundaries."
+evidence = ["E1827"]
 
 [[frontier]]
 id = "F01"
