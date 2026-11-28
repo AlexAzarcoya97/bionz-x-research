@@ -812,8 +812,8 @@
       {
         "tag": "ExposureBiasStep",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExposureBias (0x4055) compares u32 at 0x64407e54 with u8 at message+0x09 at 0x63bd7b46. Equality branches to 0x63bd7b56. With marker 1, mismatch reaches the original logger with format 0x63f7ebd2, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2729,8 +2729,8 @@
       {
         "tag": "bg_focus_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetBackgroundDefocusLevel (0x4056) compares u32 at 0x64408440 with u8 at message+0x08 at 0x63bd7ca4. Equality branches to 0x63bd7cb8. With marker 1, mismatch reaches the original logger with format 0x63f7ed71, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2981,8 +2981,8 @@
       {
         "tag": "custom_wb_req_data_ch",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetReqCustomWBData (0x4052) compares u32 at 0x644082b8 with u8 at message+0x08 at 0x63bd7ba0. Equality branches to 0x63bd7bb4. With marker 1, mismatch reaches the original logger with format 0x63f7ec4d, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3269,8 +3269,8 @@
       {
         "tag": "dial_spinal",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetDialSpinal (0x4058) compares u32 at 0x644084a4 with u8 at message+0x08 at 0x63bd7c08. Equality branches to 0x63bd7c1c. With marker 1, mismatch reaches the original logger with format 0x63f7ecc6, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3566,8 +3566,8 @@
       {
         "tag": "focus_macro",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetFocusMacroMode (0x405a) compares u32 at 0x64408138 with u8 at message+0x08 at 0x63bd7c70. Equality branches to 0x63bd7c84. With marker 1, mismatch reaches the original logger with format 0x63f7ed39, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3872,8 +3872,8 @@
       {
         "tag": "kknr_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetKKNRLevel (0x4057) compares u32 at 0x64408438 with u8 at message+0x08 at 0x63bd7bd4. Equality branches to 0x63bd7be8. With marker 1, mismatch reaches the original logger with format 0x63f7ec8f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4322,8 +4322,8 @@
       {
         "tag": "sc_ExposureBias",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExposureBias (0x4055) compares s8 at 0x64407e50 with s8 at message+0x08 at 0x63bd7b30. Equality branches to 0x63bd7b40. With marker 1, mismatch reaches the original logger with format 0x63f7eb96, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4907,8 +4907,8 @@
       {
         "tag": "tele_macro",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetTeleMacro (0x4006) compares u32 at 0x64408134 with u8 at message+0x08 at 0x63bd7af8. Equality branches to 0x63bd7b0c. With marker 1, mismatch reaches the original logger with format 0x63f7eb5f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4997,8 +4997,8 @@
       {
         "tag": "uc_ExposureBiasSW",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExposureBias (0x4055) compares u8 at 0x64407e4f with u8 at message+0x0a at 0x63bd7b5c. Equality branches to 0x63bd7b70. With marker 1, mismatch reaches the original logger with format 0x63f7ec0f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5006,8 +5006,8 @@
       {
         "tag": "uc_FaderStatus",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetFaderStatus (0x4059) compares u8 at 0x6440843c with u8 at message+0x08 at 0x63bd7c3c. Equality branches to 0x63bd7c50. With marker 1, mismatch reaches the original logger with format 0x63f7ecfe, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
