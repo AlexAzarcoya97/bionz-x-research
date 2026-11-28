@@ -116,6 +116,10 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1806",
+  "E1805",
+  "E1804",
+  "E1803",
   "E1802",
   "E1801",
   "E1800",
@@ -711,6 +715,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity."
 evidence = ["E1802"]
+
+[[claim]]
+id = "C68"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original forward EC gamma resampler reads two adjacent knots per sample and writes 96 words. Twenty table fixtures reproduced 332 conditional rounding rewrites. Two related signed and unsigned fixed-point functions matched independent arithmetic for signed and unsigned word extrema and all 81 shift pairs in the tested 0 to 8 domain."
+evidence = ["E1803"]
+
+[[claim]]
+id = "C69"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both result-calculator formats reach the original reporter with ordered argument registers and aligned stack operands. Sixteen original-instruction cases verify binary32 to binary64 widening, including negative zero."
+evidence = ["E1804"]
+
+[[claim]]
+id = "C70"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original color-correction functions compose signed Q10 matrices, scale columns with Q16 gains and scale rows with Q8 gains. Their 1,170 coefficient writes in 130 original function calls match the independent oracle. Four caller runs verify optional in-place composition."
+evidence = ["E1805"]
+
+[[claim]]
+id = "C71"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Twenty-eight local CPU cases trace four photographic settings. The movie-format mapper covers six ordinal values and two variants. AF Mode and Focus Hold share an unresolved release helper. The Capture Mode case ends at the first downstream helper."
+evidence = ["E1806"]
 
 [[frontier]]
 id = "F01"

@@ -12,6 +12,8 @@ reviewed = "2026-11-28"
 records = [
   "E0505",
   "E1788",
+  "E1803",
+  "E1805",
   "E1791",
   "E0555",
   "E0556",
@@ -290,6 +292,20 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original EC gamma code selects preset and category fields and assembles two built-in 420-byte work tables. Selectors 1 and 2 write 105 words. Other selected values return unchanged without a destination access. The 308 CPU fixtures cover these local operations."
 evidence = ["E1791"]
+
+[[claim]]
+id = "C27"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original forward EC gamma resampler reads two adjacent knots per sample and writes 96 words. Twenty table fixtures reproduced 332 conditional rounding rewrites. Two related signed and unsigned fixed-point functions matched independent arithmetic for signed and unsigned word extrema and all 81 shift pairs in the tested 0 to 8 domain."
+evidence = ["E1803"]
+
+[[claim]]
+id = "C28"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original color-correction functions compose signed Q10 matrices, scale columns with Q16 gains and scale rows with Q8 gains. Their 1,170 coefficient writes in 130 original function calls match the independent oracle. Four caller runs verify optional in-place composition."
+evidence = ["E1805"]
 
 [[frontier]]
 id = "F01"

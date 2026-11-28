@@ -705,7 +705,9 @@
         "C11",
         "C16",
         "C25",
-        "C26"
+        "C26",
+        "C27",
+        "C28"
       ],
       "inactive_claims": []
     },
@@ -1781,7 +1783,11 @@
         "C64",
         "C65",
         "C66",
-        "C67"
+        "C67",
+        "C68",
+        "C69",
+        "C70",
+        "C71"
       ],
       "inactive_claims": [
         "R06",
@@ -12126,6 +12132,56 @@
         "status": "verified-offline"
       }
     ],
+    "E1803": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C27",
+        "file": "1803-avcam-forward-gamma-and-state-updates.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C68",
+        "file": "1803-avcam-forward-gamma-and-state-updates.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1804": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C69",
+        "file": "1804-avcam-subject-result-calculator-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1805": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C28",
+        "file": "1805-avcam-cc-matrix-composition-and-gains.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C70",
+        "file": "1805-avcam-cc-matrix-composition-and-gains.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1806": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C71",
+        "file": "1806-avcam-four-photographic-setting-boundaries.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15379,6 +15435,20 @@
       "qemu-a6400"
     ],
     "1802-avcam-view-angle-lookup.md": [
+      "qemu-a6400"
+    ],
+    "1803-avcam-forward-gamma-and-state-updates.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1804-avcam-subject-result-calculator-reports.md": [
+      "qemu-a6400"
+    ],
+    "1805-avcam-cc-matrix-composition-and-gains.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1806-avcam-four-photographic-setting-boundaries.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
