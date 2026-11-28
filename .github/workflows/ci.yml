@@ -11,9 +11,41 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  select-runners:
+    name: Select Runners
+    runs-on: ubuntu-latest
+    outputs:
+      linux: ${{ steps.pick.outputs.linux }}
+      windows: ${{ steps.pick.outputs.windows }}
+    steps:
+      - name: Check self-hosted runner availability
+        id: pick
+        env:
+          RUNNER_STATUS_TOKEN: ${{ secrets.RUNNER_STATUS_TOKEN }}
+        run: |
+          LINUX='"ubuntu-latest"'
+          WINDOWS='"windows-latest"'
+          if [ -n "$RUNNER_STATUS_TOKEN" ]; then
+            RESP=$(curl -fsSL \
+              -H "Authorization: Bearer $RUNNER_STATUS_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/runners" || true)
+            if [ -n "$RESP" ]; then
+              if echo "$RESP" | jq -e '.runners[] | select(.status == "online" and (.labels | map(.name) | index("self-hosted") and index("Linux") and index("X64")))' >/dev/null; then
+                LINUX='["self-hosted", "Linux", "X64"]'
+              fi
+              if echo "$RESP" | jq -e '.runners[] | select(.status == "online" and (.labels | map(.name) | index("self-hosted") and index("Windows") and index("X64")))' >/dev/null; then
+                WINDOWS='["self-hosted", "Windows", "X64"]'
+              fi
+            fi
+          fi
+          echo "linux=$LINUX" >> "$GITHUB_OUTPUT"
+          echo "windows=$WINDOWS" >> "$GITHUB_OUTPUT"
+
   guardrails:
     name: Guardrails & Layout (stdlib)
-    runs-on: ubuntu-latest
+    needs: select-runners
+    runs-on: ${{ fromJSON(needs.select-runners.outputs.linux) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -27,12 +59,19 @@ jobs:
         run: python -m tools.research.ci_check --summary
 
   emulator-suite:
-    name: Emulator Suite (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    name: Emulator Suite (${{ matrix.label }})
+    needs: select-runners
+    runs-on: ${{ matrix.runs_on }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        include:
+          - label: ubuntu-latest
+            runs_on: ${{ fromJSON(needs.select-runners.outputs.linux) }}
+          - label: windows-latest
+            runs_on: ${{ fromJSON(needs.select-runners.outputs.windows) }}
+          - label: macos-latest
+            runs_on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -52,7 +91,8 @@ jobs:
 
   native-probes:
     name: Native Probes (ARMv7 & Host)
-    runs-on: ubuntu-latest
+    needs: select-runners
+    runs-on: ${{ fromJSON(needs.select-runners.outputs.linux) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -64,11 +104,14 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      - name: Install ARMv7 cross-compiler and Python test dependencies
+      - name: Install ARMv7 cross-compiler (GitHub-hosted)
+        if: runner.environment != 'self-hosted'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends gcc-arm-linux-gnueabi binutils-arm-linux-gnueabi libc6-dev-armel-cross
-          python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Install Python test dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
 
       - name: Run host-check probe harness
         run: python research/probes/build_probe.py --host-check
@@ -118,7 +161,8 @@ jobs:
 
   look-lab:
     name: BIONZ Look Lab
-    runs-on: ubuntu-latest
+    needs: select-runners
+    runs-on: ${{ fromJSON(needs.select-runners.outputs.linux) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -134,6 +178,7 @@ jobs:
           python apps/lut-converter/tools/export_golden.py --golden-only
 
       - name: Install a software Vulkan adapter and UI libraries
+        if: runner.environment != 'self-hosted'
         run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev mesa-vulkan-drivers
 
       - name: Set up Rust
