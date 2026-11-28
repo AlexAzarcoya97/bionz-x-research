@@ -116,6 +116,7 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1813",
   "E1802",
   "E1801",
   "E1800",
@@ -711,6 +712,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity."
 evidence = ["E1802"]
+
+[[claim]]
+id = "C77"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two FACE entries supply start and stop labels. Tracking width selection compares 640, 320 and 192 on three routes. The Staple patch checks horizontal and vertical bounds in order and admits even sizes from 2 through 60 on the tested geometry domain."
+evidence = ["E1813"]
 
 [[frontier]]
 id = "F01"

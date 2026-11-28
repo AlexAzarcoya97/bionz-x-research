@@ -1781,7 +1781,8 @@
         "C64",
         "C65",
         "C66",
-        "C67"
+        "C67",
+        "C77"
       ],
       "inactive_claims": [
         "R06",
@@ -12126,6 +12127,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1813": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C77",
+        "file": "1813-avcam-tracking-frame-and-color-patch.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15379,6 +15389,9 @@
       "qemu-a6400"
     ],
     "1802-avcam-view-angle-lookup.md": [
+      "qemu-a6400"
+    ],
+    "1813-avcam-tracking-frame-and-color-patch.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

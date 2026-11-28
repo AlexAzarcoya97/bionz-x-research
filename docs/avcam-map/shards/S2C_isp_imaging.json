@@ -94,8 +94,8 @@
       {
         "tag": "FACE",
         "strings": 72,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Two original function prologues reach the respective start and stop reports with their exact formats. Registration and classification remain open. E1813.",
         "auto": {
           "domain": "2C"
         }
@@ -184,8 +184,8 @@
       {
         "tag": "Staple",
         "strings": 49,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Three color-patch reports locate the ordered horizontal, vertical and dimension checks. On the tested nonnegative domain the local size check continues for even widths and heights between 2 and 60 inclusive. E1813.",
         "auto": {
           "domain": "2C"
         }
@@ -193,8 +193,8 @@
       {
         "tag": "TRK",
         "strings": 339,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Six formats locate tracking geometry reports. The three width classes test 640, 320 and 192. Three shared color-patch reports preserve the coordinate and dimension operand pairs. E1813.",
         "auto": {
           "domain": "2C"
         }
