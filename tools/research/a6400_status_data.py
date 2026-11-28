@@ -1073,10 +1073,10 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=2758,
+        test_count=2856,
         recorded_at="2026-11-28",
         evidence_id="E9208",
-        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 2758 run, 344 skipped)",
+        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 2856 run, 354 skipped)",
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1203,7 +1203,7 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     DailyTestPoint("2026-11-16", 1905, 2, "E0524", "Captured QEMU boot inputs, eMMC addressing & qualified LIRO waits"),
     DailyTestPoint("2026-11-17", 1992, 87, "E0577", "QEMU Ydet boundary, mod reload and QEMU mod hot reload"),
     DailyTestPoint("2026-11-18", 2091, 99, "E0578", "Integrated upstream, native Unicorn and guarded USB/GPU research"),
-    DailyTestPoint("2026-11-28", 2758, 667, "E9208", "a6700 timer, SCU PLL, GPE init and knowledge-map area"),
+    DailyTestPoint("2026-11-28", 2856, 765, "E9208", "a6700 timer, SCU PLL, GPE init and knowledge-map area"),
 )
 
 
