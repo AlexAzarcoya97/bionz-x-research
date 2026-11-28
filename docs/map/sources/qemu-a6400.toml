@@ -105,6 +105,7 @@ records = [
   "E0776",
   "E1777",
   "E0778",
+  "E0779",
   "E0761",
   "E0763",
   "E0762",
@@ -521,6 +522,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original ILCE-6400 image reproduces three SyncSeq timing cases, DFE mask stores, and separate bit 0 and bit 16 status getters at 0xFC0A1110. The bit 0 accessor corrects the E0757 table for this image. Eleven statically qualified audio/video encoder entries carry original class-qualified labels and independently reachable callers. No physical timing or codec behavior is established by the fixtures."
 evidence = ["E0778"]
+
+[[claim]]
+id = "C44"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "392 unique, disjoint setting functions have exact original table pointers, Phase 0 membership, reachable Thumb body digests and recorded local behavior. 28 candidates were excluded for incomplete or ambiguous evidence. The ledger verifies these addresses across four function-denominator shards."
+evidence = ["E0779"]
 
 [[frontier]]
 id = "F01"

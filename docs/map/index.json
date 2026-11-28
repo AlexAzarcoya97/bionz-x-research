@@ -1754,7 +1754,8 @@
         "C40",
         "C41",
         "C42",
-        "C43"
+        "C43",
+        "C44"
       ],
       "inactive_claims": [
         "R06",
@@ -11854,6 +11855,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0779": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C44",
+        "file": "0779-avcam-setting-function-ledger.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1777": [
       {
         "area": "qemu-a6400",
@@ -14988,6 +14998,9 @@
       "qemu-a6400"
     ],
     "0778-avcam-dfe-timing-and-typed-encoder-methods.md": [
+      "qemu-a6400"
+    ],
+    "0779-avcam-setting-function-ledger.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
