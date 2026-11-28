@@ -1891,8 +1891,8 @@
         "handler": "0x63bdfae5",
         "checker": "0x63bd8e11",
         "flag": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "SET_object_tracking_mode[%d]. Writes 1-byte input byte +0x8 at 0x64408401. If input equals 2, calls 0x63b137fc with a stack record containing byte 1 at +0 and word 1 at +4. Callee is an unresolved boundary. Otherwise returns r0=1 when the fixture log bit is clear. Wire checker and state consumers are outside this mapping. Payload byte 2 reaches an unresolved callee with a stack record. Other tested values return with logging clear. Keep LOCATED. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2177,8 +2177,8 @@
         "handler": "0x63bdf8d5",
         "checker": "0x63dc41df",
         "flag": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "SET_FACE_SELECT[%d]. Copies input byte +0x08 to a stack-local byte and passes its address in r0. Stops before unresolved original callee 0x63b13a30. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Copies one request byte into stack-local scratch, then passes its address to 0x63b13a30. No persistent face selection effect is claimed. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2359,8 +2359,8 @@
         "handler": "0x63be02a5",
         "checker": "0x63bd97c5",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "SET_TOUCH_SPOT_COLOR[%d %d %d]. Writes 2-byte little-endian u16 at input +0x8 at 0x644082d8, 2-byte little-endian u16 at input +0xa at 0x644082da, 1-byte constant 1 at 0x644082dc. Stops before unresolved original callee 0x63dc41e0. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Two halfword stores and a constant byte occur before 0x63dc41e0. The fixture checks raw fields, and the layout alone does not identify the color encoding or render effect. (E0768)",
         "auto": {
           "candidate": "2F",
           "handler_domain": null,
