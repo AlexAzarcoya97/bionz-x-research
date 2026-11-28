@@ -113,27 +113,21 @@ jobs:
           python -m tools.research.ci_check --summary
 
   emulator-suite:
-    name: Emulator Suite (${{ matrix.label }})
-    needs: [select-runners, changes]
-    runs-on: ${{ matrix.runs_on }}
+    name: Emulator Suite (${{ matrix.os }})
+    needs: [changes]
+    runs-on: ${{ matrix.os }}
     env:
       BIONZX_QEMU_TEST_BINARY: ""
+      A6400_QEMU_DIR: "/nonexistent-offline-ci"
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - label: ubuntu-latest
-            runs_on: ${{ fromJSON(needs.select-runners.outputs.linux) }}
-          - label: windows-latest
-            runs_on: ${{ fromJSON(needs.select-runners.outputs.windows) }}
-          - label: macos-latest
-            runs_on: macos-latest
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
 
-      - name: Set up Python (GitHub-hosted or Linux)
-        if: runner.environment != 'self-hosted' || runner.os != 'Windows'
+      - name: Set up Python
         uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.15.2"
@@ -195,6 +189,7 @@ jobs:
 
       - name: Build and test Mod Loader v2 & MenuTouchFull (ARMv7 + Unicorn)
         run: |
+          rm -rf /tmp/ci-mlv2 /tmp/ci-mlv2-a6100 /tmp/ci-mtf /tmp/ci-live-a6400 /tmp/ci-live-a6100 /tmp/ci-film-tex
           CI_SKIP_SYSROOT=1 bash tools/native_camera/mlv2/build_wsl.sh /tmp/ci-mlv2
           python tools/native_camera/mlv2/test_mlv2_unicorn.py /tmp/ci-mlv2
           CI_SKIP_SYSROOT=1 MLV2_TARGET=a6100 bash tools/native_camera/mlv2/build_wsl.sh /tmp/ci-mlv2-a6100
@@ -225,9 +220,9 @@ jobs:
 
   look-lab:
     name: BIONZ Look Lab
-    needs: [select-runners, changes]
+    needs: [changes]
     if: github.event_name == 'push' || needs.changes.outputs.look_lab == 'true'
-    runs-on: ${{ fromJSON(needs.select-runners.outputs.linux) }}
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
