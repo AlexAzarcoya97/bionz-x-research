@@ -103,7 +103,7 @@ records = [
   "E0774",
   "E0775",
   "E0776",
-  "E0777",
+  "E0777:compound-imaging",
   "E0761",
   "E0763",
   "E0762",
@@ -512,7 +512,7 @@ id = "C42"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original direct dispatcher, checkers and handlers for 57 additional imaging settings were exercised in 3,597 cases. Five lens settings use the same three-way correction policy, including an original mode-7 read. Logging and downstream lens processing remain outside these local contracts."
-evidence = ["E0777"]
+evidence = ["E0777:compound-imaging"]
 
 [[frontier]]
 id = "F01"
