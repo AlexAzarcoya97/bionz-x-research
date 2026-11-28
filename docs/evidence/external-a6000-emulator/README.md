@@ -96,6 +96,12 @@ failures against a baseline run on the unchanged tree.
 - `cxd90014-adc`: a per-channel idle level for the ILCE-6000 mode-dial ladders.
 - `dmp-smaph-s30` `long-sublists`, `threads`, `async` (2026-11-28 GPU update below): the
   sub-list call length, host shading threads and a worker thread. Defaults: off, 1, off.
+- For the simulated still capture (last update below), all default off or empty and set
+  by `sony-a6000` only with `still-capture=on`: `cxd90014-gpio` `latch-readback`,
+  `rising-only`, `rearm-pulse` (and a read counter for board models); `cxd90014-sio`
+  `done-us`, `done-byte-us`; `cxd90014-vph` `uyvy-by-shape`; `dmp-smaph-s30` `tex-yuv422`,
+  `shader-accum-bank`; `cxd90014-sa` gets a command hook (`cxd90014_sa_set_command_hle`)
+  that is unused unless a board installs a handler.
 
 ## Boundaries
 
@@ -343,3 +349,205 @@ layer gets alpha 0. The header value above is the only part observed again here.
   accumulator bank and texture format 24 (Playback index thumbnails), which need the
   Playback decode path to be testable here.
 - These are emulator observations. Nothing was run on a camera for this update.
+
+## Update 2026-11-28: simulated still capture and Playback (`still-capture=on`)
+
+Contributor: `Kagander`, from [Kagander/a6k-emulator](https://github.com/Kagander/a6k-emulator),
+ported to this repository's QEMU 11.1.3 tree and put behind one machine option,
+`still-capture` (default **off**). The ILCE-6400 machine has an option of the same name.
+
+**This is a simulation, not a hardware model.** It lets the firmware's own capture,
+file-writing and Playback code run to the end. What the option turns on, and what each
+part invents:
+
+| Part | File | Simulated content |
+|---|---|---|
+| Sub-micro capture handshake, link category 3: CaptureStartRes (3,0), poll CaptureSetting (3,1), FocalLength (3,2), PupilPosition (3,10), poll Defocus (3,11), p0.16 exposure edges, ExposureEnd (3,3), CaptureDataComm (3,5), EBC (3,12) | `sony_a6000.c` (`a6k_caif_*`, `a6k_link_*`) | all payloads are **zero**; delays (20 ms, 30 ms, 80 ms, 10 + 50 ms exposure) are guesses |
+| SIO completion 150 us + 1 us per byte after the start | shared `cxd90014_sio.c`, properties | timing value |
+| P10.3 reads back its latch; P0.12 interrupts on the rising edge only; the IRQ line is dropped before each pulse | shared `cxd90014_gpio.c`, properties | pin behaviour fitted to the link task |
+| IDT events not gated by `+0x444`, run bit self-clears | `cxd90014_idt.c` `ungated` | hypothesis |
+| OPD still-pass result grid, 9 x 11 zones | `cxd90014_opd.c` `still-grid` | a flat mid-grey scene |
+| DFE HDMAC completions (sources 4..7) and path-end status (source 9) | `cxd90014_dfe.c` `still`, `cxd90014_campig.c` | completion only, no data moves |
+| Front-end unit `0xF3040000`, still pipeline units `0xF3850000` / `0xF3950000`, ZMA units `0xF3810000` / `0xF3910000` | new `cxd90014_pre.c`, `cxd90014_ppu.c`, `cxd90014_zma.c` | job start and completion status only |
+| VFX and scaler AIF groups: interrupt lines 77 / 78, 100 us completions | `sony_a6000.c` | timing value |
+| ZIMA JPEG codec commands on SA cores 0 / 1: 0x13 fill, 0x16 encode one picture, 0x18 / 0x19 / 0x1A strip encode and sort | new `cxd90014_zima.c`, `cxd90014_jpeg.c`, hook in shared `cxd90014_sa.c` | **the picture**: colour bars or the `still-source` file. No picture data exists in the guest |
+| ZIMA command 0x11 (decode for Playback), memory-to-memory resize jobs, packed 4:2:2 display layers, texture format 24 and the shader accumulator bank | `cxd90014_zima.c`, `cxd90014_aif.c` `m2m`, shared `cxd90014_vph.c` and `dmp_*`, properties | real decode of the emulator's own JPEGs; the resize is nearest neighbour and continues the programmed window to the end of the line (hypothesis) |
+| Black live-view frame without a source; posture ADC channels idle low (Exif orientation 1) | `cxd90014_aif.c` `lv-black`, `sony_a6000.c` | fixed values |
+
+The source comments carry the firmware addresses these are fitted to (av-cam 3.21 link
+task `436BA0E0`, row tables `43C900FE` / `43FE87F0`, message minimum lengths, the SDF
+`CCNR_ENCODE` callback flags). They come from the contributor's earlier analysis and were
+not re-derived for this port.
+
+### Inputs and builds
+
+Same updater (`vmlinux.bin` SHA-256 `1ad249a2…5053`). A working NAND from the
+contributor's own camera (past the first-boot dialog, **Release w/o Lens = Enable**,
+**AF w/ shutter = Off**, RAW & JPEG, single shooting) and a FAT32 SD image holding four
+pictures the emulator took earlier in the fork; neither is published. One build of QEMU
+11.1.3 on macOS (Apple Silicon), re-staged from a clean checkout with this change's patch
+file; the re-staged sources were byte-identical to the tested ones.
+
+### What was observed
+
+All runs: `nand-snapshot=on` on a NAND copy, a writable copy of the SD image, keys over
+QMP (`spc` held 600 ms = full press), LCD read with `screendump`, the card read back from
+the image file afterwards.
+
+| Run | Options | Result |
+|---|---|---|
+| 1 | `still-capture=on`, `-icount shift=0,sleep=on` | one press: handshake messages in the order above, 125 strips, `JPEG 125 strips, 665627 bytes`; the card gained `DCIM/10161128/_DSC6674.JPG` (6000 x 4000, Exif model ILCE-6000) and `.ARW`; the shots-left counter went 118 → 117 |
+| 2 | same | press, then Playback: the new picture as colour bars, `left` shows the previous one, the index view shows five thumbnails, the Fn menu works afterwards |
+| 3 | same | five presses in one session (four, Playback in and out, one more): five encodes, five new JPEGs |
+| 4 | `still-capture=on`, no `-icount`, `-smp 4` | three presses: three new JPEGs; Playback single view and index view (7 pictures) |
+| 5 | same as 4, `spc` held 8 s | one picture (the camera is in single shooting) |
+| 6, 7 | **default** (option off), provisioned NAND, the 9-screendump pass of the GPU update | the six boot, MENU, Fn and Playback dumps have the MD5 of the build before this change; the two shooting-screen dumps are one of the same two images |
+
+11 of 11 presses completed; two more on the final build (after comment-only changes,
+`-icount`) gave two more JPEGs, Playback and the index view. Before the display rule was added, run 1's Playback showed
+the decoded picture as grey stripes (packed 4:2:2 read as a luma plane); that is what
+`uyvy-by-shape` changes.
+
+One earlier default-off pass, run next to four other emulators, had a black frame in the
+dump taken 10 s after the half press; its other dumps matched. Runs 6 and 7 are the
+repeat without other load.
+
+### Boundaries
+
+- Nothing here says how a camera behaves: payloads are zero, the picture is synthetic,
+  the ARW holds no picture, and the delays are guesses.
+- Not tested in this port: continuous shooting, Sweep Panorama, RAW-only, a lens model,
+  movie recording, pictures from a real camera in Playback, zoom, delete and the histogram
+  view. Several of these were exercised only in the contributor's fork on QEMU 10.1.0.
+- The ILCE-6400 machine was not run (no firmware here). Every shared-model change is a
+  property that defaults to the old behaviour, a hook that is unused by default, or a
+  counter.
+- The capture state of the board and the SA command hook are not in the migration
+  stream; no snapshot was taken with `still-capture=on`.
+- `-icount` runs with `still-capture=on`: 7 presses, all completed. This was not
+  measured in the fork before.
+- `tests/test_qemu_a6000_machine.py` passed against the build (19 tests: 18 passed,
+  1 skipped for missing dosfstools), including a check that the still-only devices exist
+  only with the option and that the new properties default to off.
+- These are emulator observations. Nothing was run on a camera for this update.
+
+## Update 2026-11-28: speaker (AudioIp system-sound player)
+
+Contributor: `Kagander`. Source: [Kagander/a6k-emulator](https://github.com/Kagander/a6k-emulator)
+(QEMU 10.1.0), where the model was first made and used. This update ports it to this
+repository's QEMU 11.1.3 tree (the audio backend API changed between the two). It touches
+only `emulators/a6000/`; no shared `cxd90014_*` model and nothing under
+`emulators/qemu-a6400/` changes. The patch file gains one source file in the existing
+`hw/arm/meson.build` line.
+
+| Change | Where |
+|---|---|
+| `cxd90014-audio`: the AudioIp block `0xF3420000` (16 KiB) with the system-sound player at `+0x1C00`; the rest of the block reads back what was written, as before, and every access outside the player's registers is logged with `LOG_UNIMP` in the catch-all register file's format. | new `hw/audio/cxd90014_audio.c` |
+| The board creates it as `/machine/audio`. Machine option `audiodev=ID`. | `sony_a6000.c` |
+| `A6K_AUDIO=<driver>` (or `wav`) selects a backend; unset means no host sound. | `run.sh` |
+
+The player is guest-visible and always present. Host output is opt-in: without `audiodev`
+no audio backend is opened and no samples leave the model.
+
+### Static findings (av-cam 3.21, VA = file offset + `0x43541000`)
+
+- The beeps do not use a Linux sound driver or an interrupt. av-cam copies a file from
+  `/usr/share/avsystemsound/` into RAM unchanged, writes the ring base and size to
+  `+0x1C00`/`+0x1C04` (`43931F98`, `43931FB0`), play start and end to `+0x1C0C`/`+0x1C18`
+  (`43931FC8`, `43931FE0`), a command byte to `+0x1C30` (`43932020`), and sets bit 0 of
+  `+0x1C60` (`43932040`). It then polls once per frame: it sets bit 16 of `+0x1C60`
+  (`4393205C`) and reads `+0x1C1C` (`4393217C`); bits 1:0 = 0 ends the request.
+- Commands (`439306C0` start and repeat, `43930748` stop): `0xF1` play, or queue behind the
+  playing sound (`+0x1C34` bits 2:0 must read 0 to start); `0xD5` finish at a new end;
+  `0xFF` and `0xBF` stop at once, with mute (`+0x3908` bit 0) set around them.
+- Volume: `+0x3904` bits 14:12 = 7 - volume (`43B4A1D6`).
+- File format, from the 24 files: 32-byte blocks of one header byte and 31 signed 8-bit
+  samples; the header's low nibble is a left shift (0..8). Read as mono 16 kHz the
+  self-timer tone is 783 Hz (G5) with harmonics and the focus-lock sound is two 46 ms
+  pips; at 48 kHz the menu ticks would peak at 15–22 kHz.
+
+### Inputs, build and commands
+
+Same updater and NAND as the update above (NAND provisioned from the contributor's own
+camera dump, not published). QEMU 11.1.3 (`005c61c0ef6f6ae615283440b4bb7be51b2c6ddd`)
+staged by `emulators/a6000/setup-qemu.sh` on macOS (Apple Silicon). Two builds: **audio**
+(this change) and **no-device** (this change with the creation of `cxd90014-audio` in
+`sony_a6000.c` disabled, so the block falls back to the read-back register file).
+
+Each run used its own copy of the NAND and an SD image, `run.sh`'s machine options
+(`nand-snapshot=on`, `-icount shift=0,sleep=on`) and `-display none -nic none`. Keys went
+in over QMP (`send-key`, 300 ms hold; the full press as HMP `sendkey shift-s 600`), the LCD
+was read with `screendump` and the player registers with HMP `xp`:
+
+```text
+wait 50 s; m; m; m; right; right; down x4; right; down      (Setup page 1)
+down x4; ret; up; ret                                       (Audio signals: On)
+m; left; down; down; ret                                    (Drive: Self-timer 2 s)
+shift-s (full press); wait 9 s; m
+```
+
+| Run | Build | Audio options |
+|---|---|---|
+| default | audio | none |
+| no-device | no-device | none |
+| wav-mono | audio | `-M audiodev=snd0 -audiodev wav,id=snd0,out.frequency=16000,out.channels=1,out.format=s16,out.fixed-settings=on` |
+| wav-stereo | audio | the same with `out.channels=2` |
+| coreaudio | audio | `-M audiodev=snd0 -audiodev coreaudio,id=snd0`, `-smp 4` without `-icount`, `qom-set /machine/audio muted true` |
+
+### What was observed
+
+- **wav-mono** and **wav-stereo**: the recording holds `Dslr_Emnt_SelfTimer_2sec.bin`
+  (SHA-256 `217829077e01ed93d475b3acad8327d0c0901ced4da8457c2a0a83d32841ed57`, 2,752 bytes, 2,666 samples) six times, every sample equal to the file
+  decoded as described above. In the mono recording each sample is exactly twice the
+  decoded value, because QEMU's mono mix-down adds the left and right channels; the stereo
+  recording has the decoded values on both channels. The recordings hold nothing else
+  (15,624 non-zero samples each).
+- In all four runs of the **audio** build the registers after the countdown read ring base
+  `0x8E699000`, size `0xC800`, start `0x8E699000`, end `0x8E699AC0`, command `0xF1`, and
+  the current address `+0x1C14` had reached the end.
+- **default** against **no-device**: nine screendumps (boot, MENU, Setup page 1, Audio
+  signals On, the Drive list, and the shooting screen before and after the press, MENU
+  after it) were byte-identical. The camera answered MENU after the press in every run.
+- **coreaudio**: the run completed with the same registers. The output was muted; nothing
+  was listened to or recorded from the host device in this port.
+- `tests/test_qemu_a6000_machine.py` against the **audio** build: 18 run, 1 skipped
+  (dosfstools absent).
+
+### After review: merge with the capture update, access logging
+
+The device first logged nothing, so `-d unimp` no longer showed the traffic to the parts
+of the block that are not modelled (review comment on the pull request). Accesses to every
+offset other than the twelve player registers are now logged as
+`cxd90014-audio: rd4 0xf342…… -> 0x…` / `wr4 … = 0x…`. Rebuilt after merging the GPU and
+still-capture updates above, and rerun with the same sequence:
+
+- **wav-stereo**, default options: the self-timer file six times, sample-exact; the menu
+  screendumps matched the earlier **default** run.
+- **wav-stereo** with `-M still-capture=on`: the same six beeps, sample-exact. The player
+  then received two more requests (the last one ending at `0x933578C0`) that added only
+  silence to the recording, and the card held one more JPEG and ARW than before.
+- 75 s boot with `-d unimp`, no keys: 1,351 `cxd90014-audio:` lines, none for a player
+  register. 1,233 of them are reads of `+0x1014` (in the first PCM ring channel, which is
+  not modelled); the rest are start-up writes and reads in `+0x2400`, `+0x3400`, `+0x3900`
+  and `+0x3C00…`.
+
+### Boundaries
+
+- One run per configuration, on macOS only; no Linux build and no Linux audio backend.
+- Only the 2 s self-timer sound was played. Not exercised: focus lock (needs AF with a
+  lens), the caution sound, the menu sounds (this model's UI did not request them in these
+  runs), the stop commands `0xFF`/`0xBF`/`0xD5` and the queue for repeated sounds; those
+  are implemented from the driver code only.
+- Model assumptions, marked `hypothesis` in the source: bits 0 and 16 of `+0x1C60` clear
+  themselves; one volume step is 3 dB and volume 0 is silence; bit 4 of the block header
+  does not change the level. The 16 kHz rate is inferred from the files' pitch and
+  durations, not read from a clock register.
+- How many beeps the **no-device** build would request was not counted (it has no player
+  to record).
+- With `still-capture=on` the two requests after the countdown were silent. That they are
+  the speaker shutter sounds sent at volume 0 was read from the driver and seen in the
+  contributor's QEMU 10.1.0 fork; the volume field was not read in this run.
+- Movie sound (the three PCM ring channels at `+0x1000`/`+0x1400`/`+0x1800`, the SA audio
+  decoders) and the microphone are not modelled.
+- These are emulator observations. Nothing was run on a camera or compared with a
+  recording of one.

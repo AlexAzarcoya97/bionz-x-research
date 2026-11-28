@@ -1,10 +1,10 @@
-# E0767 — QEMU `sony-a6400` WBI Media Flow Runner, Unit Verification, and Packaged-Input `ObjCntMgr` `LOAD_EVT` Boundary
+# E0785 — QEMU `sony-a6400` WBI Media Flow Runner, Unit Verification, and Packaged-Input `ObjCntMgr` `LOAD_EVT` Boundary
 
 ```text
-ID: E0767
+ID: E0785
 Date: 2026-11-26
-Status: superseded by E0768 (renumbered from E0716 to avoid collision with 0716-custom-os-usb-dwc3-phase1-diagnosis-and-composite-model.md)
-Claim: Adds the headless WBI playback, still-capture/reopen, and movie-recording harness (tools/research/qemu_wbi_media_flows.py) and unit tests (tests/test_qemu_wbi_media_flows.py), and documents live QEMU v11.1.3 observations on the repository's packaged-updater ILCE-6400 2.00 inputs (qemu-a6400/data/, later relocated to emulators/qemu-a6400/data/): full WBI boot reaches step 42 (0x0102) with liveview color bars + OSD, empty-slot Play, Menu navigation (Camera 1 File Format RAW->JPEG, Playback1, Setup1..5), Linux vfat mount/read/write on /dev/mmca1, and libmpr.so AVIMMGR DCIM detection (DCF[1]), while ObjCntMgr (libObj.so) initially failed LOAD_EVT with SendFsysCommand : [00011002] / Load Err = 0x on inspected packaged-input runs (resolved in follow-up E0768).
+Status: superseded by E0786 (renumbered from E0716/E0767 to avoid ID collisions on main)
+Claim: Adds the headless WBI playback, still-capture/reopen, and movie-recording harness (tools/research/qemu_wbi_media_flows.py) and unit tests (tests/test_qemu_wbi_media_flows.py), and documents live QEMU v11.1.3 observations on the repository's packaged-updater ILCE-6400 2.00 inputs (qemu-a6400/data/, later relocated to emulators/qemu-a6400/data/): full WBI boot reaches step 42 (0x0102) with liveview color bars + OSD, empty-slot Play, Menu navigation (Camera 1 File Format RAW->JPEG, Playback1, Setup1..5), Linux vfat mount/read/write on /dev/mmca1, and libmpr.so AVIMMGR DCIM detection (DCF[1]), while ObjCntMgr (libObj.so) initially failed LOAD_EVT with SendFsysCommand : [00011002] / Load Err = 0x on inspected packaged-input runs (resolved in follow-up E0786).
 ```
 
 ## Input and Tool Identities

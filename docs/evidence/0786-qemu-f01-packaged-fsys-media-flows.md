@@ -1,8 +1,8 @@
-# E0768 — QEMU F01: All 4 Interactive Stock WBI Media Flows on Packaged ILCE-6400 2.00 Inputs
+# E0786 — QEMU F01: All 4 Interactive Stock WBI Media Flows on Packaged ILCE-6400 2.00 Inputs
 
-- **ID:** E0768
+- **ID:** E0786
 - **Date:** 2026-11-28
-- **Claim:** All four interactive stock WBI media flows (`2a` playback, `2b` `Setup5 -> Format`, `2c` still capture + fresh-restart reopen, and `2d` `XAVC S` movie recording) pass offline in QEMU `sony-a6400` on reproducible packaged-updater `ILCE-6400` 2.00 inputs (`emulators/qemu-a6400/data/`, zero force probes, zero guest patches) on a single clean `qemu-system-arm` binary while preserving default `-M sony-a6400`, `L0108`/`E0761` (`0xF304`), and `E0757` (`dfe-sensor`) baselines. Supersedes `E0767`.
+- **Claim:** All four interactive stock WBI media flows (`2a` playback, `2b` `Setup5 -> Format`, `2c` still capture + fresh-restart reopen, and `2d` `XAVC S` movie recording) pass offline in QEMU `sony-a6400` on reproducible packaged-updater `ILCE-6400` 2.00 inputs (`emulators/qemu-a6400/data/`, zero force probes, zero guest patches) on a single clean `qemu-system-arm` binary while preserving default `-M sony-a6400`, `L0108`/`E0761` (`0xF304`), and `E0757` (`dfe-sensor`) baselines. Supersedes `E0785`.
 - **Status:** verified
 - **Firmware hash / camera configuration:**
   - `emulators/qemu-a6400/data/emmc.img` (`2,147,483,648 B`): SHA-256 `62425b59ef1ed9f6590e277f827d9da24a6ff33be07bd637122b164141f72dd7` (immutable, verified unchanged before and after all runs)

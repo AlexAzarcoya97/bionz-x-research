@@ -83,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-28",
-      "evidence_span": "E9201-E9202, E9205-E9210"
+      "evidence_span": "E9201-E9202, E9205-E9211"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -136,7 +136,10 @@
         "C06",
         "C07",
         "C08",
-        "C09"
+        "C09",
+        "C10",
+        "C11",
+        "C12"
       ],
       "inactive_claims": [
         "R01"
@@ -700,7 +703,9 @@
         "C01",
         "C02",
         "C11",
-        "C16"
+        "C16",
+        "C25",
+        "C26"
       ],
       "inactive_claims": []
     },
@@ -1609,8 +1614,8 @@
         "C23",
         "C25",
         "C28",
-        "C32",
-        "C33"
+        "C65",
+        "C66"
       ],
       "inactive_claims": []
     },
@@ -1682,8 +1687,8 @@
         "C20",
         "C22",
         "C23",
-        "C32",
-        "C33"
+        "C65",
+        "C66"
       ],
       "inactive_claims": []
     },
@@ -1744,7 +1749,40 @@
         "C27",
         "C29",
         "C30",
-        "C31"
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39",
+        "C40",
+        "C41",
+        "C42",
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "C49",
+        "C50",
+        "C51",
+        "C52",
+        "C53",
+        "C54",
+        "C55",
+        "C56",
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C61",
+        "C62",
+        "C63",
+        "C64"
       ],
       "inactive_claims": [
         "R06",
@@ -1767,7 +1805,8 @@
         "C02",
         "C07",
         "C12",
-        "C19"
+        "C19",
+        "C20"
       ],
       "inactive_claims": [
         "C09"
@@ -1795,10 +1834,12 @@
         "C10",
         "C13",
         "C17",
-        "C18"
+        "C18",
+        "C22"
       ],
       "inactive_claims": [
-        "C11"
+        "C11",
+        "C21"
       ]
     },
     "qemu.a6700-liro": {
@@ -1822,10 +1863,12 @@
         "C14",
         "C15",
         "C16",
-        "C19"
+        "C19",
+        "C22"
       ],
       "inactive_claims": [
-        "C11"
+        "C11",
+        "C21"
       ]
     },
     "qemu.a6700-timer": {
@@ -1844,7 +1887,8 @@
       "active_claims": [
         "C06",
         "C07",
-        "C17"
+        "C17",
+        "C20"
       ],
       "inactive_claims": []
     },
@@ -11750,14 +11794,8 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C32",
-        "file": "0767-qemu-f01-wbi-playback-capture-and-movie-flows.md",
+        "file": "0767-avcam-imaging-handler-stores.md",
         "status": "verified-offline"
-      },
-      {
-        "area": "qemu-a6400",
-        "kind": "frontier",
-        "id": "F01",
-        "file": "0767-qemu-f01-wbi-playback-capture-and-movie-flows.md"
       }
     ],
     "E0768": [
@@ -11765,14 +11803,331 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C33",
-        "file": "0768-qemu-f01-packaged-fsys-media-flows.md",
+        "file": "0768-avcam-zoom-focus-and-capture-handlers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0769": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C34",
+        "file": "0769-avcam-local-setting-dispatch.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0770": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C35",
+        "file": "0770-avcam-white-balance-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0771": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C36",
+        "file": "0771-avcam-imaging-parameter-comparisons.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0772": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C37",
+        "file": "0772-avcam-additional-direct-setting-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0773": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C38",
+        "file": "0773-avcam-picture-profile-effect-and-stabilization-checks.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0774": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C39",
+        "file": "0774-avcam-compound-photo-settings.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0775": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C40",
+        "file": "0775-avcam-camcore-sgc-mif-apl-accesses.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0776": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C41",
+        "file": "0776-avcam-display-sample-and-raw-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0778": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C43",
+        "file": "0778-avcam-dfe-timing-and-typed-encoder-methods.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0779": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C44",
+        "file": "0779-avcam-setting-function-ledger.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0780": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C45",
+        "file": "0780-avcam-extra-imaging-parameter-checks.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0781": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C46",
+        "file": "0781-avcam-photo-setting-boundaries.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0782": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C47",
+        "file": "0782-avcam-panorama-and-image-fill-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0783": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C48",
+        "file": "0783-avcam-photo-setting-local-flags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0785": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C65",
+        "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md",
         "status": "verified-offline"
       },
       {
         "area": "qemu-a6400",
         "kind": "frontier",
         "id": "F01",
-        "file": "0768-qemu-f01-packaged-fsys-media-flows.md"
+        "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md"
+      }
+    ],
+    "E0786": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C66",
+        "file": "0786-qemu-f01-packaged-fsys-media-flows.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0786-qemu-f01-packaged-fsys-media-flows.md"
+      }
+    ],
+    "E1777": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C42",
+        "file": "1777-avcam-compound-imaging-and-lens-correction.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1784": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C49",
+        "file": "1784-avcam-rectangle-and-fill-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1785": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C50",
+        "file": "1785-avcam-manual-restoration-and-recall.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1786": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C51",
+        "file": "1786-avcam-secondary-image-input.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1787": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C52",
+        "file": "1787-avcam-display-stride-fields.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1788": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C25",
+        "file": "1788-avcam-color-lut-and-gamma-inverse.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C53",
+        "file": "1788-avcam-color-lut-and-gamma-inverse.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1789": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C54",
+        "file": "1789-avcam-apsc-and-frame-size-crop.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1790": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C55",
+        "file": "1790-avcam-main-yc-jpeg-request.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1791": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C26",
+        "file": "1791-avcam-ec-gamma-work-tables.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C56",
+        "file": "1791-avcam-ec-gamma-work-tables.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1792": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C57",
+        "file": "1792-avcam-panorama-weight-and-ratio.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1793": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C58",
+        "file": "1793-avcam-glee-volume-level.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1794": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C59",
+        "file": "1794-avcam-scanless-focus-decision.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1795": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C60",
+        "file": "1795-avcam-face-setting-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1796": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C61",
+        "file": "1796-avcam-yc-size-and-4k2k-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1797": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C62",
+        "file": "1797-avcam-movie-rate-and-frame-lock-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1798": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C63",
+        "file": "1798-avcam-panorama-margin-and-direction.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1799": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C64",
+        "file": "1799-avcam-still-fill-request.md",
+        "status": "verified-offline"
       }
     ],
     "E9001": [
@@ -12309,6 +12664,47 @@
         "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md"
       }
     ],
+    "E9211": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C20",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C21",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md",
+        "status": "refuted"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C22",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F05",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -12377,6 +12773,27 @@
         "area": "a6000-emulator",
         "kind": "claim",
         "id": "C09",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C10",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C11",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C12",
         "file": "external-a6000-emulator/README.md",
         "status": "verified-offline"
       },
@@ -14855,10 +15272,114 @@
     "0766-oril-loader-command-record-and-time.md": [
       "qemu-a6400"
     ],
-    "0767-qemu-f01-wbi-playback-capture-and-movie-flows.md": [
+    "0767-avcam-imaging-handler-stores.md": [
       "qemu-a6400"
     ],
-    "0768-qemu-f01-packaged-fsys-media-flows.md": [
+    "0768-avcam-zoom-focus-and-capture-handlers.md": [
+      "qemu-a6400"
+    ],
+    "0769-avcam-local-setting-dispatch.md": [
+      "qemu-a6400"
+    ],
+    "0770-avcam-white-balance-diagnostics.md": [
+      "qemu-a6400"
+    ],
+    "0771-avcam-imaging-parameter-comparisons.md": [
+      "qemu-a6400"
+    ],
+    "0772-avcam-additional-direct-setting-contracts.md": [
+      "qemu-a6400"
+    ],
+    "0773-avcam-picture-profile-effect-and-stabilization-checks.md": [
+      "qemu-a6400"
+    ],
+    "0774-avcam-compound-photo-settings.md": [
+      "qemu-a6400"
+    ],
+    "0775-avcam-camcore-sgc-mif-apl-accesses.md": [
+      "qemu-a6400"
+    ],
+    "0776-avcam-display-sample-and-raw-geometry.md": [
+      "qemu-a6400"
+    ],
+    "0778-avcam-dfe-timing-and-typed-encoder-methods.md": [
+      "qemu-a6400"
+    ],
+    "0779-avcam-setting-function-ledger.md": [
+      "qemu-a6400"
+    ],
+    "0780-avcam-extra-imaging-parameter-checks.md": [
+      "qemu-a6400"
+    ],
+    "0781-avcam-photo-setting-boundaries.md": [
+      "qemu-a6400"
+    ],
+    "0782-avcam-panorama-and-image-fill-diagnostics.md": [
+      "qemu-a6400"
+    ],
+    "0783-avcam-photo-setting-local-flags.md": [
+      "qemu-a6400"
+    ],
+    "0784-avcam-2f-glee-audio-driver-located.md": [
+      "qemu-a6400"
+    ],
+    "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md": [
+      "qemu-a6400"
+    ],
+    "0786-qemu-f01-packaged-fsys-media-flows.md": [
+      "qemu-a6400"
+    ],
+    "1777-avcam-compound-imaging-and-lens-correction.md": [
+      "qemu-a6400"
+    ],
+    "1784-avcam-rectangle-and-fill-diagnostics.md": [
+      "qemu-a6400"
+    ],
+    "1785-avcam-manual-restoration-and-recall.md": [
+      "qemu-a6400"
+    ],
+    "1786-avcam-secondary-image-input.md": [
+      "qemu-a6400"
+    ],
+    "1787-avcam-display-stride-fields.md": [
+      "qemu-a6400"
+    ],
+    "1788-avcam-color-lut-and-gamma-inverse.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1789-avcam-apsc-and-frame-size-crop.md": [
+      "qemu-a6400"
+    ],
+    "1790-avcam-main-yc-jpeg-request.md": [
+      "qemu-a6400"
+    ],
+    "1791-avcam-ec-gamma-work-tables.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1792-avcam-panorama-weight-and-ratio.md": [
+      "qemu-a6400"
+    ],
+    "1793-avcam-glee-volume-level.md": [
+      "qemu-a6400"
+    ],
+    "1794-avcam-scanless-focus-decision.md": [
+      "qemu-a6400"
+    ],
+    "1795-avcam-face-setting-diagnostics.md": [
+      "qemu-a6400"
+    ],
+    "1796-avcam-yc-size-and-4k2k-reports.md": [
+      "qemu-a6400"
+    ],
+    "1797-avcam-movie-rate-and-frame-lock-reports.md": [
+      "qemu-a6400"
+    ],
+    "1798-avcam-panorama-margin-and-direction.md": [
+      "qemu-a6400"
+    ],
+    "1799-avcam-still-fill-request.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
@@ -14928,6 +15449,9 @@
       "qemu-a6700"
     ],
     "9210-a6700-gpe-service-chain-hwtimer-wait.md": [
+      "qemu-a6700"
+    ],
+    "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [

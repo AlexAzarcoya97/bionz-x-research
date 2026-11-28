@@ -31,8 +31,42 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
-| [E0768](0768-qemu-f01-packaged-fsys-media-flows.md) | 2026-11-28 | QEMU F01 all 4 interactive stock WBI media flows verified offline on packaged ILCE-6400 2.00 inputs (`emulators/qemu-a6400/data/`): `2a` Playback (`MAE=4.786`), `2b` `Setup5 -> Format` (9 Sony DB files), `2c` Still Capture + Fresh-Restart Reopen (`5/6` overall, `4/4` determinism batch, `DSC00001.JPG` `6000x4000`, reopen `MAE=5.793`), and `2d` `XAVC S` Movie (`C0001.MP4` `4,197,977 B` + XMLs) on a single clean `qemu-system-arm` binary while preserving default `-M sony-a6400`, `L0108`/`E0761` `0xF304`, and `E0757` `dfe-sensor` baselines |
-| [E0767](0767-qemu-f01-wbi-playback-capture-and-movie-flows.md) | 2026-11-26 | QEMU `sony-a6400` WBI media flow runner (`tools/research/qemu_wbi_media_flows.py`), packaged `idt_cam.bin` extraction, initial `2a` playback (`MAE=4.71`) and `2b` `Setup5 -> Format` verification, and earlier `ObjCntMgr` / `2c` / `2d` boundary receipts (renumbered from `E0716` to avoid collision with `0716-custom-os-usb-dwc3-...`; superseded by `E0768`) |
+| [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
+| [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
+| [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
+| [E1794](1794-avcam-scanless-focus-decision.md) | 2026-11-29 | Original autofocus mode diagnostics, both inclusive thresholds and the local class bypass. |
+| [E1795](1795-avcam-face-setting-diagnostics.md) | 2026-11-29 | Three face-setting diagnostics have exact caller operands. The packaged rows bypass comparison. Marker-one fixtures distinguish nonzero from equal-to-one requests. |
+| [E1799](1799-avcam-still-fill-request.md) | 2026-11-29 | The original fill caller prepares three fixed bytes and merges its status field into the local renderer result. |
+| [E1798](1798-avcam-panorama-margin-and-direction.md) | 2026-11-29 | Two scalar panorama functions reproduce interior-row margins, per-row wrapping and signed offsets at the original call sites. |
+| [E1797](1797-avcam-movie-rate-and-frame-lock-reports.md) | 2026-11-29 | Two original movie checkers distinguish full-word saved values from byte requests and expose three diagnostic formats. |
+| [E1796](1796-avcam-yc-size-and-4k2k-reports.md) | 2026-11-29 | Thirteen YC report words and a selector-indexed 4K2K byte reach the original logging boundary. |
+| [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
+| [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
+| [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
+| [E1787](1787-avcam-display-stride-fields.md) | 2026-11-28 | Original paired display stride deltas, reverse-row relocation and mode-specific 16-bit register fields. |
+| [E1786](1786-avcam-secondary-image-input.md) | 2026-11-28 | Original secondary CamPig plane selection and instance-specific AIF and IIF diagnostic reads. |
+| [E1785](1785-avcam-manual-restoration-and-recall.md) | 2026-11-28 | Restore Manual Value and Memory Recall status writes through their original direct dispatch paths. |
+| [E1784](1784-avcam-rectangle-and-fill-diagnostics.md) | 2026-11-28 | Original nested-rectangle predicate in three imaging callers and status conversions in two fill diagnostics. |
+| [E0786](0786-qemu-f01-packaged-fsys-media-flows.md) | 2026-11-28 | QEMU F01 all 4 interactive stock WBI media flows verified offline on packaged ILCE-6400 2.00 inputs (`emulators/qemu-a6400/data/`): `2a` Playback (`MAE=4.786`), `2b` `Setup5 -> Format` (9 Sony DB files), `2c` Still Capture + Fresh-Restart Reopen (`5/6` overall, `4/4` determinism batch, `DSC00001.JPG` `6000x4000`, reopen `MAE=5.793`), and `2d` `XAVC S` Movie (`C0001.MP4` `4,197,977 B` + XMLs) on a single clean `qemu-system-arm` binary while preserving default `-M sony-a6400`, `L0108`/`E0761` `0xF304`, and `E0757` `dfe-sensor` baselines |
+| [E0785](0785-qemu-f01-wbi-playback-capture-and-movie-flows.md) | 2026-11-26 | QEMU `sony-a6400` WBI media flow runner (`tools/research/qemu_wbi_media_flows.py`), packaged `idt_cam.bin` extraction, initial `2a` playback (`MAE=4.71`) and `2b` `Setup5 -> Format` verification, and earlier `ObjCntMgr` / `2c` / `2d` boundary receipts (renumbered from `E0716`/`E0767` to avoid ID collisions; superseded by `E0786`) |
+| [E0784](0784-avcam-2f-glee-audio-driver-located.md) | 2026-11-28 | av-cam.bin shard 2F: the Glee tags are an [AVIO] audio driver; glee_drv, Glee, GleeInput, GleeOutput and GleePower promoted to LOCATED; glee_reg stays UNMAPPED; offline static analysis only |
+| [E1777](1777-avcam-compound-imaging-and-lens-correction.md) | 2026-11-28 | 57 local command contracts across compound camera controls and lens correction. |
+| [E0783](0783-avcam-photo-setting-local-flags.md) | 2026-11-28 | Picture Effect and Shot Transition Store local completion, plus bounded Movie Preview Init validation. |
+| [E0782](0782-avcam-panorama-and-image-fill-diagnostics.md) | 2026-11-28 | Seven original panorama sweep, stitch and image-fill diagnostic edges. |
+| [E0781](0781-avcam-photo-setting-boundaries.md) | 2026-11-28 | Verified Face Detection Mode and AF Area contracts and bounded observations for ten still and movie settings. |
+| [E0780](0780-avcam-extra-imaging-parameter-checks.md) | 2026-11-28 | 52 additional verified imaging diagnostic tags across 19 original Thumb checkers. |
+| [E0779](0779-avcam-setting-function-ledger.md) | 2026-11-28 | Per-address verification of 204 original setting handlers and 188 original setting checkers. |
+| [E0778](0778-avcam-dfe-timing-and-typed-encoder-methods.md) | 2026-11-28 | DFE timing and accessors, three register pages, one tag, and eleven original encoder method labels. |
+| [E0776](0776-avcam-display-sample-and-raw-geometry.md) | 2026-11-28 | Local EVF state byte, sample format selection, FOPD geometry and DepthMap diagnostic latch. |
+| [E0775](0775-avcam-camcore-sgc-mif-apl-accesses.md) | 2026-11-28 | Original CamCore, SGC1, MIF and APL access sites for ten further register pages. |
+| [E0774](0774-avcam-compound-photo-settings.md) | 2026-11-28 | 23 further local dispatch contracts and two bounded prefixes covering photography settings. |
+| [E0773](0773-avcam-picture-profile-effect-and-stabilization-checks.md) | 2026-11-28 | 71 named diagnostics in picture profiles, picture effects, color depth and SteadyShot. |
+| [E0772](0772-avcam-additional-direct-setting-contracts.md) | 2026-11-28 | 73 further local setting dispatch specifications from 3,419 executions. |
+| [E0771](0771-avcam-imaging-parameter-comparisons.md) | 2026-11-28 | 236 named imaging setting comparisons at 243 original sites, including signed-byte, packed-halfword and full-width fields. |
+| [E0770](0770-avcam-white-balance-diagnostics.md) | 2026-11-28 | Five white-balance field diagnostics with exact compare and format addresses and signedness checks. |
+| [E0769](0769-avcam-local-setting-dispatch.md) | 2026-11-28 | 59 local message-dispatch contracts with verified checker operands, setter writes and completion effects. |
+| [E0768](0768-avcam-zoom-focus-and-capture-handlers.md) | 2026-11-28 | 87 zoom, focus, exposure and capture handlers, including 11 bounded prefixes. |
+| [E0767](0767-avcam-imaging-handler-stores.md) | 2026-11-28 | 119 imaging command entries, including five prefixes with unresolved calls. |
 | [E0766](0766-oril-loader-command-record-and-time.md) | 2026-11-28 | ORIL handoff, RW copy direction, command-record layout, task service slots and timer readout. |
 | [E0765](0765-oril-header-loader-roles.md) | 2026-11-28 | Eight callable ARM entries and the ORIL loader descriptor. |
 | [E0764](0764-avcam-2a-statecache-cdiag-seqid-pmv-located.md) | 2026-11-28 | `av-cam.bin` shard 2A: tags `STATECACHE` (`sfmc_enc::sfmc_enc_state_cacherec`, `exec_host_msg` `0x6368ee92`, 9-entry `tbh` at `0x6368eedc`), `CDIAG` (`JpegDiag` JPEG codec diagnostic, `0x639ffd68..0x63a01888`), `SEQID` (profile save/load command handlers `0x40ba`/`0x40bb`/`0x40fe`/`0x40ff`) and `PMV` (`[TRK]` PMV parameter checks `0x63769904`) promoted to `LOCATED`; `av-cam.bin` from the public 2.00 updater is byte-identical to the E0759 capture (`90d515cf...`); offline static analysis only, nothing decompiled |
