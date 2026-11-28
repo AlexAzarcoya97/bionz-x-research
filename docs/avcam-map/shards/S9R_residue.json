@@ -191,8 +191,8 @@
       {
         "tag": "AeMeter",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAeMeterMode (0x4038) compares u32 at 0x64407ea0 with u8 at message+0x08 at 0x63bd776e. Equality branches to 0x63bd777e. With marker 1, mismatch reaches the original logger with format 0x63f7e766, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -200,8 +200,8 @@
       {
         "tag": "AeMeterSpotSize",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAeMeterMode (0x4038) compares u32 at 0x64407ea4 with u8 at message+0x09 at 0x63bd7784. Equality branches to 0x63bd7798. With marker 1, mismatch reaches the original logger with format 0x63f7e79a, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2783,8 +2783,8 @@
       {
         "tag": "brightness",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetBrightness (0x403d) compares s8 at 0x6440827b with s8 at message+0x08 at 0x63bd7892. Equality branches to 0x63bd78a6. With marker 1, mismatch reaches the original logger with format 0x63f7e8af, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2927,8 +2927,8 @@
       {
         "tag": "color_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetColorMode (0x4039) compares u32 at 0x64408274 with u8 at message+0x08 at 0x63bd77c0. Equality branches to 0x63bd77d4. With marker 1, mismatch reaches the original logger with format 0x63f7e7d6, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2963,8 +2963,8 @@
       {
         "tag": "contrast",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetContrast (0x403a) compares s8 at 0x64408278 with s8 at message+0x08 at 0x63bd77f6. Equality branches to 0x63bd780a. With marker 1, mismatch reaches the original logger with format 0x63f7e80d, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3755,8 +3755,8 @@
       {
         "tag": "ir_light",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetIrLight (0x4020) compares u32 at 0x64408494 with u8 at message+0x08 at 0x63bd7738. Equality branches to 0x63bd774c. With marker 1, mismatch reaches the original logger with format 0x63f7e731, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4304,8 +4304,8 @@
       {
         "tag": "saturation",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSaturation (0x403b) compares s8 at 0x64408279 with s8 at message+0x08 at 0x63bd782a. Equality branches to 0x63bd783e. With marker 1, mismatch reaches the original logger with format 0x63f7e842, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4502,8 +4502,8 @@
       {
         "tag": "sharpness",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSharpness (0x403c) compares s8 at 0x6440827a with s8 at message+0x08 at 0x63bd785e. Equality branches to 0x63bd7872. With marker 1, mismatch reaches the original logger with format 0x63f7e879, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5555,8 +5555,8 @@
       {
         "tag": "zone",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetZone (0x403e) compares s8 at 0x6440827c with s8 at message+0x08 at 0x63bd78c6. Equality branches to 0x63bd78da. With marker 1, mismatch reaches the original logger with format 0x63f7e8e6, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
