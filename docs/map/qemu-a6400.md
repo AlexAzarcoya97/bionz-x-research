@@ -238,6 +238,10 @@ Current knowledge:
 - **C109** `OFFLINE` Two complete FC MakerNote helpers read a word from different source layouts and write its low halfword as two bytes. Other verified windows copy paired fields, gather seven flag bits and export three halfword arrays. The destination bit 7 is preserved in the flag update. ([E1847](../evidence/1847-avcam-fc-makernote-byte-packing.md))
 - **C110** `OFFLINE` Ninety bounded native runs verify shifting and fractional interpolation across 32 luminance bins, the first-bin cap and inclusive cumulative counts. The stop precedes the percentile selection. ([E1848](../evidence/1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md))
 - **C111** `OFFLINE` The overlap window selects the narrower-width rectangle for the area threshold, with an explicit equal-width rule. A separate routine resolves equal nearest-scale distances and prepares rounded clip centers. The packet verifies 201 interior stops. ([E1849](../evidence/1849-avcam-face-overlap-and-nearest-scale.md))
+- **C112** `OFFLINE` Two YC coring paths copy band-dependent fields and sum partial values. Their caller orders two independent triples and caps them at 511. ([E1851](../evidence/1851-avcam-yc-coring-layout-and-order.md))
+- **C113** `OFFLINE` The original YDET helper scores an inclusive window of cumulative luminance counts against two Q8 thresholds. The verified score ranges from zero to 256. ([E1852](../evidence/1852-avcam-ydet-cumulative-window-score.md))
+- **C114** `OFFLINE` Ten Still geometry selectors set dimensions and alignment. A separate FACE routine packs selected geometry fields into 24-byte records. ([E1853](../evidence/1853-avcam-still-extent-and-face-records.md))
+- **C115** `OFFLINE` One of 13 THM formats forwards three 64-bit values and a zero-extended marker byte from a proxy interlace record. ([E1854](../evidence/1854-avcam-thm-proxy-interlace-metadata.md))
 
 Do not rely on:
 
@@ -451,3 +455,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1847](../evidence/1847-avcam-fc-makernote-byte-packing.md) |  | FC MakerNote field and flag packing |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Supply the identified firmware and the corrected SQLite index built with the project indexer and xref tools. The membership check reproduces six exact 9R prologues, eight original ca |
 | [E1848](../evidence/1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md) |  | YDET shifted luminance and cumulative bins |  | Run with Python and Unicorn 2.1.4. The membership check additionally uses Capstone 5.0.7 and the corrected repository SQLite index with xrefs. Pass optional ledger paths after the database for overlap checks. |
 | [E1849](../evidence/1849-avcam-face-overlap-and-nearest-scale.md) |  | FACE overlap test, nearest scale, and clip-center preparation |  |  |
+| [E1851](../evidence/1851-avcam-yc-coring-layout-and-order.md) |  | YC coring output layouts and ordered limits |  |  |
+| [E1852](../evidence/1852-avcam-ydet-cumulative-window-score.md) |  | YDET cumulative-window score |  | Use Python with Unicorn 2.1.4. The independent membership script needs Capstone 5.0.7 and the corrected SQLite index with xrefs. Supply any extra ledger paths after the database to check overlaps. |
+| [E1853](../evidence/1853-avcam-still-extent-and-face-records.md) |  | Still extent selection and FACE record packing |  |  |
+| [E1854](../evidence/1854-avcam-thm-proxy-interlace-metadata.md) |  | THM proxy interlace metadata report |  |  |

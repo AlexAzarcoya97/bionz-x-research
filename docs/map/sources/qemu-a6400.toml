@@ -133,6 +133,10 @@ records = [
   "E1849",
   "E1848",
   "E1847",
+  "E1854",
+  "E1853",
+  "E1852",
+  "E1851",
   "E1833",
   "E1832",
   "E1837",
@@ -1057,6 +1061,33 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The overlap window selects the narrower-width rectangle for the area threshold, with an explicit equal-width rule. A separate routine resolves equal nearest-scale distances and prepares rounded clip centers. The packet verifies 201 interior stops."
 evidence = ["E1849"]
+[[claim]]
+id = "C112"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two YC coring paths copy band-dependent fields and sum partial values. Their caller orders two independent triples and caps them at 511."
+evidence = ["E1851"]
+
+[[claim]]
+id = "C113"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YDET helper scores an inclusive window of cumulative luminance counts against two Q8 thresholds. The verified score ranges from zero to 256."
+evidence = ["E1852"]
+
+[[claim]]
+id = "C114"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Ten Still geometry selectors set dimensions and alignment. A separate FACE routine packs selected geometry fields into 24-byte records."
+evidence = ["E1853"]
+
+[[claim]]
+id = "C115"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "One of 13 THM formats forwards three 64-bit values and a zero-extended marker byte from a proxy interlace record."
+evidence = ["E1854"]
 
 [[frontier]]
 id = "F01"

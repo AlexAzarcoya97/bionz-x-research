@@ -6,6 +6,7 @@
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 0 of 76 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 0 of 77 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 78 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -117,6 +118,17 @@ Aliases: `FC/Alg/fc_alg_exif_makernote.cpp`
 Current knowledge:
 
 - **C40** `OFFLINE` Two complete FC MakerNote helpers read a word from different source layouts and write its low halfword as two bytes. Other verified windows copy paired fields, gather seven flag bits and export three halfword arrays. The destination bit 7 is preserved in the flag update. ([E1847](../evidence/1847-avcam-fc-makernote-byte-packing.md))
+### <a id="img-yc-coring"></a>YC coring output parameters
+
+`img.yc-coring` | process
+
+The YC coring paths form two groups of output values and bound the halfword triples.
+
+Aliases: `ModulateCoringSYNC`, `ModulateCoringCAP`, `CalcCoring`
+
+Current knowledge:
+
+- **C41** `OFFLINE` Two YC coring paths copy band-dependent fields and sum partial values. Their caller orders two independent triples and caps them at 511. ([E1851](../evidence/1851-avcam-yc-coring-layout-and-order.md))
 
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
@@ -220,6 +232,7 @@ Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), 
 
 ## Record index (76 files)
 ## Record index (77 files)
+## Record index (78 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -306,4 +319,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1847](../evidence/1847-avcam-fc-makernote-byte-packing.md) |  | FC MakerNote field and flag packing |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Supply the identified firmware and the corrected SQLite index built with the project indexer and xref tools. The membership check reproduces six exact 9R prologues, eight original ca |
 | [E1848](../evidence/1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md) |  | YDET shifted luminance and cumulative bins |  | Run with Python and Unicorn 2.1.4. The membership check additionally uses Capstone 5.0.7 and the corrected repository SQLite index with xrefs. Pass optional ledger paths after the database for overlap checks. |
 | [E1849](../evidence/1849-avcam-face-overlap-and-nearest-scale.md) |  | FACE overlap test, nearest scale, and clip-center preparation |  |  |
+| [E1851](../evidence/1851-avcam-yc-coring-layout-and-order.md) |  | YC coring output layouts and ordered limits |  |  |
+| [E1852](../evidence/1852-avcam-ydet-cumulative-window-score.md) |  | YDET cumulative-window score |  | Use Python with Unicorn 2.1.4. The independent membership script needs Capstone 5.0.7 and the corrected SQLite index with xrefs. Supply any extra ledger paths after the database to check overlaps. |
+| [E1853](../evidence/1853-avcam-still-extent-and-face-records.md) |  | Still extent selection and FACE record packing |  |  |
+| [E1854](../evidence/1854-avcam-thm-proxy-interlace-metadata.md) |  | THM proxy interlace metadata report |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

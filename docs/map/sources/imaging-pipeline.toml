@@ -27,6 +27,10 @@ records = [
   "E1849",
   "E1848",
   "E1847",
+  "E1854",
+  "E1853",
+  "E1852",
+  "E1851",
   "E1837",
   "E1834",
   "E1810",
@@ -104,6 +108,12 @@ kind = "process"
 name = "FC MakerNote metadata fields"
 aliases = ["FC/Alg/fc_alg_exif_makernote.cpp"]
 summary = "Packing photographic FC MakerNote data into byte fields in the original image."
+[[claim]]
+id = "img.yc-coring"
+kind = "process"
+name = "YC coring output parameters"
+aliases = ["ModulateCoringSYNC", "ModulateCoringCAP", "CalcCoring"]
+summary = "The YC coring paths form two groups of output values and bound the halfword triples."
 
 [[entity]]
 id = "img.detail-psf"
@@ -424,6 +434,12 @@ entities = ["img.fc-makernote"]
 status = "verified-offline"
 text = "Two complete FC MakerNote helpers read a word from different source layouts and write its low halfword as two bytes. Other verified windows copy paired fields, gather seven flag bits and export three halfword arrays. The destination bit 7 is preserved in the flag update."
 evidence = ["E1847"]
+[[claim]]
+id = "C41"
+entities = ["img.yc-coring"]
+status = "verified-offline"
+text = "Two YC coring paths copy band-dependent fields and sum partial values. Their caller orders two independent triples and caps them at 511."
+evidence = ["E1851"]
 
 [[frontier]]
 id = "F01"
