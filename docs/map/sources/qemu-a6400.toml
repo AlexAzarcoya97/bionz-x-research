@@ -116,6 +116,8 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1822",
+  "E1821",
   "E1802",
   "E1801",
   "E1800",
@@ -711,6 +713,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity."
 evidence = ["E1802"]
+
+[[claim]]
+id = "C86"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ADF recording-level prefix writes a state word, then reads separate unsigned channel and level bytes for its report. Ninety cases verify the prefix and two original caller windows through the reporting call."
+evidence = ["E1821"]
+
+[[claim]]
+id = "C87"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original timecode mismatch report prints a separate current word, the twin-sequence report forwards eight unsigned bytes and one signed byte, and the frame-start report takes two full-width words. The 171 native fixtures verify all three single-format tag paths up to their reporters."
+evidence = ["E1822"]
 
 [[frontier]]
 id = "F01"
