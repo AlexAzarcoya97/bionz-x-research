@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 65 of 122 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 123 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -164,13 +164,14 @@ Current knowledge:
 - **C40** `OFFLINE` ILCE-6400 original image routines select paired MIF pages and three APL control/parameter windows. Two fixtures checked 1,024 word accesses over 25 runs. Hardware side effects and full page contracts remain open. ([E0775](../evidence/0775-avcam-camcore-sgc-mif-apl-accesses.md))
 - **C41** `OFFLINE` 42 original image runs exercise the EVF setter/getter, sample-state methods, an FOPD geometry calculation and DepthMap latch behavior. The DepthMap first-occurrence diagnostic remains a logger boundary. The EVF tag specification is confined to its sampled settings byte. ([E0776](../evidence/0776-avcam-display-sample-and-raw-geometry.md))
 - **C42** `OFFLINE` The original direct dispatcher, checkers and handlers for 57 additional imaging settings were exercised in 3,597 cases. Five lens settings use the same three-way correction policy, including an original mode-7 read. Logging and downstream lens processing remain outside these local contracts. ([E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md))
+- **C43** `OFFLINE` The original ILCE-6400 image reproduces three SyncSeq timing cases, DFE mask stores, and separate bit 0 and bit 16 status getters at 0xFC0A1110. The bit 0 accessor corrects the E0757 table for this image. Eleven statically qualified audio/video encoder entries carry original class-qualified labels and independently reachable callers. No physical timing or codec behavior is established by the fixtures. ([E0778](../evidence/0778-avcam-dfe-timing-and-typed-encoder-methods.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (122 files)
+## Record index (123 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -297,4 +298,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0774](../evidence/0774-avcam-compound-photo-settings.md) |  | Compound photo settings and quiet scalar setters |  | The compound cohort includes picture profile, color correction, color depth, |
 | [E0775](../evidence/0775-avcam-camcore-sgc-mif-apl-accesses.md) | 2026-11-28 | CamCore, SGC1, MIF and APL register accesses |  |  |
 | [E0776](../evidence/0776-avcam-display-sample-and-raw-geometry.md) |  | Local display, sample-format and RAW geometry contracts |  |  |
+| [E0778](../evidence/0778-avcam-dfe-timing-and-typed-encoder-methods.md) | 2026-11-28 | DFE timing, status accessors and class-qualified encoder methods |  | The ILCE-6400 vtable at 0x644FAC60 identifies the two status wrappers. For this exact image, `IsConfigEnabled` at 0x63CD7222 reads bit 0 of 0xFC0A1110 through load PC 0x6378052E. This corrects the +0x110C attribution in  |
 | [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) |  | Compound imaging and lens correction |  | Five earlier lens correction prefixes share the original policy helper at / write one word before calling it. Lens Correction Data writes four. |

@@ -32,6 +32,7 @@ snapshot or its recorded test count.
 | ID | Date | Claim |
 | --- | --- | --- |
 | [E1777](1777-avcam-compound-imaging-and-lens-correction.md) | 2026-11-28 | 57 local command contracts across compound camera controls and lens correction. |
+| [E0778](0778-avcam-dfe-timing-and-typed-encoder-methods.md) | 2026-11-28 | DFE timing and accessors, three register pages, one tag, and eleven original encoder method labels. |
 | [E0776](0776-avcam-display-sample-and-raw-geometry.md) | 2026-11-28 | Local EVF state byte, sample format selection, FOPD geometry and DepthMap diagnostic latch. |
 | [E0775](0775-avcam-camcore-sgc-mif-apl-accesses.md) | 2026-11-28 | Original CamCore, SGC1, MIF and APL access sites for ten further register pages. |
 | [E0774](0774-avcam-compound-photo-settings.md) | 2026-11-28 | 23 further local dispatch contracts and two bounded prefixes covering photography settings. |
