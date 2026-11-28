@@ -1802,8 +1802,8 @@
       {
         "tag": "PantiltAutocapture",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPantiltAutocapture (0x4063) compares u32 at 0x64407eb4 with u8 at message+0x08 at 0x63bd7d74. Equality branches to 0x63bd7d88. With marker 1, mismatch reaches the original logger with format 0x63f7ee5f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2918,8 +2918,8 @@
       {
         "tag": "cinematone_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetCinematoneMode (0x4060) compares u32 at 0x64408288 with u8 at message+0x08 at 0x63bd7d40. Equality branches to 0x63bd7d54. With marker 1, mismatch reaches the original logger with format 0x63f7ee23, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4574,8 +4574,8 @@
       {
         "tag": "spotX",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetTouchSpotFocus (0x4065) compares u16 at 0x644080e8 with u16 at message+0x08 at 0x63bd7e78. Equality branches to 0x63bd7e88. With marker 1, mismatch reaches the original logger with format 0x63f7e2cb, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4970,8 +4970,8 @@
       {
         "tag": "uc_AutoBacklightMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAutoBacklightMode (0x405b) compares u8 at 0x64407ead with u8 at message+0x08 at 0x63bd7cd8. Equality branches to 0x63bd7cec. With marker 1, mismatch reaches the original logger with format 0x63f7edac, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5033,8 +5033,8 @@
       {
         "tag": "uc_NDMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetNDMode (0x405d) compares u8 at 0x64407eae with u8 at message+0x08 at 0x63bd7d0c. Equality branches to 0x63bd7d20. With marker 1, mismatch reaches the original logger with format 0x63f7eded, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5312,8 +5312,8 @@
       {
         "tag": "us_SpotMeterX",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetTouchSpotMeter (0x4064) compares u16 at 0x64407e40 with u16 at message+0x08 at 0x63bd7e18. Equality branches to 0x63bd7e28. With marker 1, mismatch reaches the original logger with format 0x63f7ef19, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5321,8 +5321,8 @@
       {
         "tag": "us_SpotMeterY",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetTouchSpotMeter (0x4064) compares u16 at 0x64407e42 with u16 at message+0x0a at 0x63bd7e34. Equality branches to 0x63bd7e48. With marker 1, mismatch reaches the original logger with format 0x63f7ef53, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5420,8 +5420,8 @@
       {
         "tag": "video_light_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetVideoLightLevel (0x4062) compares u32 at 0x64408490 with u8 at message+0x08 at 0x63bd7ddc. Equality branches to 0x63bd7df0. With marker 1, mismatch reaches the original logger with format 0x63f7eedb, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5429,8 +5429,8 @@
       {
         "tag": "video_light_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetVideoLightMode (0x4061) compares u32 at 0x64408488 with u8 at message+0x08 at 0x63bd7da8. Equality branches to 0x63bd7dbc. With marker 1, mismatch reaches the original logger with format 0x63f7ee9e, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
