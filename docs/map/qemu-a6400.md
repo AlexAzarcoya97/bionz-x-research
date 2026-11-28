@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 65 of 126 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 127 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -168,13 +168,14 @@ Current knowledge:
 - **C44** `OFFLINE` 392 unique, disjoint setting functions have exact original table pointers, Phase 0 membership, reachable Thumb body digests and recorded local behavior. 28 candidates were excluded for incomplete or ambiguous evidence. The ledger verifies these addresses across four function-denominator shards. ([E0779](../evidence/0779-avcam-setting-function-ledger.md))
 - **C45** `OFFLINE` Original ILCE-6400 Thumb replay verified 52 further imaging diagnostic tags, including nine signed RGB matrix coefficients and four request-byte comparisons with Boolean normalization. Mismatch logger operands preserve the original request. ([E0780](../evidence/0780-avcam-extra-imaging-parameter-checks.md))
 - **C46** `OFFLINE` Original direct dispatch completes Face Detection Mode and AF Area with verified checker, setter, logger and completion boundaries. The Face Detection Mode setter writes nine values across every byte selector. AF Area compares ten request fields, writes 15 values and conditionally increments a wrapping byte. Ten further still and movie commands retain bounded prefixes at original callees. ([E0781](../evidence/0781-avcam-photo-setting-boundaries.md))
+- **C47** `OFFLINE` In the exact ILCE-6400 image, 34 bounded CPU fixtures verify selected panorama branch conditions, nine original diagnostic formats and their outgoing operands, and the separate JPG and Rcrt fill layouts. Post-call result fixtures do not execute the upstream operations or establish actual rendering behavior. ([E0782](../evidence/0782-avcam-panorama-and-image-fill-diagnostics.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (126 files)
+## Record index (127 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -305,4 +306,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0779](../evidence/0779-avcam-setting-function-ledger.md) |  | Indexed function ledger for imaging settings |  |  |
 | [E0780](../evidence/0780-avcam-extra-imaging-parameter-checks.md) |  | Additional signed, packed and normalized imaging diagnostics |  | The seed fields come from the local command work in [E0774](../evidence/0774-avcam-compound-photo-settings.md), [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) and the companion [photo settings ba / The 0x40c8 color-correction checker uses separate unsigned phase halfwords and signed gain bytes. The two 0x40da range-limit byte fields share the original printed label af_range_limit_drive_near and format VA 0x63f8186c |
 | [E0781](../evidence/0781-avcam-photo-setting-boundaries.md) | 2026-11-28 | Face detection, AF area and still/movie setting boundaries |  |  |
+| [E0782](../evidence/0782-avcam-panorama-and-image-fill-diagnostics.md) | 2026-11-28 | Panorama sweep, stitch and image-fill diagnostics |  |  |
 | [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) |  | Compound imaging and lens correction |  | Five earlier lens correction prefixes share the original policy helper at / write one word before calling it. Lens Correction Data writes four. |

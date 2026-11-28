@@ -32,6 +32,7 @@ snapshot or its recorded test count.
 | ID | Date | Claim |
 | --- | --- | --- |
 | [E1777](1777-avcam-compound-imaging-and-lens-correction.md) | 2026-11-28 | 57 local command contracts across compound camera controls and lens correction. |
+| [E0782](0782-avcam-panorama-and-image-fill-diagnostics.md) | 2026-11-28 | Seven original panorama sweep, stitch and image-fill diagnostic edges. |
 | [E0781](0781-avcam-photo-setting-boundaries.md) | 2026-11-28 | Verified Face Detection Mode and AF Area contracts and bounded observations for ten still and movie settings. |
 | [E0780](0780-avcam-extra-imaging-parameter-checks.md) | 2026-11-28 | 52 additional verified imaging diagnostic tags across 19 original Thumb checkers. |
 | [E0779](0779-avcam-setting-function-ledger.md) | 2026-11-28 | Per-address verification of 204 original setting handlers and 188 original setting checkers. |

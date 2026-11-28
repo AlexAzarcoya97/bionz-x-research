@@ -1757,7 +1757,8 @@
         "C43",
         "C44",
         "C45",
-        "C46"
+        "C46",
+        "C47"
       ],
       "inactive_claims": [
         "R06",
@@ -11884,6 +11885,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0782": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C47",
+        "file": "0782-avcam-panorama-and-image-fill-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1777": [
       {
         "area": "qemu-a6400",
@@ -15027,6 +15037,9 @@
       "qemu-a6400"
     ],
     "0781-avcam-photo-setting-boundaries.md": [
+      "qemu-a6400"
+    ],
+    "0782-avcam-panorama-and-image-fill-diagnostics.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
