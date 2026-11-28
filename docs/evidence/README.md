@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1830](1830-avcam-1a-f0000000-not-mmio-and-sys-console.md) | 2026-11-29 | Shard 1A: MMIO page `0xF0000000` (104 loads) holds message and packet constants, not registers (0 of 203 load sites reach a memory base, against SIO/DMA/`0xF2932000` controls); the `[SYS]`/`[SYSTEM]` strings are a 20-command debug-console table at `0x6450d5fc`. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
