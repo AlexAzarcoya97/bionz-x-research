@@ -1,0 +1,150 @@
+# Knowledge-map source: QEMU sony-a6700 machine (CXD90057 / ILCE-6700).
+# See docs/map/README.md for the schema. Claims cite evidence records; the record
+# index on the generated page is extracted from the files themselves.
+
+[meta]
+area = "qemu-a6700"
+title = "QEMU sony-a6700 machine"
+scope = """
+The QEMU sony-a6700 board for the ILCE-6700 (CXD90057, four Cortex-A35): camera-derived kernel,
+initrd and device tree, eMMC/partition path, Backup.bin and LIRO av-cam hand-off, SMP/icount,
+GPE FIFO and IRQ contract, PBL timer, SCU PLL readiness and the PE-sync boundary."""
+evidence_span = "E9201-E9202, E9205-E9208"
+reviewed = "2026-11-28"
+# E9205-E9208 were read in full for this page; E9201/E9202 are summarised from their
+# lead paragraphs and the E9205-E9208 references.
+deep_reviewed = ["E9205-E9208"]
+records = [
+  "E9201",
+  "E9202",
+  "E9205-E9208",
+]
+
+[[entity]]
+id = "qemu.a6700-board"
+kind = "tool"
+name = "QEMU sony-a6700 board"
+aliases = ["sony-a6700", "CXD90057", "ILCE-6700"]
+summary = "QEMU machine for the ILCE-6700: camera DT, eMMC/partition path, Backup.bin and av-cam hand-offs, SMP/icount, GPE/timer/SCU stubs and a lowest-priority unmodelled catch-all."
+
+[[entity]]
+id = "qemu.a6700-gpe"
+kind = "device"
+name = "GPE0/GPE1 2D engine register blocks"
+aliases = ["0xF3090000", "0xF3190000", "GPE0", "GPE1", "C-FIFO", "S-FIFO"]
+summary = "GPE register windows at 0xF3090000/0xF3190000: C-FIFO/S-FIFO accounting, status/clear registers and level IRQ lines to SPI 22..25; commands are not executed."
+
+[[entity]]
+id = "qemu.a6700-liro"
+kind = "process"
+name = "LIRO av-cam image"
+aliases = ["av-cam.bin", "ORIL", "liro.ko", "0x820886", "0x820888"]
+summary = "av-cam.bin at PA 0x401000000 runs in kernel context under liro.ko; its IRQ handlers post GPE enable&status bits to OSAL queues 0x820886..9."
+
+[[entity]]
+id = "qemu.a6700-timer"
+kind = "device"
+name = "PBL timer block"
+aliases = ["0xF1042000", "pbl_timer", "0xF104200C"]
+summary = "16-channel 32-bit timer at 0xF1042000 + ch*0x1000: control +0x0, W1C flags +0x4, compare +0x8, free-running counter +0xC, capture +0x14; no interrupt line."
+
+[[claim]]
+id = "C01"
+entities = ["qemu.a6700-board"]
+status = "verified-offline"
+text = "The stock 2.00 kernel boots on the sony-a6700 machine from EL3, mounts its initrd, runs the real /sbin/init, loads the eMMC/crypt modules, reaches im.elf and mounts the local fstab partitions; the machine is a research scaffold, not a verified CXD90057 model."
+evidence = ["E9201", "E9202", "E9205"]
+
+[[claim]]
+id = "C02"
+entities = ["qemu.a6700-board"]
+status = "verified-offline"
+text = "SMP>1 without icount corrupts guest page contents (wrong page-to-content pairing); -icount shift=1,sleep=off is a workaround, with 8/8 counted runs reaching im.elf cleanly. The broken guest ordering assumption is not identified."
+evidence = ["E9205"]
+
+[[claim]]
+id = "C03"
+entities = ["qemu.a6700-gpe"]
+status = "verified-offline"
+text = "The GPE C-FIFO free count at +0x0 (and S-FIFO +0x60) uses an assumed depth 64 and a 1000 ns virtual drain; accepted words are logged as not executed and never set a completion bit. This unblocks cglWaitCFifoAvailableMC and produces the 73-packet cglInitPERegsMC sequence."
+evidence = ["E9206"]
+
+[[claim]]
+id = "C04"
+entities = ["qemu.a6700-liro", "qemu.a6700-gpe"]
+status = "verified-offline"
+text = "av-cam.bin registers four GPE handlers as Linux IRQ 0x36..0x39; each posts (enable & status) to OSAL queue 0x820886/0x820888 (GPE1: 0x820887/0x820889) and clears the sent bits. This explains the missing producer of the PE-sync message."
+evidence = ["E9207"]
+
+[[claim]]
+id = "C05"
+entities = ["qemu.a6700-liro", "qemu.a6700-gpe"]
+status = "inference"
+text = "The GPE handlers' Linux IRQs 0x36..0x39 are GIC INTIDs, i.e. SPI 22..25, and QEMU's GIC input line for an SPI is the SPI number. The line level is (status & enable); the wiring is untested on the camera."
+evidence = ["E9207", "E9208"]
+
+[[claim]]
+id = "C06"
+entities = ["qemu.a6700-timer"]
+status = "verified-offline"
+text = "The 5 M-read stall is the kernel counter reader at 0xffffff8008320410 reading table 0xffffff8008686d00 + cpu*32 + 0xC, not av-cam 0x12f5c90. A free-running counter at 4 MHz >> (ctrl & 3), 1 MHz for ctrl 0x1132, matches the guest's 0x2710 (10 ms) and 0xF4240 (1 s) values and unblocks the delay. The rate is an assumption, not a measured clock."
+evidence = ["E9208"]
+
+[[claim]]
+id = "C07"
+entities = ["qemu.a6700-board", "qemu.a6700-timer"]
+status = "verified-offline"
+text = "After the timer, av-cam 0x12a2330 sets SCU 0xF1388100 bit 27 and polls bit 24; reporting lock for a requested PLL continues the boot to CGL-VERSION and the GPE init (73 packets, final 0x48000001/1/0xdecaface, +0x10/+0x0C <- 0x1000000). The PE-sync bit 0x01000000 stays 0 and is not injected."
+evidence = ["E9208"]
+
+[[claim]]
+id = "C08"
+entities = ["qemu.a6700-gpe"]
+status = "verified-offline"
+text = "The GPE window is 0x1000 because every observed register is below +0x124; 0xF30A0000 is the separate work-DMA fill engine and now logs as a6700-f2, not GPE. The fill is not executed."
+evidence = ["E9207", "E9208"]
+
+[[frontier]]
+id = "F01"
+title = "GPE PE-unit-sync bit 0x01000000"
+state = "open"
+entities = ["qemu.a6700-gpe", "qemu.a6700-liro"]
+evidence = ["E9206", "E9207", "E9208"]
+next = "Execute the queued GPE commands in a PE model, or add an explicit not-executed contract plus a consumer-side policy. Do not set +0x14 bit 0x01000000 or post to queue 0x820888 until that decision is recorded."
+
+[[frontier]]
+id = "F02"
+title = "GPE state across savevm/loadvm"
+state = "open"
+entities = ["qemu.a6700-gpe"]
+evidence = ["E9208"]
+next = "A6700Gpe has no VMState; a warm snapshot taken after the GPE init reloads the FIFO/register state as reset. Convert it to a QEMU device with VMState, or take snapshots before the GPE init."
+
+[[frontier]]
+id = "F03"
+title = "Timer compare, capture and interrupt"
+state = "open"
+entities = ["qemu.a6700-timer"]
+evidence = ["E9208"]
+next = "Only +0x0/+0x4/+0x8/+0xC are modelled. Add +0x14 capture, compare/reload events and an IRQ line only from an observed contract."
+
+[[hazard]]
+id = "H01"
+title = "SMP with host-time virtual time"
+effect = "SMP>1 without icount pairs wrong page contents and faults user space."
+rule = "Use SMP>1 only with -icount shift=1,sleep=off (run_first_boot.sh does this; NOICOUNT=1 disables)."
+evidence = ["E9205"]
+
+[[hazard]]
+id = "H02"
+title = "0xF30A0000 is not GPE"
+effect = "A 0x20000 GPE window misattributes the work-DMA fill engine's registers to the 2D engine."
+rule = "Keep the GPE window at 0x1000; treat 0xF30A0000 as a separate work-DMA block."
+evidence = ["E9207", "E9208"]
+
+[[hazard]]
+id = "H03"
+title = "Copying the ad-hoc signed QEMU binary"
+effect = "Overwriting an existing signed qemu-system-aarch64 keeps its FinderInfo xattrs; macOS kills the new binary with SIGKILL (Killed: 9)."
+rule = "Remove the destination, copy, then xattr -c before running."
+evidence = ["E9208"]
