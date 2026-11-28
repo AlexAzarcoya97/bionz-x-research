@@ -1,6 +1,6 @@
-# E9204: a6700 GPE register contract from `libgpe.so` and a FIFO-accounting model
+# E9206: a6700 GPE register contract from `libgpe.so` and a FIFO-accounting model
 
-Date: 2026-11-28. Emulation only (QEMU 10.0.0 `sony-a6700`). No camera access. Follows E9203
+Date: 2026-11-28. Emulation only (QEMU 10.0.0 `sony-a6700`). No camera access. Follows E9205
 section 5 (boundary: `cglWaitCFifoAvailableMC` polls `0xF3090000 + 0x0` and reads 0 forever).
 
 ## Inputs
@@ -58,7 +58,7 @@ Not found:
 - No producer for queues `0x820886..9`: neither the queue ID as a data word nor a
   `mov #0x886` / `movk #0x82, lsl #16` pair occurs in `nflasha15` `/lib`, `/bin`, `/kmod` or the
   initrd outside `libgpe.so`. Inference (not verified): the GPE interrupt is serviced outside
-  Linux user space, possibly by the LIRO image that is missing at `PA 0x401000000` (E9203 3).
+  Linux user space, possibly by the LIRO image that is missing at `PA 0x401000000` (E9205 3).
 
 ## 2. Model (`emulators/qemu-a6700/hw/arm/sony-a6700.c`, `a6700_create_gpe`)
 
@@ -92,7 +92,7 @@ Observation (`run-n-smp4-bk-gpe-1/unimp.log`, `uart0.log`):
   `+0x18` reads back `0x7`, busy `+0x20` reads 0 (9 times).
 - 73 C-FIFO packets follow (`0x48020001, 0x00000000, 0xdecaface`, ...; 72 from the
   `cglInitPERegsMC` table plus one), each drained by the timer. No overflow, no `a6700-gpe1`
-  access. `cglWaitCFifoAvailableMC` no longer loops: the 6.8 M `+0x0` reads of E9203 are gone.
+  access. `cglWaitCFifoAvailableMC` no longer loops: the 6.8 M `+0x0` reads of E9205 are gone.
 - The last GPE accesses are `write +0x10 <- 0x1000000`, `write +0x0C <- 0x1000000`, then packet
   `0x48000001, 0x00000001, 0xdecaface` (PE register 0 <- 1). This is the `cglPEUnitSyncMC`
   sequence (`cglWaitIntrOnMC(0x01000000)`, `cglWritePEReg1MC`).
@@ -137,5 +137,5 @@ known and the commands are executed or explicitly marked as not executed.
 
 Not verified on the camera.
 
-Continued in E9205 (`9205-a6700-liro-avcam-gpe-interrupt-path.md`): the queue `0x820886..9` producer is
+Continued in E9207 (`9207-a6700-liro-avcam-gpe-interrupt-path.md`): the queue `0x820886..9` producer is
 the LIRO image `av-cam.bin` (IRQ handlers for Linux IRQ 0x36..0x39); status/clear/IRQ wiring added.

@@ -1,4 +1,4 @@
-# E9203: a6700 SMP icount workaround, `im.elf` SEGV root cause and the GPE FIFO boundary
+# E9205: a6700 SMP icount workaround, `im.elf` SEGV root cause and the GPE FIFO boundary
 
 Date: 2026-11-28. Emulation only (QEMU 10.0.0 `sony-a6700`). No camera access. Inputs are the
 local captures under the git-ignored `artifacts/a6700-boot/` (identities in E9202).
@@ -102,7 +102,7 @@ Next steps are the CXD90057 GPE register contract (FIFO count, `cglReadMemReg32M
 0/1 in `cglInitMC`, interrupt/completion), the LIRO image hand-off at `PA 0x401000000`, and the
 dwc3 core ID registers.
 
-Continued in E9204 (`9204-a6700-gpe-fifo-model.md`): GPE register contract and a
+Continued in E9206 (`9206-a6700-gpe-fifo-model.md`): GPE register contract and a
 FIFO-accounting model; the boundary moves to the PE-sync interrupt message.
 
 ## Commands

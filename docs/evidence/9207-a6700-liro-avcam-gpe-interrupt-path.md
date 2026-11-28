@@ -1,7 +1,7 @@
-# E9205: a6700 GPE interrupt messages come from the LIRO image `av-cam.bin`
+# E9207: a6700 GPE interrupt messages come from the LIRO image `av-cam.bin`
 
 Date: 2026-11-28. Emulation and static analysis only (QEMU 10.0.0 `sony-a6700`). No camera
-access. Follows E9204 section 4 (boundary: `im.elf` waits in `IntrWaitBitCore` on queue
+access. Follows E9206 section 4 (boundary: `im.elf` waits in `IntrWaitBitCore` on queue
 `0x820888` for bit `0x01000000`; no producer of queues `0x820886..9` in Linux user space or
 kernel modules; LIRO reports `Magic unmatched 0 != 4c49524f`).
 
@@ -15,7 +15,7 @@ kernel modules; LIRO reports `Magic unmatched 0 != 4c49524f`).
   equals the `artifacts/a6700-boot/vmlinux.bin` the machine boots, so the image pair is identity
   matched. Other files in that FAT: `adam_app.bin`, `bonobo.bin`, `bt_firm.hcd`, `wole_app.bin`,
   `sabin/idt_cam.bin` (not examined further).
-- `liro.ko` from `nflasha15` `/kmod` (E9204 dump), `vmlinux.bin`, `kemco.txt`, the DTB.
+- `liro.ko` from `nflasha15` `/kmod` (E9206 dump), `vmlinux.bin`, `kemco.txt`, the DTB.
 - Tools: capstone 5 (AArch64), `llvm-objdump -d -r`, `llvm-nm`, `mtools`, small Python scans
   (`movz/movk`, `adrp/add` cross references, `__ksymtab` lookup).
 - Map: `knowledge_map query LIRO` gives the CXD90045 picture (E0028, E0644, E0656): `liro.ko`
@@ -52,7 +52,7 @@ kernel modules; LIRO reports `Magic unmatched 0 != 4c49524f`).
 | `0x...12ebd24` GPE1 core 1 | `0xF3190100`, `+0x108`, `+0x104` | queue 0 | same |
 
 This matches the consumer in `libgpe.so` (`IntrWaitBitCore` `0x155a0`, `cglWaitIntrOnMC` writes
-`+0x10` then `+0x0C`, E9204 section 1). The E9204 scan missed these producers because it looked for
+`+0x10` then `+0x0C`, E9206 section 1). The E9206 scan missed these producers because it looked for
 `movk #0x82, lsl #16`; `av-cam` builds the ID as `movz #0x82, lsl #16; movk #0x886`.
 
 Registration: the 32-byte records at `0xbd8e08` (58 entries, loop at `0x...102f950`) hold
@@ -70,7 +70,7 @@ IRQ number to GIC line: the boot log prints `NR_IRQS:512` and `ttyAMA0 ... (irq 
 IRQs as GIC INTIDs (SPI + 32). Inference: GPE0 core 0/1 = INTID 54/55 = SPI 22/23; GPE1 = SPI
 24/25. The DTB has no GPE node because the IRQs are requested by number, not through the DT.
 
-Answer to E9204's open question: the GPE completion messages are posted by `av-cam.bin`'s IRQ
+Answer to E9206's open question: the GPE completion messages are posted by `av-cam.bin`'s IRQ
 handlers, which run in kernel context on the Linux CPUs under `liro.ko`. There is no separate
 sub-core in this path. They post only when the GPE status register has a bit that is also
 enabled.
@@ -89,10 +89,10 @@ enabled.
 
 ## 4. Verification
 
-Clean tree `scratchpad/qclean/qemu-10.0.0` (E9204), repository file copied in,
+Clean tree `scratchpad/qclean/qemu-10.0.0` (E9206), repository file copied in,
 `ninja qemu-system-aarch64`. Installed as `artifacts/a6700-boot/qemu/qemu-system-aarch64`
 (SHA-256 `cedd20da...f89f`); previous binary kept as `qemu-system-aarch64.pre-gpeirq`
-(`539cb4ab...a3ac`, the E9204 clean binary).
+(`539cb4ab...a3ac`, the E9206 clean binary).
 
 ```sh
 A=artifacts/a6700-boot
@@ -106,7 +106,7 @@ EXTRA_QEMU="...same..." STALL=20 $A/run_until_crash.sh run-o-smp4-bk-liro-gpeirq
 
 Observations:
 
-- `run-o-smp4-bk-gpeirq-1` (no image): same as E9204: `Magic unmatched`, `CGL-VERSION`,
+- `run-o-smp4-bk-gpeirq-1` (no image): same as E9206: `Magic unmatched`, `CGL-VERSION`,
   219 C-FIFO words (73 packets), last accesses `+0x10 <- 0x1000000`, `+0x0C <- 0x1000000`, the
   `nflasha22` mount at 12.67 s, 20 s UART stall. The patch does not change the boundary.
 - `run-o-smp4-bk-liro-1` and `run-o-smp4-bk-liro-gpeirq-1` (image preloaded): `liro.ko` prints
@@ -118,7 +118,7 @@ Observations:
   has not run yet.
 - During `entry_pre` the image programs `0xF30A1200..0xF30A12C4` (destination `0x0146e000`,
   length `0x760905`, `+0x11280 <- 0x20` then `0x21`, then reads `+0x11284` = 0). These addresses
-  fall inside the `a6700-gpe0` window (size `0x20000` from E9204), so they are logged as
+  fall inside the `a6700-gpe0` window (size `0x20000` from E9206), so they are logged as
   `a6700-gpe0 +0x112xx`, but they are a different block (on CXD90045 `0xF30A` is the work-DMA
   fill engine, E0641/E0642). The fill is not executed. The file bytes in
   `0x46e000..+0x760905` are all zero, so this run is not affected.
@@ -129,7 +129,7 @@ Observations:
   `av-cam` delay or time-base loop is spinning there. The PC of the spinning loop was not read
   (no gdbstub run).
 
-  Correction (E9206 section 1): a monitor PC sample shows the spin is the kernel counter reader
+  Correction (E9208 section 1): a monitor PC sample shows the spin is the kernel counter reader
   at `0xffffff8008320410` (`ldr w0, [base + 0xC]`, per-CPU table `0xffffff8008686d00`), not the
   av-cam helper. The register contract is the same.
 
@@ -147,5 +147,5 @@ for an explicit "not executed" marker policy. The GPE window should be reduced s
 
 Not verified on the camera.
 
-Continued in E9206 (`9206-a6700-timer-pll-and-gpe-init.md`): the timer counter model, the SCU PLL
+Continued in E9208 (`9208-a6700-timer-pll-and-gpe-init.md`): the timer counter model, the SCU PLL
 lock, `CGL-VERSION` and the GPE-init run up to the PE-sync bit, plus the GPE window shrink.

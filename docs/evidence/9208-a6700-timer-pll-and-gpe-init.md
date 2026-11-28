@@ -1,12 +1,12 @@
-# E9206 a6700 timer counter, SCU PLL lock and the GPE-init run up to the PE-sync bit
+# E9208 a6700 timer counter, SCU PLL lock and the GPE-init run up to the PE-sync bit
 
-Date: 2026-11-28. Emulation only (QEMU 10.0.0 `sony-a6700`). No camera access. Follows E9205
+Date: 2026-11-28. Emulation only (QEMU 10.0.0 `sony-a6700`). No camera access. Follows E9207
 section 5 (boundary: 5 M reads of `0xF104200C` return 0, so the counter never moves). Inputs are
 the same identity-matched files:
 `artifacts/a6700-boot/vmlinux.bin` (SHA-256 `bf878384...6da`),
-`av-cam.bin` (SHA-256 `d31bdf03...ad`, E9205) and `run/fat/Backup.bin` from the local eMMC image.
+`av-cam.bin` (SHA-256 `d31bdf03...ad`, E9207) and `run/fat/Backup.bin` from the local eMMC image.
 
-## 1. Who polls the counter: correction to E9205
+## 1. Who polls the counter: correction to E9207
 
 Observation (monitor PC samples, `run-pc-timer-pre/sample-1..3.txt`, pre-timer binary
 `cedd20da...f89f`, SMP=4, icount, Backup.bin + av-cam.bin): in all three samples CPU0 is at
@@ -27,15 +27,15 @@ ffffff8008320430: ret
 ```
 
 CPU0's table entry is `0xfffffffff1042000`, so the 5 M reads are a **kernel** counter poll. The
-av-cam read helper at `0xffffffc0012f5c90` (E9205) uses the same address and register, but it is
-not the caller in this run; the E9205 attribution to av-cam was an inference and is corrected
+av-cam read helper at `0xffffffc0012f5c90` (E9207) uses the same address and register, but it is
+not the caller in this run; the E9207 attribution to av-cam was an inference and is corrected
 here. The guest code at `0xffffff8008322a34` reads this counter once per iteration and compares
 elapsed ticks against `0xF4240` (1,000,000), another sign that the source is expected to run at
 1 MHz.
 
 ## 2. Timer register contract and model
 
-Observation (E9205 unimp log and this run): the block is 32-bit, 16 channels at
+Observation (E9207 unimp log and this run): the block is 32-bit, 16 channels at
 `0xF1042000 + ch*0x1000`. `av-cam`'s pbl_timer HAL (`0x12f5c38..0x12f6d6c`) uses control `+0x0`,
 flags `+0x4` (write-one-to-clear, bits 0/4 before a start), compare `+0x8`, counter `+0xC` and
 capture `+0x14`. The guest writes `0x32`, then `0x1032` (start, bit 12) to channels 0..3 at
@@ -82,25 +82,25 @@ Observation (`run-p-pll-1`, binary `e25bfc98...218f`, SMP=4, icount, Backup.bin 
 `0x48000001, 0x00000001, 0xdecaface`. The machine still logs every accepted word as
 `not executed` and drains it; no status bit is ever set. The UART continues with
 `SCSI subsystem initialized`, `usb-storage`, the wlan allocator and the `nflasha22` FAT mount at
-12.75 s, then stops. This is the `liro init gpe0` sequence of E9204 section 3 (the library does
+12.75 s, then stops. This is the `liro init gpe0` sequence of E9206 section 3 (the library does
 not print its own marker), now reached with the LIRO image present.
 
 The PE-unit-sync status bit `0x01000000` in `+0x14` is still 0 and is **not** injected. The
-completion path is the OSAL message queue `0x820888` posted by the av-cam GPE handler (E9205);
+completion path is the OSAL message queue `0x820888` posted by the av-cam GPE handler (E9207);
 until the GPE commands are executed or an explicit not-executed policy exists, this bit and the
 queue remain the next boundary.
 
 ## 5. GPE window and IRQ review
 
 - The GPE window is now one 4 KiB page at `0xF3090000`/`0xF3190000`. Every observed register is
-  below `+0x124` (E9204); the previous `0x20000` covered `0xF30A0000`, the work-DMA fill engine
+  below `+0x124` (E9206); the previous `0x20000` covered `0xF30A0000`, the work-DMA fill engine
   that av-cam `entry_pre` programs. In `run-p-pll-1` those accesses are logged as
   `a6700-f2 ... 0x10a1200` and no longer as GPE. The fill is still not executed; the checked
   destination range in the LIRO image was zero, so this run does not depend on it.
 - IRQ wiring re-check against QEMU's `arm_gic`: `gic_set_irq()` maps an external input line `N` to
   INTID `N + 32`; SPIs use the SPI number as the `qdev_get_gpio_in()` line. GPE `SPI 22 + 2n + c`
   therefore is INTID 54..57, which is Linux IRQ `0x36..0x39`, matching the av-cam handler table
-  (E9205). The lines are level `(status & enable) != 0` and stay low because no source sets a
+  (E9207). The lines are level `(status & enable) != 0` and stay low because no source sets a
   status bit. No message is injected.
 
 ## 6. Regression and tests
@@ -108,10 +108,10 @@ queue remain the next boundary.
 - Baseline without `av-cam.bin` (`run-p-baseline-1`, new binary): `Magic unmatched 0 != 4c49524f`,
   `tsk_entry_1st() error`, `CGL-VERSION`, 73 C-FIFO packets, last packet
   `0x48000001, 1, 0xdecaface`, `nflasha22` mount at 12.73 s, then the 20 s UART stall. This is the
-  E9204 result; the timer and PLL changes do not alter it.
+  E9206 result; the timer and PLL changes do not alter it.
 - Full offline suite on this host (Python 3.15, macOS): `Ran 2758 tests`, 344 skipped. Before the
   map/status bookkeeping below it reported 9 failures and 2 errors; all non-environmental failures
-  were the three unassigned E9203-E9205 records and the stale status card. `test_camera_gui_window`
+  were the three unassigned E9205-E9207 records and the stale status card. `test_camera_gui_window`
   cannot import `_tkinter` in this Python build (environmental, not a repository regression).
   After the map/status refresh the suite is re-run; the result is recorded in the status snapshot.
 
