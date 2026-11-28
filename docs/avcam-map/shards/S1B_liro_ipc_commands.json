@@ -1878,8 +1878,8 @@
         "handler": "0x63bdcc95",
         "checker": "0x63bd8ddd",
         "flag": 0,
-        "state": "DECOMPILED",
-        "notes": "SET_MANUAL_STROBE_LEVEL[%d]. Writes 4-byte input byte +0x8 at 0x644080bc. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "state": "SPEC_READY",
+        "notes": "Direct policy 1/0 with log-control bit 4 clear: marker 1 compares u32@0x644080bc with u8(message+0x8), mismatch calls 0x6393ff0c with format 0x63f8072f, name 0x63f85fed, current and request. Setter writes u32@0x644080bc=u8le(message+0x8). handler logger 0x63bdccb6 uses 0x63f83b4c only with log bit 0 set. Log-clear return r0=1. completion writes follow row flag, post gate and task. Replay stops at the first original logger call before service execution. (E0772)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2905,8 +2905,8 @@
         "handler": "0x63bdbfd9",
         "checker": "0x63bda591",
         "flag": 0,
-        "state": "DECOMPILED",
-        "notes": "SET_EXT_VIDEOLIGHT_STATUS[%d]. Writes 4-byte input byte +0x8 at 0x64407f18. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "state": "SPEC_READY",
+        "notes": "Direct policy 1/0 with log-control bit 4 clear: marker 1 compares u32@0x64407f18 with u8(message+0x8), mismatch calls 0x6393ff0c with format 0x63f8250e, name 0x63f856d4, current and request. Setter writes u32@0x64407f18=u8le(message+0x8). handler logger 0x63bdbffa uses 0x63f835ee only with log bit 0 set. Log-clear return r0=1. completion writes follow row flag, post gate and task. Replay stops at the first original logger call before service execution. (E0772)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2918,8 +2918,8 @@
         "handler": "0x63bdbf9d",
         "checker": "0x63bda5c5",
         "flag": 0,
-        "state": "DECOMPILED",
-        "notes": "SET_EXT_VIDEOLIGHT_MODE[%d]. Writes 4-byte input byte +0x8 at 0x64407f1c. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
+        "state": "SPEC_READY",
+        "notes": "Direct policy 1/0 with log-control bit 4 clear: marker 1 compares u32@0x64407f1c with u8(message+0x8), mismatch calls 0x6393ff0c with format 0x63f8254e, name 0x63f864ff, current and request. Setter writes u32@0x64407f1c=u8le(message+0x8). handler logger 0x63bdbfbe uses 0x63f835ce only with log bit 0 set. Log-clear return r0=1. completion writes follow row flag, post gate and task. Replay stops at the first original logger call before service execution. (E0772)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
