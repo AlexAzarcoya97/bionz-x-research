@@ -1746,7 +1746,8 @@
         "C34",
         "C35",
         "C36",
-        "C37"
+        "C37",
+        "C38"
       ],
       "inactive_claims": [
         "R06",
@@ -11801,6 +11802,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0773": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C38",
+        "file": "0773-avcam-picture-profile-effect-and-stabilization-checks.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -14897,6 +14907,9 @@
       "qemu-a6400"
     ],
     "0772-avcam-additional-direct-setting-contracts.md": [
+      "qemu-a6400"
+    ],
+    "0773-avcam-picture-profile-effect-and-stabilization-checks.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

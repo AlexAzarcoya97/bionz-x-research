@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E0773](0773-avcam-picture-profile-effect-and-stabilization-checks.md) | 2026-11-28 | 71 named diagnostics in picture profiles, picture effects, color depth and SteadyShot. |
 | [E0772](0772-avcam-additional-direct-setting-contracts.md) | 2026-11-28 | 73 further local setting dispatch specifications from 3,419 executions. |
 | [E0771](0771-avcam-imaging-parameter-comparisons.md) | 2026-11-28 | 236 named imaging setting comparisons at 243 original sites, including signed-byte, packed-halfword and full-width fields. |
 | [E0770](0770-avcam-white-balance-diagnostics.md) | 2026-11-28 | Five white-balance field diagnostics with exact compare and format addresses and signedness checks. |

@@ -99,6 +99,7 @@ records = [
   "E0770",
   "E0771",
   "E0772",
+  "E0773",
   "E0761",
   "E0763",
   "E0762",
@@ -473,6 +474,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "For 73 further ILCE-6400 direct-policy settings, 67 checkers compare full words and six compare bytes to request byte +8. Two handlers write a second field from +9. Bounded replays establish mismatch arguments and ordered stores through dispatcher completion."
 evidence = ["E0772"]
+
+[[claim]]
+id = "C38"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Five ILCE-6400 checker callbacks yielded 74 diagnostic sites across 71 named tags. Three profile comparisons extend saved and requested bytes differently. The picture-effect checker compares the full selector before taking an original 13-way table branch."
+evidence = ["E0773"]
 
 [[frontier]]
 id = "F01"
