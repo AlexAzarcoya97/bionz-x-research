@@ -781,7 +781,7 @@
         "page": "0xf8853000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 maps function 0x6374162e (literal 0xf8853065) to this page. The decoded 'ldr r0,[pc,#0x3d0]' at 0x637418e4 resolves to the word 0x63741cb8 = 0xf8853065. That ldr is data decoded as code: it follows 'nop' at 0x637418e2 and is followed by the repeating halfword 0x7a00 decoded as 'lsls r2,r7,#1' (0x637418e6, 0x637418ea, 0x637418ee, 0x637418f2) interleaved with 'ldr r0,[pc,#0x3b0]' (0x637418e8), 'subs r7,#0x6f' (0x637418ec) and 'mov ip,r0' (0x637418f0). The target word is code bytes: halfword 0x3065 at 0x63741cb8 is the tail of 'strb.w r3,[r5,#0x65]' (0x63741cb6) and halfword 0xf885 at 0x63741cba is the first halfword of 'strb.w r2,[r5,#0x64]'. The same word also occurs unaligned at 0x63732a56 and 0x6374b2d2, in the same strb.w sequence ('strb.w r3,[r5,#0x65]' at 0x63732a54 and 0x6374b2d0). No load of this value was shown to be used as a pointer or base. Not established: whether other users of this page exist.",
         "auto": {
           "domain": "1C"
         }
@@ -790,7 +790,7 @@
         "page": "0xf8854000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 maps two sites to this page. (1) function 0x635e1b50: decoded 'ldr r7,[pc,#0xc8]' at 0x635e1b84 resolves to word 0x635e1c50 = 0xf8854698. It directly follows 'tbb [pc,r2]' at 0x635e1b7e (after 'cmp r2,#3' at 0x635e1b7a), so 0x635e1b82-0x635e1b85 are the four tbb table bytes decoded as code. The target word is code bytes: 'mov r8,r3' (0x4698) at 0x635e1c50 followed by the first halfword 0xf885 of 'strb.w r3,[r5,#0x3f]' at 0x635e1c52; the same word also occurs at 0x635e1c16 ('mov r8,r3' then 'strb.w r3,[r5,#0x3e]'). (2) function 0x637ee30c: literal 0xf8854be2 comes from decoded 'ldr r6,[pc,#0x2e0]' at 0x637ee83c, which lies in non-instruction data (0x637ee80c-0x637ee87b) just before 'push.w {r4-r8,sb,sl,fp,lr}' at 0x637ee87c; it resolves to 0x637eeb20 = 0xf8854be2. That word is code bytes: the real instruction 'ldr r3,[pc,#0x388]' (e2 4b) at 0x637eeb20 followed by the first halfword 0xf885 of 'strb.w r8,[r5,#0x37]' at 0x637eeb22; 0x637eeb20 lies in the function starting at 0x637ee87c. The word occurs only at 0x637eeb20. No load of this value was shown to be used as a pointer or base. Not established: whether other users of this page exist.",
         "auto": {
           "domain": "1C"
         }
@@ -799,7 +799,7 @@
         "page": "0xf8863000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 maps function 0x63db493c (literal 0xf8863304) to this page. Decoded 'ldr r7,[pc,#0xc0]' at 0x63db499a resolves to word 0x63db4a5c = 0xf8863304. It follows 'tbb [pc,r2]' at 0x63db4994 (after 'cmp r2,#6' at 0x63db4990), so 0x63db4998-0x63db499e are the tbb table bytes decoded as code. The target word is code bytes: 'adds r3,#4' (0x3304) at 0x63db4a5c followed by the first halfword 0xf886 of 'strb.w r3,[r6,#0x420]' at 0x63db4a5e. The word occurs only at 0x63db4a5c in the image. No load of this value was shown to be used as a pointer or base. Not established: whether other users of this page exist.",
         "auto": {
           "domain": "1C"
         }
@@ -808,7 +808,7 @@
         "page": "0xf886f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 maps two sites to this page. (1) function 0x63907dac: decoded 'ldr r3,[pc,#0x320]' at 0x6390883c resolves to word 0x63908b60 = 0xf886f3e0; its neighbours (0x63908830-0x63908850) are 'adr', 'stm', 'lsls r0,r4,#1' repeats, i.e. a data table decoded as code. The target word is code bytes: the real instruction 'bl 0x63ce8c70' (bytes e0 f3 86 f8) at 0x63908b60, between 'str.w ip,[sp,#0x2c]' at 0x63908b5c and 'ldr r2,[sp,#0x28]' at 0x63908b64. (2) function 0x639bddb4: decoded 'ldr r5,[pc,#0x3c4]' at 0x639bde54 resolves to word 0x639be21c = 0xf886f0f5; it sits between 'lsls r0,r3,#1' filler halfwords (0x639bde52, 0x639bde56) right before the real function prologue 'push {r4,r5,lr}' at 0x639bde58, again data decoded as code. The target word is code bytes: the real instruction 'bl 0x63ab332c' (bytes f5 f0 86 f8) at 0x639be21c, followed by 'mov r5,r0' at 0x639be220. In both cases 0xf886 is the second halfword of a BL, so the value is not a peripheral address. No load of this value was shown to be used as a pointer or base. Not established: whether other users of this page exist.",
         "auto": {
           "domain": "1C"
         }
@@ -817,7 +817,7 @@
         "page": "0xf8877000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 maps function 0x63b32724 (literal 0xf8877baa) to this page. Decoded 'ldr r7,[pc,#0x160]' at 0x63b32a3c resolves to word 0x63b32ba0 = 0xf8877baa. That ldr is data decoded as code: 0x63b32a32 is the unconditional 'b 0x63b32a94', and the following halfwords (0x63b32a34-0x63b32a42: 'asrs r0,r6,#0x16', 'bl 0x63e35f96' at 0x63b32a36, 'lsls r6,r4,#2', the ldr, 'movs r0,r0', 'strb r0,[r3,#0xe]', 'movs r0,r0') are not a reachable instruction stream. The target word is code bytes: 'ldrb r2,[r5,#0xe]' (0x7baa) at 0x63b32ba0 followed by the first halfword 0xf887 of 'strb.w r2,[r7,#0x7e]' at 0x63b32ba2. The word occurs only at 0x63b32ba0. No load of this value was shown to be used as a pointer or base. Not established: whether other users of this page exist.",
         "auto": {
           "domain": "1C"
         }
