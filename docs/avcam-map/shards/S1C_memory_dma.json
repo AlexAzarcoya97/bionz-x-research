@@ -276,8 +276,8 @@
       {
         "page": "0xf30a1000",
         "literal_loads": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Memory-fill engine (E0642): base +0x12A0, length +0x12A4, fill words +0x12AC/B4/BC/C4, control +0x1280 0x20 then 0x21, busy +0x1284 bit 31; only programmed by 0x635DC810, zero fill (E1850)",
         "auto": {
           "domain": "1C"
         }
@@ -285,8 +285,8 @@
       {
         "page": "0xf30ad000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Register block read 0x50 bytes by the dump helper 0x639EFE88 from 0x639EFF08 (E1850)",
         "auto": {
           "domain": "1C"
         }
@@ -2708,9 +2708,9 @@
   },
   "functions": {
     "total": 336,
-    "unmapped": 324,
+    "unmapped": 323,
     "located": 6,
-    "decompiled": 6,
+    "decompiled": 7,
     "spec_ready": 0,
     "entry_points": [
       "0x63be0f34",

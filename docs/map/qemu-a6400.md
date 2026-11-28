@@ -6,6 +6,7 @@
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 67 of 189 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 190 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 186 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -241,6 +242,7 @@ Do not rely on:
 
 ## Record index (189 files)
 ## Record index (190 files)
+## Record index (186 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -440,3 +442,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1844](../evidence/1844-avcam-exposure-metering-coordinate-caps.md) |  | Exposure-metering coordinate caps |  | Run from the repository root with Python and Unicorn 2.1.4. The membership check also uses Capstone 5.0.7 and a corrected repository SQLite index enriched with xrefs. Optional ledger arguments are checked for overlapping |
 | [E1845](../evidence/1845-avcam-shared-timecode-report-fields.md) |  | Shared timecode report fields |  |  |
 | [E1846](../evidence/1846-avcam-secondary-timecode-report-fields.md) |  | Additional timecode report formats and callers |  |  |
+| [E1850](../evidence/1850-avcam-1c-f30a-fill-engine-static-contract.md) | 2026-11-29 | `av-cam.bin` shard 1C: static contract of the `0xF30A` fill engine |  |  |
