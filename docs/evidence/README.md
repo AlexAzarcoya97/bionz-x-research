@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E0771](0771-avcam-imaging-parameter-comparisons.md) | 2026-11-28 | 236 named imaging setting comparisons at 243 original sites, including signed-byte, packed-halfword and full-width fields. |
 | [E0770](0770-avcam-white-balance-diagnostics.md) | 2026-11-28 | Five white-balance field diagnostics with exact compare and format addresses and signedness checks. |
 | [E0769](0769-avcam-local-setting-dispatch.md) | 2026-11-28 | 59 local message-dispatch contracts with verified checker operands, setter writes and completion effects. |
 | [E0768](0768-avcam-zoom-focus-and-capture-handlers.md) | 2026-11-28 | 87 zoom, focus, exposure and capture handlers, including 11 bounded prefixes. |
