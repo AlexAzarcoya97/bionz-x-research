@@ -1783,9 +1783,9 @@
         "C65",
         "C66",
         "C67",
-        "C78",
-        "C79",
-        "C80"
+        "C80",
+        "C81",
+        "C82"
       ],
       "inactive_claims": [
         "R06",
@@ -12141,7 +12141,7 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C78",
+        "id": "C80",
         "file": "1814-avcam-still-crop-descriptors.md",
         "status": "verified-offline"
       }
@@ -12150,7 +12150,7 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C79",
+        "id": "C81",
         "file": "1815-avcam-panel-extent-and-rectangle.md",
         "status": "verified-offline"
       }
@@ -12159,7 +12159,7 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C80",
+        "id": "C82",
         "file": "1816-avcam-spica-zoom-and-noise-reports.md",
         "status": "verified-offline"
       }
