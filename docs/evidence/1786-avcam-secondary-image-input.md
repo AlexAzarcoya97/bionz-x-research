@@ -4,7 +4,7 @@ The input is the packaged ILCE-6400 v2.00 `av-cam.bin`, ORIL v4
 (16,674,456 bytes, base `0x635C6000`, SHA-256
 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`).
 The three secondary pages have direct, instance-specific original
-instruction evidence. Each qualifies as LOCATED.
+instruction evidence. Kagander's parallel mapping records the three pages at `LOCATED` maturity. This record adds an independently executed selection write and diagnostic read replays. [PR #202](https://github.com/ivica00/bionz-x-research/pull/202)
 
 | Page | Original instruction and observed result | Boundary |
 | --- | --- | --- |

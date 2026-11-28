@@ -384,8 +384,8 @@
       {
         "page": "0xf3100000",
         "literal_loads": 24,
-        "state": "LOCATED",
-        "notes": "Secondary CamPig front-end selection word. Original callback call 0x6375BC5A writes 32-bit 0xF3100038 at PC 0x63CC3B76, using the ctx+0x28 zero test with shared upper contributions. Primary call 0x6375BC46 uses ctx+0x24. Bounded CPU replay checks both destinations and contrasting operands. Hardware effects remain open. (E1786)",
+        "state": "UNMAPPED",
+        "notes": "",
         "auto": {
           "domain": "2C"
         }
@@ -393,8 +393,8 @@
       {
         "page": "0xf3102000",
         "literal_loads": 6,
-        "state": "LOCATED",
-        "notes": "AIF1 W1/W2 diagnostic word loads select 0xF3102400/0xF3102480. Original Thumb 0x63756FA8..FB4 and 0x63756FD2..FDE read +0/+4/+0x10/+0x24/+0x2C, passing enable bit 0, run bit 31 and the cuAdrs/size/loop words to the logger. Bounded replay verifies both instances and log arguments. Channel programming remains open. (E1786)",
+        "state": "UNMAPPED",
+        "notes": "",
         "auto": {
           "domain": "2C"
         }
@@ -447,8 +447,8 @@
       {
         "page": "0xf3121000",
         "literal_loads": 7,
-        "state": "LOCATED",
-        "notes": "IIF1 SGC1 diagnostic selects 0xF3121200. Original Thumb 0x63756D2E..D3A reads 32-bit +0/+0x10/+0x18/+0x20; the latter pair are logged as hqvq/hvcyc. The paired IIF0 selector reads 0xF3120200. Bounded replay verifies the read addresses and log arguments. The normal secondary timing writer remains open. (E1786)",
+        "state": "UNMAPPED",
+        "notes": "",
         "auto": {
           "domain": "2C"
         }
