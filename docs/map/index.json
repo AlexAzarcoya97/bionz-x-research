@@ -15450,6 +15450,8 @@
     ],
     "1806-avcam-four-photographic-setting-boundaries.md": [
       "qemu-a6400"
+    "1808-avcam-bl-lens-transmit-path-to-uart1-dma.md": [
+      "hardware-live"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
