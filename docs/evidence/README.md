@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
 | [E1794](1794-avcam-scanless-focus-decision.md) | 2026-11-29 | Original autofocus mode diagnostics, both inclusive thresholds and the local class bypass. |
+| [E1795](1795-avcam-face-setting-diagnostics.md) | 2026-11-29 | Three face-setting diagnostics have exact caller operands. The packaged rows bypass comparison. Marker-one fixtures distinguish nonzero from equal-to-one requests. |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

@@ -116,6 +116,7 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1795",
   "E1794",
   "E1793",
   "E1792",
@@ -650,6 +651,12 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original scanless autofocus instructions apply inclusive signed thresholds when enabled, with class 3 bypassing the test. Two AF-A diagnostics use separate mode queries. The fixture records the local decision before the later normalization and focus action."
 evidence = ["E1794"]
+[[claim]]
+id = "C60"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The three packaged face-setting rows use marker zero and bypass the comparison. In private marker-one rows the two internal detection checkers normalize any nonzero request to one, while face-priority tracking requires a request of exactly one. Across 432 CPU fixtures the checker reached the logging boundary in 46 cases."
+evidence = ["E1795"]
 
 [[frontier]]
 id = "F01"
