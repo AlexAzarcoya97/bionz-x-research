@@ -41,6 +41,7 @@ snapshot or its recorded test count.
 | [E1812](1812-avcam-high-rate-frame-report-fields.md) | 2026-11-29 | Two high-frame-rate labels identify a shared report with six original frame-record words. Interpolation and the other six formats remain open. |
 | [E1811](1811-avcam-yc-iso-control-and-afnr-reports.md) | 2026-11-29 | Two shared YC and NLAP formats report the ISO-control field. The AFNR start and stop reports identify separate argument contracts. |
 | [E1810](1810-avcam-still-raw-size-pairs-and-alignment.md) | 2026-11-29 | Original Still RAW code selects size pairs and computes an axis aligned to eight pixels, with explicit product and output limits. |
+| [E1813](1813-avcam-tracking-frame-and-color-patch.md) | 2026-11-29 | Two face labels and six tracking formats identify the original tracking width and color-patch checks. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |

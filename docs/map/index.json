@@ -1799,6 +1799,7 @@
         "C74",
         "C75",
         "C76"
+        "C77"
       ],
       "inactive_claims": [
         "R06",
@@ -12272,6 +12273,12 @@
         "kind": "claim",
         "id": "C76",
         "file": "1812-avcam-high-rate-frame-report-fields.md",
+    "E1813": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C77",
+        "file": "1813-avcam-tracking-frame-and-color-patch.md",
         "status": "verified-offline"
       }
     ],
@@ -15576,6 +15583,7 @@
       "qemu-a6400"
     ],
     "1812-avcam-high-rate-frame-report-fields.md": [
+    "1813-avcam-tracking-frame-and-color-patch.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
