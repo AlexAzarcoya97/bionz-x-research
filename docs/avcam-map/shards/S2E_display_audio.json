@@ -132,8 +132,8 @@
       {
         "page": "0xf3402000",
         "literal_loads": 16,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "SYSV configuration word. Direct BL at 0x639ECDDE reaches 0x639EDDB8. Original 32-bit read 0x639EDDBE and write 0x639EDDCC at +0x144 replace bits 5:0 with 0x21 and preserve higher bits. Exact hardware meaning of this field remains open. (E0778)",
         "auto": {
           "domain": "2E"
         }

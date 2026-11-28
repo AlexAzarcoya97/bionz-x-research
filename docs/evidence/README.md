@@ -32,6 +32,12 @@ snapshot or its recorded test count.
 | ID | Date | Claim |
 | --- | --- | --- |
 | [E1777](1777-avcam-compound-imaging-and-lens-correction.md) | 2026-11-28 | 57 local command contracts across compound camera controls and lens correction. |
+| [E0783](0783-avcam-photo-setting-local-flags.md) | 2026-11-28 | Picture Effect and Shot Transition Store local completion, plus bounded Movie Preview Init validation. |
+| [E0782](0782-avcam-panorama-and-image-fill-diagnostics.md) | 2026-11-28 | Seven original panorama sweep, stitch and image-fill diagnostic edges. |
+| [E0781](0781-avcam-photo-setting-boundaries.md) | 2026-11-28 | Verified Face Detection Mode and AF Area contracts and bounded observations for ten still and movie settings. |
+| [E0780](0780-avcam-extra-imaging-parameter-checks.md) | 2026-11-28 | 52 additional verified imaging diagnostic tags across 19 original Thumb checkers. |
+| [E0779](0779-avcam-setting-function-ledger.md) | 2026-11-28 | Per-address verification of 204 original setting handlers and 188 original setting checkers. |
+| [E0778](0778-avcam-dfe-timing-and-typed-encoder-methods.md) | 2026-11-28 | DFE timing and accessors, three register pages, one tag, and eleven original encoder method labels. |
 | [E0776](0776-avcam-display-sample-and-raw-geometry.md) | 2026-11-28 | Local EVF state byte, sample format selection, FOPD geometry and DepthMap diagnostic latch. |
 | [E0775](0775-avcam-camcore-sgc-mif-apl-accesses.md) | 2026-11-28 | Original CamCore, SGC1, MIF and APL access sites for ten further register pages. |
 | [E0774](0774-avcam-compound-photo-settings.md) | 2026-11-28 | 23 further local dispatch contracts and two bounded prefixes covering photography settings. |

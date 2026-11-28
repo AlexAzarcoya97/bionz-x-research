@@ -292,8 +292,8 @@
       {
         "tag": "face_record_on",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x409e 0x63bd8cee compares u8 [0x644083e8] and u8 message+0x08 after exact-one Boolean conversion with marker one. Equality branches to 0x63bd8d02; mismatch reaches the original logger with format 0x63f805f2, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "2C"
         }

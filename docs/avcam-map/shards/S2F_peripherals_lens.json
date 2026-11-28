@@ -710,9 +710,9 @@
   },
   "functions": {
     "total": 94,
-    "unmapped": 94,
+    "unmapped": 91,
     "located": 0,
-    "decompiled": 0,
+    "decompiled": 3,
     "spec_ready": 0,
     "entry_points": [
       "0x6375160a",
