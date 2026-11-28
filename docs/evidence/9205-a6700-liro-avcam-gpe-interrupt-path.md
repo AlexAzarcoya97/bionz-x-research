@@ -129,6 +129,10 @@ Observations:
   `av-cam` delay or time-base loop is spinning there. The PC of the spinning loop was not read
   (no gdbstub run).
 
+  Correction (E9206 section 1): a monitor PC sample shows the spin is the kernel counter reader
+  at `0xffffff8008320410` (`ldr w0, [base + 0xC]`, per-CPU table `0xffffff8008686d00`), not the
+  av-cam helper. The register contract is the same.
+
 No QEMU process was left running (runner kill, `pgrep` empty).
 
 ## 5. Next boundary
@@ -142,3 +146,6 @@ for an explicit "not executed" marker policy. The GPE window should be reduced s
 `0xF30A0000` is a separate (work-DMA) device.
 
 Not verified on the camera.
+
+Continued in E9206 (`9206-a6700-timer-pll-and-gpe-init.md`): the timer counter model, the SCU PLL
+lock, `CGL-VERSION` and the GPE-init run up to the PE-sync bit, plus the GPE window shrink.

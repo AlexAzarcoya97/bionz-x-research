@@ -1,12 +1,6 @@
 {
   "schema": 1,
   "areas": {
-    "a6000-emulator": {
-      "title": "ILCE-6000 (CXD90014) sony-a6000 emulator",
-      "doc": "docs/map/a6000-emulator.md",
-      "reviewed": "2026-11-28",
-      "evidence_span": "see record index"
-    },
     "a6400a-acquisition": {
       "title": "ILCE-6400A qualification and firmware acquisition",
       "doc": "docs/map/a6400a-acquisition.md",
@@ -28,7 +22,7 @@
     "imaging-pipeline": {
       "title": "Imaging pipeline: color, RAW, RCRAW and recording paths",
       "doc": "docs/map/imaging-pipeline.md",
-      "reviewed": "2026-11-28",
+      "reviewed": "2026-11-27",
       "evidence_span": "see record index"
     },
     "l2-kernel-boot": {
@@ -70,8 +64,14 @@
     "qemu-a6400": {
       "title": "QEMU sony-a6400 machine",
       "doc": "docs/map/qemu-a6400.md",
-      "reviewed": "2026-11-28",
+      "reviewed": "2026-11-26",
       "evidence_span": "see record index"
+    },
+    "qemu-a6700": {
+      "title": "QEMU sony-a6700 machine",
+      "doc": "docs/map/qemu-a6700.md",
+      "reviewed": "2026-11-28",
+      "evidence_span": "E9201-E9206"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -105,80 +105,6 @@
     }
   },
   "entities": {
-    "a6000.board": {
-      "area": "a6000-emulator",
-      "name": "QEMU sony-a6000 board",
-      "kind": "tool",
-      "address": null,
-      "aliases": [
-        "sony-a6000",
-        "ILCE-6000",
-        "CXD90014",
-        "emulators/a6000"
-      ],
-      "anchor": "a6000-emulator.md#a6000-board",
-      "active_claims": [
-        "C01"
-      ],
-      "inactive_claims": [
-        "R01"
-      ]
-    },
-    "a6000.synthetic-nand": {
-      "area": "a6000-emulator",
-      "name": "NAND built from the updater alone",
-      "kind": "tool",
-      "address": null,
-      "aliases": [
-        "mknand_synth",
-        "mknand_synth.py",
-        "synthetic NAND"
-      ],
-      "anchor": "a6000-emulator.md#a6000-synthetic-nand",
-      "active_claims": [
-        "C01",
-        "C03"
-      ],
-      "inactive_claims": []
-    },
-    "a6000.psd-bin": {
-      "area": "a6000-emulator",
-      "name": "/setting/psd.bin (phase-detect AF calibration)",
-      "kind": "source",
-      "address": null,
-      "aliases": [
-        "psd.bin",
-        "A_PSD_DATA_WRITE",
-        "A_PSD_DATA_READ",
-        "ZPD",
-        "0x4378947C",
-        "0x000301D7"
-      ],
-      "anchor": "a6000-emulator.md#a6000-psd-bin",
-      "active_claims": [
-        "C02"
-      ],
-      "inactive_claims": []
-    },
-    "a6000.backup-calibration": {
-      "area": "a6000-emulator",
-      "name": "Protected Backup.bin calibration props",
-      "kind": "field",
-      "address": null,
-      "aliases": [
-        "BK_PROTECT_ADJ",
-        "0x00e70031",
-        "0x013e0016",
-        "0x0147",
-        "usb_serial_set",
-        "NsP2PGenerateBackUpCredential"
-      ],
-      "anchor": "a6000-emulator.md#a6000-backup-calibration",
-      "active_claims": [
-        "C03"
-      ],
-      "inactive_claims": []
-    },
     "body.ilce6400a": {
       "area": "a6400a-acquisition",
       "name": "ILCE-6400A firmware 1.01 (reference target)",
@@ -704,9 +630,7 @@
         "C17",
         "C18",
         "C19",
-        "C20",
-        "C21",
-        "C22"
+        "C20"
       ],
       "inactive_claims": []
     },
@@ -764,30 +688,6 @@
         "C14",
         "C15",
         "C16"
-      ],
-      "inactive_claims": []
-    },
-    "img.dfe-sgc0-syncseq": {
-      "area": "imaging-pipeline",
-      "name": "CXD90045 DFE sensor front-end: DrvSGC0, SyncSeq, DfeTop, SLVS-EC and RdcW0",
-      "kind": "device",
-      "address": null,
-      "aliases": [
-        "DrvSGC0",
-        "SyncSeq",
-        "DfeTop",
-        "RdcW0",
-        "SLVS-EC",
-        "0xFC0A1100",
-        "0xFC080000",
-        "0xFC0E1100",
-        "0xFC0F00B0",
-        "dfe_dat.bin"
-      ],
-      "anchor": "imaging-pipeline.md#img-dfe-sgc0-syncseq",
-      "active_claims": [
-        "C23",
-        "C24"
       ],
       "inactive_claims": []
     },
@@ -1270,9 +1170,7 @@
         "C09",
         "C10",
         "C17",
-        "C18",
-        "C19",
-        "C20"
+        "C18"
       ],
       "inactive_claims": []
     },
@@ -1366,21 +1264,6 @@
       "anchor": "mods.md#mod-open-gate-32",
       "active_claims": [
         "C18"
-      ],
-      "inactive_claims": []
-    },
-    "mod.focus-bracket-a7c": {
-      "area": "mods",
-      "name": "FocusBracket.mod (ILCE-7C)",
-      "kind": "module",
-      "address": null,
-      "aliases": [
-        "FocusBracket.mod",
-        "focus bracketing"
-      ],
-      "anchor": "mods.md#mod-focus-bracket-a7c",
-      "active_claims": [
-        "C21"
       ],
       "inactive_claims": []
     },
@@ -1552,8 +1435,7 @@
         "C21",
         "C22",
         "C23",
-        "C25",
-        "C28"
+        "C25"
       ],
       "inactive_claims": []
     },
@@ -1576,9 +1458,7 @@
         "C08",
         "C10",
         "C18",
-        "C23",
-        "C26",
-        "C27"
+        "C23"
       ],
       "inactive_claims": [
         "R02",
@@ -1648,41 +1528,79 @@
         "R01"
       ]
     },
-    "qemu.dfe-sensor": {
-      "area": "qemu-a6400",
-      "name": "Opt-in CXD90045 DFE sensor front-end in QEMU (dfe-sensor=on, sysv-cold=on)",
-      "kind": "device",
-      "address": null,
-      "aliases": [
-        "cxd90045-dfe",
-        "dfe-sensor",
-        "sysv-cold",
-        "0xFC0A1100",
-        "0xFC080000",
-        "0xFC0E1100"
-      ],
-      "anchor": "qemu-a6400.md#qemu-dfe-sensor",
-      "active_claims": [
-        "C28"
-      ],
-      "inactive_claims": []
-    },
-    "qemu.avcam-map": {
-      "area": "qemu-a6400",
-      "name": "av-cam.bin Phase 0 static index and domain shards",
+    "qemu.a6700-board": {
+      "area": "qemu-a6700",
+      "name": "QEMU sony-a6700 board",
       "kind": "tool",
       "address": null,
       "aliases": [
-        "avcam_indexer",
-        "avcam_map.sqlite",
-        "avcam_progress.md",
-        "S1A",
-        "S2B"
+        "sony-a6700",
+        "CXD90057",
+        "ILCE-6700"
       ],
-      "anchor": "qemu-a6400.md#qemu-avcam-map",
+      "anchor": "qemu-a6700.md#qemu-a6700-board",
       "active_claims": [
-        "C26",
-        "C27"
+        "C01",
+        "C02",
+        "C07"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-gpe": {
+      "area": "qemu-a6700",
+      "name": "GPE0/GPE1 2D engine register blocks",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "0xF3090000",
+        "0xF3190000",
+        "GPE0",
+        "GPE1",
+        "C-FIFO",
+        "S-FIFO"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-gpe",
+      "active_claims": [
+        "C03",
+        "C04",
+        "C05",
+        "C08"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-liro": {
+      "area": "qemu-a6700",
+      "name": "LIRO av-cam image",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "av-cam.bin",
+        "ORIL",
+        "liro.ko",
+        "0x820886",
+        "0x820888"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-liro",
+      "active_claims": [
+        "C04",
+        "C05"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-timer": {
+      "area": "qemu-a6700",
+      "name": "PBL timer block",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "0xF1042000",
+        "pbl_timer",
+        "0xF104200C"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-timer",
+      "active_claims": [
+        "C06",
+        "C07"
       ],
       "inactive_claims": []
     },
@@ -11450,70 +11368,6 @@
         "file": "0755-a6400-live-tcp-10bit-hevc-raw-and-craw2-ddr-check.md"
       }
     ],
-    "E0756": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C21",
-        "file": "0756-opengate-a1-libmpr-hook-sites-and-guarded-test-kit.md",
-        "status": "verified-physical"
-      }
-    ],
-    "E0757": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C21",
-        "file": "0757-opengate-a1-captured-libmpr-hooks-and-fast-loop-kit.md",
-        "status": "verified-physical"
-      },
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C23",
-        "file": "0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md",
-        "status": "verified-offline"
-      },
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C24",
-        "file": "0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md",
-        "status": "inference"
-      },
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C28",
-        "file": "0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md",
-        "status": "verified-offline"
-      }
-    ],
-    "E0758": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C22",
-        "file": "0758-codec10-high-bit-depth-cortex-a5-codec.md",
-        "status": "verified-physical"
-      }
-    ],
-    "E0759": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C26",
-        "file": "0759-avcam-phase0-index-shards-and-research-map.md",
-        "status": "verified-offline"
-      },
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C27",
-        "file": "0759-avcam-phase0-index-shards-and-research-map.md",
-        "status": "verified-offline"
-      }
-    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -11681,6 +11535,13 @@
         "kind": "frontier",
         "id": "F02",
         "file": "9201-a6700-camera-partition-capture-via-jiritsu.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C01",
+        "file": "9201-a6700-camera-partition-capture-via-jiritsu.md",
+        "status": "verified-offline"
       }
     ],
     "E9202": [
@@ -11690,74 +11551,148 @@
         "id": "C11",
         "file": "9202-a6700-qemu-first-boot.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C01",
+        "file": "9202-a6700-qemu-first-boot.md",
+        "status": "verified-offline"
       }
     ],
     "E9203": [
       {
-        "area": "mods",
+        "area": "qemu-a6700",
         "kind": "claim",
-        "id": "C19",
-        "file": "9203-ilce-7c-qemu-and-mlv2-port.md",
+        "id": "C01",
+        "file": "9203-a6700-smp-icount-and-im-segv.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C02",
+        "file": "9203-a6700-smp-icount-and-im-segv.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "9203-a6700-smp-icount-and-im-segv.md"
       }
     ],
     "E9204": [
       {
-        "area": "mods",
+        "area": "qemu-a6700",
         "kind": "claim",
-        "id": "C20",
-        "file": "9204-ilce-7c-menu-after-liveview-and-focus-bracket.md",
+        "id": "C03",
+        "file": "9204-a6700-gpe-fifo-model.md",
         "status": "verified-offline"
       },
       {
-        "area": "mods",
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9204-a6700-gpe-fifo-model.md"
+      }
+    ],
+    "E9205": [
+      {
+        "area": "qemu-a6700",
         "kind": "claim",
-        "id": "C21",
-        "file": "9204-ilce-7c-menu-after-liveview-and-focus-bracket.md",
-        "status": "open"
+        "id": "C04",
+        "file": "9205-a6700-liro-avcam-gpe-interrupt-path.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C05",
+        "file": "9205-a6700-liro-avcam-gpe-interrupt-path.md",
+        "status": "inference"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C08",
+        "file": "9205-a6700-liro-avcam-gpe-interrupt-path.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9205-a6700-liro-avcam-gpe-interrupt-path.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H02",
+        "file": "9205-a6700-liro-avcam-gpe-interrupt-path.md"
+      }
+    ],
+    "E9206": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C05",
+        "file": "9206-a6700-timer-pll-and-gpe-init.md",
+        "status": "inference"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C06",
+        "file": "9206-a6700-timer-pll-and-gpe-init.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C07",
+        "file": "9206-a6700-timer-pll-and-gpe-init.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C08",
+        "file": "9206-a6700-timer-pll-and-gpe-init.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9206-a6700-timer-pll-and-gpe-init.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "9206-a6700-timer-pll-and-gpe-init.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "9206-a6700-timer-pll-and-gpe-init.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H02",
+        "file": "9206-a6700-timer-pll-and-gpe-init.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H03",
+        "file": "9206-a6700-timer-pll-and-gpe-init.md"
       }
     ],
     "README": [
-      {
-        "area": "a6000-emulator",
-        "kind": "claim",
-        "id": "R01",
-        "file": "external-a6000-emulator/README.md",
-        "status": "retracted"
-      },
-      {
-        "area": "a6000-emulator",
-        "kind": "claim",
-        "id": "C01",
-        "file": "external-a6000-emulator/README.md",
-        "status": "verified-offline"
-      },
-      {
-        "area": "a6000-emulator",
-        "kind": "claim",
-        "id": "C02",
-        "file": "external-a6000-emulator/README.md",
-        "status": "verified-offline"
-      },
-      {
-        "area": "a6000-emulator",
-        "kind": "claim",
-        "id": "C03",
-        "file": "external-a6000-emulator/README.md",
-        "status": "verified-offline"
-      },
-      {
-        "area": "a6000-emulator",
-        "kind": "frontier",
-        "id": "F01",
-        "file": "external-a6000-emulator/README.md"
-      },
-      {
-        "area": "a6000-emulator",
-        "kind": "hazard",
-        "id": "H01",
-        "file": "external-a6000-emulator/README.md"
-      },
       {
         "area": "mods",
         "kind": "claim",
@@ -14190,22 +14125,6 @@
     "0756-opengate-a1-libmpr-hook-sites-and-guarded-test-kit.md": [
       "imaging-pipeline"
     ],
-    "0757-opengate-a1-captured-libmpr-hooks-and-fast-loop-kit.md": [
-      "imaging-pipeline"
-    ],
-    "0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md": [
-      "imaging-pipeline",
-      "qemu-a6400"
-    ],
-    "0758-codec10-high-bit-depth-cortex-a5-codec.md": [
-      "imaging-pipeline"
-    ],
-    "0759-avcam-phase0-index-shards-and-research-map.md": [
-      "qemu-a6400"
-    ],
-    "0761-qemu-f304-cpu2-wait-clear.md": [
-      "qemu-a6400"
-    ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
     ],
@@ -14241,16 +14160,24 @@
       "imaging-pipeline"
     ],
     "9201-a6700-camera-partition-capture-via-jiritsu.md": [
-      "firmware-dumps"
+      "firmware-dumps",
+      "qemu-a6700"
     ],
     "9202-a6700-qemu-first-boot.md": [
-      "firmware-dumps"
+      "firmware-dumps",
+      "qemu-a6700"
     ],
-    "9203-ilce-7c-qemu-and-mlv2-port.md": [
-      "mods"
+    "9203-a6700-smp-icount-and-im-segv.md": [
+      "qemu-a6700"
     ],
-    "9204-ilce-7c-menu-after-liveview-and-focus-bracket.md": [
-      "mods"
+    "9204-a6700-gpe-fifo-model.md": [
+      "qemu-a6700"
+    ],
+    "9205-a6700-liro-avcam-gpe-interrupt-path.md": [
+      "qemu-a6700"
+    ],
+    "9206-a6700-timer-pll-and-gpe-init.md": [
+      "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
@@ -14295,7 +14222,7 @@
       "platform-multidevice"
     ],
     "external-a6000-emulator/README.md": [
-      "a6000-emulator"
+      "qemu-a6400"
     ],
     "external-ilce7c-usb-ids/README.md": [
       "platform-multidevice"

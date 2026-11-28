@@ -219,22 +219,23 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-11-27",
+    as_of="2026-11-28",
     latest=EvidenceRef(
-        evidence_id="E9204",
-        path="docs/evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md",
-        date="2026-11-27",
-        title="ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod",
+        evidence_id="E9206",
+        path="docs/evidence/9206-a6700-timer-pll-and-gpe-init.md",
+        date="2026-11-28",
+        title="ILCE-6700 timer counter and SCU PLL lock carry the boot to CGL-VERSION and the GPE init",
         demonstrated=(
-            "The stock 2.00 kernel runs from EL3 on a QEMU machine with GIC-400, the 2 MHz timer and five PL011 UARTs, "
-            "mounts its ext2 initrd as root and runs the real /sbin/init, which loads devno.ko and dma330.ko; the boot "
-            "stops when dma330 needs the unmodelled PL330."
+            "The 5 M-read stall was the kernel counter reader at 0xffffff8008320410, not the av-cam helper; "
+            "a 1 MHz free-running PBL timer model and a SCU PLL lock readiness contract carry the boot to "
+            "CGL-VERSION and the full 73-packet GPE init. The PE-sync status bit 0x01000000 stays 0."
         ),
         boundary=(
-            "Only UART, GIC, timer and RAM are modelled; no UI, USB gadget or debugger exists for this body, and the "
-            "machine is not a verified model of the CXD90057 SoC."
+            "The GPE commands are still not executed, so the PE-sync bit is not injected; the GPE has no VMState, "
+            "the timer compare/capture/IRQ are unmodelled, and the timer rate is an assumption derived from the "
+            "guest's own 10 ms and 1 s values."
         ),
-        tier="OFFLINE EMULATION (QEMU, camera-derived device tree)",
+        tier="OFFLINE EMULATION (QEMU, camera-derived inputs)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
@@ -1072,10 +1073,10 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=2091,
-        recorded_at="2026-11-18",
-        evidence_id="E0578",
-        command="PowerShell here-string | .\\.venv\\Scripts\\python.exe - (physical-volume denied + per-case GC; docs/TOOLCHAIN.md rebase recipe)",
+        test_count=2758,
+        recorded_at="2026-11-28",
+        evidence_id="E9206",
+        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 2758 run, 344 skipped)",
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1202,6 +1203,7 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     DailyTestPoint("2026-11-16", 1905, 2, "E0524", "Captured QEMU boot inputs, eMMC addressing & qualified LIRO waits"),
     DailyTestPoint("2026-11-17", 1992, 87, "E0577", "QEMU Ydet boundary, mod reload and QEMU mod hot reload"),
     DailyTestPoint("2026-11-18", 2091, 99, "E0578", "Integrated upstream, native Unicorn and guarded USB/GPU research"),
+    DailyTestPoint("2026-11-28", 2758, 667, "E9206", "a6700 timer, SCU PLL, GPE init and knowledge-map area"),
 )
 
 
