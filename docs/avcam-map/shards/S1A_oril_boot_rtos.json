@@ -691,7 +691,7 @@
         "page": "0xf22df000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xf22df009 is the 4-byte word at 0x63936204, seen as the target of a decoded 'ldr r7,[pc,#0x3c8]' at 0x63935e38 (inside Phase 0 function 0x63935d84; the word itself lies in a different Phase 0 function, 0x6393617c). That site sits in a run of data-like halfwords, not a real instruction stream. The word's neighbours (0xf009aa04, 0x9811f232, 0xaa06a90a, 0xf1049a05) are Thumb-2 code halfwords, and its bytes 09 f0 2d f2 decode as a 'bl' encoding (halfwords 0xf009, 0xf22d), so it is code bytes read as a literal, not an address. Not established: which real instruction stream those bytes belong to.",
         "auto": {
           "domain": "1A"
         }
@@ -700,7 +700,7 @@
         "page": "0xf2344000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xf2344641 is the word at 0x63b5cd4c, seen as the target of a decoded 'ldr r0,[pc,#0x2f0]' at 0x63b5ca58 (inside Phase 0 function 0x63b5c90c; the word itself lies in a different Phase 0 function, 0x63b5cb88). That site lies in a data-like run before a real push at 0x63b5ca60. The word's neighbours (0xf8a4460b, 0x69a0005c, 0xfd02f7f0, 0xf8d5ff3a) are Thumb-2 code halfwords (0x4641 is 'mov r1,r8', 0xf234 is a 32-bit prefix), so it is code bytes, not an address. Not established: which real instruction stream those bytes belong to.",
         "auto": {
           "domain": "1A"
         }
@@ -709,7 +709,7 @@
         "page": "0xf23ff000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xf23ff068 is the word at 0x638cfa1c, seen as the target of a decoded 'ldr r0,[pc,#0x20]' at 0x638cf9f8 (inside Phase 0 function 0x638cf748). That site lies in a data-like run just before a real 'push {r4, r5, r6, lr}' at 0x638cfa04. The word is inside that real function: at 0x638cfa1c it is the 'bl 0x63d37e9e' after 'mov r0,r5' at 0x638cfa1a. It sits between code words (0x11c9f240, 0xf0654604, 0x4628f778 before; 0x43ccf504, 0x48262200, 0x10a2f8b3 after) and its bytes 68 f0 3f f2 decode as a 'bl' encoding (halfwords 0xf068, 0xf23f), so it is code bytes, not an address. Not established: what the data-like run around 0x638cf9f8 is (literal pool, table or other).",
         "auto": {
           "domain": "1A"
         }
@@ -763,7 +763,7 @@
         "page": "0xf2408000",
         "literal_loads": 6,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 values 0xf2408818 (function 0x63866ffc), 0xf240801d/0xf2408059 (0x63a51fd8) and 0xf2408059/0xf240805a/0xf240811d (0x63a521f0) are 4-byte words inside code, e.g. 0xf2408818 at 0x63867350 (neighbours 0xf000447c, 0xb940fc4f, 0x58e34b06, 0x280013f3) and 0xf240801d at 0x63a52434 (neighbours 0x447b4b2a, 0x4b292555). Each has 0xf240 as the first halfword of a 32-bit Thumb-2 'movw' (low halfword is the preceding instruction, e.g. 0x801d 'strh r5,[r3]'), so they are unaligned code bytes read as literals, not addresses. Not established: the instruction streams those words belong to.",
         "auto": {
           "domain": "1A"
         }
@@ -772,7 +772,7 @@
         "page": "0xf2409000",
         "literal_loads": 5,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 values 0xf2409300/0xf2409301/0xf2409303 (Phase 0 functions 0x636b29b8, 0x636c5b34, 0x639dac5e, 0x63a07604, 0x63a07d0c) are 4-byte words inside code, e.g. 0xf2409303 at 0x636b2d4c (neighbours 0xf2460038, 0x33370203, 0xe03f331e) and 0xf2409300 near 0x639daf48. Each has 0xf240 as the first halfword of a 32-bit Thumb-2 'movw' whose low halfword is the preceding instruction (0x9303 'str r3,[sp,#0xc]', 0x9300 'str r3,[sp]', 0x9301 'str r3,[sp,#4]'), so they are code bytes, not addresses. Not established: the instruction streams those words belong to.",
         "auto": {
           "domain": "1A"
         }
