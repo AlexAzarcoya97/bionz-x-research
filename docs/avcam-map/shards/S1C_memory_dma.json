@@ -31,8 +31,8 @@
       {
         "tag": "MemAreaMSDebug_MiniRAW",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Single string 0x63f0efd7 (\"FW: [MemAreaMSDebug_MiniRAW]IMAGE_SIZE_INFO: id[0x%02x], Size[%d,%d]\"), used in function 0x638dd778 (248 bytes). LDR at 0x638dd7ee loads literal-pool word 0x638dd810 (0x006317dd); ADD r0,pc at 0x638dd7f6 resolves r0 to 0x63f0efd7. Before the call, r1=r4 (the function first argument), r2=r6 and r3=r5 (two halfwords read from the r7+0x6200/0x6300 area); BL at 0x638dd7f8 to the print helper 0x6393ff0c. The print is skipped when the preceding BL at 0x638dd7e8 to 0x638dd178 returns zero (CBZ at 0x638dd7ec); 0x638dd178 is the function that references the string \"MemAreaMSDebug_Base\" at 0x63f1bfdd. The size passed to 0x638dd178 is r5*r6*2. Not established: what 0x638dd778 is called from, what id values r4 takes, the meaning of the two halfword fields, what 0x638dd178 does beyond returning a flag, and whether the dump goes to a memory-stick file.",
         "auto": {
           "domain": "1C"
         }
@@ -40,8 +40,8 @@
       {
         "tag": "MemAreaMSDebug_RAW",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two strings carry the bracketed tag: 0x63f0ee9d (\"FW: [MemAreaMSDebug_RAW]Raw decomp inputImage: id[0x%02x], encType[%d] addr[0x%08x] size[0x%08x]\") and 0x63f0eefe (\"FW: [MemAreaMSDebug_RAW]IMAGE_SIZE_INFO: id[0x%02x], canvasSize[%d,%d], validOffset[%d,%d], validSize[%d,%d]\"). Both are used in function 0x638dd294 (648 bytes). First: LDR at 0x638dd414 loads literal-pool word 0x638dd514 (0x00631a7f); ADD r0,pc at 0x638dd41a resolves r0 to 0x63f0ee9d; r1=r6, r2=[r5+0x60], r3=[r5+0x34], stack arg [r5+0x38]; BL at 0x638dd41e to 0x6393ff0c. Second: LDR at 0x638dd498 loads literal-pool word 0x638dd518 (0x00631a5c); ADD r0,pc at 0x638dd49e resolves r0 to 0x63f0eefe; r1=r6, r2=[sp+0xcc], r3=[sp+0xd0], four more stack args from [sp+0xe4..0xf0]; BL at 0x638dd4ae to 0x6393ff0c, executed only when the BL at 0x638dd478 or 0x638dd48a to 0x638dd178 returned nonzero (CBZ at 0x638dd492). Four other unbracketed MemAreaMSDebug_RAW error strings are used in the same function by the same print helper: Captuer_MemOpen (0x63f0edcb, LDR 0x638dd2da), Decomp area Mem_Alloc (0x63f0edfd, LDR 0x638dd358), CamCore Start Error (0x63f0ee35, LDR 0x638dd3e8), CamCore Release Error (0x63f0ee68, LDR 0x638dd406). Not established: callers of 0x638dd294, the meaning of the r5/sp field offsets (the ordering to the format fields id/encType/addr/size was not verified), what 0x638dd178 does beyond returning a flag, and whether the dump goes to a memory-stick file.",
         "auto": {
           "domain": "1C"
         }
@@ -49,8 +49,8 @@
       {
         "tag": "MemAreaMSDebug_YC",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Single string 0x63f0ef6b (\"FW: [MemAreaMSDebug_YC]IMAGE_SIZE_INFO: id[0x%02x], canvasSize[%d,%d], validOffset[%d,%d], validSize[%d,%d]\"), used in function 0x638dd51c (140 bytes). LDR at 0x638dd576 loads literal-pool word 0x638dd5a4 (0x006319eb); ADD r0,pc at 0x638dd57c resolves r0 to 0x63f0ef6b. r1=r5 (the first argument), r2=halfword [r4], r3=halfword [r4+2], stack args are halfwords [r4+8], [r4+0xa], [r4+4], [r4+6]; BL at 0x638dd58e to the print helper 0x6393ff0c. The print is skipped when the BL at 0x638dd56e to 0x638dd178 returns zero (CBZ at 0x638dd572); 0x638dd178 is the function that references the string \"MemAreaMSDebug_Base\" at 0x63f1bfdd. Size argument to 0x638dd178 is either halfword[r4]*halfword[r4+2]*2 (when the byte at [sp+0x98] is nonzero) or the word at [sp+0x24]. Not established: callers of 0x638dd51c, meaning of the r4 structure beyond the printed halfword fields, what 0x638dd178 does beyond returning a flag, and whether the dump goes to a memory-stick file.",
         "auto": {
           "domain": "1C"
         }
