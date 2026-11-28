@@ -646,7 +646,7 @@
         "page": "0xf224f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 has two literals for this page. (1) 0xf224ff5b is the word at 0x635ddb48, attributed to function 0x635dd968 via the 'ldr r0,[pc,#0x1c8]' at 0x635dd97c. The word is not a pool word: it straddles the second halfword (0xff5b) of the BL at 0x635ddb46 (to 0x635dda00) and the first halfword (0xf224) of the BL at 0x635ddb4a (to 0x63c01f26). The ldr at 0x635dd97c is itself pool data decoded as code (it follows 'pop {r3,pc}' at 0x635dd97a). (2) 0xf224f0f8 is the word at 0x637fee6c, attributed to function 0x637fe888 via the 'ldr r5,[pc,#0x2e0]' at 0x637feb88; the word is exactly the encoding of 'bl 0x63cf72b8'. That ldr is also pool data decoded as code (preceded by 'lsls r2,r3,#3' and followed by 'movs r0,r0'). Not established: whether any real MMIO or other address is used near these functions.",
         "auto": {
           "domain": "1A"
         }
@@ -655,7 +655,7 @@
         "page": "0xf225f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal 0xf225f1d0 is the word at 0x636546ec, attributed to function 0x636544d4 via the 'ldr r1,[pc,#0x1b0]' at 0x63654538. The word is exactly the encoding of 'bl 0x63c24b3a' (in the sequence mov r0,r4 / mov r1,r5 / mov r2,r6 / mov r3,r7 / bl at 0x636546e4..0x636546ec). That ldr is pool data decoded as code (it follows 'pop {r3,r4,r5,r6,r7,pc}' at 0x63654536), so the value is plain code bytes. Not established: any MMIO access by this function.",
         "auto": {
           "domain": "1A"
         }
@@ -664,7 +664,7 @@
         "page": "0xf226f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal 0xf226f1e8 is the word at 0x6362d0a4, attributed to function 0x6362d03c via the 'ldr r0,[pc,#0x20]' at 0x6362d080. The word is exactly the encoding of 'bl 0x63c154f4', the stub log helper; it is the BL inside the code that begins at 0x6362d088 ('push {r0,r1,r4,lr}'), whose arguments are set up by the ldr/add pc instructions at 0x6362d092..0x6362d0a2. The ldr at 0x6362d080 is pool data decoded as code (preceded by 'movs r0,r0' padding at 0x6362d07e), so the value is code bytes, not an address. Not established: any MMIO access by this function.",
         "auto": {
           "domain": "1A"
         }
@@ -673,7 +673,7 @@
         "page": "0xf2274000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal 0xf2274478 is attributed to function 0x635ed644 via the 'ldr r3,[pc,#0x180]' at 0x635ed68c (follows 'nop' at 0x635ed68a), which reaches the word at 0x635ed810. That ldr is pool data decoded as code. The word is two Thumb halfwords: 0x4478 ('add r0,pc') followed by 0xf227, the first half of a BL; at 0x635ed810 it straddles 'add r0,pc' at 0x635ed810 and the BL at 0x635ed812 (to 0x63c154f4, the stub log helper). The byte sequence 78 44 27 f2 occurs 66 times in the image (0x635ed530..0x63b191fe), e.g. at 0x635ed530 (before the BL at 0x635ed532) and 0x635ed64c (before the BL at 0x635ed64e), as the 'add r0,pc; bl' idiom; these are instruction bytes, not a data pointer into 0xf2274xxx. Not established: any MMIO access by this function.",
         "auto": {
           "domain": "1A"
         }
@@ -682,7 +682,7 @@
         "page": "0xf2289000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal 0xf2289345 is the word at 0x635e91f4, attributed to function 0x635e8e84 via the 'ldr r7,[pc,#0x338]' at 0x635e8eb8. The word straddles 'str r3,[sp,#0x114]' at 0x635e91f4 (after 'movs r3,#5' at 0x635e91f2) and the first halfword of the BL at 0x635e91f6 (to 0x63c116a6). That ldr is pool data decoded as code (it follows 'pop {r4,r5,r6,pc}' at 0x635e8eb6), so the value is code bytes. Not established: any MMIO access by this function.",
         "auto": {
           "domain": "1A"
         }
