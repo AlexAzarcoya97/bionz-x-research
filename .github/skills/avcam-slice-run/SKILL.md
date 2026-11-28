@@ -46,7 +46,11 @@ curl -fL -o "/home/hiro/code/Personal Work/bionz-x-research/Update_ILCE6400V200.
      "/home/hiro/code/Personal Work/bionz-x-research/Update_ILCE6400V200.exe"
    ```
 
-   Record the `av-cam.bin` SHA-256.
+   Output lands in `firmware/extracted_Update_ILCE6400V200/` (derived from the
+   installer filename); `av-cam.bin` is expected at
+   `firmware/extracted_Update_ILCE6400V200/firmware.tar_unpacked/0700_part_image/dev/nflasha3_unpacked/av-cam.bin`
+   per the path convention used across `tools/research/` (confirm with
+   `find firmware/ -name av-cam.bin` before indexing). Record its SHA-256.
 
 3. **Build the index:**
 
