@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1855](1855-avcam-still-jpeg-quantizer-adjustment.md) | 2026-11-29 | The still-JPEG quantizer uses six size thresholds, a signed delta and two counters before bounding the new value. |
 | [E1833](1833-avcam-face-region-clip-shift-and-scale.md) | 2026-11-29 | Three original FACE geometry helpers establish the local overlap, dimension conversion and scale-update contracts. |
 | [E1832](1832-avcam-frame-distance-ratios-and-rectangle-order.md) | 2026-11-29 | Four original routines establish frame metrics and the direction of two rectangle-center comparisons. |
 | [E1837](1837-avcam-q8-color-gain-and-coefficient-rounding.md) | 2026-11-29 | Four original color routines establish Q8 gain composition, three-coefficient application, and two distinct rounded quotient results. |

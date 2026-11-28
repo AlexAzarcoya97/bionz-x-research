@@ -1825,7 +1825,8 @@
         "C96",
         "C97",
         "C98",
-        "C99"
+        "C99",
+        "C116"
       ],
       "inactive_claims": [
         "R06",
@@ -12526,6 +12527,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1855": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C116",
+        "file": "1855-avcam-still-jpeg-quantizer-adjustment.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15916,6 +15926,10 @@
       "qemu-a6400"
     ],
     "1837-avcam-q8-color-gain-and-coefficient-rounding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1855-avcam-still-jpeg-quantizer-adjustment.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
