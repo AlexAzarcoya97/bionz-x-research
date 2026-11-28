@@ -267,8 +267,8 @@
       {
         "page": "0xf3480000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The constructor 0x63a0388c stores obj[0] = arg, obj[4] = 0, then calls 0x63d69750(arg); if it returns 1 it stores obj[8] = 0xF3580000, obj[0xC] = 0xF34004C0, obj[0x10] = 0xF34006C0 (0x63a038a2..0x63a038aa); otherwise obj[8] = 0xF3480000, obj[0xC] = 0xF34000D0, obj[0x10] = 0xF34002D0 (0x63a038ae..0x63a038b6). 0xF3480000 is the base used when 0x63d69750 does not return 1. Not established: the block's identity, what 0x63d69750 tests, and the registers accessed through the object.",
         "auto": {
           "domain": "2E"
         }
@@ -312,8 +312,8 @@
       {
         "page": "0xf3502000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_HV\" (string 0x63ee944a, print 0x63757070). Not established: what DST denotes, field bit widths beyond the printed shift, and writers.",
         "auto": {
           "domain": "2E"
         }
@@ -321,8 +321,8 @@
       {
         "page": "0xf3503000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_H\" (string 0x63ee9491, print 0x63757098). Not established: what DST denotes and writers.",
         "auto": {
           "domain": "2E"
         }
@@ -330,8 +330,8 @@
       {
         "page": "0xf3506000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_V\" (string 0x63ee94d8, print 0x637570c0). Not established: what DST denotes and writers.",
         "auto": {
           "domain": "2E"
         }
@@ -339,8 +339,8 @@
       {
         "page": "0xf3580000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The constructor 0x63a0388c stores obj[0] = arg, obj[4] = 0, then calls 0x63d69750(arg); if it returns 1 it stores obj[8] = 0xF3580000, obj[0xC] = 0xF34004C0, obj[0x10] = 0xF34006C0 (0x63a038a2..0x63a038aa); otherwise obj[8] = 0xF3480000, obj[0xC] = 0xF34000D0, obj[0x10] = 0xF34002D0 (0x63a038ae..0x63a038b6). 0xF3580000 is the base used when 0x63d69750 returns 1. Not established: the block's identity and the registers accessed through the object.",
         "auto": {
           "domain": "2E"
         }
