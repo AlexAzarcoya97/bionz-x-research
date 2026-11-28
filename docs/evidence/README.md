@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1785](1785-avcam-manual-restoration-and-recall.md) | 2026-11-28 | Restore Manual Value and Memory Recall status writes through their original direct dispatch paths. |
 | [E1784](1784-avcam-rectangle-and-fill-diagnostics.md) | 2026-11-28 | Original nested-rectangle predicate in three imaging callers and status conversions in two fill diagnostics. |
 | [E1777](1777-avcam-compound-imaging-and-lens-correction.md) | 2026-11-28 | 57 local command contracts across compound camera controls and lens correction. |
 | [E0783](0783-avcam-photo-setting-local-flags.md) | 2026-11-28 | Picture Effect and Shot Transition Store local completion, plus bounded Movie Preview Init validation. |
