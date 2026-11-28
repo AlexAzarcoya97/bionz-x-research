@@ -920,8 +920,8 @@
       {
         "tag": "HyperGainMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40e2 0x63bd9ee8 compares u32 [0x64407ef4] and u8 message+0x08 with marker one. Equality branches to 0x63bd9efc; mismatch reaches the original logger with format 0x63f81c37. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -1127,8 +1127,8 @@
       {
         "tag": "LongFlashMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40df 0x63bd9de4 compares u32 [0x644080c0] and u8 message+0x08 with marker one. Equality branches to 0x63bd9df8; mismatch reaches the original logger with format 0x63f81af5. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -1856,8 +1856,8 @@
       {
         "tag": "RGBMatrixSW",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40f3 0x63bda2a6 compares u8 [0x644082a8] and u8 message+0x1a with marker one. Equality branches to 0x63bda2ba; mismatch reaches the original logger with format 0x63f821d8. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -2153,8 +2153,8 @@
       {
         "tag": "SilentShutterMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40e3 0x63bd9f1c compares u32 [0x64407ef8] and u8 message+0x08 with marker one. Equality branches to 0x63bd9f30; mismatch reaches the original logger with format 0x63f81c71. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -2558,8 +2558,8 @@
       {
         "tag": "af_area",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4029 0x63bd7420 compares u32 [0x64408104] and u8 message+0x08 with marker one. Equality branches to 0x63bd7430; mismatch reaches the original logger with format 0x63f7e25f. 0x412d 0x63bd7420 compares u32 [0x64408104] and u8 message+0x08 with marker one. Equality branches to 0x63bd7430; mismatch reaches the original logger with format 0x63f7e25f. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -2567,8 +2567,8 @@
       {
         "tag": "af_area_alt",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4029 0x63bd7436 compares u32 [0x64408108] and u8 message+0x11 with marker one. Equality branches to 0x63bd7446; mismatch reaches the original logger with format 0x63f7e293. 0x412d 0x63bd7436 compares u32 [0x64408108] and u8 message+0x11 with marker one. Equality branches to 0x63bd7446; mismatch reaches the original logger with format 0x63f7e293. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -2603,8 +2603,8 @@
       {
         "tag": "af_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x402a 0x63bd759c compares u32 [0x644080c4] and u8 message+0x08 with marker one. Equality branches to 0x63bd75ac; mismatch reaches the original logger with format 0x63f7e4f3. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -2621,8 +2621,8 @@
       {
         "tag": "af_range_limit_drive_near",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40da 0x63bd9be8 compares s8 [0x644081c0] and s8 message+0x08 with marker one. Equality branches to 0x63bd9bf8; mismatch reaches the original logger with format 0x63f8186c. 0x40da 0x63bd9c00 compares s8 [0x644081c1] and s8 message+0x09 with marker one. Equality branches to 0x63bd9c14; mismatch reaches the original logger with format 0x63f8186c. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -2666,8 +2666,8 @@
       {
         "tag": "app_af_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x402a 0x63bd7586 compares u32 [0x64408170] and u8 message+0x08 with marker one. Equality branches to 0x63bd7596; mismatch reaches the original logger with format 0x63f7e4bb. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -2711,8 +2711,8 @@
       {
         "tag": "b_StrobeChargeEnable",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x402c 0x63bd70f2 compares u8 [0x6440807c] and u8 message+0x08 after nonzero Boolean conversion with marker one. Equality branches to 0x63bd7106; mismatch reaches the original logger with format 0x63f7dde1, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -2720,8 +2720,8 @@
       {
         "tag": "b_StrobePopup",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x402d 0x63bd712a compares u8 [0x6440807d] and u8 message+0x08 after nonzero Boolean conversion with marker one. Equality branches to 0x63bd713e; mismatch reaches the original logger with format 0x63f7de22, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3368,8 +3368,8 @@
       {
         "tag": "en_s1_steady_shot_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40fb 0x63bda60c compares u32 [0x644083a8] and u8 message+0x08 with marker one. Equality branches to 0x63bda620; mismatch reaches the original logger with format 0x63f8258c. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3494,8 +3494,8 @@
       {
         "tag": "focus_area_local_num",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4029 0x63bd748a compares u16 [0x6440810c] and u16 message+0x0d with marker one. Equality branches to 0x63bd749a; mismatch reaches the original logger with format 0x63f7e32f. 0x412d 0x63bd748a compares u16 [0x6440810c] and u16 message+0x0d with marker one. Equality branches to 0x63bd749a; mismatch reaches the original logger with format 0x63f7e32f. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3503,8 +3503,8 @@
       {
         "tag": "focus_area_semimulti_num",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4029 0x63bd74de compares u16 [0x64408112] and u16 message+0x12 with marker one. Equality branches to 0x63bd74ee; mismatch reaches the original logger with format 0x63f7e3fb. 0x412d 0x63bd74de compares u16 [0x64408112] and u16 message+0x12 with marker one. Equality branches to 0x63bd74ee; mismatch reaches the original logger with format 0x63f7e3fb. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3512,8 +3512,8 @@
       {
         "tag": "focus_area_semiwide_num",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4029 0x63bd74a6 compares u16 [0x6440810e] and u16 message+0x0f with marker one. Equality branches to 0x63bd74b6; mismatch reaches the original logger with format 0x63f7e370. 0x412d 0x63bd74a6 compares u16 [0x6440810e] and u16 message+0x0f with marker one. Equality branches to 0x63bd74b6; mismatch reaches the original logger with format 0x63f7e370. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3521,8 +3521,8 @@
       {
         "tag": "focus_area_semiwide_num_ex",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4029 0x63bd74c2 compares u16 [0x64408110] and u16 message+0x14 with marker one. Equality branches to 0x63bd74d2; mismatch reaches the original logger with format 0x63f7e3b4. 0x412d 0x63bd74c2 compares u16 [0x64408110] and u16 message+0x14 with marker one. Equality branches to 0x63bd74d2; mismatch reaches the original logger with format 0x63f7e3b4. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3530,8 +3530,8 @@
       {
         "tag": "focus_area_tracking_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4029 0x63bd750a compares u32 [0x644081e8] and u8 message+0x17 with marker one. Equality branches to 0x63bd751e; mismatch reaches the original logger with format 0x63f7e476. 0x412d 0x63bd750a compares u32 [0x644081e8] and u8 message+0x17 with marker one. Equality branches to 0x63bd751e; mismatch reaches the original logger with format 0x63f7e476. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3602,8 +3602,8 @@
       {
         "tag": "frate_req",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4000 0x63bd6798 compares u32 [0x64407c68] and u8 message+0x09 with marker one. Equality branches to 0x63bd67aa; mismatch reaches the original logger with format 0x63f7d249. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3809,8 +3809,8 @@
       {
         "tag": "is_telecon_on",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40af 0x63bd9060 compares u8 [0x64407d78] and u8 message+0x08 after exact-one Boolean conversion with marker one. Equality branches to 0x63bd9074; mismatch reaches the original logger with format 0x63f809e6, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3962,8 +3962,8 @@
       {
         "tag": "mov_aspect_req",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4000 0x63bd67ae compares u32 [0x64407c70] and u8 message+0x0a with marker one. Equality branches to 0x63bd67c0; mismatch reaches the original logger with format 0x63f7d27f. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3971,8 +3971,8 @@
       {
         "tag": "mov_size_req",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4000 0x63bd677e compares u32 [0x64407c64] and u8 message+0x08 with marker one. Equality branches to 0x63bd6792; mismatch reaches the original logger with format 0x63f7d210. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -3980,8 +3980,8 @@
       {
         "tag": "mov_sizeh_req",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4000 0x63bd67c4 compares u32 [0x64407c74] and u8 message+0x0d with marker one. Equality branches to 0x63bd67d6; mismatch reaches the original logger with format 0x63f7d2ba. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4241,8 +4241,8 @@
       {
         "tag": "ring_focus_direction",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4110 0x63bdaa38 compares u32 [0x644081f4] and u8 message+0x08 with marker one. Equality branches to 0x63bdaa4c; mismatch reaches the original logger with format 0x63f82b2a. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4250,8 +4250,8 @@
       {
         "tag": "ring_zoom_direction",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40fc 0x63bda640 compares u32 [0x644081f0] and u8 message+0x08 with marker one. Equality branches to 0x63bda654; mismatch reaches the original logger with format 0x63f825cf. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4394,8 +4394,8 @@
       {
         "tag": "sc_color_correct_bgain1",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd95fa compares s8 [0x644082d1] and s8 message+0x0f with marker one. Equality branches to 0x63bd960a; mismatch reaches the original logger with format 0x63f811fc. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4403,8 +4403,8 @@
       {
         "tag": "sc_color_correct_bgain2",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd9672 compares s8 [0x644082d7] and s8 message+0x15 with marker one. Equality branches to 0x63bd9686; mismatch reaches the original logger with format 0x63f81355. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4412,8 +4412,8 @@
       {
         "tag": "sc_color_correct_rgain1",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd95e2 compares s8 [0x644082d0] and s8 message+0x0e with marker one. Equality branches to 0x63bd95f2; mismatch reaches the original logger with format 0x63f811b8. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4421,8 +4421,8 @@
       {
         "tag": "sc_color_correct_rgain2",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd965a compares s8 [0x644082d6] and s8 message+0x14 with marker one. Equality branches to 0x63bd966a; mismatch reaches the original logger with format 0x63f81311. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4457,8 +4457,8 @@
       {
         "tag": "set_af_range_limit",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40d9 0x63bd9bb0 compares u32 [0x644081bc] and u8 message+0x08 with marker one. Equality branches to 0x63bd9bc4; mismatch reaches the original logger with format 0x63f8182d. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4484,8 +4484,8 @@
       {
         "tag": "set_hybrid_af_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40d7 0x63bd9b48 compares u32 [0x644081b4] and u8 message+0x08 with marker one. Equality branches to 0x63bd9b5c; mismatch reaches the original logger with format 0x63f817a2. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4592,8 +4592,8 @@
       {
         "tag": "spot_size",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4029 0x63bd74f4 compares u32 [0x644081dc] and u8 message+0x16 with marker one. Equality branches to 0x63bd7504; mismatch reaches the original logger with format 0x63f7e440. 0x412d 0x63bd74f4 compares u32 [0x644081dc] and u8 message+0x16 with marker one. Equality branches to 0x63bd7504; mismatch reaches the original logger with format 0x63f7e440. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4610,8 +4610,8 @@
       {
         "tag": "ss_RGBMatrixBB",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40f3 0x63bda290 compares s16 [0x644082a6] and s16 message+0x18 with marker one. Equality branches to 0x63bda2a0; mismatch reaches the original logger with format 0x63f8219d. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4619,8 +4619,8 @@
       {
         "tag": "ss_RGBMatrixBG",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40f3 0x63bda272 compares s16 [0x644082a4] and s16 message+0x16 with marker one. Equality branches to 0x63bda282; mismatch reaches the original logger with format 0x63f82162. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4628,8 +4628,8 @@
       {
         "tag": "ss_RGBMatrixBR",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40f3 0x63bda254 compares s16 [0x644082a2] and s16 message+0x14 with marker one. Equality branches to 0x63bda264; mismatch reaches the original logger with format 0x63f82127. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4637,8 +4637,8 @@
       {
         "tag": "ss_RGBMatrixGB",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40f3 0x63bda236 compares s16 [0x644082a0] and s16 message+0x12 with marker one. Equality branches to 0x63bda246; mismatch reaches the original logger with format 0x63f820ec. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4646,8 +4646,8 @@
       {
         "tag": "ss_RGBMatrixGG",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40f3 0x63bda218 compares s16 [0x6440829e] and s16 message+0x10 with marker one. Equality branches to 0x63bda228; mismatch reaches the original logger with format 0x63f820b1. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4655,8 +4655,8 @@
       {
         "tag": "ss_RGBMatrixGR",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40f3 0x63bda1fa compares s16 [0x6440829c] and s16 message+0x0e with marker one. Equality branches to 0x63bda20a; mismatch reaches the original logger with format 0x63f82076. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4664,8 +4664,8 @@
       {
         "tag": "ss_RGBMatrixRB",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40f3 0x63bda1dc compares s16 [0x6440829a] and s16 message+0x0c with marker one. Equality branches to 0x63bda1ec; mismatch reaches the original logger with format 0x63f8203b. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4673,8 +4673,8 @@
       {
         "tag": "ss_RGBMatrixRG",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40f3 0x63bda1be compares s16 [0x64408298] and s16 message+0x0a with marker one. Equality branches to 0x63bda1ce; mismatch reaches the original logger with format 0x63f82000. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -4682,8 +4682,8 @@
       {
         "tag": "ss_RGBMatrixRR",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40f3 0x63bda1a0 compares s16 [0x64408296] and s16 message+0x08 with marker one. Equality branches to 0x63bda1b0; mismatch reaches the original logger with format 0x63f81fc5. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5096,8 +5096,8 @@
       {
         "tag": "uc_color_correct_ch",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd9582 compares u32 [0x644082c8] and u8 message+0x09 with marker one. Equality branches to 0x63bd9592; mismatch reaches the original logger with format 0x63f810a7. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5105,8 +5105,8 @@
       {
         "tag": "uc_color_correct_range1",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd95b4 compares u8 [0x644082ce] and u8 message+0x0c with marker one. Equality branches to 0x63bd95c4; mismatch reaches the original logger with format 0x63f8112b. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5114,8 +5114,8 @@
       {
         "tag": "uc_color_correct_range2",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd962c compares u8 [0x644082d4] and u8 message+0x12 with marker one. Equality branches to 0x63bd963c; mismatch reaches the original logger with format 0x63f81284. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5123,8 +5123,8 @@
       {
         "tag": "uc_color_correct_saturation1",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd95ca compares u8 [0x644082cf] and u8 message+0x0d with marker one. Equality branches to 0x63bd95da; mismatch reaches the original logger with format 0x63f8116f. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5132,8 +5132,8 @@
       {
         "tag": "uc_color_correct_saturation2",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd9642 compares u8 [0x644082d5] and u8 message+0x13 with marker one. Equality branches to 0x63bd9652; mismatch reaches the original logger with format 0x63f812c8. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5141,8 +5141,8 @@
       {
         "tag": "uc_color_correct_type",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd956c compares u32 [0x644082c4] and u8 message+0x08 with marker one. Equality branches to 0x63bd957c; mismatch reaches the original logger with format 0x63f81065. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5159,8 +5159,8 @@
       {
         "tag": "uc_iris_dial_backup",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40e0 0x63bd9d6c compares u32 [0x64407ef0] and u8 message+0x0b with marker one. Equality branches to 0x63bd9d80; mismatch reaches the original logger with format 0x63f81a79. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5168,8 +5168,8 @@
       {
         "tag": "uc_iris_dial_enable",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40e0 0x63bd9d56 compares u32 [0x64407eec] and u8 message+0x0a with marker one. Equality branches to 0x63bd9d66; mismatch reaches the original logger with format 0x63f81a39. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5330,8 +5330,8 @@
       {
         "tag": "us_color_correct_phase1",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd959e compares u16 [0x644082cc] and u16 message+0x0a with marker one. Equality branches to 0x63bd95ae; mismatch reaches the original logger with format 0x63f810e7. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5339,8 +5339,8 @@
       {
         "tag": "us_color_correct_phase2",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40c8 0x63bd9616 compares u16 [0x644082d2] and u16 message+0x10 with marker one. Equality branches to 0x63bd9626; mismatch reaches the original logger with format 0x63f81240. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
@@ -5366,8 +5366,8 @@
       {
         "tag": "us_iris_dial_no",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x40e0 0x63bd9d40 compares u16 [0x64407ee8] and u16 message+0x08 with marker one. Equality branches to 0x63bd9d50; mismatch reaches the original logger with format 0x63f819fd. The probe stops before executing the common logger. (E0780)",
         "auto": {
           "domain": "9R"
         }
