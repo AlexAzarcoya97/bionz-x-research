@@ -707,7 +707,7 @@
         "C25",
         "C26",
         "C27",
-        "C28"
+        "C28",
         "C32"
       ],
       "inactive_claims": []
@@ -1812,9 +1812,9 @@
         "C86",
         "C87",
         "C85",
-        "C88"
+        "C88",
         "C90",
-        "C91"
+        "C91",
         "C92",
         "C93"
       ],
@@ -12197,12 +12197,6 @@
         "kind": "claim",
         "id": "C27",
         "file": "1803-avcam-forward-gamma-and-state-updates.md",
-    "E1828": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C32",
-        "file": "1828-avcam-color-gain-and-coefficient-banks.md",
         "status": "verified-offline"
       },
       {
@@ -12409,6 +12403,9 @@
         "kind": "claim",
         "id": "C89",
         "file": "1824-avcam-region-scale-halfwords.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1826": [
       {
         "area": "qemu-a6400",
@@ -12424,6 +12421,20 @@
         "kind": "claim",
         "id": "C91",
         "file": "1827-avcam-display-field-snapshots-and-mode-record.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1828": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C32",
+        "file": "1828-avcam-color-gain-and-coefficient-banks.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C92",
         "file": "1828-avcam-color-gain-and-coefficient-banks.md",
         "status": "verified-offline"
@@ -15783,10 +15794,14 @@
       "qemu-a6400"
     ],
     "1825-avcam-genlock-console-and-senser-packet.md": [
+      "qemu-a6400"
+    ],
     "1826-avcam-frame-containment-distance-and-placement.md": [
       "qemu-a6400"
     ],
     "1827-avcam-display-field-snapshots-and-mode-record.md": [
+      "qemu-a6400"
+    ],
     "1828-avcam-color-gain-and-coefficient-banks.md": [
       "imaging-pipeline",
       "qemu-a6400"
