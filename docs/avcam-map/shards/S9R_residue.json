@@ -2054,8 +2054,8 @@
       {
         "tag": "ScanlessDisabled",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "E1794 resolves both indexed AF-A format strings and their original caller predicates. Bit 5 gates the first mode test. A second query can reject AF-A when byte +0x77 is nonzero. Logging requires trace bit 6. The supplied mode results are fixtures.",
         "auto": {
           "domain": "9R"
         }
@@ -11346,9 +11346,9 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56371,
-    "located": 15,
-    "decompiled": 394,
+    "unmapped": 56366,
+    "located": 16,
+    "decompiled": 398,
     "spec_ready": 2,
     "entry_points": []
   },

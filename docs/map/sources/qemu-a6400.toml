@@ -116,6 +116,7 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1794",
   "E1793",
   "E1792",
   "E1791",
@@ -642,6 +643,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Six original CPU fixtures verify the GleeOutput setter caps an unsigned level at 15. Two modes read different gain tables, and a third skips that callback. The table values are fixtures and the audible result remains open."
 evidence = ["E1793"]
+
+[[claim]]
+id = "C59"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original scanless autofocus instructions apply inclusive signed thresholds when enabled, with class 3 bypassing the test. Two AF-A diagnostics use separate mode queries. The fixture records the local decision before the later normalization and focus action."
+evidence = ["E1794"]
 
 [[frontier]]
 id = "F01"

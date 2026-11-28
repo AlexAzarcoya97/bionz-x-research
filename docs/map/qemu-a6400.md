@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 65 of 139 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 140 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -180,13 +180,14 @@ Current knowledge:
 - **C56** `OFFLINE` The original EC gamma code selects preset and category fields and assembles two built-in 420-byte work tables. Selectors 1 and 2 write 105 words. Other selected values return unchanged without a destination access. The 308 CPU fixtures cover these local operations. ([E1791](../evidence/1791-avcam-ec-gamma-work-tables.md))
 - **C57** `OFFLINE` Original panorama instructions produced the expected component ratios in 16 finite-input fixtures and weighted accumulator values in 32. A separate table-building tail produced 274 ordered stores. Its allocator and output pixels remain unverified. ([E1792](../evidence/1792-avcam-panorama-weight-and-ratio.md))
 - **C58** `OFFLINE` Six original CPU fixtures verify the GleeOutput setter caps an unsigned level at 15. Two modes read different gain tables, and a third skips that callback. The table values are fixtures and the audible result remains open. ([E1793](../evidence/1793-avcam-glee-volume-level.md))
+- **C59** `OFFLINE` Original scanless autofocus instructions apply inclusive signed thresholds when enabled, with class 3 bypassing the test. Two AF-A diagnostics use separate mode queries. The fixture records the local decision before the later normalization and focus action. ([E1794](../evidence/1794-avcam-scanless-focus-decision.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (139 files)
+## Record index (140 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -331,3 +332,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1791](../evidence/1791-avcam-ec-gamma-work-tables.md) |  | EC gamma presets and work-table assembly |  |  |
 | [E1792](../evidence/1792-avcam-panorama-weight-and-ratio.md) |  | Panorama component ratio and weighted accumulation |  |  |
 | [E1793](../evidence/1793-avcam-glee-volume-level.md) |  | GleeOutput volume-level selection |  |  |
+| [E1794](../evidence/1794-avcam-scanless-focus-decision.md) |  | Scanless autofocus mode and threshold decisions |  |  |
