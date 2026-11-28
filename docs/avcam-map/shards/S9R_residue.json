@@ -2072,8 +2072,8 @@
       {
         "tag": "SetParam",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Both original IMG setting reports verify ID, current/previous mode and repType sources, exact gates, full word mode comparison and formatter-bound operands. E1829.",
         "auto": {
           "domain": "9R"
         }
@@ -2090,8 +2090,8 @@
       {
         "tag": "SetZpdPreOutParams",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Normal original report at 0x6377eb00 is gated by object byte +0xb bit 0 and passes record ID followed by two live words as ptn and axiAddr. This is one of the two indexed formats. E1829.",
         "auto": {
           "domain": "9R"
         }
@@ -2198,8 +2198,8 @@
       {
         "tag": "StartZpdPre",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Both original formats forward the full ID and current mode words through distinct report gates. The second report also requires unequal current and previous mode words. E1829.",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56363,
+    "unmapped": 56360,
     "located": 16,
-    "decompiled": 399,
-    "spec_ready": 4,
+    "decompiled": 400,
+    "spec_ready": 6,
     "entry_points": []
   },
   "notes": [

@@ -17,6 +17,7 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1828",
   "E0612:live",
   "E0620-E0635",
   "0678-dcv-psf-table-layout-and-arrivederci-v5-offset-defect.md",
@@ -290,6 +291,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original EC gamma code selects preset and category fields and assembles two built-in 420-byte work tables. Selectors 1 and 2 write 105 words. Other selected values return unchanged without a destination access. The 308 CPU fixtures cover these local operations."
 evidence = ["E1791"]
+
+[[claim]]
+id = "C32"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original color routines convert a 12-bit level to fixed-point gain, apply a signed byte adjustment to a halfword coefficient, and normalize eight groups of three coefficients. Native output checks distinguish unity fallback, rounding and saturation."
+evidence = ["E1828"]
 
 [[frontier]]
 id = "F01"

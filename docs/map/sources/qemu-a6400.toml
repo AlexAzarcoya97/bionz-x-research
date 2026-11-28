@@ -116,6 +116,8 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1829",
+  "E1828",
   "E1802",
   "E1801",
   "E1800",
@@ -711,6 +713,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity."
 evidence = ["E1802"]
+
+[[claim]]
+id = "C92"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original color routines convert a 12-bit level to fixed-point gain, apply a signed byte adjustment to a halfword coefficient, and normalize eight groups of three coefficients. Native output checks distinguish unity fallback, rounding and saturation."
+evidence = ["E1828"]
+
+[[claim]]
+id = "C93"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Five ordinary IMG reports expose record ID, mode and reporting-type fields. The 640 original fixtures distinguish unconditional field preparation from reports gated on a mode change. The output report forwards its address-labelled word as an opaque value."
+evidence = ["E1829"]
 
 [[frontier]]
 id = "F01"

@@ -31,6 +31,8 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1829](1829-avcam-image-parameter-and-preview-reports.md) | 2026-11-29 | Five original IMG reporting paths cover both SetParam and StartZpdPre formats and one SetZpdPreOutParams format. |
+| [E1828](1828-avcam-color-gain-and-coefficient-banks.md) | 2026-11-29 | Three numerical functions establish two fixed-point gain contracts and one three-component coefficient-bank transform. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
