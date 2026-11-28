@@ -2693,8 +2693,8 @@
       {
         "tag": "auto_advance_image_extract",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAutoAdvanceImageExtract (0x4087) compares u32 at 0x64407cf8 with u8 at message+0x08 at 0x63bd8934. Equality branches to 0x63bd8948. With marker 1, mismatch reaches the original logger with format 0x63f8002c, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2882,8 +2882,8 @@
       {
         "tag": "change_af_mf_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetChangeAfMfMode (0x408b) compares u32 at 0x64408164 with u8 at message+0x08 at 0x63bd899c. Equality branches to 0x63bd89b0. With marker 1, mismatch reaches the original logger with format 0x63f800b5, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3017,8 +3017,8 @@
       {
         "tag": "date_rec_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetDateRecMode (0x4096) compares u32 at 0x644084ac with u8 at message+0x08 at 0x63bd8a58. Equality branches to 0x63bd8a6c. With marker 1, mismatch reaches the original logger with format 0x63f801aa, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3350,8 +3350,8 @@
       {
         "tag": "e_mnt_ext_strobe_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetEMntExtStrobe (0x4089) compares u32 at 0x644080a0 with u8 at message+0x08 at 0x63bd8968. Equality branches to 0x63bd897c. With marker 1, mismatch reaches the original logger with format 0x63f80073, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3548,8 +3548,8 @@
       {
         "tag": "focus_hold_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetFocusHoldMode (0x408c) compares u32 at 0x64408168 with u8 at message+0x08 at 0x63bd89d0. Equality branches to 0x63bd89e4. With marker 1, mismatch reaches the original logger with format 0x63f800f3, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3611,8 +3611,8 @@
       {
         "tag": "front_eshutter",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetFrontEshutter (0x4099) compares u32 at 0x64407ed0 with u8 at message+0x08 at 0x63bd8af4. Equality branches to 0x63bd8b08. CheckSetAELockMode (0x40a8) compares u8 at 0x64407eb1 with u8 at message+0x08 at 0x63bd8e8c. Equality branches to 0x63bd8ea0. CheckSetAutoReviewTime (0x40ae) compares u32 at 0x64407d40 with u8 at message+0x08 at 0x63bd9020. Equality branches to 0x63bd9034. With marker 1, mismatch reaches the original logger with format 0x63f8025c, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3908,8 +3908,8 @@
       {
         "tag": "lv_reflect",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetLiveviewDisplay (0x4098) compares u32 at 0x64407ec8 with u8 at message+0x08 at 0x63bd8ac0. Equality branches to 0x63bd8ad4. With marker 1, mismatch reaches the original logger with format 0x63f80225, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4079,8 +4079,8 @@
       {
         "tag": "optical_preview",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetOpticalPreview (0x4084) compares u32 at 0x64407ec0 with u8 at message+0x08 at 0x63bd88cc. Equality branches to 0x63bd88e0. CheckSetNoLensRelease (0x4085) compares u32 at 0x6440816c with u8 at message+0x08 at 0x63bd8900. Equality branches to 0x63bd8914. With marker 1, mismatch reaches the original logger with format 0x63f7fff0, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5042,8 +5042,8 @@
       {
         "tag": "uc_OUCrankFrameRate",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetOUCrankMode (0x408f) compares u8 at 0x64407ec5 with u8 at message+0x09 at 0x63bd8a1c. Equality branches to 0x63bd8a30. With marker 1, mismatch reaches the original logger with format 0x63f8016a, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5051,8 +5051,8 @@
       {
         "tag": "uc_OUCrankMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetOUCrankMode (0x408f) compares u8 at 0x64407ec4 with u8 at message+0x08 at 0x63bd8a06. Equality branches to 0x63bd8a16. With marker 1, mismatch reaches the original logger with format 0x63f8012f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
