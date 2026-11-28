@@ -2216,8 +2216,8 @@
         "handler": "0x63bdc849",
         "checker": "0x63bd9335",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_SHOT_TRANSITION_MODE[%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x64408184, 4-byte input byte +0x8 at 0x64408188. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2229,8 +2229,8 @@
         "handler": "0x63bdf789",
         "checker": "0x63bd9369",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "SET_SHOT_TRANSITION_STORE[%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x6440818c, 4-byte input byte +0x8 at 0x64408190. Stops before unresolved original callee 0x63bd65ac. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Two stores precede the unresolved 0x63bd65ac call with r0=0x2060. The handler suffix has a return constant, but the run stops before it. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2242,8 +2242,8 @@
         "handler": "0x63bdc771",
         "checker": "0x63bd939d",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_SHOT_TRANSITION_EXEC[%d:%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x64408194, 4-byte input byte +0x8 at 0x64408198, 4-byte little-endian u32 at input +0x9 at 0x644081a4. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2385,8 +2385,8 @@
         "handler": "0x63bdc7dd",
         "checker": "0x63bd9869",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_SHOT_TRANSITION_CHECK[%d:%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x6440819c, 4-byte input byte +0x8 at 0x644081a0, 4-byte little-endian u32 at input +0x9 at 0x644081a4. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
