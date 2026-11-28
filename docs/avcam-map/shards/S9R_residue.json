@@ -569,8 +569,8 @@
       {
         "tag": "DROLevel",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetDroLevel (0x4016) compares u32 at 0x64407e34 with u8 at message+0x08 at 0x63bd6c60. Equality branches to 0x63bd6c74. With marker 1, mismatch reaches the original logger with format 0x63f7d845, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2792,8 +2792,8 @@
       {
         "tag": "burst_count_max",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetDriveMode (0x400e) compares u32 at 0x64407cc0 with u32 at message+0x0a at 0x63bd6a70. Equality branches to 0x63bd6a84. CheckSetCapMode (0x401b) compares u32 at 0x64407cc0 with u32 at message+0x0c at 0x63bd6fba. Equality branches to 0x63bd6fce. With marker 1, mismatch reaches the original logger with format 0x63f7d619, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3467,8 +3467,8 @@
       {
         "tag": "ezoom_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetEzoomOn (0x4015) compares u32 at 0x6440834c with u8 at message+0x08 at 0x63bd6bf2. Equality branches to 0x63bd6c02. With marker 1, mismatch reaches the original logger with format 0x63f7d79c, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3476,8 +3476,8 @@
       {
         "tag": "ezoom_rate",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetEzoomOn (0x4015) compares u8 at 0x64408350 with u8 at message+0x09 at 0x63bd6c08. Equality branches to 0x63bd6c18. With marker 1, mismatch reaches the original logger with format 0x63f7d7d3, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3485,8 +3485,8 @@
       {
         "tag": "ezoom_rate_dec",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetEzoomOn (0x4015) compares u8 at 0x64408351 with u8 at message+0x0a at 0x63bd6c1e. Equality branches to 0x63bd6c32. With marker 1, mismatch reaches the original logger with format 0x63f7d80a, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3773,8 +3773,8 @@
       {
         "tag": "is_cap_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetTcCapMode (0x4011) compares u32 at 0x64408378 with u8 at message+0x08 at 0x63bd6b1c. Equality branches to 0x63bd6b30. With marker 1, mismatch reaches the original logger with format 0x63f7d6c4, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3791,8 +3791,8 @@
       {
         "tag": "is_on_movie",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetTcOnMovie (0x4012) compares u32 at 0x6440837c with u8 at message+0x08 at 0x63bd6b50. Equality branches to 0x63bd6b64. With marker 1, mismatch reaches the original logger with format 0x63f7d6fc, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3800,8 +3800,8 @@
       {
         "tag": "is_on_still",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetTcOnStill (0x4010) compares u32 at 0x64408374 with u8 at message+0x08 at 0x63bd6ae8. Equality branches to 0x63bd6afc. With marker 1, mismatch reaches the original logger with format 0x63f7d68c, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3818,8 +3818,8 @@
       {
         "tag": "is_type",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetTcType (0x4014) compares u32 at 0x64408384 with u8 at message+0x08 at 0x63bd6bbc. Equality branches to 0x63bd6bd0. With marker 1, mismatch reaches the original logger with format 0x63f7d768, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4448,8 +4448,8 @@
       {
         "tag": "self_timer",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSelfTimer (0x400f) compares u32 at 0x64407ccc with u8 at message+0x08 at 0x63bd6ab4. Equality branches to 0x63bd6ac8. With marker 1, mismatch reaches the original logger with format 0x63f7d655, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
