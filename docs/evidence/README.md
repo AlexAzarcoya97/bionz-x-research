@@ -35,6 +35,10 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1883](1883-avcam-reverse-translation-of-camera-build-findings.md) | 2026-11-29 | Reverse translation carries 635 of 672 Open Gate camera-build addresses into the av-cam map. All 186 checkable code translations have identical string references, and E0722's canvas table lands on E0578's address. |
+| [E1882](1882-avcam-indirect-call-edges-and-missed-function-starts.md) | 2026-11-29 | 19,058 indirect call edges (2,274 pointer tables, 96–97 % consistent across builds) reach 4,988 isolated av-cam functions. 7,679 table targets show that the catalogue misses function starts. |
+| [E1881](1881-avcam-cross-build-address-translation.md) | 2026-11-29 | `avcam_xbuild` pairs 51,387 of 58,144 functions between `90d515cf…` and the camera's `dd8f8d0c…`, with 285/285 held-out command handlers and five live BLX targets confirmed. |
+| [E1880](1880-avcam-live-service-table-irq-routing-and-build-identity.md) | 2026-11-28 | The physical camera runs av-cam build `dd8f8d0c…`, not the indexed `90d515cf…`. 202 live service-table words match `liro.ko` relocations with no mismatch, and LIRO forwards 95 IRQ lines to av-cam. |
 | [E1851](1851-avcam-yc-coring-layout-and-order.md) | 2026-11-29 | Two YC coring paths copy band-dependent fields and sum partial values. Their caller orders two independent triples and caps them at 511. |
 | [E1852](1852-avcam-ydet-cumulative-window-score.md) | 2026-11-29 | The original YDET helper scores an inclusive window of cumulative luminance counts against two Q8 thresholds. The verified score ranges from zero to 256. |
 | [E1853](1853-avcam-still-extent-and-face-records.md) | 2026-11-29 | Ten Still geometry selectors set dimensions and alignment. A separate FACE routine packs selected geometry fields into 24-byte records. |
