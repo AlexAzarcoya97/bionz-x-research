@@ -120,6 +120,10 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1845",
+  "E1844",
+  "E1843",
+  "E1842",
   "E1833",
   "E1832",
   "E1837",
@@ -962,6 +966,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores."
 evidence = ["E1837"]
+
+[[claim]]
+id = "C104"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three local contracts in the original frame-distortion code establish Q10 axis ratios and signed rounding, inclusive rectangle extents with a minimum, and corner ordering around unsigned image midpoints. The offline checks cover 36 point, 49 extent and 16 corner fixtures."
+evidence = ["E1842"]
+
+[[claim]]
+id = "C105"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The subject-box helper uses proportional trimming and even width. A second helper assembles the FACE working record. A separate interior slice rescales centers and extents. Ninety-five native returns and 100 interior stops verify 1,560 ordered stores."
+evidence = ["E1843"]
+
+[[claim]]
+id = "C106"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Twenty-four bounded original EC metering cases verify the four coordinate-cap calls, the resulting rectangle and the accepted strict ordering after clipping. Earlier selection and later metering use remain open."
+evidence = ["E1844"]
+
+[[claim]]
+id = "C107"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original timecode reports pass the zero-extended frame, second, minute and hour bytes from a staged record. The same four distinct formats carry both TCUB and RG. Twelve checks establish operand routing at logger entry."
+evidence = ["E1845"]
 
 [[frontier]]
 id = "F01"

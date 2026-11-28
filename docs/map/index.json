@@ -726,6 +726,22 @@
       ],
       "inactive_claims": []
     },
+    "img.frame-geometry": {
+      "area": "imaging-pipeline",
+      "name": "Frame coordinates for distortion, subject detection, and exposure metering",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "FC/Alg/fc_alg_distortion.cpp"
+      ],
+      "anchor": "imaging-pipeline.md#img-frame-geometry",
+      "active_claims": [
+        "C37",
+        "C38",
+        "C39"
+      ],
+      "inactive_claims": []
+    },
     "img.detail-psf": {
       "area": "imaging-pipeline",
       "name": "Debayer, dcv_psf / spica and detail stages",
@@ -1825,7 +1841,11 @@
         "C96",
         "C97",
         "C98",
-        "C99"
+        "C99",
+        "C104",
+        "C105",
+        "C106",
+        "C107"
       ],
       "inactive_claims": [
         "R06",
@@ -12526,6 +12546,63 @@
         "status": "verified-offline"
       }
     ],
+    "E1842": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C37",
+        "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C104",
+        "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1843": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C38",
+        "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C105",
+        "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1844": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C39",
+        "file": "1844-avcam-exposure-metering-coordinate-caps.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C106",
+        "file": "1844-avcam-exposure-metering-coordinate-caps.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1845": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C107",
+        "file": "1845-avcam-shared-timecode-report-fields.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15917,6 +15994,21 @@
     ],
     "1837-avcam-q8-color-gain-and-coefficient-rounding.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1842-avcam-local-distortion-coordinate-arithmetic.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1843-avcam-subject-box-trim-and-face-working-geometry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1844-avcam-exposure-metering-coordinate-caps.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1845-avcam-shared-timecode-report-fields.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
