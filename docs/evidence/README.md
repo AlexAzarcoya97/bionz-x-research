@@ -50,6 +50,8 @@ snapshot or its recorded test count.
 | [E1824](1824-avcam-region-scale-halfwords.md) | 2026-11-29 | An original region calculation stores two halfwords and rounds its scaled product to binary32 before integer conversion. |
 | [E1818](1818-avcam-subject-frame-extent-scaling-and-ratios.md) | 2026-11-29 | Two original subject-frame functions scale a centered rectangle and compute percentage ratios, including zero reference extents. |
 | [E1817](1817-avcam-dual-cell-crop-and-aspect-height.md) | 2026-11-29 | Three original still-image functions establish crop input selection, aspect height arithmetic and reads from a populated size table. |
+| [E1822](1822-avcam-timecode-and-frame-report-fields.md) | 2026-11-29 | Three original single-format tags establish the argument widths, order and local reporting paths for timecode and frame metadata. |
+| [E1821](1821-avcam-recording-level-report.md) | 2026-11-29 | An original audio report receives separate channel and level bytes through two verified caller windows. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |

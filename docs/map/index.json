@@ -1808,6 +1808,8 @@
         "C83",
         "C84",
         "C89"
+        "C86",
+        "C87"
       ],
       "inactive_claims": [
         "R06",
@@ -12350,6 +12352,21 @@
         "kind": "claim",
         "id": "C89",
         "file": "1824-avcam-region-scale-halfwords.md",
+    "E1821": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C86",
+        "file": "1821-avcam-recording-level-report.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1822": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C87",
+        "file": "1822-avcam-timecode-and-frame-report-fields.md",
         "status": "verified-offline"
       }
     ],
@@ -15679,6 +15696,10 @@
       "qemu-a6400"
     ],
     "1824-avcam-region-scale-halfwords.md": [
+    "1821-avcam-recording-level-report.md": [
+      "qemu-a6400"
+    ],
+    "1822-avcam-timecode-and-frame-report-fields.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

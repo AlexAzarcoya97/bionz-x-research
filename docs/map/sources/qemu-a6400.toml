@@ -133,6 +133,8 @@ records = [
   "E1824",
   "E1818",
   "E1817",
+  "E1822",
+  "E1821",
   "E1802",
   "E1801",
   "E1800",
@@ -852,6 +854,19 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A bounded region-construction window preserves one input halfword and scales another word before storing its low halfword. Forty-eight normal dimension and scale combinations verify 144 native stores. Four cases distinguish binary32 product rounding before truncation."
 evidence = ["E1824"]
+[[claim]]
+id = "C86"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ADF recording-level prefix writes a state word, then reads separate unsigned channel and level bytes for its report. Ninety cases verify the prefix and two original caller windows through the reporting call."
+evidence = ["E1821"]
+
+[[claim]]
+id = "C87"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original timecode mismatch report prints a separate current word, the twin-sequence report forwards eight unsigned bytes and one signed byte, and the frame-start report takes two full-width words. The 171 native fixtures verify all three single-format tag paths up to their reporters."
+evidence = ["E1822"]
 
 [[frontier]]
 id = "F01"
