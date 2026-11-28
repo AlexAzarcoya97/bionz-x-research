@@ -2008,8 +2008,8 @@
         "handler": "0x63bdf205",
         "checker": "0x63bd9041",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_E_TELECON [%d]. Writes 1-byte Boolean payload[+0x08] != 0 to 0x64407d78. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2086,8 +2086,8 @@
         "handler": "0x63bdca01",
         "checker": "0x63bd9151",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_AUTO_FRAMING_MODE[%d]. Writes 4-byte input byte +0x8 at 0x64408464. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2554,8 +2554,8 @@
         "handler": "0x63bdf685",
         "checker": "0x63bd9d9d",
         "flag": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "SET_VIEW_ANGLE_TYPE[%d]. Writes 4-byte input byte +0x8 at 0x64408388. Stops before unresolved original callee 0x63bdf5e8. Result and downstream effects open. Wire checker and state consumers are outside this mapping. The clear-log run stops at 0x63bdf5e8, outside the selected handler window. Keep LOCATED and avoid asserting view-angle application. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3256,8 +3256,8 @@
         "handler": "0x63bdb825",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_SET_STEADYSHOT_HIGH[%d]. Writes 4-byte constant 0 at 0x6440853c. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. Despite the SteadyShot label, the handler reads no request payload and writes the constant zero. Do not report a selected high stabilization mode. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
