@@ -1449,8 +1449,8 @@
         "handler": "0x63bdd4c9",
         "checker": "0x63bd870d",
         "flag": 0,
-        "state": "DECOMPILED",
-        "notes": "SET_S1AF: u32@0x64408148=u8le(payload+0x8). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "state": "SPEC_READY",
+        "notes": "Direct policy 1/0 with log-control bit 4 clear: marker 1 compares u32@0x64408148 with u8(message+0x8), mismatch calls 0x6393ff0c with format 0x63f7fdcc, name 0x63f867a2, current and request. Setter writes u32@0x64408148=u8le(message+0x8). handler logger 0x63bdd4ea uses 0x63f83f37 only with log bit 0 set. Log-clear return r0=1. completion writes follow row flag, post gate and task. Replay stops at the first original logger call before service execution. (E0772)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1488,8 +1488,8 @@
         "handler": "0x63bdd391",
         "checker": "0x63bd87a9",
         "flag": 0,
-        "state": "DECOMPILED",
-        "notes": "SET_DEFOCUS_CONTROL: u32@0x6440814c=u8le(payload+0x8). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "state": "SPEC_READY",
+        "notes": "Direct policy 1/0 with log-control bit 4 clear: marker 1 compares u32@0x6440814c with u8(message+0x8), mismatch calls 0x6393ff0c with format 0x63f7fe76, name 0x63f86459, current and request. Setter writes u32@0x6440814c=u8le(message+0x8). handler logger 0x63bdd3b2 uses 0x63f83ea8 only with log bit 0 set. Log-clear return r0=1. completion writes follow row flag, post gate and task. Replay stops at the first original logger call before service execution. (E0772)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1566,8 +1566,8 @@
         "handler": "0x63bdd1a9",
         "checker": "0x63bd88ed",
         "flag": 0,
-        "state": "DECOMPILED",
-        "notes": "SET_NO_LENS_RELEASE_MODE: u32@0x6440816c=u8le(payload+0x8). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "state": "SPEC_READY",
+        "notes": "Direct policy 1/0 with log-control bit 4 clear: marker 1 compares u32@0x6440816c with u8(message+0x8), mismatch calls 0x6393ff0c with format 0x63f7fff0, name 0x63f86140, current and request. Setter writes u32@0x6440816c=u8le(message+0x8). handler logger 0x63bdd1ca uses 0x63f83ddc only with log bit 0 set. Log-clear return r0=1. completion writes follow row flag, post gate and task. Replay stops at the first original logger call before service execution. (E0772)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1605,8 +1605,8 @@
         "handler": "0x63bdd0f5",
         "checker": "0x63bd8989",
         "flag": 0,
-        "state": "DECOMPILED",
-        "notes": "CHANGE_AF_MF_MODE: u32@0x64408164=u8le(payload+0x8). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "state": "SPEC_READY",
+        "notes": "Direct policy 1/0 with log-control bit 4 clear: marker 1 compares u32@0x64408164 with u8(message+0x8), mismatch calls 0x6393ff0c with format 0x63f800b5, name 0x63f8632e, current and request. Setter writes u32@0x64408164=u8le(message+0x8). handler logger 0x63bdd116 uses 0x63f83d81 only with log bit 0 set. Log-clear return r0=1. completion writes follow row flag, post gate and task. Replay stops at the first original logger call before service execution. (E0772)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
