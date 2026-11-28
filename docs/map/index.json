@@ -14737,6 +14737,9 @@
     "0763-qemu-f290-captured-value.md": [
       "qemu-a6400"
     ],
+    "0764-avcam-2a-statecache-cdiag-seqid-pmv-located.md": [
+      "qemu-a6400"
+    ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
     ],
