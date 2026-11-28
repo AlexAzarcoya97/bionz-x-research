@@ -31,8 +31,8 @@
       {
         "tag": "CODEC_DIAG",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "CodecDiagLog.cpp (0x63e9ed26) printf-style log wrappers 0x6362f6a0 (line 0x3c; 187 BL sites, 78 callers) and 0x6362f700 (line 0x2a; 57 sites, 40 callers); both gate on 0x63c144fa, format into 256 B with 0x63abea24 and emit '[CODEC_DIAG]: %s' (0x63e9ed15, PIC sites 0x6362f6b8/0x6362f718) via 0x63d5acec and 0x63d5ad58 (E0788)",
         "auto": {
           "domain": "2D"
         }
@@ -157,8 +157,8 @@
       {
         "tag": "SFR_ERR_NOTREADY",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "[SFRA] updateSaResult not-ready check: handle 0xFFFF logs the string (PIC sites 0x63a84b76 in 0x63a84b68, 0x63a88778 in 0x63a88758) through stub 0x63c154f4 (returns 0, 7018 indexed call edges) and returns 8; otherwise 0x4c-byte saInfo move; 0x63a88758 sole caller 0x63a887d2 (site 0x63a8894a), 0x63a84b68 no direct caller (E0788)",
         "auto": {
           "domain": "2D"
         }
@@ -166,8 +166,8 @@
       {
         "tag": "SFRa",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "[SFRa] ERROR helper 0x63a85488 (err, file, line): when err != 0 tail-calls stub 0x63c154f4 with the string (PIC site 0x63a85496); 40 BL sites from 15 callers in the SFRA scalar infra 0x63a81cb4..0x63a862ec (E0788)",
         "auto": {
           "domain": "2D"
         }
@@ -205,7 +205,7 @@
         "page": "0xf303a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Scanner false positive, not an MMIO access (E0788): the indexed 'load' at 0x63a7f168 is pool word 0x4e7c decoded as ldr; 0xf303a902 is code bytes 'add r1,sp,#8' plus a BL prefix at 0x63a7f35c in 0x63a7f308. State kept for a reviewed false-positive policy",
         "auto": {
           "domain": "2D"
         }
@@ -214,7 +214,7 @@
         "page": "0xf303f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Scanner false positive, not an MMIO access (E0788): the indexed 'load' at 0x6393bd28 is PIC offset 0x00af49ac in the pool of 0x6393b408; 0xf303fa0c is 'lsl.w r3,ip,r3' at 0x6393bfdc (also 0x6393d4a4, 0x63acc3e8). State kept for a reviewed false-positive policy",
         "auto": {
           "domain": "2D"
         }
@@ -222,8 +222,8 @@
       {
         "page": "0xf3040000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Register block named PRC in the QEMU model (E0761). All 20 literal-pool words (16x 0xf3040100 at 0x63779688..0x63779758, 4x 0xf3040000 at 0x637797c4..0x637797f4; no movt 0xf304) belong to 20 accessors inside 0x63779680..0x637797f4 (six interleaved ones use 0xf3041200/0xf3041280, another page) reached via wrappers 0x63cd5f02..0x63cd60b6: +0x000/+0x004/+0x008 low nibble, +0x100 write, +0x108 bit 0/16, +0x110 bit 0, +0x11c, +0x120 bits 9:0/23:16, +0x124..+0x13c. Stop 0x637794a0 writes 0 to +0x100 then polls +0x110 until 0 (E0788)",
         "auto": {
           "domain": "2D"
         }

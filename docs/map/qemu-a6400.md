@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 67 of 185 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 186 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -229,7 +229,7 @@ Do not rely on:
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (185 files)
+## Record index (186 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -366,6 +366,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0785](../evidence/0785-qemu-f01-wbi-playback-capture-and-movie-flows.md) | 2026-11-26 | QEMU `sony-a6400` WBI Media Flow Runner, Unit Verification, and Packaged-Input `ObjCntMgr` `LOAD_EVT` Boundary | yes | Status: superseded by E0786 (renumbered from E0716/E0767 to avoid ID collisions on main) / Disassembly correction on `SendFsysCommand` / `SendGpsCommand`:** Static disassembly of `libObj.so` (`0x89f40c` -> `0x8abe48`) shows `SendFsysCommand : [00011002]` and `SendGpsCommand : [00000004]` are normal command-dis |
 | [E0786](../evidence/0786-qemu-f01-packaged-fsys-media-flows.md) | 2026-11-28 | QEMU F01: All 4 Interactive Stock WBI Media Flows on Packaged ILCE-6400 2.00 Inputs | yes | Claim:** All four interactive stock WBI media flows (`2a` playback, `2b` `Setup5 -> Format`, `2c` still capture + fresh-restart reopen, and `2d` `XAVC S` movie recording) pass offline in QEMU `sony-a6400` on reproducible |
 | [E0787](../evidence/0787-avcam-2d-ratecontrol-rc-rch-rcv-located.md) | 2026-11-28 | `av-cam.bin` shard 2D: `RATECONTROL`, `RC`, `RCH` and `RCV` tags located |  |  |
+| [E0788](../evidence/0788-avcam-2d-prc-block-and-sfra-diagnostic-tags-located.md) | 2026-11-28 | `av-cam.bin` shard 2D: PRC register block, `CODEC_DIAG`, `SFR_ERR_NOTREADY` and `SFRa` located; two scanner false-positive pages recorded |  |  |
 | [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) |  | Compound imaging and lens correction |  | Five earlier lens correction prefixes share the original policy helper at / write one word before calling it. Lens Correction Data writes four. |
 | [E1784](../evidence/1784-avcam-rectangle-and-fill-diagnostics.md) |  | Image rectangle and fill diagnostics |  |  |
 | [E1785](../evidence/1785-avcam-manual-restoration-and-recall.md) |  | Manual restoration and memory-recall settings |  |  |
