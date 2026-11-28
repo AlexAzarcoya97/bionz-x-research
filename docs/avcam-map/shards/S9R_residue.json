@@ -821,8 +821,8 @@
       {
         "tag": "ExtNdMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExtNdMode (0x40b7) compares u32 at 0x64407e60 with u8 at message+0x08 at 0x63bd91e4. Equality branches to 0x63bd91f8. With marker 1, mismatch reaches the original logger with format 0x63f80b8f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -1829,8 +1829,8 @@
       {
         "tag": "PushAutoIrisMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPushAutoIrisMode (0x40be) compares u32 at 0x64407ed8 with u8 at message+0x08 at 0x63bd92e0. Equality branches to 0x63bd92f4. With marker 1, mismatch reaches the original logger with format 0x63f80c7c, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2702,8 +2702,8 @@
       {
         "tag": "auto_framing_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAutoFramingMode (0x40b5) compares u32 at 0x64408464 with u8 at message+0x08 at 0x63bd9164. Equality branches to 0x63bd9178. With marker 1, mismatch reaches the original logger with format 0x63f80b09, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3386,8 +3386,8 @@
       {
         "tag": "enter_key_on",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetEnterKeyOn (0x40b3) compares u32 at 0x64407dd0 with u8 at message+0x08 at 0x63bd90fc. Equality branches to 0x63bd9110. With marker 1, mismatch reaches the original logger with format 0x63f80a92, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4025,8 +4025,8 @@
       {
         "tag": "movrec_mode_req",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetMovieRecMode (0x40b0) compares u32 at 0x64407d54 with u8 at message+0x08 at 0x63bd9094. Equality branches to 0x63bd90a8. With marker 1, mismatch reaches the original logger with format 0x63f80a20, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4268,8 +4268,8 @@
       {
         "tag": "s1_key_on",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetS1KeyOn (0x40b2) compares u32 at 0x64407dcc with u8 at message+0x08 at 0x63bd90c8. Equality branches to 0x63bd90dc. With marker 1, mismatch reaches the original logger with format 0x63f80a5c, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4547,8 +4547,8 @@
       {
         "tag": "smile_shutter_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSmileShutterMode (0x40ad) compares u32 at 0x64407d10 with u8 at message+0x08 at 0x63bd8fec. Equality branches to 0x63bd9000. With marker 1, mismatch reaches the original logger with format 0x63f809a7, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5024,8 +5024,8 @@
       {
         "tag": "uc_ManualExposureMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetManualExposureMode (0x40ac) compares u8 at 0x64407ed4 with u8 at message+0x08 at 0x63bd8fb8. Equality branches to 0x63bd8fcc. With marker 1, mismatch reaches the original logger with format 0x63f80965, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5222,8 +5222,8 @@
       {
         "tag": "ul_direct_zoom_mag",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetDirectZoom (0x40b9) compares u32 at 0x644083a0 with u32 at message+0x08 at 0x63bd922a. Equality branches to 0x63bd923e. With marker 1, mismatch reaches the original logger with format 0x63f80bc5, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
