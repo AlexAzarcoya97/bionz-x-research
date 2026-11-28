@@ -38,10 +38,10 @@ _REAR_PANEL_MOD = None
 
 
 def _load_rear_panel():
-    """Load qemu-a6400/tools/rear_panel.py without leaving sys.path mutated."""
+    """Load emulators/qemu-a6400/tools/rear_panel.py without leaving sys.path mutated."""
     global _REAR_PANEL_MOD
     if _REAR_PANEL_MOD is None:
-        rp_path = PROJECT_ROOT / 'qemu-a6400/tools/rear_panel.py'
+        rp_path = PROJECT_ROOT / 'emulators/qemu-a6400/tools/rear_panel.py'
         tools_dir = str(rp_path.parent)
         spec = importlib.util.spec_from_file_location('a6400_rear_panel', rp_path)
         if spec is None or spec.loader is None:
@@ -67,7 +67,7 @@ def _resolve_data_dir(data_dir: Path | None) -> Path:
         val = os.environ.get(var)
         if val:
             return Path(val).resolve()
-    return (PROJECT_ROOT / 'qemu-a6400/data').resolve()
+    return (PROJECT_ROOT / 'emulators/qemu-a6400/data').resolve()
 
 
 def build_high_contrast_jpeg(width: int = 640, height: int = 480) -> bytes:
@@ -333,7 +333,7 @@ class WbiQemuSession:
             self._stdout_f = open(self.out_dir / 'stdout.log', 'wb')
             self._stderr_f = open(self.out_dir / 'stderr.log', 'wb')
             self.proc = subprocess.Popen(
-                ['bash', str(PROJECT_ROOT / 'qemu-a6400/run.sh')],
+                ['bash', str(PROJECT_ROOT / 'emulators/qemu-a6400/run.sh')],
                 env=env,
                 stdout=self._stdout_f,
                 stderr=self._stderr_f,

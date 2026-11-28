@@ -24,32 +24,32 @@ A6400_SHIM_RANGE = (0x05662000, 0x05663000)
 A6400A_SHIM_RANGE = (0x05D76000, 0x05D77000)
 
 MLV2_RELEASE_REPO = "ivica00/bionz-x-research"
-MLV2_RELEASE_TAG = "mlv2-layout-build-4"
+MLV2_RELEASE_TAG = "mlv2-layout-build-5"
 MLV2_RELEASE_BASE_URL = f"https://github.com/{MLV2_RELEASE_REPO}/releases/download/{MLV2_RELEASE_TAG}"
 MLV2_RELEASE_ASSETS: dict[str, dict[str, object]] = {
     "build.json": {
-        "size": 1018,
-        "sha256": "c3edf987e026e56a0f7b9b15ce6c1684419768acda6b5cf6eaefd4c35587cd3e",
+        "size": 1036,
+        "sha256": "c33fe2868f502f18efd34cce1ad922f207e68a8d1f86dcf6110ad8b7a73b1166",
         "url": f"{MLV2_RELEASE_BASE_URL}/build.json",
     },
     "core.bin": {
-        "size": 7852,
-        "sha256": "f58335566dd7f26552ca3e05b0fbf8407406b4fbd6354bde4e38d1bc5ee971ab",
+        "size": 11136,
+        "sha256": "58a35fa1d13169d40a636911d2ecfb18d9d6cb95ec22ebae3509147691a2fcc2",
         "url": f"{MLV2_RELEASE_BASE_URL}/core.bin",
     },
     "mlv2.req": {
-        "size": 1124,
-        "sha256": "99d255c58dc8547b38e1c2a835f122fa88f28a86666e11384b25187b25512f85",
+        "size": 1136,
+        "sha256": "02dd9b7d2319674d8d4874c067b73dde0ecaf6614830215361c1ae69f91e2e10",
         "url": f"{MLV2_RELEASE_BASE_URL}/mlv2.req",
     },
     "mlv2_guard_arm": {
-        "size": 692532,
-        "sha256": "740c480cbd676a128fafa728a6b8396d33662a0fff9166505b076e589b3436c7",
+        "size": 692700,
+        "sha256": "ff42c9a8462c403d0cd32f1dc38cec217e49e579b478493ce1ee3596fe09dc36",
         "url": f"{MLV2_RELEASE_BASE_URL}/mlv2_guard_arm",
     },
     "shim.bin": {
-        "size": 1000,
-        "sha256": "87b9f1c546c375fd4ea22048b53d8131003d4a6ad362f243ea25367f569bd5fc",
+        "size": 1008,
+        "sha256": "bdd1ae95fd7fbfd0a95190d41250055808f2675b03ee28f1e8d026998c28a2a6",
         "url": f"{MLV2_RELEASE_BASE_URL}/shim.bin",
     },
 }
@@ -66,6 +66,26 @@ ARRIVEDERCI_V5_ASSET: dict[str, object] = {
 def is_frozen() -> bool:
     """Return True when running inside a PyInstaller bundle."""
     return bool(getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"))
+
+
+class BundledAssetError(RuntimeError):
+    """A file that the standalone build must ship is missing or fails its pinned hash."""
+
+    def __init__(self, name: str, detail: str = "") -> None:
+        message = f"Bundled {name} is missing or damaged. Reinstall the Mod Manager."
+        if detail:
+            message = f"{message} ({detail})"
+        super().__init__(message)
+        self.asset = name
+
+
+def offline_only() -> bool:
+    """Return True when the app must never download anything (the standalone frozen build).
+
+    Every runtime asset ships inside the installer, so frozen builds verify bundled files
+    and fail closed instead of fetching replacements from the network.
+    """
+    return is_frozen()
 
 
 def bundle_root() -> Path:
@@ -162,6 +182,8 @@ def ensure_pmca(
     existing = find_pmca_dir(root=root, data_dir=data_dir)
     if existing is not None:
         return existing
+    if offline_only():
+        raise BundledAssetError("Sony-PMCA-RE")
     target_root = Path(data_dir) if is_frozen() and data_dir is not None else repo_root(root)
     if fetcher is None:
         return ensure_pmca_on_path(root=target_root)
@@ -441,6 +463,8 @@ def ensure_mlv2_release(
             existing = target.read_bytes()
             if len(existing) == expected_size and _sha256_bytes(existing) == expected_sha:
                 continue
+        if offline_only():
+            raise BundledAssetError(f"Mod Loader v2 ({MLV2_RELEASE_TAG}/{filename})")
         if progress_cb:
             progress_cb(f"Downloading {MLV2_RELEASE_TAG}/{filename}...")
         raw = dl(str(meta["url"]))
@@ -493,6 +517,8 @@ def ensure_arrivederci_v5(
     existing = find_arrivederci_v5(root=base_root, data_dir=d_dir)
     if existing is not None:
         return existing
+    if offline_only():
+        raise BundledAssetError("Arrivederci v5 (Arrivederci.mod)")
 
     if progress_cb:
         progress_cb(f"Downloading {MLV2_RELEASE_TAG}/Arrivederci.mod (v5)...")
@@ -593,6 +619,8 @@ def prepare_tools(
     """Download/verify PMCA, USB debugger binaries, official MLv2 release, and Arrivederci v5."""
     base_root = repo_root(root)
     d_dir = user_data_dir(data_dir, root=base_root)
+    if offline_only():
+        return verify_bundled_tools(root=base_root, data_dir=d_dir, progress_cb=progress_cb, target_id=target_id)
     if progress_cb:
         progress_cb("Ensuring Sony-PMCA-RE is available...")
     ensure_pmca(root=base_root, data_dir=d_dir, fetcher=fetcher)
@@ -614,6 +642,35 @@ def prepare_tools(
         progress_cb(f"Ensuring official Arrivederci v5 ({MLV2_RELEASE_TAG})...")
     ensure_arrivederci_v5(root=base_root, data_dir=d_dir, fetcher=fetcher, progress_cb=progress_cb)
     return get_toolchain_status(root=base_root, data_dir=d_dir, target_id=target_id)
+
+
+def verify_bundled_tools(
+    *,
+    root: Path | None = None,
+    data_dir: Path | None = None,
+    bundle_dir: Path | None = None,
+    progress_cb: Callable[[str], None] | None = None,
+    target_id: str = "ilce_6400",
+) -> dict[str, object]:
+    """Verify every bundled tool against its pinned hash without any network access.
+
+    Raises ``BundledAssetError`` naming the first missing or damaged component.
+    """
+    if progress_cb:
+        progress_cb("Verifying bundled tools (offline)...")
+    status = get_toolchain_status(root=root, data_dir=data_dir, bundle_dir=bundle_dir, target_id=target_id)
+    if not status["pmca"]["ready"]:
+        raise BundledAssetError("Sony-PMCA-RE")
+    payloads = status["debugger_payloads"]
+    if not payloads["ready"]:
+        bad = [f"{f['name']}: {f['error'] or 'missing'}" for f in payloads["files"] if not f["verified"]]
+        raise BundledAssetError("USB debugger payloads", "; ".join(bad))
+    if not status["mlv2"].get("available"):
+        raise BundledAssetError(f"Mod Loader v2 ({MLV2_RELEASE_TAG})", str(status["mlv2"].get("error") or ""))
+    if not status["arrivederci_v5"]["ready"]:
+        raise BundledAssetError("Arrivederci v5 (Arrivederci.mod)")
+    status["offline_only"] = True
+    return status
 
 
 def get_toolchain_status(
@@ -640,6 +697,7 @@ def get_toolchain_status(
     v5_path = find_arrivederci_v5(root=base_root, data_dir=d_dir, bundle_dir=bundle_dir)
     return {
         "frozen": is_frozen(),
+        "offline_only": offline_only(),
         "pmca": {
             "ready": pmca_path is not None,
             "path": str(pmca_path) if pmca_path else None,

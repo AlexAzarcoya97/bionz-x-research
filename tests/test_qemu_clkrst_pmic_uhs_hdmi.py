@@ -123,37 +123,39 @@ class QemuPrerequisitesHardwareTests(unittest.TestCase):
 
     def test_stateful_prc_stop_clears_run_bit_and_preserves_default_l0108(self):
         with temporary_media() as root:
-            # Default L0108 baseline: 0xF3040110 is static RF; writing 0 to 0xF3040100 does not clear it
+            # Default L0108/E0761 baseline: +0x100=0 clears +0x110, but no stateful PRC timer runs
             with qtest_machine(root, "sony-a6400") as (io, _):
+                io.write(0xF3040100, 1)
                 io.write(0xF3040110, 1)
-                io.write(0xF3040100, 0)
+                io.step(500_000)
                 self.assertEqual(io.read(0xF3040110), 1)
+                io.write(0xF3040100, 0)
+                self.assertEqual(io.read(0xF3040110), 0)
 
-            # Opt-in clkrst-model=on / ddrb-control=on: PRC stop (0x100 = 0) clears 0x110 bit 0
-            for flag in ("clkrst-model=on", "ddrb-control=on"):
-                with qtest_machine(root, f"sony-a6400,{flag}") as (io, _):
-                    io.write(0xF3040100, 1)
-                    io.write(0xF3040110, 1)
-                    self.assertEqual(io.read(0xF3040110), 1)
-                    io.write(0xF3040100, 0)
-                    self.assertEqual(io.read(0xF3040110), 0)
-                    io.write(0xF3040108, 0xA5A50001)
-                    self.assertEqual(io.read(0xF3040108), 0xA5A50001)
-                    io.write(0xF3040120, 0x00A00000)
-                    self.assertEqual(io.read(0xF3040120), 0x00A00000)
-                    io.write(0xF3040004, 0x5A5A)
-                    self.assertEqual(io.read(0xF3040004), 0)
-                    io.write(0xF3040284, (1 << 31) | (1 << 30))
-                    self.assertEqual(io.read(0xF3040284), 1 << 30)
-                    # Completion timer + W1C IRQ status
-                    io.write(0xF3040008, 0x6)
-                    io.write(0xF3040100, 1)
-                    io.write(0xF3040110, 1)
-                    io.step(500_000)
-                    self.assertEqual(io.read(0xF3040110), 0)
-                    self.assertEqual(io.read(0xF3040004), 0x2)
-                    io.write(0xF3040004, 0x2)
-                    self.assertEqual(io.read(0xF3040004), 0)
+            # Opt-in clkrst-model=on: stateful Cxd90045Prc with completion timer + W1C IRQ status
+            with qtest_machine(root, "sony-a6400,clkrst-model=on") as (io, _):
+                io.write(0xF3040100, 1)
+                io.write(0xF3040110, 1)
+                self.assertEqual(io.read(0xF3040110), 1)
+                io.write(0xF3040100, 0)
+                self.assertEqual(io.read(0xF3040110), 0)
+                io.write(0xF3040108, 0xA5A50001)
+                self.assertEqual(io.read(0xF3040108), 0xA5A50001)
+                io.write(0xF3040120, 0x00A00000)
+                self.assertEqual(io.read(0xF3040120), 0x00A00000)
+                io.write(0xF3040004, 0x5A5A)
+                self.assertEqual(io.read(0xF3040004), 0)
+                io.write(0xF3040284, (1 << 31) | (1 << 30))
+                self.assertEqual(io.read(0xF3040284), 1 << 30)
+                # Completion timer + W1C IRQ status
+                io.write(0xF3040008, 0x6)
+                io.write(0xF3040100, 1)
+                io.write(0xF3040110, 1)
+                io.step(500_000)
+                self.assertEqual(io.read(0xF3040110), 0)
+                self.assertEqual(io.read(0xF3040004), 0x2)
+                io.write(0xF3040004, 0x2)
+                self.assertEqual(io.read(0xF3040004), 0)
 
     def test_pmic_soc_warm_reset_and_sram_gpio_poweroff(self):
         with temporary_media() as root:

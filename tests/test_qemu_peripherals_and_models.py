@@ -58,7 +58,7 @@ EXPECTED_BODY_MAP = {
 
 
 def _load_rear_panel_module():
-    tools_dir = PROJECT_ROOT / "qemu-a6400/tools"
+    tools_dir = PROJECT_ROOT / "emulators/qemu-a6400/tools"
     if str(tools_dir) not in sys.path:
         sys.path.insert(0, str(tools_dir))
     spec = importlib.util.spec_from_file_location(
@@ -77,7 +77,7 @@ class HostContractParityTests(unittest.TestCase):
         registered_ids = set(DEFAULT_REGISTRY.ids())
         self.assertEqual(registered_ids, set(EXPECTED_BODY_MAP.keys()))
 
-        c_src = (PROJECT_ROOT / "qemu-a6400/qemu-overlay/hw/arm/sony_a6400.c").read_text(
+        c_src = (PROJECT_ROOT / "emulators/qemu-a6400/qemu-overlay/hw/arm/sony_a6400.c").read_text(
             encoding="utf-8"
         )
         for tid, (mname, _, _, _, _) in EXPECTED_BODY_MAP.items():
@@ -121,6 +121,32 @@ class HostContractParityTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             rp.send_touch_event(qmp, "pinch", 0.5, 0.5)
+
+    def test_touch_int_repeat_property_and_asserted_only_timer(self):
+        src = (PROJECT_ROOT / "emulators/qemu-a6400/qemu-overlay/hw/misc/cxd90045_touch.c").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            'DEFINE_PROP_UINT32("int-repeat-ms", Cxd90045TouchState, int_repeat_ms, 10)',
+            src,
+        )
+        self.assertIn("device_class_set_props(dc, touch_props);", src)
+
+        def body(header):
+            self.assertIn(header, src)
+            return src.split(header, 1)[1].split("\n}", 1)[0]
+
+        arm = body("static void touch_int_repeat_arm")
+        self.assertIn("!touch_line_asserted(s)", arm)
+        self.assertIn("timer_mod", arm)
+        sync = body("static void touch_input_sync")
+        self.assertIn("touch_update_int_line(s, true)", sync)
+        self.assertIn("touch_int_repeat_arm(s)", sync)
+        prepare = body("static void touch_prepare_burst")
+        self.assertIn("touch_line_asserted(s)", prepare)
+        self.assertIn("touch_int_repeat_stop(s)", prepare)
+        reset = body("static void touch_reset")
+        self.assertIn("touch_int_repeat_stop(s)", reset)
 
 
 class _QTestQmpHarness(unittest.TestCase):
@@ -742,7 +768,7 @@ class SubmicroSyntheticPreflightTests(unittest.TestCase):
     """Verify run.sh preflight rules for SUBMICRO_SYNTHETIC=1."""
 
     def test_submicro_synthetic_rejects_conflicting_fixture_vars(self):
-        run_sh = PROJECT_ROOT / "qemu-a6400/run.sh"
+        run_sh = PROJECT_ROOT / "emulators/qemu-a6400/run.sh"
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             run_dir = root / "not-staged"
