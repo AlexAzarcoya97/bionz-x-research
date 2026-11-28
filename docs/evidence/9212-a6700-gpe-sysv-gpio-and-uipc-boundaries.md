@@ -318,6 +318,12 @@ adc-complete,gpio-model,crypt-window-wait`) compiles and boots to `/ #` at guest
 (`run-integration-smoke-1`, binary `370bdca5fed14a116654472844a0d4a191a3b564a5301510f0a7fb514e6ca982`);
 it is a wiring smoke, not a replacement for the per-model receipts above.
 
+The same set also builds from a **pristine QEMU 10.0.0 tarball** after the portable build-script
+fixes (no GNU `sed`/`nproc`, `--disable-pvg` for the macOS 27 SDK) and boots to `/ #` at guest
+5.382499 s (`run-integration-fresh-1`, binary
+`1445db50dd9e1b8a8a0e68c81f0c0efe25f4f5d3ae3345c1e3223e8769e146fc`). This validates the
+`install_machine.sh`/SDHCI patch chain on a clean tree, not just the pre-patched build tree.
+
 ## 10. Assumptions, failures and limits
 
 - The SYSV tick default is an explicit placeholder; the a6700 frame rate, the `+0x3c` unit and
