@@ -3217,8 +3217,8 @@
         "handler": "0x63bdb8e9",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_ZOOM_ASSIST_RANGE[%d]. Writes 4-byte input byte +0x8 at 0x64408530. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3230,8 +3230,8 @@
         "handler": "0x63bdb8a1",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_ZOOM_ASSIST_ZOOM_MODE[%d, %d]. Writes 4-byte input byte +0x8 at 0x64408534. Increments u8 0x64408538 modulo 256. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3243,8 +3243,8 @@
         "handler": "0x63bdb861",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_ZOOM_ASSIST_CANCEL[%d]. Uses no payload bytes. Increments u8 0x64408539 modulo 256. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
