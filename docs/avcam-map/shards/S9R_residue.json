@@ -2846,8 +2846,8 @@
       {
         "tag": "cap_crop_type",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Original APS-C and frame-size checkers recompute the local crop selector, compare its byte cache and log the exact cached and computed values under marker 1. (E1789)",
         "auto": {
           "domain": "9R"
         }
@@ -3341,8 +3341,8 @@
       {
         "tag": "e_apsc_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Original APS-C checker first compares the full current word to message +8 or forced zero, according to the dependent object fixture. (E1789)",
         "auto": {
           "domain": "9R"
         }
@@ -3359,8 +3359,8 @@
       {
         "tag": "e_set_img_frame_size",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Original frame-size checker first compares the full current word to message +8 or forced zero, according to the dependent object fixture. (E1789)",
         "auto": {
           "domain": "9R"
         }
@@ -11346,9 +11346,9 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56381,
+    "unmapped": 56379,
     "located": 12,
-    "decompiled": 388,
+    "decompiled": 390,
     "spec_ready": 1,
     "entry_points": []
   },
