@@ -83,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-28",
-      "evidence_span": "E9201-E9202, E9205-E9210"
+      "evidence_span": "E9201-E9202, E9205-E9211"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -1787,7 +1787,8 @@
         "C02",
         "C07",
         "C12",
-        "C19"
+        "C19",
+        "C20"
       ],
       "inactive_claims": [
         "C09"
@@ -1815,10 +1816,12 @@
         "C10",
         "C13",
         "C17",
-        "C18"
+        "C18",
+        "C22"
       ],
       "inactive_claims": [
-        "C11"
+        "C11",
+        "C21"
       ]
     },
     "qemu.a6700-liro": {
@@ -1842,10 +1845,12 @@
         "C14",
         "C15",
         "C16",
-        "C19"
+        "C19",
+        "C22"
       ],
       "inactive_claims": [
-        "C11"
+        "C11",
+        "C21"
       ]
     },
     "qemu.a6700-timer": {
@@ -1864,7 +1869,8 @@
       "active_claims": [
         "C06",
         "C07",
-        "C17"
+        "C17",
+        "C20"
       ],
       "inactive_claims": []
     },
@@ -12488,6 +12494,47 @@
         "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md"
       }
     ],
+    "E9211": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C20",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C21",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md",
+        "status": "refuted"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C22",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F05",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -15188,6 +15235,9 @@
       "qemu-a6700"
     ],
     "9210-a6700-gpe-service-chain-hwtimer-wait.md": [
+      "qemu-a6700"
+    ],
+    "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
