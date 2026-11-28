@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1837](1837-avcam-q8-color-gain-and-coefficient-rounding.md) | 2026-11-29 | Four original color routines establish Q8 gain composition, three-coefficient application, and two distinct rounded quotient results. |
 | [E1836](1836-avcam-encoder-bitrate-and-quality-fields.md) | 2026-11-29 | Two QoS formats and twelve OPTION formats locate the ordinary bit-rate and rate-control quality operands. |
 | [E1834](1834-avcam-signed-color-rounding-and-matrix-composition.md) | 2026-11-29 | Three ordinary fixed-point routines establish two signed division contracts and signed-halfword matrix composition. |
 | [E1831](1831-avcam-signed-frame-membership-sizing-and-placement.md) | 2026-11-29 | Four original methods in the signed-coordinate frame class have native membership, percentage scaling and placement evidence. |

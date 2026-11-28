@@ -709,7 +709,8 @@
         "C27",
         "C28",
         "C32",
-        "C33"
+        "C33",
+        "C34"
       ],
       "inactive_claims": []
     },
@@ -1820,7 +1821,8 @@
         "C93",
         "C94",
         "C97",
-        "C98"
+        "C98",
+        "C99"
       ],
       "inactive_claims": [
         "R06",
@@ -12487,6 +12489,22 @@
         "status": "verified-offline"
       }
     ],
+    "E1837": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C34",
+        "file": "1837-avcam-q8-color-gain-and-coefficient-rounding.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C99",
+        "file": "1837-avcam-q8-color-gain-and-coefficient-rounding.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15861,6 +15879,10 @@
       "qemu-a6400"
     ],
     "1836-avcam-encoder-bitrate-and-quality-fields.md": [
+      "qemu-a6400"
+    ],
+    "1837-avcam-q8-color-gain-and-coefficient-rounding.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

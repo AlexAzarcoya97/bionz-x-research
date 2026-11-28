@@ -19,6 +19,7 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1837",
   "E1834",
   "E1810",
   "E1814",
@@ -342,6 +343,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "Native signed 32-bit and 64-bit coefficient division rounds ties away from zero in the documented bias-safe domain. The matrix routine composes two signed halfword Q10 matrices, rounds ties toward positive infinity and writes nine signed words. The 399 calls include 729 ordered matrix stores."
 evidence = ["E1834"]
+
+[[claim]]
+id = "C34"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores."
+evidence = ["E1837"]
 
 [[frontier]]
 id = "F01"
