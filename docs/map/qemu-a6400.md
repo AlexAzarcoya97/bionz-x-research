@@ -8,6 +8,7 @@
 - **Deep review:** 65 of 149 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 65 of 151 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 65 of 150 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 149 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -224,6 +225,7 @@ Do not rely on:
 ## Record index (149 files)
 ## Record index (151 files)
 ## Record index (150 files)
+## Record index (149 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -399,3 +401,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1824](../evidence/1824-avcam-region-scale-halfwords.md) |  | Region halfwords and binary32 scaling |  | The replay uses the packaged ILCE-6400 v2.00 ORIL image, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index includes exact Thumb prologue `0x |
 | [E1821](../evidence/1821-avcam-recording-level-report.md) |  | Recording-level channel and level operands |  |  |
 | [E1822](../evidence/1822-avcam-timecode-and-frame-report-fields.md) |  | Timecode and frame report fields |  | in the raw image and the corrected Phase 0 index. The new tests |
+| [E1825](../evidence/1825-avcam-genlock-console-and-senser-packet.md) | 2026-11-29 | `av-cam.bin` shard 2B tags: the `GENLOCK` console interface and the `[MC][SENS]` Senser packet |  |  |
