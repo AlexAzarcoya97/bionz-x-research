@@ -452,8 +452,8 @@
       {
         "tag": "ColorGradingSW",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSharpnessGain (0x40f4) compares u32 at 0x64408450 with u8 at message+0x09 at 0x63bda49e. Equality branches to 0x63bda4b2. With marker 1, mismatch reaches the original logger with format 0x63f82414, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -1811,8 +1811,8 @@
       {
         "tag": "PictureEffectGammaForceOFF",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExGammaTableControl (0x40f0) compares u32 at 0x64407f0c with u8 at message+0x09 at 0x63bda3dc. Equality branches to 0x63bda3ec. With marker 1, mismatch reaches the original logger with format 0x63f82303, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3422,8 +3422,8 @@
       {
         "tag": "extVideoLightMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExtVideoLightMode (0x40fa) compares u32 at 0x64407f1c with u8 at message+0x08 at 0x63bda5d8. Equality branches to 0x63bda5ec. With marker 1, mismatch reaches the original logger with format 0x63f8254e, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3431,8 +3431,8 @@
       {
         "tag": "extVideoLightStatus",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExtVideoLightStatus (0x40f9) compares u32 at 0x64407f18 with u8 at message+0x08 at 0x63bda5a4. Equality branches to 0x63bda5b8. With marker 1, mismatch reaches the original logger with format 0x63f8250e, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3953,8 +3953,8 @@
       {
         "tag": "motion_shot_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetMotionShotMode (0x40fd) compares u32 at 0x64407d14 with u8 at message+0x08 at 0x63bda674. Equality branches to 0x63bda688. With marker 1, mismatch reaches the original logger with format 0x63f8260f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4214,8 +4214,8 @@
       {
         "tag": "procolor_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetProcolorMode (0x40f7) compares u32 at 0x6440847c with u8 at message+0x08 at 0x63bda570. Equality branches to 0x63bda584. With marker 1, mismatch reaches the original logger with format 0x63f824d4, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4367,8 +4367,8 @@
       {
         "tag": "sc_Sharpness_gain",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSharpnessGain (0x40f4) compares s8 at 0x6440844d with s8 at message+0x08 at 0x63bda488. Equality branches to 0x63bda498. With marker 1, mismatch reaches the original logger with format 0x63f823d6, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4601,8 +4601,8 @@
       {
         "tag": "ss_PictureControlEVShiftCont",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPictureControlEvShift (0x40f1) compares s16 at 0x64407f14 with s16 at message+0x08 at 0x63bda450. Equality branches to 0x63bda464. With marker 1, mismatch reaches the original logger with format 0x63f8238d, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5195,8 +5195,8 @@
       {
         "tag": "ul_ExGammaTablePointer",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExGammaTableControl (0x40f0) compares u32 at 0x64407f10 with u32 at message+0x0a at 0x63bda404. Equality branches to 0x63bda418. With marker 1, mismatch reaches the original logger with format 0x63f8234a, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
