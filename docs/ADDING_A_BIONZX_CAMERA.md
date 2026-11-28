@@ -106,8 +106,8 @@ for your body. It is not an installer compatibility test. A stock camera without
 verified access stops here; bootstrap, startup changes and even staging helpers
 in camera RAM require their own explicit scope.
 
-The `probes/` directory contains a freestanding ARMv7 reader and its build/receipt harness.
-Read [`probes/README.md`](../probes/README.md) before running it: it documents the exact
+The `research/probes/` directory contains a freestanding ARMv7 reader and its build/receipt harness.
+Read [`research/probes/README.md`](../research/probes/README.md) before running it: it documents the exact
 bounds, exit codes and safety model.
 
 ```powershell
@@ -273,4 +273,4 @@ PR checklist:
 
 ## Where the current profiles are
 
-Per-body modules live under `src/a6400/targets/bodies/` (`ilce_6400.py`, `ilce_6400a.py`, `zv_e10.py`, `ilce_6100.py`, `ilce_6600.py`, `ilce_7c.py`, `ilce_7m3.py`, `ilce_7rm4a.py`) and are assembled into `DEFAULT_REGISTRY` in `src/a6400/targets/catalog.py`. `src/a6400/targets/profile.py` holds the schema (`TargetProfile`, `BootLayoutSpec`, `EvidenceRef`) and fail-closed validation. A profile is evidence metadata, not an automatic port of every emulator or camera helper.
+Per-body modules live under `src/a6400/targets/bodies/` (`ilce_6400.py`, `ilce_6400a.py`, `zv_e10.py`, `ilce_6100.py`, `ilce_6600.py`, `ilce_7c.py`, `ilce_7m3.py`, `ilce_7rm4a.py`) and are assembled into `DEFAULT_REGISTRY` in `src/a6400/targets/catalog.py`. The ILCE-6000 (`ilce_6000.py`) uses the CXD90014 SoC and is kept out of `DEFAULT_REGISTRY`, in `CXD90014_REGISTRY` (see the [external receipt](evidence/external-a6000-emulator/README.md)). `src/a6400/targets/profile.py` holds the schema (`TargetProfile`, `BootLayoutSpec`, `EvidenceRef`) and fail-closed validation. A profile is evidence metadata, not an automatic port of every emulator or camera helper.

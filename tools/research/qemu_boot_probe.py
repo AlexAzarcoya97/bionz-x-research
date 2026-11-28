@@ -31,12 +31,12 @@ def source_reference_hashes(greeting: dict) -> dict[str, str]:
     if any(type(part) is not int or part < 0 for part in parts):
         raise ValueError('QMP version requires nonnegative integer components')
     label = '.'.join(map(str, parts))
-    patch = f'qemu-a6400/patches/qemu-v{label}-sony-a6400.patch'
+    patch = f'emulators/qemu-a6400/patches/qemu-v{label}-sony-a6400.patch'
     if not (PROJECT_ROOT / patch).is_file():
         raise ValueError(f'No pinned Sony source patch for QEMU {label}')
     return {name: digest(PROJECT_ROOT / name) for name in (
-        'qemu-a6400/run.sh', 'qemu-a6400/qemu-overlay/hw/arm/sony_a6400.c',
-        'qemu-a6400/qemu-overlay/hw/timer/cxd4115_timer.c', patch)}
+        'emulators/qemu-a6400/run.sh', 'emulators/qemu-a6400/qemu-overlay/hw/arm/sony_a6400.c',
+        'emulators/qemu-a6400/qemu-overlay/hw/timer/cxd4115_timer.c', patch)}
 
 
 def physical_range(text: str) -> tuple[int, int]:
@@ -102,23 +102,36 @@ class Qmp:
             host, port = path
             if host != '127.0.0.1' or type(port) is not int or not 1 <= port <= 65535:
                 raise ValueError('TCP QMP must use a numeric loopback endpoint')
-            self.socket = socket.socket(socket.AF_INET)
-            endpoint = path
+            family, endpoint = socket.AF_INET, path
         else:
-            self.socket = socket.socket(socket.AF_UNIX)
-            endpoint = str(path)
-        self.socket.settimeout(5)
-        try:
-            self.socket.connect(endpoint)
-        except OSError:
-            self.socket.close()
-            raise
+            family, endpoint = socket.AF_UNIX, str(path)
+        # QEMU creates a UNIX socket file at bind(), before listen(): a client
+        # that only waited for the file can be refused for a moment, so retry
+        # a refused connect until the deadline.
+        while True:
+            self.socket = socket.socket(family)
+            self.socket.settimeout(5)
+            try:
+                self.socket.connect(endpoint)
+                break
+            except (ConnectionRefusedError, FileNotFoundError):
+                self.socket.close()
+                if family == socket.AF_INET or time.monotonic() >= self.deadline:
+                    raise
+                time.sleep(0.02)
+            except OSError:
+                self.socket.close()
+                raise
         self.stream = self.socket.makefile('rwb', buffering=0)
-        self.events = []
-        self.greeting = self.read()
-        if 'QMP' not in self.greeting:
-            raise RuntimeError('QMP greeting is missing')
-        self.request('qmp_capabilities')
+        try:
+            self.events = []
+            self.greeting = self.read()
+            if 'QMP' not in self.greeting:
+                raise RuntimeError('QMP greeting is missing')
+            self.request('qmp_capabilities')
+        except Exception:
+            self.close()
+            raise
 
     def read(self):
         remaining = self.deadline - time.monotonic()
@@ -244,7 +257,7 @@ def run(inputs: Path, output: Path, seconds: int, commands: tuple[str, ...],
     try:
         with log_path.open('xb') as log:
             process = subprocess.Popen(
-                ['bash', str(PROJECT_ROOT / 'qemu-a6400/run.sh')],
+                ['bash', str(PROJECT_ROOT / 'emulators/qemu-a6400/run.sh')],
                 cwd=PROJECT_ROOT, env=environment, stdin=subprocess.PIPE, stdout=log,
                 stderr=subprocess.STDOUT, start_new_session=True)
             report['owned_pid'] = process.pid

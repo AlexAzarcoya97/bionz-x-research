@@ -1,7 +1,7 @@
 """QEMU handover guard (E0638): ARMv7 cache/MMU teardown checks before a kexec-style jump.
 
-Builds qemu-a6400/tools/handover_guard.c (TCG plugin) and the bare-metal fixture
-qemu-a6400/tools/handover_payload.S in variants that each drop one teardown step,
+Builds emulators/qemu-a6400/tools/handover_guard.c (TCG plugin) and the bare-metal fixture
+emulators/qemu-a6400/tools/handover_payload.S in variants that each drop one teardown step,
 runs them on the sony-a6400 machine, and checks that exactly the expected guard
 items fail.  Needs the optional WSL/Linux QEMU build and arm-linux-gnueabi-gcc.
 """
@@ -17,7 +17,7 @@ import unittest
 from project_paths import PROJECT_ROOT
 from tests.test_qemu_emmc import QEMU as _DEFAULT_QEMU
 
-TOOLS = PROJECT_ROOT / 'qemu-a6400/tools'
+TOOLS = PROJECT_ROOT / 'emulators/qemu-a6400/tools'
 _FALLBACK_CROSS = Path(
     '/home/administrator/a6400-rea-tools/arm-gcc-15.2.0-prepush/bin/arm-linux-gnueabi-gcc'
 )
@@ -242,9 +242,19 @@ class QemuHandoverGuardTests(unittest.TestCase):
         text_ok = self.check('PL310_ENABLE+PL310_TEARDOWN', set(), l2=True)
         self.assertIn('G13 PASS PL310 outer cache cleaned, synced and disabled', text_ok)
 
+        text_idx = self.check(
+            'PL310_ENABLE+PL310_TEARDOWN+PL310_LINE_IDX_FLUSH', set(), l2=True
+        )
+        self.assertIn('G13 PASS PL310 outer cache cleaned, synced and disabled', text_idx)
+
         for variant in (
             'PL310_ENABLE',
             'PL310_ENABLE+PL310_TEARDOWN+PL310_NO_CLEAN',
+            'PL310_ENABLE+PL310_TEARDOWN+PL310_NO_POLL',
+            'PL310_ENABLE+PL310_TEARDOWN+PL310_PARTIAL_WAY',
+            'PL310_ENABLE+PL310_TEARDOWN+PL310_OFF_BEFORE_CLEAN',
+            'PL310_ENABLE+PL310_TEARDOWN+PL310_LOCKDOWN',
+            'PL310_ENABLE+PL310_CLEAN_BEFORE_C_OFF+PL310_TEARDOWN+PL310_NO_CLEAN',
             'PL310_ENABLE+PL310_TEARDOWN+PL310_NO_SYNC',
             'PL310_ENABLE+PL310_TEARDOWN+PL310_KEEP_ON',
         ):

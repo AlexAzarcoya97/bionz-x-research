@@ -27,6 +27,8 @@ PL330 from documented interfaces, VPH/sensor AIF inferred, and the work DMA engi
 its copies run with opt-in `work-dma=on`, [E0641](evidence/0641-qemu-work-dma-copy-model-opt-in.md)). Item 1 (plain
 read-back windows, E0614–E0618) remains open.
 
+Status update (2026-11-26, [E0706](evidence/0706-qemu-watchdog-default-on-boot-score.md), [E0715](evidence/0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md)): all four emulation prerequisites above are now modeled and regression-tested offline — `watchdog=on` is default-on (`E0706`); `clkrst-model=on` replaces plain `ZERO`/read-back windows on `0xF2800000`, `0xF2900000`, `0xF2A00000..0xF2A32000`, `0xF3500000`, and `0xF3880000` with stateful `0x10`-stride `STAT/SET/CLR` banks and `ZMA0`/`RC0`/`SA4` PBL blocks while retiring all remaining `E0705` unmodelled MMIO pairs (`0` distinct unmodelled lines in live boot); `pmic-reset=on` models `MISCREG` `0xF2915040` `SWRESET`/`XRSTREQ`, `DDR-A`/`DDR-B` self-refresh, and `GPIO P10.5` (`cfg.poff=10,5`) power-off; and `handover_guard` `G13` verifies outer-L2 (`PL310` at `0xF8002000`) teardown (`9/9` assembly fault-injection tests PASS). Any physical RAM-only `kexec` trial still requires explicit user go-ahead.
+
 QEMU USB Control local send (2026-11-18,
 [E0583](evidence/0583-qemu-usb-local-sync-send.md)):
 both messages reach the original synchronous UsbControl callback.
@@ -74,7 +76,7 @@ real timing/status contract next, rather than assuming Task 65 is stuck on SIO o
 injecting an event. No emulator GUI frame or complete camera boot was claimed
 by that receipt. The later no-peripheral E0527 decoder distinguishes the first
 mask-3 wait from the `0x3373` main loop; current QEMU display and mode-sequencer
-progress is recorded separately in [QEMU status](../qemu-a6400/STATUS.md).
+progress is recorded separately in [QEMU status](../emulators/qemu-a6400/STATUS.md).
 An opt-in sub-micro lens rail reply releases captured step 26, separately
 from the packaged step-32 Ydet gate ([E0591](evidence/0591-qemu-a6400-first-live-view-frame.md)).
 The original file service now mounts virtual SD
@@ -428,7 +430,7 @@ A validated scenario requires identified firmware and patch hashes, known persis
 
 ## Phase 0 — Preserve and establish an honest baseline
 
-Status: organization, local inventory, initial strict-mode guards and execution reports delivered. See [Phase 0 progress](PHASE0_PROGRESS.md) for commands, evidence, and remaining provenance/loader work. Full Phase 0 exit criteria are not yet complete.
+Status: organization, local inventory, initial strict-mode guards and execution reports delivered. See [Phase 0 progress](archives/2026-10-18-phase0-progress.md) for commands, evidence, and remaining provenance/loader work. Full Phase 0 exit criteria are not yet complete.
 
 Tasks:
 

@@ -21,7 +21,7 @@ from src.a6400.execution.nflasha_boot_set import (
 )
 from tools.research.inventory import digest
 
-DEFAULT_CONFIG = PROJECT_ROOT / 'qemu-a6400/inputs.local.json'
+DEFAULT_CONFIG = PROJECT_ROOT / 'emulators/qemu-a6400/inputs.local.json'
 AVCAM_LOAD = 0x035C6000
 EMMC_BOOT_PARTITION_BYTES = 4 * 1024 ** 2
 EMMC_USER_AREA_OFFSET = 2 * EMMC_BOOT_PARTITION_BYTES
@@ -168,9 +168,9 @@ def prepare(config_path: Path, output: Path, *, allow_unacquired_zero_fill: bool
     if config.get('schema_version') != 1:
         raise ValueError('Unsupported workstation input configuration')
     target_id = config.get('target_id', 'ilce_6400')
-    if target_id != 'ilce_6400':
+    if target_id not in ('ilce_6400', 'ilce_6400a'):
         raise ValueError(
-            f'Captured QEMU inputs are pinned to ilce_6400 and are not reused for {target_id}'
+            f'Captured QEMU inputs are pinned to ilce_6400/ilce_6400a and are not reused for {target_id}'
         )
     root = Path(config['dump_dir']).resolve()
     if output.is_relative_to(root) or root.is_relative_to(output):
