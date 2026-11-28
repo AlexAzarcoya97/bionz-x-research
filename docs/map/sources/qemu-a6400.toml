@@ -121,6 +121,7 @@ records = [
   "E1804",
   "E1803",
   "E1807",
+  "E1809",
   "E1802",
   "E1801",
   "E1800",
@@ -750,6 +751,12 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original VPH lookup loops read 128 halfwords from each packed table. A setup function inserts three 33-entry tables into 11-bit fields. The inner loops matched 768 reads and 396 read-modify-write pairs. With successful coordination supplied as a fixture, six independent caller runs verified direct copying and saturating addition of two banks."
 evidence = ["E1807"]
+[[claim]]
+id = "C73"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The panorama rotation, stitch and clipping callbacks store their incoming result words. Three distinct report sites forward a later call result when that value is nonzero. Twenty-one bounded slices distinguish these values and preserve both helper boundaries."
+evidence = ["E1809"]
 
 [[frontier]]
 id = "F01"

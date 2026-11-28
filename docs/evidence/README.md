@@ -37,6 +37,7 @@ snapshot or its recorded test count.
 | [E1803](1803-avcam-forward-gamma-and-state-updates.md) | 2026-11-29 | The original 96-word resampler and the signed and unsigned fixed-point updates match independent arithmetic, including word wraparound. |
 | [E1807](1807-avcam-vph-packed-display-tables.md) | 2026-11-29 | Original display code reads two packed tables and updates three 11-bit table fields in interleaved order. |
 | [E1808](1808-avcam-bl-lens-transmit-path-to-uart1-dma.md) | 2026-11-29 | The BL lens transmit path in the original code: E0700's `0xF0 ... 0x55` frame verified (`0x63d0ccc6`, whole-frame little-endian length, 3-bit flags, 16-bit byte-sum checksum), a locked ring of 0x320-byte slots (`0x645328e4`), and the kick `0x63829604` that starts DMA channel 1 (request `0x0d`) into UART1 `0xF2001000` with `UARTDMACR.TXDMAE` toggled around it. |
+| [E1809](1809-avcam-panorama-callback-results.md) | 2026-11-29 | Three original callbacks store their incoming panorama results and report a separate return value from a later call. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
