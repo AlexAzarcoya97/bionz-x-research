@@ -111,6 +111,7 @@ records = [
   "E0782",
   "E1784",
   "E1785",
+  "E1786",
   "E0783",
   "E0761",
   "E0763",
@@ -577,6 +578,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "160 original cases establish the local restore marker and the three byte and two halfword memory recall fields through the first logger boundary or normal return. The neighboring AF lock-on range command still reaches an unresolved policy call."
 evidence = ["E1785"]
+
+[[claim]]
+id = "C51"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The packaged ILCE-6400 image writes the selection word on the secondary CamPig front end and reads the secondary AIF W1/W2 and IIF SGC1 timing registers. Ten bounded cases distinguish the paired banks. The secondary timing writer and physical image geometry remain open."
+evidence = ["E1786"]
 
 [[frontier]]
 id = "F01"
