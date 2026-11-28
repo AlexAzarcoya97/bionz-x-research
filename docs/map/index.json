@@ -1692,9 +1692,12 @@
       "anchor": "qemu-a6400.md#qemu-avcam-map",
       "active_claims": [
         "C26",
-        "C27"
+        "C27",
+        "C29"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "R05"
+      ]
     },
     "qemu.a6700-board": {
       "area": "qemu-a6700",
@@ -11603,6 +11606,22 @@
         "id": "C27",
         "file": "0759-avcam-phase0-index-shards-and-research-map.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "R05",
+        "file": "0759-avcam-phase0-index-shards-and-research-map.md",
+        "status": "retracted"
+      }
+    ],
+    "E0765": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C29",
+        "file": "0765-oril-header-loader-roles.md",
+        "status": "verified-offline"
       }
     ],
     "E9001": [
@@ -14519,6 +14538,9 @@
       "qemu-a6400"
     ],
     "0764-avcam-2a-statecache-cdiag-seqid-pmv-located.md": [
+      "qemu-a6400"
+    ],
+    "0765-oril-header-loader-roles.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
