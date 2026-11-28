@@ -2502,8 +2502,8 @@
         "handler": "0x63bdacd5",
         "checker": "0x63bd9bd1",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAFRangeLimitDrive: 2 original marker-1 comparison fields and 3 ordered original setter stores verified in direct policy 1/0. Scope ends at the original logger or local return; downstream consumers open. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2580,8 +2580,8 @@
         "handler": "0x63bdad35",
         "checker": "0x63bd9d25",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "CheckSetIrisDial: 3 original marker-1 comparison fields and 3 ordered original setter stores verified in direct policy 1/0. Scope ends at the original logger or local return; downstream consumers open. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2996,8 +2996,8 @@
         "handler": "0x63bdae45",
         "checker": "0x63bda695",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "CheckSetSteadyShotAdvancedStill: 6 original marker-1 comparison fields and 6 ordered original setter stores verified in direct policy 1/0. Scope ends at the original logger or local return; downstream consumers open. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3009,8 +3009,8 @@
         "handler": "0x63bdae75",
         "checker": "0x63bda76d",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "CheckSetSteadyShotAdvancedMovie: 6 original marker-1 comparison fields and 6 ordered original setter stores verified in direct policy 1/0. Scope ends at the original logger or local return; downstream consumers open. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
