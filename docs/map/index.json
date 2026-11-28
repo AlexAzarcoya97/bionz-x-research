@@ -1617,7 +1617,9 @@
         "C22",
         "C23",
         "C25",
-        "C28"
+        "C28",
+        "C65",
+        "C66"
       ],
       "inactive_claims": []
     },
@@ -1688,7 +1690,9 @@
         "C19",
         "C20",
         "C22",
-        "C23"
+        "C23",
+        "C65",
+        "C66"
       ],
       "inactive_claims": []
     },
@@ -11944,6 +11948,36 @@
         "status": "verified-offline"
       }
     ],
+    "E0785": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C65",
+        "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md"
+      }
+    ],
+    "E0786": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C66",
+        "file": "0786-qemu-f01-packaged-fsys-media-flows.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0786-qemu-f01-packaged-fsys-media-flows.md"
+      }
+    ],
     "E1777": [
       {
         "area": "qemu-a6400",
@@ -15421,6 +15455,12 @@
       "qemu-a6400"
     ],
     "0784-avcam-2f-glee-audio-driver-located.md": [
+      "qemu-a6400"
+    ],
+    "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md": [
+      "qemu-a6400"
+    ],
+    "0786-qemu-f01-packaged-fsys-media-flows.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
