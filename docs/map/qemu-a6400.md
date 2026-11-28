@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 65 of 114 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 115 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -156,13 +156,14 @@ Current knowledge:
 - **C32** `OFFLINE` The packaged ILCE-6400 image establishes local settings effects for 114 command handlers and prefixes for five more. Scene mode saturates its byte counter at 255, while strobe mode wraps. White balance reads through message offset 0x11. The corrected index matches all 285 original rows by ID. ([E0767](../evidence/0767-avcam-imaging-handler-stores.md))
 - **C33** `OFFLINE` In 87 further ILCE-6400 entries, 76 original handlers have verified local effects and 11 reach unresolved callees. Command 0x4104 assembles mixed-width little-endian fields. Command 0x412e increments a wrapping counter only on a mode change from a previous mode other than 2. ([E0768](../evidence/0768-avcam-zoom-focus-and-capture-handlers.md))
 - **C34** `OFFLINE` Original direct message dispatch for 59 named imaging settings follows a no-op callback (23) or a setting comparison (36). Wide-value fixtures distinguish 28 word, five signed-byte and three unsigned-byte comparisons. The TC-mode comparison and its logged current value come from different words. Each S1B record specifies the local command ABI up to the common logger and setting consumers. ([E0769](../evidence/0769-avcam-local-setting-dispatch.md))
+- **C35** `OFFLINE` For command 0x400c, five named white-balance diagnostics compare independent old and requested values under an exact-one checker gate. Two adjustment fields and the daylight field sign-extend bytes, the color-temperature field compared here loads a byte, and the mode compares a full-width word to the requested byte. These are setting diagnostics, without a verified color pipeline consumer. ([E0770](../evidence/0770-avcam-white-balance-diagnostics.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (114 files)
+## Record index (115 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -282,3 +283,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0767](../evidence/0767-avcam-imaging-handler-stores.md) | 2026-11-28 | Imaging command handlers and their settings stores |  | Read the 285 four-word rows at `0x645773c8`, in original order. Match a row by its ID and enter the odd Thumb pointer at +4 with r0 pointing to the message. The flag is at +8 and the odd checker pointer at +12. The initi |
 | [E0768](../evidence/0768-avcam-zoom-focus-and-capture-handlers.md) | 2026-11-28 | Zoom, focus, exposure and capture handlers |  | \| Locate lens correction handler prefixes before shared recomputation \| `0x40a1`, `0x40a2`, `0x40a3`, `0x40ab`, `0x40c7` \| |
 | [E0769](../evidence/0769-avcam-local-setting-dispatch.md) | 2026-11-28 | Local dispatch contracts for 59 imaging settings |  |  |
+| [E0770](../evidence/0770-avcam-white-balance-diagnostics.md) | 2026-11-28 | Five white-balance parameter diagnostics |  |  |

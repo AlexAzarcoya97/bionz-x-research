@@ -96,6 +96,7 @@ records = [
   "E0767",
   "E0768",
   "E0769",
+  "E0770",
   "E0761",
   "E0763",
   "E0762",
@@ -449,6 +450,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original direct message dispatch for 59 named imaging settings follows a no-op callback (23) or a setting comparison (36). Wide-value fixtures distinguish 28 word, five signed-byte and three unsigned-byte comparisons. The TC-mode comparison and its logged current value come from different words. Each S1B record specifies the local command ABI up to the common logger and setting consumers."
 evidence = ["E0769"]
+
+[[claim]]
+id = "C35"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "For command 0x400c, five named white-balance diagnostics compare independent old and requested values under an exact-one checker gate. Two adjustment fields and the daylight field sign-extend bytes, the color-temperature field compared here loads a byte, and the mode compares a full-width word to the requested byte. These are setting diagnostics, without a verified color pipeline consumer."
+evidence = ["E0770"]
 
 [[frontier]]
 id = "F01"
