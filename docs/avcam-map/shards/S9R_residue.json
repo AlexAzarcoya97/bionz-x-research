@@ -2117,8 +2117,8 @@
       {
         "tag": "ShotTransitionExec",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetShotTransitionExec (0x40c1) compares u32 at 0x64408198 with u8 at message+0x08 at 0x63bd93b2. Equality branches to 0x63bd93c2. With marker 1, mismatch reaches the original logger with format 0x63f80d75, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2126,8 +2126,8 @@
       {
         "tag": "ShotTransitionMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetShotTransitionMode (0x40bf) compares u32 at 0x64408188 with u8 at message+0x08 at 0x63bd9348. Equality branches to 0x63bd935c. With marker 1, mismatch reaches the original logger with format 0x63f80cf6, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2135,8 +2135,8 @@
       {
         "tag": "ShotTransitionStore",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetShotTransitionStore (0x40c0) compares u32 at 0x64408190 with u8 at message+0x08 at 0x63bd937c. Equality branches to 0x63bd9390. With marker 1, mismatch reaches the original logger with format 0x63f80d35, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2144,8 +2144,8 @@
       {
         "tag": "ShotTransitionTime",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetShotTransitionExec (0x40c1) compares u32 at 0x644081a4 with u32 at message+0x09 at 0x63bd93da. Equality branches to 0x63bd93ee. CheckSetShotTransitionCheck (0x40cf) compares u32 at 0x644081a4 with u32 at message+0x09 at 0x63bd98a6. Equality branches to 0x63bd98ba. With marker 1, mismatch reaches the original logger with format 0x63f80db4, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2936,8 +2936,8 @@
       {
         "tag": "color_shd_B_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetManualLensCorrection (0x40c7) compares s8 at 0x64408445 with s8 at message+0x0a at 0x63bd9446. Equality branches to 0x63bd9456. With marker 1, mismatch reaches the original logger with format 0x63f80e77, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2945,8 +2945,8 @@
       {
         "tag": "color_shd_R_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetManualLensCorrection (0x40c7) compares s8 at 0x64408444 with s8 at message+0x09 at 0x63bd942e. Equality branches to 0x63bd943e. With marker 1, mismatch reaches the original logger with format 0x63f80e39, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2954,8 +2954,8 @@
       {
         "tag": "color_shd_mid_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetManualLensCorrection (0x40c7) compares s8 at 0x64408446 with s8 at message+0x0b at 0x63bd945e. Equality branches to 0x63bd946e. With marker 1, mismatch reaches the original logger with format 0x63f80eb5, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3917,8 +3917,8 @@
       {
         "tag": "manual_lens_correction_sw",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetManualLensCorrection (0x40c7) compares u32 at 0x64407dac with u8 at message+0x08 at 0x63bd9416. Equality branches to 0x63bd9426. With marker 1, mismatch reaches the original logger with format 0x63f80df3, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4511,8 +4511,8 @@
       {
         "tag": "shd_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetManualLensCorrection (0x40c7) compares s8 at 0x64408447 with s8 at message+0x0c at 0x63bd9476. Equality branches to 0x63bd9486. With marker 1, mismatch reaches the original logger with format 0x63f80ef5, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4520,8 +4520,8 @@
       {
         "tag": "shd_mid_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetManualLensCorrection (0x40c7) compares s8 at 0x64408448 with s8 at message+0x0d at 0x63bd948e. Equality branches to 0x63bd949e. With marker 1, mismatch reaches the original logger with format 0x63f80f2b, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
