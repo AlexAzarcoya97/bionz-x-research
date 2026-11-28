@@ -1810,6 +1810,8 @@
         "C89"
         "C86",
         "C87"
+        "C85",
+        "C88"
       ],
       "inactive_claims": [
         "R06",
@@ -12367,6 +12369,21 @@
         "kind": "claim",
         "id": "C87",
         "file": "1822-avcam-timecode-and-frame-report-fields.md",
+    "E1819": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C85",
+        "file": "1819-avcam-fill-and-cmr-timing-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1823": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C88",
+        "file": "1823-avcam-superstablemovie-completion-report.md",
         "status": "verified-offline"
       }
     ],
@@ -15701,6 +15718,10 @@
     ],
     "1822-avcam-timecode-and-frame-report-fields.md": [
     "1825-avcam-genlock-console-and-senser-packet.md": [
+    "1819-avcam-fill-and-cmr-timing-reports.md": [
+      "qemu-a6400"
+    ],
+    "1823-avcam-superstablemovie-completion-report.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

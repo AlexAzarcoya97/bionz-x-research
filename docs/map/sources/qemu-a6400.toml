@@ -136,6 +136,8 @@ records = [
   "E1817",
   "E1822",
   "E1821",
+  "E1823",
+  "E1819",
   "E1802",
   "E1801",
   "E1800",
@@ -868,6 +870,19 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original timecode mismatch report prints a separate current word, the twin-sequence report forwards eight unsigned bytes and one signed byte, and the frame-start report takes two full-width words. The 171 native fixtures verify all three single-format tag paths up to their reporters."
 evidence = ["E1822"]
+[[claim]]
+id = "C85"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The fill-result call passes the unchanged nonzero status. Three CMR reports update a saved word on change and forward half the unsigned difference. The native replays include wraparound and a zero difference."
+evidence = ["E1819"]
+
+[[claim]]
+id = "C88"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original SuperStableMovie completion report reads an ID byte from object offset +0x68. The standalone replay verifies the original format pointer, operand width and reporter entry for one of the 25 CMP formats."
+evidence = ["E1823"]
 
 [[frontier]]
 id = "F01"

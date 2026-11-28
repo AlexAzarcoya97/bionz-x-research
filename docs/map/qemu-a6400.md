@@ -9,6 +9,7 @@
 - **Deep review:** 65 of 151 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 65 of 150 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 65 of 149 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 150 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -215,6 +216,8 @@ Current knowledge:
 - **C89** `OFFLINE` A bounded region-construction window preserves one input halfword and scales another word before storing its low halfword. Forty-eight normal dimension and scale combinations verify 144 native stores. Four cases distinguish binary32 product rounding before truncation. ([E1824](../evidence/1824-avcam-region-scale-halfwords.md))
 - **C86** `OFFLINE` The ADF recording-level prefix writes a state word, then reads separate unsigned channel and level bytes for its report. Ninety cases verify the prefix and two original caller windows through the reporting call. ([E1821](../evidence/1821-avcam-recording-level-report.md))
 - **C87** `OFFLINE` The original timecode mismatch report prints a separate current word, the twin-sequence report forwards eight unsigned bytes and one signed byte, and the frame-start report takes two full-width words. The 171 native fixtures verify all three single-format tag paths up to their reporters. ([E1822](../evidence/1822-avcam-timecode-and-frame-report-fields.md))
+- **C85** `OFFLINE` The fill-result call passes the unchanged nonzero status. Three CMR reports update a saved word on change and forward half the unsigned difference. The native replays include wraparound and a zero difference. ([E1819](../evidence/1819-avcam-fill-and-cmr-timing-reports.md))
+- **C88** `OFFLINE` The original SuperStableMovie completion report reads an ID byte from object offset +0x68. The standalone replay verifies the original format pointer, operand width and reporter entry for one of the 25 CMP formats. ([E1823](../evidence/1823-avcam-superstablemovie-completion-report.md))
 
 Do not rely on:
 
@@ -226,6 +229,7 @@ Do not rely on:
 ## Record index (151 files)
 ## Record index (150 files)
 ## Record index (149 files)
+## Record index (150 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -402,3 +406,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1821](../evidence/1821-avcam-recording-level-report.md) |  | Recording-level channel and level operands |  |  |
 | [E1822](../evidence/1822-avcam-timecode-and-frame-report-fields.md) |  | Timecode and frame report fields |  | in the raw image and the corrected Phase 0 index. The new tests |
 | [E1825](../evidence/1825-avcam-genlock-console-and-senser-packet.md) | 2026-11-29 | `av-cam.bin` shard 2B tags: the `GENLOCK` console interface and the `[MC][SENS]` Senser packet |  |  |
+| [E1819](../evidence/1819-avcam-fill-and-cmr-timing-reports.md) |  | Fill-result and CMR timing reports |  |  |
+| [E1823](../evidence/1823-avcam-superstablemovie-completion-report.md) |  | SuperStableMovie completion report |  |  |

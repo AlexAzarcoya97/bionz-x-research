@@ -53,6 +53,8 @@ snapshot or its recorded test count.
 | [E1822](1822-avcam-timecode-and-frame-report-fields.md) | 2026-11-29 | Three original single-format tags establish the argument widths, order and local reporting paths for timecode and frame metadata. |
 | [E1821](1821-avcam-recording-level-report.md) | 2026-11-29 | An original audio report receives separate channel and level bytes through two verified caller windows. |
 | [E1825](1825-avcam-genlock-console-and-senser-packet.md) | 2026-11-29 | Shard 2B tags: `GENLOCK` is a debug-console family whose eight message commands (codes 0..9) go to OSAL `0x02330662`; `SENS`/`SENSER` are the `[MC]` Senser service-packet handler (`resource_senser.cpp`, header at `+0x270`, CommandCode `0x10`/`0x20`), not the image sensor. |
+| [E1823](1823-avcam-superstablemovie-completion-report.md) | 2026-11-29 | One original CMP initialization-completion format reads an unsigned ID byte from the supplied object. |
+| [E1819](1819-avcam-fill-and-cmr-timing-reports.md) | 2026-11-29 | The fill result and three CMR timing report formats have bounded original call-site evidence. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
