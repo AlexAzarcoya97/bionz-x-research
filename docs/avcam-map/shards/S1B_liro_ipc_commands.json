@@ -1774,8 +1774,8 @@
         "handler": "0x63bdf7e5",
         "checker": "0x63bd8b15",
         "flag": 0,
-        "state": "LOCATED",
-        "notes": "SET_PICTURE_EFFECT: stores message[8] as u32 at 0x64407d34 for every observed selector. The explicit switch maps selectors 1/3/5/6/7/8/9/11/12/13 to message offsets 0xb/0xa/0x12/0xc/0xd/0xe/0x9/0xf/0x10/0x11 for u32 0x64407d38. Selector 1 also copies +0x13 to 0x64407d3c. Selector 11 stops at original callee 0x63bd65ac with r0=0x2058; other paths return or log. Checker branch replay remains open. (E0774)",
+        "state": "SPEC_READY",
+        "notes": "Picture Effect: original selector table and all 12 checker comparison sites. Selector 11 stores a byte at 0x644d0f11 through local helper 0x63bd65ac; original return and logger paths verified. (E0783)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2229,8 +2229,8 @@
         "handler": "0x63bdf789",
         "checker": "0x63bd9369",
         "flag": 0,
-        "state": "LOCATED",
-        "notes": "SET_SHOT_TRANSITION_STORE[%d]. Writes 4-byte little-endian u32 at input +0x4 at 0x6440818c, 4-byte input byte +0x8 at 0x64408190. Stops before unresolved original callee 0x63bd65ac. Result and downstream effects open. Wire checker and state consumers are outside this mapping. Two stores precede the unresolved 0x63bd65ac call with r0=0x2060. The handler suffix has a return constant, but the run stops before it. (E0768)",
+        "state": "SPEC_READY",
+        "notes": "Shot Transition Store: original checker compares full word to request +8. The setter copies +4..+7 and +8, and calls local helper 0x63bd65ac to set 0x644d0f19 after the optional logger. Original completion verified. (E0783)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3113,8 +3113,8 @@
         "handler": "0x63bdfbc9",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Movie Preview Init: original readiness word bypasses setter when nonzero. Equal existing format allows original local validators and six settings stores. Invalid table selection logs its exact operands. Changed format stops at 0x63d403e0 with packed mode bytes. (E0783)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
