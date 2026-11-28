@@ -109,6 +109,10 @@ records = [
   "E0780",
   "E0781",
   "E0782",
+  "E1784",
+  "E1785",
+  "E1786",
+  "E1787",
   "E0783",
   "E0761",
   "E0763",
@@ -561,6 +565,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original Picture Effect and Shot Transition Store dispatch use a local flag helper that sets one byte at two distinct addresses. Movie Preview Init runs its original readiness check and format validators, with six stores for a valid matching format. A format change stops at the unresolved original update call."
 evidence = ["E0783"]
+
+[[claim]]
+id = "C49"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original calls use a ten-halfword rectangle record. JPG and Rcrt fills translate the result word before the second diagnostic. The 2,705 runs retain the rendering and logging boundaries."
+evidence = ["E1784"]
+
+[[claim]]
+id = "C50"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "160 original cases establish the local restore marker and the three byte and two halfword memory recall fields through the first logger boundary or normal return. The neighboring AF lock-on range command still reaches an unresolved policy call."
+evidence = ["E1785"]
+
+[[claim]]
+id = "C51"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The packaged ILCE-6400 image writes the selection word on the secondary CamPig front end and reads the secondary AIF W1/W2 and IIF SGC1 timing registers. Ten bounded cases distinguish the paired banks. The secondary timing writer and physical image geometry remain open."
+evidence = ["E1786"]
+
+[[claim]]
+id = "C52"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Eight original OSD setup replays verify forward and reverse stride deltas, last-row relocation and two successive read-modify-writes on one selected mode register. Completed physical scanout and the hardware meaning of the upper halfword remain open."
+evidence = ["E1787"]
 
 [[frontier]]
 id = "F01"
