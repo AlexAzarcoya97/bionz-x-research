@@ -1379,8 +1379,8 @@
       {
         "tag": "PP_BlackGammaLevel",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd806e compares s8 [0x64407dfc] with s8 message+0x19. Marker 1 enables comparison, equality branches to 0x63bd807e, inequality passes r0=0x63f7f398 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd807e. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -1388,8 +1388,8 @@
       {
         "tag": "PP_BlackGammaRange",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8056 compares u32 [0x64407df8] with u8 message+0x18. Marker 1 enables comparison, equality branches to 0x63bd8066, inequality passes r0=0x63f7f359 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8066. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -1397,8 +1397,8 @@
       {
         "tag": "PP_BlackLevel",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8040 compares s8 [0x64407df4] with s8 message+0x17. Marker 1 enables comparison, equality branches to 0x63bd8050, inequality passes r0=0x63f7f31f and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8050. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -1406,8 +1406,8 @@
       {
         "tag": "PP_ColorDepthBlue",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7fb0 compares s8 [0x64407dee] with s8 message+0x11. Marker 1 enables comparison, equality branches to 0x63bd7fc0, inequality passes r0=0x63f7f1ab and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7fc0. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -1415,8 +1415,8 @@
       {
         "tag": "PP_ColorDepthCyan",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7fc8 compares s8 [0x64407def] with s8 message+0x12. Marker 1 enables comparison, equality branches to 0x63bd7fd8, inequality passes r0=0x63f7f1e9 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7fd8. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -1433,8 +1433,8 @@
       {
         "tag": "PP_ColorDepthMagenta",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7fe0 compares s8 [0x64407df0] with s8 message+0x13. Marker 1 enables comparison, equality branches to 0x63bd7ff0, inequality passes r0=0x63f7f227 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7ff0. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -1451,8 +1451,8 @@
       {
         "tag": "PP_ColorDepthYellow",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7ff8 compares s8 [0x64407df1] with s8 message+0x14. Marker 1 enables comparison, equality branches to 0x63bd8008, inequality passes r0=0x63f7f268 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8008. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -1460,8 +1460,8 @@
       {
         "tag": "PP_ColorHue",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8028 compares s8 [0x64407df3] with s8 message+0x16. Marker 1 enables comparison, equality branches to 0x63bd8038, inequality passes r0=0x63f7f2e7 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8038. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -1487,8 +1487,8 @@
       {
         "tag": "PP_ColorSaturation",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8010 compares s8 [0x64407df2] with s8 message+0x15. Marker 1 enables comparison, equality branches to 0x63bd8020, inequality passes r0=0x63f7f2a8 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8020. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
