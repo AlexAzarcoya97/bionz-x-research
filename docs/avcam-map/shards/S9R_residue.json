@@ -1748,8 +1748,8 @@
       {
         "tag": "Panorama",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x638c38ec. In the path where byte +0x80b of r4 is zero (0x638c397e/0x638c3980 branch to 0x638c3aba), CMP at 0x638c3abe against 7 on word +0x200 with BNE at 0x638c3ac0, byte +0x7e of the record at r8 being zero (0x638c3ac2/0x638c3ac6) and word +0x1f8 nonzero (0x638c3ac8/0x638c3acc) reach MOVS r0,#0x96 at 0x638c3ace and BL 0x635dce50 at 0x638c3ad0. LDR at 0x638c3ad4 loads the literal at 0x638c3be0 (0x00646dae); ADD r0,pc at 0x638c3ad6 resolves r0 to 0x63f0a888 (\"FW: [Panorama][DEBUG]CAPTURE_START\"), passed with no further arguments to the print helper 0x6393ff0c by BL at 0x638c3ad8. Not established: what the object at r4 or the records at r8 represent, the meaning of the values 7 and 0x96, what 0x635dce50 does, the capture flow, and the callers of 0x638c38ec.",
         "auto": {
           "domain": "9R"
         }
@@ -1820,8 +1820,8 @@
       {
         "tag": "PowerStatus",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x63bda988 (push {r4-r6,lr}; r0 saved in r4, r1 in r5). After BL 0x63be0c7c at 0x63bda98e, it returns early unless r1 equals 1 (CMP/BNE at 0x63bda992/0x63bda994) and word +0x844 of the BL result differs from byte +8 of r4 (0x63bda996-0x63bda99e). LDR at 0x63bda9a0 (literal 0x63bda9b4 = 0x003a80c2) plus ADD r0,pc at 0x63bda9a4 resolves r0 to 0x63f82a6a (\"FW: LiroSeq ParamCheckErr@%s[PowerStatus] cur:%d req:%d\"). LDR at 0x63bda9a2 (literal 0x63bda9b8 = 0x003aace2) plus ADD r1,pc at 0x63bda9a6 resolves r1 to 0x63f8568c (\"CheckSetPowerStatus\"). The function then tail-calls the print helper 0x6393ff0c with B.W at 0x63bda9ac, with r2 holding the word at [r0+0x844] (LDR.W at 0x63bda996) and r3 holding the byte at [r4+8] (LDRB at 0x63bda99a); that these are the cur and req arguments of the format is inferred from the printf-style string and not proven. Phase 0 string_ref lists this site. Not established: what the cur and req values are at runtime, the type of the object at r4, what 0x63be0c7c returns, the callers of 0x63bda988, and the LiroSeq subsystem role.",
         "auto": {
           "domain": "9R"
         }
@@ -1865,8 +1865,8 @@
       {
         "tag": "RSW",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. One of the two RSW strings is located: \"[ABB][RSW][ERR][SetRswConfigExecGard] Err Param\" at 0x63f5579d. Function 0x639e9150 (entered by BL at 0x639e9242 in the function at 0x639e923c; LDR r3,[r1] at 0x639e9150, PUSH {r0-r2,lr} at 0x639e9152) returns 0 when r3 <= 2 (CMP/BLS at 0x639e9154/0x639e9156). Otherwise it optionally calls the pointer at [r1+4] with r0 = 0x1001, calls 0x639ed280 (BL at 0x639e9162), calls 0x63d65a0e with r1 = 0x30401000 (literal 0x639e9188), r2 = 0, r3 = 0x1001 and zero on the stack (BL at 0x639e9170). LDR at 0x639e9174 (literal 0x639e918c = 0x0056c623) plus ADD r0,pc at 0x639e9176 resolves r0 to 0x63f5579d for BL at 0x639e9178 to the stub log helper 0x63c154f4, then returns 0x1001 (0x639e917c/0x639e9180). The second string \"[RSW]SetRswConfig\" at 0x63f56c26 is only in a data pointer at 0x64555a3c, with no code reference established here. Not established: what 0x63d65a0e and 0x639ed280 do, the meaning of 0x1001 and 0x30401000, the roles of r1/r3, the other callers of 0x639e9150, and the reference for the second string.",
         "auto": {
           "domain": "9R"
         }
