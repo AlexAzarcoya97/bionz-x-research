@@ -101,6 +101,7 @@ records = [
   "E0772",
   "E0773",
   "E0774",
+  "E0775",
   "E0761",
   "E0763",
   "E0762",
@@ -489,6 +490,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Across 25 further imaging settings, original replay established 23 local dispatch contracts, including the full picture-profile checker and signed color-depth fields. Picture Effect selector 11 and Frame Lock On SteadyShot retain LOCATED maturity at unresolved calls."
 evidence = ["E0774"]
+
+[[claim]]
+id = "C40"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "ILCE-6400 original image routines select paired MIF pages and three APL control/parameter windows. Two fixtures checked 1,024 word accesses over 25 runs. Hardware side effects and full page contracts remain open."
+evidence = ["E0775"]
 
 [[frontier]]
 id = "F01"

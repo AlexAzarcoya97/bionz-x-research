@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E0775](0775-avcam-camcore-sgc-mif-apl-accesses.md) | 2026-11-28 | Original CamCore, SGC1, MIF and APL access sites for ten further register pages. |
 | [E0774](0774-avcam-compound-photo-settings.md) | 2026-11-28 | 23 further local dispatch contracts and two bounded prefixes covering photography settings. |
 | [E0773](0773-avcam-picture-profile-effect-and-stabilization-checks.md) | 2026-11-28 | 71 named diagnostics in picture profiles, picture effects, color depth and SteadyShot. |
 | [E0772](0772-avcam-additional-direct-setting-contracts.md) | 2026-11-28 | 73 further local setting dispatch specifications from 3,419 executions. |
