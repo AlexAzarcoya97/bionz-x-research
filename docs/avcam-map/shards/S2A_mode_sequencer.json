@@ -238,8 +238,8 @@
       {
         "tag": "seq_panoramaParallelStitch",
         "strings": 12,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Original 0x638BDA7C calls 0x638BCB38. The following CBZ skips logging for zero. A nonzero fixture result is forwarded to logger BL 0x638BDA96, with the setStitchImageObjectInfo format 0x63F096EC and line 0x14C. Actual rendering and full stage behavior remain open. (E0782)",
         "auto": {
           "domain": "2A"
         }
