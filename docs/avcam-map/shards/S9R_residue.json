@@ -2279,8 +2279,8 @@
       {
         "tag": "StrobeEvStep",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStrobeEvShift (0x4024) compares u32 at 0x64408078 with u8 at message+0x09 at 0x63bd6e7a. Equality branches to 0x63bd6e8e. With marker 1, mismatch reaches the original logger with format 0x63f7daec, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2747,8 +2747,8 @@
       {
         "tag": "bracket_ev_width",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetBracketMode (0x401c) compares u32 at 0x64407cdc with u8 at message+0x09 at 0x63bd7024. Equality branches to 0x63bd7034. With marker 1, mismatch reaches the original logger with format 0x63f7dcb8, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2765,8 +2765,8 @@
       {
         "tag": "bracket_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetBracketMode (0x401c) compares u32 at 0x64407cd8 with u8 at message+0x08 at 0x63bd700e. Equality branches to 0x63bd701e. With marker 1, mismatch reaches the original logger with format 0x63f7dc7f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2855,8 +2855,8 @@
       {
         "tag": "cap_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetCapMode (0x401b) compares u32 at 0x64407cd0 with u8 at message+0x08 at 0x63bd6f52. Equality branches to 0x63bd6f62. With marker 1, mismatch reaches the original logger with format 0x63f7dbd2, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2864,8 +2864,8 @@
       {
         "tag": "cap_stop_enable",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetCapMode (0x401b) compares u32 at 0x64407cd4 with u8 at message+0x0a at 0x63bd6f7e. Equality branches to 0x63bd6f8e. With marker 1, mismatch reaches the original logger with format 0x63f7dc07, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3890,8 +3890,8 @@
       {
         "tag": "long_exp_nr",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetLongExpNR (0x401a) compares u32 at 0x64408430 with u8 at message+0x08 at 0x63bd6f1c. Equality branches to 0x63bd6f30. With marker 1, mismatch reaches the original logger with format 0x63f7db9a, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4052,8 +4052,8 @@
       {
         "tag": "nr_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetNRLevel (0x4019) compares u32 at 0x6440842c with u8 at message+0x08 at 0x63bd6ee8. Equality branches to 0x63bd6efc. With marker 1, mismatch reaches the original logger with format 0x63f7db65, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4376,8 +4376,8 @@
       {
         "tag": "sc_ShutDrive",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetShutDrive (0x4023) compares s8 at 0x64407e71 with s8 at message+0x08 at 0x63bd6e2e. Equality branches to 0x63bd6e42. With marker 1, mismatch reaches the original logger with format 0x63f7da76, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4385,8 +4385,8 @@
       {
         "tag": "sc_StrobeEvShift",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStrobeEvShift (0x4024) compares s8 at 0x64408074 with s8 at message+0x08 at 0x63bd6e64. Equality branches to 0x63bd6e74. With marker 1, mismatch reaches the original logger with format 0x63f7daaf, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4817,8 +4817,8 @@
       {
         "tag": "stl_file_format",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetCapMode (0x401b) compares u32 at 0x64407cb8 with u8 at message+0x0b at 0x63bd6f92. Equality branches to 0x63bd6fa2. With marker 1, mismatch reaches the original logger with format 0x63f7dc43, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
