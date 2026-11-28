@@ -2207,8 +2207,8 @@
       {
         "tag": "StdExposureShiftAverage",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStandardExposureSetting (0x4115) compares s8 at 0x64407f3b with s8 at message+0x0d at 0x63bdaae6. Equality branches to 0x63bdaafa. With marker 1, mismatch reaches the original logger with format 0x63f82cb3, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2216,8 +2216,8 @@
       {
         "tag": "StdExposureShiftCenter",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStandardExposureSetting (0x4115) compares s8 at 0x64407f38 with s8 at message+0x0a at 0x63bdaa9e. Equality branches to 0x63bdaaae. With marker 1, mismatch reaches the original logger with format 0x63f82be9, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2225,8 +2225,8 @@
       {
         "tag": "StdExposureShiftHighlight",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStandardExposureSetting (0x4115) compares s8 at 0x64407f3a with s8 at message+0x0c at 0x63bdaace. Equality branches to 0x63bdaade. With marker 1, mismatch reaches the original logger with format 0x63f82c6d, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2234,8 +2234,8 @@
       {
         "tag": "StdExposureShiftMulti",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStandardExposureSetting (0x4115) compares s8 at 0x64407f37 with s8 at message+0x09 at 0x63bdaa86. Equality branches to 0x63bdaa96. With marker 1, mismatch reaches the original logger with format 0x63f82ba7, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2243,8 +2243,8 @@
       {
         "tag": "StdExposureShiftSpot",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStandardExposureSetting (0x4115) compares s8 at 0x64407f39 with s8 at message+0x0b at 0x63bdaab6. Equality branches to 0x63bdaac6. With marker 1, mismatch reaches the original logger with format 0x63f82c2c, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2612,8 +2612,8 @@
       {
         "tag": "af_priority_iris_drive_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckAfPriorityIrisDriveMode (0x4137) compares u32 at 0x64407f50 with u8 at message+0x08 at 0x63bdac44. Equality branches to 0x63bdac58. With marker 1, mismatch reaches the original logger with format 0x63f82e2f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3440,8 +3440,8 @@
       {
         "tag": "eye_af_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetEyeAfMode (0x4138) compares u32 at 0x6440841c with u8 at message+0x08 at 0x63bdabdc. Equality branches to 0x63bdabf0. With marker 1, mismatch reaches the original logger with format 0x63f82db3, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3449,8 +3449,8 @@
       {
         "tag": "eye_select_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetEyeSelectMode (0x4133) compares u32 at 0x64408418 with u8 at message+0x08 at 0x63bdab74. Equality branches to 0x63bdab88. With marker 1, mismatch reaches the original logger with format 0x63f82d37, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3746,8 +3746,8 @@
       {
         "tag": "interval_rec_exec_state",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetIntervalRecExecState (0x4134) compares u32 at 0x64407d30 with u8 at message+0x08 at 0x63bdac10. Equality branches to 0x63bdac24. With marker 1, mismatch reaches the original logger with format 0x63f82deb, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4943,8 +4943,8 @@
       {
         "tag": "tracking_eye_select",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetTrackingEyeSelectMode (0x4135) compares u32 at 0x64408420 with u8 at message+0x08 at 0x63bdaba8. Equality branches to 0x63bdabbc. With marker 1, mismatch reaches the original logger with format 0x63f82d73, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
