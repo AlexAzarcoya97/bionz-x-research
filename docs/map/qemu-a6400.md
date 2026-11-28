@@ -6,6 +6,7 @@
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 67 of 160 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 65 of 151 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 149 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -215,6 +216,7 @@ Do not rely on:
 
 ## Record index (160 files)
 ## Record index (151 files)
+## Record index (149 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -383,3 +385,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1814](../evidence/1814-avcam-still-crop-descriptors.md) |  | Still-image crop descriptors and mode selection |  | The harness starts in Thumb state, permits only the declared original Thumb/ARM execution, and checks allowed reads, writes and the restored SP at the LR sentinel. It limits each invocation to 160, 240 or 450 instruction |
 | [E1815](../evidence/1815-avcam-panel-extent-and-rectangle.md) |  | Panel extent adjustment and rectangle preparation |  | Both exact entries occur once in the corrected 58,144-row function |
 | [E1816](../evidence/1816-avcam-spica-zoom-and-noise-reports.md) |  | SPICA zoom and noise report arguments |  | in the corrected Phase 0 index. The raw bracket counts and indexed |
+| [E1820](../evidence/1820-avcam-pbl-dmac-two-unit-channel-map.md) | 2026-11-29 | `av-cam.bin` `pbl_dmac` driver: 16 channels on two PL080-layout units |  |  |
