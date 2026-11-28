@@ -2018,8 +2018,8 @@
       {
         "tag": "STFLevel",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSTFMode (0x4106) compares u32 at 0x64408528 with u8 at message+0x09 at 0x63bda92c. Equality branches to 0x63bda940. With marker 1, mismatch reaches the original logger with format 0x63f829fc, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2027,8 +2027,8 @@
       {
         "tag": "STFMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSTFMode (0x4106) compares u32 at 0x64408524 with u8 at message+0x08 at 0x63bda916. Equality branches to 0x63bda926. With marker 1, mismatch reaches the original logger with format 0x63f829c8, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2252,8 +2252,8 @@
       {
         "tag": "StdExposureStep",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStandardExposureSetting (0x4115) compares u8 at 0x64407f36 with u8 at message+0x08 at 0x63bdaa6e. Equality branches to 0x63bdaa7e. With marker 1, mismatch reaches the original logger with format 0x63f82b6b, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3836,8 +3836,8 @@
       {
         "tag": "isoAutoMinShutSpeedMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetIsoAutoMinShutSpeed (0x4104) compares u32 at 0x64407f2c with u8 at message+0x08 at 0x63bda85a. Equality branches to 0x63bda86a. With marker 1, mismatch reaches the original logger with format 0x63f828bc, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4529,8 +4529,8 @@
       {
         "tag": "shutterType",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetShutterType (0x4105) compares u32 at 0x64407efc with u8 at message+0x08 at 0x63bda8e0. Equality branches to 0x63bda8f4. With marker 1, mismatch reaches the original logger with format 0x63f82990, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4988,8 +4988,8 @@
       {
         "tag": "uc_CapAESmoothingEnable",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetCapAeSmoothing (0x410f) compares u8 at 0x644083d4 with u8 at message+0x08 at 0x63bdaa04. Equality branches to 0x63bdaa18. With marker 1, mismatch reaches the original logger with format 0x63f82ae6, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5078,8 +5078,8 @@
       {
         "tag": "uc_VOLPFMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetVOLPFMode (0x410b) compares u32 at 0x64408454 with u8 at message+0x08 at 0x63bda968. Equality branches to 0x63bda97c. With marker 1, mismatch reaches the original logger with format 0x63f82a31, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5087,8 +5087,8 @@
       {
         "tag": "uc_VignettingPrevention",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetVignettingPrevention (0x410e) compares u32 at 0x644083d0 with u8 at message+0x08 at 0x63bda9d0. Equality branches to 0x63bda9e4. With marker 1, mismatch reaches the original logger with format 0x63f82aa2, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5204,8 +5204,8 @@
       {
         "tag": "ul_IsoAutoMinShutSpeedDenom",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetIsoAutoMinShutSpeed (0x4104) compares u32 at 0x64407f30 with u32 at message+0x09 at 0x63bda882. Equality branches to 0x63bda892. With marker 1, mismatch reaches the original logger with format 0x63f82900, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5285,8 +5285,8 @@
       {
         "tag": "us_IsoAutoMinShutSpeedNumer",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetIsoAutoMinShutSpeed (0x4104) compares u16 at 0x64407f34 with u16 at message+0x0d at 0x63bda89e. Equality branches to 0x63bda8b2. With marker 1, mismatch reaches the original logger with format 0x63f82948, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
