@@ -2585,8 +2585,8 @@
       {
         "tag": "af_drive_speed",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAfDriveSpeed (0x4028) compares u32 at 0x64408100 with u8 at message+0x08 at 0x63bd73e8. Equality branches to 0x63bd73fc. With marker 1, mismatch reaches the original logger with format 0x63f7e224, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2630,8 +2630,8 @@
       {
         "tag": "af_request",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAfRequest (0x402b) compares u32 at 0x64408128 with u8 at message+0x08 at 0x63bd75f4. Equality branches to 0x63bd7608. With marker 1, mismatch reaches the original logger with format 0x63f7e55f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2990,8 +2990,8 @@
       {
         "tag": "custom_wb_save_ch",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetCustomWBSave (0x4035) compares u32 at 0x644082b0 with u8 at message+0x08 at 0x63bd7628. Equality branches to 0x63bd763c. With marker 1, mismatch reaches the original logger with format 0x63f7e596, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3539,8 +3539,8 @@
       {
         "tag": "focus_cont_drive_dir",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetFocusContDrive (0x4080) compares u32 at 0x644080f4 with u8 at message+0x08 at 0x63bd73b4. Equality branches to 0x63bd73c8. With marker 1, mismatch reaches the original logger with format 0x63f7e1e3, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4808,8 +4808,8 @@
       {
         "tag": "stl_aspect",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407cb0 with u8 at message+0x09 at 0x63bd76b0. Equality branches to 0x63bd76c0. With marker 1, mismatch reaches the original logger with format 0x63f7e649, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4826,8 +4826,8 @@
       {
         "tag": "stl_jpg_quality",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407cb4 with u8 at message+0x0a at 0x63bd76c4. Equality branches to 0x63bd76d4. With marker 1, mismatch reaches the original logger with format 0x63f7e680, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4844,8 +4844,8 @@
       {
         "tag": "stl_raw_format",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407cbc with u8 at message+0x0b at 0x63bd76ec. Equality branches to 0x63bd7700. With marker 1, mismatch reaches the original logger with format 0x63f7e6f6, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4853,8 +4853,8 @@
       {
         "tag": "stl_size_type",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407ca4 with u8 at message+0x08 at 0x63bd76d8. Equality branches to 0x63bd76e8. With marker 1, mismatch reaches the original logger with format 0x63f7e6bc, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4880,8 +4880,8 @@
       {
         "tag": "sweep_direction",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPanoramaSetup (0x4037) compares u32 at 0x64407d70 with u8 at message+0x08 at 0x63bd765e. Equality branches to 0x63bd766e. With marker 1, mismatch reaches the original logger with format 0x63f7e5d4, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4889,8 +4889,8 @@
       {
         "tag": "sweep_length",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetPanoramaSetup (0x4037) compares u32 at 0x64407d74 with u8 at message+0x09 at 0x63bd7674. Equality branches to 0x63bd7688. With marker 1, mismatch reaches the original logger with format 0x63f7e610, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
