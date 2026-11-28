@@ -116,6 +116,9 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1802",
+  "E1801",
+  "E1800",
   "E0783",
   "E0784",
   "E0761",
@@ -618,6 +621,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two exact indexed functions translate request format and channel selectors. The original registrar maps 0, 1, 2, 3 and 5 to 2, 0, 1, 3 and 6. The tester verifies six worker examples and ten geometries. The worker and registrar are credited only as evidence for these fields."
 evidence = ["E1790"]
+
+[[claim]]
+id = "C65"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The app, tgt and vd reporting windows use separate layouts. Two independent encoder reports read a 32-bit frame rate at +0x18, one input report supplies the low and high words of a frame count, and a VGA report reads one word and three halfwords under a bit-2 gate."
+evidence = ["E1800"]
+
+[[claim]]
+id = "C66"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Seven CPU fixtures locate one of four formats for each of DRT and CompFace. The DRT fallback writes four halfwords. CompFace increments the byte count and reports it at or below the limit. The subject detector and stabilization outcome remain open."
+evidence = ["E1801"]
+
+[[claim]]
+id = "C67"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity."
+evidence = ["E1802"]
 
 [[frontier]]
 id = "F01"

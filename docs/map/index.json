@@ -1768,7 +1768,10 @@
         "C52",
         "C53",
         "C54",
-        "C55"
+        "C55",
+        "C65",
+        "C66",
+        "C67"
       ],
       "inactive_claims": [
         "R06",
@@ -11998,6 +12001,33 @@
         "status": "verified-offline"
       }
     ],
+    "E1800": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C65",
+        "file": "1800-avcam-frame-record-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1801": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C66",
+        "file": "1801-avcam-subject-frame-and-stability-count.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1802": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C67",
+        "file": "1802-avcam-view-angle-lookup.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15214,6 +15244,15 @@
       "qemu-a6400"
     ],
     "1790-avcam-main-yc-jpeg-request.md": [
+      "qemu-a6400"
+    ],
+    "1800-avcam-frame-record-diagnostics.md": [
+      "qemu-a6400"
+    ],
+    "1801-avcam-subject-frame-and-stability-count.md": [
+      "qemu-a6400"
+    ],
+    "1802-avcam-view-angle-lookup.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
