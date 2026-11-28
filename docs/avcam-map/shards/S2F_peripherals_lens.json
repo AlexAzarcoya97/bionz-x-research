@@ -447,8 +447,8 @@
       {
         "page": "0xf3850000",
         "literal_loads": 14,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "APL selector 0. 0x6374F904 writes its caller word to +0x000. 0x63751448 performs two 32-bit read-modify-write pairs on each low halfword at +0x200..+0x224. Replayed with synthetic buffer and register values. Physical field meanings remain open. (E0775)",
         "auto": {
           "domain": "2F"
         }
@@ -627,8 +627,8 @@
       {
         "page": "0xf3950000",
         "literal_loads": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "APL selector 1. 0x6374F904 writes its caller word to +0x000. 0x63751448 performs two 32-bit read-modify-write pairs on each low halfword at +0x200..+0x224. Replayed with synthetic buffer and register values. Physical field meanings remain open. (E0775)",
         "auto": {
           "domain": "2F"
         }
@@ -636,8 +636,8 @@
       {
         "page": "0xf3951000",
         "literal_loads": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "APL selector 1. 0x63751528 performs paired 32-bit read-modify-writes at +0x000..+0x024. 0x63751608 uses the original ARM copy helper for +0x800/+0x900/+0xA00/+0xB00/+0xF00. Replayed for aligned fixture inputs. Physical field meanings remain open. (E0775)",
         "auto": {
           "domain": "2F"
         }
