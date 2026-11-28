@@ -726,6 +726,20 @@
       ],
       "inactive_claims": []
     },
+    "img.yknee": {
+      "area": "imaging-pipeline",
+      "name": "YKNEE luminance processing",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "YKNEE/EC_YCYKnee.cpp"
+      ],
+      "anchor": "imaging-pipeline.md#img-yknee",
+      "active_claims": [
+        "C44"
+      ],
+      "inactive_claims": []
+    },
     "img.detail-psf": {
       "area": "imaging-pipeline",
       "name": "Debayer, dcv_psf / spica and detail stages",
@@ -1825,7 +1839,10 @@
         "C96",
         "C97",
         "C98",
-        "C99"
+        "C99",
+        "C119",
+        "C120",
+        "C121"
       ],
       "inactive_claims": [
         "R06",
@@ -12526,6 +12543,40 @@
         "status": "verified-offline"
       }
     ],
+    "E1858": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C44",
+        "file": "1858-avcam-yknee-histogram-blend-and-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C119",
+        "file": "1858-avcam-yknee-histogram-blend-and-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1859": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C120",
+        "file": "1859-avcam-yc-dual-coefficient-adjustment.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1860": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C121",
+        "file": "1860-avcam-fc-normalization-table.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15916,6 +15967,18 @@
       "qemu-a6400"
     ],
     "1837-avcam-q8-color-gain-and-coefficient-rounding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1858-avcam-yknee-histogram-blend-and-interpolation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1859-avcam-yc-dual-coefficient-adjustment.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1860-avcam-fc-normalization-table.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
