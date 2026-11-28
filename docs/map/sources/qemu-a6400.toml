@@ -113,6 +113,9 @@ records = [
   "E1785",
   "E1786",
   "E1787",
+  "E1788",
+  "E1789",
+  "E1790",
   "E0783",
   "E0784",
   "E0761",
@@ -594,6 +597,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Eight original OSD setup replays verify forward and reverse stride deltas, last-row relocation and two successive read-modify-writes on one selected mode register. Completed physical scanout and the hardware meaning of the upper halfword remain open."
 evidence = ["E1787"]
+
+[[claim]]
+id = "C53"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original lookup permutation and packer cover 405 grid nodes with three ordered 32-bit writes per node. The gamma helper matched an independent integer interpolation model for 2,154 queries across three 96-point schedules. Physical image response and calibration provenance remain open."
+evidence = ["E1788"]
+
+[[claim]]
+id = "C54"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ILCE-6400 crop helper and the APS-C and frame-size checkers ran in 3,120 bounded cases. Two independently varied full-word settings and a cached byte distinguish primary and derived diagnostic operands. Setter updates remain external call boundaries."
+evidence = ["E1789"]
+
+[[claim]]
+id = "C55"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two exact indexed functions translate request format and channel selectors. The original registrar maps 0, 1, 2, 3 and 5 to 2, 0, 1, 3 and 6. The tester verifies six worker examples and ten geometries. The worker and registrar are credited only as evidence for these fields."
+evidence = ["E1790"]
 
 [[frontier]]
 id = "F01"

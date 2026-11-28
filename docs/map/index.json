@@ -703,7 +703,8 @@
         "C01",
         "C02",
         "C11",
-        "C16"
+        "C16",
+        "C25"
       ],
       "inactive_claims": []
     },
@@ -1764,7 +1765,10 @@
         "C49",
         "C50",
         "C51",
-        "C52"
+        "C52",
+        "C53",
+        "C54",
+        "C55"
       ],
       "inactive_claims": [
         "R06",
@@ -11960,6 +11964,40 @@
         "status": "verified-offline"
       }
     ],
+    "E1788": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C25",
+        "file": "1788-avcam-color-lut-and-gamma-inverse.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C53",
+        "file": "1788-avcam-color-lut-and-gamma-inverse.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1789": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C54",
+        "file": "1789-avcam-apsc-and-frame-size-crop.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1790": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C55",
+        "file": "1790-avcam-main-yc-jpeg-request.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15166,6 +15204,16 @@
       "qemu-a6400"
     ],
     "1787-avcam-display-stride-fields.md": [
+      "qemu-a6400"
+    ],
+    "1788-avcam-color-lut-and-gamma-inverse.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1789-avcam-apsc-and-frame-size-crop.md": [
+      "qemu-a6400"
+    ],
+    "1790-avcam-main-yc-jpeg-request.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

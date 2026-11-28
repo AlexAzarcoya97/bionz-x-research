@@ -31,6 +31,9 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
+| [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
+| [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
 | [E1787](1787-avcam-display-stride-fields.md) | 2026-11-28 | Original paired display stride deltas, reverse-row relocation and mode-specific 16-bit register fields. |
 | [E1786](1786-avcam-secondary-image-input.md) | 2026-11-28 | Original secondary CamPig plane selection and instance-specific AIF and IIF diagnostic reads. |
 | [E1785](1785-avcam-manual-restoration-and-recall.md) | 2026-11-28 | Restore Manual Value and Memory Recall status writes through their original direct dispatch paths. |
