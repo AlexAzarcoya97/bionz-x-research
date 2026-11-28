@@ -219,22 +219,24 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-11-27",
+    as_of="2026-11-28",
     latest=EvidenceRef(
-        evidence_id="E9204",
-        path="docs/evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md",
-        date="2026-11-27",
-        title="ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod",
+        evidence_id="E9209",
+        path="docs/evidence/9209-a6700-emmc-partitions-and-gpe-service-boundary.md",
+        date="2026-11-28",
+        title="ILCE-6700 /system and /cp mounts fixed; the GPE PE sync is executed but the av-cam IRQ service is not registered",
         demonstrated=(
-            "The stock 2.00 kernel runs from EL3 on a QEMU machine with GIC-400, the 2 MHz timer and five PL011 UARTs, "
-            "mounts its ext2 initrd as root and runs the real /sbin/init, which loads devno.ko and dma330.ko; the boot "
-            "stops when dma330 needs the unmodelled PL330."
+            "The local eMMC image had zero bytes at the nflasha3 and nflasha8 offsets; writing the captured partition "
+            "images makes /system and /cp mount, exposing /system/av-cam.bin and the other firmware files. The opt-in "
+            "gpe-execute model executes the 73 C-FIFO register-write packets and completes the PE-unit sync "
+            "(PE[0] <- 1 -> status 0x01000000)."
         ),
         boundary=(
-            "Only UART, GIC, timer and RAM are modelled; no UI, USB gadget or debugger exists for this body, and the "
-            "machine is not a verified model of the CXD90057 SoC."
+            "GIC INTID 54 is still enabled=0 (target CPU1) and the av-cam handler never runs: FUN_1073518, which "
+            "registers liro init gpe0, is not called during entry_main, and im.elf does not reach the libIMDB GPE "
+            "descriptor. The guest UART still stops at 13.1 s; the next boundary is the av-cam command service start."
         ),
-        tier="OFFLINE EMULATION (QEMU, camera-derived device tree)",
+        tier="OFFLINE EMULATION (QEMU, camera-derived inputs)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
@@ -1072,10 +1074,10 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=2091,
-        recorded_at="2026-11-18",
-        evidence_id="E0578",
-        command="PowerShell here-string | .\\.venv\\Scripts\\python.exe - (physical-volume denied + per-case GC; docs/TOOLCHAIN.md rebase recipe)",
+        test_count=2856,
+        recorded_at="2026-11-28",
+        evidence_id="E9208",
+        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 2856 run, 354 skipped)",
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1202,6 +1204,7 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     DailyTestPoint("2026-11-16", 1905, 2, "E0524", "Captured QEMU boot inputs, eMMC addressing & qualified LIRO waits"),
     DailyTestPoint("2026-11-17", 1992, 87, "E0577", "QEMU Ydet boundary, mod reload and QEMU mod hot reload"),
     DailyTestPoint("2026-11-18", 2091, 99, "E0578", "Integrated upstream, native Unicorn and guarded USB/GPU research"),
+    DailyTestPoint("2026-11-28", 2856, 765, "E9209", "a6700 eMMC partitions, GPE sync execution and command-service boundary"),
 )
 
 
