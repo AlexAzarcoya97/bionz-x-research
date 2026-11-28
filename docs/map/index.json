@@ -739,7 +739,8 @@
         "C04",
         "C05",
         "C12",
-        "C14"
+        "C14",
+        "C31"
       ],
       "inactive_claims": []
     },
@@ -1781,7 +1782,9 @@
         "C64",
         "C65",
         "C66",
-        "C67"
+        "C67",
+        "C83",
+        "C84"
       ],
       "inactive_claims": [
         "R06",
@@ -12126,6 +12129,31 @@
         "status": "verified-offline"
       }
     ],
+    "E1817": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C31",
+        "file": "1817-avcam-dual-cell-crop-and-aspect-height.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C83",
+        "file": "1817-avcam-dual-cell-crop-and-aspect-height.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1818": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C84",
+        "file": "1818-avcam-subject-frame-extent-scaling-and-ratios.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15379,6 +15407,13 @@
       "qemu-a6400"
     ],
     "1802-avcam-view-angle-lookup.md": [
+      "qemu-a6400"
+    ],
+    "1817-avcam-dual-cell-crop-and-aspect-height.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1818-avcam-subject-frame-extent-scaling-and-ratios.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

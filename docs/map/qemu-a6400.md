@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 65 of 148 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 150 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -189,13 +189,15 @@ Current knowledge:
 - **C65** `OFFLINE` The app, tgt and vd reporting windows use separate layouts. Two independent encoder reports read a 32-bit frame rate at +0x18, one input report supplies the low and high words of a frame count, and a VGA report reads one word and three halfwords under a bit-2 gate. ([E1800](../evidence/1800-avcam-frame-record-diagnostics.md))
 - **C66** `OFFLINE` Seven CPU fixtures locate one of four formats for each of DRT and CompFace. The DRT fallback writes four halfwords. CompFace increments the byte count and reports it at or below the limit. The subject detector and stabilization outcome remain open. ([E1801](../evidence/1801-avcam-subject-frame-and-stability-count.md))
 - **C67** `OFFLINE` The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity. ([E1802](../evidence/1802-avcam-view-angle-lookup.md))
+- **C83** `OFFLINE` The original still-image code constructs a crop from two cells in a common row, rounds aspect-scaled height in two stages on the reference-width path, and selects a pair from a populated secondary table. Native replays cover the two numerical contracts and distinguish the staged table values. ([E1817](../evidence/1817-avcam-dual-cell-crop-and-aspect-height.md))
+- **C84** `OFFLINE` The subject-frame scaling routine computes two new extents and uses the native virtual center method to place them. A second routine computes two extent ratios, clamping each denominator to at least one. All 39 offline fixtures check the original output writes and return. ([E1818](../evidence/1818-avcam-subject-frame-extent-scaling-and-ratios.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (148 files)
+## Record index (150 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -349,3 +351,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1800](../evidence/1800-avcam-frame-record-diagnostics.md) |  | Frame records and encoder rate reports |  |  |
 | [E1801](../evidence/1801-avcam-subject-frame-and-stability-count.md) |  | Subject-frame geometry and stabilization count |  |  |
 | [E1802](../evidence/1802-avcam-view-angle-lookup.md) |  | View Angle Type output lookup |  | This extends the View Angle Type negative control recorded in [E0768](../evidence/0768-avcam-zoom-focus-and-capture-handlers.md), [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) and [E0783](../evi |
+| [E1817](../evidence/1817-avcam-dual-cell-crop-and-aspect-height.md) |  | Still-image crop cells and aspect height |  | The normal Still RAW calls at `0x638d6c0a` and `0x638d6e8c` target this exact routine. The replay runs all native arithmetic, division and alignment leaves. The 120 cases cover every first quotient residue, with 50 upwar |
+| [E1818](../evidence/1818-avcam-subject-frame-extent-scaling-and-ratios.md) |  | Subject-frame extent scaling and ratios |  | Both are exact prologue entries in the corrected 58,144-row index, |

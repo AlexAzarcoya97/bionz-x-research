@@ -116,6 +116,8 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1818",
+  "E1817",
   "E1802",
   "E1801",
   "E1800",
@@ -711,6 +713,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity."
 evidence = ["E1802"]
+
+[[claim]]
+id = "C83"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original still-image code constructs a crop from two cells in a common row, rounds aspect-scaled height in two stages on the reference-width path, and selects a pair from a populated secondary table. Native replays cover the two numerical contracts and distinguish the staged table values."
+evidence = ["E1817"]
+
+[[claim]]
+id = "C84"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The subject-frame scaling routine computes two new extents and uses the native virtual center method to place them. A second routine computes two extent ratios, clamping each denominator to at least one. All 39 offline fixtures check the original output writes and return."
+evidence = ["E1818"]
 
 [[frontier]]
 id = "F01"
