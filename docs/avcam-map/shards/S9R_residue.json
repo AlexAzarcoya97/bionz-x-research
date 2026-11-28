@@ -1550,8 +1550,8 @@
       {
         "tag": "PP_Mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd82e4 compares u32 [0x64407dd8] with u8 message+0x35. Marker 1 enables comparison, equality branches to 0x63bd82f8, inequality passes r0=0x63f7fa2f and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -4142,8 +4142,8 @@
       {
         "tag": "part_color_effect",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x409a CheckSetPictureEffect at 0x63bd8b98 compares u32 [0x64407d38] with u8 message+0xc when equal current/request effect selector is 6. Marker 1 enables comparison, equality branches to 0x63bd8c38, inequality passes r0=0x63f80392 and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -4151,8 +4151,8 @@
       {
         "tag": "picture_effect",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x409a CheckSetPictureEffect at 0x63bd8b2c compares u32 [0x64407d34] with u8 message+0x8. Marker 1 enables comparison, equality branches to 0x63bd8b3a, inequality passes r0=0x63f80297 and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -4178,8 +4178,8 @@
       {
         "tag": "posterization_effect",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x409a CheckSetPictureEffect at 0x63bd8b84 compares u32 [0x64407d38] with u8 message+0xa when equal current/request effect selector is 3. Marker 1 enables comparison, equality branches to 0x63bd8c38, inequality passes r0=0x63f80351 and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -4259,8 +4259,8 @@
       {
         "tag": "rough_monochrome_effect_grainy_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x409a CheckSetPictureEffect at 0x63bd8bac compares u32 [0x64407d38] with u8 message+0xd when equal current/request effect selector is 7. Marker 1 enables comparison, equality branches to 0x63bd8c38, inequality passes r0=0x63f803d0 and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -4556,8 +4556,8 @@
       {
         "tag": "soft_focus_effect_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x409a CheckSetPictureEffect at 0x63bd8bc0 compares u32 [0x64407d38] with u8 message+0xe when equal current/request effect selector is 8. Marker 1 enables comparison, equality branches to 0x63bd8c38, inequality passes r0=0x63f80421 and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -4565,8 +4565,8 @@
       {
         "tag": "soft_high_key_effect",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x409a CheckSetPictureEffect at 0x63bd8c24 compares u32 [0x64407d38] with u8 message+0x12 when equal current/request effect selector is 5. Marker 1 enables comparison, equality branches to 0x63bd8c38, inequality passes r0=0x63f8056b and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -4925,8 +4925,8 @@
       {
         "tag": "toy_camera_effect",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x409a CheckSetPictureEffect at 0x63bd8b58 compares u32 [0x64407d38] with u8 message+0xb when equal current/request effect selector is 1. Marker 1 enables comparison, equality branches to 0x63bd8b68, inequality passes r0=0x63f802d2 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8b68. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
@@ -4934,8 +4934,8 @@
       {
         "tag": "toy_camera_shd_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "0x409a CheckSetPictureEffect at 0x63bd8b70 compares s8 [0x64407d3c] with s8 message+0x13 when equal current/request effect selector is 1. Marker 1 enables comparison, equality branches to 0x63bd8c38, inequality passes r0=0x63f80310 and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
         "auto": {
           "domain": "9R"
         }
