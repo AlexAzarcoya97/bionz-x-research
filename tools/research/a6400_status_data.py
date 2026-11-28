@@ -224,21 +224,23 @@ STATUS_SNAPSHOT = StatusSnapshot(
         evidence_id="E9210",
         path="docs/evidence/9210-a6700-gpe-service-chain-hwtimer-wait.md",
         date="2026-11-28",
-        title="ILCE-6700 GPE handler is registered; task 1 blocks on the hwtimer timeout, not on a missing service",
+        title="ILCE-6700 GPE handler is registered; task 1 waits on the hwtimer wakeup, not a missing service",
         demonstrated=(
             "The GPE0 handler is already installed: 58 liro-* actions and INTNO 54 -> 0x12eb988 on CPU 1, with the "
             "line deliberately masked by IRQ_NOAUTOEN until FUN_12eb880(0) calls ena_int. Task 3's 0xbcf310 entry is "
             "the +0x70 field of a 0x130-byte task descriptor consumed by the liro trampoline. Task 1 reaches the PBL "
-            "ADC open FUN_12ef5b0(0) (0xF1040000, not DMA330) and sleeps in osal_snd_sync_direct(0x910041); the 999-unit "
-            "utimer timeout cannot expire because hwtimer0..3 (INTID 232-235) have no IRQ. The GPE savevm/loadvm "
-            "round-trip passes, and the eMMC damage is only the two 512-byte FAT boot sectors, which the guest zeroes "
-            "again after mount."
+            "ADC open FUN_12ef5b0(0) (0xF1040000, not DMA330) and loops in osal_snd_sync_direct(0x910041) with a 1-tick "
+            "utimer sleep, aborting after a 999-tick timestamp delta; the wakeup cannot arrive because hwtimer0..3 "
+            "(INTID 232-235) have no IRQ in the model, although the guest enables them via GICD_ISENABLER7. The GPE "
+            "savevm/loadvm round-trip passes, and the eMMC damage is only the two 512-byte FAT boot sectors, which the "
+            "guest zeroes again after mount."
         ),
         boundary=(
             "All four vCPUs are idle from ~34 s in both the 67 s and 2862 s runs; 0x1073518/0x12ec1e4/0x12eb880 never "
-            "execute, and GIC INTID 54 stays enabled=0 pending=1 level=1. The next boundary is the observed hwtimer "
-            "compare/IRQ contract: channels 0..3 to GIC INTID 232-235 (SPI 200-203, not the ADC's SPI 232/233), so the "
-            "999-unit sleep returns and task 1 falls through to act_tsk(3)."
+            "execute, and GIC INTID 54 stays enabled=0 pending=1 level=1. The next boundary is to port and verify the WIP "
+            "hwtimer compare/IRQ model: channels 0..3 to GIC INTID 232-235 (SPI 200-203, not the ADC's SPI 232/233), arm "
+            "on ctrl bit 8, and never reset the counter on a match. The 1-tick sleep then returns, the 999-tick delta is "
+            "exceeded and task 1 falls through to act_tsk(3)."
         ),
         tier="OFFLINE EMULATION (QEMU, camera-derived inputs)",
     ),
