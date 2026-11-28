@@ -6,6 +6,7 @@
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 65 of 152 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 65 of 149 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 151 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -195,6 +196,9 @@ Current knowledge:
 - **C70** `OFFLINE` The original color-correction functions compose signed Q10 matrices, scale columns with Q16 gains and scale rows with Q8 gains. Their 1,170 coefficient writes in 130 original function calls match the independent oracle. Four caller runs verify optional in-place composition. ([E1805](../evidence/1805-avcam-cc-matrix-composition-and-gains.md))
 - **C71** `OFFLINE` Twenty-eight local CPU cases trace four photographic settings. The movie-format mapper covers six ordinal values and two variants. AF Mode and Focus Hold share an unresolved release helper. The Capture Mode case ends at the first downstream helper. ([E1806](../evidence/1806-avcam-four-photographic-setting-boundaries.md))
 - **C73** `OFFLINE` The panorama rotation, stitch and clipping callbacks store their incoming result words. Three distinct report sites forward a later call result when that value is nonzero. Twenty-one bounded slices distinguish these values and preserve both helper boundaries. ([E1809](../evidence/1809-avcam-panorama-callback-results.md))
+- **C74** `OFFLINE` The original Still RAW accessor returns the size from each of 66 cells, verified by 132 aligned source reads. The reference-pair selector returns the original packed output in all 16 tested selector and context combinations. A separate caller replay measures eight-pixel alignment and its signed-product and narrowing boundaries. ([E1810](../evidence/1810-avcam-still-raw-size-pairs-and-alignment.md))
+- **C75** `OFFLINE` With a nonzero override, the original YC reporting branch distinguishes override value 2 and reads an unsigned ISO-control halfword only when its gate byte equals 8. The AFNR start and stop reporting windows supply their original formats. Eighty-six CPU cases verify those local paths. ([E1811](../evidence/1811-avcam-yc-iso-control-and-afnr-reports.md))
+- **C76** `OFFLINE` The normal 120p and 240p timing epilogues identify separate labels and reach the same reporting helper. Bounded slices verify six original frame-record words on the stack and show the two callers supplying factors 2 and 4 on their zero-flag paths. ([E1812](../evidence/1812-avcam-high-rate-frame-report-fields.md))
 
 Do not rely on:
 
@@ -203,6 +207,7 @@ Do not rely on:
 
 ## Record index (152 files)
 ## Record index (149 files)
+## Record index (151 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -361,3 +366,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1805](../evidence/1805-avcam-cc-matrix-composition-and-gains.md) |  | Color matrix composition and row and column gains |  |  |
 | [E1806](../evidence/1806-avcam-four-photographic-setting-boundaries.md) |  | Four photographic setting boundaries |  |  |
 | [E1809](../evidence/1809-avcam-panorama-callback-results.md) |  | Panorama callback results and report arguments |  |  |
+| [E1810](../evidence/1810-avcam-still-raw-size-pairs-and-alignment.md) |  | Still RAW size pairs and aspect alignment |  |  |
+| [E1811](../evidence/1811-avcam-yc-iso-control-and-afnr-reports.md) |  | YC ISO-control and AFNR reports |  |  |
+| [E1812](../evidence/1812-avcam-high-rate-frame-report-fields.md) |  | High-frame-rate labels and report fields |  |  |

@@ -65,8 +65,8 @@
       {
         "tag": "AFNR",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "Both original AFNR report windows pass exact formats to 0x63c154f4. Start forwards the full 32-bit earlier call result. Stop has no format operand. The earlier result and AFNR processing are outside scope. E1811.",
         "auto": {
           "domain": "9R"
         }
@@ -1244,8 +1244,8 @@
       {
         "tag": "NLAP",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "In 0x639752a2, with override byte nonzero, value 2 selects true and other values select false. An exact gate byte of 8 permits the corresponding report and forwards the unsigned ISO-control halfword. Two of five formats were qualified. E1811.",
         "auto": {
           "domain": "9R"
         }
@@ -2351,8 +2351,8 @@
       {
         "tag": "TIMING120p",
         "strings": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "One of four indexed formats. Original epilogue 0x6369B886 supplies label 0x63EB859D and the frame-record pointer to original helper 0x6369DFE8. Replay verifies six u32 report operands and the preceding zero-flag caller path with stack factor 2. Interpolation and other formats remain open. E1812.",
         "auto": {
           "domain": "9R"
         }
@@ -2360,8 +2360,8 @@
       {
         "tag": "TIMING240p",
         "strings": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "One of four indexed formats. Original epilogue 0x6369BD34 supplies label 0x63EB872A and the frame-record pointer to original helper 0x6369DFE8. Replay verifies six u32 report operands and the preceding zero-flag caller path with stack factor 4. Interpolation and other formats remain open. E1812.",
         "auto": {
           "domain": "9R"
         }
@@ -2477,8 +2477,8 @@
       {
         "tag": "YC",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "The same two verified NLAP true/false formats carry the YC tag. The original reporting path reads the ISO-control halfword and stops at logger 0x6393ff0c. The three other indexed formats remain outside the qualification. E1811.",
         "auto": {
           "domain": "9R"
         }
@@ -11354,6 +11354,10 @@
     "located": 20,
     "decompiled": 405,
     "spec_ready": 4,
+    "unmapped": 56361,
+    "located": 16,
+    "decompiled": 400,
+    "spec_ready": 5,
     "entry_points": []
   },
   "notes": [
