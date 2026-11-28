@@ -1878,8 +1878,8 @@
         "handler": "0x63bdcc95",
         "checker": "0x63bd8ddd",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_MANUAL_STROBE_LEVEL[%d]. Writes 4-byte input byte +0x8 at 0x644080bc. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2905,8 +2905,8 @@
         "handler": "0x63bdbfd9",
         "checker": "0x63bda591",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_EXT_VIDEOLIGHT_STATUS[%d]. Writes 4-byte input byte +0x8 at 0x64407f18. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2918,8 +2918,8 @@
         "handler": "0x63bdbf9d",
         "checker": "0x63bda5c5",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SET_EXT_VIDEOLIGHT_MODE[%d]. Writes 4-byte input byte +0x8 at 0x64407f1c. With bit 0 of the fixture log control byte clear, returns r0=1. With it set, the checker stops before the original logger at 0x6393ff0c. Wire checker and state consumers are outside this mapping. (E0768)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
