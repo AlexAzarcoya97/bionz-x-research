@@ -794,8 +794,8 @@
       {
         "tag": "EvStep",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetEvStep (0x4046) compares u32 at 0x64407e58 with u8 at message+0x08 at 0x63bd7960. Equality branches to 0x63bd7974. With marker 1, mismatch reaches the original logger with format 0x63f7e988, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2594,8 +2594,8 @@
       {
         "tag": "af_light",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAfLight (0x4007) compares u32 at 0x644080cc with u8 at message+0x08 at 0x63bd792c. Equality branches to 0x63bd7940. With marker 1, mismatch reaches the original logger with format 0x63f7e953, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2648,8 +2648,8 @@
       {
         "tag": "anti_blink_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAntiBlinkMode (0x403f) compares u32 at 0x64407cf0 with u8 at message+0x08 at 0x63bd78f8. Equality branches to 0x63bd790c. With marker 1, mismatch reaches the original logger with format 0x63f7e917, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3458,8 +3458,8 @@
       {
         "tag": "eye_start_af",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetEyeStartAF (0x4054) compares u32 at 0x64408130 with u8 at message+0x08 at 0x63bd7ac4. Equality branches to 0x63bd7ad8. With marker 1, mismatch reaches the original logger with format 0x63f7eb26, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3683,8 +3683,8 @@
       {
         "tag": "housing",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetHousingMode (0x404d) compares u32 at 0x644084a0 with u8 at message+0x08 at 0x63bd7994. Equality branches to 0x63bd79a8. With marker 1, mismatch reaches the original logger with format 0x63f7e9bb, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4016,8 +4016,8 @@
       {
         "tag": "movie_color_space",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetMovieColorSpace (0x404e) compares u32 at 0x64408280 with u8 at message+0x08 at 0x63bd79fc. Equality branches to 0x63bd7a10. With marker 1, mismatch reaches the original logger with format 0x63f7ea2c, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4331,8 +4331,8 @@
       {
         "tag": "sc_ExposureDrive",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetManualExposureDrive (0x4048) compares s8 at 0x64407e3c with s8 at message+0x08 at 0x63bd79ca. Equality branches to 0x63bd79de. With marker 1, mismatch reaches the original logger with format 0x63f7e9ef, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4781,8 +4781,8 @@
       {
         "tag": "still_color_space",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStillColorSpace (0x4051) compares u32 at 0x64408284 with u8 at message+0x08 at 0x63bd7a30. Equality branches to 0x63bd7a44. With marker 1, mismatch reaches the original logger with format 0x63f7ea6a, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5294,8 +5294,8 @@
       {
         "tag": "us_SpotMeterFocusX",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSpotMeterFocus (0x4053) compares u16 at 0x64408060 with u16 at message+0x08 at 0x63bd7a6c. Equality branches to 0x63bd7a7c. With marker 1, mismatch reaches the original logger with format 0x63f7eaa8, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5303,8 +5303,8 @@
       {
         "tag": "us_SpotMeterFocusY",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSpotMeterFocus (0x4053) compares u16 at 0x64408062 with u16 at message+0x0a at 0x63bd7a88. Equality branches to 0x63bd7a9c. With marker 1, mismatch reaches the original logger with format 0x63f7eae7, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
