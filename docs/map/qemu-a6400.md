@@ -216,6 +216,8 @@ Current knowledge:
 - **C88** `OFFLINE` The original SuperStableMovie completion report reads an ID byte from object offset +0x68. The standalone replay verifies the original format pointer, operand width and reporter entry for one of the 25 CMP formats. ([E1823](../evidence/1823-avcam-superstablemovie-completion-report.md))
 - **C90** `OFFLINE` Four native unsigned-frame methods test left-half and center containment, compute Manhattan distance, and place a rectangle within a canvas. The 330 fixtures distinguish inclusive edges, near-edge clipping and far-edge translation. ([E1826](../evidence/1826-avcam-frame-containment-distance-and-placement.md))
 - **C91** `OFFLINE` Two original display routines copy different fields into separate RAM records before tail-calling their consumers. A third constructs a nine-byte mode record. Six snapshot cases and 243 mode cases verify the local data and boundaries. ([E1827](../evidence/1827-avcam-display-field-snapshots-and-mode-record.md))
+- **C92** `OFFLINE` The original color routines convert a 12-bit level to fixed-point gain, apply a signed byte adjustment to a halfword coefficient, and normalize eight groups of three coefficients. Native output checks distinguish unity fallback, rounding and saturation. ([E1828](../evidence/1828-avcam-color-gain-and-coefficient-banks.md))
+- **C93** `OFFLINE` Five ordinary IMG reports expose record ID, mode and reporting-type fields. The 640 original fixtures distinguish unconditional field preparation from reports gated on a mode change. The output report forwards its address-labelled word as an opaque value. ([E1829](../evidence/1829-avcam-image-parameter-and-preview-reports.md))
 
 Do not rely on:
 
@@ -404,3 +406,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1825](../evidence/1825-avcam-genlock-console-and-senser-packet.md) | 2026-11-29 | `av-cam.bin` shard 2B tags: the `GENLOCK` console interface and the `[MC][SENS]` Senser packet |  |  |
 | [E1826](../evidence/1826-avcam-frame-containment-distance-and-placement.md) |  | Frame containment, center distance and canvas placement |  |  |
 | [E1827](../evidence/1827-avcam-display-field-snapshots-and-mode-record.md) |  | Display field snapshots and nine-byte mode record |  |  |
+| [E1828](../evidence/1828-avcam-color-gain-and-coefficient-banks.md) |  | Color gain and coefficient normalization |  | The corrected image index contains all three exact prologue entries. The membership verifier checks 11 original BLs and the deterministic 9R assignment in the 58,144-row denominator. The common clamp at `0x63d8e18c` has  |
+| [E1829](../evidence/1829-avcam-image-parameter-and-preview-reports.md) |  | Image parameter and preview-preparation reports |  |  |

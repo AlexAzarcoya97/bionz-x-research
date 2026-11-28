@@ -57,6 +57,8 @@ snapshot or its recorded test count.
 | [E1819](1819-avcam-fill-and-cmr-timing-reports.md) | 2026-11-29 | The fill result and three CMR timing report formats have bounded original call-site evidence. |
 | [E1827](1827-avcam-display-field-snapshots-and-mode-record.md) | 2026-11-29 | Two display snapshots and a nine-byte mode record have verified local original producer paths. |
 | [E1826](1826-avcam-frame-containment-distance-and-placement.md) | 2026-11-29 | Four original subject-frame methods establish inclusive edge membership, center distance and bounded placement. |
+| [E1829](1829-avcam-image-parameter-and-preview-reports.md) | 2026-11-29 | Five original IMG reporting paths cover both SetParam and StartZpdPre formats and one SetZpdPreOutParams format. |
+| [E1828](1828-avcam-color-gain-and-coefficient-banks.md) | 2026-11-29 | Three numerical functions establish two fixed-point gain contracts and one three-component coefficient-bank transform. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |

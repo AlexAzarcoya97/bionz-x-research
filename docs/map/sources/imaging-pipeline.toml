@@ -22,6 +22,7 @@ records = [
   "E1810",
   "E1814",
   "E1817",
+  "E1828",
   "E0612:live",
   "E0620-E0635",
   "0678-dcv-psf-table-layout-and-arrivederci-v5-offset-defect.md",
@@ -327,6 +328,12 @@ entities = ["img.detail-psf"]
 status = "verified-offline"
 text = "The original still-image code constructs a crop from two cells in a common row, rounds aspect-scaled height in two stages on the reference-width path, and selects a pair from a populated secondary table. Native replays cover the two numerical contracts and distinguish the staged table values."
 evidence = ["E1817"]
+[[claim]]
+id = "C32"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original color routines convert a 12-bit level to fixed-point gain, apply a signed byte adjustment to a halfword coefficient, and normalize eight groups of three coefficients. Native output checks distinguish unity fallback, rounding and saturation."
+evidence = ["E1828"]
 
 [[frontier]]
 id = "F01"

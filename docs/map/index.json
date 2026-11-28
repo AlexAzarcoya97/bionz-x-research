@@ -708,6 +708,7 @@
         "C26",
         "C27",
         "C28"
+        "C32"
       ],
       "inactive_claims": []
     },
@@ -1814,6 +1815,8 @@
         "C88"
         "C90",
         "C91"
+        "C92",
+        "C93"
       ],
       "inactive_claims": [
         "R06",
@@ -12194,6 +12197,12 @@
         "kind": "claim",
         "id": "C27",
         "file": "1803-avcam-forward-gamma-and-state-updates.md",
+    "E1828": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C32",
+        "file": "1828-avcam-color-gain-and-coefficient-banks.md",
         "status": "verified-offline"
       },
       {
@@ -12415,6 +12424,17 @@
         "kind": "claim",
         "id": "C91",
         "file": "1827-avcam-display-field-snapshots-and-mode-record.md",
+        "id": "C92",
+        "file": "1828-avcam-color-gain-and-coefficient-banks.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1829": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C93",
+        "file": "1829-avcam-image-parameter-and-preview-reports.md",
         "status": "verified-offline"
       }
     ],
@@ -15767,6 +15787,11 @@
       "qemu-a6400"
     ],
     "1827-avcam-display-field-snapshots-and-mode-record.md": [
+    "1828-avcam-color-gain-and-coefficient-banks.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1829-avcam-image-parameter-and-preview-reports.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
