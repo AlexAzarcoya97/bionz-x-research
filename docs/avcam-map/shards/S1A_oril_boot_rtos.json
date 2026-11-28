@@ -259,7 +259,7 @@
         "page": "0xf0031000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 decodes an LDR at 0x63878948 (function 0x63878890) as pc-relative to the literal word at 0x63878b84, value 0xf0031203; the little-endian bytes of that word are the Thumb halfwords 0x1203 followed by 0xf003, i.e. instruction bytes, not an address. Not established: whether any real register lives at this page.",
         "auto": {
           "domain": "1A"
         }
@@ -268,7 +268,7 @@
         "page": "0xf0033000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 decodes an LDR at 0x639ed8a4 (function 0x639ed7fa) as pc-relative to the literal word at 0x639edbc0, value 0xf0033038; the little-endian bytes of that word are the Thumb halfwords 0x3038 followed by 0xf003, i.e. instruction bytes, not an address. Phase 0 decodes an LDR at 0x63b30080 (function 0x63b30002) as pc-relative to the literal word at 0x63b30404, value 0xf0033035; the little-endian bytes of that word are the Thumb halfwords 0x3035 followed by 0xf003, i.e. instruction bytes, not an address. Not established: whether any real register lives at this page.",
         "auto": {
           "domain": "1A"
         }
@@ -277,7 +277,7 @@
         "page": "0xf0034000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 decodes an LDR at 0x6370e974 (function 0x6370e788) as pc-relative to the literal word at 0x6370eb78, value 0xf0034623; the little-endian bytes of that word are the Thumb halfwords 0x4623 followed by 0xf003, i.e. instruction bytes, not an address. Phase 0 decodes an LDR at 0x6377d944 (function 0x6377d918) as pc-relative to the literal word at 0x6377dc40, value 0xf0034604; the little-endian bytes of that word are the Thumb halfwords 0x4604 followed by 0xf003, i.e. instruction bytes, not an address. Phase 0 decodes an LDR at 0x63878804 (function 0x63878780) as pc-relative to the literal word at 0x63878b44, value 0xf003460a; the little-endian bytes of that word are the Thumb halfwords 0x460a followed by 0xf003, i.e. instruction bytes, not an address. Not established: whether any real register lives at this page.",
         "auto": {
           "domain": "1A"
         }
@@ -286,7 +286,7 @@
         "page": "0xf0036000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 decodes an LDR at 0x63620b9a (function 0x63620b8c) as pc-relative to the literal word at 0x63620ba8, value 0xf003601c; the little-endian bytes of that word are the Thumb halfwords 0x601c (str r4,[r3]) followed by 0xf003 (first halfword of the BL at 0x63620baa), i.e. instruction bytes, not an address. Not established: whether any real register lives at this page.",
         "auto": {
           "domain": "1A"
         }
@@ -295,7 +295,7 @@
         "page": "0xf0037000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 decodes an LDR at 0x637521b8 (function 0x63752138) as pc-relative to the literal word at 0x637522dc, value 0xf003781b; the little-endian bytes of that word are the Thumb halfwords 0x781b followed by 0xf003, i.e. instruction bytes, not an address. Phase 0 decodes an LDR at 0x6393649c (function 0x63936488) as pc-relative to the literal word at 0x63936630, value 0xf0037803; the little-endian bytes of that word are the Thumb halfwords 0x7803 followed by 0xf003, i.e. instruction bytes, not an address. Not established: whether any real register lives at this page.",
         "auto": {
           "domain": "1A"
         }
