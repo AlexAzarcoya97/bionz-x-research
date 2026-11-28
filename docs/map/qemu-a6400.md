@@ -217,6 +217,7 @@ Current knowledge:
 - **C91** `OFFLINE` Two original display routines copy different fields into separate RAM records before tail-calling their consumers. A third constructs a nine-byte mode record. Six snapshot cases and 243 mode cases verify the local data and boundaries. ([E1827](../evidence/1827-avcam-display-field-snapshots-and-mode-record.md))
 - **C92** `OFFLINE` The original color routines convert a 12-bit level to fixed-point gain, apply a signed byte adjustment to a halfword coefficient, and normalize eight groups of three coefficients. Native output checks distinguish unity fallback, rounding and saturation. ([E1828](../evidence/1828-avcam-color-gain-and-coefficient-banks.md))
 - **C93** `OFFLINE` Five ordinary IMG reports expose record ID, mode and reporting-type fields. The 640 original fixtures distinguish unconditional field preparation from reports gated on a mode change. The output report forwards its address-labelled word as an opaque value. ([E1829](../evidence/1829-avcam-image-parameter-and-preview-reports.md))
+- **C94** `OFFLINE` The original signed-coordinate frame class tests a point and a reference-frame center, scales extents about a signed center, and clips or shifts a frame relative to canvas bounds. Native replays use the class-specific table and check both negative and positive origins. ([E1831](../evidence/1831-avcam-signed-frame-membership-sizing-and-placement.md))
 
 Do not rely on:
 
@@ -407,3 +408,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1828](../evidence/1828-avcam-color-gain-and-coefficient-banks.md) |  | Color gain and coefficient normalization |  | The corrected image index contains all three exact prologue entries. The membership verifier checks 11 original BLs and the deterministic 9R assignment in the 58,144-row denominator. The common clamp at `0x63d8e18c` has  |
 | [E1829](../evidence/1829-avcam-image-parameter-and-preview-reports.md) |  | Image parameter and preview-preparation reports |  |  |
 | [E1830](../evidence/1830-avcam-1a-f0000000-not-mmio-and-sys-console.md) | 2026-11-29 | `av-cam.bin` shard 1A: page `0xF0000000` is not MMIO, and the `[SYS]` console table |  |  |
+| [E1831](../evidence/1831-avcam-signed-frame-membership-sizing-and-placement.md) |  | Signed-frame containment, scaling and canvas placement |  |  |
