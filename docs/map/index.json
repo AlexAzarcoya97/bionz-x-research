@@ -1755,7 +1755,9 @@
         "C41",
         "C42",
         "C43",
-        "C44"
+        "C44",
+        "C45",
+        "C46"
       ],
       "inactive_claims": [
         "R06",
@@ -11864,6 +11866,24 @@
         "status": "verified-offline"
       }
     ],
+    "E0780": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C45",
+        "file": "0780-avcam-extra-imaging-parameter-checks.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0781": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C46",
+        "file": "0781-avcam-photo-setting-boundaries.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1777": [
       {
         "area": "qemu-a6400",
@@ -15001,6 +15021,12 @@
       "qemu-a6400"
     ],
     "0779-avcam-setting-function-ledger.md": [
+      "qemu-a6400"
+    ],
+    "0780-avcam-extra-imaging-parameter-checks.md": [
+      "qemu-a6400"
+    ],
+    "0781-avcam-photo-setting-boundaries.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

@@ -106,6 +106,8 @@ records = [
   "E1777",
   "E0778",
   "E0779",
+  "E0780",
+  "E0781",
   "E0761",
   "E0763",
   "E0762",
@@ -529,6 +531,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "392 unique, disjoint setting functions have exact original table pointers, Phase 0 membership, reachable Thumb body digests and recorded local behavior. 28 candidates were excluded for incomplete or ambiguous evidence. The ledger verifies these addresses across four function-denominator shards."
 evidence = ["E0779"]
+
+[[claim]]
+id = "C45"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original ILCE-6400 Thumb replay verified 52 further imaging diagnostic tags, including nine signed RGB matrix coefficients and four request-byte comparisons with Boolean normalization. Mismatch logger operands preserve the original request."
+evidence = ["E0780"]
+
+[[claim]]
+id = "C46"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original direct dispatch completes Face Detection Mode and AF Area with verified checker, setter, logger and completion boundaries. The Face Detection Mode setter writes nine values across every byte selector. AF Area compares ten request fields, writes 15 values and conditionally increments a wrapping byte. Ten further still and movie commands retain bounded prefixes at original callees."
+evidence = ["E0781"]
 
 [[frontier]]
 id = "F01"
