@@ -122,6 +122,9 @@ records = [
   "E1790",
   "E1833",
   "E1832",
+  "E1837",
+  "E1836",
+  "E1834",
   "E1831",
   "E1806",
   "E1805",
@@ -939,6 +942,26 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three original FACE preparation helpers clip overlapping regions with an extent floor of 26, shift input fields into working dimensions, and apply Q16 scale factors. The 334 native cases include signed negative centers, every shift from zero to seven, and rounding ties."
 evidence = ["E1833"]
+[[claim]]
+id = "C97"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Native signed 32-bit and 64-bit coefficient division rounds ties away from zero in the documented bias-safe domain. The matrix routine composes two signed halfword Q10 matrices, rounds ties toward positive infinity and writes nine signed words. The 399 calls include 729 ordered matrix stores."
+evidence = ["E1834"]
+
+[[claim]]
+id = "C98"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Fourteen ordinary encoder report sites identify a local bit-rate conversion, unsigned size numerators, and signed quantizer differences. The 136 fixtures verify the operands at the reporter boundaries."
+evidence = ["E1836"]
+
+[[claim]]
+id = "C99"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores."
+evidence = ["E1837"]
 
 [[frontier]]
 id = "F01"
