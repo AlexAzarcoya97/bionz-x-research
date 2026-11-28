@@ -49,8 +49,8 @@
       {
         "tag": "EVF",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "EVF vs rear-LCD layout selection (E0536-E0542, E0651)",
+        "state": "SPEC_READY",
+        "notes": "Local PS byte contract. Thumb setter 0x63a9d328 stores the low byte of r0 at 0x644995f6, forwards full original r0 in r1 with the format at 0x63f69b21, and tail-calls 0x63c154f4. The packaged printer uses a balanced stack and returns zero. Getter 0x63a9d318 loads the same byte unsigned. Eight return checks include 0x12345678 and 0xffffffff. No physical EVF effects were tested. (E0776) Previously located: EVF vs rear-LCD layout selection (E0536-E0542, E0651)",
         "auto": {
           "domain": "2E"
         }
