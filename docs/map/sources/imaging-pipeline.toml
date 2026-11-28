@@ -19,6 +19,9 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1849",
+  "E1848",
+  "E1847",
   "E1837",
   "E1834",
   "E1810",
@@ -70,6 +73,13 @@ id = "mod.arrivederci"
 kind = "module"
 name = "Arrivederci color mod"
 summary = "RAM-only color mod using a matrix fitted to the official ARRI Classic LUT; CC+8 is refilled every frame."
+
+[[entity]]
+id = "img.fc-makernote"
+kind = "process"
+name = "FC MakerNote metadata fields"
+aliases = ["FC/Alg/fc_alg_exif_makernote.cpp"]
+summary = "Packing photographic FC MakerNote data into byte fields in the original image."
 
 [[entity]]
 id = "img.detail-psf"
@@ -350,6 +360,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores."
 evidence = ["E1837"]
+
+[[claim]]
+id = "C40"
+entities = ["img.fc-makernote"]
+status = "verified-offline"
+text = "Two complete FC MakerNote helpers read a word from different source layouts and write its low halfword as two bytes. Other verified windows copy paired fields, gather seven flag bits and export three halfword arrays. The destination bit 7 is preserved in the flag update."
+evidence = ["E1847"]
 
 [[frontier]]
 id = "F01"

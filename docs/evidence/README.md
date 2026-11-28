@@ -35,6 +35,9 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1847](1847-avcam-fc-makernote-byte-packing.md) | 2026-11-29 | Two complete little-endian writers and four bounded caller or packing slices identify local FC MakerNote serialization. |
+| [E1848](1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md) | 2026-11-29 | A separate YDET routine shifts luminance bins, caps the first bin and forms inclusive cumulative counts. |
+| [E1849](1849-avcam-face-overlap-and-nearest-scale.md) | 2026-11-29 | Two indexed FACE routines contain a signed rectangle-overlap threshold, nearest-scale selection and rounded clip-center preparation. |
 | [E1833](1833-avcam-face-region-clip-shift-and-scale.md) | 2026-11-29 | Three original FACE geometry helpers establish the local overlap, dimension conversion and scale-update contracts. |
 | [E1832](1832-avcam-frame-distance-ratios-and-rectangle-order.md) | 2026-11-29 | Four original routines establish frame metrics and the direction of two rectangle-center comparisons. |
 | [E1837](1837-avcam-q8-color-gain-and-coefficient-rounding.md) | 2026-11-29 | Four original color routines establish Q8 gain composition, three-coefficient application, and two distinct rounded quotient results. |

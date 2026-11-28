@@ -120,6 +120,9 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1849",
+  "E1848",
+  "E1847",
   "E1833",
   "E1832",
   "E1837",
@@ -962,6 +965,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores."
 evidence = ["E1837"]
+
+[[claim]]
+id = "C109"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two complete FC MakerNote helpers read a word from different source layouts and write its low halfword as two bytes. Other verified windows copy paired fields, gather seven flag bits and export three halfword arrays. The destination bit 7 is preserved in the flag update."
+evidence = ["E1847"]
+
+[[claim]]
+id = "C110"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Ninety bounded native runs verify shifting and fractional interpolation across 32 luminance bins, the first-bin cap and inclusive cumulative counts. The stop precedes the percentile selection."
+evidence = ["E1848"]
+
+[[claim]]
+id = "C111"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The overlap window selects the narrower-width rectangle for the area threshold, with an explicit equal-width rule. A separate routine resolves equal nearest-scale distances and prepares rounded clip centers. The packet verifies 201 interior stops."
+evidence = ["E1849"]
 
 [[frontier]]
 id = "F01"

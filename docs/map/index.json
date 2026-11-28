@@ -726,6 +726,20 @@
       ],
       "inactive_claims": []
     },
+    "img.fc-makernote": {
+      "area": "imaging-pipeline",
+      "name": "FC MakerNote metadata fields",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "FC/Alg/fc_alg_exif_makernote.cpp"
+      ],
+      "anchor": "imaging-pipeline.md#img-fc-makernote",
+      "active_claims": [
+        "C40"
+      ],
+      "inactive_claims": []
+    },
     "img.detail-psf": {
       "area": "imaging-pipeline",
       "name": "Debayer, dcv_psf / spica and detail stages",
@@ -1825,7 +1839,10 @@
         "C96",
         "C97",
         "C98",
-        "C99"
+        "C99",
+        "C109",
+        "C110",
+        "C111"
       ],
       "inactive_claims": [
         "R06",
@@ -12526,6 +12543,40 @@
         "status": "verified-offline"
       }
     ],
+    "E1847": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C40",
+        "file": "1847-avcam-fc-makernote-byte-packing.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C109",
+        "file": "1847-avcam-fc-makernote-byte-packing.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1848": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C110",
+        "file": "1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1849": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C111",
+        "file": "1849-avcam-face-overlap-and-nearest-scale.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15916,6 +15967,18 @@
       "qemu-a6400"
     ],
     "1837-avcam-q8-color-gain-and-coefficient-rounding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1847-avcam-fc-makernote-byte-packing.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1849-avcam-face-overlap-and-nearest-scale.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
