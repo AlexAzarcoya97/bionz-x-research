@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1825](1825-avcam-genlock-console-and-senser-packet.md) | 2026-11-29 | Shard 2B tags: `GENLOCK` is a debug-console family whose eight message commands (codes 0..9) go to OSAL `0x02330662`; `SENS`/`SENSER` are the `[MC]` Senser service-packet handler (`resource_senser.cpp`, header at `+0x270`, CommandCode `0x10`/`0x20`), not the image sensor. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
