@@ -65,5 +65,39 @@ python3 -m tools.research.ci_check --summary
 ## Assumptions, Boundaries, and Next Steps
 
 - **Emulator-only scope:** No physical camera, physical SD card, or USB device was accessed. All temporary `4 GiB` `sd_*.img` test artifacts were removed after verification.
-- **No captured inputs on host:** Captured `ILCE-6400` `emmc.img`, `setting.tar`, and matching `IDT_CAM` are not present on this host; `IDT_CAM` with `qemu-a6400/data/` is rejected by `qemu-a6400/run.sh`.
-- **Next:** Either run `tools.research.qemu_wbi_media_flows all --data-dir <captured> --idt-cam <idt_cam.bin>` on a host with captured `ILCE-6400` inputs, or trace `SendFsysCommand` (`0x8abe48` in `libObj.so`) / `InfraFsys` in `im.elf` to resolve why `0x00011002` is returned on the packaged-updater eMMC layout.
+- **No captured inputs on host:** Captured `ILCE-6400` `emmc.img` and `setting.tar` are not present on this host; packaged `sabin/idt_cam.bin` is identical to captured `IDT_CAM` and is now wired for `qemu-a6400/data/` in `qemu-a6400/run.sh` (see follow-up below).
+- **Next:** Complete `2c` still capture and `2d` (`cxd90045-imola`) movie recording on packaged `qemu-a6400/data/`, or run `tools.research.qemu_wbi_media_flows all --data-dir <captured> --idt-cam <idt_cam.bin>` on a host with captured `ILCE-6400` inputs.
+
+### Follow-up (2026-11-27): `AVIMMGR` `FlashMount` Trace, Packaged `IDT_CAM` Wiring, and `0x010e` (`EE_STOP`) Boundary
+
+- **Disassembly correction on `SendFsysCommand` / `SendGpsCommand`:** Static disassembly of `libObj.so` (`0x89f40c` -> `0x8abe48`) shows `SendFsysCommand : [00011002]` and `SendGpsCommand : [00000004]` are normal command-dispatch IDs logged at `[ERROR]` level (`0x00011000` empty, `0x00011002` inserted), not error codes.
+- **`libmpr.so` `FlashMount -> DiscMount` root-cause trace:**
+  - `AviMMgrCmd::MountCmd` (`0x734bf0` / `0x734e58`) calls `FlashMount` (`0x7345d8` / `0x7347a0`) -> `GRecMount` (`0x49b304`), which succeeds (no `FlashMount : FileSystem Mount Error` logged), then logs `[AVIMMGR][MS1]MountCmd : Flash Mount Error` (`0xad8bcd`, via `PullOutMedia` / `CheckMSId` `"MS IDs are not same!"`) and falls back to `DiscMount` (`0x733d08` / `0x734170`), producing downstream `CS_FlashAcsr` `INT_ERCD_SEQUENCE : 0x208`, `DiscLoadAvcHdForBuiltInSlot` (`MPR::ER_UNRECOGNIZED`), `DiscLoadXavc` (`MPR::ER_INTERNAL`), `[COMMONDCFMSV] ChangeRecDir error`, and `ObjCntMgr` `GetStillRecInfo() : Invalid` (`0x8a5a5a`) / `Load Err = 0x%X` (`0x871aae`).
+  - Formatting `nflasha23` (`/PMBP`, 2 MiB) as FAT12 in a disposable qcow2 overlay (leaving `qemu-a6400/data/emmc.img` untouched) did not clear `MountCmd : Flash Mount Error` or `Err RcsBackupTblData`.
+- **Packaged `sabin/idt_cam.bin` parity & launcher/harness fixes:**
+  - `nflasha3_unpacked/sabin/idt_cam.bin` in the public `ILCE-6400` 2.00 updater (`176,528 B`, SHA-256 `d21e2c0b6b87f49f70ccf451781093037db8093b5a378587ec0029a16dcaef92`) is byte-for-byte identical to the captured `IDT_CAM` pinned in `qemu-a6400/run.sh`.
+  - Updated `tools/research/qemu_packaged_inputs.py` to copy `sabin/idt_cam.bin` into the packaged output directory (`qemu-a6400/data/idt_cam.bin`).
+  - Updated `qemu-a6400/run.sh` to auto-detect `PACKAGED=1` when `manifest.json` is present, add the verified packaged `ILCE-6400` 2.00 `av-cam.bin` (`90d515cf...`) + `nflasha3-Image` (`12eeec82...`) pair to the opt-in `IDT_CAM` allowlist, and remove a duplicate `sd-uhs-u3=on` property append.
+  - Updated `tools/research/qemu_wbi_media_flows.py` `build_wbi_env()` to select `A6400_QEMU_DATA_DIR` (when `boot-manifest.json` exists) vs `A6400_PACKAGED_DATA_DIR` (otherwise) and auto-wire `data_dir / 'idt_cam.bin'` when present.
+- **Live verification on `qemu-a6400/data/` with `IDT_CAM` + `DDRB_CONTROL=1`:**
+  - `WbiQemuSession` reaches `av-cam` step 42 (`0x0102`, `25.0 s`, `304,818` nonblack pixels, `ddrb 0xF0105138 = 0x00010300`, `sd-uhs-u3=on` once).
+  - After SD insertion, `av-cam` transitions from `0x0102` (`m1=0x0102`, `m3=0x0302`) to `0x010e` (`EE_STOP` / `ModelRepair`: `m1=0x011f`, `m3=0x030f`, `ddrb=0x00010000`, `0` nonblack pixels, `wr_operations=0` over 60 s), matching the shared `0x010e` boundary noted in `E0715`.
+
+### Follow-up (2026-11-27, later): post-insert `0x011f` boundary inside `VD_Sequence`
+
+- Live packaged-input hot-insert timeline (`WbiQemuSession`, 4 GiB FAT32, QMP `xp`): +0..2 s `VPH 0xF3440144 = 0x01000233`, `ddrb = 0x00010300`, about 305k nonblack px; +3 s `0x01000232`, `ddrb = 0x00010000`, 0 nonblack px for the rest of the run. S, center and Play inputs do not change it.
+- Read-only RSP breakpoints (`rsp_hitcount.py` client): Module 1 publish `0x63923A1A` reports `0x0102`, then `0x011F` once at about 4.7 s. `VD_Sequence` (`0x63923874`) is entered at 4.79 s and reaches `0x63923A0E` (call to `0x638F8FB0`), but `0x63923B8C` (exit) and the publish are never hit again, while the HS root `0x639242D8` keeps running. This places the block inside `0x638F8FB0`, not in a spin loop or in `EE_STOP` itself. The exact blocked callee is not yet pinned.
+- Appframework RBUF in the ulogio log buffer (`0x03085000`) ends at `PrepOFF`, `EtryStpW` (ModelCamera stop-wait, 4.760 s). UIPC `/proc/osal/uipc` shows GMSGQ `4BC` with 3 queued messages; the consumer is unidentified.
+- Cold insert (`-S`) on packaged inputs stays at sequencer step 0 with a black screen, so it is not an alternative path.
+- Status unchanged: blocked-on-packaged-inputs. No emulator contract was added from this follow-up; it only narrows the next boundary.
+
+### Follow-up (2026-11-27, F01 WIP + review hardening): Stateful PRC, `2a` Playback & `2b` Format PASS, `2c`/`2d` WIP
+
+- **Stateful PRC (`Cxd90045Prc`, `0xF3040000`, opt-in when `clkrst-model=on || ddrb-control=on`):** Clearing `+0x100` (`PRC_EN`) clears `+0x110` (`PRC_RUN`) bit 0, unblocking `EE_STOP` (`0x010e`) and `ModelRepair` DB creation on packaged `qemu-a6400/data/` while preserving default `-M sony-a6400` `L0108` `cxd90045.f304` behavior.
+- **Verified live packaged-input flows:**
+  - `2a` Playback: **PASS** (`ZMA1` raw-ECS decode `op=0x1100`, 2D sub-rect fill `op=0x1300`, `VPH` non-zero `skip` UYVY, `0xF30A1000` 2-ch VFX AIF, `GP-DMAC1` LLI Tile 1; `verify_playback` `MAE = 4.71 <= 12`).
+  - `2b` `Setup5 -> Format`: **PASS** on 4 GiB FAT32 SDHC (wipes sentinel, writes 9 Sony DB files readable via `export_sd_tree`).
+- **Remaining WIP boundaries:**
+  - `2c` still capture: reaches `CapStart -> CapsNW -> SpinalReflex ON`, still open on `IMG:Release ofmt0Block` / `P2SWaitTransComp` / `DrvSGC0`.
+  - `2d` movie recording: opt-in `cxd90045-imola` (`0xF4000000` GIC INTID 58 + `0xF3850000`, `movie-codec-hle=on`) fires `boot_done` IRQ 58 and retires `trigger boot command error` + `proc_vsync error`; no `.MP4`/`.MTS` clip written yet.
+- **Review hardening:** Validated LLI bounds in `aif_copy_dram_to_dram` / `aif_complete_mask`, added `.impl` 4-byte access alignment and `unrealize` timer cleanup to `cxd90045-imola`, guarded `sa_jpeg_decode` `full_jpeg` on `ecs_off == 0` + `0xFF` fill-byte SOF0 scan + `sa_jpeg_fill` `ext_w0` mask, registered `qemu_register_reset` for all new `g_new0` opt-in devices in `sony_a6400.c`, added RAM0+RAM1 bounds and reject-without-IRQ to `fe_dmac_write`, fixed `fopd_write` W1C order, replaced `stderr` spam with `qemu_log_mask(LOG_UNIMP, ...)`, and fixed/expanded `tests/test_qemu_clkrst_pmic_uhs_hdmi.py` (3-message CAIF `S2REQ` drain + IMOLA qtest).

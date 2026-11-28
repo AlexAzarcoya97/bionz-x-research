@@ -41,37 +41,59 @@ def _jpeg_markers(data: bytes) -> list[tuple[int, bytes]]:
 
 class QemuWbiMediaFlowUnitTests(unittest.TestCase):
     def test_build_wbi_env_sets_f01_contracts_without_force_probes(self):
-        env = build_wbi_env(
-            run_dir=Path('/tmp/run'),
-            sd_image=Path('/tmp/sd.img'),
-            sd_sha256='0' * 64,
-            qmp_sock=Path('/tmp/qmp.sock'),
-            ser_sock=Path('/tmp/ser.sock'),
-            ulogio=Path('/tmp/ulogio.bin'),
-            data_dir=Path('/tmp/captured'),
-            idt_cam=Path('/tmp/idt_cam.bin'),
-        )
-        for key in (
-            'STILL_CAPTURE',
-            'ZMA1_STARTUP',
-            'ZMA1_JPEG_FILL',
-            'ZMA1_JPEG_DECODE',
-            'MOVIE_CODEC_HLE',
-            'SUBMICRO_LENS_POWER',
-            'SD_UHS_U3',
-            'LIVEVIEW_SOURCE',
-            'REAR_CONTROLS',
-            'SHUTTER_EDGE_IRQ',
-            'PERIPHERALS',
-            'CLKRST_MODEL',
-        ):
-            self.assertIn(key, env)
-        self.assertEqual(env['HDMI_PLUGGED'], '0')
-        self.assertEqual(env['EMOUNT_LENS'], 'none')
-        self.assertEqual(env['A6400_QEMU_DATA_DIR'], '/tmp/captured')
-        self.assertEqual(env['IDT_CAM'], '/tmp/idt_cam.bin')
-        self.assertNotIn('GATE_FORCE_PROBE', env)
-        self.assertNotIn('ENTRY_FORCE_PROBE', env)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            captured_dir = root / 'captured'
+            captured_dir.mkdir()
+            (captured_dir / 'boot-manifest.json').write_text('{}', encoding='utf-8')
+            env = build_wbi_env(
+                run_dir=root / 'run-cap',
+                sd_image=root / 'sd.img',
+                sd_sha256='0' * 64,
+                qmp_sock=root / 'qmp.sock',
+                ser_sock=root / 'ser.sock',
+                ulogio=root / 'ulogio.bin',
+                data_dir=captured_dir,
+                idt_cam=root / 'custom-idt.bin',
+            )
+            for key in (
+                'STILL_CAPTURE',
+                'ZMA1_STARTUP',
+                'ZMA1_JPEG_FILL',
+                'ZMA1_JPEG_DECODE',
+                'MOVIE_CODEC_HLE',
+                'SUBMICRO_LENS_POWER',
+                'SD_UHS_U3',
+                'LIVEVIEW_SOURCE',
+                'REAR_CONTROLS',
+                'SHUTTER_EDGE_IRQ',
+                'PERIPHERALS',
+                'CLKRST_MODEL',
+            ):
+                self.assertIn(key, env)
+            self.assertEqual(env['HDMI_PLUGGED'], '0')
+            self.assertEqual(env['EMOUNT_LENS'], 'none')
+            self.assertEqual(env['A6400_QEMU_DATA_DIR'], str(captured_dir))
+            self.assertNotIn('A6400_PACKAGED_DATA_DIR', env)
+            self.assertEqual(env['IDT_CAM'], str(root / 'custom-idt.bin'))
+            self.assertNotIn('GATE_FORCE_PROBE', env)
+            self.assertNotIn('ENTRY_FORCE_PROBE', env)
+
+            packaged_dir = root / 'packaged'
+            packaged_dir.mkdir()
+            (packaged_dir / 'manifest.json').write_text('{}', encoding='utf-8')
+            (packaged_dir / 'idt_cam.bin').write_bytes(b'idt')
+            pkg_env = build_wbi_env(
+                run_dir=root / 'run-pkg',
+                sd_image=root / 'sd.img',
+                sd_sha256='0' * 64,
+                qmp_sock=root / 'qmp.sock',
+                ser_sock=root / 'ser.sock',
+                data_dir=packaged_dir,
+            )
+            self.assertEqual(pkg_env['A6400_PACKAGED_DATA_DIR'], str(packaged_dir))
+            self.assertNotIn('A6400_QEMU_DATA_DIR', pkg_env)
+            self.assertEqual(pkg_env['IDT_CAM'], str(packaged_dir / 'idt_cam.bin'))
 
     def test_build_high_contrast_jpeg_emits_dcf_exif_sof0_422_annex_k(self):
         jpg = build_high_contrast_jpeg(640, 480)

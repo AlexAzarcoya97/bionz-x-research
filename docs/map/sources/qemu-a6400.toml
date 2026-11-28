@@ -318,7 +318,7 @@ evidence = ["E0706", "E0715"]
 id = "C25"
 entities = ["qemu.board", "qemu.display"]
 status = "verified-offline"
-text = "F01 WBI media flow runner (tools/research/qemu_wbi_media_flows.py) and unit tests (tests/test_qemu_wbi_media_flows.py, 6/6 + 9/9 test_qemu_media PASS with pillow-13.0.0) are implemented. Live QEMU runs on packaged-updater ILCE-6400 2.00 inputs (qemu-a6400/data/) reach step 42 liveview, empty-slot Play, Menu File Format/Setup5 Format prompt, Linux vfat read/write on /dev/mmca1, and libmpr.so AVIMMGR DCIM detection (DCF[1]), but fail ObjCntMgr LOAD_EVT with SendFsysCommand : [00011002] / Load Err = 0x on inspected packaged-input runs."
+text = "F01 WBI media flow runner (tools/research/qemu_wbi_media_flows.py) and unit tests (tests/test_qemu_wbi_media_flows.py + tests.test_qemu_media PASS with Pillow) are implemented, with packaged sabin/idt_cam.bin (d21e2c0b..., 176,528 B) extracted in qemu_packaged_inputs.py and wired via A6400_PACKAGED_DATA_DIR + IDT_CAM in run.sh. On packaged ILCE-6400 2.00 inputs (qemu-a6400/data/), stateful Cxd90045Prc (0xF3040000) unblocks EE_STOP (0x010e) and ModelRepair DB creation, ZMA1 raw-ECS decode (op=0x1100) + 2D fill (op=0x1300) + GP-DMAC1 LLI Tile 1 pass live 2a Playback (MAE=4.71 <= 12) and live 2b Setup5->Format (9 Sony DB files), while 2c still capture and 2d movie recording (opt-in cxd90045-imola, IRQ 58) remain WIP."
 evidence = ["E0716"]
 
 [[frontier]]
@@ -327,7 +327,7 @@ title = "Stock playback, still capture and remaining controls in QEMU"
 state = "open"
 entities = ["qemu.board", "qemu.display"]
 evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0716"]
-next = "Codec/DMA/UHS-I U3/HDMI/ILCE-6400A IDT_CAM contracts (E0715) and WBI flow runner (E0716) are implemented; test qemu_wbi_media_flows against captured ILCE-6400 inputs or resolve ObjCntMgr SendFsysCommand 0x00011002 on packaged-updater inputs."
+next = "Live 2a Playback (MAE=4.71) and 2b Setup5->Format (9 Sony DB files) pass on packaged ILCE-6400 2.00 inputs (qemu-a6400/data/); complete 2c still capture (SGC/P2S/FE-INTC) and 2d movie recording (cxd90045-imola, IRQ 58)."
 
 [[hazard]]
 id = "H01"

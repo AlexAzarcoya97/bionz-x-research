@@ -138,7 +138,6 @@ def build_wbi_env(
     env = dict(
         os.environ,
         A6400_QEMU_DIR=str(qdir),
-        A6400_QEMU_DATA_DIR=str(ddir),
         RUN_DIR=str(run_dir),
         TIMEOUT='0',
         ULOGIO=str(ulogio) if ulogio is not None else '',
@@ -169,8 +168,17 @@ def build_wbi_env(
         SERIAL=f'unix:{ser_sock},server=on,wait=off',
         QEMU_EXTRA=extra,
     )
-    if idt_cam is not None:
-        env['IDT_CAM'] = str(idt_cam)
+    if (ddir / 'boot-manifest.json').is_file():
+        env['A6400_QEMU_DATA_DIR'] = str(ddir)
+        env.pop('A6400_PACKAGED_DATA_DIR', None)
+    else:
+        env['A6400_PACKAGED_DATA_DIR'] = str(ddir)
+        env.pop('A6400_QEMU_DATA_DIR', None)
+    resolved_idt = idt_cam if idt_cam is not None else (
+        ddir / 'idt_cam.bin' if (ddir / 'idt_cam.bin').is_file() else None
+    )
+    if resolved_idt is not None:
+        env['IDT_CAM'] = str(resolved_idt)
     for forbidden in ('GATE_FORCE_PROBE', 'ENTRY_FORCE_PROBE'):
         env.pop(forbidden, None)
     return env

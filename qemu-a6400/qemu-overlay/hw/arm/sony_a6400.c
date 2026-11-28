@@ -1878,12 +1878,17 @@ static DeviceState *sony_a6400_gpio;
 static QEMUTimer *sony_a6400_sm_timer;
 static int sony_a6400_sm_step;
 static bool sony_a6400_caif_rx_active;
+static bool sony_a6400_caif_tx_active;
+static bool sony_a6400_caif_is_busy(void);
 
 static void sony_a6400_submicro_tick(void *opaque)
 {
-    if (!sony_a6400_caif_rx_active) {
-        qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_REQ_LINE), 0);
+    if (sony_a6400_caif_is_busy()) {
+        timer_mod(sony_a6400_sm_timer,
+                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 50 * SCALE_MS);
+        return;
     }
+    qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_REQ_LINE), 0);
     sony_a6400_sm_step ^= 1;
     qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_STROBE_LINE),
                  sony_a6400_sm_step);
@@ -3901,6 +3906,27 @@ typedef struct Cxd90045GpDmac1 {
     uint32_t regs[0x1000 >> 2];
 } Cxd90045GpDmac1;
 
+static Cxd90045GpDmac1 *sony_a6400_gpdmac1;
+
+bool cxd90045_gpdmac1_consume_pbl_lli(uint64_t resizer_base, uint32_t *out_lli)
+{
+    if (!sony_a6400_gpdmac1 || !out_lli) {
+        return false;
+    }
+    for (unsigned ch = 0; ch < 8; ch++) {
+        hwaddr off = 0x100 + 0x20 * ch;
+        uint32_t dst = sony_a6400_gpdmac1->regs[(off + 0x04) >> 2];
+        uint32_t lli = sony_a6400_gpdmac1->regs[(off + 0x08) >> 2];
+        if (dst == (uint32_t)(resizer_base + 0x0044ULL) &&
+            lli >= 0x04000000u && lli < 0x40000000u) {
+            *out_lli = lli;
+            sony_a6400_gpdmac1->regs[(off + 0x08) >> 2] = 0;
+            return true;
+        }
+    }
+    return false;
+}
+
 static bool cxd90045_gpdmac1_known(hwaddr off)
 {
     switch (off) {
@@ -3943,6 +3969,9 @@ static void cxd90045_gpdmac1_write(void *opaque, hwaddr off, uint64_t v,
     Cxd90045GpDmac1 *s = opaque;
     hwaddr w = off & ~3ULL;
 
+    if (w >= 0x100 && w < 0x200 && ((w & 0x1c) <= 0x08)) {
+        s->regs[w >> 2] = (uint32_t)v;
+    }
     if (!cxd90045_gpdmac1_known(w)) {
         uint64_t o = (0xF0103000ULL + off) - CXD90045_F292_UNMODELLED_BASE;
         qemu_log_mask(LOG_UNIMP,
@@ -3984,6 +4013,7 @@ static bool sony_a6400_clkrst_model;
 static bool sony_a6400_pmic_reset;
 static bool sony_a6400_remote_suspend_bypass;
 static bool sony_a6400_still_capture;
+static bool sony_a6400_movie_codec_hle;
 
 /*
  * Active 0xF3030000 IDT/RCRAW compressor/decompressor (still-capture=on,
@@ -3994,17 +4024,47 @@ static bool sony_a6400_still_capture;
  *       0x00050004 DecompressRaw -> unpacks cRAW2 blocks, reply 0x00050000
  *   - +0x100 clear, +0x104 factor (W1C), +0x108 mask -> GIC IRQ 88
  */
+static const hwaddr rcraw_idt_bank_base[7] = {
+    0x0100, 0x0140, 0x0200, 0x0300, 0x0400, 0x0500, 0x0600,
+};
+
 typedef struct Cxd90045RcrawIdtState {
     MemoryRegion mr;
-    qemu_irq irq88;
+    qemu_irq irqs[7]; /* GIC IRQs 88..94 */
+    QEMUTimer *ch_timer;
     uint32_t regs[0x10000 >> 2];
-    uint32_t factor_104;
-    uint32_t mask_108;
+    uint32_t factor[7];
+    uint32_t mask[7];
+    uint32_t pending_ch_mask;
 } Cxd90045RcrawIdtState;
 
 static void cxd90045_rcraw_idt_update_irq(Cxd90045RcrawIdtState *s)
 {
-    qemu_set_irq(s->irq88, (s->factor_104 & s->mask_108) != 0);
+    for (unsigned i = 0; i < 7; i++) {
+        if (s->irqs[i]) {
+            qemu_set_irq(s->irqs[i], (s->factor[i] & s->mask[i]) != 0);
+        }
+    }
+}
+
+static void cxd90045_rcraw_idt_ch_cb(void *opaque)
+{
+    Cxd90045RcrawIdtState *s = opaque;
+    uint32_t ch = s->pending_ch_mask;
+
+    s->pending_ch_mask = 0;
+    qemu_log_mask(LOG_UNIMP, "cxd90045.rcraw-idt: ch_cb fire ch=0x%x\n", ch);
+    /* +0x00C bit 2 -> bank 3 (+0x300, IRQ 91); bit 3 -> bank 4 (IRQ 92); bit 4 -> bank 5 (IRQ 93) */
+    if (ch & (1u << 2)) {
+        s->factor[3] |= 0x01u;
+    }
+    if (ch & (1u << 3)) {
+        s->factor[4] |= 0x01u;
+    }
+    if (ch & (1u << 4)) {
+        s->factor[5] |= 0x01u;
+    }
+    cxd90045_rcraw_idt_update_irq(s);
 }
 
 static void cxd90045_rcraw_idt_exec(Cxd90045RcrawIdtState *s)
@@ -4056,23 +4116,43 @@ static void cxd90045_rcraw_idt_exec(Cxd90045RcrawIdtState *s)
         /* Preserve E0702 non-still OPD/TOP baseline without spurious IRQ 88 */
         return;
     }
-    s->factor_104 |= 0x01u;
+    s->factor[0] |= 0x01u;
     cxd90045_rcraw_idt_update_irq(s);
+}
+
+static int rcraw_idt_bank_for_off(hwaddr w, hwaddr *reg_off)
+{
+    for (unsigned i = 0; i < 7; i++) {
+        hwaddr b = rcraw_idt_bank_base[i];
+        if (w >= b && w < b + 0x0C) {
+            *reg_off = w - b;
+            return (int)i;
+        }
+    }
+    return -1;
 }
 
 static uint64_t cxd90045_rcraw_idt_read(void *opaque, hwaddr off, unsigned sz)
 {
     Cxd90045RcrawIdtState *s = opaque;
     hwaddr w = off & ~3ULL;
+    hwaddr breg = 0;
     uint32_t v = 0;
 
+    int bank = rcraw_idt_bank_for_off(w, &breg);
+    if (bank >= 0) {
+        if (breg == 0x04) {
+            v = s->factor[bank];
+        } else if (breg == 0x08) {
+            v = s->mask[bank];
+        } else {
+            v = 0;
+        }
+        return (v >> ((off & 3) * 8)) &
+               (sz >= 4 ? 0xFFFFFFFFU : ((1U << (sz * 8)) - 1));
+    }
+
     switch (w) {
-    case 0x0104:
-        v = s->factor_104;
-        break;
-    case 0x0108:
-        v = s->mask_108;
-        break;
     case 0x0004:
     case 0x000C:
     case 0x0110:
@@ -4104,23 +4184,55 @@ static void cxd90045_rcraw_idt_write(void *opaque, hwaddr off, uint64_t val,
 {
     Cxd90045RcrawIdtState *s = opaque;
     hwaddr w = off & ~3ULL;
+    hwaddr breg = 0;
     uint32_t v = (uint32_t)val;
 
-    if (w == 0x0100 || w == 0x0104) {
-        s->factor_104 &= ~v;
+    if (w == 0x0100) {
+        s->factor[0] &= ~v;
         cxd90045_rcraw_idt_update_irq(s);
         return;
     }
-    if (w == 0x0108) {
-        s->mask_108 = v;
+    int bank = rcraw_idt_bank_for_off(w, &breg);
+    if (bank >= 0 && (breg == 0x04 || breg == 0x08)) {
+        if (breg == 0x04) {
+            s->factor[bank] &= ~v;
+        } else {
+            s->mask[bank] = v;
+            if (v != 0 && bank >= 3 && bank <= 5 &&
+                (s->regs[0x000C >> 2] & (1u << (bank - 1)))) {
+                s->pending_ch_mask |= (1u << (bank - 1));
+                timer_mod(s->ch_timer,
+                          qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 500 * SCALE_US);
+            }
+        }
         cxd90045_rcraw_idt_update_irq(s);
         return;
     }
     if ((w >> 2) < ARRAY_SIZE(s->regs)) {
         s->regs[w >> 2] = v;
     }
-    if (w == 0x000C && (v & 1u)) {
-        cxd90045_rcraw_idt_exec(s);
+    if (w == 0x000C) {
+        qemu_log_mask(LOG_UNIMP,
+                      "cxd90045.rcraw-idt: wr +0x00C = 0x%08x (m3=0x%x m4=0x%x m5=0x%x)\n",
+                      v, s->mask[3], s->mask[4], s->mask[5]);
+        if (v & 1u) {
+            cxd90045_rcraw_idt_exec(s);
+        }
+        uint32_t trig = 0;
+        if ((v & (1u << 2)) && s->mask[3]) {
+            trig |= (1u << 2);
+        }
+        if ((v & (1u << 3)) && s->mask[4]) {
+            trig |= (1u << 3);
+        }
+        if ((v & (1u << 4)) && s->mask[5]) {
+            trig |= (1u << 4);
+        }
+        if (trig) {
+            s->pending_ch_mask |= trig;
+            timer_mod(s->ch_timer,
+                      qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 500 * SCALE_US);
+        }
     }
 }
 
@@ -4133,9 +4245,141 @@ static const MemoryRegionOps cxd90045_rcraw_idt_ops = {
 };
 
 /*
+ * Stateful PRC (0xF3040000..0xF30402FF, opt-in when clkrst-model=on or
+ * ddrb-control=on, priority -450 above cxd90045.f304 -600).
+ * av-cam.bin PRC stop (0x637794a0) writes 0 to +0x100 (PRC_EN) and polls
+ * +0x110 (PRC_RUN) == 0 via 0x63cd5f14 -> 0x637796bc. Under the static L0108
+ * RF rule on +0x110, writing 0 to +0x100 never cleared +0x110, stalling
+ * EE_STOP (0x010e) on CPU#2/#3.
+ */
+typedef struct Cxd90045Prc {
+    MemoryRegion mr;
+    uint32_t enabled;
+    uint32_t cfg_108;
+    uint32_t run_110;
+    uint32_t cfg_120;
+    uint32_t reg_200;
+    uint32_t reg_284;
+    uint32_t reg_288;
+} Cxd90045Prc;
+
+static void cxd90045_prc_reset(void *opaque)
+{
+    Cxd90045Prc *s = opaque;
+
+    s->enabled = 0;
+    s->cfg_108 = 0;
+    s->run_110 = 0;
+    s->cfg_120 = 0;
+    s->reg_200 = 0;
+    s->reg_284 = 0;
+    s->reg_288 = 0;
+}
+
+static uint64_t cxd90045_prc_read(void *opaque, hwaddr offset, unsigned size)
+{
+    Cxd90045Prc *s = opaque;
+
+    switch (offset) {
+    case 0x000:
+    case 0x004:
+    case 0x008:
+    case 0x100:
+    case 0x11C:
+    case 0x124:
+    case 0x128:
+    case 0x12C:
+    case 0x130:
+    case 0x134:
+    case 0x138:
+    case 0x13C:
+        return 0;
+    case 0x108:
+        return s->cfg_108;
+    case 0x110:
+        return s->run_110;
+    case 0x120:
+        return s->cfg_120;
+    case 0x200:
+        return s->reg_200;
+    case 0x284:
+        return s->reg_284;
+    case 0x288:
+        return s->reg_288;
+    default:
+        qemu_log_mask(LOG_UNIMP, "cxd90045.prc: unmodelled read at +0x%"
+                      HWADDR_PRIx "\n", offset);
+        return 0;
+    }
+}
+
+static void cxd90045_prc_write(void *opaque, hwaddr offset, uint64_t value,
+                               unsigned size)
+{
+    Cxd90045Prc *s = opaque;
+    uint32_t v = (uint32_t)value;
+
+    switch (offset) {
+    case 0x000:
+    case 0x004:
+    case 0x008:
+    case 0x11C:
+    case 0x124:
+    case 0x128:
+    case 0x12C:
+    case 0x130:
+    case 0x134:
+    case 0x138:
+    case 0x13C:
+        return;
+    case 0x100:
+        s->enabled = v & 1u;
+        if (!s->enabled) {
+            s->run_110 &= ~1u;
+        }
+        return;
+    case 0x108:
+        s->cfg_108 = v;
+        return;
+    case 0x110:
+        s->run_110 = v;
+        return;
+    case 0x120:
+        s->cfg_120 = v;
+        return;
+    case 0x200:
+        s->reg_200 = v & 0x6u;
+        return;
+    case 0x284:
+        s->reg_284 = v & (1u << 30);
+        return;
+    case 0x288:
+        s->reg_288 = v & (1u << 31);
+        return;
+    default:
+        qemu_log_mask(LOG_UNIMP, "cxd90045.prc: unmodelled write +0x%"
+                      HWADDR_PRIx " = 0x%x\n", offset, v);
+        return;
+    }
+}
+
+static const MemoryRegionOps cxd90045_prc_ops = {
+    .read = cxd90045_prc_read,
+    .write = cxd90045_prc_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = { .min_access_size = 4, .max_access_size = 4 },
+    .impl = { .min_access_size = 4, .max_access_size = 4 },
+};
+
+/*
  * Post-boot Sub-Micro CAIF shutter/exposure command state machine
  * (av-cam CaptureUtilityCAIF.cpp 0x6375a9e4..0x6375df98, enabled when
  * still-capture=on).
+ * Exact Backup.bin GPIO mapping (av-cam.bin 0x6374ce3c / setting.tar):
+ *   S2REQ      F90455/56 = P7.15 (cmd=0/3)
+ *   EXP_READY  F9045D/5E = P7.14 (cmd=2/7)
+ *   READ_START F90457/58 = P7.13 (cmd=5/6)
+ *   EXP_IRQ    F90200/01 = P1.2  (ISR 0x6374c6a0, GIC IRQ 139)
  */
 typedef struct CaifMsg {
     uint8_t cat;
@@ -4150,12 +4394,14 @@ typedef struct Cxd90045CaifState {
     bool rx_active;
     bool rx_hdr_sent;
     uint16_t rx_rem;
+    bool tx_active;
+    uint16_t tx_rem;
     uint8_t cur_cat;
     uint8_t cur_sub;
     uint16_t cur_len;
     int last_s2req;
-    int last_exp_ready;
-    int last_read_start;
+    int last_exp_ready[2];
+    int last_read_start[2];
     int exp_pulse_step;
     QEMUTimer *strobe_timer;
     QEMUTimer *exp_timer;
@@ -4164,6 +4410,8 @@ typedef struct Cxd90045CaifState {
 
 static Cxd90045CaifState *sony_a6400_caif;
 static DeviceState *sony_a6400_frames_split;
+static DeviceState *sony_a6400_sg_dev;
+static DeviceState *sony_a6400_iif_dev;
 
 static void caif_pulse_strobe(Cxd90045CaifState *c, int64_t delay_us)
 {
@@ -4173,9 +4421,12 @@ static void caif_pulse_strobe(Cxd90045CaifState *c, int64_t delay_us)
 
 static void caif_strobe_tick(void *opaque)
 {
-    /* Pulse P0.8 (SM_STROBE, IRQ 129) high then low on nextsubmicro tick */
-    qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_STROBE_LINE), 1);
-    qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_STROBE_LINE), 0);
+    /* Single-edge toggle on P0.8 (SM_STROBE, IRQ 129) */
+    sony_a6400_sm_step ^= 1;
+    qemu_log_mask(LOG_UNIMP, "cxd90045.caif: strobe_tick step=%d\n",
+                  sony_a6400_sm_step);
+    qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_STROBE_LINE),
+                 sony_a6400_sm_step);
 }
 
 static void caif_kick_next_rx(Cxd90045CaifState *c)
@@ -4192,9 +4443,9 @@ static void caif_kick_next_rx(Cxd90045CaifState *c)
     c->cur_sub = m.subcmd;
     c->cur_len = m.len;
     c->rx_rem = m.len;
-    /* Assert P2.5 (SM_REQ = 1) and pulse P0.8 (IRQ 129) */
+    /* Assert P2.5 (SM_REQ = 1) and toggle P0.8 (IRQ 129) */
     qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, CXD90045_SM_REQ_LINE), 1);
-    caif_pulse_strobe(c, 150);
+    caif_pulse_strobe(c, 2000);
 }
 
 static void caif_enqueue(Cxd90045CaifState *c, uint8_t cat, uint8_t sub,
@@ -4215,27 +4466,34 @@ static void caif_exp_tick(void *opaque)
     int exp_line = 1 * 32 + 2; /* P1.2 exposure IRQ 139 */
 
     if (c->exp_pulse_step == 0) {
+        /* Leave P1.2 HIGH so av-cam ISR (0x6374c6a0) reads 1 -> CA_BEFORE_EXP */
         qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, exp_line), 1);
-        qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, exp_line), 0);
         c->exp_pulse_step = 1;
         timer_mod(c->exp_timer,
-                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 1000 * SCALE_US);
+                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 2000 * SCALE_US);
     } else if (c->exp_pulse_step == 1) {
-        qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, exp_line), 1);
+        /* Falling edge so av-cam ISR (0x6374c6a0) reads 0 -> CA_EXP_END */
         qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio, exp_line), 0);
         c->exp_pulse_step = 2;
         timer_mod(c->exp_timer,
-                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 1000 * SCALE_US);
+                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 2000 * SCALE_US);
     } else {
-        caif_enqueue(c, 3, 3, 0x000A); /* (3, 3) START_END */
+        caif_enqueue(c, 3, 3, 0x000A);  /* (3, 3) START_END */
+        caif_enqueue(c, 3, 5, 0x0608);  /* (3, 5) CAP_DATA (1544 B) */
+        caif_enqueue(c, 3, 12, 0x000E); /* (3, 12) EBC (14 B) */
     }
 }
 
 static void caif_on_s2req_gpio(void *opaque, int n, int level)
 {
     Cxd90045CaifState *c = opaque;
-    if (c->last_s2req == 1 && level == 0) {
+    if (c->last_s2req == 0 && level == 1) {
+        qemu_log_mask(LOG_UNIMP, "cxd90045.caif: s2req 0->1 -> enqueue (3,0)+(3,2)+(3,10)\n");
         caif_enqueue(c, 3, 0, 0x0014); /* (3, 0) CAP_START */
+        caif_enqueue(c, 3, 2, 0x0060); /* (3, 2) exposure/shutter params */
+        caif_enqueue(c, 3, 10, 0x000A); /* (3, 10) post-setting ack */
+    } else if (c->last_s2req == 1 && level == 0) {
+        qemu_log_mask(LOG_UNIMP, "cxd90045.caif: s2req 1->0 (CAP_REQ_CLR)\n");
     }
     c->last_s2req = level;
 }
@@ -4243,26 +4501,844 @@ static void caif_on_s2req_gpio(void *opaque, int n, int level)
 static void caif_on_exp_ready_gpio(void *opaque, int n, int level)
 {
     Cxd90045CaifState *c = opaque;
-    if (c->last_exp_ready == 1 && level == 0) {
+    int idx = (n >= 0 && n < 2) ? n : 0;
+    if (c->last_exp_ready[idx] == 0 && level == 1) {
+        qemu_log_mask(LOG_UNIMP, "cxd90045.caif: exp_ready[%d] 0->1\n", idx);
         c->exp_pulse_step = 0;
         timer_mod(c->exp_timer,
                   qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 500 * SCALE_US);
     }
-    c->last_exp_ready = level;
+    c->last_exp_ready[idx] = level;
 }
+
+static void sony_a6400_kick_fe_irq_banks(void);
 
 static void caif_on_read_start_gpio(void *opaque, int n, int level)
 {
     Cxd90045CaifState *c = opaque;
-    if (c->last_read_start == 1 && level == 0) {
+    int idx = (n >= 0 && n < 2) ? n : 0;
+    if (c->last_read_start[idx] == 0 && level == 1) {
+        qemu_log_mask(LOG_UNIMP, "cxd90045.caif: read_start[%d] 0->1 -> pulse frames_split\n", idx);
         if (sony_a6400_frames_split) {
             qemu_set_irq(qdev_get_gpio_in(sony_a6400_frames_split, 0), 1);
             qemu_set_irq(qdev_get_gpio_in(sony_a6400_frames_split, 0), 0);
         }
-        caif_enqueue(c, 3, 5, 0x0608);  /* (3, 5) CAP_DATA (1544 B) */
-        caif_enqueue(c, 3, 12, 0x000E); /* (3, 12) EBC (14 B) */
+        sony_a6400_kick_fe_irq_banks();
     }
-    c->last_read_start = level;
+    c->last_read_start[idx] = level;
+}
+
+/*
+ * Front-End Interrupt Controller at 0xFC01F000 (GIC IRQ 136).
+ * av-cam.bin (0x6377dc08, 0x63cd7682):
+ *   +0x010: enable mask (bit 18 = 0x40000 for P2S ch1/ch3)
+ *   +0x014: enable clear (write-1-to-clear)
+ *   +0x018: pending & enable status
+ *   +0x01C: pending clear (write-1-to-clear)
+ *   +0x148: slot map for bit 18 (P2S ch1/ch3 -> slot 0)
+ *   +0x14C: slot map for bit 19
+ *   +0xF00: R = highest active slot index (0..15, or 0xFFFFFFFF if none), W = EOI
+ */
+typedef struct Cxd90045FeIntc {
+    MemoryRegion mr;
+    qemu_irq gic_irq;
+    uint32_t int_en;
+    uint32_t int_pending;
+    uint32_t regs[0x200 / 4];
+} Cxd90045FeIntc;
+
+static void fe_intc_update(Cxd90045FeIntc *s)
+{
+    qemu_set_irq(s->gic_irq, (s->int_pending & s->int_en) != 0);
+}
+
+static void fe_intc_set_bit(Cxd90045FeIntc *s, unsigned bit, int level)
+{
+    if (bit >= 32u) {
+        return;
+    }
+    if (level) {
+        s->int_pending |= (1u << bit);
+    } else {
+        s->int_pending &= ~(1u << bit);
+    }
+    fe_intc_update(s);
+}
+
+static void fe_intc_set_p2s1_irq(void *opaque, int n, int level)
+{
+    Cxd90045FeIntc *s = opaque;
+
+    qemu_log_mask(LOG_UNIMP, "cxd90045.fe-intc: p2s1_irq level=%d en=0x%08x\n",
+                  level, s->int_en);
+    fe_intc_set_bit(s, 18, level);
+    (void)n;
+}
+
+static uint64_t fe_intc_read(void *opaque, hwaddr off, unsigned size)
+{
+    Cxd90045FeIntc *s = opaque;
+
+    if (off == 0x010) {
+        return s->int_en;
+    }
+    if (off == 0x018) {
+        return s->int_pending & s->int_en;
+    }
+    if (off == 0xF00) {
+        uint32_t active = s->int_pending & s->int_en;
+        uint32_t ret = 0xFFFFFFFFu;
+        if (active) {
+            unsigned bit = ctz32(active);
+            if ((0x100u + bit * 4u) < 0x200u) {
+                ret = s->regs[(0x100u + bit * 4u) >> 2] & 0xFu;
+            }
+        }
+        qemu_log_mask(LOG_UNIMP, "cxd90045.fe-intc: rd +0xF00 active=0x%08x -> 0x%x\n",
+                      active, ret);
+        return ret;
+    }
+    if (off < 0x200) {
+        return s->regs[off >> 2];
+    }
+    (void)size;
+    return 0;
+}
+
+static void fe_intc_write(void *opaque, hwaddr off, uint64_t val, unsigned size)
+{
+    Cxd90045FeIntc *s = opaque;
+    uint32_t v = (uint32_t)val;
+
+    if (off == 0x010) {
+        s->int_en |= v;
+        fe_intc_update(s);
+    } else if (off == 0x014) {
+        s->int_en &= ~v;
+        fe_intc_update(s);
+    } else if (off == 0x01C) {
+        s->int_pending &= ~v;
+        fe_intc_update(s);
+    } else if (off == 0xF00) {
+        fe_intc_update(s);
+    } else if (off < 0x200) {
+        s->regs[off >> 2] = v;
+    }
+    (void)size;
+}
+
+static const MemoryRegionOps fe_intc_ops = {
+    .read = fe_intc_read,
+    .write = fe_intc_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid.min_access_size = 4,
+    .valid.max_access_size = 4,
+};
+
+/*
+ * Opt-in Front-End DMAC at 0xFC01D000 (av-cam 0x63780388..0x637804a8).
+ * 5 channels mapped to FEINTC bits {4, 5, 6, 7, 14}.
+ */
+static const unsigned fe_dmac_bits[5] = { 4, 5, 6, 7, 14 };
+
+typedef struct Cxd90045FeDmac Cxd90045FeDmac;
+typedef struct Cxd90045FeDmacCh {
+    Cxd90045FeDmac *parent;
+    unsigned ch;
+} Cxd90045FeDmacCh;
+
+struct Cxd90045FeDmac {
+    MemoryRegion mr;
+    Cxd90045FeIntc *fe_intc;
+    uint32_t regs[0x100 >> 2];
+    QEMUTimer *ch_timer[5];
+    Cxd90045FeDmacCh ch_arg[5];
+    uint32_t ch_src[5];
+    uint32_t ch_dst[5];
+    uint32_t ch_cfg[5];
+    uint32_t ch_ctrl[5];
+    int log_cnt;
+};
+
+static bool fe_dmac_addr_ok(uint32_t pa, uint32_t len)
+{
+    if (pa == 0 || len == 0 || len > (4u * 1024u * 1024u)) {
+        return false;
+    }
+    if (pa >= 0x04000000u && pa <= 0x40000000u - len) {
+        return true;
+    }
+    if (pa >= 0x80000000u && pa <= 0xBF800000u - len) {
+        return true;
+    }
+    return false;
+}
+
+static void fe_dmac_done_cb(void *opaque)
+{
+    Cxd90045FeDmacCh *c = opaque;
+    fe_intc_set_bit(c->parent->fe_intc, fe_dmac_bits[c->ch], 1);
+}
+
+static uint64_t fe_dmac_read(void *opaque, hwaddr off, unsigned size)
+{
+    Cxd90045FeDmac *s = opaque;
+
+    if (off >= 0x10 && off < 0x60) {
+        unsigned ch = (off - 0x10) >> 4;
+        unsigned reg = off & 0xFu;
+        if (reg == 0x00) {
+            return s->ch_ctrl[ch];
+        } else if (reg == 0x04) {
+            return s->ch_cfg[ch];
+        } else if (reg == 0x08) {
+            return s->ch_src[ch];
+        } else if (reg == 0x0C) {
+            return s->ch_dst[ch];
+        }
+    }
+    if (off < 0x100) {
+        return s->regs[off >> 2];
+    }
+    (void)size;
+    return 0;
+}
+
+static void fe_dmac_write(void *opaque, hwaddr off, uint64_t val, unsigned size)
+{
+    Cxd90045FeDmac *s = opaque;
+    uint32_t v = (uint32_t)val;
+
+    if (off >= 0x10 && off < 0x60) {
+        unsigned ch = (off - 0x10) >> 4;
+        unsigned reg = off & 0xFu;
+        if (reg == 0x00) {
+            if (v & 0x80000000u) {
+                uint32_t bytes = ((v & 0xFFFFFu) + 1u) * 4u;
+                uint32_t src = s->ch_src[ch];
+                uint32_t dst = s->ch_dst[ch];
+                qemu_log_mask(LOG_UNIMP,
+                              "cxd90045.fe-dmac: ch=%u src=0x%08x dst=0x%08x "
+                              "bytes=0x%x cfg=0x%08x\n",
+                              ch, src, dst, bytes, s->ch_cfg[ch]);
+                if (!fe_dmac_addr_ok(src, bytes) ||
+                    !fe_dmac_addr_ok(dst, bytes)) {
+                    qemu_log_mask(LOG_GUEST_ERROR,
+                                  "cxd90045.fe-dmac: rejected ch=%u "
+                                  "src=0x%08x dst=0x%08x bytes=0x%x\n",
+                                  ch, src, dst, bytes);
+                    s->ch_ctrl[ch] = v & ~0x80000000u;
+                    return;
+                }
+                uint8_t buf[4096];
+                uint32_t rem = bytes;
+                uint32_t pos = 0;
+                while (rem > 0) {
+                    uint32_t chunk = rem > sizeof(buf) ? sizeof(buf) : rem;
+                    address_space_read(&address_space_memory, src + pos,
+                                       MEMTXATTRS_UNSPECIFIED, buf, chunk);
+                    address_space_write(&address_space_memory, dst + pos,
+                                        MEMTXATTRS_UNSPECIFIED, buf, chunk);
+                    pos += chunk;
+                    rem -= chunk;
+                }
+                s->ch_ctrl[ch] = v & ~0x80070000u;
+                if (s->ch_cfg[ch] & 0x00180000u) {
+                    timer_mod(s->ch_timer[ch],
+                              qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +
+                              100 * SCALE_US);
+                }
+            } else {
+                s->ch_ctrl[ch] = v;
+            }
+        } else if (reg == 0x04) {
+            s->ch_cfg[ch] = v;
+            if (v == 0) {
+                fe_intc_set_bit(s->fe_intc, fe_dmac_bits[ch], 0);
+            }
+        } else if (reg == 0x08) {
+            s->ch_src[ch] = v;
+        } else if (reg == 0x0C) {
+            s->ch_dst[ch] = v;
+        }
+        return;
+    }
+    if (off < 0x100) {
+        s->regs[off >> 2] = v;
+    }
+    (void)size;
+}
+
+static const MemoryRegionOps fe_dmac_ops = {
+    .read = fe_dmac_read,
+    .write = fe_dmac_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid.min_access_size = 4,
+    .valid.max_access_size = 4,
+};
+
+typedef struct Cxd90045FeIrqBank {
+    MemoryRegion mr;
+    Cxd90045FeIntc *fe_intc;
+    unsigned fe_bit;
+    uint32_t status;
+    uint32_t mask;
+    uint32_t regs[0x100 >> 2];
+} Cxd90045FeIrqBank;
+
+static Cxd90045FeIrqBank *sony_a6400_fe_irq_banks[2];
+
+static uint64_t fe_irq_bank_read(void *opaque, hwaddr off, unsigned size)
+{
+    Cxd90045FeIrqBank *s = opaque;
+
+    if (off == 0x04) {
+        return s->status;
+    }
+    if (off == 0x08) {
+        return s->mask;
+    }
+    if (off < 0x100) {
+        return s->regs[off >> 2];
+    }
+    (void)size;
+    return 0;
+}
+
+static void fe_irq_bank_write(void *opaque, hwaddr off, uint64_t val,
+                               unsigned size)
+{
+    Cxd90045FeIrqBank *s = opaque;
+    uint32_t v = (uint32_t)val;
+
+    if (off == 0x04) {
+        s->status &= ~v;
+        fe_intc_set_bit(s->fe_intc, s->fe_bit, (s->status & s->mask) != 0);
+    } else if (off == 0x08) {
+        s->mask = v;
+        fe_intc_set_bit(s->fe_intc, s->fe_bit, (s->status & s->mask) != 0);
+    } else if (off < 0x100) {
+        s->regs[off >> 2] = v;
+    }
+    (void)size;
+}
+
+static const MemoryRegionOps fe_irq_bank_ops = {
+    .read = fe_irq_bank_read,
+    .write = fe_irq_bank_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid.min_access_size = 4,
+    .valid.max_access_size = 4,
+};
+
+typedef struct Cxd90045FeImgIntc {
+    MemoryRegion mr;
+    Cxd90045FeIntc *fe_intc;
+    QEMUTimer *kick_timer;
+    uint32_t st[3];
+    uint32_t en[3];
+    uint32_t regs[0x100 >> 2];
+    uint32_t kick_log;
+} Cxd90045FeImgIntc;
+
+static Cxd90045FeImgIntc *sony_a6400_fe_img_intc;
+
+static void fe_img_intc_update(Cxd90045FeImgIntc *s)
+{
+    if (!s || !s->fe_intc) {
+        return;
+    }
+    fe_intc_set_bit(s->fe_intc, 23,
+                    ((s->st[0] & s->en[0]) | (s->st[2] & s->en[2])) != 0);
+    fe_intc_set_bit(s->fe_intc, 24, (s->st[1] & s->en[1]) != 0);
+}
+
+/*
+ * Opt-in HLE stub for the Front-End Image INTC (0xFC0A0000): timer-driven
+ * completion latches enabled status bits (st |= en) so capture/movie flows
+ * advance without full sensor timing hardware.
+ */
+static void fe_img_intc_fire(Cxd90045FeImgIntc *img, const char *src)
+{
+    if (!img || (img->en[0] == 0 && img->en[2] == 0)) {
+        return;
+    }
+    img->st[0] |= img->en[0];
+    img->st[2] |= img->en[2];
+    qemu_log_mask(LOG_UNIMP,
+                  "cxd90045.fe-img-intc: %s en=[0x%08x, 0x%08x, 0x%08x]\n",
+                  src, img->en[0], img->en[1], img->en[2]);
+    fe_img_intc_update(img);
+}
+
+static void fe_img_intc_timer_cb(void *opaque)
+{
+    fe_img_intc_fire(opaque, "timer");
+}
+
+static uint64_t fe_img_intc_read(void *opaque, hwaddr offset, unsigned size)
+{
+    Cxd90045FeImgIntc *s = opaque;
+    switch (offset) {
+    case 0x10:
+    case 0x14:
+        return s->st[0];
+    case 0x18:
+        return s->en[0];
+    case 0x1C:
+    case 0x20:
+        return s->st[1];
+    case 0x24:
+        return s->en[1];
+    case 0x28:
+    case 0x2C:
+        return s->st[2];
+    case 0x30:
+        return s->en[2];
+    default:
+        return (offset < 0x100) ? s->regs[offset >> 2] : 0;
+    }
+}
+
+static void fe_img_intc_write(void *opaque, hwaddr offset, uint64_t value,
+                              unsigned size)
+{
+    Cxd90045FeImgIntc *s = opaque;
+    uint32_t v = (uint32_t)value;
+    switch (offset) {
+    case 0x14:
+        s->st[0] &= ~v;
+        fe_img_intc_update(s);
+        break;
+    case 0x18: {
+        uint32_t old = s->en[0];
+        s->en[0] = v;
+        fe_img_intc_update(s);
+        if ((v & ~old) != 0 && s->kick_timer) {
+            timer_mod(s->kick_timer,
+                      qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 5 * SCALE_MS);
+        }
+        break;
+    }
+    case 0x20:
+        s->st[1] &= ~v;
+        fe_img_intc_update(s);
+        break;
+    case 0x24:
+        s->en[1] = v;
+        fe_img_intc_update(s);
+        break;
+    case 0x2C:
+        s->st[2] &= ~v;
+        fe_img_intc_update(s);
+        break;
+    case 0x30: {
+        uint32_t old = s->en[2];
+        s->en[2] = v;
+        fe_img_intc_update(s);
+        if ((v & ~old) != 0 && s->kick_timer) {
+            timer_mod(s->kick_timer,
+                      qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 5 * SCALE_MS);
+        }
+        break;
+    }
+    default:
+        if (offset < 0x100) {
+            s->regs[offset >> 2] = v;
+        }
+        break;
+    }
+    if (offset == 0x18 || offset == 0x30) {
+        qemu_log_mask(LOG_UNIMP,
+                      "cxd90045.fe-img-intc: wr +0x%02" HWADDR_PRIx " = 0x%08x "
+                      "(en=[0x%08x,0x%08x,0x%08x])\n",
+                      offset, v, s->en[0], s->en[1], s->en[2]);
+    }
+}
+
+static const MemoryRegionOps fe_img_intc_ops = {
+    .read = fe_img_intc_read,
+    .write = fe_img_intc_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid.min_access_size = 4,
+    .valid.max_access_size = 4,
+};
+
+static void sony_a6400_kick_fe_irq_banks(void)
+{
+    for (int i = 0; i < 2; i++) {
+        Cxd90045FeIrqBank *bank = sony_a6400_fe_irq_banks[i];
+        if (bank && bank->mask != 0) {
+            bank->status |= bank->mask;
+            fe_intc_set_bit(bank->fe_intc, bank->fe_bit, true);
+        }
+    }
+    fe_img_intc_fire(sony_a6400_fe_img_intc, "read_start");
+}
+
+static void sony_a6400_on_fe_frame(void *opaque, int n, int level)
+{
+    (void)opaque;
+    (void)n;
+    if (level) {
+        sony_a6400_kick_fe_irq_banks();
+    }
+}
+
+static bool sony_a6400_caif_is_busy(void)
+{
+    return sony_a6400_caif_rx_active || sony_a6400_caif_tx_active ||
+           (sony_a6400_caif &&
+            sony_a6400_caif->q_head != sony_a6400_caif->q_tail);
+}
+
+/*
+ * Opt-in HLE stub for ofmt0Block Vcount/status bank at 0xFC0AD000 (av-cam
+ * 0x637860f8), enabled when still-capture=on or movie-codec-hle=on.
+ * Reads of +0x618 return an advancing Vcount > 2 so Release ofmt0Block does
+ * not spin 1000 iterations logging "IMG:Release ofmt0Block Vcount always <= 2".
+ */
+typedef struct Cxd90045Ofmt0 {
+    MemoryRegion mr;
+    uint32_t regs[0x1000 >> 2];
+    uint32_t vcount;
+} Cxd90045Ofmt0;
+
+static uint64_t ofmt0_read(void *opaque, hwaddr off, unsigned size)
+{
+    Cxd90045Ofmt0 *s = opaque;
+
+    if (off == 0x618) {
+        uint32_t v = (s->vcount++ % 1000u) + 3u;
+        return v;
+    }
+    if (off < 0x1000) {
+        return s->regs[off >> 2];
+    }
+    (void)size;
+    return 0;
+}
+
+static void ofmt0_write(void *opaque, hwaddr off, uint64_t val, unsigned size)
+{
+    Cxd90045Ofmt0 *s = opaque;
+    uint32_t v = (uint32_t)val;
+
+    if (off == 0x610 && (v & 1u)) {
+        v &= ~1u;
+    }
+    if (off == 0x614 && (v & 1u)) {
+        s->vcount = 4;
+    }
+    if (off < 0x1000) {
+        s->regs[off >> 2] = v;
+    }
+    (void)size;
+}
+
+static const MemoryRegionOps ofmt0_ops = {
+    .read = ofmt0_read,
+    .write = ofmt0_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid.min_access_size = 4,
+    .valid.max_access_size = 4,
+};
+
+typedef struct Cxd90045Fopd Cxd90045Fopd;
+typedef struct Cxd90045FopdCh {
+    Cxd90045Fopd *parent;
+    unsigned ch;
+} Cxd90045FopdCh;
+
+struct Cxd90045Fopd {
+    MemoryRegion mr;
+    qemu_irq irq[3];
+    QEMUTimer *timer[3];
+    Cxd90045FopdCh arg[3];
+    uint32_t status[3];
+    uint32_t en[3];
+    uint8_t phase[3];
+    uint32_t regs[0xB00 >> 2];
+    uint32_t log_cnt;
+};
+
+static void fopd_update_irq(Cxd90045Fopd *s, unsigned ch)
+{
+    if (ch < 3 && s->irq[ch]) {
+        qemu_set_irq(s->irq[ch], (s->status[ch] & s->en[ch]) != 0);
+    }
+}
+
+static void fopd_done_cb(void *opaque)
+{
+    Cxd90045FopdCh *c = opaque;
+    Cxd90045Fopd *s = c->parent;
+    unsigned ch = c->ch;
+    hwaddr trig_off = 0x1Cu + ch * 0x40u;
+
+    if (s->phase[ch] == 0) {
+        s->status[ch] |= 0x10000000u; /* SOF */
+        s->phase[ch] = 1;
+        fopd_update_irq(s, ch);
+        timer_mod(s->timer[ch],
+                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 500 * SCALE_US);
+        return;
+    }
+
+    s->regs[trig_off >> 2] &= ~1u;
+    s->status[ch] |= 0x20000000u; /* EOF/DONE */
+    s->phase[ch] = 0;
+    qemu_log_mask(LOG_UNIMP, "cxd90045.fopd: done ch=%u st=0x%08x en=0x%08x\n",
+                  ch, s->status[ch], s->en[ch]);
+    fopd_update_irq(s, ch);
+}
+
+static uint64_t fopd_read(void *opaque, hwaddr off, unsigned size)
+{
+    Cxd90045Fopd *s = opaque;
+
+    if (off == 0x250 || off == 0x260 || off == 0x270) {
+        return s->status[(off - 0x250) >> 4];
+    }
+    if (off == 0x258 || off == 0x268 || off == 0x278) {
+        return s->en[(off - 0x258) >> 4];
+    }
+    if (off == 0x110) {
+        return s->regs[off >> 2] & ~0x10000u;
+    }
+    if (off < 0xB00) {
+        return s->regs[off >> 2];
+    }
+    (void)size;
+    return 0;
+}
+
+static void fopd_write(void *opaque, hwaddr off, uint64_t val, unsigned size)
+{
+    Cxd90045Fopd *s = opaque;
+    uint32_t v = (uint32_t)val;
+
+    if (off == 0x254 || off == 0x264 || off == 0x274) {
+        unsigned ch = (off - 0x254) >> 4;
+        qemu_log_mask(LOG_UNIMP, "cxd90045.fopd: clr ch=%u val=0x%08x\n", ch, v);
+        s->status[ch] &= ~v;
+        fopd_update_irq(s, ch);
+        return;
+    }
+    if (off < 0xB00) {
+        s->regs[off >> 2] = v;
+    }
+    if (off == 0x1C || off == 0x5C || off == 0x9C) {
+        unsigned ch = (off - 0x1C) / 0x40u;
+        if (v & 1u) {
+            qemu_log_mask(LOG_UNIMP,
+                          "cxd90045.fopd: kick ch=%u off=0x%02" HWADDR_PRIx
+                          " val=0x%08x\n",
+                          ch, off, v);
+            s->phase[ch] = 0;
+            timer_mod(s->timer[ch],
+                      qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 500 * SCALE_US);
+        }
+        return;
+    }
+    if (off == 0x258 || off == 0x268 || off == 0x278) {
+        unsigned ch = (off - 0x258) >> 4;
+        qemu_log_mask(LOG_UNIMP, "cxd90045.fopd: en ch=%u val=0x%08x\n", ch, v);
+        s->en[ch] = v;
+        fopd_update_irq(s, ch);
+        return;
+    }
+    if (off >= 0x800) {
+        qemu_log_mask(LOG_UNIMP,
+                      "cxd90045.fopd: hi wr +0x%03" HWADDR_PRIx " = 0x%08x\n",
+                      off, v);
+    }
+    (void)size;
+}
+
+static const MemoryRegionOps fopd_ops = {
+    .read = fopd_read,
+    .write = fopd_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid.min_access_size = 4,
+    .valid.max_access_size = 4,
+};
+
+typedef struct Cxd90045FeSgc {
+    MemoryRegion mr;
+    QEMUTimer *timer;
+    const char *name;
+    uint32_t regs[0x100 >> 2];
+    uint32_t kicks;
+} Cxd90045FeSgc;
+
+static void fe_sgc_done_cb(void *opaque)
+{
+    Cxd90045FeSgc *s = opaque;
+
+    s->regs[0x10 >> 2] &= ~1u;
+    s->regs[0x18 >> 2] = 0x00800080u;
+    s->regs[0x20 >> 2] = 0x00800080u;
+    qemu_log_mask(LOG_UNIMP, "cxd90045.fe-%s: done #%u\n", s->name, s->kicks);
+}
+
+static uint64_t fe_sgc_read(void *opaque, hwaddr off, unsigned size)
+{
+    Cxd90045FeSgc *s = opaque;
+    if (off < 0x100) {
+        return s->regs[off >> 2];
+    }
+    (void)size;
+    return 0;
+}
+
+static void fe_sgc_write(void *opaque, hwaddr off, uint64_t val,
+                         unsigned size)
+{
+    Cxd90045FeSgc *s = opaque;
+    uint32_t v = (uint32_t)val;
+
+    if (off < 0x100) {
+        s->regs[off >> 2] = v;
+    }
+    if (off == 0x10 && (v & 1u)) {
+        s->kicks++;
+        qemu_log_mask(LOG_UNIMP, "cxd90045.fe-%s: kick #%u val=0x%08x\n",
+                      s->name, s->kicks, v);
+        timer_mod(s->timer,
+                  qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 2 * SCALE_MS);
+    }
+    (void)size;
+}
+
+static const MemoryRegionOps fe_sgc_ops = {
+    .read = fe_sgc_read,
+    .write = fe_sgc_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid.min_access_size = 1,
+    .valid.max_access_size = 4,
+    .impl.min_access_size = 4,
+    .impl.max_access_size = 4,
+};
+
+static void cxd90045_rcraw_idt_reset(void *opaque)
+{
+    Cxd90045RcrawIdtState *s = opaque;
+
+    timer_del(s->ch_timer);
+    memset(s->regs, 0, sizeof(s->regs));
+    memset(s->factor, 0, sizeof(s->factor));
+    memset(s->mask, 0, sizeof(s->mask));
+    s->pending_ch_mask = 0;
+    cxd90045_rcraw_idt_update_irq(s);
+}
+
+static void cxd90045_caif_reset(void *opaque)
+{
+    Cxd90045CaifState *c = opaque;
+
+    timer_del(c->strobe_timer);
+    timer_del(c->exp_timer);
+    memset(c->queue, 0, sizeof(c->queue));
+    c->q_head = 0;
+    c->q_tail = 0;
+    c->rx_active = false;
+    c->rx_hdr_sent = false;
+    c->rx_rem = 0;
+    c->tx_active = false;
+    c->tx_rem = 0;
+    c->cur_cat = 0;
+    c->cur_sub = 0;
+    c->cur_len = 0;
+    c->last_s2req = 0;
+    c->last_exp_ready[0] = 0;
+    c->last_exp_ready[1] = 0;
+    c->last_read_start[0] = 0;
+    c->last_read_start[1] = 0;
+    c->exp_pulse_step = 0;
+    sony_a6400_caif_rx_active = false;
+    sony_a6400_caif_tx_active = false;
+}
+
+static void fe_intc_reset(void *opaque)
+{
+    Cxd90045FeIntc *s = opaque;
+
+    s->int_en = 0;
+    s->int_pending = 0;
+    memset(s->regs, 0, sizeof(s->regs));
+    fe_intc_update(s);
+}
+
+static void ofmt0_reset(void *opaque)
+{
+    Cxd90045Ofmt0 *s = opaque;
+
+    memset(s->regs, 0, sizeof(s->regs));
+    s->vcount = 3;
+}
+
+static void fe_dmac_reset(void *opaque)
+{
+    Cxd90045FeDmac *s = opaque;
+
+    for (unsigned ch = 0; ch < 5; ch++) {
+        timer_del(s->ch_timer[ch]);
+    }
+    memset(s->regs, 0, sizeof(s->regs));
+    memset(s->ch_src, 0, sizeof(s->ch_src));
+    memset(s->ch_dst, 0, sizeof(s->ch_dst));
+    memset(s->ch_cfg, 0, sizeof(s->ch_cfg));
+    memset(s->ch_ctrl, 0, sizeof(s->ch_ctrl));
+    s->log_cnt = 0;
+}
+
+static void fe_irq_bank_reset(void *opaque)
+{
+    Cxd90045FeIrqBank *s = opaque;
+
+    s->status = 0;
+    s->mask = 0;
+    memset(s->regs, 0, sizeof(s->regs));
+    if (s->fe_intc) {
+        fe_intc_set_bit(s->fe_intc, s->fe_bit, 0);
+    }
+}
+
+static void fe_img_intc_reset(void *opaque)
+{
+    Cxd90045FeImgIntc *s = opaque;
+
+    timer_del(s->kick_timer);
+    memset(s->st, 0, sizeof(s->st));
+    memset(s->en, 0, sizeof(s->en));
+    memset(s->regs, 0, sizeof(s->regs));
+    s->kick_log = 0;
+    fe_img_intc_update(s);
+}
+
+static void fopd_reset(void *opaque)
+{
+    Cxd90045Fopd *s = opaque;
+
+    for (unsigned ch = 0; ch < 3; ch++) {
+        timer_del(s->timer[ch]);
+        s->status[ch] = 0;
+        s->en[ch] = 0;
+        s->phase[ch] = 0;
+        fopd_update_irq(s, ch);
+    }
+    memset(s->regs, 0, sizeof(s->regs));
+    s->log_cnt = 0;
+}
+
+static void fe_sgc_reset(void *opaque)
+{
+    Cxd90045FeSgc *s = opaque;
+
+    timer_del(s->timer);
+    memset(s->regs, 0, sizeof(s->regs));
+    s->kicks = 0;
 }
 
 typedef struct Cxd90045ClkRstBank {
@@ -4621,15 +5697,20 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
 
     sg = qdev_new(TYPE_CXD90045_CAMPIG);
     qdev_prop_set_bit(sg, "is-sg", true);
+    qdev_prop_set_bit(sg, "still-capture",
+                      sony_a6400_still_capture || sony_a6400_movie_codec_hle);
     qdev_prop_set_uint32(sg, "mmio-size", 0x2000);
     sysbus_realize_and_unref(SYS_BUS_DEVICE(sg), &error_fatal);
     sysbus_mmio_map_overlap(SYS_BUS_DEVICE(sg), 0, 0xF3120000ULL, -400);
     sysbus_connect_irq(SYS_BUS_DEVICE(sg), 0, pic[35 - 32]);
+    sony_a6400_sg_dev = sg;
 
     frames = qdev_new(TYPE_SPLIT_IRQ);
-    qdev_prop_set_uint16(frames, "num-lines", ARRAY_SIZE(pig));
+    qdev_prop_set_uint16(frames, "num-lines", ARRAY_SIZE(pig) + 1);
     qdev_realize_and_unref(frames, NULL, &error_fatal);
     qdev_connect_gpio_out_named(sg, "frame", 0, qdev_get_gpio_in(frames, 0));
+    qdev_connect_gpio_out(frames, ARRAY_SIZE(pig),
+                          qemu_allocate_irq(sony_a6400_on_fe_frame, NULL, 0));
     sony_a6400_frames_split = frames;
 
     memory_region_init_io(sif_mmio, OBJECT(machine), &cxd90045_sif_ops,
@@ -4640,6 +5721,8 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
         hwaddr fe_base = 0xF3000000ULL + (hwaddr)u * 0x100000ULL;
 
         pig[u] = qdev_new(TYPE_CXD90045_CAMPIG);
+        qdev_prop_set_bit(pig[u], "still-capture",
+                          sony_a6400_still_capture || sony_a6400_movie_codec_hle);
         qdev_prop_set_uint32(pig[u], "mmio-size", 0x20000);
         sysbus_realize_and_unref(SYS_BUS_DEVICE(pig[u]), &error_fatal);
         cxd90045_campig_set_source(pig[u], &sony_a6400_lv_src);
@@ -4647,6 +5730,9 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
         sysbus_connect_irq(SYS_BUS_DEVICE(pig[u]), 0, pic[(36 + u) - 32]);
         qdev_connect_gpio_out(frames, u,
                              qdev_get_gpio_in_named(pig[u], "input-frame", 0));
+        if (u == 1) {
+            sony_a6400_iif_dev = pig[u];
+        }
 
         fe_aif[u] = qdev_new(TYPE_CXD90045_AIF);
         qdev_prop_set_uint32(fe_aif[u], "nch", 6);
@@ -4678,6 +5764,7 @@ static void sony_a6400_create_liveview_pipeline(MachineState *machine,
         qdev_prop_set_uint32(aif, "nch", aif_groups[k].nch);
         qdev_prop_set_uint32(aif, "irq0-mask", aif_groups[k].irq0_mask);
         qdev_prop_set_int32(aif, "liveview-ch", aif_groups[k].lv_ch);
+        qdev_prop_set_uint64(aif, "mmio-base", aif_groups[k].base);
         sysbus_realize_and_unref(SYS_BUS_DEVICE(aif), &error_fatal);
         if (aif_groups[k].lv_ch >= 0) {
             cxd90045_aif_set_source(aif, &sony_a6400_lv_src);
@@ -4934,6 +6021,12 @@ static void sony_a6400_submicro_xfer(void *opaque, int ch, uint32_t mode,
     if (sony_a6400_caif && len > 0 &&
         buf[0] != 0x21 && buf[0] != 0x31 && buf[0] != 0x61) {
         Cxd90045CaifState *c = sony_a6400_caif;
+        qemu_log_mask(LOG_UNIMP,
+                      "cxd90045.caif: xfer ch=%d mode=0x%08x len=%d rx=%d hdr=%d "
+                      "tx=%d rem=%u b0=0x%02x b1=0x%02x b2=0x%02x\n",
+                      ch, mode, len, c->rx_active, c->rx_hdr_sent, c->tx_active,
+                      c->rx_active ? c->rx_rem : c->tx_rem,
+                      buf[0], len > 1 ? buf[1] : 0, len > 2 ? buf[2] : 0);
         if (c->rx_active) {
             if (!c->rx_hdr_sent && len == 8) {
                 uint8_t hdr[8] = {
@@ -4944,7 +6037,7 @@ static void sony_a6400_submicro_xfer(void *opaque, int ch, uint32_t mode,
                 };
                 memcpy(buf, hdr, 8);
                 c->rx_hdr_sent = true;
-                caif_pulse_strobe(c, 100);
+                caif_pulse_strobe(c, 200);
                 return;
             }
             if (c->rx_hdr_sent) {
@@ -4953,20 +6046,39 @@ static void sony_a6400_submicro_xfer(void *opaque, int ch, uint32_t mode,
                 c->rx_rem -= take;
                 if (c->rx_rem == 0) {
                     c->rx_active = false;
+                    c->rx_hdr_sent = false;
                     sony_a6400_caif_rx_active = false;
                     qemu_set_irq(qdev_get_gpio_in(sony_a6400_gpio,
                                                   CXD90045_SM_REQ_LINE), 0);
-                    caif_pulse_strobe(c, 100);
                     caif_kick_next_rx(c);
                 } else {
-                    caif_pulse_strobe(c, 100);
+                    caif_pulse_strobe(c, 200);
                 }
                 return;
             }
         }
         /* Post-boot CPU -> Sub-Micro command TX (e.g. (3, 4) CAP_SETTING) */
-        if (len <= 128) {
-            caif_pulse_strobe(c, 100);
+        if (!c->tx_active && len == 8) {
+            if (buf[1] != 0 || buf[2] != 0 || buf[4] != 0 || buf[5] != 0) {
+                uint16_t tlen = (uint16_t)buf[4] | ((uint16_t)buf[5] << 8);
+                if (tlen > 0) {
+                    c->tx_active = true;
+                    c->tx_rem = tlen;
+                    sony_a6400_caif_tx_active = true;
+                    caif_pulse_strobe(c, 200);
+                }
+            }
+            return;
+        }
+        if (c->tx_active) {
+            uint16_t take = MIN((uint16_t)len, c->tx_rem);
+            c->tx_rem -= take;
+            if (c->tx_rem == 0) {
+                c->tx_active = false;
+                sony_a6400_caif_tx_active = false;
+            } else {
+                caif_pulse_strobe(c, 200);
+            }
             return;
         }
     }
@@ -5372,6 +6484,20 @@ static void sony_set_still_capture(Object *obj, bool enabled, Error **errp)
     sony_a6400_still_capture = enabled;
 }
 
+static bool sony_get_movie_codec_hle(Object *obj, Error **errp)
+{
+    return sony_a6400_movie_codec_hle;
+}
+
+static void sony_set_movie_codec_hle(Object *obj, bool enabled, Error **errp)
+{
+    if (phase_check(PHASE_MACHINE_INITIALIZED)) {
+        error_setg(errp, "movie-codec-hle is a startup option");
+        return;
+    }
+    sony_a6400_movie_codec_hle = enabled;
+}
+
 /*
  * Stationary 6-axis MEMS IMU responder on SIO channel 4 (0xF2405800, IRQ 205)
  * for IBIS and active-gyro bodies (ZV-E10, ILCE-6600, ILCE-7C, ILCE-7M3,
@@ -5467,7 +6593,14 @@ static void sony_a6400_init(MachineState *machine)
     sony_a6400_hdmi_cec_dev = NULL;
     sony_a6400_caif = NULL;
     sony_a6400_caif_rx_active = false;
+    sony_a6400_caif_tx_active = false;
+    sony_a6400_gpdmac1 = NULL;
     sony_a6400_frames_split = NULL;
+    sony_a6400_sg_dev = NULL;
+    sony_a6400_iif_dev = NULL;
+    sony_a6400_fe_irq_banks[0] = NULL;
+    sony_a6400_fe_irq_banks[1] = NULL;
+    sony_a6400_fe_img_intc = NULL;
     if (strcmp(body->target_id, "ilce_6400a") == 0) {
         sony_active_gate_force_pa = GATE_FORCE_PA_A6400A;
         sony_active_entry_force_pa = ENTRY_FORCE_PA_A6400A;
@@ -5975,6 +7108,7 @@ static void sony_a6400_init(MachineState *machine)
     /* Remaining E0705 / main scored-boot peripheral windows (-600). */
     {
         Cxd90045GpDmac1 *dmac1 = g_new0(Cxd90045GpDmac1, 1);
+        sony_a6400_gpdmac1 = dmac1;
         memory_region_init_io(&dmac1->mmio, NULL, &cxd90045_gpdmac1_ops, dmac1,
                               "cxd90045.gpdmac1", 0x1000);
         memory_region_add_subregion_overlap(sysmem, 0xF0103000ULL,
@@ -6057,6 +7191,16 @@ static void sony_a6400_init(MachineState *machine)
         sysbus_realize_and_unref(SYS_BUS_DEVICE(sa4_dev), &error_fatal);
         sysbus_mmio_map_overlap(SYS_BUS_DEVICE(sa4_dev), 0, 0xF35D0000ULL,
                                 -450);
+    }
+
+    if (sony_a6400_clkrst_model || sony_a6400_ddrb_control) {
+        Cxd90045Prc *prc = g_new0(Cxd90045Prc, 1);
+        cxd90045_prc_reset(prc);
+        memory_region_init_io(&prc->mr, NULL, &cxd90045_prc_ops, prc,
+                              "cxd90045.prc", 0x300);
+        memory_region_add_subregion_overlap(sysmem, 0xF3040000ULL, &prc->mr,
+                                            -450);
+        qemu_register_reset(cxd90045_prc_reset, prc);
     }
 
     /*
@@ -6252,37 +7396,47 @@ static void sony_a6400_init(MachineState *machine)
         }
     }
 
+    if (sony_a6400_movie_codec_hle) {
+        DeviceState *imola = qdev_new("cxd90045-imola");
+        sysbus_realize_and_unref(SYS_BUS_DEVICE(imola), &error_fatal);
+        sysbus_mmio_map_overlap(SYS_BUS_DEVICE(imola), 0, 0xF4000000ULL, -450);
+        sysbus_mmio_map_overlap(SYS_BUS_DEVICE(imola), 1, 0xF3850000ULL, -450);
+        sysbus_connect_irq(SYS_BUS_DEVICE(imola), 0, pic[58 - 32]);
+    }
+
     if (sony_a6400_still_capture) {
         Cxd90045RcrawIdtState *idt = g_new0(Cxd90045RcrawIdtState, 1);
-        idt->irq88 = pic[88 - 32];
+        for (unsigned i = 0; i < 7; i++) {
+            idt->irqs[i] = pic[(88 + i) - 32];
+        }
+        idt->ch_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
+                                     cxd90045_rcraw_idt_ch_cb, idt);
         memory_region_init_io(&idt->mr, NULL, &cxd90045_rcraw_idt_ops, idt,
                               "cxd90045.rcraw-idt-active", 0x10000);
         memory_region_add_subregion_overlap(sysmem, 0xF3030000ULL, &idt->mr,
                                             -450);
+        qemu_register_reset(cxd90045_rcraw_idt_reset, idt);
 
         Cxd90045CaifState *caif = g_new0(Cxd90045CaifState, 1);
-        caif->last_s2req = 1;
-        caif->last_exp_ready = 1;
-        caif->last_read_start = 1;
+        caif->last_s2req = 0;
+        caif->last_exp_ready[0] = 0;
+        caif->last_exp_ready[1] = 0;
+        caif->last_read_start[0] = 0;
+        caif->last_read_start[1] = 0;
         caif->strobe_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, caif_strobe_tick,
                                           caif);
         caif->exp_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, caif_exp_tick, caif);
         sony_a6400_caif = caif;
+        qemu_register_reset(cxd90045_caif_reset, caif);
         qdev_connect_gpio_out_named(
             sony_a6400_gpio, "out", 7 * 32 + 15,
             qemu_allocate_irq(caif_on_s2req_gpio, caif, 0));
         qdev_connect_gpio_out_named(
-            sony_a6400_gpio, "out", 5 * 32 + 29,
+            sony_a6400_gpio, "out", 7 * 32 + 14,
             qemu_allocate_irq(caif_on_exp_ready_gpio, caif, 0));
         qdev_connect_gpio_out_named(
-            sony_a6400_gpio, "out", 5 * 32 + 30,
-            qemu_allocate_irq(caif_on_exp_ready_gpio, caif, 1));
-        qdev_connect_gpio_out_named(
-            sony_a6400_gpio, "out", 5 * 32 + 23,
+            sony_a6400_gpio, "out", 7 * 32 + 13,
             qemu_allocate_irq(caif_on_read_start_gpio, caif, 0));
-        qdev_connect_gpio_out_named(
-            sony_a6400_gpio, "out", 5 * 32 + 24,
-            qemu_allocate_irq(caif_on_read_start_gpio, caif, 1));
 
     }
 
@@ -6440,21 +7594,140 @@ static void sony_a6400_init(MachineState *machine)
      * forever after the first one (RE_SENSOR_ISP.md).  IRQ 38.
      */
     {
+        bool p2s_mode2 = sony_a6400_still_capture || sony_a6400_movie_codec_hle;
         DeviceState *p2s = qdev_new("cxd90014-p2s");
+        if (p2s_mode2) {
+            qdev_prop_set_bit(p2s, "mode2-kick", true);
+        }
         object_property_add_child(OBJECT(machine), "cxd90014-p2s-ch0",
                                   OBJECT(p2s));
         sysbus_realize_and_unref(SYS_BUS_DEVICE(p2s), &error_fatal);
         sysbus_mmio_map(SYS_BUS_DEVICE(p2s), 0, 0xF3C00000ULL);
-        sysbus_connect_irq(SYS_BUS_DEVICE(p2s), 0, pic[38 - 32]);
 
         /* CXD90045 P2S channel 1 (IMX284 4-wire sensor serializer @ 0xFC088000) */
         DeviceState *p2s1 = qdev_new("cxd90014-p2s");
         qdev_prop_set_uint64(p2s1, "base", 0xFC088000ULL);
         qdev_prop_set_uint32(p2s1, "channel-id", 1);
+        if (p2s_mode2) {
+            qdev_prop_set_bit(p2s1, "mode2-kick", true);
+        }
         object_property_add_child(OBJECT(machine), "cxd90014-p2s-ch1",
                                   OBJECT(p2s1));
         sysbus_realize_and_unref(SYS_BUS_DEVICE(p2s1), &error_fatal);
         sysbus_mmio_map_overlap(SYS_BUS_DEVICE(p2s1), 0, 0xFC088000ULL, -400);
+
+        sysbus_connect_irq(SYS_BUS_DEVICE(p2s), 0, pic[38 - 32]);
+
+        if (sony_a6400_still_capture || sony_a6400_movie_codec_hle) {
+            Cxd90045FeIntc *fe = g_new0(Cxd90045FeIntc, 1);
+
+            fe->gic_irq = pic[136 - 32];
+            memory_region_init_io(&fe->mr, OBJECT(machine), &fe_intc_ops, fe,
+                                  "cxd90045.fe-intc", 0x1000);
+            memory_region_add_subregion_overlap(sysmem, 0xFC01F000ULL, &fe->mr,
+                                                -400);
+            sysbus_connect_irq(SYS_BUS_DEVICE(p2s1), 0,
+                               qemu_allocate_irq(fe_intc_set_p2s1_irq, fe, 0));
+            qemu_register_reset(fe_intc_reset, fe);
+
+            Cxd90045Ofmt0 *ofmt0 = g_new0(Cxd90045Ofmt0, 1);
+            ofmt0->vcount = 3;
+            memory_region_init_io(&ofmt0->mr, OBJECT(machine), &ofmt0_ops, ofmt0,
+                                  "cxd90045.ofmt0", 0x1000);
+            memory_region_add_subregion_overlap(sysmem, 0xFC0AD000ULL,
+                                                &ofmt0->mr, -400);
+            qemu_register_reset(ofmt0_reset, ofmt0);
+
+            Cxd90045FeDmac *fedmac = g_new0(Cxd90045FeDmac, 1);
+            fedmac->fe_intc = fe;
+            for (unsigned ch = 0; ch < 5; ch++) {
+                fedmac->ch_arg[ch].parent = fedmac;
+                fedmac->ch_arg[ch].ch = ch;
+                fedmac->ch_timer[ch] = timer_new_ns(QEMU_CLOCK_VIRTUAL,
+                                                    fe_dmac_done_cb,
+                                                    &fedmac->ch_arg[ch]);
+            }
+            memory_region_init_io(&fedmac->mr, OBJECT(machine), &fe_dmac_ops,
+                                  fedmac, "cxd90045.fe-dmac", 0x1000);
+            memory_region_add_subregion_overlap(sysmem, 0xFC01D000ULL,
+                                                &fedmac->mr, -400);
+            qemu_register_reset(fe_dmac_reset, fedmac);
+
+            static const struct {
+                hwaddr base;
+                unsigned bit;
+                const char *name;
+            } fe_banks[2] = {
+                { 0xFC098900ULL, 21, "cxd90045.fe-irq-bank0" },
+                { 0xFC02BC00ULL, 22, "cxd90045.fe-irq-bank1" },
+            };
+            for (int b = 0; b < 2; b++) {
+                Cxd90045FeIrqBank *bank = g_new0(Cxd90045FeIrqBank, 1);
+                bank->fe_intc = fe;
+                bank->fe_bit = fe_banks[b].bit;
+                memory_region_init_io(&bank->mr, OBJECT(machine),
+                                      &fe_irq_bank_ops, bank,
+                                      fe_banks[b].name, 0x100);
+                memory_region_add_subregion_overlap(sysmem, fe_banks[b].base,
+                                                    &bank->mr, -400);
+                sony_a6400_fe_irq_banks[b] = bank;
+                qemu_register_reset(fe_irq_bank_reset, bank);
+            }
+            {
+                Cxd90045FeImgIntc *img = g_new0(Cxd90045FeImgIntc, 1);
+                img->fe_intc = fe;
+                img->kick_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
+                                               fe_img_intc_timer_cb, img);
+                memory_region_init_io(&img->mr, OBJECT(machine),
+                                      &fe_img_intc_ops, img,
+                                      "cxd90045-fe-img-intc", 0x100);
+                memory_region_add_subregion_overlap(sysmem, 0xFC0A0000,
+                                                    &img->mr, -400);
+                sony_a6400_fe_img_intc = img;
+                qemu_register_reset(fe_img_intc_reset, img);
+            }
+            {
+                Cxd90045Fopd *fopd = g_new0(Cxd90045Fopd, 1);
+                for (unsigned ch = 0; ch < 3; ch++) {
+                    fopd->irq[ch] = pic[(70 + ch) - 32];
+                    fopd->arg[ch].parent = fopd;
+                    fopd->arg[ch].ch = ch;
+                    fopd->timer[ch] = timer_new_ns(QEMU_CLOCK_VIRTUAL,
+                                                   fopd_done_cb,
+                                                   &fopd->arg[ch]);
+                }
+                memory_region_init_io(&fopd->mr, OBJECT(machine), &fopd_ops,
+                                      fopd, "cxd90045.fopd", 0xB00);
+                memory_region_add_subregion_overlap(sysmem, 0xF3020500ULL,
+                                                    &fopd->mr, -200);
+                qemu_register_reset(fopd_reset, fopd);
+            }
+            {
+                static const struct {
+                    const char *name;
+                    hwaddr base;
+                } fe_sgcs[] = {
+                    { "drv0", 0xFC0A1100ULL },
+                    { "rcv0", 0xFC0A1400ULL },
+                    { "lnk0", 0xFC0A1900ULL },
+                    { "zpd",  0xFC099100ULL },
+                };
+                for (unsigned i = 0; i < ARRAY_SIZE(fe_sgcs); i++) {
+                    Cxd90045FeSgc *sgc = g_new0(Cxd90045FeSgc, 1);
+                    char mr_name[32];
+                    sgc->name = fe_sgcs[i].name;
+                    sgc->timer = timer_new_ns(QEMU_CLOCK_VIRTUAL,
+                                              fe_sgc_done_cb, sgc);
+                    snprintf(mr_name, sizeof(mr_name), "cxd90045.fe-%s",
+                             fe_sgcs[i].name);
+                    memory_region_init_io(&sgc->mr, OBJECT(machine),
+                                          &fe_sgc_ops, sgc, mr_name, 0x100);
+                    memory_region_add_subregion_overlap(sysmem, fe_sgcs[i].base,
+                                                        &sgc->mr, -400);
+                    qemu_register_reset(fe_sgc_reset, sgc);
+                }
+            }
+        }
     }
 
     /*
@@ -6832,6 +8105,11 @@ static void sony_cxd90045_common_machine_init(MachineClass *mc,
     object_class_property_set_description(OBJECT_CLASS(mc), "still-capture",
         "Enable post-boot Sub-Micro CAIF shutter/exposure link, active "
         "0xF3030000 IDT/RCRAW cRAW2 codec (IRQ 88), and FE-AIF IRQs 70..72");
+    object_class_property_add_bool(OBJECT_CLASS(mc), "movie-codec-hle",
+                                   sony_get_movie_codec_hle,
+                                   sony_set_movie_codec_hle);
+    object_class_property_set_description(OBJECT_CLASS(mc), "movie-codec-hle",
+        "Enable opt-in IMOLA H.264 VCD HLE (0xF4000000 IRQ 58 + 0xF3850000)");
 }
 
 #define DEFINE_SONY_CXD90045_BODY(fn_suffix, mname, mdesc)                  \

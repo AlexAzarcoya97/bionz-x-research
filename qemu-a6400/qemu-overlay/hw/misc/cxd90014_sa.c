@@ -177,16 +177,17 @@ static bool sa_ram_range(hwaddr addr, hwaddr len, bool write)
 }
 
 /*
- * E0650 DGI op 0x13: one linear neutral 4:2:2 output extent. Accept only
- * the observed layout, not arbitrary conversion, decoding or scatter DMA.
+ * E0650 / F01 DGI op 0x13: neutral 4:2:2 output fill. Supports both full-buffer
+ * fills (width == pitch, dst == ext_base) and 2D sub-rectangle fills (width <=
+ * pitch, dst >= ext_base inside [ext_base, ext_base + ext_len)).
  */
 static bool sa_jpeg_fill(uint32_t pa)
 {
     uint8_t d[SA_ZMA1_FILL_BYTES];
-    uint32_t width, height, pitch, dst, report, color, extent;
+    uint32_t width, height, pitch, dst, report, color;
+    uint32_t num_ext, ext_w0, ext_base, ext_len;
     hwaddr map_len, result_len = sizeof(uint32_t);
-    size_t pixel_bytes;
-    uint8_t *pixels, *result;
+    uint8_t *buf, *result;
 
     if ((pa & 0x7f) || pa < 0x04000000 || pa > 0x40000000 - sizeof(d) ||
         !sa_ram_range(pa, sizeof(d), false) ||
@@ -201,66 +202,63 @@ static bool sa_jpeg_fill(uint32_t pa)
     dst = ldl_le_p(d + 0x44);
     report = ldl_le_p(d + 0x5c);
     color = ldl_le_p(d + 0x68);
-    if (!width || (width & 63) || width != pitch || width > 4096 ||
-        !height || height > 2160 || color != 0x00800080) {
+    num_ext = ldl_le_p(d + 0x110);
+    ext_w0 = ldl_le_p(d + 0x120);
+    ext_base = ldl_le_p(d + 0x124);
+    ext_len = ext_w0 & 0x0FFFFF80u;
+
+    if (!width || (width & 1u) || width > pitch || pitch > 4096 ||
+        !height || height > 2160 || color != 0x00800080 ||
+        num_ext != 1 || !(ext_w0 & 1u) || (ext_w0 & 0xF000007Eu) != 0 ||
+        !ext_len || ext_base != ldl_le_p(d + 0x118)) {
         return false;
     }
-    extent = 2 * pitch * ROUND_UP(height, 16);
-    for (size_t i = 0; i < sizeof(d); i += sizeof(uint32_t)) {
-        uint32_t expected;
+    if ((dst & 3u) || dst < ext_base || ext_base < 0x04000000u ||
+        (uint64_t)ext_base + ext_len > 0x40000000ULL) {
+        return false;
+    }
+    uint64_t dst_off = dst - ext_base;
+    uint64_t row_bytes = 2ULL * width;
+    uint64_t pitch_bytes = 2ULL * pitch;
+    if (dst_off + pitch_bytes * (height - 1u) + row_bytes > ext_len) {
+        return false;
+    }
 
+    for (size_t i = 0; i < sizeof(d); i += sizeof(uint32_t)) {
         switch (i) {
         case 0x18:
-            expected = width;
-            break;
         case 0x1c:
-            expected = height;
-            break;
         case 0x20:
-            expected = pitch;
-            break;
         case 0x44:
-        case 0x118:
-        case 0x124:
-            expected = dst;
-            break;
         case 0x5c:
-            expected = report;
-            break;
         case 0x68:
-            expected = color;
-            break;
         case 0x110:
-            expected = 1;
-            break;
+        case 0x118:
         case 0x120:
-            expected = extent | 1;
+        case 0x124:
             break;
         default:
-            expected = 0;
+            if (ldl_le_p(d + i) != 0) {
+                return false;
+            }
             break;
         }
-        if (ldl_le_p(d + i) != expected) {
-            return false;
-        }
     }
-    if ((dst & 0x7f) || dst < 0x04000000 || dst > 0x40000000 - extent ||
-        (report & 0x7f) || report < pa + sizeof(d) ||
-        report > 0x40000000 - 8 ||
-        !sa_ram_range(dst, extent, true) ||
+    if ((report & 0x7f) || report < pa + sizeof(d) ||
+        report > 0x40000000u - 8 ||
+        !sa_ram_range(ext_base, ext_len, true) ||
         !sa_ram_range(report + 4, sizeof(uint32_t), true)) {
         return false;
     }
 
-    pixel_bytes = 2 * pitch * height;
-    map_len = pixel_bytes;
-    pixels = address_space_map(&address_space_memory, dst, &map_len, true,
-                               MEMTXATTRS_UNSPECIFIED);
-    if (!pixels) {
+    map_len = ext_len;
+    buf = address_space_map(&address_space_memory, ext_base, &map_len, true,
+                            MEMTXATTRS_UNSPECIFIED);
+    if (!buf) {
         return false;
     }
-    if (map_len != pixel_bytes) {
-        address_space_unmap(&address_space_memory, pixels, map_len, true, 0);
+    if (map_len != ext_len) {
+        address_space_unmap(&address_space_memory, buf, map_len, true, 0);
         return false;
     }
 
@@ -271,15 +269,17 @@ static bool sa_jpeg_fill(uint32_t pa)
             address_space_unmap(&address_space_memory, result, result_len,
                                 true, 0);
         }
-        address_space_unmap(&address_space_memory, pixels, map_len, true, 0);
+        address_space_unmap(&address_space_memory, buf, map_len, true, 0);
         return false;
     }
 
-    for (size_t i = 0; i < pixel_bytes; i += sizeof(uint32_t)) {
-        stl_le_p(pixels + i, color);
+    for (uint32_t y = 0; y < height; y++) {
+        uint8_t *row = buf + dst_off + (size_t)y * pitch_bytes;
+        for (size_t x = 0; x < row_bytes; x += sizeof(uint32_t)) {
+            stl_le_p(row + x, color);
+        }
     }
-    address_space_unmap(&address_space_memory, pixels, map_len, true,
-                        pixel_bytes);
+    address_space_unmap(&address_space_memory, buf, map_len, true, ext_len);
     /* The original fill consumer accepts result word +4 equal to 1 or 2. */
     stl_le_p(result, 1);
     address_space_unmap(&address_space_memory, result, result_len, true,
@@ -288,9 +288,11 @@ static bool sa_jpeg_fill(uint32_t pa)
 }
 
 /*
- * DGI op 0x11 (0x00001100): authentic JPEG decode from guest DRAM src_jpeg_pa
- * (d+0x34, len d+0x38) into packed UYVY at dst_yc_pa (d+0x44), reporting
- * completion at report_pa + 4 = 1 (dgis_jpeg_decode_check_zima_rpt @ 0x63a097f2).
+ * DGI op 0x11 (0x00001100): authentic JPEG decode from guest DRAM.
+ * Supports both standalone full-JPEG descriptors (d+0x34 starts with FF D8,
+ * d+0x18 = dst_w in pixels) and real av-cam ZMA1 hardware descriptors
+ * (d+0x34 + (d+0x04 & 0x7F) = raw ECS after SOS, d+0x18 = dst_w in 16-px
+ * units, d+0x80/d+0xC0 = BE-in-u32 QTables), writing 1 to report_pa + 4.
  */
 static bool sa_jpeg_decode(uint32_t pa)
 {
@@ -303,29 +305,46 @@ static bool sa_jpeg_decode(uint32_t pa)
         return false;
     }
 
-    uint32_t dst_w = ldl_le_p(d + 0x18);
-    uint32_t dst_h = ldl_le_p(d + 0x1c);
-    uint32_t dst_pitch_px = ldl_le_p(d + 0x20) & 0xFFFFu;
-    uint32_t crop_en = ldl_le_p(d + 0x24) & 1u;
-    uint32_t crop_xy = ldl_le_p(d + 0x28);
-    uint32_t crop_wh = ldl_le_p(d + 0x2c);
     uint32_t src_jpeg_pa = ldl_le_p(d + 0x34);
     uint32_t src_jpeg_len = ldl_le_p(d + 0x38) & 0x3FFFFFFFu;
     uint32_t dst_yc_pa = ldl_le_p(d + 0x44);
     uint32_t report_pa = ldl_le_p(d + 0x5c);
+    uint32_t crop_en = ldl_le_p(d + 0x24) & 1u;
+    uint32_t crop_xy = ldl_le_p(d + 0x28);
+    uint32_t crop_wh = ldl_le_p(d + 0x2c);
+
+    if (!src_jpeg_len || src_jpeg_len > (32u << 20) ||
+        src_jpeg_pa < 0x04000000u ||
+        (uint64_t)src_jpeg_pa + src_jpeg_len > 0x40000000ULL ||
+        !sa_ram_range(src_jpeg_pa, src_jpeg_len, false)) {
+        return false;
+    }
+
+    uint32_t ecs_off = ldl_le_p(d + 0x04) & 0x7Fu;
+    uint8_t head[2] = { 0, 0 };
+    if (src_jpeg_len >= 2 &&
+        address_space_read(&address_space_memory, src_jpeg_pa,
+                           MEMTXATTRS_UNSPECIFIED, head, 2) != MEMTX_OK) {
+        return false;
+    }
+    bool full_jpeg = (ecs_off == 0 && head[0] == 0xFF && head[1] == 0xD8);
+
+    uint32_t dst_w = ldl_le_p(d + 0x18) & 0xFFFFu;
+    if (!full_jpeg) {
+        dst_w *= 16u;
+    }
+    uint32_t dst_h = ldl_le_p(d + 0x1c) & 0xFFFFu;
+    uint32_t dst_pitch_px = ldl_le_p(d + 0x20) & 0xFFFFu;
 
     if (!dst_w || (dst_w & 1u) || dst_w > 8192 || !dst_h || dst_h > 8192 ||
-        dst_pitch_px < dst_w || !src_jpeg_len || src_jpeg_len > (32u << 20)) {
+        dst_pitch_px < dst_w) {
         return false;
     }
     uint32_t dst_stride = 2u * dst_pitch_px;
     size_t dst_bytes = (size_t)dst_stride * dst_h;
-    if (src_jpeg_pa < 0x04000000u ||
-        (uint64_t)src_jpeg_pa + src_jpeg_len > 0x40000000ULL ||
-        dst_yc_pa < 0x04000000u ||
+    if (dst_yc_pa < 0x04000000u ||
         (uint64_t)dst_yc_pa + dst_bytes > 0x40000000ULL ||
         report_pa < 0x04000000u || report_pa > 0x40000000u - 16u ||
-        !sa_ram_range(src_jpeg_pa, src_jpeg_len, false) ||
         !sa_ram_range(dst_yc_pa, dst_bytes, true) ||
         !sa_ram_range(report_pa, 12, true)) {
         return false;
@@ -346,8 +365,92 @@ static bool sa_jpeg_decode(uint32_t pa)
         .w = (uint16_t)(crop_wh & 0xFFFFu),
         .h = (uint16_t)(crop_wh >> 16),
     };
-    if (!cxd90045_jpeg_decode_to_uyvy(jpeg_buf, src_jpeg_len, uyvy_buf, dst_w,
-                                      dst_h, dst_stride, &crop)) {
+
+    bool ok;
+    if (full_jpeg) {
+        ok = cxd90045_jpeg_decode_to_uyvy(jpeg_buf, src_jpeg_len, uyvy_buf,
+                                          dst_w, dst_h, dst_stride, &crop);
+    } else {
+        if (src_jpeg_len <= ecs_off) {
+            return false;
+        }
+        bool is_420 = (ldl_le_p(d + 0x00) & 0x100u) != 0;
+        uint16_t dri = (uint16_t)(ldl_le_p(d + 0x0c) & 0xFFFFu);
+        uint32_t scale = (ldl_le_p(d + 0x30) >> 17) & 3u;
+        uint32_t src_w = dst_w << scale;
+        uint32_t src_h = dst_h << scale;
+
+        /* If Read Extent 0 precedes src_jpeg_pa, recover exact SOF0 dimensions. */
+        uint32_t ext0_pa = ldl_le_p(d + 0x124);
+        if (ext0_pa >= 0x04000000u && ext0_pa < src_jpeg_pa &&
+            src_jpeg_pa - ext0_pa <= 0x10000u &&
+            sa_ram_range(ext0_pa, src_jpeg_pa - ext0_pa, false)) {
+            size_t hlen = src_jpeg_pa - ext0_pa;
+            g_autofree uint8_t *hdr = g_malloc(hlen);
+            if (address_space_read(&address_space_memory, ext0_pa,
+                                   MEMTXATTRS_UNSPECIFIED, hdr,
+                                   hlen) == MEMTX_OK &&
+                hlen >= 2 && hdr[0] == 0xFF && hdr[1] == 0xD8) {
+                size_t pos = 2;
+                while (pos + 2 <= hlen) {
+                    if (hdr[pos] != 0xFF) {
+                        pos++;
+                        continue;
+                    }
+                    while (pos < hlen && hdr[pos] == 0xFF) {
+                        pos++;
+                    }
+                    if (pos >= hlen) {
+                        break;
+                    }
+                    uint8_t m = hdr[pos++];
+                    if (m == 0xD9 || m == 0xDA) {
+                        break;
+                    }
+                    if (m == 0xD8 || m == 0x01 || (m >= 0xD0 && m <= 0xD7)) {
+                        continue;
+                    }
+                    if (pos + 2 > hlen) {
+                        break;
+                    }
+                    uint16_t slen = ((uint16_t)hdr[pos] << 8) | hdr[pos + 1];
+                    if (slen < 2 || pos + slen > hlen) {
+                        break;
+                    }
+                    if (m == 0xC0 && slen >= 7) {
+                        uint16_t sh = ((uint16_t)hdr[pos + 3] << 8) | hdr[pos + 4];
+                        uint16_t sw = ((uint16_t)hdr[pos + 5] << 8) | hdr[pos + 6];
+                        if (sw > 0 && sh > 0 && sw <= 8192 && sh <= 8192) {
+                            src_w = sw;
+                            src_h = sh;
+                        }
+                        break;
+                    }
+                    pos += slen;
+                }
+            }
+        }
+
+        uint8_t q_luma[64], q_chroma[64];
+        for (unsigned w = 0; w < 16; w++) {
+            uint32_t wl = ldl_le_p(d + 0x80 + 4 * w);
+            uint32_t wc = ldl_le_p(d + 0xC0 + 4 * w);
+            q_luma[4 * w + 0] = (wl >> 24) & 0xFFu;
+            q_luma[4 * w + 1] = (wl >> 16) & 0xFFu;
+            q_luma[4 * w + 2] = (wl >> 8) & 0xFFu;
+            q_luma[4 * w + 3] = wl & 0xFFu;
+            q_chroma[4 * w + 0] = (wc >> 24) & 0xFFu;
+            q_chroma[4 * w + 1] = (wc >> 16) & 0xFFu;
+            q_chroma[4 * w + 2] = (wc >> 8) & 0xFFu;
+            q_chroma[4 * w + 3] = wc & 0xFFu;
+        }
+
+        ok = cxd90045_jpeg_decode_ecs_to_uyvy(
+            jpeg_buf + ecs_off, src_jpeg_len - ecs_off, src_w, src_h, is_420,
+            dri, q_luma, q_chroma, uyvy_buf, dst_w, dst_h, dst_stride, &crop);
+    }
+
+    if (!ok) {
         return false;
     }
 
@@ -611,7 +714,7 @@ static void sa_done(void *opaque)
     s->zma1_ready = s->completion_factor == SA_ZMA1_BOOT_FACTOR &&
                     (R(SA_RUN) & 1);
     s->factor[0] |= s->completion_factor;
-    if (s->starts <= 8) {
+    if (s->starts <= 24) {
         fprintf(stderr, "[SA%u] done start#%u factorA=0x%02x maskA=0x%02x\n",
                 s->index, s->starts, s->factor[0], s->mask[0]);
     }
@@ -652,13 +755,6 @@ static void sa_start(CxdSaState *s)
 {
     s->zma1_ready = false;
     s->starts++;
-    if (s->starts <= 8) {
-        fprintf(stderr, "[SA%u] start #%u entry 0x%08x +0x008 0x%08x "
-                "mbox %08x %08x %08x %08x\n",
-                s->index, s->starts, R(SA_ENTRY), R(SA_PROG),
-                R(SA_MBOX_A), R(SA_MBOX_A + 4), R(SA_MBOX_A + 8),
-                R(SA_MBOX_A + 12));
-    }
     s->completion_factor = sa_start_factor(s);
     qemu_log_mask(LOG_UNIMP, "cxd90014-sa%u: start #%u entry 0x%08x "
                   "+0x008 0x%08x mbox %08x %08x %08x %08x (null SA: "
@@ -774,7 +870,7 @@ static void sa_write_word(CxdSaState *s, hwaddr w, uint32_t v, uint32_t m)
                 s->running = true;
                 timer_mod(s->done, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +
                           (int64_t)s->delay_us * SCALE_US);
-            } else if (dgi_en) {
+            } else if (dgi_en || s->index == 0) {
                 qemu_log_mask(LOG_UNIMP, "cxd90014-sa%u: unsupported or busy "
                               "source-A command 0x%08x\n", s->index, command);
             }
@@ -809,13 +905,8 @@ static void sa_write_word(CxdSaState *s, hwaddr w, uint32_t v, uint32_t m)
 
 static void sa_log_acc(CxdSaState *s, const char *rw, hwaddr off, uint32_t v)
 {
-    static int left = 24;
-    if (left <= 0) {
-        return;
-    }
-    left--;
-    fprintf(stderr, "[SA%u] %s +0x%03" HWADDR_PRIx " = 0x%08x\n",
-            s->index, rw, off, v);
+    qemu_log_mask(LOG_UNIMP, "cxd90014-sa%u: %s +0x%03" HWADDR_PRIx " = 0x%08x\n",
+                  s->index, rw, off, v);
 }
 
 static uint64_t sa_read(void *opaque, hwaddr off, unsigned size)

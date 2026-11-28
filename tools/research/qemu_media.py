@@ -329,34 +329,35 @@ def build_sony_exif_app1(
     model_b = model.encode('ascii') + b'\x00'
     if len(model_b) % 2:
         model_b += b'\x00'
+    dt_b = b'2026:11:27 00:00:00\x00'
     # IFD0 starts at offset 8: 2B count + 4*12B entries + 4B next = 54 bytes -> offset 62
     make_off = 62
     model_off = make_off + len(make_b)
     exif_ifd_off = model_off + len(model_b)
-    # Exif SubIFD: 2B count + 4*12B entries + 4B next = 54 bytes
-    ifd1_off = (exif_ifd_off + 54) if thumbnail_jpeg else 0
+    # Exif SubIFD: 2B count + 5*12B entries + 4B next = 66 bytes, followed by dt_b
+    dt_off = exif_ifd_off + 66
+    ifd1_off = (dt_off + len(dt_b)) if thumbnail_jpeg else 0
     tiff = bytearray()
     tiff += b'II' + struct.pack('<HI', 42, 8)
     tiff += struct.pack('<H', 4)
     tiff += struct.pack('<HHII', 0x010F, 2, 5, make_off)
     tiff += struct.pack('<HHII', 0x0110, 2, len(model) + 1, model_off)
-    tiff += struct.pack('<HHHI', 0x0112, 3, 1, 1)[:8] + struct.pack('<HH', 1, 0)
+    tiff += struct.pack('<HHIHH', 0x0112, 3, 1, 1, 0)
     tiff += struct.pack('<HHII', 0x8769, 4, 1, exif_ifd_off)
     tiff += struct.pack('<I', ifd1_off)
     tiff += make_b + model_b
-    tiff += struct.pack('<H', 4)
+    tiff += struct.pack('<H', 5)
     tiff += struct.pack('<HHII', 0x9000, 7, 4, int.from_bytes(b'0230', 'little'))
-    tiff += struct.pack('<HHHHH', 0xA001, 3, 1, 0, 1)[:8] + struct.pack('<HH', 1, 0)
+    tiff += struct.pack('<HHII', 0x9003, 2, len(dt_b), dt_off)
+    tiff += struct.pack('<HHIHH', 0xA001, 3, 1, 1, 0)
     tiff += struct.pack('<HHII', 0xA002, 4, 1, int(width))
     tiff += struct.pack('<HHII', 0xA003, 4, 1, int(height))
     tiff += struct.pack('<I', 0)
+    tiff += dt_b
     if thumbnail_jpeg:
         # IFD1: Compression=6 (JPEG), JPEGInterchangeFormat, JPEGInterchangeFormatLength
         thumb_off = ifd1_off + 2 + 3 * 12 + 4
         tiff += struct.pack('<H', 3)
-        tiff += struct.pack('<HHHH', 0x0103, 3, 1, 0)[:6] + struct.pack('<IH', 1, 6)[:6]
-        # Wait: TIFF entry is tag(H), type(H), count(I), value_or_offset(I):
-        del tiff[-12:]
         tiff += struct.pack('<HHIHH', 0x0103, 3, 1, 6, 0)
         tiff += struct.pack('<HHII', 0x0201, 4, 1, thumb_off)
         tiff += struct.pack('<HHII', 0x0202, 4, 1, len(thumbnail_jpeg))

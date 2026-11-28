@@ -37,5 +37,7 @@ void cxd90045_campig_set_source(DeviceState *dev,
                                 const Cxd90045LiveViewSource *src);
 void cxd90045_aif_set_source(DeviceState *dev,
                              const Cxd90045LiveViewSource *src);
+void cxd90045_campig_kick_sub_sgc(DeviceState *dev);
+bool cxd90045_gpdmac1_consume_pbl_lli(uint64_t resizer_base, uint32_t *out_lli);
 
 #endif /* HW_MISC_CXD90045_CAM_H */
