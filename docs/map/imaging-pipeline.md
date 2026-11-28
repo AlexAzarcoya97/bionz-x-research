@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 66 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 67 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -79,6 +79,7 @@ Current knowledge:
 - **C05** `OFFLINE` An offline 2x2 super-pixel binning prototype ran on a real ARW file. ([E0601](../evidence/0601-arw-superpixel-2x2-prototype.md))
 - **C12** `OFFLINE` Upstream SpektraFilm (3bb2c2d) executes no runtime ODE or PDE solvers, reducing photochemical development to 81-band (380-780 nm) spectral contractions, 1D/2D/3D LUTs, 3-sublayer Poisson-Binomial grain draws and Gaussian/exponential convolutions; Sony ARW 2.3 cRAW (Compression=32767) stores independent 128-bit (16-byte) even/odd row blocks, and CinemaHUD Android already supports 2..65 3D .cube live-view LUT preview in shaders/monitor.frag. ([E0601](../evidence/0601-arw-superpixel-2x2-prototype.md), [E0688](../evidence/0688-android-gpu-spektrafilm-film-roll-architecture.md))
 - **C14** `OFFLINE` DhaliwalX/fotufilm-engine (87a3f46af0, v1.14, Apache-2.0 code + CC BY-SA 4.0 47 stocks) runs no iterative chemical reaction-diffusion PDE solver; it implements closed-form C1 Hermite curves, competitive Hill DIR coupler release with a 3x3 [14, 8, 3] um gap-transmission matrix and decimated Gaussian diffusion, Nelson two-Gaussian screened adjacency, 13.5 MB 17-level Jarvis (exp(-r/1.45 um)) crystal dye-cloud summed-area grain tiles, optional 13-level polarized optical LayeredTransport, and a bundled Sony_ILCE-6400 dual-illuminant 3x3 profile delta (requiring spectralProfileID aliases for ILCE-6100, ILCE-6600, ZV-E10, ILCE-7C, and ILCE-7RM4A). ([E0601](../evidence/0601-arw-superpixel-2x2-prototype.md), [E0689](../evidence/0689-fotufilm-engine-mobile-gpu-film-roll-architecture.md))
+- **C29** `OFFLINE` The original Still RAW accessor returns the size from each of 66 cells, verified by 132 aligned source reads. The reference-pair selector returns the original packed output in all 16 tested selector and context combinations. A separate caller replay measures eight-pixel alignment and its signed-product and narrowing boundaries. ([E1810](../evidence/1810-avcam-still-raw-size-pairs-and-alignment.md))
 
 ### <a id="img-recording-paths"></a>Open Gate, high-bit-depth and RAW video paths
 
@@ -161,7 +162,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (66 files)
+## Record index (67 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -232,4 +233,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0758](../evidence/0758-codec10-high-bit-depth-cortex-a5-codec.md) | 2026-11-28 | Codec10: >8-bit Bayer codec for the Cortex-A5 (no NEON); first physical timing |  |  |
 | [E1788](../evidence/1788-avcam-color-lut-and-gamma-inverse.md) |  | Color LUT node packing and gamma interpolation |  | The replay starts in Thumb state. The leaf and gamma helper end at a dedicated LR sentinel with limits of 128 and 2,200 instructions per invocation. Each interior route stops at `0x63ad0f8a` within 25,000 instructions. E |
 | [E1791](../evidence/1791-avcam-ec-gamma-work-tables.md) |  | EC gamma presets and work-table assembly |  |  |
+| [E1810](../evidence/1810-avcam-still-raw-size-pairs-and-alignment.md) |  | Still RAW size pairs and aspect alignment |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

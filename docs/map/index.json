@@ -739,7 +739,8 @@
         "C04",
         "C05",
         "C12",
-        "C14"
+        "C14",
+        "C29"
       ],
       "inactive_claims": []
     },
@@ -1781,7 +1782,10 @@
         "C64",
         "C65",
         "C66",
-        "C67"
+        "C67",
+        "C74",
+        "C75",
+        "C76"
       ],
       "inactive_claims": [
         "R06",
@@ -12126,6 +12130,40 @@
         "status": "verified-offline"
       }
     ],
+    "E1810": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C29",
+        "file": "1810-avcam-still-raw-size-pairs-and-alignment.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C74",
+        "file": "1810-avcam-still-raw-size-pairs-and-alignment.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1811": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C75",
+        "file": "1811-avcam-yc-iso-control-and-afnr-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1812": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C76",
+        "file": "1812-avcam-high-rate-frame-report-fields.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15379,6 +15417,16 @@
       "qemu-a6400"
     ],
     "1802-avcam-view-angle-lookup.md": [
+      "qemu-a6400"
+    ],
+    "1810-avcam-still-raw-size-pairs-and-alignment.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1811-avcam-yc-iso-control-and-afnr-reports.md": [
+      "qemu-a6400"
+    ],
+    "1812-avcam-high-rate-frame-report-fields.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

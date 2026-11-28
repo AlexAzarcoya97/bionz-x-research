@@ -17,6 +17,7 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1810",
   "E0612:live",
   "E0620-E0635",
   "0678-dcv-psf-table-layout-and-arrivederci-v5-offset-defect.md",
@@ -290,6 +291,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original EC gamma code selects preset and category fields and assembles two built-in 420-byte work tables. Selectors 1 and 2 write 105 words. Other selected values return unchanged without a destination access. The 308 CPU fixtures cover these local operations."
 evidence = ["E1791"]
+
+[[claim]]
+id = "C29"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "The original Still RAW accessor returns the size from each of 66 cells, verified by 132 aligned source reads. The reference-pair selector returns the original packed output in all 16 tested selector and context combinations. A separate caller replay measures eight-pixel alignment and its signed-product and narrowing boundaries."
+evidence = ["E1810"]
 
 [[frontier]]
 id = "F01"
