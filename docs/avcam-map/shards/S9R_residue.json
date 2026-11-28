@@ -1775,8 +1775,8 @@
       {
         "tag": "PanoramaStitch",
         "strings": 7,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Original 0x638BA988 calls 0x638BD9D0 after packing the stitch record and stack operands. Its result at 0x638BA98C is forwarded as r1 on the nonzero diagnostic edge to 0x638BA9A2, with format 0x63F08702 and line 0x16D. Zero reaches the next genuine call. Actual rendering and full stage behavior remain open. (E0782)",
         "auto": {
           "domain": "9R"
         }
@@ -1784,8 +1784,8 @@
       {
         "tag": "PanoramaSweepEnd",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Original entry 0x638BAE10 follows caller BL 0x63D34678. Its signed compare against 4 on word +0x20 distinguishes 5 from 4. The former reaches logger BL 0x638BAEFC with format 0x63F0899E, status 1, source 0x63F08903, line 0x2F0. Actual rendering and full stage behavior remain open. (E0782)",
         "auto": {
           "domain": "9R"
         }
@@ -1793,8 +1793,8 @@
       {
         "tag": "PanoramaSweepStart",
         "strings": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Original entry 0x638BABC0 follows caller BL 0x635CD65A. Word +0x08 and byte +0x0C in {2,3} reach logger BL 0x638BAC6A with format 0x63F088DA, status 1, source 0x63F08903, line 0x84. A byte value of 1 at +0x0C takes a distinct continuation. Actual rendering and full stage behavior remain open. (E0782)",
         "auto": {
           "domain": "9R"
         }
@@ -2261,8 +2261,8 @@
       {
         "tag": "StitchInterrupt",
         "strings": 9,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Original 0x638BE14C calls 0x63D2A9CE. Nonzero enters 0x638BE176 with category 0x4D0000 in r0 and result in r1. The separately seeded conversion output is forwarded through logger BL 0x638BE1FC to the cmp_stopStitch format 0x63F09A50, line 0x67D. Actual rendering and full stage behavior remain open. (E0782)",
         "auto": {
           "domain": "9R"
         }
@@ -3044,8 +3044,8 @@
       {
         "tag": "dda_jpg_fill",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Original area and result calls at 0x638BBCFE and 0x638BBD82 lead to separate zero/nonzero branches. Nonzero forwards the exact status to logger BL 0x638BBD98 using formats 0x63F08F3A and 0x63F08F76. The composition record copies one word, ten halfwords, and three byte inputs before BL 0x638BBD7E. Actual rendering and full stage behavior remain open. (E0782)",
         "auto": {
           "domain": "9R"
         }
@@ -3071,8 +3071,8 @@
       {
         "tag": "dda_rc_fill",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Original area and result calls at 0x638BBDCA and 0x638BBE44 lead to separate zero/nonzero branches. Nonzero forwards the exact status to logger BL 0x638BBE58 using formats 0x63F09093 and 0x63F090CE. The composition record copies one word, ten halfwords, and three byte inputs before BL 0x638BBE40. Actual rendering and full stage behavior remain open. (E0782)",
         "auto": {
           "domain": "9R"
         }
