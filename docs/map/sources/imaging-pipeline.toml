@@ -19,6 +19,7 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1834",
   "E1810",
   "E1814",
   "E1817",
@@ -334,6 +335,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original color routines convert a 12-bit level to fixed-point gain, apply a signed byte adjustment to a halfword coefficient, and normalize eight groups of three coefficients. Native output checks distinguish unity fallback, rounding and saturation."
 evidence = ["E1828"]
+
+[[claim]]
+id = "C33"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Native signed 32-bit and 64-bit coefficient division rounds ties away from zero in the documented bias-safe domain. The matrix routine composes two signed halfword Q10 matrices, rounds ties toward positive infinity and writes nine signed words. The 399 calls include 729 ordered matrix stores."
+evidence = ["E1834"]
 
 [[frontier]]
 id = "F01"

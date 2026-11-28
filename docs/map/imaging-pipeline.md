@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 72 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 73 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -56,6 +56,7 @@ Current knowledge:
 - **C27** `OFFLINE` The original forward EC gamma resampler reads two adjacent knots per sample and writes 96 words. Twenty table fixtures reproduced 332 conditional rounding rewrites. Two related signed and unsigned fixed-point functions matched independent arithmetic for signed and unsigned word extrema and all 81 shift pairs in the tested 0 to 8 domain. ([E1803](../evidence/1803-avcam-forward-gamma-and-state-updates.md))
 - **C28** `OFFLINE` The original color-correction functions compose signed Q10 matrices, scale columns with Q16 gains and scale rows with Q8 gains. Their 1,170 coefficient writes in 130 original function calls match the independent oracle. Four caller runs verify optional in-place composition. ([E1805](../evidence/1805-avcam-cc-matrix-composition-and-gains.md))
 - **C32** `OFFLINE` The original color routines convert a 12-bit level to fixed-point gain, apply a signed byte adjustment to a halfword coefficient, and normalize eight groups of three coefficients. Native output checks distinguish unity fallback, rounding and saturation. ([E1828](../evidence/1828-avcam-color-gain-and-coefficient-banks.md))
+- **C33** `OFFLINE` Native signed 32-bit and 64-bit coefficient division rounds ties away from zero in the documented bias-safe domain. The matrix routine composes two signed halfword Q10 matrices, rounds ties toward positive infinity and writes nine signed words. The 399 calls include 729 ordered matrix stores. ([E1834](../evidence/1834-avcam-signed-color-rounding-and-matrix-composition.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -167,7 +168,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (72 files)
+## Record index (73 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -244,4 +245,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1814](../evidence/1814-avcam-still-crop-descriptors.md) |  | Still-image crop descriptors and mode selection |  | The harness starts in Thumb state, permits only the declared original Thumb/ARM execution, and checks allowed reads, writes and the restored SP at the LR sentinel. It limits each invocation to 160, 240 or 450 instruction |
 | [E1817](../evidence/1817-avcam-dual-cell-crop-and-aspect-height.md) |  | Still-image crop cells and aspect height |  | The normal Still RAW calls at `0x638d6c0a` and `0x638d6e8c` target this exact routine. The replay runs all native arithmetic, division and alignment leaves. The 120 cases cover every first quotient residue, with 50 upwar |
 | [E1828](../evidence/1828-avcam-color-gain-and-coefficient-banks.md) |  | Color gain and coefficient normalization |  | The corrected image index contains all three exact prologue entries. The membership verifier checks 11 original BLs and the deterministic 9R assignment in the 58,144-row denominator. The common clamp at `0x63d8e18c` has  |
+| [E1834](../evidence/1834-avcam-signed-color-rounding-and-matrix-composition.md) |  | Signed coefficient rounding and Q10 matrix composition |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

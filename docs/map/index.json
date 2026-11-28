@@ -708,7 +708,8 @@
         "C26",
         "C27",
         "C28",
-        "C32"
+        "C32",
+        "C33"
       ],
       "inactive_claims": []
     },
@@ -1817,7 +1818,9 @@
         "C91",
         "C92",
         "C93",
-        "C94"
+        "C94",
+        "C97",
+        "C98"
       ],
       "inactive_claims": [
         "R06",
@@ -12459,6 +12462,31 @@
         "status": "verified-offline"
       }
     ],
+    "E1834": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C33",
+        "file": "1834-avcam-signed-color-rounding-and-matrix-composition.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C97",
+        "file": "1834-avcam-signed-color-rounding-and-matrix-composition.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1836": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C98",
+        "file": "1836-avcam-encoder-bitrate-and-quality-fields.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15825,7 +15853,14 @@
     "1831-avcam-signed-frame-membership-sizing-and-placement.md": [
       "qemu-a6400"
     ],
+    "1834-avcam-signed-color-rounding-and-matrix-composition.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "1835-avcam-1a-f2a-clock-group-units-and-banks.md": [
+      "qemu-a6400"
+    ],
+    "1836-avcam-encoder-bitrate-and-quality-fields.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

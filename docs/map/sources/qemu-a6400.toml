@@ -120,6 +120,8 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1836",
+  "E1834",
   "E1831",
   "E1806",
   "E1805",
@@ -923,6 +925,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original signed-coordinate frame class tests a point and a reference-frame center, scales extents about a signed center, and clips or shifts a frame relative to canvas bounds. Native replays use the class-specific table and check both negative and positive origins."
 evidence = ["E1831"]
+
+[[claim]]
+id = "C97"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Native signed 32-bit and 64-bit coefficient division rounds ties away from zero in the documented bias-safe domain. The matrix routine composes two signed halfword Q10 matrices, rounds ties toward positive infinity and writes nine signed words. The 399 calls include 729 ordered matrix stores."
+evidence = ["E1834"]
+
+[[claim]]
+id = "C98"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Fourteen ordinary encoder report sites identify a local bit-rate conversion, unsigned size numerators, and signed quantizer differences. The 136 fixtures verify the operands at the reporter boundaries."
+evidence = ["E1836"]
 
 [[frontier]]
 id = "F01"

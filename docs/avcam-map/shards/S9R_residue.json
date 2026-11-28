@@ -1298,8 +1298,8 @@
       {
         "tag": "OPTION",
         "strings": 18,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Twelve of 18 original rate-control report formats verified: six size numerators are zero-extended, including bytes with the high bit set, and six quantizer differences are sign-extended. All twelve store the raw byte before the reporter call. E1836.",
         "auto": {
           "domain": "9R"
         }
@@ -1838,8 +1838,8 @@
       {
         "tag": "QoS",
         "strings": 19,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Two original nominal encoder reports show old and converted target/trace bit rates, forwarding (n+1)<<(6+e) and its inputs at 0x639ca108/0x639ca19c. Two of 19 formats verified. E1836.",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56273,
+    "unmapped": 56270,
     "located": 59,
     "decompiled": 423,
-    "spec_ready": 27,
+    "spec_ready": 30,
     "entry_points": []
   },
   "notes": [
