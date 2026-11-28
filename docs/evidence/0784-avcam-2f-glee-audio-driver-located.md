@@ -1,4 +1,4 @@
-# E0778 - `av-cam.bin` shard 2F: the `Glee` tags are an `[AVIO]` audio driver, located
+# E0784 - `av-cam.bin` shard 2F: the `Glee` tags are an `[AVIO]` audio driver, located
 
 - **Date:** 2026-11-28
 - **Scope:** 100 % offline. Static read-only analysis of `av-cam.bin` taken from the
