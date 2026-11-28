@@ -113,6 +113,7 @@ records = [
   "E1785",
   "E1786",
   "E1787",
+  "E1788",
   "E0783",
   "E0761",
   "E0763",
@@ -593,6 +594,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Eight original OSD setup replays verify forward and reverse stride deltas, last-row relocation and two successive read-modify-writes on one selected mode register. Completed physical scanout and the hardware meaning of the upper halfword remain open."
 evidence = ["E1787"]
+
+[[claim]]
+id = "C53"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original lookup permutation and packer cover 405 grid nodes with three ordered 32-bit writes per node. The gamma helper matched an independent integer interpolation model for 2,154 queries across three 96-point schedules. Physical image response and calibration provenance remain open."
+evidence = ["E1788"]
 
 [[frontier]]
 id = "F01"
