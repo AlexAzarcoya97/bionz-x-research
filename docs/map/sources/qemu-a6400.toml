@@ -130,6 +130,9 @@ records = [
   "E1816",
   "E1815",
   "E1814",
+  "E1824",
+  "E1818",
+  "E1817",
   "E1802",
   "E1801",
   "E1800",
@@ -829,6 +832,26 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The two original SPICA zoom reports supply tap selection, zoom thresholds and noise values. The noise calculation uses a binary32 product before widening at the reporting call. Three hundred fixtures cover enabled and gated paths."
 evidence = ["E1816"]
+[[claim]]
+id = "C83"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original still-image code constructs a crop from two cells in a common row, rounds aspect-scaled height in two stages on the reference-width path, and selects a pair from a populated secondary table. Native replays cover the two numerical contracts and distinguish the staged table values."
+evidence = ["E1817"]
+
+[[claim]]
+id = "C84"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The subject-frame scaling routine computes two new extents and uses the native virtual center method to place them. A second routine computes two extent ratios, clamping each denominator to at least one. All 39 offline fixtures check the original output writes and return."
+evidence = ["E1818"]
+
+[[claim]]
+id = "C89"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A bounded region-construction window preserves one input halfword and scales another word before storing its low halfword. Forty-eight normal dimension and scale combinations verify 144 native stores. Four cases distinguish binary32 product rounding before truncation."
+evidence = ["E1824"]
 
 [[frontier]]
 id = "F01"

@@ -744,6 +744,7 @@
         "C14",
         "C29",
         "C30"
+        "C31"
       ],
       "inactive_claims": []
     },
@@ -1804,6 +1805,9 @@
         "C80",
         "C81",
         "C82"
+        "C83",
+        "C84",
+        "C89"
       ],
       "inactive_claims": [
         "R06",
@@ -12184,6 +12188,12 @@
         "kind": "claim",
         "id": "C27",
         "file": "1803-avcam-forward-gamma-and-state-updates.md",
+    "E1817": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C31",
+        "file": "1817-avcam-dual-cell-crop-and-aspect-height.md",
         "status": "verified-offline"
       },
       {
@@ -12320,6 +12330,26 @@
         "kind": "claim",
         "id": "C82",
         "file": "1816-avcam-spica-zoom-and-noise-reports.md",
+        "id": "C83",
+        "file": "1817-avcam-dual-cell-crop-and-aspect-height.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1818": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C84",
+        "file": "1818-avcam-subject-frame-extent-scaling-and-ratios.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1824": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C89",
+        "file": "1824-avcam-region-scale-halfwords.md",
         "status": "verified-offline"
       }
     ],
@@ -15641,6 +15671,14 @@
       "qemu-a6400"
     ],
     "1820-avcam-pbl-dmac-two-unit-channel-map.md": [
+    "1817-avcam-dual-cell-crop-and-aspect-height.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1818-avcam-subject-frame-extent-scaling-and-ratios.md": [
+      "qemu-a6400"
+    ],
+    "1824-avcam-region-scale-halfwords.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
