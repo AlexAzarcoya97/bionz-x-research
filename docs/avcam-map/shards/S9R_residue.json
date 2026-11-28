@@ -3314,8 +3314,8 @@
       {
         "tag": "drive_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetDriveMode (0x400e) compares u32 at 0x64407cc4 with u8 at message+0x08 at 0x63bd6a32. Equality branches to 0x63bd6a42. With marker 1, mismatch reaches the original logger with format 0x63f7d5aa, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3323,8 +3323,8 @@
       {
         "tag": "drive_speed",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetDriveMode (0x400e) compares u32 at 0x64407cc8 with u8 at message+0x09 at 0x63bd6a48. Equality branches to 0x63bd6a58. CheckSetCapMode (0x401b) compares u32 at 0x64407cc8 with u8 at message+0x09 at 0x63bd6f68. Equality branches to 0x63bd6f78. With marker 1, mismatch reaches the original logger with format 0x63f7d5e1, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3692,8 +3692,8 @@
       {
         "tag": "hsrec_time",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetHSmovieRecTime (0x4002) compares u32 at 0x64407d58 with u8 at message+0x08 at 0x63bd6834. Equality branches to 0x63bd6848. With marker 1, mismatch reaches the original logger with format 0x63f7d2f4, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5474,8 +5474,8 @@
       {
         "tag": "wb_adjust_CC_Decimal",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetWBMode (0x400c) compares s16 at 0x6440826c with s16 at message+0x0d at 0x63bd6946. Equality branches to 0x63bd6956. With marker 1, mismatch reaches the original logger with format 0x63f7d4b9, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5492,8 +5492,8 @@
       {
         "tag": "wb_adjust_LB_Decimal",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetWBMode (0x400c) compares s16 at 0x6440826a with s16 at message+0x0b at 0x63bd6928. Equality branches to 0x63bd6938. With marker 1, mismatch reaches the original logger with format 0x63f7d478, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5537,8 +5537,8 @@
       {
         "tag": "wb_shift_LB",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetWBShift (0x400d) compares s8 at 0x6440826e with s8 at message+0x08 at 0x63bd69dc. Equality branches to 0x63bd69ec. CheckSetWBShift (0x400d) compares s8 at 0x6440826f with s8 at message+0x09 at 0x63bd69f4. Equality branches to 0x63bd6a08. With marker 1, mismatch reaches the original logger with format 0x63f7d572, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5564,8 +5564,8 @@
       {
         "tag": "zoom_drive",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetZoomDrive (0x4003) compares u32 at 0x644080dc with u8 at message+0x08 at 0x63bd6880. Equality branches to 0x63bd6890. With marker 1, mismatch reaches the original logger with format 0x63f7d362, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5573,8 +5573,8 @@
       {
         "tag": "zoom_speed",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetZoomDrive (0x4003) compares u8 at 0x644080d8 with u8 at message+0x09 at 0x63bd686a. Equality branches to 0x63bd687a. With marker 1, mismatch reaches the original logger with format 0x63f7d32b, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5582,8 +5582,8 @@
       {
         "tag": "zoom_trigger",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetZoomDrive (0x4003) compares u32 at 0x644080e0 with u8 at message+0x0a at 0x63bd6896. Equality branches to 0x63bd68aa. With marker 1, mismatch reaches the original logger with format 0x63f7d399, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
