@@ -83,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-28",
-      "evidence_span": "E9201-E9202, E9205-E9209"
+      "evidence_span": "E9201-E9202, E9205-E9210"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -1754,9 +1754,12 @@
         "C01",
         "C02",
         "C07",
-        "C09"
+        "C12",
+        "C19"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C09"
+      ]
     },
     "qemu.a6700-gpe": {
       "area": "qemu-a6700",
@@ -1778,9 +1781,13 @@
         "C05",
         "C08",
         "C10",
-        "C11"
+        "C13",
+        "C17",
+        "C18"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C11"
+      ]
     },
     "qemu.a6700-liro": {
       "area": "qemu-a6700",
@@ -1799,9 +1806,15 @@
         "C04",
         "C05",
         "C10",
-        "C11"
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C19"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C11"
+      ]
     },
     "qemu.a6700-timer": {
       "area": "qemu-a6700",
@@ -1811,12 +1824,31 @@
       "aliases": [
         "0xF1042000",
         "pbl_timer",
-        "0xF104200C"
+        "0xF104200C",
+        "hwtimer0",
+        "hwtimer1"
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-timer",
       "active_claims": [
         "C06",
-        "C07"
+        "C07",
+        "C17"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-adc": {
+      "area": "qemu-a6700",
+      "name": "PBL ADC block",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "0xF1040000",
+        "pbl_adc",
+        "adc"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-adc",
+      "active_claims": [
+        "C16"
       ],
       "inactive_claims": []
     },
@@ -12058,7 +12090,7 @@
         "kind": "claim",
         "id": "C09",
         "file": "9209-a6700-emmc-partitions-and-gpe-service-boundary.md",
-        "status": "verified-offline"
+        "status": "retracted"
       },
       {
         "area": "qemu-a6700",
@@ -12071,6 +12103,13 @@
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C11",
+        "file": "9209-a6700-emmc-partitions-and-gpe-service-boundary.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C12",
         "file": "9209-a6700-emmc-partitions-and-gpe-service-boundary.md",
         "status": "verified-offline"
       },
@@ -12091,6 +12130,88 @@
         "kind": "frontier",
         "id": "F04",
         "file": "9209-a6700-emmc-partitions-and-gpe-service-boundary.md"
+      }
+    ],
+    "E9210": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C12",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C13",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C14",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C15",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C16",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C17",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C18",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C19",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md"
       }
     ],
     "README": [
@@ -14680,6 +14801,9 @@
       "qemu-a6700"
     ],
     "9209-a6700-emmc-partitions-and-gpe-service-boundary.md": [
+      "qemu-a6700"
+    ],
+    "9210-a6700-gpe-service-chain-hwtimer-wait.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
