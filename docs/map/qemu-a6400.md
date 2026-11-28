@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 65 of 120 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 121 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -162,13 +162,14 @@ Current knowledge:
 - **C38** `OFFLINE` Five ILCE-6400 checker callbacks yielded 74 diagnostic sites across 71 named tags. Three profile comparisons extend saved and requested bytes differently. The picture-effect checker compares the full selector before taking an original 13-way table branch. ([E0773](../evidence/0773-avcam-picture-profile-effect-and-stabilization-checks.md))
 - **C39** `OFFLINE` Across 25 further imaging settings, original replay established 23 local dispatch contracts, including the full picture-profile checker and signed color-depth fields. Picture Effect selector 11 and Frame Lock On SteadyShot retain LOCATED maturity at unresolved calls. ([E0774](../evidence/0774-avcam-compound-photo-settings.md))
 - **C40** `OFFLINE` ILCE-6400 original image routines select paired MIF pages and three APL control/parameter windows. Two fixtures checked 1,024 word accesses over 25 runs. Hardware side effects and full page contracts remain open. ([E0775](../evidence/0775-avcam-camcore-sgc-mif-apl-accesses.md))
+- **C41** `OFFLINE` 42 original image runs exercise the EVF setter/getter, sample-state methods, an FOPD geometry calculation and DepthMap latch behavior. The DepthMap first-occurrence diagnostic remains a logger boundary. The EVF tag specification is confined to its sampled settings byte. ([E0776](../evidence/0776-avcam-display-sample-and-raw-geometry.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (120 files)
+## Record index (121 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -294,3 +295,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0773](../evidence/0773-avcam-picture-profile-effect-and-stabilization-checks.md) | 2026-11-28 | Picture profile, color, picture effect and stabilization checks |  | The verifier locates every executed CMP r2,r3 at marker 1, independently changes each input byte, tests full sign and maximum values, and confirms that the original equality branch skips logging. It records original load |
 | [E0774](../evidence/0774-avcam-compound-photo-settings.md) |  | Compound photo settings and quiet scalar setters |  | The compound cohort includes picture profile, color correction, color depth, |
 | [E0775](../evidence/0775-avcam-camcore-sgc-mif-apl-accesses.md) | 2026-11-28 | CamCore, SGC1, MIF and APL register accesses |  |  |
+| [E0776](../evidence/0776-avcam-display-sample-and-raw-geometry.md) |  | Local display, sample-format and RAW geometry contracts |  |  |

@@ -102,6 +102,7 @@ records = [
   "E0773",
   "E0774",
   "E0775",
+  "E0776",
   "E0761",
   "E0763",
   "E0762",
@@ -497,6 +498,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "ILCE-6400 original image routines select paired MIF pages and three APL control/parameter windows. Two fixtures checked 1,024 word accesses over 25 runs. Hardware side effects and full page contracts remain open."
 evidence = ["E0775"]
+
+[[claim]]
+id = "C41"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "42 original image runs exercise the EVF setter/getter, sample-state methods, an FOPD geometry calculation and DepthMap latch behavior. The DepthMap first-occurrence diagnostic remains a logger boundary. The EVF tag specification is confined to its sampled settings byte."
+evidence = ["E0776"]
 
 [[frontier]]
 id = "F01"

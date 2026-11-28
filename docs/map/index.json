@@ -1749,7 +1749,8 @@
         "C37",
         "C38",
         "C39",
-        "C40"
+        "C40",
+        "C41"
       ],
       "inactive_claims": [
         "R06",
@@ -11831,6 +11832,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0776": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C41",
+        "file": "0776-avcam-display-sample-and-raw-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -14936,6 +14946,9 @@
       "qemu-a6400"
     ],
     "0775-avcam-camcore-sgc-mif-apl-accesses.md": [
+      "qemu-a6400"
+    ],
+    "0776-avcam-display-sample-and-raw-geometry.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
