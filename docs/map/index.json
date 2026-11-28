@@ -13,6 +13,12 @@
       "reviewed": "2026-11-22",
       "evidence_span": "see record index"
     },
+    "bionz-xr": {
+      "title": "BIONZ XR (CXD90057) ILCE-6700 offline firmware",
+      "doc": "docs/map/bionz-xr.md",
+      "reviewed": "2026-11-27",
+      "evidence_span": "see record index"
+    },
     "firmware-dumps": {
       "title": "Firmware dump sets and partition identity",
       "doc": "docs/map/firmware-dumps.md",
@@ -77,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-28",
-      "evidence_span": "E9201-E9202, E9205-E9209"
+      "evidence_span": "E9201-E9202, E9205-E9210"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -257,6 +263,43 @@
       "anchor": "a6400a-acquisition.md#soc-miscreg-efuse",
       "active_claims": [
         "C04"
+      ],
+      "inactive_claims": []
+    },
+    "source.a6700-fw200": {
+      "area": "bionz-xr",
+      "name": "ILCE-6700 Ver.2.00 official update",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "a6700",
+        "ILCE-6700",
+        "BODYDATA.DAT",
+        "CXD90057",
+        "32001_06.2025052401"
+      ],
+      "anchor": "bionz-xr.md#source-a6700-fw200",
+      "active_claims": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "inactive_claims": []
+    },
+    "source.a6700-jiritsu-libs": {
+      "area": "bionz-xr",
+      "name": "ILCE-6700 libJiritsu.so and libsencore.so",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "libJiritsu.so",
+        "libsencore.so",
+        "f515adb30e56"
+      ],
+      "anchor": "bionz-xr.md#source-a6700-jiritsu-libs",
+      "active_claims": [
+        "C04",
+        "C05"
       ],
       "inactive_claims": []
     },
@@ -1696,9 +1739,15 @@
       "anchor": "qemu-a6400.md#qemu-avcam-map",
       "active_claims": [
         "C26",
-        "C27"
+        "C27",
+        "C29",
+        "C30",
+        "C31"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "R06",
+        "R05"
+      ]
     },
     "qemu.a6700-board": {
       "area": "qemu-a6700",
@@ -1715,9 +1764,12 @@
         "C01",
         "C02",
         "C07",
-        "C09"
+        "C12",
+        "C19"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C09"
+      ]
     },
     "qemu.a6700-gpe": {
       "area": "qemu-a6700",
@@ -1739,9 +1791,13 @@
         "C05",
         "C08",
         "C10",
-        "C11"
+        "C13",
+        "C17",
+        "C18"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C11"
+      ]
     },
     "qemu.a6700-liro": {
       "area": "qemu-a6700",
@@ -1760,9 +1816,15 @@
         "C04",
         "C05",
         "C10",
-        "C11"
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C19"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C11"
+      ]
     },
     "qemu.a6700-timer": {
       "area": "qemu-a6700",
@@ -1772,12 +1834,31 @@
       "aliases": [
         "0xF1042000",
         "pbl_timer",
-        "0xF104200C"
+        "0xF104200C",
+        "hwtimer0",
+        "hwtimer1"
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-timer",
       "active_claims": [
         "C06",
-        "C07"
+        "C07",
+        "C17"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-adc": {
+      "area": "qemu-a6700",
+      "name": "PBL ADC block",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "0xF1040000",
+        "pbl_adc",
+        "adc"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-adc",
+      "active_claims": [
+        "C16"
       ],
       "inactive_claims": []
     },
@@ -10590,6 +10671,13 @@
         "id": "C12",
         "file": "0640-a6400-work-dma-0xf0102000-contract.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C30",
+        "file": "0640-a6400-work-dma-0xf0102000-contract.md",
+        "status": "verified-offline"
       }
     ],
     "E0641": [
@@ -10606,6 +10694,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "R01",
+        "file": "0642-a6400-f30a-fill-engine-and-liro-ram-section.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "R06",
         "file": "0642-a6400-f30a-fill-engine-and-liro-ram-section.md",
         "status": "retracted"
       }
@@ -10645,6 +10740,13 @@
         "id": "C13",
         "file": "0644-a6400-liro-ram-section-is-avcam-data.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "R06",
+        "file": "0644-a6400-liro-ram-section-is-avcam-data.md",
+        "status": "retracted"
       }
     ],
     "E0645": [
@@ -11607,6 +11709,38 @@
         "id": "C27",
         "file": "0759-avcam-phase0-index-shards-and-research-map.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "R05",
+        "file": "0759-avcam-phase0-index-shards-and-research-map.md",
+        "status": "retracted"
+      }
+    ],
+    "E0765": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C29",
+        "file": "0765-oril-header-loader-roles.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C30",
+        "file": "0765-oril-header-loader-roles.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0766": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C31",
+        "file": "0766-oril-loader-command-record-and-time.md",
+        "status": "verified-offline"
       }
     ],
     "E9001": [
@@ -11747,6 +11881,61 @@
         "kind": "frontier",
         "id": "F01",
         "file": "9105-a6100-rcraw-aif-w2-and-fopd-gates.md"
+      }
+    ],
+    "E9200": [
+      {
+        "area": "bionz-xr",
+        "kind": "claim",
+        "id": "C01",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "claim",
+        "id": "C02",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "claim",
+        "id": "C03",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "claim",
+        "id": "C04",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "claim",
+        "id": "C05",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md",
+        "status": "inference"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md"
+      },
+      {
+        "area": "bionz-xr",
+        "kind": "hazard",
+        "id": "H02",
+        "file": "9200-a6700-bionz-xr-offline-firmware-decrypt.md"
       }
     ],
     "E9201": [
@@ -11964,7 +12153,7 @@
         "kind": "claim",
         "id": "C09",
         "file": "9209-a6700-emmc-partitions-and-gpe-service-boundary.md",
-        "status": "verified-offline"
+        "status": "retracted"
       },
       {
         "area": "qemu-a6700",
@@ -11977,6 +12166,13 @@
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C11",
+        "file": "9209-a6700-emmc-partitions-and-gpe-service-boundary.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C12",
         "file": "9209-a6700-emmc-partitions-and-gpe-service-boundary.md",
         "status": "verified-offline"
       },
@@ -11997,6 +12193,88 @@
         "kind": "frontier",
         "id": "F04",
         "file": "9209-a6700-emmc-partitions-and-gpe-service-boundary.md"
+      }
+    ],
+    "E9210": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C12",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C13",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C14",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C15",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C16",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C17",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C18",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C19",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F03",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md"
       }
     ],
     "README": [
@@ -14550,6 +14828,15 @@
     "0763-qemu-f290-captured-value.md": [
       "qemu-a6400"
     ],
+    "0764-avcam-2a-statecache-cdiag-seqid-pmv-located.md": [
+      "qemu-a6400"
+    ],
+    "0765-oril-header-loader-roles.md": [
+      "qemu-a6400"
+    ],
+    "0766-oril-loader-command-record-and-time.md": [
+      "qemu-a6400"
+    ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
     ],
@@ -14584,6 +14871,9 @@
     "9105-a6100-rcraw-aif-w2-and-fopd-gates.md": [
       "imaging-pipeline"
     ],
+    "9200-a6700-bionz-xr-offline-firmware-decrypt.md": [
+      "bionz-xr"
+    ],
     "9201-a6700-camera-partition-capture-via-jiritsu.md": [
       "firmware-dumps",
       "qemu-a6700"
@@ -14611,6 +14901,9 @@
       "qemu-a6700"
     ],
     "9209-a6700-emmc-partitions-and-gpe-service-boundary.md": [
+      "qemu-a6700"
+    ],
+    "9210-a6700-gpe-service-chain-hwtimer-wait.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
