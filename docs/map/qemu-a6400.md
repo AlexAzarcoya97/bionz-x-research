@@ -5,6 +5,7 @@
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 67 of 160 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 65 of 151 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -203,6 +204,9 @@ Current knowledge:
 - **C75** `OFFLINE` With a nonzero override, the original YC reporting branch distinguishes override value 2 and reads an unsigned ISO-control halfword only when its gate byte equals 8. The AFNR start and stop reporting windows supply their original formats. Eighty-six CPU cases verify those local paths. ([E1811](../evidence/1811-avcam-yc-iso-control-and-afnr-reports.md))
 - **C76** `OFFLINE` The normal 120p and 240p timing epilogues identify separate labels and reach the same reporting helper. Bounded slices verify six original frame-record words on the stack and show the two callers supplying factors 2 and 4 on their zero-flag paths. ([E1812](../evidence/1812-avcam-high-rate-frame-report-fields.md))
 - **C79** `OFFLINE` Two FACE entries supply start and stop labels. Tracking width selection compares 640, 320 and 192 on three routes. The Staple patch checks horizontal and vertical bounds in order and admits even sizes from 2 through 60 on the tested geometry domain. ([E1813](../evidence/1813-avcam-tracking-frame-and-color-patch.md))
+- **C80** `OFFLINE` The original Still RAW code builds a 12-byte crop descriptor, reuses the measured size table and routes the result by mode bits. The 512 routing fixtures cover every low-byte value and distinguish the initial 40-byte write from later field updates. ([E1814](../evidence/1814-avcam-still-crop-descriptors.md))
+- **C81** `OFFLINE` The original extent helper conditionally halves a panel record field at 852 or above when it exceeds the current limit. A separate rectangle slice copies or pads four coordinates. The 336 fixtures measure the state writes and arithmetic before the next consumer. ([E1815](../evidence/1815-avcam-panel-extent-and-rectangle.md))
+- **C82** `OFFLINE` The two original SPICA zoom reports supply tap selection, zoom thresholds and noise values. The noise calculation uses a binary32 product before widening at the reporting call. Three hundred fixtures cover enabled and gated paths. ([E1816](../evidence/1816-avcam-spica-zoom-and-noise-reports.md))
 
 Do not rely on:
 
@@ -210,6 +214,7 @@ Do not rely on:
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
 ## Record index (160 files)
+## Record index (151 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -375,3 +380,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1811](../evidence/1811-avcam-yc-iso-control-and-afnr-reports.md) |  | YC ISO-control and AFNR reports |  |  |
 | [E1812](../evidence/1812-avcam-high-rate-frame-report-fields.md) |  | High-frame-rate labels and report fields |  |  |
 | [E1813](../evidence/1813-avcam-tracking-frame-and-color-patch.md) |  | Face labels and tracking frame and patch geometry |  |  |
+| [E1814](../evidence/1814-avcam-still-crop-descriptors.md) |  | Still-image crop descriptors and mode selection |  | The harness starts in Thumb state, permits only the declared original Thumb/ARM execution, and checks allowed reads, writes and the restored SP at the LR sentinel. It limits each invocation to 160, 240 or 450 instruction |
+| [E1815](../evidence/1815-avcam-panel-extent-and-rectangle.md) |  | Panel extent adjustment and rectangle preparation |  | Both exact entries occur once in the corrected 58,144-row function |
+| [E1816](../evidence/1816-avcam-spica-zoom-and-noise-reports.md) |  | SPICA zoom and noise report arguments |  | in the corrected Phase 0 index. The raw bracket counts and indexed |

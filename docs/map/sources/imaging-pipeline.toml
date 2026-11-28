@@ -20,6 +20,7 @@ records = [
   "E0578",
   "E0599-E0610",
   "E1810",
+  "E1814",
   "E0612:live",
   "E0620-E0635",
   "0678-dcv-psf-table-layout-and-arrivederci-v5-offset-defect.md",
@@ -313,6 +314,12 @@ entities = ["img.detail-psf"]
 status = "verified-offline"
 text = "The original Still RAW accessor returns the size from each of 66 cells, verified by 132 aligned source reads. The reference-pair selector returns the original packed output in all 16 tested selector and context combinations. A separate caller replay measures eight-pixel alignment and its signed-product and narrowing boundaries."
 evidence = ["E1810"]
+[[claim]]
+id = "C30"
+entities = ["img.detail-psf"]
+status = "verified-offline"
+text = "The original Still RAW code builds a 12-byte crop descriptor, reuses the measured size table and routes the result by mode bits. The 512 routing fixtures cover every low-byte value and distinguish the initial 40-byte write from later field updates."
+evidence = ["E1814"]
 
 [[frontier]]
 id = "F01"

@@ -743,6 +743,7 @@
         "C12",
         "C14",
         "C29"
+        "C30"
       ],
       "inactive_claims": []
     },
@@ -1800,6 +1801,9 @@
         "C75",
         "C76",
         "C79"
+        "C80",
+        "C81",
+        "C82"
       ],
       "inactive_claims": [
         "R06",
@@ -12180,6 +12184,12 @@
         "kind": "claim",
         "id": "C27",
         "file": "1803-avcam-forward-gamma-and-state-updates.md",
+    "E1814": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C30",
+        "file": "1814-avcam-still-crop-descriptors.md",
         "status": "verified-offline"
       },
       {
@@ -12282,6 +12292,26 @@
         "kind": "claim",
         "id": "C79",
         "file": "1813-avcam-tracking-frame-and-color-patch.md",
+        "id": "C80",
+        "file": "1814-avcam-still-crop-descriptors.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1815": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C81",
+        "file": "1815-avcam-panel-extent-and-rectangle.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1816": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C82",
+        "file": "1816-avcam-spica-zoom-and-noise-reports.md",
         "status": "verified-offline"
       }
     ],
@@ -15589,6 +15619,14 @@
       "qemu-a6400"
     ],
     "1813-avcam-tracking-frame-and-color-patch.md": [
+    "1814-avcam-still-crop-descriptors.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1815-avcam-panel-extent-and-rectangle.md": [
+      "qemu-a6400"
+    ],
+    "1816-avcam-spica-zoom-and-noise-reports.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
