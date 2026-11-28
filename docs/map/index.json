@@ -135,6 +135,10 @@
         "C05",
         "C06",
         "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
         "C12"
       ],
       "inactive_claims": [
@@ -1736,9 +1740,15 @@
       "anchor": "qemu-a6400.md#qemu-avcam-map",
       "active_claims": [
         "C26",
-        "C27"
+        "C27",
+        "C29",
+        "C30",
+        "C31"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "R06",
+        "R05"
+      ]
     },
     "qemu.a6700-board": {
       "area": "qemu-a6700",
@@ -10662,6 +10672,13 @@
         "id": "C12",
         "file": "0640-a6400-work-dma-0xf0102000-contract.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C30",
+        "file": "0640-a6400-work-dma-0xf0102000-contract.md",
+        "status": "verified-offline"
       }
     ],
     "E0641": [
@@ -10678,6 +10695,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "R01",
+        "file": "0642-a6400-f30a-fill-engine-and-liro-ram-section.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "R06",
         "file": "0642-a6400-f30a-fill-engine-and-liro-ram-section.md",
         "status": "retracted"
       }
@@ -10717,6 +10741,13 @@
         "id": "C13",
         "file": "0644-a6400-liro-ram-section-is-avcam-data.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "R06",
+        "file": "0644-a6400-liro-ram-section-is-avcam-data.md",
+        "status": "retracted"
       }
     ],
     "E0645": [
@@ -11679,6 +11710,38 @@
         "id": "C27",
         "file": "0759-avcam-phase0-index-shards-and-research-map.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "R05",
+        "file": "0759-avcam-phase0-index-shards-and-research-map.md",
+        "status": "retracted"
+      }
+    ],
+    "E0765": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C29",
+        "file": "0765-oril-header-loader-roles.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C30",
+        "file": "0765-oril-header-loader-roles.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0766": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C31",
+        "file": "0766-oril-loader-command-record-and-time.md",
+        "status": "verified-offline"
       }
     ],
     "E9001": [
@@ -12269,6 +12332,34 @@
         "area": "a6000-emulator",
         "kind": "claim",
         "id": "C07",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C08",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C09",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C10",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C11",
         "file": "external-a6000-emulator/README.md",
         "status": "verified-offline"
       },
@@ -14746,6 +14837,12 @@
       "qemu-a6400"
     ],
     "0764-avcam-2a-statecache-cdiag-seqid-pmv-located.md": [
+      "qemu-a6400"
+    ],
+    "0765-oril-header-loader-roles.md": [
+      "qemu-a6400"
+    ],
+    "0766-oril-loader-command-record-and-time.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
