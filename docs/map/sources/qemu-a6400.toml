@@ -116,6 +116,8 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1823",
+  "E1819",
   "E1802",
   "E1801",
   "E1800",
@@ -711,6 +713,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity."
 evidence = ["E1802"]
+
+[[claim]]
+id = "C85"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The fill-result call passes the unchanged nonzero status. Three CMR reports update a saved word on change and forward half the unsigned difference. The native replays include wraparound and a zero difference."
+evidence = ["E1819"]
+
+[[claim]]
+id = "C88"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original SuperStableMovie completion report reads an ID byte from object offset +0x68. The standalone replay verifies the original format pointer, operand width and reporter entry for one of the 25 CMP formats."
+evidence = ["E1823"]
 
 [[frontier]]
 id = "F01"

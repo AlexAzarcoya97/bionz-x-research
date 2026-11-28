@@ -31,6 +31,8 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1823](1823-avcam-superstablemovie-completion-report.md) | 2026-11-29 | One original CMP initialization-completion format reads an unsigned ID byte from the supplied object. |
+| [E1819](1819-avcam-fill-and-cmr-timing-reports.md) | 2026-11-29 | The fill result and three CMR timing report formats have bounded original call-site evidence. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
 | [E1792](1792-avcam-panorama-weight-and-ratio.md) | 2026-11-29 | Two panorama arithmetic windows and supporting evidence for the filter-table coefficients. |
 | [E1791](1791-avcam-ec-gamma-work-tables.md) | 2026-11-29 | EC gamma presets, category selection and the two built-in 420-byte work tables. |
