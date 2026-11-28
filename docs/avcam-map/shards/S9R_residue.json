@@ -2909,8 +2909,8 @@
       {
         "tag": "chroma_aberr_correction",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetChromaAberrCorrection (0x40a2) compares u32 at 0x64407d9c with u8 at message+0x08 at 0x63bd8d88. Equality branches to 0x63bd8d9c. With marker 1, mismatch reaches the original logger with format 0x63f806a9, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -2999,8 +2999,8 @@
       {
         "tag": "custom_wb_setting_display",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetCWBSettingDisplay (0x409c) compares u32 at 0x644082c0 with u8 at message+0x08 at 0x63bd8cb0. Equality branches to 0x63bd8cc4. With marker 1, mismatch reaches the original logger with format 0x63f805ac, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3287,8 +3287,8 @@
       {
         "tag": "distortion_correction",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetDistortionCorrection (0x40a3) compares u32 at 0x64407d8c with u8 at message+0x08 at 0x63bd8dbc. Equality branches to 0x63bd8dd0. With marker 1, mismatch reaches the original logger with format 0x63f806ed, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3404,8 +3404,8 @@
       {
         "tag": "expand_focus_spinal",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExpandFocusSpinal (0x40a9) compares u32 at 0x64408364 with u8 at message+0x08 at 0x63bd8ec0. Equality branches to 0x63bd8ed4. With marker 1, mismatch reaches the original logger with format 0x63f807ee, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3413,8 +3413,8 @@
       {
         "tag": "expand_focus_time",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetExpandFocusTime (0x40a7) compares u32 at 0x64408360 with u8 at message+0x08 at 0x63bd8e58. Equality branches to 0x63bd8e6c. With marker 1, mismatch reaches the original logger with format 0x63f807b0, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3926,8 +3926,8 @@
       {
         "tag": "manual_strobe_level",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetManualStrobeLevel (0x40a5) compares u32 at 0x644080bc with u8 at message+0x08 at 0x63bd8df0. Equality branches to 0x63bd8e04. With marker 1, mismatch reaches the original logger with format 0x63f8072f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3935,8 +3935,8 @@
       {
         "tag": "mf_assist_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetMfAssistMode (0x40aa) compares u32 at 0x64408370 with u8 at message+0x08 at 0x63bd8ef4. Equality branches to 0x63bd8f08. With marker 1, mismatch reaches the original logger with format 0x63f8082e, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4061,8 +4061,8 @@
       {
         "tag": "object_tracking_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetObjectTrackingMode (0x40a6) compares u8 at 0x64408401 with u8 at message+0x08 at 0x63bd8e24. Equality branches to 0x63bd8e38. With marker 1, mismatch reaches the original logger with format 0x63f8076f, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4493,8 +4493,8 @@
       {
         "tag": "shading_correction",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetShadingCorrection (0x40a1) compares u32 at 0x64407d94 with u8 at message+0x08 at 0x63bd8d54. Equality branches to 0x63bd8d68. With marker 1, mismatch reaches the original logger with format 0x63f8066a, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4871,8 +4871,8 @@
       {
         "tag": "super_resolution",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetSuperResolution (0x40a0) compares u32 at 0x6440839c with u8 at message+0x08 at 0x63bd8d20. Equality branches to 0x63bd8d34. With marker 1, mismatch reaches the original logger with format 0x63f8062d, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
