@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1831](1831-avcam-signed-frame-membership-sizing-and-placement.md) | 2026-11-29 | Four original methods in the signed-coordinate frame class have native membership, percentage scaling and placement evidence. |
 | [E1806](1806-avcam-four-photographic-setting-boundaries.md) | 2026-11-29 | Movie Format, Capture Mode, AF Mode and Focus Hold reach original local branches and known callees. All four retain their earlier command maturity. |
 | [E1805](1805-avcam-cc-matrix-composition-and-gains.md) | 2026-11-29 | Three original color-matrix functions implement signed composition and independent axis gains, including exact in-place output. |
 | [E1804](1804-avcam-subject-result-calculator-reports.md) | 2026-11-29 | Two original report calls supply three distinct diagnostic tags and preserve floating-point signs and argument order. |
