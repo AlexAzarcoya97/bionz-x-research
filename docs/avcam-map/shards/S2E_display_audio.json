@@ -6,7 +6,7 @@
   "milestone": "M3",
   "summary": "VPH/SYSV frame clock and scanout, panel and EVF paths, HDMI TX, CEC, AudioIp and the SYSND/AIP audio routing.",
   "owner": "unassigned",
-  "status": "UNMAPPED",
+  "status": "LOCATED",
   "image": {
     "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
     "base": "0x635c6000"
@@ -31,8 +31,8 @@
       {
         "tag": "AIP",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "LPS mailbox error path. After the call at 0x639ed874, CBZ at 0x639ed87a skips the diagnostic on zero. LDR/ADD at 0x639ed87c/0x639ed87e resolve r0 to 0x63f56ea8 (\"[AIP]LPS SetMailBox Err\") for the BL at 0x639ed880 to 0x63c154f4.",
         "auto": {
           "domain": "2E"
         }
@@ -49,8 +49,8 @@
       {
         "tag": "EVF",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "EVF vs rear-LCD layout selection (E0536-E0542, E0651)",
         "auto": {
           "domain": "2E"
         }
@@ -58,8 +58,8 @@
       {
         "tag": "PNL",
         "strings": 37,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Rear panel layout selection (E0571-E0574, E0651)",
         "auto": {
           "domain": "2E"
         }
@@ -67,8 +67,8 @@
       {
         "tag": "PNLEVF",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Panel/EVF selection (E0536-E0542, E0651)",
         "auto": {
           "domain": "2E"
         }
@@ -76,8 +76,8 @@
       {
         "tag": "SYSND",
         "strings": 13,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Timer release diagnostic. After the call at 0x63615232, both nonzero checks at 0x63615236 and 0x6361523a branch to the same log site. LDR/ADD at 0x6361523e/0x63615240 resolve r0 to 0x63e95f05 (\"[ADF][SYSND] OSAL_FREE_TIMER\") for the BL at 0x63615242 to 0x63c154f4. The message alone does not establish a successful release.",
         "auto": {
           "domain": "2E"
         }
@@ -85,8 +85,8 @@
       {
         "tag": "SYSV",
         "strings": 28,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "SYSV frame clock and phase bit (E0529, E0535)",
         "auto": {
           "domain": "2E"
         }
@@ -94,8 +94,8 @@
       {
         "tag": "SndINF",
         "strings": 18,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Audio encoder open completion diagnostic. LDR/ADD at 0x639dc7f6/0x639dc7f8 resolve r3 to 0x63f4bcae (\"[A ENC CTRL][SndINF]AUDIO_ENC_OPEN_COMP\"). STR at 0x639dc7fa places the pointer at [sp+0x10] for the BL at 0x639dc7fe to 0x63d5ad58.",
         "auto": {
           "domain": "2E"
         }
@@ -103,8 +103,8 @@
       {
         "tag": "SndRMC",
         "strings": 16,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Audio decoder open diagnostic. LDR at 0x63650e90 reads the literal at 0x63651058. ADD at 0x63650e96 resolves r3 to 0x63ea9012 (\"[%s][SndRMC]AUDIO_DEC_OPEN\"). STR at 0x63650e98 places the pointer at [sp+0x10] for the BL at 0x63650eae to 0x63d5ad58.",
         "auto": {
           "domain": "2E"
         }
@@ -168,8 +168,8 @@
       {
         "page": "0xf3420000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "AudioIp DMA rings (E0700)",
         "auto": {
           "domain": "2E"
         }
@@ -177,8 +177,8 @@
       {
         "page": "0xf3421000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "AudioIp DMA rings (E0700)",
         "auto": {
           "domain": "2E"
         }
@@ -186,8 +186,8 @@
       {
         "page": "0xf3422000",
         "literal_loads": 76,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "AudioIp DMA rings (E0700)",
         "auto": {
           "domain": "2E"
         }
@@ -195,8 +195,8 @@
       {
         "page": "0xf3423000",
         "literal_loads": 7,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "AudioIp DMA rings (E0700)",
         "auto": {
           "domain": "2E"
         }
@@ -204,8 +204,8 @@
       {
         "page": "0xf3428000",
         "literal_loads": 24,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "AudioIp DMA rings (E0700)",
         "auto": {
           "domain": "2E"
         }
@@ -222,8 +222,8 @@
       {
         "page": "0xf3441000",
         "literal_loads": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "VPH ch52 0xF3441280 4K UYVY HDMI (E0715, E0755)",
         "auto": {
           "domain": "2E"
         }
