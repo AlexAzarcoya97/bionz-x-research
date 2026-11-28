@@ -1759,7 +1759,8 @@
         "C45",
         "C46",
         "C47",
-        "C48"
+        "C48",
+        "C49"
       ],
       "inactive_claims": [
         "R06",
@@ -11913,6 +11914,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1784": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C49",
+        "file": "1784-avcam-rectangle-and-fill-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15056,6 +15066,9 @@
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
+      "qemu-a6400"
+    ],
+    "1784-avcam-rectangle-and-fill-diagnostics.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
