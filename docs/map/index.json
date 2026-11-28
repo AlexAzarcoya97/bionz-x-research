@@ -743,7 +743,7 @@
         "C12",
         "C14",
         "C29",
-        "C30"
+        "C30",
         "C31"
       ],
       "inactive_claims": []
@@ -1804,12 +1804,12 @@
         "C79",
         "C80",
         "C81",
-        "C82"
+        "C82",
         "C83",
         "C84",
-        "C89"
+        "C89",
         "C86",
-        "C87"
+        "C87",
         "C85",
         "C88"
       ],
@@ -12192,12 +12192,6 @@
         "kind": "claim",
         "id": "C27",
         "file": "1803-avcam-forward-gamma-and-state-updates.md",
-    "E1817": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C31",
-        "file": "1817-avcam-dual-cell-crop-and-aspect-height.md",
         "status": "verified-offline"
       },
       {
@@ -12334,6 +12328,20 @@
         "kind": "claim",
         "id": "C82",
         "file": "1816-avcam-spica-zoom-and-noise-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1817": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C31",
+        "file": "1817-avcam-dual-cell-crop-and-aspect-height.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C83",
         "file": "1817-avcam-dual-cell-crop-and-aspect-height.md",
         "status": "verified-offline"
@@ -12348,12 +12356,15 @@
         "status": "verified-offline"
       }
     ],
-    "E1824": [
+    "E1819": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C89",
-        "file": "1824-avcam-region-scale-halfwords.md",
+        "id": "C85",
+        "file": "1819-avcam-fill-and-cmr-timing-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1821": [
       {
         "area": "qemu-a6400",
@@ -12369,12 +12380,6 @@
         "kind": "claim",
         "id": "C87",
         "file": "1822-avcam-timecode-and-frame-report-fields.md",
-    "E1819": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C85",
-        "file": "1819-avcam-fill-and-cmr-timing-reports.md",
         "status": "verified-offline"
       }
     ],
@@ -12384,6 +12389,15 @@
         "kind": "claim",
         "id": "C88",
         "file": "1823-avcam-superstablemovie-completion-report.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1824": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C89",
+        "file": "1824-avcam-region-scale-halfwords.md",
         "status": "verified-offline"
       }
     ],
@@ -15593,6 +15607,8 @@
       "qemu-a6400"
     ],
     "0786-qemu-f01-packaged-fsys-media-flows.md": [
+      "qemu-a6400"
+    ],
     "0787-avcam-2d-ratecontrol-rc-rch-rcv-located.md": [
       "qemu-a6400"
     ],
@@ -15704,7 +15720,6 @@
     "1816-avcam-spica-zoom-and-noise-reports.md": [
       "qemu-a6400"
     ],
-    "1820-avcam-pbl-dmac-two-unit-channel-map.md": [
     "1817-avcam-dual-cell-crop-and-aspect-height.md": [
       "imaging-pipeline",
       "qemu-a6400"
@@ -15712,16 +15727,25 @@
     "1818-avcam-subject-frame-extent-scaling-and-ratios.md": [
       "qemu-a6400"
     ],
-    "1824-avcam-region-scale-halfwords.md": [
+    "1819-avcam-fill-and-cmr-timing-reports.md": [
+      "qemu-a6400"
+    ],
+    "1820-avcam-pbl-dmac-two-unit-channel-map.md": [
+      "qemu-a6400"
+    ],
     "1821-avcam-recording-level-report.md": [
       "qemu-a6400"
     ],
     "1822-avcam-timecode-and-frame-report-fields.md": [
-    "1825-avcam-genlock-console-and-senser-packet.md": [
-    "1819-avcam-fill-and-cmr-timing-reports.md": [
       "qemu-a6400"
     ],
     "1823-avcam-superstablemovie-completion-report.md": [
+      "qemu-a6400"
+    ],
+    "1824-avcam-region-scale-halfwords.md": [
+      "qemu-a6400"
+    ],
+    "1825-avcam-genlock-console-and-senser-packet.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

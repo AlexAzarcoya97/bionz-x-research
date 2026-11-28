@@ -4,12 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 67 of 164 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
-- **Deep review:** 65 of 149 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
-- **Deep review:** 65 of 151 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
-- **Deep review:** 65 of 150 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
-- **Deep review:** 65 of 149 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
-- **Deep review:** 65 of 150 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 173 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -224,12 +219,7 @@ Do not rely on:
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (164 files)
-## Record index (149 files)
-## Record index (151 files)
-## Record index (150 files)
-## Record index (149 files)
-## Record index (150 files)
+## Record index (173 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -399,12 +389,12 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1814](../evidence/1814-avcam-still-crop-descriptors.md) |  | Still-image crop descriptors and mode selection |  | The harness starts in Thumb state, permits only the declared original Thumb/ARM execution, and checks allowed reads, writes and the restored SP at the LR sentinel. It limits each invocation to 160, 240 or 450 instruction |
 | [E1815](../evidence/1815-avcam-panel-extent-and-rectangle.md) |  | Panel extent adjustment and rectangle preparation |  | Both exact entries occur once in the corrected 58,144-row function |
 | [E1816](../evidence/1816-avcam-spica-zoom-and-noise-reports.md) |  | SPICA zoom and noise report arguments |  | in the corrected Phase 0 index. The raw bracket counts and indexed |
-| [E1820](../evidence/1820-avcam-pbl-dmac-two-unit-channel-map.md) | 2026-11-29 | `av-cam.bin` `pbl_dmac` driver: 16 channels on two PL080-layout units |  |  |
 | [E1817](../evidence/1817-avcam-dual-cell-crop-and-aspect-height.md) |  | Still-image crop cells and aspect height |  | The normal Still RAW calls at `0x638d6c0a` and `0x638d6e8c` target this exact routine. The replay runs all native arithmetic, division and alignment leaves. The 120 cases cover every first quotient residue, with 50 upwar |
 | [E1818](../evidence/1818-avcam-subject-frame-extent-scaling-and-ratios.md) |  | Subject-frame extent scaling and ratios |  | Both are exact prologue entries in the corrected 58,144-row index, |
-| [E1824](../evidence/1824-avcam-region-scale-halfwords.md) |  | Region halfwords and binary32 scaling |  | The replay uses the packaged ILCE-6400 v2.00 ORIL image, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index includes exact Thumb prologue `0x |
+| [E1819](../evidence/1819-avcam-fill-and-cmr-timing-reports.md) |  | Fill-result and CMR timing reports |  |  |
+| [E1820](../evidence/1820-avcam-pbl-dmac-two-unit-channel-map.md) | 2026-11-29 | `av-cam.bin` `pbl_dmac` driver: 16 channels on two PL080-layout units |  |  |
 | [E1821](../evidence/1821-avcam-recording-level-report.md) |  | Recording-level channel and level operands |  |  |
 | [E1822](../evidence/1822-avcam-timecode-and-frame-report-fields.md) |  | Timecode and frame report fields |  | in the raw image and the corrected Phase 0 index. The new tests |
-| [E1825](../evidence/1825-avcam-genlock-console-and-senser-packet.md) | 2026-11-29 | `av-cam.bin` shard 2B tags: the `GENLOCK` console interface and the `[MC][SENS]` Senser packet |  |  |
-| [E1819](../evidence/1819-avcam-fill-and-cmr-timing-reports.md) |  | Fill-result and CMR timing reports |  |  |
 | [E1823](../evidence/1823-avcam-superstablemovie-completion-report.md) |  | SuperStableMovie completion report |  |  |
+| [E1824](../evidence/1824-avcam-region-scale-halfwords.md) |  | Region halfwords and binary32 scaling |  | The replay uses the packaged ILCE-6400 v2.00 ORIL image, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index includes exact Thumb prologue `0x |
+| [E1825](../evidence/1825-avcam-genlock-console-and-senser-packet.md) | 2026-11-29 | `av-cam.bin` shard 2B tags: the `GENLOCK` console interface and the `[MC][SENS]` Senser packet |  |  |
