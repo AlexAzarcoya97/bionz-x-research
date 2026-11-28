@@ -34,6 +34,7 @@ Usage::
 
     python -m tools.research.avcam_xbuild build
     python -m tools.research.avcam_xbuild translate 0x63bdf684 0x64407cb0
+    python -m tools.research.avcam_xbuild translate --reverse 0x6379d618   # camera -> map
     python -m tools.research.avcam_xbuild validate      # hold out the command table
 """
 from __future__ import annotations
@@ -73,6 +74,12 @@ SANDWICH_MAX = 4
 SANDWICH_SIZE_TOLERANCE = 0.25
 #: Bytes compared at a translated in-file data address (reported, never used to pick an address).
 DATA_CHECK_BYTES = 16
+#: Byte-window fallback: a unique match of this many bytes inside the paired function, the gap between
+#: two paired neighbours (at most WINDOW_SPAN bytes) or WINDOW_DATA_RADIUS around a data guess.
+WINDOW_BYTES = 16
+DATA_WINDOW_BYTES = 32
+WINDOW_SPAN = 0x10000
+WINDOW_DATA_RADIUS = 0x4000
 
 
 @dataclass
@@ -373,26 +380,61 @@ class Translator:
             return "bytes-outside-file"
         return "bytes-equal" if a == b else "bytes-differ"
 
+    def _unique(self, va: int, lo: int, hi: int, step: int, size: int = 0) -> int | None:
+        """The one place in [lo, hi) of the target image where the source window recurs."""
+        size = size or WINDOW_BYTES
+        window = self.old.image[va - ORIL_BASE:va - ORIL_BASE + size]
+        if len(window) < size or len(set(window)) < 4:
+            return None
+        hay = self.new.image
+        lo, hi = max(lo, ORIL_BASE), min(hi, ORIL_BASE + len(hay))
+        hits, at = [], hay.find(window, lo - ORIL_BASE, hi - ORIL_BASE)
+        while at >= 0 and len(hits) < 2:
+            if at % step == 0:
+                hits.append(at)
+            at = hay.find(window, at + 1, hi - ORIL_BASE)
+        return ORIL_BASE + hits[0] if len(hits) == 1 else None
+
+    def _code_window(self, va: int, fa: int, failed: Translation) -> Translation:
+        fb = self.pairs.get(fa)
+        if fb is not None:
+            lo, hi = fb, fb + self.new.functions[fb]
+            detail = f"inside 0x{fb:08x}"
+        else:
+            k = bisect.bisect_left(self.old.starts, fa)
+            prev = next((self.old.starts[j] for j in range(k - 1, -1, -1) if self.old.starts[j] in self.pairs), None)
+            nxt = next((self.old.starts[j] for j in range(k + 1, len(self.old.starts)) if self.old.starts[j] in self.pairs), None)
+            if prev is None or nxt is None:
+                return failed
+            lo, hi = self.pairs[prev], self.pairs[nxt] + self.new.functions[self.pairs[nxt]]
+            if not 0 < hi - lo <= WINDOW_SPAN:
+                return failed
+            detail = f"between 0x{self.pairs[prev]:08x} and 0x{self.pairs[nxt]:08x}"
+        hit = self._unique(va & ~1, lo, hi, 2)
+        if hit is None:
+            return failed
+        return Translation(va, hit | (va & 1), "code-window", f"{failed.method}; unique {WINDOW_BYTES}-byte match {detail}")
+
     def translate(self, va: int) -> Translation:
         thumb = va & 1
         fa = self.old.containing(va)
         if fa is not None:
             fb = self.pairs.get(fa)
             if fb is None:
-                return Translation(va, None, "unmatched-function", f"inside 0x{fa:08x}")
+                return self._code_window(va, fa, Translation(va, None, "unmatched-function", f"inside 0x{fa:08x}"))
             oa, ob = self.old.fp.get(fa) or fingerprint(self.old.image, fa, self.old.functions[fa]), \
                 self.new.fp.get(fb) or fingerprint(self.new.image, fb, self.new.functions[fb])
             delta = (va & ~1) - fa
             if oa.strict == ob.strict:
                 return Translation(va, fb + delta | thumb, "function-exact", f"0x{fa:08x}->0x{fb:08x}")
             if delta not in oa.offsets:
-                return Translation(va, None, "mid-instruction", f"inside 0x{fa:08x}")
+                return self._code_window(va, fa, Translation(va, None, "mid-instruction", f"inside 0x{fa:08x}"))
             index = oa.offsets.index(delta)
             for block in difflib.SequenceMatcher(None, oa.tokens, ob.tokens, autojunk=False).get_matching_blocks():
                 if block.a <= index < block.a + block.size:
                     return Translation(va, fb + ob.offsets[block.b + index - block.a] | thumb,
                                        "function-aligned", f"0x{fa:08x}->0x{fb:08x}")
-            return Translation(va, None, "instruction-changed", f"0x{fa:08x}->0x{fb:08x}")
+            return self._code_window(va, fa, Translation(va, None, "instruction-changed", f"0x{fa:08x}->0x{fb:08x}"))
         if va in self.anchors:
             return Translation(va, self.anchors[va], "data-anchor")
         i = bisect.bisect_right(self.anchor_keys, va)
@@ -400,9 +442,21 @@ class Translator:
             lo, hi = self.anchor_keys[i - 1], self.anchor_keys[i]
             d_lo, d_hi = self.anchors[lo] - lo, self.anchors[hi] - hi
             if d_lo == d_hi:
-                return Translation(va, va + d_lo, "data-bracketed",
-                                   f"0x{lo:08x}..0x{hi:08x} delta {d_lo:+#x} {self._bytes(va, va + d_lo)}")
-            return Translation(va, None, "data-delta-changes", f"0x{lo:08x} {d_lo:+#x} / 0x{hi:08x} {d_hi:+#x}")
+                check = self._bytes(va, va + d_lo)
+                if check != "bytes-differ":
+                    return Translation(va, va + d_lo, "data-bracketed",
+                                       f"0x{lo:08x}..0x{hi:08x} delta {d_lo:+#x} {check}")
+                failed = Translation(va, va + d_lo, "data-bracketed",
+                                     f"0x{lo:08x}..0x{hi:08x} delta {d_lo:+#x} bytes-differ")
+                guess = va + d_lo
+            else:
+                failed = Translation(va, None, "data-delta-changes", f"0x{lo:08x} {d_lo:+#x} / 0x{hi:08x} {d_hi:+#x}")
+                guess = va + d_lo
+            hit = self._unique(va, guess - WINDOW_DATA_RADIUS, guess + WINDOW_DATA_RADIUS, 1, DATA_WINDOW_BYTES)
+            if hit is not None:
+                return Translation(va, hit, "data-window",
+                                   f"{failed.method}; unique {DATA_WINDOW_BYTES}-byte match within {WINDOW_DATA_RADIUS:#x}")
+            return failed
         return Translation(va, None, "no-anchor")
 
 
@@ -439,7 +493,19 @@ def build(out_dir: Path = OUT_DIR, use_commands: bool = True) -> dict:
     return report
 
 
-def load_translator(out_dir: Path = OUT_DIR) -> Translator:
+def invert(mapping: dict[int, int]) -> dict[int, int]:
+    """Reverse a mapping, dropping every target that more than one source maps to."""
+    counts = Counter(mapping.values())
+    return {b: a for a, b in mapping.items() if counts[b] == 1}
+
+
+def load_translator(out_dir: Path = OUT_DIR, reverse: bool = False) -> Translator:
+    """Old -> new (map build to camera build), or with ``reverse`` new -> old.
+
+    The reverse direction uses the same pairs and anchors. Function pairs are one-to-one
+    already. An anchor whose camera address two map addresses share is dropped, so the reverse
+    stays fail-closed as well.
+    """
     old = Build.load(OLD_IMAGE, OLD_DB, OLD_SHA256)
     new = Build.load(NEW_IMAGE, NEW_DB, NEW_SHA256)
     pairs, anchors = {}, {}
@@ -449,6 +515,8 @@ def load_translator(out_dir: Path = OUT_DIR) -> Translator:
     for line in (out_dir / "data_anchors.tsv").read_text(encoding="utf-8").splitlines()[1:]:
         a, b = line.split("\t")
         anchors[int(a, 16)] = int(b, 16)
+    if reverse:
+        return Translator(new, old, invert(pairs), invert(anchors))
     return Translator(old, new, pairs, anchors)
 
 
@@ -481,6 +549,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("build")
     sub.add_parser("validate")
     tr = sub.add_parser("translate")
+    tr.add_argument("--reverse", action="store_true",
+                    help="translate camera-build (dd8f8d0c) addresses back to the map build (90d515cf)")
     tr.add_argument("addresses", nargs="+")
     args = parser.parse_args(argv)
     if args.cmd == "build":
@@ -488,7 +558,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "validate":
         print(json.dumps(validate(), indent=2))
     else:
-        translator = load_translator()
+        translator = load_translator(reverse=args.reverse)
         bad = 0
         for text in args.addresses:
             t = translator.translate(int(text, 0))

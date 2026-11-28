@@ -4,7 +4,7 @@
 
 - **Scope:** Read-only observations of the physical ILCE-6400: GPIO, bus power, HDMI/CEC, touch input, display/OSD, GPES BAR, MISCREG and the /dev/mem safety boundary, lens interface.
 - **Evidence span:** E0068-E0075, E0084, E0297-E0298, E0313-E0314, E0647-E0649; last reviewed 2026-11-26.
-- **Deep review:** 15 of 25 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 15 of 26 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -60,6 +60,7 @@ Current knowledge:
 - **C46** `OFFLINE` tools.research.avcam_xbuild translates av-cam addresses from the indexed 90d515cf build to the camera's dd8f8d0c build: 51,387 of 58,144 functions pair one-to-one (46,373 with identical masked instructions) and 34,720 data anchors agree; with the command table held out all 285 handler pairs agree, and the five live header BLX targets from E1880 equal the translated vector implementations. Unpaired code and anchors with changing deltas return no address. ([E1881](../evidence/1881-avcam-cross-build-address-translation.md), [E1880](../evidence/1880-avcam-live-service-table-irq-routing-and-build-identity.md)) *Note: Read the live camera only on function-exact, function-aligned, data-anchor or data-bracketed with bytes-equal.*
 - **C47** `OFFLINE` tools.research.avcam_indirect recovers 19,058 indirect call edges in av-cam 90d515cf from 2,274 function-pointer tables, GOT/PIC address formation, one object step and address-taken callbacks; 4,988 of 32,410 functions without a direct caller become reachable and the init table at 0x63dca700 (632 words) and the command table are linked to entry(main) and four dispatchers. 96.0-96.4 % of table edges and 93.3 % of address-taken edges recur at E1881-translated addresses in dd8f8d0c. ([E1882](../evidence/1882-avcam-indirect-call-edges-and-missed-function-starts.md), [E1881](../evidence/1881-avcam-cross-build-address-translation.md))
 - **C48** `INFERENCE` The prologue-based Phase 0 function catalogue misses function starts: 7,679 code pointers in pointer tables land inside indexed functions, and 79.7 % of them follow a return, padding or branch versus 7.6 % for random interior addresses, so the functions denominator is wrong until these starts are added as an evidenced origin. ([E1882](../evidence/1882-avcam-indirect-call-edges-and-missed-function-starts.md))
+- **C49** `OFFLINE` avcam_xbuild translate --reverse plus code-window (16-byte unique match, 0 wrong of 1,417 held-out) and data-window (32-byte, 1 wrong of 1,897) fallbacks carry 635 of 672 Open Gate camera-build (dd8f8d0c) addresses into the 90d515cf map (docs/avcam-map/camera-build-xrefs.jsonl); all 186 checkable code translations reference identical strings and E0722's canvas table 0x63DF199C translates to E0578's 0x63DDF414. ([E1883](../evidence/1883-avcam-reverse-translation-of-camera-build-findings.md), [E1881](../evidence/1881-avcam-cross-build-address-translation.md))
 
 ### <a id="dev-gpio-buspower"></a>GPIO and USB bus-power drivers
 
@@ -291,7 +292,7 @@ Current knowledge:
 
 - **C33** `PHYSICAL` A single-page read of PA 0x000F8000 faults with FSR 0x008 (external abort on non-linefetch). Uncaught, it reaches force_sig_info(SIGBUS), the default core-dump path and em_exception_monitor, which warm-reboots; ro_page v2 with SIGBUS handling reported 'bus error caught: signal 7' at 0x000F8000 and the camera stayed up (uptime 3,198.8 -> 3,243.9 s). Imprecise aborts and kernel-mode faults still reboot. ([E0647](../evidence/0647-ilce6400-devmem-reboot-root-cause-and-policy.md))
 
-## Record index (25 files)
+## Record index (26 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -321,4 +322,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1880](../evidence/1880-avcam-live-service-table-irq-routing-and-build-identity.md) | 2026-11-28 | Live av-cam service table, LIRO IRQ routing and the running build |  |  |
 | [E1881](../evidence/1881-avcam-cross-build-address-translation.md) | 2026-11-29 | Address translation from the indexed av-cam build to the camera build |  |  |
 | [E1882](../evidence/1882-avcam-indirect-call-edges-and-missed-function-starts.md) | 2026-11-29 | Indirect call edges in av-cam and the function starts that the catalogue misses |  |  |
+| [E1883](../evidence/1883-avcam-reverse-translation-of-camera-build-findings.md) | 2026-11-29 | Reverse translation: camera-build findings carried into the av-cam map |  |  |
 | [2026-11-06-motion-sensor-findings.md](../evidence/notes/2026-11-06-motion-sensor-findings.md) | 2026-11-06 | Motion sensor investigation — 2026-11-06 |  | gentle horizon correction or combine it with video-derived motion estimates. |

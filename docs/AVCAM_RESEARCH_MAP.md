@@ -26,6 +26,9 @@ here.
 > validated on 285/285 held-out command handlers and five live BLX targets
 > ([E1881](evidence/1881-avcam-cross-build-address-translation.md)). Read only on
 > `function-exact`, `function-aligned`, `data-anchor` or `data-bracketed` + `bytes-equal`.
+> `translate --reverse` maps camera-build addresses back. The Open Gate findings are already
+> carried over in `docs/avcam-map/camera-build-xrefs.jsonl`: 635 of 672 cited addresses, each
+> with its citations ([E1883](evidence/1883-avcam-reverse-translation-of-camera-build-findings.md)).
 
 ## 1. Reproduce the skeleton
 

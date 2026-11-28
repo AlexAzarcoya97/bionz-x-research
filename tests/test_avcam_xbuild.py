@@ -125,10 +125,15 @@ class MatchAndTranslateTests(unittest.TestCase):
         self.assertTrue(r.detail.endswith("bytes-equal"))
 
     def test_fail_closed_cases(self):
-        anchors = {BASE + 0x1000: BASE + 0x1080, BASE + 0x1060: BASE + 0x1100}
+        anchors = {BASE + 0x1000: BASE + 0x1080, BASE + 0x1060: BASE + 0x1100,
+                   BASE + 0x1800: BASE + 0x1880, BASE + 0x1A00: BASE + 0x1B00}
         t = x.Translator(self.old, self.new, {}, anchors)
-        self.assertIsNone(t.translate(BASE + 0x1010).new)                       # deltas disagree
-        self.assertEqual(t.translate(BASE + 0x1010).method, "data-delta-changes")
+        # deltas disagree, but the 32 bytes at the address recur exactly once nearby
+        recovered = t.translate(BASE + 0x1010)
+        self.assertEqual((recovered.new, recovered.method), (BASE + 0x1090, "data-window"))
+        # deltas disagree over zero-filled bytes: no unique window, so no address
+        closed = t.translate(BASE + 0x1900)
+        self.assertEqual((closed.new, closed.method), (None, "data-delta-changes"))
         self.assertEqual(t.translate(min(self.old.functions)).method, "unmatched-function")
         self.assertEqual(t.translate(BASE + 0x1F00).method, "no-anchor")
 
@@ -148,6 +153,38 @@ class VetoTests(unittest.TestCase):
         m.run(use_commands=False)
         self.assertNotIn(first_old, m.pairs)
         self.assertGreaterEqual(m.vetoed, 1)
+
+
+class ReverseAndWindowTests(unittest.TestCase):
+    def setUp(self):
+        self.old, self.new = make_build(0, 0), make_build(0x40, 0x80)
+        self.old.fingerprint_all()
+        self.new.fingerprint_all()
+        m = x.Matcher(self.old, self.new)
+        m.run(use_commands=False)
+        self.pairs, self.anchors = m.pairs, m.data_anchors()
+
+    def test_invert_drops_shared_targets(self):
+        self.assertEqual(x.invert({1: 10, 2: 20, 3: 20}), {10: 1})
+
+    def test_reverse_translation_undoes_the_forward_one(self):
+        back = x.Translator(self.new, self.old, x.invert(self.pairs), x.invert(self.anchors))
+        first = min(self.new.functions)
+        self.assertEqual(back.translate(first + 4 | 1).new, first - 0x40 + 4 | 1)
+        self.assertEqual(back.translate(BASE + 0x10C0).new, BASE + 0x1040)
+
+    def test_unpaired_function_falls_back_to_a_unique_window_between_paired_neighbours(self):
+        middle = sorted(self.old.functions)[1]
+        pairs = dict(self.pairs)
+        del pairs[middle]
+        t = x.Translator(self.old, self.new, pairs, self.anchors)
+        r = t.translate(middle | 1)
+        self.assertEqual((r.new, r.method), (middle + 0x40 | 1, "code-window"))
+
+    def test_window_without_paired_neighbours_stays_closed(self):
+        middle = sorted(self.old.functions)[1]
+        t = x.Translator(self.old, self.new, {}, self.anchors)
+        self.assertIsNone(t.translate(middle | 1).new)
 
 
 if __name__ == "__main__":

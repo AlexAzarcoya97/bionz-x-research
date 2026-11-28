@@ -31,6 +31,7 @@ records = [
   "E1880",
   "E1881",
   "E1882",
+  "E1883",
 ]
 deep_reviewed = [
   "E0068",
@@ -510,6 +511,13 @@ entities = ["dev.liro-avcam"]
 status = "inference"
 text = "The prologue-based Phase 0 function catalogue misses function starts: 7,679 code pointers in pointer tables land inside indexed functions, and 79.7 % of them follow a return, padding or branch versus 7.6 % for random interior addresses, so the functions denominator is wrong until these starts are added as an evidenced origin."
 evidence = ["E1882"]
+
+[[claim]]
+id = "C49"
+entities = ["dev.liro-avcam"]
+status = "verified-offline"
+text = "avcam_xbuild translate --reverse plus code-window (16-byte unique match, 0 wrong of 1,417 held-out) and data-window (32-byte, 1 wrong of 1,897) fallbacks carry 635 of 672 Open Gate camera-build (dd8f8d0c) addresses into the 90d515cf map (docs/avcam-map/camera-build-xrefs.jsonl); all 186 checkable code translations reference identical strings and E0722's canvas table 0x63DF199C translates to E0578's 0x63DDF414."
+evidence = ["E1883", "E1881"]
 
 [[hazard]]
 id = "H01"
