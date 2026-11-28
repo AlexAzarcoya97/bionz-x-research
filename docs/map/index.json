@@ -1332,7 +1332,8 @@
         "C17",
         "C18",
         "C19",
-        "C20"
+        "C20",
+        "C22"
       ],
       "inactive_claims": []
     },
@@ -12883,6 +12884,15 @@
         "status": "verified-offline"
       }
     ],
+    "rx100m7-phase-b-core": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C22",
+        "file": "mods/rx100m7-phase-b-core.md",
+        "status": "verified-offline"
+      }
+    ],
     "uvc-modules": [
       {
         "area": "platform-multidevice",
@@ -15532,6 +15542,9 @@
       "platform-multidevice"
     ],
     "mods/2026-11-19-firmware-qualification.md": [
+      "mods"
+    ],
+    "mods/rx100m7-phase-b-core.md": [
       "mods"
     ],
     "notes/2026-11-06-motion-sensor-findings.md": [

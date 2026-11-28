@@ -235,6 +235,13 @@ text = "In the ILCE-7C QEMU emulator MENU and Fn work after live-view start via 
 evidence = ["E9204"]
 
 [[claim]]
+id = "C22"
+entities = ["mod.loader-v2"]
+status = "verified-offline"
+text = "For DSC-RX100M7 1.00 build 29110_03.2021050601, the MLV2 build CLI selects the 18,424-byte menu core from the pinned Phase B release and verifies both archive and output digests offline."
+evidence = ["doc:mods/rx100m7-phase-b-core.md"]
+
+[[claim]]
 id = "C21"
 entities = ["mod.focus-bracket-a7c"]
 status = "open"
