@@ -106,6 +106,17 @@ Current knowledge:
 - **C37** `OFFLINE` Three local contracts in the original frame-distortion code establish Q10 axis ratios and signed rounding, inclusive rectangle extents with a minimum, and corner ordering around unsigned image midpoints. The offline checks cover 36 point, 49 extent and 16 corner fixtures. ([E1842](../evidence/1842-avcam-local-distortion-coordinate-arithmetic.md))
 - **C38** `OFFLINE` The subject-box helper uses proportional trimming and even width. A second helper assembles the FACE working record. A separate interior slice rescales centers and extents. Ninety-five native returns and 100 interior stops verify 1,560 ordered stores. ([E1843](../evidence/1843-avcam-subject-box-trim-and-face-working-geometry.md))
 - **C39** `OFFLINE` Twenty-four bounded original EC metering cases verify the four coordinate-cap calls, the resulting rectangle and the accepted strict ordering after clipping. Earlier selection and later metering use remain open. ([E1844](../evidence/1844-avcam-exposure-metering-coordinate-caps.md))
+### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
+
+`img.fc-makernote` | process
+
+Packing photographic FC MakerNote data into byte fields in the original image.
+
+Aliases: `FC/Alg/fc_alg_exif_makernote.cpp`
+
+Current knowledge:
+
+- **C40** `OFFLINE` Two complete FC MakerNote helpers read a word from different source layouts and write its low halfword as two bytes. Other verified windows copy paired fields, gather seven flag bits and export three halfword arrays. The destination bit 7 is preserved in the flag update. ([E1847](../evidence/1847-avcam-fc-makernote-byte-packing.md))
 
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
@@ -292,4 +303,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1842](../evidence/1842-avcam-local-distortion-coordinate-arithmetic.md) |  | Local frame-distortion coordinate arithmetic |  | The packaged ILCE-6400 v2.00 image has SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, length 16,674,456 bytes and base `0x635c6000`. All three exact Thumb prologues have independent reference / With Capstone 5.0.7 and Unicorn 2.1.4, extract the scripts below, supply the identified image and the corrected first-party SQLite index, and run from the repository root. |
 | [E1843](../evidence/1843-avcam-subject-box-trim-and-face-working-geometry.md) |  | Subject-box trimming and FACE working geometry |  |  |
 | [E1844](../evidence/1844-avcam-exposure-metering-coordinate-caps.md) |  | Exposure-metering coordinate caps |  | Run from the repository root with Python and Unicorn 2.1.4. The membership check also uses Capstone 5.0.7 and a corrected repository SQLite index enriched with xrefs. Optional ledger arguments are checked for overlapping |
+| [E1847](../evidence/1847-avcam-fc-makernote-byte-packing.md) |  | FC MakerNote field and flag packing |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Supply the identified firmware and the corrected SQLite index built with the project indexer and xref tools. The membership check reproduces six exact 9R prologues, eight original ca |
+| [E1848](../evidence/1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md) |  | YDET shifted luminance and cumulative bins |  | Run with Python and Unicorn 2.1.4. The membership check additionally uses Capstone 5.0.7 and the corrected repository SQLite index with xrefs. Pass optional ledger paths after the database for overlap checks. |
+| [E1849](../evidence/1849-avcam-face-overlap-and-nearest-scale.md) |  | FACE overlap test, nearest scale, and clip-center preparation |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

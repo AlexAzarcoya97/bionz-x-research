@@ -7,6 +7,7 @@
 - **Deep review:** 67 of 189 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 190 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 186 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 188 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -234,6 +235,9 @@ Current knowledge:
 - **C106** `OFFLINE` Twenty-four bounded original EC metering cases verify the four coordinate-cap calls, the resulting rectangle and the accepted strict ordering after clipping. Earlier selection and later metering use remain open. ([E1844](../evidence/1844-avcam-exposure-metering-coordinate-caps.md))
 - **C107** `OFFLINE` Four original timecode reports pass the zero-extended frame, second, minute and hour bytes from a staged record. The same four distinct formats carry both TCUB and RG. Twelve checks establish operand routing at logger entry. ([E1845](../evidence/1845-avcam-shared-timecode-report-fields.md))
 - **C108** `OFFLINE` Four additional shared TCUB/RG formats read timecode bytes from a stack record. A second caller for the earlier four formats reads a distinct record layout. Twenty-four fixtures distinguish eight formats across three caller groups when combined with E1845. ([E1846](../evidence/1846-avcam-secondary-timecode-report-fields.md))
+- **C109** `OFFLINE` Two complete FC MakerNote helpers read a word from different source layouts and write its low halfword as two bytes. Other verified windows copy paired fields, gather seven flag bits and export three halfword arrays. The destination bit 7 is preserved in the flag update. ([E1847](../evidence/1847-avcam-fc-makernote-byte-packing.md))
+- **C110** `OFFLINE` Ninety bounded native runs verify shifting and fractional interpolation across 32 luminance bins, the first-bin cap and inclusive cumulative counts. The stop precedes the percentile selection. ([E1848](../evidence/1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md))
+- **C111** `OFFLINE` The overlap window selects the narrower-width rectangle for the area threshold, with an explicit equal-width rule. A separate routine resolves equal nearest-scale distances and prepares rounded clip centers. The packet verifies 201 interior stops. ([E1849](../evidence/1849-avcam-face-overlap-and-nearest-scale.md))
 
 Do not rely on:
 
@@ -243,6 +247,7 @@ Do not rely on:
 ## Record index (189 files)
 ## Record index (190 files)
 ## Record index (186 files)
+## Record index (188 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -443,3 +448,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1845](../evidence/1845-avcam-shared-timecode-report-fields.md) |  | Shared timecode report fields |  |  |
 | [E1846](../evidence/1846-avcam-secondary-timecode-report-fields.md) |  | Additional timecode report formats and callers |  |  |
 | [E1850](../evidence/1850-avcam-1c-f30a-fill-engine-static-contract.md) | 2026-11-29 | `av-cam.bin` shard 1C: static contract of the `0xF30A` fill engine |  |  |
+| [E1847](../evidence/1847-avcam-fc-makernote-byte-packing.md) |  | FC MakerNote field and flag packing |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Supply the identified firmware and the corrected SQLite index built with the project indexer and xref tools. The membership check reproduces six exact 9R prologues, eight original ca |
+| [E1848](../evidence/1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md) |  | YDET shifted luminance and cumulative bins |  | Run with Python and Unicorn 2.1.4. The membership check additionally uses Capstone 5.0.7 and the corrected repository SQLite index with xrefs. Pass optional ledger paths after the database for overlap checks. |
+| [E1849](../evidence/1849-avcam-face-overlap-and-nearest-scale.md) |  | FACE overlap test, nearest scale, and clip-center preparation |  |  |

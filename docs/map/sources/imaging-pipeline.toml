@@ -24,6 +24,9 @@ records = [
   "E1844",
   "E1843",
   "E1842",
+  "E1849",
+  "E1848",
+  "E1847",
   "E1837",
   "E1834",
   "E1810",
@@ -95,6 +98,12 @@ kind = "process"
 name = "Frame coordinates for distortion, subject detection, and exposure metering"
 aliases = ["FC/Alg/fc_alg_distortion.cpp"]
 summary = "Image-coordinate transformations, subject-box preparation, and clipping of exposure-metering rectangles."
+[[claim]]
+id = "img.fc-makernote"
+kind = "process"
+name = "FC MakerNote metadata fields"
+aliases = ["FC/Alg/fc_alg_exif_makernote.cpp"]
+summary = "Packing photographic FC MakerNote data into byte fields in the original image."
 
 [[entity]]
 id = "img.detail-psf"
@@ -409,6 +418,12 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "Twenty-four bounded original EC metering cases verify the four coordinate-cap calls, the resulting rectangle and the accepted strict ordering after clipping. Earlier selection and later metering use remain open."
 evidence = ["E1844"]
+[[claim]]
+id = "C40"
+entities = ["img.fc-makernote"]
+status = "verified-offline"
+text = "Two complete FC MakerNote helpers read a word from different source layouts and write its low halfword as two bytes. Other verified windows copy paired fields, gather seven flag bits and export three halfword arrays. The destination bit 7 is preserved in the flag update."
+evidence = ["E1847"]
 
 [[frontier]]
 id = "F01"

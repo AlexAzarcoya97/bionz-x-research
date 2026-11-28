@@ -788,6 +788,17 @@
         "C37",
         "C38",
         "C39"
+    "img.fc-makernote": {
+      "area": "imaging-pipeline",
+      "name": "FC MakerNote metadata fields",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "FC/Alg/fc_alg_exif_makernote.cpp"
+      ],
+      "anchor": "imaging-pipeline.md#img-fc-makernote",
+      "active_claims": [
+        "C40"
       ],
       "inactive_claims": []
     },
@@ -1900,6 +1911,9 @@
         "C106",
         "C107",
         "C108"
+        "C109",
+        "C110",
+        "C111"
       ],
       "inactive_claims": [
         "R06",
@@ -12612,6 +12626,12 @@
         "kind": "claim",
         "id": "C37",
         "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+    "E1847": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C40",
+        "file": "1847-avcam-fc-makernote-byte-packing.md",
         "status": "verified-offline"
       },
       {
@@ -12700,6 +12720,26 @@
         "kind": "claim",
         "id": "C108",
         "file": "1846-avcam-secondary-timecode-report-fields.md",
+        "id": "C109",
+        "file": "1847-avcam-fc-makernote-byte-packing.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1848": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C110",
+        "file": "1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1849": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C111",
+        "file": "1849-avcam-face-overlap-and-nearest-scale.md",
         "status": "verified-offline"
       }
     ],
@@ -16202,6 +16242,18 @@
       "qemu-a6400"
     ],
     "1846-avcam-secondary-timecode-report-fields.md": [
+      "qemu-a6400"
+    ],
+    "1847-avcam-fc-makernote-byte-packing.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1848-avcam-ydet-shifted-luminance-and-cumulative-bins.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1849-avcam-face-overlap-and-nearest-scale.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "1880-avcam-live-service-table-irq-routing-and-build-identity.md": [
