@@ -1847,8 +1847,8 @@
       {
         "tag": "RG",
         "strings": 39,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1845 and this supplement verify eight distinct shared frame, second, minute and hour formats of 39. The plain formats take four consecutive zero-extended bytes through r6+0x0c or r4+0x18. The dash formats take bytes at SP+0x14..0x17. Remaining formats are outside this proof. E1846.",
         "auto": {
           "domain": "9R"
         }
@@ -2333,8 +2333,8 @@
       {
         "tag": "TCUB",
         "strings": 74,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1845 and this supplement verify eight distinct shared frame, second, minute and hour formats of 74. The plain formats take four consecutive zero-extended bytes through r6+0x0c or r4+0x18. The dash formats take bytes at SP+0x14..0x17. Remaining formats are outside this proof. E1846.",
         "auto": {
           "domain": "9R"
         }
@@ -11350,6 +11350,10 @@
     "located": 60,
     "decompiled": 423,
     "spec_ready": 42,
+    "unmapped": 56255,
+    "located": 64,
+    "decompiled": 423,
+    "spec_ready": 40,
     "entry_points": []
   },
   "notes": [

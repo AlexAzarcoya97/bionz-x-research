@@ -5,6 +5,7 @@
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 0 of 76 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 77 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -92,6 +93,19 @@ Aliases: `DCV::job_YC_CalcParam`
 Current knowledge:
 
 - **C36** `OFFLINE` The YC color parameter path brackets a key against monotonic unsigned halfword knots. Exact equality selects different adjacent intervals in ascending and descending tables. The 79 complete original calls check endpoint preservation, both interior modes and ordered stores. ([E1840](../evidence/1840-avcam-yc-color-interpolation-bracket.md))
+### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
+
+`img.frame-geometry` | process
+
+Image-coordinate transformations, subject-box preparation, and clipping of exposure-metering rectangles.
+
+Aliases: `FC/Alg/fc_alg_distortion.cpp`
+
+Current knowledge:
+
+- **C37** `OFFLINE` Three local contracts in the original frame-distortion code establish Q10 axis ratios and signed rounding, inclusive rectangle extents with a minimum, and corner ordering around unsigned image midpoints. The offline checks cover 36 point, 49 extent and 16 corner fixtures. ([E1842](../evidence/1842-avcam-local-distortion-coordinate-arithmetic.md))
+- **C38** `OFFLINE` The subject-box helper uses proportional trimming and even width. A second helper assembles the FACE working record. A separate interior slice rescales centers and extents. Ninety-five native returns and 100 interior stops verify 1,560 ordered stores. ([E1843](../evidence/1843-avcam-subject-box-trim-and-face-working-geometry.md))
+- **C39** `OFFLINE` Twenty-four bounded original EC metering cases verify the four coordinate-cap calls, the resulting rectangle and the accepted strict ordering after clipping. Earlier selection and later metering use remain open. ([E1844](../evidence/1844-avcam-exposure-metering-coordinate-caps.md))
 
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
@@ -194,6 +208,7 @@ Current knowledge:
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
 ## Record index (76 files)
+## Record index (77 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -274,4 +289,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1837](../evidence/1837-avcam-q8-color-gain-and-coefficient-rounding.md) |  | Q8 color gain and coefficient rounding |  |  |
 | [E1838](../evidence/1838-avcam-luminance-histogram-normalization-and-rebinning.md) |  | Luminance histogram normalization and rebinning |  |  |
 | [E1840](../evidence/1840-avcam-yc-color-interpolation-bracket.md) |  | YC color interpolation bracket and weights |  | Use Python and Unicorn 2.1.4. The membership check additionally needs Capstone 5.0.7 and a corrected project index with xrefs. |
+| [E1842](../evidence/1842-avcam-local-distortion-coordinate-arithmetic.md) |  | Local frame-distortion coordinate arithmetic |  | The packaged ILCE-6400 v2.00 image has SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, length 16,674,456 bytes and base `0x635c6000`. All three exact Thumb prologues have independent reference / With Capstone 5.0.7 and Unicorn 2.1.4, extract the scripts below, supply the identified image and the corrected first-party SQLite index, and run from the repository root. |
+| [E1843](../evidence/1843-avcam-subject-box-trim-and-face-working-geometry.md) |  | Subject-box trimming and FACE working geometry |  |  |
+| [E1844](../evidence/1844-avcam-exposure-metering-coordinate-caps.md) |  | Exposure-metering coordinate caps |  | Run from the repository root with Python and Unicorn 2.1.4. The membership check also uses Capstone 5.0.7 and a corrected repository SQLite index enriched with xrefs. Optional ledger arguments are checked for overlapping |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
