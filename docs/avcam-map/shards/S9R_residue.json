@@ -3665,8 +3665,8 @@
       {
         "tag": "hotshoe_ir_light",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetHotShoeIrLight (0x4071) compares u32 at 0x64408498 with u8 at message+0x08 at 0x63bd85fc. Equality branches to 0x63bd8610. With marker 1, mismatch reaches the original logger with format 0x63f7fc52, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -3674,8 +3674,8 @@
       {
         "tag": "hotshoe_video_light",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetHotShoeVideoLight (0x4070) compares u32 at 0x6440848c with u8 at message+0x08 at 0x63bd85c8. Equality branches to 0x63bd85dc. With marker 1, mismatch reaches the original logger with format 0x63f7fc12, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4313,8 +4313,8 @@
       {
         "tag": "sc_AgcLimit",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAgcLimit (0x406a) compares s8 at 0x64407e8c with s8 at message+0x08 at 0x63bd8474. Equality branches to 0x63bd8484. With marker 1, mismatch reaches the original logger with format 0x63f7fa63, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4583,8 +4583,8 @@
       {
         "tag": "spotY",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetTouchSpotFocus (0x4065) compares u16 at 0x644080ea with u16 at message+0x0a at 0x63bd7e94. Equality branches to 0x63bd7ea8. With marker 1, mismatch reaches the original logger with format 0x63f7e2fd, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4790,8 +4790,8 @@
       {
         "tag": "still_date_stamp_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStillDateStampMode (0x406e) compares u32 at 0x64408470 with u8 at message+0x08 at 0x63bd8560. Equality branches to 0x63bd8574. With marker 1, mismatch reaches the original logger with format 0x63f7fb8d, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4799,8 +4799,8 @@
       {
         "tag": "still_date_stamp_style",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetStillDateStampStyle (0x406f) compares u32 at 0x64408474 with u8 at message+0x08 at 0x63bd8594. Equality branches to 0x63bd85a8. With marker 1, mismatch reaches the original logger with format 0x63f7fbcf, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4961,8 +4961,8 @@
       {
         "tag": "uc_AgcLimitMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAgcLimit (0x406a) compares u8 at 0x64407e8d with u8 at message+0x09 at 0x63bd848a. Equality branches to 0x63bd849e. With marker 1, mismatch reaches the original logger with format 0x63f7fa9b, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -4979,8 +4979,8 @@
       {
         "tag": "uc_AutoLockMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetAutoLockMode (0x406d) compares u8 at 0x64407e5c with u8 at message+0x08 at 0x63bd852c. Equality branches to 0x63bd8540. With marker 1, mismatch reaches the original logger with format 0x63f7fb51, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5015,8 +5015,8 @@
       {
         "tag": "uc_IrisDriveMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetIrisDriveMode (0x406b) compares u8 at 0x64407e64 with u8 at message+0x08 at 0x63bd84c4. Equality branches to 0x63bd84d8. With marker 1, mismatch reaches the original logger with format 0x63f7fad7, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
@@ -5069,8 +5069,8 @@
       {
         "tag": "uc_ShutDriveMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "DECOMPILED",
+        "notes": "CheckSetShutDriveMode (0x406c) compares u8 at 0x64407e70 with u8 at message+0x08 at 0x63bd84f8. Equality branches to 0x63bd850c. With marker 1, mismatch reaches the original logger with format 0x63f7fb14, and old/requested in r2/r3. (E0771)",
         "auto": {
           "domain": "9R"
         }
