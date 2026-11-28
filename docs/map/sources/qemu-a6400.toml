@@ -92,6 +92,7 @@ records = [
   "E0759",
   "E0764",
   "E0765",
+  "E0766",
   "E0761",
   "E0763",
   "E0762",
@@ -417,6 +418,13 @@ text = "The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb 
 evidence = ["E0759"]
 superseded_by = "C29"
 note = "The original ARM entries and the paired liro.ko descriptor reader establish the header roles."
+
+[[claim]]
+id = "C31"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "ILCE-6400 2.00 liro.ko enters ORIL pre/main in ARM with r0=0, installs named task services, and reads the per-CPU unsigned clock divided by 1000. The av-cam dispatcher looks up all 285 IDs and calls record+12 then record+4 with the message in r0. Byte +9 supplies the first callback's r1; byte +8 governs a post-handler call. The Phase 0 index reverses the checker and flag column names."
+evidence = ["E0766"]
 
 [[frontier]]
 id = "F01"
