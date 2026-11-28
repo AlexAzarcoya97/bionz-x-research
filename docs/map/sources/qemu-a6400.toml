@@ -109,6 +109,7 @@ records = [
   "E0780",
   "E0781",
   "E0782",
+  "E0783",
   "E0761",
   "E0763",
   "E0762",
@@ -553,6 +554,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "In the exact ILCE-6400 image, 34 bounded CPU fixtures verify selected panorama branch conditions, nine original diagnostic formats and their outgoing operands, and the separate JPG and Rcrt fill layouts. Post-call result fixtures do not execute the upstream operations or establish actual rendering behavior."
 evidence = ["E0782"]
+
+[[claim]]
+id = "C48"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original Picture Effect and Shot Transition Store dispatch use a local flag helper that sets one byte at two distinct addresses. Movie Preview Init runs its original readiness check and format validators, with six stores for a valid matching format. A format change stops at the unresolved original update call."
+evidence = ["E0783"]
 
 [[frontier]]
 id = "F01"
