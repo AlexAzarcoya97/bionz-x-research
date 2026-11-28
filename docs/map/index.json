@@ -136,7 +136,9 @@
         "C06",
         "C07",
         "C08",
-        "C09"
+        "C09",
+        "C10",
+        "C11"
       ],
       "inactive_claims": [
         "R01"
@@ -12363,6 +12365,20 @@
         "area": "a6000-emulator",
         "kind": "claim",
         "id": "C09",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C10",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C11",
         "file": "external-a6000-emulator/README.md",
         "status": "verified-offline"
       },
