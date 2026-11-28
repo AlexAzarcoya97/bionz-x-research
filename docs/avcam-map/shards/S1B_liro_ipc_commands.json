@@ -2567,8 +2567,8 @@
         "handler": "0x63bdacf9",
         "checker": "0x63bd9dd1",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Direct policy 1/0 with log-control bit 4 clear: marker 1 compares u32@0x644080c0 with u8(message+0x8), mismatch calls 0x6393ff0c with format 0x63f81af5, name 0x63f85ba6, current and request. Setter writes u32@0x644080c0=u8le(message+0x8). The setter takes no logger path. Log-clear return r0=1; completion writes follow row flag, post gate and task. Replay stops at the first original logger call before service execution. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2606,8 +2606,8 @@
         "handler": "0x63bdad0d",
         "checker": "0x63bd9ed5",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Direct policy 1/0 with log-control bit 4 clear: marker 1 compares u32@0x64407ef4 with u8(message+0x8), mismatch calls 0x6393ff0c with format 0x63f81c37, name 0x63f857c6, current and request. Setter writes u32@0x64407ef4=u8le(message+0x8). The setter takes no logger path. Log-clear return r0=1; completion writes follow row flag, post gate and task. Replay stops at the first original logger call before service execution. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2619,8 +2619,8 @@
         "handler": "0x63bdad21",
         "checker": "0x63bd9f09",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Direct policy 1/0 with log-control bit 4 clear: marker 1 compares u32@0x64407ef8 with u8(message+0x8), mismatch calls 0x6393ff0c with format 0x63f81c71, name 0x63f85a6e, current and request. Setter writes u32@0x64407ef8=u8le(message+0x8). The setter takes no logger path. Log-clear return r0=1; completion writes follow row flag, post gate and task. Replay stops at the first original logger call before service execution. (E0774)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
