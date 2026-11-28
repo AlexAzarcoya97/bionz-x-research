@@ -116,6 +116,7 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1808",
   "E1802",
   "E1801",
   "E1800",
@@ -711,6 +712,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original view-angle caller selects keys from the stock table for three destinations in 576 CPU fixtures. The later two routes use independent caller windows. The downstream geometry provider remains open, preserving command maturity."
 evidence = ["E1802"]
+
+[[claim]]
+id = "C73"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The panorama rotation, stitch and clipping callbacks store their incoming result words. Three distinct report sites forward a later call result when that value is nonzero. Twenty-one bounded slices distinguish these values and preserve both helper boundaries."
+evidence = ["E1808"]
 
 [[frontier]]
 id = "F01"
