@@ -542,8 +542,8 @@
       {
         "tag": "DFE",
         "strings": 12,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Actual DFE SetParam failure branch in routine 0x638DBE70. Call at 0x638DBEE4 to 0x63D1FC34, then nonzero result in r1 leads to the PC-relative tag at 0x63F0EAD4 and original log call 0x638DBEF2. Locates one configuration stage. Remaining tag paths and runtime parameter consumers are open. (E0778)",
         "auto": {
           "domain": "9R"
         }
@@ -11346,11 +11346,13 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56782,
-    "located": 0,
-    "decompiled": 0,
+    "unmapped": 56765,
+    "located": 11,
+    "decompiled": 6,
     "spec_ready": 0,
     "entry_points": []
   },
-  "notes": []
+  "notes": [
+    "E0778 lists the exact addresses and evidence for six DFE timing/accessor and eleven class-qualified encoder function promotions."
+  ]
 }
