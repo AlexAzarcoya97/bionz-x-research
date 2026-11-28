@@ -1765,7 +1765,8 @@
         "C50",
         "C51",
         "C52",
-        "C53"
+        "C53",
+        "C54"
       ],
       "inactive_claims": [
         "R06",
@@ -11971,6 +11972,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1789": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C54",
+        "file": "1789-avcam-apsc-and-frame-size-crop.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15130,6 +15140,9 @@
     ],
     "1788-avcam-color-lut-and-gamma-inverse.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1789-avcam-apsc-and-frame-size-crop.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

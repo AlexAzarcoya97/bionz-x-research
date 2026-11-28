@@ -114,6 +114,7 @@ records = [
   "E1786",
   "E1787",
   "E1788",
+  "E1789",
   "E0783",
   "E0761",
   "E0763",
@@ -601,6 +602,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original lookup permutation and packer cover 405 grid nodes with three ordered 32-bit writes per node. The gamma helper matched an independent integer interpolation model for 2,154 queries across three 96-point schedules. Physical image response and calibration provenance remain open."
 evidence = ["E1788"]
+
+[[claim]]
+id = "C54"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ILCE-6400 crop helper and the APS-C and frame-size checkers ran in 3,120 bounded cases. Two independently varied full-word settings and a cached byte distinguish primary and derived diagnostic operands. Setter updates remain external call boundaries."
+evidence = ["E1789"]
 
 [[frontier]]
 id = "F01"
