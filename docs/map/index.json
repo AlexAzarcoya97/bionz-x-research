@@ -134,7 +134,9 @@
         "C04",
         "C05",
         "C06",
-        "C07"
+        "C07",
+        "C08",
+        "C09"
       ],
       "inactive_claims": [
         "R01"
@@ -1737,7 +1739,8 @@
         "C26",
         "C27",
         "C29",
-        "C30"
+        "C30",
+        "C31"
       ],
       "inactive_claims": [
         "R06",
@@ -11729,6 +11732,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0766": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C31",
+        "file": "0766-oril-loader-command-record-and-time.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -12317,6 +12329,20 @@
         "area": "a6000-emulator",
         "kind": "claim",
         "id": "C07",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C08",
+        "file": "external-a6000-emulator/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "a6000-emulator",
+        "kind": "claim",
+        "id": "C09",
         "file": "external-a6000-emulator/README.md",
         "status": "verified-offline"
       },
@@ -14790,6 +14816,9 @@
       "qemu-a6400"
     ],
     "0765-oril-header-loader-roles.md": [
+      "qemu-a6400"
+    ],
+    "0766-oril-loader-command-record-and-time.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
