@@ -116,6 +116,7 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1824",
   "E1818",
   "E1817",
   "E1802",
@@ -727,6 +728,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The subject-frame scaling routine computes two new extents and uses the native virtual center method to place them. A second routine computes two extent ratios, clamping each denominator to at least one. All 39 offline fixtures check the original output writes and return."
 evidence = ["E1818"]
+
+[[claim]]
+id = "C89"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A bounded region-construction window preserves one input halfword and scales another word before storing its low halfword. Forty-eight normal dimension and scale combinations verify 144 native stores. Four cases distinguish binary32 product rounding before truncation."
+evidence = ["E1824"]
 
 [[frontier]]
 id = "F01"

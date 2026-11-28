@@ -1784,7 +1784,8 @@
         "C66",
         "C67",
         "C83",
-        "C84"
+        "C84",
+        "C89"
       ],
       "inactive_claims": [
         "R06",
@@ -12154,6 +12155,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1824": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C89",
+        "file": "1824-avcam-region-scale-halfwords.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15414,6 +15424,9 @@
       "qemu-a6400"
     ],
     "1818-avcam-subject-frame-extent-scaling-and-ratios.md": [
+      "qemu-a6400"
+    ],
+    "1824-avcam-region-scale-halfwords.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

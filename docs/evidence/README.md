@@ -31,6 +31,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1824](1824-avcam-region-scale-halfwords.md) | 2026-11-29 | An original region calculation stores two halfwords and rounds its scaled product to binary32 before integer conversion. |
 | [E1818](1818-avcam-subject-frame-extent-scaling-and-ratios.md) | 2026-11-29 | Two original subject-frame functions scale a centered rectangle and compute percentage ratios, including zero reference extents. |
 | [E1817](1817-avcam-dual-cell-crop-and-aspect-height.md) | 2026-11-29 | Three original still-image functions establish crop input selection, aspect height arithmetic and reads from a populated size table. |
 | [E1793](1793-avcam-glee-volume-level.md) | 2026-11-29 | Volume level cap, source-state priority and early gain-table lookup for the GleeOutput setter. |
