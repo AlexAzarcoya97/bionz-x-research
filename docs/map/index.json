@@ -1002,7 +1002,8 @@
         "C89",
         "C92",
         "C95",
-        "C98"
+        "C98",
+        "C259"
       ],
       "inactive_claims": []
     },
@@ -1037,7 +1038,8 @@
         "C175",
         "C182",
         "C184",
-        "C193"
+        "C193",
+        "C262"
       ],
       "inactive_claims": []
     },
@@ -2518,7 +2520,9 @@
         "C374",
         "C375",
         "C378",
-        "C379"
+        "C379",
+        "C377",
+        "C380"
       ],
       "inactive_claims": [
         "R06",
@@ -17308,6 +17312,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2146": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C259",
+        "file": "2146-avcam-metering-region-and-subject-search-report-outputs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C377",
+        "file": "2146-avcam-metering-region-and-subject-search-report-outputs.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2147": [
       {
         "area": "imaging-pipeline",
@@ -17337,6 +17357,22 @@
         "kind": "claim",
         "id": "C379",
         "file": "2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2149": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C262",
+        "file": "2149-avcam-panorama-subtype-gates-and-local-result-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C380",
+        "file": "2149-avcam-panorama-subtype-gates-and-local-result-selection.md",
         "status": "verified-offline"
       }
     ],
@@ -21986,11 +22022,19 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "2146-avcam-metering-region-and-subject-search-report-outputs.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "2147-avcam-coefficient-limit-flags-and-mode-four-record.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
     "2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2149-avcam-panorama-subtype-gates-and-local-result-selection.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

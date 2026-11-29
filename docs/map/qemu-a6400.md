@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 485 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 487 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -511,6 +511,8 @@ Current knowledge:
 - **C375** `OFFLINE` The iris filename builder can concatenate two independent labels. Four prepared keys select Mon, Scan, Lock or Cap. Mode-byte values 3 through 6 separately select the four lowercase bracketed labels. ([E2144](../evidence/2144-avcam-independent-iris-filename-stems-and-mode-labels.md))
 - **C378** `OFFLINE` Two original routines publish coefficient-limit bits while preserving unrelated seed bits. A third initializes the mode-four coefficient record. The original reads, writes and returns are verified. ([E2147](../evidence/2147-avcam-coefficient-limit-flags-and-mode-four-record.md))
 - **C379** `OFFLINE` The original coordinate-pair preparation reproduces inactive, cached and scaled shape paths. Its sibling verifies when a cached reference is published and which mode changes the local latch. ([E2148](../evidence/2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md))
+- **C377** `OFFLINE` Two metering-region reports and one subject-search count reach the stock formatter. Their distinct original gates select the text, and each report completes the source-name lookup before the first handoff. ([E2146](../evidence/2146-avcam-metering-region-and-subject-search-report-outputs.md))
+- **C380** `OFFLINE` Original sweep-entry gates distinguish subtypes 2 and 3 from other bytes. A later sweep-start stage selects one of four record fields. The original formatter also reproduces seven start, end and rotation formats. ([E2149](../evidence/2149-avcam-panorama-subtype-gates-and-local-result-selection.md))
 
 Do not rely on:
 
@@ -532,7 +534,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (485 files)
+## Record index (487 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1021,5 +1023,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2143](../evidence/2143-avcam-five-complemental-person-report-formats.md) |  | Native CompFace local report formatting |  | E1801, E1923 and E1973 identify the four canonical S9R `CompFace` formats. The corrected index lists four, but the stock image contains five exact bracketed occurrences. The fifth string has a trailing newline and lacks  |
 | [E2144](../evidence/2144-avcam-independent-iris-filename-stems-and-mode-labels.md) |  | Stock iris filename labels and independent stems |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save the Python fences in `PACKET`. Run from the repository root with two independent stock ILCE-6400 v2.00 ORIL extractions and the corrected image-matched av-cam SQLite index. Both |
 | [E2145](../evidence/2145-avcam-color-dot-product-and-two-q12-ratios.md) |  | Color dot product and two Q12 quotient operations |  | Use Capstone and Unicorn, the corrected first-party SQLite index and two original 16,674,456-byte stock extractions at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Run bo |
+| [E2146](../evidence/2146-avcam-metering-region-and-subject-search-report-outputs.md) |  | Native AED region and search report text |  |  |
 | [E2147](../evidence/2147-avcam-coefficient-limit-flags-and-mode-four-record.md) |  | Color coefficient flag updates and record initialization |  | Use Capstone and Unicorn, the corrected first-party SQLite index, and two local original stock extractions. Both inputs are 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a6524 |
 | [E2148](../evidence/2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md) |  | Photographic reference pair publication |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save the two Python fences in `PACKET`. Run from the repository root with two independent ILCE-6400 v2.00 original extractions and the corrected image-matched av-cam SQLite index. Me |
+| [E2149](../evidence/2149-avcam-panorama-subtype-gates-and-local-result-selection.md) |  | Panorama sweep subtype gates and status selection |  | Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function index. Save the two Python fences in `PACKET` and run the following from the repository root. |
