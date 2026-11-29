@@ -847,7 +847,8 @@
         "C225",
         "C228",
         "C232",
-        "C248"
+        "C248",
+        "C284"
       ],
       "inactive_claims": []
     },
@@ -1039,7 +1040,8 @@
         "C182",
         "C184",
         "C193",
-        "C262"
+        "C262",
+        "C283"
       ],
       "inactive_claims": []
     },
@@ -2524,7 +2526,9 @@
         "C378",
         "C379",
         "C377",
-        "C380"
+        "C380",
+        "C401",
+        "C402"
       ],
       "inactive_claims": [
         "R06",
@@ -17437,6 +17441,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2170": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C283",
+        "file": "2170-avcam-panorama-row-coordinate-restoration.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C401",
+        "file": "2170-avcam-panorama-row-coordinate-restoration.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2171": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C284",
+        "file": "2171-avcam-yc-four-channel-bank-conversions.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C402",
+        "file": "2171-avcam-yc-four-channel-bank-conversions.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -22108,6 +22144,14 @@
       "qemu-a6400"
     ],
     "2149-avcam-panorama-subtype-gates-and-local-result-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2170-avcam-panorama-row-coordinate-restoration.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2171-avcam-yc-four-channel-bank-conversions.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

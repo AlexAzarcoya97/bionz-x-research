@@ -479,6 +479,8 @@ records = [
   "E2148",
   "E2146",
   "E2149",
+  "E2170",
+  "E2171",
 ]
 
 [[entity]]
@@ -3279,6 +3281,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original sweep-entry gates distinguish subtypes 2 and 3 from other bytes. A later sweep-start stage selects one of four record fields. The original formatter also reproduces seven start, end and rotation formats."
 evidence = ["E2149"]
+
+[[claim]]
+id = "C401"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original straight-seam method constructs two halfword endpoints from each row coordinate, then subtracts the same coordinate offset from the updated endpoints in its restoration loop."
+evidence = ["E2170"]
+
+[[claim]]
+id = "C402"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original YC shading routines widen four banks of 32 halfword coefficients. One caps each value at 16383 and the other multiplies it by four and caps it at 65535 before its next call."
+evidence = ["E2171"]
 
 [[frontier]]
 id = "F01"
