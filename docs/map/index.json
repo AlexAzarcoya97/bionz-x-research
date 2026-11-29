@@ -789,7 +789,8 @@
         "C55",
         "C57",
         "C59",
-        "C65"
+        "C65",
+        "C85"
       ],
       "inactive_claims": []
     },
@@ -811,7 +812,8 @@
         "C68",
         "C71",
         "C74",
-        "C83"
+        "C83",
+        "C84"
       ],
       "inactive_claims": []
     },
@@ -919,6 +921,7 @@
       "active_claims": [
         "C49",
         "C60",
+        "C81",
         "C82"
       ],
       "inactive_claims": []
@@ -969,7 +972,8 @@
         "C67",
         "C70",
         "C73",
-        "C79"
+        "C79",
+        "C80"
       ],
       "inactive_claims": []
     },
@@ -2172,10 +2176,20 @@
         "C161",
         "C162",
         "C163",
+        "C164",
+        "C165",
+        "C166",
+        "C167",
         "C168",
         "C169",
         "C170",
-        "C171"
+        "C171",
+        "C174",
+        "C175",
+        "C176",
+        "C172",
+        "C173",
+        "C177"
       ],
       "inactive_claims": [
         "R06",
@@ -14207,6 +14221,56 @@
         "status": "verified-offline"
       }
     ],
+    "E1934": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C164",
+        "file": "1934-avcam-reference-exposure-codes.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1935": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C80",
+        "file": "1935-avcam-image-area-and-split-rotation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C165",
+        "file": "1935-avcam-image-area-and-split-rotation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1936": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C166",
+        "file": "1936-avcam-six-channel-color-additions.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1937": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C81",
+        "file": "1937-avcam-panorama-sweep-admission.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C167",
+        "file": "1937-avcam-panorama-sweep-admission.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1938": [
       {
         "area": "qemu-a6400",
@@ -14254,6 +14318,74 @@
         "kind": "claim",
         "id": "C171",
         "file": "1941-avcam-crop-coordinates-and-fixed-point-scales.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1942": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C172",
+        "file": "1942-avcam-autofocus-and-parallax-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1943": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C173",
+        "file": "1943-avcam-photographic-output-field-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1944": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C174",
+        "file": "1944-avcam-exposure-metadata-division.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1945": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C84",
+        "file": "1945-avcam-paired-crop-windows.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C175",
+        "file": "1945-avcam-paired-crop-windows.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1946": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C85",
+        "file": "1946-avcam-yc-shading-curve-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C176",
+        "file": "1946-avcam-yc-shading-curve-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1947": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C177",
+        "file": "1947-avcam-three-status-field-comparisons.md",
         "status": "verified-offline"
       }
     ],
@@ -18114,6 +18246,20 @@
     "1933-avcam-9r-jpeg-ctrl-iml-tags.md": [
       "qemu-a6400"
     ],
+    "1934-avcam-reference-exposure-codes.md": [
+      "qemu-a6400"
+    ],
+    "1935-avcam-image-area-and-split-rotation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1936-avcam-six-channel-color-additions.md": [
+      "qemu-a6400"
+    ],
+    "1937-avcam-panorama-sweep-admission.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "1938-avcam-reference-exposure-integer-arithmetic.md": [
       "qemu-a6400"
     ],
@@ -18128,6 +18274,26 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "1942-avcam-autofocus-and-parallax-diagnostics.md": [
+      "qemu-a6400"
+    ],
+    "1943-avcam-photographic-output-field-diagnostics.md": [
+      "qemu-a6400"
+    ],
+    "1944-avcam-exposure-metadata-division.md": [
+      "qemu-a6400"
+    ],
+    "1945-avcam-paired-crop-windows.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1946-avcam-yc-shading-curve-interpolation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1947-avcam-three-status-field-comparisons.md": [
+      "qemu-a6400"
+    ],
     "1963-avcam-irq-delivery-contract.md": [
       "qemu-a6400"
     ],
@@ -18135,6 +18301,9 @@
       "qemu-a6400"
     ],
     "1965-avcam-dma-cache-maintenance-and-memory-types.md": [
+      "qemu-a6400"
+    ],
+    "1975-avcam-2e-sndrmc-decoder-command-loggers-and-pcm-rp-queue.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
