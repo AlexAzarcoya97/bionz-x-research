@@ -1,0 +1,178 @@
+{
+  "image_sha256": "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12",
+  "image_bytes": 12740352,
+  "overall_pct": 13.743673537892946,
+  "metrics": {
+    "abi": {
+      "weight": 0.15,
+      "denominator": 12,
+      "maturity_pct": 53.333333333333336,
+      "states": {
+        "SPEC_READY": 3,
+        "LOCATED": 4,
+        "UNMAPPED": 1,
+        "DECOMPILED": 4
+      }
+    },
+    "exports": {
+      "weight": 0.2,
+      "denominator": 3020,
+      "maturity_pct": 25.13907284768212,
+      "states": {
+        "LOCATED": 3008,
+        "DECOMPILED": 12
+      }
+    },
+    "tags": {
+      "weight": 0.15,
+      "denominator": 998,
+      "maturity_pct": 0.35070140280561124,
+      "states": {
+        "UNMAPPED": 984,
+        "LOCATED": 14
+      }
+    },
+    "functions": {
+      "weight": 0.3,
+      "denominator": 37576,
+      "maturity_pct": 2.0060677027890144,
+      "states": {
+        "UNMAPPED": 34579,
+        "LOCATED": 2984,
+        "DECOMPILED": 13,
+        "SPEC_READY": 0
+      }
+    },
+    "imports": {
+      "weight": 0.2,
+      "denominator": 586,
+      "maturity_pct": 0.3071672354948805,
+      "states": {
+        "UNMAPPED": 583,
+        "DECOMPILED": 3
+      }
+    }
+  },
+  "domains": [
+    {
+      "id": "M1A",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "ELF ABI, .init_array, OSAL/UIPC & logging",
+      "abi": 5,
+      "exports": 171,
+      "imports": 61,
+      "tags": 4,
+      "functions": 168,
+      "maturity_pct": 21.454767726161368
+    },
+    {
+      "id": "M1B",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "MprIf, MprIfMcmd, FeaIf & FeaCore API",
+      "abi": 2,
+      "exports": 1618,
+      "imports": 0,
+      "tags": 2,
+      "functions": 1616,
+      "maturity_pct": 25.02470660901791
+    },
+    {
+      "id": "M1C",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "Storage, WFS file access & DFB/CPR buffers",
+      "abi": 1,
+      "exports": 124,
+      "imports": 178,
+      "tags": 3,
+      "functions": 120,
+      "maturity_pct": 14.495305164319248
+    },
+    {
+      "id": "M2A",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "Sequence control, AviMMgr & MMgr state",
+      "abi": 0,
+      "exports": 396,
+      "imports": 0,
+      "tags": 4,
+      "functions": 396,
+      "maturity_pct": 24.968592964824122
+    },
+    {
+      "id": "M2B",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "XAVC S, MP4 muxer, tkhd/stsd & Open Gate",
+      "abi": 2,
+      "exports": 11,
+      "imports": 3,
+      "tags": 13,
+      "functions": 10,
+      "maturity_pct": 23.84615384615385
+    },
+    {
+      "id": "M2C",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "AVCHD, M2PS & MPEG-2 recording",
+      "abi": 0,
+      "exports": 36,
+      "imports": 1,
+      "tags": 4,
+      "functions": 36,
+      "maturity_pct": 23.7012987012987
+    },
+    {
+      "id": "M2D",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "MprLib, MprLibCore & encoder parameters",
+      "abi": 1,
+      "exports": 45,
+      "imports": 11,
+      "tags": 27,
+      "functions": 45,
+      "maturity_pct": 23.643410852713174
+    },
+    {
+      "id": "M2E",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "IFO metadata, METAMGR, chapters & XML",
+      "abi": 1,
+      "exports": 170,
+      "imports": 5,
+      "tags": 4,
+      "functions": 170,
+      "maturity_pct": 24.67142857142857
+    },
+    {
+      "id": "M2F",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "Playback, MON, dubbing & HDMI output",
+      "abi": 0,
+      "exports": 169,
+      "imports": 0,
+      "tags": 3,
+      "functions": 167,
+      "maturity_pct": 24.926253687315633
+    },
+    {
+      "id": "M9R",
+      "phase": 2,
+      "milestone": "none",
+      "title": "Residue: unclassified tags, exports, imports & functions",
+      "abi": 0,
+      "exports": 280,
+      "imports": 327,
+      "tags": 934,
+      "functions": 34848,
+      "maturity_pct": 0.3771744208414631
+    }
+  ]
+}
