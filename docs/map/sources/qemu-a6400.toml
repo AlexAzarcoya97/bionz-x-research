@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2097",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C328"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The iris drive, iris dial and ND checkers reproduce eight local preference reports including signed drive, a wrapping saved counter, full word switches and paired halfword values."
+evidence = ["E2097"]
 
 [[frontier]]
 id = "F01"

@@ -3764,8 +3764,8 @@
       {
         "tag": "iris_switch",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetIrisDrive (0x4031) compares u32 at 0x64407e68 with u8 at message+0x09 at 0x63bd7232. Equality branches to 0x63bd7242. With marker 1, mismatch reaches the original logger with format 0x63f7df87, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetIrisDrive (0x4031) compares u32 at 0x64407e68 with u8 at message+0x09 at 0x63bd7232. Equality branches to 0x63bd7242. With marker 1, mismatch reaches the original logger with format 0x63f7df87, and old/requested in r2/r3. (E0771) Original quiet writer saves the 1-byte request field at +9 into the 4-byte field at 0x64407e68. It also updates the byte at 0x64407e66 modulo 256. Earlier compared fields must match for this to be the first report. Full marker 1 compares the original typed operands and delivers the complete stock text before the first consumer executes. (E2097)",
         "auto": {
           "domain": "9R"
         }
@@ -4340,8 +4340,8 @@
       {
         "tag": "sc_IrisDrive",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetIrisDrive (0x4031) compares s8 at 0x64407e65 with s8 at message+0x08 at 0x63bd721c. Equality branches to 0x63bd722c. With marker 1, mismatch reaches the original logger with format 0x63f7df4e, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetIrisDrive (0x4031) compares s8 at 0x64407e65 with s8 at message+0x08 at 0x63bd721c. Equality branches to 0x63bd722c. With marker 1, mismatch reaches the original logger with format 0x63f7df4e, and old/requested in r2/r3. (E0771) Original quiet writer saves the 1-byte request field at +8 into the 1-byte field at 0x64407e65. It also updates the byte at 0x64407e66 modulo 256. Full marker 1 compares the original typed operands and delivers the complete stock text before the first consumer executes. (E2097)",
         "auto": {
           "domain": "9R"
         }
@@ -5033,8 +5033,8 @@
       {
         "tag": "uc_NDMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetNDMode (0x405d) compares u8 at 0x64407eae with u8 at message+0x08 at 0x63bd7d0c. Equality branches to 0x63bd7d20. With marker 1, mismatch reaches the original logger with format 0x63f7eded, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetNDMode (0x405d) compares u8 at 0x64407eae with u8 at message+0x08 at 0x63bd7d0c. Equality branches to 0x63bd7d20. With marker 1, mismatch reaches the original logger with format 0x63f7eded, and old/requested in r2/r3. (E0771) Original quiet writer saves the 1-byte request field at +8 into the 1-byte field at 0x64407eae. Full marker 1 compares the original typed operands and delivers the complete stock text before the first consumer executes. (E2097)",
         "auto": {
           "domain": "9R"
         }
@@ -5159,8 +5159,8 @@
       {
         "tag": "uc_iris_dial_backup",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40e0 0x63bd9d6c compares u32 [0x64407ef0] and u8 message+0x0b with marker one. Equality branches to 0x63bd9d80; mismatch reaches the original logger with format 0x63f81a79. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40e0 0x63bd9d6c compares u32 [0x64407ef0] and u8 message+0x0b with marker one. Equality branches to 0x63bd9d80; mismatch reaches the original logger with format 0x63f81a79. The probe stops before executing the common logger. (E0780) Original quiet writer saves the 1-byte request field at +11 into the 4-byte field at 0x64407ef0. Earlier compared fields must match for this to be the first report. Full marker 1 compares the original typed operands and delivers the complete stock text before the first consumer executes. (E2097)",
         "auto": {
           "domain": "9R"
         }
@@ -5168,8 +5168,8 @@
       {
         "tag": "uc_iris_dial_enable",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40e0 0x63bd9d56 compares u32 [0x64407eec] and u8 message+0x0a with marker one. Equality branches to 0x63bd9d66; mismatch reaches the original logger with format 0x63f81a39. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40e0 0x63bd9d56 compares u32 [0x64407eec] and u8 message+0x0a with marker one. Equality branches to 0x63bd9d66; mismatch reaches the original logger with format 0x63f81a39. The probe stops before executing the common logger. (E0780) Original quiet writer saves the 1-byte request field at +10 into the 4-byte field at 0x64407eec. Earlier compared fields must match for this to be the first report. Full marker 1 compares the original typed operands and delivers the complete stock text before the first consumer executes. (E2097)",
         "auto": {
           "domain": "9R"
         }
@@ -5348,8 +5348,8 @@
       {
         "tag": "us_iris_abs_no",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetIrisDrive (0x4031) compares u16 at 0x64407e6c with u16 at message+0x0a at 0x63bd724e. Equality branches to 0x63bd725e. With marker 1, mismatch reaches the original logger with format 0x63f7dfbf, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetIrisDrive (0x4031) compares u16 at 0x64407e6c with u16 at message+0x0a at 0x63bd724e. Equality branches to 0x63bd725e. With marker 1, mismatch reaches the original logger with format 0x63f7dfbf, and old/requested in r2/r3. (E0771) Original quiet writer saves the 2-byte request field at +10 into the 2-byte field at 0x64407e6c. It also updates the byte at 0x64407e66 modulo 256. Earlier compared fields must match for this to be the first report. Full marker 1 compares the original typed operands and delivers the complete stock text before the first consumer executes. (E2097)",
         "auto": {
           "domain": "9R"
         }
@@ -5357,8 +5357,8 @@
       {
         "tag": "us_iris_cont",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetIrisDrive (0x4031) compares u16 at 0x64407e6e with u16 at message+0x0c at 0x63bd726a. Equality branches to 0x63bd727e. With marker 1, mismatch reaches the original logger with format 0x63f7dffa, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetIrisDrive (0x4031) compares u16 at 0x64407e6e with u16 at message+0x0c at 0x63bd726a. Equality branches to 0x63bd727e. With marker 1, mismatch reaches the original logger with format 0x63f7dffa, and old/requested in r2/r3. (E0771) Original quiet writer saves the 2-byte request field at +12 into the 2-byte field at 0x64407e6e. It also updates the byte at 0x64407e66 modulo 256. Earlier compared fields must match for this to be the first report. Full marker 1 compares the original typed operands and delivers the complete stock text before the first consumer executes. (E2097)",
         "auto": {
           "domain": "9R"
         }
@@ -5366,8 +5366,8 @@
       {
         "tag": "us_iris_dial_no",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40e0 0x63bd9d40 compares u16 [0x64407ee8] and u16 message+0x08 with marker one. Equality branches to 0x63bd9d50; mismatch reaches the original logger with format 0x63f819fd. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40e0 0x63bd9d40 compares u16 [0x64407ee8] and u16 message+0x08 with marker one. Equality branches to 0x63bd9d50; mismatch reaches the original logger with format 0x63f819fd. The probe stops before executing the common logger. (E0780) Original quiet writer saves the 2-byte request field at +8 into the 2-byte field at 0x64407ee8. Full marker 1 compares the original typed operands and delivers the complete stock text before the first consumer executes. (E2097)",
         "auto": {
           "domain": "9R"
         }
