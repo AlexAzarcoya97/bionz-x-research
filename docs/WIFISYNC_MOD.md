@@ -18,7 +18,7 @@ im.elf (ILCE-6400 2.00)
 ├── WiFiSync.mod (SMOD v2, 29,672 B, 311,296 B bss, 1 hook)
 │   ├── ConPutWriteStill hook ──► capture counter + timestamp (O(1))
 │   ├── HTTP :8765 ◄── worker thread (SYS_clone, 64 KiB mmap stack)
-│   │     ├── /status /events /manifest /file /ack
+│   │     ├── /status /events /manifest /file /ack /preview
 │   │     └── Fsys_Open/Read/Close/Stat (read-only, identity-checked)
 │   ├── discovery: DSC0<index>.ARW/JPG probe, Smart Single-Best
 │   └── AP control: WL_REG_ON GPIO ioctl + /tmp_bt/wifisync/ap.sh
@@ -81,6 +81,12 @@ still-file types, not a path, so the mod does not interpret its layout.
 * Fsys calls are read-only, one file at a time: `open → read chunks → close`.
   Range resume is implemented by reading and discarding the prefix (no
   `Fsys_Seek`; its argument layout is not qualified).
+* `/preview/<seq>` uses the same single open/read/close pass: the first
+  64 KiB of the `.ARW` go into the streaming buffer, `ws_preview_find()` walks
+  at most 8 IFDs of at most 256 entries with every offset bounded by the
+  buffer and the file size, then the chosen JPEG (IFD0's pair first) is
+  skipped to and streamed. The choice rule and error codes are in the mod
+  README.
 * CRC-32 is slice-by-4 with four runtime-built tables in bss; it is computed
   once per file (on `/file` if not already done) and cached in the queue record.
   The camera timing target (< 80 ms for 24 MB) is **not** measured; only the
