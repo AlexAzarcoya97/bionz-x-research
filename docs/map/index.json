@@ -791,7 +791,8 @@
         "C59",
         "C65",
         "C85",
-        "C88"
+        "C88",
+        "C93"
       ],
       "inactive_claims": []
     },
@@ -815,7 +816,8 @@
         "C74",
         "C83",
         "C84",
-        "C87"
+        "C87",
+        "C94"
       ],
       "inactive_claims": []
     },
@@ -907,7 +909,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-fc-region-geometry",
       "active_claims": [
-        "C48"
+        "C48",
+        "C92"
       ],
       "inactive_claims": []
     },
@@ -2213,7 +2216,10 @@
         "C177",
         "C179",
         "C180",
-        "C181"
+        "C181",
+        "C185",
+        "C186",
+        "C187"
       ],
       "inactive_claims": [
         "R06",
@@ -14491,6 +14497,54 @@
         "status": "verified-offline"
       }
     ],
+    "E1955": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C92",
+        "file": "1955-avcam-original-metering-threshold-initializer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C185",
+        "file": "1955-avcam-original-metering-threshold-initializer.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1956": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C93",
+        "file": "1956-avcam-yc-coefficient-surface-and-capture-fields.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C186",
+        "file": "1956-avcam-yc-coefficient-surface-and-capture-fields.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1957": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C94",
+        "file": "1957-avcam-paired-crop-record-transfer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C187",
+        "file": "1957-avcam-paired-crop-record-transfer.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -18416,6 +18470,18 @@
       "qemu-a6400"
     ],
     "1951-avcam-yc-shading-grid-samples.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1955-avcam-original-metering-threshold-initializer.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1956-avcam-yc-coefficient-surface-and-capture-fields.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1957-avcam-paired-crop-record-transfer.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

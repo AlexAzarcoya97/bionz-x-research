@@ -286,6 +286,9 @@ records = [
   "E1949",
   "E1950",
   "E1951",
+  "E1955",
+  "E1956",
+  "E1957",
 ]
 
 [[entity]]
@@ -1776,6 +1779,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A selector in the YC lens-shading sample routine chooses between two stock grids. The replay checks 3,456 halfword stores for interpolated and capped samples across the active paths and four complete inactive returns."
 evidence = ["E1951"]
+
+[[claim]]
+id = "C185"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original initializer populates all forty rows of the metering table. The region consumer then returns normally on 128 private inputs spanning every row. Running it before initialization reaches the zero-priority report."
+evidence = ["E1955"]
+
+[[claim]]
+id = "C186"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YC routine interpolates a five-by-three coefficient surface and applies its local copy and scale decisions. A second native window prepares capture coefficient arguments and stops at the original consumer call."
+evidence = ["E1956"]
+
+[[claim]]
+id = "C187"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original crop transfer applies two word tables, copies three records, extracts a source bit and follows one of three return paths. The 64 complete returns establish the local contract for the entry previously located in E1950."
+evidence = ["E1957"]
 
 [[frontier]]
 id = "F01"
