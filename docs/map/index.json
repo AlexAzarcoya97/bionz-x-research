@@ -822,7 +822,8 @@
       "active_claims": [
         "C35",
         "C183",
-        "C317"
+        "C317",
+        "C5001"
       ],
       "inactive_claims": []
     },
@@ -1468,7 +1469,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-s2c-mif-and-pqd-overlay",
       "active_claims": [
-        "C5000"
+        "C5000",
+        "C5001"
       ],
       "inactive_claims": []
     },
@@ -20072,6 +20074,13 @@
         "id": "C54",
         "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5001",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
       }
     ],
     "E2295": [
@@ -20466,6 +20475,15 @@
         "kind": "claim",
         "id": "C5000",
         "file": "5000-avcam-s2c-mif-pages-and-isp-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5001": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5001",
+        "file": "5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -25800,6 +25818,9 @@
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md": [
       "imaging-pipeline"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
