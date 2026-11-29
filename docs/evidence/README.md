@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1965](1965-avcam-dma-cache-maintenance-and-memory-types.md) | 2026-11-29 | Linked av-cam, liro.ko and kernel replays establish what cache_flush_range (L1 and PL310 clean) and cache_inv_range (invalidate) issue, the outer_cache order, and the memrsv memory types: the av-cam window is cacheable lowmem and the uc pools are skipped. No CP15 maintenance exists in av-cam; the work-DMA boot path and driver issue none to the point of coherency. `dma-coherency` stays DECOMPILED. |
 | [E1920](1920-avcam-tracking-color-patch-geometry.md) | 2026-11-29 | Color-patch geometry and feature parameters |
 | [E1921](1921-avcam-masked-exposure-word-average.md) | 2026-11-29 | Masked mean of eight exposure words |
 | [E1922](1922-avcam-lens-focal-length-aperture-fractions.md) | 2026-11-29 | Focal-length and aperture fractions in the stock lens table |
