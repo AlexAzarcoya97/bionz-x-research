@@ -2062,7 +2062,9 @@
         "C98",
         "C99",
         "C100",
+        "C208",
         "C101",
+        "C209",
         "C102",
         "C103",
         "C104",
@@ -2104,7 +2106,8 @@
         "C133",
         "C135",
         "C136",
-        "C134"
+        "C134",
+        "C210"
       ],
       "inactive_claims": [
         "R06",
@@ -13529,6 +13532,60 @@
         "status": "verified-offline"
       }
     ],
+    "E1910": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C208",
+        "file": "1910-avcam-1a-uipc-ring-tag-and-mmio-audit.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1911": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C209",
+        "file": "1911-avcam-1b-commands-and-tags-mapped.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1912": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C210",
+        "file": "1912-avcam-1c-tags-and-mmio-audit.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1913": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C210",
+        "file": "1913-avcam-2a-2b-tags-and-dfe-mmio.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1914": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C210",
+        "file": "1914-avcam-2c-2d-tags-and-mmio-audit.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1915": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C210",
+        "file": "1915-avcam-2e-2f-tags-and-mmio-audit.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -17196,6 +17253,24 @@
       "qemu-a6400"
     ],
     "1907-avcam-work-dma-completion-and-suspend-contract.md": [
+      "qemu-a6400"
+    ],
+    "1910-avcam-1a-uipc-ring-tag-and-mmio-audit.md": [
+      "qemu-a6400"
+    ],
+    "1911-avcam-1b-commands-and-tags-mapped.md": [
+      "qemu-a6400"
+    ],
+    "1912-avcam-1c-tags-and-mmio-audit.md": [
+      "qemu-a6400"
+    ],
+    "1913-avcam-2a-2b-tags-and-dfe-mmio.md": [
+      "qemu-a6400"
+    ],
+    "1914-avcam-2c-2d-tags-and-mmio-audit.md": [
+      "qemu-a6400"
+    ],
+    "1915-avcam-2e-2f-tags-and-mmio-audit.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
