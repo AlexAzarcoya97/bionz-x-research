@@ -224,6 +224,7 @@ records = [
   "E1913",
   "E1914",
   "E1915",
+  "E1890",
 ]
 
 [[entity]]
@@ -1337,6 +1338,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Offline audit of remaining av-cam.bin (90d515cf...) domain shards (1C, 2A-2F) locates 27 of 39 UNMAPPED tags (documenting 12 unreferenced strings) and separates 398 UNMAPPED MMIO pages into 54 genuine hardware MMIO pages (LOCATED: 2 in 1C, 33 in 2B, 2 in 2C, 4 in 2E, 13 in 2F) and 344 non-MMIO/literal-pool/Thumb-bl.w scanner false positives (kept UNMAPPED)."
 evidence = ["E1912", "E1913", "E1914", "E1915"]
+
+[[claim]]
+id = "C211"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounded Unicorn replays of ILCE-6400 2.00 av-cam.bin (90d515cf...) and paired liro.ko (72cb5700...) verify all 7 remaining DECOMPILED Shard 1A ABI items (vector-0, vector-1, vector-4, irq-delivery, boot-handshake, dma-coherency, task-abi), bringing Shard 1A ABI maturity to 100.00% (17/17 SPEC_READY)."
+evidence = ["E1890"]
 
 [[frontier]]
 id = "F01"

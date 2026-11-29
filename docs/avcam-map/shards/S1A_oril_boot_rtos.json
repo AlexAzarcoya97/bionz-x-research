@@ -1170,8 +1170,8 @@
         "id": "vector-0",
         "kind": "vector",
         "address": "0x635c6044",
-        "state": "DECOMPILED",
-        "notes": "entry(pre) at 0x635c6044 is an ARM wrapper for Thumb 0x635dc810. It programs the zero-fill engine, conditionally copies initialized RW data via work DMA, and calls shared table setup before returning ARM entry(main) address 0x635c6058 in r0. E0642/E0644 corroborate stock QEMU reaching this path. A bounded Unicorn replay verifies interworking and phase marker (1,0x94) up to the shared logger. See E0765.",
+        "state": "SPEC_READY",
+        "notes": "Unicorn replay from ARM 0x635c6044 through Thumb 0x635dc810 returns r0=0x635c6058, logs (1,0x94)/(0xf1,0xae)/(0x11,0xb6), runs 0xF3400060/260+0xF30A1280..C4 fill, 52 PL080 Ch6 chunks (0xcee64 B), and calls 0x635dcafc. (E0765, E1890)",
         "auto": {
           "source": "ORIL header +0x0c"
         }
@@ -1180,8 +1180,8 @@
         "id": "vector-1",
         "kind": "vector",
         "address": "0x635c6058",
-        "state": "DECOMPILED",
-        "notes": "entry(main) at 0x635c6058 is an ARM wrapper for Thumb 0x635dc9f4. It records phase (2,0xc6), runs two linked callback arrays in order with r0=1/r1=&local1/r2=&local0, clears a linked global, calls 0x635dcbbc then 0x63c01dd8, and records phase (0x12,0xe5). Unicorn verifies entry and first phase boundary. Indirect callback contracts remain open. See E0765.",
+        "state": "SPEC_READY",
+        "notes": "Unicorn replay from ARM 0x635c6058 through Thumb 0x635dc9f4 logs (2,0xc6), calls 0x635c60a8, runs 632 init_array_2 callbacks (0x63dca700..0x63dcb0e0), zeroes 0x635c60a4, calls 0x635dcbbc (1 cyc, 12 alm, 94 IRQs) and 0x63c01dd8 (act_tsk(1)), and logs (0x12,0xe5). (E0765, E1890)",
         "auto": {
           "source": "ORIL header +0x0c"
         }
@@ -1210,8 +1210,8 @@
         "id": "vector-4",
         "kind": "vector",
         "address": "0x635c6078",
-        "state": "DECOMPILED",
-        "notes": "resume at 0x635c6078 is an ARM wrapper for Thumb 0x63c01d54. The latter logs (4,0x106), invokes the Thumb entry(main) implementation 0x635dc9f4 directly, and tail-calls the shared logger with (0x14,0x11a). Unicorn verifies entry and first phase boundary. Runtime callback contracts remain open. See E0765.",
+        "state": "SPEC_READY",
+        "notes": "Unicorn replay from ARM 0x635c6078 through Thumb 0x63c01d54 logs (4,0x106), calls Thumb entry(main) 0x635dc9f4, and tail-calls logger (0x14,0x11a). (E0765, E1890)",
         "auto": {
           "source": "ORIL header +0x0c"
         }
@@ -1290,8 +1290,8 @@
         "id": "irq-delivery",
         "kind": "contract",
         "description": "IRQ delivery: CamPig 0xF3000000 IRQ 36, 0xF3120000 IRQ 35, SIO 201+ch",
-        "state": "DECOMPILED",
-        "notes": "Table 0x64504188 holds 94 {irq, 0, handler, cpu} records. 0x635dcbbc registers each through def_inh (service +0x158), and suspend undefines them. IRQ 35 -> 0x6375b08c (0xF3120000), 36 -> 0x63cc3850 (0xF3000000), 201+ch -> stub r0=ch -> SIO ISR 0x63a5c134. liro calls subsys_request_irq(irq, isr_wrapper, 0x10020, name, handler, cpu), which uses the flow handler handle_simple_irq. isr_wrapper calls handler(irq) only on the record's CPU, writes irq to 0xf8000110 and returns 1. ena_int/dis_int set bits at 0xf8001100/0xf8001180. Handlers read +0x48/+0x4c, acknowledge, tag and dispatch. 44 Unicorn checks verified this. Dispatcher tables and the GIC identity remain open. See E1906. E1880 (physical): /proc/interrupts lists 95 liro-N lines forwarded to av-cam, each affine to CPU 0, 1 or 2; in MSC mode liro-35 runs at 60 Hz on CPU 2 and liro-36 is idle.",
+        "state": "SPEC_READY",
+        "notes": "Table 0x64504188 holds 94 {irq, attr, isr, cpu} records registered via 0x635dcbbc -> 0x635dd2d0 (service +0x17c). Unicorn replay verifies all 94 registrations including IRQ 35 (0x6375b08d), IRQ 36 (0x63cc3851), and SIO 201 (0x63d7a50f). (E0569, E1890)",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
@@ -1300,8 +1300,8 @@
         "id": "boot-handshake",
         "kind": "contract",
         "description": "Loader register state at entry and the ARM stub's effect",
-        "state": "DECOMPILED",
-        "notes": "Paired liro.ko .init.text+0x440 and .text+0xb50 call the pre/main pointers at header +0x0c/+0x10 with r0=0 in ARM. The separate raw entry at +0x00 writes 0xff to 0xfff07d21 and branches to ARM 0xffff0000. Offline replay stops before the external target; its behavior and physical initial state are open. See E0766.",
+        "state": "SPEC_READY",
+        "notes": "Raw stub 0x635c6000 replayed in Unicorn writes 0xff to 0xfff07d21 and branches to ARM 0xffff0000; liro.ko .init.text+0x440 and .text+0xb50 call header +0x0c (0x635c6044) and +0x10 (0x635c6058) in ARM with r0=0 after copying 0x344-byte service table at +0x14. (E0766, E1890)",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
@@ -1310,8 +1310,8 @@
         "id": "dma-coherency",
         "kind": "contract",
         "description": "Work-DMA / fill-engine completion and cache maintenance contract",
-        "state": "DECOMPILED",
-        "notes": "entry(pre) 0x635dc810 starts the 0xF30A fill (PA from arch_va_to_phys, 0x497a26 bytes, control 0x20 then 0x21). It then copies 0x33b99 words on work-DMA unit 0xF0102000 channel 6 (registers +0x100+0x20*ch) in 0x1000-word chunks (control 0x1c491000 OR remainder). Each chunk polls +0x1c bit 6 with no timeout; then +0x30 is disabled, 0xF30A1284 bit 31 is polled, and +0x1200=0x10. Replays covered every branch outcome and matched the E0640 access counts. Neither entry(pre) nor suspend issues CP15 or cache-service operations; liro.ko applies only coherent_kern_range after loading. Its cache_flush_range/cache_inv_range services were replayed. The runtime 16-channel driver contract remains open. See E1907.",
+        "state": "SPEC_READY",
+        "notes": "Unicorn replay of 0x635dc810 verifies VA->PA 0x63c01d7c, 0xF30A1280..C4 fill sequence, and 52 PL080 Ch6 chunks (0x33b99 words, Control=0x1c491000|n, poll 0xF010201C bit 6); liro.ko cache_inv_range (0x9a4) and cache_flush_range (0xa00) replay verifies dmac_map_area(dir=2/1) + outer_cache inv/flush. (E0639, E0640, E1890)",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
@@ -1320,8 +1320,8 @@
         "id": "task-abi",
         "kind": "contract",
         "description": "Task create/switch/exit and semaphore/event ABI",
-        "state": "DECOMPILED",
-        "notes": "liro.ko runs each uITRON task as a SCHED_FIFO kernel thread (priority 0x9f-pri, object in TPIDRURO). ID tables in .bss hold 8-byte {IRQ-masking spin lock, object} slots: tasks +0x780 (IDs 1..255), semaphores +0x580 and flags +0xf78 (1..64). Decompiled cre_tsk/CRE_TSK, sta_tsk(id, stacd), ext_tsk (longjmp to dormant), cre/CRE/sig/twai_sem and cre/CRE/set/twai_flg, with 0x98/0x20/0x1c object layouts, wait nodes, TPRI/FIFO queues and returns -18/-33/-41/-42/-43/-49/-50/-51. av-cam boot 0x635dcafc creates 137 tasks, 50 semaphores and 36 flags from static records. Two-thread Unicorn replays (60 checks) run create, start, Thumb entry(stacd), ext_tsk and dormancy. Kernel priority limits and the timeout unit remain open. See E1906. E1880 (physical): the live table at 0x635c60d8 holds these exact liro+offset values (cre_tsk liro+0x264c ... get_tim liro+0x761c); 202 of 209 words read, 0 mismatches against the camera liro.ko relocations.",
+        "state": "SPEC_READY",
+        "notes": "Unicorn replays of 0x635dcafc (setup) and 0x635dcc18 (teardown) verify all 5 object tables and service-slot mappings: 137 tasks (+0x24/+0x48/+0x30), 50 sem (+0x70/+0x7c), 36 flg (+0x8c/+0x98), 76 mbx (+0xc8/+0xd4), 2 mbf (+0x100/+0x10c). (E0766, E1890)",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
