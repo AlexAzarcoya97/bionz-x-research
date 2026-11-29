@@ -11273,7 +11273,7 @@
         "page": "0xfcaaf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 reference is the unaligned word 0xfcaaf1ed (page 0xfcaaf000) at 0x63bd24b4, attributed to function 0x63bd2434 (size 116, ends at 0x63bd24a8). That address is not in a literal pool: it lies in the next function 0x63bd24a8 (size 92), whose decode from its prologue is push {r4,r5,r6,lr} at 0x63bd24a8, ldr r5 at 0x63bd24aa, ldr r4 at 0x63bd24ac, add r5,pc at 0x63bd24ae, mov r0,r5 at 0x63bd24b0, add r4,pc at 0x63bd24b2, then the 4-byte instruction at 0x63bd24b4 (bytes ed f1 aa fc), a BL. Phase 0 call_edge records it as a bl from 0x63bd24a8 to 0x63dbfe0c. The word is therefore the little-endian encoding of that BL, not an address. Not established: what 0x63dbfe0c does, and the purpose of function 0x63bd24a8.",
         "auto": {
           "domain": "9R"
         }
