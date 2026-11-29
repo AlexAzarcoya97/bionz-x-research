@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 376 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 377 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -402,6 +402,7 @@ Current knowledge:
 - **C265** `OFFLINE` The original geometry routine applies optional horizontal expansion and per-axis Q10 rounding to the rectangle. Positive inputs that exceed the reference width or recenter past the left edge reach distinct original report sites before the first output store. ([E2034](../evidence/2034-avcam-astra-rectangle-scaling-and-expansion.md))
 - **C266** `OFFLINE` The original exposure-bias writer preserves the raw bias and switch bytes and zero-extends the step into a word. The checker compares the signed bias, full step word and unsigned switch in that order. ([E2035](../evidence/2035-avcam-exposure-bias-fields-and-report-order.md))
 - **C267** `OFFLINE` Four preview-rate writers save independent request bytes as full words. Their original checkers compare all saved bits and render the first local diagnostic with signed decimal values. ([E2036](../evidence/2036-avcam-preview-frame-rate-setting-records.md))
+- **C268** `OFFLINE` The original panorama extent function rounds each row position to the nearest integer with ties away from zero. A separate native loop compacts inclusive ranges of four-word records. ([E2037](../evidence/2037-avcam-panorama-vertical-extent-and-four-word-records.md))
 
 Do not rely on:
 
@@ -423,7 +424,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (376 files)
+## Record index (377 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -804,4 +805,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2034](../evidence/2034-avcam-astra-rectangle-scaling-and-expansion.md) |  | Astra rectangle scaling and centered expansion |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected first-party index assigns exact instruction entry `0x63b34304` / Place the two scripts together under `PACKET`. From the repository root use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Optional trailing revisions add exact credit-ledger checks. |
 | [E2035](../evidence/2035-avcam-exposure-bias-fields-and-report-order.md) |  | Exposure bias, step and switch diagnostics |  | Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected index |
 | [E2036](../evidence/2036-avcam-preview-frame-rate-setting-records.md) |  | Preview frame-rate setting records |  | Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Additional local revisions can follow the index path. |
+| [E2037](../evidence/2037-avcam-panorama-vertical-extent-and-four-word-records.md) |  | Panorama vertical extent and four-word records |  | Copy both scripts under `PACKET`. From the repository root, provide the corrected SQLite index and two stock extractions. Use Unicorn 2.1.4 and Capstone 5.0.7. |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
