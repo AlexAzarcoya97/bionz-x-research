@@ -221,25 +221,28 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-29",
     latest=EvidenceRef(
-        evidence_id="E9215",
-        path="docs/evidence/9215-a6700-cp-peer-transport-and-upm-acks.md",
+        evidence_id="E9216",
+        path="docs/evidence/9216-a6700-cp-reply-chain-first-draw-and-framebuffer-capture.md",
         date="2026-11-29",
-        title="ILCE-6700 opt-in cp-peer transport: CP-side ring shadow, fire-and-forget upm acks, refused 0x928708F7 holds the updater cmd-4",
+        title="ILCE-6700 opt-in CP reply contracts unblock the whole cold-boot RPC chain; the first GPE draw executes and the first UI framebuffer is captured",
         demonstrated=(
-            "Observer-free sony-a6700 runs with the opt-in cp-peer model route the AP's bank-A ring DMA into a CP-side shadow "
-            "(the AP's own HIGH head/tail/flag stay 0, removing the loopback artifact), consume requests at slot(head) and "
-            "ack the stock upm notifies in order (0x92A208FC, 0x9092083F, 0x928708F7: unanswered async sends whose ack "
-            "status the AP ignores; 18 or 19 by the run's vCPU interleaving) with producer-only writes and a P17.4 doorbell. "
-            "The updater cmd-4 is not absent: it is ring idx 38, behind a refused second 0x928708F7 {0x0092015A,1,1,0} "
-            "(src 0x82c408ae) at idx 18 or 19; the AP stops at 61 outstanding requests and UART progress equals the "
-            "peer-off control. Static decodes cover the DMM "
-            "0x9061003C reply layout and tripwires, five IM_open re-opens that need no CP stub, and frame-loop gates 20-22."
+            "Observer-free sony-a6700 runs with five fail-closed, decode-backed stage-3 reply properties "
+            "(cp-dmm-reply, cp-opt-reply, cp-capid-reply, cp-capidtbl-reply, cp-seq-reply) walk the stock cold-boot "
+            "CP-bound RPC chain end to end: both E9215 freezes are decoded as av-cam.bin senders (a task notify and a "
+            "front/CA-key relay), the ring drains through the updater cmd-4 (gate cp-reply at guest 14.95 s), the "
+            "OptionInstall, capidtbl, table-transfer and HDMI-setup RPCs and the E9215-predicted DMM pool-1 allocs - "
+            "12 replies published, pulled and receive-acked, zero tripwires, UART progress unchanged against the "
+            "controls. The first GPE draw of any recorded run executes (draw #1 fill16 640x480 dst=0x38fb4100) and the "
+            "first framebuffer capture from a live guest returns all-zero bytes, which fit both a drawn transparent "
+            "clear and untouched DRAM (the receipt does not distinguish them)."
         ),
         boundary=(
-            "The stage-3 cmd-4 reply {4,0} is compiled but unexercised, the idx-19 message is undecoded, the DMM reply is "
-            "not implemented, there is no UI frame and no real CP behaviour is observed (acks are model decisions per "
-            "exact-match allow-list entry). Progress with cp-stub and pciedma but without cp-peer is the AP answering "
-            "itself and is not CP progress. The model has no C unit test."
+            "The first frame is not visible content: the captured all-zero bytes fit both a drawn transparent clear "
+            "and untouched DRAM, and the ring freezes again at 0x9281074E (av-cam osdTrans 0x2001, decoded but "
+            "unanswered) after exactly one draw - an icdt handle resolve and the AP-to-CP transfer follow before "
+            "any content. Every reply value the AP does not validate is a labelled [A] constant; the real CP's "
+            "behaviour for all answered requests is unobserved. Progress with cp-stub and pciedma but without "
+            "cp-peer is the AP answering itself and is not CP progress."
         ),
         tier="OFFLINE EMULATION + STATIC ANALYSIS (QEMU, camera-derived inputs)",
     ),
@@ -1079,10 +1082,10 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=3065,
+        test_count=3206,
         recorded_at="2026-11-29",
-        evidence_id="E9215",
-        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 3065 run, 367 skipped)",
+        evidence_id="E9216",
+        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 3206 run, 380 skipped)",
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1218,10 +1221,10 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     ),
     DailyTestPoint(
         "2026-11-29",
-        3065,
-        166,
-        "E9215",
-        "a6700 cp-peer transport, upm acks and framebuffer dump tool",
+        3206,
+        307,
+        "E9216",
+        "a6700 CP reply chain to the first GPE draw, framebuffer capture, cp reply property tests",
     ),
 )
 

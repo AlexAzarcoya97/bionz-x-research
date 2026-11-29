@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="844" viewBox="0 0 920 844" role="img" aria-labelledby="title desc">
-<title id="title">Automated Test Suite Growth — 2026-10-18 to 2026-11-29 (3,065 passing)</title>
-<desc id="desc">Daily cumulative test suite growth across 34 days from 204 tests on 2026-10-18 to 3,065 tests on 2026-11-29. Bounded offline and hardware checks, not a firmware compatibility percentage.</desc>
+<title id="title">Automated Test Suite Growth — 2026-10-18 to 2026-11-29 (3,206 passing)</title>
+<desc id="desc">Daily cumulative test suite growth across 34 days from 204 tests on 2026-10-18 to 3,206 tests on 2026-11-29. Bounded offline and hardware checks, not a firmware compatibility percentage.</desc>
 <defs>
   <linearGradient id="tg-area-grad" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0%" stop-color="#2ea043" stop-opacity="0.42" />
@@ -66,17 +66,17 @@
 <rect x="694.352" y="22" width="201.648" height="24" rx="12" fill="#1c222b" stroke="#30363d" stroke-width="1" />
 <circle cx="707.352" cy="34" r="6.5" fill="#3fb950" opacity="0.2" />
 <circle cx="707.352" cy="34" r="3.5" fill="#3fb950" />
-<text x="885" y="37.5" fill="#f0f6fc" font-size="10" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2026-11-29 | 3,065 PASSING</text>
+<text x="885" y="37.5" fill="#f0f6fc" font-size="10" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2026-11-29 | 3,206 PASSING</text>
 <rect x="24" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
 <rect x="25" y="71" width="162" height="3" rx="1.5" fill="#3fb950" />
 <text x="36" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">CURRENT SUITE</text>
-<text x="36" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">3,065</text>
-<text x="36" y="129" fill="#3fb950" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">+166 today · E9215</text>
+<text x="36" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">3,206</text>
+<text x="36" y="129" fill="#3fb950" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">+307 today · E9216</text>
 <rect x="201" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
 <rect x="202" y="71" width="162" height="3" rx="1.5" fill="#39c5cf" />
 <text x="213" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">NET EXPANSION</text>
-<text x="213" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+2,861</text>
-<text x="213" y="129" fill="#39c5cf" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">204 -&gt; 3,065 (34d)</text>
+<text x="213" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+3,002</text>
+<text x="213" y="129" fill="#39c5cf" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">204 -&gt; 3,206 (34d)</text>
 <rect x="378" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
 <rect x="379" y="71" width="162" height="3" rx="1.5" fill="#bc8cff" />
 <text x="390" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">PEAK DAY SURGE</text>
@@ -85,13 +85,13 @@
 <rect x="555" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
 <rect x="556" y="71" width="162" height="3" rx="1.5" fill="#f0883e" />
 <text x="567" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">7-DAY VELOCITY</text>
-<text x="567" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+1,338</text>
-<text x="567" y="129" fill="#f0883e" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">avg +191.1/d · Nov 08-14</text>
+<text x="567" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+1,479</text>
+<text x="567" y="129" fill="#f0883e" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">avg +211.3/d · Nov 08-14</text>
 <rect x="732" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
 <rect x="733" y="71" width="162" height="3" rx="1.5" fill="#58a6ff" />
 <text x="744" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">ACTIVE CADENCE</text>
 <text x="744" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">26 / 34d</text>
-<text x="744" y="129" fill="#58a6ff" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">E9215 evidence track</text>
+<text x="744" y="129" fill="#58a6ff" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">E9216 evidence track</text>
 <rect x="24" y="154" width="872" height="376" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
 <text x="40" y="176" fill="#f0f6fc" font-size="12" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Cumulative Test Trajectory &amp; Daily Additions</text>
 <text x="40" y="192" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Smooth monotone curve (left axis) · daily net delta bars (lower band) · 3 project phases</text>
@@ -178,10 +178,10 @@
 <rect x="808.735" y="459.463" width="16" height="10.5371" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
 <rect x="832.441" y="384" width="16" height="86" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
 <text x="840.441" y="379" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+808</text>
-<rect x="856.147" y="452.332" width="16" height="17.6683" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
-<text x="864.147" y="447.332" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+166</text>
-<path d="M 81.85 456.40 C 89.75 453.58, 97.66 449.04, 105.56 447.93 C 113.46 446.83, 121.36 445.87, 129.26 445.87 C 137.17 445.87, 145.07 445.87, 152.97 445.87 C 160.87 445.87, 168.77 445.87, 176.68 445.87 C 184.58 445.87, 192.48 445.87, 200.38 445.87 C 208.28 445.87, 216.19 440.27, 224.09 440.27 C 231.99 440.27, 239.89 440.27, 247.79 440.27 C 255.70 440.27, 263.60 440.27, 271.50 440.27 C 279.40 440.27, 287.30 439.06, 295.21 438.80 C 303.11 438.54, 311.01 438.46, 318.91 438.27 C 326.81 438.07, 334.72 437.60, 342.62 437.60 C 350.52 437.60, 358.42 437.60, 366.32 437.60 C 374.23 437.60, 382.13 437.60, 390.03 437.60 C 397.93 437.60, 405.83 437.60, 413.74 437.60 C 421.64 437.60, 429.54 437.01, 437.44 436.80 C 445.34 436.59, 453.25 436.56, 461.15 436.27 C 469.05 435.97, 476.95 434.08, 484.85 433.60 C 492.75 433.12, 500.66 432.77, 508.56 432.60 C 516.46 432.43, 524.36 432.46, 532.26 432.27 C 540.17 432.07, 548.07 430.29, 555.97 430.07 C 563.87 429.84, 571.77 429.92, 579.68 429.67 C 587.58 429.41, 595.48 421.00, 603.38 418.13 C 611.28 415.26, 619.19 414.96, 627.09 411.27 C 634.99 407.57, 642.89 388.56, 650.79 382.53 C 658.70 376.50, 666.60 373.93, 674.50 369.33 C 682.40 364.73, 690.30 359.08, 698.21 354.87 C 706.11 350.66, 714.01 344.01, 721.91 343.67 C 729.81 343.33, 737.72 343.20, 745.62 343.13 C 753.52 343.06, 761.42 343.09, 769.32 343.00 C 777.23 342.91, 785.13 339.26, 793.03 337.20 C 800.93 335.14, 808.83 334.52, 816.74 330.60 C 824.64 326.68, 832.54 282.85, 840.44 276.73 C 848.34 270.61, 856.25 269.36, 864.15 265.67 L 864.15 470.00 L 81.85 470.00 Z" fill="url(#tg-area-grad)" />
-<path d="M 81.85 456.40 C 89.75 453.58, 97.66 449.04, 105.56 447.93 C 113.46 446.83, 121.36 445.87, 129.26 445.87 C 137.17 445.87, 145.07 445.87, 152.97 445.87 C 160.87 445.87, 168.77 445.87, 176.68 445.87 C 184.58 445.87, 192.48 445.87, 200.38 445.87 C 208.28 445.87, 216.19 440.27, 224.09 440.27 C 231.99 440.27, 239.89 440.27, 247.79 440.27 C 255.70 440.27, 263.60 440.27, 271.50 440.27 C 279.40 440.27, 287.30 439.06, 295.21 438.80 C 303.11 438.54, 311.01 438.46, 318.91 438.27 C 326.81 438.07, 334.72 437.60, 342.62 437.60 C 350.52 437.60, 358.42 437.60, 366.32 437.60 C 374.23 437.60, 382.13 437.60, 390.03 437.60 C 397.93 437.60, 405.83 437.60, 413.74 437.60 C 421.64 437.60, 429.54 437.01, 437.44 436.80 C 445.34 436.59, 453.25 436.56, 461.15 436.27 C 469.05 435.97, 476.95 434.08, 484.85 433.60 C 492.75 433.12, 500.66 432.77, 508.56 432.60 C 516.46 432.43, 524.36 432.46, 532.26 432.27 C 540.17 432.07, 548.07 430.29, 555.97 430.07 C 563.87 429.84, 571.77 429.92, 579.68 429.67 C 587.58 429.41, 595.48 421.00, 603.38 418.13 C 611.28 415.26, 619.19 414.96, 627.09 411.27 C 634.99 407.57, 642.89 388.56, 650.79 382.53 C 658.70 376.50, 666.60 373.93, 674.50 369.33 C 682.40 364.73, 690.30 359.08, 698.21 354.87 C 706.11 350.66, 714.01 344.01, 721.91 343.67 C 729.81 343.33, 737.72 343.20, 745.62 343.13 C 753.52 343.06, 761.42 343.09, 769.32 343.00 C 777.23 342.91, 785.13 339.26, 793.03 337.20 C 800.93 335.14, 808.83 334.52, 816.74 330.60 C 824.64 326.68, 832.54 282.85, 840.44 276.73 C 848.34 270.61, 856.25 269.36, 864.15 265.67" fill="none" stroke="url(#tg-line-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#tg-glow)" />
+<rect x="856.147" y="437.324" width="16" height="32.6757" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
+<text x="864.147" y="432.324" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+307</text>
+<path d="M 81.85 456.40 C 89.75 453.58, 97.66 449.04, 105.56 447.93 C 113.46 446.83, 121.36 445.87, 129.26 445.87 C 137.17 445.87, 145.07 445.87, 152.97 445.87 C 160.87 445.87, 168.77 445.87, 176.68 445.87 C 184.58 445.87, 192.48 445.87, 200.38 445.87 C 208.28 445.87, 216.19 440.27, 224.09 440.27 C 231.99 440.27, 239.89 440.27, 247.79 440.27 C 255.70 440.27, 263.60 440.27, 271.50 440.27 C 279.40 440.27, 287.30 439.06, 295.21 438.80 C 303.11 438.54, 311.01 438.46, 318.91 438.27 C 326.81 438.07, 334.72 437.60, 342.62 437.60 C 350.52 437.60, 358.42 437.60, 366.32 437.60 C 374.23 437.60, 382.13 437.60, 390.03 437.60 C 397.93 437.60, 405.83 437.60, 413.74 437.60 C 421.64 437.60, 429.54 437.01, 437.44 436.80 C 445.34 436.59, 453.25 436.56, 461.15 436.27 C 469.05 435.97, 476.95 434.08, 484.85 433.60 C 492.75 433.12, 500.66 432.77, 508.56 432.60 C 516.46 432.43, 524.36 432.46, 532.26 432.27 C 540.17 432.07, 548.07 430.29, 555.97 430.07 C 563.87 429.84, 571.77 429.92, 579.68 429.67 C 587.58 429.41, 595.48 421.00, 603.38 418.13 C 611.28 415.26, 619.19 414.96, 627.09 411.27 C 634.99 407.57, 642.89 388.56, 650.79 382.53 C 658.70 376.50, 666.60 373.93, 674.50 369.33 C 682.40 364.73, 690.30 359.08, 698.21 354.87 C 706.11 350.66, 714.01 344.01, 721.91 343.67 C 729.81 343.33, 737.72 343.20, 745.62 343.13 C 753.52 343.06, 761.42 343.09, 769.32 343.00 C 777.23 342.91, 785.13 339.26, 793.03 337.20 C 800.93 335.14, 808.83 334.52, 816.74 330.60 C 824.64 326.68, 832.54 286.62, 840.44 276.73 C 848.34 266.85, 856.25 263.09, 864.15 256.27 L 864.15 470.00 L 81.85 470.00 Z" fill="url(#tg-area-grad)" />
+<path d="M 81.85 456.40 C 89.75 453.58, 97.66 449.04, 105.56 447.93 C 113.46 446.83, 121.36 445.87, 129.26 445.87 C 137.17 445.87, 145.07 445.87, 152.97 445.87 C 160.87 445.87, 168.77 445.87, 176.68 445.87 C 184.58 445.87, 192.48 445.87, 200.38 445.87 C 208.28 445.87, 216.19 440.27, 224.09 440.27 C 231.99 440.27, 239.89 440.27, 247.79 440.27 C 255.70 440.27, 263.60 440.27, 271.50 440.27 C 279.40 440.27, 287.30 439.06, 295.21 438.80 C 303.11 438.54, 311.01 438.46, 318.91 438.27 C 326.81 438.07, 334.72 437.60, 342.62 437.60 C 350.52 437.60, 358.42 437.60, 366.32 437.60 C 374.23 437.60, 382.13 437.60, 390.03 437.60 C 397.93 437.60, 405.83 437.60, 413.74 437.60 C 421.64 437.60, 429.54 437.01, 437.44 436.80 C 445.34 436.59, 453.25 436.56, 461.15 436.27 C 469.05 435.97, 476.95 434.08, 484.85 433.60 C 492.75 433.12, 500.66 432.77, 508.56 432.60 C 516.46 432.43, 524.36 432.46, 532.26 432.27 C 540.17 432.07, 548.07 430.29, 555.97 430.07 C 563.87 429.84, 571.77 429.92, 579.68 429.67 C 587.58 429.41, 595.48 421.00, 603.38 418.13 C 611.28 415.26, 619.19 414.96, 627.09 411.27 C 634.99 407.57, 642.89 388.56, 650.79 382.53 C 658.70 376.50, 666.60 373.93, 674.50 369.33 C 682.40 364.73, 690.30 359.08, 698.21 354.87 C 706.11 350.66, 714.01 344.01, 721.91 343.67 C 729.81 343.33, 737.72 343.20, 745.62 343.13 C 753.52 343.06, 761.42 343.09, 769.32 343.00 C 777.23 342.91, 785.13 339.26, 793.03 337.20 C 800.93 335.14, 808.83 334.52, 816.74 330.60 C 824.64 326.68, 832.54 286.62, 840.44 276.73 C 848.34 266.85, 856.25 263.09, 864.15 256.27" fill="none" stroke="url(#tg-line-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#tg-glow)" />
 <circle cx="81.8529" cy="456.4" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
 <circle cx="105.559" cy="447.933" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
 <circle cx="129.265" cy="445.867" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
@@ -215,8 +215,8 @@
 <circle cx="793.029" cy="337.2" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
 <circle cx="816.735" cy="330.6" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
 <circle cx="840.441" cy="276.733" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="864.147" cy="265.667" r="9" fill="#3fb950" opacity="0.22" />
-<circle cx="864.147" cy="265.667" r="4.8" fill="#3fb950" stroke="#0d1117" stroke-width="2" />
+<circle cx="864.147" cy="256.267" r="9" fill="#3fb950" opacity="0.22" />
+<circle cx="864.147" cy="256.267" r="4.8" fill="#3fb950" stroke="#0d1117" stroke-width="2" />
 <text x="81.8529" y="431.4" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">204</text>
 <text x="224.088" y="428.267" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">446</text>
 <text x="437.441" y="424.8" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">498</text>
@@ -228,8 +228,8 @@
 <text x="656.5" y="371.333" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,510</text>
 <line x1="693.206" y1="354.867" x2="683.206" y2="357.867" stroke="#8b949e" stroke-width="0.9" opacity="0.7" />
 <text x="680.206" y="359.867" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,727</text>
-<rect x="802.147" y="252.667" width="48" height="18" rx="5" fill="#2ea043" stroke="#3fb950" stroke-width="1" />
-<text x="826.147" y="264.867" fill="#ffffff" font-size="8.8" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">3,065</text>
+<rect x="802.147" y="243.267" width="48" height="18" rx="5" fill="#2ea043" stroke="#3fb950" stroke-width="1" />
+<text x="826.147" y="255.467" fill="#ffffff" font-size="8.8" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">3,206</text>
 <line x1="401.882" y1="470" x2="401.882" y2="496" stroke="#30363d" stroke-width="1" />
 <line x1="81.8529" y1="470" x2="81.8529" y2="474" stroke="#30363d" stroke-width="1" />
 <text x="81.8529" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">18</text>
@@ -347,7 +347,7 @@
 <rect x="940" y="595" width="26" height="12" rx="3" fill="#f0883e" />
 <rect x="970" y="595" width="26" height="12" rx="3" fill="#f0883e" />
 <rect x="1000" y="595" width="26" height="12" rx="3" fill="#bc8cff" />
-<rect x="1030" y="595" width="26" height="12" rx="3" fill="#3fb950" />
+<rect x="1030" y="595" width="26" height="12" rx="3" fill="#bc8cff" />
 <rect x="40" y="617" width="201" height="18" rx="4" fill="#21262d" />
 <text x="48" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">DATE</text>
 <text x="132" y="629" fill="#8b949e" font-size="7.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">TOTAL</text>
@@ -493,6 +493,6 @@
 <text x="823" y="770" fill="#3fb950" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+168</text>
 <text x="872" y="770" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0510</text>
 <text x="24" y="822" fill="#9da7b3" font-size="8.6" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Source: tools/research/a6400_status_data.py (DAILY_TEST_HISTORY) · Git history &amp; docs/evidence/E0001-E0510</text>
-<text x="896" y="822" fill="#9da7b3" font-size="8.6" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">Deterministic stdlib SVG · 3,065 total tests</text>
+<text x="896" y="822" fill="#9da7b3" font-size="8.6" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">Deterministic stdlib SVG · 3,206 total tests</text>
 </g>
 </svg>

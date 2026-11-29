@@ -31,14 +31,24 @@ and changes no guest state.
    held "No GPE draw has executed in any recorded run: draw # count is 0" for every
    prior receipt; this run reaches the frame loop's `App::draw` and its
    `drawFramebuffer` first submission through the fail-closed `gpe-draw` model.
-3. [O] **The first UI framebuffer is captured from the live guest**: HMP
-   `pmemsave 0x438fb4100 614400` (RAM base + the draw's destination PA, guest time
-   15.21 s, raw SHA-256 `34c69899504b36f13e8b22120cf0fd894e61fcd6b046fb8535b79cc491fa3b3f`)
-   returns 614,400 bytes that convert to a 640x480 RGBA4444 PNG. The frame is
-   **all-zero: the first draw is the transparent clear** of the DMM MA unit `0x403`
-   surface (fill16 colour word 0x0000), the same first-frame boundary the a6400 L3
-   path recorded in E0657 - the surface exists and is drawn by guest code, visible
-   UI content needs the next gates (section 9).
+3. [I] **The first UI framebuffer is captured from the live guest**: HMP
+   `pmemsave 0x438fb4100 614400` (RAM base + the draw's destination PA; the
+   receipt's `guest_time_s=15.21` is the newest UART timestamp at capture, a
+   lower bound - the UART goes quiet at the freeze, so the capture itself
+   happened later at the same rate) returns 614,400 bytes that convert to a
+   640x480 RGBA4444 PNG, raw SHA-256
+   `34c69899504b36f13e8b22120cf0fd894e61fcd6b046fb8535b79cc491fa3b3f`.
+   The bytes are **all zero**. Two readings fit them - the `fill16` drew its
+   zero colour word (a transparent clear, the same first-frame boundary the
+   a6400 L3 path recorded in E0657), or the surface was never written and the
+   zeros are untouched DRAM; the receipt does not distinguish the two, and
+   [I] the draw line plus the transparent-clear pattern favours the first.
+   A capture tool that records the draw count at capture time (or a later
+   non-zero draw) would settle it; the bytes alone do not. [I] The draw's
+   `dst=0x38fb4100` is the DMM MA unit `0x403` surface slot per the
+   `grm::FrameBuffer::initialize(0x403, 0x100)` path of `display-output-path.md`
+   2.2 - the exact slot identity and the format mapping are not runtime-proven
+   (section 10).
 4. [O] The arrival-snapshot diagnostic settles the E9215 open boundary empirically:
    **zero `PAYLOAD CHANGED AFTER ARRIVAL` lines** in `run-cp-arr1` (80 arrivals,
    byte-compare at DMA-arrival vs classify time) - the refused idx-19 request
@@ -46,11 +56,11 @@ and changes no guest state.
    `0x902808AD` (36 B, `w0=0x101`) were **sent exactly as read**; the "payload
    modified after the descriptor DMA" reading is refuted, and their senders are
    decoded statically instead (both in av-cam.bin, section 4).
-5. The cmd-4, DMM pool-1, OPT and capid reply paths that E9215 left
-   "compiled, not exercised" are now exercised: the `cp-reply` gate is reached at
-   guest 14.95 s, and `replied DMM alloc #0/#1` delivers the E9215 3.8 layout
-   (tags `0x13/0x14`, handles `0x8001/0x8002`) that the appFw
-   `mpr::dmac::memcpy2` sender validates (`reply[0]/reply[1]`).
+5. The E9215 state "cmd-4 reply compiled but unexercised, DMM reply not
+   implemented" is closed: the `cp-reply` gate is reached at guest 14.95 s
+   (cmd-4 replied twice and absorbed), and `replied DMM alloc #0/#1` delivers
+   the E9215 3.8 layout (tags `0x13/0x14`, handles `0x8001/0x8002`) that the
+   appFw `mpr::dmac::memcpy2` sender validates (`reply[0]/reply[1]`).
 
 ## 2. Inputs and identities
 
@@ -59,8 +69,8 @@ and changes no guest state.
 | `emmc-full-live2.img` (qcow2 backing file of every run) | `155f0afe2646ac35181f2268d7426c4f5a6b94e77afc3b7bdd1a51d07f7abea8` |
 | `run/fat/Backup.bin` (stock, `AppConfig.so`) | `63a1f044ff435c8cf8401233ec93828c19fd846676ec833b1a4c3215f8a25823` |
 | `usr_full/lib/appFw.so` (all static decodes) | `e65fd595052be5d0e98ce8000dfcb94f90a2f8309de70ef140375052009b0ef3` |
-| `usr_full/lib/libmpr.so` (capid/capidtbl/ADF decodes) | `95756ae200eb99d` (prefix; full value in `cp-9004015e-decode.md` 1) |
-| `usr_full/lib/libInfraOptionInstall.so` | recorded in `cp-refused-heads-decode.md` 1 |
+| `usr_full/lib/libmpr.so` (capid/capidtbl/ADF decodes) | `95756ae25a7ca0fbf226918cba37409e0b8c619d28fba8a11e3c73c4800eb99d` |
+| `usr_full/lib/libInfraOptionInstall.so` (OPT decode) | `f56991d06bc966aa06287ed3867fcf68d686b9398cb03fb22f73cdf7061c6bbb` |
 | `av-cam.bin` (LIRO image; idx-19/20 senders) | `d31bdf03e736da47a1195170e8a72a00a3559ee594ac99799e070d5fa30080ad` |
 
 QEMU binaries (one row per receipt group; `summary.json` carries the full SHA and
@@ -73,6 +83,16 @@ command):
 | `run-cp-capid1` | `1c125319d1154dcb...` | `cp-capid-reply` incl. the attach-bound fix |
 | `run-cp-capidtbl1` | `a96dd84136f66908...` | `cp-capidtbl-reply` |
 | `run-cp-seq1`, `run-cp-seq-cap1` | `cab8a46cd1876bf9...` | `cp-seq-reply` + the src-0 tripwire |
+| `run-cp-seq-final2` | `3e0d795b80605777...` | **the committed-source binary**: the full chain, draw #1 and the `0x9281074E` freeze reproduce on it (346 s wall, exit 0, UART end-marker at guest 172 s) |
+
+Pace note [O]: run-to-run `-smp 4` interleaving decides how early the head
+freezes.  `run-cp-seq-final` (the first attempt with the committed binary)
+hit an interleaving with **no early refusal** (0 refused at head 41, the ring
+empty): every sender kept its ack/reply, all threads stayed busy and the
+virtual clock crawled (~25 guest s in 120 s wall).  `run-cp-seq-final2`
+reached the same milestone markers and then the `0x9281074E` freeze, after
+which the boot completed to the standard end-marker.  Neither state is a
+regression; the receipts differ only in interleaving and wall pace.
 
 Working notes (static, git-ignored provenance): `cp-refused-heads-decode.md`,
 `cp-unresolved-idx19-20-decode.md`, `cp-9004015e-decode.md`,
@@ -110,7 +130,9 @@ python3 -m tools.research.a6700_fbdump capture \
 ## 4. Decoded contracts the properties implement (all exact-match, fail-closed)
 
 Every property requires `cp-peer=on`, is stage-3 only, keeps the flag-off
-behaviour byte-identical (generic `destination not in the allow-list` refusal),
+behaviour byte-identical (each destination keeps the refusal it had before the
+property: the generic `destination not in the allow-list` text, or the named
+DMM `reply is a separate opt-in, not modelled` line E9215 recorded),
 publishes through the single existing CP->AP publisher (descriptor at
 slot(cp_tail), tail `+0x2004`, flag `+0x3CE8`, doorbell P17.4, payload pool via
 bank-B pull), and refuses every undecoded shape as a visible tripwire with no ack.
@@ -143,6 +165,7 @@ and `0x902808AD` len 36 with the relay id `+0x20` in
 | `run-cp-capidtbl1` (t=355 s) | CAPIDTBL op 1 (echo `0x3ff`), CAPID `0x1002` | idx 53 `0x92840747` (ADF) |
 | `run-cp-seq1` (t=172 s) | SEQ R1, SEQ R2, **DMM alloc #0/#1**; 12/12 absorbed, 0 trips; **draw #1** | idx 59 `0x9281074E` (len 8, `w0=0x00002001`) |
 | `run-cp-seq-cap1` (t>=15.2 s capture) | same chain; live `pmemsave` capture of the drawn surface | same |
+| `run-cp-seq-final2` (committed-source binary, 346 s wall, exit 0) | the whole chain again: 8 replies, 12/12 absorbed, 0 trips, `draw #1` `dst=0x38fb4100`, UART to the standard end-marker at guest 172 s | idx 59 `0x9281074E` (identical) |
 
 Decisive lines (`run-cp-seq1/model.log`):
 
@@ -202,14 +225,15 @@ clear**, and the capture is the first a6700 guest framebuffer evidence tying a
 
 ## 8. Model, tests, and failures kept
 
-- The uncommitted `sony-a6700.c` change of E9215 (the cp-peer transport) is
-  unchanged underneath; this record's properties are additive to it.
+- The cp-peer transport change of E9215 (committed together with this record)
+  is unchanged underneath; this record's properties are additive to it.
 - Source-level test suites pin every contract: `tests/test_a6700_cp_dmm_reply.py`
-  (12), `test_a6700_cp_opt_reply.py` (17), `test_a6700_cp_capid_reply.py` (20),
-  `test_a6700_cp_capidtbl_reply.py` (24), `test_a6700_cp_seq_reply.py` (26),
-  plus `tests/test_a6700_fbdump.py` and the existing gates/run/preflight suites:
-  159/159 OK under `~/qemu-a6700-build/venv/bin/python`. The full offline suite
-  runs after the upstream merge in the same change.
+  (15), `test_a6700_cp_opt_reply.py` (17), `test_a6700_cp_capid_reply.py` (20),
+  `test_a6700_cp_capidtbl_reply.py` (24), `test_a6700_cp_seq_reply.py` (24) -
+  100 property tests, 140 with the fbdump and gates modules - all OK under
+  `~/qemu-a6700-build/venv/bin/python`. The full offline suite after the
+  upstream merge is green: **3206 tests, OK, 380 skipped**
+  (`python -m unittest discover -s tests -q`, 2026-11-29).
 - Failures kept: the scanner of the first decode round missed both av-cam
   senders (movz/movk pairing predicate too narrow; high-half-first constructions)
   and `0x9004015E` (low-half-first with `movk`), which is why the census method
@@ -225,17 +249,25 @@ clear**, and the capture is the first a6700 guest framebuffer evidence tying a
 `dst=0x9281074E len=8 src=0x828061cd w0=0x00002001 w1=0` (`run-cp-seq1`: only
 this request plus allow-listed `0x92B4086F` traffic behind it). Exactly one GPE
 draw (the clear) has executed; the frame loop does not continue past it until
-this RPC is answered. The sender decode is in progress
-(`cp-9281074e-decode.md`, git-ignored working note).
+this RPC is answered. The sender is decoded in the working note
+`cp-9281074e-decode.md` (git-ignored provenance): av-cam
+`osdTrans::OsdTransferMsgCtrl`, cmd `0x2001` a **reply-wait** whose reply only
+needs `u32[+0x08]` (an [I] CP-side DMM handle of the OSD destination buffer;
+the suggested [A] value is `0x8001`), on the OSD swap path that repeats per
+frame; cmd `0x2002` is fire-and-forget from the fixed src `0x8280074D`.
+Answering it moves the freeze, not the picture: `interchip_transfer_async`
+(local flag `0x27`), then icdt's `0x9061003C` type `0x2a` handle resolve, then
+the pciedma AP-to-CP transfer follow before any visible content.
 
 Next boundaries, in order:
 
-1. Decode and answer `0x9281074E` (likely another `send_and_wait`-style RPC;
-   `w0=0x00002001` suggests a sub-command word) so the frame loop proceeds past
-   the clear.
-2. Repeat the live capture after visible content appears (the same
-   `--snapshot-at` + `a6700_fbdump capture` flow; the `0x38fb4100` slot and its
-   double-buffered sibling are both candidates - capture both).
+1. Answer `0x2001` (opt-in `cp-osd-reply` row with the decoded contract) and
+   model the icdt handle resolve and the AP-to-CP transfer it gates, so the
+   OSD swap path runs per frame.
+2. Improve the capture receipt so the zero-fill vs untouched-DRAM question is
+   settled: record the draw count / last `model.log` line in the capture JSON
+   (a tool change to `a6700_fbdump.py`), then repeat the live capture after
+   visible content appears (both unit-0x403 slots are candidates).
 3. The DMM pool-1 half is now allocated on the CP side of the model; the
    voice-guidance ADF sub-commands (`0x0329`/`0x0342`, DMM-coupled) and the
    data-returning commands of `cp-seq-rpc-family-decode.md` 9.2 stay REFUSE-KEEP
