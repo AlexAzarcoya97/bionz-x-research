@@ -2390,6 +2390,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock Picture Effect writer and checker select an option for ten of the 256 raw selectors. With the selector held equal, the other 246 skip the option comparison. The toy camera path separately checks its shade byte."
 evidence = ["E2020"]
+
+[[claim]]
 id = "C974"
 entities = ["qemu.board"]
 status = "verified-offline"
@@ -3249,6 +3251,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The iris filename builder can concatenate two independent labels. Four prepared keys select Mon, Scan, Lock or Cap. Mode-byte values 3 through 6 separately select the four lowercase bracketed labels."
 evidence = ["E2144"]
+
+[[claim]]
 id = "C378"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -3261,6 +3265,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original coordinate-pair preparation reproduces inactive, cached and scaled shape paths. Its sibling verifies when a cached reference is published and which mode changes the local latch."
 evidence = ["E2148"]
+
+[[claim]]
 id = "C377"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"

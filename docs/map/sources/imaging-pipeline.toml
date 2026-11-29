@@ -1712,6 +1712,8 @@ entities = ["img.fc-attributes"]
 status = "verified-offline"
 text = "Five original complemental-person diagnostic formats return through the native reporter. One contains an embedded newline and is absent from the printable-string index. Two incoming callback paths remain open."
 evidence = ["E2143"]
+
+[[claim]]
 id = "C260"
 entities = ["img.cc-lut"]
 status = "verified-offline"
@@ -1724,6 +1726,8 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The original coordinate-pair preparation reproduces inactive, cached and scaled shape paths. Its sibling verifies when a cached reference is published and which mode changes the local latch."
 evidence = ["E2148"]
+
+[[claim]]
 id = "C259"
 entities = ["img.fc-region-geometry"]
 status = "verified-offline"
