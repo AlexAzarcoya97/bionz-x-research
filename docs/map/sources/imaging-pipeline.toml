@@ -370,6 +370,9 @@ records = [
   "E2314",
   "E2315",
   "E2317",
+  "E2318",
+  "E2319",
+  "E2321",
 ]
 
 [[entity]]
@@ -2874,6 +2877,27 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The EC tone-curve routine performs a forward lookup, log-domain adjustment and inverse lookup. An override restores the input in the result record while the return register retains the computed value."
 evidence = ["E2317"]
+
+[[claim]]
+id = "C436"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Gamma preparation copies two 28-knot arrays and transfers typed fields. A separate native continuation selects four gamma values from the stock tables in mode three."
+evidence = ["E2318"]
+
+[[claim]]
+id = "C437"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The axis endpoint comparison uses both full-width intermediate values before the second halfword store. The packed extent helper calculates geometry for scale selectors two and four."
+evidence = ["E2319"]
+
+[[claim]]
+id = "C438"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The optical fit combines a base coordinate with a signed halfword from a second sample history. Its sample loop tests the result against strict signed bounds."
+evidence = ["E2321"]
 
 [[frontier]]
 id = "F01"

@@ -797,7 +797,8 @@
         "C423",
         "C432",
         "C434",
-        "C435"
+        "C435",
+        "C436"
       ],
       "inactive_claims": []
     },
@@ -918,7 +919,8 @@
         "C389",
         "C390",
         "C391",
-        "C392"
+        "C392",
+        "C438"
       ],
       "inactive_claims": []
     },
@@ -1058,7 +1060,8 @@
         "C380",
         "C382",
         "C388",
-        "C394"
+        "C394",
+        "C437"
       ],
       "inactive_claims": []
     },
@@ -2902,7 +2905,10 @@
         "C544",
         "C545",
         "C546",
-        "C548"
+        "C548",
+        "C549",
+        "C550",
+        "C552"
       ],
       "inactive_claims": [
         "R06",
@@ -20396,6 +20402,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2318": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C436",
+        "file": "2318-avcam-ec-gamma-parameter-transfer-and-bank-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C549",
+        "file": "2318-avcam-ec-gamma-parameter-transfer-and-bank-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2319": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C437",
+        "file": "2319-avcam-axis-endpoints-and-packed-image-extents.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C550",
+        "file": "2319-avcam-axis-endpoints-and-packed-image-extents.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2321": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C438",
+        "file": "2321-avcam-optical-fit-sample-coordinates-and-signed-bounds.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C552",
+        "file": "2321-avcam-optical-fit-sample-coordinates-and-signed-bounds.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -25836,6 +25890,18 @@
       "qemu-a6400"
     ],
     "2317-avcam-three-stage-ec-tone-curve-calculation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2318-avcam-ec-gamma-parameter-transfer-and-bank-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2319-avcam-axis-endpoints-and-packed-image-extents.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2321-avcam-optical-fit-sample-coordinates-and-signed-bounds.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
