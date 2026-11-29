@@ -1991,8 +1991,8 @@
       {
         "tag": "SND",
         "strings": 6,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The six [SND] strings are each pointed to from a 4-word record in a data table (pointer word locations, per Phase 0 string_pointer): 0x6450d744 -> \"[SND]SystemSoundSetPath\" (short name at 0x63e93301 \"sspath\", handler word 0x6360c441 = Thumb fn 0x6360c440); 0x6450d900 -> \"[SND]SystemSoundSetTable\" (short name at 0x63e9365f \"sstab\", handler word 0x6360c359 = Thumb fn 0x6360c358); 0x6450d954 -> \"[SND]SystemSoundRequest\" (short name at 0x63e93734 \"ssreq\", handler word 0x6360c4c1 = Thumb fn 0x6360c4c0); 0x6450d990 -> \"[SND]SystemSoundSetVol\" (short name at 0x63e937b6 \"ssvol\", handler word 0x6360c569 = Thumb fn 0x6360c568); 0x6450d9b4 -> \"[SND]SystemSoundSetNotify\" (short name at 0x63e937ed \"ssntfy\", handler word 0x6360c5f9 = Thumb fn 0x6360c5f8); 0x6450d9e4 -> \"[SND]SystemSoundRequestPin\" (short name at 0x63e93864 \"ssreqp\", handler word 0x6360dc35 = Thumb fn 0x6360dc34). In each record the word before the name points to a short string, the word after the handler word is 0x63ed8aa6 (not decoded), and the handler addresses are in Phase 0 functions of sizes 128..556 bytes (e.g. 0x6360c440, push {r4,r5,lr} at 0x6360c440). No code literal, PIC pair or MOVW/MOVT reference to the strings themselves was found by the scan of Phase 0 functions below 0x63e90000 and the table base was not located. Domain note: the strings name a SystemSound interface; the label \"handler\" for the third word of each record is only a description of a Thumb function pointer, not a proven role. Not established: what the table is used for, the meaning of the other record words, who walks the table, and what each handler does.",
         "auto": {
           "domain": "9R"
         }
@@ -2639,8 +2639,8 @@
       {
         "tag": "allocOutputArea",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f08de3 \"[allocOutputArea] Size over!: data[0x%08x] ram[0x%08x]: %s:%d\" is reached by one PIC pair found by capstone scan of Phase 0 functions below 0x63e90000: LDR r0,[pc,#0xb8] at 0x638bba16 (literal word 0x64d3c1 at 0x638bbad0) and ADD r0,pc at 0x638bba1e, inside function 0x638bb9c8. Preceding code: ADD.W ip,r2,r3 at 0x638bb9fe and ADD.W sb,ip,sl at 0x638bba06; SUBS r2,r2,r3 at 0x638bba0c and CMP sb,r2 at 0x638bba0e; BLE at 0x638bba10 skips the print when sb<=r2 (signed). Otherwise MOV.W r3,#0x1b8 at 0x638bba12 is stored as stack arg (STR r3,[sp] at 0x638bba18), r1=sb at 0x638bba1a, STR.W ip,[sp,#8] at 0x638bba20, r3 = PIC string 0x63f08e21 \"still_csl_ring_buff.cpp\" (LDR r3 at 0x638bba1c, literal 0x64d3f9 at 0x638bbad4, ADD r3,pc at 0x638bba24), then BL 0x638bb910 at 0x638bba26. This matches the format arguments data, ram, file name, line 0x1b8 (440). Not established: the meaning of the r4 structure fields, what data/ram sizes denote, the caller(s) of 0x638bb9c8, and the behavior of 0x638bb910 beyond its prologue.",
         "auto": {
           "domain": "9R"
         }
@@ -3242,8 +3242,8 @@
       {
         "tag": "ddls_stitch_set_flg",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f083ac \"[ddls_stitch_set_flg] ercd: 0x%08x\" is reached by one PIC pair found by capstone scan of Phase 0 functions below 0x63e90000 (no other hit by that scan): LDR r0,[pc,#0xc] at 0x638b888c (literal word 0x64fb1a at 0x638b889c) and ADD r0,pc at 0x638b888e, inside function 0x638b8878. Flow: push {r4,lr}; BL 0x635dd27c at 0x638b887c; r1=r4, r0=#0xe, BL 0x635dcf30 at 0x638b8884; MOV r1,r0 at 0x638b8888; CBZ r0 at 0x638b888a skips to pop at 0x638b8898 on zero; otherwise the string is the format and r1 (the BL 0x635dcf30 return value) is the ercd argument of the tail call B.W 0x638bb910 at 0x638b8894. So the string is an error print emitted when the call at 0x638b8884 returns non-zero. Not established: what 0x635dcf30 or 0x635dd27c do, what the stitch flag is, and the behavior of print helper 0x638bb910 beyond its prologue (push {r0-r3}; movs r1,#0x81; push {r4,r5,lr}; sub sp,#0x94). Callers of 0x638b8878 were not examined.",
         "auto": {
           "domain": "9R"
         }
@@ -4169,8 +4169,8 @@
       {
         "tag": "port",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f3df03 \"[AIF%d]dest err _dma_dest[port] = 0x%08X info->dest = 0x%08X\" is reached by one PIC pair found by capstone scan of Phase 0 functions below 0x63e90000: LDR r0,[pc,#0x28] at 0x639b128e (literal word 0x58cc6d at 0x639b12b8) and ADD r0,pc at 0x639b1292, inside function 0x639b1254 (push {r4,r5,r6,lr}). Flow: BL 0x639afdf8 at 0x639b125a; two BAD checks use \"[AIF%d]BAD startadrs 0x%08X\" (0x63f3ded0) and \"[AIF%d]BAD size 0x%08X\" (0x63f3deec) at 0x639b1264 and 0x639b1272 with r1=r4 and BL 0x63c154f4 at 0x639b1278 then return MVN r0,#7 at 0x639b127c. For the dest check: LDRB r2,[r3,r4] at 0x639b1286 (r3 = PIC base 0x6449514b), LDRB r3,[r6] at 0x639b1288, CMP r2,r3 at 0x639b128a; BEQ at 0x639b128c skips to 0x639b129e when equal; otherwise r0 = this string, r1 = r4 (MOV at 0x639b1290), BL 0x63c154f4 at 0x639b1294 (the stub log helper). So it is a mismatch diagnostic in what appears to be an AIF DMA-parameter validation function; AIF is the prefix of the format string itself. Not established: what AIF denotes, what r4/r6 are, the table at 0x6449514b, the callers of 0x639b1254 (Phase 0 call edge from 0x639b0500 site 0x639b051a was not decoded), the actual values printed (the stub helper discards them), and the code at 0x639b129e.",
         "auto": {
           "domain": "9R"
         }
