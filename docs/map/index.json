@@ -2895,7 +2895,8 @@
         "C540",
         "C541",
         "C542",
-        "C543"
+        "C543",
+        "C544"
       ],
       "inactive_claims": [
         "R06",
@@ -20332,6 +20333,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2313": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C544",
+        "file": "2313-avcam-still-jpeg-quantizer-native-adjustment.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -25758,6 +25768,9 @@
     ],
     "2312-avcam-white-balance-history-and-q8-reduction.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2313-avcam-still-jpeg-quantizer-native-adjustment.md": [
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [

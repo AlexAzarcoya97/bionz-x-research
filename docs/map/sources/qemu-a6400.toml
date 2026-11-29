@@ -651,6 +651,7 @@ records = [
   "E0797",
   "E2311",
   "E2312",
+  "E2313",
 ]
 
 [[entity]]
@@ -4606,6 +4607,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The white-balance calculation combines two weighted sample pairs with a four-lane history and reduces the result to output bytes."
 evidence = ["E2312"]
+
+[[claim]]
+id = "C544"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The still-JPEG quantizer derives a target size from supported image dimensions and adjusts its state against the measured size."
+evidence = ["E2313"]
 
 [[frontier]]
 id = "F01"
