@@ -545,6 +545,7 @@ snapshot or its recorded test count.
 | [E2288](2288-avcam-cap-coring-halfword-adjustment-and-interpolation.md) | 2026-11-29 | CAP coring halfword adjustment and interpolation |
 | [E2289](2289-avcam-bgm-timestamp-generation-and-conversion.md) | 2026-11-29 | Background-music timestamp construction and conversion |
 | [E2295](2295-avcam-high-resolution-exposure-ratios-and-codes.md) | 2026-11-29 | High-resolution exposure ratios and reference-relative codes |
+| [E2296](2296-avcam-calc-coring-scalar-route-and-bounded-triples.md) | 2026-11-29 | CalcCoring scalar route and bounded triples |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
