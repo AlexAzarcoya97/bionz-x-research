@@ -203,6 +203,7 @@ records = [
   "E2104",
   "E2106",
   "E2107",
+  "E2108",
 ]
 
 [[entity]]
@@ -1524,6 +1525,13 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Two original YC helpers select between four or six coefficient banks, returning zero or 4096 when a selected bank is absent. Their index calculation and exact halfword reads are verified."
 evidence = ["E2107"]
+
+[[claim]]
+id = "C221"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The original exposure conversion rounds a corrected unsigned reference code to units of 32, subtracts the rounded value from 176, and returns its low byte."
+evidence = ["E2108"]
 
 [[frontier]]
 id = "F01"

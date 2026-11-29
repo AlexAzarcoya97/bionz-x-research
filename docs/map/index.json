@@ -802,7 +802,8 @@
       "anchor": "imaging-pipeline.md#img-exposure-arithmetic",
       "active_claims": [
         "C207",
-        "C217"
+        "C217",
+        "C221"
       ],
       "inactive_claims": []
     },
@@ -2454,7 +2455,8 @@
         "C335",
         "C336",
         "C337",
-        "C338"
+        "C338",
+        "C339"
       ],
       "inactive_claims": [
         "R06",
@@ -16741,6 +16743,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2108": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C221",
+        "file": "2108-avcam-quantized-exposure-reference-byte.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C339",
+        "file": "2108-avcam-quantized-exposure-reference-byte.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21256,6 +21274,10 @@
       "qemu-a6400"
     ],
     "2107-avcam-yc-shading-coefficient-bank-lookups.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2108-avcam-quantized-exposure-reference-byte.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

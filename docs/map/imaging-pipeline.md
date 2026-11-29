@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 217 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 218 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -116,6 +116,7 @@ Current knowledge:
 
 - **C207** `OFFLINE` The stock capture-exposure blend returns the historical value within its enabled threshold. A separate coefficient multiplier accumulates individually shifted terms at the observed Q16 caller. ([E2094](../evidence/2094-avcam-capture-exposure-blend-and-binary-coefficient-multiplication.md))
 - **C217** `OFFLINE` The original coefficient correction uses a 512-entry exponential table and signed Q16 scaling. A negative wrapped difference or a unity factor writes status 6 and returns the original signed halfword. ([E2104](../evidence/2104-avcam-table-driven-photographic-coefficient-correction.md))
+- **C221** `OFFLINE` The original exposure conversion rounds a corrected unsigned reference code to units of 32, subtracts the rounded value from 176, and returns its low byte. ([E2108](../evidence/2108-avcam-quantized-exposure-reference-byte.md))
 
 ### <a id="img-yc-parameters"></a>YC color parameter interpolation
 
@@ -468,7 +469,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (217 files)
+## Record index (218 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -690,4 +691,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2104](../evidence/2104-avcam-table-driven-photographic-coefficient-correction.md) |  | Table-driven photographic coefficient correction and fallback status |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns one 88-byte prologue at `0x63b47c58` to S9R. E20 / Save both Python blocks in `PACKET`. Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Supply the two independent stock extractions and the corrected image-matched SQLite index. The membership script default |
 | [E2106](../evidence/2106-avcam-rectangle-history-and-group-geometry.md) |  | Populated rectangle-history extent and recentering |  | The stock ILCE-6400 v2.00 ORIL has 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns exact 366-byte entry `0x63da3106` to S9R. Both  / Save both scripts together in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. The second trailing membership revision is optional. |
 | [E2107](../evidence/2107-avcam-yc-shading-coefficient-bank-lookups.md) |  | YC lens-shading coefficient bank lookups |  | The stock ILCE-6400 v2.00 ORIL has 16,674,456 bytes at `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns exact S9R prologues `0x63984c78` (136 bytes) / Save the two scripts under `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Trailing baseline revisions are optional. |
+| [E2108](../evidence/2108-avcam-quantized-exposure-reference-byte.md) |  | Exposure reference code to byte conversion |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns the 28-byte prologue at `0x63db5 / Both extractions reproduce 33,316 complete native returns. They include every reference byte and every output byte, six cases with the packaged word, and before/on/after probes for each quantizer threshold under five rep |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

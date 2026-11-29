@@ -351,6 +351,7 @@ snapshot or its recorded test count.
 | [E2105](2105-avcam-focus-range-and-phase-preference-reports.md) | 2026-11-29 | Native AF range and phase-detection preference reports |
 | [E2106](2106-avcam-rectangle-history-and-group-geometry.md) | 2026-11-29 | Populated rectangle-history extent and recentering |
 | [E2107](2107-avcam-yc-shading-coefficient-bank-lookups.md) | 2026-11-29 | YC lens-shading coefficient bank lookups |
+| [E2108](2108-avcam-quantized-exposure-reference-byte.md) | 2026-11-29 | Exposure reference code to byte conversion |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
