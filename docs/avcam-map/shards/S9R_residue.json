@@ -335,8 +335,8 @@
       {
         "tag": "CTRLJPGDEC",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Resolved load sites for tag CTRLJPGDEC: \"[CDIAG][CTRLJPGDEC]MEM ALLOC COUNT NOT 1 [%d]\" at 0x63f59dbb: function 0x63a00cf0 (66 bytes), LDR at 0x63a00d18 loads the literal at 0x63a00d2c (0x55909b), ADD,pc at 0x63a00d1c resolves it to 0x63f59dbb; \"[CDIAG][CTRLJPGDEC]MEM FREE err [0x%08X]\" at 0x63f59ea5: function 0x63a00dec (46 bytes), LDR at 0x63a00e06 loads the literal at 0x63a00e14 (0x559099), ADD,pc at 0x63a00e08 resolves it to 0x63f59ea5; \"[CDIAG][CTRLJPGDEC]index[%d] unit[0x%08X] addr[0x%08X] size[%d] hdl[0x%08X]\" at 0x63f59ece: function 0x63a00e1a (70 bytes), LDR at 0x63a00e46 loads the literal at 0x63a00e5c (0x559082), ADD,pc at 0x63a00e48 resolves it to 0x63f59ece; \"[ERR][CDIAG][CTRLJPGDEC]Invalid File ID!! [0x%08X]\" at 0x63f59f96: function 0x63a00efc (68 bytes), LDR at 0x63a00f24 loads the literal at 0x63a00f3c (0x559066), ADD,pc at 0x63a00f2c resolves it to 0x63f59f96; \"[CDIAG][CTRLJPGDEC]Run Codec JPEG DEC\" at 0x63f59fc9: function 0x63a01040 (134 bytes), LDR at 0x63a01044 loads the literal at 0x63a010b4 (0x558f7d), ADD,pc at 0x63a01048 resolves it to 0x63f59fc9. Each listed site is followed by BL 0x63c154f4 (the stub log helper). Other tag strings with no Phase 0 string_ref (load sites not located): 0x63f59d91, 0x63f59de9, 0x63f59e5e, 0x63f59e7b, 0x63f59fef. Not established: what the surrounding functions do beyond emitting these messages, the callers, and the load sites of the other CTRLJPGDEC strings.",
         "auto": {
           "domain": "9R"
         }
@@ -479,8 +479,8 @@
       {
         "tag": "Core2",
         "strings": 6,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Resolved load sites for tag Core2: \"[TRK]: [Core2] Acquire User Error %d, %d\" at 0x63eedbb1: function 0x6376a174 (116 bytes), LDR at 0x6376a18a loads the literal at 0x6376a1e0 (0x783a1d), ADD,pc at 0x6376a190 resolves it to 0x63eedbb1; \"[TRK]: [Core2] Acquire Sem Error 0x%x, %d, %d\" at 0x63eedbda: function 0x6376a174 (116 bytes), LDR at 0x6376a1c4 loads the literal at 0x6376a1e4 (0x783a0a), ADD,pc at 0x6376a1cc resolves it to 0x63eedbda; \"[TRK]: [Core2] VsyncOpen Acquire Error! %d\" at 0x63eedc08: function 0x6376a1e8 (88 bytes), LDR at 0x6376a21e loads the literal at 0x6376a23c (0x7839e0), ADD,pc at 0x6376a224 resolves it to 0x63eedc08; \"[TRK]: [Core2] Free User Error %d, %d\" at 0x63eedc33: function 0x6376a240 (120 bytes), LDR at 0x6376a25c loads the literal at 0x6376a2b0 (0x7839cf), ADD,pc at 0x6376a260 resolves it to 0x63eedc33. Tag strings are prefixed \"[TRK]: \"; the functions pass the string to the helper 0x63763eb4 (BL or tail B.W). Domain note: the Core2 strings sit in the TRK (tracker) log family, not a separate subsystem shown by this evidence. Other tag strings with no Phase 0 string_ref (load sites not located): 0x63eedc59, 0x63eedc80. Not established: what the surrounding functions do beyond emitting these messages, the callers, and the load sites of the other Core2 strings.",
         "auto": {
           "domain": "9R"
         }
@@ -659,8 +659,8 @@
       {
         "tag": "DispImageProtector",
         "strings": 12,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Resolved load sites for tag DispImageProtector: \"FW: [DispImageProtector] HS%d Set RCHV bol:%d\" at 0x63f1374b: function 0x638f558e (56 bytes), LDR at 0x638f55a0 loads the literal at 0x638f55bc (0x61e1a3), ADD,pc at 0x638f55a4 resolves it to 0x63f1374b; \"FW: [DispImageProtector] DCOV set_rchv:%d\" at 0x63f137aa: function 0x638f5602 (92 bytes), LDR at 0x638f5610 loads the literal at 0x638f5654 (0x61e192), ADD,pc at 0x638f5614 resolves it to 0x63f137aa; \"FW: [DispImageProtector] HS%d Exec Copy vfc:%d\" at 0x63f1386b: function 0x638f572a (60 bytes), LDR at 0x638f573c loads the literal at 0x638f575c (0x61e127), ADD,pc at 0x638f5740 resolves it to 0x63f1386b; \"FW: [DispImageProtector] RCHVEnd flg:%d,%d,%d\" at 0x63f1389a: function 0x638f5766 (80 bytes), LDR at 0x638f578e loads the literal at 0x638f57ac (0x61e106), ADD,pc at 0x638f5790 resolves it to 0x63f1389a; \"FW: [DispImageProtector] HS%d flg:%d,%d,%d\" at 0x63f138fa: function 0x638f5812 (70 bytes), LDR at 0x638f5842 loads the literal at 0x638f5854 (0x61e0b2), ADD,pc at 0x638f5844 resolves it to 0x63f138fa; \"FW: [DispImageProtector] Free Latest Image Mem vfc=%x hs=%d free=%x:%x:%d(%x:%x,%x:%x) sub=%x:%x\" at 0x63f13925: function 0x638f5858 (396 bytes), LDR at 0x638f5964 loads the literal at 0x638f5994 (0x61dfb9), ADD,pc at 0x638f5968 resolves it to 0x63f13925. Strings carry the prefix \"FW: \"; the first five listed sites are followed by BL 0x6393ff0c (at 0x638f55aa, 0x638f5616, 0x638f5744, 0x638f5792, 0x638f5846); for the last, the string address is built at 0x638f5968 and BL 0x6393ff0c is at 0x638f597e, with r1-r3 and stack arguments set up in between (r0 not modified between those two addresses). Other tag strings with no Phase 0 string_ref (load sites not located): 0x63f1370e, 0x63f13779, 0x63f137d4, 0x63f13804, 0x63f1383b, 0x63f138c8. Not established: what the surrounding functions do beyond emitting these messages, the callers, and the load sites of the other DispImageProtector strings.",
         "auto": {
           "domain": "9R"
         }
@@ -1100,8 +1100,8 @@
       {
         "tag": "LIB_VFC",
         "strings": 9,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Resolved load sites for tag LIB_VFC: \"[LIB_VFC][unregister_cb_i(SYSHS)]: m_task_id=0x%08X(%s)\" at 0x63f4971c: function 0x639d5018 (82 bytes), LDR at 0x639d5040 loads the literal at 0x639d5064 (0x5746d4), ADD,pc at 0x639d5044 resolves it to 0x63f4971c; \"[LIB_VFC]: unexpected call of register_cb (m_id=%d, m_current_sysv_type=%d)\" at 0x63f49754: function 0x639d506a (214 bytes), LDR at 0x639d508e loads the literal at 0x639d5130 (0x5746c0), ADD,pc at 0x639d5090 resolves it to 0x63f49754; \"[LIB_VFC]: unexpected call of unregister_cb (m_id=%s)\" at 0x63f497cf: function 0x639d5140 (230 bytes), LDR at 0x639d516e loads the literal at 0x639d5214 (0x57465b), ADD,pc at 0x639d5170 resolves it to 0x63f497cf; \"[LIB_VFC]: unregister_cb (m_id=%s, sysv_type=%s)\" at 0x63f49805: function 0x639d5140 (230 bytes), LDR at 0x639d51a6 loads the literal at 0x639d521c (0x574659), ADD,pc at 0x639d51a8 resolves it to 0x63f49805. At all four sites the string address is stored to [sp,#0x10] (at 0x639d5046, 0x639d5092, 0x639d5172, 0x639d51aa) as a stacked argument, and a BL 0x63d5ad58 follows (at 0x639d504e, 0x639d509e, 0x639d517a, 0x639d51be); the role of 0x63d5ad58 as log helper is taken from earlier worker notes, not re-derived here. Other tag strings with no Phase 0 string_ref (load sites not located): 0x63f4967a, 0x63f496af, 0x63f496e6, 0x63f497a0, 0x63f49836. Not established: what the surrounding functions do beyond emitting these messages, the callers, and the load sites of the other LIB_VFC strings.",
         "auto": {
           "domain": "9R"
         }
@@ -2405,8 +2405,8 @@
       {
         "tag": "UpdateSweepCanvas",
         "strings": 8,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Resolved load sites for tag UpdateSweepCanvas: \"[UpdateSweepCanvas] UnitOpen() Err: 0x%08x : %s:%d\" at 0x63f089e5: function 0x638bb184 (1408 bytes), LDR at 0x638bb20a loads the literal at 0x638bb624 (0x64d7c9), ADD,pc at 0x638bb218 resolves it to 0x63f089e5; \"[UpdateSweepCanvas] Err! %s:%d\" at 0x63f08a56: function 0x638bb184 (1408 bytes), LDR at 0x638bb280 loads the literal at 0x638bb63c (0x64d7ca), ADD,pc at 0x638bb288 resolves it to 0x63f08a56; \"[UpdateSweepCanvas] Err: 0x%08x, status: 0x%08x ReqID: 0x%04x\" at 0x63f08a18: function 0x638bb184 (1408 bytes), LDR at 0x638bb292 loads the literal at 0x638bb644 (0x64d77c), ADD,pc at 0x638bb298 resolves it to 0x63f08a18; \"[UpdateSweepCanvas] seq_brcEncode() Err! %s:%d\" at 0x63f08a75: function 0x638bb184 (1408 bytes), LDR at 0x638bb530 loads the literal at 0x638bb6c0 (0x64d539), ADD,pc at 0x638bb538 resolves it to 0x63f08a75. The site with ADD at 0x638bb218 branches with B at 0x638bb21c to BL 0x638bb910 at 0x638bb258; the site with ADD at 0x638bb288 branches with B at 0x638bb28c to BL 0x638bb910 at 0x638bb53c, which the site with ADD at 0x638bb538 also reaches directly; the site with ADD at 0x638bb298 is followed by BL 0x638bb910 at 0x638bb29a. 0x638bb910 begins push {r0-r3}; movs r1,#0x81; push {r4,r5,lr}; sub sp,#0x94 and is treated here only as the print/format helper receiving the string in r0. Other tag strings with no Phase 0 string_ref (load sites not located): 0x63f08aa4, 0x63f08adf, 0x63f08b06, 0x63f08b3a. Not established: what the surrounding functions do beyond emitting these messages, the callers, and the load sites of the other UpdateSweepCanvas strings.",
         "auto": {
           "domain": "9R"
         }
