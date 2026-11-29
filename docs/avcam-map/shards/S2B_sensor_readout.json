@@ -114,8 +114,8 @@
       {
         "page": "0xfc002000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "Genuine DFE/IMG MMIO page 0xfc002000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
+        "state": "SPEC_READY",
+        "notes": "Camera::DFECore::Ofmt_OfSgc instance-2 base bias (constructor 0x63786248, vtable 0x644fb008; located in E1841). Constructor stores 0xfc000000/0xfc001000/0xfc002000 at [this+4], and all virtual methods add +0xad004..+0xad64c, mapping instance 2 onto 0xfc0af004..0xfc0af64c. Constructor and all 9 non-deleting vtable methods ([0..8]: 0x63cd9bae, 0x63cd9b6a, 0x637861b8, 0x63cd9ae2, 0x63cd9b4c, 0x63cd9b24, 0x63cd9b38, 0x63786294 -> 0x6393f794, 0x63786154) replayed in Unicorn on original av-cam.bin bytes with zero synthesized callee returns (E4003).",
         "auto": {
           "domain": "2B"
         }
@@ -123,8 +123,8 @@
       {
         "page": "0xfc00a000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "Genuine DFE/IMG MMIO page 0xfc00a000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
+        "state": "DECOMPILED",
+        "notes": "Camera::DFECore::TrsSgc instance-2 base bias (constructor 0x63787264, vtable 0x644fb180; located in E1841). Constructor stores 0xfc000000/0xfc001000/0xfc00a000 at [this+4], and virtual methods add +0xa1500..+0xa152c, mapping instance 2 onto 0xfc0ab500..0xfc0ab52c. Constructor 0x63787264 and all 7 lock-free vtable methods ([2..8]: 0x637871d8, 0x63cda8fe, 0x63cda9e6, 0x63cda97e, 0x63cda992, 0x63787310 -> 0x6393f794, 0x63787190) replayed unstubbed in Unicorn; graded DECOMPILED because [0] 0x63cda932 and [1] 0x63cdaa10 call 0x63cd82ae -> liro.ko lock 0x635dcfa4/0x635dcfc0 (E4003).",
         "auto": {
           "domain": "2B"
         }
@@ -177,8 +177,8 @@
       {
         "page": "0xfc021000",
         "literal_loads": 1,
-        "state": "DECOMPILED",
-        "notes": "Leo Clkgen PLL Wait +0x000/+0x50/+0x54/+0x58 (E0534)",
+        "state": "SPEC_READY",
+        "notes": "Leo Clkgen PLL Wait +0x000/+0x50/+0x54/+0x58 (E0534). All 10 functions in the sole referencing Phase-0 span 0x63781eb4..0x63782078 (0x63781eb4 table-driven +0x20104+16*r via 0x63cd8022/0x63cd8034, plus frameless accessors 0x63781efc +0x00, 0x63781f30 +0x08, 0x63781f64 +0x0c, 0x63781f74 +0x10, 0x63781f98 +0x14, 0x63781fcc +0x1c, 0x63781ff0 +0x20, 0x63782000 +0x24, and 0x63782020 +0x50/+0x54/+0x58 lock status) replayed in Unicorn with 100% instruction coverage and zero synthesized callee returns (E4003).",
         "auto": {
           "domain": "2B"
         }
@@ -276,8 +276,8 @@
       {
         "page": "0xfc040000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "Genuine DFE/IMG MMIO page 0xfc040000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841) av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Filtered word-stream destination window in 0x63788cf0 (called by BL at 0x63dc4bbc in 0x63dc4b18). When count r3 != 0, 0x63788cf0 selects CPU base 0xFC040000 ([0x63788d78]) and paired alias 0xFF040000 ([0x63788d70]) when [sp+0x18] == 2 (0x63788d00..0x63788d1c) or when [sp+0x14] == 0 (0x63788d08..0x63788d12), else 0xFC060000/0xFF060000. It adds offset r5 ([sp+0x28]), stores alias + r5 to [r1] (0x63788d24), scans up to r3 words from r2 while ubfx(word, 16, 14) <= [sp+0x1c] + [sp+0x20] (0x63788d3a..0x63788d42), copies words whose ubfx(word, 4, 12) lies in [r4 .. r4 + ([sp+0x1e] >> 2)] sequentially to 0xFC040000 + r5 (str r1, [r5], #4 at 0x63788d50), pads with one more word from [r2] if the byte count is not 8-byte aligned (tst r0, #7 at 0x63788d5c..0x63788d66), and returns the byte count (passed to 0x63788d7c at 0x63dc4bda). No valid MOVT #0xFC04 exists in code. Not established: the hardware consumer of the 0xFF040000 alias and the meaning of the 32-bit command/table entries.",
+        "state": "SPEC_READY",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc040000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841) av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Filtered word-stream destination window in 0x63788cf0 (called by BL at 0x63dc4bbc in 0x63dc4b18). When count r3 != 0, 0x63788cf0 selects CPU base 0xFC040000 ([0x63788d78]) and paired alias 0xFF040000 ([0x63788d70]) when [sp+0x18] == 2 (0x63788d00..0x63788d1c) or when [sp+0x14] == 0 (0x63788d08..0x63788d12), else 0xFC060000/0xFF060000. It adds offset r5 ([sp+0x28]), stores alias + r5 to [r1] (0x63788d24), scans up to r3 words from r2 while ubfx(word, 16, 14) <= [sp+0x1c] + [sp+0x20] (0x63788d3a..0x63788d42), copies words whose ubfx(word, 4, 12) lies in [r4 .. r4 + ([sp+0x1e] >> 2)] sequentially to 0xFC040000 + r5 (str r1, [r5], #4 at 0x63788d50), pads with one more word from [r2] if the byte count is not 8-byte aligned (tst r0, #7 at 0x63788d5c..0x63788d66), and returns the byte count (passed to 0x63788d7c at 0x63dc4bda). No valid MOVT #0xFC04 exists in code. Sole referencing function 0x63788cf0 replayed across empty, mode==2, bank==0, coordinate-filter, y-cutoff, and 8-byte pad paths in Unicorn Cortex-A9 with zero synthesized callee returns (E4003).",
         "auto": {
           "domain": "2B"
         }
@@ -285,8 +285,8 @@
       {
         "page": "0xfc060000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "Genuine DFE/IMG MMIO page 0xfc060000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841) av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Alternate/unit-1 filtered word-stream destination window in 0x63788cf0 (called by BL at 0x63dc4bbc in 0x63dc4b18). Selected when [sp+0x18] != 2 and [sp+0x14] != 0 (0x63788d00..0x63788d16), pairing CPU destination 0xFC060000 + r5 ([0x63788d74]) with [r1] = 0xFF060000 + r5 ([0x63788d6c]) and executing the same bitfield-filtered copy and 8-byte alignment pad (0x63788d3a..0x63788d66) as 0xFC040000. No valid MOVT #0xFC06 exists in code. Not established: the hardware consumer of the 0xFF060000 alias and the meaning of the copied 32-bit entries.",
+        "state": "SPEC_READY",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc060000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841) av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Alternate/unit-1 filtered word-stream destination window in 0x63788cf0 (called by BL at 0x63dc4bbc in 0x63dc4b18). Selected when [sp+0x18] != 2 and [sp+0x14] != 0 (0x63788d00..0x63788d16), pairing CPU destination 0xFC060000 + r5 ([0x63788d74]) with [r1] = 0xFF060000 + r5 ([0x63788d6c]) and executing the same bitfield-filtered copy and 8-byte alignment pad (0x63788d3a..0x63788d66) as 0xFC040000. No valid MOVT #0xFC06 exists in code. Sole referencing function 0x63788cf0 replayed across bank!=0 and all filter/pad branches in Unicorn Cortex-A9 with zero synthesized callee returns (E4003).",
         "auto": {
           "domain": "2B"
         }
@@ -384,8 +384,8 @@
       {
         "page": "0xfc0a7000",
         "literal_loads": 4,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Reached only through two object constructors that pick a per-unit sub-base and pass it to 0x63cd6b68: 0x63785d98 selects 0xFC0A7000 (unit 0) or 0xFC0A7400 (unit 1) from byte [r0+8]; 0x63780ac0 selects 0xFC0A7C00 (unit 0) or 0xFC0A7D00 (unit 1) from r1. No direct register access in this page was found. Not established: the block's identity and the registers accessed through these objects.",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Reached exclusively through Camera::DFECore::Ofmt_OutSgc (constructor 0x63780ac0, vtable 0x644fac90, sub-bases 0xFC0A7C00 / 0xFC0A7D00) and Camera::DFECore::Ofmt_Mwrap (constructor 0x63785d98, vtable 0x644fafa0, sub-bases 0xFC0A7000 / 0xFC0A7400). Both constructors, all 9 non-deleting Ofmt_OutSgc methods ([0..8]), and all lock-free Ofmt_Mwrap methods ([1..8],[10]: 0x63785bb0, 0x63cd9988, 0x63785bd8 -> 0x6393f794, 0x63785b98, 0x63785d28) replayed unstubbed in Unicorn; graded DECOMPILED because Ofmt_Mwrap [0] 0x63785c64 calls liro.ko lock 0x635dcfa4/0x635dcfc0 (E4003).",
         "auto": {
           "domain": "2B"
         }
@@ -393,8 +393,8 @@
       {
         "page": "0xfc0a9000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "Genuine DFE/IMG MMIO page 0xfc0a9000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841) Additional evidence: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Register base of the Camera::DFECore::Aif objects of type 3 (ids 0 and 1). The constructor 0x637801cc (r0 = object, r1 = type, r2 = id) passes the id to the base constructor 0x637800a0 (mov r1,r2 at 0x637801d2, bl at 0x637801d6; it stores the id byte at [r0+8], strb at 0x637800aa), stores the vtable address point 0x644FAC30 at [r4] (GOT slot 0x645A420C = 0x645A21E4 + 0x2028: add r5,pc at 0x637801dc, ldr r3 at 0x637801da from literal 0x63780230, ldr r3,[r5,r3] at 0x637801de, adds #8 at 0x637801e0, str at 0x637801e2; vtable 0x644FAC28, typeinfo 0x6452C2CC naming \"N6Camera7DFECore3AifE\" at 0x63EF448D) and selects the base by type (cmp r6,#4 at 0x637801e4, tbb at 0x637801e8): type 0 gives 0 (movs r1,#0 at 0x637801f4), type 1 0xFC098000 (ldr r1 at 0x637801fa, literal 0x6378021c), type 2 0xFC02B000 (ldr r1 at 0x63780200, literal 0x63780220), type 3 0xFC0A9000 (ldr r1 at 0x63780206, literal 0x63780224) and type 4 0xFC0AC000 (ldr r1 at 0x6378020a, literal 0x63780228), stored at [r4+4] by 0x63cd6b68 (bl at 0x6378020e). A scan of BL/BLX/B.W/B<c>.W encodings over the code region finds 13 calls, all inside Phase 0 function 0x63780ed4: type 1 with ids 1..5 (0x63781348, 0x637814da, 0x637814f4, 0x6378150e, 0x63781528), type 3 with ids 0 and 1 (0x6378140c, 0x63781424) and type 4 with ids 0..5 (0x6378143e, 0x63781458, 0x63781472, 0x6378148c, 0x637814a6, 0x637814c0); none of them passes type 0 or 2, and a whole-image search finds no data word 0x637801CD. The Aif virtual methods address registers from the base [this+4] and the channel ch = id byte [this+8] (vtable slots 0x644FAC30 = 0x63CD6B95, 0x644FAC38 = 0x637800BD, 0x644FAC4C = 0x6378013D): slot +0x0 (0x63cd6b94) writes 1 << (4*ch+2) and then 1 << (4*ch+1) to [base] (0x63cd6b86 at 0x63cd6ba2, b.w 0x63cd6b78 at 0x63cd6bb2); slot +0x8 (0x637800bc) returns early when bit 0 of [base+0x204+0x80*ch] is 1 (0x63cd6c64, bl at 0x637800ca) or the byte [this+9] is nonzero (0x637800d2), prints \"IMG:Aif %x CH%d: FIFO clear at Start\" (0x63EF2AF6, bl at 0x63780110) and sets bit 31 of [base+0x208+0x80*ch] (0x63cd6cce, bl at 0x6378011e) when bit 0 of [base+0x200+0x80*ch] (0x63cd6bee, bl at 0x637800e0) and bit 31 of [base+0x204+0x80*ch] (0x63cd6c98, bl at 0x637800ee) are 0 and [base+0x208+0x80*ch] & 0x1F (0x63cd6cbe, bl at 0x637800fc) is nonzero, and then sets bit 0 of [base+0x200+0x80*ch] (0x63cd6c14, b.w at 0x63780130); slot +0x1C (0x6378013c) prints \"IMG:Aif%x-%d Err%x Dly%x En%x Run%x Base%x Cur%x\" (0x63EF2B1B, bl at 0x637801bc) with Err = bit 4*ch+2 of [base+4] (0x63cd6bc4, bl at 0x63780152), Dly = bit 4*ch+1 of [base+4] (0x63cd6bb6, bl at 0x63780162), En = bit 0 of [base+0x200+0x80*ch] (bl 0x63cd6bee at 0x63780170), Run = bit 31 of [base+0x204+0x80*ch] (bl 0x63cd6c98 at 0x6378017e), Base = [base+0x220+0x80*ch] with bits 0..2 cleared (0x63cd6cec, bl at 0x6378018c, lsl.w #3 at 0x6378019e) and Cur = [base+0x210+0x80*ch] (0x63cd6ce0, bl at 0x6378019a). For this base and these channels the per-channel words lie within 0xFC0A9200..0xFC0A92A3 (ch 0..1), and the bits at 4*ch sit in the words 0xFC0A9000 (written) and 0xFC0A9004 (read). The word 0xFC0A9000 occurs once in the whole image (any alignment); a whole-image scan finds no other aligned word in 0xFC0A9000..0xFC0A9FFF, a scan of 16-bit LDR-literal and LDR.W-literal encodings at every halfword of the code region finds only the load at 0x63780206, and no MOVT #0xFC0A was found in the code region. Domain note: the class name Aif matches the \"AIF DMA\" in the title of shard 2D, which lists the page 0xF3040000; this check does not establish that the two are the same block. Not established: the register names, whether an Aif channel is a DMA channel (the status print has Base and Cur fields), what writes the Base word, whether other code reaches the page through a base register plus an offset, and the rest of the page layout.",
+        "state": "SPEC_READY",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0a9000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841) Register base of Camera::DFECore::Aif type 3 (ids 0..1; constructor 0x637801cc, vtable 0x644fac30): [base+0x000] write, [base+0x004] read, [base+0x008] RMW, and per-channel [base+0x200+0x80*ch+{+0x00,+0x04,+0x08,+0x10,+0x20}]. Whole-image scan confirms 0x63780206 is the sole literal load of 0xfc0a9000..0xfc0a9fff; constructor 0x637801cc across types 0..5 and all 9 non-deleting Aif vtable methods ([0..8]: 0x63cd6b94, 0x63cd6da2 -> 0x63780234, 0x637800bc, 0x63cd6b4c, 0x63cd6b4e, 0x63cd6bfc, 0x63cd6ca6, 0x6378013c -> 0x6393f794, 0x63780088) replayed in Unicorn on 0xfc0a9000 with zero synthesized callee returns (E4003).",
         "auto": {
           "domain": "2B"
         }
@@ -402,8 +402,8 @@
       {
         "page": "0xfc0ac000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "Genuine DFE/IMG MMIO page 0xfc0ac000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841) Additional evidence: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Register base of the Camera::DFECore::Aif objects of type 4 (ids 0..5). The constructor 0x637801cc (r0 = object, r1 = type, r2 = id) passes the id to the base constructor 0x637800a0 (mov r1,r2 at 0x637801d2, bl at 0x637801d6; it stores the id byte at [r0+8], strb at 0x637800aa), stores the vtable address point 0x644FAC30 at [r4] (GOT slot 0x645A420C = 0x645A21E4 + 0x2028: add r5,pc at 0x637801dc, ldr r3 at 0x637801da from literal 0x63780230, ldr r3,[r5,r3] at 0x637801de, adds #8 at 0x637801e0, str at 0x637801e2; vtable 0x644FAC28, typeinfo 0x6452C2CC naming \"N6Camera7DFECore3AifE\" at 0x63EF448D) and selects the base by type (cmp r6,#4 at 0x637801e4, tbb at 0x637801e8): type 0 gives 0 (movs r1,#0 at 0x637801f4), type 1 0xFC098000 (ldr r1 at 0x637801fa, literal 0x6378021c), type 2 0xFC02B000 (ldr r1 at 0x63780200, literal 0x63780220), type 3 0xFC0A9000 (ldr r1 at 0x63780206, literal 0x63780224) and type 4 0xFC0AC000 (ldr r1 at 0x6378020a, literal 0x63780228), stored at [r4+4] by 0x63cd6b68 (bl at 0x6378020e). A scan of BL/BLX/B.W/B<c>.W encodings over the code region finds 13 calls, all inside Phase 0 function 0x63780ed4: type 1 with ids 1..5 (0x63781348, 0x637814da, 0x637814f4, 0x6378150e, 0x63781528), type 3 with ids 0 and 1 (0x6378140c, 0x63781424) and type 4 with ids 0..5 (0x6378143e, 0x63781458, 0x63781472, 0x6378148c, 0x637814a6, 0x637814c0); none of them passes type 0 or 2, and a whole-image search finds no data word 0x637801CD. The Aif virtual methods address registers from the base [this+4] and the channel ch = id byte [this+8] (vtable slots 0x644FAC30 = 0x63CD6B95, 0x644FAC38 = 0x637800BD, 0x644FAC4C = 0x6378013D): slot +0x0 (0x63cd6b94) writes 1 << (4*ch+2) and then 1 << (4*ch+1) to [base] (0x63cd6b86 at 0x63cd6ba2, b.w 0x63cd6b78 at 0x63cd6bb2); slot +0x8 (0x637800bc) returns early when bit 0 of [base+0x204+0x80*ch] is 1 (0x63cd6c64, bl at 0x637800ca) or the byte [this+9] is nonzero (0x637800d2), prints \"IMG:Aif %x CH%d: FIFO clear at Start\" (0x63EF2AF6, bl at 0x63780110) and sets bit 31 of [base+0x208+0x80*ch] (0x63cd6cce, bl at 0x6378011e) when bit 0 of [base+0x200+0x80*ch] (0x63cd6bee, bl at 0x637800e0) and bit 31 of [base+0x204+0x80*ch] (0x63cd6c98, bl at 0x637800ee) are 0 and [base+0x208+0x80*ch] & 0x1F (0x63cd6cbe, bl at 0x637800fc) is nonzero, and then sets bit 0 of [base+0x200+0x80*ch] (0x63cd6c14, b.w at 0x63780130); slot +0x1C (0x6378013c) prints \"IMG:Aif%x-%d Err%x Dly%x En%x Run%x Base%x Cur%x\" (0x63EF2B1B, bl at 0x637801bc) with Err = bit 4*ch+2 of [base+4] (0x63cd6bc4, bl at 0x63780152), Dly = bit 4*ch+1 of [base+4] (0x63cd6bb6, bl at 0x63780162), En = bit 0 of [base+0x200+0x80*ch] (bl 0x63cd6bee at 0x63780170), Run = bit 31 of [base+0x204+0x80*ch] (bl 0x63cd6c98 at 0x6378017e), Base = [base+0x220+0x80*ch] with bits 0..2 cleared (0x63cd6cec, bl at 0x6378018c, lsl.w #3 at 0x6378019e) and Cur = [base+0x210+0x80*ch] (0x63cd6ce0, bl at 0x6378019a). For this base and these channels the per-channel words lie within 0xFC0AC200..0xFC0AC4A3 (ch 0..5), and the bits at 4*ch sit in the words 0xFC0AC000 (written) and 0xFC0AC004 (read). The word 0xFC0AC000 occurs once in the whole image (any alignment); a whole-image scan finds no other aligned word in 0xFC0AC000..0xFC0ACFFF, a scan of 16-bit LDR-literal and LDR.W-literal encodings at every halfword of the code region finds only the load at 0x6378020a, and no MOVT #0xFC0A was found in the code region. Domain note: the class name Aif matches the \"AIF DMA\" in the title of shard 2D, which lists the page 0xF3040000; this check does not establish that the two are the same block. Not established: the register names, whether an Aif channel is a DMA channel (the status print has Base and Cur fields), what writes the Base word, whether other code reaches the page through a base register plus an offset, and the rest of the page layout.",
+        "state": "SPEC_READY",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0ac000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841) Register base of Camera::DFECore::Aif type 4 (ids 0..5; constructor 0x637801cc, vtable 0x644fac30): [base+0x000] write, [base+0x004] read, [base+0x008] RMW, and per-channel [base+0x200+0x80*ch+{+0x00,+0x04,+0x08,+0x10,+0x20}]. Whole-image scan confirms 0x6378020a is the sole literal load of 0xfc0ac000..0xfc0acfff; constructor 0x637801cc across types 0..5 and all 9 non-deleting Aif vtable methods ([0..8]) replayed in Unicorn on 0xfc0ac000 with zero synthesized callee returns (E4003).",
         "auto": {
           "domain": "2B"
         }
@@ -548,10 +548,10 @@
   },
   "functions": {
     "total": 167,
-    "unmapped": 164,
+    "unmapped": 148,
     "located": 1,
     "decompiled": 2,
-    "spec_ready": 0,
+    "spec_ready": 16,
     "entry_points": [
       "0x63951bf6",
       "0x63b3756c",
@@ -567,5 +567,7 @@
       "0x639a79c8"
     ]
   },
-  "notes": []
+  "notes": [
+    "E4003 proves 6 S2B hardware MMIO pages (0xfc002000, 0xfc021000, 0xfc040000, 0xfc060000, 0xfc0a9000, 0xfc0ac000 -> SPEC_READY), 2 S2B MMIO pages (0xfc00a000, 0xfc0a7000 -> DECOMPILED), and 16 pure S2B functions (0x637801cc, 0x6378081c, 0x63780ac0, 0x63781eb4, 0x63783b84, 0x6378417c, 0x637847ec, 0x63784b9c, 0x63785d98, 0x63786248, 0x63787264, 0x63788ef4, 0x6378b546, 0x639ad5c4, 0x639ad64c, 0x63d48ebc -> SPEC_READY) via Unicorn Cortex-A9 replay in tests/test_avcam_s2_s2b_dfe_mmio_and_ctors.py."
+  ]
 }
