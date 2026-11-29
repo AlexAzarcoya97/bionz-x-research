@@ -858,7 +858,10 @@
         "C420",
         "C421",
         "C422",
-        "C452"
+        "C452",
+        "C453",
+        "C454",
+        "C455"
       ],
       "inactive_claims": []
     },
@@ -982,7 +985,8 @@
         "C441",
         "C443",
         "C448",
-        "C451"
+        "C451",
+        "C456"
       ],
       "inactive_claims": []
     },
@@ -2936,7 +2940,11 @@
         "C563",
         "C564",
         "C565",
-        "C566"
+        "C566",
+        "C567",
+        "C568",
+        "C569",
+        "C570"
       ],
       "inactive_claims": [
         "R06",
@@ -20702,6 +20710,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2336": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C453",
+        "file": "2336-avcam-capture-exposure-logarithmic-corrections.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C567",
+        "file": "2336-avcam-capture-exposure-logarithmic-corrections.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2337": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C454",
+        "file": "2337-avcam-ec-exposure-grid-coefficient-upper-clamp.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C568",
+        "file": "2337-avcam-ec-exposure-grid-coefficient-upper-clamp.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2338": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C455",
+        "file": "2338-avcam-ydet-aligned-area-and-dual-window-shift-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C569",
+        "file": "2338-avcam-ydet-aligned-area-and-dual-window-shift-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2339": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C456",
+        "file": "2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C570",
+        "file": "2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -26210,6 +26282,22 @@
       "qemu-a6400"
     ],
     "2335-avcam-exposure-window-extent-alignment-and-origin.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2336-avcam-capture-exposure-logarithmic-corrections.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2337-avcam-ec-exposure-grid-coefficient-upper-clamp.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2338-avcam-ydet-aligned-area-and-dual-window-shift-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

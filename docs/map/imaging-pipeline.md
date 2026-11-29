@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 401 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 405 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -171,6 +171,9 @@ Current knowledge:
 - **C421** `OFFLINE` A stock raw-capture routine selects one of two reference paths at exposure code 5607 and writes a scale-normalized unsigned quotient. ([E2308](../evidence/2308-avcam-capture-exposure-threshold-ratio.md))
 - **C422** `OFFLINE` Eight documented selector values select a lane of exposure coefficients. The stock weights produce a weighted value and the fixed-selector adapter copies the unweighted result to both output fields. ([E2309](../evidence/2309-avcam-eight-lane-exposure-coefficient-publication.md))
 - **C452** `OFFLINE` Original YDET helpers select the extent shift, align the width and place its origin in ordinary software records before device logic. ([E2335](../evidence/2335-avcam-exposure-window-extent-alignment-and-origin.md))
+- **C453** `OFFLINE` Three original numerical routines compute capture exposure corrections and calibration outputs with the stock logarithm. ([E2336](../evidence/2336-avcam-capture-exposure-logarithmic-corrections.md))
+- **C454** `OFFLINE` The original EC worker conditionally upper-clamps a seven-by-nine exposure coefficient grid. ([E2337](../evidence/2337-avcam-ec-exposure-grid-coefficient-upper-clamp.md))
+- **C455** `OFFLINE` Two original YDET software windows publish aligned area or dual-window shifts before later consumers. ([E2338](../evidence/2338-avcam-ydet-aligned-area-and-dual-window-shift-publication.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 
@@ -284,6 +287,7 @@ Current knowledge:
 - **C443** `OFFLINE` The original CAP coring mode-five path combines calibrated halfword interpolations, then the original caller clamps the published outputs. ([E2326](../evidence/2326-avcam-yc-cap-coring-and-output-clamps.md))
 - **C448** `OFFLINE` The original YC CAP coring routes select source calibration fields and apply the documented local interpolation and adjustment. ([E2331](../evidence/2331-avcam-cap-coring-source-calibration-branches.md))
 - **C451** `OFFLINE` The original CAP coring routine completes the remaining ordinary source calibration routes and publishes their verified local numerical outputs. ([E2334](../evidence/2334-avcam-cap-coring-remaining-source-calibrations.md))
+- **C456** `OFFLINE` The original YC numerical route scales gains and publishes narrowed coefficients. ([E2339](../evidence/2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -705,7 +709,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths)
 
-## Record index (401 files)
+## Record index (405 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1111,4 +1115,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2333](../evidence/2333-avcam-optical-peak-source-priority-and-history-lanes.md) |  | Optical peak-source priority and history lane selection |  | Save the two Python fences under `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function index. Both stock ILCE-6400 v2.00 extractions contain the |
 | [E2334](../evidence/2334-avcam-cap-coring-remaining-source-calibrations.md) |  | CAP coring remaining source calibrations |  | Save the two Python fences under `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Both independently extracted stock ILCE-6400  |
 | [E2335](../evidence/2335-avcam-exposure-window-extent-alignment-and-origin.md) |  | Exposure-window extent alignment and origin |  | Save both Python fences in `PACKET`. Run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7, and the corrected 58,144-function SQLite index. The verifier uses the SHA-pinned published E1858 re |
+| [E2336](../evidence/2336-avcam-capture-exposure-logarithmic-corrections.md) |  | Capture-exposure logarithmic corrections |  | local capture-exposure arithmetic. The two correction paths meet in / \| `0x63db9788` \| 60 \| Record-based logarithmic correction \| |
+| [E2337](../evidence/2337-avcam-ec-exposure-grid-coefficient-upper-clamp.md) |  | EC exposure-grid coefficient upper clamp |  | Each extraction verifies 1,620 direct returns and 18 original caller windows. The latter prepare r0 from the worker's r4, run the real BL and stop immediately after return at `0x63bc6bc4` or `0x63bc6bfe`. Across both typ / Save both Python fences together and run from the repository root with assertions enabled. The verifier depends on the SHA-pinned E1858 replay fence and Unicorn 2.1.4. Membership uses the corrected 58,144-entry index and |
+| [E2338](../evidence/2338-avcam-ydet-aligned-area-and-dual-window-shift-publication.md) |  | YDET aligned area and dual-window shift publication |  | E2335 verified the original YDET extent shift and width alignment. Its corrected-index caller records identify two additional exact S9R owners. This evidence isolates new original numerical intervals in those owners. Bot / Save the two Python fences under `PACKET`. Run from the repository root so the verifier can load the SHA-pinned E1858 replay harness. Enable Python assertions and use Capstone, Unicorn 2.1.4, and the corrected 58,144-fun |
+| [E2339](../evidence/2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md) |  | YC gain scaling and narrowed coefficient publication |  | corrected 58,144-row index from the repository root. Both independent |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

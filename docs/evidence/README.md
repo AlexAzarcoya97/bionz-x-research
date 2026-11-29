@@ -589,6 +589,10 @@ snapshot or its recorded test count.
 | [E2333](2333-avcam-optical-peak-source-priority-and-history-lanes.md) | 2026-11-29 | Optical peak-source priority and history lane selection |
 | [E2334](2334-avcam-cap-coring-remaining-source-calibrations.md) | 2026-11-29 | CAP coring remaining source calibrations |
 | [E2335](2335-avcam-exposure-window-extent-alignment-and-origin.md) | 2026-11-29 | Exposure-window extent alignment and origin |
+| [E2336](2336-avcam-capture-exposure-logarithmic-corrections.md) | 2026-11-29 | Capture-exposure logarithmic corrections |
+| [E2337](2337-avcam-ec-exposure-grid-coefficient-upper-clamp.md) | 2026-11-29 | EC exposure-grid coefficient upper clamp |
+| [E2338](2338-avcam-ydet-aligned-area-and-dual-window-shift-publication.md) | 2026-11-29 | YDET aligned area and dual-window shift publication |
+| [E2339](2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md) | 2026-11-29 | YC gain scaling and narrowed coefficient publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
