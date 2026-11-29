@@ -396,9 +396,6 @@ snapshot or its recorded test count.
 | [E2147](2147-avcam-coefficient-limit-flags-and-mode-four-record.md) | 2026-11-29 | Color coefficient flag updates and record initialization |
 | [E2148](2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md) | 2026-11-29 | Photographic reference pair publication |
 | [E2146](2146-avcam-metering-region-and-subject-search-report-outputs.md) | 2026-11-29 | Native AED region and search report text |
-| [E2146](2146-avcam-metering-region-and-subject-search-report-outputs.md) | 2026-11-29 | Native AED region and search report text |
-| [E2147](2147-avcam-coefficient-limit-flags-and-mode-four-record.md) | 2026-11-29 | Color coefficient flag updates and record initialization |
-| [E2148](2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md) | 2026-11-29 | Photographic reference pair publication |
 | [E2149](2149-avcam-panorama-subtype-gates-and-local-result-selection.md) | 2026-11-29 | Panorama sweep subtype gates and status selection |
 | [E2155](2155-avcam-s9r-accounting-reconciliation.md) | 2026-11-29 | AV-Cam S9R photographic evidence accounting reconciliation |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
