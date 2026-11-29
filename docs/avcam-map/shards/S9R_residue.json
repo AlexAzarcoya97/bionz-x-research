@@ -1082,8 +1082,8 @@
       {
         "tag": "LC",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63efa5c2 \"LC: [LC][%s] Error : s_tank_num Index over\" is referenced by two PIC pairs inside the function at 0x6380f00c (push.w at 0x6380f00c, Phase 0 size 0x604): LDR 0x6380f53e + ADD 0x6380f542 (literal at 0x6380f5f8) and LDR 0x6380f566 + ADD 0x6380f56a (literal at 0x6380f604). In each case r1 is resolved by LDR/ADD (0x6380f540/0x6380f544 and 0x6380f568/0x6380f56c) to 0x63efb9fa \"determine_defocus_group\" and the BL at 0x6380f546 / 0x6380f56e goes to the register-dump print helper 0x6393ff0c. Both are the out-of-range branch of an index check: CMP r5,r2 at 0x6380f524 with r2 loaded from [sp,#0x18], BGE at 0x6380f52a to 0x6380f53e; CMP r5,r2 at 0x6380f554 with BGE at 0x6380f55a to 0x6380f566. The in-range branch indexes a word table whose base is built by LDR/ADD at 0x6380f52c/0x6380f532 (literal at 0x6380f5f4) to 0x642a4584 (LDR.W at 0x6380f534; BL to 0x63d4874a at 0x6380f538) and by LDR/ADD at 0x6380f55c/0x6380f55e (literal at 0x6380f600, same base) with LDR.W at 0x6380f560. Phase 0 call edges show the function entered by BL at 0x6380f8e4 (from function 0x6380f6a0) and 0x6380faa8 (from function 0x6380f964). Not established: what the tag LC stands for, what the value in [sp,#0x18] (named s_tank_num by the string) is or where it is set, the layout of the table at 0x642a4584, the callers' purpose, and whether other code references this string by a form not scanned (only PIC LDR+ADD pairs with a +/-0x20 window were scanned in the code range up to file offset 0x1000000).",
         "auto": {
           "domain": "9R"
         }
@@ -2171,8 +2171,8 @@
       {
         "tag": "SndMPR",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Strings 0x63eaed11 \"[%s][SndMPR]%s:0x%02X(=%u) \" and 0x63eaed2d \"[%s][SndMPR]%s\" are referenced (by the PIC pairs listed below, found by a code-range scan) as format arguments inside the function at 0x6366b258 (push.w at 0x6366b258, Phase 0 size 532), whose file-name string resolves to 0x63eae345 \"dec/sfmc_dec_state.cpp\" and whose error-path function-name string at 0x63ebf0a1 reads \"void sfmc_dec::sfmc_dec_state::send(__uint16_t, const sfmc_dec::reply_msg_t&)\" (LDR 0x6366b31a, literal 0x6366b450). Resolution: 0x63eaed11 by LDR/ADD 0x6366b378/0x6366b37e (literal 0x6366b458) and by LDR/ADD 0x6366b3c4/0x6366b3ca (literal 0x6366b460); 0x63eaed2d by LDR/ADD 0x6366b406/0x6366b40e (literal 0x6366b468). Each is stored to [sp,#0x10] and passed to the log helper 0x63d5ad58 (BL at 0x6366b388, 0x6366b3d6, 0x6366b418) with r1=0x57; source line constants MOVW 0x39a, 0x39e, 0x39f are stored at [sp,#0xc] (0x6366b372, 0x6366b3be, 0x6366b400). Path: SUB/UXTH/CMP r3,#1/BLS (0x6366b330-0x6366b338) and CMP r4,#0x30 / BNE (0x6366b33a/0x6366b33c): message id r4 in {0x1a,0x1b,0x30} takes the 0x6366b33e block (one 0x63eaed11 call at 0x6366b388, then B 0x6366b41c); any other id goes to 0x6366b38e (0x63eaed11 call at 0x6366b3d6 followed by the 0x63eaed2d call at 0x6366b418). A preceding error branch (CBZ at 0x6366b2e6 after BL 0x63a93934 at 0x6366b2e0) logs \"[%s]error sndMsg : %s %u @%s: error_code = 0x%x.\" (0x63ea6a1b) through 0x63d5ad58 at 0x6366b32c. Domain note: the file name places this in the sfmc decoder state send routine, not the audio domain. Not established: what SndMPR abbreviates, the meaning of ids 0x1a/0x1b/0x30, the layout of the reply message (r2 fields at +4,+8,+0xa,+0xb copied into the stack block at 0x6366b28c-0x6366b29c), the callers of 0x6366b258, and the identity of the helper 0x6366b14c.",
         "auto": {
           "domain": "9R"
         }
@@ -3710,8 +3710,8 @@
       {
         "tag": "icon",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63ecf672 \"disp_setIcon [lt] [icon]\" is loaded by LDR 0x636d67d8 (literal 0x636d67f8) + ADD 0x636d67da and passed to the stub log helper 0x63c154f4 (BL 0x636d67dc). It is the first of three usage lines in the command handler whose pointer 0x636d67ad (Thumb, function body CMP r0,#3 at 0x636d67ac then PUSH at 0x636d67ae; Phase 0 lists the start as 0x636d67ae) sits at 0x645203b4, directly after the pointer 0x63ecf72a \"disp_setIcon\" at 0x645203b0 (adjacent pointer 0x63ecf781 \"setIcon\" at 0x645203ac). The other two usage lines resolve by LDR/ADD 0x636d67e0/0x636d67e2 (literal 0x636d67fc) to 0x63ecf5b1 \"lt  : on/off/blink\" and by LDR/ADD 0x636d67e8/0x636d67ea (literal 0x636d6800) to 0x63ecf68b \"icon: 0-42( refer to sublcd_disp.h\". Argument check: CMP r0,#3 at 0x636d67ac with BNE at 0x636d67b2 to the usage block, which returns -1 (MOV.W r0,#-1 at 0x636d67f0). With argc == 3 the handler calls 0x636d62c0 on argv[1] ([r1,#4], LDR 0x636d67b4), converts argv[2] ([r5,#8]) with 0x63abb2d4 (r1=0, r2=10, i.e. base 10 as passed), then BL 0x636d77a4 (r0=result of 0x636d62c0, r1=converted value) and BL 0x636d7b80 (r0=0), returning 0. Domain note: the usage strings name sublcd_disp.h and the command names are disp_setIcon/setIcon, which points to a sub-LCD icon command rather than an ISP item (not verified beyond the strings). Not established: the semantics of 0x636d62c0, 0x636d77a4 and 0x636d7b80, the meaning of the 0-42 icon values, the command table's exact entry layout (only the adjacent words listed are cited), and the neighbouring handler at 0x636d66fa (not analysed beyond its \"ss [str] [lt] {osal}\" usage strings).",
         "auto": {
           "domain": "9R"
         }
@@ -5447,8 +5447,8 @@
       {
         "tag": "volume",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f56760 \"[RecLevel]SetRecLevel [volume]\" is a data pointer at 0x645558a4 (Phase 0 string_pointer; a whole-image scan for the 32-bit word 0x63f56760 found only that one word). It is the middle word of a three-word entry: 0x645558a0 = 0x63f5675c \"srl\", 0x645558a4 = 0x63f56760, 0x645558a8 = 0x639ecd3d (Thumb pointer to the function at 0x639ecd3c, Phase 0 size 66). Neighbouring entries have the same shape (0x645558ac \"siv\" / \"[MAGIC]SetiVoice [0:OFF, 1:ON]\" (0x645558b0) / 0x639eccd1 at 0x645558b4; 0x645558b8 \"smvc\" / \"[MAGIC]SetMyvoiceCanceling [0:OFF, 1:ON]\" / 0x639ecc65 at 0x645558c0), and word 0x645558a0 is preceded by 0x6455589c = 0x63f57bd0 \"15AudioIpCmdQueue\". Handler 0x639ecd3c: PUSH 0x639ecd3c; LDR 0x639ecd40 (literal 0x639ecd78) + ADD 0x639ecd46 resolve r0 to 0x63f56609 \"RecLevel SetRecLevel\\n\", BL 0x639ecd48 to the stub log helper 0x63c154f4; CMP r4,#1 / BLE at 0x639ecd4c/0x639ecd54 selects argv[1] ([r5,#4], converted by BL 0x63ab662c at 0x639ecd58) or 0; the byte is stored at [sp,#8] (0x639ecd60) with 0x118 at [sp,#4] (0x639ecd52); BL 0x63d63d46 at 0x639ecd64 returns an object whose vtable slot at offset 0x24 is called with r1=sp+4 (LDR 0x639ecd6a/0x639ecd6c, BLX 0x639ecd6e); it returns 0. Domain note: the tag belongs to an audio record-level command. Not established: how the table at 0x645558a0 is reached (no reference to the table base was searched), what the 0x118 message id means, the meaning of the byte value (volume range), the target of the vtable slot, and the identity of 0x63d63d46 and 0x63ab662c.",
         "auto": {
           "domain": "9R"
         }
