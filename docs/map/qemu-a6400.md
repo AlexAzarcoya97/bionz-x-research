@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 387 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 390 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -413,6 +413,9 @@ Current knowledge:
 - **C276** `OFFLINE` Four original photographic color-setting writers store independent request bytes. The stock checkers preserve the full saved word and render the first local diagnostic in signed decimal. ([E2045](../evidence/2045-avcam-photographic-color-setting-reports.md))
 - **C277** `OFFLINE` The stock scene writers store scene-selection values and a saturating counter. The original marker-gated checkers render the first differing full saved word as signed decimal. ([E2046](../evidence/2046-avcam-photographic-scene-selection-reports.md))
 - **C278** `OFFLINE` The DRO, HDR and three noise-reduction settings have distinct native storage and first-report formats. All 120 orders of the original five writers preserve each setting. ([E2047](../evidence/2047-avcam-dynamic-range-and-noise-reduction-setting-records.md))
+- **C279** `OFFLINE` Across the admitted multi-row panorama records, the original parent stores the rounded extent, clears exactly the mask span and completes both endpoint traversals. A nonzero origin preserves the extent and skips both traversals. ([E2048](../evidence/2048-avcam-panorama-mask-and-row-endpoint-passes.md))
+- **C280** `OFFLINE` Two original signed-byte comparisons share one white-balance shift format. Both sites produce the exact first report. A second report after a returning consumer remains unverified. ([E2049](../evidence/2049-avcam-white-balance-shift-signed-report-sources.md))
+- **C281** `OFFLINE` The writer stores mode and frame rate separately. The original checker reports mode first when both differ, and reports frame rate when only that field differs. A post-mode second report remains unverified. ([E2050](../evidence/2050-avcam-ou-crank-mode-and-frame-rate-first-reports.md))
 
 Do not rely on:
 
@@ -434,7 +437,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (387 files)
+## Record index (390 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -826,4 +829,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2045](../evidence/2045-avcam-photographic-color-setting-reports.md) |  | Four standalone photographic color setting reports |  |  |
 | [E2046](../evidence/2046-avcam-photographic-scene-selection-reports.md) |  | Photographic scene-selection diagnostic text |  | Place both scripts in `PACKET`, run from the repository root, and use Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. To generate that index locally, run the first command with a fresh `INDEX_ |
 | [E2047](../evidence/2047-avcam-dynamic-range-and-noise-reduction-setting-records.md) |  | Dynamic-range and noise-reduction setting records |  |  |
+| [E2048](../evidence/2048-avcam-panorama-mask-and-row-endpoint-passes.md) |  | Panorama rounded extent, mask and two endpoint passes |  | Save both scripts under `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index from the repository root. The default baseline requires E2042 and is pinned to `08782a75`. Optional pr |
+| [E2049](../evidence/2049-avcam-white-balance-shift-signed-report-sources.md) |  | White-balance shift diagnostic shared by two fields |  | Place both scripts together in `PACKET` and use Unicorn 2.1.4, Capstone 5.0.7 and the corrected SQLite index. Run membership from the repository root. Its default Git baseline is `08782a75`. Optional trailing refs add ba |
+| [E2050](../evidence/2050-avcam-ou-crank-mode-and-frame-rate-first-reports.md) |  | Native OU Crank Mode and Frame Rate diagnostic paths |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

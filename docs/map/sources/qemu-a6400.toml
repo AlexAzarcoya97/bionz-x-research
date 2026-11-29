@@ -375,6 +375,9 @@ records = [
   "E2045",
   "E2046",
   "E2047",
+  "E2048",
+  "E2049",
+  "E2050",
 ]
 
 [[entity]]
@@ -2468,6 +2471,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The DRO, HDR and three noise-reduction settings have distinct native storage and first-report formats. All 120 orders of the original five writers preserve each setting."
 evidence = ["E2047"]
+
+[[claim]]
+id = "C279"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Across the admitted multi-row panorama records, the original parent stores the rounded extent, clears exactly the mask span and completes both endpoint traversals. A nonzero origin preserves the extent and skips both traversals."
+evidence = ["E2048"]
+
+[[claim]]
+id = "C280"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original signed-byte comparisons share one white-balance shift format. Both sites produce the exact first report. A second report after a returning consumer remains unverified."
+evidence = ["E2049"]
+
+[[claim]]
+id = "C281"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The writer stores mode and frame rate separately. The original checker reports mode first when both differ, and reports frame rate when only that field differs. A post-mode second report remains unverified."
+evidence = ["E2050"]
 
 [[frontier]]
 id = "F01"

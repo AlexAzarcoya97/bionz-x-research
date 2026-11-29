@@ -179,6 +179,7 @@ records = [
   "E2041",
   "E2042",
   "E2044",
+  "E2048",
 ]
 
 [[entity]]
@@ -1325,6 +1326,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "The original panorama pass adjusts adjacent row endpoints in either direction. The replay verifies signed averaging, two endpoint clipping limits and the ordered native halfword writes."
 evidence = ["E2044"]
+
+[[claim]]
+id = "C161"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Across the admitted multi-row panorama records, the original parent stores the rounded extent, clears exactly the mask span and completes both endpoint traversals. A nonzero origin preserves the extent and skips both traversals."
+evidence = ["E2048"]
 
 [[frontier]]
 id = "F01"

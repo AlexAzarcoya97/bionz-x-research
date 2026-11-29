@@ -5043,7 +5043,7 @@
         "tag": "uc_OUCrankFrameRate",
         "strings": 1,
         "state": "DECOMPILED",
-        "notes": "CheckSetOUCrankMode (0x408f) compares u8 at 0x64407ec5 with u8 at message+0x09 at 0x63bd8a1c. Equality branches to 0x63bd8a30. With marker 1, mismatch reaches the original logger with format 0x63f8016a, and old/requested in r2/r3. (E0771)",
+        "notes": "CheckSetOUCrankMode (0x408f) compares u8 at 0x64407ec5 with u8 at message+0x09 at 0x63bd8a1c. Equality branches to 0x63bd8a30. With marker 1, mismatch reaches the original logger with format 0x63f8016a, and old/requested in r2/r3. (E0771) The original terminal handoff is verified when the first comparison matches. The route after a mode report remains unverified. (E2050)",
         "auto": {
           "domain": "9R"
         }
@@ -5052,7 +5052,7 @@
         "tag": "uc_OUCrankMode",
         "strings": 1,
         "state": "DECOMPILED",
-        "notes": "CheckSetOUCrankMode (0x408f) compares u8 at 0x64407ec4 with u8 at message+0x08 at 0x63bd8a06. Equality branches to 0x63bd8a16. With marker 1, mismatch reaches the original logger with format 0x63f8012f, and old/requested in r2/r3. (E0771)",
+        "notes": "CheckSetOUCrankMode (0x408f) compares u8 at 0x64407ec4 with u8 at message+0x08 at 0x63bd8a06. Equality branches to 0x63bd8a16. With marker 1, mismatch reaches the original logger with format 0x63f8012f, and old/requested in r2/r3. (E0771) The original writer and first formatted diagnostic are verified. The checker calls the reporter and resumes at the second comparison if the reporter returns. (E2050)",
         "auto": {
           "domain": "9R"
         }
@@ -5538,7 +5538,7 @@
         "tag": "wb_shift_LB",
         "strings": 1,
         "state": "DECOMPILED",
-        "notes": "CheckSetWBShift (0x400d) compares s8 at 0x6440826e with s8 at message+0x08 at 0x63bd69dc. Equality branches to 0x63bd69ec. CheckSetWBShift (0x400d) compares s8 at 0x6440826f with s8 at message+0x09 at 0x63bd69f4. Equality branches to 0x63bd6a08. With marker 1, mismatch reaches the original logger with format 0x63f7d572, and old/requested in r2/r3. (E0771)",
+        "notes": "CheckSetWBShift (0x400d) compares s8 at 0x6440826e with s8 at message+0x08 at 0x63bd69dc. Equality branches to 0x63bd69ec. CheckSetWBShift (0x400d) compares s8 at 0x6440826f with s8 at message+0x09 at 0x63bd69f4. Equality branches to 0x63bd6a08. With marker 1, mismatch reaches the original logger with format 0x63f7d572, and old/requested in r2/r3. (E0771) Two original signed-byte sources share one indexed format. Authentic writer, linked first-field report, tail second-field report and no-report returns all verified through the first native formatter consumer. A possible second report after the linked call remains unobserved. (E2049)",
         "auto": {
           "domain": "9R"
         }
@@ -11348,8 +11348,8 @@
     "total": 56782,
     "unmapped": 55568,
     "located": 107,
-    "decompiled": 432,
-    "spec_ready": 675,
+    "decompiled": 431,
+    "spec_ready": 676,
     "entry_points": []
   },
   "notes": [

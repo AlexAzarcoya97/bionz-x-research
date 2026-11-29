@@ -974,7 +974,8 @@
         "C145",
         "C150",
         "C155",
-        "C157"
+        "C157",
+        "C161"
       ],
       "inactive_claims": []
     },
@@ -2357,7 +2358,10 @@
         "C275",
         "C276",
         "C277",
-        "C278"
+        "C278",
+        "C279",
+        "C280",
+        "C281"
       ],
       "inactive_claims": [
         "R06",
@@ -15945,6 +15949,40 @@
         "status": "verified-offline"
       }
     ],
+    "E2048": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C161",
+        "file": "2048-avcam-panorama-mask-and-row-endpoint-passes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C279",
+        "file": "2048-avcam-panorama-mask-and-row-endpoint-passes.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2049": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C280",
+        "file": "2049-avcam-white-balance-shift-signed-report-sources.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2050": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C281",
+        "file": "2050-avcam-ou-crank-mode-and-frame-rate-first-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20260,6 +20298,16 @@
       "qemu-a6400"
     ],
     "2047-avcam-dynamic-range-and-noise-reduction-setting-records.md": [
+      "qemu-a6400"
+    ],
+    "2048-avcam-panorama-mask-and-row-endpoint-passes.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2049-avcam-white-balance-shift-signed-report-sources.md": [
+      "qemu-a6400"
+    ],
+    "2050-avcam-ou-crank-mode-and-frame-rate-first-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
