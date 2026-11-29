@@ -534,6 +534,11 @@ records = [
   "E2203",
   "E2204",
   "E2205",
+  "E2206",
+  "E2207",
+  "E2208",
+  "E2209",
+  "E2210",
 ]
 
 [[entity]]
@@ -3719,6 +3724,41 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Four exposure routines have distinct zero-divisor and zero-weight outcomes. The weighted blend sign-extends the remaining weight before composing the wide dividend."
 evidence = ["E2205"]
+
+[[claim]]
+id = "C437"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original packed coefficient coordinator returns through both selector banks. Equal knots, reversed spans, and wrapped arithmetic are verified for the associated scalar interpolator."
+evidence = ["E2206"]
+
+[[claim]]
+id = "C438"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original frame-distortion parent uses two signed points and an unsigned rectangle in one compound record. Its stock initializer and finalizer preserve the observed field and padding boundaries."
+evidence = ["E2207"]
+
+[[claim]]
+id = "C439"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The measured local rectangle comparison accepts a doubled extent strictly within its percentage band. Equality rejects at either endpoint. Upstream extent selection remains open."
+evidence = ["E2208"]
+
+[[claim]]
+id = "C440"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both original image-noise estimator methods use the same fixed-point numerical core with different input weights. The 16-bit square-root helper was checked for all 65,536 inputs in both rounding modes."
+evidence = ["E2209"]
+
+[[claim]]
+id = "C441"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The typed contrast comparator writes three ordered flags from unsigned measurement comparisons. Complete local return paths and the first unresolved continuation have separate evidence."
+evidence = ["E2210"]
 
 [[frontier]]
 id = "F01"
