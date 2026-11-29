@@ -403,7 +403,8 @@
         "C49",
         "C50",
         "C51",
-        "C52"
+        "C52",
+        "C53"
       ],
       "inactive_claims": []
     },
@@ -1279,6 +1280,32 @@
       "active_claims": [
         "C23",
         "C24"
+      ],
+      "inactive_claims": []
+    },
+    "img.opengate-user-space-gates": {
+      "area": "imaging-pipeline",
+      "name": "Open Gate user-space recording gates and XAVC S muxer",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "MprLibCore::GetPictureSize",
+        "AviSeqCommon size_id table",
+        "RecStartXavcContent",
+        "Ff4RecIf",
+        "mp4libIf",
+        "NonRealTimeMeta",
+        "XavcMultiplexFilter"
+      ],
+      "anchor": "imaging-pipeline.md#img-opengate-user-space-gates",
+      "active_claims": [
+        "C285",
+        "C286",
+        "C287",
+        "C288",
+        "C289",
+        "C290",
+        "C291"
       ],
       "inactive_claims": []
     },
@@ -13095,6 +13122,63 @@
         "status": "open"
       }
     ],
+    "E0795": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C285",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C286",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C287",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C288",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C289",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C290",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C291",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "hazard",
+        "id": "H02",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md"
+      }
+    ],
     "E1777": [
       {
         "area": "qemu-a6400",
@@ -14206,6 +14290,13 @@
         "area": "hardware-live",
         "kind": "claim",
         "id": "C50",
+        "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C53",
         "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md",
         "status": "verified-physical"
       }
@@ -17838,6 +17929,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2172": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C53",
+        "file": "2172-avcam-live-msc-oracle-and-mmio-baseline.md",
+        "status": "verified-physical"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21252,6 +21352,12 @@
     "0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md": [
       "qemu-a6400"
     ],
+    "0794-custom-os-ui-handshake-console-stall-and-layout-paths.md": [
+      "qemu-a6400"
+    ],
+    "0795-a6400-libmpr-libobj-opengate-swarm.md": [
+      "imaging-pipeline"
+    ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
     ],
@@ -22598,6 +22704,9 @@
     "2171-avcam-yc-four-channel-bank-conversions.md": [
       "imaging-pipeline",
       "qemu-a6400"
+    ],
+    "2172-avcam-live-msc-oracle-and-mmio-baseline.md": [
+      "hardware-live"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"

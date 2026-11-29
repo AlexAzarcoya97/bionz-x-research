@@ -34,15 +34,15 @@ class KitTestCase(unittest.TestCase):
 
 class TestModSpec(KitTestCase):
     def test_tables_come_from_the_mod_source(self):
-        self.assertEqual(len(self.spec.av_patches), 337)
+        self.assertEqual(len(self.spec.av_patches), 26)
         self.assertEqual(len(self.spec.vu_offsets), 8)
-        self.assertEqual(self.spec.expected_ok, 353)
-        self.assertEqual({h.name for h in self.spec.hooks}, {"tkhd_hook_tramp", "stsd_hook_tramp"})
+        self.assertEqual(self.spec.expected_ok, 42)
+        self.assertEqual({h.name for h in self.spec.hooks}, {"tkhd_hook_tramp"})
         self.assertTrue(all(h.lib == "/usr/lib/libmpr.so" for h in self.spec.hooks))
 
     def test_count_mismatch_is_refused(self):
-        source = kit.MOD_SOURCE.read_text(encoding="utf-8").replace("#define AV_PATCH_COUNT 337",
-                                                                    "#define AV_PATCH_COUNT 338")
+        source = kit.MOD_SOURCE.read_text(encoding="utf-8").replace("#define AV_PATCH_COUNT 26",
+                                                                    "#define AV_PATCH_COUNT 27")
         with self.assertRaises(kit.KitError):
             kit.parse_mod_spec(source, kit.BUILD_SCRIPT.read_text(encoding="utf-8"),
                                (ROOT / self.identity["mod_loader"]["reference_layout"]).read_text(encoding="utf-8"))
@@ -50,9 +50,9 @@ class TestModSpec(KitTestCase):
 
 class TestLogParsing(KitTestCase):
     def test_clean_on_and_off(self):
-        on = kit.parse_log_line("ON av=w0151,a0000,x0000 vu=wwwwwwwwwwwwwwww ok=00000161")
+        on = kit.parse_log_line("ON av=w001a,a0000,x0000 vu=wwwwwwwwwwwwwwww mpr=w ok=0000002a")
         self.assertEqual(kit.classify_log(on, self.spec)[0], "APPLIED")
-        off = kit.parse_log_line("OFF av=w0150,a0001,x0000 vu=wwwwwwwwwwwwwwwa ok=00000161")
+        off = kit.parse_log_line("OFF av=w0019,a0001,x0000 vu=wwwwwwwwwwwwwwwa mpr=w ok=0000002a")
         self.assertEqual(kit.classify_log(off, self.spec)[0], "STOCK")
 
     def test_any_mismatch_is_mixed(self):
@@ -113,7 +113,7 @@ class TestCheck(KitTestCase):
 
     def test_hooks_target_the_captured_build_offsets(self):
         self.assertEqual({h.name: h.offset for h in self.spec.hooks},
-                         {"tkhd_hook_tramp": 0x8612AC, "stsd_hook_tramp": 0x8615F4})
+                         {"tkhd_hook_tramp": 0x271128})
 
     def test_tcp_debugger_without_mem_is_refused_with_a_remedy(self):
         cam = kit.SimulatedCamera(self.spec, self.identity, transport="tcp", ops="info,read,exec,ps")
