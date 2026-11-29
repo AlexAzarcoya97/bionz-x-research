@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E2075](2075-avcam-2e-audioip-remaining-writers-and-init-sequence.md) | 2026-11-29 | Shard 2E: the three remaining AudioIp `0xF3422000` writers read in full (coefficient updates, the `adj` setter, `+0x2400` setup and about 70 small setters on pages `0xF3420000`/`0xF3422000`/`0xF3423000`); the init sequence `0x639e8b78` writes `0xF3420800 = 1`, `0xF3420810 = 1` and `0xF3420C50 = 6`, matching E0529; page `0xF3422000` `DECOMPILED`, 3 functions `DECOMPILED` |
 | [E2030](2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | Shard 2E: AudioIp configuration writer `0x639e4e44` read in full: it builds a 9-word record and writes about 150 registers of page `0xF3422000` (two signed coefficient banks, byte-lane groups, `+0x000 = 0x83`); with `0x639e54ce`, 2 functions `DECOMPILED`; page stays `LOCATED` |
 | [E1980](1980-avcam-2e-audioip-abb-rsw-routing-switch-page.md) | 2026-11-29 | Shard 2E: AudioIp page `0xF3428000` is the ABB `RSW` routing switch: 27 one-hot output selects (`+0x800..+0x868`) checked against a per-output guard table, control fields written through per-register stubs and a `0x63d635xx` API, and two presets applied by `EXEC_SET_RSW_CONFIG`; page `DECOMPILED`, 4 functions `DECOMPILED` |
 | [E2113](2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Batch 2: complete local contracts of 254 more leaf functions with the E1966 tool and rules (ledger now 454 rows) |

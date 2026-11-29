@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 345 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 346 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -392,7 +392,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (345 files)
+## Record index (346 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -742,4 +742,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2003](../evidence/2003-avcam-panorama-row-overlap-and-allowance.md) |  | Panorama row overlap and allowance |  | The corrected index assigns both exact prologues to S9R. The membership audit checked merged main `dbc5b7e5`, #412, #419 and #421, including the merged exact leaf ledger. E1996 references `0x63d2a1a2` only as the exclusi / Place the two scripts together under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the image-matched corrected index. Optional revisions after the index add local overlap checks. |
 | [E2004](../evidence/2004-avcam-colour-matrix-derived-gains.md) |  | Three gains derived from a color matrix |  | owned by `0x63ae8b02`. The corrected index lists one 310-byte S9R / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock |
 | [E2030](../evidence/2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | `av-cam.bin` shard 2E: the AudioIp `0xF3422000` configuration writer `0x639e4e44` |  |  |
+| [E2075](../evidence/2075-avcam-2e-audioip-remaining-writers-and-init-sequence.md) | 2026-11-29 | `av-cam.bin` shard 2E: the remaining AudioIp `0xF3422000` writers and the init sequence that matches E0529 |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
