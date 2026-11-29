@@ -9779,7 +9779,7 @@
         "page": "0xf7fd1000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 ref is 0xf7fd1828 in function 0x63a184ae. Linear decode from 0x63a184ae (push at 0x63a184ae) shows the code ends with pop at 0x63a1856e and the literal pool follows. The pool word at 0x63a1857c (halfword 0x4a60, loaded as data by the real LDR at 0x63a184da, value 0x544a60, PIC ADD at 0x63a184e2) is decoded as 'ldr r2,[pc,#0x180]', which targets 0x63a18700 holding 0xf7fd1828. The word at 0x63a18700 lies in the next function 0x63a18588 (decoded from its push.w at 0x63a18588), where it is the instruction 'adds r0,r5,r0' at 0x63a18700 followed by the BL at 0x63a18702 to 0x63a16540. No LDR in function 0x63a184ae targets 0x63a18700, and a whole-image rerun of the Phase 0 scanner found no LDR targeting 0x63a18700 other than the artifact at 0x63a1857c, so the value is code bytes, not an address. Not established: whether any other code of the image builds this page address by another route (not scanned beyond the Phase 0 mmio_ref rows for this page).",
         "auto": {
           "domain": "9R"
         }
@@ -10247,7 +10247,7 @@
         "page": "0xf9caf000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 refs: 0xf9caf003 in 0x63b177c8 and 0xf9caf004 in 0x63b37f3c. In 0x63b177c8 (push at 0x63b177c8, pop.w at 0x63b177e2) the pool word at 0x63b177f8 (halfword 0x4808) is the constant loaded by the real LDR at 0x63b177de, but linear decode shows it as 'ldr r0,[pc,#0x20]' targeting 0x63b1781c (0xf9caf003). The bytes at 0x63b1781c are the BL encoding 'bl 0x63b1abb4' in the following function 0x63b177fc (decoded from its push at 0x63b177fc). In 0x63b37f3c the pool word at 0x63b37fb8 (halfword 0x4f58) is the constant loaded by the real LDR at 0x63b37f76 (code decoded from the push at 0x63b37f58) but decodes as 'ldr r7,[pc,#0x160]' targeting 0x63b3811c (0xf9caf004). The bytes at 0x63b3811c are the BL encoding 'bl 0x63b3c4b4' in the function whose push.w is at 0x63b37fc0. A whole-image rerun of the Phase 0 scanner found no LDR targeting 0x63b1781c or 0x63b3811c other than these two artifacts; both refs are decode artifacts. Not established: whether any other code of the image builds this page address by another route (not scanned beyond the Phase 0 mmio_ref rows for this page).",
         "auto": {
           "domain": "9R"
         }
@@ -10472,7 +10472,7 @@
         "page": "0xfa48f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 ref is 0xfa48f394 in function 0x639bf574. The pool word at 0x639bf5e8 (halfword 0x4808) is the constant loaded by the real LDRs at 0x639bf59c and 0x639bf5ca, but decodes as 'ldr r0,[pc,#0x20]' targeting 0x639bf60c (0xfa48f394). The function code ends with pop at 0x639bf5d6 and no LDR in it targets 0x639bf60c, so the ref is a decode artifact. Not established: whether any other code of the image builds this page address by another route (not scanned beyond the Phase 0 mmio_ref rows for this page).",
         "auto": {
           "domain": "9R"
         }
@@ -10886,7 +10886,7 @@
         "page": "0xfb3cf000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 refs: 0xfb3cf7fc in 0x637a6290 and 0xfb3cf78f in 0x63bbdad8. In 0x637a6290 the code ends with pop.w at 0x637a6520; the pool word at 0x637a652c (word 0x00a4488e, loaded as the constant by the real LDR at 0x637a62f0) decodes in the Phase 0 sweep as 'ldrlo r0,[pc,#0x238]' targeting 0x637a6768 (0xfb3cf7fc). The bytes at 0x637a6768 are the BL encoding 'bl 0x637a2de4' in the function whose push.w is at 0x637a674e. In 0x63bbdad8 (push.w at 0x63bbdad8, pop.w at 0x63bbe208) the pool word at 0x63bbe008 (word 0x00004fdc, halfword 0x4fdc, loaded as the constant by the real LDR at 0x63bbdcc0) decodes in the Phase 0 sweep as 'ldr r7,[pc,#0x370]' targeting 0x63bbe37c (0xfb3cf78f). The bytes 8f f7 3c fb occur once in the whole image (byte search, any alignment), at 0x63bbe37c, where they are the BL encoding 'bl 0x63b4d9f8' in function 0x63bbe212 (BL at 0x63bbe378 to 0x6393ff0c precedes it). A whole-image rerun of the Phase 0 scanner found no LDR targeting 0x637a6768 or 0x63bbe37c other than these two artifacts; both refs are decode artifacts. Not established: any other route to this page (not scanned beyond the Phase 0 mmio_ref rows for this page).",
         "auto": {
           "domain": "9R"
         }
@@ -11336,7 +11336,7 @@
         "page": "0xfce6f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 ref is 0xfce6f7d8 in function 0x637e3bc0. The code ends with pop at 0x637e3d76; the pool word at 0x637e3d88 (halfword 0x4e28) is the constant loaded by the real LDR at 0x637e3c00, but decodes as 'ldr r6,[pc,#0xa0]' targeting 0x637e3e2c (0xfce6f7d8). No LDR in the function targets 0x637e3e2c, so the ref is a decode artifact. Not established: whether any other code of the image builds this page address by another route (not scanned beyond the Phase 0 mmio_ref rows for this page).",
         "auto": {
           "domain": "9R"
         }
