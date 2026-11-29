@@ -436,6 +436,7 @@ records = [
   "E2107",
   "E2108",
   "E2109",
+  "E2110",
 ]
 
 [[entity]]
@@ -2956,6 +2957,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original S1 focus preference writer stores an unsigned byte as a word. Its checker reads the full saved word and produces the first formatted report on a difference."
 evidence = ["E2109"]
+
+[[claim]]
+id = "C341"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "All 120 write orders preserve five independent lighting preference words. The five original checkers reproduce their first formatted output and retain the original signed representation of a saved word."
+evidence = ["E2110"]
 
 [[frontier]]
 id = "F01"

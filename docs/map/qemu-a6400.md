@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 448 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 449 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -474,6 +474,7 @@ Current knowledge:
 - **C338** `OFFLINE` Two original YC helpers select between four or six coefficient banks, returning zero or 4096 when a selected bank is absent. Their index calculation and exact halfword reads are verified. ([E2107](../evidence/2107-avcam-yc-shading-coefficient-bank-lookups.md))
 - **C339** `OFFLINE` The original exposure conversion rounds a corrected unsigned reference code to units of 32, subtracts the rounded value from 176, and returns its low byte. ([E2108](../evidence/2108-avcam-quantized-exposure-reference-byte.md))
 - **C340** `OFFLINE` The original S1 focus preference writer stores an unsigned byte as a word. Its checker reads the full saved word and produces the first formatted report on a difference. ([E2109](../evidence/2109-avcam-local-s1-autofocus-preference-report.md))
+- **C341** `OFFLINE` All 120 write orders preserve five independent lighting preference words. The five original checkers reproduce their first formatted output and retain the original signed representation of a saved word. ([E2110](../evidence/2110-avcam-independent-lighting-preference-reports.md))
 
 Do not rely on:
 
@@ -495,7 +496,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (448 files)
+## Record index (449 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -948,4 +949,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2107](../evidence/2107-avcam-yc-shading-coefficient-bank-lookups.md) |  | YC lens-shading coefficient bank lookups |  | The stock ILCE-6400 v2.00 ORIL has 16,674,456 bytes at `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns exact S9R prologues `0x63984c78` (136 bytes) / Save the two scripts under `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Trailing baseline revisions are optional. |
 | [E2108](../evidence/2108-avcam-quantized-exposure-reference-byte.md) |  | Exposure reference code to byte conversion |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns the 28-byte prologue at `0x63db5 / Both extractions reproduce 33,316 complete native returns. They include every reference byte and every output byte, six cases with the packaged word, and before/on/after probes for each quantizer threshold under five rep |
 | [E2109](../evidence/2109-avcam-local-s1-autofocus-preference-report.md) |  | Native S1 autofocus preference diagnostic |  |  |
+| [E2110](../evidence/2110-avcam-independent-lighting-preference-reports.md) |  | Five independent lighting preference words and their original reports |  | Save the two Python blocks together in `PACKET`. Use Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock index from the repository root. Membership checks the packaged pointer pairs, primary and policy rows, singleton  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

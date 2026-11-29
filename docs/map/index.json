@@ -2457,7 +2457,8 @@
         "C337",
         "C338",
         "C339",
-        "C340"
+        "C340",
+        "C341"
       ],
       "inactive_claims": [
         "R06",
@@ -16769,6 +16770,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2110": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C341",
+        "file": "2110-avcam-independent-lighting-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21292,6 +21302,9 @@
       "qemu-a6400"
     ],
     "2109-avcam-local-s1-autofocus-preference-report.md": [
+      "qemu-a6400"
+    ],
+    "2110-avcam-independent-lighting-preference-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
