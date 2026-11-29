@@ -3368,8 +3368,8 @@
       {
         "tag": "en_s1_steady_shot_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40fb 0x63bda60c compares u32 [0x644083a8] and u8 message+0x08 with marker one. Equality branches to 0x63bda620; mismatch reaches the original logger with format 0x63f8258c. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40fb 0x63bda60c compares u32 [0x644083a8] and u8 message+0x08 with marker one. Equality branches to 0x63bda620; mismatch reaches the original logger with format 0x63f8258c. The probe stops before executing the common logger. (E0780) Original writer stores request +8 as a 4-byte field at 0x644083a8 and returns natively. Full marker 1 compares the typed operands and formats exact text before the first consumer executes. (E2102)",
         "auto": {
           "domain": "9R"
         }
@@ -4907,8 +4907,8 @@
       {
         "tag": "tele_macro",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetTeleMacro (0x4006) compares u32 at 0x64408134 with u8 at message+0x08 at 0x63bd7af8. Equality branches to 0x63bd7b0c. With marker 1, mismatch reaches the original logger with format 0x63f7eb5f, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetTeleMacro (0x4006) compares u32 at 0x64408134 with u8 at message+0x08 at 0x63bd7af8. Equality branches to 0x63bd7b0c. With marker 1, mismatch reaches the original logger with format 0x63f7eb5f, and old/requested in r2/r3. (E0771) Original writer stores request +8 as a 4-byte field at 0x64408134 and returns natively. Full marker 1 compares the typed operands and formats exact text before the first consumer executes. (E2102)",
         "auto": {
           "domain": "9R"
         }
@@ -5564,8 +5564,8 @@
       {
         "tag": "zoom_drive",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetZoomDrive (0x4003) compares u32 at 0x644080dc with u8 at message+0x08 at 0x63bd6880. Equality branches to 0x63bd6890. With marker 1, mismatch reaches the original logger with format 0x63f7d362, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetZoomDrive (0x4003) compares u32 at 0x644080dc with u8 at message+0x08 at 0x63bd6880. Equality branches to 0x63bd6890. With marker 1, mismatch reaches the original logger with format 0x63f7d362, and old/requested in r2/r3. (E0771) Original writer stores request +8 as a 4-byte field at 0x644080dc and returns natively. All earlier zoom fields must match for this report to be first. Full marker 1 compares the typed operands and formats exact text before the first consumer executes. (E2102)",
         "auto": {
           "domain": "9R"
         }
@@ -5573,8 +5573,8 @@
       {
         "tag": "zoom_speed",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetZoomDrive (0x4003) compares u8 at 0x644080d8 with u8 at message+0x09 at 0x63bd686a. Equality branches to 0x63bd687a. With marker 1, mismatch reaches the original logger with format 0x63f7d32b, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetZoomDrive (0x4003) compares u8 at 0x644080d8 with u8 at message+0x09 at 0x63bd686a. Equality branches to 0x63bd687a. With marker 1, mismatch reaches the original logger with format 0x63f7d32b, and old/requested in r2/r3. (E0771) Original writer stores request +9 as a 1-byte field at 0x644080d8 and returns natively. Full marker 1 compares the typed operands and formats exact text before the first consumer executes. (E2102)",
         "auto": {
           "domain": "9R"
         }
@@ -5582,8 +5582,8 @@
       {
         "tag": "zoom_trigger",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetZoomDrive (0x4003) compares u32 at 0x644080e0 with u8 at message+0x0a at 0x63bd6896. Equality branches to 0x63bd68aa. With marker 1, mismatch reaches the original logger with format 0x63f7d399, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetZoomDrive (0x4003) compares u32 at 0x644080e0 with u8 at message+0x0a at 0x63bd6896. Equality branches to 0x63bd68aa. With marker 1, mismatch reaches the original logger with format 0x63f7d399, and old/requested in r2/r3. (E0771) Original writer stores request +10 as a 4-byte field at 0x644080e0 and returns natively. All earlier zoom fields must match for this report to be first. Full marker 1 compares the typed operands and formats exact text before the first consumer executes. (E2102)",
         "auto": {
           "domain": "9R"
         }
