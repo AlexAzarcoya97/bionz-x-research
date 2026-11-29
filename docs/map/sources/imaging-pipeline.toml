@@ -347,6 +347,7 @@ records = [
   "E2281",
   "E2283",
   "E2284",
+  "E2286",
 ]
 
 [[entity]]
@@ -2697,6 +2698,13 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "The original YC aperture adjustment selects two calibration banks and adjusts paired image parameters with byte addition or floor-at-zero subtraction."
 evidence = ["E2284"]
+
+[[claim]]
+id = "C399"
+entities = ["img.fc-region-geometry"]
+status = "verified-offline"
+text = "Three original FRC routines reset eight history slots or choose the first photo record matching an exact selector or a nonzero status byte."
+evidence = ["E2286"]
 
 [[frontier]]
 id = "F01"
