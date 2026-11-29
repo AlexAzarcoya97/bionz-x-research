@@ -38,6 +38,11 @@ snapshot or its recorded test count.
 | [E1980](1980-avcam-2e-audioip-abb-rsw-routing-switch-page.md) | 2026-11-29 | Shard 2E: AudioIp page `0xF3428000` is the ABB `RSW` routing switch: 27 one-hot output selects (`+0x800..+0x868`) checked against a per-output guard table, control fields written through per-register stubs and a `0x63d635xx` API, and two presets applied by `EXEC_SET_RSW_CONFIG`; page `DECOMPILED`, 4 functions `DECOMPILED` |
 | [E2113](2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Batch 2: complete local contracts of 254 more leaf functions with the E1966 tool and rules (ledger now 454 rows) |
 | [E1975](1975-avcam-2e-sndrmc-decoder-command-loggers-and-pcm-rp-queue.md) | 2026-11-29 | Shard 2E: the six `[SndRMC]` functions are SFMC decoder command loggers (`AUDIO_DEC_STOP_DECODE`, `SET_AUGI`, `SET_ES_WP`, `VIDEO_DEC_STOP`, `VIDEO_DEC_CLOSE`) with their argument-record offsets, plus `AUDIO_DEC_SET_PCM_RP`, which drains a 46-entry `{vfc, pcm_read_address}` ring and sends a 16-byte message; 5 functions `DECOMPILED`, 3 `LOCATED` |
+| [E1981](1981-avcam-complete-stock-lens-labels-and-aperture.md) | 2026-11-29 | Stock lens labels, generated names and returned aperture |
+| [E1982](1982-avcam-lens-cache-label-publication.md) | 2026-11-29 | Publication of the cached lens label |
+| [E1983](1983-avcam-panorama-alignment-clipping-and-parity.md) | 2026-11-29 | Panorama extent alignment, clipping and row parity |
+| [E1984](1984-avcam-ec-weighted-log-correction.md) | 2026-11-29 | EC weighted log correction |
+| [E1985](1985-avcam-crop-adapter-entry-and-shared-input.md) | 2026-11-29 | Crop adapter entry and shared input record |
 | [E1969](1969-avcam-glee-reg-pnlevf-sio-tag-replay.md) | 2026-11-29 | glee_reg register dump, PNLEVF test dispatcher and SIO request submit: tag replay |
 | [E1968](1968-avcam-restart-release-idt-setaf-sync-tags.md) | 2026-11-29 | RESTART name mapper, gated Release print and idt_SetAF_sync validator |
 | [E1967](1967-avcam-sfr-rc-sdf-diagnostic-contracts.md) | 2026-11-29 | SFRa error helper, RC request-bit overlap logs, SDF message log and SFR not-ready check |
