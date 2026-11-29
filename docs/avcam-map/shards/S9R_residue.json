@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 50972,
+    "unmapped": 49972,
     "located": 138,
     "decompiled": 481,
-    "spec_ready": 5191,
+    "spec_ready": 6191,
     "entry_points": []
   },
   "notes": [

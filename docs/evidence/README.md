@@ -40,6 +40,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E7008](7008-avcam-call-dag-function-contracts-batch-6.md) | 2026-11-29 | Call-DAG batch 6: complete local contracts of 1,000 more shard-9R functions (`dag-functions-6.jsonl`, depths 0..5, 1,000 paths, 65,927 Unicorn inputs, 1,548,149 accesses compared; combined DAG ledgers now 5,150 `SPEC_READY` rows) |
 | [E7007](7007-avcam-call-dag-function-contracts-batch-5.md) | 2026-11-29 | Call-DAG batch 5: complete local contracts of 1,000 more shard-9R functions (`dag-functions-5.jsonl`, depths 0..6, 1,280 paths, 68,072 Unicorn inputs, 1,422,389 accesses compared; combined DAG ledgers now 4,150 `SPEC_READY` rows) |
 | [E7006](7006-avcam-call-dag-function-contracts-batch-4.md) | 2026-11-29 | Call-DAG batch 4: complete local contracts of 1,000 more shard-9R functions (`dag-functions-4.jsonl`, depths 0..5, 1,798 paths, 72,639 Unicorn inputs, 1,320,059 accesses compared; combined DAG ledgers now 3,150 `SPEC_READY` rows) |
 | [E7005](7005-avcam-call-dag-function-contracts-batch-3.md) | 2026-11-29 | Call-DAG batch 3: complete local contracts of 950 more shard-9R functions (`dag-functions-3.jsonl`, depths 0..5, 1,917 paths, 71,229 Unicorn inputs, 1,102,510 accesses compared; combined DAG ledgers now 2,150 `SPEC_READY` rows) |
