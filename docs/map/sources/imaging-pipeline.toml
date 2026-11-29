@@ -19,6 +19,8 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1885",
+  "E1884",
   "E1872",
   "E1874",
   "E1873",
@@ -625,6 +627,20 @@ entities = ["img.fc-score"]
 status = "verified-offline"
 text = "Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types."
 evidence = ["E1872"]
+
+[[claim]]
+id = "C62"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Four original arithmetic helpers interpolate tone-table entries and divide signed values. The 554 complete returns distinguish signed endpoints, zero-extended interiors and the zero-divisor fallback."
+evidence = ["E1884"]
+
+[[claim]]
+id = "C63"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "Three original still-image geometry methods compute sampling-unit extents, copy a 124-byte picture record and calculate two binary32 scale ratios. The replay checks 51 complete returns."
+evidence = ["E1885"]
 
 [[frontier]]
 id = "F01"

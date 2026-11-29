@@ -734,7 +734,8 @@
         "C28",
         "C32",
         "C33",
-        "C34"
+        "C34",
+        "C62"
       ],
       "inactive_claims": []
     },
@@ -942,7 +943,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-aligned-rectangles",
       "active_claims": [
-        "C53"
+        "C53",
+        "C63"
       ],
       "inactive_claims": []
     },
@@ -2107,7 +2109,10 @@
         "C135",
         "C136",
         "C134",
-        "C210"
+        "C210",
+        "C142",
+        "C143",
+        "C144"
       ],
       "inactive_claims": [
         "R06",
@@ -13460,6 +13465,47 @@
         "status": "verified-offline"
       }
     ],
+    "E1884": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C62",
+        "file": "1884-avcam-gamma-table-interpolation-helpers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C142",
+        "file": "1884-avcam-gamma-table-interpolation-helpers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1885": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C63",
+        "file": "1885-avcam-still-picture-record-and-rescale.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C143",
+        "file": "1885-avcam-still-picture-record-and-rescale.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1886": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C144",
+        "file": "1886-avcam-trinityshot-makernote-packed-field.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1900": [
       {
         "area": "qemu-a6400",
@@ -17230,6 +17276,17 @@
     ],
     "1883-avcam-reverse-translation-of-camera-build-findings.md": [
       "hardware-live"
+    ],
+    "1884-avcam-gamma-table-interpolation-helpers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1885-avcam-still-picture-record-and-rescale.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1886-avcam-trinityshot-makernote-packed-field.md": [
+      "qemu-a6400"
     ],
     "1900-avcam-uipc-queue-and-msgpump-ring.md": [
       "qemu-a6400"
