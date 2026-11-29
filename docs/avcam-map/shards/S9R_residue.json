@@ -209,8 +209,8 @@
       {
         "tag": "Async",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 string_ref lists function 0x6396dc54 (size 320) for both strings (the second argument of its log calls resolves to \"void Camera::YC::LGA::GetBaseData(const Camera::CaptureModuleDataAll*, Camera::YC::LGA::T_LgaParam*)\" at 0x63f2be63). First check: BL at 0x6396dc6a to 0x63d1fba8 with r0=0xb (0x6396dc64), r1=sp+0x8c (0x6396dc66), r2=0 (0x6396dc5a); MOV r2,r0 at 0x6396dc70; CBZ at 0x6396dc72 skips the error path on zero. On nonzero, LDR/ADD at 0x6396dc74/0x6396dc80 resolve r0 to 0x63f2459d (\"YC: %s: [LGA][Async]GetDfeDrvParamFull error: 0x%x\"), r1 to the function-name string, MOVW r3,#0xfc4 is stored by STRH.W to [r4,#0x114] (0x6396dc7c), then BL 0x6393ff0c at 0x6396dc84. Second check: BL at 0x6396dce4 to the same 0x63d1fba8 with r0=[r5,#0x74c] (0x6396dcde), r1=sp, r2=0; CBZ at 0x6396dcea; on nonzero LDR/ADD at 0x6396dcec/0x6396dcf8 resolve r0 to 0x63f245d0 (\"YC: %s: [LGA][Async]GetDfeDrvParam error: 0x%x\"), STRH.W 0xfc4 to [r4,#0x116] at 0x6396dcf4, BL 0x6393ff0c at 0x6396dcfc. Domain note: the strings show the tag inside YC/LGA parameter-fetch error messages of function 0x6396dc54, not a generic async facility. Not established: what 0x63d1fba8 does, the meaning of the Async prefix, the meaning of 0xfc4, the role of 0x6393ff0c in these calls, any other users of the strings beyond Phase 0 string_ref and the literal-pool resolution above.",
         "auto": {
           "domain": "9R"
         }
@@ -677,8 +677,8 @@
       {
         "tag": "DstId",
         "strings": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Four strings carry the [DstId] token: 0x63f85400 \"FW: SET_PROFILE_SAVE [DstId]%x, [SEQID]%x [Data]\", 0x63f85431 \"FW: SET_PROFILE_LOAD ...\", 0x63f85462 \"FW: SET_MR_PROFILE_SAVE ...\", 0x63f85496 \"FW: SET_MR_PROFILE_LOAD ...\" (same format tail). Phase 0 string_ref lists references for the two SAVE strings and none for the two LOAD strings; no further scan was done for the LOAD strings. SET_PROFILE_SAVE is used in function 0x63be129c (Phase 0 origins command-handler,prologue, size 152): LDR/ADD at 0x63be12ea/0x63be12ec resolve r0 to 0x63f85400, then BL 0x6393ff0c at 0x63be12ee. Before the call, r1 is the result of BL 0x63dc41e0 (0x63be12a2, MOV r1,r0 at 0x63be12b2) and r2 is the little-endian dword assembled from bytes [r5+4..7] of the first argument (0x63be12b4..0x63be12c4). The print is gated by TST of bit0 of byte [[r4+0x49fc]+0x32] at 0x63be12e0/0x63be12e4, BEQ at 0x63be12e8, with r4=0x645a21e4 (ADD at 0x63be12ac). SET_MR_PROFILE_SAVE is used the same way in function 0x63be13e8 (command-handler,prologue, size 144): LDR/ADD at 0x63be1432/0x63be1434 resolve r0 to 0x63f85462, BL 0x6393ff0c at 0x63be1436, same bit0 gate at 0x63be1428/0x63be142c, r2 assembled at 0x63be140e..0x63be141e. Both functions then BL 0x638f26a4 and BL 0x6393ff78 and return 1. Not established: the command ids that dispatch to these handlers, what DstId and SEQID denote, which print argument the format maps to which field beyond r1/r2 as listed, the LOAD-side handlers, the role of 0x6393ff0c and 0x6393ff78 beyond being the callees.",
         "auto": {
           "domain": "9R"
         }
@@ -1352,8 +1352,8 @@
       {
         "tag": "PIN",
         "strings": 7,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Seven strings carry [PIN]; the two with code references are 0x63f6497a \"[SFRS][PIN] AudioPinFree handle(%#x)\" and 0x63f6499f \"[SFRS][PIN] AudioPinSend handle(%#x)\". In function 0x63a90a5e (Phase 0 size 142, prologue) the BLX r3 at 0x63a90a64 (r3 from [r3,#8]) returns r0; MOV r4,r0 at 0x63a90a6a; LDR/ADD at 0x63a90a6c/0x63a90a70 resolve r0 to 0x63f6497a, LDRH r1,[r4,#0x24] at 0x63a90a6e, BL 0x63c154f4 at 0x63a90a72 (the stub log helper). In function 0x63a90aec (size 218, prologue) the BLX r3 at 0x63a90afc returns r0; MOV r4,r0 at 0x63a90b02; LDR/ADD at 0x63a90b04/0x63a90b08 resolve r0 to 0x63f6499f, LDRH r1,[r4,#0x24] at 0x63a90b06, BL 0x63c154f4 at 0x63a90b0a. The other five PIN strings (0x63f625c8, 0x63f62617, 0x63f6265f, 0x63f6269e, 0x63f626e0: CheckAudioBuffer ERROR messages and \"ScalarInfraAudioSequenceStageAudio::Execute NOT PATH_STATUS_REGULARITY\") have no Phase 0 string_ref and were not traced. Domain note: the strings show these are SFRS audio pin free/send paths, not ISP pin handling. Not established: what an audio pin object is, the layout behind [r4,#0x24], that the handle is the value printed (the stub helper discards it), the owners of the five unreferenced strings, the targets of the indirect BLX calls.",
         "auto": {
           "domain": "9R"
         }
@@ -2369,8 +2369,8 @@
       {
         "tag": "TOP",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two strings carry [TOP]: 0x63eebdab \"[TOP]: MESSAGE RECEIVE ERROR\" and 0x63eebea8 \"[TOP]: mmu error detected!:0x%x\". The first is used in function 0x6376400c (Phase 0 size 392, prologue): BL 0x63763fb0 at 0x63764018 with r0=sp+0x1c; CBNZ at 0x6376401c continues on nonzero; on zero LDR/ADD at 0x6376401e/0x63764020 resolve r1 to 0x63eebdab, BL 0x63763eb4 (log helper) at 0x63764022, then B 0x63764016 retries the receive call. The second is used in function 0x63764768 (size 40, prologue): BL 0x63cd5e92 at 0x6376476a, MOV r2,r0 at 0x6376476e, CBZ at 0x63764770 returns on zero; otherwise LDRB r0,[r4] at 0x63764776 (r4=0x6445e2b2 from LDR/ADD 0x63764772/0x63764774) and CBNZ at 0x63764778 skips if the byte is nonzero; else LDR/ADD at 0x6376477a/0x6376477c resolve r1 to 0x63eebea8, BL 0x63763eb4 at 0x6376477e, then STRB 1 to [r4] at 0x63764784 (a flag byte that suppresses a repeat of this log). Not established: what 0x63763fb0 and 0x63cd5e92 are (a message-queue receive and an MMU fault-status read are only suggested by the strings), what TOP stands for, other users of the 0x6445e2b2 flag byte.",
         "auto": {
           "domain": "9R"
         }
@@ -2513,8 +2513,8 @@
       {
         "tag": "ZNR_EE",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Three strings carry [AIP][ZNR_EE]: 0x63f57454 \"[AIP][ZNR_EE] SA SetZoomNrEeSysv Err\", 0x63f57585 \"[AIP][ZNR_EE] SaShareData phy_addr: %08X, noncache_addr: %08X\" (no Phase 0 string_ref, not traced), and 0x63f578e3 \"[AIP][ZNR_EE] SharedAdr: %x\". Error path in function 0x639eead8 (Phase 0 size 120, prologue): a 0x14-byte request is zeroed at sp+0xc (BLX 0x63ab877c at 0x639eeae8), then bytes 0x94 at [sp+0xc] (0x639eeafa), 0x85 at [sp+0xd] (0x639eeaee), a word loaded via [r4+0x3540] at [sp+0x10] (0x639eeb02/0x639eeb04), byte [r5+0x30] at [sp+0x14] (0x639eeb0a), 0xb2 at [sp+0x15] (0x639eeb10) and 0xa1 at [sp+0x16] (0x639eeb14/0x639eeb16) are stored; BL 0x639ee71c at 0x639eeb1a; CBZ at 0x639eeb20 skips on zero; otherwise LDR/ADD at 0x639eeb22/0x639eeb24 resolve r0 to 0x63f57454 and BL 0x63c154f4 (stub log helper) at 0x639eeb26, then BL 0x639ed280 at 0x639eeb2a. SharedAdr path in function 0x639ef428 (size 100, prologue): when [r1]==1 (CMP r6,#1 at 0x639ef438, BNE at 0x639ef43a, B at 0x639ef43c), BL 0x63d65eb4 at 0x639ef448 with r1+0x20, then r1=[r5,#0x1c]+0x4000 (0x639ef44c, 0x639ef450) is stored to [r4,#0xfc] (0x639ef454); LDR/ADD at 0x639ef44e/0x639ef458 resolve r0 to 0x63f578e3 and BL 0x63c154f4 at 0x639ef45a; then BL 0x639eeccc (0x639ef460) and BL 0x63d661c4 (0x639ef468). Not established: what ZNR_EE and the Sysv request mean, the targets' behavior (0x639ee71c, 0x639ed280, 0x63d65eb4, 0x639eeccc, 0x63d661c4), the users of the SaShareData string, the meaning of the request bytes.",
         "auto": {
           "domain": "9R"
         }
