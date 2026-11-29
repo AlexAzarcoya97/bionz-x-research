@@ -3798,253 +3798,325 @@
       "tag": "AddToCntListCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01035ac2",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "AddToDubbingList",
       "occurrences": 1,
       "sample_vaddr": "0x01036cdf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "AddToEditList",
       "occurrences": 1,
       "sample_vaddr": "0x0103d413",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "AddToEditListByUniqId",
       "occurrences": 1,
       "sample_vaddr": "0x0103d243",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CallbackFuncRsrcCntList",
       "occurrences": 1,
       "sample_vaddr": "0x01035610",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ChkDirectEditList",
       "occurrences": 1,
       "sample_vaddr": "0x0104f1d1",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ClearSameListDubbing",
       "occurrences": 1,
       "sample_vaddr": "0x01032fef",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CreateCntListCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01035bfb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DelAllFromCntListCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01035b1f",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DelFromCntListCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01035b05",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DeleteAllFromDubbingList",
       "occurrences": 1,
       "sample_vaddr": "0x01036c5e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DeleteAllFromEditList",
       "occurrences": 1,
       "sample_vaddr": "0x0103cc5a",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DeleteDubbingList",
       "occurrences": 1,
       "sample_vaddr": "0x01036cf8",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DeleteEditList",
       "occurrences": 1,
       "sample_vaddr": "0x0103ce5b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DeleteFromDubbingList",
       "occurrences": 1,
       "sample_vaddr": "0x01036c7f",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DeleteFromEditList",
       "occurrences": 1,
       "sample_vaddr": "0x0103cc78",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DestroyCntListCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01035ba3",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "GetEntryIdFromEditList",
       "occurrences": 1,
       "sample_vaddr": "0x0103cbd3",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "GetEntryIdOfCntListCmp",
       "occurrences": 1,
       "sample_vaddr": "0x010366f9",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "GetListId",
       "occurrences": 1,
       "sample_vaddr": "0x01035bbd",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "HandleCnvEntryIdList",
       "occurrences": 4,
       "sample_vaddr": "0x0105d12a",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "IsAddedToDubbingList",
       "occurrences": 1,
       "sample_vaddr": "0x01036c9d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "IsAddedToEditList",
       "occurrences": 1,
       "sample_vaddr": "0x0103cd6d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "IsAllCompleteTargetList",
       "occurrences": 2,
       "sample_vaddr": "0x0106408d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "IsExistEntryOfCntListCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01035b3c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ListID",
       "occurrences": 1,
       "sample_vaddr": "0x00fe6d74",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "NewDubbingList",
       "occurrences": 1,
       "sample_vaddr": "0x01036d12",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "NewEditList",
       "occurrences": 1,
       "sample_vaddr": "0x0103ce72",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PARAMID_MEDIA_TYPE_LIST",
       "occurrences": 4,
       "sample_vaddr": "0x00f9dabc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ProcCbSetListCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01032efd",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SetListId",
       "occurrences": 1,
       "sample_vaddr": "0x01035bdc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SetListIdCount",
       "occurrences": 1,
       "sample_vaddr": "0x01035b7c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SetSameListToDubbingList",
       "occurrences": 1,
       "sample_vaddr": "0x01032db0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "State_SetGridLineCmd",
       "occurrences": 4,
       "sample_vaddr": "0x00ea623d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "UnSetListId",
       "occurrences": 1,
       "sample_vaddr": "0x0103c902",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "UniqueIdCnvEntryIdList",
       "occurrences": 8,
       "sample_vaddr": "0x0105d3ee",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

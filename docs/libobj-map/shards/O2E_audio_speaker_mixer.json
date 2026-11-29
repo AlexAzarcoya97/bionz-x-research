@@ -138,15 +138,19 @@
       "tag": "AudioProcessor",
       "occurrences": 1,
       "sample_vaddr": "0x00fa8f39",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ExecCmdStartSystemSound",
       "occurrences": 15,
       "sample_vaddr": "0x00eddacf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ObjAudioProcessor",
@@ -173,15 +177,19 @@
       "tag": "ObjSpeakerRsrcMgrFactory",
       "occurrences": 3,
       "sample_vaddr": "0x00ec3226",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ObjSpeakerThread",
       "occurrences": 3,
       "sample_vaddr": "0x00ec3477",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ObjSystemSound",
@@ -194,29 +202,37 @@
       "tag": "ObjSystemSoundCallback",
       "occurrences": 1,
       "sample_vaddr": "0x00eda0c1",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ObjSystemSoundDebugIf",
       "occurrences": 3,
       "sample_vaddr": "0x00ed8bf2",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ObjSystemSoundThread",
       "occurrences": 3,
       "sample_vaddr": "0x00ed926d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SeqSetSystemSoundVolInt",
       "occurrences": 13,
       "sample_vaddr": "0x00eddf66",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

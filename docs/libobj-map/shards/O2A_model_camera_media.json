@@ -1528,50 +1528,64 @@
       "tag": "CAMERA",
       "occurrences": 1,
       "sample_vaddr": "0x010740b8",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CAMERA_MODE_BIGIMAGE",
       "occurrences": 1,
       "sample_vaddr": "0x0106cc90",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CAMERA_MODE_GOLFSHOT",
       "occurrences": 1,
       "sample_vaddr": "0x0106cd0b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CAMERA_MODE_MOVIE",
       "occurrences": 1,
       "sample_vaddr": "0x0106cccf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CAMERA_MODE_PANORAMA",
       "occurrences": 1,
       "sample_vaddr": "0x0106cc51",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CAMERA_MODE_STILL",
       "occurrences": 1,
       "sample_vaddr": "0x0106cc15",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CAMPRF_SRV",
       "occurrences": 7,
       "sample_vaddr": "0x00f24002",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "InfBase",
@@ -1584,8 +1598,10 @@
       "tag": "MSGID_CAM_INFO_EVT",
       "occurrences": 1,
       "sample_vaddr": "0x01052638",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_MEDIA",
@@ -1598,36 +1614,46 @@
       "tag": "M_MEDIA_EXT_DVD",
       "occurrences": 38,
       "sample_vaddr": "0x00fa3ff0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_MEDIA_EXT_STORAGE",
       "occurrences": 7,
       "sample_vaddr": "0x00fa4803",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_MEDIA_FINALIZE",
       "occurrences": 9,
       "sample_vaddr": "0x00fa6ff0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_MEDIA_IPTC",
       "occurrences": 9,
       "sample_vaddr": "0x00fa7231",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_MEDIA_PMBP",
       "occurrences": 9,
       "sample_vaddr": "0x00fa7424",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_REPAIR",
@@ -1640,22 +1666,28 @@
       "tag": "MakeCamInfoEvt",
       "occurrences": 1,
       "sample_vaddr": "0x010595bb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SendEvtCamInfo",
       "occurrences": 1,
       "sample_vaddr": "0x0104e9c4",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "workYcAMem",
       "occurrences": 1,
       "sample_vaddr": "0x00e45b1f",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

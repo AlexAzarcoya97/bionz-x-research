@@ -602,22 +602,28 @@
       "tag": "DispInfo",
       "occurrences": 1,
       "sample_vaddr": "0x01030ef1",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DisposeRestoreStatusCmd",
       "occurrences": 1,
       "sample_vaddr": "0x010654f6",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "IsDisposeTargetMedia",
       "occurrences": 1,
       "sample_vaddr": "0x0106572d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ObjDisplay",
@@ -637,15 +643,19 @@
       "tag": "VdfDispSetPanelOut",
       "occurrences": 1,
       "sample_vaddr": "0x011687bf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "dispYcMem",
       "occurrences": 1,
       "sample_vaddr": "0x00e46d38",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

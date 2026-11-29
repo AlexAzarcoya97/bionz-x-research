@@ -183,106 +183,136 @@
       "tag": "CBID_CLEAR_STILL_CACHE",
       "occurrences": 1,
       "sample_vaddr": "0x0106f9cf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CBID_ENCODE_STILL",
       "occurrences": 1,
       "sample_vaddr": "0x0106f85b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CBID_FLUSH_WRITE_STILL",
       "occurrences": 1,
       "sample_vaddr": "0x0106f6e0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CBID_WRITE_STILL",
       "occurrences": 1,
       "sample_vaddr": "0x0106f4d4",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CalcStillRemainDual",
       "occurrences": 2,
       "sample_vaddr": "0x01025114",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CalcStillRemainMargin",
       "occurrences": 3,
       "sample_vaddr": "0x01024a41",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CalcStillRemainNormal",
       "occurrences": 2,
       "sample_vaddr": "0x0102537c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CallbackPointStillPool",
       "occurrences": 1,
       "sample_vaddr": "0x010358aa",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "EnterStillPb",
       "occurrences": 2,
       "sample_vaddr": "0x0104d1b8",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ExitStillPb",
       "occurrences": 1,
       "sample_vaddr": "0x0104d1f9",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "FLUSH_WRITE_STILL_CMP",
       "occurrences": 1,
       "sample_vaddr": "0x01070966",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "FlushWriteStillCmp",
       "occurrences": 1,
       "sample_vaddr": "0x010709b3",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "GetStillRemain",
       "occurrences": 13,
       "sample_vaddr": "0x0101bc47",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "GetStillRemainInWriting",
       "occurrences": 2,
       "sample_vaddr": "0x01025495",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "GetStillRemainQuality",
       "occurrences": 2,
       "sample_vaddr": "0x0102138e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "InfAVEFCT",
@@ -302,36 +332,46 @@
       "tag": "InfStillEncoder",
       "occurrences": 235,
       "sample_vaddr": "0x00ed53ff",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "InfraStillDecoder",
       "occurrences": 2,
       "sample_vaddr": "0x00efbf52",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "InfraStillEncoder",
       "occurrences": 2,
       "sample_vaddr": "0x00f6af18",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "InfraStillPool",
       "occurrences": 1,
       "sample_vaddr": "0x011750d6",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MSGID_WRITE_STILL_CALL",
       "occurrences": 1,
       "sample_vaddr": "0x0106fc18",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ObjEffect",
@@ -344,148 +384,190 @@
       "tag": "ObjStillRecorder",
       "occurrences": 18,
       "sample_vaddr": "0x01066b9c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ObjStillRecorderMediaMgr",
       "occurrences": 1,
       "sample_vaddr": "0x010728f8",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ParseStillDataPinCommand",
       "occurrences": 4,
       "sample_vaddr": "0x01068966",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "ParseStillImage",
       "occurrences": 4,
       "sample_vaddr": "0x01057938",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PlayStillImage",
       "occurrences": 2,
       "sample_vaddr": "0x01057bb1",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PlayStillSingle",
       "occurrences": 2,
       "sample_vaddr": "0x0104ed94",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PlayStillSingleOnMemory",
       "occurrences": 4,
       "sample_vaddr": "0x0104ebba",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PriWriteStill",
       "occurrences": 2,
       "sample_vaddr": "0x01070a5c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "RECMODE_STILL_CAPTURE",
       "occurrences": 1,
       "sample_vaddr": "0x01066e77",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "STILL",
       "occurrences": 2,
       "sample_vaddr": "0x01004eb4",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "STILL_ASPECT_16_9",
       "occurrences": 1,
       "sample_vaddr": "0x0106d140",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "STILL_ASPECT_3_2",
       "occurrences": 1,
       "sample_vaddr": "0x0106d0ca",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "STILL_ASPECT_4_3",
       "occurrences": 1,
       "sample_vaddr": "0x0106d105",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "STILL_DEC_ERROR",
       "occurrences": 1,
       "sample_vaddr": "0x00efa38a",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "STILL_PI_COMP",
       "occurrences": 1,
       "sample_vaddr": "0x00efe265",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "STILL_SIZE_L",
       "occurrences": 1,
       "sample_vaddr": "0x0106cfbe",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "STILL_SIZE_M",
       "occurrences": 1,
       "sample_vaddr": "0x0106cff5",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "STILL_SIZE_S",
       "occurrences": 1,
       "sample_vaddr": "0x0106d02c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "STILL_SIZE_VGA",
       "occurrences": 1,
       "sample_vaddr": "0x0106d063",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SeqStillDecLoop",
       "occurrences": 1,
       "sample_vaddr": "0x00f02ae3",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SetStillSizeInfo",
       "occurrences": 10,
       "sample_vaddr": "0x01072427",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillAspect",
@@ -498,78 +580,100 @@
       "tag": "StillConverter",
       "occurrences": 32,
       "sample_vaddr": "0x01072eef",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillDec",
       "occurrences": 2,
       "sample_vaddr": "0x00f0016e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillDecLoop",
       "occurrences": 5,
       "sample_vaddr": "0x00f029c4",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillDecPause",
       "occurrences": 3,
       "sample_vaddr": "0x00efa27c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillDecRestart",
       "occurrences": 3,
       "sample_vaddr": "0x00efda59",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillDecStart",
       "occurrences": 5,
       "sample_vaddr": "0x00efeb9d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillDecStop",
       "occurrences": 3,
       "sample_vaddr": "0x00eff085",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillDecoder",
       "occurrences": 58,
       "sample_vaddr": "0x00efb874",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillEncoder",
       "occurrences": 47,
       "sample_vaddr": "0x00f6af9d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillMode",
       "occurrences": 1,
       "sample_vaddr": "0x0102d4ce",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillPool",
       "occurrences": 23,
       "sample_vaddr": "0x0105a7cb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "StillSize",
@@ -582,29 +686,37 @@
       "tag": "StillStreamEnd",
       "occurrences": 4,
       "sample_vaddr": "0x00efc835",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "UpdateStillTmpRemain",
       "occurrences": 2,
       "sample_vaddr": "0x01021409",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "WriteStill",
       "occurrences": 3,
       "sample_vaddr": "0x01070730",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "WriteStillCmp",
       "occurrences": 1,
       "sample_vaddr": "0x01070644",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

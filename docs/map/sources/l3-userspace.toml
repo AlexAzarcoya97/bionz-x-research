@@ -27,6 +27,7 @@ records = [
   "E0526:stella",
   "E0530:gles",
   "E0657",
+  "E2742",
   "E9001-E9006",
 ]
 deep_reviewed = [
@@ -62,6 +63,12 @@ kind = "module"
 name = "libObj.so (application object library)"
 inventory = ["firmware.elf:nflasha15_unpacked/lib/libObj.so"]
 summary = "20,860,436-byte application library holding the stella allocator, Appframework, GLES client and most application logic."
+
+[[entity]]
+id = "lib.libmpr"
+kind = "module"
+name = "libmpr.so (MprIf / AviMMgr media library)"
+summary = "12,740,352-byte ELF32 Thumb-2 shared library in nflasha15 /lib (updater 2.00 build, SHA-256 40a86215...), mapped in docs/libmpr-map/. Built with DT_TEXTREL: string addresses are relocated literal-pool words."
 
 [[entity]]
 id = "lib.libimdb"
@@ -662,6 +669,13 @@ status = "verified-offline"
 text = "E0026 retroactively scopes the threaded results: E0019-E0025 switch contexts without updating hardware TPIDRURO, so their thread observations (including the E0019 infrastructure-thread runs and the E0025 argv results) describe the recorded cooperative implementation, not corrected-TLS NPTL behavior. E0027's clone-return model supersedes E0026's direct-function clone shortcut."
 evidence = ["E0019", "E0025", "E0026", "E0027"]
 
+
+[[claim]]
+id = "C1242"
+entities = ["lib.libobj", "lib.libmpr"]
+status = "verified-offline"
+text = "tools/research/elf_tag_xrefs.py (capstone flow-following decode from .ARM.exidx/export starts, reaching-definitions check on LDR+ADD PC pairs) finds verified code references to the [TAG] strings of the updater 2.00 libraries. libmpr.so: 876 of 984 UNMAPPED tags LOCATED via 8,411 Thumb LDR loads of R_ARM_RELATIVE literal words; 102 stay UNMAPPED with only relocated data pointers and 6 with unreached candidates. libObj.so: 1,505 of 1,533 LOCATED via 33,764 Thumb LDR+ADD PC pairs and 591 relocated literal loads; 6 data-only and 22 unreached stay UNMAPPED. Both libraries are Thumb-2 (every exported FUNC symbol is odd) and both carry DT_TEXTREL. A located string is not a decoded behaviour."
+evidence = ["E2742"]
 
 [[frontier]]
 id = "F01"

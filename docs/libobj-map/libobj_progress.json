@@ -1,7 +1,7 @@
 {
   "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
   "image_bytes": 20860436,
-  "overall_pct": 13.283718043086997,
+  "overall_pct": 16.929551376420328,
   "metrics": {
     "abi": {
       "weight": 0.15,
@@ -25,10 +25,10 @@
     "tags": {
       "weight": 0.15,
       "denominator": 1548,
-      "maturity_pct": 0.24224806201550386,
+      "maturity_pct": 24.54780361757106,
       "states": {
-        "UNMAPPED": 1533,
-        "LOCATED": 15
+        "LOCATED": 1520,
+        "UNMAPPED": 28
       }
     },
     "functions": {
@@ -63,7 +63,7 @@
       "imports": 95,
       "tags": 10,
       "functions": 22,
-      "maturity_pct": 8.928571428571429
+      "maturity_pct": 10.551948051948052
     },
     {
       "id": "O1B",
@@ -75,7 +75,7 @@
       "imports": 0,
       "tags": 13,
       "functions": 407,
-      "maturity_pct": 24.60843373493976
+      "maturity_pct": 25.0
     },
     {
       "id": "O1C",
@@ -87,7 +87,7 @@
       "imports": 0,
       "tags": 36,
       "functions": 472,
-      "maturity_pct": 24.08256880733945
+      "maturity_pct": 25.0
     },
     {
       "id": "O2A",
@@ -99,7 +99,7 @@
       "imports": 0,
       "tags": 19,
       "functions": 188,
-      "maturity_pct": 23.98989898989899
+      "maturity_pct": 25.0
     },
     {
       "id": "O2B",
@@ -111,7 +111,7 @@
       "imports": 442,
       "tags": 9,
       "functions": 14,
-      "maturity_pct": 21.135416666666668
+      "maturity_pct": 21.5
     },
     {
       "id": "O2C",
@@ -123,7 +123,7 @@
       "imports": 0,
       "tags": 61,
       "functions": 21,
-      "maturity_pct": 10.922330097087379
+      "maturity_pct": 24.514563106796118
     },
     {
       "id": "O2D",
@@ -135,7 +135,7 @@
       "imports": 59,
       "tags": 7,
       "functions": 35,
-      "maturity_pct": 14.087591240875911
+      "maturity_pct": 14.999999999999996
     },
     {
       "id": "O2E",
@@ -147,7 +147,7 @@
       "imports": 2,
       "tags": 12,
       "functions": 14,
-      "maturity_pct": 19.047619047619047
+      "maturity_pct": 23.80952380952381
     },
     {
       "id": "O2F",
@@ -159,7 +159,7 @@
       "imports": 74,
       "tags": 18,
       "functions": 48,
-      "maturity_pct": 12.76595744680851
+      "maturity_pct": 15.159574468085106
     },
     {
       "id": "O9R",
@@ -171,7 +171,7 @@
       "imports": 1247,
       "tags": 1363,
       "functions": 58992,
-      "maturity_pct": 0.5065721815143335
+      "maturity_pct": 1.0432735570124694
     }
   ]
 }

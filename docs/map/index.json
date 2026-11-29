@@ -619,7 +619,8 @@
         "C37",
         "C38",
         "C40",
-        "C58"
+        "C58",
+        "C1242"
       ],
       "inactive_claims": [
         "R01",
@@ -1740,6 +1741,18 @@
       "inactive_claims": [
         "R04"
       ]
+    },
+    "lib.libmpr": {
+      "area": "l3-userspace",
+      "name": "libmpr.so (MprIf / AviMMgr media library)",
+      "kind": "module",
+      "address": null,
+      "aliases": [],
+      "anchor": "l3-userspace.md#lib-libmpr",
+      "active_claims": [
+        "C1242"
+      ],
+      "inactive_claims": []
     },
     "lib.libimdb": {
       "area": "l3-userspace",
@@ -21791,6 +21804,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2742": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1242",
+        "file": "2742-libmpr-libobj-tag-string-xrefs.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -27830,6 +27852,9 @@
     ],
     "2736-avcam-spi-flag-message-and-astra-debug-switches.md": [
       "qemu-a6400"
+    ],
+    "2742-libmpr-libobj-tag-string-xrefs.md": [
+      "l3-userspace"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
       "qemu-a6400"

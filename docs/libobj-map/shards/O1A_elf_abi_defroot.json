@@ -698,71 +698,91 @@
       "tag": "CmdToSalStatInfra",
       "occurrences": 1,
       "sample_vaddr": "0x01064420",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_BOOT",
       "occurrences": 3,
       "sample_vaddr": "0x00f25a6d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_BOOTEE",
       "occurrences": 39,
       "sample_vaddr": "0x00f25b23",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_POWER",
       "occurrences": 200,
       "sample_vaddr": "0x00fb3b24",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_USB_POWER",
       "occurrences": 4,
       "sample_vaddr": "0x00fdb94a",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PARAMID_BOOT_KEY",
       "occurrences": 1,
       "sample_vaddr": "0x00fc1647",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PARAMID_BOOT_STATE",
       "occurrences": 1,
       "sample_vaddr": "0x00fc183c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PARAMID_BOOT_TYPE",
       "occurrences": 1,
       "sample_vaddr": "0x00fc1745",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PARAMID_POWER_TYPE",
       "occurrences": 1,
       "sample_vaddr": "0x00fb4557",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "WRPPR_UIPC",
       "occurrences": 8,
       "sample_vaddr": "0x00faeed7",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {
