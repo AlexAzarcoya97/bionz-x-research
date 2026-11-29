@@ -58,8 +58,8 @@
       {
         "tag": "IMLENCSTAT",
         "strings": 26,
-        "state": "LOCATED",
-        "notes": "ECS encode op=0x1B (E0715)",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (artifacts/qemu-a6400/inputs-a/av-cam.bin; the tracked shard baseline 90d515cf is a different build not present in this checkout), Thumb disassembly via capstone 5.0.7 at base 0x635c6000, bodies read 2026-11-29. All 26 [IMLENCSTAT] strings are attributed on dd8f8d0c to 22 consumers by an independent full-image LDR/LDR.W+ADD-pc scan (33 pairs), all logged through 0x63d6c784. Reset/fatal/command: 0x639dca20 (reset stop, unconditional), 0x639dcd64 (queue-reset error, gated by a set flag and 0x639dadc4==0), 0x639dce40 (removech), 0x639dced4 (fatal callback), 0x639dcffc (config_create_ch_param matcher over a 168x0x28 array at 0x63e3b554: width/height unconditional, then overwrite/found/found->fixed/[dummy] found), 0x639dd52c (exec_sys_v tbh dispatcher: state_err when 0x639da3c4==0, check_result when 0x63d60846!=0). Encoder completion handlers: 0x639ddd0c OPEN, 0x639de074 CLOSE, 0x639de194 INITIALIZE, 0x639de2b4 FINALIZE, 0x639de3d4 START (tagged block only when 0x639d6c98!=0), 0x639deac8 and 0x639dec1c STOP (both emit the same string from different sites). Action/notify: 0x639dedc4 and 0x639def9c SET_QOS (immediate/static), 0x639df0b8 GOP mode, 0x639df2d8/0x639df3fc RESET, 0x639df51c RELEASE_PICTURE, 0x639df688 GET_ES (three gates: (r0&0x3000)!=0x3000, 0x63d68376!=0, and [0x63d67bac()+0x1c]==1 && 0x63d683a4!=0), 0x639dfaa8 ERROR_NOTIFY+result, 0x639dfb7c encode_picture_loop (ENCODE_PICTURE_COMP only when (ret 0x639c8384 & 0x3000)!=0x3000). Not established: the config array/context field layouts, the 0x3000 result class, the IMOLA codes, and the two STOP variants' reachability. (E1977) Earlier (90d515cf updater build, retained): ECS encode op=0x1B (E0715)",
         "auto": {
           "domain": "2D"
         }

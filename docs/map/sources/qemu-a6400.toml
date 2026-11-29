@@ -348,6 +348,7 @@ records = [
   "E1972",
   "E1973",
   "E1976",
+  "E1977",
   "E1981",
   "E1982",
   "E1983",
@@ -5548,3 +5549,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On the dd8f8d0c av-cam build, shard-2D tags RATECONTROL and SEG are read from their consumers and promoted LOCATED to DECOMPILED: RATECONTROL's 26 [SFRA][RATECONTROL] strings live in four functions (0x63a916c4 option apply, 0x63a91b28 set-compressRate, 0x63a9242c qscale evaluator, 0x63a92560 completion decision); SEG has 23 of 24 [TRK]: [SEG] strings in five functions (0x63781f84 start/set checks, 0x63781b44 stop emitter, 0x63781dc8 and 0x63781e2c callbacks, 0x637824a0 cancel), with 0x63f06d3a unresolved. Every string was re-resolved from its own LDR/LDR.W+ADD-pc pair."
 evidence = ["E1976"]
+id = "C1977"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, shard-2D tag IMLENCSTAT is read from its 22 consumers and promoted LOCATED to DECOMPILED: all 26 strings resolve to 33 LDR/LDR.W+ADD-pc pairs logged through 0x63d6c784, covering reset/fatal/command dispatch (0x639dca20/0x639dcd64/0x639dce40/0x639dced4/0x639dcffc/0x639dd52c), the per-op encoder completion handlers OPEN/CLOSE/INITIALIZE/FINALIZE/START/STOP x2 (0x639ddd0c..0x639dec1c), and the SET_QOS/GOP/RESET/RELEASE_PICTURE/GET_ES/ERROR_NOTIFY/ENCODE_PICTURE handlers (0x639dedc4..0x639dfb7c)."
+evidence = ["E1977"]
