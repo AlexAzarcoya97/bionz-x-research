@@ -101,8 +101,8 @@ class OfflineS2ETagsAndFunctionsTests(unittest.TestCase):
         self.assertEqual(fn_counts["total"], 50)
         self.assertEqual(fn_counts["unmapped"], 0)
         self.assertEqual(fn_counts["located"], 0)
-        self.assertEqual(fn_counts["spec_ready"], 39)
-        self.assertEqual(fn_counts["decompiled"], 11)
+        self.assertEqual(fn_counts["spec_ready"], 47)
+        self.assertEqual(fn_counts["decompiled"], 3)
 
     @unittest.skipUnless(HAVE_RUNTIME, "Unicorn not installed")
     def test_synthetic_pnl_range_window_check_in_unicorn(self) -> None:

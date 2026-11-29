@@ -228,6 +228,7 @@ records = [
   "E6003",
   "E6004",
   "E6005",
+  "E6007",
   "E0761",
   "E0763",
   "E0762",
@@ -5548,3 +5549,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On the dd8f8d0c av-cam build, shard-2D tags RATECONTROL and SEG are read from their consumers and promoted LOCATED to DECOMPILED: RATECONTROL's 26 [SFRA][RATECONTROL] strings live in four functions (0x63a916c4 option apply, 0x63a91b28 set-compressRate, 0x63a9242c qscale evaluator, 0x63a92560 completion decision); SEG has 23 of 24 [TRK]: [SEG] strings in five functions (0x63781f84 start/set checks, 0x63781b44 stop emitter, 0x63781dc8 and 0x63781e2c callbacks, 0x637824a0 cancel), with 0x63f06d3a unresolved. Every string was re-resolved from its own LDR/LDR.W+ADD-pc pair."
 evidence = ["E1976"]
+
+[[claim]]
+id = "C6007"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "5-binary linked Unicorn 2.1.4 execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko with CX62600_UC2.bin, kemco.txt memrsv= regions, and TPIDRURO TCB pointer, stub_hits == []) promotes 4 Shard 2E tags from DECOMPILED to SPEC_READY (AIP 10/10 strings across 9 functions, PNL 37/37 strings across 11 functions on inactive/null/active callback paths, SYSND 11/11 referenced strings across 5 functions via vmlinux arch_phys_to_cache, and SndRMC 16/16 functions -> 6/10 SPEC_READY) and 8 Shard 2E functions from DECOMPILED to SPEC_READY (0x6365323c, 0x63854690, 0x639edd78, 0x639f1576, 0x63a2b4d8, 0x63a9bacc, 0x63a9bdec, 0x63afa668 -> 47/50 = 94% SPEC_READY)."
+evidence = ["E6007", "E6005", "E6001", "E3000", "E3002", "E0651"]
+

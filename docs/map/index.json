@@ -3096,7 +3096,8 @@
         "C1974",
         "C7015",
         "C4006",
-        "C1976"
+        "C1976",
+        "C6007"
       ],
       "inactive_claims": [
         "R06",
@@ -12641,6 +12642,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C19",
+        "file": "0651-qemu-a6400-stock-finder-monitor-rear-lcd.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6007",
         "file": "0651-qemu-a6400-stock-finder-monitor-rear-lcd.md",
         "status": "verified-offline"
       },
@@ -22266,6 +22274,13 @@
         "id": "C908",
         "file": "3000-avcam-dma-coherency-abi-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6007",
+        "file": "3000-avcam-dma-coherency-abi-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E3001": [
@@ -22310,6 +22325,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4006",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6007",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
         "status": "verified-offline"
       }
@@ -22489,6 +22511,13 @@
         "id": "C6005",
         "file": "6001-avcam-2e-subblocks-actuator-sndrmc-original-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6007",
+        "file": "6001-avcam-2e-subblocks-actuator-sndrmc-original-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E6002": [
@@ -22545,6 +22574,22 @@
         "kind": "claim",
         "id": "C6005",
         "file": "6005-avcam-2e-linked-functions-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6007",
+        "file": "6005-avcam-2e-linked-functions-and-tags-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6007": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6007",
+        "file": "6007-avcam-2e-5binary-tags-and-functions-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -28719,6 +28764,9 @@
       "qemu-a6400"
     ],
     "6005-avcam-2e-linked-functions-and-tags-closure.md": [
+      "qemu-a6400"
+    ],
+    "6007-avcam-2e-5binary-tags-and-functions-closure.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
