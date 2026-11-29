@@ -1,4 +1,4 @@
-# E1910 - av-cam task, semaphore and event-flag service contract (task-abi)
+# E1916 - av-cam task, semaphore and event-flag service contract (task-abi)
 
 2026-11-29. Offline analysis of the packaged ILCE-6400 2.00 updater. No camera, USB or network access. This record establishes, by replay of the original instructions, the behavioral contract of every task, semaphore, event-flag and dispatch/CPU-lock service that av-cam.bin calls through liro.ko. It builds on [E1906](1906-avcam-liro-task-sync-and-irq-delivery-abi.md), which decompiled the creation, start, exit, semaphore and flag paths, and closes the two points E1906 left open (kernel priority limit, timeout argument). The microsecond unit of the kernel timer comes from E1905 (open PR #280, branch `avcam/lever-abi-a`, not merged on this base); this record replays only the liro.ko side of the conversion.
 
@@ -212,7 +212,7 @@ Script SHA-256: `e1910_core.py` `975f168fa336c289a0f5e52b65b9d6e8e54419ee0448eeb
 ### e1910_core.py
 
 ```python
-"""E1910 replay core: av-cam.bin service wrappers + relocated liro.ko in Unicorn.
+"""E1916 replay core: av-cam.bin service wrappers + relocated liro.ko in Unicorn.
 
 Usage (from e1910_replay.py): Machine(image_path, liro_path).
 Executes original instructions only. Kernel imports are fail-closed: each named
@@ -444,7 +444,7 @@ class Machine:
 ### e1910_replay.py
 
 ```python
-"""E1910 replay: task / semaphore / event-flag services as av-cam calls them.
+"""E1916 replay: task / semaphore / event-flag services as av-cam calls them.
 
 Usage: python e1910_replay.py <av-cam.bin> <liro.ko>
 Every service call enters the av-cam wrapper (Thumb) that loads header+0x14 ->
@@ -1038,7 +1038,7 @@ if __name__ == "__main__":
 ### e1910_kernel.py
 
 ```python
-"""E1910 kernel replay: syscall 0x9c table entry and the SCHED_FIFO priority checks
+"""E1916 kernel replay: syscall 0x9c table entry and the SCHED_FIFO priority checks
 of do_sched_setscheduler/__sched_setscheduler in the packaged vmlinux.bin.
 
 Usage: python e1910_kernel.py <vmlinux.bin>

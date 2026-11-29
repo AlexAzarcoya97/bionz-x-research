@@ -1,4 +1,4 @@
-# E1911 - av-cam pbl_dmac runtime work-DMA driver: API, completion, and cache-maintenance census
+# E1917 - av-cam pbl_dmac runtime work-DMA driver: API, completion, and cache-maintenance census
 
 2026-11-29. Offline analysis of the packaged ILCE-6400 2.00 updater. No camera, no USB, no network. All addresses are av-cam virtual addresses. Every execution below runs original instructions in Unicorn with constructed fixtures, which are listed under Assumptions. This record continues [E1907](1907-avcam-work-dma-completion-and-suspend-contract.md). E1907 replayed the boot copy in entry(pre) and left "the runtime 16-channel driver (`0x63a59e70..0x63a5acb4`, descriptor submit `0x63a5a9d8`)" open.
 

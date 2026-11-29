@@ -1,4 +1,4 @@
-# E1912 - ORIL entry(pre) call contract (header +0x0c, VA 0x635c6044)
+# E1918 - ORIL entry(pre) call contract (header +0x0c, VA 0x635c6044)
 
 2026-11-29. Offline analysis of the packaged ILCE-6400 2.00 updater. No camera, USB or network access. All addresses are av-cam virtual addresses unless a liro.ko section is named. This record specifies header entry `entry(pre)` (shard `S1A_oril_boot_rtos`, ABI item `vector-0`) from the loader's call to the return. It builds on [E0765](0765-oril-header-loader-roles.md), which stopped at the first logger call, and on [E1907](1907-avcam-work-dma-completion-and-suspend-contract.md), which replayed the same body for the work-DMA and fill contract. This record adds the register and memory contract, entry-state independence, the effect of every service result, and branch coverage of every function on the path.
 
@@ -159,7 +159,7 @@ objdump -dr --section=.init.text "$module"; objdump -r --section=.init.data "$mo
 ### e1912_replay.py
 
 ```python
-"""E1912 replay: ORIL entry(pre) ARM 0x635c6044 (Thumb 0x635dc810), full contract.
+"""E1918 replay: ORIL entry(pre) ARM 0x635c6044 (Thumb 0x635dc810), full contract.
 
 Usage: python -I e1912_replay.py <av-cam.bin>   -> JSON receipt on stdout
 Executes original instructions only. Service slots at 0x635c60d8 point to ARM

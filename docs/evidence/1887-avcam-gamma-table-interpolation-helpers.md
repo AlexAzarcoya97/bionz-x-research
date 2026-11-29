@@ -1,4 +1,4 @@
-# E1884 — Gamma table interpolation and signed division
+# E1887 — Gamma table interpolation and signed division
 
 The stock ILCE-6400 v2.00 image is 16,674,456 bytes at 0x635c6000
 with SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e.
