@@ -943,7 +943,8 @@
         "C343",
         "C346",
         "C351",
-        "C372"
+        "C372",
+        "C375"
       ],
       "inactive_claims": []
     },
@@ -2772,7 +2773,8 @@
         "C488",
         "C489",
         "C490",
-        "C492"
+        "C492",
+        "C493"
       ],
       "inactive_claims": [
         "R06",
@@ -19332,6 +19334,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2262": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C375",
+        "file": "2262-avcam-photographic-iso-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C493",
+        "file": "2262-avcam-photographic-iso-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24444,6 +24462,10 @@
       "qemu-a6400"
     ],
     "2261-avcam-still-image-rectangle-rounding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2262-avcam-photographic-iso-selection.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
