@@ -346,6 +346,7 @@ records = [
   "E2280",
   "E2281",
   "E2283",
+  "E2284",
 ]
 
 [[entity]]
@@ -2689,6 +2690,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "Two original weighted white-balance averages use distinct stock sample rows. A four-slot history update consumes their packed lanes."
 evidence = ["E2283"]
+
+[[claim]]
+id = "C397"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC aperture adjustment selects two calibration banks and adjusts paired image parameters with byte addition or floor-at-zero subtraction."
+evidence = ["E2284"]
 
 [[frontier]]
 id = "F01"

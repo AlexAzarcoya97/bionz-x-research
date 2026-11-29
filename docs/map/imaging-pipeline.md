@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 360 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 361 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -253,6 +253,7 @@ Current knowledge:
 - **C372** `OFFLINE` The original calibration callback selects two independent record banks by mode. One transfer widens 35 halfwords into words and sets the ready byte. The other widens 12 halfwords into a separate destination. ([E2259](../evidence/2259-avcam-photographic-calibration-record-transfers.md))
 - **C375** `OFFLINE` The original YC caller selects among five results using its mode gates and unsigned ISO thresholds. The tested profile-three condition runs through its original return. The caller handoff stops before later publication. ([E2262](../evidence/2262-avcam-photographic-iso-selection.md))
 - **C377** `OFFLINE` The calibration callback selects each populated bank in order. The third transfer widens twelve halfwords and packs forty-six pairs into the destination. ([E2264](../evidence/2264-avcam-calibration-third-bank-and-callback.md))
+- **C397** `OFFLINE` The original YC aperture adjustment selects two calibration banks and adjusts paired image parameters with byte addition or floor-at-zero subtraction. ([E2284](../evidence/2284-avcam-yc-aperture-byte-adjustment.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -644,7 +645,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (360 files)
+## Record index (361 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1009,4 +1010,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2280](../evidence/2280-avcam-complete-packed-color-endpoint-pairs.md) |  | Complete packed color endpoint pairs |  | Use Python assertions, Capstone, Unicorn and the corrected 58,144-row index. Save both scripts under PACKET. Both stock ILCE-6400 v2.00 ORIL extractions contain 16,674,456 bytes at base `0x635c6000` with SHA-256 `90d515c |
 | [E2281](../evidence/2281-avcam-astra-crop-selector-and-flow-label.md) |  | Original ASTRA crop selector and processing-flow label |  | The stock ILCE-6400 v2.00 ORIL contains two canonical formats for the case-sensitive S2C tag `ASTRA`. Neither generic xref is resolved in the corrected index. The original PC-relative load/add pairs resolve both format a / Extract both Python blocks into `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched 58,144-row SQLite index. Both stock ILCE-6400 v2.00 images a |
 | [E2283](../evidence/2283-avcam-white-balance-weighted-pairs-and-history.md) |  | White-balance sample averages and Q16 history update |  | Two indexed stock ILCE-6400 v2.00 routines compute a packed pair of weighted sample means. Their common caller separates the four resulting lanes and passes each into the same third numerical routine. The corrected S9R i / \| Native entry \| Corrected index size \| Verified operation \| |
+| [E2284](../evidence/2284-avcam-yc-aperture-byte-adjustment.md) |  | YC aperture-byte threshold and offset adjustment |  | Save both scripts under PACKET. Use Python assertions, Capstone, Unicorn and the corrected 58,144-row index. The two original ILCE-6400 v2.00 stock extracts contain 16,674,456 bytes at base `0x635c6000` and have SHA-256  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
