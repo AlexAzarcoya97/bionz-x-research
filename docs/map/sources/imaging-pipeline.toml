@@ -22,6 +22,7 @@ records = [
   "E1867",
   "E1866",
   "E1865",
+  "E1868",
   "E1840",
   "E1838",
   "E1844",
@@ -158,6 +159,13 @@ kind = "process"
 name = "Panorama geometry records"
 aliases = ["SRotateLeftProc"]
 summary = "Geometry fields written around panorama rotation results."
+
+[[entity]]
+id = "img.fc-exif-trailer"
+kind = "process"
+name = "FC EXIF face-record trailer"
+aliases = ["zero-face EXIF record"]
+summary = "A 94-byte header and a 296-byte trailer in the zero-face record."
 
 [[entity]]
 id = "img.detail-psf"
@@ -530,6 +538,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "Four fixtures reproduce eleven ordered geometry writes followed by the SRotateLeftProc success report. One of ten formats justifies locating the OK tag."
 evidence = ["E1867"]
+
+[[claim]]
+id = "C50"
+entities = ["img.fc-exif-trailer"]
+status = "verified-offline"
+text = "Each of four FC wrappers produced a complete 390-byte EXIF record in the zero-face mode. Two original trailer writers cleared 296 bytes and wrote the zero count. All 48 calls returned 390."
+evidence = ["E1868"]
 
 [[frontier]]
 id = "F01"

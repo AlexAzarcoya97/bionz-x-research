@@ -5,6 +5,7 @@
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 0 of 98 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 77 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -193,6 +194,18 @@ Current knowledge:
 
 - **C49** `OFFLINE` Four fixtures reproduce eleven ordered geometry writes followed by the SRotateLeftProc success report. One of ten formats justifies locating the OK tag. ([E1867](../evidence/1867-avcam-panorama-rotation-geometry-report.md))
 
+### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
+
+`img.fc-exif-trailer` | process
+
+A 94-byte header and a 296-byte trailer in the zero-face record.
+
+Aliases: `zero-face EXIF record`
+
+Current knowledge:
+
+- **C50** `OFFLINE` Each of four FC wrappers produced a complete 390-byte EXIF record in the zero-face mode. Two original trailer writers cleared 296 bytes and wrote the zero count. All 48 calls returned 390. ([E1868](../evidence/1868-avcam-fc-exif-zero-face-trailers.md))
+
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
 `img.detail-psf` | process
@@ -294,6 +307,7 @@ Current knowledge:
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
 ## Record index (98 files)
+## Record index (77 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -396,4 +410,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1865](../evidence/1865-avcam-yc-apgain-composition.md) |  | YC aperture gain composition and adjustment |  | Use Python and Unicorn 2.1.4. The independent membership verifier also requires Capstone 5.0.7 and the corrected SQLite index with xrefs. Additional ledger paths are checked for an exact overlap. |
 | [E1866](../evidence/1866-avcam-fc-rectangle-ranking-and-smoothing.md) |  | FC rectangle construction, history ranking and smoothing |  |  |
 | [E1867](../evidence/1867-avcam-panorama-rotation-geometry-report.md) |  | Panorama geometry writeback and its success report |  |  |
+| [E1868](../evidence/1868-avcam-fc-exif-zero-face-trailers.md) |  | FC EXIF zero-face records and their 296-byte trailer |  | The verifier is self-contained. The membership script uses the corrected |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

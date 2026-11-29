@@ -899,6 +899,20 @@
       ],
       "inactive_claims": []
     },
+    "img.fc-exif-trailer": {
+      "area": "imaging-pipeline",
+      "name": "FC EXIF face-record trailer",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "zero-face EXIF record"
+      ],
+      "anchor": "imaging-pipeline.md#img-fc-exif-trailer",
+      "active_claims": [
+        "C50"
+      ],
+      "inactive_claims": []
+    },
     "img.detail-psf": {
       "area": "imaging-pipeline",
       "name": "Debayer, dcv_psf / spica and detail stages",
@@ -2028,6 +2042,7 @@
         "C126",
         "C127",
         "C128"
+        "C129"
       ],
       "inactive_claims": [
         "R06",
@@ -12866,6 +12881,12 @@
         "kind": "claim",
         "id": "C37",
         "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+    "E1868": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C50",
+        "file": "1868-avcam-fc-exif-zero-face-trailers.md",
         "status": "verified-offline"
       },
       {
@@ -13157,6 +13178,8 @@
         "kind": "claim",
         "id": "C128",
         "file": "1867-avcam-panorama-rotation-geometry-report.md",
+        "id": "C129",
+        "file": "1868-avcam-fc-exif-zero-face-trailers.md",
         "status": "verified-offline"
       }
     ],
@@ -16845,6 +16868,7 @@
       "qemu-a6400"
     ],
     "1867-avcam-panorama-rotation-geometry-report.md": [
+    "1868-avcam-fc-exif-zero-face-trailers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

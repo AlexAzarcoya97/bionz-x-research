@@ -124,6 +124,7 @@ records = [
   "E1867",
   "E1866",
   "E1865",
+  "E1868",
   "E1841",
   "E1840",
   "E1839",
@@ -1189,6 +1190,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Four fixtures reproduce eleven ordered geometry writes followed by the SRotateLeftProc success report. One of ten formats justifies locating the OK tag."
 evidence = ["E1867"]
+
+[[claim]]
+id = "C129"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Each of four FC wrappers produced a complete 390-byte EXIF record in the zero-face mode. Two original trailer writers cleared 296 bytes and wrote the zero count. All 48 calls returned 390."
+evidence = ["E1868"]
 
 [[frontier]]
 id = "F01"
