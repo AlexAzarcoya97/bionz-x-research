@@ -29,8 +29,10 @@
       "vaddr": "0x001cf8dc",
       "size": 28,
       "cpp_class": "CS_AviMprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11CS_AviMprIf9MPR2CSErrEN3MPR5ErrCdE",
@@ -53,16 +55,20 @@
       "vaddr": "0x002e7e88",
       "size": 34,
       "cpp_class": "CS_Common",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9CS_Common20TransTLTM_MprToCSDefEPN3MPR5T_LTMEPN6CS_Def5T_LTME",
       "vaddr": "0x002e7eaa",
       "size": 34,
       "cpp_class": "CS_Common",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN3DFB4InitEN3MPR10SystemTypeEPmS2_S2_",
@@ -237,16 +243,20 @@
       "vaddr": "0x00391940",
       "size": 12,
       "cpp_class": "FinFormat",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9FinFormat18ExecIPicRecModeOutEN3MPR8CallTypeEPmS2_",
       "vaddr": "0x00391958",
       "size": 12,
       "cpp_class": "FinFormat",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN18RecLib_RecLineInfo25ConvContentTypeToUseCodecERKN3MPR11ContentTypeENS0_6VCodecE",
@@ -261,16 +271,20 @@
       "vaddr": "0x003d82a8",
       "size": 8,
       "cpp_class": "RecMedia",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8RecMedia16AddHighlightMarkEmN3MPR8MarkTypeENS0_11TriggerTypeE",
       "vaddr": "0x003d82d0",
       "size": 12,
       "cpp_class": "RecMedia",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11RecorderDef31ConvertMprContentType2CodecTypeEN3MPR11ContentTypeE",
@@ -285,8 +299,10 @@
       "vaddr": "0x003d9662",
       "size": 62,
       "cpp_class": "RecorderDef",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN13MovieRecorder16AddHighlightMarkEmN3MPR8MarkTypeENS0_11TriggerTypeE",
@@ -429,16 +445,20 @@
       "vaddr": "0x003ea956",
       "size": 14,
       "cpp_class": "RecLib_RecLineInfo",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN18RecLib_RecLineInfo13LineInfoQueryC2EN11RecorderDef9CodecTypeEbN3MPR12ProxyRecTypeE",
       "vaddr": "0x003ea956",
       "size": 14,
       "cpp_class": "RecLib_RecLineInfo",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12RecMovie_bniC1EPvPFbmmS0_mbS0_EP4MMgrN11RecorderDef9CodecTypeEN3MPR12ProxyRecTypeES0_mb",
@@ -461,16 +481,20 @@
       "vaddr": "0x003f0bfc",
       "size": 6,
       "cpp_class": "RecMovieLineMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15RecMovieLineMgr19SetProxyRecClipNameEmPcS0_PN3MPR8ClipNameE",
       "vaddr": "0x003f0c02",
       "size": 6,
       "cpp_class": "RecMovieLineMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN25RecMovieLiveStreaming_bniC1EPvPFbmmS0_mbS0_EP4MMgrN11RecorderDef9CodecTypeEN3MPR12ProxyRecTypeES0_mb",
@@ -597,8 +621,10 @@
       "vaddr": "0x004b223c",
       "size": 32,
       "cpp_class": "DirectEngBaseSequencer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12DirectEngCnv16CnvThemeAviToMprEN9AviGlobal22HighlightScenarioThemeEPN3MPR14HighlightThemeE",
@@ -813,16 +839,20 @@
       "vaddr": "0x007279aa",
       "size": 24,
       "cpp_class": "MMgrRestoreStatus",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN19MMgrInstanceManager22GetInstanceManagerTypeEv",
       "vaddr": "0x00765de0",
       "size": 8,
       "cpp_class": "MMgrInstanceManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN7MMgrErr27LoacalErrCnvMMgrGlobalToMPREN10MMgrGlobal5ErrCdE",
@@ -1125,8 +1155,10 @@
       "vaddr": "0x007a992c",
       "size": 8,
       "cpp_class": "DiscMMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11MMgrAviAcsr12UpdateParamsEN3MPR8TvSystemEPc",
@@ -1173,8 +1205,10 @@
       "vaddr": "0x007b2b10",
       "size": 66,
       "cpp_class": "MMgrAviAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11MMgrAviAcsr14ConvDeviceTypeEN3MPR10DeviceTypeE",
@@ -1221,64 +1255,80 @@
       "vaddr": "0x007c6b68",
       "size": 10,
       "cpp_class": "MMgrInstanceManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN19MMgrInstanceManagerC2Ev",
       "vaddr": "0x007c6b68",
       "size": 10,
       "cpp_class": "MMgrInstanceManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN19MMgrInstanceManagerD1Ev",
       "vaddr": "0x007c6b72",
       "size": 10,
       "cpp_class": "MMgrInstanceManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN19MMgrInstanceManagerD2Ev",
       "vaddr": "0x007c6b72",
       "size": 10,
       "cpp_class": "MMgrInstanceManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN19MMgrInstanceManager4InitENS_19InstanceManagerTypeEPcP6dfs_IfP9MMgr_Mcmd",
       "vaddr": "0x007c6b7c",
       "size": 6,
       "cpp_class": "MMgrInstanceManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN19MMgrInstanceManager21GetMediaAccessWrapperEN3MPR11ContentTypeENS0_22MediaAccessWrapperTypeE",
       "vaddr": "0x007c6b82",
       "size": 8,
       "cpp_class": "MMgrInstanceManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN19MMgrInstanceManager18GetInstanceManagerEv",
       "vaddr": "0x007c6b8a",
       "size": 8,
       "cpp_class": "MMgrInstanceManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN19MMgrInstanceManager18NotifyPulloutMediaEv",
       "vaddr": "0x007c6b92",
       "size": 6,
       "cpp_class": "MMgrInstanceManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11MMgrMbpAcsr17mbpMifClipNameSetEPcPN3MPR8ClipNameEPbS3_",
@@ -1349,8 +1399,10 @@
       "vaddr": "0x007c9f8c",
       "size": 20,
       "cpp_class": "MMgrRestoreStatus",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN17MMgrRestoreStatus14setRestoreInfoEN3MPR11ContentTypeE",
@@ -1981,8 +2033,10 @@
       "vaddr": "0x0089a866",
       "size": 32,
       "cpp_class": "write_still_info_dumper",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN23write_still_info_dumper18find_head_and_tailERNS_18write_still_info_t14address_info_tERKN3MPR11JpgInfoAreaE",
@@ -2069,24 +2123,30 @@
       "vaddr": "0x008a64e2",
       "size": 6,
       "cpp_class": "MPR",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN3MPR8ClipNameD2Ev",
       "vaddr": "0x008a64e2",
       "size": 6,
       "cpp_class": "MPR",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN3MPR8ClipName7GetTypeEv",
       "vaddr": "0x008a64e8",
       "size": 8,
       "cpp_class": "MPR",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN3MPR8ClipName13GetClipNumberEv",
@@ -2109,8 +2169,10 @@
       "vaddr": "0x008d1c44",
       "size": 78,
       "cpp_class": "HddDcfRemcap",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12HddDcfRemcap14SetDualRecInfoEN3MPR12StillRecTypeEPNS0_11DualRecInfoE",
@@ -2165,8 +2227,10 @@
       "vaddr": "0x008d4e6a",
       "size": 20,
       "cpp_class": "HddDcfRemcap",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK16HddDcfRemcapUtil29CalcRecordableMovieFileCountsEmmPKN3MPR12StillSizeTblEmmmN9PubRemcap13StillCalcModeEPKNS4_10_MovieInfoEPKNS4_10VolumeInfoEm",
@@ -2245,8 +2309,10 @@
       "vaddr": "0x008e8b8c",
       "size": 12,
       "cpp_class": "ExtDeviceFirmUp",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     }
   ],
   "imports": [
@@ -10795,9 +10861,9 @@
   "functions": {
     "total": 34848,
     "unmapped": 34579,
-    "located": 269,
+    "located": 240,
     "decompiled": 0,
-    "spec_ready": 0,
+    "spec_ready": 29,
     "sample_entries": [
       {
         "vaddr": "0x00193578",

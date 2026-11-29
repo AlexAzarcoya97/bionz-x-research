@@ -27,6 +27,7 @@ records = [
   "E0526:stella",
   "E0530:gles",
   "E0657",
+  "E2743",
   "E9001-E9006",
   "E2741",
 ]
@@ -670,6 +671,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Walking the DT_NEEDED graph breadth-first (the glibc 2.11 lookup order for a library loaded with its own dependencies) over the DT_SONAME-indexed libraries of nflasha15/lib and nflasha7/lib identifies the providing library of 1,911 of libObj.so's 1,919 imports and 279 of libmpr.so's 586; libmpr.so's other 304 imports have no provider in its own dependency closure (289 are defined by no library in those directories)."
 evidence = ["E2741"]
+
+[[claim]]
+id = "C1243"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "583 exported Thumb-2 leaf functions have a complete local contract derived by the E1966 engine and replayed under Unicorn with no mismatch: 256 of 2,997 exported addresses of libmpr.so and 327 of 1,851 of libObj.so. PT_LOAD segments are mapped at their link-time addresses, each exported FUNC symbol (st_value bit 0 set for all 3,020 + 1,853) is its own entry witness, and functions whose literal words or code are dynamic relocation targets (both libraries carry DT_TEXTREL) or that read PC as a value are rejected, so each contract is independent of the load base. 587 export items and 583 function rows move LOCATED to SPEC_READY."
+evidence = ["E2743"]
 
 [[frontier]]
 id = "F01"

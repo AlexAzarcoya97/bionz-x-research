@@ -78,16 +78,20 @@
       "vaddr": "0x004c90fa",
       "size": 8,
       "cpp_class": "BaseChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11BaseChpList24UpdateDubbingEndPositionEN3MPR5ErrCdEm",
       "vaddr": "0x004c9136",
       "size": 8,
       "cpp_class": "BaseChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11BaseChpList4InitEPNS_12CallbackInfoEP10DubLoadLibN3MPR11DubbingTypeE",
@@ -198,8 +202,10 @@
       "vaddr": "0x004d5a0e",
       "size": 8,
       "cpp_class": "HLWorkChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN13HLWorkChpList18DubbingPostProcessEN3MPR5ErrCdEmb",
@@ -366,8 +372,10 @@
       "vaddr": "0x0060ce70",
       "size": 14,
       "cpp_class": "MxfWriterMetaManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN20MxfMovieWriterFilter24MbpAccessRecExternalInfoEPN3MPR15RecExternalInfoE",
@@ -454,32 +462,40 @@
       "vaddr": "0x00798f28",
       "size": 12,
       "cpp_class": "MMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN4MMgr15GetPlanningMetaEN3MPR19PlanningMetaSrcTypeEPcPNS0_25PlanningEssenceMarkAssignEm",
       "vaddr": "0x00798f34",
       "size": 12,
       "cpp_class": "MMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN4MMgr15SetPlanningMetaEN3MPR20PlanningMetaLoadTypeEPcm",
       "vaddr": "0x00798f40",
       "size": 12,
       "cpp_class": "MMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN4MMgr19GetPlanningMetaDataEN3MPR19PlanningMetaSrcTypeEPcmym",
       "vaddr": "0x00798f64",
       "size": 12,
       "cpp_class": "MMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9AviMMgrIf19GetPlanningMetaDataEN3MPR19PlanningMetaSrcTypeEPcmym",
@@ -534,72 +550,90 @@
       "vaddr": "0x007aeb4a",
       "size": 8,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf13GetRatingInfoEN3MPR11ContentTypeEPN11pub_EntryId7EntryIdEmPN7pub_Ifo12RatingStatusEmPvm",
       "vaddr": "0x007aeb6a",
       "size": 8,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf27GetPlanningMetaFileInfoListEmPN3MPR20PlanningMetaFileInfoEm",
       "vaddr": "0x007aec28",
       "size": 8,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf15GetPlanningMetaEN3MPR19PlanningMetaSrcTypeEPcPNS0_25PlanningEssenceMarkAssignEm",
       "vaddr": "0x007aec30",
       "size": 8,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf15SetPlanningMetaEN3MPR20PlanningMetaLoadTypeEPcm",
       "vaddr": "0x007aec38",
       "size": 8,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf19GetPlanningMetaDataEN3MPR19PlanningMetaSrcTypeEPcmym",
       "vaddr": "0x007aec50",
       "size": 8,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11MMgrIfoAcsr12UpdateParamsEN3MPR8TvSystemEPc",
       "vaddr": "0x007af210",
       "size": 6,
       "cpp_class": "MMgrIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11MMgrIfoAcsr13GetFolderDateERKN11pub_EntryId7EntryIdEPN3MPR5T_LTME",
       "vaddr": "0x007af23c",
       "size": 12,
       "cpp_class": "MMgrIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11MMgrIfoAcsr15GetGpsBasicInfoERKN11pub_EntryId7EntryIdEPbPN3MPR12GpsBasicInfoE",
       "vaddr": "0x007af254",
       "size": 12,
       "cpp_class": "MMgrIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN14MMgrDcfIfoAcsr12UpdateParamsEN3MPR8TvSystemEPc",
@@ -958,16 +992,20 @@
       "vaddr": "0x007c05e8",
       "size": 8,
       "cpp_class": "MMgrWavIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN14MMgrWavIfoAcsr16GetContentExtentEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEPNS3_6ExtentEmmPcS6_",
       "vaddr": "0x007c05f0",
       "size": 8,
       "cpp_class": "MMgrWavIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15MMgrXavcIfoAcsr15GetGpsBasicInfoERKN11pub_EntryId7EntryIdEPbPN3MPR12GpsBasicInfoE",
@@ -998,8 +1036,10 @@
       "vaddr": "0x007c14a0",
       "size": 8,
       "cpp_class": "MMgrXavcIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15MMgrXavcIfoAcsr16GetContentExtentEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEPNS3_6ExtentEmmPcS6_",
@@ -1062,8 +1102,10 @@
       "vaddr": "0x007c6b98",
       "size": 6,
       "cpp_class": "MMgrInstanceManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11MMgrMbpAcsr12CnvPmSrcTypeEN3MPR19PlanningMetaSrcTypeE",
@@ -1142,8 +1184,10 @@
       "vaddr": "0x008a65de",
       "size": 6,
       "cpp_class": "MsmIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6MsmAvi14SetMxfTvSystemEN3MPR8TvSystemE",
@@ -1158,8 +1202,10 @@
       "vaddr": "0x008a98ce",
       "size": 6,
       "cpp_class": "MsmIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN21mxfIfo_CommonSequence20CnvActionTypeMPRtoMBEN11pub_EntryId15EssenceMarkTypeEP27MEDIAEXPANDLISTACTIONTYPE_t",
@@ -1358,8 +1404,10 @@
       "vaddr": "0x008bb428",
       "size": 20,
       "cpp_class": "mxfIfo_CommonSequence",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9mxfIfo_If15GetLastClipInfoEPbS0_PN3MPR8ClipNameE",
@@ -1438,9 +1486,9 @@
   "functions": {
     "total": 170,
     "unmapped": 0,
-    "located": 170,
+    "located": 146,
     "decompiled": 0,
-    "spec_ready": 0,
+    "spec_ready": 24,
     "sample_entries": [
       {
         "vaddr": "0x004b7714",

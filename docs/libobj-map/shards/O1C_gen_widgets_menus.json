@@ -36,40 +36,50 @@
       "vaddr": "0x003c79d8",
       "size": 20,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_IconBalloon12setDirectionENS_12BlnDirectionE",
       "vaddr": "0x003c7a34",
       "size": 10,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_IconBalloon12getDirectionEv",
       "vaddr": "0x003c7a3e",
       "size": 10,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_IconBalloon13setIconMarginEtttt",
       "vaddr": "0x003c7a48",
       "size": 24,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_IconBalloon13setActiveAreaEN2ux4core7Vector2Eff",
       "vaddr": "0x003c7b44",
       "size": 42,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_IconBalloonC1Ev",
@@ -84,8 +94,10 @@
       "vaddr": "0x003c7cfe",
       "size": 10,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_IconBalloon14calcAnimeAlphaEhh",
@@ -164,8 +176,10 @@
       "vaddr": "0x003c8648",
       "size": 10,
       "cpp_class": "GEN_PanoramaSweepPosition",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Label9stopBlinkEv",
@@ -428,8 +442,10 @@
       "vaddr": "0x003ccd9a",
       "size": 10,
       "cpp_class": "GEN_BarScroll",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN13GEN_BarScroll15updateBarScrollEtttb",
@@ -524,40 +540,50 @@
       "vaddr": "0x003d6904",
       "size": 20,
       "cpp_class": "GEN_Balloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11GEN_Balloon12setDirectionENS_12BlnDirectionE",
       "vaddr": "0x003d6960",
       "size": 10,
       "cpp_class": "GEN_Balloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11GEN_Balloon12getDirectionEv",
       "vaddr": "0x003d696a",
       "size": 10,
       "cpp_class": "GEN_Balloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11GEN_Balloon13setTextMarginEtttt",
       "vaddr": "0x003d6974",
       "size": 24,
       "cpp_class": "GEN_Balloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11GEN_Balloon13setActiveAreaEN2ux4core7Vector2Eff",
       "vaddr": "0x003d6a62",
       "size": 42,
       "cpp_class": "GEN_Balloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11GEN_BalloonC1Ev",
@@ -572,16 +598,20 @@
       "vaddr": "0x003d6c2a",
       "size": 10,
       "cpp_class": "GEN_Balloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11GEN_Balloon21getBalloonAnimeEnableEv",
       "vaddr": "0x003d6c34",
       "size": 10,
       "cpp_class": "GEN_Balloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11GEN_Balloon20actionCloseWithAnimeEv",
@@ -668,24 +698,30 @@
       "vaddr": "0x003daca2",
       "size": 24,
       "cpp_class": "GEN_Histogram",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN13GEN_Histogram12setMaxHeightEt",
       "vaddr": "0x003dacba",
       "size": 10,
       "cpp_class": "GEN_Histogram",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN13GEN_Histogram16setTopPercentageEt",
       "vaddr": "0x003dacc4",
       "size": 10,
       "cpp_class": "GEN_Histogram",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN13GEN_Histogram12updateSpriteEfPt",
@@ -700,16 +736,20 @@
       "vaddr": "0x003db168",
       "size": 18,
       "cpp_class": "GEN_ImageString",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_ImageString8TextInfoC1Ev",
       "vaddr": "0x003db17a",
       "size": 18,
       "cpp_class": "GEN_ImageString",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10GEN_QRCode7setSizeEff",
@@ -756,40 +796,50 @@
       "vaddr": "0x003e099c",
       "size": 42,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar19getContentListCountEv",
       "vaddr": "0x003e09c6",
       "size": 10,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar16isValidContentIDENS_9contentIDE",
       "vaddr": "0x003e09d0",
       "size": 52,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar15setPlayReqEventEm",
       "vaddr": "0x003e0a04",
       "size": 10,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar7isBlankEjj",
       "vaddr": "0x003e0a0e",
       "size": 26,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar13calcDayOfWeekEi",
@@ -804,8 +854,10 @@
       "vaddr": "0x003e0a64",
       "size": 10,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar18calcDateFromItemIDEh",
@@ -820,56 +872,70 @@
       "vaddr": "0x003e0aae",
       "size": 10,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar17setHltImageLayoutEtttt",
       "vaddr": "0x003e0ab8",
       "size": 24,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar15setOnEnterEventEm",
       "vaddr": "0x003e0ad0",
       "size": 10,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar16getStartDayIndexEv",
       "vaddr": "0x003e0ada",
       "size": 10,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar18getGridListPointerEv",
       "vaddr": "0x003e0ae4",
       "size": 10,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar20setGetCacheInsDataCbEPFvP9ParamListPKS0_E",
       "vaddr": "0x003e0aee",
       "size": 10,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar25unsetGetCacheInstanceFuncEv",
       "vaddr": "0x003e0af8",
       "size": 12,
       "cpp_class": "GEN_Calendar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_Calendar19onHighlightEnterKeyEj",
@@ -1020,16 +1086,20 @@
       "vaddr": "0x003e16ac",
       "size": 34,
       "cpp_class": "GEN_Icon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8GEN_Icon8getImageEv",
       "vaddr": "0x003e16ce",
       "size": 10,
       "cpp_class": "GEN_Icon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8GEN_Icon12setPosOffsetEff",
@@ -1044,16 +1114,20 @@
       "vaddr": "0x003e1746",
       "size": 14,
       "cpp_class": "GEN_Icon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8GEN_Icon15setFlickerImageEj",
       "vaddr": "0x003e175e",
       "size": 10,
       "cpp_class": "GEN_Icon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8GEN_Icon8setImageEjb",
@@ -1180,24 +1254,30 @@
       "vaddr": "0x003e70bc",
       "size": 10,
       "cpp_class": "GEN_AudioLvMeterBI",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN18GEN_AudioLvMeterBI18setEnableLvBarInfoEttttt",
       "vaddr": "0x003e7192",
       "size": 30,
       "cpp_class": "GEN_AudioLvMeterBI",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN18GEN_AudioLvMeterBI19setDisableLvBarInfoEttttt",
       "vaddr": "0x003e71b0",
       "size": 30,
       "cpp_class": "GEN_AudioLvMeterBI",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN18GEN_AudioLvMeterBI13updateLvMeterEtt",
@@ -1236,8 +1316,10 @@
       "vaddr": "0x003e812a",
       "size": 10,
       "cpp_class": "GEN_IconLoop",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_IconLoop8setImageEj",
@@ -1252,32 +1334,40 @@
       "vaddr": "0x003e8408",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList22setScrollAreaFirstLineEi",
       "vaddr": "0x003e8412",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList22getScrollAreaFirstLineEv",
       "vaddr": "0x003e841c",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList20getScrollAreaLineNumEv",
       "vaddr": "0x003e8426",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList20setScrollAreaLineNumEj",
@@ -1292,8 +1382,10 @@
       "vaddr": "0x003e8442",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList20setScrollAreaStepNumEj",
@@ -1308,24 +1400,30 @@
       "vaddr": "0x003e845e",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList21setUpdateListItemModeEb",
       "vaddr": "0x003e849a",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList11setDragableEb",
       "vaddr": "0x003e8518",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList11reqScrollToE17WGT_MoveDirection14WGT_ScrollModejbf",
@@ -1340,40 +1438,50 @@
       "vaddr": "0x003e8678",
       "size": 60,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList15setDragHoldAreaEffff",
       "vaddr": "0x003e86b4",
       "size": 24,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList16setDragHoldShiftEf",
       "vaddr": "0x003e87a2",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList18getCacheStartIndexEv",
       "vaddr": "0x003e87ac",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList16getCacheEndIndexEv",
       "vaddr": "0x003e87b6",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList16setFitInterpRateEf",
@@ -1396,8 +1504,10 @@
       "vaddr": "0x003e8824",
       "size": 10,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList18setSrparatorLineNoEbj",
@@ -1444,8 +1554,10 @@
       "vaddr": "0x003e8e26",
       "size": 14,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList14setOrientationENS_15OrientationTypeE",
@@ -1484,8 +1596,10 @@
       "vaddr": "0x003e8efc",
       "size": 18,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList16setScrollAreaPosEifb",
@@ -1612,16 +1726,20 @@
       "vaddr": "0x003f5e6c",
       "size": 10,
       "cpp_class": "GEN_IconLevelBar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16GEN_IconLevelBar11setOffImageEj",
       "vaddr": "0x003f5e76",
       "size": 10,
       "cpp_class": "GEN_IconLevelBar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16GEN_IconLevelBar7setSizeEff",
@@ -1636,16 +1754,20 @@
       "vaddr": "0x003f5ee8",
       "size": 16,
       "cpp_class": "GEN_IconLevelBar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16GEN_IconLevelBar8getLevelEv",
       "vaddr": "0x003f5f0c",
       "size": 10,
       "cpp_class": "GEN_IconLevelBar",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16GEN_IconLevelBarC1Ev",
@@ -1756,16 +1878,20 @@
       "vaddr": "0x003f7670",
       "size": 10,
       "cpp_class": "GEN_EditBox",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11GEN_EditBox12getCursorPosEv",
       "vaddr": "0x003f769a",
       "size": 10,
       "cpp_class": "GEN_EditBox",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11GEN_EditBox22setCursorBlinkIntervalEt",
@@ -1780,8 +1906,10 @@
       "vaddr": "0x003f76c2",
       "size": 20,
       "cpp_class": "GEN_EditBox",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11GEN_EditBox11initEditBoxENS_15EditBoxInitInfoEN15GEN_ImageString8InitInfoE",
@@ -1852,8 +1980,10 @@
       "vaddr": "0x003f7d3a",
       "size": 18,
       "cpp_class": "GEN_EditBox",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10GEN_Button7setSizeEff",
@@ -1916,8 +2046,10 @@
       "vaddr": "0x003f8c6c",
       "size": 10,
       "cpp_class": "GEN_Button",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10GEN_Button10setEventIDENS_11ButtonEventEm",
@@ -1980,8 +2112,10 @@
       "vaddr": "0x003f8d46",
       "size": 10,
       "cpp_class": "GEN_Button",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10GEN_Button15getBtnDispStateEv",
@@ -1996,8 +2130,10 @@
       "vaddr": "0x003f8d60",
       "size": 8,
       "cpp_class": "GEN_Button",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10GEN_Button14getEventEnableENS_11ButtonEventE",
@@ -2052,8 +2188,10 @@
       "vaddr": "0x003f980a",
       "size": 20,
       "cpp_class": "GEN_Button",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10GEN_Button17setHoverPushCountEh",
@@ -2172,16 +2310,20 @@
       "vaddr": "0x003fb16e",
       "size": 10,
       "cpp_class": "GEN_Index",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Index18setScrollStopEventEm",
       "vaddr": "0x003fb178",
       "size": 10,
       "cpp_class": "GEN_Index",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Index17onThumnailReleaseEi",
@@ -2308,8 +2450,10 @@
       "vaddr": "0x003fbfde",
       "size": 10,
       "cpp_class": "GEN_BarImage",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12GEN_BarImage11setProgressEtttNS_13ProgressCurveE",
@@ -2676,32 +2820,40 @@
       "vaddr": "0x0040356c",
       "size": 16,
       "cpp_class": "GEN_CacheInsImg",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CacheInsImg11getMetaDataEv",
       "vaddr": "0x0040357c",
       "size": 10,
       "cpp_class": "GEN_CacheInsImg",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CacheInsImg14getThumbStatusEv",
       "vaddr": "0x00403586",
       "size": 10,
       "cpp_class": "GEN_CacheInsImg",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CacheInsImg10getCacheIdEv",
       "vaddr": "0x00403590",
       "size": 10,
       "cpp_class": "GEN_CacheInsImg",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CacheInsImg21setReadingImageCenterEj",
@@ -2724,16 +2876,20 @@
       "vaddr": "0x004035b6",
       "size": 14,
       "cpp_class": "GEN_CacheInsImg",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CacheInsImg17setYuvToRgbChangeEb",
       "vaddr": "0x004035d2",
       "size": 10,
       "cpp_class": "GEN_CacheInsImg",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CacheInsImg19initializeImageDataEv",
@@ -2820,48 +2976,60 @@
       "vaddr": "0x004071c8",
       "size": 10,
       "cpp_class": "GEN_CalcHltInfo",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CalcHltInfo10initLayoutEtt",
       "vaddr": "0x004071d2",
       "size": 34,
       "cpp_class": "GEN_CalcHltInfo",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CalcHltInfo18setHltEndPosOffsetEt",
       "vaddr": "0x004071f4",
       "size": 10,
       "cpp_class": "GEN_CalcHltInfo",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CalcHltInfo7setLoopENS_9LOOP_TYPEES0_S0_S0_",
       "vaddr": "0x004071fe",
       "size": 24,
       "cpp_class": "GEN_CalcHltInfo",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CalcHltInfo9setScrollENS_11SCROLL_TYPEE",
       "vaddr": "0x00407216",
       "size": 10,
       "cpp_class": "GEN_CalcHltInfo",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CalcHltInfo16convItemToHltPosEjj",
       "vaddr": "0x00407298",
       "size": 18,
       "cpp_class": "GEN_CalcHltInfo",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15GEN_CalcHltInfoD1Ev",
@@ -2908,8 +3076,10 @@
       "vaddr": "0x00408454",
       "size": 10,
       "cpp_class": "GEN_IconSizeChange",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN18GEN_IconSizeChange9stopAnimeEv",
@@ -2932,24 +3102,30 @@
       "vaddr": "0x00408502",
       "size": 20,
       "cpp_class": "GEN_IconSizeChange",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN18GEN_IconSizeChange15setDisplayRangeEPKNS_9DISPRANGEE",
       "vaddr": "0x00408516",
       "size": 18,
       "cpp_class": "GEN_IconSizeChange",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN18GEN_IconSizeChange13setUpdateTimeEl",
       "vaddr": "0x00408528",
       "size": 20,
       "cpp_class": "GEN_IconSizeChange",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN18GEN_IconSizeChange12setNextIndexEv",
@@ -2996,32 +3172,40 @@
       "vaddr": "0x0040b4b8",
       "size": 16,
       "cpp_class": "CmnViewMenuData",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15CmnViewMenuData11getExecTypeEPK21CmnViewMenuItemStruct",
       "vaddr": "0x0040b59a",
       "size": 16,
       "cpp_class": "CmnViewMenuData",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15CmnViewMenuData12getOptionNumEPK21CmnViewMenuItemStruct",
       "vaddr": "0x0040b5aa",
       "size": 16,
       "cpp_class": "CmnViewMenuData",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15CmnViewMenuData15getOptionStringEPK21CmnViewMenuItemStructPPKc",
       "vaddr": "0x0040b5ba",
       "size": 18,
       "cpp_class": "CmnViewMenuData",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN15CmnViewMenuData15getOptionStringEPK21CmnViewMenuItemStructiPPKc",
@@ -3372,16 +3556,20 @@
       "vaddr": "0x00414b34",
       "size": 10,
       "cpp_class": "GEN_Panel",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Panel12getEdgeHightEv",
       "vaddr": "0x00414b3e",
       "size": 10,
       "cpp_class": "GEN_Panel",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Panel12setBlendModeEN2ux6gfxeng9BlendModeE",
@@ -3428,32 +3616,40 @@
       "vaddr": "0x00416d2c",
       "size": 10,
       "cpp_class": "GEN_ButtonDrag",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN14GEN_ButtonDrag13setPressEventEm",
       "vaddr": "0x00416d36",
       "size": 10,
       "cpp_class": "GEN_ButtonDrag",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN14GEN_ButtonDrag15setReleaseEventEm",
       "vaddr": "0x00416d40",
       "size": 10,
       "cpp_class": "GEN_ButtonDrag",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN14GEN_ButtonDrag11getScaleNumEv",
       "vaddr": "0x00416d5e",
       "size": 10,
       "cpp_class": "GEN_ButtonDrag",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN14GEN_ButtonDrag11setDragableEb",
@@ -3468,16 +3664,20 @@
       "vaddr": "0x00416dc8",
       "size": 18,
       "cpp_class": "GEN_ButtonDrag",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN14GEN_ButtonDrag18setPressJumpEnableEb",
       "vaddr": "0x00416dea",
       "size": 10,
       "cpp_class": "GEN_ButtonDrag",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN14GEN_ButtonDrag8getScaleEv",
@@ -3540,32 +3740,40 @@
       "vaddr": "0x00419b20",
       "size": 14,
       "cpp_class": "GEN_CacheInsBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16GEN_CacheInsBase15setPlayReqEventEm",
       "vaddr": "0x00419b2e",
       "size": 10,
       "cpp_class": "GEN_CacheInsBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16GEN_CacheInsBase25unsetGetCacheInstanceFuncEv",
       "vaddr": "0x00419b38",
       "size": 20,
       "cpp_class": "GEN_CacheInsBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16GEN_CacheInsBase23setGetCacheInstanceFuncEv",
       "vaddr": "0x00419b4c",
       "size": 20,
       "cpp_class": "GEN_CacheInsBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16GEN_CacheInsBaseD1Ev",
@@ -3636,8 +3844,10 @@
       "vaddr": "0x0041a2a6",
       "size": 10,
       "cpp_class": "GEN_FlexItemMove",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16GEN_FlexItemMoveC1Ev",
@@ -3660,8 +3870,10 @@
       "vaddr": "0x0041a4bc",
       "size": 10,
       "cpp_class": "GEN_FlexItemMove",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16GEN_FlexItemMove10getItemPosENS_12PositionTypeENS_13StandardPointE",
@@ -4050,9 +4262,9 @@
   "functions": {
     "total": 472,
     "unmapped": 0,
-    "located": 472,
+    "located": 366,
     "decompiled": 0,
-    "spec_ready": 0,
+    "spec_ready": 106,
     "sample_entries": [
       {
         "vaddr": "0x003c7812",

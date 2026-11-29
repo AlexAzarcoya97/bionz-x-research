@@ -72,24 +72,30 @@
       "vaddr": "0x004096f4",
       "size": 6,
       "cpp_class": "HighlightManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16HighlightManager6resumeEv",
       "vaddr": "0x004096fa",
       "size": 6,
       "cpp_class": "HighlightManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16HighlightManager17playDirectionBeepEi21HighlightKeyDirection",
       "vaddr": "0x00409700",
       "size": 6,
       "cpp_class": "HighlightManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16HighlightManagerC2EP14UtilityManager",
@@ -104,8 +110,10 @@
       "vaddr": "0x00409870",
       "size": 20,
       "cpp_class": "HighlightManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16HighlightManager19highlightInfoSearchEjj",
@@ -256,8 +264,10 @@
       "vaddr": "0x0057b1a8",
       "size": 22,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN4View10drawDirectEv",
@@ -769,9 +779,9 @@
   "functions": {
     "total": 35,
     "unmapped": 0,
-    "located": 34,
+    "located": 29,
     "decompiled": 1,
-    "spec_ready": 0,
+    "spec_ready": 5,
     "sample_entries": [
       {
         "vaddr": "0x001e1a4c",
