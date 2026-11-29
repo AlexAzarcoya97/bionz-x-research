@@ -400,6 +400,7 @@ records = [
   "E2344",
   "E2345",
   "E2346",
+  "E2347",
 ]
 
 [[entity]]
@@ -3100,6 +3101,13 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The original still-image extent routine verifies its local table and record selection paths."
 evidence = ["E2346"]
+
+[[claim]]
+id = "C464"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Nine panorama stitch errors report the supplied status and two print a fixed code. The success report follows eleven geometry writes."
+evidence = ["E2347"]
 
 [[frontier]]
 id = "F01"

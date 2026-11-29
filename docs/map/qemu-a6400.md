@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 695 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 696 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -712,6 +712,7 @@ Current knowledge:
 - **C575** `OFFLINE` The original OUTPUT V entry selects two distinct rate values and publishes a negated cache-count quotient. ([E2344](../evidence/2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md))
 - **C576** `OFFLINE` The original YC CNR route computes the local numerical zero-knot calibration curve. ([E2345](../evidence/2345-avcam-yc-cnr-zero-knot-calibration-curve.md))
 - **C577** `OFFLINE` The original still-image extent routine verifies its local table and record selection paths. ([E2346](../evidence/2346-avcam-still-image-extent-table-and-record-selection.md))
+- **C578** `OFFLINE` Nine panorama stitch errors report the supplied status and two print a fixed code. The success report follows eleven geometry writes. ([E2347](../evidence/2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md))
 
 Do not rely on:
 
@@ -746,7 +747,7 @@ Do not rely on:
 - ~~With the powered a7 III frames the boot reaches ModeNtfy, logs OFF Err, keeps the YUV layer off and goes quiet; what the application waits for before it turns on the view is not known (first check: whether the CPU sends sub-micro slot A, which on the ILCE-7C needed evsel frame events).~~ **C918** `RETRACTED` ([E0792](../evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)); see C919: With the powered a7 III frames the firmware draws the stock first-boot Language screen on the OSD (VPH channel 53, 640x480 RGBA4444 buffers at PA 0x22A80000 and 0x22B16000) and waits for a key; without frames the same buffers stay transparent. SIO channel 3 carries CPU slot A (0x21), 0x61 and 0x31 frames, all answered by the replay. *Note: E0793: after ModeNtfy the stock first-boot Language screen is on the OSD and the application waits for a key; the CPU does send slot A.*
 - ~~The first-boot wizard after the Language screen (privacy notice, area, date and time) has not been completed in QEMU, so the a7 III shooting screen and its live-view (YUV) path are not yet reached.~~ **C921** `RETRACTED` ([E0793](../evidence/0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md)); see C922: With the powered a7 III frames and REAR_CONTROLS=1, HMP sendkey completes the stock first-boot wizard (Language, Privacy Notice, Set Area/Date/Time, Area Setting, Date/Time Setup and editor, a PlayMemories screen, a 'latest software version' notice reading Ver. 0.00) to the shooting screen (P, NO CARD, SteadyShot OFF) in 6/6 boots; left/right, MENU (opens Quality/Image Size1) and PLAY ('No memory card inserted. Slot 1') work, a 1 s hold auto-repeats on value screens, and settings do not persist across boots (fresh overlay). VPH channel 51 (YUV) stays unprogrammed on the shooting screen. *Note: E0794: HMP sendkey completes the stock wizard to the P shooting screen in 6/6 boots.*
 
-## Record index (695 files)
+## Record index (696 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1429,6 +1430,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2344](../evidence/2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md) |  | OUTPUT V frame-rate and cache-count arithmetic |  | The stock 364-byte S9R function at `0x63685386` prepares the original `[OUTPUT V ]frame_rate` and `[OUTPUT V ]cache_num` reports. The former reads the word prepared at SP+0x3c. The latter reads the stored cache word and  / Each extraction verifies 2,592 exact entry windows using all ten distinct selector positions, out-of-range byte controls, zero and nonzero mode bytes, and six weight bytes. Assertions check child arguments, the three ord |
 | [E2345](../evidence/2345-avcam-yc-cnr-zero-knot-calibration-curve.md) |  | YC CNR zero-knot calibration curve |  | 0x63d43ffc`, a 304-byte corrected index row. Its native body / the corrected 58,144-row index from the repository root. |
 | [E2346](../evidence/2346-avcam-still-image-extent-table-and-record-selection.md) |  | Still-image extent table and record selection |  | The corrected stock ILCE-6400 index assigns the exact 318-byte Thumb prologue `0x638df0e6` to S9R. It has no indexed incoming direct BL. Two packaged branch tables distinguish the original four orientation values in r3 a / Save both Python fences in `PACKET`. Run from the repository root with Python assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. The verifier loads the SHA-pinned E1858 Pyth |
+| [E2347](../evidence/2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md) |  | Panorama parallel stitch status and geometry reports |  | Each stock extraction reproduces 98 formatted buffers (63 forwarded-error, 14 fixed-error and 21 geometry reports) and 95 stops on branches that bypass the tested format. All twelve observed format addresses match the ca |
 | [E2701](../evidence/2701-avcam-sysv-ccnr-cmp-fill-replays.md) | 2026-11-29 | Sysv timing block, CCNR timeout report and cmp_fill result report |  |  |
 | [E2702](../evidence/2702-avcam-panorama-callback-full-replay.md) | 2026-11-29 | Panorama completion callbacks replayed from entry to return |  |  |
 | [E2703](../evidence/2703-avcam-memarea-debug-print-and-codec-diag-wrappers.md) | 2026-11-29 | MemAreaMSDebug YC/MiniRAW print functions and the CODEC_DIAG wrappers |  |  |

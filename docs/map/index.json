@@ -1230,7 +1230,8 @@
         "C266",
         "C283",
         "C383",
-        "C381"
+        "C381",
+        "C464"
       ],
       "inactive_claims": []
     },
@@ -2981,7 +2982,8 @@
         "C574",
         "C575",
         "C576",
-        "C577"
+        "C577",
+        "C578"
       ],
       "inactive_claims": [
         "R06",
@@ -20930,6 +20932,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2347": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C464",
+        "file": "2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C578",
+        "file": "2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -26507,6 +26525,10 @@
       "qemu-a6400"
     ],
     "2346-avcam-still-image-extent-table-and-record-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
