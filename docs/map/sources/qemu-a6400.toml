@@ -728,6 +728,7 @@ records = [
   "E2361",
   "E2362",
   "E2375",
+  "E2376",
 ]
 
 [[entity]]
@@ -5110,6 +5111,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two stock Astra routines reuse their own cached geometry validity on a size match. For changed dimensions, quiet paths run the original rectangle preparation, set validity on success, and clear it before the diagnostic call if the rectangle does not fit."
 evidence = ["E2375"]
+
+[[claim]]
+id = "C607"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two stock Astra callers resolve image-size presets, initialize their local result records and return the cache validity byte through both quiet geometry paths. The diagnostic branches were observed up to their original calls."
+evidence = ["E2376"]
 
 [[frontier]]
 id = "F01"
