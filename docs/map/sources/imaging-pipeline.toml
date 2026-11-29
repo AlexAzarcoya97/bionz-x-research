@@ -342,6 +342,7 @@ records = [
   "E2276",
   "E2277",
   "E2278",
+  "E2279",
 ]
 
 [[entity]]
@@ -2657,6 +2658,13 @@ entities = ["img.optical-curve-fit"]
 status = "verified-offline"
 text = "The optical result writer checks all five destinations before publishing five halfwords. Caller windows associate the result fields with the early and fitted-vertex paths."
 evidence = ["E2278"]
+
+[[claim]]
+id = "C392"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The stock fit reads signed coordinates and binary64 responses at strides four and eight through the selector-zero sample headers."
+evidence = ["E2279"]
 
 [[frontier]]
 id = "F01"
