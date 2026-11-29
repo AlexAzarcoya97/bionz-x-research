@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 136 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 138 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -64,6 +64,7 @@ Current knowledge:
 - **C75** `OFFLINE` An original exposure reducer selects up to eight words, optionally scales each by eight, and returns their unsigned mean. The 1,144 complete returns cover every low mask, both scaling paths and the empty selection. ([E1921](../evidence/1921-avcam-masked-exposure-word-average.md))
 - **C77** `OFFLINE` Six existing settings writers now have exact input widths, ordered state writes and native returns established for 10,024 calls. The evidence includes byte-domain sweeps and both orderings of still and movie stabilization settings. ([E1924](../evidence/1924-avcam-photographic-setting-write-contracts.md))
 - **C78** `OFFLINE` The original exposure factor selects a reference, applies calibrated exponent arithmetic and a wide shift, and clamps the result to at least one. The 1,088 native returns cover every stock exponent table cell. ([E1925](../evidence/1925-avcam-exposure-factor-reference-and-clamp.md))
+- **C99** `OFFLINE` Two original EC numeric routines implement a table-based log adjustment and a five-limit reduction. Prepared record replays verify their native returns and ordered stores. ([E1972](../evidence/1972-avcam-ec-log-adjustment-and-limit-reduction.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -191,6 +192,7 @@ Aliases: `fc_alg_attribute.cpp`, `fc_alg_blink.cpp`
 Current knowledge:
 
 - **C45** `OFFLINE` Four FC routines contain signed category thresholds, two attribute output layouts and a weighted blink score. The evidence covers 765 bounded interior stops. ([E1862](../evidence/1862-avcam-fc-attributes-and-blink-scoring.md))
+- **C100** `OFFLINE` Original report calls establish the initialization and no-detected-body formats. The latter follows a full-word equality check. All four indexed formats have original call-site evidence. The upstream state producer remains open. ([E1973](../evidence/1973-avcam-compface-init-and-no-body-reports.md))
 
 ### <a id="img-fc-region-geometry"></a>FC region geometry and smoothing
 
@@ -376,7 +378,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (136 files)
+## Record index (138 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -517,4 +519,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1946](../evidence/1946-avcam-yc-shading-curve-interpolation.md) |  | Four YC lens-shading curves and their optional remapping |  | The packaged ILCE-6400 v2.00 ORIL maps at `0x635c6000`, has 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns the exact 786-byte  / Run from the checkout using Python, Unicorn 2.1.4 and, for membership, Capstone 5.0.7 plus the corrected image SQLite index. Set `PACKET` to this directory. |
 | [E1950](../evidence/1950-avcam-crop-arguments-and-record-copies.md) |  | Crop arguments, record selection and a 40-byte copy |  | Stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns all three exact owners to S9R. E1945 / Use Python with Unicorn 2.1.4 and Capstone 5.0.7. The verifier allowlists instruction ranges and private RAM reads/writes. It tests exact byte coverage, output contents and canaries, native call paths and endpoints. The  |
 | [E1951](../evidence/1951-avcam-yc-shading-grid-samples.md) |  | Sampling two original YC shading grids |  | The packaged ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index owns exact Thumb entry `0x639835c8` as a 444-byte S9R |
+| [E1972](../evidence/1972-avcam-ec-log-adjustment-and-limit-reduction.md) |  | EC log adjustment and five-limit reduction |  | Stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index assigns both exact prologues to S9R. / The r0 record supplies s16 bias at +0, u8 multiplier at +2 and u16 extent at +8. The original forms `p = low16(multiplier × floor(extent/2))` and calls the already-mapped native log routine to compute `q = L(p) − L(4096) |
+| [E1973](../evidence/1973-avcam-compface-init-and-no-body-reports.md) |  | CompFace initialization and no-body report sites |  | The stock ILCE-6400 v2.00 ORIL image contains 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. E1801 and E1923 verify the local stabilization and expiry report / Place the two accompanying Python files together and set `PACKET` to their directory. Run from the repository root with Python, Unicorn 2.1.4 and Capstone 5.0.7. Use independently extracted local stock images and the cor |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

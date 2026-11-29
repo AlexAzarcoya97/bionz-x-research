@@ -286,6 +286,10 @@ records = [
   "E1949",
   "E1950",
   "E1951",
+  "E1970",
+  "E1971",
+  "E1972",
+  "E1973",
 ]
 
 [[entity]]
@@ -1776,6 +1780,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A selector in the YC lens-shading sample routine chooses between two stock grids. The replay checks 3,456 halfword stores for interpolated and capped samples across the active paths and four complete inactive returns."
 evidence = ["E1951"]
+
+[[claim]]
+id = "C192"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The aperture presenter rechecks stable lens state after the native ratio calculation. On the returning class-5 stock-label path it clears both previously written halfwords. The class-4 path preserves its calculated fields. Alternate formatter paths stop at the call."
+evidence = ["E1970"]
+
+[[claim]]
+id = "C193"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original lens helper returns a gated 16-bit sum and conditionally clears its low five bits. Its caller prepares four presentation fields and converts a selected byte. The packaged 256-byte lookup window is zero throughout."
+evidence = ["E1971"]
+
+[[claim]]
+id = "C194"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original EC numeric routines implement a table-based log adjustment and a five-limit reduction. Prepared record replays verify their native returns and ordered stores."
+evidence = ["E1972"]
+
+[[claim]]
+id = "C195"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original report calls establish the initialization and no-detected-body formats. The latter follows a full-word equality check. All four indexed formats have original call-site evidence. The upstream state producer remains open."
+evidence = ["E1973"]
 
 [[frontier]]
 id = "F01"
