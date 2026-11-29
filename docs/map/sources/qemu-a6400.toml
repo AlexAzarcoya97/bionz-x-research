@@ -714,6 +714,10 @@ records = [
   "E2352",
   "E2353",
   "E2354",
+  "E2355",
+  "E2356",
+  "E2357",
+  "E2358",
 ]
 
 [[entity]]
@@ -5019,6 +5023,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two native local quotients implement the retained-exposure table scaling and cyclic-distance calculations."
 evidence = ["E2354"]
+
+[[claim]]
+id = "C586"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original high-resolution exposure routine selects a priority code and publishes calibrated halfwords."
+evidence = ["E2355"]
+
+[[claim]]
+id = "C587"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YC routine builds two banks of the local coefficient curve."
+evidence = ["E2356"]
+
+[[claim]]
+id = "C588"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original retained-exposure windows verify the numerical array publication and its independent unsigned quotient."
+evidence = ["E2357"]
+
+[[claim]]
+id = "C589"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original photographic color-calibration curves verify bounded numerical round-trip behavior."
+evidence = ["E2358"]
 
 [[frontier]]
 id = "F01"

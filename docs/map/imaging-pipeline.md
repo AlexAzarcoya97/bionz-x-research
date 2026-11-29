@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 422 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 426 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -179,6 +179,8 @@ Current knowledge:
 - **C469** `OFFLINE` The original high-resolution exposure routine converts and publishes its calibrated local values. ([E2352](../evidence/2352-avcam-high-resolution-exposure-calibration-and-publication.md))
 - **C470** `OFFLINE` The stock high-resolution calculation derives an exposure code and bounds it with calibrated knot interpolation. ([E2353](../evidence/2353-avcam-high-resolution-exposure-code-calibration.md))
 - **C471** `OFFLINE` Two native local quotients implement the retained-exposure table scaling and cyclic-distance calculations. ([E2354](../evidence/2354-avcam-retained-exposure-quotients-table-scaling-and-cyclic-limits.md))
+- **C472** `OFFLINE` The original high-resolution exposure routine selects a priority code and publishes calibrated halfwords. ([E2355](../evidence/2355-avcam-high-resolution-exposure-code-priority-and-publication.md))
+- **C474** `OFFLINE` Original retained-exposure windows verify the numerical array publication and its independent unsigned quotient. ([E2357](../evidence/2357-avcam-retained-exposure-coefficient-array-and-unsigned-quotient.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 
@@ -295,6 +297,8 @@ Current knowledge:
 - **C456** `OFFLINE` The original YC numerical route scales gains and publishes narrowed coefficients. ([E2339](../evidence/2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md))
 - **C458** `OFFLINE` The original YC routine computes and publishes two local square-root scaling results. ([E2341](../evidence/2341-avcam-yc-cnr-square-root-coefficient-scaling.md))
 - **C462** `OFFLINE` The original YC CNR route computes the local numerical zero-knot calibration curve. ([E2345](../evidence/2345-avcam-yc-cnr-zero-knot-calibration-curve.md))
+- **C473** `OFFLINE` The original YC routine builds two banks of the local coefficient curve. ([E2356](../evidence/2356-avcam-yc-two-bank-coefficient-curve-builder.md))
+- **C475** `OFFLINE` Two original photographic color-calibration curves verify bounded numerical round-trip behavior. ([E2358](../evidence/2358-avcam-paired-color-calibration-curves-and-round-trip.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -738,7 +742,7 @@ Current knowledge:
 - **C5000** `OFFLINE` Whole-image literal and MOVW/MOVT scans of ILCE-6400 2.00 av-cam.bin prove that SetINSEL (0x6378af24), SetVirtualChannel (0x6378af4c), SetMIFMode (0x6378af74), and SetMIFDrive (0x6378afec) constitute the entire MIF0 (0xF3122000) and MIF1 (0xF3123000) register interface (+0x000, +0x130, +0x138, +0x144, +0x148, +0x160). Original-code Unicorn execution verifies all four MIF routines, four CamPig/IIF descriptor initializers (0x6375af74, 0x6375afb0, 0x6375afec, 0x6375c298), the PQD 0xF3015E00 7-segment LUT packer (0x63afa39c, 0x63afa454), and six S2C parameter checkers (0x63bd9e04..0x63bd9ea0, 0x63bda4c4, 0x63bda510) at 100% instruction coverage with zero synthesized callee returns. ([E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md))
 - **C5001** `OFFLINE` The master AIF channel table at 0x63e2374c (GOT[0x645ab0bc]) maps channels 0..5 to AIF0 (0xF3002000, R0..W2 at +0x200..+0x480) and channels 6..11 to AIF1 (0xF3102000, R0..W2 at +0x200..+0x480). Original-code Unicorn replay of all 20 accessors in 0x639af9dc..0x639afe4a reproduces the live physical camera MSC and Live View words in E2291 (0x400 = 0x00000802 / 0x00010802, mode-3 +0x20 = 0xff000000, Live View run bit 31 = 0x80000000), while Ydet writers 0x63cc7f76..0x63cc7f9c, dual-instance snapshotter 0x63bb54c4..0x63bb5594, and [TRK] ring-full original logger 0x63763eb4 verify PQD0/PQD1 (0xF3015000, 0xF3115000) and nine additional S2C functions at 100% instruction coverage. ([E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md), [E2291](../evidence/2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md))
 
-## Record index (422 files)
+## Record index (426 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1163,6 +1167,10 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2352](../evidence/2352-avcam-high-resolution-exposure-calibration-and-publication.md) |  | High-resolution exposure calibration and publication |  | log + min(cap, 8192)`. A nonpositive gain gives corrected / The result is the signed corrected field clamped between zero |
 | [E2353](../evidence/2353-avcam-high-resolution-exposure-code-calibration.md) |  | High-resolution exposure code calibration |  | Save the Python blocks together in `PACKET`. Run from the repository root with Python assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Both local stock ILCE-6400 v2.00 ext |
 | [E2354](../evidence/2354-avcam-retained-exposure-quotients-table-scaling-and-cyclic-limits.md) |  | Retained exposure quotients, table scaling and cyclic limits |  |  |
+| [E2355](../evidence/2355-avcam-high-resolution-exposure-code-priority-and-publication.md) |  | High-resolution exposure code priority and publication |  | The single exact S9R entry advances from UNMAPPED to SPEC_READY for this local numerical contract. The independently bounded child is an original BL target without an exact corrected-index row, and receives no grade. The |
+| [E2356](../evidence/2356-avcam-yc-two-bank-coefficient-curve-builder.md) |  | YC two-bank coefficient curve builder |  | byte interpolator narrows to 8 bits. The signed correction table / \| Optional correction \| +0x400 + 72×i + 36×s + 12×j \| +0x12 + 2×i \| low halfword of signed interpolation \| |
+| [E2357](../evidence/2357-avcam-retained-exposure-coefficient-array-and-unsigned-quotient.md) |  | Retained exposure coefficient array and unsigned quotient |  | Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7, and the corrected 58,144-function SQLite index. The independent ILCE-6400 v2.00 stock extractions both contain the same 16,674,456-byte |
+| [E2358](../evidence/2358-avcam-paired-color-calibration-curves-and-round-trip.md) |  | Paired color calibration curves and round trip |  | correction=any(codes) / if correction: |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
