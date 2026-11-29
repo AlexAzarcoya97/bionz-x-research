@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2093",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C324"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Seven local focus preferences have verified first-report text and comparison order. The movie autofocus setting retains its grade because the stock policy stops before the tested callbacks."
+evidence = ["E2093"]
 
 [[frontier]]
 id = "F01"
