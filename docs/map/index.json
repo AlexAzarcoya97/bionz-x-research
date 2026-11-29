@@ -83,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-28",
-      "evidence_span": "E9201-E9202, E9205-E9211"
+      "evidence_span": "E9201-E9202, E9205-E9212"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -1984,7 +1984,11 @@
         "C07",
         "C12",
         "C19",
-        "C20"
+        "C20",
+        "C24",
+        "C25",
+        "C28",
+        "C29"
       ],
       "inactive_claims": [
         "C09"
@@ -2011,12 +2015,13 @@
         "C08",
         "C10",
         "C13",
-        "C17",
         "C18",
-        "C22"
+        "C22",
+        "C26"
       ],
       "inactive_claims": [
         "C11",
+        "C17",
         "C21"
       ]
     },
@@ -2042,7 +2047,10 @@
         "C15",
         "C16",
         "C19",
-        "C22"
+        "C22",
+        "C23",
+        "C25",
+        "C26"
       ],
       "inactive_claims": [
         "C11",
@@ -2065,10 +2073,11 @@
       "active_claims": [
         "C06",
         "C07",
-        "C17",
         "C20"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C17"
+      ]
     },
     "qemu.a6700-adc": {
       "area": "qemu-a6700",
@@ -2082,7 +2091,80 @@
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-adc",
       "active_claims": [
-        "C16"
+        "C16",
+        "C27"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-sysv": {
+      "area": "qemu-a6700",
+      "name": "SYSV frame-clock block",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "0xF3402000",
+        "SYSV",
+        "INTID 69",
+        "SPI 37",
+        "0xF3402108"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-sysv",
+      "active_claims": [
+        "C23"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-gpio": {
+      "area": "qemu-a6700",
+      "name": "GPIO block and FUSB alias",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "0xF101D000",
+        "0xF102E000",
+        "GPIO_INT",
+        "FUSB usbgpio",
+        "0xF1030000"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-gpio",
+      "active_claims": [
+        "C24",
+        "C28"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-uipc": {
+      "area": "qemu-a6700",
+      "name": "OSAL UIPC transport",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "0x86F",
+        "0x92B4086F",
+        "0x820888",
+        "GMSGQ",
+        "PCIe peer"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-uipc",
+      "active_claims": [
+        "C25"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-crypt-window": {
+      "area": "qemu-a6700",
+      "name": "crypt-eMMC staging window",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "0xF8000000",
+        "crypt-window-wait",
+        "crypt-eMMC",
+        "SDHCI ADMA"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-crypt-window",
+      "active_claims": [
+        "C29"
       ],
       "inactive_claims": []
     },
@@ -13447,7 +13529,7 @@
         "kind": "claim",
         "id": "C17",
         "file": "9210-a6700-gpe-service-chain-hwtimer-wait.md",
-        "status": "verified-offline"
+        "status": "retracted"
       },
       {
         "area": "qemu-a6700",
@@ -13492,6 +13574,13 @@
       {
         "area": "qemu-a6700",
         "kind": "claim",
+        "id": "C17",
+        "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
         "id": "C20",
         "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md",
         "status": "verified-offline"
@@ -13527,6 +13616,93 @@
         "kind": "frontier",
         "id": "F04",
         "file": "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md"
+      }
+    ],
+    "E9212": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C23",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C24",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C25",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C26",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C27",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C28",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C29",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F05",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F06",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F07",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F08",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H04",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H05",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md"
       }
     ],
     "README": [
@@ -16502,6 +16678,9 @@
       "qemu-a6700"
     ],
     "9211-a6700-hwtimer-model-and-refuted-registration-boundary.md": [
+      "qemu-a6700"
+    ],
+    "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
