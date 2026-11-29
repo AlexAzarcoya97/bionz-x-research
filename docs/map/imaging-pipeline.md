@@ -5,6 +5,7 @@
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 0 of 92 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 77 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -155,6 +156,17 @@ Aliases: `YKNEE/EC_YCYKnee.cpp`
 Current knowledge:
 
 - **C44** `OFFLINE` The original YKNEE path blends histogram bins, smooths an accumulator, and derives a bounded knee value. Its interpolation and two guarded quotient helpers have separate native return fixtures. ([E1858](../evidence/1858-avcam-yknee-histogram-blend-and-interpolation.md))
+### <a id="img-fc-attributes"></a>FC face-attribute and blink estimates
+
+`img.fc-attributes` | process
+
+Local face classifications, attribute record fields and numerical blink estimates.
+
+Aliases: `fc_alg_attribute.cpp`, `fc_alg_blink.cpp`
+
+Current knowledge:
+
+- **C45** `OFFLINE` Four FC routines contain signed category thresholds, two attribute output layouts and a weighted blink score. The evidence covers 765 bounded interior stops. ([E1862](../evidence/1862-avcam-fc-attributes-and-blink-scoring.md))
 
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
@@ -257,6 +269,7 @@ Current knowledge:
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
 ## Record index (92 files)
+## Record index (77 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -353,4 +366,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1858](../evidence/1858-avcam-yknee-histogram-blend-and-interpolation.md) |  | YKNEE histogram blend and interpolation |  |  |
 | [E1859](../evidence/1859-avcam-yc-dual-coefficient-adjustment.md) |  | YC dual-coefficient adjustment |  | Run with Python and Unicorn 2.1.4. The independent membership check uses Capstone 5.0.7 and the corrected project index with xrefs. Extra ledger arguments are checked for exact address overlap. |
 | [E1860](../evidence/1860-avcam-fc-normalization-table.md) |  | FC normalization over twenty signed breakpoints |  | using the corrected first-party 58,144-row index with xrefs. Membership / """Check exact corrected-index ownership and optional prior ledger addresses.""" |
+| [E1861](../evidence/1861-avcam-yc-apgain-quantized-gain.md) |  | YC calibrated gain and rounded product |  | Both entries support SPEC_READY for the stated local domains. The 1,420 full native returns include 720 curve cases and 700 bounded products. They verify normal original returns, restored SP, ordered output stores where  |
+| [E1862](../evidence/1862-avcam-fc-attributes-and-blink-scoring.md) |  | FC face-attribute thresholds, record layouts and blink scoring |  |  |
+| [E1863](../evidence/1863-avcam-jpeg-code-length-report-operands.md) |  | JPEG code-length report operands |  | Corrected-index and shard coverage is one of one indexed formats |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

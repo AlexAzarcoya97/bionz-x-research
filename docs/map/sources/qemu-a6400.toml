@@ -143,6 +143,9 @@ records = [
   "E1860",
   "E1859",
   "E1858",
+  "E1863",
+  "E1862",
+  "E1861",
   "E1833",
   "E1832",
   "E1837",
@@ -1133,6 +1136,26 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "FC normalization clamps at the endpoints of a stock 20-record table and interpolates between signed breakpoints. Every interior integer and six tail probes reach the expected report boundary."
 evidence = ["E1860"]
+[[claim]]
+id = "C122"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The YC gain routine interpolates a calibration byte and applies it as a Q6 factor. A separate helper rounds a product divided by an integer and bounds the result."
+evidence = ["E1861"]
+
+[[claim]]
+id = "C123"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four FC routines contain signed category thresholds, two attribute output layouts and a weighted blink score. The evidence covers 765 bounded interior stops."
+evidence = ["E1862"]
+
+[[claim]]
+id = "C124"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two nominal JPEG reports pass the same 32-bit length to hexadecimal and decimal format fields. The corresponding two named tags and their shared cb tag receive partial report-boundary credit."
+evidence = ["E1863"]
 
 [[frontier]]
 id = "F01"

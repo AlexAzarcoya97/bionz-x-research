@@ -5,6 +5,7 @@
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 67 of 208 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 188 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -245,6 +246,9 @@ Current knowledge:
 - **C119** `OFFLINE` The original YKNEE path blends histogram bins, smooths an accumulator, and derives a bounded knee value. Its interpolation and two guarded quotient helpers have separate native return fixtures. ([E1858](../evidence/1858-avcam-yknee-histogram-blend-and-interpolation.md))
 - **C120** `OFFLINE` The YC helper selects among three calibration rows, interpolates one byte and adds it to two halfwords. Its bypass leaves both outputs unchanged. ([E1859](../evidence/1859-avcam-yc-dual-coefficient-adjustment.md))
 - **C121** `OFFLINE` FC normalization clamps at the endpoints of a stock 20-record table and interpolates between signed breakpoints. Every interior integer and six tail probes reach the expected report boundary. ([E1860](../evidence/1860-avcam-fc-normalization-table.md))
+- **C122** `OFFLINE` The YC gain routine interpolates a calibration byte and applies it as a Q6 factor. A separate helper rounds a product divided by an integer and bounds the result. ([E1861](../evidence/1861-avcam-yc-apgain-quantized-gain.md))
+- **C123** `OFFLINE` Four FC routines contain signed category thresholds, two attribute output layouts and a weighted blink score. The evidence covers 765 bounded interior stops. ([E1862](../evidence/1862-avcam-fc-attributes-and-blink-scoring.md))
+- **C124** `OFFLINE` Two nominal JPEG reports pass the same 32-bit length to hexadecimal and decimal format fields. The corresponding two named tags and their shared cb tag receive partial report-boundary credit. ([E1863](../evidence/1863-avcam-jpeg-code-length-report-operands.md))
 
 Do not rely on:
 
@@ -252,6 +256,7 @@ Do not rely on:
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
 ## Record index (208 files)
+## Record index (188 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -465,3 +470,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1858](../evidence/1858-avcam-yknee-histogram-blend-and-interpolation.md) |  | YKNEE histogram blend and interpolation |  |  |
 | [E1859](../evidence/1859-avcam-yc-dual-coefficient-adjustment.md) |  | YC dual-coefficient adjustment |  | Run with Python and Unicorn 2.1.4. The independent membership check uses Capstone 5.0.7 and the corrected project index with xrefs. Extra ledger arguments are checked for exact address overlap. |
 | [E1860](../evidence/1860-avcam-fc-normalization-table.md) |  | FC normalization over twenty signed breakpoints |  | using the corrected first-party 58,144-row index with xrefs. Membership / """Check exact corrected-index ownership and optional prior ledger addresses.""" |
+| [E1861](../evidence/1861-avcam-yc-apgain-quantized-gain.md) |  | YC calibrated gain and rounded product |  | Both entries support SPEC_READY for the stated local domains. The 1,420 full native returns include 720 curve cases and 700 bounded products. They verify normal original returns, restored SP, ordered output stores where  |
+| [E1862](../evidence/1862-avcam-fc-attributes-and-blink-scoring.md) |  | FC face-attribute thresholds, record layouts and blink scoring |  |  |
+| [E1863](../evidence/1863-avcam-jpeg-code-length-report-operands.md) |  | JPEG code-length report operands |  | Corrected-index and shard coverage is one of one indexed formats |

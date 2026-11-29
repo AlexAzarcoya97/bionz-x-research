@@ -851,6 +851,18 @@
       "anchor": "imaging-pipeline.md#img-yknee",
       "active_claims": [
         "C44"
+    "img.fc-attributes": {
+      "area": "imaging-pipeline",
+      "name": "FC face-attribute and blink estimates",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "fc_alg_attribute.cpp",
+        "fc_alg_blink.cpp"
+      ],
+      "anchor": "imaging-pipeline.md#img-fc-attributes",
+      "active_claims": [
+        "C45"
       ],
       "inactive_claims": []
     },
@@ -1976,6 +1988,9 @@
         "C119",
         "C120",
         "C121"
+        "C122",
+        "C123",
+        "C124"
       ],
       "inactive_claims": [
         "R06",
@@ -12764,6 +12779,21 @@
         "kind": "claim",
         "id": "C35",
         "file": "1838-avcam-luminance-histogram-normalization-and-rebinning.md",
+    "E1861": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C122",
+        "file": "1861-avcam-yc-apgain-quantized-gain.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1862": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C45",
+        "file": "1862-avcam-fc-attributes-and-blink-scoring.md",
         "status": "verified-offline"
       },
       {
@@ -13023,6 +13053,17 @@
         "kind": "claim",
         "id": "C121",
         "file": "1860-avcam-fc-normalization-table.md",
+        "id": "C123",
+        "file": "1862-avcam-fc-attributes-and-blink-scoring.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1863": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C124",
+        "file": "1863-avcam-jpeg-code-length-report-operands.md",
         "status": "verified-offline"
       }
     ],
@@ -16675,6 +16716,15 @@
       "qemu-a6400"
     ],
     "1860-avcam-fc-normalization-table.md": [
+    "1861-avcam-yc-apgain-quantized-gain.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1862-avcam-fc-attributes-and-blink-scoring.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1863-avcam-jpeg-code-length-report-operands.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
