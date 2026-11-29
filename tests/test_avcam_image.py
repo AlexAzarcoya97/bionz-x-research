@@ -60,9 +60,9 @@ def build_image() -> bytes:
     struct.pack_into("<I", data, 0x0C, BASE + 0x14)
     struct.pack_into("<I", data, 0x10, 0xE12FFF1E)  # bx lr -> stub_end 0x14
 
-    # 0x14: a small function with two literal loads (a string and an MMIO word).
-    struct.pack_into("<HHHH", data, 0x14, 0xB510, 0x4804, 0x4904, 0xBD10)
-    for offset in range(0x1C, 0x28, 2):
+    # 0x14: a small function with two literal loads (a string and a dereferenced MMIO word).
+    struct.pack_into("<HHHHH", data, 0x14, 0xB510, 0x4804, 0x4904, 0x680A, 0xBD10)
+    for offset in range(0x1E, 0x28, 2):
         data[offset:offset + 2] = b"\x00\xbf"  # nop
     struct.pack_into("<I", data, 0x28, STRING_VA)
     struct.pack_into("<I", data, 0x2C, MMIO_VALUE)
@@ -178,6 +178,52 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(again.stats, self.index.stats)
         self.assertEqual(again.sha256, self.index.sha256)
         self.assertEqual([f.va for f in again.functions], [f.va for f in self.index.functions])
+
+
+class MmioFilterTests(unittest.TestCase):
+    """Regression tests for the E4000 in-extent load + memory-dereference MMIO filter."""
+
+    def test_excludes_scalar_constants_and_pool_misdecodes_while_keeping_helper_derefs(self) -> None:
+        data = bytearray(build_image())
+        # Carve a 0x60-byte arena at 0x80..0xE0 inside the code block:
+        # 0x80: helper(r0=mmio_addr, r1=val) -> str r1, [r0]; bx lr (0x6001, 0x4770)
+        struct.pack_into("<HH", data, 0x80, 0x6001, 0x4770)
+        # Keep 0x80 discovered as a function via push/pop? Or call it directly from 0x88:
+        # 0x88: caller function [0x88..0xC0):
+        #   0x88: push {r4, lr}             (0xB510)
+        #   0x8A: ldr r0, [pc, #0x14]       (0x4805 -> [0xA0] = 0xF2405000, passed to helper -> KEEP)
+        #   0x8C: bl 0x80                   (4B)
+        #   0x90: ldr r1, [pc, #0x10]       (0x4904 -> [0xA4] = 0xF0000001, stored to [sp] -> DROP)
+        #   0x92: str r1, [sp, #0]          (0x9100)
+        #   0x94: ldr r2, [pc, #0x10]       (0x4A04 -> [0xA8] = 0x00004803, pool word whose low
+        #                                    halfword 0x4803 would misdecode as ldr r0,[pc,#0x0c]
+        #                                    reading [0xB8] = bl at 0xB8 -> DROP)
+        #   0x96: pop {r4, pc}              (0xBD10)
+        #   0x98..0xA0: nop padding
+        struct.pack_into("<HH", data, 0x88, 0xB510, 0x4805)
+        data[0x8C:0x90] = encode_bl(BASE + 0x8C, BASE + 0x80)
+        struct.pack_into("<HHHH", data, 0x90, 0x4904, 0x9100, 0x4A04, 0xBD10)
+        for off in range(0x98, 0xA0, 2):
+            data[off:off + 2] = b"\x00\xbf"
+        struct.pack_into("<III", data, 0xA0, 0xF2405000, 0xF0000001, 0x00004803)
+        for off in range(0xAC, 0xB8, 2):
+            data[off:off + 2] = b"\x00\xbf"
+        # 0xB8: next function [push {lr}; bl 0xB0 (encodes 0xF7FFxxxx); pop {pc}]
+        struct.pack_into("<H", data, 0xB8, 0xB500)
+        data[0xBA:0xBE] = encode_bl(BASE + 0xBA, BASE + 0x88)
+        struct.pack_into("<H", data, 0xBE, 0xBD00)
+
+        idx = image.scan_image(bytes(data), Path("synthetic_mmio.bin"))
+        mmio_set = set(idx.mmio)
+        mmio_pages = {addr & ~0xFFF for _fn, addr in mmio_set if addr <= 0xFCFFFFFF}
+
+        self.assertIn((BASE + 0x14, MMIO_VALUE), mmio_set, "direct dereference kept")
+        self.assertIn((BASE + 0x88, 0xF2405000), mmio_set, "callee helper dereference kept")
+        self.assertNotIn(0xF0000000, mmio_pages, "stack-stored scalar constant excluded")
+        self.assertFalse(
+            any((p & 0xFFFF0000) == 0xF7FF0000 for p in mmio_pages),
+            "literal-pool halfword reading bl.w bytes excluded",
+        )
 
 
 if __name__ == "__main__":

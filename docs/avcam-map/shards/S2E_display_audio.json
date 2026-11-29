@@ -21,7 +21,7 @@
   "scope": {
     "commands": 0,
     "tags": 10,
-    "mmio_pages": 32,
+    "mmio_pages": 26,
     "abi": 0,
     "functions": 50
   },
@@ -157,15 +157,6 @@
         }
       },
       {
-        "page": "0xf340f000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only literal load Phase 0 records here, 0xF340F083 in 0x6360fb9a, is a decode artifact. Its site 0x6360fd44 holds the halfword 0x48a6 (read as ldr r0, [pc, #0x298]), which is the low half of the literal pool word 0x008848a6 that the real LDR at 0x6360fba2 loads. Its target 0x6360ffe0 holds the instruction bl 0x63a93664 (halfwords 0xf083, 0xf340). No other 4-byte-aligned word with a value in 0xF340F000..0xF340FFFF is the target of a 16-bit or 32-bit PC-relative LDR encoding in the code region, and no MOVT #0xF340 exists. Not established: whether code outside av-cam.bin uses this page. Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2E"
-        }
-      },
-      {
         "page": "0xf3420000",
         "literal_loads": 2,
         "state": "DECOMPILED",
@@ -256,15 +247,6 @@
         }
       },
       {
-        "page": "0xf346f000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only literal load Phase 0 records here, 0xF346F146 in 0x636cea50, is a decode artifact. Its site 0x636ceb80 holds the halfword 0x4cb8 (read as ldr r4, [pc, #0x2e0]), which is the low half of the literal pool word 0x00004cb8 that the real LDR at 0x636ceaf4 loads as a table offset. Its target 0x636cee64 holds the instruction bl 0x63c154f4 (halfwords 0xf146, 0xf346). No other 4-byte-aligned word with a value in 0xF346F000..0xF346FFFF is the target of a 16-bit or 32-bit PC-relative LDR encoding in the code region, and no MOVT #0xF346 exists. Not established: whether code outside av-cam.bin uses this page. Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2E"
-        }
-      },
-      {
         "page": "0xf3480000",
         "literal_loads": 1,
         "state": "SPEC_READY",
@@ -287,15 +269,6 @@
         "literal_loads": 6,
         "state": "SPEC_READY",
         "notes": "SA DSP core register block. av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater), Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Confirmed: a bank of 40 leaf accessors at 0x63a6c804..0x63a6d27c selects the base from the core index in r0 (1->0xF34B0000, 2->0xF34C0000, 3->0xF35C0000, 4->0xF35D0000, any other value->0xF34A0000; e.g. selector at 0x63a6c804..0x63a6c826, literal pool 0x63a6c834..0x63a6c844). Accessed offsets: +0x000 bit0 RMW (0x63a6c804); +0x004 bit0 read (0x63a6c848) and RMW (0x63a6c888); +0x008 write (0x63a6c8cc); +0x00C byte0 RMW (0x63a6c908), byte2 RMW (0x63a6c97c), word write (0x63a6c9f0); +0x01C bits1:0 RMW (0x63a6ca2c); +0x030 write (0x63a6ca70); +0x080 u8 read (0x63a6caac); +0x084 read (0x63a6caec); +0x088 read (0x63a6cb2c); +0x0F0+4*(n&3) read (0x63a6cb6c); +0x100/+0x104/+0x108/+0x140/+0x144/+0x148 u8 reads with byte0 RMW on +0x104/+0x108/+0x144/+0x148, word arrays +0x110[4] (read 0x63a6ccf8, write 0x63a6cd3c), +0x120[4], +0x150[4] (read 0x63a6cf10, write 0x63a6cf54), +0x160[4], +0x180 read (base+0x100 literals, 0x63a6cbb0..0x63a6d01c); +0x200/+0x204/+0x208 u8 reads with byte0 RMW on +0x204/+0x208, +0x210[4] (write 0x63a6d1ac), +0x220[4], +0x280 read (base+0x200 literals, 0x63a6d020..0x63a6d27c). ID check at 0x63a6fdcc reads +0x0F0..+0x0FC of cores 0..4 via 0x63a6cb6c (calls 0x63a6fe2a..0x63a6fef8), stores them at 0x643a0428/0x643a0418/0x643a03f4/0x643a0438/0x643a0404, compares each 16 bytes with a constant and stores a mismatch byte (0 when all match) through the pointer at 0x645abbdc (0x63a6ffdc..0x63a6ffe0). Not established: the meaning of any register other than the ID words; GO/IRQ semantics (E0532 records +0x004 as GO from a5000 notes, not verified here). Same five-base layout as E0699 on a different av-cam build (SHA dd8f8d0c...), whose addresses do not apply to this image. Core index 1; expected ID \"ZMA1V1.0SA5_V1.0\" at 0x63f5f3e9 (compare 0x63a6ff6c..0x63a6ff86). Bank read in full and every loader of this page found by whole-image literal + MOVT scans lies in index spans 0x63a6c62c/0x63a6cd3e/0x63a6cf56/0x63a6d1ae (E2815, E6000); all 890 instructions of the 39 accessors and 0x63a6fdcc replayed as original code in Unicorn across 2,814 runs with zero synthesized callee returns (E6000).",
-        "auto": {
-          "domain": "2E"
-        }
-      },
-      {
-        "page": "0xf34b2000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only literal load Phase 0 records here, 0xF34B241C in 0x637462d8, is a decode artifact. Its site 0x6374698c holds the halfword 0x4ccb (read as ldr r4, [pc, #0x32c]), which is the low half of the literal pool word 0x00794ccb that the real LDR.W at 0x637463bc loads (PIC string 0x63edb08f \"now v cycle    : %x\"). Its target 0x63746cbc holds 0x241c, the second half of ldrh.w r2, [sp, #0x41c] at 0x63746cba, and 0xf34b, the first half of bl 0x63a92bfc at 0x63746cbe. No other 4-byte-aligned word with a value in 0xF34B2000..0xF34B2FFF is the target of a 16-bit or 32-bit PC-relative LDR encoding in the code region, and no MOVT #0xF34B exists. Not established: whether code outside av-cam.bin uses this page. Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2E"
         }
@@ -364,15 +337,6 @@
         }
       },
       {
-        "page": "0xf3c00000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only literal load Phase 0 records here, 0xF3C0009A in 0x63856aa0, is a decode artifact. Its site 0x63856ba0 holds the halfword 0x4972 (read as ldr r1, [pc, #0x1c8]), which is the low half of the literal pool word 0x00c34972 that the real LDR at 0x63856b24 loads (PIC base 0x6448b4a0). Its target 0x63856d6c holds 0x009a, the second half of ldrb.w r0, [r3, #0x9a] at 0x63856d6a, and 0xf3c0, the first half of ubfx r0, r0, #2, #1 at 0x63856d6e; the same pair recurs at 0x63856d24, 0x63856d48, 0x63856d90 and 0x63860e18. The one other aligned word in the page reached by a PC-relative LDR encoding, 0xF3C00050 at 0x63ac71d4, is code too, and that encoding (0x63ac6e10) is the second half of pop.w at 0x63ac6e0e. No MOVT #0xF3C0 exists. Not established: whether code outside av-cam.bin uses this page. Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2E"
-        }
-      },
-      {
         "page": "0xf3c04000",
         "literal_loads": 1,
         "state": "SPEC_READY",
@@ -382,28 +346,10 @@
         }
       },
       {
-        "page": "0xf3c07000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only literal load Phase 0 records here, 0xF3C07918 in 0x6383b4f8, is a decode artifact. Its site 0x6383b6dc holds the halfword 0x4b4c (read as ldr r3, [pc, #0x130]), which is the low half of the literal pool word 0x00004b4c that the real LDR at 0x6383b5ac loads as a table offset. Its target 0x6383b810 holds 0x7918 (ldrb r0, [r3, #4]) and 0xf3c0, the first half of ubfx r0, r0, #3, #1 at 0x6383b812, inside the leaf 0x6383b808. No other 4-byte-aligned word with a value in 0xF3C07000..0xF3C07FFF is the target of a 16-bit or 32-bit PC-relative LDR encoding in the code region, and no MOVT #0xF3C0 exists. Not established: whether code outside av-cam.bin uses this page. Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2E"
-        }
-      },
-      {
         "page": "0xf3c08000",
         "literal_loads": 5,
         "state": "SPEC_READY",
         "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6001). Three-channel motor/actuator speed-and-brake controller: whole-image scan finds 0 MOVT #0xF3C0 sites, 16 code literals at 0x6383a910..0x638547a0, 3 ubfx straddles, and 4 .data debug-symbol descriptors at 0x645361c8..0x64536204 naming +0x0EC = ch2_CPUBrake (0x63f00143), +0x06C = ch2_speed1 (0x63f00150), +0x080 = ch2_speed2 (0x63f0015b) and +0x094 = ch2_speed3 (0x63f00166) (stride 0x34 from ch0 +0x04/+0x18/+0x2C and ch1 +0x38/+0x4C/+0x60). Bounded Unicorn replay (E6001, zero synthesized returns) executes 100% of instructions across 2E spans 0x6383a84c, 0x6383afd6 (0x6383a84c..0x6383b3c8: 6-byte channel-map validator 0x6383a84c -> 0x64591353, TBB lookup 0x6383a8a8, +0x00 bit 0/1 setters 0x6383a914/0x6383a904, +0xEC bit 4/5/6 setter 0x6383a924, 3-channel record writer 0x6383a960, speed writer 0x6383af20, shared writer 0x6383af54, status reader 0x6383afd4, +0x1E0 poll-and-read 0x6383b220, two-channel writers 0x6383b298/+0x270..+0x278 and 0x6383b338/+0x280..+0x29C, and +0x2A0..+0x2BC writer 0x6383b37c) and 2E span 0x63851ab4 (0x63851ab0..0x63851c16, including +0x2A0 bit-0 RMW at 0x63851bb0; 0x63845ac4 reads +0x250..+0x260 and 0x6385476c updates +0x2A0/+0x2B4/+0x2BC). Not established: physical motor assignment for channels 0 and 1.",
-        "auto": {
-          "domain": "2E"
-        }
-      },
-      {
-        "page": "0xf3c2f000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only literal load Phase 0 records here, 0xF3C2F0A9 in 0x6360cddc, is a decode artifact. Its site 0x6360ce20 holds the halfword 0x4c20 (read as ldr r4, [pc, #0x80]), which is the low half of the literal pool word 0x00884c20 that the real LDR at 0x6360cde0 loads (PIC string 0x63e91a08 \"[ADF][DBGCMD]SetInput-SetOutput\"). Its target 0x6360cea4 holds the instruction bl 0x63ab662c (halfwords 0xf0a9, 0xf3c2). No other 4-byte-aligned word with a value in 0xF3C2F000..0xF3C2FFFF is the target of a 16-bit or 32-bit PC-relative LDR encoding in the code region, and no MOVT #0xF3C2 exists. Not established: whether code outside av-cam.bin uses this page. Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2E"
         }

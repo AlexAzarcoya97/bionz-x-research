@@ -20,7 +20,7 @@ class AvcamStatusSvgTests(unittest.TestCase):
         dashboard.validate(shards, base)
         self.assertEqual(len(base["commands"]), 285)
         self.assertEqual(len(base["tags"]), 748)
-        self.assertEqual(len(base["mmio"]), 1220)
+        self.assertEqual(len(base["mmio"]), 174)
         self.assertEqual(base["function_count"], 58144)
 
     def test_svg_renders_deterministically_as_valid_xml(self) -> None:

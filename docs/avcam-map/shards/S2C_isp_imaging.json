@@ -21,7 +21,7 @@
   "scope": {
     "commands": 0,
     "tags": 30,
-    "mmio_pages": 24,
+    "mmio_pages": 19,
     "abi": 0,
     "functions": 156
   },
@@ -467,51 +467,6 @@
         "literal_loads": 3,
         "state": "SPEC_READY",
         "notes": "MIF selector 1. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). E0695's +0x000 write is a separate observation. (E0775) E5000 proves by whole-image literal/MOVW-MOVT scan that only SetINSEL (0x6378af24 -> +0x000, matching E0695), SetVirtualChannel (0x6378af4c -> +0x130), SetMIFMode (0x6378af74 -> +0x138/+0x148/+0x160/+0x144), and SetMIFDrive (0x6378afec) access 0xf3123000..0xf3123fff (Phase 0 row 0x637a5c48 -> 0xf312301b is a literal-pool decode artifact targeting add.w + blx at 0x637a5df4), and replays all four routines plus leaves 0x63cdd796..0x63cdd7ce at 100% instruction coverage with zero synthesized callee returns.",
-        "auto": {
-          "domain": "2C"
-        }
-      },
-      {
-        "page": "0xf3124000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2C"
-        }
-      },
-      {
-        "page": "0xf3126000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2C"
-        }
-      },
-      {
-        "page": "0xf3184000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2C"
-        }
-      },
-      {
-        "page": "0xf3192000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2C"
-        }
-      },
-      {
-        "page": "0xf31df000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2C"
         }
