@@ -2321,7 +2321,8 @@
         "C251",
         "C252",
         "C253",
-        "C254"
+        "C254",
+        "C255"
       ],
       "inactive_claims": [
         "R06",
@@ -15613,6 +15614,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2024": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C255",
+        "file": "2024-avcam-still-format-diagnostic-records.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19845,6 +19855,9 @@
     ],
     "2023-avcam-standalone-color-correction-banks.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2024-avcam-still-format-diagnostic-records.md": [
       "qemu-a6400"
     ],
     "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
