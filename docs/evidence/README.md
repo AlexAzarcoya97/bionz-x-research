@@ -35,7 +35,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
-| [E0789](0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md) | 2026-11-28 | Offline QEMU `RAW+JPEG` (`DSC00001.ARW` `6048x4024` `cRAW2` + `DSC00001.JPG` `6000x4000`) capture+reopen (`MAE=6.104`), DDR-B `rcraw_pa_valid()`, and root-caused CAIF/`idtsa ch2` pre-`CamPig1` timing fixes verified while preserving `L0105`/`L0108`/`L0128b` baselines. |
+| [E0789](0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md) | 2026-11-28 | Offline QEMU `RAW+JPEG` (`DSC00001.ARW` `6048x4024` `cRAW2` + `DSC00001.JPG` `6000x4000`) capture+reopen (`MAE=6.104`), DDR-B (`0x80000000..0xBF800000`) `rcraw_pa_valid()`, `after_shutter` `settle_s=20.0`, and root-caused CAIF/`idtsa ch2` pre-`CamPig1` timing fixes verified (`148 tests, 0 failures, 3 skipped`) while preserving `L0105`/`L0108`/`L0128b` baselines; rebuilt `qemu-system-arm` `46c4e9f2...`. |
 | [E1905](1905-avcam-oril-exit-and-time-base-contracts.md) | 2026-11-29 | The ORIL exit entry and the av-cam millisecond time base have complete original-instruction contracts up to the liro.ko service boundary. |
 | [E1907](1907-avcam-work-dma-completion-and-suspend-contract.md) | 2026-11-29 | Full replays of av-cam entry(pre) and suspend establish the fill and work-DMA completion polls (channel 6 at `+0x100+0x20*ch`, no timeout, no cache maintenance) and the complete suspend service-call, BSS and data-restore contract from both liro.ko callers to return. |
 | [E1906](1906-avcam-liro-task-sync-and-irq-delivery-abi.md) | 2026-11-29 | liro.ko task, semaphore, event-flag and IRQ services decompiled with Unicorn replays: SCHED_FIFO task threads, uITRON return codes, 94 av-cam IRQ records through def_inh to isr_wrapper. |
