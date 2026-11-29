@@ -795,7 +795,7 @@
         "C396",
         "C400",
         "C423",
-        "C425"
+        "C432"
       ],
       "inactive_claims": []
     },
@@ -892,7 +892,7 @@
         "C355",
         "C356",
         "C364",
-        "C424"
+        "C431"
       ],
       "inactive_claims": []
     },
@@ -20139,7 +20139,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C424",
+        "id": "C431",
         "file": "2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md",
         "status": "verified-offline"
       },
@@ -20155,7 +20155,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C425",
+        "id": "C432",
         "file": "2312-avcam-white-balance-history-and-q8-reduction.md",
         "status": "verified-offline"
       },

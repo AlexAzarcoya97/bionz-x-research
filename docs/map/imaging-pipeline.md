@@ -113,7 +113,7 @@ Current knowledge:
 - **C396** `OFFLINE` Two original weighted white-balance averages use distinct stock sample rows. A four-slot history update consumes their packed lanes. ([E2283](../evidence/2283-avcam-white-balance-weighted-pairs-and-history.md))
 - **C400** `OFFLINE` Two color calibration paths feed signed halfwords into a four-entry Q16 history. Native caller windows reproduce signed rounding and consumption. ([E2287](../evidence/2287-avcam-signed-color-calibration-history.md))
 - **C423** `OFFLINE` The color-matrix preparation copies nine matrix halfwords and computes three capped reciprocal gains. Selector one replaces the computed gains and their three input values with fixed values. ([E2310](../evidence/2310-avcam-color-matrix-reciprocal-gain-preparation.md))
-- **C425** `OFFLINE` The white-balance calculation combines two weighted sample pairs with a four-lane history and reduces the result to output bytes. ([E2312](../evidence/2312-avcam-white-balance-history-and-q8-reduction.md))
+- **C432** `OFFLINE` The white-balance calculation combines two weighted sample pairs with a four-lane history and reduces the result to output bytes. ([E2312](../evidence/2312-avcam-white-balance-history-and-q8-reduction.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -197,7 +197,7 @@ Current knowledge:
 - **C355** `OFFLINE` Ten typed MovieContrastAF direction methods use signed measurement words to choose a software result. The replay checks zero fallbacks, signed addition with wrapping, and the distinct unsigned override. ([E2242](../evidence/2242-avcam-movie-af-direction-choice.md))
 - **C356** `OFFLINE` Thirteen typed direction-mode slots share ten routines that compare the signs of two measurement words. With stable records, zero in either record or matching signs produces one. ([E2243](../evidence/2243-avcam-movie-af-direction-sign-agreement.md))
 - **C364** `OFFLINE` Three movie contrast autofocus methods store a branch result in a halfword and select a direction from signed observation fields. Equality, signed arithmetic and zero fallbacks are verified with the original class tables. ([E2251](../evidence/2251-avcam-movie-af-scaled-direction.md))
-- **C424** `OFFLINE` Two contrast-autofocus routines select a direction from a signed sample and add two observation words from the active measurement record. ([E2311](../evidence/2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md))
+- **C431** `OFFLINE` Two contrast-autofocus routines select a direction from a signed sample and add two observation words from the active measurement record. ([E2311](../evidence/2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md))
 
 ### <a id="img-optical-curve-fit"></a>Lens curve fitting
 
