@@ -3197,8 +3197,10 @@
       "tag": "MMGR",
       "occurrences": 1,
       "sample_vaddr": "0x00af532b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SEQ",

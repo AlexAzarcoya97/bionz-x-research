@@ -914,127 +914,163 @@
       "tag": "CheckHdmiInh",
       "occurrences": 1,
       "sample_vaddr": "0x0104b309",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_NETINFO",
       "occurrences": 11,
       "sample_vaddr": "0x00fac6a4",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_NETSETTING",
       "occurrences": 45,
       "sample_vaddr": "0x00facaef",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_NETWORKSETTING",
       "occurrences": 17,
       "sample_vaddr": "0x00fad9e5",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_NET_BROWSE",
       "occurrences": 4,
       "sample_vaddr": "0x00faa80a",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_NET_HIGHLIGHT_SAVE",
       "occurrences": 3,
       "sample_vaddr": "0x00fac3d4",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_NET_INFO",
       "occurrences": 5,
       "sample_vaddr": "0x00fac5ea",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_NET_STREAMING",
       "occurrences": 11,
       "sample_vaddr": "0x00fad6e3",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_NetSETTING",
       "occurrences": 1,
       "sample_vaddr": "0x00fad062",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_USBHOST",
       "occurrences": 15,
       "sample_vaddr": "0x00fdab58",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_USBMASS",
       "occurrences": 1,
       "sample_vaddr": "0x00fdae83",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_USB_AUTO",
       "occurrences": 39,
       "sample_vaddr": "0x00fda5a4",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_USB_MASS",
       "occurrences": 35,
       "sample_vaddr": "0x00fdae5f",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_USB_MTP",
       "occurrences": 37,
       "sample_vaddr": "0x00fdb406",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_WIFIINFO",
       "occurrences": 24,
       "sample_vaddr": "0x00f7eb4a",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_WIFISETTING",
       "occurrences": 42,
       "sample_vaddr": "0x00fdc68a",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SequenceHdmiAudioOutput",
       "occurrences": 2,
       "sample_vaddr": "0x00ec8180",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "WRPPR_NET_SVC",
       "occurrences": 23,
       "sample_vaddr": "0x00f10c82",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

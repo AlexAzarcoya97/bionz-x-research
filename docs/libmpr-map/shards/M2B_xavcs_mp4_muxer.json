@@ -142,92 +142,118 @@
       "tag": "DSCMP4MMGR",
       "occurrences": 1,
       "sample_vaddr": "0x00af6897",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MP4",
       "occurrences": 3,
       "sample_vaddr": "0x00a0e1b7",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MP4AVC",
       "occurrences": 1,
       "sample_vaddr": "0x009dbda0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MP4FILELIB",
       "occurrences": 1,
       "sample_vaddr": "0x00b15c29",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MP4M",
       "occurrences": 3,
       "sample_vaddr": "0x00a4a7f9",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MP4MPEG4",
       "occurrences": 1,
       "sample_vaddr": "0x009dbda9",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MPF_CLIPPROFILE_MP4",
       "occurrences": 1,
       "sample_vaddr": "0x00a6e2f0",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PlayMovieFtCtrlMp4",
       "occurrences": 1,
       "sample_vaddr": "0x009d0119",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PlayMovieFtCtrlXavc",
       "occurrences": 1,
       "sample_vaddr": "0x009d1c68",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "XAVC",
       "occurrences": 2,
       "sample_vaddr": "0x00a5d2a1",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "XAVC_PROXY",
       "occurrences": 1,
       "sample_vaddr": "0x00b07b2b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "XAVC_PXSTYLE",
       "occurrences": 1,
       "sample_vaddr": "0x00b07b38",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "mp4FileLib_LocalCache",
       "occurrences": 2,
       "sample_vaddr": "0x00b1b049",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

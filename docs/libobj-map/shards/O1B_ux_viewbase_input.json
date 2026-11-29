@@ -3294,92 +3294,118 @@
       "tag": "INFRAINPUT",
       "occurrences": 193,
       "sample_vaddr": "0x0100738a",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "INPUTSERVICE",
       "occurrences": 2,
       "sample_vaddr": "0x00f234e9",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "INPUT_YC_STD_DATA",
       "occurrences": 4,
       "sample_vaddr": "0x00f219bf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M_EXTERNAL_INPUT",
       "occurrences": 15,
       "sample_vaddr": "0x00f7fcef",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "RecReview",
       "occurrences": 3,
       "sample_vaddr": "0x00fa7b55",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "RetouchDetection",
       "occurrences": 1,
       "sample_vaddr": "0x00f6a6bd",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "RetouchDetectionComp",
       "occurrences": 1,
       "sample_vaddr": "0x00f6a5c5",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "State_ReqChgViewReso2Hd",
       "occurrences": 4,
       "sample_vaddr": "0x00e9a9ff",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "VIEWSYSTEM",
       "occurrences": 4,
       "sample_vaddr": "0x00fb2b2d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "VIEWTP",
       "occurrences": 28,
       "sample_vaddr": "0x00faf9be",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "WRPPR_INPUT",
       "occurrences": 15,
       "sample_vaddr": "0x00faec89",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "inputSdsMem",
       "occurrences": 2,
       "sample_vaddr": "0x00e44c27",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "inputYcMem",
       "occurrences": 1,
       "sample_vaddr": "0x00e44be9",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

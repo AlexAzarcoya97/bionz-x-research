@@ -309,8 +309,10 @@
       "tag": "AVCHD",
       "occurrences": 1,
       "sample_vaddr": "0x00a5f349",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "M2PS",
@@ -323,15 +325,19 @@
       "tag": "M2PSIFO",
       "occurrences": 3,
       "sample_vaddr": "0x00ac2a8c",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PlayMovieFtCtrlM2ps",
       "occurrences": 1,
       "sample_vaddr": "0x009cf84e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

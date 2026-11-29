@@ -1782,15 +1782,19 @@
       "tag": "FLASH",
       "occurrences": 1,
       "sample_vaddr": "0x00af685d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "LOG",
       "occurrences": 5,
       "sample_vaddr": "0x00a307e8",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MemInfo",
