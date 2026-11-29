@@ -267,6 +267,7 @@ records = [
   "E1931",
   "E1932",
   "E1933",
+  "E1947",
 ]
 
 [[entity]]
@@ -1630,6 +1631,13 @@ status = "verified-offline"
 text = "Nine original functions transfer one photographic setting byte into separate 32-bit state fields. Their native replays cover every byte value and verify the complete writes and native returns."
 evidence = ["E1928"]
 
+
+[[claim]]
+id = "C177"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original diagnostic windows compare a saved word and request byte when the full-width marker equals one. Native replays identify the exact comparison operands, condition and original report arguments."
+evidence = ["E1947"]
 
 [[frontier]]
 id = "F01"

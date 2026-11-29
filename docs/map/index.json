@@ -2169,7 +2169,8 @@
         "C160",
         "C161",
         "C162",
-        "C163"
+        "C163",
+        "C177"
       ],
       "inactive_claims": [
         "R06",
@@ -14201,6 +14202,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1947": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C177",
+        "file": "1947-avcam-three-status-field-comparisons.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -18056,6 +18066,9 @@
       "qemu-a6400"
     ],
     "1933-avcam-9r-jpeg-ctrl-iml-tags.md": [
+      "qemu-a6400"
+    ],
+    "1947-avcam-three-status-field-comparisons.md": [
       "qemu-a6400"
     ],
     "1963-avcam-irq-delivery-contract.md": [
