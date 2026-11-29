@@ -10823,7 +10823,7 @@
         "page": "0xfb098000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 reference is value 0xfb09885b in function 0x63792124, found at the 4-byte-aligned address 0x63792498. Decoding from the function start 0x63792124 puts instruction boundaries at 0x63792498 (2 bytes 5b 88, LDRH r3,[r3,#2]) and 0x6379249a (MUL sb,sb,r3, bytes 09 fb 03 f9). The word is therefore the pair LDRH + first half of MUL read as one little-endian word, and the Phase 0 ldr that 'loads' it is itself a decode of non-code bytes. A byte search of the whole image finds the little-endian word 5b 88 09 fb (0xfb09885b) only at 0x63792498. Not established: whether any real code uses 0xfb098000 as an address (no literal-pool, PIC or MOVW/MOVT scan for it was run image-wide).",
         "auto": {
           "domain": "9R"
         }
@@ -10985,7 +10985,7 @@
         "page": "0xfb8cf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 reference is value 0xfb8cf7ff in function 0x6375d57e, at 0x6375d688. Decoding from the function start 0x6375d57e gives the Thumb-2 BL instruction (bytes ff f7 8c fb) at 0x6375d688 with target 0x6375cda4, preceded by STR r3,[r0] at 0x6375d686. The word is the encoding of that BL, not a literal. Not established: other occurrences of the same word (15 aligned or unaligned copies exist in the image and only this one was decoded); whether any real code uses 0xfb8cf000 as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -11111,7 +11111,7 @@
         "page": "0xfbfaf000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two Phase 0 references, both instruction encodings. (1) Value 0xfbfaf002 in function 0x6377d8f6 at 0x6377dcc4: decoding from the function start gives BL 0x637804bc (bytes 02 f0 fa fb) at 0x6377dcc4, after BIC r1,r4,#0x70000 at 0x6377dcc0. (2) Value 0xfbfaf006 in function 0x63a63bac at 0x63a63ff0: decoding from the function start gives BL 0x63a6a7e8 (bytes 06 f0 fa fb) at 0x63a63ff0, after STRB.W r3,[sl,#3] at 0x63a63fec. Not established: whether any real code uses 0xfbfaf000 as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -11255,7 +11255,7 @@
         "page": "0xfc92f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two Phase 0 references, both instruction encodings. (1) Value 0xfc92f7ff in function 0x6372b3d0 at 0x6372b9f8: decoding with capstone from the function start (skipping data bytes) gives BL 0x6372b320 (bytes ff f7 92 fc) at 0x6372b9f8, after MOVS r1,#0x14 at 0x6372b9f6. (2) Value 0xfc92f679 in function 0x638e9b52 at 0x638e9cdc: decoding from the function start gives BL 0x63763604 (bytes 79 f6 92 fc) at 0x638e9cdc, after MOVS r0,#0x1d at 0x638e9cda. Not established: other occurrences of 0xfc92f7ff elsewhere in the image (several copies exist and were not decoded); whether any real code uses 0xfc92f000 as an address.",
         "auto": {
           "domain": "9R"
         }
