@@ -199,6 +199,7 @@ records = [
   "E2092",
   "E2094",
   "E2098",
+  "E2101",
 ]
 
 [[entity]]
@@ -1492,6 +1493,13 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "Three original numerical routines adjust four rectangles, construct origins from separate half-dimensions and narrow an unsigned bin midpoint to a signed halfword."
 evidence = ["E2098"]
+
+[[claim]]
+id = "C214"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Three original functions select a square size, center it and publish two geometry records. The interpolator uses the original byte-knot data."
+evidence = ["E2101"]
 
 [[frontier]]
 id = "F01"

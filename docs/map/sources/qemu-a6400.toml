@@ -427,6 +427,7 @@ records = [
   "E2098",
   "E2099",
   "E2100",
+  "E2101",
 ]
 
 [[entity]]
@@ -2884,6 +2885,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Eight photographic metering and exposure settings reproduce their local numeric reports. The metering writer also stores an independent third field that its checker does not compare."
 evidence = ["E2100"]
+
+[[claim]]
+id = "C332"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original functions select a square size, center it and publish two geometry records. The interpolator uses the original byte-knot data."
+evidence = ["E2101"]
 
 [[frontier]]
 id = "F01"
