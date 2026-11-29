@@ -221,25 +221,25 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-29",
     latest=EvidenceRef(
-        evidence_id="E9213",
-        path="docs/evidence/9213-a6700-appconfig-ufp-exit-cp-wait.md",
+        evidence_id="E9215",
+        path="docs/evidence/9215-a6700-cp-peer-transport-and-upm-acks.md",
         date="2026-11-29",
-        title="ILCE-6700 stock AppConfig AppFw waits in udtr_ufp_exit for CP-bound queue 0x912503D0",
+        title="ILCE-6700 opt-in cp-peer transport: CP-side ring shadow, fire-and-forget upm acks, refused 0x928708F7 holds the updater cmd-4",
         demonstrated=(
-            "One gdbstub-attached stop (no breakpoints, no stepping) of the full opt-in sony-a6700 machine with the stock "
-            "Backup.bin shows the AppConfig AppFw thread sleeping in osal_rcv_msg_tmo on reply queue 0x811D619B with "
-            "timeout -1: App init sends 0x940021 to im.elf, the BLE service creation calls pvtImClose (0x940022), and "
-            "libupdaterufp udtr_ufp_exit posts cmd 4 to 0x912503D0 and waits with no retry. 0x912503D0 is a CP-forwarded "
-            "id and the AP-CP handshake never completes, so the frame loop is not reached. The earlier DMM helper "
-            "(0x191a2f0) and DMM allocator attributions are refuted; memmgr answered every request seen under gdbstub. "
-            "The serial 'console wedge' is a harness artifact: an undrained -chardev socket client freezes QEMU after "
-            "8,192 bytes (3/3, draining controls pass)."
+            "Observer-free sony-a6700 runs with the opt-in cp-peer model route the AP's bank-A ring DMA into a CP-side shadow "
+            "(the AP's own HIGH head/tail/flag stay 0, removing the loopback artifact), consume requests at slot(head) and "
+            "ack the stock upm notifies in order (0x92A208FC, 0x9092083F, 0x928708F7: unanswered async sends whose ack "
+            "status the AP ignores; 18 or 19 by the run's vCPU interleaving) with producer-only writes and a P17.4 doorbell. "
+            "The updater cmd-4 is not absent: it is ring idx 38, behind a refused second 0x928708F7 {0x0092015A,1,1,0} "
+            "(src 0x82c408ae) at idx 18 or 19; the AP stops at 61 outstanding requests and UART progress equals the "
+            "peer-off control. Static decodes cover the DMM "
+            "0x9061003C reply layout and tripwires, five IM_open re-opens that need no CP stub, and frame-loop gates 20-22."
         ),
         boundary=(
-            "The stop location is one gdbstub-attached snapshot, not yet repeated or observer-free. An AP-side registrant "
-            "of 0x912503D0 is not ruled out, the cmd-4 reply layout is undecoded, and no CP responder or endpoint stub "
-            "exists. No GPE draw has run and the machine has no display model. /proc/osal/minfo oopses the guest and "
-            "/proc/udm/dmm_global_que is destructive on read."
+            "The stage-3 cmd-4 reply {4,0} is compiled but unexercised, the idx-19 message is undecoded, the DMM reply is "
+            "not implemented, there is no UI frame and no real CP behaviour is observed (acks are model decisions per "
+            "exact-match allow-list entry). Progress with cp-stub and pciedma but without cp-peer is the AP answering "
+            "itself and is not CP progress. The model has no C unit test."
         ),
         tier="OFFLINE EMULATION + STATIC ANALYSIS (QEMU, camera-derived inputs)",
     ),
@@ -1079,10 +1079,10 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=2899,
-        recorded_at="2026-11-28",
-        evidence_id="E9212",
-        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 2899 run, 367 skipped)",
+        test_count=3065,
+        recorded_at="2026-11-29",
+        evidence_id="E9215",
+        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 3065 run, 367 skipped)",
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1215,6 +1215,13 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
         808,
         "E9212",
         "a6700 S-FIFO SP sync, SYSV line 69, GPIO/FUSB poll and UIPC 0x86F boundary",
+    ),
+    DailyTestPoint(
+        "2026-11-29",
+        3065,
+        166,
+        "E9215",
+        "a6700 cp-peer transport, upm acks and framebuffer dump tool",
     ),
 )
 
