@@ -760,7 +760,8 @@
         "C127",
         "C136",
         "C146",
-        "C227"
+        "C227",
+        "C231"
       ],
       "inactive_claims": []
     },
@@ -2467,7 +2468,8 @@
         "C345",
         "C346",
         "C347",
-        "C348"
+        "C348",
+        "C349"
       ],
       "inactive_claims": [
         "R06",
@@ -16872,6 +16874,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2118": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C231",
+        "file": "2118-avcam-color-coefficient-record-assembly.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C349",
+        "file": "2118-avcam-color-coefficient-record-assembly.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21413,6 +21431,10 @@
       "qemu-a6400"
     ],
     "2117-avcam-s1-enter-and-housing-setting-reports.md": [
+      "qemu-a6400"
+    ],
+    "2118-avcam-color-coefficient-record-assembly.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

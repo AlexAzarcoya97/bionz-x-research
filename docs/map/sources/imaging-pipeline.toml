@@ -207,6 +207,7 @@ records = [
   "E2112",
   "E2114",
   "E2115",
+  "E2118",
 ]
 
 [[entity]]
@@ -1556,6 +1557,13 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "On the measured YC shading route the original code computes four gains, optionally remaps interpolated curves and publishes four banks of unity values. The other dispatch branches remain open."
 evidence = ["E2115"]
+
+[[claim]]
+id = "C231"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original parent assembles the outputs from the two color coefficient builders into the destination record. The measured span and remaining continuation are recorded separately."
+evidence = ["E2118"]
 
 [[frontier]]
 id = "F01"

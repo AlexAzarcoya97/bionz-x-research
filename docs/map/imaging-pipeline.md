@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 221 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 222 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -81,6 +81,7 @@ Current knowledge:
 - **C136** `OFFLINE` The standalone color-correction writer stores range before phase. The checker reads phase before range, then unsigned saturation and signed red and blue gains, testing the first bank before the second. ([E2023](../evidence/2023-avcam-standalone-color-correction-banks.md))
 - **C146** `OFFLINE` The original profile and standalone color-correction writers widen the selector bytes into words. Their checkers compare type before channel and both before either color bank, and disagreeing full words render as signed decimal. ([E2033](../evidence/2033-avcam-color-correction-selector-diagnostics.md))
 - **C227** `OFFLINE` The two native builders produce eight- and seven-byte color coefficient records. One has complete signed interpolation and clearing rules. The seven-byte builder retains an unverified selector branch. ([E2114](../evidence/2114-avcam-color-coefficient-record-builders.md))
+- **C231** `OFFLINE` The original parent assembles the outputs from the two color coefficient builders into the destination record. The measured span and remaining continuation are recorded separately. ([E2118](../evidence/2118-avcam-color-coefficient-record-assembly.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -472,7 +473,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (221 files)
+## Record index (222 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -698,4 +699,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2112](../evidence/2112-avcam-yc-shading-grid-level-selection.md) |  | YC shading-grid level selection and routed record writes |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at base `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns exact 444-byte entry `0x639835c8` to S9R / Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Trailing refs add grade and overlap checks. |
 | [E2114](../evidence/2114-avcam-color-coefficient-record-builders.md) |  | Color coefficient records with slot selection and ordered overrides |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns these two starts to S9R. / The shared parent calls E1805's color matrix owner at `0x63ae8ff2` and is itself called at `0x63aea528` from the coefficient path discussed in E1987/E1991. This is photographic color-record provenance. The two proposed g |
 | [E2115](../evidence/2115-avcam-yc-shading-gains-and-unity-banks.md) |  | YC shading gain, four curves and unity-bank publication |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-row index assigns two exact prologues to S9R. / Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python blocks in `PACKET` and run from the repository root. Build a corrected stock index with `python -m tools.research.avcam_indexer build "$ORIL_IMAGE" --out artifacts/a |
+| [E2118](../evidence/2118-avcam-color-coefficient-record-assembly.md) |  | Parent publication of two color coefficient records |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns the exact 776-byte entry `0x63ae8fd8` to S9 / Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Optional trailing revisions add prior-credit checks. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

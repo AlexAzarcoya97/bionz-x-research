@@ -443,6 +443,7 @@ records = [
   "E2115",
   "E2116",
   "E2117",
+  "E2118",
 ]
 
 [[entity]]
@@ -3012,6 +3013,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "S1 key, Enter key and housing have independent saved fields. On a difference the original local diagnostic prints the signed saved word and requested byte. Both key values persist in either write order."
 evidence = ["E2117"]
+
+[[claim]]
+id = "C349"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original parent assembles the outputs from the two color coefficient builders into the destination record. The measured span and remaining continuation are recorded separately."
+evidence = ["E2118"]
 
 [[frontier]]
 id = "F01"
