@@ -242,6 +242,15 @@ records = [
   "E1918",
   "E1905",
   "E1919",
+  "E1963",
+  "E1964",
+  "E1888",
+  "E1889",
+  "E1890",
+  "E1891",
+  "E1892",
+  "E1893",
+  "E1894",
 ]
 
 [[entity]]
@@ -1441,6 +1450,73 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original six-byte TrinityShot MakerNote preparation builds a packed word or reuses its cached value. The 268 bounded cases verify every source bit and the native store order."
 evidence = ["E1886"]
+
+[[claim]]
+id = "C905"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ILCE-6400 kernel calls gic_init(0, 29, 0xf8001000, 0xf8000100), so Linux IRQ n is GIC INTID n and the 0xf8000110 word that liro's isr_wrapper writes is the GIC EOI register. def_inh reaches subsys_request_irq, which routes the line to 1 << cpu and installs handle_simple_irq with a non-threaded action (flags 0x10020) and IRQ_NOAUTOEN. The request writes no GIC enable bit; av-cam's ena_int does. isr_wrapper runs the Thumb handler on the record's CPU, then writes the EOI. On another CPU it returns IRQ_NONE with no EOI. CamPig IRQs 35, 36 and 37 dispatch tagged statuses through a 16-entry mask-inclusion table at 0x641dcc10. Matching delegates are copied under liro spin lock 0x13 and invoked after the unlock. SIO 201..205 call slot ch of 0x6439f1e4 with class 0, 1 or 2. A linked kernel, liro.ko and av-cam replay passes 46 checks."
+evidence = ["E1963", "E1906"]
+
+
+[[claim]]
+id = "C907"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ORIL entry(main) reads no register argument. It records phase 2 with 0xc6, calls the ARM helper 0x635c60a8 and discards its result, calls each word of an empty first array and then the 632 Thumb words at 0x63dca700 in order with r0=1, r1=SP+4 and r2=SP, stores 0 to 0x635c60a4, calls 0x635dcbbc and 0x63c01dd8, and records phase 0x12 with 0xe5. It returns the second report's status with r4-r12 restored. The callbacks and the two callees are declared boundaries."
+evidence = ["E1964", "E0765"]
+
+
+[[claim]]
+id = "C145"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original YC report windows and initializers distinguish index, validity, table-number and reference-count fields in three record layouts. The replay covers ten formats and 250 bounded cases."
+evidence = ["E1888"]
+
+[[claim]]
+id = "C146"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A stock lens key selects one presentation label from a 98-record table. Eighteen native cases check the lookup, bounded output copies and the alternate path for empty pointers."
+evidence = ["E1889"]
+
+[[claim]]
+id = "C147"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A complete native geometry helper aligns two origins to multiples of four and their adjusted extents to multiples of sixteen. The 48 returns reproduce 528 ordered output stores."
+evidence = ["E1890"]
+
+[[claim]]
+id = "C148"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original split-copy windows calculate strip counts and preserve prepared geometry records. Fifty-five bounded runs distinguish the 8,188 and 8,128 steps. The encoded length producer remains open."
+evidence = ["E1891"]
+
+
+[[claim]]
+id = "C149"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original subject windows check counts, rectangular bounds and ordered color fields. The replay covers nine reports and 1,366 bounded cases across DETSA, ATTR and EDTSA."
+evidence = ["E1892"]
+
+[[claim]]
+id = "C150"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three stock photographic operators implement a logarithm difference and two table conversions. The 1,750 complete native returns exercise every cell of the two logarithm tables and the exponent table."
+evidence = ["E1893"]
+
+[[claim]]
+id = "C151"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original routines compute binary32 strip sizing and prepare rotated rectangle pairs. A separate caller assembles two source records. The replay verifies 36 native returns and 12 bounded handoffs."
+evidence = ["E1894"]
+
 
 [[claim]]
 id = "C152"

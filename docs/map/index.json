@@ -739,6 +739,7 @@
         "C33",
         "C34",
         "C62",
+        "C69",
         "C72"
       ],
       "inactive_claims": []
@@ -784,7 +785,8 @@
         "C52",
         "C55",
         "C57",
-        "C59"
+        "C59",
+        "C65"
       ],
       "inactive_claims": []
     },
@@ -803,6 +805,7 @@
         "C39",
         "C56",
         "C61",
+        "C68",
         "C71"
       ],
       "inactive_claims": []
@@ -955,6 +958,9 @@
         "C53",
         "C58",
         "C63",
+        "C66",
+        "C67",
+        "C70",
         "C73"
       ],
       "inactive_claims": []
@@ -2135,6 +2141,15 @@
         "C142",
         "C143",
         "C144",
+        "C905",
+        "C907",
+        "C145",
+        "C146",
+        "C147",
+        "C148",
+        "C149",
+        "C150",
+        "C151",
         "C152",
         "C153",
         "C154"
@@ -12245,6 +12260,13 @@
         "id": "C211",
         "file": "0765-oril-header-loader-roles.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C907",
+        "file": "0765-oril-header-loader-roles.md",
+        "status": "verified-offline"
       }
     ],
     "E0766": [
@@ -13634,6 +13656,111 @@
         "status": "verified-offline"
       }
     ],
+    "E1888": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C65",
+        "file": "1888-avcam-yc-reference-and-target-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C145",
+        "file": "1888-avcam-yc-reference-and-target-records.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1889": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C146",
+        "file": "1889-avcam-lens-label-lookup-and-copy.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1890": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C66",
+        "file": "1890-avcam-dual-axis-rectangle-conversion.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C147",
+        "file": "1890-avcam-dual-axis-rectangle-conversion.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1891": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C67",
+        "file": "1891-avcam-split-picture-strip-counts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C148",
+        "file": "1891-avcam-split-picture-strip-counts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1892": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C68",
+        "file": "1892-avcam-subject-count-box-and-color-fields.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C149",
+        "file": "1892-avcam-subject-count-box-and-color-fields.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1893": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C69",
+        "file": "1893-avcam-capture-logarithm-and-exponent-tables.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C150",
+        "file": "1893-avcam-capture-logarithm-and-exponent-tables.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1894": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C70",
+        "file": "1894-avcam-rotated-pair-and-strip-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C151",
+        "file": "1894-avcam-rotated-pair-and-strip-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1895": [
       {
         "area": "hardware-live",
@@ -13789,6 +13916,13 @@
         "id": "C214",
         "file": "1906-avcam-liro-task-sync-and-irq-delivery-abi.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C905",
+        "file": "1906-avcam-liro-task-sync-and-irq-delivery-abi.md",
+        "status": "verified-offline"
       }
     ],
     "E1907": [
@@ -13910,6 +14044,24 @@
         "kind": "claim",
         "id": "C211",
         "file": "1918-avcam-entry-pre-call-contract.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1963": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C905",
+        "file": "1963-avcam-irq-delivery-contract.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1964": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C907",
+        "file": "1964-avcam-oril-entry-main-contract.md",
         "status": "verified-offline"
       }
     ],
@@ -17589,6 +17741,33 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "1888-avcam-yc-reference-and-target-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1889-avcam-lens-label-lookup-and-copy.md": [
+      "qemu-a6400"
+    ],
+    "1890-avcam-dual-axis-rectangle-conversion.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1891-avcam-split-picture-strip-counts.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1892-avcam-subject-count-box-and-color-fields.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1893-avcam-capture-logarithm-and-exponent-tables.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1894-avcam-rotated-pair-and-strip-geometry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md": [
       "hardware-live"
     ],
@@ -17665,6 +17844,12 @@
       "qemu-a6400"
     ],
     "1919-avcam-2d-sfr-scalarinfra-tags-located.md": [
+      "qemu-a6400"
+    ],
+    "1963-avcam-irq-delivery-contract.md": [
+      "qemu-a6400"
+    ],
+    "1964-avcam-oril-entry-main-contract.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

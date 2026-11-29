@@ -35,6 +35,15 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1963](1963-avcam-irq-delivery-contract.md) | 2026-11-29 | IRQ delivery from the GIC through liro.ko into av-cam |
+| [E1964](1964-avcam-oril-entry-main-contract.md) | 2026-11-29 | ORIL entry(main) contract |
+| [E1888](1888-avcam-yc-reference-and-target-records.md) | 2026-11-29 | YC reference, target and count fields |
+| [E1889](1889-avcam-lens-label-lookup-and-copy.md) | 2026-11-29 | Native lookup and copy of the T4.5 lens label |
+| [E1890](1890-avcam-dual-axis-rectangle-conversion.md) | 2026-11-29 | Dual-axis rectangle alignment |
+| [E1891](1891-avcam-split-picture-strip-counts.md) | 2026-11-29 | Still-image split-copy sizing |
+| [E1892](1892-avcam-subject-count-box-and-color-fields.md) | 2026-11-29 | Subject counts, square regions and color ranges |
+| [E1893](1893-avcam-capture-logarithm-and-exponent-tables.md) | 2026-11-29 | Stock capture photometry lookup operators |
+| [E1894](1894-avcam-rotated-pair-and-strip-geometry.md) | 2026-11-29 | Rotated rectangle pairs and strip scale geometry |
 | [E1908](1908-avcam-oril-resume-entry-and-boot-handshake.md) | 2026-11-29 | The ORIL resume entry and the liro.ko boot handshake have original-instruction contracts from the liro.ko caller to return, with entry(main) and the message services as declared boundaries. |
 | [E1909](1909-avcam-osal-uipc-queue-semantics.md) | 2026-11-29 | osal_uipc.ko queue code behind the av-cam UIPC stubs decompiled: queue object, message header, callback records, priority insertion, delivery ownership and broadcast reference counts, blocking receive, pool waits and every error return. A two-thread Unicorn replay of the relocated module passes 99 checks. |
 | [E1917](1917-avcam-pbl-dmac-runtime-driver-contract.md) | 2026-11-29 | Unicorn replays of the av-cam pbl_dmac runtime work-DMA driver establish its open/set_func/set_start/set_sc_start/status/close contract, completion by IRQ 173+ch callback or status poll, and no driver-side cache maintenance. Client buffer maintenance is attributed one call level deep only. |

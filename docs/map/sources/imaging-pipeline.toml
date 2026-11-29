@@ -102,6 +102,12 @@ records = [
   "E0741",
   "E0757:dfe",
   "E9105",
+  "E1888",
+  "E1890",
+  "E1891",
+  "E1892",
+  "E1893",
+  "E1894",
 ]
 
 [[entity]]
@@ -682,6 +688,50 @@ entities = ["img.aligned-rectangles"]
 status = "verified-offline"
 text = "Three original still-image geometry methods compute sampling-unit extents, copy a 124-byte picture record and calculate two binary32 scale ratios. The replay checks 51 complete returns."
 evidence = ["E1885"]
+
+[[claim]]
+id = "C65"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Original YC report windows and initializers distinguish index, validity, table-number and reference-count fields in three record layouts. The replay covers ten formats and 250 bounded cases."
+evidence = ["E1888"]
+
+[[claim]]
+id = "C66"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "A complete native geometry helper aligns two origins to multiples of four and their adjusted extents to multiples of sixteen. The 48 returns reproduce 528 ordered output stores."
+evidence = ["E1890"]
+
+[[claim]]
+id = "C67"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "Three original split-copy windows calculate strip counts and preserve prepared geometry records. Fifty-five bounded runs distinguish the 8,188 and 8,128 steps. The encoded length producer remains open."
+evidence = ["E1891"]
+
+
+[[claim]]
+id = "C68"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Original subject windows check counts, rectangular bounds and ordered color fields. The replay covers nine reports and 1,366 bounded cases across DETSA, ATTR and EDTSA."
+evidence = ["E1892"]
+
+[[claim]]
+id = "C69"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Three stock photographic operators implement a logarithm difference and two table conversions. The 1,750 complete native returns exercise every cell of the two logarithm tables and the exponent table."
+evidence = ["E1893"]
+
+[[claim]]
+id = "C70"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "Two original routines compute binary32 strip sizing and prepare rotated rectangle pairs. A separate caller assembles two source records. The replay verifies 36 native returns and 12 bounded handoffs."
+evidence = ["E1894"]
+
 
 [[claim]]
 id = "C71"
