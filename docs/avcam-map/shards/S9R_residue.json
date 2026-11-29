@@ -227,8 +227,8 @@
       {
         "tag": "BR",
         "strings": 44,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The 44 strings tagged BR (\"[BR]uc_pwm_mode\" at 0x63f008a2 through \"[BR]suc_CPU_Brake2\" at 0x63f00b89) have no code reference in Phase 0 string_ref. A whole-image scan of aligned data words for the absolute address of the first (0x63f008a2) and last (0x63f00b89) string finds one word each: 0x64537a08 and 0x64537cb8. These are in a data table of 16-byte records starting at 0x64537a08 (record = four words: name pointer; a small integer, 1, 2 or 4 in the rows listed; 0; a pointer, in the 0x642fd754..0x642fd792 range for the BR rows except the last, which holds 0x6459135b), where 44 consecutive records point at strings starting with [BR]; the 45th record at 0x64537cc8 points at 0x63f00b9c (\"uc_SetBearLatch_LatchChange_StepperCam\", no BR tag in Phase 0), so the table continues past the BR rows. Example rows: 0x64537a08 -> \"[BR]uc_pwm_mode\", 0x64537a18 -> \"[BR]uc_logic_mode\", 0x64537cb8 -> \"[BR]suc_CPU_Brake2\". Not established: the code that reads this table (no LDR/ADD or MOVW/MOVT scan of its base address was done), the meaning of 'BR' (names such as uc_pwm_mode, uc_DCmotor_mode_1st, uc_amp_B_en suggest a motor or PWM parameter block, unproven), and the roles of the other record words.",
         "auto": {
           "domain": "9R"
         }
@@ -470,8 +470,8 @@
       {
         "tag": "Core",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag from the string \"FW: [Core]capParamSet Error %d\" at 0x63f0eab5. In function 0x638dbe70 the BL at 0x638dbe9e to 0x63755f2c is followed by MOV r8,r0 (0x638dbea2) and CBZ at 0x638dbea4 that skips the diagnostic on zero. LDR r0 at 0x638dbea6 (literal pool word 0x638dbf24 = 0x00632c05) and ADD r0,pc at 0x638dbeac resolve r0 to 0x63f0eab5; r1 is the return value (MOV r1,r8 at 0x638dbea8) and the BL at 0x638dbeae goes to the print helper 0x6393ff0c, then B at 0x638dbeb2 to 0x638dbf14. Same function, later error path: LDR/ADD at 0x638dbeec/0x638dbef0 resolve to 0x63f0ead4 (\"FW: [DFE]SetParam Error %d\") for the BL at 0x638dbef2 to 0x6393ff0c, after the BL at 0x638dbee4 to 0x63d1fc34. Domain note: the sibling string in the same function carries a [DFE] label, so [Core] here labels one error message of that function; nothing else about what Core means was established. Not established: what the BL target 0x63755f2c does, the meaning of 'cap' or of Core, and callers of 0x638dbe70.",
         "auto": {
           "domain": "9R"
         }
@@ -1118,8 +1118,8 @@
       {
         "tag": "LockError",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag from the string \"IMG:!!!ZIT ERROR!!!:: Work Memory Aqcuired Error [LockError]\" at 0x63ef8348. In function 0x63796200, LDR r3 at 0x6379624e (literal 0x637963ac = 0x00a51310) plus ADD r3,pc at 0x63796250 gives the flag word address 0x641e7564; LDR r2,[r3] at 0x63796252 and CBZ r2 at 0x63796254 skip to 0x63796268 when the word is zero. When it is nonzero, LDR r0 at 0x63796256 (literal 0x637963b0 = 0x007620ec) and ADD r0,pc at 0x63796258 resolve r0 to 0x63ef8348 for the BL at 0x6379625a to the print helper 0x6393ff0c, then MOVW r3,#0x307 (0x6379625e) is stored as a halfword to [sl] (0x63796262) and B at 0x63796266 goes to 0x6379638c. On the zero path MOVS r2,#1 / STR r2,[r3] at 0x63796268/0x6379626c set the same word to 1. The sibling string \"IMG:!!!ZIT ERROR!!!:: Work Memory Aqcuired Error [MemMgrError:%04x]\\n\" at 0x63ef8303 is printed from 0x6379622e/0x63796230/0x63796232 after the BL at 0x63796226 to 0x63940dc8 returns nonzero. Not established: where the word at 0x641e7564 is cleared, what the function 0x63796200 is called by, and what 0x307 means.",
         "auto": {
           "domain": "9R"
         }
@@ -2306,8 +2306,8 @@
       {
         "tag": "Sub",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag from the string \"FW: [%d][DFE][Sub]SetSyncParam Error 0x%x\" at 0x63f05e03. In function 0x638a62f0, the BL at 0x638a63f8 to 0x63d1fff2 is followed by MOV r4,r0 (0x638a63fc) and CBZ r0 at 0x638a63fe that skips to 0x638a640e on zero. LDR r0 at 0x638a6400 (literal pool word 0x638a6434 = 0x0065f9f7), MOVW r1,#0x1cb (0x638a6402), MOV r2,r4 (0x638a6406) and ADD r0,pc at 0x638a6408 resolve r0 to 0x63f05e03 for the BL at 0x638a640a to the print helper 0x6393ff0c. The preceding block uses LDR r0 at 0x638a63ce (literal 0x638a642c = 0x0065f9fe) and ADD at 0x638a63d6 to print the sibling \"FW: [%d][DFE][Main]SetSyncParam Error 0x%x\" at 0x63f05dd8 with r1 = 0x1c4 (MOV.W at 0x638a63d0) via the BL at 0x638a63d8. Domain note: both strings carry a [DFE] label; Sub and Main are the two variants of that message in this function. Not established: what Sub and Main denote, which hardware path the 0x63d1fff2 call configures, and callers of 0x638a62f0.",
         "auto": {
           "domain": "9R"
         }
@@ -3332,8 +3332,8 @@
       {
         "tag": "dummy",
         "strings": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Partial: only one of the four tagged strings has a code reference found by Phase 0 string_ref. The string \"[IMLENCPRM ][dummy] found config_start_param_avc index:%d\" at 0x63f45a8e is formed in function 0x639c8af8 at two sites: LDR.W r3 at 0x639c8c90 (literal 0x639c9458 = 0x0057cdf6) with ADD r3,pc at 0x639c8c94, and LDR.W r3 at 0x639c8cdc (literal 0x639c9464 = 0x0057cdaa) with ADD r3,pc at 0x639c8ce0. Both reach STR r3,[sp,#0x10] at 0x639c8ce2; the first site arrives via B at 0x639c8c96, the second falls through. Before it, STR r3,[sp,#8] stores 0x63f45784 (\"enc/imola_enc_param.cpp\", via 0x639c8c84/0x639c8c88 or 0x639c8cd0/0x639c8cd4), and a line-like constant 0x51 (0x639c8c8c) or 0x65 (0x639c8cd8) is stored at [sp,#0xc]. Then MOVS r3,#0x64 / MOVS r1,#0x68 / MOVS r2,#2 (0x639c8ce4..0x639c8ce8), MLA r5 at 0x639c8cea, LDR r3,[r5,#0x18] / STR r3,[sp,#0x14] (0x639c8cee/0x639c8cf0), MOVS r3,#6 (0x639c8cf2) and BL at 0x639c8cf4 to the log helper 0x63d5ad58; STR.W r5,[r4,#0x7e0] at 0x639c8cf8 follows. The other three tagged strings (\"[IMLENCPRM ][dummy] found config_start_param_hevc index:%d\" at 0x63f45c6c, \"...param_mpeg2 index:%d\" at 0x63f45d48, \"[IMLENCSTAT][dummy] found config_create_ch_param index:%d\" at 0x63f46e64) have no Phase 0 string_ref and were not located. Not established: the table at [r5-0x18] stride 0x64 searched here, the meaning of 'dummy', the callers of 0x639c8af8, and the references to the other three strings.",
         "auto": {
           "domain": "9R"
         }
