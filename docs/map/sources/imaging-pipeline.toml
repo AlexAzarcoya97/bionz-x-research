@@ -194,6 +194,7 @@ records = [
   "E2079",
   "E2080",
   "E2082",
+  "E2086",
 ]
 
 [[entity]]
@@ -1445,6 +1446,13 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "Two FC entries reach a source-line report on an empty list or prepare rectangle origins with signed Q12 adjustments. The second routine returns when both candidates are inactive and the list is empty."
 evidence = ["E2082"]
+
+[[claim]]
+id = "C199"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Three original numerical routines clip a supplied rectangle, place a centered box or expand autofocus overlap using scaled margins. The native replays measure the complete destination writes and returns."
+evidence = ["E2086"]
 
 [[frontier]]
 id = "F01"

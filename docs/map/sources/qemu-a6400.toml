@@ -412,6 +412,7 @@ records = [
   "E2083",
   "E2084",
   "E2085",
+  "E2086",
 ]
 
 [[entity]]
@@ -2764,6 +2765,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The display resolution, fader status and Live View preferences produce distinct original reports. The Live View writer saves two independent words and the compared field is the first."
 evidence = ["E2085"]
+
+[[claim]]
+id = "C317"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original numerical routines clip a supplied rectangle, place a centered box or expand autofocus overlap using scaled margins. The native replays measure the complete destination writes and returns."
+evidence = ["E2086"]
 
 [[frontier]]
 id = "F01"

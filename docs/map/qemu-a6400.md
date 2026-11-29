@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 424 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 425 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -450,6 +450,7 @@ Current knowledge:
 - **C314** `OFFLINE` The shooting-mode writer increments a byte on changes from an old mode other than two. The two spot-color reports compare unsigned halfwords in X then Y order. Direct checkers and packaged table flags are verified separately. ([E2083](../evidence/2083-avcam-touch-spot-color-and-shooting-mode-reports.md))
 - **C315** `OFFLINE` Six direct exposure preference checkers reproduce complete reports for two word settings, three signed drive bytes and one signed shift halfword. The three drive writers also increment their own counters modulo 256. ([E2084](../evidence/2084-avcam-exposure-step-drive-and-shift-reports.md))
 - **C316** `OFFLINE` The display resolution, fader status and Live View preferences produce distinct original reports. The Live View writer saves two independent words and the compared field is the first. ([E2085](../evidence/2085-avcam-display-resolution-fader-and-live-view-reports.md))
+- **C317** `OFFLINE` Three original numerical routines clip a supplied rectangle, place a centered box or expand autofocus overlap using scaled margins. The native replays measure the complete destination writes and returns. ([E2086](../evidence/2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md))
 
 Do not rely on:
 
@@ -471,7 +472,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (424 files)
+## Record index (425 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -900,4 +901,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2083](../evidence/2083-avcam-touch-spot-color-and-shooting-mode-reports.md) |  | Touch spot-color selection and shooting-mode reports |  |  |
 | [E2084](../evidence/2084-avcam-exposure-step-drive-and-shift-reports.md) |  | Native exposure preference storage and terminal diagnostics |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save the two Python blocks as `verify.py` and `membership.py` in `PACKET`. Supply a corrected SQLite index from `python -m tools.research.avcam_indexer build "$ORIL_IMAGE" --out arti |
 | [E2085](../evidence/2085-avcam-display-resolution-fader-and-live-view-reports.md) |  | Native preview and appearance preference diagnostics |  |  |
+| [E2086](../evidence/2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md) |  | Rectangle clipping, centered box and AF overlap expansion |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected function index assigns these exact S9R entries. / Save both scripts in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and corrected image-matched SQLite index. The second trailing revision is optional. |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
