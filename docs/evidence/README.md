@@ -40,6 +40,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E5003](5003-avcam-s2d-craw2-rcraw-prc-mmio-and-codec-tags.md) | 2026-11-30 | Shard 2D: UIPC-linked `av-cam.bin` + `osal_uipc.ko` Unicorn replay + live-oracle `E2291` cross-check close all 3 `S2D` MMIO pages (`0xF3030000` cRAW2, `0xF3031000` RCRAW/IDT, `0xF3040000` `Camera::Prc` -> `3/3 = 100% SPEC_READY`), 4 `S2D` tags (`CODEC_DIAG`, `SFR_ERR_NOTREADY`, `rcraw_spatial_equal`, `IMLDECSTAT` -> `SPEC_READY`), and 15 `S2D` functions (`14 UNMAPPED + 1 LOCATED -> SPEC_READY`) with zero non-UIPC service calls |
 | [E7009](7009-avcam-call-dag-function-contracts-batch-7.md) | 2026-11-29 | Call-DAG batch 7: complete local contracts of 801 remaining clean direct-call shard-9R functions (`dag-functions-7.jsonl`, depths 0..8, 2,125 paths, 71,440 Unicorn inputs, 2,025,036 accesses compared; combined DAG ledgers now 5,951 `SPEC_READY` rows) |
 | [E7008](7008-avcam-call-dag-function-contracts-batch-6.md) | 2026-11-29 | Call-DAG batch 6: complete local contracts of 1,000 more shard-9R functions (`dag-functions-6.jsonl`, depths 0..5, 1,000 paths, 65,927 Unicorn inputs, 1,548,149 accesses compared; combined DAG ledgers now 5,150 `SPEC_READY` rows) |
 | [E7007](7007-avcam-call-dag-function-contracts-batch-5.md) | 2026-11-29 | Call-DAG batch 5: complete local contracts of 1,000 more shard-9R functions (`dag-functions-5.jsonl`, depths 0..6, 1,280 paths, 68,072 Unicorn inputs, 1,422,389 accesses compared; combined DAG ledgers now 4,150 `SPEC_READY` rows) |

@@ -1390,7 +1390,8 @@
         "C459",
         "C461",
         "C466",
-        "C467"
+        "C467",
+        "C5003"
       ],
       "inactive_claims": []
     },
@@ -1410,7 +1411,8 @@
         "C08",
         "C09",
         "C10",
-        "C17"
+        "C17",
+        "C5003"
       ],
       "inactive_claims": []
     },
@@ -20544,6 +20546,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5003",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4002",
@@ -21885,6 +21894,15 @@
         "kind": "claim",
         "id": "C5002",
         "file": "5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5003": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5003",
+        "file": "5003-avcam-s2d-craw2-rcraw-prc-mmio-and-codec-tags.md",
         "status": "verified-offline"
       }
     ],
@@ -27868,6 +27886,9 @@
       "imaging-pipeline"
     ],
     "5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "5003-avcam-s2d-craw2-rcraw-prc-mmio-and-codec-tags.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
