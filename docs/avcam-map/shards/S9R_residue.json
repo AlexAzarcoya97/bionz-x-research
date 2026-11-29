@@ -7367,7 +7367,7 @@
         "page": "0xf1f2a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. the 'literal' 0xf1f2a801 (Phase 0 function 0x63bcd642) is code bytes, not a loaded address. The little-endian pattern 01 a8 f2 f1 occurs 22 times in the image (first 0x63bccd06, 0x63bccd5c, 0x63bcce38, 0x63bcce52, 0x63bcd1b2, 0x63bcd1f2). Decoded from the enclosing function starts 0x63bccce8, 0x63bcce18 and 0x63bcd198, each of those six is the halfword 'add r0, sp, #4' (01a8) immediately followed by the first halfword (f2f1) of a BL, e.g. 0x63bccd06 add r0,sp,#4 then 0x63bccd08 bl 0x63dbfce8. Not established: which function actually uses this value or what it would mean as an address; this is not a claim about every other occurrence in the image.",
         "auto": {
           "domain": "9R"
         }
@@ -7583,7 +7583,7 @@
         "page": "0xf2ddf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. the 'literal' 0xf2ddf1d1 (Phase 0 function 0x636543bc, size 140) is code bytes. The pattern d1 f1 dd f2 occurs once in the image, at 0x63654624. Decoded from the enclosing function start 0x636545cc, 0x63654624 is a 4-byte instruction 'bl 0x63c25be2' (bytes d1f1ddf2), reached after 0x63654620 mov r0,r4 and 0x63654622 mov r1,r8 and followed by 0x63654628 str r0,[sp,#0x118]. It is a call encoding, not a pooled address. Not established: which function actually uses this value or what it would mean as an address; this is not a claim about every other occurrence in the image.",
         "auto": {
           "domain": "9R"
         }
@@ -8015,7 +8015,7 @@
         "page": "0xf43ef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. the 'literal' 0xf43ef319 (Phase 0 function 0x63641094, size 84) is code bytes. The pattern 19 f3 3e f4 occurs once in the image, at 0x636414d8. Decoded from the enclosing function start 0x6364149c, 0x636414d8 is 'bl 0x63d5ad58' (bytes 19f33ef4; 0x63d5ad58 is the known log helper), preceded by 0x636414d6 movs r3,#1 and followed by 0x636414dc movs r0,#0. It is a call encoding, not a pooled address. Not established: which function actually uses this value or what it would mean as an address; this is not a claim about every other occurrence in the image.",
         "auto": {
           "domain": "9R"
         }
@@ -8186,7 +8186,7 @@
         "page": "0xf488f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. the 'literal' 0xf488f0d2 (Phase 0 function 0x6383bdc4, size 7496) is code bytes. The pattern d2 f0 88 f4 occurs once in the image, at 0x6383dc4c. Decoded from the enclosing function start 0x6383db0c, 0x6383dc4c is 'bl 0x63d10560' (bytes d2f088f4), followed by 0x6383dc50 ldrb r3,[r0,#3] and 0x6383dc52 strb.w r3,[r4,#0xc4]; the same call target repeats at 0x6383dc38, 0x6383dc42 and 0x6383dc56. It is a call encoding, not a pooled address. Not established: which function actually uses this value or what it would mean as an address; this is not a claim about every other occurrence in the image.",
         "auto": {
           "domain": "9R"
         }
@@ -8339,7 +8339,7 @@
         "page": "0xf5044000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. the two 'literals' 0xf5044605 (Phase 0 function 0x6390d912) and 0xf5044606 (Phase 0 function 0x6390f794) are code bytes, not loaded addresses. Pattern 05 46 04 f5 occurs 72 times and 06 46 04 f5 occurs 414 times in the image. Decoded from the enclosing function starts, every one of 12 checked sites is the halfword 'mov r5,r0' (0546) or 'mov r6,r0' (0646) followed by the first halfword (f504) of 'add.w rX, r4, #imm': 0xf5044605 at 0x6362bdc0 (fn 0x6362bd48), 0x636ca80c (fn 0x636ca734), 0x6390304c (fn 0x63902874), 0x6390aa4e, 0x6390ab4a, 0x6390ac48 (fn 0x6390a924), e.g. 0x6390304c mov r5,r0 then 0x6390304e add.w r2,r4,#0x19c; 0xf5044606 at 0x637d91a8 (fn 0x637d9188), 0x637ffe50 (fn 0x637ff7f8), 0x638fd236, 0x638fd2ce, 0x638fd37e, 0x638fd3fc (fn 0x638fd140). The remaining occurrences were not decoded individually. Not established: which function actually uses this value or what it would mean as an address; this is not a claim about every other occurrence in the image.",
         "auto": {
           "domain": "9R"
         }
