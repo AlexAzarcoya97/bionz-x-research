@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 674 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 678 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -691,6 +691,10 @@ Current knowledge:
 - **C554** `OFFLINE` The image geometry routine prepares a 12-byte record from two halfword extents. Its child reads the first two halfwords before its next call. ([E2323](../evidence/2323-avcam-packed-image-geometry-preparation.md))
 - **C555** `OFFLINE` The YC SYNC coring routine sums four calibrated interpolations per lane. In both tested modes it stores the low halfword of each sum and returns the full second sum. ([E2324](../evidence/2324-avcam-yc-sync-coring-calibration-outputs.md))
 - **C556** `OFFLINE` The optical sample histories retain the latest 60 coordinate and reciprocal pairs across rollover. The original paired append attempts both updates and returns the reciprocal writer’s status. ([E2325](../evidence/2325-avcam-optical-sample-history-rollover.md))
+- **C557** `OFFLINE` The original CAP coring mode-five path combines calibrated halfword interpolations, then the original caller clamps the published outputs. ([E2326](../evidence/2326-avcam-yc-cap-coring-and-output-clamps.md))
+- **C558** `OFFLINE` Two original split-image methods share a local builder that assembles geometry records and initializes the strip fields. ([E2327](../evidence/2327-avcam-split-image-strip-geometry-record-assembly.md))
+- **C559** `OFFLINE` Three original YKNEE modes publish a constant pair, a preset pair, or the calculated histogram and derived-knee pair. ([E2328](../evidence/2328-avcam-yknee-numerical-mode-selection-and-publication.md))
+- **C560** `OFFLINE` The optical fit checks the sample ordinal, fits a quadratic to three prepared samples, and clamps the selected coordinate to the sampled interval. ([E2329](../evidence/2329-avcam-three-sample-optical-peak-and-ordinal-admission.md))
 
 Do not rely on:
 
@@ -725,7 +729,7 @@ Do not rely on:
 - ~~With the powered a7 III frames the boot reaches ModeNtfy, logs OFF Err, keeps the YUV layer off and goes quiet; what the application waits for before it turns on the view is not known (first check: whether the CPU sends sub-micro slot A, which on the ILCE-7C needed evsel frame events).~~ **C918** `RETRACTED` ([E0792](../evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)); see C919: With the powered a7 III frames the firmware draws the stock first-boot Language screen on the OSD (VPH channel 53, 640x480 RGBA4444 buffers at PA 0x22A80000 and 0x22B16000) and waits for a key; without frames the same buffers stay transparent. SIO channel 3 carries CPU slot A (0x21), 0x61 and 0x31 frames, all answered by the replay. *Note: E0793: after ModeNtfy the stock first-boot Language screen is on the OSD and the application waits for a key; the CPU does send slot A.*
 - ~~The first-boot wizard after the Language screen (privacy notice, area, date and time) has not been completed in QEMU, so the a7 III shooting screen and its live-view (YUV) path are not yet reached.~~ **C921** `RETRACTED` ([E0793](../evidence/0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md)); see C922: With the powered a7 III frames and REAR_CONTROLS=1, HMP sendkey completes the stock first-boot wizard (Language, Privacy Notice, Set Area/Date/Time, Area Setting, Date/Time Setup and editor, a PlayMemories screen, a 'latest software version' notice reading Ver. 0.00) to the shooting screen (P, NO CARD, SteadyShot OFF) in 6/6 boots; left/right, MENU (opens Quality/Image Size1) and PLAY ('No memory card inserted. Slot 1') work, a 1 s hold auto-repeats on value screens, and settings do not persist across boots (fresh overlay). VPH channel 51 (YUV) stays unprogrammed on the shooting screen. *Note: E0794: HMP sendkey completes the stock wizard to the P shooting screen in 6/6 boots.*
 
-## Record index (674 files)
+## Record index (678 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1387,6 +1391,10 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2323](../evidence/2323-avcam-packed-image-geometry-preparation.md) |  | Packed image geometry preparation |  | corrected 58,144-row index from the repository root. Both original |
 | [E2324](../evidence/2324-avcam-yc-sync-coring-calibration-outputs.md) |  | YC SYNC coring from calibration knots to output |  | Save the two scripts together under `PACKET` and run from the repository root with assertions enabled, Capstone, Unicorn 2.1.4 and the corrected 58,144-function SQLite index. Both independently extracted stock ILCE-6400  |
 | [E2325](../evidence/2325-avcam-optical-sample-history-rollover.md) |  | Optical sample history rollover and independent coordinate and response updates |  | Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-entry SQLite index. Save the two Python fences under `PACKET`. Both original ILCE-6400 v2.00 extractions have 1 |
+| [E2326](../evidence/2326-avcam-yc-cap-coring-and-output-clamps.md) |  | YC CAP coring and CalcCoring output clamps |  | Save the two Python fences under `PACKET`. Run from the repository root with assertions enabled, Capstone, Unicorn 2.1.4 and the corrected 58,144-function SQLite index. Both independent stock ILCE-6400 2.00 ORIL extracti |
+| [E2327](../evidence/2327-avcam-split-image-strip-geometry-record-assembly.md) |  | Split-image strip geometry record assembly |  | The corrected ILCE-6400 v2.00 index contains an exact 298-byte S9R / corrected 58,144-row index, from the repository root. Both packaged |
+| [E2328](../evidence/2328-avcam-yknee-numerical-mode-selection-and-publication.md) |  | YKNEE numerical mode selection and publication |  | Save the two Python fences together under `PACKET`. Run from the repository root so the verifier can load the SHA-pinned original replay harness from E1858's published first script fence. Use Python assertions, Unicorn 2 |
+| [E2329](../evidence/2329-avcam-three-sample-optical-peak-and-ordinal-admission.md) |  | Three-sample optical peak selection and history ordinal admission |  | Run both fences from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-entry index. Both independent stock ILCE-6400 v2.00 extractions contain the 16,674,456-byte ORIL ima |
 | [E2701](../evidence/2701-avcam-sysv-ccnr-cmp-fill-replays.md) | 2026-11-29 | Sysv timing block, CCNR timeout report and cmp_fill result report |  |  |
 | [E2702](../evidence/2702-avcam-panorama-callback-full-replay.md) | 2026-11-29 | Panorama completion callbacks replayed from entry to return |  |  |
 | [E2703](../evidence/2703-avcam-memarea-debug-print-and-codec-diag-wrappers.md) | 2026-11-29 | MemAreaMSDebug YC/MiniRAW print functions and the CODEC_DIAG wrappers |  |  |

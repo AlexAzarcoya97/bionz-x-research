@@ -921,7 +921,8 @@
         "C391",
         "C392",
         "C438",
-        "C442"
+        "C442",
+        "C446"
       ],
       "inactive_claims": []
     },
@@ -976,7 +977,8 @@
         "C417",
         "C418",
         "C419",
-        "C441"
+        "C441",
+        "C443"
       ],
       "inactive_claims": []
     },
@@ -1065,7 +1067,8 @@
         "C394",
         "C437",
         "C439",
-        "C440"
+        "C440",
+        "C444"
       ],
       "inactive_claims": []
     },
@@ -1131,7 +1134,8 @@
       "active_claims": [
         "C44",
         "C55",
-        "C314"
+        "C314",
+        "C445"
       ],
       "inactive_claims": []
     },
@@ -2916,7 +2920,11 @@
         "C553",
         "C554",
         "C555",
-        "C556"
+        "C556",
+        "C557",
+        "C558",
+        "C559",
+        "C560"
       ],
       "inactive_claims": [
         "R06",
@@ -20522,6 +20530,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2326": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C443",
+        "file": "2326-avcam-yc-cap-coring-and-output-clamps.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C557",
+        "file": "2326-avcam-yc-cap-coring-and-output-clamps.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2327": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C444",
+        "file": "2327-avcam-split-image-strip-geometry-record-assembly.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C558",
+        "file": "2327-avcam-split-image-strip-geometry-record-assembly.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2328": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C445",
+        "file": "2328-avcam-yknee-numerical-mode-selection-and-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C559",
+        "file": "2328-avcam-yknee-numerical-mode-selection-and-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2329": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C446",
+        "file": "2329-avcam-three-sample-optical-peak-and-ordinal-admission.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C560",
+        "file": "2329-avcam-three-sample-optical-peak-and-ordinal-admission.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -25990,6 +26062,22 @@
       "qemu-a6400"
     ],
     "2325-avcam-optical-sample-history-rollover.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2326-avcam-yc-cap-coring-and-output-clamps.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2327-avcam-split-image-strip-geometry-record-assembly.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2328-avcam-yknee-numerical-mode-selection-and-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2329-avcam-three-sample-optical-peak-and-ordinal-admission.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
