@@ -2993,6 +2993,7 @@
         "C576",
         "C577",
         "C578",
+        "C593",
         "C7000",
         "C6000",
         "C7001",
@@ -21120,6 +21121,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2362": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C593",
+        "file": "2362-avcam-batch13-function-accounting.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -26869,6 +26879,9 @@
     ],
     "2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2362-avcam-batch13-function-accounting.md": [
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [
