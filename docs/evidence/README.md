@@ -393,6 +393,8 @@ snapshot or its recorded test count.
 | [E2143](2143-avcam-five-complemental-person-report-formats.md) | 2026-11-29 | Native CompFace local report formatting |
 | [E2144](2144-avcam-independent-iris-filename-stems-and-mode-labels.md) | 2026-11-29 | Stock iris filename labels and independent stems |
 | [E2145](2145-avcam-color-dot-product-and-two-q12-ratios.md) | 2026-11-29 | Color dot product and two Q12 quotient operations |
+| [E2147](2147-avcam-coefficient-limit-flags-and-mode-four-record.md) | 2026-11-29 | Color coefficient flag updates and record initialization |
+| [E2148](2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md) | 2026-11-29 | Photographic reference pair publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
