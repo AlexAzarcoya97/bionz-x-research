@@ -187,6 +187,7 @@ records = [
   "E2069",
   "E2070",
   "E2071",
+  "E2073",
 ]
 
 [[entity]]
@@ -1389,6 +1390,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "The original routine selects the nearest eligible window when its sum meets the cutoff and reports zero. Otherwise it minimizes sum, then midpoint distance; an exact tie retains the first ascending candidate."
 evidence = ["E2071"]
+
+[[claim]]
+id = "C186"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The YC coefficient surface calls the original signed interpolator. The capture adapter passes its computed values to the original continuation. The evidence records exact prior-credit accounting and the observed return boundary."
+evidence = ["E2073"]
 
 [[frontier]]
 id = "F01"

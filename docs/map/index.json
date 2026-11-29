@@ -811,7 +811,8 @@
         "C88",
         "C91",
         "C93",
-        "C96"
+        "C96",
+        "C186"
       ],
       "inactive_claims": []
     },
@@ -2390,7 +2391,8 @@
         "C300",
         "C301",
         "C303",
-        "C302"
+        "C302",
+        "C304"
       ],
       "inactive_claims": [
         "R06",
@@ -16259,6 +16261,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2073": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C186",
+        "file": "2073-avcam-yc-signed-interpolation-and-capture-adapter.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C304",
+        "file": "2073-avcam-yc-signed-interpolation-and-capture-adapter.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20657,6 +20675,10 @@
       "qemu-a6400"
     ],
     "2072-avcam-high-speed-recording-time-and-mode-preferences.md": [
+      "qemu-a6400"
+    ],
+    "2073-avcam-yc-signed-interpolation-and-capture-adapter.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
