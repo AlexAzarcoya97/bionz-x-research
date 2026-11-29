@@ -684,6 +684,9 @@ records = [
   "E2345",
   "E2346",
   "E2347",
+  "E2348",
+  "E2349",
+  "E2350",
 ]
 
 [[entity]]
@@ -4870,6 +4873,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Nine panorama stitch errors report the supplied status and two print a fixed code. The success report follows eleven geometry writes."
 evidence = ["E2347"]
+
+[[claim]]
+id = "C579"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original high-resolution geometry computes and formats the local status after constructing its ten-word record."
+evidence = ["E2348"]
+
+[[claim]]
+id = "C580"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock twin-sequence path renders its local timing fields."
+evidence = ["E2349"]
+
+[[claim]]
+id = "C581"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounded original evidence clarifies the judge-start record and keeps its existing tag grade."
+evidence = ["E2350"]
 
 [[frontier]]
 id = "F01"
