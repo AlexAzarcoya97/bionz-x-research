@@ -249,6 +249,7 @@ records = [
   "E3002",
   "E3003",
   "E3004",
+  "E3005",
   "E1910",
   "E1911",
   "E1912",
@@ -1857,6 +1858,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking av-cam.bin with vmlinux.bin (arch_phys_to_cache 0x6011f07c), osal_uipc.ko, and liro.ko (malloc_init) and running .init_array plus VEF::WaitQueue::Initialize (0x6374a0b4) proves VEF::SystemCmdNotfound::Execute (0x637421f0, VEF-NOF) takes VEF::MsgIterator/MsgAccessor, completes 0x63743840 -> VEF::WaitQueue::0x6374a228 across all 32 VEF-BUG vtable slots, and replays VEF-DFI, VEF_DEBUGMON, adf, and AdfCmdInputCtrl across 665 direct Unicorn cases (+ 626 .init_array runs) with zero unlinked service stubs, promoting 6 S1B tags and 11 S1B functions to SPEC_READY."
 evidence = ["E3004", "E2704", "E1911", "E0528", "E0529"]
+
+[[claim]]
+id = "C3005"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linking av-cam.bin with vmlinux.bin, osal_uipc.ko, liro.ko, backup.ko (Data_init on CX62600_UC2.bin for 0x635dd5a8 Backup_read), and utimer.ko (utimer_init queue 0x910041 for 0x639f04fc) and seeding E2291 live MSC clock-unit handshake values (+0x04=0x11, +0x2c=0x0a, +0x30=0) executes all 18 remaining S1A clock/reset and clock-group MMIO pages (0xf2800000..0xf2a32000) and 35 S1A functions (14 LOCATED + 21 UNMAPPED) with zero unlinked service stubs, bringing S1A MMIO to 36/36 (100.00% SPEC_READY)."
+evidence = ["E3005", "E3003", "E2291", "E1835", "E1838", "E0423", "E0715"]
 
 [[claim]]
 id = "C131"
