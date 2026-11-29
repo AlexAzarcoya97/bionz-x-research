@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2047",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C278"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The DRO, HDR and three noise-reduction settings have distinct native storage and first-report formats. All 120 orders of the original five writers preserve each setting."
+evidence = ["E2047"]
 
 [[frontier]]
 id = "F01"

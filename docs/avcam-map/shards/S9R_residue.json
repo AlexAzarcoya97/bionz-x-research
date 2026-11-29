@@ -569,8 +569,8 @@
       {
         "tag": "DROLevel",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetDroLevel (0x4016) compares u32 at 0x64407e34 with u8 at message+0x08 at 0x63bd6c60. Equality branches to 0x63bd6c74. With marker 1, mismatch reaches the original logger with format 0x63f7d845, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetDroLevel (0x4016) compares u32 at 0x64407e34 with u8 at message+0x08 at 0x63bd6c60. Equality branches to 0x63bd6c74. With marker 1, mismatch reaches the original logger with format 0x63f7d845, and old/requested in r2/r3. (E0771) The native writer stores request byte +8 as a zero-extended word at 0x64407e34. The checker reads that word on marker 1 and reports a mismatch through the first local formatted handoff. All 120 writer orders preserve the five distinct settings. (E2047)",
         "auto": {
           "domain": "9R"
         }
@@ -884,8 +884,8 @@
       {
         "tag": "HDRLevel",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetHdrLevel (0x4017) compares u32 at 0x64407e38 with u8 at message+0x08 at 0x63bd6c94. Equality branches to 0x63bd6ca8. With marker 1, mismatch reaches the original logger with format 0x63f7d87a, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetHdrLevel (0x4017) compares u32 at 0x64407e38 with u8 at message+0x08 at 0x63bd6c94. Equality branches to 0x63bd6ca8. With marker 1, mismatch reaches the original logger with format 0x63f7d87a, and old/requested in r2/r3. (E0771) The native writer stores request byte +8 as a zero-extended word at 0x64407e38. The checker reads that word on marker 1 and reports a mismatch through the first local formatted handoff. All 120 writer orders preserve the five distinct settings. (E2047)",
         "auto": {
           "domain": "9R"
         }
@@ -3872,8 +3872,8 @@
       {
         "tag": "kknr_level",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetKKNRLevel (0x4057) compares u32 at 0x64408438 with u8 at message+0x08 at 0x63bd7bd4. Equality branches to 0x63bd7be8. With marker 1, mismatch reaches the original logger with format 0x63f7ec8f, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetKKNRLevel (0x4057) compares u32 at 0x64408438 with u8 at message+0x08 at 0x63bd7bd4. Equality branches to 0x63bd7be8. With marker 1, mismatch reaches the original logger with format 0x63f7ec8f, and old/requested in r2/r3. (E0771) The native writer stores request byte +8 as a zero-extended word at 0x64408438. The checker reads that word on marker 1 and reports a mismatch through the first local formatted handoff. All 120 writer orders preserve the five distinct settings. (E2047)",
         "auto": {
           "domain": "9R"
         }
@@ -3890,8 +3890,8 @@
       {
         "tag": "long_exp_nr",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetLongExpNR (0x401a) compares u32 at 0x64408430 with u8 at message+0x08 at 0x63bd6f1c. Equality branches to 0x63bd6f30. With marker 1, mismatch reaches the original logger with format 0x63f7db9a, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetLongExpNR (0x401a) compares u32 at 0x64408430 with u8 at message+0x08 at 0x63bd6f1c. Equality branches to 0x63bd6f30. With marker 1, mismatch reaches the original logger with format 0x63f7db9a, and old/requested in r2/r3. (E0771) The native writer stores request byte +8 as a zero-extended word at 0x64408430. The checker reads that word on marker 1 and reports a mismatch through the first local formatted handoff. All 120 writer orders preserve the five distinct settings. (E2047)",
         "auto": {
           "domain": "9R"
         }
@@ -4052,8 +4052,8 @@
       {
         "tag": "nr_level",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetNRLevel (0x4019) compares u32 at 0x6440842c with u8 at message+0x08 at 0x63bd6ee8. Equality branches to 0x63bd6efc. With marker 1, mismatch reaches the original logger with format 0x63f7db65, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetNRLevel (0x4019) compares u32 at 0x6440842c with u8 at message+0x08 at 0x63bd6ee8. Equality branches to 0x63bd6efc. With marker 1, mismatch reaches the original logger with format 0x63f7db65, and old/requested in r2/r3. (E0771) The native writer stores request byte +8 as a zero-extended word at 0x6440842c. The checker reads that word on marker 1 and reports a mismatch through the first local formatted handoff. All 120 writer orders preserve the five distinct settings. (E2047)",
         "auto": {
           "domain": "9R"
         }
