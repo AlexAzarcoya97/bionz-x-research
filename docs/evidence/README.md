@@ -496,6 +496,7 @@ snapshot or its recorded test count.
 | [E2252](2252-avcam-local-fall-detection-preference.md) | 2026-11-29 | Local FallDetectionMode preference text |
 | [E2253](2253-avcam-split-image-size-selection.md) | 2026-11-29 | Still-image divisor selection by minimum dimensions |
 | [E2254](2254-avcam-still-image-size-and-quality-retry.md) | 2026-11-29 | BRC encode local sizing and retry decisions |
+| [E2255](2255-avcam-metering-history-record-projections.md) | 2026-11-29 | AED history append and current-record projections |
 | [E2256](2256-avcam-panorama-clipping-geometry-and-decode-status.md) | 2026-11-29 | Panorama clipping geometry and decode-status selection |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |

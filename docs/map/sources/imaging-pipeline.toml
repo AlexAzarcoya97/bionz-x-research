@@ -323,6 +323,7 @@ records = [
   "E2253",
   "E2254",
   "E2256",
+  "E2255",
 ]
 
 [[entity]]
@@ -2505,6 +2506,13 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The original panorama clipping coordinator checks two nested rectangles. Stream analysis errors return unchanged. Decode failure selects the verified status format, while success selects a callback whose first argument is the destination word."
 evidence = ["E2256"]
+
+[[claim]]
+id = "C368"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The metering calculator appends a prepared record and reads both history banks through original helpers. Empty records and raw validity markers govern the fields written to the two output records."
+evidence = ["E2255"]
 
 [[frontier]]
 id = "F01"

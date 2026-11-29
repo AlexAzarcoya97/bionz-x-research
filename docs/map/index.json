@@ -1019,7 +1019,8 @@
         "C363",
         "C366",
         "C367",
-        "C369"
+        "C369",
+        "C368"
       ],
       "inactive_claims": []
     },
@@ -2760,7 +2761,8 @@
         "C482",
         "C484",
         "C485",
-        "C487"
+        "C487",
+        "C486"
       ],
       "inactive_claims": [
         "R06",
@@ -19215,6 +19217,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2255": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C368",
+        "file": "2255-avcam-metering-history-record-projections.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C486",
+        "file": "2255-avcam-metering-history-record-projections.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2256": [
       {
         "area": "imaging-pipeline",
@@ -24300,6 +24318,10 @@
       "qemu-a6400"
     ],
     "2254-avcam-still-image-size-and-quality-retry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2255-avcam-metering-history-record-projections.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
