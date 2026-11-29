@@ -447,6 +447,7 @@ records = [
   "E2119",
   "E2120",
   "E2121",
+  "E2122",
 ]
 
 [[entity]]
@@ -3044,6 +3045,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The local autofocus request and dial setting writers retain distinct numerical fields. The dial writer saves a second byte in its own word, and the original checker consults only the first."
 evidence = ["E2121"]
+
+[[claim]]
+id = "C353"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The gated VGA report formats one raw word in lowercase hexadecimal and three zero-extended halfwords in decimal. The neighboring picture report reads a separate set of four fields."
+evidence = ["E2122"]
 
 [[frontier]]
 id = "F01"

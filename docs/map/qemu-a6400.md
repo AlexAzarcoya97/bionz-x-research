@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 459 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 460 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -485,6 +485,7 @@ Current knowledge:
 - **C350** `OFFLINE` The original active shading bank consumes precomputed or permuted channel values and applies fixed-point scaling and saturation. Three measured routes extend E2115 while preserving the existing grade. ([E2119](../evidence/2119-avcam-active-yc-shading-bank-arithmetic.md))
 - **C351** `OFFLINE` The second color coefficient builder has a complete local numerical contract, including the selector-set route, scene precedence and the independent gate that forces selection. ([E2120](../evidence/2120-avcam-complete-seven-byte-color-coefficient-selection.md))
 - **C352** `OFFLINE` The local autofocus request and dial setting writers retain distinct numerical fields. The dial writer saves a second byte in its own word, and the original checker consults only the first. ([E2121](../evidence/2121-avcam-autofocus-request-and-dial-setting-reports.md))
+- **C353** `OFFLINE` The gated VGA report formats one raw word in lowercase hexadecimal and three zero-extended halfwords in decimal. The neighboring picture report reads a separate set of four fields. ([E2122](../evidence/2122-avcam-complete-astra-vga-picture-report.md))
 
 Do not rely on:
 
@@ -506,7 +507,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (459 files)
+## Record index (460 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -971,3 +972,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2119](../evidence/2119-avcam-active-yc-shading-bank-arithmetic.md) |  | Active YC coefficient banks and saturating Q12 multiplication |  | Separate complete calls to the two original Q12 helpers vary both u16 factors so rounding has observable effects. The first returns `min(16383, floor(a×b/4096))`. The second adds 2048 before the shift, so exact half ties / Save the two blocks as `verify.py` and `membership.py` together in `PACKET`. Use Capstone 5.0.7, Unicorn 2.1.4 and the corrected image-matched index. Membership defaults to upstream `14eada64`, which precedes E2115. Appe |
 | [E2120](../evidence/2120-avcam-complete-seven-byte-color-coefficient-selection.md) |  | Color coefficient pair selection with both gate states |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns the exact 188-byte S9R entry `0x63ad58bc` t / Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Membership defaults to the merged baseline. Pass the additional revisions wh |
 | [E2121](../evidence/2121-avcam-autofocus-request-and-dial-setting-reports.md) |  | Native AF request and dial preference diagnostics |  |  |
+| [E2122](../evidence/2122-avcam-complete-astra-vga-picture-report.md) |  | Text of the Astra VGA picture report |  | E1800 verified the gate and operands at the call to the original reporter. This study follows that call through the original formatter and measures the resulting text. In S9R, the stock image contains a single bracketed  / Use Python with assertions enabled, Unicorn 2.1.4 and Capstone 5.0.7. The two stock ILCE-6400 v2.00 images must each be 16,674,456 bytes with base 0x635c6000 and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a65247 |
