@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 171 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 172 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -216,6 +216,7 @@ Current knowledge:
 
 - **C45** `OFFLINE` Four FC routines contain signed category thresholds, two attribute output layouts and a weighted blink score. The evidence covers 765 bounded interior stops. ([E1862](../evidence/1862-avcam-fc-attributes-and-blink-scoring.md))
 - **C100** `OFFLINE` Original report calls establish the initialization and no-detected-body formats. The latter follows a full-word equality check. All four indexed formats have original call-site evidence. The upstream state producer remains open. ([E1973](../evidence/1973-avcam-compface-init-and-no-body-reports.md))
+- **C256** `OFFLINE` Five original complemental-person diagnostic formats return through the native reporter. One contains an embedded newline and is absent from the printable-string index. Two incoming callback paths remain open. ([E2143](../evidence/2143-avcam-five-complemental-person-report-formats.md))
 
 ### <a id="img-fc-region-geometry"></a>FC region geometry and smoothing
 
@@ -411,7 +412,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (171 files)
+## Record index (172 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -587,4 +588,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2008](../evidence/2008-avcam-panorama-row-initializer.md) |  | Panorama row initialization and binary32 steps |  | The input is the original ILCE-6400 v2.00 ORIL image, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index assigns exact entry `0x / Place both scripts together under `PACKET`. From the repository root use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Optional trailing revisions check additional local heads. |
 | [E2009](../evidence/2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md) |  | Geometry pairs and signed rectangle operations |  | The packaged ILCE-6400 v2.00 ORIL comprises 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index assigns these three exact prologues to  / Place both scripts under `PACKET` and run from the repository root with Python, Unicorn 2.1.4 and Capstone 5.0.7. Supply the corrected SQLite index and use two local extractions of the pinned image. Membership checks the |
 | [E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md) |  | Signed color coefficient adjustment and paired Q13 ratios |  | The corrected 58,144-entry index assigns both exact prologues / record and an s16 correction from its input record at +0x1ac. |
+| [E2143](../evidence/2143-avcam-five-complemental-person-report-formats.md) |  | Native CompFace local report formatting |  | E1801, E1923 and E1973 identify the four canonical S9R `CompFace` formats. The corrected index lists four, but the stock image contains five exact bracketed occurrences. The fifth string has a trailing newline and lacks  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

@@ -256,6 +256,8 @@ snapshot or its recorded test count.
 | [E2008](2008-avcam-panorama-row-initializer.md) | 2026-11-29 | Panorama row initialization and binary32 steps |
 | [E2009](2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md) | 2026-11-29 | Geometry pairs and signed rectangle operations |
 | [E2010](2010-avcam-signed-color-coefficient-and-paired-ratios.md) | 2026-11-29 | Signed color coefficient adjustment and paired Q13 ratios |
+| [E2143](2143-avcam-five-complemental-person-report-formats.md) | 2026-11-29 | Native CompFace local report formatting |
+| [E2144](2144-avcam-independent-iris-filename-stems-and-mode-labels.md) | 2026-11-29 | Stock iris filename labels and independent stems |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
