@@ -2301,7 +2301,8 @@
         "C239",
         "C240",
         "C241",
-        "C242"
+        "C242",
+        "C243"
       ],
       "inactive_claims": [
         "R06",
@@ -15427,6 +15428,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2012": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C243",
+        "file": "2012-avcam-iso-and-multishot-nr-diagnostic-text.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19613,6 +19623,9 @@
     ],
     "2011-avcam-picture-profile-detail-diagnostic-text.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2012-avcam-iso-and-multishot-nr-diagnostic-text.md": [
       "qemu-a6400"
     ],
     "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
