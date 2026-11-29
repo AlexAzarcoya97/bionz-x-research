@@ -378,6 +378,7 @@ records = [
   "E2048",
   "E2049",
   "E2050",
+  "E2051",
 ]
 
 [[entity]]
@@ -2492,6 +2493,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The writer stores mode and frame rate separately. The original checker reports mode first when both differ, and reports frame rate when only that field differs. A post-mode second report remains unverified."
 evidence = ["E2050"]
+
+[[claim]]
+id = "C282"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The three date-setting writers use one configuration flag and store separate words. Their original checkers produce complete first diagnostic handoffs on mismatch and quiet native returns for equal values."
+evidence = ["E2051"]
 
 [[frontier]]
 id = "F01"

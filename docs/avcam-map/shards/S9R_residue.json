@@ -3017,8 +3017,8 @@
       {
         "tag": "date_rec_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetDateRecMode (0x4096) compares u32 at 0x644084ac with u8 at message+0x08 at 0x63bd8a58. Equality branches to 0x63bd8a6c. With marker 1, mismatch reaches the original logger with format 0x63f801aa, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetDateRecMode (0x4096) compares u32 at 0x644084ac with u8 at message+0x08 at 0x63bd8a58. Equality branches to 0x63bd8a6c. With marker 1, mismatch reaches the original logger with format 0x63f801aa, and old/requested in r2/r3. (E0771) The original quiet writer zero-extends the setting byte into its independent word 0x644084ac. Marker 1 checks the full word; a mismatch tail renders the saved word as signed decimal and the requested byte as nonnegative decimal at the original first local handoff. Equality and other markers return quietly. (E2051)",
         "auto": {
           "domain": "9R"
         }
@@ -4790,8 +4790,8 @@
       {
         "tag": "still_date_stamp_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetStillDateStampMode (0x406e) compares u32 at 0x64408470 with u8 at message+0x08 at 0x63bd8560. Equality branches to 0x63bd8574. With marker 1, mismatch reaches the original logger with format 0x63f7fb8d, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetStillDateStampMode (0x406e) compares u32 at 0x64408470 with u8 at message+0x08 at 0x63bd8560. Equality branches to 0x63bd8574. With marker 1, mismatch reaches the original logger with format 0x63f7fb8d, and old/requested in r2/r3. (E0771) The original quiet writer zero-extends the setting byte into its independent word 0x64408470. Marker 1 checks the full word; a mismatch tail renders the saved word as signed decimal and the requested byte as nonnegative decimal at the original first local handoff. Equality and other markers return quietly. (E2051)",
         "auto": {
           "domain": "9R"
         }
@@ -4799,8 +4799,8 @@
       {
         "tag": "still_date_stamp_style",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetStillDateStampStyle (0x406f) compares u32 at 0x64408474 with u8 at message+0x08 at 0x63bd8594. Equality branches to 0x63bd85a8. With marker 1, mismatch reaches the original logger with format 0x63f7fbcf, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetStillDateStampStyle (0x406f) compares u32 at 0x64408474 with u8 at message+0x08 at 0x63bd8594. Equality branches to 0x63bd85a8. With marker 1, mismatch reaches the original logger with format 0x63f7fbcf, and old/requested in r2/r3. (E0771) The original quiet writer zero-extends the setting byte into its independent word 0x64408474. Marker 1 checks the full word; a mismatch tail renders the saved word as signed decimal and the requested byte as nonnegative decimal at the original first local handoff. Equality and other markers return quietly. (E2051)",
         "auto": {
           "domain": "9R"
         }
