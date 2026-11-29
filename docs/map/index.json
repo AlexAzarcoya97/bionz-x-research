@@ -2763,7 +2763,8 @@
         "C484",
         "C485",
         "C487",
-        "C486"
+        "C486",
+        "C491"
       ],
       "inactive_claims": [
         "R06",
@@ -19250,6 +19251,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2260": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C491",
+        "file": "2260-avcam-jpeg-metadata-packing-and-sampling.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24344,6 +24354,9 @@
     ],
     "2256-avcam-panorama-clipping-geometry-and-decode-status.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2260-avcam-jpeg-metadata-packing-and-sampling.md": [
       "qemu-a6400"
     ],
     "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [

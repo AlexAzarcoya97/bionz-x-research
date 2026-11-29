@@ -498,6 +498,7 @@ snapshot or its recorded test count.
 | [E2254](2254-avcam-still-image-size-and-quality-retry.md) | 2026-11-29 | BRC encode local sizing and retry decisions |
 | [E2255](2255-avcam-metering-history-record-projections.md) | 2026-11-29 | AED history append and current-record projections |
 | [E2256](2256-avcam-panorama-clipping-geometry-and-decode-status.md) | 2026-11-29 | Panorama clipping geometry and decode-status selection |
+| [E2260](2260-avcam-jpeg-metadata-packing-and-sampling.md) | 2026-11-29 | JPEG metadata packing and sampling-result publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

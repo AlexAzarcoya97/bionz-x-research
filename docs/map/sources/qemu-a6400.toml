@@ -580,6 +580,7 @@ records = [
   "E2254",
   "E2256",
   "E2255",
+  "E2260",
 ]
 
 [[entity]]
@@ -4087,6 +4088,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The metering calculator appends a prepared record and reads both history banks through original helpers. Empty records and raw validity markers govern the fields written to the two output records."
 evidence = ["E2255"]
+
+[[claim]]
+id = "C491"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three JPEG wrappers prepare their full input descriptors, translate the supplied status and select the original report. After a successful analysis, the sampling wrapper converts its result word to zero or one."
+evidence = ["E2260"]
 
 [[frontier]]
 id = "F01"
