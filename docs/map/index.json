@@ -83,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-29",
-      "evidence_span": "E9201-E9202, E9205-E9216"
+      "evidence_span": "E9201-E9202, E9205-E9217"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -3235,6 +3235,24 @@
       "inactive_claims": [
         "C09"
       ]
+    },
+    "qemu.a6700-cp-machine": {
+      "area": "qemu-a6700",
+      "name": "QEMU sony-a6700-cp machine",
+      "kind": "tool",
+      "address": null,
+      "aliases": [
+        "sony-a6700-cp",
+        "cpapp-b.bin",
+        "CP firmware",
+        "0xF1388100",
+        "0xF5400000"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-cp-machine",
+      "active_claims": [
+        "C49"
+      ],
+      "inactive_claims": []
     },
     "qemu.a6700-gpe": {
       "area": "qemu-a6700",
@@ -24367,6 +24385,21 @@
         "file": "9216-a6700-cp-reply-chain-first-draw-and-framebuffer-capture.md"
       }
     ],
+    "E9217": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C49",
+        "file": "9217-a6700-cp-standalone-boot-and-unit-config-boundary.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F13",
+        "file": "9217-a6700-cp-standalone-boot-and-unit-config-boundary.md"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -29503,6 +29536,9 @@
       "qemu-a6700"
     ],
     "9216-a6700-cp-reply-chain-first-draw-and-framebuffer-capture.md": [
+      "qemu-a6700"
+    ],
+    "9217-a6700-cp-standalone-boot-and-unit-config-boundary.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
