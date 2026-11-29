@@ -9518,7 +9518,7 @@
         "page": "0xf7daf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The word 0xf7dafbdf is at 0x63b7374c, straddling two Thumb-2 BL instructions: 0x63b7374a (bytes cc f5 df fb, bl 0x6393ff0c) and 0x63b7374e (bytes da f7 53 f9, bl 0x63b4d9f8, a Phase 0 call edge from the function at 0x63b73712). The word is the second halfword of the first BL plus the first halfword of the second, i.e. code bytes (the word address is 4-byte aligned but lies between two executed BL instructions) decoded as a literal, not an address constant. Not established: which Phase 0 literal-load decode produced the entry; whether any other site in the image uses this value as an address (not scanned).",
         "auto": {
           "domain": "9R"
         }
@@ -9653,7 +9653,7 @@
         "page": "0xf7f69000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The word 0xf7f69102 is code bytes: in the function at 0x636d2890, 0x636d28f2 is 'str r1, [sp, #8]' (bytes 02 91) followed by the BL at 0x636d28f4 (bytes f6 f7 e4 fa, bl 0x636c8ec0); together they read as the word 0xf7f69102 at 0x636d28f2. The same word value occurs at 13 image locations by byte search (first 0x636d1f76, last 0x636d2e70), the surrounding instructions were decoded only at 0x636d28f2, so the other 12 sites are not shown to be the same store+BL idiom, but the byte pattern at 0x636d28f2 is code. Not established: which Phase 0 literal-load decode produced the entry; whether any other site in the image uses this value as an address (not scanned).",
         "auto": {
           "domain": "9R"
         }
@@ -10085,7 +10085,7 @@
         "page": "0xf976f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The word 0xf976f7ed is the BL instruction at 0x636f22dc (bytes ed f7 76 f9, bl 0x636df5cc), a Phase 0 call edge from the function at 0x636f2254. A BL encoding read as a 32-bit literal, not an address constant. Not established: which Phase 0 literal-load decode produced the entry; whether any other site in the image uses this value as an address (not scanned).",
         "auto": {
           "domain": "9R"
         }
@@ -10220,7 +10220,7 @@
         "page": "0xf9b6f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The word 0xf9b6f06a is the BL instruction at 0x638d5b9c (bytes 6a f0 b6 f9, bl 0x6393ff0c, the register-dump print helper), a Phase 0 call edge from the function at 0x638d5a54. A BL encoding read as a 32-bit literal, not an address constant. Not established: which Phase 0 literal-load decode produced the entry; whether any other site in the image uses this value as an address (not scanned).",
         "auto": {
           "domain": "9R"
         }
@@ -10427,7 +10427,7 @@
         "page": "0xfa24f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The word 0xfa24f002 is the BL instruction at 0x63878998 (bytes 02 f0 24 fa, bl 0x6387ade4), a Phase 0 call edge from the function at 0x6387898e. A BL encoding read as a 32-bit literal, not an address constant. Not established: which Phase 0 literal-load decode produced the entry; whether any other site in the image uses this value as an address (not scanned).",
         "auto": {
           "domain": "9R"
         }
