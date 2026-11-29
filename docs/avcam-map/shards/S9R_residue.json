@@ -254,8 +254,8 @@
       {
         "tag": "C",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The tag \"C\" is the bracket letter in format string 0x63f0600a \"FW: Dfe StateTrans[C]: state:%d->%d event:- InitState:%d cbWait:%d psType:%d res:%d\". Phase 0 has no string_ref for it; a whole-image scan of literal-pool words resolving through a following ADD Rd,PC found one use: LDR r0 at 0x638a7248 (pool 0x638a730c = 0x0065edb8) and ADD r0,pc at 0x638a724e give 0x63f0600a, then BL 0x6393ff0c at 0x638a725e, inside function 0x638a7194 (PUSH.W {r0-r8,sb,sl,lr}). The print is guarded by TST.W r3,#0x10 at 0x638a723c on byte [x,#0x26] (BEQ at 0x638a7240 branches to 0x638a7262, skipping the print). Afterwards BL 0x638a7068 (0x638a7268), and if it returns 0 a handler pointer is loaded at 0x638a727e from [r5 + sb*4] with r5 advanced by 12*index (MLA at 0x638a727a) and called with BLX r3 at 0x638a7286. The sibling string 0x63f0605e \"FW: Dfe StateTrans[N]: state:%d->%d event:%d InitState:%d cbWait:%d psType:%d res:%d\" (ADD r0,pc at 0x638a72a4, BL 0x6393ff0c at 0x638a72ba) is printed after the handler call, and 0x63f05fc8 \"FW: Dfe ImagerPowerSave Callback Error: state:%d cbWait:%d[%d,%d]\" (LDR/ADD 0x638a71de/0x638a71e4) with source-file string 0x63f05e92 \"dfeImagerPowerCtrl.cpp\" (LDR r1 at 0x638a7222, ADD r1,pc at 0x638a7226, MOVS r2,#0xbb at 0x638a7220; r0 is set by LDR/ADD at 0x638a721e/0x638a7224 to 0x63ef984d \"FW: FATAL! %s:%d\"; BL 0x6393ff0c at 0x638a7228) occur in the same function. Domain note: this is an imager power-control state-transition log (dfeImagerPowerCtrl.cpp), and 0x6393ff0c is used here as a general print helper. Not established: what C and N stand for, the state table layout, the meaning of the 0x638a7068 result, and callers of 0x638a7194.",
         "auto": {
           "domain": "9R"
         }
@@ -488,8 +488,8 @@
       {
         "tag": "CrePIN",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Three format strings carry the [CrePIN] prefix; each is stored on the stack by a PIC LDR+ADD pair before a BL to the log helper 0x63d5ad58. (1) 0x63eac4b2 \"[%s][CrePIN]AU(Non):cre_vfc=0x%06X trs_vfc=0x%06X\": function 0x6365c5ac; LDR/ADD at 0x6365c650/0x6365c654 resolve r2 to it; source-file string 0x63eac063 \"dec/sfmc_dec_output_audio.cpp\" (LDR/ADD 0x6365c640/0x6365c646); line value 0x308 (MOV.W at 0x6365c64a); BL 0x63d5ad58 at 0x6365c66e. (2) 0x63eacae8 \"[%s][CrePIN]AU:cre_vfc=0x%06X trs_vfc=0x%06X pcm_addr:0x%08X-0x%08X\": function 0x6365d824; LDR/ADD at 0x6365db10/0x6365db16; file string 0x63eac063 (LDR/ADD 0x6365db00/0x6365db06); line value 0x185 (MOVW at 0x6365db0a); BL 0x63d5ad58 at 0x6365db34. (3) 0x63eadaf5 \"[%s][CrePIN]YC:cre_vfc=0x%06X trs_vfc=0x%06X, current_pts=0x%08llX(=%llu)\": function 0x63665444; LDR/ADD at 0x6366567c/0x6366567e; file string 0x63ead301 \"dec/sfmc_dec_output_video.cpp\" (LDR/ADD 0x63665670/0x63665672); line value 0x2ef (MOVW at 0x63665676); BL 0x63d5ad58 at 0x636656a6. Phase 0 string_ref lists only (1); (2) and (3) were located by a whole-image scan of literal-pool words that resolve through a following ADD Rd,PC to the string (one hit each, then LDR/ADD verified). Domain note: the source-file strings point to the audio/video decode output module (sfmc dec output), not an ISP block. Not established: meaning of cre_vfc/trs_vfc and of AU/YC/Non, the callers of the three functions, and the argument roles of 0x63d5ad58 beyond the stack stores listed.",
         "auto": {
           "domain": "9R"
         }
@@ -1163,8 +1163,8 @@
       {
         "tag": "MC_ASSERT",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Format string 0x63f49199 \"[MC_ASSERT]: %s, %d\" is used in function 0x639d39b8 (size from Phase 0; entry PUSH {r4,r5,r6,lr}). CBNZ r0 at 0x639d39c2 skips the report when r0 is nonzero; on zero, BL 0x639d3d68 at 0x639d39c4, then stack stores for the log helper 0x63d5ad58: file-name string 0x63f4918a \"lib_assert.cpp\" (LDR/ADD 0x639d39d2/0x639d39d8, stored at [sp,#8]), format string (LDR/ADD 0x639d39e0/0x639d39e4, stored at [sp,#0x10]), r5/r6 (the incoming r1/r2) stored at [sp,#0x14]/[sp,#0x18], MOVS r1,#0x68 at 0x639d39d0, MOVS r3,#6 at 0x639d39e8, BL 0x63d5ad58 at 0x639d39ea, then return at 0x639d39f0. Phase 0 call_edge lists 51 BL call sites to 0x639d39b8 (for example 0x639c3204 in 0x639c3002 and 0x639c34a0 in 0x639c3424), so it is a shared assertion check taking a condition in r0. Domain note: the tag is a generic assertion report (lib_assert.cpp), not a hardware block. Not established: what r1/r2 carry at each call site (the %s and %d values), the module owning each caller, and whether other assertion helpers exist.",
         "auto": {
           "domain": "9R"
         }
@@ -2378,8 +2378,8 @@
       {
         "tag": "TSKCORE",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f5a2ff \"[ERR][CDIAG][TSKCORE]DataflowInfraMsgErr [0x%08X]\" (TSKCORE is the third bracket tag) is used in function 0x63a01888 (PUSH {r4,r5,lr}, SUB.W sp,#0x224 at 0x63a0188a). BL 0x63a93500 at 0x63a018b2 returns r0; MOV r1,r0 at 0x63a018b6 and CBZ r0 at 0x63a018b8 skip the report on zero; otherwise LDR/ADD at 0x63a018ba/0x63a018bc resolve r0 to the string and BL 0x63c154f4 (stub log helper) at 0x63a018be is called with r1 = the nonzero result. The function then loops (0x63a018c2 onward) calling 0x63a92b80, 0x63d872f8 and 0x63d87304 and, per item, 0x63a92acc, 0x63a01724 and 0x63a01770. Phase 0 shows no BL callers of 0x63a01888. Not established: what 0x63a93500 does, what the 0x%08X value encodes, what TSKCORE stands for, the loop semantics, and any caller (indirect callers were not searched).",
         "auto": {
           "domain": "9R"
         }
@@ -3638,8 +3638,8 @@
       {
         "tag": "h",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The tag \"h\" is the leading \"[h]\" of format string 0x63ea709c \"[h]a_pts, v_trans, a_trans, a_sample, a_sample(rel:base), a_pcm(APIN), sa_up_vfc, sa_up_apcm= %llx, %x, %x, %llx, %llx, %x, %x, %x\". It is used in function 0x63642fdc (PUSH.W at entry; size 470 bytes from Phase 0, ending at 0x636431b2): LDR/ADD at 0x6364310a/0x63643110 resolve r3 to the string and store it at [sp,#0x10] (0x63643112); file string 0x63ea671c \"bgm/sfmc_bgm_output_audio.cpp\" (LDR/ADD 0x636430fe/0x63643102); line value 0xfa (MOVS at 0x63643106); BL 0x63d5ad58 at 0x63643142 with r1=0x57 (0x6364313e), r2=7 (0x63643120), r3=3 (0x63643130). The function also logs a second string through BL 0x63d5ad58 at 0x6364308a and tests [r4,#0x2bc]==1 at 0x63642fe2/0x63642fec. Domain note: the source-file string points to the BGM audio output module (sfmc bgm output), not an ISP block. Not established: field meaning of the eight logged values beyond their names, callers of 0x63642fdc, and what the one-letter tag denotes.",
         "auto": {
           "domain": "9R"
         }
