@@ -53,6 +53,9 @@ snapshot or its recorded test count.
 | [E1939](1939-avcam-panorama-auxiliary-record-geometry.md) | 2026-11-29 | Two panorama geometry records before composition |
 | [E1940](1940-avcam-aperture-presentation-values.md) | 2026-11-29 | Aperture presentation from ratios and packed decimal fields |
 | [E1941](1941-avcam-crop-coordinates-and-fixed-point-scales.md) | 2026-11-29 | Crop-coordinate periods, dimension records and fixed-point scales |
+| [E1944](1944-avcam-exposure-metadata-division.md) | 2026-11-29 | Signed and unsigned exposure metadata division |
+| [E1945](1945-avcam-paired-crop-windows.md) | 2026-11-29 | Paired image crop windows and output records |
+| [E1946](1946-avcam-yc-shading-curve-interpolation.md) | 2026-11-29 | Four YC lens-shading curves and their optional remapping |
 | [E1965](1965-avcam-dma-cache-maintenance-and-memory-types.md) | 2026-11-29 | av-cam work-DMA cache maintenance: kernel service chain, memory types and path census |
 | [E1924](1924-avcam-photographic-setting-write-contracts.md) | 2026-11-29 | Six photographic settings write contracts |
 | [E1920](1920-avcam-tracking-color-patch-geometry.md) | 2026-11-29 | Color-patch geometry and feature parameters |

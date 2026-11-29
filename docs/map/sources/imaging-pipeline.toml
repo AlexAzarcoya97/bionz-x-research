@@ -118,6 +118,8 @@ records = [
   "E1937",
   "E1939",
   "E1941",
+  "E1945",
+  "E1946",
 ]
 
 [[entity]]
@@ -835,6 +837,18 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "Three original crop routines adjust coordinates by a period, build a mode-dependent dimension record and calculate fixed-point scales. Native replays resolve the record-builder output and bound the scale rejection path."
 evidence = ["E1941"]
+id = "C84"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "A Q14 crop routine calculates a pixel interval and phase. A second routine uses it on both axes and publishes three crop records. The replays check 148 complete native returns."
+evidence = ["E1945"]
+
+[[claim]]
+id = "C85"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "An original YC shading function interpolates four 32-sample curves and can remap them in place. The measured windows establish call operands and 24,960 ordered byte stores."
+evidence = ["E1946"]
 
 [[frontier]]
 id = "F01"
