@@ -235,6 +235,7 @@ records = [
   "E1902",
   "E1903",
   "E1904",
+  "E3001",
   "E1910",
   "E1911",
   "E1912",
@@ -1714,6 +1715,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Six remaining LIRO movie and AF setting rows were replayed in 1,472 cases, 1,380 through the original dispatcher and 92 as direct checker or setter runs (0x4121: 37, 0x412d: 55), and none qualifies as SPEC_READY. AF lock-on range has policy 0/0 and is refused before either callback. AF area with comparison has policy 1/1 and always enters the message tracer before its checker. Frame size and movie EE init reach the shared event recorder 0x63d403e0, view angle reaches 0x638df004 and refocus reaches the message sender 0x63b13848. Their checker fields, local stores and logger operands are verified up to those boundaries."
 evidence = ["E1904"]
+
+[[claim]]
+id = "C3001"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linking av-cam.bin with relocated osal_uipc.ko (k_uipc_init) in one Unicorn address space executes the shared UIPC transports 0x63d38394 (0x638ec1b8), 0x63d403e0 (0x6393f640), 0x6393ff0c, 0x63dc421c (0x63d39fc2 -> queue 0x20002), 0x63dc4284 (0x638edd94 -> sender queue unless prefix 0xbf/0xdc), 0x63b1ce9c/0x63b1cf9c (queue 0x60197), and 0x638ea49c/0x638ea4cc (queue 0x302d9) from 0x63be0cd4 entry to return with zero non-UIPC service calls across 1,360 cases, promoting 37 S1B av_command_table rows (34 LOCATED + 3 DECOMPILED) to SPEC_READY (268/285 commands)."
+evidence = ["E3001", "E1909", "E1901", "E1902", "E1903", "E1904"]
 
 [[claim]]
 id = "C131"
