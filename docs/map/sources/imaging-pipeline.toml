@@ -22,6 +22,13 @@ records = [
   "E1894",
   "E1893",
   "E1892",
+  "E1877",
+  "E1876",
+  "E1875",
+  "E1879",
+  "E1878",
+  "E1885",
+  "E1887",
   "E1872",
   "E1874",
   "E1873",
@@ -628,6 +635,53 @@ entities = ["img.fc-score"]
 status = "verified-offline"
 text = "Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types."
 evidence = ["E1872"]
+
+[[claim]]
+id = "C57"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Two original routines convert signed calibration rows into 15-bit outputs and compute a bounded lens-shading gain. The 279 native returns include zero filling and all five observed gain levels."
+evidence = ["E1875"]
+
+[[claim]]
+id = "C58"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "Two methods copy a 24-byte rectangle and widen three halfwords into output words. Their exact read traces distinguish the source fields used in each layout across 48 native returns."
+evidence = ["E1876"]
+
+[[claim]]
+id = "C59"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "A bounded original movie YC path constructs its two byte ordinates, interpolates for selectors 3 and 4 and writes a word and a halfword. The 178 cases stop immediately after the output writes."
+evidence = ["E1877"]
+[[claim]]
+id = "C60"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "All ten formats for three panorama tags resolve at original calls. Ninety-one bounded cases check status selection, a conditional store, and the capture-start label."
+evidence = ["E1878"]
+
+[[claim]]
+id = "C61"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Two original image scaling reports distinguish the sign bits of wrapped coordinate sums and a zero priority byte after a 25-byte record copy. Twenty-four bounded cases verify the gates and operands."
+evidence = ["E1879"]
+[[claim]]
+id = "C62"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Four original arithmetic helpers interpolate tone-table entries and divide signed values. The 554 complete returns distinguish signed endpoints, zero-extended interiors and the zero-divisor fallback."
+evidence = ["E1887"]
+
+[[claim]]
+id = "C63"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "Three original still-image geometry methods compute sampling-unit extents, copy a 124-byte picture record and calculate two binary32 scale ratios. The replay checks 51 complete returns."
+evidence = ["E1885"]
 
 [[claim]]
 id = "C68"
