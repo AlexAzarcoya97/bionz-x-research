@@ -582,6 +582,7 @@ records = [
   "E2255",
   "E2260",
   "E2257",
+  "E2258",
 ]
 
 [[entity]]
@@ -4103,6 +4104,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three stock routines classify the metering state, test whether either of two words equals two, and initialize the typed metering result. Direct returns and two caller windows verify the decisions and field writes."
 evidence = ["E2257"]
+
+[[claim]]
+id = "C489"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original BRC owner passes the fallback quality through its clamp on the zero-slope path. A separately staged positive-ratio path continues through the original quantizer and clamp up to the next quality handoff."
+evidence = ["E2258"]
 
 [[frontier]]
 id = "F01"

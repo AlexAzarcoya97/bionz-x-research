@@ -259,8 +259,8 @@
   },
   "functions": {
     "total": 20,
-    "unmapped": 18,
-    "located": 0,
+    "unmapped": 17,
+    "located": 1,
     "decompiled": 2,
     "spec_ready": 0,
     "entry_points": [

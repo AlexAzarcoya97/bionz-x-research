@@ -499,6 +499,7 @@ snapshot or its recorded test count.
 | [E2255](2255-avcam-metering-history-record-projections.md) | 2026-11-29 | AED history append and current-record projections |
 | [E2256](2256-avcam-panorama-clipping-geometry-and-decode-status.md) | 2026-11-29 | Panorama clipping geometry and decode-status selection |
 | [E2257](2257-avcam-metering-state-and-record-initialization.md) | 2026-11-29 | AED result classification and numerical record initialization |
+| [E2258](2258-avcam-still-image-quantizer-and-quality-handoff.md) | 2026-11-29 | BRC quality fallback and local quantization |
 | [E2260](2260-avcam-jpeg-metadata-packing-and-sampling.md) | 2026-11-29 | JPEG metadata packing and sampling-result publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
