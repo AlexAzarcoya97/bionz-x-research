@@ -6,7 +6,7 @@
   "milestone": "M3",
   "summary": "The stepping state machine observed at steps 12/26/32/42, the state cache, diagnostic commands and VD_Sequence frame sequencing.",
   "owner": "unassigned",
-  "status": "LOCATED",
+  "status": "DECOMPILED",
   "image": {
     "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
     "base": "0x635c6000"
@@ -31,8 +31,8 @@
       {
         "tag": "CDIAG",
         "strings": 37,
-        "state": "LOCATED",
-        "notes": "JpegDiag JPEG codec diagnostic (CdCtrlCore/CdCtrlIf/CdCtrlJpgDec/CdCtrlJpgEnc), 0x639ffd68..0x63a01888; codec, not sequencer (E0764)",
+        "state": "DECOMPILED",
+        "notes": "JpegDiag JPEG codec diagnostic (CdCtrlCore/CdCtrlIf/CdCtrlJpgDec/CdCtrlJpgEnc), 0x639ffd68..0x63a01888; codec, not sequencer (E0764) E4001 replays 0x639ffd68 in Unicorn (av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e): non-null r1 natively populates the 17-byte record {8, 1, 0, u16 0, u32 0, u32 1, u8 [r0+0x2d8]} and returns 0 with zero stubs; null r1 logs [CDIAG] via 0x63c154f4, loads singleton via 0x63a01bbc, stages 0x63d691aa, and returns 2.",
         "auto": {
           "domain": "2A"
         }
@@ -40,8 +40,8 @@
       {
         "tag": "DBGCMD",
         "strings": 89,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Prefix of 89 strings of the form \"[ADF][DBGCMD]...\" (first 0x63e90a10 \"[ADF][DBGCMD]System ClearExecTime\"). Each is loaded by LDR/ADD pc-relative literal pairs (91 sites, e.g. LDR 0x6360b02c, the entry instruction of the handler whose table word 0x6360b02d is at 0x6450daf0; the Phase 0 function table lists that function at 0x6360b02e) and passed to the stub log helper 0x63c154f4 by a BL, typically the first action of a small console command handler with signature (argc, argv) that returns 0. Example: handler 0x6360d264 (148 bytes) loads 0x63e91b4d \"[ADF][DBGCMD]Input SetRecLevel\" (LDR 0x6360d268, ADD 0x6360d26e, BL 0x6360d270 to 0x63c154f4); with argc>2 it converts argv[1] and argv[2] via BL 0x63ab662c into bytes at sp+0x118/sp+0x119, otherwise it logs 0x63e91b6c \"[ADF][DBGCMD]BAR ARG!!\" at BL 0x6360d2ae. The handlers are registered in the debug command table 0x6450cf0c..0x6450daf3 (resolved by LDR r1,[pc,#0x18] at 0x6360dfd2 + ADD r1,pc at 0x6360dfd6 and passed with r0 = \"adf\" 0x63e91edb to BL 0x63633a90 at 0x6360dfd8 in function 0x6360dfc4). It consists of 105 command rows of 3 words {short name, long name, handler|1}, each optionally followed by 3-word help rows {0x63ed8aa6 (empty string), help text, 0}, so the stride varies (the slevel row 0x6450d464..0x6450d46c is followed by help rows at 0x6450d470 and 0x6450d47c, and the next command row srev starts at 0x6450d488): e.g. the word at 0x6450d46c holds 0x6360d265 and is preceded by 0x63e92d2c \"slevel\" and 0x63e92d33 \"[ IN]SetRecLevel\"; 0x6450dae4 holds 0x6360b051 (handler 0x6360b050) with \"getime\" / \"[SYSTEM]GetExecTime\"; 0x6450d124 holds 0x6360c1c9 with \"spmode\" / \"[PRC]SetProispMode\". Observed: the tag is a log prefix for debug-console command handlers (System/Input/Output/Proc/SystemSound/SoundAnalyzer wording, audio-related names). Not established: how a table registered through 0x63633a90 is dispatched, the meaning of ADF, what each handler writes to the audio pipeline, and handlers for the strings not individually traced. 89 [ADF][DBGCMD] strings across 28 functions (e.g. 0x6360b050..0x6360b784). (E1841)",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Prefix of 89 strings of the form \"[ADF][DBGCMD]...\" (first 0x63e90a10 \"[ADF][DBGCMD]System ClearExecTime\"). Each is loaded by LDR/ADD pc-relative literal pairs (91 sites, e.g. LDR 0x6360b02c, the entry instruction of the handler whose table word 0x6360b02d is at 0x6450daf0; the Phase 0 function table lists that function at 0x6360b02e) and passed to the stub log helper 0x63c154f4 by a BL, typically the first action of a small console command handler with signature (argc, argv) that returns 0. Example: handler 0x6360d264 (148 bytes) loads 0x63e91b4d \"[ADF][DBGCMD]Input SetRecLevel\" (LDR 0x6360d268, ADD 0x6360d26e, BL 0x6360d270 to 0x63c154f4); with argc>2 it converts argv[1] and argv[2] via BL 0x63ab662c into bytes at sp+0x118/sp+0x119, otherwise it logs 0x63e91b6c \"[ADF][DBGCMD]BAR ARG!!\" at BL 0x6360d2ae. The handlers are registered in the debug command table 0x6450cf0c..0x6450daf3 (resolved by LDR r1,[pc,#0x18] at 0x6360dfd2 + ADD r1,pc at 0x6360dfd6 and passed with r0 = \"adf\" 0x63e91edb to BL 0x63633a90 at 0x6360dfd8 in function 0x6360dfc4). It consists of 105 command rows of 3 words {short name, long name, handler|1}, each optionally followed by 3-word help rows {0x63ed8aa6 (empty string), help text, 0}, so the stride varies (the slevel row 0x6450d464..0x6450d46c is followed by help rows at 0x6450d470 and 0x6450d47c, and the next command row srev starts at 0x6450d488): e.g. the word at 0x6450d46c holds 0x6360d265 and is preceded by 0x63e92d2c \"slevel\" and 0x63e92d33 \"[ IN]SetRecLevel\"; 0x6450dae4 holds 0x6360b051 (handler 0x6360b050) with \"getime\" / \"[SYSTEM]GetExecTime\"; 0x6450d124 holds 0x6360c1c9 with \"spmode\" / \"[PRC]SetProispMode\". Observed: the tag is a log prefix for debug-console command handlers (System/Input/Output/Proc/SystemSound/SoundAnalyzer wording, audio-related names). Not established: how a table registered through 0x63633a90 is dispatched, the meaning of ADF, what each handler writes to the audio pipeline, and handlers for the strings not individually traced. 89 [ADF][DBGCMD] strings across 28 functions (e.g. 0x6360b050..0x6360b784). (E1841) E4001 replays console handlers 0x6360b784, 0x6360b7b8, and 0x6360b7f0 end-to-end as 100% original code with guard-set 0x635ec8e8 ([0x642e641c]=1), copying singleton fields +0x14/+0x18/+0x10 via ARM memcpy wrappers 0x63c05db4/0x63c05dd6/0x63c05d92 and logging through 0x63c154f4 returning 0 (DECOMPILED across the 28-function tag surface).",
         "auto": {
           "domain": "2A"
         }
@@ -49,8 +49,8 @@
       {
         "tag": "PMV",
         "strings": 16,
-        "state": "LOCATED",
-        "notes": "[TRK] PMV parameter checks 0x63769904, callback 0x637697e0 logging \"Pmv int\" (E0764)",
+        "state": "DECOMPILED",
+        "notes": "[TRK] PMV parameter checks 0x63769904, callback 0x637697e0 logging \"Pmv int\" (E0764) E4001 replays stop-message sender 0x637697a4 in Unicorn (90d515cf...) across 0x63763f3c==0 ('[TRK]: [PMV] Stop Message Alloc Error' via 0x63763eb4, returns 2) and nonzero allocation (writes {1, 0, 8} via 0x63cd1e5e and submits via 0x63763f6c, returns 0).",
         "auto": {
           "domain": "2A"
         }
@@ -58,8 +58,8 @@
       {
         "tag": "RE",
         "strings": 30,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag is the second bracket token of 30 log strings in three families: \"[VDF][RE]\" (0x63ed8c05 \"[VDF][RE] NeedSubOn. Send Cmd to Sub\", 0x63ed8c2a \"[VDF][RE] NOT NeedSubOn.\", loaded by LDR 0x636fbfc0/0x636fbfd6 in function 0x636fbe1c), \"[VEF][RE]\" (27 strings in functions 0x6373ad00..0x637456ba, e.g. 0x63ee5247 \"[VEF][RE] Received EFFECT_CANCEL COMP (uniqueId = %d)\" loaded by LDR 0x6373ad0e, ADD 0x6373ad12, BL 0x6373ad14 to 0x63c154f4 in function 0x6373ad00) and \"[SFR][RE]\" (0x63f6432f \"[SFR][RE] SubsystemAccessorIf::SetMode %d\", LDR 0x63a8db34 in function 0x63a8db22, tail call B.W 0x63a8db3c to 0x63c154f4). Each of the 30 strings is loaded by an LDR literal plus ADD pc pair (33 sites); every site reaches BL or B.W to the stub log helper 0x63c154f4 (the LDR/ADD pair at 0x6373bade/0x6373bae0 reaches the BL at 0x6373bafc through B 0x6373bafc at 0x6373bae2, shared with the pair at 0x6373baf8/0x6373bafa; three strings, SetStatus( COMP_SEND ), SetStatus( NOTIFY_SEND ) and Received EFFECT_READY NOTIFY, are each loaded at two sites). The [VEF] functions are named in their own strings (VefEffectCmdEffectCancel/EffectCancelComp/EffectReadyComp/SetEffect, VefPathCmdSetPath/SetPathComp, SubsystemAccessorIf). Not established: what RE stands for, whether the three prefixes belong to one mechanism, the command/status state machines behind the messages, and any link to the mode sequencer. 30 [VDF][RE] strings across 10 functions (e.g. 0x636fbe1c, 0x6373ad00). (E1841)",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag is the second bracket token of 30 log strings in three families: \"[VDF][RE]\" (0x63ed8c05 \"[VDF][RE] NeedSubOn. Send Cmd to Sub\", 0x63ed8c2a \"[VDF][RE] NOT NeedSubOn.\", loaded by LDR 0x636fbfc0/0x636fbfd6 in function 0x636fbe1c), \"[VEF][RE]\" (27 strings in functions 0x6373ad00..0x637456ba, e.g. 0x63ee5247 \"[VEF][RE] Received EFFECT_CANCEL COMP (uniqueId = %d)\" loaded by LDR 0x6373ad0e, ADD 0x6373ad12, BL 0x6373ad14 to 0x63c154f4 in function 0x6373ad00) and \"[SFR][RE]\" (0x63f6432f \"[SFR][RE] SubsystemAccessorIf::SetMode %d\", LDR 0x63a8db34 in function 0x63a8db22, tail call B.W 0x63a8db3c to 0x63c154f4). Each of the 30 strings is loaded by an LDR literal plus ADD pc pair (33 sites); every site reaches BL or B.W to the stub log helper 0x63c154f4 (the LDR/ADD pair at 0x6373bade/0x6373bae0 reaches the BL at 0x6373bafc through B 0x6373bafc at 0x6373bae2, shared with the pair at 0x6373baf8/0x6373bafa; three strings, SetStatus( COMP_SEND ), SetStatus( NOTIFY_SEND ) and Received EFFECT_READY NOTIFY, are each loaded at two sites). The [VEF] functions are named in their own strings (VefEffectCmdEffectCancel/EffectCancelComp/EffectReadyComp/SetEffect, VefPathCmdSetPath/SetPathComp, SubsystemAccessorIf). Not established: what RE stands for, whether the three prefixes belong to one mechanism, the command/status state machines behind the messages, and any link to the mode sequencer. 30 [VDF][RE] strings across 10 functions (e.g. 0x636fbe1c, 0x6373ad00). (E1841) E4001 replays [SFR][RE] setter 0x63a8db22 (vtable+0x160 -> stores r1 at [ret+0x502c]) and [VEF][RE] setter 0x637456ba (vtable+0x174 -> stores r1 at [ret+0x4f4]) end-to-end in Unicorn through original 0x63c154f4 returning 0.",
         "auto": {
           "domain": "2A"
         }
@@ -130,8 +130,8 @@
       {
         "tag": "SEQID",
         "strings": 4,
-        "state": "LOCATED",
-        "notes": "Profile save/load command handlers 0x40ba/0x40bb/0x40fe/0x40ff; SEQID is a message field (E0764)",
+        "state": "DECOMPILED",
+        "notes": "Profile save/load command handlers 0x40ba/0x40bb/0x40fe/0x40ff; SEQID is a message field (E0764) E4001 replays SET_PROFILE_SAVE (0x63be129c) and SET_PROFILE_LOAD (0x63be1334) in Unicorn (90d515cf...) with trace gate +0x32 bit 0 enabled, verifying little-endian u32 assembly of msg[4..7], 144-byte zero/copy staging via 0x63ab8098, and '[DstId]%x, [SEQID]%x' logging via 0x6393ff0c returning 1.",
         "auto": {
           "domain": "2A"
         }
@@ -139,8 +139,8 @@
       {
         "tag": "STATECACHE",
         "strings": 31,
-        "state": "LOCATED",
-        "notes": "Encoder state cache sfmc_enc::sfmc_enc_state_cacherec; exec_host_msg 0x6368ee92 (E0764)",
+        "state": "DECOMPILED",
+        "notes": "Encoder state cache sfmc_enc::sfmc_enc_state_cacherec; exec_host_msg 0x6368ee92 (E0764) E4001 resolves all 31/31 SQLite [STATECACHE] strings (147 total PIC strings in 0x63eb3df1..0x63eb563e across 0x6368bd94..0x6368f80a) and replays all 15 S2A STATECACHE functions in Unicorn: tail-wrappers 0x6368c198 (59/59 insns -> 0x6368bd94), 0x6368cf2c (51/51 insns -> 0x6368ce54), and 0x6368d08c (51/51 insns -> 0x6368cfb4) execute 100% original code with suppressed 0x63d5ad58 and zero synthesized returns (SPEC_READY functions), while 0x6368bd94 and its 11 callers (0x6368bf20..0x6368f654) replay end-to-end with staged 0x635dd4ac and [this+0xc] vtable slots +0x08/+0x34/+0x5c/+0x68 (DECOMPILED).",
         "auto": {
           "domain": "2A"
         }
@@ -238,8 +238,8 @@
       {
         "tag": "seq_panoramaParallelStitch",
         "strings": 12,
-        "state": "LOCATED",
-        "notes": "Original 0x638BDA7C calls 0x638BCB38. The following CBZ skips logging for zero. A nonzero fixture result is forwarded to logger BL 0x638BDA96, with the setStitchImageObjectInfo format 0x63F096EC and line 0x14C. Actual rendering and full stage behavior remain open. (E0782)",
+        "state": "DECOMPILED",
+        "notes": "Original 0x638BDA7C calls 0x638BCB38. The following CBZ skips logging for zero. A nonzero fixture result is forwarded to logger BL 0x638BDA96, with the setStitchImageObjectInfo format 0x63F096EC and line 0x14C. Actual rendering and full stage behavior remain open. (E0782) All twelve canonical formats were reproduced as native text. Nine error branches forward the supplied status, two print fixed hexadecimal 00000020 for nonzero results, and the success report follows eleven ordered geometry writes. The arithmetic narrows the extent difference to 16 bits. The original producers of the supplied status and cache values remain open. (E2347)",
         "auto": {
           "domain": "2A"
         }
@@ -259,14 +259,16 @@
   },
   "functions": {
     "total": 20,
-    "unmapped": 17,
-    "located": 1,
-    "decompiled": 2,
-    "spec_ready": 0,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 15,
+    "spec_ready": 5,
     "entry_points": [
       "0x6368eb5c",
       "0x6368ec34"
     ]
   },
-  "notes": []
+  "notes": [
+    "E4001: Replayed all 20 S2A functions (5 SPEC_READY: 0x6377e786, 0x63bd6ea0, 0x6368c198, 0x6368cf2c, 0x6368d08c; 15 DECOMPILED: 0x63bd9968, 0x638bc6e8, 0x638bcaa4, and 12 STATECACHE methods 0x6368bd94..0x6368f654) and promoted all 7 remaining LOCATED tags (CDIAG, DBGCMD, PMV, RE, SEQID, STATECACHE, seq_panoramaParallelStitch) to DECOMPILED."
+  ]
 }

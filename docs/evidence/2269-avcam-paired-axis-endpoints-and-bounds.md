@@ -14,7 +14,7 @@ For each axis use destination extent `d`, count `n`, positive Q10 gain `g`, and 
 
 - If the fraction byte is nonzero, phase is `floor((floor(g/2)−512)/2)`; otherwise phase is zero.
 - If the step word is nonzero, start the span from `floor(g×n/2)` and subtract 256 for a selected half-size axis, or 512 otherwise. A zero step starts from zero. When fractions are disabled, clear the low ten bits of this result. Then add phase.
-- The two extent terms are `ceil((g×(ceil(d/2)×n−1)+phase)/1024)` and `ceil((g×(floor(d/2)×n−1)+span)/1024)`. The native helper multiplies both by four with half-size selected and by two otherwise. It adds origin to the first result and origin+1 to the second. The first endpoint is written as a halfword. The second field is the unsigned maximum of that narrowed first endpoint and the second calculation, then stored as a halfword.
+- The two extent terms are `ceil((g×(ceil(d/2)×n−1)+phase)/1024)` and `ceil((g×(floor(d/2)×n−1)+span)/1024)`. The native helper multiplies both by four with half-size selected and by two otherwise. It adds origin to the first result and origin+1 to the second. The first endpoint is written as a halfword. The second field is the unsigned maximum of the two full-width endpoint calculations, then stored as a halfword. [E2319](2319-avcam-axis-endpoints-and-packed-image-extents.md) verifies cases that distinguish the order of comparison and narrowing.
 
 The phase and span occupy words +0xc and +0x10. Endpoints occupy halfwords +0x1a and +0x1c. After these writes the finalizer initializes the first exponent byte to zero and the second to the low byte of `4−bias`. The three control bytes hold enable, target and bias in that order. When enabled, search from the second exponent through ten for the first value `e` whose power of two covers the product of the counts. If none qualifies, use eleven unless the starting exponent already exceeds ten. If `target−9 ≤ e`, the first exponent is `max(0,e−6)` and the second becomes the low byte of its old value plus `10−first−target+e`. The native return is three if the final first exponent exceeds four or the final second exceeds six, otherwise zero. Exponent writes use record byte +0x1f.
 
@@ -184,7 +184,7 @@ def endpoints(addr,dest,half,step,frac,count,gain,origin):
     other=origin+1+(4 if half else 2)*((gain*((dest//2)*count-1)+span+1023)//1024)
     partial=first&0xffff
     return [(addr+0xc,4,phase),(addr+0x10,4,span)],[
-        (addr+0x1a,2,partial),(addr+0x1c,2,max(partial,other)&0xffff)]
+        (addr+0x1a,2,partial),(addr+0x1c,2,max(first,other)&0xffff)]
 
 
 def finalize(ctrl,records):

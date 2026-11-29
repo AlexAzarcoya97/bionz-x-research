@@ -37,12 +37,12 @@ from tools.research.elf_symbols import read_symbols  # noqa: E402
 FW = ROOT / "firmware/extracted_a6400/firmware.tar_unpacked/0700_part_image/dev/nflasha15_unpacked"
 OUT = ROOT / "artifacts" / "analysis" / "wifisync-contracts"
 
-# Expected reference values (ILCE-6400 2.00 captured layout).
+# ILCE-6400 2.00 public-updater package (Sony CE Linux 8.2.5.7), pinned by the ilce_6400_8257 build.
 EXPECT = {
     "libmpr.so": {"size": 12740352, "fnv4096": 0x7A4ED0D1},
     "libInfraFsys.so": {"size": 411548, "fnv4096": 0x61E41F02},
 }
-# Live ILCE-6400 2.00 camera /usr/lib identities pinned by WiFiSync.mod.
+# Live ILCE-6400 2.00 camera (8.2.6.0) /usr/lib identities pinned by the default build.
 LIVE_EXPECT = {
     "libmpr.so": {"size": 12665872, "fnv4096": 0x409F7B77},
     "libInfraFsys.so": {"size": 411504, "fnv4096": 0xE1C5B626},
@@ -289,8 +289,9 @@ def build_manifest(fw_root: Path = FW) -> dict:
     mod_src = (ROOT / "mods/wifisync/wifisync_mod.c").read_text(encoding="utf-8")
     checks["mod_pins_mpr_prologue"] = "2d\\xe9\\xf0\\x41\\x0d\\x46\\x00\\xaf" in mod_src
     checks["mod_pins_fsys_open"] = "\\x2d\\xe9\\xf0\\x4f\\x89\\x46" in mod_src
-    checks["mod_pins_libmpr_len"] = str(LIVE_EXPECT["libmpr.so"]["size"]) in mod_src
-    checks["mod_pins_fsys_len"] = str(LIVE_EXPECT["libInfraFsys.so"]["size"]) in mod_src
+    builds = (EXPECT, LIVE_EXPECT)
+    checks["mod_pins_libmpr_len"] = all(str(e["libmpr.so"]["size"]) in mod_src for e in builds)
+    checks["mod_pins_fsys_len"] = all(str(e["libInfraFsys.so"]["size"]) in mod_src for e in builds)
 
     manifest = {
         "status": "wifisync_contracts_offline",
