@@ -26,7 +26,8 @@ im.elf (ILCE-6400 2.00)
 ```
 
 All writable state lives in the loader-allocated bss (`struct ws_mod_state`,
-307,624 bytes: `ws_server` + 256 KiB streaming buffer + Fsys table + flags).
+311,028 bytes: `ws_server` with its 1,250-byte delivered bitmap + 256 KiB
+streaming buffer + Fsys table + flags; page-aligned for the loader).
 Nothing is allocated from `im.elf`'s heap. The worker stack is a separate
 64 KiB `mmap2`.
 
@@ -95,10 +96,17 @@ still-file types, not a path, so the mod does not interpret its layout.
 * `/ack` is idempotent; a size/CRC mismatch returns `409` and keeps the
   watermark. The client acks only after `fsync` + atomic rename.
 * Each accepted `/ack` also sets the stem's bit in a 1,250-byte delivered
-  bitmap (DCF stems 0..9999). OFF saves it to `/tmp_bt/wifisync/delivered.bin`
-  with a magic and a key of the folder and prefix; with `folder=`, ON restores
-  it and stops using the `acked_index` high-water mark as a skip floor, so a
-  photo is skipped only if the phone acknowledged that photo (B17).
+  bitmap (DCF stems 0..9999); so does a duplicate `/ack` of a record the
+  watermark passed, when the ring still holds it and the size matches. OFF
+  saves it to `/tmp_bt/wifisync/delivered.bin` (magic, FNV-1a key of the
+  folder and the effective prefix, bitmap, CRC-32; 1,262 bytes). ON hands the
+  saved watermark, `acked_index` and the record to `ws_restore()`: with
+  `folder=` a valid record replaces the `acked_index` high-water mark as the
+  skip rule, so a photo is skipped only if the phone acknowledged that photo
+  (B17); without `folder=` the "new photos only" floor still applies.
+* Photos the full queue refused during the first sweep are walked by a
+  separate backfill cursor behind the watch window, after the window has been
+  offered each free slot.
 
 ## 6. Power state machine
 
