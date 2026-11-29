@@ -125,6 +125,9 @@ records = [
   "E1866",
   "E1865",
   "E1868",
+  "E1864",
+  "E1857",
+  "E1856",
   "E1841",
   "E1840",
   "E1839",
@@ -1113,6 +1116,8 @@ status = "verified-offline"
 text = "The still-JPEG quantizer uses six size thresholds, a signed delta and two counters before bounding the new value."
 evidence = ["E1855"]
 [[claim]]
+
+[[claim]]
 id = "C117"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1221,6 +1226,13 @@ entities = ["qemu.avcam-map", "qemu.handover"]
 status = "verified-offline"
 text = "entry(pre) starts the 0xF30A fill, then copies 0xcee64 bytes on work-DMA channel 6 of unit 0xF0102000 (channel registers at +0x100+0x20*ch, channels 8-15 on 0xF0103000). It polls DMA bit 6 per chunk and then fill bit 31, with no timeout, and issues no cache maintenance. Suspend ends av-cam's tasks and kernel objects through liro.ko services, resets malloc, zeroes BSS, restores 0x644d3380 from 0x645acf00 and recreates the static objects. Full replays with named service stubs cover every branch outcome."
 evidence = ["E1907", "E0640", "E0765"]
+
+[[claim]]
+id = "C130"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original calendar writer returns 19 and writes a terminated timestamp. Four original EXIF layouts produce complete 94-byte records under the documented locale and diagnostic-mask fixtures."
+evidence = ["E1864"]
 
 [[frontier]]
 id = "F01"

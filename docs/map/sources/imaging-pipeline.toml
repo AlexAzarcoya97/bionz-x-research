@@ -44,6 +44,11 @@ records = [
   "E1863",
   "E1862",
   "E1861",
+  "E1864",
+  "E1857",
+  "E1856",
+  "E1840",
+  "E1838",
   "E1837",
   "E1834",
   "E1810",
@@ -127,6 +132,7 @@ kind = "process"
 name = "YC coring output parameters"
 aliases = ["ModulateCoringSYNC", "ModulateCoringCAP", "CalcCoring"]
 summary = "The YC coring paths form two groups of output values and bound the halfword triples."
+
 [[entity]]
 id = "img.fc-exif-face"
 kind = "process"
@@ -493,6 +499,8 @@ status = "verified-offline"
 text = "Two YC coring paths copy band-dependent fields and sum partial values. Their caller orders two independent triples and caps them at 511."
 evidence = ["E1851"]
 [[claim]]
+
+[[claim]]
 id = "C42"
 entities = ["img.fc-exif-face"]
 status = "verified-offline"
@@ -545,6 +553,13 @@ entities = ["img.fc-exif-trailer"]
 status = "verified-offline"
 text = "Each of four FC wrappers produced a complete 390-byte EXIF record in the zero-face mode. Two original trailer writers cleared 296 bytes and wrote the zero count. All 48 calls returned 390."
 evidence = ["E1868"]
+
+[[claim]]
+id = "C46"
+entities = ["img.fc-exif-face"]
+status = "verified-offline"
+text = "The original calendar writer returns 19 and writes a terminated timestamp. Four original EXIF layouts produce complete 94-byte records under the documented locale and diagnostic-mask fixtures."
+evidence = ["E1864"]
 
 [[frontier]]
 id = "F01"

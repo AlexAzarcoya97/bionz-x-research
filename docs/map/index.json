@@ -822,6 +822,7 @@
       "anchor": "imaging-pipeline.md#img-yc-coring",
       "active_claims": [
         "C41"
+        "C36"
       ],
       "inactive_claims": []
     },
@@ -910,6 +911,8 @@
       "anchor": "imaging-pipeline.md#img-fc-exif-trailer",
       "active_claims": [
         "C50"
+        "C43",
+        "C46"
       ],
       "inactive_claims": []
     },
@@ -2047,6 +2050,9 @@
         "C201",
         "C202",
         "C203"
+        "C117",
+        "C118",
+        "C130"
       ],
       "inactive_claims": [
         "R06",
@@ -13083,6 +13089,12 @@
         "kind": "claim",
         "id": "C44",
         "file": "1858-avcam-yknee-histogram-blend-and-interpolation.md",
+    "E1864": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C46",
+        "file": "1864-avcam-fc-exif-calendar-and-full-records.md",
         "status": "verified-offline"
       },
       {
@@ -13206,6 +13218,8 @@
         "kind": "claim",
         "id": "C129",
         "file": "1868-avcam-fc-exif-zero-face-trailers.md",
+        "id": "C130",
+        "file": "1864-avcam-fc-exif-calendar-and-full-records.md",
         "status": "verified-offline"
       }
     ],
@@ -16925,6 +16939,7 @@
       "qemu-a6400"
     ],
     "1868-avcam-fc-exif-zero-face-trailers.md": [
+    "1864-avcam-fc-exif-calendar-and-full-records.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
