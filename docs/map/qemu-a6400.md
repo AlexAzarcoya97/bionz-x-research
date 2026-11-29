@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 443 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 444 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -469,6 +469,7 @@ Current knowledge:
 - **C333** `OFFLINE` The local zoom checker compares speed, drive and trigger in sequence. Two additional checkers reproduce the tele-macro and stabilization preferences. ([E2102](../evidence/2102-avcam-zoom-tele-macro-and-stabilization-preference-reports.md))
 - **C334** `OFFLINE` The focus-adjustment writer stores thirteen fields and the checker compares three. Its complete first reports and the independent defocus preference are verified on private records. ([E2103](../evidence/2103-avcam-focus-adjustment-fields-and-defocus-preference-reports.md))
 - **C335** `OFFLINE` The original coefficient correction uses a 512-entry exponential table and signed Q16 scaling. A negative wrapped difference or a unity factor writes status 6 and returns the original signed halfword. ([E2104](../evidence/2104-avcam-table-driven-photographic-coefficient-correction.md))
+- **C336** `OFFLINE` Two signed near-range comparisons share a report format. Their documented local stores and those of two other focus preference checkers are reproduced. ([E2105](../evidence/2105-avcam-focus-range-and-phase-preference-reports.md))
 
 Do not rely on:
 
@@ -490,7 +491,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (443 files)
+## Record index (444 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -938,4 +939,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2102](../evidence/2102-avcam-zoom-tele-macro-and-stabilization-preference-reports.md) |  | Native zoom, tele macro and stabilization preference reports |  | Membership verifies the original ID, odd writer and checker pointers and flag word in each primary record, with the same flags in the corrected index. Each six-byte policy row at `0x63f8683e + 6*(id-0x4000)` has the litt / Use Unicorn 2.1.4 and Capstone 5.0.7. Save the two Python blocks in `PACKET` and run from the repository root. Build a corrected stock index with `python -m tools.research.avcam_indexer build "$ORIL_IMAGE" --out artifact |
 | [E2103](../evidence/2103-avcam-focus-adjustment-fields-and-defocus-preference-reports.md) |  | Native focus adjustment and background-defocus preference diagnostics |  |  |
 | [E2104](../evidence/2104-avcam-table-driven-photographic-coefficient-correction.md) |  | Table-driven photographic coefficient correction and fallback status |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns one 88-byte prologue at `0x63b47c58` to S9R. E20 / Save both Python blocks in `PACKET`. Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Supply the two independent stock extractions and the corrected image-matched SQLite index. The membership script default |
+| [E2105](../evidence/2105-avcam-focus-range-and-phase-preference-reports.md) |  | Native AF range and phase-detection preference reports |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save the two Python blocks as `verify.py` and `membership.py` in `PACKET`. From the repository root, build a corrected index with `python -m tools.research.avcam_indexer build "$ORIL |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

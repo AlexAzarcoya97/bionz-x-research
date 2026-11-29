@@ -2449,7 +2449,8 @@
         "C332",
         "C333",
         "C334",
-        "C335"
+        "C335",
+        "C336"
       ],
       "inactive_claims": [
         "R06",
@@ -16695,6 +16696,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2105": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C336",
+        "file": "2105-avcam-focus-range-and-phase-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21200,6 +21210,9 @@
     ],
     "2104-avcam-table-driven-photographic-coefficient-correction.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2105-avcam-focus-range-and-phase-preference-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
