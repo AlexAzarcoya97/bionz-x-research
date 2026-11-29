@@ -2893,7 +2893,8 @@
         "C540",
         "C541",
         "C6000",
-        "C6001"
+        "C6001",
+        "C6002"
       ],
       "inactive_claims": [
         "R06",
@@ -20460,6 +20461,15 @@
         "status": "verified-offline"
       }
     ],
+    "E6002": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6002",
+        "file": "6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -25794,6 +25804,9 @@
       "qemu-a6400"
     ],
     "6001-avcam-2e-subblocks-actuator-sndrmc-original-replay.md": [
+      "qemu-a6400"
+    ],
+    "6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

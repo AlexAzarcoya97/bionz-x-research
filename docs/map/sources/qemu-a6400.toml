@@ -223,6 +223,7 @@ records = [
   "E2815",
   "E6000",
   "E6001",
+  "E6002",
   "E0761",
   "E0763",
   "E0762",
@@ -4733,3 +4734,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Bounded Unicorn 2.1.4 original-code replays with zero synthesized callee returns verify the dual-base 0xF3480000/0xF3580000 constructor 0x63a0388c and its 34-method posted-write/status/clock-reset bank 0x63d6a266..0x63d6a81c, all 69 sub-block leaves and the 64-bit scaled mode dispatcher of 0xF3C04000, the 3-channel actuator speed/brake block 0xF3C08000 (named ch2_CPUBrake and ch2_speed1..3 by .data descriptors 0x645361c8..0x64536204) across spans 0x6383a84c, 0x6383afd6 and 0x63851ab4, five [SndRMC] spans including the 51-case stream-type switch 0x636519e0, and EVF PS setter 0x63a9d32c, promoting 4 MMIO pages and 10 shard-2E functions to SPEC_READY."
 evidence = ["E6001"]
+
+[[claim]]
+id = "C6002"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounded Unicorn 2.1.4 original-code replays (VFP enabled, zero synthesized callee returns) execute all 111 sub-functions of the six AudioIp shard-2E spans (0x639e442a, 0x639e488e, 0x639e4d7e, 0x639e4e44, 0x639e54ce, 0x639e9e64), the 26 MMIO/state setters in 0x639e5980..0x639e5d64 and the pre-message boot init 0x639e8b78 across pages 0xF3420000..0xF3423000 (refining 0x639e4e44 +0x000=0/+0x004=0x83 and 0x639e4428's gains-pointer argument), plus posted-write/read wrappers on 0xF3405000 and 0xF3408000 and the 5 lens-ID sub-functions of 0x63856aa0, promoting 6 MMIO pages and 7 shard-2E functions to SPEC_READY."
+evidence = ["E6002"]

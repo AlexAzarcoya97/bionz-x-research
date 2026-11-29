@@ -141,8 +141,8 @@
       {
         "page": "0xf3405000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Wrapper 0x63d67018 moves r0 to r1, sets r0 = 0x5000 and branches to 0x63d66a44 (sub.w r0, r0, #0xcc00000, then the posted-write helper 0x639f04c4), so it stores its argument to 0xF3405000. Debug record 0x64555d44 {\"31\", \"pbl_fcs_trigger_mode\" (0x63f58031), 0x639f126d}: handler 0x639f126c passes 3 (BL at 0x639f1270), then the LDR at 0x639f1274 loads 0xF3405000 (literal 0x639f1280) for the word-range formatter 0x639f052c (count 1, BL at 0x639f1278). Non-debug writer: in the routine entered at 0x638e8da0 (LDR r3,[pc,#0x210] before the PUSH at 0x638e8da2 where Phase 0 starts it; Phase 0 call edge BL 0x638e8da0 at 0x639225b0 in 0x639220a0), when the word at 0x6433067c (load at 0x638e8ea0) is nonzero and byte +5 of the object at [r4+0x49fc] is zero, 0x638e8eb4..0x638e8ebc selects 3 if that word equals 2 and 1 otherwise, and the BL at 0x638e8ebe calls 0x63d67018. Phase 0 lists no other call edge to 0x63d67018, but a whole-image BL/B.W scan finds a third caller: the routine entered at 0x63d38378 (ADD.W r0/r1,#0x3f00 before the PUSH at 0x63d38380 where Phase 0 starts it; Phase 0 call edge BL 0x63d38378 at 0x6392c23e in function 0x6392c12c) calls 0x63c131a0 (BL at 0x63d38386), sets r0 = 1 (MOVS at 0x63d3838a) and tail-branches B.W 0x63d67018 at 0x63d38390, so it also stores 1 to 0xF3405000. No data word or PIC pair references 0x63d67018 or 0x63d67019 (whole-image scans). Not established: field layout beyond the stored values 1 and 3, the meaning of the selecting word, and readers. Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6002). Whole-image literal and MOVT scans confirm 0x639f1280 (0xF3405000) is the sole real literal load (0x63abd958 = 0xF34050A0 is a mid-instruction straddle; 0 MOVT #0xF340 sites). Wrapper 0x63d67018 moves r0 to r1, sets r0 = 0x5000 and branches to 0x63d66a44 (sub.w r0, r0, #0xcc00000 -> posted-write helper 0x639f04c4, writing [0xF3405000] and storing the readback word to *0x645ac92c = 0x6438d644). Debug record 0x64555d44 {\"31\", \"pbl_fcs_trigger_mode\" (0x63f58031), 0x639f126d}: handler 0x639f126c writes 3 via 0x63d67018 and passes (0xF3405000, 1) to formatter 0x639f052c. Non-debug callers of 0x63d67018: 0x638e8da0 (writes 3 when *0x6433067c == 2 else 1) and 0x63d38378 (tail-branches with 1). Replayed as original code in Unicorn with zero synthesized returns (E6002). Not established: register bit layout beyond values 1 and 3.",
         "auto": {
           "domain": "2E"
         }
@@ -150,8 +150,8 @@
       {
         "page": "0xf3408000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Wrapper 0x63d6702a stores its argument through 0x63d66a44 with r0 = 0x8000 (sub.w r0, r0, #0xcc00000 gives 0xF3408000; posted write 0x639f04c4); wrapper 0x63d67022 loads the same address through 0x63d66a3c. Debug record 0x64555d5c {\"33\", \"pbl_intbndl_set\" (0x63f58056), 0x639f1251}: handler 0x639f1250 passes 0xFFFFFFFF (mov.w r0, #-1 at 0x639f1252, BL at 0x639f1256), then the LDR at 0x639f125a loads 0xF3408000 (literal 0x639f1268) for the word-range formatter 0x639f052c (count 1). Record 0x64555d50 {\"32\", \"pbl_intbndl_get\" (0x63f58046), 0x63d66aeb}: handler 0x63d66aea calls 0x63d67022 (BL at 0x63d66aec) and returns 0, discarding the value. The call-edge index has no other caller of either wrapper. Not established: bit meanings and any non-debug access. Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6002). Whole-image literal and MOVT scans confirm 0x639f1268 (0xF3408000) is the sole real literal load (0x637e5888 and 0x63952a7c are mid-instruction straddles; 0 MOVT #0xF340 sites). Wrapper 0x63d6702a writes its argument to 0xF3408000 via 0x63d66a44 -> 0x639f04c4 (posted readback to 0x6438d644); wrapper 0x63d67022 reads 0xF3408000 via 0x63d66a3c -> 0x63d66a38. Debug record 0x64555d5c (\"pbl_intbndl_set\", 0x639f1250) writes 0xFFFFFFFF and passes (0xF3408000, 1) to 0x639f052c; record 0x64555d50 (\"pbl_intbndl_get\", 0x63d66aea) calls 0x63d67022 and returns 0. Replayed as original code in Unicorn with zero synthesized returns (E6002). Not established: bit meanings of intbndl.",
         "auto": {
           "domain": "2E"
         }
@@ -168,8 +168,8 @@
       {
         "page": "0xf3420000",
         "literal_loads": 2,
-        "state": "DECOMPILED",
-        "notes": "AudioIp DMA rings (E0700). Setters read (E2075): +0x000/+0x004/+0x008..+0x010, +0x400 bit 0, +0x410 bits 16/24 read, +0x800 = 1 and +0x810 = 1 (0x639e4780/0x639e4774), +0xC00 = 1, +0xC10/+0xC14 fields, +0xC20..+0xC54 (0xC50 = 6 in init 0x639e8b78, matching E0529); 0x639e9e64 not read. All loaders read incl. 0x639e9e64 (+0xC00 bit 0, +0xC50 bits 0..3); literal scan in E2810.",
+        "state": "SPEC_READY",
+        "notes": "AudioIp DMA rings (E0700). Setters read (E2075): +0x000/+0x004/+0x008..+0x010, +0x400 bit 0, +0x410 bits 16/24 read, +0x800 = 1 and +0x810 = 1 (0x639e4780/0x639e4774), +0xC00 = 1, +0xC10/+0xC14 fields, +0xC20..+0xC54 (+0xC50 = 6 in init 0x639e8b78, matching E0529); plus 0x639e9e64 (+0xC00 bit 0, +0xC50 bits 0..3; E2810 literal scan + E6002 MOVT #0xF342 scan: 0 hits). All setters/getters in 0x639e442a, 0x639e5980..0x639e5d64, 0x639e9e64 and pre-message boot init 0x639e8b78 replayed as original code in Unicorn with zero synthesized callee returns (E6002).",
         "auto": {
           "domain": "2E"
         }
@@ -177,8 +177,8 @@
       {
         "page": "0xf3421000",
         "literal_loads": 2,
-        "state": "DECOMPILED",
-        "notes": "AudioIp DMA rings (E0700). Register setters/getters in 0x639e9e64 (E2810): +0xC00/+0xC04/+0xC0C/+0xC18 = arg, +0xC08/+0xC2C bit 0, +0xC30 bits 0..7, +0xC60 bits 0/16, reads +0xC14, +0xC1C&3, +0xC34&7; all loaders read (E2810 literal scan); per-channel window 0xF3421000+ch*0x400 (E2075) not covered.",
+        "state": "SPEC_READY",
+        "notes": "AudioIp DMA rings / system-sound player (E0700). Register setters/getters in 0x639e9e64 (E2810): +0xC00/+0xC04/+0xC0C/+0xC18 = arg, +0xC08/+0xC2C bit 0, +0xC30 bits 0..7, +0xC60 bits 0/16, reads +0xC14, +0xC1C&3, +0xC34&7; plus per-channel accessors 0x639e466c/0x639e467c on 0xF3421000 + ch*0x400 + off (E2075). Whole-image literal + MOVT #0xF342 scan (0 hits) and bounded Unicorn original-code replay across 0x639e9e64 (including UPDATE_SP -> 0x63d639cc) and 0x639e466c/0x639e467c (ch 0..3) with zero synthesized callee returns (E6002).",
         "auto": {
           "domain": "2E"
         }
@@ -186,8 +186,8 @@
       {
         "page": "0xf3422000",
         "literal_loads": 76,
-        "state": "DECOMPILED",
-        "notes": "AudioIp DMA rings (E0700). Configuration writer 0x639e4e44 decoded (E2030): about 150 registers from a 9-word record at 0x6438932c and the byte block at *0x64389320, incl. signed coefficient bank A (9 regs, list 0x63e2b570) and bank B (11 regs, list 0x63e2b418), +0x000 = 0 then 0x83. Remaining writers 0x639e442a, 0x639e488e, 0x639e5982 read (E2075): coefficient updates via 0x639e4820, adj setter 0x639e4c58, +0x2400 setup 0x639e5d18 (+0x444 = 0xF30C000C), +0xC00/+0xC04/+0xC10/+0xC14 field setters; all index writers read; plus 0x639e9e64 setters +0xC00 bit 4 and +0xC08 bit 0, which the index mmio_ref omits (E2810 literal scan: no other loaders)",
+        "state": "SPEC_READY",
+        "notes": "AudioIp DMA rings / DSP filter block (E0700). Configuration writer 0x639e4e44 (E2030, E6002): ~150 registers from 9-word record at 0x6438932c and adj block at *0x64389320, incl. signed bank A (9 regs, 0x63e2b570) and bank B (11 regs, 0x63e2b418), +0x000 = 0 and +0x004 = 0x83 (corrected by Unicorn replay in E6002 at 0x639e5350..0x639e5358). Remaining writers 0x639e442a, 0x639e488e (VFP curve 0x639e4888/0x639e4820 + adj setter 0x639e4c58), 0x639e4d7e, 0x639e54ce, 0x639e5980..0x639e5d64 (+0x400..+0x444 = 0xF30C000C in 0x639e5d18) and 0x639e9e64 (+0xC00 bit 4, +0xC08 bit 0) all replayed as original code in Unicorn with VFP enabled and zero synthesized callee returns; 0 MOVT #0xF342 sites (E2810, E6002).",
         "auto": {
           "domain": "2E"
         }
@@ -195,8 +195,8 @@
       {
         "page": "0xf3423000",
         "literal_loads": 7,
-        "state": "DECOMPILED",
-        "notes": "AudioIp DMA rings (E0700). Setters read (E2075): +0x000 byte and +0x00C..+0x05C halfwords from a table (0x639e454c), +0x004/+0x008 = 0/1, +0xC00..+0xC28 = argument; 0x639e9e64 not read. Also 0x639e9e64 (E2810): +0x400 11-field packer, +0x800..+0x83C bits 0..13, +0x900/+0x904/+0x908 fields, +0xC0C/+0xC14/+0xC20 bit 0; all loaders read (E2810 literal scan).",
+        "state": "SPEC_READY",
+        "notes": "AudioIp DMA rings / IIR block (E0700). Setters in 0x639e442a (E2075): +0x000 byte and +0x00C..+0x05C 21 halfwords from table (0x639e454c), +0x004/+0x008 = 0/1, +0xC00..+0xC28 = argument; and in 0x639e9e64 (E2810): +0x400 11-field packer 0x639ea300 (defaults 0x639ea428), +0x800..+0x83C bits 0..13, +0x900/+0x904/+0x908 fields, +0xC0C/+0xC14/+0xC20 bit 0. Whole-image literal + MOVT #0xF342 scan (0 hits) and bounded Unicorn original-code replay across all setters/getters and boot init 0x639e8b78 with zero synthesized callee returns (E6002).",
         "auto": {
           "domain": "2E"
         }
@@ -413,10 +413,10 @@
   },
   "functions": {
     "total": 50,
-    "unmapped": 22,
+    "unmapped": 21,
     "located": 2,
-    "decompiled": 10,
-    "spec_ready": 16,
+    "decompiled": 4,
+    "spec_ready": 23,
     "entry_points": [
       "0x639e4e44",
       "0x639e92f8",
