@@ -618,6 +618,7 @@ records = [
   "E2279",
   "E2280",
   "E2281",
+  "E2282",
 ]
 
 [[entity]]
@@ -4391,6 +4392,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The two uppercase ASTRA reports independently select a crop value or the processing-flow label. The stock formatter reproduces both complete strings on the a6400."
 evidence = ["E2281"]
+
+[[claim]]
+id = "C513"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The still-image record checks two file-format values and the MakerNote pointer before selecting preparation, a report operand, or a direct bypass."
+evidence = ["E2282"]
 
 [[frontier]]
 id = "F01"

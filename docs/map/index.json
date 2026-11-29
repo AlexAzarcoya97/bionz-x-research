@@ -2822,7 +2822,8 @@
         "C509",
         "C510",
         "C511",
-        "C512"
+        "C512",
+        "C513"
       ],
       "inactive_claims": [
         "R06",
@@ -19714,6 +19715,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2282": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C513",
+        "file": "2282-avcam-still-makernote-format-and-presence.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -25039,6 +25049,9 @@
     ],
     "2281-avcam-astra-crop-selector-and-flow-label.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2282-avcam-still-makernote-format-and-presence.md": [
       "qemu-a6400"
     ],
     "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [

@@ -536,6 +536,7 @@ snapshot or its recorded test count.
 | [E2279](2279-avcam-optical-fit-indexed-sample-readers.md) | 2026-11-29 | Optical fit coordinate and response sample readers |
 | [E2280](2280-avcam-complete-packed-color-endpoint-pairs.md) | 2026-11-29 | Complete packed color endpoint pairs |
 | [E2281](2281-avcam-astra-crop-selector-and-flow-label.md) | 2026-11-29 | Original ASTRA crop selector and processing-flow label |
+| [E2282](2282-avcam-still-makernote-format-and-presence.md) | 2026-11-29 | Still-image MakerNote format decision |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
