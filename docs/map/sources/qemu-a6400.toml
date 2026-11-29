@@ -459,6 +459,7 @@ records = [
   "E2131",
   "E2132",
   "E2133",
+  "E2134",
 ]
 
 [[entity]]
@@ -3140,6 +3141,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "An original metering function selects four sources. Both calculated routes use stock logarithm tables, while two fallback routes preserve a full word."
 evidence = ["E2133"]
+
+[[claim]]
+id = "C365"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The two subject-calculation reports render their original finite-value text. Both compare their source name with 100 stock entries before reporting the fallback index 65535 and the original line number."
+evidence = ["E2134"]
 
 [[frontier]]
 id = "F01"
