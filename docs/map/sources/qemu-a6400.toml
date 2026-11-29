@@ -334,6 +334,7 @@ records = [
   "E2001",
   "E0790",
   "E2066",
+  "E2072",
 ]
 
 [[entity]]
@@ -2140,6 +2141,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Six original photographic preference writers use separate words. All 720 writer permutations preserve their independent settings, and the stock formatter reproduces each full-word mismatch report."
 evidence = ["E2066"]
+
+[[claim]]
+id = "C303"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "High-speed recording time and movie recording mode have separate saved words. Their original writers and marker-one checkers preserve values and produce distinct complete reports."
+evidence = ["E2072"]
 
 [[frontier]]
 id = "F01"

@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 346 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 347 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -372,6 +372,7 @@ Current knowledge:
 - **C229** `OFFLINE` A local Astra window stages ten geometry halfwords and a marker before native 4:3 correction and Q10 scaling. A separate prepared window transfers fourteen result fields. The outer return remains open. ([E1998](../evidence/1998-avcam-astra-output-size-and-geometry-transfer.md))
 - **C232** `OFFLINE` Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch. ([E2001](../evidence/2001-avcam-panorama-callback-registration-and-consumers.md))
 - **C297** `OFFLINE` Six original photographic preference writers use separate words. All 720 writer permutations preserve their independent settings, and the stock formatter reproduces each full-word mismatch report. ([E2066](../evidence/2066-avcam-capture-and-scene-preference-reports.md))
+- **C303** `OFFLINE` High-speed recording time and movie recording mode have separate saved words. Their original writers and marker-one checkers preserve values and produce distinct complete reports. ([E2072](../evidence/2072-avcam-high-speed-recording-time-and-mode-preferences.md))
 
 Do not rely on:
 
@@ -393,7 +394,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (346 files)
+## Record index (347 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -744,4 +745,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2004](../evidence/2004-avcam-colour-matrix-derived-gains.md) |  | Three gains derived from a color matrix |  | owned by `0x63ae8b02`. The corrected index lists one 310-byte S9R / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock |
 | [E2030](../evidence/2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | `av-cam.bin` shard 2E: the AudioIp `0xF3422000` configuration writer `0x639e4e44` |  |  |
 | [E2066](../evidence/2066-avcam-capture-and-scene-preference-reports.md) |  | Capture and scene preference diagnostics |  |  |
+| [E2072](../evidence/2072-avcam-high-speed-recording-time-and-mode-preferences.md) |  | Native recording time and mode preference diagnostics |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

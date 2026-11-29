@@ -2288,7 +2288,8 @@
         "C235",
         "C229",
         "C232",
-        "C297"
+        "C297",
+        "C303"
       ],
       "inactive_claims": [
         "R06",
@@ -15311,6 +15312,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2072": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C303",
+        "file": "2072-avcam-high-speed-recording-time-and-mode-preferences.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19475,6 +19485,9 @@
       "qemu-a6400"
     ],
     "2066-avcam-capture-and-scene-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2072-avcam-high-speed-recording-time-and-mode-preferences.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
