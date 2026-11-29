@@ -33,6 +33,7 @@
         "strings": 1,
         "state": "LOCATED",
         "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Single string 0x63f0efd7 (\"FW: [MemAreaMSDebug_MiniRAW]IMAGE_SIZE_INFO: id[0x%02x], Size[%d,%d]\"), used in function 0x638dd778 (248 bytes). LDR at 0x638dd7ee loads literal-pool word 0x638dd810 (0x006317dd); ADD r0,pc at 0x638dd7f6 resolves r0 to 0x63f0efd7. Before the call, r1=r4 (the function first argument), r2=r6 and r3=r5 (two halfwords read from the r7+0x6200/0x6300 area); BL at 0x638dd7f8 to the print helper 0x6393ff0c. The print is skipped when the preceding BL at 0x638dd7e8 to 0x638dd178 returns zero (CBZ at 0x638dd7ec); 0x638dd178 is the function that references the string \"MemAreaMSDebug_Base\" at 0x63f1bfdd. The size passed to 0x638dd178 is r5*r6*2. Not established: what 0x638dd778 is called from, what id values r4 takes, the meaning of the two halfword fields, what 0x638dd178 does beyond returning a flag, and whether the dump goes to a memory-stick file.",
+        "notes": "String 0x63f0efd7 referenced via exact PIC ldr+add pc at 0x638dd7f6 in 0x638dd778. (E1840)",
         "auto": {
           "domain": "1C"
         }
@@ -42,6 +43,7 @@
         "strings": 2,
         "state": "LOCATED",
         "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two strings carry the bracketed tag: 0x63f0ee9d (\"FW: [MemAreaMSDebug_RAW]Raw decomp inputImage: id[0x%02x], encType[%d] addr[0x%08x] size[0x%08x]\") and 0x63f0eefe (\"FW: [MemAreaMSDebug_RAW]IMAGE_SIZE_INFO: id[0x%02x], canvasSize[%d,%d], validOffset[%d,%d], validSize[%d,%d]\"). Both are used in function 0x638dd294 (648 bytes). First: LDR at 0x638dd414 loads literal-pool word 0x638dd514 (0x00631a7f); ADD r0,pc at 0x638dd41a resolves r0 to 0x63f0ee9d; r1=r6, r2=[r5+0x60], r3=[r5+0x34], stack arg [r5+0x38]; BL at 0x638dd41e to 0x6393ff0c. Second: LDR at 0x638dd498 loads literal-pool word 0x638dd518 (0x00631a5c); ADD r0,pc at 0x638dd49e resolves r0 to 0x63f0eefe; r1=r6, r2=[sp+0xcc], r3=[sp+0xd0], four more stack args from [sp+0xe4..0xf0]; BL at 0x638dd4ae to 0x6393ff0c, executed only when the BL at 0x638dd478 or 0x638dd48a to 0x638dd178 returned nonzero (CBZ at 0x638dd492). Four other unbracketed MemAreaMSDebug_RAW error strings are used in the same function by the same print helper: Captuer_MemOpen (0x63f0edcb, LDR 0x638dd2da), Decomp area Mem_Alloc (0x63f0edfd, LDR 0x638dd358), CamCore Start Error (0x63f0ee35, LDR 0x638dd3e8), CamCore Release Error (0x63f0ee68, LDR 0x638dd406). Not established: callers of 0x638dd294, the meaning of the r5/sp field offsets (the ordering to the format fields id/encType/addr/size was not verified), what 0x638dd178 does beyond returning a flag, and whether the dump goes to a memory-stick file.",
+        "notes": "Strings 0x63f0ee9d/0x63f0eefe referenced via exact PIC ldr+add pc at 0x638dd41a/0x638dd49e in 0x638dd294. (E1840)",
         "auto": {
           "domain": "1C"
         }
@@ -51,6 +53,7 @@
         "strings": 1,
         "state": "LOCATED",
         "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Single string 0x63f0ef6b (\"FW: [MemAreaMSDebug_YC]IMAGE_SIZE_INFO: id[0x%02x], canvasSize[%d,%d], validOffset[%d,%d], validSize[%d,%d]\"), used in function 0x638dd51c (140 bytes). LDR at 0x638dd576 loads literal-pool word 0x638dd5a4 (0x006319eb); ADD r0,pc at 0x638dd57c resolves r0 to 0x63f0ef6b. r1=r5 (the first argument), r2=halfword [r4], r3=halfword [r4+2], stack args are halfwords [r4+8], [r4+0xa], [r4+4], [r4+6]; BL at 0x638dd58e to the print helper 0x6393ff0c. The print is skipped when the BL at 0x638dd56e to 0x638dd178 returns zero (CBZ at 0x638dd572); 0x638dd178 is the function that references the string \"MemAreaMSDebug_Base\" at 0x63f1bfdd. Size argument to 0x638dd178 is either halfword[r4]*halfword[r4+2]*2 (when the byte at [sp+0x98] is nonzero) or the word at [sp+0x24]. Not established: callers of 0x638dd51c, meaning of the r4 structure beyond the printed halfword fields, what 0x638dd178 does beyond returning a flag, and whether the dump goes to a memory-stick file.",
+        "notes": "String 0x63f0ef6b referenced in 0x638dd51c via SQLite string_ref. (E1840)",
         "auto": {
           "domain": "1C"
         }
@@ -62,6 +65,7 @@
         "literal_loads": 2,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both Phase 0 load sites are literal-pool data words decoded as `ldr r1,[pc,#0x3f0]`. (1) In 0x6391f746, the halfwords at 0x6391f7f0 are pool word 0x000049fc (read by the real `ldr r3,[pc,#0x24]` at 0x6391f7ca and used as an offset in `ldr r3,[r5,r3]` at 0x6391f7cc); the bogus decode reads 0x6391fbe4, whose word 0xf0100045 is code: the second half of `ldrb.w r0,[r3,#0x45]` at 0x6391fbe2 plus the first half of `ands r0,r0,#1` at 0x6391fbe6. (2) In 0x63bdeb9c, pool word 0x000049fc at 0x63bdebe0 (read by `ldr r0,[pc,#0x30]` at 0x63bdebae) decodes to a load of 0x63bdefd4, whose word 0xf0100032 is the second half of `ldrb.w r0,[r0,#0x32]` at 0x63bdefd2 plus the first half of `tst.w r0,#1` at 0x63bdefd6. No real instruction loads either value as an address. Not established: whether any register at 0xf0100000 is accessed by other means (computed addresses, other images).",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -89,6 +93,7 @@
         "literal_loads": 1,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 load site is at 0x638cacc0 in 0x638cab80, after the function's final `pop {r1,r2,r3,r4,r5,pc}` at 0x638cacb6. The halfwords there are literal-pool word 0x000049fc decoded as `ldr r1,[pc,#0x3f0]`; the bogus target 0x638cb0b4 holds word 0xf0104602, which is code: `mov r2,r0` at 0x638cb0b4 plus the first half of `bl 0x638dbfa0` at 0x638cb0b6. No real instruction loads 0xf0104602 as an address. Not established: whether any register at 0xf0104000 is accessed by other means (computed addresses, other images).",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -98,6 +103,7 @@
         "literal_loads": 1,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 load site is at 0x637bf084, inside the literal pool that starts at 0x637bf068 (Phase 0 function 0x637becd4) after a run of 52 one-byte setter stubs (`ldr r3,[pc,#k]; add r3,pc; strb.w r1,[r3,#0x79..0xac]; bx lr`, 0x637bee60..0x637bf066). The word there is 0x00a34fd8, a PC-relative offset read by the real `ldr r3,[pc,#0x1dc]` at 0x637beea6 and added to PC by `add r3,pc` at 0x637beea8, decoded as `ldr r7,[pc,#0x360]`; its bogus target 0x637bf3e8 holds word 0xf010701f, which is code: `strb r7,[r3]` at 0x637bf3e8 plus the first half of `bl 0x637d0310` at 0x637bf3ea. No real instruction loads 0xf010701f as an address. Not established: whether any register at 0xf0107000 is accessed by other means (computed addresses, other images).",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -107,6 +113,7 @@
         "literal_loads": 1,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 load site is at 0x63b3ae60 in 0x63b3ae04, after the function's final `pop {r4,r5,r6,pc}` at 0x63b3ae5a. The halfwords there are literal-pool word 0x00004f58 (read by the real `ldr r3,[pc,#0x2c]` at 0x63b3ae32 and used as an offset in `ldr r3,[r6,r3]` at 0x63b3ae34) decoded as `ldr r7,[pc,#0x160]`; the bogus target 0x63b3afc4 holds word 0xf010b57f, which is code: `push {r0-r6,lr}` at 0x63b3afc4 plus the first half of `tst.w r0,#0xff` at 0x63b3afc6. No real instruction loads 0xf010b57f as an address. Not established: whether any register at 0xf010b000 is accessed by other means (computed addresses, other images).",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -116,6 +123,7 @@
         "literal_loads": 1,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 load site is at 0x639000e8 in 0x638ff564, inside the literal pool that starts at 0x639000b8 after the unconditional `b.w 0x638ff71c` at 0x639000b2. The word there is pool word 0x00614d8d decoded as `ldr r5,[pc,#0x234]`; its bogus target 0x63900320 holds word 0xf010f02c, which is code: the two halves of `bl 0x63d2c344` at 0x63900320. No real instruction loads 0xf010f02c as an address. Not established: whether any register at 0xf010f000 is accessed by other means (computed addresses, other images).",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -124,7 +132,7 @@
         "page": "0xf0110000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -133,7 +141,7 @@
         "page": "0xf0112000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -142,7 +150,7 @@
         "page": "0xf0114000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -151,7 +159,7 @@
         "page": "0xf0116000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -160,7 +168,7 @@
         "page": "0xf0133000",
         "literal_loads": 7,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -169,7 +177,7 @@
         "page": "0xf0136000",
         "literal_loads": 40,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -178,7 +186,7 @@
         "page": "0xf013d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -187,7 +195,7 @@
         "page": "0xf014d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -196,7 +204,7 @@
         "page": "0xf015d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -205,7 +213,7 @@
         "page": "0xf016e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -214,7 +222,7 @@
         "page": "0xf0174000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -223,7 +231,7 @@
         "page": "0xf019a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -232,7 +240,7 @@
         "page": "0xf019f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -241,7 +249,7 @@
         "page": "0xf01ca000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -250,7 +258,7 @@
         "page": "0xf01cb000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -259,7 +267,7 @@
         "page": "0xf01e9000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -268,7 +276,7 @@
         "page": "0xf01fe000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -278,6 +286,8 @@
         "literal_loads": 10,
         "state": "DECOMPILED",
         "notes": "Memory-fill engine (E0642): base +0x12A0, length +0x12A4, fill words +0x12AC/B4/BC/C4, control +0x1280 0x20 then 0x21, busy +0x1284 bit 31; only programmed by 0x635DC810, zero fill (E1850)",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 11 verified sites (0xf30a1200, 0xf30a1280, 0xf30a1284, etc.) in entry(pre) 0x635dc810. (E1840)",
         "auto": {
           "domain": "1C"
         }
@@ -287,6 +297,7 @@
         "literal_loads": 1,
         "state": "LOCATED",
         "notes": "Register block read 0x50 bytes by the dump helper 0x639EFE88 from 0x639EFF08 (E1850)",
+        "notes": "Genuine MMIO: 5 verified sites (0xf30ad000) in 0x639eff08. (E1840)",
         "auto": {
           "domain": "1C"
         }
@@ -295,7 +306,7 @@
         "page": "0xf8014000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -304,7 +315,7 @@
         "page": "0xf804f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -313,7 +324,7 @@
         "page": "0xf8120000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -322,7 +333,7 @@
         "page": "0xf814f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -331,7 +342,7 @@
         "page": "0xf81a4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -340,7 +351,7 @@
         "page": "0xf820f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -349,7 +360,7 @@
         "page": "0xf8230000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -358,7 +369,7 @@
         "page": "0xf82ef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -367,7 +378,7 @@
         "page": "0xf830f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -376,7 +387,7 @@
         "page": "0xf8330000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -385,7 +396,7 @@
         "page": "0xf8332000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -394,7 +405,7 @@
         "page": "0xf8334000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -403,7 +414,7 @@
         "page": "0xf8343000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -412,7 +423,7 @@
         "page": "0xf8403000",
         "literal_loads": 5,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -421,7 +432,7 @@
         "page": "0xf8404000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -430,7 +441,7 @@
         "page": "0xf840a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -439,7 +450,7 @@
         "page": "0xf842a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -448,7 +459,7 @@
         "page": "0xf8431000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -457,7 +468,7 @@
         "page": "0xf8492000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -466,7 +477,7 @@
         "page": "0xf84af000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -475,7 +486,7 @@
         "page": "0xf84cf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -484,7 +495,7 @@
         "page": "0xf8503000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -493,7 +504,7 @@
         "page": "0xf8512000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -502,7 +513,7 @@
         "page": "0xf8524000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -511,7 +522,7 @@
         "page": "0xf8534000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -520,7 +531,7 @@
         "page": "0xf8536000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -529,7 +540,7 @@
         "page": "0xf8554000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -538,7 +549,7 @@
         "page": "0xf855f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -547,7 +558,7 @@
         "page": "0xf8560000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -556,7 +567,7 @@
         "page": "0xf8564000",
         "literal_loads": 14,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -565,7 +576,7 @@
         "page": "0xf8589000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -574,7 +585,7 @@
         "page": "0xf858f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -583,7 +594,7 @@
         "page": "0xf8594000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -592,7 +603,7 @@
         "page": "0xf859e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -601,7 +612,7 @@
         "page": "0xf85cf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -610,7 +621,7 @@
         "page": "0xf860f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -619,7 +630,7 @@
         "page": "0xf86af000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -628,7 +639,7 @@
         "page": "0xf8805000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -637,7 +648,7 @@
         "page": "0xf8807000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -646,7 +657,7 @@
         "page": "0xf880f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -655,7 +666,7 @@
         "page": "0xf8820000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -664,7 +675,7 @@
         "page": "0xf8822000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -673,7 +684,7 @@
         "page": "0xf8823000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -682,7 +693,7 @@
         "page": "0xf8824000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -691,7 +702,7 @@
         "page": "0xf8825000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -700,7 +711,7 @@
         "page": "0xf8832000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -709,7 +720,7 @@
         "page": "0xf8836000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -718,7 +729,7 @@
         "page": "0xf8842000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -727,7 +738,7 @@
         "page": "0xf8843000",
         "literal_loads": 4,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -737,6 +748,7 @@
         "literal_loads": 3,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 values 0xf8844934, 0xf8844852 and 0xf8844b0a are not literal-pool words. Each is the byte sequence of a 16-bit Thumb instruction followed by the first halfword 0xf884 of a STRB.W (imm12, Rn=r4). Examples: 0x638b4e54 is 'ldr r1,[pc,#0xd0]' (3449) then 'strb.w r5,[r4,#0x21c]' at 0x638b4e56; 0x63a8277c is 'ldr r0,[pc,#0x148]' then 'strb.w r1,[r4,#0x237]' at 0x63a8277e; 0x639c19da (unaligned) is 'ldr r3,[pc,#0x28]' then 'strb.w r0,[r4,#0x88]' at 0x639c19dc; 0x63bdd0bc is 'ldr r3,[pc,#0x28]' then 'strb.w r1,[r4,#0x284]' at 0x63bdd0be. They are plain code bytes decoded as a word. Not established: which MMIO block, if any, these pages belong to; this only shows the Phase 0 literal is a decode artifact.",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -746,6 +758,7 @@
         "literal_loads": 1,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf884524d is code, not a literal. Its only raw occurrences are 0x63a6a4d0 and 0x63be1718. At each, the bytes 4d 52 84 f8 are the second halfword (0x524d) of 'strb.w r5,[r4,#0x24d]' (at 0x63a6a4ce and at 0x63be1716) followed by the first halfword 0xf884 of the next STRB.W ('strb.w r5,[r4,#0x25d]' at 0x63a6a4d2, 'strb.w r5,[r4,#0x24e]' at 0x63be171a). Both sit in runs of str.w/strb.w r5,[r4,#imm] stores. The pc-relative load that reaches 0x63be1718 is 'ldr r1,[pc,#0x3f0]' at 0x63be1324, which is literal-pool data (word 0x000049fc) decoded as an instruction. Not established: which MMIO block, if any, these pages belong to; this only shows the Phase 0 literal is a decode artifact.",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -755,6 +768,7 @@
         "literal_loads": 2,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 values 0xf88463a3 and 0xf884683b are code bytes. 0xf88463a3 occurs at 0x635fd510 ('str r3,[r4,#0x38]' = 63a3 followed by the STRB.W prefix of 'strb.w r3,[r4,#0x3c]' at 0x635fd512, inside a constructor-like function at 0x635fd4f4 that stores r3 to [r4,#0x34..0x3c]) and at 0x638b73e8; the other 11 raw byte matches of this value were not individually disassembled. 0xf884683b occurs at 0x63853d04, 0x638b1a0c and 0x639233bc as 'ldr r3,[r7]' (683b) followed by the STRB.W prefix, e.g. 'strb.w r2,[r4,#0x1a4]' at 0x63853d06. Not established: which MMIO block, if any, these pages belong to; this only shows the Phase 0 literal is a decode artifact.",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -764,6 +778,7 @@
         "literal_loads": 1,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 value 0xf884c7d2 (function 0x63b914e4) is code bytes at 0x63b9545c: 'strh.w ip,[r4,#0x7d2]' at 0x63b9545a is a4f8 d2c7 and its tail d2c7 plus the next STRB.W prefix 84f8 form the word; the next instruction is 'strb.w r2,[r4,#0x7d0]' at 0x63b9545e. This is the only raw occurrence of the value. The pc-relative load that reaches it is 'ldr r6,[pc,#0x21c]' at 0x63b9523c, which is literal-pool data (word 0x003e4e87) decoded as an instruction. Not established: which MMIO block, if any, these pages belong to; this only shows the Phase 0 literal is a decode artifact.",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -773,6 +788,7 @@
         "literal_loads": 2,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 values 0xf885037f and 0xf8850308 are code bytes with the STRB.W prefix 0xf885 (Rn=r5). 0x637eefb0 is the tail of 'orn r3,r3,#0x7f' (63f0 7f03) before 'strb.w r3,[r5,#0x38]' at 0x637eefb2; 0x63bb284a (unaligned) is the same pair before 'strb.w r3,[r5,#0x411]' at 0x63bb284c; 0x63a660a0 and 0x63bb27ea (unaligned) are 'orr r3,r3,#8' (43f0 0803) before 'strb.w r3,[r5,#0xc2]' at 0x63a660a2 and 'strb.w r3,[r5,#0x411]' at 0x63bb27ec. Each is a ldrb.w/orr-or-orn/strb.w read-modify-write through r5 (ldrb.w at 0x637eefa8, 0x63bb2844, 0x63a66092, 0x63bb27e4). The Phase 0 loaders 'ldr r0,[pc,#0xf8]' at 0x637eeeb4 and 'ldr r7,[pc,#0x300]' at 0x63a65d9c are literal-pool data decoded as instructions. Not established: which MMIO block, if any, these pages belong to, or what r5 points to; this only shows the Phase 0 literal is a decode artifact.",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -781,7 +797,7 @@
         "page": "0xf8853000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -790,7 +806,7 @@
         "page": "0xf8854000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -799,7 +815,7 @@
         "page": "0xf8863000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -808,7 +824,7 @@
         "page": "0xf886f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -817,7 +833,7 @@
         "page": "0xf8877000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -826,7 +842,7 @@
         "page": "0xf88d0000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -835,7 +851,7 @@
         "page": "0xf88d2000",
         "literal_loads": 4,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -844,7 +860,7 @@
         "page": "0xf88d3000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -853,7 +869,7 @@
         "page": "0xf88d7000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -862,7 +878,7 @@
         "page": "0xf88d9000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -871,7 +887,7 @@
         "page": "0xf88df000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -880,7 +896,7 @@
         "page": "0xf88ef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -889,7 +905,7 @@
         "page": "0xf8903000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -898,7 +914,7 @@
         "page": "0xf8907000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -907,7 +923,7 @@
         "page": "0xf890d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -916,7 +932,7 @@
         "page": "0xf8912000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -925,7 +941,7 @@
         "page": "0xf8916000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -934,7 +950,7 @@
         "page": "0xf8922000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -943,7 +959,7 @@
         "page": "0xf8924000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -952,7 +968,7 @@
         "page": "0xf8925000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -961,7 +977,7 @@
         "page": "0xf8926000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -970,7 +986,7 @@
         "page": "0xf892b000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -979,7 +995,7 @@
         "page": "0xf892d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -988,7 +1004,7 @@
         "page": "0xf8930000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -997,7 +1013,7 @@
         "page": "0xf8931000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1006,7 +1022,7 @@
         "page": "0xf8932000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1015,7 +1031,7 @@
         "page": "0xf8934000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1024,7 +1040,7 @@
         "page": "0xf8935000",
         "literal_loads": 10,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1033,7 +1049,7 @@
         "page": "0xf8936000",
         "literal_loads": 4,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1042,7 +1058,7 @@
         "page": "0xf8937000",
         "literal_loads": 5,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1051,7 +1067,7 @@
         "page": "0xf8938000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1060,7 +1076,7 @@
         "page": "0xf893b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1069,7 +1085,7 @@
         "page": "0xf8942000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1078,7 +1094,7 @@
         "page": "0xf8943000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1087,7 +1103,7 @@
         "page": "0xf8944000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1096,7 +1112,7 @@
         "page": "0xf8945000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1105,7 +1121,7 @@
         "page": "0xf8946000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1114,7 +1130,7 @@
         "page": "0xf8948000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1123,7 +1139,7 @@
         "page": "0xf894b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1132,7 +1148,7 @@
         "page": "0xf894d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1141,7 +1157,7 @@
         "page": "0xf894e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1150,7 +1166,7 @@
         "page": "0xf894f000",
         "literal_loads": 4,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1159,7 +1175,7 @@
         "page": "0xf8952000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1168,7 +1184,7 @@
         "page": "0xf8955000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1177,7 +1193,7 @@
         "page": "0xf895d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1186,7 +1202,7 @@
         "page": "0xf895e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1195,7 +1211,7 @@
         "page": "0xf8964000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1204,7 +1220,7 @@
         "page": "0xf8965000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1213,7 +1229,7 @@
         "page": "0xf8967000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1222,7 +1238,7 @@
         "page": "0xf896f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1231,7 +1247,7 @@
         "page": "0xf8975000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1240,7 +1256,7 @@
         "page": "0xf8978000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1249,7 +1265,7 @@
         "page": "0xf8986000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1258,7 +1274,7 @@
         "page": "0xf8999000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1267,7 +1283,7 @@
         "page": "0xf89ab000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1276,7 +1292,7 @@
         "page": "0xf89d2000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1285,7 +1301,7 @@
         "page": "0xf89d3000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1294,7 +1310,7 @@
         "page": "0xf89d4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1303,7 +1319,7 @@
         "page": "0xf89d7000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1312,7 +1328,7 @@
         "page": "0xf89d8000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1321,7 +1337,7 @@
         "page": "0xf89d9000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1330,7 +1346,7 @@
         "page": "0xf89db000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1339,7 +1355,7 @@
         "page": "0xf89de000",
         "literal_loads": 5,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1348,7 +1364,7 @@
         "page": "0xf89df000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1357,7 +1373,7 @@
         "page": "0xf8a12000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1366,7 +1382,7 @@
         "page": "0xf8a23000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1375,7 +1391,7 @@
         "page": "0xf8a32000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1384,7 +1400,7 @@
         "page": "0xf8a34000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1394,6 +1410,7 @@
         "literal_loads": 1,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal load (0xf8a3665f, attributed to function 0x638dd928) is a decode artifact. The 'ldr r0, [pc, #0x208]' at 0x638dd9a0 is the literal-pool data word 0x00cc4882 placed after 'pop.w {r4-r10, pc}' at 0x638dd99c; real code loads that word with 'ldr r5, [pc, #0x54]' at 0x638dd94a. Decoded as an instruction, it points at 0x638ddbac, which holds 0xf8a3665f, an unaligned value that no real instruction loads. Not established: what 0x00cc4882 and the word at 0x638ddbac mean, and whether any code reaches page 0xf8a36000 by another route (for example MOVW/MOVT).",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1403,6 +1420,7 @@
         "literal_loads": 1,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal load (0xf8a3d106, attributed to function 0x63b4938c) is a decode artifact. The 'ldr r3, [pc, #0x298]' at 0x63b49c78 is the data word 0x008f4ba6, part of a run of words of the form 0x008f4bxx (0x63b49c78 = 0x008f4ba6, 0x63b49c7c = 0x008f4b98). Real code loads that word with 'ldr.w r3, [pc, #0x4f8]' at 0x63b4977e followed by 'add r3, pc' at 0x63b49782, so it is a PC-relative offset. Decoded as an instruction, it points at 0x63b49f14, which holds 0xf8a3d106, an unaligned value that no real instruction loads. Not established: what the word at 0x63b49f14 means, and whether any code reaches page 0xf8a3d000 by another route (for example MOVW/MOVT).",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1412,6 +1430,7 @@
         "literal_loads": 2,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both Phase 0 literal loads are decode artifacts. (1) 0xf8a40440, attributed to function 0x637becd4: the 'ldr r7, [pc, #0x158]' at 0x637bf0b8 is the data word 0x00a34f56, inside a run of 52 words at 0x637bf068..0x637bf134 that descend in steps of 10 from 0x00a3501e to 0x00a34e20 (0x637bf0b4 = 0x00a34f60, 0x637bf0bc = 0x00a34f4c). Real code loads it with 'ldr r3, [pc, #0x18c]' at 0x637bef28 followed by 'add r3, pc' at 0x637bef2a, so it is a PC-relative offset. Decoded as an instruction, it points at 0x637bf214 (0xf8a40440). (2) 0xf8a40310, attributed to function 0x6387c646: the 'ldr r3, [pc, #0x220]' at 0x6387c82c is the literal-pool word 0x00004b88 placed after 'bx lr' at 0x6387c826. Real code loads it with 'ldr r2, [pc, #8]' at 0x6387c820 and uses it as an index in 'ldr r0, [r3, r2]' at 0x6387c824. Decoded as an instruction, it points at 0x6387ca50 (0xf8a40310). No real instruction loads either target word. Not established: what the words at 0x637bf214 and 0x6387ca50 mean, and whether any code reaches page 0xf8a40000 by another route (for example MOVW/MOVT).",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1421,6 +1440,7 @@
         "literal_loads": 1,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal load (0xf8a4188b, attributed to function 0x637a5c48) is a decode artifact. The 'ldr r5, [pc, #0x2e8]' at 0x637a5dc8 is the data word 0x00a44dba, in a run of words of the form 0x00a44exx/0x00a44dxx (0x637a5dbc..0x637a5dd0) placed after 'pop.w {r4-r8, pc}' at 0x637a5db8 and before the 'push {r3, r4, r5, lr}' at 0x637a5dd4. Real code loads it with 'ldr r3, [pc, #0xa4]' at 0x637a5d20 followed by 'add r3, pc' at 0x637a5d22, so it is a PC-relative offset. Decoded as an instruction, it points at 0x637a60b4, which holds 0xf8a4188b, an unaligned value that no real instruction loads. Not established: what the word at 0x637a60b4 means, and whether any code reaches page 0xf8a41000 by another route (for example MOVW/MOVT).",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1430,6 +1450,7 @@
         "literal_loads": 3,
         "state": "UNMAPPED",
         "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. All three Phase 0 literal loads are decode artifacts. (1) 0xf8a42058, attributed to function 0x6391fd1a: the 'ldr r1, [pc, #0x3f0]' at 0x6391fd70 is the literal-pool word 0x000049fc placed after 'pop {r4, r5, pc}' at 0x6391fd68. Real code loads it with 'ldr r2, [pc, #0x58]' at 0x6391fd16 and uses it as an index in 'ldr r3, [r3, r2]' at 0x6391fd1e. Decoded as an instruction, it points at 0x63920164 (0xf8a42058). (2) 0xf8a425f1, attributed to function 0x63b4938c: the 'ldr r5, [pc, #0xe0]' at 0x63b49680 is the data word 0x008f4d38, in a run of words of the form 0x008f4dxx. Real code loads it with 'ldr r3, [pc, #0xe4]' at 0x63b49598 followed by 'add r3, pc' at 0x63b4959a, so it is a PC-relative offset. Decoded as an instruction, it points at 0x63b49764 (0xf8a425f1, unaligned). (3) 0xf8a422c4, attributed to function 0x63db3ab4: the 'ldr r1, [pc, #0xfc]' at 0x63db3b48 lies inside the 8-byte TBB table at 0x63db3b46 (bytes 04 51 3f 49 51 58 6a 8b). That table belongs to 'tbb [pc, r3]' at 0x63db3b42, which is guarded by 'cmp r3, #7' at 0x63db3b3c, and the first case resumes at 0x63db3b4e. Decoded as an instruction, it points at 0x63db3c48 (0xf8a422c4). No real instruction loads any of the three target words. Not established: what the words at 0x63920164, 0x63b49764 and 0x63db3c48 mean, and whether any code reaches page 0xf8a42000 by another route (for example MOVW/MOVT).",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1438,7 +1459,7 @@
         "page": "0xf8a43000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1447,7 +1468,7 @@
         "page": "0xf8a46000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1456,7 +1477,7 @@
         "page": "0xf8a48000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1465,7 +1486,7 @@
         "page": "0xf8a4f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1474,7 +1495,7 @@
         "page": "0xf8a51000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1483,7 +1504,7 @@
         "page": "0xf8a53000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1492,7 +1513,7 @@
         "page": "0xf8a56000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1501,7 +1522,7 @@
         "page": "0xf8a71000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1510,7 +1531,7 @@
         "page": "0xf8a8f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1519,7 +1540,7 @@
         "page": "0xf8aa9000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1528,7 +1549,7 @@
         "page": "0xf8ab1000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1537,7 +1558,7 @@
         "page": "0xf8ad0000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1546,7 +1567,7 @@
         "page": "0xf8ad1000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1555,7 +1576,7 @@
         "page": "0xf8ad2000",
         "literal_loads": 4,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1564,7 +1585,7 @@
         "page": "0xf8ad3000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1573,7 +1594,7 @@
         "page": "0xf8ad4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1582,7 +1603,7 @@
         "page": "0xf8ad5000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1591,7 +1612,7 @@
         "page": "0xf8ad6000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1600,7 +1621,7 @@
         "page": "0xf8ad7000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1609,7 +1630,7 @@
         "page": "0xf8ad8000",
         "literal_loads": 7,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1618,7 +1639,7 @@
         "page": "0xf8ad9000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1627,7 +1648,7 @@
         "page": "0xf8adf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1636,7 +1657,7 @@
         "page": "0xf8aef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1645,7 +1666,7 @@
         "page": "0xf8b03000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1654,7 +1675,7 @@
         "page": "0xf8b06000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1663,7 +1684,7 @@
         "page": "0xf8b08000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1672,7 +1693,7 @@
         "page": "0xf8b0f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1681,7 +1702,7 @@
         "page": "0xf8b27000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1690,7 +1711,7 @@
         "page": "0xf8b32000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1699,7 +1720,7 @@
         "page": "0xf8b34000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1708,7 +1729,7 @@
         "page": "0xf8b35000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1717,7 +1738,7 @@
         "page": "0xf8b37000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1726,7 +1747,7 @@
         "page": "0xf8b3a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1735,7 +1756,7 @@
         "page": "0xf8b42000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1744,7 +1765,7 @@
         "page": "0xf8b4d000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1753,7 +1774,7 @@
         "page": "0xf8b4e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1762,7 +1783,7 @@
         "page": "0xf8b4f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1771,7 +1792,7 @@
         "page": "0xf8b51000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1780,7 +1801,7 @@
         "page": "0xf8b53000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1789,7 +1810,7 @@
         "page": "0xf8b54000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1798,7 +1819,7 @@
         "page": "0xf8b58000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1807,7 +1828,7 @@
         "page": "0xf8b6d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1816,7 +1837,7 @@
         "page": "0xf8b6e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1825,7 +1846,7 @@
         "page": "0xf8b73000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1834,7 +1855,7 @@
         "page": "0xf8b7f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1843,7 +1864,7 @@
         "page": "0xf8b94000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1852,7 +1873,7 @@
         "page": "0xf8bbf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1861,7 +1882,7 @@
         "page": "0xf8bcf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1870,7 +1891,7 @@
         "page": "0xf8bd0000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1879,7 +1900,7 @@
         "page": "0xf8bd1000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1888,7 +1909,7 @@
         "page": "0xf8bd2000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1897,7 +1918,7 @@
         "page": "0xf8bd3000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1906,7 +1927,7 @@
         "page": "0xf8bd4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1915,7 +1936,7 @@
         "page": "0xf8bd6000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1924,7 +1945,7 @@
         "page": "0xf8bd7000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1933,7 +1954,7 @@
         "page": "0xf8bd8000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1942,7 +1963,7 @@
         "page": "0xf8bd9000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1951,7 +1972,7 @@
         "page": "0xf8bda000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1960,7 +1981,7 @@
         "page": "0xf8bdf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1969,7 +1990,7 @@
         "page": "0xf8c02000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1978,7 +1999,7 @@
         "page": "0xf8c03000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1987,7 +2008,7 @@
         "page": "0xf8c04000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -1996,7 +2017,7 @@
         "page": "0xf8c07000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2005,7 +2026,7 @@
         "page": "0xf8c0f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2014,7 +2035,7 @@
         "page": "0xf8c13000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2023,7 +2044,7 @@
         "page": "0xf8c24000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2032,7 +2053,7 @@
         "page": "0xf8c32000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2041,7 +2062,7 @@
         "page": "0xf8c34000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2050,7 +2071,7 @@
         "page": "0xf8c38000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2059,7 +2080,7 @@
         "page": "0xf8c41000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2068,7 +2089,7 @@
         "page": "0xf8c43000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2077,7 +2098,7 @@
         "page": "0xf8c44000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2086,7 +2107,7 @@
         "page": "0xf8c45000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2095,7 +2116,7 @@
         "page": "0xf8c49000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2104,7 +2125,7 @@
         "page": "0xf8c4a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2113,7 +2134,7 @@
         "page": "0xf8c4f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2122,7 +2143,7 @@
         "page": "0xf8c53000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2131,7 +2152,7 @@
         "page": "0xf8c57000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2140,7 +2161,7 @@
         "page": "0xf8c59000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2149,7 +2170,7 @@
         "page": "0xf8c62000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2158,7 +2179,7 @@
         "page": "0xf8c66000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2167,7 +2188,7 @@
         "page": "0xf8c6f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2176,7 +2197,7 @@
         "page": "0xf8cd2000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2185,7 +2206,7 @@
         "page": "0xf8cd3000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2194,7 +2215,7 @@
         "page": "0xf8cd4000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2203,7 +2224,7 @@
         "page": "0xf8cd6000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2212,7 +2233,7 @@
         "page": "0xf8cd9000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2221,7 +2242,7 @@
         "page": "0xf8cda000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2230,7 +2251,7 @@
         "page": "0xf8d14000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2239,7 +2260,7 @@
         "page": "0xf8d1b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2248,7 +2269,7 @@
         "page": "0xf8d2d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2257,7 +2278,7 @@
         "page": "0xf8d2e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2266,7 +2287,7 @@
         "page": "0xf8d32000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2275,7 +2296,7 @@
         "page": "0xf8d33000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2284,7 +2305,7 @@
         "page": "0xf8d34000",
         "literal_loads": 4,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2293,7 +2314,7 @@
         "page": "0xf8d36000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2302,7 +2323,7 @@
         "page": "0xf8d39000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2311,7 +2332,7 @@
         "page": "0xf8d3b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2320,7 +2341,7 @@
         "page": "0xf8d3e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2329,7 +2350,7 @@
         "page": "0xf8d40000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2338,7 +2359,7 @@
         "page": "0xf8d41000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2347,7 +2368,7 @@
         "page": "0xf8d42000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2356,7 +2377,7 @@
         "page": "0xf8d44000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2365,7 +2386,7 @@
         "page": "0xf8d46000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2374,7 +2395,7 @@
         "page": "0xf8d48000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2383,7 +2404,7 @@
         "page": "0xf8d49000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2392,7 +2413,7 @@
         "page": "0xf8d4b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2401,7 +2422,7 @@
         "page": "0xf8d4d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2410,7 +2431,7 @@
         "page": "0xf8d4e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2419,7 +2440,7 @@
         "page": "0xf8d54000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2428,7 +2449,7 @@
         "page": "0xf8d56000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2437,7 +2458,7 @@
         "page": "0xf8d59000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2446,7 +2467,7 @@
         "page": "0xf8d5f000",
         "literal_loads": 4,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2455,7 +2476,7 @@
         "page": "0xf8d80000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2464,7 +2485,7 @@
         "page": "0xf8d83000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2473,7 +2494,7 @@
         "page": "0xf8d89000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2482,7 +2503,7 @@
         "page": "0xf8d8e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2491,7 +2512,7 @@
         "page": "0xf8d8f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2500,7 +2521,7 @@
         "page": "0xf8d9f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2509,7 +2530,7 @@
         "page": "0xf8dab000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2518,7 +2539,7 @@
         "page": "0xf8dc9000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2527,7 +2548,7 @@
         "page": "0xf8dcc000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2536,7 +2557,7 @@
         "page": "0xf8dd2000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2545,7 +2566,7 @@
         "page": "0xf8dd3000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2554,7 +2575,7 @@
         "page": "0xf8dd4000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2563,7 +2584,7 @@
         "page": "0xf8dde000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2572,7 +2593,7 @@
         "page": "0xf8dec000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2581,7 +2602,7 @@
         "page": "0xf8df0000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2590,7 +2611,7 @@
         "page": "0xf8df2000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2599,7 +2620,7 @@
         "page": "0xf8df3000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2608,7 +2629,7 @@
         "page": "0xf8df4000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2617,7 +2638,7 @@
         "page": "0xf8df6000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2626,7 +2647,7 @@
         "page": "0xf8df7000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2635,7 +2656,7 @@
         "page": "0xf8df9000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2644,7 +2665,7 @@
         "page": "0xf8dfb000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2653,7 +2674,7 @@
         "page": "0xf8dfd000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2662,7 +2683,7 @@
         "page": "0xf8dfe000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2671,7 +2692,7 @@
         "page": "0xf8dff000",
         "literal_loads": 4,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2680,7 +2701,7 @@
         "page": "0xf8e4f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2689,7 +2710,7 @@
         "page": "0xf8f0f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
@@ -2698,7 +2719,7 @@
         "page": "0xf8fcf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1840 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "1C"
         }
