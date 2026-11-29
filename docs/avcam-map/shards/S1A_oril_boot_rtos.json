@@ -1180,8 +1180,8 @@
         "id": "vector-1",
         "kind": "vector",
         "address": "0x635c6058",
-        "state": "DECOMPILED",
-        "notes": "entry(main) at 0x635c6058 is an ARM wrapper for Thumb 0x635dc9f4. It records phase (2,0xc6), runs two linked callback arrays in order with r0=1/r1=&local1/r2=&local0, clears a linked global, calls 0x635dcbbc then 0x63c01dd8, and records phase (0x12,0xe5). Unicorn verifies entry and first phase boundary. Indirect callback contracts remain open. See E0765.",
+        "state": "SPEC_READY",
+        "notes": "entry(main) (ARM wrapper, Thumb body 0x635dc9f4) reads no register argument. It reports (2,0xc6), calls ARM 0x635c60a8 (result unused), calls array [GOT+0x1d6c]..[GOT+0xa534] (empty) then the 632 Thumb words at 0x63dca700 with r0=1, r1=SP+4, r2=SP (slots hold 'hoge', incoming r2 at SP+8), stores 0 to 0x635c60a4, BLs 0x635dcbbc and 0x63c01dd8, reports (0x12,0xe5). r0 = second report status, r1-r3 = the three slots, r4-r12/SP/LR restored. 156 Unicorn runs; callbacks and callees are declared boundaries. See E1964.",
         "auto": {
           "source": "ORIL header +0x0c"
         }
@@ -1290,8 +1290,8 @@
         "id": "irq-delivery",
         "kind": "contract",
         "description": "IRQ delivery: CamPig 0xF3000000 IRQ 36, 0xF3120000 IRQ 35, SIO 201+ch",
-        "state": "DECOMPILED",
-        "notes": "Table 0x64504188 holds 94 {irq, 0, handler, cpu} records. 0x635dcbbc registers each through def_inh (service +0x158), and suspend undefines them. IRQ 35 -> 0x6375b08c (0xF3120000), 36 -> 0x63cc3850 (0xF3000000), 201+ch -> stub r0=ch -> SIO ISR 0x63a5c134. liro calls subsys_request_irq(irq, isr_wrapper, 0x10020, name, handler, cpu), which uses the flow handler handle_simple_irq. isr_wrapper calls handler(irq) only on the record's CPU, writes irq to 0xf8000110 and returns 1. ena_int/dis_int set bits at 0xf8001100/0xf8001180. Handlers read +0x48/+0x4c, acknowledge, tag and dispatch. 44 Unicorn checks verified this. Dispatcher tables and the GIC identity remain open. See E1906. E1880 (physical): /proc/interrupts lists 95 liro-N lines forwarded to av-cam, each affine to CPU 0, 1 or 2; in MSC mode liro-35 runs at 60 Hz on CPU 2 and liro-36 is idle.",
+        "state": "SPEC_READY",
+        "notes": "Linked Unicorn replay of kernel, liro.ko and av-cam code, 46 checks. gic_init(0,29,0xf8001000,0xf8000100): Linux IRQ n is GIC INTID n and 0xf8000110 is the EOI register. def_inh -> subsys_request_irq sets the target byte to 1<<cpu, handle_simple_irq, IRQ_NOAUTOEN and a non-threaded action (flags 0x10020). The request writes no GIC enable bit; ena_int sets it (CamPig init: 35/36/37). isr_wrapper runs the handler on the record CPU, then writes the EOI and returns IRQ_HANDLED; on another CPU it returns IRQ_NONE without EOI. Handlers 35/36/37 read +0x48/+0x4c, acknowledge, and dispatch T then S, tagged 1/2/4<<28, through the 16-entry table 0x641dcc10 (S [0,count), T [start,16)) by mask inclusion: the matching entries are copied under Vspin_lock(0x13) and invoked after the unlock. SIO: class 0/1/2 from W bits 25/29 goes to slot ch of 0x6439f1e4. def_inh(irq,NULL) masks the line. See E1963, E1906. E1880 (physical): /proc/interrupts lists 95 liro-N lines forwarded to av-cam, each affine to CPU 0, 1 or 2; in MSC mode liro-35 runs at 60 Hz on CPU 2 and liro-36 is idle.",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
