@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 165 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 166 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -405,7 +405,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (165 files)
+## Record index (166 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -474,6 +474,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0757](../evidence/0757-opengate-a1-captured-libmpr-hooks-and-fast-loop-kit.md) | 2026-11-28 | OpenGateA1 hooks retargeted to the captured `libmpr.so`; diagnostic kit for a fast send/test/fix loop; `tcp_debugd` OP_MEM and a failed in-place swap |  |  |
 | [E0757](../evidence/0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md) | 2026-11-28 | Cross-Body `DrvSGC0` / `SyncSeq` / `DfeTop` / `SYSV` Contract Map, Bare-Metal Stall Diagnosis, and QEMU `dfe-sensor=on` / `sysv-cold=on` Bayer RAW Pipeline |  | a6400 receiver register correction.** The firmware diagnostic maps `OCMA_LOCK` to `0xFC0F0080` / `0xFC0F0180` and `OERR_VAL` to `0xFC0F00B0` / `0xFC0F01B0`. The model now exposes its lock predicate at the `OCMA_LOCK` pai / ILCE-6400 2.00 correction.** The original getter at `0x63CD7222` reads bit 0 at `0xFC0A1110`. Four distinct seeded values distinguish that address from the `+0x110C` entry recorded above. [E0778](../evidence/0778-avcam-d |
 | [E0758](../evidence/0758-codec10-high-bit-depth-cortex-a5-codec.md) | 2026-11-28 | Codec10: >8-bit Bayer codec for the Cortex-A5 (no NEON); first physical timing |  |  |
+| [E0792](../evidence/0792-bm-blockers-phase-a-8257-profile-live-picker-hardening.md) | 2026-11-29 | BM Blockers Phase A: 8.2.5.7 Target Profile, Profile-Driven Hooks and Live Picker Write Hardening |  |  |
 | [E1788](../evidence/1788-avcam-color-lut-and-gamma-inverse.md) |  | Color LUT node packing and gamma interpolation |  | The replay starts in Thumb state. The leaf and gamma helper end at a dedicated LR sentinel with limits of 128 and 2,200 instructions per invocation. Each interior route stops at `0x63ad0f8a` within 25,000 instructions. E |
 | [E1791](../evidence/1791-avcam-ec-gamma-work-tables.md) |  | EC gamma presets and work-table assembly |  |  |
 | [E1803](../evidence/1803-avcam-forward-gamma-and-state-updates.md) |  | Forward EC gamma resampling and fixed-point updates |  |  |

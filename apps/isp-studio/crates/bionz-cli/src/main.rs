@@ -4,7 +4,6 @@ use std::time::Instant;
 use bionz_core::{integer_pipeline, IntegerParams, RgbI};
 use bionz_preset::{emit_film_sim_data, emit_live_header, load_bzlook};
 use clap::{Parser, Subcommand};
-
 #[derive(Parser)]
 #[command(name = "bionz-cli")]
 struct Cli {
@@ -246,6 +245,45 @@ enum Command {
     },
 }
 
+fn hex32(bytes: &[u8; 32]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Refuse a packed header whose table was compiled against another `av-cam.bin`.
+///
+/// A `BZLK` table records the digest of the image its stock tables and physical addresses come
+/// from, and the target profile names the image the header's addresses belong to. A mismatch (or
+/// a table with no digest at all, while the profile declares one) means the header would write one
+/// firmware build's tables at another build's addresses, so the pack fails closed.
+fn check_pack_avcam(target: &str, source: &Path, table: &bionz_preset::CompiledTables) -> anyhow::Result<()> {
+    let Some(profile) = bionz_target::get(target) else {
+        return Ok(());
+    };
+    let Some(expected) = profile.avcam_sha256_bytes() else {
+        return Ok(());
+    };
+    if table.avcam_sha256 == [0u8; 32] {
+        anyhow::bail!(
+            "{}: the {target} table records no av-cam.bin digest, but the {target} profile requires {} ({}). \
+             Compile the preset against that av-cam.bin first.",
+            source.display(),
+            hex32(&expected),
+            profile.label
+        );
+    }
+    if table.avcam_sha256 != expected {
+        anyhow::bail!(
+            "{}: the {target} table was compiled against av-cam.bin {} but the target profile is {} ({}). Packing it \
+             would put another firmware image's addresses in the header.",
+            source.display(),
+            hex32(&table.avcam_sha256),
+            hex32(&expected),
+            profile.label
+        );
+    }
+    Ok(())
+}
+
 fn main() -> anyhow::Result<()> {
     match Cli::parse().command {
         Command::Pack { target, mode, output, allow_synthetic_stock, presets } => {
@@ -271,6 +309,7 @@ fn main() -> anyhow::Result<()> {
                         path.display()
                     );
                 }
+                check_pack_avcam(&target, path, &table)?;
                 looks.push((look.meta.name, table));
             }
             let text = if looks.len() == 1 {
@@ -1170,4 +1209,46 @@ fn save_pair_png(path: &std::path::Path, camera: &[u8], emulated: &[u8], w: usiz
 fn slug(name: &str) -> String {
     let s: String = name.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '-' }).collect();
     s.split('-').filter(|p| !p.is_empty()).collect::<Vec<_>>().join("-")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn preset_table(name: &str, target: &str) -> bionz_preset::CompiledTables {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../mods/film_sims/presets");
+        let look = load_bzlook(&root.join(format!("{name}.bzlook"))).unwrap();
+        look.compiled.iter().find(|(k, _)| k == target).unwrap().1.clone()
+    }
+
+    #[test]
+    fn pack_refuses_a_table_from_another_firmware_image() {
+        let table = preset_table("classic-chrome", "a6400");
+        let source = Path::new("classic-chrome.bzlook");
+        check_pack_avcam("a6400", source, &table).unwrap();
+
+        let mut foreign = table.clone();
+        foreign.avcam_sha256 = [0x11; 32];
+        let message = check_pack_avcam("a6400", source, &foreign).unwrap_err().to_string();
+        assert!(message.contains("was compiled against"), "{message}");
+        assert!(message.contains("11111111"), "{message}");
+
+        let mut absent = table;
+        absent.avcam_sha256 = [0u8; 32];
+        let message = check_pack_avcam("a6400", source, &absent).unwrap_err().to_string();
+        assert!(message.contains("records no av-cam.bin digest"), "{message}");
+
+        // A body without a bundled profile is not this check's business.
+        check_pack_avcam("unknown_body", source, &absent).unwrap();
+    }
+
+    #[test]
+    fn target_profiles_name_the_image_they_were_measured_on() {
+        let profile = bionz_target::get("a6400_8257").unwrap();
+        assert_eq!(
+            hex32(&profile.avcam_sha256_bytes().unwrap()),
+            "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e"
+        );
+        assert!(!profile.addresses_known);
+    }
 }

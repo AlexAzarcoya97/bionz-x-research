@@ -10,6 +10,7 @@ Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, stand
 evidence_span = "see record index"
 reviewed = "2026-11-27"
 records = [
+  "E0792",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",

@@ -18,7 +18,7 @@ use std::sync::OnceLock;
 
 use serde::Deserialize;
 
-use crate::{err, known_target, CompiledTables, Result};
+use crate::{err, known_target, CompiledTables, Result, TargetAddrs};
 
 pub const SMOD_MAGIC: u32 = 0x444F_4D53; // "SMOD"
 pub const SMOD_VERSION: u32 = 2;
@@ -32,8 +32,10 @@ pub const HEADER_LEN: usize = 68;
 pub const HOOK_LEN: usize = 40;
 /// `SMOD v2` rejects names longer than 31 ASCII bytes.
 const MAX_NAME: usize = 31;
-/// Looks the Live Picker payload can carry (slot 0 is "Stock (Off)").
-pub const LIVE_MAX_LOOKS: usize = 15;
+/// Looks the Live Picker payload can carry (slot 0 is "Stock (Off)"). Twenty looks are 40,999
+/// payload bytes, far inside the Mod Loader v2 1 MiB mod cap (`mlv2/core.c`,
+/// `code_size + bss_size <= 1024 * 1024`).
+pub const LIVE_MAX_LOOKS: usize = 20;
 /// Mod Loader v2 menu entry name for the Live Picker.
 pub const LIVE_MOD_NAME: &str = "Film Simulations";
 /// Mod Loader v2 file name for the Live Picker.
@@ -217,7 +219,8 @@ fn check_table(name: &str, len: usize, want: usize) -> Result<()> {
 /// Color Mode base matrix the Film Sims payload cannot express.
 pub fn emit_smod_v2(name: &str, target: &str, table: &CompiledTables) -> Result<Vec<u8>> {
     let layout = template_layout()?;
-    let profile = known_target(target).ok_or_else(|| err(format!("unknown target {target}: expected a6400 or a6100")))?;
+    let profile = known_target(target).ok_or_else(|| err(format!("unknown target {target}: expected a6400, a6100, or a6400_8257")))?;
+    profile.require_known()?;
     if table.has_synthetic_stock() {
         return Err(err(format!(
             "{name}: the {target} stock tables are synthetic (no av-cam.bin hash). A .mod restores them on the \
@@ -330,6 +333,11 @@ struct LiveTemplateRecord {
     payload: TemplatePayloadRecord,
 }
 
+/// Offset of the single hook record (target VA, prologue, trampoline) after the SMOD v2 header.
+const LIVE_HOOK_OFFSET: usize = HEADER_LEN;
+/// Prologue bytes inside a hook record: `u32 target, u8 len, u8 fixup, u8[2] pad, u8[16] orig`.
+const HOOK_ORIG_AT: usize = 8;
+
 /// Layout of the committed Live Picker skeleton, validated against the bytes it describes.
 #[derive(Clone, Debug)]
 pub struct LiveTemplateLayout {
@@ -345,6 +353,12 @@ pub struct LiveTemplateLayout {
     pub code_fnv1a_32: u32,
     pub payload_offset: usize,
     pub payload_size: usize,
+    /// `EventManager::push` VA the skeleton's hook record was built for.
+    pub hook_target_va: u32,
+    /// The 12 prologue bytes the hook replaces.
+    pub hook_orig_bytes: [u8; 12],
+    /// Code offsets the RLC1 table relocates (one word: the trampoline resume address).
+    pub reloc_words: Vec<u32>,
     fields: BTreeMap<String, usize>,
 }
 
@@ -356,6 +370,15 @@ impl LiveTemplateLayout {
             return Err(err(format!("live payload field {name} at {offset} is outside {} bytes", self.payload_size)));
         }
         Ok(self.code_offset + self.payload_offset + offset)
+    }
+
+    /// Absolute offset of an optional payload field, `None` when the skeleton predates it.
+    pub fn optional_code_field(&self, name: &str) -> Option<usize> {
+        let offset = *self.fields.get(name)?;
+        if offset >= self.payload_size {
+            return None;
+        }
+        Some(self.code_offset + self.payload_offset + offset)
     }
 }
 
@@ -405,6 +428,24 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
     if on_off & 1 == 0 || on_off as usize >= record.code_len {
         return Err(format!("live lifecycle entry {on_off:#x} is not a Thumb offset inside the code"));
     }
+    let hook_target_va = u32::from_le_bytes(
+        LIVE_TEMPLATE_MOD[LIVE_HOOK_OFFSET..LIVE_HOOK_OFFSET + 4].try_into().unwrap(),
+    );
+    let hook_orig_bytes: [u8; 12] = LIVE_TEMPLATE_MOD
+        [LIVE_HOOK_OFFSET + HOOK_ORIG_AT..LIVE_HOOK_OFFSET + HOOK_ORIG_AT + 12]
+        .try_into()
+        .unwrap();
+    let (nlib, nrel) = (
+        u16::from_le_bytes(trailer[4..6].try_into().unwrap()) as usize,
+        u16::from_le_bytes(trailer[6..8].try_into().unwrap()) as usize,
+    );
+    let reloc_at = 8 + nlib * 32;
+    if nrel == 0 || trailer.len() < reloc_at + nrel * 4 + 4 {
+        return Err("the live skeleton's relocation table is truncated".into());
+    }
+    let reloc_words = (0..nrel)
+        .map(|i| u32::from_le_bytes(trailer[reloc_at + i * 4..reloc_at + i * 4 + 4].try_into().unwrap()))
+        .collect::<Vec<u32>>();
     let layout = LiveTemplateLayout {
         mod_bytes: record.mod_bytes,
         name: record.name,
@@ -418,6 +459,9 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
         code_fnv1a_32: checksum,
         payload_offset: payload.offset,
         payload_size: payload.size,
+        hook_target_va,
+        hook_orig_bytes,
+        reloc_words,
         fields: payload.fields.clone(),
     };
     for name in [
@@ -425,6 +469,7 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
         "n_presets", "n_looks", "log_path", "names", "lut_idx",
         "ec_stock", "fc_stock", "a0_stock", "a1_stock", "b2_stock",
         "ec", "fc", "a0", "a1", "b2", "refadr",
+        "oril_b8", "oril_bc", "osd_a_pa", "osd_b_pa",
     ] {
         if !layout.fields.contains_key(name) {
             return Err(format!("live payload has no {name} field"));
@@ -463,14 +508,89 @@ pub fn live_picker_skip_reason(name: &str, table: &CompiledTables) -> Option<&'s
     }
 }
 
-/// `ILCE-6400`/`ILCE-6100` `FilmSimulations.mod` bytes carrying `looks` (1..=15).
+fn decode_hex_bytes(text: &str, len: usize) -> Result<Vec<u8>> {
+    if text.len() != len * 2 {
+        return Err(err(format!("{text:?} is {} hex characters, need {}", text.len(), len * 2)));
+    }
+    (0..len)
+        .map(|i| u8::from_str_radix(&text[i * 2..i * 2 + 2], 16).map_err(|e| err(format!("{text:?}: {e}"))))
+        .collect()
+}
+
+fn hex_string(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Absolute offset of a payload field the skeleton must declare.
+fn at_optional(layout: &LiveTemplateLayout, field: &str) -> Result<usize> {
+    layout.optional_code_field(field).ok_or_else(|| {
+        err(format!(
+            "the committed live skeleton payload has no {field}. Rebuild it with \
+             mods/film_sims/live_picker/build_live_template_wsl.sh (or build_live_template_macos.sh) and commit \
+             the .mod and .json assets."
+        ))
+    })
+}
+
+/// Point the skeleton's `event_push` hook and its trampoline resume address at the target build.
+///
+/// The committed skeleton carries the 8.2.6.0 `libObj.so` `EventManager::push` target, prologue and
+/// resume address. Another build is accepted only when the profile carries the same 12 prologue
+/// bytes at its own VA plus its own resume address; otherwise the packer refuses rather than ship a
+/// mod whose hook would jump into the middle of a different function.
+fn apply_target_hook(out: &mut [u8], layout: &LiveTemplateLayout, profile: &TargetAddrs) -> Result<()> {
+    if profile.event_push_va == 0 {
+        return Err(err(format!("{}: the target profile carries no EventManager::push VA", profile.key)));
+    }
+    if profile.event_push_orig_bytes.is_empty() {
+        return Err(err(format!(
+            "{}: the target profile carries no 12-byte EventManager::push prologue. The committed live skeleton's \
+             hook replaces {} bytes at {:#x}; capture the target's libObj.so, verify the prologue, and set \
+             event_push_orig_bytes and event_push_resume_va in the profile.",
+            profile.key,
+            hex_string(&layout.hook_orig_bytes),
+            layout.hook_target_va
+        )));
+    }
+    let want = decode_hex_bytes(profile.event_push_orig_bytes, 12)?;
+    if want != layout.hook_orig_bytes {
+        return Err(err(format!(
+            "{}: the profile's EventManager::push prologue {} differs from the committed skeleton's {}; rebuild \
+             mods/film_sims/live_picker with this target's hook.",
+            profile.key,
+            profile.event_push_orig_bytes,
+            hex_string(&layout.hook_orig_bytes)
+        )));
+    }
+    if profile.event_push_resume_va == 0 {
+        return Err(err(format!(
+            "{}: the target profile carries no EventManager::push resume address",
+            profile.key
+        )));
+    }
+    if layout.reloc_words.len() != 1 {
+        return Err(err(format!(
+            "the live skeleton relocates {} words; expected exactly one (the trampoline resume address)",
+            layout.reloc_words.len()
+        )));
+    }
+    put_u32(out, LIVE_HOOK_OFFSET, profile.event_push_va);
+    let resume_at = layout.code_offset + layout.reloc_words[0] as usize;
+    if resume_at + 4 > layout.code_offset + layout.code_len {
+        return Err(err("the live skeleton's relocated resume word is outside the code"));
+    }
+    put_u32(out, resume_at, profile.event_push_resume_va);
+    Ok(())
+}
+
+/// `ILCE-6400`/`ILCE-6100` `FilmSimulations.mod` bytes carrying `looks` (1..=20).
 ///
 /// The looks keep their library order: slot 0 of the picker is always "Stock (Off)", slots 1.. are
 /// `looks`. Every look needs a table for the same body and the same stock tables, because the picker
 /// writes one stock set when it returns to Off.
 pub fn emit_live_smod_v2(target: &str, looks: &[(String, CompiledTables)]) -> Result<Vec<u8>> {
     let layout = live_template_layout()?;
-    let profile = known_target(target).ok_or_else(|| err(format!("unknown target {target}: expected a6400 or a6100")))?;
+    let profile = known_target(target).ok_or_else(|| err(format!("unknown target {target}: expected a6400, a6100, or a6400_8257")))?;
     if looks.is_empty() {
         return Err(err("the Live Picker needs at least one look"));
     }
@@ -526,6 +646,19 @@ pub fn emit_live_smod_v2(target: &str, looks: &[(String, CompiledTables)]) -> Re
     menu_name[..ascii.len()].copy_from_slice(ascii);
     out[12..44].copy_from_slice(&menu_name);
 
+    // The hook, the payload identity and the ISP addresses all come from the target profile: a
+    // `.mod` for another build must never keep the 8.2.6.0 hook bytes or a zero address.
+    apply_target_hook(&mut out, layout, &profile)?;
+    for (field, value) in [
+        ("oril_b8", profile.oril_b8),
+        ("oril_bc", profile.oril_bc),
+        ("osd_a_pa", profile.osd_a_pa),
+        ("osd_b_pa", profile.osd_b_pa),
+    ] {
+        put_u32(&mut out, at_optional(layout, field)?, value);
+    }
+    profile.require_known()?;
+
     let at = |field: &str| layout.code_field(field);
     put_u32(&mut out, at("ec_gamma_pa")?, profile.ec_gamma_pa);
     put_u32(&mut out, at("fc_gamma_pa")?, profile.fc_gamma_pa);
@@ -546,7 +679,8 @@ pub fn emit_live_smod_v2(target: &str, looks: &[(String, CompiledTables)]) -> Re
         put_bytes(&mut out, names + slot * 16, 16, text.as_bytes())?;
     }
     let lut_idx = at("lut_idx")?;
-    out[lut_idx..lut_idx + 16].fill(0);
+    // Slot 0 is Stock (no RefAdr); the rest index `looks`. LIVE_MAX_SLOTS bytes are reserved.
+    out[lut_idx..lut_idx + LIVE_MAX_LOOKS + 1].fill(0);
     out[lut_idx] = 0xFF; // -1: Stock, no RefAdr
     for slot in 1..=looks.len() {
         out[lut_idx + slot] = (slot - 1) as u8;
@@ -864,14 +998,14 @@ mod tests {
             assert_eq!(live_u32(&blob, "n_presets"), 13);
             assert_eq!(live_u32(&blob, "n_looks"), 12);
 
-            let names = live_bytes(&blob, "names", 16 * 16);
+            let names = live_bytes(&blob, "names", 16 * (LIVE_MAX_LOOKS + 1));
             assert_eq!(&names[..16], b"Stock (Off)\0\0\0\0\0");
             for (index, (look, _)) in looks.iter().enumerate() {
                 let slot = &names[(index + 1) * 16..(index + 2) * 16];
                 let text = std::str::from_utf8(&slot[..15]).unwrap().trim_end_matches('\0');
                 assert_eq!(text, &look.chars().take(15).collect::<String>()[..], "slot {} name", index + 1);
             }
-            let lut = live_bytes(&blob, "lut_idx", 16);
+            let lut = live_bytes(&blob, "lut_idx", LIVE_MAX_LOOKS + 1);
             assert_eq!(lut[0], 0xFF, "Stock has no RefAdr");
             for index in 1..=12usize {
                 assert_eq!(lut[index], (index - 1) as u8);
@@ -898,8 +1032,9 @@ mod tests {
     fn live_picker_refuses_what_it_cannot_carry() {
         let looks = shipped_looks("a6400");
         assert!(emit_live_smod_v2("a6400", &[]).unwrap_err().to_string().contains("at least one look"));
-        let too_many: Vec<(String, CompiledTables)> = (0..16).map(|i| (format!("Look {i}"), looks[0].1.clone())).collect();
-        assert!(emit_live_smod_v2("a6400", &too_many).unwrap_err().to_string().contains("at most 15"));
+        let too_many: Vec<(String, CompiledTables)> =
+            (0..LIVE_MAX_LOOKS + 1).map(|i| (format!("Look {i}"), looks[0].1.clone())).collect();
+        assert!(emit_live_smod_v2("a6400", &too_many).unwrap_err().to_string().contains("at most 20"));
         assert!(emit_live_smod_v2("a7s", &looks).is_err());
 
         let mut synthetic = looks.clone();
@@ -915,10 +1050,79 @@ mod tests {
         mixed[1].1.stock_a0 = vec![1; 9];
         assert!(emit_live_smod_v2("a6400", &mixed).unwrap_err().to_string().contains("stock tables differ"));
 
-        // Fifteen looks are accepted (the payload has exactly fifteen slots).
-        let fifteen: Vec<(String, CompiledTables)> = (0..15).map(|i| (format!("Look {i}"), looks[0].1.clone())).collect();
-        let blob = emit_live_smod_v2("a6400", &fifteen).unwrap();
-        assert_eq!(live_u32(&blob, "n_presets"), 16);
-        assert_eq!(live_u32(&blob, "n_looks"), 15);
+        // Twenty looks are accepted: the payload has exactly twenty look slots plus Stock.
+        let twenty: Vec<(String, CompiledTables)> =
+            (0..LIVE_MAX_LOOKS).map(|i| (format!("Look {i}"), looks[0].1.clone())).collect();
+        let blob = emit_live_smod_v2("a6400", &twenty).unwrap();
+        assert_eq!(live_u32(&blob, "n_presets"), LIVE_MAX_LOOKS as u32 + 1);
+        assert_eq!(live_u32(&blob, "n_looks"), LIVE_MAX_LOOKS as u32);
+        assert_eq!(blob.len(), live_template_layout().unwrap().mod_bytes);
+        // Every look slot is written: the last one's EC table is in the payload, not past its end.
+        let ec_at = live_template_layout().unwrap().code_field("ec").unwrap();
+        let last = ec_at + (LIVE_MAX_LOOKS - 1) * 96 * 4;
+        assert_eq!(&blob[last..last + 384], pack_u32_bytes(&looks[0].1.ec).as_slice());
+    }
+
+    #[test]
+    fn live_hook_and_resume_come_from_the_target_profile() {
+        let layout = live_template_layout().unwrap();
+        assert_eq!(layout.hook_target_va, 0x0655_A528, "the committed skeleton carries the 8.2.6.0 hook");
+        assert_eq!(
+            layout.hook_orig_bytes,
+            [0x2d, 0xe9, 0xf0, 0x41, 0x84, 0xb0, 0x04, 0x46, 0x02, 0xaf, 0x08, 0x46]
+        );
+        assert_eq!(layout.reloc_words.len(), 1, "one relocated word: the trampoline resume address");
+        let stock_resume = layout.code_offset + layout.reloc_words[0] as usize;
+        assert_eq!(
+            u32::from_le_bytes(live_template_mod()[stock_resume..stock_resume + 4].try_into().unwrap()),
+            0x0655_A535,
+            "the committed skeleton resumes the 8.2.6.0 EventManager::push"
+        );
+
+        // A profile that records the same prologue at another VA moves the hook and its resume word.
+        let mut moved = known_target("a6400").unwrap();
+        moved.key = "moved";
+        moved.event_push_va = 0x0655_A598;
+        moved.event_push_resume_va = 0x0655_A5A5;
+        let mut out = live_template_mod().to_vec();
+        apply_target_hook(&mut out, layout, &moved).unwrap();
+        assert_eq!(u32::from_le_bytes(out[HEADER_LEN..HEADER_LEN + 4].try_into().unwrap()), 0x0655_A598);
+        let resume = layout.code_offset + layout.reloc_words[0] as usize;
+        assert_eq!(u32::from_le_bytes(out[resume..resume + 4].try_into().unwrap()), 0x0655_A5A5);
+
+        // No captured prologue, then a prologue that does not match the skeleton: both refused.
+        let mut unknown = known_target("a6400").unwrap();
+        unknown.key = "unknown";
+        unknown.event_push_va = 0x0655_A598;
+        unknown.event_push_orig_bytes = "";
+        let message = apply_target_hook(&mut out, layout, &unknown).unwrap_err().to_string();
+        assert!(message.contains("no 12-byte EventManager::push prologue"), "{message}");
+        unknown.event_push_orig_bytes = "ffffffffffffffffffffffff";
+        let message = apply_target_hook(&mut out, layout, &unknown).unwrap_err().to_string();
+        assert!(message.contains("differs from the committed skeleton"), "{message}");
+
+        // The packaged 8.2.5.7 body fails closed for the same reason, before any payload is written.
+        let looks = shipped_looks("a6400");
+        let message = emit_live_smod_v2("a6400_8257", &looks).unwrap_err().to_string();
+        assert!(message.contains("a6400_8257") && message.contains("prologue"), "{message}");
+    }
+
+    #[test]
+    fn profiles_with_unverified_addresses_are_refused() {
+        let table = table_of("classic-chrome", "a6400");
+        let profile = known_target("a6400_8257").unwrap();
+        assert!(!profile.addresses_known);
+        assert_eq!(profile.ec_gamma_pa, 0x03E3_E6CC);
+        assert_eq!(profile.fc_gamma_pa, 0x03E7_84F0);
+        assert_eq!(profile.refadr0_pa, 0x0449_0025);
+        assert_eq!(profile.cc_tuning_pa, 0x0442_D8C2);
+        assert_eq!(profile.oril_b8, 0x644D_3380);
+        assert_eq!(profile.oril_bc, 0x000C_EE64);
+        assert_eq!(profile.color_a0_pa, 0, "A0 is not mapped on 8.2.5.7 yet");
+        assert_eq!(profile.avcam_sha256_bytes().unwrap()[..4], [0x90, 0xd5, 0x15, 0xcf]);
+        let message = crate::emit_film_sim_data("Look", "a6400_8257", &table).unwrap_err().to_string();
+        assert!(message.contains("no verified color_a0_pa"), "{message}");
+        let message = emit_live_smod_v2("a6400_8257", &[("Look".to_string(), table)]).unwrap_err().to_string();
+        assert!(message.contains("prologue"), "{message}");
     }
 }

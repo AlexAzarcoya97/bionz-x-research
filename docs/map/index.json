@@ -18728,6 +18728,10 @@
     "0791-qemu-peripherals-vmstate-five-devices.md": [
       "qemu-a6400"
     ],
+    "0792-bm-blockers-phase-a-8257-profile-live-picker-hardening.md": [
+      "imaging-pipeline",
+      "mods"
+    ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
     ],

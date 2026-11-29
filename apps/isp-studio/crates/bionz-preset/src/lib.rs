@@ -18,6 +18,9 @@ pub use smod_v2::{emit_live_smod_v2, emit_smod_v2, live_template_layout, mod_fil
 /// Stock tables extracted from the hash-verified ILCE-6400 2.00 `av-cam.bin`
 /// (`apps/lut-converter/tools/emit_stock_rs.py`).
 pub mod stock_a6400;
+/// Stock tables extracted from the packaged ILCE-6400 8.2.5.7 `av-cam.bin`
+/// (`tools/research/emit_stock_rs_8257.py`).
+pub mod stock_a6400_8257;
 const FLAG_PERM_VERIFIED: u32 = 1;
 const FLAG_SYNTHETIC_STOCK: u32 = 1;
 
@@ -499,6 +502,10 @@ fn toml_from_meta(meta: &LookMeta) -> String {
 pub struct TargetAddrs {
     pub key: &'static str,
     pub label: &'static str,
+    /// SHA-256 of the `av-cam.bin` the addresses belong to, lowercase hex (empty when unknown).
+    pub avcam_sha256: &'static str,
+    /// False while any address below is still unverified: the emitters then refuse to write it.
+    pub addresses_known: bool,
     pub ec_gamma_pa: u32,
     pub fc_gamma_pa: u32,
     pub color_a0_pa: u32,
@@ -506,6 +513,55 @@ pub struct TargetAddrs {
     pub color_b2_pa: u32,
     pub cc_tuning_pa: u32,
     pub refadr0_pa: u32,
+    /// `libObj.so` `EventManager::push(Event*, bool)` target VA, 0 when unmapped.
+    pub event_push_va: u32,
+    /// The 12 prologue bytes at `event_push_va`, lowercase hex; empty when not captured.
+    pub event_push_orig_bytes: &'static str,
+    /// Address the trampoline resumes at inside `EventManager::push`, 0 when unmapped.
+    pub event_push_resume_va: u32,
+    /// `ORIL` header words at PA 0x035C6000 + 0xB8/0xBC; 0 when not verified.
+    pub oril_b8: u32,
+    pub oril_bc: u32,
+    /// Framebuffer mapping bases the Live Picker banner searches for, 0 when unknown.
+    pub osd_a_pa: u32,
+    pub osd_b_pa: u32,
+}
+
+impl TargetAddrs {
+    /// The `av-cam.bin` digest the profile names, or `None` when it records none.
+    pub fn avcam_sha256_bytes(&self) -> Option<[u8; 32]> {
+        if self.avcam_sha256.len() != 64 {
+            return None;
+        }
+        let mut out = [0u8; 32];
+        for (index, byte) in out.iter_mut().enumerate() {
+            *byte = u8::from_str_radix(&self.avcam_sha256[index * 2..index * 2 + 2], 16).ok()?;
+        }
+        Some(out)
+    }
+
+    /// Refuse to emit a payload while any address it writes is still unverified. A zero address in
+    /// a `.mod` or a header is a write to physical page 0 (E0647 warm reboot), never "no-op".
+    pub fn require_known(&self) -> Result<()> {
+        for (name, value) in [
+            ("ec_gamma_pa", self.ec_gamma_pa),
+            ("fc_gamma_pa", self.fc_gamma_pa),
+            ("color_a0_pa", self.color_a0_pa),
+            ("color_a1_pa", self.color_a1_pa),
+            ("color_b2_pa", self.color_b2_pa),
+            ("cc_tuning_pa", self.cc_tuning_pa),
+            ("refadr0_pa", self.refadr0_pa),
+        ] {
+            if value == 0 {
+                return Err(err(format!(
+                    "{}: the target profile has no verified {name}. Packing it would put physical page 0 in the \
+                     payload; map the address and record it with its av-cam.bin first.",
+                    self.key
+                )));
+            }
+        }
+        Ok(())
+    }
 }
 
 pub fn known_target(key: &str) -> Option<TargetAddrs> {
@@ -513,6 +569,8 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
         "a6400" => Some(TargetAddrs {
             key: "a6400",
             label: "ILCE-6400 Ver.2.00",
+            avcam_sha256: "dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209",
+            addresses_known: true,
             ec_gamma_pa: 0x03E55330,
             fc_gamma_pa: 0x03E8F154,
             color_a0_pa: 0x0444A244,
@@ -520,10 +578,20 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             color_b2_pa: 0x0444B168,
             cc_tuning_pa: 0x0444A19E,
             refadr0_pa: 0x044ACD27,
+            event_push_va: 0x0655A528,
+            event_push_orig_bytes: "2de9f04184b0044602af0846",
+            event_push_resume_va: 0x0655A535,
+            // Not verified for this image yet: leaving them zero skips the ORIL preflight.
+            oril_b8: 0,
+            oril_bc: 0,
+            osd_a_pa: 0x23A80000,
+            osd_b_pa: 0x23B16000,
         }),
         "a6100" => Some(TargetAddrs {
             key: "a6100",
             label: "ILCE-6100 Ver.1.00",
+            avcam_sha256: "58b2118db858f3eb1594ae6cef3f628b7fa3cc6db9173b094565535d48e6ff9e",
+            addresses_known: true,
             ec_gamma_pa: 0x03E553B0,
             fc_gamma_pa: 0x03E8F1D4,
             color_a0_pa: 0x0444A254,
@@ -531,6 +599,37 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             color_b2_pa: 0x0444B178,
             cc_tuning_pa: 0x0444A1AE,
             refadr0_pa: 0x044ACD37,
+            event_push_va: 0x0655A528,
+            event_push_orig_bytes: "2de9f04184b0044602af0846",
+            event_push_resume_va: 0x0655A535,
+            oril_b8: 0,
+            oril_bc: 0,
+            osd_a_pa: 0x23A80000,
+            osd_b_pa: 0x23B16000,
+        }),
+        // The packaged QEMU body: Sony's public retail updater `8.2.5.7` (`av-cam.bin` 90d515cf...).
+        // Only the addresses verified against that image are populated (BM-1.1/BM-1.2); every
+        // other field stays zero so the emitters refuse the target instead of inventing a table.
+        "a6400_8257" => Some(TargetAddrs {
+            key: "a6400_8257",
+            label: "ILCE-6400 Ver.2.00 (8.2.5.7 retail updater)",
+            avcam_sha256: "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+            addresses_known: false,
+            ec_gamma_pa: 0x03E3E6CC,
+            fc_gamma_pa: 0x03E784F0,
+            color_a0_pa: 0,
+            color_a1_pa: 0,
+            color_b2_pa: 0,
+            cc_tuning_pa: 0x0442D8C2,
+            refadr0_pa: 0x04490025,
+            event_push_va: 0x0655A598,
+            // 8.2.5.7 libObj.so is not captured locally, so the 12 prologue bytes are unknown.
+            event_push_orig_bytes: "",
+            event_push_resume_va: 0,
+            oril_b8: 0x644D3380,
+            oril_bc: 0x000CEE64,
+            osd_a_pa: 0,
+            osd_b_pa: 0,
         }),
         _ => None,
     }
@@ -566,6 +665,7 @@ fn fmt_bytes(values: &[u8]) -> String {
 
 pub fn emit_film_sim_data(name: &str, target: &str, table: &CompiledTables) -> Result<String> {
     let prof = known_target(target).ok_or_else(|| err(format!("unknown target {target}")))?;
+    prof.require_known()?;
     let tag = slug(name);
     Ok(format!(
         "/* Auto-generated by mods/film_sims/studio_core.py for {name} ({label}) */\n#include <stdint.h>\n\n#define EC_GAMMA_PA 0x{ec:08x}u\n#define FC_GAMMA_PA 0x{fcpa:08x}u\n#define COLOR_A0_PA 0x{a0pa:08x}u\n#define COLOR_A1_PA 0x{a1pa:08x}u\n#define COLOR_B2_PA 0x{b2pa:08x}u\n#define MOD_TAG \"{tag}\"\n#define MOD_LOG_PATH \"/tmp_bt/mods/{tag}.log\"\n\nstatic const uint32_t EC_GAMMA_STOCK[96] = {{{stock_ec}}};\nstatic const uint32_t EC_GAMMA_SIM[96] = {{{ecsim}}};\nstatic const uint16_t FC_GAMMA_STOCK[96] = {{{stock_fc}}};\nstatic const uint16_t FC_GAMMA_SIM[96] = {{{fcsim}}};\nstatic const int16_t COLOR_A0_STOCK[9] = {{{stock_a0}}};\nstatic const int16_t COLOR_A0_SIM[9] = {{{a0sim}}};\nstatic const int16_t COLOR_A1_STOCK[9] = {{{stock_a1}}};\nstatic const int16_t COLOR_A1_SIM[9] = {{{a1sim}}};\nstatic const int16_t COLOR_B2_STOCK[9] = {{{stock_b2}}};\nstatic const int16_t COLOR_B2_SIM[9] = {{{b2sim}}};\n#define REFADR_ENABLED 1\n#define CC_TUNING_PA 0x{cc:08x}u\n#define REFADR0_PA 0x{refpa:08x}u\nstatic const uint8_t REFADR_SIM[1215] = {{{refadr}}};\n",
@@ -593,6 +693,7 @@ pub fn emit_film_sim_data(name: &str, target: &str, table: &CompiledTables) -> R
 
 pub fn emit_live_header(target: &str, looks: &[(String, CompiledTables)]) -> Result<String> {
     let prof = known_target(target).ok_or_else(|| err(format!("unknown target {target}")))?;
+    prof.require_known()?;
     if looks.is_empty() {
         return Err(err("live header needs at least one preset"));
     }
@@ -1310,6 +1411,20 @@ mod tests {
         assert!(look_taps.iter().all(|t| (16..=235).contains(&t.encoded_y)), "Y must stay legal");
         assert!(look_taps.iter().all(|t| (16..=240).contains(&t.encoded_cb) && (16..=240).contains(&t.encoded_cr)));
         assert!(look_taps.iter().zip(&stock_taps).any(|(a, b)| a.encoded_y != b.encoded_y), "the look must change the Movie chain");
+    }
+
+    #[test]
+    fn stock_tables_for_the_packaged_8257_image_are_verified() {
+        let sha = stock_a6400_8257::avcam_sha256_bytes();
+        assert_eq!(sha, known_target("a6400_8257").unwrap().avcam_sha256_bytes().unwrap());
+        assert_ne!(sha, stock_a6400::avcam_sha256_bytes(), "8.2.5.7 and 8.2.6.0 are different images");
+        assert_eq!(stock_a6400_8257::EC_REC28_V1_PA, 0x03E3_E6CC);
+        assert_eq!(stock_a6400_8257::FC_TBL0_PA, 0x03E7_84F0);
+        assert_eq!(stock_a6400_8257::RECORD31_EC_SLOG3_PA, 0x03E3_C9D8);
+        assert_eq!(stock_a6400_8257::EC_REC28_V1[..3], [2432, 4352, 6016]);
+        assert_eq!(stock_a6400_8257::FC_TBL0[..3], [9, 24, 40]);
+        assert_eq!(stock_a6400_8257::RECORD31_EC_SLOG3[..4], [0x1500, 0x2100, 0x29C0, 0x3040]);
+        assert!(stock_a6400_8257::EC_REC28_V1.windows(2).all(|w| w[0] <= w[1]));
     }
 
     #[test]

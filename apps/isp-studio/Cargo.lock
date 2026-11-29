@@ -593,6 +593,7 @@ dependencies = [
  "bionz-gpu",
  "bionz-preset",
  "bionz-raw",
+ "bionz-target",
  "clap",
  "image",
  "serde_json",
