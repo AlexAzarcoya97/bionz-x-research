@@ -777,7 +777,7 @@
         "tag": "Err",
         "strings": 5,
         "state": "UNMAPPED",
-        "notes": "Kept UNMAPPED: all 5 strings ('[seq_bigImageResizeEncode][Err] ...' / '[seq_bigImageEncode][Err] RetryEnc err: 0x%08x qva...', string VAs 0x63f09334, 0x63f09373, 0x63f093b4, 0x63f0949f, 0x63f09543) have zero string_ref rows in the index — no PIC reference, no string_pointer table entry; unreferenced rodata. E1921",
+        "notes": "Kept UNMAPPED: all 5 strings ('[seq_bigImageResizeEncode][Err] ...' / '[seq_bigImageEncode][Err] RetryEnc err: 0x%08x qva...', string VAs 0x63f09334, 0x63f09373, 0x63f093b4, 0x63f0949f, 0x63f09543) have zero string_ref rows in the index \u2014 no PIC reference, no string_pointer table entry; unreferenced rodata. E1921",
         "auto": {
           "domain": "9R"
         }
@@ -930,7 +930,7 @@
         "tag": "IMLCMNSTATE",
         "strings": 8,
         "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of eight \"[IMLCMNSTATE]...\" strings from source file common/imola_common_state.cpp (0x63f42779). Located five. Function 0x639bd6f4 (356 bytes) contains four guarded allocation steps; each calls a helper with [r3] as r0 and tests r0 with CBNZ: nonzero branches to the log, zero falls through to MOVS/STRB that store 1 in a byte flag and branch past the log (each step is also skipped when its byte flag is already set, and the last two also need a second byte flag nonzero, LDRB 0x639bd796 and 0x639bd7e8): BL 0x639bb120 (CBNZ 0x639bd714) then \"[IMLCMNSTATE][WARN]create_vcd_sw_mem_pool fail\" 0x63f42797 (ADD 0x639bd73a, BL 0x639bd740); BL 0x639bb3e8 (CBNZ 0x639bd75e) then \"...create_getresult_mem_pool fail\" 0x63f427c6 (ADD 0x639bd784, BL 0x639bd78a); BL 0x639bb050 (CBNZ 0x639bd7b4) then \"...alloc_enc_bin_buf fail\" 0x63f427f8 (ADD 0x639bd7da, BL 0x639bd7e0); BL 0x639bb0b8 (CBNZ 0x639bd802) then \"...alloc_dec_bin_buf fail\" 0x63f42822 (ADD 0x639bd828, BL 0x639bd82e). All four BLs to the log helper 0x63d5ad58. Phase 0 string_ref lists only the getresult and alloc_dec strings for this function; the other two resolve at the cited ADDs. Function 0x639be6a4 (232 bytes) logs \"[IMLCMNSTATE]action_reset_command\" 0x63f42e6e (ADD 0x639be6c8, BL 0x639be6ce to 0x63d5ad58). Not established: what the helper callees allocate (pairing of callee to string is by adjacency in code); references to \"[IMLCMNSTATE][guard] alloc_mem_done\" 0x63f4284c, \"send load firmware encdec_mode:%d\" 0x63f428d6, \"adrs:0x%X size:0x%X path:%s\" 0x63f42905 (no Phase 0 string_ref, not searched further); callers; the subsystem meaning of IML/imola. av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 and Ghidra 12.1.4 BoundedThumbProcedures at base 0x635c6000. Imola common codec state-machine pool allocation, firmware load and reset actions in common/imola_common_state.cpp (0x63f42779), logged via 0x63d5ad58 (module 0x68). All eight indexed strings (0x63f42797..0x63f42e6e) are referenced in 0x639bd6f4..0x639be782 (Phase 0 missed five where stack stores separate LDR and ADD pc): (1) 0x639bd6f4 (356 B; callers b.w at 0x639bd898 and BL at 0x63d50ce6; Phase 0's mmio_ref entries 0xF942F393 and 0xFBF0F034 here are Thumb BL halfwords, not MMIO) allocates up to four pools/buffers on [r0+0xd96c] gated by one-shot flags +0xdb34..+0xdb37 and enable bytes +0xdb38/+0xdb39: 0x639bb120 (+0xdb34 == 0, warning 0x63f42797 \"[IMLCMNSTATE][WARN]create_vcd_sw_mem_pool fail\", LDR/ADD 0x639bd738/0x639bd73a, line 0x6E), 0x639bb3e8 (+0xdb35 == 0, 0x63f427c6 \"[IMLCMNSTATE][WARN]create_getresult_mem_pool fail\", 0x639bd782/0x639bd784, line 0x7C), 0x639bb050 (when +0xdb38 != 0 and +0xdb36 == 0, 0x63f427f8 \"[IMLCMNSTATE][WARN]alloc_enc_bin_buf fail\", 0x639bd7d8/0x639bd7da, line 0x8B), and 0x639bb0b8 (when +0xdb39 != 0 and +0xdb37 == 0, 0x63f42822 \"[IMLCMNSTATE][WARN]alloc_dec_bin_buf fail\", 0x639bd826/0x639bd828, line 0x9A); (2) 0x639bd858 (caller b.w at 0x63d4f9c6) logs 0x63f4284c (\"[IMLCMNSTATE][guard] alloc_mem_done\", 0x639bd87c/0x639bd87e, pool 0x639bd8a0), calls 0x63d50c38, and tail-branches to 0x639bd6f4; (3) 0x639bd95c (unindexed pre-push entry before 0x639bd964; caller b.w at 0x63d4f9ae) copies \"/usr/codec/vcd_firmware.bin\" (0x63f42942, 0x639bd982/0x639bd98c), logs 0x63f428d6 (\"[IMLCMNSTATE]send load firmware encdec_mode:%d\", 0x639bd9bc/0x639bd9c6, line 0x194) and 0x63f42905 (\"[IMLCMNSTATE]adrs:0x%X size:0x%X path:%s\", 0x639bd9e8/0x639bd9ee, line 0x195), and sends a 0x110-byte request to 0x639b224c (0x639bda5a) for mode 0 or 1; (4) 0x639be6a4 (232 B; caller b.w at 0x63d4f98a) logs 0x63f42e6e (\"[IMLCMNSTATE]action_reset_command\", 0x639be6c6/0x639be6c8, line 0xC4) and runs reset cleanup via 0x639b2b54, 0x639b2d40 and 0x639be5b0. Not established: the state-action table behind 0x63d4f98a..0x63d4f9c6 and the vcd_firmware.bin loader protocol inside 0x639b224c. IML (image-processing memory/codec layer) common-state allocation and reset. 3 refs in 2 fns: 0x63f427c6 ('create_getresult_mem_pool fail') at 0x639bd784 and 0x63f42822 ('alloc_dec_bin_buf fail') at 0x639bd828, both in 0x639bd6f4 (356 B) — a guarded one-time initializer that calls create helpers 0x639bb120/0x639bb3e8/0x639bb050/0x639bb0b8 on an IML object (fields at +0xd8xx/+0xdaxx) and logs failures through 0x63d5ad58; caller 0x63d50cd8 at 0x63d50ce6. 0x63f42e6e ('action_reset_command') at 0x639be6c8 in 0x639be6a4 (232 B) — IML reset action that walks a queue at object+0xd9f8 (0x63d5127e/0x63d50efa/0x63d5130e loop) and invokes per-entry vtable methods at +8. Unreferenced strings: 0x63f42797, 0x63f427f8, 0x63f4284c, 0x63f428d6, 0x63f42905. E1924",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of eight \"[IMLCMNSTATE]...\" strings from source file common/imola_common_state.cpp (0x63f42779). Located five. Function 0x639bd6f4 (356 bytes) contains four guarded allocation steps; each calls a helper with [r3] as r0 and tests r0 with CBNZ: nonzero branches to the log, zero falls through to MOVS/STRB that store 1 in a byte flag and branch past the log (each step is also skipped when its byte flag is already set, and the last two also need a second byte flag nonzero, LDRB 0x639bd796 and 0x639bd7e8): BL 0x639bb120 (CBNZ 0x639bd714) then \"[IMLCMNSTATE][WARN]create_vcd_sw_mem_pool fail\" 0x63f42797 (ADD 0x639bd73a, BL 0x639bd740); BL 0x639bb3e8 (CBNZ 0x639bd75e) then \"...create_getresult_mem_pool fail\" 0x63f427c6 (ADD 0x639bd784, BL 0x639bd78a); BL 0x639bb050 (CBNZ 0x639bd7b4) then \"...alloc_enc_bin_buf fail\" 0x63f427f8 (ADD 0x639bd7da, BL 0x639bd7e0); BL 0x639bb0b8 (CBNZ 0x639bd802) then \"...alloc_dec_bin_buf fail\" 0x63f42822 (ADD 0x639bd828, BL 0x639bd82e). All four BLs to the log helper 0x63d5ad58. Phase 0 string_ref lists only the getresult and alloc_dec strings for this function; the other two resolve at the cited ADDs. Function 0x639be6a4 (232 bytes) logs \"[IMLCMNSTATE]action_reset_command\" 0x63f42e6e (ADD 0x639be6c8, BL 0x639be6ce to 0x63d5ad58). Not established: what the helper callees allocate (pairing of callee to string is by adjacency in code); references to \"[IMLCMNSTATE][guard] alloc_mem_done\" 0x63f4284c, \"send load firmware encdec_mode:%d\" 0x63f428d6, \"adrs:0x%X size:0x%X path:%s\" 0x63f42905 (no Phase 0 string_ref, not searched further); callers; the subsystem meaning of IML/imola. av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 and Ghidra 12.1.4 BoundedThumbProcedures at base 0x635c6000. Imola common codec state-machine pool allocation, firmware load and reset actions in common/imola_common_state.cpp (0x63f42779), logged via 0x63d5ad58 (module 0x68). All eight indexed strings (0x63f42797..0x63f42e6e) are referenced in 0x639bd6f4..0x639be782 (Phase 0 missed five where stack stores separate LDR and ADD pc): (1) 0x639bd6f4 (356 B; callers b.w at 0x639bd898 and BL at 0x63d50ce6; Phase 0's mmio_ref entries 0xF942F393 and 0xFBF0F034 here are Thumb BL halfwords, not MMIO) allocates up to four pools/buffers on [r0+0xd96c] gated by one-shot flags +0xdb34..+0xdb37 and enable bytes +0xdb38/+0xdb39: 0x639bb120 (+0xdb34 == 0, warning 0x63f42797 \"[IMLCMNSTATE][WARN]create_vcd_sw_mem_pool fail\", LDR/ADD 0x639bd738/0x639bd73a, line 0x6E), 0x639bb3e8 (+0xdb35 == 0, 0x63f427c6 \"[IMLCMNSTATE][WARN]create_getresult_mem_pool fail\", 0x639bd782/0x639bd784, line 0x7C), 0x639bb050 (when +0xdb38 != 0 and +0xdb36 == 0, 0x63f427f8 \"[IMLCMNSTATE][WARN]alloc_enc_bin_buf fail\", 0x639bd7d8/0x639bd7da, line 0x8B), and 0x639bb0b8 (when +0xdb39 != 0 and +0xdb37 == 0, 0x63f42822 \"[IMLCMNSTATE][WARN]alloc_dec_bin_buf fail\", 0x639bd826/0x639bd828, line 0x9A); (2) 0x639bd858 (caller b.w at 0x63d4f9c6) logs 0x63f4284c (\"[IMLCMNSTATE][guard] alloc_mem_done\", 0x639bd87c/0x639bd87e, pool 0x639bd8a0), calls 0x63d50c38, and tail-branches to 0x639bd6f4; (3) 0x639bd95c (unindexed pre-push entry before 0x639bd964; caller b.w at 0x63d4f9ae) copies \"/usr/codec/vcd_firmware.bin\" (0x63f42942, 0x639bd982/0x639bd98c), logs 0x63f428d6 (\"[IMLCMNSTATE]send load firmware encdec_mode:%d\", 0x639bd9bc/0x639bd9c6, line 0x194) and 0x63f42905 (\"[IMLCMNSTATE]adrs:0x%X size:0x%X path:%s\", 0x639bd9e8/0x639bd9ee, line 0x195), and sends a 0x110-byte request to 0x639b224c (0x639bda5a) for mode 0 or 1; (4) 0x639be6a4 (232 B; caller b.w at 0x63d4f98a) logs 0x63f42e6e (\"[IMLCMNSTATE]action_reset_command\", 0x639be6c6/0x639be6c8, line 0xC4) and runs reset cleanup via 0x639b2b54, 0x639b2d40 and 0x639be5b0. Not established: the state-action table behind 0x63d4f98a..0x63d4f9c6 and the vcd_firmware.bin loader protocol inside 0x639b224c. IML (image-processing memory/codec layer) common-state allocation and reset. 3 refs in 2 fns: 0x63f427c6 ('create_getresult_mem_pool fail') at 0x639bd784 and 0x63f42822 ('alloc_dec_bin_buf fail') at 0x639bd828, both in 0x639bd6f4 (356 B) \u2014 a guarded one-time initializer that calls create helpers 0x639bb120/0x639bb3e8/0x639bb050/0x639bb0b8 on an IML object (fields at +0xd8xx/+0xdaxx) and logs failures through 0x63d5ad58; caller 0x63d50cd8 at 0x63d50ce6. 0x63f42e6e ('action_reset_command') at 0x639be6c8 in 0x639be6a4 (232 B) \u2014 IML reset action that walks a queue at object+0xd9f8 (0x63d5127e/0x63d50efa/0x63d5130e loop) and invokes per-entry vtable methods at +8. Unreferenced strings: 0x63f42797, 0x63f427f8, 0x63f4284c, 0x63f428d6, 0x63f42905. E1924",
         "auto": {
           "domain": "9R"
         }
@@ -10895,7 +10895,7 @@
         "page": "0xfb40f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Phase 0 linear-sweep decode artifact: in candidate 0x63902874 (ends at pop.w {r4-fp,pc} at 0x63903228), site 0x63903248 (halfword 0x49fc, ldr r1,[pc,#0x3f0]) is the low halfword of literal-pool word 0x000049fc at 0x63903248 loaded by real `ldr.w r3,[pc,#0x80c]` at 0x63902a3a, and target 0x6390363c holds word 0xfb40f01e (raw bytes 1ef040fb, 32-bit `bl #0x63921cc0` in 0x63903614). No reachable PC-relative LDR targets 0xfb40f000..0xfb40ffff, and no real MOVT #0xfb40 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xfb40f000.",
         "auto": {
           "domain": "9R"
         }
@@ -10904,7 +10904,7 @@
         "page": "0xfb44f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Phase 0 linear-sweep decode artifact: in candidate 0x638cf1b8 (pop.w {r4-fp,pc}; nop at 0x638cf266..0x638cf26a), site 0x638cf270 (halfword 0x49fc, ldr r1,[pc,#0x3f0]) is the low halfword of literal-pool word 0x000049fc at 0x638cf270 loaded by real `ldr r3,[pc,#0x44]` at 0x638cf228, and target 0x638cf664 holds word 0xfb44f018 (raw bytes 18f044fb, 32-bit `bl #0x638e7cf0` in 0x638cf534). No reachable PC-relative LDR targets 0xfb44f000..0xfb44ffff, and no real MOVT #0xfb44 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xfb44f000.",
         "auto": {
           "domain": "9R"
         }
@@ -10922,7 +10922,7 @@
         "page": "0xfb4ef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Phase 0 linear-sweep decode artifact: in candidate 0x6373a6c8 (pop {r2,r3,r4,pc} at 0x6373a88e), site 0x6373a8b8 (halfword 0x4e2e, ldr r6,[pc,#0xb8]) is the low halfword of literal-pool word 0x00a94e2e at 0x6373a8b8 loaded by real `ldr r1,[pc,#0x134]` at 0x6373a782, and target 0x6373a974 holds word 0xfb4ef6a2 (raw bytes a2f64efb, 32-bit `bl #0x635dd014` in 0x6373a904). No reachable PC-relative LDR targets 0xfb4ef000..0xfb4effff, and no real MOVT #0xfb4e instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xfb4ef000.",
         "auto": {
           "domain": "9R"
         }
@@ -10958,7 +10958,7 @@
         "page": "0xfb78f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Phase 0 linear-sweep decode artifact: in candidate 0x6397e21c (ends at pop.w {r4-r8,pc}; nop at 0x6397ea6e..0x6397ea72), site 0x6397ea88 (halfword 0x4bf4, ldr r3,[pc,#0x3d0]) is the low halfword of literal-pool word 0x00004bf4 at 0x6397ea88 loaded by 32-bit `ldr.w` instructions at 0x6397e2f0 and 0x6397e378, and target 0x6397ee5c holds word 0xfb78f7ef (raw bytes eff778fb, 32-bit `bl #0x6396e550` in 0x6397ed10). No reachable PC-relative LDR targets 0xfb78f000..0xfb78ffff, and no real MOVT #0xfb78 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xfb78f000.",
         "auto": {
           "domain": "9R"
         }
@@ -10976,7 +10976,7 @@
         "page": "0xfb84f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Phase 0 linear-sweep decode artifact: in candidate 0x637f2ae8, site 0x637f2b44 (halfword 0x4ba1, ldr r3,[pc,#0x284], after `bx lr; nop` at 0x637f2b38..0x637f2b3a) is the low halfword of literal-pool word 0x00c94ba1 at 0x637f2b44 loaded by real `ldr r3,[pc,#0x10]` at 0x637f2b32, and target 0x637f2dcc holds word 0xfb84f7d4 (raw bytes d4f784fb, 32-bit `bl #0x637c74d8` in 0x637f2ccc). No reachable PC-relative LDR targets 0xfb84f000..0xfb84ffff, and no real MOVT #0xfb84 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xfb84f000.",
         "auto": {
           "domain": "9R"
         }
@@ -10994,7 +10994,7 @@
         "page": "0xfb9cf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Phase 0 linear-sweep decode artifact: in candidate 0x636555f8 (pop {r4,pc} at 0x63655642), site 0x63655644 (halfword 0x4a1b, ldr r2,[pc,#0x6c]) is the low halfword of literal-pool word 0x00854a1b at 0x63655644 loaded by real `ldr r3,[pc,#0x24]` at 0x6365561e, and target 0x636556b4 holds word 0xfb9cf7fe (raw bytes fef79cfb, 32-bit `bl #0x63653df0` in 0x6365564c). No reachable PC-relative LDR targets 0xfb9cf000..0xfb9cffff, and no real MOVT #0xfb9c instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xfb9cf000.",
         "auto": {
           "domain": "9R"
         }
@@ -11012,7 +11012,7 @@
         "page": "0xfba2f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Phase 0 linear-sweep decode artifact: in candidate 0x63a5fba0, site 0x63a5fc00 (halfword 0x4eb8, ldr r6,[pc,#0x2e0], after `bx lr` at 0x63a5fbfa) is the low halfword of literal-pool word 0x00004eb8 at 0x63a5fc00 loaded by real `ldr r1,[pc,#0x18]` at 0x63a5fbe4, and target 0x63a5fee4 holds word 0xfba2f056 (raw bytes 56f0a2fb, 32-bit `bl #0x63ab662c` in 0x63a5fede). No reachable PC-relative LDR targets 0xfba2f000..0xfba2ffff, and no real MOVT #0xfba2 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xfba2f000.",
         "auto": {
           "domain": "9R"
         }
@@ -11021,7 +11021,7 @@
         "page": "0xfbb0f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Phase 0 linear-sweep decode artifact: in candidate 0x635fd9a8 (pop {r4-r7,pc} at 0x635fda56), site 0x635fda60 (halfword 0x4826, ldr r0,[pc,#0x98]) is the low halfword of literal-pool word 0x00fa4826 at 0x635fda60 loaded by real `ldr r6,[pc,#0xac]` at 0x635fd9b2, and target 0x635fdafc holds word 0xfbb0f00a (raw bytes 0af0b0fb, 32-bit `bl #0x63608260` in 0x635fda68). No reachable PC-relative LDR targets 0xfbb0f000..0xfbb0ffff, and no real MOVT #0xfbb0 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xfbb0f000.",
         "auto": {
           "domain": "9R"
         }
@@ -11030,7 +11030,7 @@
         "page": "0xfbb4f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Phase 0 linear-sweep decode artifact: in candidate 0x63878890 (pop.w {r4-r6,lr}; b.w #0x6387a29c; nop at 0x6387892a..0x63878932), site 0x63878954 (halfword 0x4c70, ldr r4,[pc,#0x1c0]) is the low halfword of literal-pool word 0x00c14c70 at 0x63878954 loaded by real `ldr r6,[pc,#0x228]` at 0x63878728 and `ldr r3,[pc,#0x34]` at 0x6387891c, and target 0x63878b18 holds word 0xfbb4f001 (raw bytes 01f0b4fb, 32-bit `bl #0x6387a284` in 0x63878b0a). No reachable PC-relative LDR targets 0xfbb4f000..0xfbb4ffff, and no real MOVT #0xfbb4 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xfbb4f000.",
         "auto": {
           "domain": "9R"
         }
@@ -11048,7 +11048,7 @@
         "page": "0xfbb8f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Phase 0 linear-sweep decode artifact: in candidate 0x635fd83a (pop {r4,pc} at 0x635fd84a), site 0x635fd84c (halfword 0x49a8, ldr r1,[pc,#0x2a0]) is the low halfword of literal-pool word 0x00fa49a8 at 0x635fd84c loaded by real `ldr r3,[pc,#0x14]` at 0x635fd834, and target 0x635fdaf0 holds word 0xfbb8f005 (raw bytes 05f0b8fb, 32-bit `bl #0x63603264` in 0x635fda68). No reachable PC-relative LDR targets 0xfbb8f000..0xfbb8ffff, and no real MOVT #0xfbb8 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xfbb8f000.",
         "auto": {
           "domain": "9R"
         }
