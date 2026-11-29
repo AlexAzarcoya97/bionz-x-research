@@ -678,6 +678,11 @@ records = [
   "E2327",
   "E2328",
   "E2329",
+  "E2330",
+  "E2331",
+  "E2332",
+  "E2333",
+  "E2334",
 ]
 
 [[entity]]
@@ -4785,6 +4790,41 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The optical fit checks the sample ordinal, fits a quadratic to three prepared samples, and clamps the selected coordinate to the sampled interval."
 evidence = ["E2329"]
+
+[[claim]]
+id = "C561"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YKNEE style owner selects a calibration bank, applies optional bin shifts and publishes its fixed, manual or calculated pair."
+evidence = ["E2330"]
+
+[[claim]]
+id = "C562"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YC CAP coring routes select source calibration fields and apply the documented local interpolation and adjustment."
+evidence = ["E2331"]
+
+[[claim]]
+id = "C563"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The shared split-image routine prepares a private strip work record under an exact full-word selector and verifies the separate native quiet returns."
+evidence = ["E2332"]
+
+[[claim]]
+id = "C564"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The optical fit routines verify source priority, selection of history lanes and the documented numerical peak cases."
+evidence = ["E2333"]
+
+[[claim]]
+id = "C565"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original CAP coring routine completes the remaining ordinary source calibration routes and publishes their verified local numerical outputs."
+evidence = ["E2334"]
 
 [[frontier]]
 id = "F01"

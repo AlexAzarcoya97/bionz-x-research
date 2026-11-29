@@ -596,6 +596,11 @@ snapshot or its recorded test count.
 | [E2327](2327-avcam-split-image-strip-geometry-record-assembly.md) | 2026-11-29 | Split-image strip geometry record assembly |
 | [E2328](2328-avcam-yknee-numerical-mode-selection-and-publication.md) | 2026-11-29 | YKNEE numerical mode selection and publication |
 | [E2329](2329-avcam-three-sample-optical-peak-and-ordinal-admission.md) | 2026-11-29 | Three-sample optical peak selection and history ordinal admission |
+| [E2330](2330-avcam-yknee-style-bank-calibration-and-output-arbitration.md) | 2026-11-29 | YKNEE style-bank calibration and output arbitration |
+| [E2331](2331-avcam-cap-coring-source-calibration-branches.md) | 2026-11-29 | CAP coring source calibration branches |
+| [E2332](2332-avcam-shared-split-image-strip-work-record.md) | 2026-11-29 | Shared split-image strip work record |
+| [E2333](2333-avcam-optical-peak-source-priority-and-history-lanes.md) | 2026-11-29 | Optical peak-source priority and history lane selection |
+| [E2334](2334-avcam-cap-coring-remaining-source-calibrations.md) | 2026-11-29 | CAP coring remaining source calibrations |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
