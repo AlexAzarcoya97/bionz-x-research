@@ -272,8 +272,8 @@
       {
         "tag": "CANNOT_QUEUE_EVENT",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "LOCATED 2026-11-28 (static disassembly). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. All 9 measured code references confirmed (9 distinct functions, 9 tagged strings): each resolves by the PIC idiom 'ldr rD,[pc,#k] (delta) ; add rD,pc' to the exact tagged-string VA. Representative sites: func 0x636777bc: ldr@0x636777f8+add pc@0x636777fc -> str 0x63eb1726 | func 0x636793c8: ldr@0x63679404+add pc@0x63679408 -> str 0x63eb1d5d | func 0x6367b4c8: ldr@0x6367b504+add pc@0x6367b508 -> str 0x63eb2186. Example string: \"[INPUT A_I ][CANNOT_QUEUE_EVENT][%s]: %s\". Attribution is to the referencing functions and exact sites; the tag stays classified in 9R (cross-cutting trace/infra string, not reassigned to a single domain here).",
         "auto": {
           "domain": "9R"
         }
@@ -731,8 +731,8 @@
       {
         "tag": "ENTRY",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "LOCATED 2026-11-28 (static disassembly). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. All 9 measured code references confirmed (9 distinct functions, 1 tagged strings): each resolves by the PIC idiom 'ldr rD,[pc,#k] (delta) ; add rD,pc' to the exact tagged-string VA. Representative sites: func 0x6363f1dc: ldr@0x6363f20e+add pc@0x6363f214 -> str 0x63ea60e9 | func 0x636433cc: ldr@0x636433fe+add pc@0x63643404 -> str 0x63ea60e9 | func 0x63645a30: ldr@0x63645a62+add pc@0x63645a68 -> str 0x63ea60e9. Example string: \"[%s][ENTRY]: %s\". Attribution is to the referencing functions and exact sites; the tag stays classified in 9R (cross-cutting trace/infra string, not reassigned to a single domain here).",
         "auto": {
           "domain": "9R"
         }
@@ -767,8 +767,8 @@
       {
         "tag": "EXIT",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "LOCATED 2026-11-28 (static disassembly). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. All 9 measured code references confirmed (9 distinct functions, 1 tagged strings): each resolves by the PIC idiom 'ldr rD,[pc,#k] (delta) ; add rD,pc' to the exact tagged-string VA. Representative sites: func 0x6363f174: ldr@0x6363f1ae+add pc@0x6363f1b0 -> str 0x63ea60da | func 0x63643364: ldr@0x6364339e+add pc@0x636433a0 -> str 0x63ea60da | func 0x636459c8: ldr@0x63645a02+add pc@0x63645a04 -> str 0x63ea60da. Example string: \"[%s][EXIT]: %s\". Attribution is to the referencing functions and exact sites; the tag stays classified in 9R (cross-cutting trace/infra string, not reassigned to a single domain here).",
         "auto": {
           "domain": "9R"
         }
@@ -1154,8 +1154,8 @@
       {
         "tag": "MCSENS",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "LOCATED 2026-11-28 (static disassembly). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. All 4 measured code references confirmed (4 distinct functions, 3 tagged strings): each resolves by the PIC idiom 'ldr rD,[pc,#k] (delta) ; add rD,pc' to the exact tagged-string VA. Representative sites: func 0x63639f74: ldr@0x63639f78+add pc@0x63639f80 -> str 0x63ea4a29 | func 0x63639fb4: ldr@0x63639fb8+add pc@0x63639fc0 -> str 0x63ea4a29 | func 0x6363a50a: ldr@0x6363a52a+add pc@0x6363a52c -> str 0x63ea4f49. Example string: \"[ERR][MCSENS][CTRLCORE]p_prm is NULL file[%s] func[%s] line[%d]\". Attribution is to the referencing functions and exact sites; the tag stays classified in 9R (cross-cutting trace/infra string, not reassigned to a single domain here).",
         "auto": {
           "domain": "9R"
         }
@@ -4898,8 +4898,8 @@
       {
         "tag": "tcub",
         "strings": 9,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "LOCATED 2026-11-28 (static disassembly). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. All 8 measured code references confirmed (8 distinct functions, 7 tagged strings): each resolves by the PIC idiom 'ldr rD,[pc,#k] (delta) ; add rD,pc' to the exact tagged-string VA. Representative sites: func 0x636edc64: ldr@0x636edca6+add pc@0x636edcac -> str 0x63ed0dae | func 0x636edd1c: ldr@0x636edd5e+add pc@0x636edd64 -> str 0x63ed0df4 | func 0x636eddd4: ldr@0x636ede16+add pc@0x636ede1c -> str 0x63ed0e36. Example string: \"[tcub]ConnectComp from 0x%x src: no%x dir%x 0x%x dst: no%x dir%x 0x%x\". Attribution is to the referencing functions and exact sites; the tag stays classified in 9R (cross-cutting trace/infra string, not reassigned to a single domain here).",
         "auto": {
           "domain": "9R"
         }
@@ -11353,6 +11353,7 @@
     "entry_points": []
   },
   "notes": [
-    "E0778 lists the exact addresses and evidence for six DFE timing/accessor and eleven class-qualified encoder function promotions."
+    "E0778 lists the exact addresses and evidence for six DFE timing/accessor and eleven class-qualified encoder function promotions.",
+    "2026-11-28 - Promoted 5 residue [TAG] subsystems to LOCATED (CANNOT_QUEUE_EVENT, ENTRY, EXIT, tcub, MCSENS). Input av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 firmware 2.00, extracted from the official Update_ILCE6400V200.exe via tools/research/unpack_firmware.py; byte-for-byte match to the research-map pin; rebuilt SQLite index reproduces 58144 functions / 285 commands / 748 tags / 1220 MMIO pages). Every measured string reference (9, 9, 9, 8 and 4 respectively) was independently re-derived from the bytes: the 'ldr rD,[pc,#k] ; add rD,pc' PIC computation lands on the exact tagged-string VA in each case. These are cross-cutting trace/infrastructure strings, left in 9R rather than reassigned to a single domain (which would require avcam_domains.py). denominators.json untouched."
   ]
 }
