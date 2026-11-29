@@ -962,7 +962,8 @@
         "C109",
         "C116",
         "C114",
-        "C121"
+        "C121",
+        "C139"
       ],
       "inactive_claims": []
     },
@@ -2324,7 +2325,8 @@
         "C253",
         "C254",
         "C255",
-        "C256"
+        "C256",
+        "C257"
       ],
       "inactive_claims": [
         "R06",
@@ -15641,6 +15643,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2026": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C139",
+        "file": "2026-avcam-panorama-row-coordinator.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C257",
+        "file": "2026-avcam-panorama-row-coordinator.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19879,6 +19897,10 @@
       "qemu-a6400"
     ],
     "2025-avcam-manual-lens-correction-diagnostic-text.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2026-avcam-panorama-row-coordinator.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
