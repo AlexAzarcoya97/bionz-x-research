@@ -435,6 +435,7 @@ records = [
   "E2106",
   "E2107",
   "E2108",
+  "E2109",
 ]
 
 [[entity]]
@@ -2948,6 +2949,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original exposure conversion rounds a corrected unsigned reference code to units of 32, subtracts the rounded value from 176, and returns its low byte."
 evidence = ["E2108"]
+
+[[claim]]
+id = "C340"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original S1 focus preference writer stores an unsigned byte as a word. Its checker reads the full saved word and produces the first formatted report on a difference."
+evidence = ["E2109"]
 
 [[frontier]]
 id = "F01"
