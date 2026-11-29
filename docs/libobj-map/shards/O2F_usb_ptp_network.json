@@ -396,148 +396,206 @@
   "imports": [
     {
       "symbol": "_ZN11NetContUtil14NetContentDataC1Ev",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil14NetContentInfoC1Ev",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil16MediaRsrcWrapper11GetIdOffsetEj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil16MediaRsrcWrapperC1EtPvPFvS1_N3MWF6ObjMsgEEPFvS1_S3_N7DefRsrc8AcsrId_tEE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil16MediaRsrcWrapperD1Ev",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil20NetContentForOneDateC1Ev",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil27NetContentForContShootGroupC1Ev",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf10copyHandleEjb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf13destroyHandleEjb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf13getContListIdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf14getContentTypeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf16addContentToListEPN3MWF6ObjMsgEjjb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf16createRootHandleEN3MWF17ParamStd_TemplateIjLNS1_5Param4TypeE8EEES5_bb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf17createChildHandleEjjb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf17getExtentByUniqIdEjjjjhN9DefStruct11DcfFileTypeEjPcPx",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf18createContentsListEN3MWF17ParamStd_TemplateIjLNS1_5Param4TypeE8EEEb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf19destroyContentsListEb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf20getBGMContentProfileEPbPN16DefInfraDatabase7BgmInfoEjjb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf20isAddedCmdToAsyncMsgEjj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf21deleteContentFromListEPN3MWF6ObjMsgEjjb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf22createGrandChildHandleEjjjjb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf25getFocusedContentPositionEPjS1_jj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf26getContentsListFromAVIndexEPjjjjjjb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf29registerNotifyTargetForUniqIdEj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIf31unregisterNotifyTargetForUniqIdEj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIfC1Et",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11NetContUtil7NetDbIfD1Ev",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11ObjAvbbcCmn13ConvertResMidEttPtPh",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN11ObjAvbbcCmn21ConvertResMidFromMmgrEtPtPh",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN14InfraRemoteUsbC1Ev",
@@ -551,218 +609,304 @@
     },
     {
       "symbol": "_ZN17NetCommonLibrary_32NetServiceWrapperForApConnection11FinalizeCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_32NetServiceWrapperForApConnection15eventProcessingEjPN3MWF6ObjMsgE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_32NetServiceWrapperForApConnection30RegisterToNetConnectionManagerEN23DefNetConnectionManager7TP_TYPEE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_32NetServiceWrapperForApConnection34UnregisterFromNetConnectionManagerEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_32NetServiceWrapperForApConnection7InitCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_32NetServiceWrapperForApConnection7StopCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_32NetServiceWrapperForApConnection8StartCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_32NetServiceWrapperForApConnectionC1EtPN3MWF11EventSenderEPNS0_19stEvtObjMessageInfoEt",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_32NetServiceWrapperForApConnectionD1Ev",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_7StatMgr11ChangeStateEjjPvj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_7StatMgr15GetCurrentStateEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_7StatMgr8AddEntryEjPNS0_10_FuncEntryE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetCommonLibrary_7StatMgrC1EPKcPvjb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_14InfraSSWrapper11FinalizeCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_14InfraSSWrapper14SetPictureInfoEPN23DefInfraStreamingServer18SetPictureInfo_defE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_14InfraSSWrapper15eventProcessingEjPN3MWF6ObjMsgE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_14InfraSSWrapper16createAppIconUrlEPN23DefInfraStreamingServer23create_app_icon_url_defE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_14InfraSSWrapper16createContentUrlEPN23DefInfraStreamingServer22create_content_url_defE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_14InfraSSWrapper17DeletePictureInfoEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_14InfraSSWrapper7InitCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_14InfraSSWrapper7StopCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_14InfraSSWrapper8StartCmdEPc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_14InfraSSWrapperC1EtPN3MWF11EventSenderEPNS0_20stCompObjMessageInfoEt",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper10GcmLostCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper11FinalizeCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper13SetCamInfoCmdEPv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper14PlaybackApiCmdEPvPN24DefInfraRemoteControlNet23ST_PLAYBACK_WEBAPI_DATAE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper14StopRemoconCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper15StartRemoconCmdEPcN24DefInfraRemoteControlNet12EN_SSDP_TYPEE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper15eventProcessingEjPN3MWF6ObjMsgE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper18SetShootPictURICmdEPN24DefInfraRemoteControlNet28ST_SET_SHOOT_PICTURE_URI_CMDE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper29StartRemoconCmdAvoidAdvertiseEPcN24DefInfraRemoteControlNet12EN_SSDP_TYPEE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper4LoadEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper6UnloadEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper7InitCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapper8ClearCmdEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapperC1EtPN3MWF11EventSenderES3_PNS0_20stCompObjMessageInfoEt",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17NetRemoteLibrary_17InfraRCNetWrapperD1Ev",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17OBJAVBBCBASECLASS6HdmiCh11getTCOutputERN10HDMI_INFRA27HDMI_PRM_GET_TC_OUTPUT_COMPE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17OBJAVBBCBASECLASS6HdmiCh13setDefinitionERKN10HDMI_INFRA23HDMI_PRM_SET_DEFINITIONEPNS1_8HDMI_ERRE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17OBJAVBBCBASECLASS6HdmiChC1Et",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN17OBJAVBBCBASECLASS6HdmiChD1Ev",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN9DmmAccess7DmmOpenEt",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     }
   ],
   "tags": [

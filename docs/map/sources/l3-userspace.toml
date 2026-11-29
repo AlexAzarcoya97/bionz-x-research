@@ -28,6 +28,7 @@ records = [
   "E0530:gles",
   "E0657",
   "E9001-E9006",
+  "E2741",
 ]
 deep_reviewed = [
   "E0001-E0008",
@@ -662,6 +663,13 @@ status = "verified-offline"
 text = "E0026 retroactively scopes the threaded results: E0019-E0025 switch contexts without updating hardware TPIDRURO, so their thread observations (including the E0019 infrastructure-thread runs and the E0025 argv results) describe the recorded cooperative implementation, not corrected-TLS NPTL behavior. E0027's clone-return model supersedes E0026's direct-function clone shortcut."
 evidence = ["E0019", "E0025", "E0026", "E0027"]
 
+
+[[claim]]
+id = "C1241"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Walking the DT_NEEDED graph breadth-first (the glibc 2.11 lookup order for a library loaded with its own dependencies) over the DT_SONAME-indexed libraries of nflasha15/lib and nflasha7/lib identifies the providing library of 1,911 of libObj.so's 1,919 imports and 279 of libmpr.so's 586; libmpr.so's other 304 imports have no provider in its own dependency closure (289 are defined by no library in those directories)."
+evidence = ["E2741"]
 
 [[frontier]]
 id = "F01"

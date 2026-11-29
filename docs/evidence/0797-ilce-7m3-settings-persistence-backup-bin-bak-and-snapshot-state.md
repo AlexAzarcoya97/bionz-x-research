@@ -108,6 +108,10 @@ rule as backup.ko.
   `osal_snd_sync_direct` to queue `0x00910040`.
 - [I] The stall is a reply that never comes: from a frozen user task, or from an unmodelled
   HDMI state. The owner of that queue is not identified.
+- **Superseded by [E0798](0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md).**
+  `0x00910040` is a generic osal service whose callback `osal_snd_sync_direct` calls directly,
+  so it is not where the suspend waits. Live kernel stacks show an HDMI TX worker self-deadlock
+  after 21 `oLWAITSTAT` (`0xF292C160`) retries; opt-in `hdmi-lwaitstat` removes it.
 
 ## 5. Changes
 
@@ -152,7 +156,9 @@ rule as backup.ko.
 
 ## 8. Next boundary
 
-`UDIF: suspend start: hdmi` → `hdmi_task_suspend` waits on queue `0x00910040`. Once the kernel
+`UDIF: suspend start: hdmi` → `hdmi_task_suspend` waits on queue `0x00910040` (corrected in
+[E0798](0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md): an HDMI TX
+worker self-deadlock; with `hdmi-lwaitstat` the suspend now stops at av-cam's suspend entry). Once the kernel
 suspend gets past the UDIF drivers, check that `backup_suspend` writes a count-2 `Backup.bin`,
 then that a `BACKUP_PICK_NEWER=1` reboot skips the wizard. Separately, check why im.elf does not
 request `warm` after `ActionSendPowerOffOk`.

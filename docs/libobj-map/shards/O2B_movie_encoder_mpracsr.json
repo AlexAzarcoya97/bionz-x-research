@@ -139,23 +139,31 @@
   "imports": [
     {
       "symbol": "_ZN35C_DataflowInfra_Entry_ImageSizeInfo18SetData_YcCompressEh",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN3MWF9ParamDump4dumpEPNS_5ParamE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN3MWF9ParamDump4dumpEPvi",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN5AVBIZ8UNIVERSE8UpmProxy28upm_set_battery_level_optionERNS0_2UcEP28tag_UPM_BATTERY_LEVEL_OPTIONb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN5MprIf10CancelCopyEv",
@@ -1984,368 +1992,514 @@
     },
     {
       "symbol": "_ZN7MprCtrl10GetMediaIdEj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl10GetRecLineEjPj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl11GetTvSystemEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl11IsOledPanelEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl12AcquireEnterENS_9EnterTypeEPj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl12GetFixedAreaENS_13FixedAreaTypeEPPvPj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl12GetModelNameEPc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl12IsGpsSupportEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl12ReleaseEnterENS_9EnterTypeEPj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl13GetDeviceTypeEj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl13GetEnterCountENS_9EnterTypeEPj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl13GetRamMapTypeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl13IsTcUbSupportEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl14CreateMMgrExecEjNS_12CreateIfTypeE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl14DeleteMMgrExecEjNS_12CreateIfTypeE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl14GetMediaIdListEjPjS0_",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl14GetSystemColorENS_11SystemColorEPh",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl14ReleaseRecLineEj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl14SetAriMnfiDataEN3MPR11ContentTypeENS0_8VQualityEPh",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl15GetLine2MediaIdEjPj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl15GetModelVersionEPtS0_",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl15GetRecLimitTimeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl15GetSerialNumberEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl15GetStillRecInfoEPN9DefStruct13StillSizeInfoEPiS3_",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl15GetStillRecInfoEPN9DefStruct13StillSizeInfoEPiS3_Pj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl15IsMusashiKojiroEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl15SetVideoQualityEPcPN9DefStruct8VQualityE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl16GetAcBatteryInfoEPN10UpmWrapper9PowerTypeEPjPNS0_16BatteryCheckInfoENS0_14ThresholdValueE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl16GetStillDataInfoEiiiiiiPN12MprCtrlStill13StillDataInfoE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl16IsCaptureIdTableEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl16mp_eventSwitcherE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl17GetColorSpaceInfoEPc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl17GetStillDataTableEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl17GetStillSizeTableEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl17IsMultiRecSupportEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl19IsDfeSupportDualRecEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl19IsDualRecOver18MbpsEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl19IsStillCacheSupportEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl20GetStillDataTableNumEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl20IsRawPhysAddrSupportEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl20IsSoftwareTagSupportEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl22Get4KStillHdmiWaitTimeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl22GetDualRecCaptureCountEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl22GetMediaTransferRateDVEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl22GetSupportContentTypesEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl22IsNetworkWriteTestModeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl22UpdateMediaIdOfRecLineEjj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl24GetMediaTransferRateXAVCEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl24GetMonFltFlagObjImporterEPbS0_S0_",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl24GetStillCacheReleaseTypeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl24IsSerialNumberRecSupportEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl25GetCaptureIdTableMaxCountEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl25GetDualRecMovieMaxBitrateEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl26GetMaxDpofRegistContentNumEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl26IsStillPlayOnMemorySupportEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl27GetMediaTransferRate100MbpsEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl27IsAcceptChangeStillSizeInfoEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl27IsZoomContentsChangeSupportEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl28Get4kPlaybackRestrictionTypeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl28GetMaxSelectContentNumOnEditEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl28GetMediaTransferRateMultiRecEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl28IsStillRawDevelopmentSupportEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl31GetMaxSelectContentNumOnDubbingEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl8IsDvModeEv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl8mp_mprIfE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl9GetDsysIdEj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl9GetMMgrIdEj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN7MprCtrl9GetMonFltEj",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN9MprFileIf13WriteAndFlushEPvPKvmPm",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN9MprFileIf4OpenEPKcN3MPR8OpenModeEPPv",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN9MprFileIf4StatEPKcPN3MPR4StatE",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN9MprFileIf5CloseEPvb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN9MprFileIf6RemoveEPKc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     }
   ],
   "tags": [

@@ -619,7 +619,8 @@
         "C37",
         "C38",
         "C40",
-        "C58"
+        "C58",
+        "C1241"
       ],
       "inactive_claims": [
         "R01",
@@ -935,7 +936,8 @@
         "C438",
         "C442",
         "C446",
-        "C450"
+        "C450",
+        "C485"
       ],
       "inactive_claims": []
     },
@@ -1000,7 +1002,10 @@
         "C473",
         "C475",
         "C477",
-        "C478"
+        "C478",
+        "C480",
+        "C484",
+        "C487"
       ],
       "inactive_claims": []
     },
@@ -1094,7 +1099,10 @@
         "C449",
         "C460",
         "C463",
-        "C465"
+        "C465",
+        "C479",
+        "C489",
+        "C490"
       ],
       "inactive_claims": []
     },
@@ -1390,7 +1398,10 @@
         "C459",
         "C461",
         "C466",
-        "C467"
+        "C467",
+        "C481",
+        "C482",
+        "C486"
       ],
       "inactive_claims": []
     },
@@ -2569,8 +2580,10 @@
         "C4000",
         "C4002",
         "C4003",
+        "C4004",
         "C137",
         "C4001",
+        "C4005",
         "C138",
         "C139",
         "C212",
@@ -3027,6 +3040,18 @@
         "C591",
         "C592",
         "C593",
+        "C594",
+        "C595",
+        "C596",
+        "C597",
+        "C598",
+        "C599",
+        "C600",
+        "C602",
+        "C603",
+        "C604",
+        "C606",
+        "C607",
         "C7000",
         "C6000",
         "C7001",
@@ -3040,7 +3065,13 @@
         "C7006",
         "C7007",
         "C7008",
-        "C7009"
+        "C7009",
+        "C6004",
+        "C7010",
+        "C7011",
+        "C7012",
+        "C7013",
+        "C7014"
       ],
       "inactive_claims": [
         "R06",
@@ -3086,7 +3117,16 @@
         "Data_check",
         "backup_suspend",
         "UDIF: suspend start: hdmi",
-        "cxd90045-f292"
+        "cxd90045-f292",
+        "hdmi-lwaitstat",
+        "lwaitstat-done",
+        "hdmi-phy-wait",
+        "oLWAITSTAT",
+        "hdmi_core_check_oLWAITSTAT",
+        "0xF292C160",
+        "hdmi_tx_stop_executor",
+        "hpd_exec_on_completed",
+        "entry_suspend"
       ],
       "anchor": "qemu-a6400.md#qemu-a7m3-boot",
       "active_claims": [
@@ -3100,12 +3140,13 @@
         "C923",
         "C924",
         "C925",
-        "C926"
+        "C927"
       ],
       "inactive_claims": [
         "C916",
         "C918",
-        "C921"
+        "C921",
+        "C926"
       ]
     },
     "qemu.a6700-board": {
@@ -11048,6 +11089,13 @@
         "id": "C17",
         "file": "0526-qemu-a6400-sio-gpio-adc-and-submicro-link-buffers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
+        "file": "0526-qemu-a6400-sio-gpio-adc-and-submicro-link-buffers.md",
+        "status": "verified-offline"
       }
     ],
     "E0527": [
@@ -12048,6 +12096,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C11",
+        "file": "0618-f388-readback-contributor-boot-score.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
         "file": "0618-f388-readback-contributor-boot-score.md",
         "status": "verified-offline"
       }
@@ -13203,6 +13258,13 @@
         "id": "C20",
         "file": "0728-a6400-open-gate-f3851-mmio-live.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
+        "file": "0728-a6400-open-gate-f3851-mmio-live.md",
+        "status": "verified-offline"
       }
     ],
     "E0739": [
@@ -13486,6 +13548,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7004",
+        "file": "0775-avcam-camcore-sgc-mif-apl-accesses.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
         "file": "0775-avcam-camcore-sgc-mif-apl-accesses.md",
         "status": "verified-offline"
       }
@@ -13806,6 +13875,22 @@
         "kind": "claim",
         "id": "C926",
         "file": "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C927",
+        "file": "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0798": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C927",
+        "file": "0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md",
         "status": "verified-offline"
       }
     ],
@@ -14421,6 +14506,13 @@
         "id": "C4003",
         "file": "1841-avcam-stop-frame-report-tag.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4004",
+        "file": "1841-avcam-stop-frame-report-tag.md",
+        "status": "verified-offline"
       }
     ],
     "E1842": [
@@ -14458,6 +14550,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6003",
+        "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
         "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
         "status": "verified-offline"
       }
@@ -15019,6 +15118,13 @@
         "id": "C48",
         "file": "1882-avcam-indirect-call-edges-and-missed-function-starts.md",
         "status": "inference"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7010",
+        "file": "1882-avcam-indirect-call-edges-and-missed-function-starts.md",
+        "status": "verified-offline"
       }
     ],
     "E1883": [
@@ -20563,6 +20669,13 @@
         "id": "C6003",
         "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
       }
     ],
     "E2295": [
@@ -21593,6 +21706,184 @@
         "status": "verified-offline"
       }
     ],
+    "E2363": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C479",
+        "file": "2363-avcam-local-crop-cache-production-and-stable-snapshots.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C594",
+        "file": "2363-avcam-local-crop-cache-production-and-stable-snapshots.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2364": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C480",
+        "file": "2364-avcam-signed-color-interpolation-and-scalar-packing.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C595",
+        "file": "2364-avcam-signed-color-interpolation-and-scalar-packing.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2365": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C481",
+        "file": "2365-avcam-timing-constructor-and-unsigned-ceiling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C596",
+        "file": "2365-avcam-timing-constructor-and-unsigned-ceiling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2366": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C482",
+        "file": "2366-avcam-high-frame-rate-timing-diagnostics.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C597",
+        "file": "2366-avcam-high-frame-rate-timing-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2367": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C598",
+        "file": "2367-avcam-batch14-function-accounting.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2368": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C599",
+        "file": "2368-avcam-camhead-numeric-encoder.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2369": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C484",
+        "file": "2369-avcam-color-scalar-conversion.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C600",
+        "file": "2369-avcam-color-scalar-conversion.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2371": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C485",
+        "file": "2371-avcam-lens-curve-endpoint-order-and-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C602",
+        "file": "2371-avcam-lens-curve-endpoint-order-and-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2372": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C486",
+        "file": "2372-avcam-slow-motion-buffering-selectors.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C603",
+        "file": "2372-avcam-slow-motion-buffering-selectors.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2373": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C487",
+        "file": "2373-avcam-rounded-color-quotient.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C604",
+        "file": "2373-avcam-rounded-color-quotient.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2375": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C489",
+        "file": "2375-avcam-astra-image-size-caches.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C606",
+        "file": "2375-avcam-astra-image-size-caches.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2376": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C490",
+        "file": "2376-avcam-astra-image-size-presets-and-geometry-calls.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C607",
+        "file": "2376-avcam-astra-image-size-presets-and-geometry-calls.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -21603,6 +21894,13 @@
       }
     ],
     "E2702": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "2702-avcam-panorama-callback-full-replay.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -21666,6 +21964,13 @@
       }
     ],
     "E2715": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "2715-avcam-system-exectime-and-reclevel-console-handlers.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -21791,6 +22096,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2741": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1241",
+        "file": "2741-libmpr-libobj-import-providers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -21823,6 +22137,13 @@
         "id": "C3002",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E4000": [
@@ -21839,6 +22160,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4001",
+        "file": "4001-avcam-s2a-statecache-and-located-tags-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
         "file": "4001-avcam-s2a-statecache-and-located-tags-replay.md",
         "status": "verified-offline"
       }
@@ -21858,6 +22186,31 @@
         "kind": "claim",
         "id": "C4003",
         "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4004",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4004": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4004",
+        "file": "4004-avcam-s2b-noncyc-tables-and-setter-bank-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4005": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "4005-avcam-s2a-liro-linked-tags-and-statecache-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -21921,6 +22274,22 @@
         "kind": "claim",
         "id": "C6003",
         "file": "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
+        "file": "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6004": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
+        "file": "6004-avcam-2f-all-22-mmio-pages-original-replay.md",
         "status": "verified-offline"
       }
     ],
@@ -21987,6 +22356,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7009",
+        "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7010",
         "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
         "status": "verified-offline"
       }
@@ -22102,6 +22478,100 @@
         "kind": "claim",
         "id": "C7009",
         "file": "7009-avcam-call-dag-function-contracts-batch-7.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7010": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7010",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7011",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7012",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7013",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7014",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7011": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7011",
+        "file": "7011-avcam-call-dag-function-contracts-batch-9.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7012",
+        "file": "7011-avcam-call-dag-function-contracts-batch-9.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7012": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7012",
+        "file": "7012-avcam-call-dag-function-contracts-batch-10.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7013",
+        "file": "7012-avcam-call-dag-function-contracts-batch-10.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7013": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7013",
+        "file": "7013-avcam-call-dag-function-contracts-batch-11.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7014",
+        "file": "7013-avcam-call-dag-function-contracts-batch-11.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7014": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7014",
+        "file": "7014-avcam-call-dag-function-contracts-batch-12.md",
         "status": "verified-offline"
       }
     ],
@@ -25723,6 +26193,9 @@
     "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md": [
       "qemu-a6400"
     ],
+    "0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md": [
+      "qemu-a6400"
+    ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
     ],
@@ -27765,6 +28238,52 @@
     "2362-avcam-batch13-function-accounting.md": [
       "qemu-a6400"
     ],
+    "2363-avcam-local-crop-cache-production-and-stable-snapshots.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2364-avcam-signed-color-interpolation-and-scalar-packing.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2365-avcam-timing-constructor-and-unsigned-ceiling.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2366-avcam-high-frame-rate-timing-diagnostics.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2367-avcam-batch14-function-accounting.md": [
+      "qemu-a6400"
+    ],
+    "2368-avcam-camhead-numeric-encoder.md": [
+      "qemu-a6400"
+    ],
+    "2369-avcam-color-scalar-conversion.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2371-avcam-lens-curve-endpoint-order-and-interpolation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2372-avcam-slow-motion-buffering-selectors.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2373-avcam-rounded-color-quotient.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2375-avcam-astra-image-size-caches.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2376-avcam-astra-image-size-presets-and-geometry-calls.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [
       "qemu-a6400"
     ],
@@ -27831,6 +28350,9 @@
     "2736-avcam-spi-flag-message-and-astra-debug-switches.md": [
       "qemu-a6400"
     ],
+    "2741-libmpr-libobj-import-providers.md": [
+      "l3-userspace"
+    ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
       "qemu-a6400"
     ],
@@ -27861,6 +28383,12 @@
     "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md": [
       "qemu-a6400"
     ],
+    "4004-avcam-s2b-noncyc-tables-and-setter-bank-replay.md": [
+      "qemu-a6400"
+    ],
+    "4005-avcam-s2a-liro-linked-tags-and-statecache-closure.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -27880,6 +28408,9 @@
       "qemu-a6400"
     ],
     "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md": [
+      "qemu-a6400"
+    ],
+    "6004-avcam-2f-all-22-mmio-pages-original-replay.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
@@ -27910,6 +28441,21 @@
       "qemu-a6400"
     ],
     "7009-avcam-call-dag-function-contracts-batch-7.md": [
+      "qemu-a6400"
+    ],
+    "7010-avcam-scale-engine-v2-and-batch-8.md": [
+      "qemu-a6400"
+    ],
+    "7011-avcam-call-dag-function-contracts-batch-9.md": [
+      "qemu-a6400"
+    ],
+    "7012-avcam-call-dag-function-contracts-batch-10.md": [
+      "qemu-a6400"
+    ],
+    "7013-avcam-call-dag-function-contracts-batch-11.md": [
+      "qemu-a6400"
+    ],
+    "7014-avcam-call-dag-function-contracts-batch-12.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

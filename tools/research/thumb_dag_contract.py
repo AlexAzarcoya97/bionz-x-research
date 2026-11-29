@@ -35,13 +35,13 @@ except ImportError:
 
 @dataclass(frozen=True)
 class DagLimits(leaf.Limits):
-    max_instructions: int = 320
-    max_steps: int = 640
+    max_instructions: int = 512
+    max_steps: int = 1280
     max_paths: int = 32
-    max_events: int = 160
+    max_events: int = 320
     max_expression_nodes: int = 240
-    max_call_depth: int = 8
-    max_callees: int = 16
+    max_call_depth: int = 12
+    max_callees: int = 24
 
 
 @dataclass
@@ -214,6 +214,85 @@ class _DagDeriver(leaf._Deriver):
             raise leaf.Reject("unexpected-return", f"{insn.address:#x}")
         return nxt, False
 
+    def _explore_table_branch(self, st: _DagState, insn: leaf.Insn,
+                              events: list[leaf.Event]) -> leaf.Seg:
+        mem = insn.ops[0]
+        if mem[0] != "mem" or mem[2] is None or mem[3] != 0:
+            raise leaf.Reject("indirect-branch", f"{insn.address:#x}")
+        base_reg, index_reg, _disp, _shift_type, shift_val = mem[1], mem[2], mem[3], mem[4], mem[5]
+        is_half = insn.name == "tbh"
+        if (not is_half and shift_val != 0) or (is_half and shift_val != 1):
+            raise leaf.Reject("indirect-branch", f"{insn.address:#x}")
+        width = 2 if is_half else 1
+        if base_reg == "pc":
+            table_va = (insn.address + 4) & leaf.MASK
+        else:
+            base_expr = self._reg(st, insn, base_reg)
+            if base_expr[0] != "c":
+                raise leaf.Reject("indirect-branch", f"{insn.address:#x}")
+            table_va = base_expr[1]
+        if not (self.code_low <= table_va < self.code_high):
+            raise leaf.Reject("indirect-branch", f"{insn.address:#x}")
+
+        idx_expr = self._reg(st, insn, index_reg)
+        self._visible(idx_expr, insn.address)
+
+        def target_for(case_idx: int) -> int:
+            entry_addr = table_va + case_idx * width
+            if not (self.code_low <= entry_addr <= self.code_high - width):
+                raise leaf.Reject("target-outside-code", f"{entry_addr:#x}")
+            raw_entry = self.image.read(entry_addr, width)
+            off = int.from_bytes(raw_entry, "little")
+            self.literals.add((entry_addr, width))
+            return (insn.address + 4 + 2 * off) & leaf.MASK
+
+        if idx_expr[0] == "c":
+            k = idx_expr[1]
+            if k >= 256:
+                raise leaf.Reject("indirect-branch", f"{insn.address:#x}")
+            nxt_pc = target_for(k)
+            sub = self.explore_dag(st, nxt_pc, jumped=True)
+            return leaf.Seg(events + sub.events, sub.end)
+
+        bound = None
+        max_cases = min(self.limits.max_paths, 32)
+        for cap in range(1, max_cases + 1):
+            if not leaf.feasible(st.facts + [(leaf.ult(idx_expr, leaf.const(cap)), False)]):
+                bound = cap
+                break
+        if bound is None:
+            raise leaf.Reject("indirect-branch", f"{insn.address:#x}")
+
+        feasible_ks = [
+            k for k in range(bound)
+            if leaf.feasible(st.facts + [(leaf.eq(idx_expr, leaf.const(k)), True)])
+        ]
+        if not feasible_ks:
+            raise leaf.Reject("contradictory-path", f"{insn.address:#x}")
+
+        def build_chain(pos: int, cur_st: _DagState) -> leaf.Seg:
+            k = feasible_ks[pos]
+            pred = leaf.eq(idx_expr, leaf.const(k))
+            tgt_pc = target_for(k)
+            if pos == len(feasible_ks) - 1:
+                last_st = cur_st.fork()
+                last_st.known[pred] = True
+                last_st.facts.append((pred, True))
+                return self.explore_dag(last_st, tgt_pc, jumped=True)
+            yes_st = cur_st.fork()
+            yes_st.known[pred] = True
+            yes_st.facts.append((pred, True))
+            yes_seg = self.explore_dag(yes_st, tgt_pc, jumped=True)
+
+            no_st = cur_st.fork()
+            no_st.known[pred] = False
+            no_st.facts.append((pred, False))
+            no_seg = build_chain(pos + 1, no_st)
+            return leaf.Seg([], leaf.Branch(pred, insn.address, yes_seg, no_seg))
+
+        root_seg = build_chain(0, st)
+        return leaf.Seg(events + root_seg.events, root_seg.end)
+
     def explore_dag(self, st: _DagState, pc: int, jumped: bool = True) -> leaf.Seg:
         events: list[leaf.Event] = []
         while True:
@@ -260,6 +339,8 @@ class _DagDeriver(leaf._Deriver):
                 if insn.name in ("cbz", "cbnz"):
                     pc, jumped = insn.ops[1][1], True
                     continue
+            if insn.name in ("tbb", "tbh"):
+                return self._explore_table_branch(st, insn, events)
             outcome, jumped = self._exec_dag(st, insn, events)
             if isinstance(outcome, leaf.Ret):
                 return leaf.Seg(events, outcome)

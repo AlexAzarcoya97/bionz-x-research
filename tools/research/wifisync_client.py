@@ -97,6 +97,13 @@ class WifiSyncClient:
         finally:
             c.close()
 
+    def _manifest_crc(self, seq: int) -> str:
+        """CRC-32 the server holds for `seq` (lowercase hex), or "" if unknown."""
+        for item in self.manifest(seq - 1).get("files", []):
+            if int(item["seq_id"]) == seq:
+                return (item.get("crc32") or "").lower()
+        return ""
+
     def manifest_all(self, since: int = 0) -> dict:
         """Follow the server's bounded pages until the manifest is exhausted."""
         files: list[dict] = []
@@ -200,6 +207,12 @@ class WifiSyncClient:
             if server_size and total != server_size:
                 raise WifiSyncError(f"size mismatch: local {total} server {server_size}")
             local_crc = _crc32_file(part)
+            if server_crc == "pending":
+                # A full transfer of a file whose CRC was not cached starts
+                # with `X-CRC32: pending`: the server computes the CRC during
+                # that same stream and stores it once the last byte is sent.
+                # Ask the manifest for it now and compare.
+                server_crc = self._manifest_crc(seq)
             if server_crc and local_crc != server_crc:
                 part.unlink(missing_ok=True)
                 raise WifiSyncError(f"crc mismatch: local {local_crc} server {server_crc}")
