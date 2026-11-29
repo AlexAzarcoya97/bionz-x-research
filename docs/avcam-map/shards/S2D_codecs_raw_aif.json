@@ -21,7 +21,7 @@
   "scope": {
     "commands": 0,
     "tags": 17,
-    "mmio_pages": 5,
+    "mmio_pages": 3,
     "abi": 0,
     "functions": 95
   },
@@ -197,24 +197,6 @@
         "literal_loads": 81,
         "state": "DECOMPILED",
         "notes": "RCRAW registers 0xF30317C8 (E0623, E0628, E0629)",
-        "auto": {
-          "domain": "2D"
-        }
-      },
-      {
-        "page": "0xf303a000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 load (0xF303A902 in function 0x63a7f140) is a decode artifact. The literal-pool word 0x00004E7C at 0x63a7f168 is a GOT offset, really loaded by ldr r2,[pc,#0x20] at 0x63a7f144 and used by ldr r5,[r3,r2] at 0x63a7f148; decoded as an instruction it reads as ldr r6,[pc,#0x1f0], whose target 0x63a7f35c holds code (add r1,sp,#8 at 0x63a7f35c and the first halfword 0xF303 of bl 0x63d82372 at 0x63a7f35e, in function 0x63a7f308). The other ten aligned code-region words in 0xF303A000..0xF303AFFF have no Thumb LDR-literal site, no MOVW/MOVT pair in the code region builds a 0xF303xxxx value, and no word in the data regions falls in the page. Not established: whether hardware decodes this page. Scanner false positive, not an MMIO access (E0788): the indexed 'load' at 0x63a7f168 is pool word 0x4e7c decoded as ldr; 0xf303a902 is code bytes 'add r1,sp,#8' plus a BL prefix at 0x63a7f35c in 0x63a7f308. State kept for a reviewed false-positive policy Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2D"
-        }
-      },
-      {
-        "page": "0xf303f000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 load (0xF303FA0C in function 0x6393b408) is a decode artifact. The literal-pool word 0x00AF49AC at 0x6393bd28 is a PIC offset, really loaded by ldr.w ip,[pc,#0x27c] at 0x6393baaa and added to pc at 0x6393bab2; decoded as an instruction it reads as ldr r1,[pc,#0x2b0], whose target 0x6393bfdc is the instruction lsl.w r3,ip,r3 in function 0x6393bfb8. Of the 150 aligned code-region words in 0xF303F000..0xF303FFFF, only one other has an LDR-literal encoding aimed at it, and that encoding is also a misdecode: 0x63957d52 is the second halfword of add.w sb,r6,#0x4a00 at 0x63957d50, aimed at 0x63957fa4 = lsls.w r3,r2,r3 in function 0x63957f88. All 150 words have a low halfword in 0xF0xx..0xFExx (95 are 0xFAxx), the first-halfword range of 32-bit Thumb-2 encodings, with 0xF303 as the second halfword; no MOVW/MOVT pair builds a 0xF303xxxx value and no data-region word falls in the page. Not established: whether hardware decodes this page. Scanner false positive, not an MMIO access (E0788): the indexed 'load' at 0x6393bd28 is PIC offset 0x00af49ac in the pool of 0x6393b408; 0xf303fa0c is 'lsl.w r3,ip,r3' at 0x6393bfdc (also 0x6393d4a4, 0x63acc3e8). State kept for a reviewed false-positive policy Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2D"
         }

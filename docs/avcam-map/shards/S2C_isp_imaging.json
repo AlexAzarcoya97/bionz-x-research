@@ -21,7 +21,7 @@
   "scope": {
     "commands": 0,
     "tags": 30,
-    "mmio_pages": 24,
+    "mmio_pages": 19,
     "abi": 0,
     "functions": 156
   },
@@ -312,8 +312,8 @@
       {
         "page": "0xf3002000",
         "literal_loads": 21,
-        "state": "LOCATED",
-        "notes": "AIF0 W2 0xF3002480 (E9105)",
+        "state": "SPEC_READY",
+        "notes": "AIF0 W2 0xF3002480 (E9105) E5001 resolves the master AIF channel table at 0x63e2374c (GOT[0x645ab0bc]: ch 0..5 -> R0..W2 at 0xf3002200..0xf3002480, core 0xf3002000), replays all 20 accessors in 0x639af9dc..0x639afe4a (+0x000/+0x008 core IRQ nibbles; channel +0x00 en/mode, +0x04 run bit 31 & abort bit 30, +0x08, +0x0c, +0x10 cuAdrs, +0x14[3:0], +0x1c bit 14, +0x20/+0x24 base/size, +0x28..+0x44 four addr/stride pairs, +0x50..+0x5c) at 100% original-code instruction coverage with zero synthesized returns, and reproduces the physical camera MSC/Live-View register values in live-mmio-msc.jsonl and live-mmio-msc-vs-liveview.jsonl (E2291: 0x400=0x00000802, 0x420=0xff000000, 0x404/0x484=0x80000000).",
         "auto": {
           "domain": "2C"
         }
@@ -375,8 +375,8 @@
       {
         "page": "0xf3015000",
         "literal_loads": 27,
-        "state": "DECOMPILED",
-        "notes": "PQD Ydet window configuration 0xF3015848..54 (E0564)",
+        "state": "SPEC_READY",
+        "notes": "PQD Ydet window configuration 0xF3015848..54 (E0564) E5000 and E5001 verify the complete original-code writer and reader surface in Unicorn with zero synthesized returns: Ydet window writers 0x63cc7f76..0x63cc7f9c (+0x840..+0x854 from base 0xf3000000, matching QEMU E0564 and live camera MSC words +0x848..+0x854 = 0x2c/0x780/0x06/0x948 in E2291 live-mmio-msc.jsonl), dual-instance snapshotter 0x63bb54c4..0x63bb5594 (+0x800..+0x854 -> 0x64448dd2), and 7-segment overlay programmers 0x63afa110/0x63afa194/0x63afa1b0 (+0xe00[16]), 0x63afa39c/0x63afa3d8/0x63afa404 (+0xe04..+0xe18), 0x63afa454, and 0x63afa4dc (+0xe1c..+0xe3b).",
         "auto": {
           "domain": "2C"
         }
@@ -393,8 +393,8 @@
       {
         "page": "0xf3102000",
         "literal_loads": 6,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. Second AIF instance, mirroring 0xF3002000 (LOCATED: AIF0 W2 0xF3002480, E9105). 0x63756ef0 prints \"FW: AIF%d R0/R1/R2/W0/W1/W2 en/run/cuAdrs/size/loop\" from +0x200, +0x280, +0x300, +0x380, +0x400 and +0x480 (prints 0x63756f1c..0x63756ff0), selecting between the 0xF30022xx..0xF3002480 and 0xF31022xx..0xF3102480 literals for the %d instance. Not established: which index maps to which base, field bit positions, and writers. AIF1 W1/W2 diagnostic word loads select 0xF3102400/0xF3102480. Original Thumb 0x63756FA8..FB4 and 0x63756FD2..FDE read +0/+4/+0x10/+0x24/+0x2C, passing enable bit 0, run bit 31 and the cuAdrs/size/loop words to the logger. Bounded replay verifies both instances and log arguments. Channel programming remains open. (E1786)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. Second AIF instance, mirroring 0xF3002000 (LOCATED: AIF0 W2 0xF3002480, E9105). 0x63756ef0 prints \"FW: AIF%d R0/R1/R2/W0/W1/W2 en/run/cuAdrs/size/loop\" from +0x200, +0x280, +0x300, +0x380, +0x400 and +0x480 (prints 0x63756f1c..0x63756ff0), selecting between the 0xF30022xx..0xF3002480 and 0xF31022xx..0xF3102480 literals for the %d instance. AIF1 W1/W2 diagnostic word loads select 0xF3102400/0xF3102480. Original Thumb 0x63756FA8..FB4 and 0x63756FD2..FDE read +0/+4/+0x10/+0x24/+0x2C, passing enable bit 0, run bit 31 and the cuAdrs/size/loop words to the logger. Bounded replay verifies both instances and log arguments. (E1786) E5001 proves by whole-image scan (0 MOVW/MOVT #0xf310) and channel table 0x63e2374c (ch 6..11 -> R0..W2 at 0xf3102200..0xf3102480, core 0xf3102000) the exact AIF1 channel programming via 0x639af9dc..0x639afe4a (100% instruction coverage, zero synthesized returns), reproducing live MSC W1 (0x400=0x00010802, 0x420=0xff000000) and Live View diffs (+0x200: 2->3, +0x284/+0x404/+0x484=0x80000000) in E2291.",
         "auto": {
           "domain": "2C"
         }
@@ -429,8 +429,8 @@
       {
         "page": "0xf3115000",
         "literal_loads": 16,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Second instance of the 0xF3015800..0xF3015854 window (0xF3015000, E0564). The code at 0x63bb54c4..0x63bb5596, gated by bit 2 of byte [r7+0x12], first reads 0xF3015800..0xF3015854 into RAM at 0x64448dd2 and then the same 16 offsets of this page into RAM at 0x64448d3a (0x63bb552e..0x63bb5590, literal pool 0x63bb5600..0x63bb563c), with identical widths: u8 at +0x800, +0x808, +0x810, +0x814, +0x818, +0x81C, +0x824, +0x828, +0x830, +0x838, +0x83C; u16 at +0x820, +0x848, +0x84C, +0x850, +0x854. Both buffers are then passed to the callback in r4 (blx at 0x63bb5594). Read only here. Not established: field meanings for this instance, its writers, and whether it is a second PQD/Ydet unit (E0564 covers 0xF3015848..0xF3015854 only).",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Second instance of the 0xF3015800..0xF3015854 window (0xF3015000, E0564). The code at 0x63bb54c4..0x63bb5596, gated by bit 2 of byte [r7+0x12], first reads 0xF3015800..0xF3015854 into RAM at 0x64448dd2 and then the same 16 offsets of this page into RAM at 0x64448d3a (0x63bb552e..0x63bb5590, literal pool 0x63bb5600..0x63bb563c), with identical widths: u8 at +0x800, +0x808, +0x810, +0x814, +0x818, +0x81C, +0x824, +0x828, +0x830, +0x838, +0x83C; u16 at +0x820, +0x848, +0x84C, +0x850, +0x854. Both buffers are then passed to the callback in r4 (blx at 0x63bb5594). E5001 proves by whole-image literal/MOVT scan (0 MOVW/MOVT #0xf311; only 0x63bb5600..0x63bb563c and register table 0x63e423ac..0x63e426cc hold 0xf3115xxx) that 0x63bb552e..0x63bb5590 and base+0x15840..+0x15854 accessors 0x63cc7f76..0x63cc7f9c (with CamCore1 base 0xf3100000) are the complete code surface, and replays both in Unicorn with zero synthesized returns.",
         "auto": {
           "domain": "2C"
         }
@@ -456,8 +456,8 @@
       {
         "page": "0xf3122000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "MIF selector 0. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). Value encoding verified on two synthetic records; physical field meanings remain open. (E0775)",
+        "state": "SPEC_READY",
+        "notes": "MIF selector 0. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). Value encoding verified on two synthetic records; physical field meanings remain open. (E0775) E5000 proves by whole-image literal/MOVW-MOVT scan (0x635c6000..0x645ace98) that only SetINSEL (0x6378af24 -> +0x000), SetVirtualChannel (0x6378af4c -> +0x130), SetMIFMode (0x6378af74 -> +0x138/+0x148/+0x160/+0x144), and SetMIFDrive (0x6378afec) access 0xf3122000..0xf3122fff in av-cam.bin, and replays all four routines plus leaves 0x63cdd796..0x63cdd7ce across every valid/skip/error branch at 100% instruction coverage with zero synthesized callee returns.",
         "auto": {
           "domain": "2C"
         }
@@ -465,53 +465,8 @@
       {
         "page": "0xf3123000",
         "literal_loads": 3,
-        "state": "LOCATED",
-        "notes": "MIF selector 1. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). E0695's +0x000 write is a separate observation. (E0775)",
-        "auto": {
-          "domain": "2C"
-        }
-      },
-      {
-        "page": "0xf3124000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2C"
-        }
-      },
-      {
-        "page": "0xf3126000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2C"
-        }
-      },
-      {
-        "page": "0xf3184000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2C"
-        }
-      },
-      {
-        "page": "0xf3192000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
-        "auto": {
-          "domain": "2C"
-        }
-      },
-      {
-        "page": "0xf31df000",
-        "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
+        "state": "SPEC_READY",
+        "notes": "MIF selector 1. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). E0695's +0x000 write is a separate observation. (E0775) E5000 proves by whole-image literal/MOVW-MOVT scan that only SetINSEL (0x6378af24 -> +0x000, matching E0695), SetVirtualChannel (0x6378af4c -> +0x130), SetMIFMode (0x6378af74 -> +0x138/+0x148/+0x160/+0x144), and SetMIFDrive (0x6378afec) access 0xf3123000..0xf3123fff (Phase 0 row 0x637a5c48 -> 0xf312301b is a literal-pool decode artifact targeting add.w + blx at 0x637a5df4), and replays all four routines plus leaves 0x63cdd796..0x63cdd7ce at 100% instruction coverage with zero synthesized callee returns.",
         "auto": {
           "domain": "2C"
         }
@@ -521,10 +476,10 @@
   },
   "functions": {
     "total": 156,
-    "unmapped": 152,
+    "unmapped": 130,
     "located": 3,
     "decompiled": 1,
-    "spec_ready": 0,
+    "spec_ready": 22,
     "entry_points": [
       "0x6395103a",
       "0x63950b9e",
