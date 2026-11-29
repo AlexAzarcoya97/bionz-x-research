@@ -2,7 +2,7 @@
 
 - **Date:** 2026-11-29
 - **Scope:** 100 % offline. Static read-only analysis of `av-cam.bin` taken from the
-  public Sony ILCE-6400 updater, using the E0759 SQLite index and Capstone 5.0.7 Thumb
+  public Sony ILCE-6400 updater, using the E0759 SQLite index and Capstone 5.0.9 Thumb
   disassembly. No camera, USB, `/dev/mem`, SD or emulator operation was performed.
 - **Status:** first function-level record for shard 2E. The six functions that the
   `SndRMC` tag assigns to 2E are read: five print one decoder command each, field by
