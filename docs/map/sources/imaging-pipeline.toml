@@ -151,6 +151,7 @@ records = [
   "E2004",
   "E1998",
   "E2001",
+  "E2114",
 ]
 
 [[entity]]
@@ -1101,6 +1102,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C227"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The two native builders produce eight- and seven-byte color coefficient records. One has complete signed interpolation and clearing rules. The seven-byte builder retains an unverified selector branch."
+evidence = ["E2114"]
 
 [[frontier]]
 id = "F01"
