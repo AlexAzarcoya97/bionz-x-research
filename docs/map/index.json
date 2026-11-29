@@ -2299,7 +2299,9 @@
         "C238",
         "C239",
         "C240",
-        "C241"
+        "C241",
+        "C358",
+        "C359"
       ],
       "inactive_claims": [
         "R06",
@@ -15418,6 +15420,24 @@
         "status": "verified-offline"
       }
     ],
+    "E2127": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C358",
+        "file": "2127-avcam-apsc-frame-size-and-crop-first-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2128": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C359",
+        "file": "2128-avcam-native-spica-zoom-and-noise-report-text.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -19597,6 +19617,12 @@
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "2127-avcam-apsc-frame-size-and-crop-first-reports.md": [
+      "qemu-a6400"
+    ],
+    "2128-avcam-native-spica-zoom-and-noise-report-text.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
