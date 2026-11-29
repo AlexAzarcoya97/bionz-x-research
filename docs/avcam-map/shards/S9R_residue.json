@@ -10265,7 +10265,7 @@
         "page": "0xf9d2f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf9d2f7e9 to function 0x63b18c90 (size 454, ends 0x63b18e56). The word 0xf9d2f7e9 lives at 0x63b18d8c and its bytes e9 f7 d2 f9 are the two halfwords of the BL at 0x63b18d8c (bl 0x63b02134, preceded by mov r0,r4 at 0x63b18d8a). The only 'ldr r0,[pc,#0x20]' that resolves to it is at 0x63b18d68, but 0x63b18d68 is a pool data word 0x00004808 (pool words 0x63b18d5c..0x63b18d6c follow the pop.w at 0x63b18d58), not an executed instruction. Not established: that no other reference to the literal exists beyond the Phase 0 count of 1.",
         "auto": {
           "domain": "9R"
         }
@@ -10490,7 +10490,7 @@
         "page": "0xfa514000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xfa51417f to function 0x63898d98 (size 790, ends 0x638990ae). The word 0xfa51417f lives at 0x638990dc, inside the next function (0x638990ae, size 192): it is the tail halfword 0x417f of 'and r1,r1,#0xff00' (4 bytes at 0x638990da) plus the first halfword 0xfa51 of 'uxtab r1,r1,r4' at 0x638990de, so it straddles two instructions. The 'ldr r3,[pc,#0xac]' that resolves to it at 0x6389902c is inside a data pool (word 0x00bf4b2b; neighbouring words 0x63899000..0x63899038 are pointers/offsets such as 0x00f90520, 0x00a7dda4), not executed code. Not established: that no other reference to the literal exists beyond the Phase 0 count of 1.",
         "auto": {
           "domain": "9R"
         }
@@ -10634,7 +10634,7 @@
         "page": "0xfaaef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xfaaef43b to function 0x63b28c1a (size 226, ends 0x63b28cfc). The word 0xfaaef43b lives at 0x63b29080, inside function 0x63b29038 (size 188): bytes 3b f4 ae fa are the halfwords of the BL at 0x63b29080 (bl 0x637645e0, after movlo r2,r3 at 0x63b2907e). The 'ldr r6,[pc,#0x3c0]' that resolves to it at 0x63b28cbc is a pool data word 0x008a4ef0 following 'bx lr' at 0x63b28cba, not an executed instruction. Not established: that no other reference to the literal exists beyond the Phase 0 count of 1.",
         "auto": {
           "domain": "9R"
         }
@@ -10796,7 +10796,7 @@
         "page": "0xfb074000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xfb07447b to function 0x63838ad8 (size 64, ends 0x63838b18). The word 0xfb07447b lives at 0x63838b2c, inside function 0x63838b18 (size 60): it is 'add r3,pc' (0x447b at 0x63838b2c) plus the first halfword 0xfb07 of 'mla r7,r7,r2,r6' at 0x63838b2e. The 'ldr r0,[pc,#0x20]' that resolves to it at 0x63838b08 is a pool data word 0x00004808, loaded by the executed 'ldr r3,[pc,#0x18]' at 0x63838aee (pool words 0x63838afc..0x63838b08 follow the b.w at 0x63838af6 and the nop at 0x63838afa), not an executed instruction. The same 4 bytes also occur at 16 other image addresses (e.g. 0x63754512, 0x63864792, 0x63b33d5c), found by a raw byte-pattern search, not examined further. Not established: that no other reference to the literal exists beyond the Phase 0 count of 1.",
         "auto": {
           "domain": "9R"
         }
@@ -10949,7 +10949,7 @@
         "page": "0xfb72f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xfb72f55a to function 0x63be56f4 (size 76, ends 0x63be5740). The word 0xfb72f55a lives at 0x63be5824, inside function 0x63be5816 (size 140): bytes 5a f5 72 fb are the halfwords of the BL at 0x63be5824 (bl 0x6393ff0c, the register-dump print helper, after 'add r0,pc' at 0x63be5822). The 'ldr r1,[pc,#0xf0]' that resolves to it at 0x63be5730 is a pool data word 0x0082493c, not an executed instruction. Not established: that no other reference to the literal exists beyond the Phase 0 count of 1; what the function at 0x63be5816 dumps.",
         "auto": {
           "domain": "9R"
         }
