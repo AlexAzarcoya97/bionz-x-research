@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 379 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 380 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -683,7 +683,19 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths)
 
-## Record index (379 files)
+### <a id="img-s2c-mif-and-pqd-overlay"></a>MIF0/MIF1 register pages (0xF3122000, 0xF3123000) and PQD 0xF3015E00 7-segment overlay
+
+`img.s2c-mif-and-pqd-overlay` | process
+
+Symmetric MIF0/MIF1 register writers (+0x000, +0x130, +0x138, +0x144, +0x148, +0x160), CamPig/IIF descriptor initializers, and the PQD 0xF3015E00..0xF3015E3F 7-segment glyph programmer.
+
+Aliases: `SetINSEL`, `SetVirtualChannel`, `SetMIFMode`, `SetMIFDrive`, `0xF3122000`, `0xF3123000`, `0xF3015E00`
+
+Current knowledge:
+
+- **C5000** `OFFLINE` Whole-image literal and MOVW/MOVT scans of ILCE-6400 2.00 av-cam.bin prove that SetINSEL (0x6378af24), SetVirtualChannel (0x6378af4c), SetMIFMode (0x6378af74), and SetMIFDrive (0x6378afec) constitute the entire MIF0 (0xF3122000) and MIF1 (0xF3123000) register interface (+0x000, +0x130, +0x138, +0x144, +0x148, +0x160). Original-code Unicorn execution verifies all four MIF routines, four CamPig/IIF descriptor initializers (0x6375af74, 0x6375afb0, 0x6375afec, 0x6375c298), the PQD 0xF3015E00 7-segment LUT packer (0x63afa39c, 0x63afa454), and six S2C parameter checkers (0x63bd9e04..0x63bd9ea0, 0x63bda4c4, 0x63bda510) at 100% instruction coverage with zero synthesized callee returns. ([E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md))
+
+## Record index (380 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1067,4 +1079,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2308](../evidence/2308-avcam-capture-exposure-threshold-ratio.md) |  | Raw-capture exposure reference and quotient |  | The corrected 58,144-function index and frozen Git refs `34fad715` and / for mode,code,stride,pair,baseline,correction in product( |
 | [E2309](../evidence/2309-avcam-eight-lane-exposure-coefficient-publication.md) |  | Eight-lane exposure coefficient publication |  | Save the two Python blocks together in `PACKET`. Run from the repository root with assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Each independent stock ILCE-6400 v2.00 extracti |
 | [E2310](../evidence/2310-avcam-color-matrix-reciprocal-gain-preparation.md) |  | Color-matrix reciprocal gain preparation |  | color-correction chain. The downstream matrix operations are established / The corrected 58,144-row index assigns this one exact entry to S9R. |
+| [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

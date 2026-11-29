@@ -99,6 +99,7 @@ records = [
   "E0739",
   "E0741",
   "E0757:dfe",
+  "E5000",
   "E9105",
   "E1888",
   "E1890",
@@ -2929,4 +2930,19 @@ title = "Shared prologue across RecStartXavcContent and RecStartAvcHdContent"
 effect = "In libmpr.so the XAVC S and AVCHD record-start routines begin with the identical 12 bytes f0b597b00e4605460aaf0620 (updater +0x2BCDD0 and +0x2B4F6C, captured +0x2BB9A4 and +0x2B3B24), so any 12-byte unique-pattern hook would install into both routines."
 rule = "Anchor AviSeqRec hooks on at least 16 bytes including the first bl displacement, or verify the resolved call site by the literal-pool operand before installing."
 evidence = ["E0795:a6400-libmpr"]
+
+[[entity]]
+id = "img.s2c-mif-and-pqd-overlay"
+kind = "process"
+name = "MIF0/MIF1 register pages (0xF3122000, 0xF3123000) and PQD 0xF3015E00 7-segment overlay"
+aliases = ["SetINSEL", "SetVirtualChannel", "SetMIFMode", "SetMIFDrive", "0xF3122000", "0xF3123000", "0xF3015E00"]
+summary = "Symmetric MIF0/MIF1 register writers (+0x000, +0x130, +0x138, +0x144, +0x148, +0x160), CamPig/IIF descriptor initializers, and the PQD 0xF3015E00..0xF3015E3F 7-segment glyph programmer."
+
+[[claim]]
+id = "C5000"
+entities = ["img.s2c-mif-and-pqd-overlay"]
+status = "verified-offline"
+text = "Whole-image literal and MOVW/MOVT scans of ILCE-6400 2.00 av-cam.bin prove that SetINSEL (0x6378af24), SetVirtualChannel (0x6378af4c), SetMIFMode (0x6378af74), and SetMIFDrive (0x6378afec) constitute the entire MIF0 (0xF3122000) and MIF1 (0xF3123000) register interface (+0x000, +0x130, +0x138, +0x144, +0x148, +0x160). Original-code Unicorn execution verifies all four MIF routines, four CamPig/IIF descriptor initializers (0x6375af74, 0x6375afb0, 0x6375afec, 0x6375c298), the PQD 0xF3015E00 7-segment LUT packer (0x63afa39c, 0x63afa454), and six S2C parameter checkers (0x63bd9e04..0x63bd9ea0, 0x63bda4c4, 0x63bda510) at 100% instruction coverage with zero synthesized callee returns."
+evidence = ["E5000"]
+
 
