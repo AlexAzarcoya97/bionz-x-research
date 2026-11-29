@@ -2324,8 +2324,8 @@
       {
         "tag": "T4.5",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "The original lens presentation table resolves key 0x14 to the label at 0x63f0140c. The original lookup at 0x63855e8c selects the pointer from 0x64539340 and calls the native text copy into receiver+0x20, including its NUL terminator. This is stock label data. (E1889) av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f0140c \"135mm F2.8 [T4.5] STF\" sits in a pool of lens-name strings (0x63f013e7 \"MACRO 50mm F3.5\", 0x63f013f7 \"SOFTFOCUS 100mm F2.8\", 0x63f01422 \"MACRO 200mm F4\"). The only data word equal to 0x63f0140c found by a whole-image little-endian 4-byte word scan (aligned and unaligned offsets both scanned) is at 0x64539340 (also listed by Phase 0 string_pointer); nearby words hold pointers to the other lens-name strings: 0x645392f0 -> 0x63f013e7, 0x64539300 -> 0x63f013f7 and 0x64539360 -> 0x63f01422. So the string is referenced from a data table near 0x64539340 that also holds pointers to other lens names; the words between the pointers (for example 0x64539344 = 0x00350100, 0x64539348 = 0x20002800, 0x6453934c = 0x11) are not decoded and the entry size is not established. Domain note: T4.5 is a T-stop in a lens model name, not a code or timing tag. No ldr+add or literal reader of the table base was resolved. Not established: who reads the table, field layout and size of the table entries, the table start and end, and the lens-ID mapping.",
+        "state": "DECOMPILED",
+        "notes": "The original lens presentation table resolves key 0x14 to the label at 0x63f0140c. The original lookup at 0x63855e8c selects the pointer from 0x64539340 and calls the native text copy into receiver+0x20, including its NUL terminator. This is stock label data. (E1889) av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f0140c \"135mm F2.8 [T4.5] STF\" sits in a pool of lens-name strings (0x63f013e7 \"MACRO 50mm F3.5\", 0x63f013f7 \"SOFTFOCUS 100mm F2.8\", 0x63f01422 \"MACRO 200mm F4\"). The only data word equal to 0x63f0140c found by a whole-image little-endian 4-byte word scan (aligned and unaligned offsets both scanned) is at 0x64539340 (also listed by Phase 0 string_pointer); nearby words hold pointers to the other lens-name strings: 0x645392f0 -> 0x63f013e7, 0x64539300 -> 0x63f013f7 and 0x64539360 -> 0x63f01422. So the string is referenced from a data table near 0x64539340 that also holds pointers to other lens names; the words between the pointers (for example 0x64539344 = 0x00350100, 0x64539348 = 0x20002800, 0x6453934c = 0x11) are not decoded and the entry size is not established. Domain note: T4.5 is a T-stop in a lens model name, not a code or timing tag. No ldr+add or literal reader of the table base was resolved. Not established: who reads the table, field layout and size of the table entries, the table start and end, and the lens-ID mapping. E1981 and E1982 distinguish the original key-20 bracketed label from the generated name for its eight-byte payload. The original cache-miss parent publishes the cache pointer; qualified prepared provider state replaces its 64 label bytes while preserving the fractions. Live provider population and UI rendering remain open.",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 55897,
-    "located": 109,
-    "decompiled": 427,
-    "spec_ready": 349,
+    "unmapped": 55893,
+    "located": 107,
+    "decompiled": 426,
+    "spec_ready": 356,
     "entry_points": []
   },
   "notes": [

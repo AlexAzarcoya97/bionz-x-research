@@ -744,7 +744,8 @@
         "C75",
         "C77",
         "C78",
-        "C99"
+        "C99",
+        "C102"
       ],
       "inactive_claims": []
     },
@@ -822,7 +823,8 @@
         "C87",
         "C90",
         "C94",
-        "C97"
+        "C97",
+        "C103"
       ],
       "inactive_claims": []
     },
@@ -937,7 +939,8 @@
         "C49",
         "C60",
         "C81",
-        "C82"
+        "C82",
+        "C101"
       ],
       "inactive_claims": []
     },
@@ -2246,7 +2249,12 @@
         "C192",
         "C193",
         "C194",
-        "C195"
+        "C195",
+        "C196",
+        "C197",
+        "C198",
+        "C199",
+        "C200"
       ],
       "inactive_claims": [
         "R06",
@@ -14826,6 +14834,72 @@
         "status": "verified-offline"
       }
     ],
+    "E1981": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C196",
+        "file": "1981-avcam-complete-stock-lens-labels-and-aperture.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1982": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C197",
+        "file": "1982-avcam-lens-cache-label-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1983": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C101",
+        "file": "1983-avcam-panorama-alignment-clipping-and-parity.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C198",
+        "file": "1983-avcam-panorama-alignment-clipping-and-parity.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1984": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C102",
+        "file": "1984-avcam-ec-weighted-log-correction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C199",
+        "file": "1984-avcam-ec-weighted-log-correction.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1985": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C103",
+        "file": "1985-avcam-crop-adapter-entry-and-shared-input.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C200",
+        "file": "1985-avcam-crop-adapter-entry-and-shared-input.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -18801,6 +18875,24 @@
       "qemu-a6400"
     ],
     "1975-avcam-2e-sndrmc-decoder-command-loggers-and-pcm-rp-queue.md": [
+      "qemu-a6400"
+    ],
+    "1981-avcam-complete-stock-lens-labels-and-aperture.md": [
+      "qemu-a6400"
+    ],
+    "1982-avcam-lens-cache-label-publication.md": [
+      "qemu-a6400"
+    ],
+    "1983-avcam-panorama-alignment-clipping-and-parity.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1984-avcam-ec-weighted-log-correction.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1985-avcam-crop-adapter-entry-and-shared-input.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

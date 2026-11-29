@@ -305,6 +305,11 @@ records = [
   "E1971",
   "E1972",
   "E1973",
+  "E1981",
+  "E1982",
+  "E1983",
+  "E1984",
+  "E1985",
 ]
 
 [[entity]]
@@ -1929,6 +1934,41 @@ entities = ["qemu.board", "qemu.display"]
 status = "verified-offline"
 text = "Opt-in Cxd90045RcrawIdtState DDR-B (0x80000000..0xC0000000) cRAW2 compression, synchronous idtsa ch2-ch4 completion, and CAIF 2000 us inter-message spacing with sony_a6400_sm_in_pulse deferral enable offline WBI RAW+JPEG capture+reopen (DSC00001.ARW 6048x4024 + DSC00001.JPG 6000x4000, MAE=6.104 <= 12) while preserving L0105/L0108/L0128b default-machine baselines."
 evidence = ["E0789:qemu-f01"]
+
+[[claim]]
+id = "C196"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original formatter and lookup construct complete lens names and fraction records from the packaged table. The aperture presenter now returns on all 141 earlier formatter stops under the documented stable-state and locale fixtures."
+evidence = ["E1981"]
+
+[[claim]]
+id = "C197"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Ten complete calls show publication of the lens record containing the named or generated label. In two fixtures the original parent replaces its 64 label bytes from a prepared provider. The single T4.5 tag advances to DECOMPILED for this local record path."
+evidence = ["E1982"]
+
+[[claim]]
+id = "C198"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original geometry routines align two extents to 64, translate and clip row coordinates, and adjust parity. The replay checks 565 complete returns with exact record accesses."
+evidence = ["E1983"]
+
+[[claim]]
+id = "C199"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The EC tone consumer weights a clipped log correction using the native five-limit result. The replay verifies the parent stores and conditional state update in 2,304 complete returns."
+evidence = ["E1984"]
+
+[[claim]]
+id = "C200"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "An original instruction immediately before the indexed crop prologue aliases the input pointers. The complete prefix and indexed-entry fixtures distinguish one normal input record from two independently staged pointers. Entry provenance remains open."
+evidence = ["E1985"]
 
 [[frontier]]
 id = "F01"

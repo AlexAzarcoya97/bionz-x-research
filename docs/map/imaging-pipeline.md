@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 149 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 152 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -65,6 +65,7 @@ Current knowledge:
 - **C77** `OFFLINE` Six existing settings writers now have exact input widths, ordered state writes and native returns established for 10,024 calls. The evidence includes byte-domain sweeps and both orderings of still and movie stabilization settings. ([E1924](../evidence/1924-avcam-photographic-setting-write-contracts.md))
 - **C78** `OFFLINE` The original exposure factor selects a reference, applies calibrated exponent arithmetic and a wide shift, and clamps the result to at least one. The 1,088 native returns cover every stock exponent table cell. ([E1925](../evidence/1925-avcam-exposure-factor-reference-and-clamp.md))
 - **C99** `OFFLINE` Two original EC numeric routines implement a table-based log adjustment and a five-limit reduction. Prepared record replays verify their native returns and ordered stores. ([E1972](../evidence/1972-avcam-ec-log-adjustment-and-limit-reduction.md))
+- **C102** `OFFLINE` The EC tone consumer weights a clipped log correction using the native five-limit result. The replay verifies the parent stores and conditional state update in 2,304 complete returns. ([E1984](../evidence/1984-avcam-ec-weighted-log-correction.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -135,6 +136,7 @@ Current knowledge:
 - **C90** `OFFLINE` The original Q14 routine computes a crop interval and signed phase. Two related functions compose 40-byte crop records across one or two bands. The replay checks all output fields, writes and native returns in 800 cases. ([E1953](../evidence/1953-avcam-crop-interval-and-record-composition.md))
 - **C94** `OFFLINE` The original crop transfer applies two word tables, copies three records, extracts a source bit and follows one of three return paths. The 64 complete returns establish the local contract for the entry previously located in E1950. ([E1957](../evidence/1957-avcam-paired-crop-record-transfer.md))
 - **C97** `OFFLINE` A complete stock routine stages eight crop geometry words from two aligned records and a flag. Across 320 native returns the replay verifies all four branches, store order and returned word. ([E1960](../evidence/1960-avcam-crop-dimension-staging.md))
+- **C103** `OFFLINE` An original instruction immediately before the indexed crop prologue aliases the input pointers. The complete prefix and indexed-entry fixtures distinguish one normal input record from two independently staged pointers. Entry provenance remains open. ([E1985](../evidence/1985-avcam-crop-adapter-entry-and-shared-input.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -231,6 +233,7 @@ Current knowledge:
 - **C60** `OFFLINE` All ten formats for three panorama tags resolve at original calls. Ninety-one bounded cases check status selection, a conditional store, and the capture-start label. ([E1878](../evidence/1878-avcam-panorama-report-operands.md))
 - **C81** `OFFLINE` Two original panorama functions check capture modes and dimensions before the next processing stage. The bounded replays establish function ownership for the sweep-start and sweep-end checks. ([E1937](../evidence/1937-avcam-panorama-sweep-admission.md))
 - **C82** `OFFLINE` Two original panorama helpers choose geometry fields from distinct source layouts. The verified windows prepare their outgoing coordinates and frame records before composition. ([E1939](../evidence/1939-avcam-panorama-auxiliary-record-geometry.md))
+- **C101** `OFFLINE` Three original geometry routines align two extents to 64, translate and clip row coordinates, and adjust parity. The replay checks 565 complete returns with exact record accesses. ([E1983](../evidence/1983-avcam-panorama-alignment-clipping-and-parity.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -389,7 +392,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (149 files)
+## Record index (152 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -543,4 +546,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1961](../evidence/1961-avcam-frc-rectangle-overlap.md) |  | FRC rectangle overlap threshold |  | The corrected 58,144-entry index assigns the exact 100-byte / corrected first-party index with string xrefs. Save the two Python blocks |
 | [E1972](../evidence/1972-avcam-ec-log-adjustment-and-limit-reduction.md) |  | EC log adjustment and five-limit reduction |  | Stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index assigns both exact prologues to S9R. / The r0 record supplies s16 bias at +0, u8 multiplier at +2 and u16 extent at +8. The original forms `p = low16(multiplier × floor(extent/2))` and calls the already-mapped native log routine to compute `q = L(p) − L(4096) |
 | [E1973](../evidence/1973-avcam-compface-init-and-no-body-reports.md) |  | CompFace initialization and no-body report sites |  | The stock ILCE-6400 v2.00 ORIL image contains 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. E1801 and E1923 verify the local stabilization and expiry report / Place the two accompanying Python files together and set `PACKET` to their directory. Run from the repository root with Python, Unicorn 2.1.4 and Capstone 5.0.7. Use independently extracted local stock images and the cor |
+| [E1983](../evidence/1983-avcam-panorama-alignment-clipping-and-parity.md) |  | Panorama extent alignment, clipping and row parity |  | The original ILCE-6400 v2.00 ORIL image has 16,674,456 bytes mapped at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected first-party index assigns all three entries t / Place the accompanying scripts in the `PACKET` directory. Use Python with Unicorn 2.1.4 and Capstone 5.0.7. Run membership from the repository root with the corrected SQLite index for the pinned image. Optional Git refs  |
+| [E1984](../evidence/1984-avcam-ec-weighted-log-correction.md) |  | EC weighted log correction |  | Stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index assigns the 216-byte prologue `0x63baa5c4` to S / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected first-party SQLite index. Set `PACKET` to the directory containing both scripts. Run from the repository root with main `21ac1d48` in local history. The members |
+| [E1985](../evidence/1985-avcam-crop-adapter-entry-and-shared-input.md) |  | Crop adapter entry and shared input record |  | The corrected 58,144-function index lists a 116-byte S9R prologue / entry at 0x63cd08fc. The prior proposal for that row is withdrawn. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

@@ -135,6 +135,9 @@ records = [
   "E1961",
   "E1972",
   "E1973",
+  "E1983",
+  "E1984",
+  "E1985",
 ]
 
 [[entity]]
@@ -973,6 +976,27 @@ entities = ["img.fc-attributes"]
 status = "verified-offline"
 text = "Original report calls establish the initialization and no-detected-body formats. The latter follows a full-word equality check. All four indexed formats have original call-site evidence. The upstream state producer remains open."
 evidence = ["E1973"]
+
+[[claim]]
+id = "C101"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Three original geometry routines align two extents to 64, translate and clip row coordinates, and adjust parity. The replay checks 565 complete returns with exact record accesses."
+evidence = ["E1983"]
+
+[[claim]]
+id = "C102"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The EC tone consumer weights a clipped log correction using the native five-limit result. The replay verifies the parent stores and conditional state update in 2,304 complete returns."
+evidence = ["E1984"]
+
+[[claim]]
+id = "C103"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "An original instruction immediately before the indexed crop prologue aliases the input pointers. The complete prefix and indexed-entry fixtures distinguish one normal input record from two independently staged pointers. Entry provenance remains open."
+evidence = ["E1985"]
 
 [[frontier]]
 id = "F01"
