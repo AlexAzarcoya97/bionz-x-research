@@ -625,6 +625,7 @@ records = [
   "E2286",
   "E2287",
   "E2288",
+  "E2289",
 ]
 
 [[entity]]
@@ -4447,6 +4448,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The CAP coring helper adjusts two halfwords with fixed offsets and interpolated curves. The original caller and private fixtures identify its optional final reduction."
 evidence = ["E2288"]
+
+[[claim]]
+id = "C520"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The native background-music path forms a 64-bit timestamp from whole periods and a phase table. The following sample conversion shifts that timestamp and divides by 15."
+evidence = ["E2289"]
 
 [[frontier]]
 id = "F01"
