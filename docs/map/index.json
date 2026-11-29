@@ -803,7 +803,8 @@
         "C88",
         "C91",
         "C93",
-        "C96"
+        "C96",
+        "C225"
       ],
       "inactive_claims": []
     },
@@ -2287,7 +2288,8 @@
         "C234",
         "C235",
         "C229",
-        "C232"
+        "C232",
+        "C343"
       ],
       "inactive_claims": [
         "R06",
@@ -15301,6 +15303,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2112": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C225",
+        "file": "2112-avcam-yc-shading-grid-level-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C343",
+        "file": "2112-avcam-yc-shading-grid-level-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19462,6 +19480,10 @@
       "qemu-a6400"
     ],
     "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
+      "qemu-a6400"
+    ],
+    "2112-avcam-yc-shading-grid-level-selection.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

@@ -151,6 +151,7 @@ records = [
   "E2004",
   "E1998",
   "E2001",
+  "E2112",
 ]
 
 [[entity]]
@@ -1101,6 +1102,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C225"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The stock shading routine follows the sampled grid through gain selection and descending thresholds to one of fourteen levels. The replay checks its active and inactive returns and each admitted output destination."
+evidence = ["E2112"]
 
 [[frontier]]
 id = "F01"
