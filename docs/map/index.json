@@ -2750,7 +2750,13 @@
         "C474",
         "C476",
         "C477",
-        "C478"
+        "C478",
+        "C1221",
+        "C1222",
+        "C1223",
+        "C1224",
+        "C1225",
+        "C1226"
       ],
       "inactive_claims": [
         "R06",
@@ -19157,6 +19163,60 @@
         "status": "verified-physical"
       }
     ],
+    "E2721": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1221",
+        "file": "2721-avcam-decoder-state-and-channel-unset-tags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2722": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1222",
+        "file": "2722-avcam-9r-pk-mcsens-msgif-tags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2723": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1223",
+        "file": "2723-avcam-zdl-znr-set-diag-mode-replays.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2724": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1224",
+        "file": "2724-avcam-sa-start-callback-dispatch.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2725": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1225",
+        "file": "2725-avcam-panorama-decode-recpin-and-raw-dump-windows.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2726": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1226",
+        "file": "2726-avcam-blseq-dispatch-and-timeout-report.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -24206,6 +24266,24 @@
     ],
     "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md": [
       "hardware-live"
+    ],
+    "2721-avcam-decoder-state-and-channel-unset-tags.md": [
+      "qemu-a6400"
+    ],
+    "2722-avcam-9r-pk-mcsens-msgif-tags.md": [
+      "qemu-a6400"
+    ],
+    "2723-avcam-zdl-znr-set-diag-mode-replays.md": [
+      "qemu-a6400"
+    ],
+    "2724-avcam-sa-start-callback-dispatch.md": [
+      "qemu-a6400"
+    ],
+    "2725-avcam-panorama-decode-recpin-and-raw-dump-windows.md": [
+      "qemu-a6400"
+    ],
+    "2726-avcam-blseq-dispatch-and-timeout-report.md": [
+      "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
