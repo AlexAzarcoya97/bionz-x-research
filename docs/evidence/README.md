@@ -26,6 +26,11 @@ snapshot or its recorded test count.
   `ilce_6400_8257` target for `mods/open_gate/` on the public-updater build (`8.2.5.7`);
   addresses located from content, four QEMU receipts equal to E0741, Unicorn e2e on
   the retail images. No physical camera, no recorded clip.
+- [ILCE-6400 retail FW 2.00 WiFiSync receipt, 2026-11-29](external-wifisync-retail-200/README.md):
+  `ilce_6400_8257` target for `mods/wifisync/` on the public-updater build (`8.2.5.7`);
+  library identities, hook site and Fsys entry points re-read from the updater, default
+  package byte-identical, Unicorn packaging checks on the retail `libmpr.so`. Built
+  offline, not run on a camera.
 - [ILCE-7C USB IDs receipt, 2026-11-21](external-ilce7c-usb-ids/README.md):
   external contributor (`mavanha`, Issue #60) `pmca` MSC `model_code` (`0032852231`)
   and Windows PnP USB PIDs (`054C:0D29`, `0D2A`, `0D2B`, `0DE6`, `bcdDevice 0x0200`)
