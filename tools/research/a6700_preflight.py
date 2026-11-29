@@ -90,7 +90,7 @@ def parse_qemu_ps(text: str) -> list[dict]:
                 gdb = int(m.group(1))
         sockets = [m.group(1) for a in argv if (m := re.search(r"(?:unix:|path=)([^,]+)", a))]
         procs.append({"pid": int(pid), "etime": etime, "drive": drive,
-                      "rundir": str(Path(drive).parent) if drive else None,
+                      "rundir": Path(drive).parent.as_posix() if drive else None,
                       "gdb_port": gdb, "sockets": sockets, "waits_for_gdb": "-S" in argv})
     return procs
 
@@ -135,7 +135,7 @@ def human(n: int) -> str:
 def rel(path: str | Path, root: Path = PROJECT_ROOT) -> str:
     """Path relative to the repository root when inside it, else unchanged."""
     try:
-        return str(Path(path).relative_to(root))
+        return Path(path).relative_to(root).as_posix()
     except ValueError:
         return str(path)
 
