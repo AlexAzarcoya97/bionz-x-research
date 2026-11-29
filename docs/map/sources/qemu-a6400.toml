@@ -218,12 +218,12 @@ records = [
   "E1902",
   "E1903",
   "E1904",
-  "E1838",
-  "E1839",
-  "E1840",
-  "E1841",
-  "E1842",
-  "E1843",
+  "E1910",
+  "E1911",
+  "E1912",
+  "E1913",
+  "E1914",
+  "E1915",
 ]
 
 [[entity]]
@@ -1022,16 +1022,28 @@ id = "C100"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The indexed YDET routine contains a verified 40-word normalization and 32-byte output slice. The byte conversion selects the mode-1 table and total. A separate complete helper rebins 40 counts with two original routing and interpolation schedules. The replay covers 145 staged normalizations and 88 native helper returns."
-text = "Shard 1A offline audit of ILCE-6400 2.00 av-cam.bin (90d515cf...) and liro.ko (72cb5700...) resolves uipc-ring to direct osal_uipc.ko service-table dispatch (.rel.init.data +0x19c..+0x1e0, no shared ring), locates [SYS_SENSER_CA_PUTS] at 0x645281a0, and separates all 105 UNMAPPED 1A MMIO pages into 21 genuine 0xF2xxxxxx hardware pages (LOCATED) and 84 non-MMIO constants or literal-pool scanner false positives (kept UNMAPPED)."
 evidence = ["E1838"]
+
+[[claim]]
+id = "C208"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Shard 1A offline audit of ILCE-6400 2.00 av-cam.bin (90d515cf...) and liro.ko (72cb5700...) resolves uipc-ring to direct osal_uipc.ko service-table dispatch (.rel.init.data +0x19c..+0x1e0, no shared ring), locates [SYS_SENSER_CA_PUTS] at 0x645281a0, and separates all 105 UNMAPPED 1A MMIO pages into 21 genuine 0xF2xxxxxx hardware pages (LOCATED) and 84 non-MMIO constants or literal-pool scanner false positives (kept UNMAPPED)."
+evidence = ["E1910"]
 
 [[claim]]
 id = "C101"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The scene-image aspect selector writes five fixed ratios or a supplied pair. The rectangle formatter produces two full-frame rectangles for the tested neighboring dimensions and centers and aligns the second rectangle for a 160-by-120 input. Verification covers 24 selector and 96 formatter returns."
-text = "Shard 1B offline disassembly of ILCE-6400 2.00 av-cam.bin (90d515cf...) maps all 43 UNMAPPED command handlers (13 pure-leaf handlers to SPEC_READY, 30 callee/logger-bounded handlers to LOCATED) and locates all 9 UNMAPPED diagnostic tags (SDF, VDF, VEF, VEF-ABT, VEF-BUG, VEF-DFI, VEF-NOF, VEF_DEBUGMON, adf) with SQLite string_ref function VAs."
 evidence = ["E1839"]
+
+[[claim]]
+id = "C209"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Shard 1B offline disassembly of ILCE-6400 2.00 av-cam.bin (90d515cf...) maps all 43 UNMAPPED command handlers (13 pure-leaf handlers to SPEC_READY, 30 callee/logger-bounded handlers to LOCATED) and locates all 9 UNMAPPED diagnostic tags (SDF, VDF, VEF, VEF-ABT, VEF-BUG, VEF-DFI, VEF-NOF, VEF_DEBUGMON, adf) with SQLite string_ref function VAs."
+evidence = ["E1911"]
 
 [[claim]]
 id = "C102"
@@ -1318,8 +1330,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types."
 evidence = ["E1872"]
+
+[[claim]]
+id = "C210"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
 text = "Offline audit of remaining av-cam.bin (90d515cf...) domain shards (1C, 2A-2F) locates 27 of 39 UNMAPPED tags (documenting 12 unreferenced strings) and separates 398 UNMAPPED MMIO pages into 54 genuine hardware MMIO pages (LOCATED: 2 in 1C, 33 in 2B, 2 in 2C, 4 in 2E, 13 in 2F) and 344 non-MMIO/literal-pool/Thumb-bl.w scanner false positives (kept UNMAPPED)."
-evidence = ["E1840", "E1841", "E1842", "E1843"]
+evidence = ["E1912", "E1913", "E1914", "E1915"]
 
 [[frontier]]
 id = "F01"

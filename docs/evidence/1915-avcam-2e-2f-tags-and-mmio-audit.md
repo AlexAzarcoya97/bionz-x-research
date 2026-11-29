@@ -1,6 +1,6 @@
-# E1843: `av-cam.bin` Shards 2E & 2F (Remaining Tags and 59-Page MMIO Audit)
+# E1915: `av-cam.bin` Shards 2E & 2F (Remaining Tags and 59-Page MMIO Audit)
 
-- **ID:** E1843
+- **ID:** E1915
 - **Claim:** Offline static analysis of `ILCE-6400` 2.00 `av-cam.bin` (`90d515cf...`) locates both `UNMAPPED` Shard 2E tags (`AVIO`, `Sysv`), locates 4 of 7 `UNMAPPED` Shard 2F tags (`BT`, `RcvINF`, `RcvRMC`, `glee_reg`), documents 3 unreferenced lens-table strings (`LensData0`, `LensData1`, `LensDrive`), promotes 4 genuine Shard 2E MMIO pages (`0xf3400000`, `0xf3442000`, `0xf3443000`, `0xf3c08000`) and 13 genuine Shard 2F MMIO pages (`0xf3801000`–`0xf3980000`) to `LOCATED`, and documents 42 non-MMIO/scanner-FP pages (`9` in 2E, `33` in 2F) as `UNMAPPED`.
 - **Status:** verified
 - **Firmware hash / camera configuration:** `ILCE-6400` Ver. 2.00 `av-cam.bin` (`16,674,456` bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, ORIL base `0x635c6000`).

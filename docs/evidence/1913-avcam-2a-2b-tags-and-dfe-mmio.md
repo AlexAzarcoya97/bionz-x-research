@@ -1,6 +1,6 @@
-# E1841: `av-cam.bin` Shards 2A & 2B (Tags and 37-Page DFE/IMG MMIO Audit)
+# E1913: `av-cam.bin` Shards 2A & 2B (Tags and 37-Page DFE/IMG MMIO Audit)
 
-- **ID:** E1841
+- **ID:** E1913
 - **Claim:** Offline static analysis of `ILCE-6400` 2.00 `av-cam.bin` (`90d515cf...`) locates 6 of 12 `UNMAPPED` Shard 2A tags (`DBGCMD`, `RE`, `RECPin`, `RESTART`, `RecLevel`, `Release`), documents 6 unreferenced `seq_*` strings (`UNMAPPED`), locates Shard 2B tag `idt_SetAF_sync` (`0x63b26394`), and audits all 37 `UNMAPPED` Shard 2B MMIO pages into 33 genuine `0xFC00xxxx`–`0xFC0Bxxxx` DFE/IMG MMIO pages (`LOCATED`) and 4 scanner false positives (`UNMAPPED`).
 - **Status:** verified
 - **Firmware hash / camera configuration:** `ILCE-6400` Ver. 2.00 `av-cam.bin` (`16,674,456` bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, ORIL base `0x635c6000`).

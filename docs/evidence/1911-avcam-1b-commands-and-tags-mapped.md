@@ -1,6 +1,6 @@
-# E1839: `av-cam.bin` Shard 1B (All 43 `UNMAPPED` Commands and 9 `UNMAPPED` Tags Mapped)
+# E1911: `av-cam.bin` Shard 1B (All 43 `UNMAPPED` Commands and 9 `UNMAPPED` Tags Mapped)
 
-- **ID:** E1839
+- **ID:** E1911
 - **Claim:** Offline Thumb disassembly and SQLite xref inspection of `ILCE-6400` 2.00 `av-cam.bin` (`90d515cf...`) resolve all 43 remaining `UNMAPPED` commands in Shard 1B (`13` pure-leaf handlers to `SPEC_READY` and `30` callee/logger-bounded handlers to `LOCATED`) and all 9 remaining `UNMAPPED` Shard 1B tags (`SDF`, `VDF`, `VEF`, `VEF-ABT`, `VEF-BUG`, `VEF-DFI`, `VEF-NOF`, `VEF_DEBUGMON`, `adf`) to `LOCATED`.
 - **Status:** verified
 - **Firmware hash / camera configuration:** `ILCE-6400` Ver. 2.00 `av-cam.bin` (`16,674,456` bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, ORIL base `0x635c6000`).

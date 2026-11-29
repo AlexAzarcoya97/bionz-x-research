@@ -1,6 +1,6 @@
-# E1842: `av-cam.bin` Shards 2C & 2D (Remaining Tags and MMIO Audit)
+# E1914: `av-cam.bin` Shards 2C & 2D (Remaining Tags and MMIO Audit)
 
-- **ID:** E1842
+- **ID:** E1914
 - **Claim:** Offline static analysis of `ILCE-6400` 2.00 `av-cam.bin` (`90d515cf...`) locates 4 of 6 `UNMAPPED` Shard 2C tags (`ADJ`, `CCNR`, `GOLFSHOT`, `STAPLE`), locates 7 of 8 `UNMAPPED` Shard 2D tags (`CODEC_DIAG`, `RcvMPR`, `SEG`, `SFR`, `SFRA`, `SFR_ERR_NOTREADY`, `SFRa`), documents 3 unreferenced strings (`cmp_fill_validArea`, `cmp_resizeMirror`, `RC_Acquire`), promotes 2 genuine Shard 2C MMIO pages (`0xf300c000`, `0xf300d000`) to `LOCATED`, and documents 8 non-MMIO/scanner-FP pages (`5` in 2C, `3` in 2D including `0xf303f000`).
 - **Status:** verified
 - **Firmware hash / camera configuration:** `ILCE-6400` Ver. 2.00 `av-cam.bin` (`16,674,456` bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, ORIL base `0x635c6000`).

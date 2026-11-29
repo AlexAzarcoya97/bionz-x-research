@@ -1,6 +1,6 @@
-# E1838: `av-cam.bin` Shard 1A (`uipc-ring` ABI, `SYS_SENSER_CA_PUTS`, and 105-Page MMIO Audit)
+# E1910: `av-cam.bin` Shard 1A (`uipc-ring` ABI, `SYS_SENSER_CA_PUTS`, and 105-Page MMIO Audit)
 
-- **ID:** E1838
+- **ID:** E1910
 - **Claim:** Offline static disassembly of `ILCE-6400` 2.00 `av-cam.bin` (`90d515cf...`) and paired `liro.ko` (`72cb5700...`) resolves the Shard 1A `uipc-ring` ABI entry to direct `osal_uipc.ko` service-table dispatch (`SPEC_READY`), locates `[SYS_SENSER_CA_PUTS]` in the trace-tag descriptor table at `0x645281a0` (`LOCATED`), and audits all 105 `UNMAPPED` 1A MMIO pages into 21 genuine `0xF2xxxxxx` hardware MMIO pages (`LOCATED`) and 84 non-MMIO constants or Phase-0 literal-pool scanner false positives (kept `UNMAPPED` with notes).
 - **Status:** verified
 - **Firmware hash / camera configuration:** `ILCE-6400` Ver. 2.00 public updater (`Update_ILCE6400V200.exe`, `FirmwareData_ILCE6400V200.dat` SHA-256 `78a6881eddd16609758951c80d533ac82042858eac919bd94453941ba6b766f2`); `av-cam.bin` (`16,674,456` bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, ORIL base `0x635c6000`); `liro.ko` (`65,276` bytes, SHA-256 `72cb5700d34ecac6f8a9475f05268e55c94bf972183884bdb0e6d95edc40d9f7`).
