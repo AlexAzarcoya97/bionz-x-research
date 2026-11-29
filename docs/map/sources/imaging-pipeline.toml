@@ -102,31 +102,31 @@ kind = "process"
 name = "YC color parameter interpolation"
 aliases = ["DCV::job_YC_CalcParam"]
 summary = "Bracket selection and interpolation weights for the YC color parameter calculation."
-[[claim]]
+[[entity]]
 id = "img.frame-geometry"
 kind = "process"
 name = "Frame coordinates for distortion, subject detection, and exposure metering"
 aliases = ["FC/Alg/fc_alg_distortion.cpp"]
 summary = "Image-coordinate transformations, subject-box preparation, and clipping of exposure-metering rectangles."
-[[claim]]
+[[entity]]
 id = "img.fc-makernote"
 kind = "process"
 name = "FC MakerNote metadata fields"
 aliases = ["FC/Alg/fc_alg_exif_makernote.cpp"]
 summary = "Packing photographic FC MakerNote data into byte fields in the original image."
-[[claim]]
+[[entity]]
 id = "img.yc-coring"
 kind = "process"
 name = "YC coring output parameters"
 aliases = ["ModulateCoringSYNC", "ModulateCoringCAP", "CalcCoring"]
 summary = "The YC coring paths form two groups of output values and bound the halfword triples."
-[[claim]]
+[[entity]]
 id = "img.fc-exif-face"
 kind = "process"
 name = "FC EXIF face records"
 aliases = ["fc_alg_exif_face_data.cpp", "POWER SCORE"]
 summary = "Score fields and halfword placement in four original face metadata layouts."
-[[claim]]
+[[entity]]
 id = "img.yknee"
 kind = "process"
 name = "YKNEE luminance processing"

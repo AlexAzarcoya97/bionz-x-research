@@ -775,6 +775,9 @@
       "anchor": "imaging-pipeline.md#img-yc-parameters",
       "active_claims": [
         "C36"
+      ],
+      "inactive_claims": []
+    },
     "img.frame-geometry": {
       "area": "imaging-pipeline",
       "name": "Frame coordinates for distortion, subject detection, and exposure metering",
@@ -788,6 +791,9 @@
         "C37",
         "C38",
         "C39"
+      ],
+      "inactive_claims": []
+    },
     "img.fc-makernote": {
       "area": "imaging-pipeline",
       "name": "FC MakerNote metadata fields",
@@ -799,6 +805,9 @@
       "anchor": "imaging-pipeline.md#img-fc-makernote",
       "active_claims": [
         "C40"
+      ],
+      "inactive_claims": []
+    },
     "img.yc-coring": {
       "area": "imaging-pipeline",
       "name": "YC coring output parameters",
@@ -812,6 +821,9 @@
       "anchor": "imaging-pipeline.md#img-yc-coring",
       "active_claims": [
         "C41"
+      ],
+      "inactive_claims": []
+    },
     "img.fc-exif-face": {
       "area": "imaging-pipeline",
       "name": "FC EXIF face records",
@@ -825,6 +837,9 @@
       "active_claims": [
         "C42",
         "C43"
+      ],
+      "inactive_claims": []
+    },
     "img.yknee": {
       "area": "imaging-pipeline",
       "name": "YKNEE luminance processing",
@@ -1942,22 +1957,22 @@
         "C100",
         "C101",
         "C102",
-        "C103"
+        "C103",
         "C104",
         "C105",
         "C106",
         "C107",
-        "C108"
+        "C108",
         "C109",
         "C110",
-        "C111"
+        "C111",
         "C112",
         "C113",
         "C114",
-        "C115"
-        "C116"
+        "C115",
+        "C116",
         "C117",
-        "C118"
+        "C118",
         "C119",
         "C120",
         "C121"
@@ -12749,36 +12764,6 @@
         "kind": "claim",
         "id": "C35",
         "file": "1838-avcam-luminance-histogram-normalization-and-rebinning.md",
-    "E1842": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C37",
-        "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
-    "E1847": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C40",
-        "file": "1847-avcam-fc-makernote-byte-packing.md",
-    "E1851": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C41",
-        "file": "1851-avcam-yc-coring-layout-and-order.md",
-    "E1856": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C42",
-        "file": "1856-avcam-fc-exif-face-record-layouts.md",
-    "E1858": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C44",
-        "file": "1858-avcam-yknee-histogram-blend-and-interpolation.md",
         "status": "verified-offline"
       },
       {
@@ -12804,28 +12789,6 @@
         "kind": "claim",
         "id": "C36",
         "file": "1840-avcam-yc-color-interpolation-bracket.md",
-        "id": "C104",
-        "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
-        "status": "verified-offline"
-      }
-    ],
-    "E1843": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C38",
-        "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
-        "id": "C117",
-        "file": "1856-avcam-fc-exif-face-record-layouts.md",
-        "status": "verified-offline"
-      }
-    ],
-    "E1857": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C43",
-        "file": "1857-avcam-fc-exif-face-halfword-writers.md",
         "status": "verified-offline"
       },
       {
@@ -12842,6 +12805,36 @@
         "kind": "claim",
         "id": "C103",
         "file": "1841-avcam-stop-frame-report-tag.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1842": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C37",
+        "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C104",
+        "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1843": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C38",
+        "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C105",
         "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
         "status": "verified-offline"
@@ -12878,6 +12871,20 @@
         "kind": "claim",
         "id": "C108",
         "file": "1846-avcam-secondary-timecode-report-fields.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1847": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C40",
+        "file": "1847-avcam-fc-makernote-byte-packing.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C109",
         "file": "1847-avcam-fc-makernote-byte-packing.md",
         "status": "verified-offline"
@@ -12898,6 +12905,20 @@
         "kind": "claim",
         "id": "C111",
         "file": "1849-avcam-face-overlap-and-nearest-scale.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1851": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C41",
+        "file": "1851-avcam-yc-coring-layout-and-order.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C112",
         "file": "1851-avcam-yc-coring-layout-and-order.md",
         "status": "verified-offline"
@@ -12927,14 +12948,61 @@
         "kind": "claim",
         "id": "C115",
         "file": "1854-avcam-thm-proxy-interlace-metadata.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1855": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C116",
         "file": "1855-avcam-still-jpeg-quantizer-adjustment.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1856": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C42",
+        "file": "1856-avcam-fc-exif-face-record-layouts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C117",
+        "file": "1856-avcam-fc-exif-face-record-layouts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1857": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C43",
+        "file": "1857-avcam-fc-exif-face-halfword-writers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C118",
         "file": "1857-avcam-fc-exif-face-halfword-writers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1858": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C44",
+        "file": "1858-avcam-yknee-histogram-blend-and-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C119",
         "file": "1858-avcam-yknee-histogram-blend-and-interpolation.md",
         "status": "verified-offline"
@@ -16535,6 +16603,8 @@
       "qemu-a6400"
     ],
     "1841-avcam-stop-frame-report-tag.md": [
+      "qemu-a6400"
+    ],
     "1842-avcam-local-distortion-coordinate-arithmetic.md": [
       "imaging-pipeline",
       "qemu-a6400"
@@ -16562,6 +16632,12 @@
       "qemu-a6400"
     ],
     "1849-avcam-face-overlap-and-nearest-scale.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1850-avcam-1c-f30a-fill-engine-static-contract.md": [
+      "qemu-a6400"
+    ],
     "1851-avcam-yc-coring-layout-and-order.md": [
       "imaging-pipeline",
       "qemu-a6400"
@@ -16575,12 +16651,21 @@
       "qemu-a6400"
     ],
     "1854-avcam-thm-proxy-interlace-metadata.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "1855-avcam-still-jpeg-quantizer-adjustment.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "1856-avcam-fc-exif-face-record-layouts.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
     "1857-avcam-fc-exif-face-halfword-writers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "1858-avcam-yknee-histogram-blend-and-interpolation.md": [
       "imaging-pipeline",
       "qemu-a6400"
@@ -16604,9 +16689,6 @@
     ],
     "1883-avcam-reverse-translation-of-camera-build-findings.md": [
       "hardware-live"
-    ],
-    "1850-avcam-1c-f30a-fill-engine-static-contract.md": [
-      "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
