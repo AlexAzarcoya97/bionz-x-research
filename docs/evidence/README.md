@@ -47,6 +47,9 @@ snapshot or its recorded test count.
 | [E1987](1987-avcam-color-correction-record-transfers.md) | 2026-11-29 | Color-correction coefficient record transfers |
 | [E1988](1988-avcam-chroma-gain-and-capture-interpolation.md) | 2026-11-29 | Chroma gain and capture calibration interpolation |
 | [E1989](1989-avcam-recording-and-proxy-report-geometry.md) | 2026-11-29 | Recording and proxy report geometry |
+| [E1990](1990-avcam-lens-metadata-classification-and-focal-pair.md) | 2026-11-29 | Lens metadata getters, classification and rounded focal pair |
+| [E1991](1991-avcam-color-correction-average-and-gain-lanes.md) | 2026-11-29 | Color-correction coefficient averages, ratios and gains |
+| [E1992](1992-avcam-capture-metadata-and-exposure-reference-fields.md) | 2026-11-29 | Capture metadata record and paired exposure fields |
 | [E1969](1969-avcam-glee-reg-pnlevf-sio-tag-replay.md) | 2026-11-29 | glee_reg register dump, PNLEVF test dispatcher and SIO request submit: tag replay |
 | [E1968](1968-avcam-restart-release-idt-setaf-sync-tags.md) | 2026-11-29 | RESTART name mapper, gated Release print and idt_SetAF_sync validator |
 | [E1967](1967-avcam-sfr-rc-sdf-diagnostic-contracts.md) | 2026-11-29 | SFRa error helper, RC request-bit overlap logs, SDF message log and SFR not-ready check |

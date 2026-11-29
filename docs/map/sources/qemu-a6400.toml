@@ -316,6 +316,9 @@ records = [
   "E1987",
   "E1988",
   "E1989",
+  "E1990",
+  "E1991",
+  "E1992",
 ]
 
 [[entity]]
@@ -2008,6 +2011,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original writer and consumer windows use the same four recording or proxy geometry fields. The native consumer reads the bytes left by the writer in the same VM, with 24 selected reports and 72 bypasses."
 evidence = ["E1989"]
+
+[[claim]]
+id = "C221"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two versioned getters supply an eight-byte lens payload and a table key. Native consumers classify the focal range and round a pair of focal-length values. The prepared publication paths and the independent quotient helper are covered by 3,051 native calls."
+evidence = ["E1990"]
+
+[[claim]]
+id = "C222"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original color-correction routines compute three coefficients from default, direct, average or ratio inputs and apply up to two Q7 gain stages. The replay checks 5,760 native calls and 68,166 ordered output stores."
+evidence = ["E1991"]
+
+[[claim]]
+id = "C223"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original capture routines populate a mixed-width metadata record and paired exposure fields. The replay checks 960 returns and 15,360 ordered stores across the admitted reference modes."
+evidence = ["E1992"]
 
 [[frontier]]
 id = "F01"
