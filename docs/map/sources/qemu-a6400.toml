@@ -479,6 +479,9 @@ records = [
   "E2148",
   "E2146",
   "E2149",
+  "E2156",
+  "E2157",
+  "E2158",
 ]
 
 [[entity]]
@@ -3279,6 +3282,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original sweep-entry gates distinguish subtypes 2 and 3 from other bytes. A later sweep-start stage selects one of four record fields. The original formatter also reproduces seven start, end and rotation formats."
 evidence = ["E2149"]
+
+[[claim]]
+id = "C387"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A second original subject-count routine computes a scaled count from six source words. Two original paths reach it, and native returns cover separate, equal and overlapping aligned records."
+evidence = ["E2156"]
+
+[[claim]]
+id = "C388"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original optical metadata packer publishes three scalar fields and copies 65 bytes into an 80-byte record. Original callers, copied bytes and preserved padding establish the local output."
+evidence = ["E2157"]
+
+[[claim]]
+id = "C389"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A four-lane color builder and its bank wrapper complete their native returns. A mode router publishes selected reference pairs and reaches the original tail boundary."
+evidence = ["E2158"]
 
 [[frontier]]
 id = "F01"

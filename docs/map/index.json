@@ -767,7 +767,8 @@
         "C252",
         "C254",
         "C258",
-        "C260"
+        "C260",
+        "C271"
       ],
       "inactive_claims": []
     },
@@ -903,7 +904,8 @@
         "C249",
         "C253",
         "C255",
-        "C261"
+        "C261",
+        "C270"
       ],
       "inactive_claims": []
     },
@@ -1068,7 +1070,8 @@
       "anchor": "imaging-pipeline.md#img-proxy-geometry-report",
       "active_claims": [
         "C51",
-        "C76"
+        "C76",
+        "C269"
       ],
       "inactive_claims": []
     },
@@ -2524,7 +2527,10 @@
         "C378",
         "C379",
         "C377",
-        "C380"
+        "C380",
+        "C387",
+        "C388",
+        "C389"
       ],
       "inactive_claims": [
         "R06",
@@ -17437,6 +17443,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2156": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C269",
+        "file": "2156-avcam-sibling-subject-count-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C387",
+        "file": "2156-avcam-sibling-subject-count-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2157": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C270",
+        "file": "2157-avcam-optical-metadata-record-packing.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C388",
+        "file": "2157-avcam-optical-metadata-record-packing.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2158": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C271",
+        "file": "2158-avcam-four-lane-color-adjustment-and-bank-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C389",
+        "file": "2158-avcam-four-lane-color-adjustment-and-bank-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -22108,6 +22162,18 @@
       "qemu-a6400"
     ],
     "2149-avcam-panorama-subtype-gates-and-local-result-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2156-avcam-sibling-subject-count-arithmetic.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2157-avcam-optical-metadata-record-packing.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2158-avcam-four-lane-color-adjustment-and-bank-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
