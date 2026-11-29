@@ -2568,6 +2568,7 @@
         "C210",
         "C4000",
         "C4002",
+        "C4003",
         "C137",
         "C4001",
         "C138",
@@ -3025,6 +3026,7 @@
         "C590",
         "C591",
         "C592",
+        "C593",
         "C7000",
         "C6000",
         "C7001",
@@ -3034,6 +3036,7 @@
         "C7003",
         "C7004",
         "C7005",
+        "C6003",
         "C7006",
         "C7007",
         "C7008",
@@ -11160,6 +11163,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4003",
+        "file": "0534-qemu-a6400-leo-pll-and-mipi-dphy-lock.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "usb-emulated",
         "kind": "claim",
         "id": "C05",
@@ -13496,6 +13506,13 @@
         "id": "C43",
         "file": "0778-avcam-dfe-timing-and-typed-encoder-methods.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
+        "file": "0778-avcam-dfe-timing-and-typed-encoder-methods.md",
+        "status": "verified-offline"
       }
     ],
     "E0779": [
@@ -13835,6 +13852,13 @@
         "id": "C52",
         "file": "1787-avcam-display-stride-fields.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
+        "file": "1787-avcam-display-stride-fields.md",
+        "status": "verified-offline"
       }
     ],
     "E1788": [
@@ -14041,6 +14065,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C72",
+        "file": "1807-avcam-vph-packed-display-tables.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
         "file": "1807-avcam-vph-packed-display-tables.md",
         "status": "verified-offline"
       }
@@ -14383,6 +14414,13 @@
         "id": "C103",
         "file": "1841-avcam-stop-frame-report-tag.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4003",
+        "file": "1841-avcam-stop-frame-report-tag.md",
+        "status": "verified-offline"
       }
     ],
     "E1842": [
@@ -14413,6 +14451,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C105",
+        "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
         "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
         "status": "verified-offline"
       }
@@ -20511,6 +20556,13 @@
         "id": "C908",
         "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
       }
     ],
     "E2295": [
@@ -21532,6 +21584,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2362": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C593",
+        "file": "2362-avcam-batch13-function-accounting.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -21791,6 +21852,15 @@
         "status": "verified-offline"
       }
     ],
+    "E4003": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4003",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      }
+    ],
     "E5000": [
       {
         "area": "imaging-pipeline",
@@ -21842,6 +21912,15 @@
         "kind": "claim",
         "id": "C6002",
         "file": "6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6003": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
+        "file": "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md",
         "status": "verified-offline"
       }
     ],
@@ -27683,6 +27762,9 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "2362-avcam-batch13-function-accounting.md": [
+      "qemu-a6400"
+    ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [
       "qemu-a6400"
     ],
@@ -27776,6 +27858,9 @@
     "4002-avcam-s1c-dmac-fill-mmio-and-leaf-contracts.md": [
       "qemu-a6400"
     ],
+    "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -27792,6 +27877,9 @@
       "qemu-a6400"
     ],
     "6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md": [
+      "qemu-a6400"
+    ],
+    "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
