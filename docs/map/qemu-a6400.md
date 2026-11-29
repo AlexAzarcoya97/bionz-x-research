@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 67 of 251 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 254 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -285,13 +285,16 @@ Current knowledge:
 - **C142** `OFFLINE` Four original arithmetic helpers interpolate tone-table entries and divide signed values. The 554 complete returns distinguish signed endpoints, zero-extended interiors and the zero-divisor fallback. ([E1887](../evidence/1887-avcam-gamma-table-interpolation-helpers.md))
 - **C143** `OFFLINE` Three original still-image geometry methods compute sampling-unit extents, copy a 124-byte picture record and calculate two binary32 scale ratios. The replay checks 51 complete returns. ([E1885](../evidence/1885-avcam-still-picture-record-and-rescale.md))
 - **C144** `OFFLINE` The original six-byte TrinityShot MakerNote preparation builds a packed word or reuses its cached value. The 268 bounded cases verify every source bit and the native store order. ([E1886](../evidence/1886-avcam-trinityshot-makernote-packed-field.md))
+- **C152** `OFFLINE` The original decision enables linked spot metering for three of thirteen tested AF-area indices. Its seven callers and two EC diagnostics identify the inputs. The replay covers 144 complete returns and 144 stops at original call sites. ([E1897](../evidence/1897-avcam-focus-point-spot-metering.md))
+- **C153** `OFFLINE` Three original photographic routines implement a signed exposure exponent and two factor encodings. The 737 complete returns check both signs, rounding, table reads and the widths and order of two output fields. ([E1898](../evidence/1898-avcam-stock-exponent-and-exposure-factors.md))
+- **C154** `OFFLINE` The existing E1853 Still extent entry now has 320 complete returns across seventeen of its nineteen selectors. Seven additional routes establish geometry rules for rounding, minimum margins and stock width-height pairs. ([E1899](../evidence/1899-avcam-still-extent-selector-routes.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (251 files)
+## Record index (254 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -528,6 +531,9 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1885](../evidence/1885-avcam-still-picture-record-and-rescale.md) |  | Still-image sample units, picture records and axis scales |  | The original ILCE-6400 v2.00 ORIL contains 16,674,456 bytes at `0x635c6000` and has SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index contains 58,144 rows. The SQLite file us |
 | [E1886](../evidence/1886-avcam-trinityshot-makernote-packed-field.md) |  | TrinityShot MakerNote packed field |  | Run from the checkout with Python and Unicorn 2.1.4. Membership also uses Capstone 5.0.7 and a corrected identity-matched project SQLite index with xrefs. Save the two Python blocks below as `verify.py` and `membership.p |
 | [E1887](../evidence/1887-avcam-gamma-table-interpolation-helpers.md) |  | Gamma table interpolation and signed division |  | The corrected 58,144-row index attributes all four distinct prologues to |
+| [E1897](../evidence/1897-avcam-focus-point-spot-metering.md) |  | Focus-point linked spot metering |  | Save the Python blocks below as `verify.py` and `membership.py` together. Run the membership check from the project root against the corrected stock index. The numerical replay uses Unicorn 2.1.4 and Capstone 5.0.7. |
+| [E1898](../evidence/1898-avcam-stock-exponent-and-exposure-factors.md) |  | Stock exponent lookup and two exposure-factor encodings |  | Each proposed entry exactly matches a corrected S9R prologue row. / The corrected 58,144-row index is checked against its image metadata. |
+| [E1899](../evidence/1899-avcam-still-extent-selector-routes.md) |  | Still-image extents across seventeen selectors |  | E1853 established ten normal geometry routes at exact entry `0x638df920`. This report tests those routes again and verifies complete returns for seven additional selectors. The original table at `0x638df932` has nineteen / The source is the 16,674,456-byte ILCE-6400 v2.00 packaged ORIL at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index used here has SHA-256 `c441291adff17925a9ef |
 | [E1900](../evidence/1900-avcam-uipc-queue-and-msgpump-ring.md) | 2026-11-29 | av-cam UIPC transport: osal_uipc queues, av-cam stubs and the msgpump request ring |  | Instruction caps are 40 (stubs), 200 (receive loop), 20,000 (ring) and 4,000 (module functions). With Unicorn 2.1.4 the run reports 58 PASS and 0 failures. Two independent runs produced identical output, SHA-256 `a9afb6a |
 | [E1901](../evidence/1901-avcam-forwarded-setting-rows-and-af-mode-boundaries.md) | 2026-11-29 | Forwarded setting rows and the AF Mode setter boundary |  |  |
 | [E1902](../evidence/1902-avcam-liro-forward-and-osal-boundaries.md) | 2026-11-29 | Policy 1/1 forwards and OSAL message boundaries for six setting commands |  |  |

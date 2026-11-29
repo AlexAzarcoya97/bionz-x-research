@@ -121,6 +121,9 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1899",
+  "E1898",
+  "E1897",
   "E1877",
   "E1876",
   "E1875",
@@ -1438,6 +1441,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original six-byte TrinityShot MakerNote preparation builds a packed word or reuses its cached value. The 268 bounded cases verify every source bit and the native store order."
 evidence = ["E1886"]
+
+[[claim]]
+id = "C152"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original decision enables linked spot metering for three of thirteen tested AF-area indices. Its seven callers and two EC diagnostics identify the inputs. The replay covers 144 complete returns and 144 stops at original call sites."
+evidence = ["E1897"]
+
+[[claim]]
+id = "C153"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original photographic routines implement a signed exposure exponent and two factor encodings. The 737 complete returns check both signs, rounding, table reads and the widths and order of two output fields."
+evidence = ["E1898"]
+
+[[claim]]
+id = "C154"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The existing E1853 Still extent entry now has 320 complete returns across seventeen of its nineteen selectors. Seven additional routes establish geometry rules for rounding, minimum margins and stock width-height pairs."
+evidence = ["E1899"]
 
 [[frontier]]
 id = "F01"

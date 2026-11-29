@@ -19,6 +19,9 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1899",
+  "E1898",
+  "E1897",
   "E1877",
   "E1876",
   "E1875",
@@ -679,6 +682,27 @@ entities = ["img.aligned-rectangles"]
 status = "verified-offline"
 text = "Three original still-image geometry methods compute sampling-unit extents, copy a 124-byte picture record and calculate two binary32 scale ratios. The replay checks 51 complete returns."
 evidence = ["E1885"]
+
+[[claim]]
+id = "C71"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original decision enables linked spot metering for three of thirteen tested AF-area indices. Its seven callers and two EC diagnostics identify the inputs. The replay covers 144 complete returns and 144 stops at original call sites."
+evidence = ["E1897"]
+
+[[claim]]
+id = "C72"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Three original photographic routines implement a signed exposure exponent and two factor encodings. The 737 complete returns check both signs, rounding, table reads and the widths and order of two output fields."
+evidence = ["E1898"]
+
+[[claim]]
+id = "C73"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "The existing E1853 Still extent entry now has 320 complete returns across seventeen of its nineteen selectors. Seven additional routes establish geometry rules for rounding, minimum margins and stock width-height pairs."
+evidence = ["E1899"]
 
 [[frontier]]
 id = "F01"

@@ -686,8 +686,8 @@
       {
         "tag": "EC",
         "strings": 13,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Two original focus-point spot-metering labels distinguish AF-area and metering-point inputs. Both report sites are reached through the pinned image's local selector checks. (E1897)",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56179,
-    "located": 86,
-    "decompiled": 437,
-    "spec_ready": 80,
+    "unmapped": 56175,
+    "located": 85,
+    "decompiled": 439,
+    "spec_ready": 83,
     "entry_points": []
   },
   "notes": [
