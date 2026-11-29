@@ -1673,6 +1673,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original panorama functions check capture modes and dimensions before the next processing stage. The bounded replays establish function ownership for the sweep-start and sweep-end checks."
 evidence = ["E1937"]
+
+[[claim]]
 id = "C168"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1699,6 +1701,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three original crop routines adjust coordinates by a period, build a mode-dependent dimension record and calculate fixed-point scales. Native replays resolve the record-builder output and bound the scale rejection path."
 evidence = ["E1941"]
+
+[[claim]]
 id = "C174"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1718,6 +1722,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "An original YC shading function interpolates four 32-sample curves and can remap them in place. The measured windows establish call operands and 24,960 ordered byte stores."
 evidence = ["E1946"]
+
+[[claim]]
 id = "C172"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1730,6 +1736,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original photographic setting checkers compare stored and requested output and focus-detection fields. Replays verify operand widths, marker gates and the original reporting boundaries."
 evidence = ["E1943"]
+
+[[claim]]
 id = "C177"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"

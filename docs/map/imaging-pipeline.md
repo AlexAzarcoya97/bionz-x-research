@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 130 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 134 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -104,6 +104,7 @@ Current knowledge:
 - **C57** `OFFLINE` Two original routines convert signed calibration rows into 15-bit outputs and compute a bounded lens-shading gain. The 279 native returns include zero filling and all five observed gain levels. ([E1875](../evidence/1875-avcam-yc-coefficient-banks-and-shading-gain.md))
 - **C59** `OFFLINE` A bounded original movie YC path constructs its two byte ordinates, interpolates for selectors 3 and 4 and writes a word and a halfword. The 178 cases stop immediately after the output writes. ([E1877](../evidence/1877-avcam-movie-yc-two-knot-coefficient.md))
 - **C65** `OFFLINE` Original YC report windows and initializers distinguish index, validity, table-number and reference-count fields in three record layouts. The replay covers ten formats and 250 bounded cases. ([E1888](../evidence/1888-avcam-yc-reference-and-target-records.md))
+- **C85** `OFFLINE` An original YC shading function interpolates four 32-sample curves and can remap them in place. The measured windows establish call operands and 24,960 ordered byte stores. ([E1946](../evidence/1946-avcam-yc-shading-curve-interpolation.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -123,6 +124,8 @@ Current knowledge:
 - **C68** `OFFLINE` Original subject windows check counts, rectangular bounds and ordered color fields. The replay covers nine reports and 1,366 bounded cases across DETSA, ATTR and EDTSA. ([E1892](../evidence/1892-avcam-subject-count-box-and-color-fields.md))
 - **C71** `OFFLINE` The original decision enables linked spot metering for three of thirteen tested AF-area indices. Its seven callers and two EC diagnostics identify the inputs. The replay covers 144 complete returns and 144 stops at original call sites. ([E1897](../evidence/1897-avcam-focus-point-spot-metering.md))
 - **C74** `OFFLINE` Six original CF reports identify color-patch bounds and the lambda, clipHog and responseMaskRadius fields. The 599 native windows distinguish inclusive image edges and the three parameter limits. ([E1920](../evidence/1920-avcam-tracking-color-patch-geometry.md))
+- **C83** `OFFLINE` Three original crop routines adjust coordinates by a period, build a mode-dependent dimension record and calculate fixed-point scales. Native replays resolve the record-builder output and bound the scale rejection path. ([E1941](../evidence/1941-avcam-crop-coordinates-and-fixed-point-scales.md))
+- **C84** `OFFLINE` A Q14 crop routine calculates a pixel interval and phase. A second routine uses it on both axes and publishes three crop records. The replays check 148 complete native returns. ([E1945](../evidence/1945-avcam-paired-crop-windows.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -212,6 +215,7 @@ Current knowledge:
 - **C49** `OFFLINE` Four fixtures reproduce eleven ordered geometry writes followed by the SRotateLeftProc success report. One of ten formats justifies locating the OK tag. ([E1867](../evidence/1867-avcam-panorama-rotation-geometry-report.md))
 - **C60** `OFFLINE` All ten formats for three panorama tags resolve at original calls. Ninety-one bounded cases check status selection, a conditional store, and the capture-start label. ([E1878](../evidence/1878-avcam-panorama-report-operands.md))
 - **C81** `OFFLINE` Two original panorama functions check capture modes and dimensions before the next processing stage. The bounded replays establish function ownership for the sweep-start and sweep-end checks. ([E1937](../evidence/1937-avcam-panorama-sweep-admission.md))
+- **C82** `OFFLINE` Two original panorama helpers choose geometry fields from distinct source layouts. The verified windows prepare their outgoing coordinates and frame records before composition. ([E1939](../evidence/1939-avcam-panorama-auxiliary-record-geometry.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -370,7 +374,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (130 files)
+## Record index (134 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -505,4 +509,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1927](../evidence/1927-avcam-paired-image-area-records.md) |  | Aspect geometry and paired image-area records |  | Use Python, Unicorn 2.1.4 and Capstone 5.0.7. Run membership from the repository root with the corrected image-matched SQLite index and optional ledger paths after the database. |
 | [E1935](../evidence/1935-avcam-image-area-and-split-rotation.md) |  | Image-area preparation and split-rotation records |  | The input is the packaged ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-row SQLite index has SHA-256 `c441291adff / Use Python, Unicorn 2.1.4 and Capstone 5.0.7. Run membership from the repository root with the corrected image-matched SQLite index and optional exact ledgers. |
 | [E1937](../evidence/1937-avcam-panorama-sweep-admission.md) |  | Panorama sweep mode and dimension checks |  | The packaged ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-row SQLite index has SHA-256 `c441291adff17925a9efb6 / Use Python, Unicorn 2.1.4 and Capstone 5.0.7. Run membership from the repo root with the corrected index. Optional exact ledgers may follow the database. |
+| [E1939](../evidence/1939-avcam-panorama-auxiliary-record-geometry.md) |  | Two panorama geometry records before composition |  | The original ILCE-6400 v2.00 packaged ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Membership uses the corrected 58,144-row SQLite index, SHA-256 ` / Run Python with Unicorn 2.1.4 and Capstone 5.0.7. Run membership from the repository root with the corrected index and optional exact ledger paths after the database. |
+| [E1941](../evidence/1941-avcam-crop-coordinates-and-fixed-point-scales.md) |  | Crop-coordinate periods, dimension records and fixed-point scales |  | The input is the packaged ILCE-6400 v2.00 ORIL image, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index has 58,144 entries and SHA-256 `c441 / The first oracle expected r0 to retain the selector at return. The original stores its local output pointer over the saved r0 stack slot at `0x63cd08c0`. The corrected replay checks the observed value `entry SP − 28`, al |
+| [E1945](../evidence/1945-avcam-paired-crop-windows.md) |  | Paired image crop windows and output records |  | The two local stock extractions of ILCE-6400 v2.00 each provide a 16,674,456-byte ORIL at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-row index used here |
+| [E1946](../evidence/1946-avcam-yc-shading-curve-interpolation.md) |  | Four YC lens-shading curves and their optional remapping |  | The packaged ILCE-6400 v2.00 ORIL maps at `0x635c6000`, has 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns the exact 786-byte  / Run from the checkout using Python, Unicorn 2.1.4 and, for membership, Capstone 5.0.7 plus the corrected image SQLite index. Set `PACKET` to this directory. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
