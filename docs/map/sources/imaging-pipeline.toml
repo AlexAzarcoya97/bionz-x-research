@@ -320,6 +320,7 @@ records = [
   "E2243",
   "E2250",
   "E2251",
+  "E2253",
 ]
 
 [[entity]]
@@ -2481,6 +2482,13 @@ entities = ["img.contrast-af"]
 status = "verified-offline"
 text = "Three movie contrast autofocus methods store a branch result in a halfword and select a direction from signed observation fields. Equality, signed arithmetic and zero fallbacks are verified with the original class tables."
 evidence = ["E2251"]
+
+[[claim]]
+id = "C366"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Four split-image copy and resize classes use one size-row selector. It tests decreasing divisors against two minimum dimensions and swaps those bounds for two orientation values."
+evidence = ["E2253"]
 
 [[frontier]]
 id = "F01"
