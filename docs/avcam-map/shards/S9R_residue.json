@@ -947,8 +947,8 @@
       {
         "tag": "IMME",
         "strings": 7,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag strings are prefixed \"[FACE]: [IMME] ...\", so the tag sits inside a FACE log namespace. Domain note: the strings read \"[FACE]\", which is a face-detection style prefix, not an ISP register domain; the code was not examined to confirm the feature. Sites, each calling the log helper 0x63763eb4 (not the 0x63c154f4 stub): 0x63eec56e \"[FACE]: [IMME] Message Alloc Error\" via LDR/ADD 0x63765838/0x6376583c in function 0x63765828 (size 0x4c), BL 0x6376583e, taken when the return of BL 0x63765832 (0x63763f3c, r1=0x68) is zero (CBNZ at 0x63765836); then movs r0,#1 at 0x63765842 and exit; 0x63eeca7a \"[FACE]: [IMME] Imme State Error %d\" via LDR/ADD 0x63766bba/0x63766bc0 in function 0x63766b88 (size 0x220), BL 0x63766bc2, taken when BL 0x63766bb0 (0x637655f0) returns 1 (CMP/BNE at 0x63766bb4/0x63766bb8); 0x63eecb2b \"[FACE]: [IMME] SA Return Error. : %08x\" via ADD 0x63766d14 in 0x63766b88, BL 0x63766d16. The other four IMME strings (0x63eeca57 Init State Error %d, 0x63eecaed MESSAGE ALLOC ERROR, 0x63eecb10 TIME OUT %d, 0x63eecb60 CB IS NULL) have no Phase 0 string reference and none was located. Not established: what IMME stands for, what the message sent after the alloc (0x63765846 onward) contains, what 0x637655f0 returns, the meaning of SA, and the callers of the two functions.",
         "auto": {
           "domain": "9R"
         }
@@ -2414,8 +2414,8 @@
       {
         "tag": "VFX",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Strings carrying the VFX tag and the sites that load them (each followed by a call to 0x63c154f4, the stub log helper, unless noted): 0x63f5e0da \"[VFX][Debug]ddl_VfxEffectTransferStart REGISTER_SET_CANCEL !! %d, %d, %d\" resolved by LDR/ADD 0x63a20cec/0x63a20cf4 in function 0x63a20ba0 (size 0x194), BL 0x63a20cfa; r3 is loaded at 0x63a20cf6 as [r3 + r4*4] from a table at 0x64396f54 (literal at 0x63a20d2c = 0x976260, ADD at 0x63a20cf0); 0x63f5e123 \"...ddl_VfxEffectTransferStart ERR_REQ_OVERFLOW Error!!(%d) 0x%x\" via ADD 0x63a21654 in function 0x63a2155c (size 0x360), BL 0x63a21656, and via LDR/ADD 0x63a21962/0x63a21968 in function 0x63a218bc (size 0x270), where B at 0x63a2196a goes to 0x63a21a70 and BL 0x63a21a74 calls 0x63c154f4; 0x63f5e16c \"...ddls_VfxCheckState Error!! 0x%x, %d, %d\" via ADD 0x63a215c8 in 0x63a2155c, BL 0x63a215ca; 0x63f5e1bb \"...PARAM Error!! 0x%x, %d, %d, %d\" via ADD 0x63a21780 in 0x63a2155c, BL 0x63a2178a; and 0x63f5f7ad \"[SFR][VFX] ChangePblIibSdsIibNumber ERROR!! IIB_NO(%#x) %s(%d)\" via ADD 0x63a7e960 in function 0x63a7e914 (size 0x68), BL 0x63a7e964. The first four strings name ddl_VfxEffectTransferStart as the reporting routine; this is the text of the diagnostics, not a proven name for the enclosing functions. Not established: what VFX stands for, the enclosing function names, the meaning of the request/register-set parameters, what the code after 0x63a21a78 does, and callers of any of the listed functions.",
         "auto": {
           "domain": "9R"
         }
@@ -3179,8 +3179,8 @@
       {
         "tag": "ddl_jpeg_sort_close",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Close wrapper at 0x639f5d70 (push {r4-r6,lr}). CBNZ r1 at 0x639f5d74 selects the path: r1 nonzero branches to 0x639f5da6, where LDR/ADD at 0x639f5da6/0x639f5da8 resolve r1 to 0x639f5749 (the Thumb entry of the stub at 0x639f5748) and BL 0x639f5daa calls 0x639f5038 (r0 unchanged from entry; 0x639f5d72 copies it to r5); the zero path (0x639f5d76..0x639f5d7a) calls 0x639f4f4c instead with callback 0x639f5759 (the ddl_jpeg_close stub at 0x639f5758, which logs 0x63f5841b \"[ddl_jpeg_close][cb] err : %d\" via LDR/ADD 0x639f575a/0x639f575c). The zero path's own result logging (CBZ at 0x639f5d80) uses [ddl_jpeg_close] NG/OK strings (e.g. 0x63f585b2 via ADD 0x639f5d88), not the sort_close strings, and also joins 0x639f5dd4. In the r1-nonzero path the result is moved to r4 at 0x639f5dae and CBZ at 0x639f5db0 picks the log: nonzero -> ADD at 0x639f5db8 resolves 0x63f58638 (\"[ddl_jpeg_sort_close][NG] uid : 0x%x (%d)\", BL 0x639f5dba to 0x63c154f4) then ADD at 0x639f5dc0 resolves 0x63f58662 (\"[ddl_jpeg_sort_close][NG] err : %d\"); zero -> ADD at 0x639f5dca resolves 0x63f58685 (\"[ddl_jpeg_sort_close][OK] uid : 0x%x (%d)\", BL 0x639f5dcc) then ADD at 0x639f5dd2 resolves 0x63f586af (\"[ddl_jpeg_sort_close][OK] err : %d\"). Both outcomes join at 0x639f5dd4 (r1 = r4) and tail-call 0x63c154f4 with B.W at 0x639f5dda. The callback stub at 0x639f5748: mov r1,r0; LDR/ADD at 0x639f574a/0x639f574c resolve r0 to 0x63f583f8 (\"[ddl_jpeg_sort_close][cb] err : %d\"); B.W 0x639f574e to 0x63c154f4. Phase 0 call edges to 0x639f5d70: BL at 0x63d67df6 (r1=1, movs at 0x63d67dee) and BL at 0x63d67e2e (r1=0, movs at 0x63d67e26) in the two handlers starting 0x63d67dc6 and 0x63d67dfe; each loads the words at [r1+4],[r1+8],[r1+0xc],[r1+0x10], passes each to 0x63ab662c (a small wrapper that sets r1=0, r2=10 and branches to 0x63abb06c; its role was not examined), and sums them shifted by 0, 8, 16 and 24 bits into r0. The OK strings appear in Phase 0 without string_ref because the LDR/ADD pair is not resolved there; the ADD sites above resolve them. Not established: what 0x639f5038 does beyond its entry (BL 0x63d675e8 at 0x639f5040 and BL 0x639fcd28 at 0x639f505a are among its first calls), what the uid/err values mean, what 'sort' refers to, who registers the two 0x63d67dc6/0x63d67dfe handlers, and whether other callers of 0x639f5d70 exist outside Phase 0 call edges (not scanned for literal-pool or indirect references).",
         "auto": {
           "domain": "9R"
         }
@@ -4898,8 +4898,8 @@
       {
         "tag": "tcub",
         "strings": 9,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Call sites of the format strings in this tag, each an ADD r0,pc resolving a literal and followed by BL 0x63c154f4 (stub log helper): 0x63ed0dae \"[tcub]ConnectComp from 0x%x src: no%x dir%x 0x%x dst: no%x dir%x 0x%x\" at ADD 0x636edcac, BL 0x636edcbe, function 0x636edc64 (size 0x9e); 0x63ed0df4 \"[tcub]Connect from ...\" at ADD 0x636edd64, BL 0x636edd76, function 0x636edd1c; 0x63ed0e36 \"[tcub]DisconnectComp from ...\" at ADD 0x636ede1c, BL 0x636ede2e, function 0x636eddd4; 0x63ed0e7f \"[tcub]EventDisconnect from ...\" at ADD 0x636eded4, BL 0x636edee6, function 0x636ede8c; 0x63ed0ef5 \"[tcub]EventRequestConnect from ...\" at ADD 0x636ee398, BL 0x636ee3aa, function 0x636ee350; 0x63ed0f43 \"[tcub]EventRequestDisconnect from 0x%x src: no%x dir%x\" at ADD 0x636ee424, BL 0x636ee42a, function 0x636ee3ec; 0x63ed104d \"[tcub]: %s cmd.handle(0x%x) comp.handle(0x%x) ret(%s)\" at ADD 0x636f06e0 (BL 0x636f06e8, function 0x636f06c4) and ADD 0x636f0718 (BL 0x636f0720, function 0x636f06fc). In 0x636edc64 the format arguments are loaded from the object in r4 at offsets 0x14, 0x20, 0x10, 0x1c, 0x24, 0x0c and from [r6+4] (instructions 0x636edca2..0x636edcbc); the other 0x9e-byte functions are the same size and were not compared instruction by instruction. The strings \"[tcub]EventPinGet from 0x%x no%x dir%x 0x%x\" (0x63ed0ec9) and \"[tcub]: %s handle(0x%x) ret(%s)\" (0x63ed102d) have no Phase 0 string reference and no reference was located. Not established: what tcub stands for, the owning module or task, the meaning of src/dst no/dir fields, who calls these functions, and that no other code references these strings (only Phase 0 string_ref and the ADD sites above were checked).",
         "auto": {
           "domain": "9R"
         }
