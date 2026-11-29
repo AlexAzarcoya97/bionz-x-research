@@ -377,7 +377,10 @@ snapshot or its recorded test count.
 | [E2132](2132-avcam-geometry-record-comparison-ratio-and-class-tests.md) | 2026-11-29 | Photographic geometry record comparisons and ratio |
 | [E2133](2133-avcam-metering-source-selection-and-log-bias.md) | 2026-11-29 | EC SRP metering source selection and log bias |
 | [E2134](2134-avcam-subject-calculation-report-text-and-source-identification.md) | 2026-11-29 | Subject-calculation report text and source identification |
+| [E2135](2135-avcam-yc-size-reports-and-4k2k-flag-selection.md) | 2026-11-29 | YC size text and local 4K2K flag selection |
 | [E2136](2136-avcam-center-table-scaling-translation-and-edges.md) | 2026-11-29 | Photographic center-table scaling, translation and edges |
+| [E2137](2137-avcam-six-local-frame-record-report-formats.md) | 2026-11-29 | Native app, target and video frame record report text |
+| [E2138](2138-avcam-preview-report-gates-and-output-state-predicates.md) | 2026-11-29 | Original image parameter and preview report paths |
 | [E2139](2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md) | 2026-11-29 | Signed color coefficient ratios and delta mask |
 | [E2140](2140-avcam-geometry-mode-and-eleven-byte-output-record.md) | 2026-11-29 | Photographic mode-based geometry subrecord |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |

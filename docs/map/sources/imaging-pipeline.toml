@@ -221,6 +221,7 @@ records = [
   "E2136",
   "E2139",
   "E2140",
+  "E2135",
 ]
 
 [[entity]]
@@ -1668,6 +1669,13 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "A geometry caller selects an eleven-byte output record. The original builder fills every byte across its mode branches and preserves the measured integer narrowing and store order."
 evidence = ["E2140"]
+
+[[claim]]
+id = "C248"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Thirteen local size-report sites reproduce exact hexadecimal text. A distinct original lookup writes a 4K2K flag. Its producer and the two-bank report are independently verified, with three intervening calls still open."
+evidence = ["E2135"]
 
 [[frontier]]
 id = "F01"

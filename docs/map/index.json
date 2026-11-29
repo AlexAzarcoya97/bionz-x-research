@@ -843,7 +843,8 @@
         "C220",
         "C225",
         "C228",
-        "C232"
+        "C232",
+        "C248"
       ],
       "inactive_claims": []
     },
@@ -2501,7 +2502,10 @@
         "C365",
         "C367",
         "C370",
-        "C371"
+        "C371",
+        "C366",
+        "C368",
+        "C369"
       ],
       "inactive_claims": [
         "R06",
@@ -17136,6 +17140,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2135": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C248",
+        "file": "2135-avcam-yc-size-reports-and-4k2k-flag-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C366",
+        "file": "2135-avcam-yc-size-reports-and-4k2k-flag-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2136": [
       {
         "area": "imaging-pipeline",
@@ -17149,6 +17169,24 @@
         "kind": "claim",
         "id": "C367",
         "file": "2136-avcam-center-table-scaling-translation-and-edges.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2137": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C368",
+        "file": "2137-avcam-six-local-frame-record-report-formats.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2138": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C369",
+        "file": "2138-avcam-preview-report-gates-and-output-state-predicates.md",
         "status": "verified-offline"
       }
     ],
@@ -21789,8 +21827,18 @@
     "2134-avcam-subject-calculation-report-text-and-source-identification.md": [
       "qemu-a6400"
     ],
+    "2135-avcam-yc-size-reports-and-4k2k-flag-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "2136-avcam-center-table-scaling-translation-and-edges.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2137-avcam-six-local-frame-record-report-formats.md": [
+      "qemu-a6400"
+    ],
+    "2138-avcam-preview-report-gates-and-output-state-predicates.md": [
       "qemu-a6400"
     ],
     "2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md": [

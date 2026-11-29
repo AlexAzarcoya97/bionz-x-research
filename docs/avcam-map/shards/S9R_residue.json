@@ -138,7 +138,7 @@
         "tag": "APL_SIZE",
         "strings": 13,
         "state": "DECOMPILED",
-        "notes": "The original 0x63753948 block gates all thirteen APL_SIZE reports on bit 0x10, forwarding raw 32-bit words loaded from the record in format order. Replay distinguishes each source and stops at the logger. E1796.",
+        "notes": "The original 0x63753948 block gates all thirteen APL_SIZE reports on bit 0x10, forwarding raw 32-bit words loaded from the record in format order. Replay distinguishes each source and stops at the logger. E1796. E2135 verifies all thirteen isolated local hexadecimal formatting sites through the original first text handoff, with an opaque privately staged source word at each site. Gate-clear skips are verified from the block start. No logger continuation is substituted and the complete enabled chain remains open. (E2135)",
         "auto": {
           "domain": "9R"
         }
@@ -156,7 +156,7 @@
         "tag": "APL_UPDT",
         "strings": 1,
         "state": "DECOMPILED",
-        "notes": "Original block 0x63754ee2 checks bit 0x04, then reports the selector from r4 and the matching byte from 0x6445dfba at call 0x63754efc. E1796.",
+        "notes": "Original block 0x63754ee2 checks bit 0x04, then reports the selector from r4 and the matching byte from 0x6445dfba at call 0x63754efc. E1796. E2135 verifies the isolated stock 21-byte selection table and original bank-1 byte store, then separately verifies native first formatted handoff and quiet paths for both bank selectors across every byte value. Three original intervening calls remain outside the producer-to-report replay. (E2135)",
         "auto": {
           "domain": "9R"
         }
@@ -2072,8 +2072,8 @@
       {
         "tag": "SetParam",
         "strings": 2,
-        "state": "DECOMPILED",
-        "notes": "Both original IMG setting reports verify ID, current/previous mode and repType sources, exact gates, full word mode comparison and formatter-bound operands. E1829.",
+        "state": "SPEC_READY",
+        "notes": "Both original IMG setting reports verify ID, current/previous mode and repType sources, exact gates, full word mode comparison and formatter-bound operands. E1829. Both original sites are independently reachable as the first report from function entry. The complete decimal ID, mode and report type text and full-word mode comparison are verified. (E2138)",
         "auto": {
           "domain": "9R"
         }
@@ -2090,8 +2090,8 @@
       {
         "tag": "SetZpdPreOutParams",
         "strings": 2,
-        "state": "LOCATED",
-        "notes": "Normal original report at 0x6377eb00 is gated by object byte +0xb bit 0 and passes record ID followed by two live words as ptn and axiAddr. This is one of the two indexed formats. E1829.",
+        "state": "DECOMPILED",
+        "notes": "Normal original report at 0x6377eb00 is gated by object byte +0xb bit 0 and passes record ID followed by two live words as ptn and axiAddr. This is one of the two indexed formats. E1829. Both formats reach the original text handoff from function entry. The resource-number report depends on the low state bit written by a verified local writer. Two optional helper paths and the continuation after reporting remain open. (E2138)",
         "auto": {
           "domain": "9R"
         }
@@ -2198,8 +2198,8 @@
       {
         "tag": "StartZpdPre",
         "strings": 2,
-        "state": "DECOMPILED",
-        "notes": "Both original formats forward the full ID and current mode words through distinct report gates. The second report also requires unequal current and previous mode words. E1829.",
+        "state": "SPEC_READY",
+        "notes": "Both original formats forward the full ID and current mode words through distinct report gates. The second report also requires unequal current and previous mode words. E1829. Independent flag bytes allow either native preview format to be the first output from function entry. Both full text outputs, quieter gates and unequal mode selection are verified. (E2138)",
         "auto": {
           "domain": "9R"
         }
@@ -2658,7 +2658,7 @@
         "tag": "app",
         "strings": 2,
         "state": "DECOMPILED",
-        "notes": "Two original app-record formats forward fields from the current settings record, including explicit placeholders in the second format. E1800.",
+        "notes": "Two original app-record formats forward fields from the current settings record, including explicit placeholders in the second format. E1800. Both original app record formats render through their first native handoff on the short-output domain. The source record behind descriptor +0 supplies exact signed word operands and the printed hyphens consume no numeric lanes. Each window begins after an unanswered preceding report in the original consecutive chain. (E2137)",
         "auto": {
           "domain": "9R"
         }
@@ -4917,7 +4917,7 @@
         "tag": "tgt",
         "strings": 2,
         "state": "DECOMPILED",
-        "notes": "Both target-report formats forward the original named fields with their original widths and order, including the IsPal and IsSuperStableMov bytes. E1800.",
+        "notes": "Both target-report formats forward the original named fields with their original widths and order, including the IsPal and IsSuperStableMov bytes. E1800. Both original target record formats render through their first native handoff on the short-output domain. Native signed word fields and zero-extended byte fields come from the record selected at descriptor +8. Each window begins after an unanswered preceding report in the original consecutive chain. (E2137)",
         "auto": {
           "domain": "9R"
         }
@@ -5412,7 +5412,7 @@
         "tag": "vd",
         "strings": 2,
         "state": "DECOMPILED",
-        "notes": "Both vd formats report original fields taken from the selected records. The first format obtains its frame-rate word through a separate pointer. E1800.",
+        "notes": "Both vd formats report original fields taken from the selected records. The first format obtains its frame-rate word through a separate pointer. E1800. Both original video record formats render through their first native handoff on the short-output domain. The first report obtains its frame-rate word from the independently selected descriptor +4 record while other fields come from descriptor +8. Each window begins after an unanswered preceding report in the original consecutive chain. (E2137)",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 55502,
+    "unmapped": 55500,
     "located": 112,
     "decompiled": 439,
-    "spec_ready": 729,
+    "spec_ready": 731,
     "entry_points": []
   },
   "notes": [
