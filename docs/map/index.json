@@ -2893,7 +2893,8 @@
         "C540",
         "C541",
         "C7000",
-        "C7001"
+        "C7001",
+        "C7002"
       ],
       "inactive_claims": [
         "R06",
@@ -15302,6 +15303,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1932": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7002",
+        "file": "1932-avcam-9r-mmio-pages.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1933": [
       {
         "area": "qemu-a6400",
@@ -15482,6 +15492,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C1205",
+        "file": "1947-avcam-three-status-field-comparisons.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7002",
         "file": "1947-avcam-three-status-field-comparisons.md",
         "status": "verified-offline"
       }
@@ -17350,6 +17367,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C331",
+        "file": "2100-avcam-metering-and-capture-exposure-option-reports.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7002",
         "file": "2100-avcam-metering-and-capture-exposure-option-reports.md",
         "status": "verified-offline"
       }
@@ -20485,6 +20509,15 @@
         "kind": "claim",
         "id": "C7001",
         "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7002": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7002",
+        "file": "7002-avcam-9r-f3c3-f50abc-mmio-and-powerstatus-replays.md",
         "status": "verified-offline"
       }
     ],
@@ -25822,6 +25855,9 @@
       "qemu-a6400"
     ],
     "7001-avcam-call-dag-function-contracts-batch-1.md": [
+      "qemu-a6400"
+    ],
+    "7002-avcam-9r-f3c3-f50abc-mmio-and-powerstatus-replays.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
