@@ -988,7 +988,8 @@
         "C448",
         "C451",
         "C456",
-        "C458"
+        "C458",
+        "C462"
       ],
       "inactive_claims": []
     },
@@ -1080,7 +1081,8 @@
         "C440",
         "C444",
         "C449",
-        "C460"
+        "C460",
+        "C463"
       ],
       "inactive_claims": []
     },
@@ -1372,7 +1374,8 @@
         "C22",
         "C142",
         "C457",
-        "C459"
+        "C459",
+        "C461"
       ],
       "inactive_claims": []
     },
@@ -2975,7 +2978,10 @@
         "C571",
         "C572",
         "C573",
-        "C574"
+        "C574",
+        "C575",
+        "C576",
+        "C577"
       ],
       "inactive_claims": [
         "R06",
@@ -20876,6 +20882,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2344": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C461",
+        "file": "2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C575",
+        "file": "2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2345": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C462",
+        "file": "2345-avcam-yc-cnr-zero-knot-calibration-curve.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C576",
+        "file": "2345-avcam-yc-cnr-zero-knot-calibration-curve.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2346": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C463",
+        "file": "2346-avcam-still-image-extent-table-and-record-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C577",
+        "file": "2346-avcam-still-image-extent-table-and-record-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -26441,6 +26495,18 @@
       "qemu-a6400"
     ],
     "2343-avcam-still-extent-lookup-output-and-margin-rounding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2345-avcam-yc-cnr-zero-knot-calibration-curve.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2346-avcam-still-image-extent-table-and-record-selection.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

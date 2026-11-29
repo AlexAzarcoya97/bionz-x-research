@@ -397,6 +397,9 @@ records = [
   "E2341",
   "E2342",
   "E2343",
+  "E2344",
+  "E2345",
+  "E2346",
 ]
 
 [[entity]]
@@ -3076,6 +3079,27 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "Given a prepared width and height, one original still-image route copies both dimensions. The other enforces minimum margins and rounds the width up to 32."
 evidence = ["E2343"]
+
+[[claim]]
+id = "C461"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "The original OUTPUT V entry selects two distinct rate values and publishes a negated cache-count quotient."
+evidence = ["E2344"]
+
+[[claim]]
+id = "C462"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC CNR route computes the local numerical zero-knot calibration curve."
+evidence = ["E2345"]
+
+[[claim]]
+id = "C463"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original still-image extent routine verifies its local table and record selection paths."
+evidence = ["E2346"]
 
 [[frontier]]
 id = "F01"
