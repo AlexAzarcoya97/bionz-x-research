@@ -2473,7 +2473,8 @@
         "C348",
         "C349",
         "C350",
-        "C351"
+        "C351",
+        "C352"
       ],
       "inactive_claims": [
         "R06",
@@ -16926,6 +16927,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2121": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C352",
+        "file": "2121-avcam-autofocus-request-and-dial-setting-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21479,6 +21489,9 @@
     ],
     "2120-avcam-complete-seven-byte-color-coefficient-selection.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2121-avcam-autofocus-request-and-dial-setting-reports.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

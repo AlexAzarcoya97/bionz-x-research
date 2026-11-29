@@ -363,6 +363,7 @@ snapshot or its recorded test count.
 | [E2118](2118-avcam-color-coefficient-record-assembly.md) | 2026-11-29 | Parent publication of two color coefficient records |
 | [E2119](2119-avcam-active-yc-shading-bank-arithmetic.md) | 2026-11-29 | Active YC coefficient banks and saturating Q12 multiplication |
 | [E2120](2120-avcam-complete-seven-byte-color-coefficient-selection.md) | 2026-11-29 | Color coefficient pair selection with both gate states |
+| [E2121](2121-avcam-autofocus-request-and-dial-setting-reports.md) | 2026-11-29 | Native AF request and dial preference diagnostics |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

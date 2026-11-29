@@ -446,6 +446,7 @@ records = [
   "E2118",
   "E2119",
   "E2120",
+  "E2121",
 ]
 
 [[entity]]
@@ -3036,6 +3037,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The second color coefficient builder has a complete local numerical contract, including the selector-set route, scene precedence and the independent gate that forces selection."
 evidence = ["E2120"]
+
+[[claim]]
+id = "C352"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The local autofocus request and dial setting writers retain distinct numerical fields. The dial writer saves a second byte in its own word, and the original checker consults only the first."
+evidence = ["E2121"]
 
 [[frontier]]
 id = "F01"
