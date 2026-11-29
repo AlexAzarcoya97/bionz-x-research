@@ -56,6 +56,8 @@ snapshot or its recorded test count.
 | [E1944](1944-avcam-exposure-metadata-division.md) | 2026-11-29 | Signed and unsigned exposure metadata division |
 | [E1945](1945-avcam-paired-crop-windows.md) | 2026-11-29 | Paired image crop windows and output records |
 | [E1946](1946-avcam-yc-shading-curve-interpolation.md) | 2026-11-29 | Four YC lens-shading curves and their optional remapping |
+| [E1942](1942-avcam-autofocus-and-parallax-diagnostics.md) | 2026-11-29 | Five autofocus and parallax setting comparisons |
+| [E1943](1943-avcam-photographic-output-field-diagnostics.md) | 2026-11-29 | Three photographic output and focus-detection comparisons |
 | [E1965](1965-avcam-dma-cache-maintenance-and-memory-types.md) | 2026-11-29 | av-cam work-DMA cache maintenance: kernel service chain, memory types and path census |
 | [E1924](1924-avcam-photographic-setting-write-contracts.md) | 2026-11-29 | Six photographic settings write contracts |
 | [E1920](1920-avcam-tracking-color-patch-geometry.md) | 2026-11-29 | Color-patch geometry and feature parameters |

@@ -279,6 +279,8 @@ records = [
   "E1944",
   "E1945",
   "E1946",
+  "E1942",
+  "E1943",
 ]
 
 [[entity]]
@@ -1715,6 +1717,18 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "An original YC shading function interpolates four 32-sample curves and can remap them in place. The measured windows establish call operands and 24,960 ordered byte stores."
 evidence = ["E1946"]
+id = "C172"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original checkers compare five autofocus and parallax fields. The replays establish operand widths, signed extension, ordered comparisons, marker bypasses and first-mismatch report arguments."
+evidence = ["E1942"]
+
+[[claim]]
+id = "C173"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original photographic setting checkers compare stored and requested output and focus-detection fields. Replays verify operand widths, marker gates and the original reporting boundaries."
+evidence = ["E1943"]
 
 [[frontier]]
 id = "F01"
