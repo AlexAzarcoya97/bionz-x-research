@@ -2570,6 +2570,7 @@
         "C207",
         "C3001",
         "C3002",
+        "C3003",
         "C131",
         "C132",
         "C133",
@@ -9334,6 +9335,13 @@
         "id": "R04",
         "file": "0417-cxd90045-timer-gic-and-ttyam0-boot.md",
         "status": "refuted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3003",
+        "file": "0417-cxd90045-timer-gic-and-ttyam0-boot.md",
+        "status": "verified-offline"
       }
     ],
     "E0418": [
@@ -11087,6 +11095,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C17",
+        "file": "0526-qemu-a6400-sio-gpio-adc-and-submicro-link-buffers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3003",
         "file": "0526-qemu-a6400-sio-gpio-adc-and-submicro-link-buffers.md",
         "status": "verified-offline"
       },
@@ -14463,6 +14478,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C100",
+        "file": "1838-avcam-luminance-histogram-normalization-and-rebinning.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3003",
         "file": "1838-avcam-luminance-histogram-normalization-and-rebinning.md",
         "status": "verified-offline"
       }
@@ -20652,6 +20674,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3003",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C4002",
         "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
         "status": "verified-offline"
@@ -22143,6 +22172,15 @@
         "kind": "claim",
         "id": "C4005",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3003": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3003",
+        "file": "3003-avcam-s1a-periph-gpio-combophy-mmio-replay.md",
         "status": "verified-offline"
       }
     ],
@@ -28369,6 +28407,9 @@
       "qemu-a6400"
     ],
     "3002-avcam-s1b-liro-backup-command-closure.md": [
+      "qemu-a6400"
+    ],
+    "3003-avcam-s1a-periph-gpio-combophy-mmio-replay.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [

@@ -243,6 +243,7 @@ records = [
   "E1904",
   "E3001",
   "E3002",
+  "E3003",
   "E1910",
   "E1911",
   "E1912",
@@ -1827,6 +1828,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking av-cam.bin with relocated osal_uipc.ko, liro.ko, and backup.ko (Data_init on CX62600_UC2.bin) and running av-cam's static uITRON loops (0x635dcb22), pure-RAM .init_array constructors (0x63dca700), and singleton/task initializers (0x6388eb70, 0x63be06d4, 0x639220a0, 0x638b24a4, 0x638b6140, 0x638edf6c) executes the final 17 S1B av_command_table rows (0x4000, 0x401b, 0x4036, 0x4067, 0x4068, 0x4074, 0x408d, 0x4097, 0x40ba, 0x40bb, 0x40d2, 0x40d4, 0x40de, 0x40fe, 0x40ff, 0x4122, 0x412c) from 0x63be0cd4 entry to return across 639 cases with zero unlinked service calls, bringing commands to 285/285 (100.00% SPEC_READY)."
 evidence = ["E3002", "E3001", "E1902", "E1903", "E1904"]
+
+[[claim]]
+id = "C3003"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linking av-cam.bin with vmlinux.bin (arch_phys_to_noncache 0x6011f130), osal_uipc.ko, liro.ko, and utimer.ko (utimer_init registering queue 0x910041 utimer_kif_delay) executes all peripheral, 18-port PBL GPIO + systemsel, SLVS-EC ComboPHY, and MIPI D-PHY / DSI-CSI2 Host drivers across 18 S1A MMIO pages (0xf2001000, 0xf2006000, 0xf2007000, 0xf2403000, 0xf2404000, 0xf2406000, 0xf2407000, 0xf2910000..0xf2915000, 0xf292a000, 0xf292b000, 0xf292e000, 0xf2931000, 0xf2932000) with zero unlinked service stubs, proving *0x645a2568 -> 0x6439f850 posted-write readback drains and promoting all 18 pages to SPEC_READY."
+evidence = ["E3003", "E2291", "E1838", "E0526:qemu", "E0417"]
 
 [[claim]]
 id = "C131"
