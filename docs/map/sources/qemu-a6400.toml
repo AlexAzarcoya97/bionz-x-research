@@ -469,6 +469,8 @@ records = [
   "E2141",
   "E2142",
   "E2145",
+  "E2143",
+  "E2144",
 ]
 
 [[entity]]
@@ -3220,6 +3222,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original color calculation selects three signed coefficients from a local table, combines three channels and clamps the result. Two separate scalar routines reproduce the capped and rounded Q12 ratios."
 evidence = ["E2145"]
+
+[[claim]]
+id = "C374"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Five original complemental-person diagnostic formats return through the native reporter. One contains an embedded newline and is absent from the printable-string index. Two incoming callback paths remain open."
+evidence = ["E2143"]
+
+[[claim]]
+id = "C375"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The iris filename builder can concatenate two independent labels. Four prepared keys select Mon, Scan, Lock or Cap. Mode-byte values 3 through 6 separately select the four lowercase bracketed labels."
+evidence = ["E2144"]
 
 [[frontier]]
 id = "F01"

@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 239 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 240 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -275,6 +275,7 @@ Current knowledge:
 
 - **C45** `OFFLINE` Four FC routines contain signed category thresholds, two attribute output layouts and a weighted blink score. The evidence covers 765 bounded interior stops. ([E1862](../evidence/1862-avcam-fc-attributes-and-blink-scoring.md))
 - **C100** `OFFLINE` Original report calls establish the initialization and no-detected-body formats. The latter follows a full-word equality check. All four indexed formats have original call-site evidence. The upstream state producer remains open. ([E1973](../evidence/1973-avcam-compface-init-and-no-body-reports.md))
+- **C256** `OFFLINE` Five original complemental-person diagnostic formats return through the native reporter. One contains an embedded newline and is absent from the printable-string index. Two incoming callback paths remain open. ([E2143](../evidence/2143-avcam-five-complemental-person-report-formats.md))
 
 ### <a id="img-fc-region-geometry"></a>FC region geometry and smoothing
 
@@ -490,7 +491,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (239 files)
+## Record index (240 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -733,5 +734,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2140](../evidence/2140-avcam-geometry-mode-and-eleven-byte-output-record.md) |  | Photographic mode-based geometry subrecord |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET`, then run from the repository root with two independent ILCE-6400 v2.00 stock extractions and the corrected image-matched SQLite index. Membership |
 | [E2141](../evidence/2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md) |  | Color coefficient rescaling, packing and initialization |  | Use Capstone and Unicorn, the corrected first-party SQLite index, and two independent local extractions of the 16,674,456-byte ILCE-6400 v2.00 ORIL image at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b8 |
 | [E2142](../evidence/2142-avcam-photographic-geometry-class-and-bitmap-record.md) |  | Photographic geometry class and bitmap record |  | Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Save the Python fences in `PACKET`. Supply two independent stock ILCE-6400 v2.00 ORIL extractions and the corrected image-matched SQLite index. Membership de |
+| [E2143](../evidence/2143-avcam-five-complemental-person-report-formats.md) |  | Native CompFace local report formatting |  | E1801, E1923 and E1973 identify the four canonical S9R `CompFace` formats. The corrected index lists four, but the stock image contains five exact bracketed occurrences. The fifth string has a trailing newline and lacks  |
 | [E2145](../evidence/2145-avcam-color-dot-product-and-two-q12-ratios.md) |  | Color dot product and two Q12 quotient operations |  | Use Capstone and Unicorn, the corrected first-party SQLite index and two original 16,674,456-byte stock extractions at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Run bo |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

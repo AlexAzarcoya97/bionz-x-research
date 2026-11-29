@@ -461,8 +461,8 @@
       {
         "tag": "CompFace",
         "strings": 4,
-        "state": "LOCATED",
-        "notes": "E1801 verifies the stabilization report after the incremented byte count at +0x15 is at most the +0x14 limit. E1923 observes the greater-than callback boundary and the later Expired report. E1973 locates the init call at 0x63b04e48 and the no-detected-body report at 0x63b04eec, reached when record words +8 and +0x18 match. All four original formats have call-site evidence. Upstream record production and face-state transitions remain open.",
+        "state": "DECOMPILED",
+        "notes": "E1801 verifies the stabilization report after the incremented byte count at +0x15 is at most the +0x14 limit. E1923 observes the greater-than callback boundary and the later Expired report. E1973 locates the init call at 0x63b04e48 and the no-detected-body report at 0x63b04eec, reached when record words +8 and +0x18 match. All four original formats have call-site evidence. Upstream record production and face-state transitions remain open. All four indexed CompFace formats and the extra newline-bearing original format now render through the original masked reporter with exact text and native reporter return. The original equality and wrapping-counter gates are verified. Expiry and the additional rectangle text start in independent post-callback windows, so the combined subject operation remains open. (E2143)",
         "auto": {
           "domain": "9R"
         }
@@ -2837,8 +2837,8 @@
       {
         "tag": "cap",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via Capstone 5.0.7 at base 0x635c6000. Single string 0x63f7964f (\"[cap]_\") selected by case 3 ([r5+8] == 6) of a 4-case TBB switch at 0x63b53d4e (ldrb r3, [r5, #8] at 0x63b53d42; subs r3, #3; cmp r3, #3; bhi 0x63b53da0) inside exposure/iris log-filename formatter 0x63b53878 (size 3858). At 0x63b53d86..0x63b53d92, LDR.W r0, [pc, #0x614] (pool 0x63b5439c) + ADD r0, pc resolves destination buffer 0x6449ac03 + fp (remaining capacity r1 = 0x80 - fp at 0x63b53d44) and LDR.W r2, [pc, #0x614] at 0x63b53d8a (pool 0x63b543a0 = 0x004258b9) + ADD r2, pc at 0x63b53d92 resolves 0x63f7964f for snprintf helper 0x63ab9ecc (BL at 0x63b53d94), advancing offset fp before appending \"CapIRIS%04Xh\" (0x63f79656) and \".txt\" (0x63f79663) at 0x63b53da6..0x63b53dd2. Sibling cases [r5+8] == 3, 4, 5 format 0x63f79633 (\"[normal]_\"), 0x63f7963d (\"[scanaf]_\"), and 0x63f79647 (\"[lock]_\"). Not established: the owner and writers of struct r5 (+8 mode byte) and when 0x63b53878 emits the .txt log.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via Capstone 5.0.7 at base 0x635c6000. Single string 0x63f7964f (\"[cap]_\") selected by case 3 ([r5+8] == 6) of a 4-case TBB switch at 0x63b53d4e (ldrb r3, [r5, #8] at 0x63b53d42; subs r3, #3; cmp r3, #3; bhi 0x63b53da0) inside exposure/iris log-filename formatter 0x63b53878 (size 3858). At 0x63b53d86..0x63b53d92, LDR.W r0, [pc, #0x614] (pool 0x63b5439c) + ADD r0, pc resolves destination buffer 0x6449ac03 + fp (remaining capacity r1 = 0x80 - fp at 0x63b53d44) and LDR.W r2, [pc, #0x614] at 0x63b53d8a (pool 0x63b543a0 = 0x004258b9) + ADD r2, pc at 0x63b53d92 resolves 0x63f7964f for snprintf helper 0x63ab9ecc (BL at 0x63b53d94), advancing offset fp before appending \"CapIRIS%04Xh\" (0x63f79656) and \".txt\" (0x63f79663) at 0x63b53da6..0x63b53dd2. Sibling cases [r5+8] == 3, 4, 5 format 0x63f79633 (\"[normal]_\"), 0x63f7963d (\"[scanaf]_\"), and 0x63f79647 (\"[lock]_\"). Not established: the owner and writers of struct r5 (+8 mode byte) and when 0x63b53878 emits the .txt log. The single stock string 0x63f7964f (\"[cap]_\") is selected by mode byte 6 at record +8 and appended via original formatter BL 0x63b53d94. The prior optional Mon/Scan/Lock/Cap stem at BL 0x63b53d36 is independently selected by a prepared key. Native stock replay verifies the finished NUL-terminated filename for this mode and alternate stem choices, and checks the entire mode-byte domain. Live input producers and downstream filename use remain open. (E2144)",
         "auto": {
           "domain": "9R"
         }
@@ -3881,8 +3881,8 @@
       {
         "tag": "lock",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via Capstone 5.0.7 at base 0x635c6000. Single string 0x63f79647 (\"[lock]_\") selected by case 2 ([r5+8] == 5) of the 4-case TBB switch at 0x63b53d4e (ldrb r3, [r5, #8] at 0x63b53d42; subs r3, #3; cmp r3, #3; bhi 0x63b53da0) inside exposure/iris log-filename formatter 0x63b53878 (size 3858). At 0x63b53d76..0x63b53d84, LDR.W r0, [pc, #0x61c] (pool 0x63b54394) + ADD r0, pc resolves destination buffer 0x6449ac03 + fp (remaining capacity r1 = 0x80 - fp) and LDR.W r2, [pc, #0x61c] at 0x63b53d7a (pool 0x63b54398 = 0x004258c1) + ADD r2, pc at 0x63b53d82 resolves 0x63f79647, branching to snprintf helper 0x63ab9ecc (BL at 0x63b53d94) alongside sibling cases [r5+8] == 3 (0x63f79633 \"[normal]_\"), 4 (0x63f7963d \"[scanaf]_\"), and 6 (0x63f7964f \"[cap]_\"). Not established: the owner and writers of struct r5 (+8 mode byte) and when 0x63b53878 writes the diagnostic output.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via Capstone 5.0.7 at base 0x635c6000. Single string 0x63f79647 (\"[lock]_\") selected by case 2 ([r5+8] == 5) of the 4-case TBB switch at 0x63b53d4e (ldrb r3, [r5, #8] at 0x63b53d42; subs r3, #3; cmp r3, #3; bhi 0x63b53da0) inside exposure/iris log-filename formatter 0x63b53878 (size 3858). At 0x63b53d76..0x63b53d84, LDR.W r0, [pc, #0x61c] (pool 0x63b54394) + ADD r0, pc resolves destination buffer 0x6449ac03 + fp (remaining capacity r1 = 0x80 - fp) and LDR.W r2, [pc, #0x61c] at 0x63b53d7a (pool 0x63b54398 = 0x004258c1) + ADD r2, pc at 0x63b53d82 resolves 0x63f79647, branching to snprintf helper 0x63ab9ecc (BL at 0x63b53d94) alongside sibling cases [r5+8] == 3 (0x63f79633 \"[normal]_\"), 4 (0x63f7963d \"[scanaf]_\"), and 6 (0x63f7964f \"[cap]_\"). Not established: the owner and writers of struct r5 (+8 mode byte) and when 0x63b53878 writes the diagnostic output. The single stock string 0x63f79647 (\"[lock]_\") is selected by mode byte 5 at record +8 and appended via original formatter BL 0x63b53d94. The prior optional Mon/Scan/Lock/Cap stem at BL 0x63b53d36 is independently selected by a prepared key. Native stock replay verifies the finished NUL-terminated filename for this mode and alternate stem choices, and checks the entire mode-byte domain. Live input producers and downstream filename use remain open. (E2144)",
         "auto": {
           "domain": "9R"
         }
@@ -4043,8 +4043,8 @@
       {
         "tag": "normal",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via Capstone 5.0.7 at base 0x635c6000. Single string 0x63f79633 (\"[normal]_\") used at two sites in exposure/iris log-filename formatter 0x63b53878 (size 3858), formatting into .bss buffer 0x6449ac03 via snprintf helper 0x63ab9ecc: (1) at 0x63b53cf6..0x63b53d00 (when r4 == [sp+0x38], LDR.W r2, [pc, #0x67c] from pool 0x63b54374 = 0x00425931 + ADD r2, pc at 0x63b53cfe -> 0x63f79633, BL 0x63ab9ecc at 0x63b53d36); and (2) case 0 ([r5+8] == 3) of the 4-case TBB switch at 0x63b53d4e (0x63b53d56..0x63b53d64: LDR.W r0 pool 0x63b54384 -> 0x6449ac03 + fp; LDR.W r2 at 0x63b53d5a pool 0x63b54388 = 0x004258cd + ADD r2, pc at 0x63b53d62 -> 0x63f79633, BL 0x63ab9ecc at 0x63b53d94), paired with cases 4 (0x63f7963d \"[scanaf]_\"), 5 (0x63f79647 \"[lock]_\"), and 6 (0x63f7964f \"[cap]_\"). Not established: the meaning of the [sp+0x38..0x44] comparison values and the writers of [r5+8].",
+        "state": "SPEC_READY",
+        "notes": "The single stock string 0x63f79633 (\"[normal]_\") is selected by mode byte 3 at record +8 and appended via original formatter BL 0x63b53d94. The prior optional Mon/Scan/Lock/Cap stem at BL 0x63b53d36 is independently selected by a prepared key. Native stock replay verifies the finished NUL-terminated filename for this mode and alternate stem choices, and checks the entire mode-byte domain. Live input producers and downstream filename use remain open. (E2144)",
         "auto": {
           "domain": "9R"
         }
@@ -4430,8 +4430,8 @@
       {
         "tag": "scanaf",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via Capstone 5.0.7 at base 0x635c6000. Single string 0x63f7963d (\"[scanaf]_\") used at two sites in exposure/iris log-filename formatter 0x63b53878 (size 3858), formatting into .bss buffer 0x6449ac03 via snprintf helper 0x63ab9ecc: (1) at 0x63b53d08..0x63b53d12 (when r4 == [sp+0x3c], LDR.W r2, [pc, #0x66c] from pool 0x63b54378 = 0x00425929 + ADD r2, pc at 0x63b53d10 -> 0x63f7963d, BL 0x63ab9ecc at 0x63b53d36); and (2) case 1 ([r5+8] == 4) of the 4-case TBB switch at 0x63b53d4e (0x63b53d66..0x63b53d74: LDR.W r0 pool 0x63b5438c -> 0x6449ac03 + fp; LDR.W r2 at 0x63b53d6a pool 0x63b54390 = 0x004258c7 + ADD r2, pc at 0x63b53d72 -> 0x63f7963d, BL 0x63ab9ecc at 0x63b53d94), paired with cases 3 (0x63f79633 \"[normal]_\"), 5 (0x63f79647 \"[lock]_\"), and 6 (0x63f7964f \"[cap]_\"). Not established: the meaning of the [sp+0x38..0x44] comparison values and the writers of [r5+8].",
+        "state": "SPEC_READY",
+        "notes": "The single stock string 0x63f7963d (\"[scanaf]_\") is selected by mode byte 4 at record +8 and appended via original formatter BL 0x63b53d94. The prior optional Mon/Scan/Lock/Cap stem at BL 0x63b53d36 is independently selected by a prepared key. Native stock replay verifies the finished NUL-terminated filename for this mode and alternate stem choices, and checks the entire mode-byte domain. Live input producers and downstream filename use remain open. (E2144)",
         "auto": {
           "domain": "9R"
         }

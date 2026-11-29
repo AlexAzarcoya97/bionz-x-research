@@ -385,6 +385,8 @@ snapshot or its recorded test count.
 | [E2140](2140-avcam-geometry-mode-and-eleven-byte-output-record.md) | 2026-11-29 | Photographic mode-based geometry subrecord |
 | [E2141](2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md) | 2026-11-29 | Color coefficient rescaling, packing and initialization |
 | [E2142](2142-avcam-photographic-geometry-class-and-bitmap-record.md) | 2026-11-29 | Photographic geometry class and bitmap record |
+| [E2143](2143-avcam-five-complemental-person-report-formats.md) | 2026-11-29 | Native CompFace local report formatting |
+| [E2144](2144-avcam-independent-iris-filename-stems-and-mode-labels.md) | 2026-11-29 | Stock iris filename labels and independent stems |
 | [E2145](2145-avcam-color-dot-product-and-two-q12-ratios.md) | 2026-11-29 | Color dot product and two Q12 quotient operations |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |

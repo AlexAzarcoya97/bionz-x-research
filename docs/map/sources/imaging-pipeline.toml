@@ -225,6 +225,7 @@ records = [
   "E2141",
   "E2142",
   "E2145",
+  "E2143",
 ]
 
 [[entity]]
@@ -1700,6 +1701,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original color calculation selects three signed coefficients from a local table, combines three channels and clamps the result. Two separate scalar routines reproduce the capped and rounded Q12 ratios."
 evidence = ["E2145"]
+
+[[claim]]
+id = "C256"
+entities = ["img.fc-attributes"]
+status = "verified-offline"
+text = "Five original complemental-person diagnostic formats return through the native reporter. One contains an embedded newline and is absent from the printable-string index. Two incoming callback paths remain open."
+evidence = ["E2143"]
 
 [[frontier]]
 id = "F01"

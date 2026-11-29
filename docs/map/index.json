@@ -979,7 +979,8 @@
       "anchor": "imaging-pipeline.md#img-fc-attributes",
       "active_claims": [
         "C45",
-        "C100"
+        "C100",
+        "C256"
       ],
       "inactive_claims": []
     },
@@ -2511,7 +2512,9 @@
         "C369",
         "C372",
         "C373",
-        "C376"
+        "C376",
+        "C374",
+        "C375"
       ],
       "inactive_claims": [
         "R06",
@@ -17260,6 +17263,31 @@
         "status": "verified-offline"
       }
     ],
+    "E2143": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C256",
+        "file": "2143-avcam-five-complemental-person-report-formats.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C374",
+        "file": "2143-avcam-five-complemental-person-report-formats.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2144": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C375",
+        "file": "2144-avcam-independent-iris-filename-stems-and-mode-labels.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2145": [
       {
         "area": "imaging-pipeline",
@@ -21909,6 +21937,13 @@
     ],
     "2142-avcam-photographic-geometry-class-and-bitmap-record.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2143-avcam-five-complemental-person-report-formats.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2144-avcam-independent-iris-filename-stems-and-mode-labels.md": [
       "qemu-a6400"
     ],
     "2145-avcam-color-dot-product-and-two-q12-ratios.md": [

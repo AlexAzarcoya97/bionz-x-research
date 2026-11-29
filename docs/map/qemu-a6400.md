@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 481 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 483 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -507,6 +507,8 @@ Current knowledge:
 - **C372** `OFFLINE` Three original functions rescale paired coefficients, interleave color lanes, and initialize a local color record. Both source extractions reproduce their native returns. ([E2141](../evidence/2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md))
 - **C373** `OFFLINE` The stock class selector maps a mode and variant to a geometry class. The bitmap builder initializes sixteen slots and enumerates selected source bits on its ordinary prepared-record paths. ([E2142](../evidence/2142-avcam-photographic-geometry-class-and-bitmap-record.md))
 - **C376** `OFFLINE` The original color calculation selects three signed coefficients from a local table, combines three channels and clamps the result. Two separate scalar routines reproduce the capped and rounded Q12 ratios. ([E2145](../evidence/2145-avcam-color-dot-product-and-two-q12-ratios.md))
+- **C374** `OFFLINE` Five original complemental-person diagnostic formats return through the native reporter. One contains an embedded newline and is absent from the printable-string index. Two incoming callback paths remain open. ([E2143](../evidence/2143-avcam-five-complemental-person-report-formats.md))
+- **C375** `OFFLINE` The iris filename builder can concatenate two independent labels. Four prepared keys select Mon, Scan, Lock or Cap. Mode-byte values 3 through 6 separately select the four lowercase bracketed labels. ([E2144](../evidence/2144-avcam-independent-iris-filename-stems-and-mode-labels.md))
 
 Do not rely on:
 
@@ -528,7 +530,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (481 files)
+## Record index (483 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1014,4 +1016,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2140](../evidence/2140-avcam-geometry-mode-and-eleven-byte-output-record.md) |  | Photographic mode-based geometry subrecord |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET`, then run from the repository root with two independent ILCE-6400 v2.00 stock extractions and the corrected image-matched SQLite index. Membership |
 | [E2141](../evidence/2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md) |  | Color coefficient rescaling, packing and initialization |  | Use Capstone and Unicorn, the corrected first-party SQLite index, and two independent local extractions of the 16,674,456-byte ILCE-6400 v2.00 ORIL image at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b8 |
 | [E2142](../evidence/2142-avcam-photographic-geometry-class-and-bitmap-record.md) |  | Photographic geometry class and bitmap record |  | Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Save the Python fences in `PACKET`. Supply two independent stock ILCE-6400 v2.00 ORIL extractions and the corrected image-matched SQLite index. Membership de |
+| [E2143](../evidence/2143-avcam-five-complemental-person-report-formats.md) |  | Native CompFace local report formatting |  | E1801, E1923 and E1973 identify the four canonical S9R `CompFace` formats. The corrected index lists four, but the stock image contains five exact bracketed occurrences. The fifth string has a trailing newline and lacks  |
+| [E2144](../evidence/2144-avcam-independent-iris-filename-stems-and-mode-labels.md) |  | Stock iris filename labels and independent stems |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save the Python fences in `PACKET`. Run from the repository root with two independent stock ILCE-6400 v2.00 ORIL extractions and the corrected image-matched av-cam SQLite index. Both |
 | [E2145](../evidence/2145-avcam-color-dot-product-and-two-q12-ratios.md) |  | Color dot product and two Q12 quotient operations |  | Use Capstone and Unicorn, the corrected first-party SQLite index and two original 16,674,456-byte stock extractions at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Run bo |
