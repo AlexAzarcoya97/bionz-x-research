@@ -64,8 +64,13 @@ def build_qemu_cmd(rundir: Path, drive: Path, opts: str, unimp: bool, hmp: bool,
            "-device", f"loader,file={INITRD},addr=0x408000000,force-raw=on",
            "-drive", f"if=sd,format=qcow2,file={drive}",
            "-device", f"loader,file={BACKUP},addr=0x404000000,force-raw=on",
-           "-device", f"loader,file={AVCAM},addr=0x401000000,force-raw=on",
-           "-icount", "shift=1,sleep=off"]
+           "-device", f"loader,file={AVCAM},addr=0x401000000,force-raw=on"]
+    # icount forces single-threaded TCG ("No MTTCG when icount is enabled").
+    # A6700_MTTCG=1 is an opt-in speed experiment without the deterministic clock.
+    if os.environ.get("A6700_MTTCG") == "1":
+        cmd += ["-accel", "tcg,thread=multi"]
+    else:
+        cmd += ["-icount", "shift=1,sleep=off"]
     if unimp:
         cmd += ["-d", "unimp,guest_errors", "-D", f"{rundir}/unimp.log"]
     if load_tag:
