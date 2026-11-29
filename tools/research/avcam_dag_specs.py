@@ -24,19 +24,26 @@ Admission rules (extending ``avcam_leaf_specs``):
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+import bisect
+from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import json
 from pathlib import Path
+import struct
 import subprocess
 
+from capstone import CS_ARCH_ARM, CS_GRP_RET, CS_MODE_THUMB, Cs
+from capstone.arm import ARM_GRP_CALL, ARM_GRP_JUMP
+
 try:
+    from tools.research import avcam_indirect as ind
     from tools.research import avcam_leaf_specs as leaf_specs
     from tools.research import thumb_dag_contract as dag
     from tools.research import thumb_leaf_contract as leaf
     from tools.research import thumb_leaf_replay as replay
 except ImportError:
+    import avcam_indirect as ind  # type: ignore
     import avcam_leaf_specs as leaf_specs  # type: ignore
     import thumb_dag_contract as dag  # type: ignore
     import thumb_leaf_contract as leaf  # type: ignore
@@ -86,25 +93,170 @@ def tracked_texts_excluding_dag(root: Path, revision: str) -> list[str]:
     return texts
 
 
-def _cached_entry_witness(image: leaf.CodeImage, index: leaf_specs.Index, va: int,
-                          cache: dict[int, dict[int, int]]) -> dict | None:
-    edges = index.callers.get(va, [])
-    for site, caller in edges:
-        if caller not in index.rows:
-            continue
-        if caller not in cache:
-            cache[caller] = leaf.direct_call_sites(image, caller, caller + index.rows[caller][0])
-        if cache[caller].get(site) == va:
-            return {"site": f"{site:#010x}", "caller": f"{caller:#010x}",
-                    "indexed_bl_sites": len(edges),
-                    "indexed_callers": len({caller for _site, caller in edges})}
-    return None
+MAX_PROLOGUE_OFFSET = 32
+
+
+class WitnessBook:
+    """Verified ABI entry-point witnesses (direct BL, data/vtable pointer, pre-prologue)."""
+
+    def __init__(self, image: leaf.CodeImage, index: leaf_specs.Index,
+                 code_low: int, code_high: int) -> None:
+        self.image = image
+        self.index = index
+        self.code_low = code_low
+        self.code_high = code_high
+        self.sorted_vas = sorted(index.rows)
+        self.call_site_cache: dict[int, dict[int, int]] = {}
+        self.md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+        self.md.detail = True
+        self.md.skipdata = True
+
+        raw = image.data
+        base = image.base
+        words = struct.unpack_from(f"<{len(raw) // 4}I", raw)
+        tables = ind.find_tables(raw, set(index.rows), base, index.code)
+        table_lookup = ind._Tables(tables)
+
+        self.data_ptrs: dict[int, dict] = {}
+        for i, w in enumerate(words):
+            if (w & 1) and code_low <= (w & ~1) < code_high:
+                slot = base + 4 * i
+                if not index.in_code(slot):
+                    target = w & ~1
+                    if target not in self.data_ptrs:
+                        tbl = table_lookup.at(slot)
+                        if tbl is not None:
+                            self.data_ptrs[target] = {
+                                "kind": "pointer-table",
+                                "slot": f"{slot:#010x}",
+                                "table": f"{tbl.start:#010x}",
+                                "stride": tbl.stride,
+                            }
+                        else:
+                            self.data_ptrs[target] = {
+                                "kind": "data-pointer",
+                                "slot": f"{slot:#010x}",
+                            }
+
+        self.raw_bl_sites: dict[int, list[int]] = defaultdict(list)
+        pos = code_low - base
+        end_pos = code_high - base - 4
+        while pos <= end_pos:
+            hw1 = raw[pos] | (raw[pos + 1] << 8)
+            if (hw1 & 0xF800) == 0xF000:
+                hw2 = raw[pos + 2] | (raw[pos + 3] << 8)
+                if (hw2 & 0xD000) == 0xD000:
+                    s = (hw1 >> 10) & 1
+                    j1 = (hw2 >> 13) & 1
+                    j2 = (hw2 >> 11) & 1
+                    i1 = (~(j1 ^ s)) & 1
+                    i2 = (~(j2 ^ s)) & 1
+                    off = ((s << 24) | (i1 << 23) | (i2 << 22)
+                           | ((hw1 & 0x3FF) << 12) | ((hw2 & 0x7FF) << 1))
+                    if s:
+                        off -= 1 << 25
+                    site = base + pos
+                    tgt = (site + 4 + off) & 0xFFFFFFFF
+                    if code_low <= tgt < code_high:
+                        self.raw_bl_sites[tgt].append(site)
+                    pos += 4
+                    continue
+            pos += 2
+
+    def _caller_for_site(self, site: int) -> int | None:
+        k = bisect.bisect_right(self.sorted_vas, site) - 1
+        if k < 0:
+            return None
+        caller = self.sorted_vas[k]
+        size = self.index.rows[caller][0]
+        return caller if caller <= site < caller + size else None
+
+    def _direct_calls_of(self, caller: int) -> dict[int, int]:
+        cached = self.call_site_cache.get(caller)
+        if cached is None:
+            cached = leaf.direct_call_sites(
+                self.image, caller, caller + self.index.rows[caller][0]
+            )
+            self.call_site_cache[caller] = cached
+        return cached
+
+    def _indexed_bl_witness(self, va: int) -> dict | None:
+        edges = self.index.callers.get(va, [])
+        for site, caller in edges:
+            if caller not in self.index.rows:
+                continue
+            if self._direct_calls_of(caller).get(site) == va:
+                return {"site": f"{site:#010x}", "caller": f"{caller:#010x}",
+                        "indexed_bl_sites": len(edges),
+                        "indexed_callers": len({caller for _site, caller in edges})}
+        return None
+
+    def _unindexed_bl_witness(self, entry_va: int, prologue_offset: int) -> dict | None:
+        sites = self.raw_bl_sites.get(entry_va, ())
+        for site in sites:
+            caller = self._caller_for_site(site)
+            if caller is None:
+                continue
+            if self._direct_calls_of(caller).get(site) == entry_va:
+                return {
+                    "kind": "pre-prologue-bl",
+                    "site": f"{site:#010x}",
+                    "caller": f"{caller:#010x}",
+                    "prologue_offset": prologue_offset,
+                }
+        return None
+
+    def _valid_pre_prologue(self, entry_va: int, va: int) -> bool:
+        chunk = self.image.read(entry_va, va - entry_va)
+        insns = list(self.md.disasm(chunk, entry_va))
+        if not insns:
+            return False
+        cur = entry_va
+        for ins in insns:
+            if ins.id == 0 or ins.address != cur:
+                return False
+            if (ARM_GRP_CALL in ins.groups or ARM_GRP_JUMP in ins.groups
+                    or CS_GRP_RET in ins.groups):
+                return False
+            if (ins.mnemonic in ("bx", "pop", "pop.w", "udf", "svc", "bkpt")
+                    or ins.mnemonic.startswith("it")):
+                return False
+            dest_head = ins.op_str.split(",")[0].strip()
+            if dest_head == "pc" or ("pc" in dest_head and ins.mnemonic.startswith(("ldm", "pop"))):
+                return False
+            cur += ins.size
+        return cur == va
+
+    def resolve(self, va: int) -> tuple[int, dict, set[int]] | None:
+        w = self._indexed_bl_witness(va)
+        if w is not None:
+            callers = {caller for _site, caller in self.index.callers.get(va, [])}
+            return va, w, callers
+        dp = self.data_ptrs.get(va)
+        if dp is not None:
+            return va, dict(dp), set()
+
+        k = bisect.bisect_left(self.sorted_vas, va)
+        prev_va = self.sorted_vas[k - 1] if k > 0 else self.code_low
+        for d in range(2, MAX_PROLOGUE_OFFSET + 2, 2):
+            cand = va - d
+            if cand <= prev_va:
+                break
+            ubl = self._unindexed_bl_witness(cand, d)
+            if ubl is not None and self._valid_pre_prologue(cand, va):
+                return cand, ubl, {int(ubl["caller"], 16)}
+            dp_cand = self.data_ptrs.get(cand)
+            if dp_cand is not None and self._valid_pre_prologue(cand, va):
+                w_cand = dict(dp_cand)
+                w_cand["prologue_offset"] = d
+                return cand, w_cand, set()
+        return None
 
 
 def examine(image: leaf.CodeImage, index: leaf_specs.Index, cited: list[int],
             code_low: int, code_high: int, va: int,
             limits: dag.DagLimits = dag.DagLimits(),
-            witness_cache: dict[int, dict[int, int]] | None = None) -> dict:
+            witness_book: WitnessBook | None = None) -> dict:
     """Classify one Phase 0 row for the call-DAG ledger."""
     size, region, origins = index.rows[va]
     row = {"va": f"{va:#010x}", "shard": index.shard(va), "index_size": size,
@@ -112,26 +264,26 @@ def examine(image: leaf.CodeImage, index: leaf_specs.Index, cited: list[int],
     try:
         if region != "code":
             raise leaf.Reject("not-in-code-region")
-        if leaf_specs._range_cited(cited, va, va + size):
+        book = WitnessBook(image, index, code_low, code_high) if witness_book is None else witness_book
+        resolved = book.resolve(va)
+        if resolved is None:
+            raise leaf.Reject("no-entry-witness")
+        entry_va, witness, callers = resolved
+        if leaf_specs._range_cited(cited, entry_va, va + size):
             raise leaf.Reject("already-cited")
-        dag_contract = dag.derive_dag(image, va, va + size, code_low, code_high, limits)
-        if not dag_contract.crosses_row:
-            raise leaf.Reject("pure-leaf")
+        dag_contract = dag.derive_dag(image, entry_va, va + size, code_low, code_high, limits)
         contract = dag_contract.contract
         for address, _sz in contract.literals:
             if not index.in_code(address):
                 raise leaf.Reject("literal-outside-code", f"{address:#x}")
-        cache = {} if witness_cache is None else witness_cache
-        witness = _cached_entry_witness(image, index, va, cache)
-        if witness is None:
-            raise leaf.Reject("proven-symbolic-no-direct-call-witness")
-        proof = replay.prove(image, va, va + size, seed=va, random_cases=RANDOM_CASES,
+        proof = replay.prove(image, entry_va, va + size, seed=va, random_cases=RANDOM_CASES,
                              limits=limits, contract=contract)
     except leaf.Reject as reject:
         row.update(status="rejected", reason=reject.reason, detail=reject.detail)
         return row
-    callers = {caller for _site, caller in index.callers.get(va, [])}
     body = contract.body
+    if entry_va != va:
+        row["entry_va"] = f"{entry_va:#010x}"
     row.update(
         status="proven",
         callees=[f"{callee:#010x}" for callee in dag_contract.callees],
@@ -159,25 +311,27 @@ _WORKER: dict = {}
 
 def _worker_init(image_path: str, database: str, cited: list[int],
                  code_low: int, code_high: int) -> None:
-    _WORKER["image"] = leaf.CodeImage(leaf_specs.load_image(Path(image_path)), BASE)
-    _WORKER["index"] = leaf_specs.Index(Path(database))
+    image = leaf.CodeImage(leaf_specs.load_image(Path(image_path)), BASE)
+    index = leaf_specs.Index(Path(database))
+    _WORKER["image"] = image
+    _WORKER["index"] = index
     _WORKER["cited"] = cited
     _WORKER["code_low"] = code_low
     _WORKER["code_high"] = code_high
-    _WORKER["witness_cache"] = {}
+    _WORKER["witness_book"] = WitnessBook(image, index, code_low, code_high)
 
 
 def _scan_worker(va: int) -> dict:
     return examine(_WORKER["image"], _WORKER["index"], _WORKER["cited"],
                    _WORKER["code_low"], _WORKER["code_high"], va,
-                   witness_cache=_WORKER["witness_cache"])
+                   witness_book=_WORKER["witness_book"])
 
 
 def _verify_worker(record: dict) -> tuple[str, dict]:
     va = int(record["va"], 16)
     row = examine(_WORKER["image"], _WORKER["index"], [],
                   _WORKER["code_low"], _WORKER["code_high"], va,
-                  witness_cache=_WORKER["witness_cache"])
+                  witness_book=_WORKER["witness_book"])
     return record["va"], row
 
 
@@ -188,13 +342,17 @@ def ledger_record(row: dict) -> dict:
              + ", ".join(f"{count} {label}" for label, count in cases.items())
              + f"; {receipt['accesses_compared']} memory accesses and every register compared; "
              f"receipt sha256 {row['receipt_sha256']}")
-    return {
+    rec = {
         "va": row["va"],
         "roles": {"dag": [EVIDENCE]},
         "shard": row["shard"],
         "index_size": row["index_size"],
         "region": row["region"],
         "origins": row["origins"],
+    }
+    if row.get("entry_va") and row["entry_va"] != row["va"]:
+        rec["entry_va"] = row["entry_va"]
+    rec.update({
         "callees": row["callees"],
         "max_call_depth": row["max_call_depth"],
         "body_instruction_count": row["body_instruction_count"],
@@ -209,7 +367,8 @@ def ledger_record(row: dict) -> dict:
         "proof": [proof],
         "receipt_sha256": row["receipt_sha256"],
         "state": STATE,
-    }
+    })
+    return rec
 
 
 def scan(image_path: Path, database: Path, out_dir: Path, root: Path, cited_rev: str,
@@ -227,6 +386,8 @@ def scan(image_path: Path, database: Path, out_dir: Path, root: Path, cited_rev:
         if Path(ledger_file).is_file():
             for rec in leaf_specs.read_ledger(Path(ledger_file)):
                 cited_set.add(int(rec["va"], 16))
+                if rec.get("entry_va"):
+                    cited_set.add(int(rec["entry_va"], 16))
     cited = sorted(cited_set)
     targets = sorted(only if only is not None else index.rows)
     with ProcessPoolExecutor(max_workers=jobs, initializer=_worker_init,
@@ -264,6 +425,7 @@ def select(scan_path: Path, count: int, max_contract: int,
         if row["status"] == "proven"
         and len(row["contract"]) <= max_contract
         and int(row["va"], 16) not in exclude
+        and int(row.get("entry_va", row["va"]), 16) not in exclude
         and (shard_filter is None or row["shard"] == shard_filter)
         and not any(term in row["contract"] for term in RAW_FLAG_TERMS)
     ]
@@ -274,11 +436,20 @@ def select(scan_path: Path, count: int, max_contract: int,
     for rows in groups.values():
         rows.sort(key=lambda row: hashlib.sha256(row["va"].encode()).hexdigest())
     chosen: list[dict] = []
+    used_entries: set[int] = set(exclude)
     order = sorted(groups)
     while len(chosen) < count and any(groups.values()):
         for key in order:
-            if groups[key] and len(chosen) < count:
-                chosen.append(groups[key].pop(0))
+            while groups[key] and len(chosen) < count:
+                cand = groups[key].pop(0)
+                va_int = int(cand["va"], 16)
+                ent_int = int(cand.get("entry_va", cand["va"]), 16)
+                if va_int in used_entries or ent_int in used_entries:
+                    continue
+                used_entries.add(va_int)
+                used_entries.add(ent_int)
+                chosen.append(cand)
+                break
     chosen.sort(key=lambda row: int(row["va"], 16))
     return [ledger_record(row) for row in chosen]
 
@@ -287,14 +458,26 @@ def check_ledger(records: list[dict], prior_records: list[dict] | None = None) -
     """Offline structural validation of a call-DAG ledger."""
     by_shard: Counter = Counter()
     last = -1
-    prior_vas = {int(item["va"], 16) for item in prior_records or []}
+    prior_vas: set[int] = set()
+    for item in prior_records or []:
+        prior_vas.add(int(item["va"], 16))
+        if item.get("entry_va"):
+            prior_vas.add(int(item["entry_va"], 16))
+    seen_entries: set[int] = set()
     for record in records:
         va = int(record["va"], 16)
         if va & 1 or va <= last:
             raise ValueError(f"{record['va']}: addresses must be even, unique and ascending")
         last = va
-        if va in prior_vas:
+        eff_entry = int(record.get("entry_va", record["va"]), 16)
+        if eff_entry & 1 or eff_entry > va or (va - eff_entry) > MAX_PROLOGUE_OFFSET:
+            raise ValueError(f"{record['va']}: invalid entry_va {record.get('entry_va')}")
+        if va in prior_vas or eff_entry in prior_vas:
             raise ValueError(f"{record['va']} is already in a prior function ledger")
+        if va in seen_entries or eff_entry in seen_entries:
+            raise ValueError(f"{record['va']}: duplicate effective entry {eff_entry:#010x}")
+        seen_entries.add(va)
+        seen_entries.add(eff_entry)
         if record["state"] != STATE or record["roles"] != {"dag": [EVIDENCE]}:
             raise ValueError(f"{record['va']}: unexpected state or role")
         if record["receipt_sha256"] not in record["proof"][0]:

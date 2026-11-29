@@ -47,6 +47,14 @@ BASE = 0x20000
 #   10b5 8847 10bd                                           (6 B, 0x4a..0x50)
 # +0x50 witness2: push {r4, lr}; bl stack_caller (+0x1e); pop {r4, pc}
 #   10b5 fff7e4ff 10bd                                       (8 B, 0x50..0x58)
+# +0x58 tbb_switch: cmp r0, #2; bhi +0x6e; tbb [pc, r0]; .byte 2, 4, 6, 0;
+#   +0x64: movs r0, #10; bx lr; +0x68: movs r0, #20; bx lr;
+#   +0x6c: movs r0, #30; bx lr; +0x70: movs r0, #0; bx lr
+#   bytes: 0228 08d8 dfe800f0 02040600 0a207047 14207047 1e207047 00207047 (28 B, 0x58..0x74)
+# +0x74 pre_true_entry: adds r0, r0, #5; nop (4 B, 0x74..0x78)
+# +0x78 pre_indexed_row: push {r4, lr}; lsls r0, r0, #1; pop {r4, pc} (6 B, 0x78..0x7e)
+# +0x7e pad (2 B, 0x7e..0x80)
+# +0x80 non-code .data section (4-byte aligned): pointers to (tbb_switch | 1) and (pre_true_entry | 1)
 CODE = bytes.fromhex(
     "10b500f002f810bd"
     "00bf"
@@ -58,7 +66,11 @@ CODE = bytes.fromhex(
     "10b5fff7fdff10bd"
     "10b5884710bd"
     "10b5fff7e4ff10bd"
-)
+    "022808d8dfe800f0020406000a207047142070471e20704700207047"
+    "053000bf"
+    "10b5400010bd"
+    "00bf"
+) + int.to_bytes((BASE + 0x58) | 1, 4, "little") + int.to_bytes((BASE + 0x74) | 1, 4, "little")
 
 ROOT_WITNESS = BASE + 0x00
 CALLER_FN = BASE + 0x0A
@@ -69,13 +81,17 @@ BAD_ESCAPE = BASE + 0x3A
 SELF_RECURSE = BASE + 0x42
 INDIRECT_FN = BASE + 0x4A
 WITNESS2 = BASE + 0x50
-END_CODE = BASE + len(CODE)
+TBB_SWITCH = BASE + 0x58
+PRE_TRUE_ENTRY = BASE + 0x74
+PRE_INDEXED_ROW = BASE + 0x78
+END_CODE = BASE + 0x80
 
 
 class FakeDagIndex:
     def __init__(self) -> None:
         starts = [ROOT_WITNESS, CALLER_FN, SCALE4, STACK_CALLER, INIT_PAIR,
-                  BAD_ESCAPE, SELF_RECURSE, INDIRECT_FN, WITNESS2]
+                  BAD_ESCAPE, SELF_RECURSE, INDIRECT_FN, WITNESS2,
+                  TBB_SWITCH, PRE_INDEXED_ROW]
         ends = starts[1:] + [END_CODE]
         self.rows = {s: (e - s, "code", "prologue") for s, e in zip(starts, ends)}
         self.callers = {
@@ -118,9 +134,33 @@ class DagContractTests(unittest.TestCase):
         self.assertEqual(row["paths"], 1)
         self.assertIn("ret r0=r1", row["contract"])
 
-    def test_rejects_pure_single_row_leaf_for_dag_ledger(self) -> None:
+    @unittest.skipUnless(HAVE_UNICORN, "unicorn is not installed")
+    def test_proves_uncited_depth_zero_leaf_and_rejects_when_cited(self) -> None:
         row = dag_specs.examine(self.image, self.index, [], BASE, END_CODE, SCALE4)
-        self.assertEqual((row["status"], row["reason"]), ("rejected", "pure-leaf"))
+        self.assertEqual(row["status"], "proven")
+        self.assertEqual(row["max_call_depth"], 0)
+        cited_row = dag_specs.examine(self.image, self.index, [SCALE4], BASE, END_CODE, SCALE4)
+        self.assertEqual((cited_row["status"], cited_row["reason"]), ("rejected", "already-cited"))
+
+    @unittest.skipUnless(HAVE_UNICORN, "unicorn is not installed")
+    def test_proves_tbb_switch_with_data_pointer_witness(self) -> None:
+        row = dag_specs.examine(self.image, self.index, [], BASE, END_CODE, TBB_SWITCH)
+        self.assertEqual(row["status"], "proven")
+        self.assertEqual(row["paths"], 4)
+        self.assertEqual(row["entry_witness"]["kind"], "data-pointer")
+
+    @unittest.skipUnless(HAVE_UNICORN, "unicorn is not installed")
+    def test_proves_pre_prologue_entry_and_enforces_entry_va_disjointness(self) -> None:
+        row = dag_specs.examine(self.image, self.index, [], BASE, END_CODE, PRE_INDEXED_ROW)
+        self.assertEqual(row["status"], "proven")
+        self.assertEqual(row["entry_va"], f"{PRE_TRUE_ENTRY:#010x}")
+        self.assertEqual(row["entry_witness"]["prologue_offset"], 4)
+        self.assertIn("r0*2+0xa", row["contract"])
+        rec = dag_specs.ledger_record(row)
+        self.assertEqual(rec["entry_va"], f"{PRE_TRUE_ENTRY:#010x}")
+        self.assertEqual(dag_specs.check_ledger([rec]), {"9R": 1})
+        with self.assertRaises(ValueError):
+            dag_specs.check_ledger([rec], prior_records=[{"va": f"{PRE_TRUE_ENTRY:#010x}"}])
 
     def test_rejects_dangling_stack_address_returned_in_r0(self) -> None:
         with self.assertRaises(leaf.Reject) as ctx:
