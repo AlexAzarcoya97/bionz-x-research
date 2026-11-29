@@ -78,7 +78,7 @@ runs it while the panel is already open reuses that instance. The LCD starts dis
 
 ## Instant-Resume Snapshots & Targeted TCG Tracing
 
-All `sony-a6400` peripheral devices implement QEMU `VMState` serialization (`savevm`/`loadvm`). Instead of cold-booting per probe, capture a snapshot once and attach parameterized QEMU v7 TCG observers (`tools/tcg_trace.c`):
+Core board/media devices implement QEMU `VMState` serialization (`savevm`/`loadvm`), including `cxd90045_i2c.c` (ch0 on default `-M sony-a6400`, ch1 under `PERIPHERALS=1`), `cxd90045_tpu.c` (default `-M sony-a6400`), and the `PERIPHERALS=1` models `cxd90045_touch.c`, `cxd90045_lens.c` (`cxd90045-emount-lens`), and `cxd90045_bcm4339.c` (SDIO Wi-Fi), so a full-peripheral snapshot can be saved and restored (E0791; adding `dc->vmsd` to `i2c0` and `tpu` updates the default snapshot stream format, so pre-E0791 snapshots must be recreated). The BCM4339 Bluetooth side is a `chardev`, not a qdev device, and is not part of VM state. Instead of cold-booting per probe, capture a snapshot once and attach parameterized QEMU v7 TCG observers (`tools/tcg_trace.c`):
 - `tools.research.qemu_snapshot` (`create`, `resume`, `save-live`, `load-live`), `tools/warm.py` (`save`, `load`, `--from-snapshot`), `rear_panel.html` (`Save` / `Restore`), and `run.sh` (`SNAPSHOT_OVERLAY`, `LOADVM`).
 - `tools.research.qemu_tcg_trace` (`build`, `run --from-snapshot ...`, `symbolize`) auto-resolving PCs and `lr` via `tools.research.symbol_index`. See [../docs/TCG_TRACE_WORKFLOW.md](../../docs/TCG_TRACE_WORKFLOW.md).
 
@@ -381,6 +381,14 @@ SUBMICRO_FRAMES=data/submicro-frames-powered.bin \
 SUBMICRO_FRAMES_SHA=$(sha256sum data/submicro-frames-powered.bin | cut -d' ' -f1) \
 EVSEL_LATE_US=500 CAMPIG_ENABLE_READBACK=1 SGC1_EVENT_A=1 AVCAM=data/av-cam.bin bash run.sh
 ```
+
+For the ILCE-7M3 4.04 package pass `--body ilce_7m3`: its sub-micro frames sit at PA
+`0x034323A4`, 0x11000 below the a6400's
+([E0792](../../docs/evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)), and
+the `sony-a7m3` boot needs them powered, or it logs `OFF_BY_KEY` and suspends after DMP.
+With them it stops at the stock first-boot Language screen; `REAR_CONTROLS=1` drives it
+with the a6400 key model, whose arrow and Fn/C2 levels match the a7 III `/proc/udm/input`
+([E0793](../../docs/evidence/0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md)).
 
 The builder needs `mkfs.fat` and `mcopy`. It records in `data/manifest.json` which bytes are
 packaged and which are constructed. Partitions the updater does not carry are zero-filled.
