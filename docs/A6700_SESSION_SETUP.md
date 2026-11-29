@@ -230,6 +230,13 @@ repository pins capstone 5.0.9). `vmlinux-to-elf` lives in its own venv under
   `va_emmc_reset` panicked (`run-dmm-bp-3`). Prefer one stop with memory reads over many
   step-over breakpoints. `run-dmm-bp-2` (gdbstub, stop at 2,972 bytes, ~100 % CPU) is a
   separate, unreproduced event.
+- **Do not drive the CP-ready line (GPIO P17.4) before pcie-if registers INTID 92**
+  (about 4.59 s): the guest reboots at ~4.7 s and `-no-reboot` ends QEMU. The
+  `cp-stub=on` handshake windows therefore start at 5.05 s.
+- **Do not sample that early window with the QEMU monitor** (`stop` + `xp` at guest
+  ~4.5 s also ends the run, independent of the stub).
+- A shell client must keep the *connected* socket from a successful `connect()`; keeping a
+  failed `socket()` object and sending on it gives `ENOTCONN`.
 
 ## 4. Where the current state lives
 
