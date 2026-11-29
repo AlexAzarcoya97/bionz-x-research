@@ -22,6 +22,10 @@ snapshot or its recorded test count.
   boot, UI, USB, NFC, Wi-Fi, HDMI and SD compared against the source build. Boots
   from the contributor's own NAND dump and, since the 2026-11-28 update, from a NAND
   built from Sony's updater alone; no CXD90045 claim.
+- [ILCE-6400 retail FW 2.00 Open Gate receipt, 2026-11-28](external-open-gate-retail-200/README.md):
+  `ilce_6400_8257` target for `mods/open_gate/` on the public-updater build (`8.2.5.7`);
+  addresses located from content, four QEMU receipts equal to E0741, Unicorn e2e on
+  the retail images. No physical camera, no recorded clip.
 - [ILCE-7C USB IDs receipt, 2026-11-21](external-ilce7c-usb-ids/README.md):
   external contributor (`mavanha`, Issue #60) `pmca` MSC `model_code` (`0032852231`)
   and Windows PnP USB PIDs (`054C:0D29`, `0D2A`, `0D2B`, `0DE6`, `bcdDevice 0x0200`)
@@ -31,6 +35,14 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1883](1883-avcam-reverse-translation-of-camera-build-findings.md) | 2026-11-29 | Reverse translation carries 635 of 672 Open Gate camera-build addresses into the av-cam map. All 186 checkable code translations have identical string references, and E0722's canvas table lands on E0578's address. |
+| [E1882](1882-avcam-indirect-call-edges-and-missed-function-starts.md) | 2026-11-29 | 19,058 indirect call edges (2,274 pointer tables, 96–97 % consistent across builds) reach 4,988 isolated av-cam functions. 7,679 table targets show that the catalogue misses function starts. |
+| [E1881](1881-avcam-cross-build-address-translation.md) | 2026-11-29 | `avcam_xbuild` pairs 51,387 of 58,144 functions between `90d515cf…` and the camera's `dd8f8d0c…`, with 285/285 held-out command handlers and five live BLX targets confirmed. |
+| [E1880](1880-avcam-live-service-table-irq-routing-and-build-identity.md) | 2026-11-28 | The physical camera runs av-cam build `dd8f8d0c…`, not the indexed `90d515cf…`. 202 live service-table words match `liro.ko` relocations with no mismatch, and LIRO forwards 95 IRQ lines to av-cam. |
+| [E1840](1840-avcam-yc-color-interpolation-bracket.md) | 2026-11-29 | One complete numerical helper establishes bracket selection and the local interpolation weights for YC parameters. |
+| [E1841](1841-avcam-stop-frame-report-tag.md) | 2026-11-29 | The STOP tag shares a previously verified frame report with the two high-rate timing labels. One of five STOP formats is located. |
+| [E1839](1839-avcam-scene-aspect-ratios-and-rectangle-formatting.md) | 2026-11-29 | Two complete local scene-image helpers establish aspect pair selection and the 160-by-120 centered rectangle case. |
+| [E1838](1838-avcam-luminance-histogram-normalization-and-rebinning.md) | 2026-11-29 | One bounded YDET slice and one complete table-directed histogram helper distinguish normalization, bin selection, and interpolation. |
 | [E1833](1833-avcam-face-region-clip-shift-and-scale.md) | 2026-11-29 | Three original FACE geometry helpers establish the local overlap, dimension conversion and scale-update contracts. |
 | [E1832](1832-avcam-frame-distance-ratios-and-rectangle-order.md) | 2026-11-29 | Four original routines establish frame metrics and the direction of two rectangle-center comparisons. |
 | [E1837](1837-avcam-q8-color-gain-and-coefficient-rounding.md) | 2026-11-29 | Four original color routines establish Q8 gain composition, three-coefficient application, and two distinct rounded quotient results. |
