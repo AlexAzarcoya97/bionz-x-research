@@ -245,8 +245,8 @@
       {
         "tag": "Buffering",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Three strings: 0x63f13a88 \"FW: 4KSuperSlowMotion[Buffering] error: IMAGE_FRAME_RATE=%d (enum)\", 0x63f13acb \"FW: 4KSuperSlowMotion[Buffering] error: SYNC_RAW_OUTPUT_SIZE=%d (enum)\" and 0x63f13b12 \"FW: DFE SuperSlowMotion[Buffering] error: IMAGE_FRAME_RATE=%d (enum)\". The first two are used in the Phase 0 function 0x638f6b30 (size 2280), in one block that starts at 0x638f70dc: LDRB.W r2,[r3,#0x48] at 0x638f70dc and CBZ at 0x638f70e0 (to 0x638f7100 when zero); LDR r1,[r3,#0x4c] at 0x638f70e2 and CMP r1,#1 / BNE at 0x638f70e4/0x638f70e6 go to 0x638f70f4 when [r3,#0x4c] != 1: LDR r0 at 0x638f70f4 loads literal 0x638f73d8 and ADD r0,pc at 0x638f70f6 resolves r0 to 0x63f13acb (SYNC_RAW_OUTPUT_SIZE). Otherwise LDR r1,[r3,#0x60] at 0x638f70e8, CMP r1,#1 at 0x638f70ea and BEQ at 0x638f70ec skip the message when equal to 1; when not equal, LDR r0 at 0x638f70ee loads literal 0x638f73d4 and ADD r0,pc at 0x638f70f0 resolves r0 to 0x63f13a88 (IMAGE_FRAME_RATE), then B at 0x638f70f2. Both messages go to BL 0x6393ff0c at 0x638f70f8 with r1 holding the compared field ([r3,#0x4c] or [r3,#0x60]); after the call and on the skip path MOVS r0,#0x21 at 0x638f70fc and B to 0x638f7164. Phase 0 lists BL 0x638f6b30 at 0x638fad70 (in function 0x638fac84). The third string 0x63f13b12 has no Phase 0 string_ref and no pointer-table entry and its user was not found. Not established: the struct r3 points to, the meaning of the fields at +0x48/+0x4c/+0x60 and of the value 0x21, how 0x638f70dc is reached (its branch source was not identified), the function name, and any user of 0x63f13b12 (no whole-image scan was done).",
         "auto": {
           "domain": "9R"
         }
@@ -560,8 +560,8 @@
       {
         "tag": "DISCARDCTRL",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two strings: 0x63eb1cdd \"[DISCARDCTRL]there is no yc pin\" and 0x63eb1cfd \"[DISCARDCTRL]discard by samplingrate and framerate is not supported\". Both are used in the Phase 0 function 0x636791e0 (size 318) with the file-name string 0x63eb1cb6 \"enc/sfmc_enc_input_yc_discard_ctrl.cpp\". \"no yc pin\": LDR r3 at 0x63679214 loads literal 0x636792f4 and ADD r3,pc at 0x63679216 resolves r3 to 0x63eb1cdd; the file name (ADD at 0x6367920c) and line 0x54 (MOVS at 0x63679210) are stored to [sp,#8]/[sp,#0xc], 1 to [sp] (0x63679208), then B at 0x6367921c to 0x63679252. \"discard by samplingrate and framerate\": LDR r3 at 0x6367924a loads literal 0x636792fc and ADD r3,pc at 0x6367924c resolves r3 to 0x63eb1cfd; the file name (ADD at 0x63679242) and line 0x59 (MOVS at 0x63679246) are stored to [sp,#8]/[sp,#0xc]. Both paths store the format string at [sp,#0x10] (STR at 0x63679252) and call BL 0x63d5ad58 at 0x6367925c with r1=0x57, r2=0, r3=6 and 1 at [sp]. Phase 0 lists BL 0x636791e0 at 0x6367a942 (in function 0x6367a858). The second string is reached on the path where the pair at [r6,#0x30]/[r6,#0x34] is non-zero (ORRS.W at 0x63679228, BEQ at 0x6367922c) and [r6,#0x20] is not 1 (CMP at 0x63679224, BEQ at 0x6367927e). Domain note: the file name places this in an encoder-input yc discard-control module. Not established: what \"yc\" and the discard control do, what the pair at [r6,#8]/[r6,#0xc] means (ORRS.W at 0x636791f2 and BNE at 0x636791f6 reach the \"no yc pin\" path when it is zero and byte [r6,#4] is non-zero, LDRB/CMP/BEQ at 0x636791e6..0x636791ec), what 0x63d5ad58 does beyond taking these arguments, the function name, and any other user of either string (no whole-image scan was done).",
         "auto": {
           "domain": "9R"
         }
@@ -668,8 +668,8 @@
       {
         "tag": "DrvSgc0Start",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Single string 0x63ef2814 \"IMG:[DrvSgc0Start]mode%d,syncMode%d,H%d,V%d,VdNum%d \", used twice in the Phase 0 function 0x6377ea0a (size 202, PUSH at 0x6377ea0a). Both uses are LDR r0 + ADD r0,pc + BL 0x6393ff0c. Site 1: LDR r0 at 0x6377ea22 loads literal 0x6377eac4 and ADD r0,pc at 0x6377ea2a resolves r0 to 0x63ef2814; BL at 0x6377ea32. It runs when bit 0 of byte [r5,#3] is set (LDRB at 0x6377ea18, TST.W at 0x6377ea1a, BEQ at 0x6377ea1e); arguments are LDM.W r4,{r1,r2} at 0x6377ea24 (r1=[r4], r2=[r4,#4]), r3=[r7,#0x38] (0x6377ea30), [sp]=[r7,#0x3c] (0x6377ea20/0x6377ea28) and [sp,#4]=halfword [r4,#8] (0x6377ea2c/0x6377ea2e). Site 2: LDR r0 at 0x6377ea76 loads literal 0x6377eacc and ADD r0,pc at 0x6377ea7c resolves r0 to 0x63ef2814; BL at 0x6377ea84 with the same argument layout. It runs when bit 0 of [r5,#2] is set (TST.W at 0x6377ea6e, BEQ at 0x6377ea72) and [r4] differs from a word at 0x6452c130 (LDR/ADD at 0x6377ea60/0x6377ea64, CMP at 0x6377ea68, BEQ to 0x6377eaba); STR r2,[r3] at 0x6377eab8 later stores [r4] to that word. Other bits of [r5,#3] and [r5,#2] call 0x6377df9c, 0x6377e1a8 and 0x6377e420 (BL at 0x6377ea40, 0x6377ea4e, 0x6377ea5c and 0x6377ea92, 0x6377eaa0, 0x6377eaae). Phase 0 lists no call edge to 0x6377ea0a. Not established: what the Sgc0 driver is, what the mode, syncMode, H, V and VdNum fields are in memory, what the bytes at [r5,#2]/[r5,#3] are (r5 is loaded at 0x6377ea16 from [r3,r2] with r3 never loaded inside the function before ADD r3,pc at 0x6377ea10), what the three called routines do, the callers, and the function name.",
         "auto": {
           "domain": "9R"
         }
@@ -2504,8 +2504,8 @@
       {
         "tag": "ZNR",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two strings: 0x63f57aea \"[AIP][ZNR] SharedAdr: %x\" and 0x63f57b03 \"[AIP][ZNR]SetInstanceNumberExec Err %d\". Both are used inside the Phase 0 function 0x639efc18 (size 250), which holds two routines separated by a literal word at 0x639efcb8. (1) Routine 0x639efc18 (PUSH at 0x639efc18, POP at 0x639efcb6): r6 = [r1] (LDR at 0x639efc1c); CMP r6,#1 at 0x639efc20 / BNE to 0x639efc52. In the ==1 path ADD.W r1,r1,#0x4000 at 0x639efc30 (r1 = [r5,#0x1c] from LDR at 0x639efc2c) is stored to [r4,#0xf0] (STR.W at 0x639efc34); LDR r0 at 0x639efc2e loads literal 0x639efcb8 and ADD r0,pc at 0x639efc38 resolves r0 to 0x63f57aea; BL at 0x639efc3a calls the stub log helper 0x63c154f4 with r1 still equal to the value stored at [r4,#0xf0]. Phase 0 lists one call edge to 0x639efc18, the BL at 0x63d668ca (in function 0x63d668c4). (2) Routine at 0x639efcbc (no PUSH): STR.W r1,[r0,#0x100] at 0x639efcbe; CBZ r1 at 0x639efcc4 and CMP r1,#1 / BNE at 0x639efcc6/0x639efcc8 select the r1==0 path (0x639efccc: [r3+0x6c58] to [r0,#0x104] and [r3+0x5a60] to [r0,#0x108], r3 = 0x645a21e4 from LDR/ADD at 0x639efcbc/0x639efcc2) or the r1==1 path (0x639efcd8: [r3+0x951c] to [r0,#0x104] and [r3+0x5e8c] to [r0,#0x108]); any other r1 goes to 0x639efcea, where LDR r0 at 0x639efcea and ADD r0,pc at 0x639efcec resolve r0 to 0x63f57b03 and B.W at 0x639efcee tail-calls the stub 0x63c154f4 with r1 unchanged. Phase 0 lists BL 0x639efcbc at 0x63d668ee and 0x63d66902 (in function 0x63d668e6). Not established: what ZNR stands for, what the words stored at [r0,#0x100..0x108] or the table entries at 0x645a21e4+0x6c58/0x5a60/0x951c/0x5e8c are, what the callees at 0x63d65eb4, 0x63d664f4, 0x63d6653e, 0x63d65f14, 0x63d65eac, 0x63c01d7c, 0x63d668be and 0x639efa1c do, that the routine name SetInstanceNumberExec is more than the string text, and whether other code references either string (no whole-image scan was done).",
         "auto": {
           "domain": "9R"
         }
@@ -3656,8 +3656,8 @@
       {
         "tag": "history",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Three strings: 0x63ea9f4a \"[%s][history] %u %llu %llu %llu %u %u %u %u\", 0x63ea9f76 \"[%s][history] %u %llu %llu %llu %lld %lld %llu %u %u %u %u\" and 0x63eacb70 \"[%s][d][history] %llu, %llu, %u, %u, %llu, %llu, %u, %u, %u\". The first two are used in the Phase 0 function 0x6365323c (size 1584). First site: LDR r2 at 0x636534b2 loads literal 0x63653860 and ADD r2,pc at 0x636534b8 resolves r2 to 0x63ea9f4a, stored to [sp,#0x10] (STR at 0x636534ba); a second ADD at 0x636534a8 resolves 0x63ea8dd6 \"dec/sfmc_dec_input_audio.cpp\" (stored to [sp,#8]) and MOVW r2,#0x25f at 0x636534ac is stored to [sp,#0xc]. The call is BL 0x63d5ad58 at 0x636534f2 with r1=0x57 (0x636534ee), r2=0xc (0x636534e6), r3=6 (0x636534f0) and 2 at [sp] (MOVS at 0x6365349a, STR at 0x6365349c). Second site: ADD r2,pc at 0x63653790 resolves 0x63ea9f76; the file-name string 0x63ea8dd6 (ADD at 0x63653782) and MOVW r2,#0x2ea (0x63653786) are stored to [sp,#8]/[sp,#0xc]; BL 0x63d5ad58 at 0x636537ea with r1=0x57, r2=0xc, r3=6. Both calls pass the object fields byte [r4,#0x1c0] and words [r4,#0x1b8], [r4,#0x1bc], [r4,#0x1f0] on the stack (0x636534bc..0x636534e4 and 0x636537b4..0x636537d2), plus 64-bit values from the helpers 0x63c23c32 and 0x63c23c3a. Phase 0 lists BL 0x6365323c at 0x63c279d2 and 0x63c27a1c. The third string 0x63eacb70 has no Phase 0 string_ref and no pointer-table entry and its user was not found. Domain note: the file-name string passed with these calls is dec/sfmc_dec_input_audio.cpp, so these are decoder-input (audio-named) history log lines, not an ISP item. Not established: what the logged fields are, what the \"%s\" argument is, what 0x63d5ad58 does beyond taking these arguments, what the history is a history of, the function name, and any user of 0x63eacb70 (no whole-image scan was done).",
         "auto": {
           "domain": "9R"
         }
