@@ -834,7 +834,8 @@
         "C103",
         "C106",
         "C115",
-        "C111"
+        "C111",
+        "C211"
       ],
       "inactive_claims": []
     },
@@ -2287,7 +2288,8 @@
         "C234",
         "C235",
         "C229",
-        "C232"
+        "C232",
+        "C329"
       ],
       "inactive_claims": [
         "R06",
@@ -15301,6 +15303,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2098": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C211",
+        "file": "2098-avcam-four-rectangle-adjustment-origin-and-midpoint.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C329",
+        "file": "2098-avcam-four-rectangle-adjustment-origin-and-midpoint.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19462,6 +19480,10 @@
       "qemu-a6400"
     ],
     "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
+      "qemu-a6400"
+    ],
+    "2098-avcam-four-rectangle-adjustment-origin-and-midpoint.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
