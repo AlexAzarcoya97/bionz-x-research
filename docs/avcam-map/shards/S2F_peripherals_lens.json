@@ -31,8 +31,8 @@
       {
         "tag": "BL",
         "strings": 120,
-        "state": "LOCATED",
-        "notes": "Sony E-mount BL lens motors (E0700); frame/item layer and capability gate (E0648, E0718); transmit path 0xF0 frame builder 0x63d0ccc6 -> ring 0x645328e4 -> kick 0x63829604 -> DMA channel 1 -> UART1 0xF2001000 (E1808)",
+        "state": "DECOMPILED",
+        "notes": "Sony E-mount BL lens protocol and motor sequencers (120 strings across 31 2F functions; E0648, E0700, E0718, E1808, E6006). Twelve 2F BL functions (0x6383857a, 0x638385be, 0x638561e8 0xF0..0x55 packet/checksum verifier, 0x63856950, 0x63859a4a, 0x63859b4a, 0x63859fa8, 0x6385a80c, 0x6385abd0, 0x6385baf2, 0x6385c8c4, 0x6385c954, 0x6385d170) proven SPEC_READY across all branches and 9 more (0x63857404..0x63860350) replayed with zero unlinked stubs in 5-binary linked Unicorn (kept DECOMPILED at tag level because 0x63857fa0/0x63859dfa/0x63859ef2 carry indirect blx r3 callbacks and 0x6385e3f8 is the 7.6 KB master state machine; E6006).",
         "auto": {
           "domain": "2F"
         }
@@ -49,8 +49,8 @@
       {
         "tag": "BT",
         "strings": 45,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Tracker sub-module, not a Bluetooth driver: all 45 strings read \"[TRK]: [BT] ...\" or \"[TRK]: [Warning][BT] ...\"; resolved references come from six functions 0x6376ab44..0x6376bb20 in the [TRK] tracking code (belongs with 2C). In 0x6376b190, the zero path of the CBNZ at 0x6376b1b0 has LDR/ADD at 0x6376b1b2/0x6376b1b8 resolve r1 to 0x63eedfdb (\"[TRK]: [BT] CAM_MODE_CLOSE\") with r0 = 3 for the BL at 0x6376b1ba to the variadic log helper 0x63763eb4, then 0xa is stored at 0x6376ba4c through the pointer read from [r0+0x108] on entry. When the BL at 0x6376b9e2 to 0x63d7d880 returns nonzero (CBNZ at 0x6376b9e8), LDR/ADD at 0x6376b9f4/0x6376b9f8 resolve r1 to 0x63eee4a8 (\"[TRK]: [BT] ddl_saCalcStart(): %d\") with the return value in r2 for the BL at 0x6376b9fa; the same path later logs 0x63eee4ca (\"[TRK]: [BT] SA activation error:%d\", ADD at 0x6376ba1c, BL at 0x6376ba1e) and stores 8 the same way. Not established: what BT stands for, the tracking algorithm, and whether 0x63d7d880 is ddl_saCalcStart itself (only the format string names it). 45 [TRK]: [BT] strings across 6 functions (0x6376ab44..0x6376af98). (E1843)",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and 5-binary linked Unicorn replay at base 0x635c6000 (E1843, E6006). Tracker sub-module ([TRK]: [BT] ..., 45 strings across 6 functions 0x6376ab44..0x6376bb20). Stop-message sender 0x6376abb4 and CAM_MODE_CLOSE handler 0x6376b190 (storing 0xa through [r0+0x108] at 0x6376ba4c) replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn (DECOMPILED: SA calc / MMU handle paths in 0x6376b190/0x6376ae4a remain open; E6006).",
         "auto": {
           "domain": "2F"
         }
@@ -58,8 +58,8 @@
       {
         "tag": "Glee",
         "strings": 10,
-        "state": "LOCATED",
-        "notes": "Glee object: ProcCommand 0x63622100, Initialize 0x63622488, BootExit 0x63622590, ProcVsync 0x636226e0; method table 0x644e5dac; audio, belongs with 2E (E0784)",
+        "state": "DECOMPILED",
+        "notes": "Glee audio controller (10 [AVIO][Glee] strings across ProcCommand 0x63622100, GetErr 0x636223e8, Initialize 0x63622488, BootExit 0x63622590, ProcVsync 0x636226e0; method table 0x644e5dac; E0784, E1843, E1969, E6006). ProcCommand cmd 0x29 replayed in E1969 and GetErr 0x636223e8 + Initialize 0x63622488 replayed in 5-binary linked Unicorn (DECOMPILED; E6006).",
         "auto": {
           "domain": "2F"
         }
@@ -67,8 +67,8 @@
       {
         "tag": "GleeInput",
         "strings": 15,
-        "state": "LOCATED",
-        "notes": "Audio input settings (input, rec volume, ref level, freq) via a command queue; 8 functions 0x63621384..0x63621e10; audio, belongs with 2E (E0784)",
+        "state": "DECOMPILED",
+        "notes": "Audio input settings ([AVIO][GleeInput] SetRefLevel/SetFreq/SetRecVolume/SetInput/ProcVsync, 15 strings across 8 functions 0x63621384..0x63621e10; E0784, E6006). SetFreq 0x63621990 replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn and SetInput 0x63621a00..0x63621b20 decoded (carries optional blx r3/r5 completion callbacks; DECOMPILED; E6006).",
         "auto": {
           "domain": "2F"
         }
@@ -76,8 +76,8 @@
       {
         "tag": "GleeOutput",
         "strings": 15,
-        "state": "LOCATED",
-        "notes": "Audio output settings (output, volume, sp mute, sp swap, freq) via a command queue; 8 functions 0x63622850..0x63623124; audio, belongs with 2E (E0784)",
+        "state": "DECOMPILED",
+        "notes": "Audio output settings ([AVIO][GleeOutput] SetSpMute/SetSpSwap/SetOutput/SetVolume/ProcVsync, 15 strings across 8 functions 0x63622850..0x63623124; E0784, E6006). SetOutputParam 0x63622850 replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn and queue/TBB dispatcher 0x63622dc0..0x63622f60 decoded (DECOMPILED; E6006).",
         "auto": {
           "domain": "2F"
         }
@@ -85,8 +85,8 @@
       {
         "tag": "GleePower",
         "strings": 19,
-        "state": "LOCATED",
-        "notes": "Audio power/flush (Initialize, SetFreq, SetOutputReset, CheckFlushComp, FinalFlush 0x63623414); 10 functions 0x63623334..0x63623a08; audio, belongs with 2E (E0784)",
+        "state": "DECOMPILED",
+        "notes": "Audio power/flush ([AVIO][GleePower] msleep 0x63623334, CheckFlushComp 0x6362337c, FinalFlush 0x63623414, AfterInitialize 0x63623910, Initialize 0x63623978; 19 strings across 10 functions 0x63623334..0x63623a08; E0784, E1843, E6006). msleep 0x63623334 and CheckFlushComp 0x6362337c replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn (DECOMPILED; E6006).",
         "auto": {
           "domain": "2F"
         }
@@ -95,7 +95,7 @@
         "tag": "LensData0",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1843)",
+        "notes": "Zero SQLite, 1-byte-step whole-file word (incl. .data LMA 0x645acf00), all-register Thumb PIC, or GOTOFF (0x645a21e4) references to 0x63efa513 ('[LensData0]') in av-cam.bin 90d515cf... (E1843, E6006)",
         "auto": {
           "domain": "2F"
         }
@@ -104,7 +104,7 @@
         "tag": "LensData1",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1843)",
+        "notes": "Zero SQLite, 1-byte-step whole-file word (incl. .data LMA 0x645acf00), all-register Thumb PIC, or GOTOFF (0x645a21e4) references to 0x63efa51f ('[LensData1]') in av-cam.bin 90d515cf... (E1843, E6006)",
         "auto": {
           "domain": "2F"
         }
@@ -113,7 +113,7 @@
         "tag": "LensDrive",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1843)",
+        "notes": "Zero SQLite, 1-byte-step whole-file word (incl. .data LMA 0x645acf00), all-register Thumb PIC, or GOTOFF (0x645a21e4) references to 0x63efa52b ('[LensDrive]') in av-cam.bin 90d515cf... (E1843, E6006)",
         "auto": {
           "domain": "2F"
         }
@@ -121,8 +121,8 @@
       {
         "tag": "RcvINF",
         "strings": 33,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Received-message diagnostics of three codec tasks: [A ENC CTRL] (12 strings, file string \"enc/sa_audio_enc_ctrl.cpp\"), the video decoder (8, \"task_resource_dec_video.cpp\") and [TSKVIDENC ] (13, \"task_resource_enc_video.cpp\"). In the audio encoder dispatcher 0x639dc10a, the u16 message id at r1+2 minus 0x301 indexes the TBH at 0x639dc13e (0..15). For id 0x301, LDR/ADD at 0x639dc16e/0x639dc180 resolve r6 to 0x63f4ba9b (\"[A ENC CTRL][RcvINF]AUDIO_ENC_ACTIVATE\") and STR at 0x639dc188 places it at [sp+0x10], with the file string 0x63f4ba81 at [sp+8], for the BL at 0x639dc18a to the log helper 0x63d5ad58; after a second log call the case passes r1+8 to 0x63d610de (BL at 0x639dc1b4). Same pattern for VIDEO_DEC_STOP in 0x639e05f4 (ADD at 0x639e0610, BL at 0x639e0620) and VIDEO_ENC_INITIALIZE in 0x639e16d8 (ADD at 0x639e16fc, BL at 0x639e1706). Not established: message payload layouts, the sender of each message, and what the handlers such as 0x63d610de do. 33 [A ENC CTRL][RcvINF] strings across 13 functions (e.g. 0x639dc10a, 0x639e05f4). (E1843)",
+        "state": "DECOMPILED",
+        "notes": "Received-message diagnostics across [A ENC CTRL] (0x639dc10a, 16-case TBH 0x301..0x310), video decoder (0x639e05f4..0x639e08c8) and [TSKVIDENC ] (0x639e16d8..0x639e28e0) (33 strings across 13 2F functions; E1843, E6006). Twelve of the 13 2F functions (0x639e05f4..0x639e28e0) are straight-line zero-branch printers proven SPEC_READY with zero unlinked stubs in 5-binary linked Unicorn, and 0x639dc108 is replayed (kept DECOMPILED at tag level pending all 16 TBH handler callees in 0x639dc10a; E6006).",
         "auto": {
           "domain": "2F"
         }
@@ -130,8 +130,8 @@
       {
         "tag": "RcvRMC",
         "strings": 39,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Diagnostics for received *_COMP and *_NOTIFY messages: 29 \"[%s][RcvRMC]...\" strings (12 VIDEO_DEC_*, 16 AUDIO_DEC_* and \"[%s][RcvRMC]unknown MSGID : 0x%08X\" 0x63eaa771) (file string \"dec/sfmc_dec_input.cpp\") and 10 \"[CODEC V   ][RcvRMC]VIDEO_ENC_*_COMP\" strings (\"enc/sfmc_enc_codec_video.cpp\"). In 0x6365728e the message id in r2 goes through a compare tree (0x63657298..0x63657392); id 0x208 branches at 0x636572cc to 0x63657394, where LDR.W/ADD at 0x636573b6/0x636573bc resolve r3 to 0x63eaa326 (\"[%s][RcvRMC]VIDEO_DEC_OPEN_COMP\") and STR at 0x636573be places it at [sp+0x10] for the BL at 0x636573ce to the log helper 0x63d5ad58; id 0x209 reaches VIDEO_DEC_START_COMP (ADD at 0x6365741c). Encoder side: in 0x636767b2, LDR/ADD at 0x63676922/0x63676924 resolve r3 to 0x63eb14f3 (\"[CODEC V   ][RcvRMC]VIDEO_ENC_STOP_COMP\") for the BL at 0x63676930 to 0x63d5ad58. Not established: message payload layouts, which unit sends each id, and the source of the %s argument. 39 [RcvRMC] strings across 0x6365728e, 0x636767b2. (E1843)",
+        "state": "DECOMPILED",
+        "notes": "Received *_COMP and *_NOTIFY codec diagnostics (39 strings across 0x6365728e dec/sfmc_dec_input.cpp and 0x636767b2 enc/sfmc_enc_codec_video.cpp; E1843, E6006). Compare-tree dispatch 0x6365728e..0x63657394 replayed in 5-binary linked Unicorn and 0x636767b2 decoded (carries indirect blx r3 callback at 0x63676872; DECOMPILED; E6006).",
         "auto": {
           "domain": "2F"
         }
@@ -139,8 +139,8 @@
       {
         "tag": "SIO",
         "strings": 3,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Request submit 0x63a5c908 holds all three strings (PIC ADD 0x63a5c9a0, 0x63a5c9e6, 0x63a5ca02); its Thumb pointer is formed at 0x63a5cb6c and passed with 0x00740017 to the OSAL service-table thunk 0x635dd490 (BL 0x63a5cb6e). It clears status byte req+1; channel req+0 above 4, or mode req+0x10 other than 0 and 1, gives status 4. Mode 0 calls 0x63d7a52c with the word at table[ch]+4 (table 0x63e2fe9c, five 0x14-byte entries): 0xfffffc02 gives status 3, other nonzero 1, zero copies the 64-byte request to 0x6439f1fc+0x40*ch, stores req+0x38 at 0x6439f33c+4*ch and calls 0x63a5c8d4. Mode 1 (when the word at table[ch]+0x10 is 1, as in all five entries of this image) calls 0x635dd4ac (osal_valloc_msg) with the word at table[ch]+0xc, copies the request, calls 0x635dd3e8 (osal_snd_msg) and after a send error 0x635dd4c8 (osal_free_msg); each error is reported and sets status 1. Of 14 Unicorn runs without constructed results, 4 (channel 5 and 0xff, mode 2 and 0xffffffff) return with status 4 and no call and 10 stop at the first external call; 8 more use constructed call results. Not established: the callee bodies, what 0x635dd490 does with the pointer, the run-time caller and the hardware channel of each entry. (E1969) Previously located: SIO ch3 sub-micro link (E0526, E0527).",
+        "state": "SPEC_READY",
+        "notes": "5-binary linked Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko, zero synthesized callee returns, stub_hits == []) executes all branches of request submit 0x63a5c908 and sync-queue init 0x63a5cb28 (queue 0x00740017 via osal_reg_sync_msg_queue_cb 0x635dd490): ch > 4 (5, 0xff) and mode > 1 (2, 0xffffffff) -> status 4; mode 0 acquires semaphore table[ch]+4 (0x74007f..0x740083) via 0x63d7a52c (twai_sem), copies 64 B to 0x6439f1fc+0x40*ch, stores buffer descriptor [req+0x38] at 0x6439f33c+4*ch and runs 0x63a5c8d4 -> 0x63a5c510 -> pbl_clkctl 0x639f2de8(0x35+ch) + 0x63a5c1d0 + 0x63a5c6b0 -> status 0, while contention returns 0xfffffc02 -> status 3; mode 1 allocates via osal_valloc_msg 0x635dd4ac on 0x74001a+ch and enqueues via osal_snd_msg 0x635dd3e8 -> status 0 (E6006; builds on E0526, E0527, E1969).",
         "auto": {
           "domain": "2F"
         }
@@ -148,8 +148,8 @@
       {
         "tag": "SPI",
         "strings": 6,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The six [SPI] strings (a whole-file byte search finds exactly six) sit in four functions, one PIC site each: flag-clear helper 0x63a5dcfc (ADD 0x63a5dd26), request submit 0x63a5dd40 (0x63a5ddca, 0x63a5ddfe, 0x63a5de1a), flag-set function 0x63a5de84 (0x63a5df16) and task loop 0x63a5df40 (0x63a5dffe). Channel table 0x64559898 has two 16-byte entries (flag word +0, word +4, message word +8, runtime word +0xc); slots are 0x6439f790+32*ch. 0x63a5dcfc calls 0x635dcf4c with the flag word and 0x63e30098[m] (complements of 1,2,3,2,1; 0xfffffffc above 4) and reports a nonzero result through the stub 0x63c154f4. 0x63a5dd40 gives status 4 for channel above 1 or mode other than 0/1; mode 0 calls 0x63d7aa1e, clears entry +0xc, and on zero copies 32 bytes to the slot and stores the low byte of 0x63a5dc74(slot) as status (0xfffffc02 gives 3, other nonzero 1); mode 1 calls 0x635dd4ac, 0x635dd3e8 and after a send error 0x635dd4c8, reporting each error with status 1. 0x63a5de84 with slot word +4 nonzero calls 0x635dd27c and then 0x635dcf30 whatever that result; otherwise it ORs the bits into entry +0xc when slot word +0x10 is 2 and continues only at 3, then clears +0xc, calls 0x63d7aa62, 0x63d7aa48, 0x63d7aa5e and a nonzero callback at slot+0x1c with slot byte 1. 0x63a5df40 loops on 0x635dd43c, 0x63d7aa1e, the slot copy, 0x63a5dc74, a wait call 0x635dcf68 with 0x63e30084[k] (3 above 4), 0x63d7a988, 0x63a5dcfc and the callback with 0. Init 0x63a5e068 passes the pointer 0x63a5dd41 to 0x635dd490. Of 56 Unicorn runs, 26 use no constructed result (entry paths to the first external call or to the status-4 return) and 30 replay the post-call paths with constructed results. Not established: the callee bodies beyond their report names, the hardware device of each channel, the meaning of the status and pattern values, and message byte 0 differing from the loop channel. (E2736) Previously cited: E0715, a QEMU SPI slot record that does not hold these sites.",
+        "state": "SPEC_READY",
+        "notes": "5-binary linked Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko, zero synthesized callee returns, stub_hits == []) executes all 6 [SPI] string sites and all 5 SPI driver functions (init 0x63a5e068, clr_flg 0x63a5dcfc across m=0..5, submit 0x63a5dd40 across ch>1/mode>1 -> status 4, mode 0 transfer -> status 0, mode 0 contention 0xfffffc02 -> status 3, mode 1 async enqueue on 0x020e05ec -> status 0, flag-set/complete 0x63a5de84 in both mode-0 and mode-1 paths, and a complete mode-1 worker loop iteration 0x63a5df40 -> 0x63a5e046 through liro_osal_rcv_msg_tmo -> osal_rcv_msg_tmo, wai_flg 0x635dcf68, 0x63d7a988 on 0xF200600C bit 0, 0x63a5dcfc, 0x63d7aa62..0x63d7aa5e and completion callback cb(0)), replacing all 30 constructed returns in E2736 with original binary execution (E6006; E2736).",
         "auto": {
           "domain": "2F"
         }
@@ -157,8 +157,8 @@
       {
         "tag": "glee_drv",
         "strings": 33,
-        "state": "LOCATED",
-        "notes": "[AVIO] audio driver: mic inputs (int 2/3ch, shoe, zoom, wireless, ext, line, XLR box), sp/lineout/hp/sysnd outputs, volume; 16 functions 0x6361de00..0x636211b0; audio, belongs with 2E (E0784)",
+        "state": "DECOMPILED",
+        "notes": "[AVIO] audio codec driver (33 [AVIO][glee_drv] strings across 16 functions 0x6361ddfc..0x636211b0; E0784, E1843, E6006). glee_drv_initialize 0x6361ddfc, output_sp_off 0x63620fd4 and 0x63621118 replayed with zero unlinked stubs in 5-binary linked Unicorn (DECOMPILED; E6006).",
         "auto": {
           "domain": "2F"
         }
@@ -440,10 +440,10 @@
   },
   "functions": {
     "total": 94,
-    "unmapped": 76,
-    "located": 1,
-    "decompiled": 4,
-    "spec_ready": 13,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 38,
+    "spec_ready": 56,
     "entry_points": [
       "0x6375160a",
       "0x63a5bdac",

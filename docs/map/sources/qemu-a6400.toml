@@ -216,6 +216,7 @@ records = [
   "E0783",
   "E0784",
   "E1975",
+  "E1978",
   "E1980",
   "E2030",
   "E2075",
@@ -228,6 +229,8 @@ records = [
   "E6003",
   "E6004",
   "E6005",
+  "E6006",
+  "E6007",
   "E0761",
   "E0763",
   "E0762",
@@ -245,6 +248,7 @@ records = [
   "E3001",
   "E3002",
   "E3003",
+  "E3004",
   "E1910",
   "E1911",
   "E1912",
@@ -278,6 +282,9 @@ records = [
   "E7013",
   "E7014",
   "E7015",
+  "E7016",
+  "E7017",
+  "E7018",
   "E1888",
   "E1889",
   "E1890",
@@ -317,6 +324,7 @@ records = [
   "E4001",
   "E4005",
   "E4006",
+  "E4007",
   "E1939",
   "E1940",
   "E1941",
@@ -348,6 +356,7 @@ records = [
   "E1972",
   "E1973",
   "E1976",
+  "E1977",
   "E1981",
   "E1982",
   "E1983",
@@ -685,6 +694,7 @@ records = [
   "E0796",
   "E0797",
   "E0798",
+  "E0799",
   "E2311",
   "E2312",
   "E2313",
@@ -1840,6 +1850,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking av-cam.bin with vmlinux.bin (arch_phys_to_noncache 0x6011f130), osal_uipc.ko, liro.ko, and utimer.ko (utimer_init registering queue 0x910041 utimer_kif_delay) executes all peripheral, 18-port PBL GPIO + systemsel, SLVS-EC ComboPHY, and MIPI D-PHY / DSI-CSI2 Host drivers across 18 S1A MMIO pages (0xf2001000, 0xf2006000, 0xf2007000, 0xf2403000, 0xf2404000, 0xf2406000, 0xf2407000, 0xf2910000..0xf2915000, 0xf292a000, 0xf292b000, 0xf292e000, 0xf2931000, 0xf2932000) with zero unlinked service stubs, proving *0x645a2568 -> 0x6439f850 posted-write readback drains and promoting all 18 pages to SPEC_READY."
 evidence = ["E3003", "E2291", "E1838", "E0526:qemu", "E0417"]
+
+[[claim]]
+id = "C3004"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linking av-cam.bin with vmlinux.bin (arch_phys_to_cache 0x6011f07c), osal_uipc.ko, and liro.ko (malloc_init) and running .init_array plus VEF::WaitQueue::Initialize (0x6374a0b4) proves VEF::SystemCmdNotfound::Execute (0x637421f0, VEF-NOF) takes VEF::MsgIterator/MsgAccessor, completes 0x63743840 -> VEF::WaitQueue::0x6374a228 across all 32 VEF-BUG vtable slots, and replays VEF-DFI, VEF_DEBUGMON, adf, and AdfCmdInputCtrl across 665 direct Unicorn cases (+ 626 .init_array runs) with zero unlinked service stubs, promoting 6 S1B tags and 11 S1B functions to SPEC_READY."
+evidence = ["E3004", "E2704", "E1911", "E0528", "E0529"]
 
 [[claim]]
 id = "C131"
@@ -5288,6 +5305,13 @@ superseded_by = "C917"
 note = "E0792: the guest is not waiting; without sub-micro frames av-cam logs OFF_BY_KEY and suspends. The suspicion about the sub-micro power state was right."
 
 [[claim]]
+id = "C1978"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, 32 of the 34 SFR-tagged diagnostic strings resolve to a real LDR Rd,[pc,#imm] + ADD Rd,pc pair in 23 consumer functions (driver-call RC/VFX/OSAL mappers, the ScalarInfraAudioSequenceSysv audio-encode state machine, and the SubsystemAccessorIf/CpuSelectComp/SystemCmdDebug paths), all passed as the r0 format to the no-op sink 0x63c26e94; two AudioPin*SendToAsyncTask formats (0x63f7be65, 0x63f7bea2) are unreferenced. The index row 0x63a8d674 -> 0x63f76b85 at site 0x63a8d6bc is a false attribution, and the index splits the vtable-addressed entries 0x63a9d47c and 0x63a9d6dc two bytes late."
+evidence = ["E1978"]
+
+[[claim]]
 id = "C917"
 entities = ["qemu.a7m3-boot", "qemu.submicro"]
 status = "verified-offline"
@@ -5370,6 +5394,13 @@ entities = ["qemu.a7m3-boot"]
 status = "verified-offline"
 text = "The ILCE-7M3 first-boot wizard's settings still do not persist across QEMU boots: backup.ko saves only an early /setting/Backup.bak (save count 1), the wizard's 18 further units stay in RAM, and a reboot with that .bak preloaded (BACKUP_PICK_NEWER, Data_check: cookie 0xAAAAAAAA at +0x04, higher count at +0x2C, tie to .bak) shows the Language menu; a shooting-screen QEMU snapshot resumes with live view in 8 s (rule-window words and idt-reg-readback flags in the vmstate). The declared 'echo warm > /sys/power/state' stall at 'UDIF: suspend start: hdmi' is an hdmi.ko self-deadlock: the suspending task waits in hdmi_detect_exec_suspend -> HPD stop -> hdmi_tx_stop_executor for the HDMI TX worker (hdmi_workqueue), which is itself blocked in the same stop called from hpd_exec_on_completed after the HPD executor ended with -5 on 21 retries of the read_sync_burst of 0xF292C160 checked by hdmi_core_check_oLWAITSTAT (bit 0 = 1 wanted); in QEMU that word is hdmi-cec's hdmi-phy-wait region, which reads 1 only with hdmi-plugged (live stacks from pmemsave, executor state and TCG probes). With opt-in hdmi-lwaitstat (assumed: bit 0 reads 1 with no sink) the warm suspend passes hdmi, buspwr and usb_darwin and stops at '[LIRO]: entry_suspend:635c6068(1)', av-cam's suspend entry, before backup_suspend runs."
 evidence = ["E0797", "E0798"]
+
+[[claim]]
+id = "C928"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "With hdmi-lwaitstat, the ILCE-7M3 declared 'echo warm' suspend stops in av-cam's teardown: liro_suspend -> 0x635C6068 -> body 0x635E2EA0 -> teardown 0x635E3030 -> liro.ko ter_tsk(1) -> schedule. Task 1 (liro-kliro_1) has slept since boot in osal_wai_sem_tmo(TMO_FEVR) on OSAL semaphore 0x00BF04EE (third wait of 0x6361E478), which only task 8's entry 0x635E4150 signals, and task 8 is never started; ter_tsk wakes only targets in liro waits and its ltron_sched_hook (task_struct+0x3D0 on this kernel) runs only when the target is switched in, so it never returns. A live ILCE-6400 shows the same task 1 / task 8 wait channels, so the declared stimulus skips the camera's power-off sequence. On the power-lever path (lever -> app ActionSendPowerOffOk -> upm.ko off-factor machine -> im.elf inact_all -> 0x920144 reply -> 0x92014F -> im.elf writes warm or mem to /sys/power/state) upm waits in state 0x12 for im.elf, which waits for 1 of 74 components, libObj CameraBackground (0x102); its request 0x300E to av-cam (queue 0x30001) is queued by CamMain in state 6 but the step script stays at step 0x60 without its end marker, so it is never handed to the model (no event 0x308) and never answered; task 8 still does not start (stacks from pmemsave, process memory, TCG probes)."
+evidence = ["E0799", "E0798", "E1907", "E1916"]
 
 [[claim]]
 id = "C7000"
@@ -5548,3 +5579,54 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On the dd8f8d0c av-cam build, shard-2D tags RATECONTROL and SEG are read from their consumers and promoted LOCATED to DECOMPILED: RATECONTROL's 26 [SFRA][RATECONTROL] strings live in four functions (0x63a916c4 option apply, 0x63a91b28 set-compressRate, 0x63a9242c qscale evaluator, 0x63a92560 completion decision); SEG has 23 of 24 [TRK]: [SEG] strings in five functions (0x63781f84 start/set checks, 0x63781b44 stop emitter, 0x63781dc8 and 0x63781e2c callbacks, 0x637824a0 cancel), with 0x63f06d3a unresolved. Every string was re-resolved from its own LDR/LDR.W+ADD-pc pair."
 evidence = ["E1976"]
+
+[[claim]]
+id = "C1977"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, shard-2D tag IMLENCSTAT is read from its 22 consumers and promoted LOCATED to DECOMPILED: all 26 strings resolve to 33 LDR/LDR.W+ADD-pc pairs logged through 0x63d6c784, covering reset/fatal/command dispatch (0x639dca20/0x639dcd64/0x639dce40/0x639dced4/0x639dcffc/0x639dd52c), the per-op encoder completion handlers OPEN/CLOSE/INITIALIZE/FINALIZE/START/STOP x2 (0x639ddd0c..0x639dec1c), and the SET_QOS/GOP/RESET/RELEASE_PICTURE/GET_ES/ERROR_NOTIFY/ENCODE_PICTURE handlers (0x639dedc4..0x639dfb7c)."
+evidence = ["E1977"]
+
+[[claim]]
+id = "C7016"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "4-binary linked Unicorn replays (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []) close the final two Shard 9R MMIO pages 0xf4001000 (0x639d36f4) and 0xf4004000 (0x639d37cc, 0x639d382c) to SPEC_READY (13/13 = 100% S9R MMIO SPEC_READY), promote 4 S9R tags (AFNR, id, str, dda_jpg_close) to SPEC_READY with 100% local instruction coverage, and promote 4 S9R tags (dda_jpg_stream_anlyze, MINNA, osal_try_valloc_msg, osal_snd_msg) to DECOMPILED."
+evidence = ["E7016", "E7004", "E1929"]
+
+[[claim]]
+id = "C6006"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "5-binary linked Unicorn 2.1.4 execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin and kemco.txt memrsv= regions, zero unlinked service stubs) promotes Shard 2F tags SIO and SPI from DECOMPILED to SPEC_READY (including a full mode-1 async SPI worker iteration 0x63a5df40 -> 0x63a5e046 through liro_osal_rcv_msg_tmo -> osal_rcv_msg_tmo), proves 43 additional Shard 2F functions to SPEC_READY across all branches (13 -> 56 / 94), and replays the remaining 38 Shard 2F functions (including legacy MMIO dumpers 0x63a5bd4c..0x63a5c0a4 and 0x639f02d0 triggering vmlinux arch_phys_to_noncache printk error -> 0) and all 9 LOCATED Shard 2F tags (BL, BT, Glee, GleeInput, GleeOutput, GleePower, RcvINF, RcvRMC, glee_drv) to DECOMPILED."
+evidence = ["E6006", "E6004", "E3000", "E3002", "E2736", "E1969", "E1843", "E0784", "E0526:qemu"]
+
+
+[[claim]]
+id = "C4007"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four-binary linked Unicorn Cortex-A9 replays (stub_hits == []) close the final 13 Shard 2B hardware MMIO pages (0xf3020000 and 0xf3021000 OPD AF engine, 0xfc001000 DFE top unit/clock gate, 0xfc01c000 and 0xfc02c000 DFE PHY/calibration banks, 0xfc02a000 MIPI CSI-2 D-PHY TX, 0xfc030000/0xfc033000/0xfc036000/0xfc099000 composite DFE constructors 0x63d48e56/0x63d48ee4 + 0x639ad62c..0x639ad6a8 + 0x63788f0c, 0xfc03b000 DFE DMA ch-5 readback 0x63782944, 0xfc09a000 0x639ad5c4, and 0xfc0a0000 0x63782130/0x63780ed4) to SPEC_READY (51/51 = 100.00% S2B MMIO), promote GENLOCK (all 11 console handlers + 0x636349bc across normal delivery and genuine 455-message osal_uipc.ko vpool exhaustion, resolving E2735) and 16 S2B functions (spec_ready: 32 -> 48) to SPEC_READY, and promote SENS, NSX_OPD, and 20 S2B functions (decompiled: 3 -> 23) to DECOMPILED."
+evidence = ["E4007", "E4006", "E4003", "E2735", "E0563"]
+
+[[claim]]
+id = "C7017"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stateless 4-binary linked Unicorn Function Scale Engine (tools/research/avcam_linked_specs.py: av-cam.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin, non-executable data/scratch/MMIO, stub_hits == [], 100% local instruction and conditional-branch coverage) proves 4,585 uncited shard-9R functions and records batch 1 of 1,500 SPEC_READY contracts (0x635cb1b8..0x63dc9744, 29,988 instructions across 3,444 clean runs) in docs/avcam-map/linked-functions-1.jsonl."
+evidence = ["E7017", "E7016", "E7010"]
+
+[[claim]]
+id = "C6007"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "5-binary linked Unicorn 2.1.4 execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko with CX62600_UC2.bin, kemco.txt memrsv= regions, and TPIDRURO TCB pointer, stub_hits == []) promotes 4 Shard 2E tags from DECOMPILED to SPEC_READY (AIP 10/10 strings across 9 functions, PNL 37/37 strings across 11 functions on inactive/null/active callback paths, SYSND 11/11 referenced strings across 5 functions via vmlinux arch_phys_to_cache, and SndRMC 16/16 functions -> 6/10 SPEC_READY) and 8 Shard 2E functions from DECOMPILED to SPEC_READY (0x6365323c, 0x63854690, 0x639edd78, 0x639f1576, 0x63a2b4d8, 0x63a9bacc, 0x63a9bdec, 0x63afa668 -> 47/50 = 94% SPEC_READY)."
+evidence = ["E6007", "E6005", "E6001", "E3000", "E3002", "E0651"]
+
+
+[[claim]]
+id = "C7018"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 2 of the stateless 4-binary linked Unicorn Function Scale Engine adds 1,550 disjoint shard-9R SPEC_READY contracts (0x635dab04..0x63dc9b02, 32,417 instructions across 3,637 clean runs) in docs/avcam-map/linked-functions-2.jsonl (combined linked ledgers: 3,050 SPEC_READY rows)."
+evidence = ["E7018", "E7017"]

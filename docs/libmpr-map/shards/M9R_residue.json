@@ -12528,10 +12528,10 @@
   ],
   "functions": {
     "total": 34848,
-    "unmapped": 34579,
+    "unmapped": 33702,
     "located": 240,
     "decompiled": 0,
-    "spec_ready": 29,
+    "spec_ready": 906,
     "sample_entries": [
       {
         "vaddr": "0x00193578",

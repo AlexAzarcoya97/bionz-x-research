@@ -47,8 +47,10 @@
       "vaddr": "0x00379028",
       "size": 44,
       "cpp_class": "DubbingIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "_ZN6DubMon28Dubbing_CallbackEnterDubbingEN3MPR5ErrCdE",
@@ -1434,9 +1436,9 @@
   "functions": {
     "total": 167,
     "unmapped": 0,
-    "located": 144,
+    "located": 143,
     "decompiled": 0,
-    "spec_ready": 23,
+    "spec_ready": 24,
     "sample_entries": [
       {
         "vaddr": "0x003750ac",
