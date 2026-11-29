@@ -8,6 +8,7 @@
 - **Deep review:** 0 of 77 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 0 of 78 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 0 of 75 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 77 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -142,6 +143,17 @@ Current knowledge:
 
 - **C42** `OFFLINE` Four face-record layouts read their score bytes from different source offsets, pack two halfwords, and prepare the score reported by the EXIF code. ([E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md))
 - **C43** `OFFLINE` Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract. ([E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md))
+### <a id="img-yknee"></a>YKNEE luminance processing
+
+`img.yknee` | process
+
+Histogram weighting, integer interpolation and smoothing in the original luminance knee path.
+
+Aliases: `YKNEE/EC_YCYKnee.cpp`
+
+Current knowledge:
+
+- **C44** `OFFLINE` The original YKNEE path blends histogram bins, smooths an accumulator, and derives a bounded knee value. Its interpolation and two guarded quotient helpers have separate native return fixtures. ([E1858](../evidence/1858-avcam-yknee-histogram-blend-and-interpolation.md))
 
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
@@ -247,6 +259,7 @@ Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), 
 ## Record index (77 files)
 ## Record index (78 files)
 ## Record index (75 files)
+## Record index (77 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -340,4 +353,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1855](../evidence/1855-avcam-still-jpeg-quantizer-adjustment.md) |  | Still-JPEG quantizer adjustment |  | Run with Python and Unicorn 2.1.4. Membership uses Capstone 5.0.7 and the corrected SQLite index with xrefs. |
 | [E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md) |  | FC EXIF face-record score layouts |  |  |
 | [E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md) |  | FC EXIF face-data halfword writers |  | Use Python and Unicorn 2.1.4. Run membership from the repository root with Capstone 5.0.7 and the corrected project SQLite index enriched with xrefs. Pass extra ledger paths after the database to check overlap. |
+| [E1858](../evidence/1858-avcam-yknee-histogram-blend-and-interpolation.md) |  | YKNEE histogram blend and interpolation |  |  |
+| [E1859](../evidence/1859-avcam-yc-dual-coefficient-adjustment.md) |  | YC dual-coefficient adjustment |  | Run with Python and Unicorn 2.1.4. The independent membership check uses Capstone 5.0.7 and the corrected project index with xrefs. Extra ledger arguments are checked for exact address overlap. |
+| [E1860](../evidence/1860-avcam-fc-normalization-table.md) |  | FC normalization over twenty signed breakpoints |  | using the corrected first-party 58,144-row index with xrefs. Membership / """Check exact corrected-index ownership and optional prior ledger addresses.""" |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

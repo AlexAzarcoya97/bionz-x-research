@@ -34,6 +34,9 @@ records = [
   "E1855",
   "E1857",
   "E1856",
+  "E1860",
+  "E1859",
+  "E1858",
   "E1837",
   "E1834",
   "E1810",
@@ -123,6 +126,12 @@ kind = "process"
 name = "FC EXIF face records"
 aliases = ["fc_alg_exif_face_data.cpp", "POWER SCORE"]
 summary = "Score fields and halfword placement in four original face metadata layouts."
+[[claim]]
+id = "img.yknee"
+kind = "process"
+name = "YKNEE luminance processing"
+aliases = ["YKNEE/EC_YCYKnee.cpp"]
+summary = "Histogram weighting, integer interpolation and smoothing in the original luminance knee path."
 
 [[entity]]
 id = "img.detail-psf"
@@ -462,6 +471,12 @@ entities = ["img.fc-exif-face"]
 status = "verified-offline"
 text = "Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract."
 evidence = ["E1857"]
+[[claim]]
+id = "C44"
+entities = ["img.yknee"]
+status = "verified-offline"
+text = "The original YKNEE path blends histogram bins, smooths an accumulator, and derives a bounded knee value. Its interpolation and two guarded quotient helpers have separate native return fixtures."
+evidence = ["E1858"]
 
 [[frontier]]
 id = "F01"
