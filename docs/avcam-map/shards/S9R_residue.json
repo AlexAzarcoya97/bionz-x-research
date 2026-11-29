@@ -8996,7 +8996,7 @@
         "page": "0xf64ee000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xf64ee001 is the word at 0x635ed760 (bytes 01 e0 4e f6), which Phase 0 reads via a capstone-decoded `ldr r5,[pc,#0x340]` at 0x635ed41c, which it attributes to the function at 0x635ed3c4 (pop at 0x635ed3fe; its `ldr r5,[pc,#0x34]`/`ldr r3,[pc,#0x34]`/`ldr r3,[pc,#0x2c]` at 0x635ed3c8/0x635ed3cc/0x635ed3da read the pool words at 0x635ed400/0x635ed404/0x635ed408). 0x635ed41c is not an instruction: the short stub starting at 0x635ed40c (not listed as a separate function by Phase 0) ends with bx lr at 0x635ed418, 0x635ed41a is a nop pad, and 0x635ed41c/0x635ed420 are the literal words 0x00fb4dd0 and 0x0000592c that its `ldr r3,[pc,#0xc]` at 0x635ed40c and `ldr r2,[pc,#0x10]` at 0x635ed40e read. Not established: any real use of this value as an address; the cited functions were decoded from their entries only, and no whole-image scan for other loads of the value was done.",
         "auto": {
           "domain": "9R"
         }
@@ -9176,7 +9176,7 @@
         "page": "0xf6edf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xf6edf205 is the word at 0x63604864, which Phase 0 reads via a capstone-decoded `ldr r0,[pc,#0x20]` at 0x63604840. 0x63604840 lies in the literal pool 0x63604830..0x63604844 of the function at 0x636047fc (pop at 0x6360482e; its `ldr r0,[pc,#0x18]` at 0x6360482a reads 0x63604844); the next function starts with push at 0x63604848. The halfword 0x4808 at 0x63604840 is pool data that decodes as ldr. Not established: any real use of this value as an address; the cited function was decoded from its entry only, and no whole-image scan for other loads of the value was done.",
         "auto": {
           "domain": "9R"
         }
@@ -9311,7 +9311,7 @@
         "page": "0xf792f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xf792f219 is the word at 0x635eb7f8, which Phase 0 reads via a capstone-decoded `ldr r0,[pc,#0x20]` at 0x635eb7d4. 0x635eb7d4 lies in the literal pool 0x635eb7c4..0x635eb7d8 of the function at 0x635eb790 (pop at 0x635eb7c2; its `ldr r0,[pc,#0x18]` at 0x635eb7be reads 0x635eb7d8); the next function starts with push at 0x635eb7dc. The halfword 0x4808 at 0x635eb7d4 is pool data that decodes as ldr. Not established: any real use of this value as an address; the cited function was decoded from its entry only, and no whole-image scan for other loads of the value was done.",
         "auto": {
           "domain": "9R"
         }
@@ -9509,7 +9509,7 @@
         "page": "0xf7d99000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xf7d99801 is the word at 0x63729d44, which Phase 0 reads via a capstone-decoded `ldr r5,[pc,#0x200]` at 0x63729b40. 0x63729b40 is data: the function with Phase 0 entry 0x63729afe (its PIC setup `ldr r3,[pc,#0x40]`, `ldr r2,[pc,#0x44]`, `add r3,pc` at 0x63729af8/0x63729afa/0x63729afc immediately precedes that entry) ends with pop at 0x63729b38, 0x63729b3a is a nop pad, and 0x63729b3c..0x63729b4c is its literal pool (its `ldr r0,[pc,#0x1c]` at 0x63729b2c reads 0x63729b4c). The halfword 0x4d80 at 0x63729b40 is pool data that decodes as ldr. Not established: any real use of this value as an address; the cited function was decoded from its entry only, and no whole-image scan for other loads of the value was done.",
         "auto": {
           "domain": "9R"
         }
@@ -9644,7 +9644,7 @@
         "page": "0xf7f44000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xf7f4462b is the word at 0x63746bbc (bytes 2b 46 f4 f7), which is code: `mov r3,r5` at 0x63746bbc then the first half of the BL at 0x63746bbe to 0x6373b6cc. Phase 0 reads it via a capstone-decoded `ldr r3,[pc,#0x1ec]` at 0x637469cc in the function at 0x637462d8. 0x637469cc lies in a run of PIC-offset-like data words (0x00794b17, 0x00794b7b, 0x00794b84 at 0x637469c8/0x637469cc/0x637469d0), so that ldr is capstone decoding data and 0xf7f4462b is plain code bytes. Not established: any real use of this value as an address; the cited function was decoded from its entry only, and no whole-image scan for other loads of the value was done.",
         "auto": {
           "domain": "9R"
         }
