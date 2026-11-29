@@ -31,6 +31,7 @@ records = [
   "E2743",
   "E9001-E9006",
   "E2741",
+  "E2744",
 ]
 deep_reviewed = [
   "E0001-E0008",
@@ -690,6 +691,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "583 exported Thumb-2 leaf functions have a complete local contract derived by the E1966 engine and replayed under Unicorn with no mismatch: 256 of 2,997 exported addresses of libmpr.so and 327 of 1,851 of libObj.so. PT_LOAD segments are mapped at their link-time addresses, each exported FUNC symbol (st_value bit 0 set for all 3,020 + 1,853) is its own entry witness, and functions whose literal words or code are dynamic relocation targets (both libraries carry DT_TEXTREL) or that read PC as a value are rejected, so each contract is independent of the load base. 587 export items and 583 function rows move LOCATED to SPEC_READY."
 evidence = ["E2743"]
+
+[[claim]]
+id = "C1244"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Of libmpr.so's 289 imports that no ELF file in the nflasha15, nflasha7 and nflasha3 trees defines, 281 have direct Thumb BLX callers of their PLT stubs and six have none, no data relocation and a name found only in libmpr.so (ff4_l_vuplay_del_iseg, ff4_l_vuplay_del_mseg, ff4_l_vurec_del_media_segment, ff4_l_vurec_del_segment, mbpClearStreamArea, mbpSetStreamArea). The three XavcMultiplexFilter stubs graded dead in E0795 are called from one unexported function 0x59a33c..0x59a3f4 that has no branch, data-word or R_ARM_RELATIVE reference."
+evidence = ["E2744", "E0795:a6400-libmpr"]
 
 [[frontier]]
 id = "F01"
