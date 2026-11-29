@@ -775,7 +775,8 @@
         "C275",
         "C277",
         "C279",
-        "C280"
+        "C280",
+        "C293"
       ],
       "inactive_claims": []
     },
@@ -824,7 +825,8 @@
         "C238",
         "C242",
         "C246",
-        "C281"
+        "C281",
+        "C292"
       ],
       "inactive_claims": []
     },
@@ -2580,7 +2582,10 @@
         "C399",
         "C400",
         "C401",
-        "C402"
+        "C402",
+        "C410",
+        "C411",
+        "C412"
       ],
       "inactive_claims": [
         "R06",
@@ -17838,6 +17843,47 @@
         "status": "verified-offline"
       }
     ],
+    "E2179": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C292",
+        "file": "2179-avcam-capture-coefficient-history-and-retained-state.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C410",
+        "file": "2179-avcam-capture-coefficient-history-and-retained-state.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2180": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C293",
+        "file": "2180-avcam-signed-color-endpoints-and-hybrid-reciprocal-gains.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C411",
+        "file": "2180-avcam-signed-color-endpoints-and-hybrid-reciprocal-gains.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2181": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C412",
+        "file": "2181-avcam-still-jpeg-target-dimension-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -22597,6 +22643,17 @@
     ],
     "2171-avcam-yc-four-channel-bank-conversions.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2179-avcam-capture-coefficient-history-and-retained-state.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2180-avcam-signed-color-endpoints-and-hybrid-reciprocal-gains.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2181-avcam-still-jpeg-target-dimension-selection.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
