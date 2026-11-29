@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 418 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 420 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -444,6 +444,8 @@ Current knowledge:
 - **C309** `OFFLINE` The Astra distortion entry reports its source and routine label, returns on disabled or zero-count empty-list inputs and passes the selector byte to its original geometry lookup on enabled records. ([E2078](../evidence/2078-avcam-astra-distortion-entry-and-selector.md))
 - **C310** `OFFLINE` An original YC coefficient routine translates encoded coordinates through a stock table and interpolates the output. The replay exercises all low-byte inputs in each position and checks the caller-visible stack argument. ([E2079](../evidence/2079-avcam-yc-table-coordinate-coefficient-interpolation.md))
 - **C311** `OFFLINE` The original panorama traversal accepts positive rounded origins in bounded fixtures and excludes occupied windows. Its finalized score retains 65536 and clips at signed 32-bit maximum. ([E2080](../evidence/2080-avcam-panorama-score-saturation-and-mask-exclusion.md))
+- **C305** `OFFLINE` The underwater, VOLPF and vignetting-prevention settings have independent saved words. Their marker-one direct checkers produce distinct signed saved-word reports and the three stock table markers are zero. ([E2074](../evidence/2074-avcam-image-look-preference-reports.md))
+- **C312** `OFFLINE` Separate original autofocus setting writers and marker-one checkers establish the stored fields and the exact first local reports. Each packaged table flag is independently checked. ([E2081](../evidence/2081-avcam-autofocus-control-preference-reports.md))
 
 Do not rely on:
 
@@ -465,7 +467,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (418 files)
+## Record index (420 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -883,9 +885,11 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2071](../evidence/2071-avcam-panorama-window-winners-and-tie-breaking.md) |  | Panorama scored-window winner selection |  | Run with Unicorn 2.1.4 and the same two stock extractions. For membership, use Capstone 5.0.7 and the corrected image-matched index. Trailing references are optional. Pass an E2069/E2070 integration revision to check the |
 | [E2072](../evidence/2072-avcam-high-speed-recording-time-and-mode-preferences.md) |  | Native recording time and mode preference diagnostics |  |  |
 | [E2073](../evidence/2073-avcam-yc-signed-interpolation-and-capture-adapter.md) |  | YC CaptureAfterDev interpolation adapter and signed coefficient leaf |  |  |
+| [E2074](../evidence/2074-avcam-image-look-preference-reports.md) |  | Native still-photo image-look preference diagnostics |  |  |
 | [E2076](../evidence/2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md) |  | Frame distortion fallback and geometry record copy |  | \| Function \| Corrected size \| Native result \| / Two original extractions reproduced receipt SHA-256 `a54cdd98708cfe419da22b31c1088b1a4249122a2ac6e84190417506e85eaa14`. Membership checks the corrected function denominator, the stock instruction and table identities and |
 | [E2077](../evidence/2077-avcam-distortion-fallback-object-iteration.md) |  | Native distortion fallback empty return and occupied object boundary |  | The corrected stock index contains an exact 200-byte S9R prologue at |
 | [E2078](../evidence/2078-avcam-astra-distortion-entry-and-selector.md) |  | Astra distortion report and empty-record return |  | The stock ILCE-6400 v2.00 ORIL image has 16,674,456 bytes at base `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index places exact 1,124-byte entry `0x63b087d8 / Save both scripts under `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Trailing references add prior-credit checks. |
 | [E2079](../evidence/2079-avcam-yc-table-coordinate-coefficient-interpolation.md) |  | YC capture coefficient conversion and interpolation |  | The corrected 58,144-function S9R index contains an 88-byte Thumb prologue at `0x6397feec`. The original E1959 capture continuation `0x639809f8` calls it at `0x63981290`. Immediately before that BL, the original loads ha / Use Capstone 5.0.7 and Unicorn 2.1.4. From the repository root, save the verifier and membership Python blocks as `verify.py` and `membership.py` in `PACKET`. Supply the two stock extractions and a corrected image-matche |
 | [E2080](../evidence/2080-avcam-panorama-score-saturation-and-mask-exclusion.md) |  | Panorama positive origins, occupancy and score limits |  |  |
+| [E2081](../evidence/2081-avcam-autofocus-control-preference-reports.md) |  | Native focus preference storage and terminal diagnostics |  | Each primary table row has its exact odd Thumb pointers and flag word zero, also checked in the corrected SQLite index. Its separate six-byte policy row at `0x63f8683e + 6*(id-0x4000)` contains the little-endian ID follo / Use Unicorn 2.1.4 and Capstone 5.0.7. Save the Python blocks as `verify.py` and `membership.py` in `PACKET`. Run from the repository root and use a corrected index built from this stock image with `python -m tools.resear |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

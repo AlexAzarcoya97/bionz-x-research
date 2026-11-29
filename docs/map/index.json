@@ -2402,7 +2402,9 @@
         "C308",
         "C309",
         "C310",
-        "C311"
+        "C311",
+        "C305",
+        "C312"
       ],
       "inactive_claims": [
         "R06",
@@ -16287,6 +16289,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2074": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C305",
+        "file": "2074-avcam-image-look-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2076": [
       {
         "area": "imaging-pipeline",
@@ -16364,6 +16375,15 @@
         "kind": "claim",
         "id": "C311",
         "file": "2080-avcam-panorama-score-saturation-and-mask-exclusion.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2081": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C312",
+        "file": "2081-avcam-autofocus-control-preference-reports.md",
         "status": "verified-offline"
       }
     ],
@@ -20771,6 +20791,9 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "2074-avcam-image-look-preference-reports.md": [
+      "qemu-a6400"
+    ],
     "2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md": [
       "imaging-pipeline",
       "qemu-a6400"
@@ -20789,6 +20812,9 @@
     ],
     "2080-avcam-panorama-score-saturation-and-mask-exclusion.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2081-avcam-autofocus-control-preference-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

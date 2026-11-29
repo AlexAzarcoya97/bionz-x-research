@@ -406,6 +406,8 @@ records = [
   "E2078",
   "E2079",
   "E2080",
+  "E2074",
+  "E2081",
 ]
 
 [[entity]]
@@ -2716,6 +2718,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original panorama traversal accepts positive rounded origins in bounded fixtures and excludes occupied windows. Its finalized score retains 65536 and clips at signed 32-bit maximum."
 evidence = ["E2080"]
+
+[[claim]]
+id = "C305"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The underwater, VOLPF and vignetting-prevention settings have independent saved words. Their marker-one direct checkers produce distinct signed saved-word reports and the three stock table markers are zero."
+evidence = ["E2074"]
+
+[[claim]]
+id = "C312"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Separate original autofocus setting writers and marker-one checkers establish the stored fields and the exact first local reports. Each packaged table flag is independently checked."
+evidence = ["E2081"]
 
 [[frontier]]
 id = "F01"
