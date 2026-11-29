@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 244 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 247 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -88,6 +88,7 @@ Current knowledge:
 - **C254** `OFFLINE` Three original functions rescale paired coefficients, interleave color lanes, and initialize a local color record. Both source extractions reproduce their native returns. ([E2141](../evidence/2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md))
 - **C258** `OFFLINE` The original color calculation selects three signed coefficients from a local table, combines three channels and clamps the result. Two separate scalar routines reproduce the capped and rounded Q12 ratios. ([E2145](../evidence/2145-avcam-color-dot-product-and-two-q12-ratios.md))
 - **C260** `OFFLINE` Two original routines publish coefficient-limit bits while preserving unrelated seed bits. A third initializes the mode-four coefficient record. The original reads, writes and returns are verified. ([E2147](../evidence/2147-avcam-coefficient-limit-flags-and-mode-four-record.md))
+- **C263** `OFFLINE` The two-axis calibration routine publishes six halfwords and selects nine combinations of threshold classes. The stock reference calculation, positive-divisor Q18 ratio and Q16 adjustment have independent arithmetic receipts. ([E2150](../evidence/2150-avcam-two-axis-color-calibration-and-fixed-point-conversions.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -213,6 +214,7 @@ Current knowledge:
 - **C253** `OFFLINE` A geometry caller selects an eleven-byte output record. The original builder fills every byte across its mode branches and preserves the measured integer narrowing and store order. ([E2140](../evidence/2140-avcam-geometry-mode-and-eleven-byte-output-record.md))
 - **C255** `OFFLINE` The stock class selector maps a mode and variant to a geometry class. The bitmap builder initializes sixteen slots and enumerates selected source bits on its ordinary prepared-record paths. ([E2142](../evidence/2142-avcam-photographic-geometry-class-and-bitmap-record.md))
 - **C261** `OFFLINE` The original coordinate-pair preparation reproduces inactive, cached and scaled shape paths. Its sibling verifies when a cached reference is published and which mode changes the local latch. ([E2148](../evidence/2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md))
+- **C264** `OFFLINE` The original coordinate-pair producer completes additional shape branches and reaches the shape-nine producer boundary. A separate original crop routine clamps its dimensions and packs the first consumer arguments. ([E2151](../evidence/2151-avcam-additional-coordinate-shapes-and-crop-argument-packing.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -355,6 +357,7 @@ Current knowledge:
 
 - **C51** `OFFLINE` For selector 2, the original PROXYPin report forwards four unsigned halfwords in the observed order. The 24 runs also distinguish the adjacent recording report and the bypass paths. ([E1869](../evidence/1869-avcam-proxy-geometry-report.md))
 - **C76** `OFFLINE` Thirty-three native windows verify face report operands, the local human-body count, the expiry comparison and the proxy-image selector. These extend the existing DRT, CompFace and PROXYPin evidence. ([E1923](../evidence/1923-avcam-face-count-and-proxy-report-fields.md))
+- **C265** `OFFLINE` The stock candidate-count function reads six aligned words and applies signed shifts and 32-bit arithmetic. Two distinct records, a shared input and the original caller adapter reproduce the measured returns. ([E2152](../evidence/2152-avcam-subject-candidate-count-arithmetic.md))
 
 ### <a id="img-aligned-rectangles"></a>Aligned image rectangle records
 
@@ -495,7 +498,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (244 files)
+## Record index (247 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -744,4 +747,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2147](../evidence/2147-avcam-coefficient-limit-flags-and-mode-four-record.md) |  | Color coefficient flag updates and record initialization |  | Use Capstone and Unicorn, the corrected first-party SQLite index, and two local original stock extractions. Both inputs are 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a6524 |
 | [E2148](../evidence/2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md) |  | Photographic reference pair publication |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save the two Python fences in `PACKET`. Run from the repository root with two independent ILCE-6400 v2.00 original extractions and the corrected image-matched av-cam SQLite index. Me |
 | [E2149](../evidence/2149-avcam-panorama-subtype-gates-and-local-result-selection.md) |  | Panorama sweep subtype gates and status selection |  | Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function index. Save the two Python fences in `PACKET` and run the following from the repository root. |
+| [E2150](../evidence/2150-avcam-two-axis-color-calibration-and-fixed-point-conversions.md) |  | Two-axis color calibration and fixed-point helpers |  | Use Capstone, Unicorn, the corrected av-cam SQLite index and two local original extractions. Both inputs are 16,674,456 bytes at base `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba3 |
+| [E2151](../evidence/2151-avcam-additional-coordinate-shapes-and-crop-argument-packing.md) |  | Photographic indexed pairs and bounded crop argument packing |  | Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Save the two Python fences in `PACKET`. Supply two independent ILCE-6400 v2.00 stock extractions and corrected image-matched av-cam SQLite index. Membership  |
+| [E2152](../evidence/2152-avcam-subject-candidate-count-arithmetic.md) |  | DRT candidate-count arithmetic |  | The call at `0x63b238e0` in the reported owner `0x63b23884` passes one record to the adapter at `0x63dae226`. Its native tail branch at `0x63dae22e` passes pointers to fields at record offsets `+0x18` and `+8`. A separat / Use the ILCE-6400 v2.00 ORIL stock image at `0x635c6000`, 16,674,456 bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Use the corrected image-matched SQLite index described in E1923, obs |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

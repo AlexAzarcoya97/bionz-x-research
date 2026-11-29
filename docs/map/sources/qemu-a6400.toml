@@ -480,6 +480,9 @@ records = [
   "E2146",
   "E2149",
   "E2155",
+  "E2150",
+  "E2151",
+  "E2152",
 ]
 
 [[entity]]
@@ -3287,6 +3290,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A read-only merge audit reconciles previously verified S9R photographic function grades and restores the E2056 admission summaries on two panorama tags. The fixed inventory and the later E2149 evidence remain intact."
 evidence = ["E2155"]
+
+[[claim]]
+id = "C381"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The two-axis calibration routine publishes six halfwords and selects nine combinations of threshold classes. The stock reference calculation, positive-divisor Q18 ratio and Q16 adjustment have independent arithmetic receipts."
+evidence = ["E2150"]
+
+[[claim]]
+id = "C382"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original coordinate-pair producer completes additional shape branches and reaches the shape-nine producer boundary. A separate original crop routine clamps its dimensions and packs the first consumer arguments."
+evidence = ["E2151"]
+
+[[claim]]
+id = "C383"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock candidate-count function reads six aligned words and applies signed shifts and 32-bit arithmetic. Two distinct records, a shared input and the original caller adapter reproduce the measured returns."
+evidence = ["E2152"]
 
 [[frontier]]
 id = "F01"

@@ -767,7 +767,8 @@
         "C252",
         "C254",
         "C258",
-        "C260"
+        "C260",
+        "C263"
       ],
       "inactive_claims": []
     },
@@ -903,7 +904,8 @@
         "C249",
         "C253",
         "C255",
-        "C261"
+        "C261",
+        "C264"
       ],
       "inactive_claims": []
     },
@@ -1068,7 +1070,8 @@
       "anchor": "imaging-pipeline.md#img-proxy-geometry-report",
       "active_claims": [
         "C51",
-        "C76"
+        "C76",
+        "C265"
       ],
       "inactive_claims": []
     },
@@ -2525,7 +2528,10 @@
         "C379",
         "C377",
         "C380",
-        "C386"
+        "C386",
+        "C381",
+        "C382",
+        "C383"
       ],
       "inactive_claims": [
         "R06",
@@ -17438,6 +17444,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2150": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C263",
+        "file": "2150-avcam-two-axis-color-calibration-and-fixed-point-conversions.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C381",
+        "file": "2150-avcam-two-axis-color-calibration-and-fixed-point-conversions.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2151": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C264",
+        "file": "2151-avcam-additional-coordinate-shapes-and-crop-argument-packing.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C382",
+        "file": "2151-avcam-additional-coordinate-shapes-and-crop-argument-packing.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2152": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C265",
+        "file": "2152-avcam-subject-candidate-count-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C383",
+        "file": "2152-avcam-subject-candidate-count-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2155": [
       {
         "area": "qemu-a6400",
@@ -22118,6 +22172,18 @@
       "qemu-a6400"
     ],
     "2149-avcam-panorama-subtype-gates-and-local-result-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2150-avcam-two-axis-color-calibration-and-fixed-point-conversions.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2151-avcam-additional-coordinate-shapes-and-crop-argument-packing.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2152-avcam-subject-candidate-count-arithmetic.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
