@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 359 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 360 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -110,6 +110,7 @@ Current knowledge:
 - **C319** `OFFLINE` The original packed coefficient coordinator returns through both selector banks. Equal knots, reversed spans, and wrapped arithmetic are verified for the associated scalar interpolator. ([E2206](../evidence/2206-avcam-complete-packed-interpolation-and-coefficient-selection.md))
 - **C387** `OFFLINE` The color initializer links local calibration records and writes fixed-point unity, scaled coefficient bytes and seven source coefficients. ([E2274](../evidence/2274-avcam-optical-color-coefficient-records.md))
 - **C393** `OFFLINE` The packed color interpolator independently resolves each 16-bit lane, including equal and reversed endpoints, extrapolation, round control and wrapped arithmetic. ([E2280](../evidence/2280-avcam-complete-packed-color-endpoint-pairs.md))
+- **C396** `OFFLINE` Two original weighted white-balance averages use distinct stock sample rows. A four-slot history update consumes their packed lanes. ([E2283](../evidence/2283-avcam-white-balance-weighted-pairs-and-history.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -643,7 +644,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (359 files)
+## Record index (360 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1007,4 +1008,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2279](../evidence/2279-avcam-optical-fit-indexed-sample-readers.md) |  | Optical fit coordinate and response sample readers |  | Save both Python blocks together in `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row SQLite index. The original ILCE-6400 v2.00 ORIL image is 16,6 |
 | [E2280](../evidence/2280-avcam-complete-packed-color-endpoint-pairs.md) |  | Complete packed color endpoint pairs |  | Use Python assertions, Capstone, Unicorn and the corrected 58,144-row index. Save both scripts under PACKET. Both stock ILCE-6400 v2.00 ORIL extractions contain 16,674,456 bytes at base `0x635c6000` with SHA-256 `90d515c |
 | [E2281](../evidence/2281-avcam-astra-crop-selector-and-flow-label.md) |  | Original ASTRA crop selector and processing-flow label |  | The stock ILCE-6400 v2.00 ORIL contains two canonical formats for the case-sensitive S2C tag `ASTRA`. Neither generic xref is resolved in the corrected index. The original PC-relative load/add pairs resolve both format a / Extract both Python blocks into `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched 58,144-row SQLite index. Both stock ILCE-6400 v2.00 images a |
+| [E2283](../evidence/2283-avcam-white-balance-weighted-pairs-and-history.md) |  | White-balance sample averages and Q16 history update |  | Two indexed stock ILCE-6400 v2.00 routines compute a packed pair of weighted sample means. Their common caller separates the four resulting lanes and passes each into the same third numerical routine. The corrected S9R i / \| Native entry \| Corrected index size \| Verified operation \| |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
