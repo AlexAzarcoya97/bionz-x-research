@@ -1017,7 +1017,8 @@
         "C348",
         "C350",
         "C354",
-        "C363"
+        "C363",
+        "C366"
       ],
       "inactive_claims": []
     },
@@ -2755,7 +2756,8 @@
         "C478",
         "C481",
         "C483",
-        "C482"
+        "C482",
+        "C484"
       ],
       "inactive_claims": [
         "R06",
@@ -19178,6 +19180,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2253": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C366",
+        "file": "2253-avcam-split-image-size-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C484",
+        "file": "2253-avcam-split-image-size-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24256,6 +24274,10 @@
       "qemu-a6400"
     ],
     "2252-avcam-local-fall-detection-preference.md": [
+      "qemu-a6400"
+    ],
+    "2253-avcam-split-image-size-selection.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [
