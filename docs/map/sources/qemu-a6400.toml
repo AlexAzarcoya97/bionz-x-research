@@ -652,6 +652,9 @@ records = [
   "E2311",
   "E2312",
   "E2313",
+  "E2314",
+  "E2315",
+  "E2317",
 ]
 
 [[entity]]
@@ -4614,6 +4617,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The still-JPEG quantizer derives a target size from supported image dimensions and adjusts its state against the measured size."
 evidence = ["E2313"]
+
+[[claim]]
+id = "C545"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two movie autofocus methods compare a numeric observation with an age-dependent margin. Their shared reducer applies up to two separately rounded three-quarter steps."
+evidence = ["E2314"]
+
+[[claim]]
+id = "C546"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Paired color and scalar white-balance histories insert new Q16 samples and divide by the byte-width weight total. When that total wraps to zero, the original inserted head is retained."
+evidence = ["E2315"]
+
+[[claim]]
+id = "C548"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The EC tone-curve routine performs a forward lookup, log-domain adjustment and inverse lookup. An override restores the input in the result record while the return register retains the computed value."
+evidence = ["E2317"]
 
 [[frontier]]
 id = "F01"
