@@ -310,6 +310,7 @@ snapshot or its recorded test count.
 | [E2063](2063-avcam-manual-and-long-flash-preference-reports.md) | 2026-11-29 | Local photographic flash preference diagnostics |
 | [E2064](2064-avcam-macro-manual-focus-and-assist-preferences.md) | 2026-11-29 | Native focus interaction preference diagnostics |
 | [E2065](2065-avcam-component-staging-and-gain-arithmetic.md) | 2026-11-29 | Component-record transfers and fixed-point gain |
+| [E2066](2066-avcam-capture-and-scene-preference-reports.md) | 2026-11-29 | Capture and scene preference diagnostics |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

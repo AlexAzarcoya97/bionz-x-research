@@ -393,6 +393,7 @@ records = [
   "E2062",
   "E2064",
   "E2065",
+  "E2066",
 ]
 
 [[entity]]
@@ -2612,6 +2613,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three stock routines implement halfword fan-out, rounded gain and conditional component-record stores. Two original callback-table entries lead to the measured routines. The owning imaging subsystem remains unidentified."
 evidence = ["E2065"]
+
+[[claim]]
+id = "C297"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six original photographic preference writers use separate words. All 720 writer permutations preserve their independent settings, and the stock formatter reproduces each full-word mismatch report."
+evidence = ["E2066"]
 
 [[frontier]]
 id = "F01"

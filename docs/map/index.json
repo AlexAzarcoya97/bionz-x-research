@@ -2380,7 +2380,8 @@
         "C294",
         "C293",
         "C295",
-        "C296"
+        "C296",
+        "C297"
       ],
       "inactive_claims": [
         "R06",
@@ -16165,6 +16166,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2066": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C297",
+        "file": "2066-avcam-capture-and-scene-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20539,6 +20549,9 @@
       "qemu-a6400"
     ],
     "2065-avcam-component-staging-and-gain-arithmetic.md": [
+      "qemu-a6400"
+    ],
+    "2066-avcam-capture-and-scene-preference-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
