@@ -3692,8 +3692,8 @@
       {
         "tag": "hsrec_time",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetHSmovieRecTime (0x4002) compares u32 at 0x64407d58 with u8 at message+0x08 at 0x63bd6834. Equality branches to 0x63bd6848. With marker 1, mismatch reaches the original logger with format 0x63f7d2f4, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetHSmovieRecTime (0x4002) compares u32 at 0x64407d58 with u8 at message+0x08 at 0x63bd6834. Equality branches to 0x63bd6848. With marker 1, mismatch reaches the original logger with format 0x63f7d2f4, and old/requested in r2/r3. (E0771) The original quiet writer zero-extends the preference byte into word 0x64407d58. Direct full marker 1 compares the saved word with the unsigned request byte. Mismatch takes the terminal stock diagnostic with signed saved decimal and nonnegative request decimal at its first formatted handoff. (E2072)",
         "auto": {
           "domain": "9R"
         }
@@ -4025,8 +4025,8 @@
       {
         "tag": "movrec_mode_req",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetMovieRecMode (0x40b0) compares u32 at 0x64407d54 with u8 at message+0x08 at 0x63bd9094. Equality branches to 0x63bd90a8. With marker 1, mismatch reaches the original logger with format 0x63f80a20, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetMovieRecMode (0x40b0) compares u32 at 0x64407d54 with u8 at message+0x08 at 0x63bd9094. Equality branches to 0x63bd90a8. With marker 1, mismatch reaches the original logger with format 0x63f80a20, and old/requested in r2/r3. (E0771) The original quiet writer zero-extends the preference byte into word 0x64407d54. Direct full marker 1 compares the saved word with the unsigned request byte. Mismatch takes the terminal stock diagnostic with signed saved decimal and nonnegative request decimal at its first formatted handoff. (E2072)",
         "auto": {
           "domain": "9R"
         }

@@ -398,6 +398,7 @@ records = [
   "E2068",
   "E2069",
   "E2070",
+  "E2072",
 ]
 
 [[entity]]
@@ -2652,6 +2653,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original YDET entry initializes forty count words and passes their address to its provider. Two local zero tests return after the first nonzero word or byte. The provider output and enclosing return remain open."
 evidence = ["E2070"]
+
+[[claim]]
+id = "C303"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "High-speed recording time and movie recording mode have separate saved words. Their original writers and marker-one checkers preserve values and produce distinct complete reports."
+evidence = ["E2072"]
 
 [[frontier]]
 id = "F01"
