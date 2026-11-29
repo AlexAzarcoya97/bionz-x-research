@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 661 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 663 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -678,6 +678,8 @@ Current knowledge:
 - **C539** `OFFLINE` A stock raw-capture routine selects one of two reference paths at exposure code 5607 and writes a scale-normalized unsigned quotient. ([E2308](../evidence/2308-avcam-capture-exposure-threshold-ratio.md))
 - **C540** `OFFLINE` Eight documented selector values select a lane of exposure coefficients. The stock weights produce a weighted value and the fixed-selector adapter copies the unweighted result to both output fields. ([E2309](../evidence/2309-avcam-eight-lane-exposure-coefficient-publication.md))
 - **C541** `OFFLINE` The color-matrix preparation copies nine matrix halfwords and computes three capped reciprocal gains. Selector one replaces the computed gains and their three input values with fixed values. ([E2310](../evidence/2310-avcam-color-matrix-reciprocal-gain-preparation.md))
+- **C542** `OFFLINE` Two contrast-autofocus routines select a direction from a signed sample and add two observation words from the active measurement record. ([E2311](../evidence/2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md))
+- **C543** `OFFLINE` The white-balance calculation combines two weighted sample pairs with a four-lane history and reduces the result to output bytes. ([E2312](../evidence/2312-avcam-white-balance-history-and-q8-reduction.md))
 
 Do not rely on:
 
@@ -712,7 +714,7 @@ Do not rely on:
 - ~~With the powered a7 III frames the boot reaches ModeNtfy, logs OFF Err, keeps the YUV layer off and goes quiet; what the application waits for before it turns on the view is not known (first check: whether the CPU sends sub-micro slot A, which on the ILCE-7C needed evsel frame events).~~ **C918** `RETRACTED` ([E0792](../evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)); see C919: With the powered a7 III frames the firmware draws the stock first-boot Language screen on the OSD (VPH channel 53, 640x480 RGBA4444 buffers at PA 0x22A80000 and 0x22B16000) and waits for a key; without frames the same buffers stay transparent. SIO channel 3 carries CPU slot A (0x21), 0x61 and 0x31 frames, all answered by the replay. *Note: E0793: after ModeNtfy the stock first-boot Language screen is on the OSD and the application waits for a key; the CPU does send slot A.*
 - ~~The first-boot wizard after the Language screen (privacy notice, area, date and time) has not been completed in QEMU, so the a7 III shooting screen and its live-view (YUV) path are not yet reached.~~ **C921** `RETRACTED` ([E0793](../evidence/0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md)); see C922: With the powered a7 III frames and REAR_CONTROLS=1, HMP sendkey completes the stock first-boot wizard (Language, Privacy Notice, Set Area/Date/Time, Area Setting, Date/Time Setup and editor, a PlayMemories screen, a 'latest software version' notice reading Ver. 0.00) to the shooting screen (P, NO CARD, SteadyShot OFF) in 6/6 boots; left/right, MENU (opens Quality/Image Size1) and PLAY ('No memory card inserted. Slot 1') work, a 1 s hold auto-repeats on value screens, and settings do not persist across boots (fresh overlay). VPH channel 51 (YUV) stays unprogrammed on the shooting screen. *Note: E0794: HMP sendkey completes the stock wizard to the P shooting screen in 6/6 boots.*
 
-## Record index (661 files)
+## Record index (663 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1361,6 +1363,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2308](../evidence/2308-avcam-capture-exposure-threshold-ratio.md) |  | Raw-capture exposure reference and quotient |  | The corrected 58,144-function index and frozen Git refs `34fad715` and / for mode,code,stride,pair,baseline,correction in product( |
 | [E2309](../evidence/2309-avcam-eight-lane-exposure-coefficient-publication.md) |  | Eight-lane exposure coefficient publication |  | Save the two Python blocks together in `PACKET`. Run from the repository root with assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Each independent stock ILCE-6400 v2.00 extracti |
 | [E2310](../evidence/2310-avcam-color-matrix-reciprocal-gain-preparation.md) |  | Color-matrix reciprocal gain preparation |  | color-correction chain. The downstream matrix operations are established / The corrected 58,144-row index assigns this one exact entry to S9R. |
+| [E2311](../evidence/2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md) |  | Movie autofocus sign fallback and observation sum |  | Save both script fences together in `PACKET`. Use Python with assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Run from the repository root. Both independent ILCE-6400 v2.00 stock |
+| [E2312](../evidence/2312-avcam-white-balance-history-and-q8-reduction.md) |  | Weighted white-balance history reduction |  | assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected |
 | [E2701](../evidence/2701-avcam-sysv-ccnr-cmp-fill-replays.md) | 2026-11-29 | Sysv timing block, CCNR timeout report and cmp_fill result report |  |  |
 | [E2702](../evidence/2702-avcam-panorama-callback-full-replay.md) | 2026-11-29 | Panorama completion callbacks replayed from entry to return |  |  |
 | [E2703](../evidence/2703-avcam-memarea-debug-print-and-codec-diag-wrappers.md) | 2026-11-29 | MemAreaMSDebug YC/MiniRAW print functions and the CODEC_DIAG wrappers |  |  |

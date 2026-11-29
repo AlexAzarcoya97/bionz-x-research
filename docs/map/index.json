@@ -794,7 +794,8 @@
         "C393",
         "C396",
         "C400",
-        "C423"
+        "C423",
+        "C432"
       ],
       "inactive_claims": []
     },
@@ -890,7 +891,8 @@
         "C353",
         "C355",
         "C356",
-        "C364"
+        "C364",
+        "C431"
       ],
       "inactive_claims": []
     },
@@ -2891,7 +2893,9 @@
         "C538",
         "C539",
         "C540",
-        "C541"
+        "C541",
+        "C542",
+        "C543"
       ],
       "inactive_claims": [
         "R06",
@@ -20296,6 +20300,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2311": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C431",
+        "file": "2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C542",
+        "file": "2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2312": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C432",
+        "file": "2312-avcam-white-balance-history-and-q8-reduction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C543",
+        "file": "2312-avcam-white-balance-history-and-q8-reduction.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -25713,6 +25749,14 @@
       "qemu-a6400"
     ],
     "2310-avcam-color-matrix-reciprocal-gain-preparation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2312-avcam-white-balance-history-and-q8-reduction.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
