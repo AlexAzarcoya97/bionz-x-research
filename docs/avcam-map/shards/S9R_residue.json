@@ -1325,8 +1325,8 @@
       {
         "tag": "OVERMOD",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x63831254 (size 504, decoded from its push.w at 0x63831254; Phase 0 call edges show BL callers at 0x63d0e412 and 0x63d0e44e). In the branch entered by CMP r5,#2 at 0x638313b2, CMP r1,r2 at 0x638313b6 is followed by BEQ 0x638313fe and BHS 0x638313c6; on the lower-than path LDR r0,[pc,#0x88] at 0x638313bc (literal word 0x6caf8a at 0x63831448) and ADD r0,pc at 0x638313be resolve r0 to 0x63efc34c (\"LC: Lens: [OVERMOD]CamcurveDataError %d %d\") for the BL at 0x638313c0 to the print helper 0x6393ff0c. The sibling branch (CMP r5,#1) does the same with 0x63efc321 (\"LC: Lens: [OVERINF]CamcurveDataError %d %d\") at 0x6383137e/0x63831380/0x63831382. The string has no literal-pool word, MOVW/MOVT or other PIC ldr+add reference besides 0x638313bc/0x638313be found by a whole-image scan. Domain note: the strings carry the \"LC: Lens:\" prefix and the code multiplies 16-bit table entries (LDR r0,[r4,#0x1c] at 0x6383131a gives the base for the LDRH.W loads at 0x6383132c-0x63831338) and calls 0x635d9b28 (BL at 0x63831358), which reads as lens-curve interpolation but is not proven. Not established: what the tables and r5 modes represent, what %d %d print (r1/r2 are not reloaded between the CMP and the call), and the callers' purpose.",
         "auto": {
           "domain": "9R"
         }
@@ -1946,8 +1946,8 @@
       {
         "tag": "SETPIN",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x63a8e60e (size 90, decoded from push {r4,r5,r6,lr} at 0x63a8e60e). After LDR r1,[r0,#0x10] at 0x63a8e61e and CMP r1,#1 at 0x63a8e620, BNE 0x63a8e62e takes the path that calls the virtual method at [r3,#0x8c] with r1=0 (0x63a8e632/0x63a8e636) and then runs LDR r0,[pc,#0x24] at 0x63a8e638 (literal word 0x4d5e1d at 0x63a8e660), LDR r1,[pc,#0x28] at 0x63a8e63a (word 0x4d5e50 at 0x63a8e664), MOVS r2,#0x3a at 0x63a8e63c, ADD r0,pc at 0x63a8e63e and ADD r1,pc at 0x63a8e640. These resolve r0 to 0x63f6445f (\"[SFRS][DEBUG][SETPIN] YccOut(false): file=%s line=%d\"), r1 to 0x63f64494 (\"SystemCmdAsyncCmdSetPin.cpp\") and r2 to 0x3a (58) for the BL at 0x63a8e642 to 0x63c154f4 (stub log helper: push {r0-r3}; movs r0,#0; add sp,#0x10; bx lr). The CMP r1,#1 equal path branches over it to 0x63a8e646. Phase 0 call edges list no BL/B.W caller of 0x63a8e60e, and a whole-image search found no raw 32-bit word 0x63a8e60f; the string has no other literal-pool word or PIC pair found by a whole-image scan. Not established: what [r0+0x10] is, which command this handler belongs to, the meaning of YccOut, and who calls the function (indirect calls other than that raw-word search were not examined).",
         "auto": {
           "domain": "9R"
         }
@@ -2540,8 +2540,8 @@
       {
         "tag": "af_adjust_value_service",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x63bd8844 (size 116, decoded from push {r4,r5,r6,lr} at 0x63bd8844; no Phase 0 BL/B.W caller; a raw 32-bit word 0x63bd8845 exists at 0x64577b14, role not examined). It calls 0x63be0c7c (BL at 0x63bd884a) into r5, and when r6 (its second argument) equals 1 compares three fields of its input r4 with fields of r5: [r5+0x514] with byte [r4+8] (0x63bd8854-0x63bd885a), [r5+0x518] with [r4+9] (0x63bd886a-0x63bd8872) and [r5+0x523] with [r4+0x14] (0x63bd8882-0x63bd888a). The last mismatch path runs LDR r0,[pc,#0x20] at 0x63bd888e (literal word 0x3a7716 at 0x63bd88b0), LDR r1,[pc,#0x20] at 0x63bd8890 (word 0x3ada2c at 0x63bd88b4), ADD r0,pc at 0x63bd8892 and ADD r1,pc at 0x63bd8894, resolving r0 to 0x63f7ffac (\"FW: LiroSeq ParamCheckErr@%s[af_adjust_value_service] cur:%d req:%d\") and r1 to 0x63f862c4 (\"CheckSetAfAdjust\"), then POP.W at 0x63bd8896 and tail B.W 0x6393ff0c at 0x63bd889a (print helper). The two earlier mismatch paths use the sibling strings af_adjust_mode (0x63f7ff30, BL at 0x63bd8866) and af_adjust_value_user (0x63f7ff6b, BL at 0x63bd887e). Not established: the meaning of the three fields, what 0x63be0c7c returns, how cur/req (r2/r3 loaded by the compare sequence) map to the %d values for the tail call, and the caller.",
         "auto": {
           "domain": "9R"
         }
@@ -3143,8 +3143,8 @@
       {
         "tag": "ddl_jpeg_encode_sync",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x639f6108 (size 156, decoded from push {r4,r5,r6,lr} at 0x639f6108; no Phase 0 BL/B.W caller; a raw 32-bit word 0x639f6109 exists at 0x64556080, role not examined). It converts [r1+4], [r1+8] and [r1+0xc] with BL 0x63ab662c (0x639f610c-0x639f611e) and runs CMP r6,#0xa at 0x639f6124, BHI 0x639f6190, TBB [pc,r6] at 0x639f6128. The TBB table at 0x639f612c is bytes 06 0a 0e 12 15 19 1d 21 26 29 2f; entry 8 (0x26) targets 0x639f6178. There LDR r0,[pc,#0x20] at 0x639f6178 (literal word 0x5626a2 at 0x639f619c) and ADD r0,pc at 0x639f617a resolve r0 to 0x63f58820 (\"[ddl_jpeg_encode_sync] Not Support\"), then B 0x639f6172 reaches BL 0x63c154f4 (stub log helper: push {r0-r3}; movs r0,#0; add sp,#0x10; bx lr) and B 0x639f6190 returns 0. The same switch handles 0x63f587d6 (\"[ddl_jpeg_estimation] Not Support\", entry 3), 0x63f587f8 (\"[ddl_jpeg_encode_syncFirst] Not Support\", entry 7) and 0x63f58843 (\"[ddl_jpeg_decode_sync] Not Support\", entry 9: target 0x639f617e runs BL 0x639f6060 at 0x639f6180 and then falls through to 0x639f6184, so that entry both calls 0x639f6060 and logs the string); entries 0, 1, 2, 4, 5, 6 and 10 call 0x639f5bd0, 0x639f5c9c, 0x639f5ab4, 0x639f5930, 0x639f5fd0, 0x639f57ec and 0x639f5f28 respectively. A whole-image scan found no other literal-pool word or PIC pair referencing 0x63f58820. Not established: what selector value 8 means, what the dispatcher's argument block is, why this case is unsupported, and the caller.",
         "auto": {
           "domain": "9R"
         }
@@ -4124,8 +4124,8 @@
       {
         "tag": "parallax_calibration_drive",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x63bd86a4 (size 52, decoded from push {r4,r5,r6,lr} at 0x63bd86a4; no Phase 0 BL/B.W caller; a raw 32-bit word 0x63bd86a5 exists at 0x64577a84, role not examined). It calls 0x63be0c7c (BL at 0x63bd86aa); when r5 (its second argument) equals 1 (CMP at 0x63bd86ae, BNE 0x63bd86ce) it compares signed byte [r0+0x74f] with signed byte [r4+8] (LDRSB.W at 0x63bd86b2/0x63bd86b6, CMP at 0x63bd86ba, BEQ 0x63bd86ce). On mismatch LDR r0,[pc,#0x10] at 0x63bd86be (literal word 0x3a7679 at 0x63bd86d0), LDR r1,[pc,#0x10] at 0x63bd86c0 (word 0x3ad904 at 0x63bd86d4), ADD r0,pc at 0x63bd86c2 and ADD r1,pc at 0x63bd86c4 resolve r0 to 0x63f7fd3f (\"FW: LiroSeq ParamCheckErr@%s[parallax_calibration_drive] cur:%d req:%d\") and r1 to 0x63f85fcc (\"CheckSetParallaxCalibrationDrive\"), then POP.W at 0x63bd86c6 and tail B.W 0x6393ff0c at 0x63bd86ca (print helper); the match path returns at 0x63bd86ce. The nearby function 0x63bd8844 uses the same pattern with the af_adjust strings. A whole-image scan found no other literal-pool word or PIC pair referencing 0x63f7fd3f. Not established: which object 0x63be0c7c returns, what field [r0+0x74f] is, how cur/req map to the %d values (r2/r3 come from the LDRSB.W at 0x63bd86b2/0x63bd86b6 as left by the compare), and the caller.",
         "auto": {
           "domain": "9R"
         }
