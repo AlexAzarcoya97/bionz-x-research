@@ -973,7 +973,8 @@
         "C144",
         "C145",
         "C150",
-        "C155"
+        "C155",
+        "C157"
       ],
       "inactive_claims": []
     },
@@ -2352,7 +2353,10 @@
         "C271",
         "C272",
         "C273",
-        "C274"
+        "C274",
+        "C275",
+        "C276",
+        "C277"
       ],
       "inactive_claims": [
         "R06",
@@ -15897,6 +15901,40 @@
         "status": "verified-offline"
       }
     ],
+    "E2044": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C157",
+        "file": "2044-avcam-panorama-adjacent-row-endpoints.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C275",
+        "file": "2044-avcam-panorama-adjacent-row-endpoints.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2045": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C276",
+        "file": "2045-avcam-photographic-color-setting-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2046": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C277",
+        "file": "2046-avcam-photographic-scene-selection-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20199,6 +20237,16 @@
       "qemu-a6400"
     ],
     "2043-avcam-tc-setting-words-and-mode-report.md": [
+      "qemu-a6400"
+    ],
+    "2044-avcam-panorama-adjacent-row-endpoints.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2045-avcam-photographic-color-setting-reports.md": [
+      "qemu-a6400"
+    ],
+    "2046-avcam-photographic-scene-selection-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

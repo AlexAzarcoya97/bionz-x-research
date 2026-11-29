@@ -371,6 +371,9 @@ records = [
   "E2041",
   "E2042",
   "E2043",
+  "E2044",
+  "E2045",
+  "E2046",
 ]
 
 [[entity]]
@@ -2436,6 +2439,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The mode checker tests the mode word but prints the independently saved movie word if the comparison fails. Original writers can therefore produce a diagnostic whose displayed current and requested numbers are identical."
 evidence = ["E2043"]
+
+[[claim]]
+id = "C275"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original panorama pass adjusts adjacent row endpoints in either direction. The replay verifies signed averaging, two endpoint clipping limits and the ordered native halfword writes."
+evidence = ["E2044"]
+
+[[claim]]
+id = "C276"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original photographic color-setting writers store independent request bytes. The stock checkers preserve the full saved word and render the first local diagnostic in signed decimal."
+evidence = ["E2045"]
+
+[[claim]]
+id = "C277"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock scene writers store scene-selection values and a saturating counter. The original marker-gated checkers render the first differing full saved word as signed decimal."
+evidence = ["E2046"]
 
 [[frontier]]
 id = "F01"

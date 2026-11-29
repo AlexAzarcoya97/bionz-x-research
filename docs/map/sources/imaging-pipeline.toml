@@ -178,6 +178,7 @@ records = [
   "E2040",
   "E2041",
   "E2042",
+  "E2044",
 ]
 
 [[entity]]
@@ -1317,6 +1318,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "Two original helpers copy distinct word ranges into the panorama contribution table. Their rounded-extent parent retains the extent on a nonzero-origin return and clears its mask on the verified single-row path."
 evidence = ["E2042"]
+
+[[claim]]
+id = "C157"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The original panorama pass adjusts adjacent row endpoints in either direction. The replay verifies signed averaging, two endpoint clipping limits and the ordered native halfword writes."
+evidence = ["E2044"]
 
 [[frontier]]
 id = "F01"
