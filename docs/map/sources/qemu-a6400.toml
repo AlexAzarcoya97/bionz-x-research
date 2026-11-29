@@ -1340,6 +1340,7 @@ evidence = ["E1872"]
 [[claim]]
 [[claim]]
 [[claim]]
+[[claim]]
 id = "C210"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1383,6 +1384,18 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "ORIL entry(pre) (ARM 0x635c6044, Thumb body 0x635dc810) is called by liro.ko .init.text+0x440 in ARM with r0=0 after the service table is filled, and the caller discards the result. In 56 Unicorn runs over 14 fixtures, two register seeds and both LR parities, it returned r0=0x635c6058 with r4-r12 and SP preserved, at most 0x90 bytes of stack. Incoming r0-r3 are ignored. No CRE, message-service or arch_va_to_phys result changed its return value, device sequence or object creation, and a zero PA is programmed unchecked. In those runs its writes outside the stack went only to the phase record 0x64504130, the read-back word 0x6450413c, message buffers and the 0xF0102000, 0xF30A1000 and 0xF3400000 register pages. Every data-dependent branch outcome was reached. The two status polls have no timeout."
 evidence = ["E1912", "E1907", "E0765"]
+id = "C209"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "av-cam calls 33 liro.ko task, semaphore, event-flag, dispatch and CPU-lock services. 32 wrappers pass r0/r1; the twai_flg wrapper also passes r2/r3 and the stacked timeout. A multi-thread Unicorn replay on the av-cam records passes 217 checks and executes 2,376 of the 2,414 reachable liro.ko instructions; the other 38 are classified. It establishes return codes, object effects and stop boundaries. Timeouts become hwtimer_schedule_timeout(1000*tmo). The kernel accepts priorities 0..158 as SCHED_FIFO 0x9f-pri. A ter_tsk that runs through the scheduler hook leaves the hook-deferral counter at 1 until the task is created again. Nested dis_dsp/ena_dsp pairs do not count."
+evidence = ["E1910", "E1906"]
+
+[[claim]]
+id = "C210"
+entities = ["qemu.avcam-map", "qemu.handover"]
+status = "verified-offline"
+text = "The av-cam runtime work-DMA driver (pbl_dmac, units 0xF0102000/0xF0103000, 16 channels) takes a channel semaphore on open, programs +0x110 and a callback in set_func, writes {dst,src,ctrl} to +0x104/+0x100/+0x10c and sets +0x110 bit 0 in set_start, and reports busy as status 3 (+0x110 bit 0). IRQ 173+ch (14 channels) calls the callback with U+0x0c bit c. The synchronous channel-6 copy polls with no timeout. The driver issues no cache maintenance; client buffer maintenance is attributed only one call level deep."
+evidence = ["E1911", "E1907"]
 
 [[frontier]]
 id = "F01"
