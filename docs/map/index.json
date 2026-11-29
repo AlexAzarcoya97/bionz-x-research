@@ -2542,6 +2542,7 @@
         "C206",
         "C207",
         "C3001",
+        "C3002",
         "C131",
         "C132",
         "C133",
@@ -15111,6 +15112,13 @@
         "id": "C3001",
         "file": "1902-avcam-liro-forward-and-osal-boundaries.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3002",
+        "file": "1902-avcam-liro-forward-and-osal-boundaries.md",
+        "status": "verified-offline"
       }
     ],
     "E1903": [
@@ -15127,6 +15135,13 @@
         "id": "C3001",
         "file": "1903-avcam-frame-lock-trace-gate-and-forward-rows.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3002",
+        "file": "1903-avcam-frame-lock-trace-gate-and-forward-rows.md",
+        "status": "verified-offline"
       }
     ],
     "E1904": [
@@ -15141,6 +15156,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3001",
+        "file": "1904-avcam-setting-dispatch-boundaries.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3002",
         "file": "1904-avcam-setting-dispatch-boundaries.md",
         "status": "verified-offline"
       }
@@ -21334,6 +21356,22 @@
         "id": "C3001",
         "file": "3001-avcam-s1b-uipc-linked-command-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3002",
+        "file": "3001-avcam-s1b-uipc-linked-command-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3002": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3002",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E4000": [
@@ -26947,6 +26985,9 @@
       "qemu-a6400"
     ],
     "3001-avcam-s1b-uipc-linked-command-contracts.md": [
+      "qemu-a6400"
+    ],
+    "3002-avcam-s1b-liro-backup-command-closure.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
