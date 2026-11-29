@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 358 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 359 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -335,6 +335,7 @@ Current knowledge:
 - **C380** `OFFLINE` The spatial geometry calculation selects a count and a fixed-point ratio for each axis of an image. Its local ratio helper chooses whole-unit or fractional precision. ([E2267](../evidence/2267-avcam-spatial-axis-ratio-selection.md))
 - **C382** `OFFLINE` The paired-axis adapter checks the two axes in order. Its finalizer calculates endpoint and exponent fields, and a separate rectangle predicate compares five coordinates with inclusive bounds. ([E2269](../evidence/2269-avcam-paired-axis-endpoints-and-bounds.md))
 - **C388** `OFFLINE` The original still-image caller computes block sizes and selects the local arguments for its next operation. ([E2275](../evidence/2275-avcam-still-image-block-and-argument-preparation.md))
+- **C394** `OFFLINE` The two uppercase ASTRA reports independently select a crop value or the processing-flow label. The stock formatter reproduces both complete strings on the a6400. ([E2281](../evidence/2281-avcam-astra-crop-selector-and-flow-label.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -642,7 +643,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (358 files)
+## Record index (359 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1005,4 +1006,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2278](../evidence/2278-avcam-optical-fit-halfword-publication.md) |  | Optical-fit halfword publication |  | Save both scripts under PACKET. Run from the repository root with Python assertions, Unicorn, Capstone and the corrected 58,144-row SQLite index. The two original ILCE-6400 v2.00 stock ORIL extracts are 16,674,456 bytes  |
 | [E2279](../evidence/2279-avcam-optical-fit-indexed-sample-readers.md) |  | Optical fit coordinate and response sample readers |  | Save both Python blocks together in `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row SQLite index. The original ILCE-6400 v2.00 ORIL image is 16,6 |
 | [E2280](../evidence/2280-avcam-complete-packed-color-endpoint-pairs.md) |  | Complete packed color endpoint pairs |  | Use Python assertions, Capstone, Unicorn and the corrected 58,144-row index. Save both scripts under PACKET. Both stock ILCE-6400 v2.00 ORIL extractions contain 16,674,456 bytes at base `0x635c6000` with SHA-256 `90d515c |
+| [E2281](../evidence/2281-avcam-astra-crop-selector-and-flow-label.md) |  | Original ASTRA crop selector and processing-flow label |  | The stock ILCE-6400 v2.00 ORIL contains two canonical formats for the case-sensitive S2C tag `ASTRA`. Neither generic xref is resolved in the corrected index. The original PC-relative load/add pairs resolve both format a / Extract both Python blocks into `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched 58,144-row SQLite index. Both stock ILCE-6400 v2.00 images a |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
