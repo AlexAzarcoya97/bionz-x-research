@@ -2524,7 +2524,8 @@
         "C378",
         "C379",
         "C377",
-        "C380"
+        "C380",
+        "C386"
       ],
       "inactive_claims": [
         "R06",
@@ -17437,6 +17438,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2155": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C386",
+        "file": "2155-avcam-s9r-accounting-reconciliation.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -22109,6 +22119,9 @@
     ],
     "2149-avcam-panorama-subtype-gates-and-local-result-selection.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2155-avcam-s9r-accounting-reconciliation.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
