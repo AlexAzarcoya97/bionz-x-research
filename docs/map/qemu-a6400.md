@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 605 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 606 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -629,6 +629,7 @@ Current knowledge:
 - **C501** `OFFLINE` The panorama calculation rounds coordinates down to a unit, narrows the result to a halfword, and prepares residual extents on two axes. ([E2270](../evidence/2270-avcam-panorama-rectangle-floor-and-residual-alignment.md))
 - **C499** `OFFLINE` Three panorama callback tags use the original formatter for nonzero statuses and return quietly on zero. The formatter writes the full 32-bit result in eight lowercase hexadecimal digits. ([E2268](../evidence/2268-avcam-panorama-callback-status-formatting.md))
 - **C502** `OFFLINE` Two EXIF trailer writers traverse populated private face records and emit the verified fields for type zero. Four local helpers preserve the list sentinel and advance the cursor. ([E2271](../evidence/2271-avcam-exif-face-record-iteration.md))
+- **C505** `OFFLINE` The color initializer links local calibration records and writes fixed-point unity, scaled coefficient bytes and seven source coefficients. ([E2274](../evidence/2274-avcam-optical-color-coefficient-records.md))
 
 Do not rely on:
 
@@ -658,7 +659,7 @@ Do not rely on:
 - ~~After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body.~~ **C916** `RETRACTED` ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md)); see C917: Without sub-micro frames the full-option ILCE-7M3 4.04 boot powers itself off after DMP (ulogio LOGB: ActionReqPowerOff, OFF_BY_KEY, ALL OFF, Suspend; 2/2). The body's own frames are in its packaged nflasha5 WBI at PA 0x034323A4..0x03432524 (A/C/B, 0x11000 below the a6400 block, slot B TLV 0x03 hibernate); replayed powered (qemu_packaged_inputs --body ilce_7m3) the boot no longer powers off and logs media mount and ModeNtfy (2/2). av-cam 0x63770DF0 reads the link lines from Backup as strobe P0.8, request P2.5, release-lock P0.9, CS P5.14, S2REQ P7.15, exposure P1.2, SIO channel 3, the wiring the machine already models. *Note: E0792: the guest is not waiting; without sub-micro frames av-cam logs OFF_BY_KEY and suspends. The suspicion about the sub-micro power state was right.*
 - ~~With the powered a7 III frames the boot reaches ModeNtfy, logs OFF Err, keeps the YUV layer off and goes quiet; what the application waits for before it turns on the view is not known (first check: whether the CPU sends sub-micro slot A, which on the ILCE-7C needed evsel frame events).~~ **C918** `RETRACTED` ([E0792](../evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)); see C919: With the powered a7 III frames the firmware draws the stock first-boot Language screen on the OSD (VPH channel 53, 640x480 RGBA4444 buffers at PA 0x22A80000 and 0x22B16000) and waits for a key; without frames the same buffers stay transparent. SIO channel 3 carries CPU slot A (0x21), 0x61 and 0x31 frames, all answered by the replay. *Note: E0793: after ModeNtfy the stock first-boot Language screen is on the OSD and the application waits for a key; the CPU does send slot A.*
 
-## Record index (605 files)
+## Record index (606 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1269,3 +1270,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2269](../evidence/2269-avcam-paired-axis-endpoints-and-bounds.md) |  | Paired photographic axis endpoints and bounds |  | Save both Python fences together in `PACKET`. Use assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9) and the corrected 58,144-function SQLite index. Both independent stock ILCE-6400 v2.00 ORIL extract |
 | [E2270](../evidence/2270-avcam-panorama-rectangle-floor-and-residual-alignment.md) |  | Panorama rectangle floor and residual alignment |  | Run from the repository root with assertions enabled, Capstone and Unicorn, and the corrected 58,144-entry SQLite index. Both independent ILCE-6400 v2.00 stock ORIL extractions are 16,674,456 bytes at base 0x635c6000 wit |
 | [E2271](../evidence/2271-avcam-exif-face-record-iteration.md) |  | Populated EXIF face metadata trailers |  | Save both Python fences in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9), and the corrected 58,144-row SQLite index. Both stock ILCE-6400 v2.00 ORIL extractions are 16,674,456 bytes  |
+| [E2274](../evidence/2274-avcam-optical-color-coefficient-records.md) |  | Color calibration record initialization |  | The established E2145 color owner at `0x63acba68` calls stock Thumb entry `0x63ae4230` at BL `0x63acbab2`. The corrected first-party index assigns the exact 154-byte row to S9R and identifies six original BLs. The local  / Save the two Python listings together and use Python with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7, and the corrected 58,144-entry index. Both ILCE-6400 v2.00 stock images are 16,674,456 bytes at base `0x635c600 |

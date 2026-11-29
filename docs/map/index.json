@@ -789,7 +789,8 @@
         "C312",
         "C313",
         "C316",
-        "C319"
+        "C319",
+        "C387"
       ],
       "inactive_claims": []
     },
@@ -2788,7 +2789,8 @@
         "C500",
         "C501",
         "C499",
-        "C502"
+        "C502",
+        "C505"
       ],
       "inactive_claims": [
         "R06",
@@ -19476,6 +19478,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2274": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C387",
+        "file": "2274-avcam-optical-color-coefficient-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C505",
+        "file": "2274-avcam-optical-color-coefficient-records.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24620,6 +24638,10 @@
       "qemu-a6400"
     ],
     "2271-avcam-exif-face-record-iteration.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2274-avcam-optical-color-coefficient-records.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

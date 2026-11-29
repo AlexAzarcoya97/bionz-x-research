@@ -593,6 +593,7 @@ records = [
   "E2270",
   "E2268",
   "E2271",
+  "E2274",
 ]
 
 [[entity]]
@@ -4191,6 +4192,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two EXIF trailer writers traverse populated private face records and emit the verified fields for type zero. Four local helpers preserve the list sentinel and advance the cursor."
 evidence = ["E2271"]
+
+[[claim]]
+id = "C505"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The color initializer links local calibration records and writes fixed-point unity, scaled coefficient bytes and seven source coefficients."
+evidence = ["E2274"]
 
 [[frontier]]
 id = "F01"
