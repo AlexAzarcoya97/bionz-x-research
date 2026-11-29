@@ -17,6 +17,8 @@ The forward and inverse caller windows begin at the stock BL instructions `0x63a
 
 The wrapper pushes four words, clears its private word at SP+4, overwrites the low halfword with r0 and reloads the complete word into r0. The stock BL at `0x63d90372` transfers that operand to `0x635da098`. Direct entry and the forward caller's BL at `0x63ae5ce8` each verify ten inputs, including the full halfword range endpoints and dirty upper halves. Replay verifies the staged stack word and converter r0, then stops before the first converter instruction. The authenticated wrapper entry reaches its converter after 16 executed bytes. The corrected row includes the wrapper's subsequent return and adjacent short instruction sequences. The indexed extent is used for accounting, with credit limited to the original entry's demonstrated behavior. Converter behavior and physical image response remain open. The E2361 parent grades stay at DECOMPILED and LOCATED.
 
+[E2369](2369-avcam-color-scalar-conversion.md) follows the stock converter and wrapper to the original return of `0x00010001` when both rounded lanes are zero. Other lane pairs remain bounded at the first floating-point call. The wrapper retains DECOMPILED.
+
 ## Prior credit and reproduction
 
 All four function ledgers at both `db7386ce` and `e082153c` have neither exact entry. Manual address searches cover evidence, shard and map sources. E1837 and E2065 mention `0x63d90270` as an exclusive code-range endpoint. E2361 exercised that interpolator within its parent and checked its call operands. It stopped at `0x63d90366`. The new packet isolates the interpolator's returned 64-bit word and executes the packing entry to the next stock dependency. There are no tag, field, page or command transitions.
