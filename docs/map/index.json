@@ -1170,7 +1170,8 @@
         "C193",
         "C262",
         "C266",
-        "C283"
+        "C283",
+        "C383"
       ],
       "inactive_claims": []
     },
@@ -2782,7 +2783,8 @@
         "C495",
         "C496",
         "C498",
-        "C500"
+        "C500",
+        "C501"
       ],
       "inactive_claims": [
         "R06",
@@ -19422,6 +19424,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2270": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C383",
+        "file": "2270-avcam-panorama-rectangle-floor-and-residual-alignment.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C501",
+        "file": "2270-avcam-panorama-rectangle-floor-and-residual-alignment.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24554,6 +24572,10 @@
       "qemu-a6400"
     ],
     "2269-avcam-paired-axis-endpoints-and-bounds.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2270-avcam-panorama-rectangle-floor-and-residual-alignment.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

@@ -333,6 +333,7 @@ records = [
   "E2265",
   "E2267",
   "E2269",
+  "E2270",
 ]
 
 [[entity]]
@@ -2585,6 +2586,13 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The paired-axis adapter checks the two axes in order. Its finalizer calculates endpoint and exponent fields, and a separate rectangle predicate compares five coordinates with inclusive bounds."
 evidence = ["E2269"]
+
+[[claim]]
+id = "C383"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The panorama calculation rounds coordinates down to a unit, narrows the result to a halfword, and prepares residual extents on two axes."
+evidence = ["E2270"]
 
 [[frontier]]
 id = "F01"
