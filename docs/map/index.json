@@ -2891,7 +2891,13 @@
         "C538",
         "C539",
         "C540",
-        "C541"
+        "C541",
+        "C1231",
+        "C1232",
+        "C1233",
+        "C1234",
+        "C1235",
+        "C1236"
       ],
       "inactive_claims": [
         "R06",
@@ -19920,6 +19926,13 @@
         "id": "C512",
         "file": "2281-avcam-astra-crop-selector-and-flow-label.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1236",
+        "file": "2281-avcam-astra-crop-selector-and-flow-label.md",
+        "status": "verified-offline"
       }
     ],
     "E2282": [
@@ -20437,6 +20450,60 @@
         "kind": "claim",
         "id": "C1226",
         "file": "2726-avcam-blseq-dispatch-and-timeout-report.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2731": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1231",
+        "file": "2731-avcam-discardctrl-decision-and-actsens-rows.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2732": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1232",
+        "file": "2732-avcam-entry-exit-trace-wrappers-and-mc-assert.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2733": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1233",
+        "file": "2733-avcam-sig-stl-alloc-output-area-and-set7seg-tags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2734": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1234",
+        "file": "2734-avcam-cmdexe-jpeg-not-support-tags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2735": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1235",
+        "file": "2735-avcam-genlock-console-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2736": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1236",
+        "file": "2736-avcam-spi-flag-message-and-astra-debug-switches.md",
         "status": "verified-offline"
       }
     ],
@@ -25762,6 +25829,24 @@
       "qemu-a6400"
     ],
     "2726-avcam-blseq-dispatch-and-timeout-report.md": [
+      "qemu-a6400"
+    ],
+    "2731-avcam-discardctrl-decision-and-actsens-rows.md": [
+      "qemu-a6400"
+    ],
+    "2732-avcam-entry-exit-trace-wrappers-and-mc-assert.md": [
+      "qemu-a6400"
+    ],
+    "2733-avcam-sig-stl-alloc-output-area-and-set7seg-tags.md": [
+      "qemu-a6400"
+    ],
+    "2734-avcam-cmdexe-jpeg-not-support-tags.md": [
+      "qemu-a6400"
+    ],
+    "2735-avcam-genlock-console-replay.md": [
+      "qemu-a6400"
+    ],
+    "2736-avcam-spi-flag-message-and-astra-debug-switches.md": [
       "qemu-a6400"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
