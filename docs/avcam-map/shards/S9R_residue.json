@@ -1073,8 +1073,8 @@
       {
         "tag": "KickPrc",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f72b2d (\"[KickPrc]p_dist_data( dist_hvector:0x%x, dist_vvector:0x%x, float:%d,%d, shift:%d,%d)\") is formed in function 0x63b1dd80: LDR.W r2,[pc] at 0x63b1de46 loads literal 0x63b1e328 (0x00454cd7), ADD r2,pc at 0x63b1de52 gives 0x63f72b2d. Before it, r5 is formed by LDR.W 0x63b1de42 / ADD 0x63b1de4c (literal 0x63b1e324 = 0x004547b8) and resolves to 0x63f72608 (\"FC/Misc/fc_prc_controller.cpp\"); r0 is MOVW #0x265 at 0x63b1de3e, r1=r5 (MOV at 0x63b1de50). The BL at 0x63b1de64 calls 0x63b1d2ec (554 Phase 0 call edges to it). Arguments of that call: r3=[r4] (LDR 0x63b1de62), stack [sp]=[r4+4], [sp+4..+0x10]=bytes at r4+8..r4+0xb; this matches the six conversions of the format. CBNZ r4 at 0x63b1de24 branches to this block when r4 is nonzero (r4 zero falls through to a call using string 0x63f72b0d, \"[Astra]p_dist_data = NULL_point\"), after TST of bit 3 of the byte at [[sp+0x28]+0xf9] (0x63b1de1a-0x63b1de22). A second call at 0x63b1de9a with r0=MOVW #0x26b and string 0x63f72b83 (\"center:%lu,%lu, form:%d,%d, en_roll:%d, en_itp:%d, st_img_size:%d,%d)\") follows. Domain note: the file name string 0x63f72608 names fc_prc_controller.cpp (FC/Misc), which suggests a controller module rather than a pure ISP block. Not established: what 0x63b1d2ec does (log helper or not), what r4 points to, which caller supplies it, what the 'KickPrc' operation is, and whether other sites use this string (a whole-image scan for literal-pool words equal to the string address found none; PIC LDR+ADD pairs and MOVW/MOVT pairs inside Phase 0 functions gave this single hit).",
         "auto": {
           "domain": "9R"
         }
@@ -2081,8 +2081,8 @@
       {
         "tag": "SetRswConfigExecGard",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f5579d (\"[ABB][RSW][ERR][SetRswConfigExecGard] Err Param\") is used in function 0x639e9152: LDR r0,[pc] at 0x639e9174 loads literal 0x639e918c (0x0056c623), ADD r0,pc at 0x639e9176 gives 0x63f5579d, and BL at 0x639e9178 calls the stub log helper 0x63c154f4. Control reaches it when CMP r3,#2 at 0x639e9154 is not 'bls' (r3 > 2 unsigned; BLS at 0x639e9156 jumps to 0x639e9182 which returns 0). On that path, if [r1+4] is nonzero it is called with BLX r3 at 0x639e9160 (r0=MOVW #0x1001 at 0x639e915c), then BL 0x639ed280 at 0x639e9162 and BL 0x63d65a0e at 0x639e9170 (r3=#0x1001, [sp]=0) precede the message; the function then returns MOVW r0,#0x1001 (0x639e917c). Only PIC LDR+ADD pairs and MOVW/MOVT pairs in Phase 0 functions were scanned, and a literal-pool word scan of the whole image; this is the single hit. Not established: the meaning of r1/r3 as parameters, the name or role of this function, its caller, and what 0x639ed280/0x63d65a0e do.",
         "auto": {
           "domain": "9R"
         }
@@ -3701,8 +3701,8 @@
       {
         "tag": "i",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63ec8cad (\"topAddr[i]\") is used in function 0x636ae434, a debug dump loop: LDR r1,[pc] at 0x636ae464 loads literal 0x636ae4a4 (0x0081a83f), ADD r1,pc at 0x636ae46a gives 0x63ec8cad; LDR r0,[pc] at 0x636ae466 / ADD r0,pc at 0x636ae46c resolve r0 to 0x63ec8548 (\"[SDF][DEBUG]%s: 0x%08x(%u)\\n\"); r2=r3=result of BL 0x63c71cf6 (0x636ae45e; r0=sp+4, r1=r5+8+12*r4 from MLA at 0x636ae458 and ADDS at 0x636ae45c); BL at 0x636ae46e calls the stub log helper 0x63c154f4. Loop counter r4 is incremented at 0x636ae472 and compared with [r5+0xc8] (LDR.W 0x636ae474, CMP 0x636ae478, BLO 0x636ae47a back to 0x636ae454). Header prints before the loop at 0x636ae44c use strings 0x63ec856b (\"[SDF][DEBUG]%s\\n\") and 0x63ec8c7e (\"//-- Data Address ----------------------------\"), and a trailer print at 0x636ae484. Domain note: the [SDF] prefix and SdfDebugBase.cpp neighbour string 0x63ec8ce7 indicate an SDF debug base, not the ISP. Only PIC LDR+ADD pairs and MOVW/MOVT in Phase 0 functions and a literal-pool word scan were used; this is the single hit. Not established: what r5 is, what 0x63c71cf6 returns (address, size or other), what 'topAddr' denotes, and the caller.",
         "auto": {
           "domain": "9R"
         }
@@ -4466,8 +4466,8 @@
       {
         "tag": "set_avcon_info",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f4a90d (\"[SA AUD DRV][set_avcon_info]: %s, prev=0x%08X, post=0x%08X\") is used in function 0x639d790a: LDR r3,[pc] at 0x639d797c loads literal 0x639d79b0 (0x00572f8b), ADD r3,pc at 0x639d797e gives 0x63f4a90d, stored to [sp+0x10] at 0x639d7980. The file string 0x63f4988e (\"common/audio_driver.cpp\") comes from LDR/ADD at 0x639d7970/0x639d7972 into [sp+8], and line number #0x2c4 is stored to [sp+0xc] (MOV.W 0x639d7976). The call is BL 0x63d5ad58 at 0x639d7996 with r1=#0x68, r2=#3, r3=#6, [sp]=#0x10, [sp+4]=signed byte [r6+4]; the three stack words after the format pointer line up with %s, prev and post if 0x63d5ad58 takes them as varargs in order (not established): [sp+0x14] is the entry [sp+0x20+4*r4] (LDR 0x639d7988, STR 0x639d7992) of a 6-word pointer table copied at 0x639d793e-0x639d794c from 0x64553558 (first entry 0x63f4aa22 \"AVCON_INFO_ID_WP_ENC_PCM_BUFF\"), [sp+0x18]=r5 (STR 0x639d798c) and [sp+0x1c]=r8 (STR.W 0x639d798e). The print runs only for r4 in {0,1,2,3} (CBZ/CMP/BEQ at 0x639d7950-0x639d795c); r3==0 at 0x639d7916 returns 7. Preceding calls: BL 0x63c01d7c at 0x639d7922 (when r2 nonzero) and 0x63d5d65a/0x63d5da38 at 0x639d7932/0x639d793a. The neighbouring function 0x639d79b4 prints the \"get_sa_info\" analogue 0x63f4a948. Domain note: this is audio driver code (SA AUD DRV). A literal-pool word scan of the whole image and a PIC LDR+ADD / MOVW+MOVT scan of Phase 0 functions found no other site. Not established: what the object at r6 is, the meaning of the 6-entry table beyond its first entry, the role of 0x63d5ad58 arguments r1/r2/r3, and the callers of 0x639d790a.",
         "auto": {
           "domain": "9R"
         }
