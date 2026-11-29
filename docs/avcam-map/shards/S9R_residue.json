@@ -1874,8 +1874,8 @@
       {
         "tag": "S",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag S is the bracketed letter in \"FW: Dfe StateTrans[S]: state:%d->%d event:- InitState:%d cbWait:%d\" at 0x63f05f85 (siblings at 0x63f0600a use [C] and 0x63f0605e use [N]). In function 0x638a70bc, LDR at 0x638a7136 loads the literal at 0x638a7168 (0x0065ee47); ADD at 0x638a713a (pc-relative) resolves r0 to 0x63f05f85. The BL at 0x638a7142 to the print helper 0x6393ff0c follows, with r2 = r5 and a byte loaded through the pointer formed at 0x638a7134/0x638a7138 stored to [sp] (conditional on bit 4 of the byte at [r6,#0x26] tested at 0x638a712e). Not established: what S, C and N denote, the meaning of the %d fields, which module owns 0x638a70bc, and whether S is a subsystem tag at all (it is one letter of a state-transition message).",
         "auto": {
           "domain": "9R"
         }
@@ -1883,8 +1883,8 @@
       {
         "tag": "SA",
         "strings": 13,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag SA labels entries in a command-registration table in the data region near 0x64555930; each entry is (short name pointer, label pointer, handler address with Thumb bit set), optionally followed by argument-description pointers. Labels: [SA]ZoomNr ChangeBackup 0x63f569ad (table word 0x64555970, short name \"szncbk\", handler word 0x639ece79); [SA]Lps Open 0x63f569cc (0x6455597c, \"slpopn\", handler 0x639ece5d); [SA]Lps Close 0x63f569e0 (0x64555988, \"slpcls\", 0x639ece41); [SA]Lps SetInit 0x63f569f6 (0x64555994, \"slpinit\", 0x639ece25); [SA]Lps SetIdle 0x63f56a0e (0x645559a0, \"slpidle\", 0x639ece09); [SA]Lps SetPb 0x63f56a24 (0x645559ac, \"slppb\", 0x639ecded); [SA]Lps SetSysv 0x63f56a37 (0x645559b8, \"slpv\", 0x639ecdd1); [SA]Lps GetMailBox 0x63f56a4d (0x645559c4, \"slgmb\", 0x639ecdb5); [SA]Lps WriteBackup 0x63f56a67 (0x645559d0, \"slpwbk\", 0x639ecd99); [SA]Lps ChangeBackup 0x63f56a82 (0x645559dc, \"slpcbk\", 0x639ecd7d). Also in the table: [SA]SetZoomNrPreset 0x63f5693a, [SA]SetZoomNr0Preset 0x63f56955, [SA]SetZoomNr1Preset 0x63f56971 (table words 0x64555940, 0x6455594c, 0x64555958; handlers 0x639ecef5, 0x639ecec5, 0x639ece95 are table words only, handler bodies not checked except that 0x639ecef4 reads argc in r0 and an argument in [r1,#4]). Each handler checked (e.g. 0x639ece78 for ChangeBackup, 0x639ece5c for Lps Open, 0x639ecdb4 for GetMailBox) starts with LDR/ADD of a log string (\"Sa ZnrChangeBackup\", \"Sa SaLpsOpen\", \"Sa SaLpsGetMailBox\", ...) passed to the stub log helper 0x63c154f4 by BL, then BL 0x639ed384 (Open/Close/Init/Idle/Pb/Sysv/GetMailBox) or 0x639ee04c (ZoomNr ChangeBackup, WriteBackup, ChangeBackup), then a call to a worker, then MOVS r0,#0 and POP. Workers: Open 0x63d65d18, Close 0x63d65d1e, SetInit 0x639edccc, SetIdle 0x639edce0, SetPb 0x639edd28, SetSysv 0x639eddb8, GetMailBox 0x639edd78, WriteBackup 0x639ee510, ChangeBackup 0x639ee1e4, ZoomNr ChangeBackup 0x639ee194. Phase 0 records no code reference to the label strings, and the only absolute pointers to them in the image are the table words listed above. Not established: the table's start address and the code that walks it, the command dispatcher, what LPS and SA stand for, handler bodies of the three SetZoomNr entries, the worker functions' behavior, and the argument layouts.",
         "auto": {
           "domain": "9R"
         }
@@ -1892,8 +1892,8 @@
       {
         "tag": "SAN",
         "strings": 14,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag SAN has two uses. (1) Command-registration table near 0x6450da58, entries (short name, label, handler with Thumb bit): [SAN]StartGolfShot 0x63e93986 (table word 0x6450da5c, \"startg\", handler word 0x6360d9f1); [SAN]StopGolfShot 0x63e939d2 (0x6450da80, \"stopg\", 0x6360da81); [SAN]AnalyzeGolfShot 0x63e939ea (0x6450da8c, \"anlyg\", 0x6360dae9); [SAN]SetSoundAnalyze 0x63e93a35 (0x6450dab0, \"ssan\", 0x6360db91). Each handler loads a string by LDR/ADD (e.g. 0x6360d9f4/0x6360d9fa resolves r0 to 0x63e91d68 \"[ADF][DBGCMD]SoundAnalyzer StartGolfShot\"; likewise 0x63e91d91 StopGolfShot, 0x63e91db9 AnalyzeGolfShot, 0x63e91de4 SetSoundAnalyze), calls the stub log helper 0x63c154f4, then BL 0x63a92a6c and 0x63a93674 and a per-command callee (0x63c0d258, 0x63c0d278, 0x63c0d28e, 0x63c0d2aa respectively as first seen after those two). Phase 0 records no code reference to the four command label strings, and the only absolute pointers to them in the image are the table words listed above. (2) Debug prints with [SAN] in [ADF] sound code: in function 0x63608ae0, LDR at 0x63608b90 and ADD at 0x63608b94 resolve r0 to 0x63e8f97e (\"[ADF][ADF][SAN]vfcAnaStartDiff StopDiff %x %x\") with r1 = r6 and r2 = r7, then BL 0x63c154f4 at 0x63608b96; the same function also references 0x63e8f9d7 (site 0x63608bf8), 0x63e8fa03 (0x63608c20) and 0x63e8fa37 (0x63608c34); function 0x63608c98 references 0x63e8fb29 at 0x63608d60; function 0x6360a3fe references 0x63e90352 at 0x6360a42c. In the SAN-tag strings, SAN co-occurs with SoundAnalyzer and ADF; it reads as a sound analyzer (golf shot analysis) sub-module, which the SoundAnalyzer strings support. Not established: what the 0x63a92a6c / 0x63a93674 helpers do, the meaning of the %x fields, the table start and dispatcher, and the expansion of SAN.",
         "auto": {
           "domain": "9R"
         }
@@ -1901,8 +1901,8 @@
       {
         "tag": "SCALAR_INFRA-ABT",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag SCALAR_INFRA-ABT is the prefix of three logging format strings: 0x63f6415b \"[SCALAR_INFRA-ABT]%s %s %dcd:0x%x\", 0x63f64365 \"[SCALAR_INFRA-ABT]%s %s %dcd:0x%x,cid:%x,mid:%x\", 0x63f647e0 \"[SCALAR_INFRA-ABT]%s %s %d\". Each use passes the format in r0, source file name in r1, function name in r2, a line number in r3 and extra values on the stack, via BL to the stub log helper 0x63c154f4. Example: function 0x63a8c02c, LDR/ADD at 0x63a8c030/0x63a8c038 resolve r0 to 0x63f6415b, ADD at 0x63a8c03a resolves r1 to 0x63f6417d (path ending ScalarA-ScalarInfra_171H/src/system/include/SystemCmdNotfound.h), ADD at 0x63a8c03e resolves r2 to 0x63f65f48 (\"virtual NS_SCALAR_INFRA::SFR_ERR NS_SCALAR_INFRA::SystemCmdNotfound::Execute(NS_SCALAR_INFRA::MsgAccessorIf*, NS_SCALAR_INFRA::SubsystemAccessorIf*)\"), MOVS r3,#0x23 at 0x63a8c02e, [sp]=0, BL at 0x63a8c040. Second: function 0x63a8fdc6, site 0x63a8fdf8 uses 0x63f647e0 with r1 = 0x63edada0 \"SystemCmdPinSend.cpp\", r2 = 0x63f68080 (SystemCmdPinSend::ActivateYc), r3 = 0x7a, BL 0x63a8fdfe. Third: function 0x63a8dcc8, site 0x63a8dd6c uses 0x63f64365 with r1 = 0x63edafe3 \"SubsystemFactory.cpp\", r2 = 0x63f678c2 (SubsystemFactory::ExecCmd), r3 = 0x5f, stack args. Other reference sites from Phase 0 for 0x63f6415b: 0x63a8dfbc (function 0x63a8df9c), 0x63a8e238 (0x63a8e000), 0x63a91a6c (0x63a91a4e), 0x63a91aec (0x63a91ab6); for 0x63f64365: 0x63a91c60 (0x63a91be6). The tag is an abort-style error log macro of the NS_SCALAR_INFRA namespace. Not established: that the call sites abort or halt (the log helper is a stub in this image), what SFR_ERR values apply, the meaning of cd/cid/mid, and the subsystem hierarchy.",
         "auto": {
           "domain": "9R"
         }
@@ -1910,8 +1910,8 @@
       {
         "tag": "SCALAR_INFRA-BUG",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag SCALAR_INFRA-BUG is the prefix of one logging format string, 0x63f642c7 \"[SCALAR_INFRA-BUG]%s %s %dcid:%x,mid:%x[0x%x]\", referenced by seven functions at these sites (Phase 0 string_ref): 0x63a8cd7e@0x63a8cdbc, 0x63a8ce50@0x63a8ce8c, 0x63a8ceb0@0x63a8ceec, 0x63a8cf10@0x63a8cf4c, 0x63a8cf70@0x63a8cfac, 0x63a8cfd0@0x63a8d00c, 0x63a8d030@0x63a8d06c. Checked example: function 0x63a8cd7e; LDR at 0x63a8cdba and ADD at 0x63a8cdbc resolve r0 to 0x63f642c7; ADD at 0x63a8cdac resolves r1 to 0x63edae47 \"MsgAccessor.cpp\"; ADD at 0x63a8cdb2 resolves r2 to 0x63f6700b (\"virtual void NS_SCALAR_INFRA::MsgAccessor::SetContinue()\"); MOVW r3,#0x139 at 0x63a8cdb4 is the line number; stack carries 0xb, r5 and r0 (two virtual calls through the object at r4, vtable offsets 0x1c and 0x20, precede it); BL at 0x63a8cdbe to the stub log helper 0x63c154f4, guarded by a byte flag test at 0x63a8cd90-0x63a8cd92. The format is the BUG-severity file/function/line log macro of NS_SCALAR_INFRA. Not established: the other six sites' function names (not disassembled), what cid and mid mean, the meaning of the flag byte, and whether anything is acted on beyond logging.",
         "auto": {
           "domain": "9R"
         }
