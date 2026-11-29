@@ -704,6 +704,10 @@ records = [
   "E2348",
   "E2349",
   "E2350",
+  "E2351",
+  "E2352",
+  "E2353",
+  "E2354",
 ]
 
 [[entity]]
@@ -4974,6 +4978,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Bounded original evidence clarifies the judge-start record and keeps its existing tag grade."
 evidence = ["E2350"]
+
+[[claim]]
+id = "C582"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original paired exposure grids use two weight windows and one common divisor."
+evidence = ["E2351"]
+
+[[claim]]
+id = "C583"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original high-resolution exposure routine converts and publishes its calibrated local values."
+evidence = ["E2352"]
+
+[[claim]]
+id = "C584"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock high-resolution calculation derives an exposure code and bounds it with calibrated knot interpolation."
+evidence = ["E2353"]
+
+[[claim]]
+id = "C585"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two native local quotients implement the retained-exposure table scaling and cyclic-distance calculations."
+evidence = ["E2354"]
 
 [[frontier]]
 id = "F01"

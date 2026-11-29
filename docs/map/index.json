@@ -862,7 +862,11 @@
         "C452",
         "C453",
         "C454",
-        "C455"
+        "C455",
+        "C468",
+        "C469",
+        "C470",
+        "C471"
       ],
       "inactive_claims": []
     },
@@ -2999,6 +3003,10 @@
         "C579",
         "C580",
         "C581",
+        "C582",
+        "C583",
+        "C584",
+        "C585",
         "C7000",
         "C6000",
         "C7001",
@@ -21174,6 +21182,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2351": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C468",
+        "file": "2351-avcam-paired-high-resolution-exposure-grid-reductions.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C582",
+        "file": "2351-avcam-paired-high-resolution-exposure-grid-reductions.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2352": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C469",
+        "file": "2352-avcam-high-resolution-exposure-calibration-and-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C583",
+        "file": "2352-avcam-high-resolution-exposure-calibration-and-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2353": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C470",
+        "file": "2353-avcam-high-resolution-exposure-code-calibration.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C584",
+        "file": "2353-avcam-high-resolution-exposure-code-calibration.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2354": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C471",
+        "file": "2354-avcam-retained-exposure-quotients-table-scaling-and-cyclic-limits.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C585",
+        "file": "2354-avcam-retained-exposure-quotients-table-scaling-and-cyclic-limits.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -26934,6 +27006,22 @@
       "qemu-a6400"
     ],
     "2350-avcam-frame-start-match-and-clear-and-separate-native-text.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2351-avcam-paired-high-resolution-exposure-grid-reductions.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2352-avcam-high-resolution-exposure-calibration-and-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2353-avcam-high-resolution-exposure-code-calibration.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2354-avcam-retained-exposure-quotients-table-scaling-and-cyclic-limits.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
