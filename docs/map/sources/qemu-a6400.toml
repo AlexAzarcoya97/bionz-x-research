@@ -218,6 +218,8 @@ records = [
   "E1902",
   "E1903",
   "E1904",
+  "E1910",
+  "E1911",
 ]
 
 [[entity]]
@@ -1310,6 +1312,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types."
 evidence = ["E1872"]
+
+[[claim]]
+id = "C209"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "av-cam calls 33 liro.ko task, semaphore, event-flag, dispatch and CPU-lock services. 32 wrappers pass r0/r1; the twai_flg wrapper also passes r2/r3 and the stacked timeout. A multi-thread Unicorn replay on the av-cam records passes 217 checks and executes 2,376 of the 2,414 reachable liro.ko instructions; the other 38 are classified. It establishes return codes, object effects and stop boundaries. Timeouts become hwtimer_schedule_timeout(1000*tmo). The kernel accepts priorities 0..158 as SCHED_FIFO 0x9f-pri. A ter_tsk that runs through the scheduler hook leaves the hook-deferral counter at 1 until the task is created again. Nested dis_dsp/ena_dsp pairs do not count."
+evidence = ["E1910", "E1906"]
+
+[[claim]]
+id = "C210"
+entities = ["qemu.avcam-map", "qemu.handover"]
+status = "verified-offline"
+text = "The av-cam runtime work-DMA driver (pbl_dmac, units 0xF0102000/0xF0103000, 16 channels) takes a channel semaphore on open, programs +0x110 and a callback in set_func, writes {dst,src,ctrl} to +0x104/+0x100/+0x10c and sets +0x110 bit 0 in set_start, and reports busy as status 3 (+0x110 bit 0). IRQ 173+ch (14 channels) calls the callback with U+0x0c bit c. The synchronous channel-6 copy polls with no timeout. The driver issues no cache maintenance; client buffer maintenance is attributed only one call level deep."
+evidence = ["E1911", "E1907"]
 
 [[frontier]]
 id = "F01"

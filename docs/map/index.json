@@ -1951,7 +1951,8 @@
         "C12",
         "C13",
         "C24",
-        "C203"
+        "C203",
+        "C210"
       ],
       "inactive_claims": [
         "R01"
@@ -2104,7 +2105,9 @@
         "C133",
         "C135",
         "C136",
-        "C134"
+        "C134",
+        "C209",
+        "C210"
       ],
       "inactive_claims": [
         "R06",
@@ -13518,6 +13521,13 @@
         "id": "C202",
         "file": "1906-avcam-liro-task-sync-and-irq-delivery-abi.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C209",
+        "file": "1906-avcam-liro-task-sync-and-irq-delivery-abi.md",
+        "status": "verified-offline"
       }
     ],
     "E1907": [
@@ -13526,6 +13536,31 @@
         "kind": "claim",
         "id": "C203",
         "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C210",
+        "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1910": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C209",
+        "file": "1910-avcam-task-semaphore-flag-service-contract.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1911": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C210",
+        "file": "1911-avcam-pbl-dmac-runtime-driver-contract.md",
         "status": "verified-offline"
       }
     ],
@@ -17196,6 +17231,12 @@
       "qemu-a6400"
     ],
     "1907-avcam-work-dma-completion-and-suspend-contract.md": [
+      "qemu-a6400"
+    ],
+    "1910-avcam-task-semaphore-flag-service-contract.md": [
+      "qemu-a6400"
+    ],
+    "1911-avcam-pbl-dmac-runtime-driver-contract.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
