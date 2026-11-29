@@ -343,6 +343,7 @@ records = [
   "E1971",
   "E1972",
   "E1973",
+  "E1977",
   "E1981",
   "E1982",
   "E1983",
@@ -5499,3 +5500,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 12 of the Thumb-2 call-DAG contract ledger adds the remaining 726 clean Scale Engine v2 shard-9R functions (0x635e9746..0x63dc8e26, depths 0..6) in docs/avcam-map/dag-functions-12.jsonl as SPEC_READY, replaying 2,620 paths and 49,295 reachable instructions across 75,099 Unicorn inputs with 2,877,625 memory accesses compared and 0 differences (combined DAG ledgers: 10,677 rows)."
 evidence = ["E7014", "E7010", "E7013"]
+
+[[claim]]
+id = "C1977"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, shard-2D tag IMLENCSTAT is read from its 22 consumers and promoted LOCATED to DECOMPILED: all 26 strings resolve to 33 LDR/LDR.W+ADD-pc pairs logged through 0x63d6c784, covering reset/fatal/command dispatch (0x639dca20/0x639dcd64/0x639dce40/0x639dced4/0x639dcffc/0x639dd52c), the per-op encoder completion handlers OPEN/CLOSE/INITIALIZE/FINALIZE/START/STOP x2 (0x639ddd0c..0x639dec1c), and the SET_QOS/GOP/RESET/RELEASE_PICTURE/GET_ES/ERROR_NOTIFY/ENCODE_PICTURE handlers (0x639dedc4..0x639dfb7c)."
+evidence = ["E1977"]
