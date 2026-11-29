@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2090",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C321"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Nine original shutter, ISO, gain and program-shift preference reports establish local storage, signed encodings and comparison order. The ISO checker tests the denominator before the numerator."
+evidence = ["E2090"]
 
 [[frontier]]
 id = "F01"
