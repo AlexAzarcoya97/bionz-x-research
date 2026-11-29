@@ -857,7 +857,8 @@
         "C408",
         "C420",
         "C421",
-        "C422"
+        "C422",
+        "C452"
       ],
       "inactive_claims": []
     },
@@ -2934,7 +2935,8 @@
         "C562",
         "C563",
         "C564",
-        "C565"
+        "C565",
+        "C566"
       ],
       "inactive_claims": [
         "R06",
@@ -20684,6 +20686,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2335": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C452",
+        "file": "2335-avcam-exposure-window-extent-alignment-and-origin.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C566",
+        "file": "2335-avcam-exposure-window-extent-alignment-and-origin.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -26188,6 +26206,10 @@
       "qemu-a6400"
     ],
     "2334-avcam-cap-coring-remaining-source-calibrations.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2335-avcam-exposure-window-extent-alignment-and-origin.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
