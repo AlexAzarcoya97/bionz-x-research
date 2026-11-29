@@ -34,11 +34,13 @@ from project_paths import PROJECT_ROOT
 BOOT = PROJECT_ROOT / "artifacts" / "a6700-boot"
 QBIN = Path(os.environ.get(
     "QBIN", os.path.expanduser("~/qemu-a6700-build/qemu-10.0.0/build/qemu-system-aarch64")))
-EMMC_BASE = BOOT / "emmc-full.img"
+EMMC_BASE = Path(os.environ.get(
+    "A6700_EMMC", str(BOOT / "emmc-full.img")))
 KERNEL = BOOT / "vmlinux.bin"
 DTB = BOOT / "cxd90057.dtb"
 INITRD = BOOT / "initrd.img"
-BACKUP = BOOT / "run" / "fat" / "Backup.bin"
+BACKUP = Path(os.environ.get(
+    "A6700_BACKUP", str(BOOT / "run" / "fat" / "Backup.bin")))
 AVCAM = BOOT / "av-cam.bin"
 KEMCO = BOOT / "kemco.txt"
 DEFAULT_OPTS = "gpe-execute=on,hwtimer-irq=on"
