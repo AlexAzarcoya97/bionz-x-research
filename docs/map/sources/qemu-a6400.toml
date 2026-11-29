@@ -254,6 +254,7 @@ records = [
   "E1966",
   "E2113",
   "E7000",
+  "E7001",
   "E1888",
   "E1889",
   "E1890",
@@ -4914,3 +4915,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Bounded Unicorn 2.1.4 original-code replays with zero synthesized callee returns execute all 890 instructions of the 39 SA DSP core accessors across pages 0xF34A0000, 0xF34B0000, 0xF34C0000, 0xF35C0000 and 0xF35D0000 plus the 5-core ID verifier 0x63a6fdcc, and execute 100% of the ABB RSW 0xF3428000 spans 0x639e92f8, 0x639e9468 and 0x639e94c8 (reproducing the live ILCE-6400 word +0x000 = 0x00001000 from live-mmio-msc.jsonl) and PNLEVF dispatcher 0x63a9ecdc, promoting 6 MMIO pages and 6 shard-2E functions to SPEC_READY."
 evidence = ["E6000"]
+
+[[claim]]
+id = "C7001"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "thumb_dag_contract and avcam_dag_specs extend the E1966 symbolic-derivation and zero-stub Unicorn replay engine across bounded, acyclic Thumb-2 BL call chains (depths 1..8) and cross-row B/B.W continuations inside .text, proving 6,034 direct-call av-cam.bin functions with 0 replay mismatches. Pilot batch 1 records 300 shard-9R functions in docs/avcam-map/dag-functions-1.jsonl as SPEC_READY (590 paths, 7,564 instructions, 22,355 Unicorn inputs and 315,214 memory accesses compared)."
+evidence = ["E7001", "E7000", "E1966"]

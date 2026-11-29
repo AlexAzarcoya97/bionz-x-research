@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""Derive and replay complete local contracts of Thumb-2 call-DAG functions.
+
+``thumb_leaf_contract`` stops at any ``BL`` call or branch outside one Phase 0
+function span. This module extends that exact symbolic trace-tree derivation to
+bounded, acyclic Thumb-2 call graphs inside ``[code_low, code_high)``:
+
+* direct ``BL #imm`` calls push the return address onto an explicit symbolic
+  call stack (bounded by ``max_call_depth`` and ``max_callees``) and continue
+  into the callee's original instructions;
+* ``BX lr``, ``MOV pc, lr`` and ``POP {..., pc}`` return to the caller when the
+  target matches the top of the symbolic call stack, and finish the contract
+  only when returning to the top-level entry ``LR``;
+* unconditional and conditional ``B`` / ``B.W`` branches (including tail calls
+  and functions split across adjacent Phase 0 rows) are followed inside
+  ``[code_low, code_high)``;
+* ``thumb_leaf_replay.prove`` then replays the entry and every reachable callee
+  instruction in Unicorn as original image bytes with **no synthesized callee
+  return**, comparing all general registers, ``SP``, ``LR``, ``NZCV``, the
+  top-level return site/mode, every memory access in order, and final mapped
+  pages.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from capstone import CS_ARCH_ARM, CS_MODE_THUMB, Cs
+
+try:
+    from tools.research import thumb_leaf_contract as leaf
+    from tools.research import thumb_leaf_replay as replay
+except ImportError:
+    import thumb_leaf_contract as leaf  # type: ignore
+    import thumb_leaf_replay as replay  # type: ignore
+
+
+@dataclass(frozen=True)
+class DagLimits(leaf.Limits):
+    max_instructions: int = 320
+    max_steps: int = 640
+    max_paths: int = 32
+    max_events: int = 160
+    max_expression_nodes: int = 240
+    max_call_depth: int = 8
+    max_callees: int = 16
+
+
+@dataclass
+class DagContract:
+    contract: leaf.Contract
+    callees: tuple[int, ...]
+    max_call_depth_used: int
+    crosses_row: bool
+
+
+class _DagState(leaf._State):
+    __slots__ = ("call_stack",)
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.call_stack: tuple[int, ...] = ()
+
+    def fork(self) -> "_DagState":
+        other = _DagState.__new__(_DagState)
+        other.regs = dict(self.regs)
+        other.flags = dict(self.flags)
+        other.hint = self.hint
+        other.frame = dict(self.frame)
+        other.low = self.low
+        other.known = dict(self.known)
+        other.facts = list(self.facts)
+        other.steps = self.steps
+        other.call_stack = self.call_stack
+        return other
+
+
+def _fold_non_null_frame_eq(pred: tuple) -> tuple:
+    """Fold ``(sp - k) == 0`` (canonicalised by ``eq`` to ``sp == k``) to ``0``."""
+    kind = pred[0]
+    if kind == "lnot":
+        return leaf.lnot(_fold_non_null_frame_eq(pred[1]))
+    if kind == "land":
+        return leaf.land(_fold_non_null_frame_eq(pred[1]), _fold_non_null_frame_eq(pred[2]))
+    if kind == "lor":
+        return leaf.lor(_fold_non_null_frame_eq(pred[1]), _fold_non_null_frame_eq(pred[2]))
+    if kind == "eq":
+        a, b = pred[1], pred[2]
+        for ptr, other in ((a, b), (b, a)):
+            if ptr == ("in", "sp") and other[0] == "c" and 0 <= other[1] <= 0x10000:
+                return leaf.const(0)
+            if other == leaf.const(0):
+                constant, terms = leaf.linear(ptr)
+                offset = leaf.to_signed(constant)
+                if terms == {("in", "sp"): 1} and -0x10000 <= offset < 0:
+                    return leaf.const(0)
+    return pred
+
+
+class _DagDeriver(leaf._Deriver):
+    def __init__(self, image: leaf.CodeImage, code_low: int, code_high: int,
+                 limits: DagLimits) -> None:
+        super().__init__(image, leaf.Body(0, 0, {}, (), 0), limits)
+        self.dag_limits = limits
+        self.code_low = code_low
+        self.code_high = code_high
+        self.md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+        self.md.detail = True
+        self.decoded_insns: dict[int, leaf.Insn] = {}
+        self.visited_insns: set[int] = set()
+        self.return_sites: set[int] = set()
+        self.callees: set[int] = set()
+        self.max_depth_used = 0
+
+    def _ensure_decoded(self, pc: int, jumped: bool) -> leaf.Insn:
+        if pc & 1 or not (self.code_low <= pc < self.code_high):
+            raise leaf.Reject("target-outside-code", f"{pc:#x}")
+        insn = self.decoded_insns.get(pc)
+        if insn is None:
+            decoded = leaf._decode_block(self.md, self.image, pc, self.code_high)
+            block = [leaf._normalise(ins, len(decoded) > 1 and idx > 0)
+                     for idx, ins in enumerate(decoded)]
+            for item in block:
+                existing = self.decoded_insns.get(item.address)
+                if existing is not None and existing.raw != item.raw:
+                    raise leaf.Reject("overlapping-decode", f"{item.address:#x}")
+                for half in range(item.address, item.end, 2):
+                    if half != item.address and half in self.decoded_insns:
+                        raise leaf.Reject("overlapping-decode", f"{half:#x}")
+                self.decoded_insns[item.address] = item
+            if len(self.decoded_insns) > self.dag_limits.max_instructions:
+                raise leaf.Reject("body-too-large",
+                                  f"more than {self.dag_limits.max_instructions} instructions")
+            insn = self.decoded_insns[pc]
+        if jumped and insn.it_member:
+            raise leaf.Reject("target-inside-it-block", f"{pc:#x}")
+        return insn
+
+    def _top_return(self, st: _DagState, insn: leaf.Insn, kind: str, target: tuple) -> leaf.Ret:
+        site = insn.address
+        if target != ("in", "lr"):
+            raise leaf.Reject("return-target-not-lr", f"{site:#x}")
+        if st.regs["sp"] != ("in", "sp"):
+            raise leaf.Reject("stack-imbalance", f"{site:#x}")
+        for name in leaf.CALLEE_SAVED:
+            if st.regs[name] != ("in", name):
+                raise leaf.Reject("callee-saved-clobbered", f"{name} at {site:#x}")
+        for name in ("r0", "r1", "lr"):
+            if st.regs[name] != ("in", name):
+                self._visible(st.regs[name], site, stack_args=False)
+        for name in ("r2", "r3", "r12"):
+            if st.regs[name] != ("in", name):
+                self._visible(st.regs[name], site, stack_args=True)
+        self.return_sites.add(site)
+        ret = leaf.Ret(kind, site, {name: st.regs[name] for name in (*leaf.GENERAL, "sp", "lr")},
+                       dict(st.flags), len(self.paths))
+        self.paths.append(ret)
+        if len(self.paths) > self.limits.max_paths:
+            raise leaf.Reject("path-budget", f"more than {self.limits.max_paths} paths")
+        return ret
+
+    def _return_or_continue(self, st: _DagState, insn: leaf.Insn, kind: str, target: tuple):
+        if st.call_stack:
+            expected_pc = st.call_stack[-1]
+            if target != leaf.const(expected_pc | 1):
+                raise leaf.Reject("return-target-not-lr", f"{insn.address:#x}")
+            st.call_stack = st.call_stack[:-1]
+            return expected_pc, True
+        return self._top_return(st, insn, kind, target), False
+
+    def _exec_dag(self, st: _DagState, insn: leaf.Insn, events: list):
+        name, ops = insn.name, insn.ops
+        if name == "bl":
+            if ops[0][0] != "imm":
+                raise leaf.Reject("indirect-call", f"{insn.address:#x}")
+            target = ops[0][1]
+            depth = len(st.call_stack) + 1
+            if depth > self.dag_limits.max_call_depth:
+                raise leaf.Reject("call-depth", f"more than {self.dag_limits.max_call_depth}")
+            if target not in self.callees and len(self.callees) >= self.dag_limits.max_callees:
+                raise leaf.Reject("call-budget", f"more than {self.dag_limits.max_callees}")
+            self.callees.add(target)
+            self.max_depth_used = max(self.max_depth_used, depth)
+            st.call_stack = (*st.call_stack, insn.end)
+            self._set(st, insn, "lr", leaf.const(insn.end | 1))
+            return target, True
+        if name == "blx":
+            raise leaf.Reject("indirect-call", f"{insn.address:#x}")
+        if name in ("tbb", "tbh"):
+            raise leaf.Reject("indirect-branch", f"{insn.address:#x}")
+        if name == "b":
+            return ops[0][1], True
+        if name == "bx":
+            if ops[0][1] != "lr":
+                raise leaf.Reject("indirect-branch", f"{insn.address:#x}")
+            return self._return_or_continue(st, insn, "bx lr", st.regs["lr"])
+        if name == "mov" and ops[0][1] == "pc":
+            if ops[1][0] != "reg" or ops[1][1] != "lr":
+                raise leaf.Reject("indirect-branch", f"{insn.address:#x}")
+            return self._return_or_continue(st, insn, "mov pc, lr", st.regs["lr"])
+        if name == "pop" and any(op[1] == "pc" for op in ops):
+            names = [op[1] for op in ops]
+            base = st.regs["sp"]
+            values = [self._load(st, events, insn, leaf.add(base, leaf.const(4 * idx)), 4)
+                      for idx in range(len(names))]
+            self._set(st, insn, "sp", leaf.add(base, leaf.const(4 * len(names))))
+            target = None
+            for reg_name, value in zip(names, values):
+                if reg_name == "pc":
+                    target = value
+                else:
+                    self._set(st, insn, reg_name, value)
+            return self._return_or_continue(st, insn, "pop pc", target)
+        nxt = super()._exec(st, insn, events)
+        if isinstance(nxt, leaf.Ret):
+            raise leaf.Reject("unexpected-return", f"{insn.address:#x}")
+        return nxt, False
+
+    def explore_dag(self, st: _DagState, pc: int, jumped: bool = True) -> leaf.Seg:
+        events: list[leaf.Event] = []
+        while True:
+            st.steps += 1
+            if st.steps > self.limits.max_steps:
+                raise leaf.Reject("step-budget", f"more than {self.limits.max_steps} steps")
+            if len(events) > self.limits.max_events:
+                raise leaf.Reject("event-budget", f"more than {self.limits.max_events} accesses")
+            insn = self._ensure_decoded(pc, jumped)
+            self.visited_insns.add(pc)
+            predicate = None
+            if insn.name in ("cbz", "cbnz"):
+                zero = leaf.eq(self._reg(st, insn, insn.ops[0][1]), leaf.const(0))
+                predicate = zero if insn.name == "cbz" else leaf.lnot(zero)
+            elif insn.cc != leaf.AL and insn.name != "it":
+                predicate = self._condition(st, insn)
+            if predicate is not None:
+                predicate = _fold_non_null_frame_eq(predicate)
+                self._visible(predicate, insn.address)
+                base, polarity = leaf.strip_not(predicate)
+                if base[0] == "c":
+                    execute = bool(base[1]) == polarity
+                elif base in st.known:
+                    execute = st.known[base] == polarity
+                else:
+                    sides = []
+                    for taken in (True, False):
+                        truth = taken == polarity
+                        if leaf.feasible(st.facts + [(base, truth)]):
+                            other = st.fork()
+                            other.known[base] = truth
+                            other.facts.append((base, truth))
+                            other.steps -= 1
+                            sides.append(self.explore_dag(other, pc, jumped=False))
+                        else:
+                            self.pruned += 1
+                            sides.append(leaf.PRUNED)
+                    if sides[0] is leaf.PRUNED and sides[1] is leaf.PRUNED:
+                        raise leaf.Reject("contradictory-path", f"{insn.address:#x}")
+                    return leaf.Seg(events, leaf.Branch(predicate, insn.address, sides[0], sides[1]))
+                if not execute:
+                    pc, jumped = insn.end, False
+                    continue
+                if insn.name in ("cbz", "cbnz"):
+                    pc, jumped = insn.ops[1][1], True
+                    continue
+            outcome, jumped = self._exec_dag(st, insn, events)
+            if isinstance(outcome, leaf.Ret):
+                return leaf.Seg(events, outcome)
+            pc = outcome
+
+
+def derive_dag(image: leaf.CodeImage, start: int, row_end: int,
+               code_low: int, code_high: int,
+               limits: DagLimits = DagLimits()) -> DagContract:
+    """Derive a call-DAG trace tree from ``start`` within ``[code_low, code_high)``."""
+    if start & 1:
+        raise leaf.Reject("odd-entry", f"{start:#x}")
+    deriver = _DagDeriver(image, code_low, code_high, limits)
+    tree = deriver.explore_dag(_DagState(), start, jumped=True)
+    if not deriver.return_sites:
+        raise leaf.Reject("no-return")
+    insns = {pc: deriver.decoded_insns[pc] for pc in sorted(deriver.visited_insns)}
+    if len(insns) > limits.max_instructions:
+        raise leaf.Reject("body-too-large", f"more than {limits.max_instructions} instructions")
+    occupied: set[int] = set()
+    for item in insns.values():
+        for half in range(item.address, item.end, 2):
+            if half in occupied:
+                raise leaf.Reject("overlapping-decode", f"{half:#x}")
+            occupied.add(half)
+    body = leaf.Body(start, max(item.end for item in insns.values()), insns,
+                     tuple(sorted(deriver.return_sites)), 0)
+    contract = leaf.Contract(start, body, tree, deriver.paths, deriver.loads,
+                             tuple(sorted(deriver.literals)), -deriver.low, deriver.pruned,
+                             tuple(sorted(deriver.inputs)), limits)
+    crosses_row = bool(deriver.callees) or any(not (start <= pc < row_end) for pc in insns)
+    return DagContract(contract, tuple(sorted(deriver.callees)),
+                       deriver.max_depth_used, crosses_row)
+
+
+def prove_dag(image: leaf.CodeImage, start: int, row_end: int,
+              code_low: int, code_high: int, seed: int = 0,
+              random_cases: int = 64,
+              limits: DagLimits = DagLimits()) -> tuple[DagContract, replay.Proof]:
+    """Derive and Unicorn-replay a call-DAG contract with zero synthesized returns."""
+    dag = derive_dag(image, start, row_end, code_low, code_high, limits)
+    proof = replay.prove(image, start, row_end, seed=seed, random_cases=random_cases,
+                         limits=limits, contract=dag.contract)
+    return dag, proof
