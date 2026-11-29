@@ -555,7 +555,7 @@ evidence = ["E0759"]
 id = "C28"
 entities = ["qemu.dfe-sensor", "qemu.board"]
 status = "verified-offline"
-text = "Opt-in QEMU DFE sensor front-end properties (dfe-sensor=on, sysv-cold=on in cxd90045_dfe.c, cxd90014_vph.c, cxd90014_p2s.c, sony_a6400.c, and run.sh DFE_SENSOR / SYSV_COLD) preserve default -M sony-a6400 baselines when off, reproduce the cold-SYSV bare-metal stall (DrvSGC0 0xFC0A1110 = 0x00000001, HVcnt = 0x3FFF3FFF, Fcnt = 0x7C, SyncSeq 0xFC080030 = 0x00EE466C, P2S Ch 1 run-mode-0 burst #7 busy, SLVS-EC 0xFC0F00B0 = 0), and verify full SYSV 0xF3402000 master V-clock unlock -> SyncSeq 0x00125430 + 0x00012AC8 ext-trig -> P2S Ch 1 IMX284 0x00B3 = 0x90 -> DrvSGC0 0x00010001 -> SLVS-EC lock -> DfeTop / 0xFC01FF00 VIC vector dispatch ([0x11, 0x12, 0x17, 0x1A], GIC IRQs 135/136) -> standalone (0xFC0E1100) and DFE AIF (0xFC0A9200) RdcW0 14-bit RGGB Bayer RAW DMA writes."
+text = "Opt-in QEMU DFE sensor front-end properties (dfe-sensor=on, sysv-cold=on in cxd90045_dfe.c, cxd90014_vph.c, cxd90014_p2s.c, sony_a6400.c, and run.sh DFE_SENSOR / SYSV_COLD) preserve default -M sony-a6400 baselines when off, reproduce the cold-SYSV bare-metal stall (DrvSGC0 0xFC0A1110 = 0x00000001, HVcnt = 0x3FFF3FFF, Fcnt = 0x7C, SyncSeq 0xFC080030 = 0x00EE466C, P2S Ch 1 run-mode-0 burst #7 busy, modeled SLVS-EC OCMA_LOCK at 0xFC0F0080 = 0), and verify full SYSV 0xF3402000 master V-clock unlock -> SyncSeq 0x00125430 + 0x00012AC8 ext-trig -> P2S Ch 1 IMX284 0x00B3 = 0x90 -> DrvSGC0 0x00010001 -> SLVS-EC lock -> DfeTop / 0xFC01FF00 VIC vector dispatch ([0x11, 0x12, 0x17, 0x1A], GIC IRQs 135/136) -> standalone (0xFC0E1100) and DFE AIF (0xFC0A9200) RdcW0 14-bit RGGB Bayer RAW DMA writes."
 evidence = ["E0757:dfe"]
 
 [[claim]]
