@@ -223,6 +223,7 @@ records = [
   "E2815",
   "E6000",
   "E6001",
+  "E6002",
   "E0761",
   "E0763",
   "E0762",
@@ -5032,3 +5033,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Whole-image PC-relative LDR/MOVT scans and zero-stub Unicorn replays prove complete local contracts for four Shard 9R MMIO pages (0xf3c30000 across all 17 pure-leaf accessors 0x63763164..0x637634fa; 0xf50a0000, 0xf50b0000 and 0xf50c0000 across all 34 selector x post-flag runs and 17 pure-leaf helpers of snapshotter 0x63a77fa0 writing 0x643a1c78..0x643a1cb7) and the PowerStatus (0x410a) quiet writer 0x63bdba14 and vsnprintf checker 0x63bda988 (796 pairs), promoting 4 MMIO pages, 1 tag and 1 function to SPEC_READY."
 evidence = ["E7002", "E1932", "E1947", "E2100"]
+id = "C6002"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounded Unicorn 2.1.4 original-code replays (VFP enabled, zero synthesized callee returns) execute all 111 sub-functions of the six AudioIp shard-2E spans (0x639e442a, 0x639e488e, 0x639e4d7e, 0x639e4e44, 0x639e54ce, 0x639e9e64), the 26 MMIO/state setters in 0x639e5980..0x639e5d64 and the pre-message boot init 0x639e8b78 across pages 0xF3420000..0xF3423000 (refining 0x639e4e44 +0x000=0/+0x004=0x83 and 0x639e4428's gains-pointer argument), plus posted-write/read wrappers on 0xF3405000 and 0xF3408000 and the 5 lens-ID sub-functions of 0x63856aa0, promoting 6 MMIO pages and 7 shard-2E functions to SPEC_READY."
+evidence = ["E6002"]
