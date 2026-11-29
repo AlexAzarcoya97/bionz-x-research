@@ -255,6 +255,9 @@ records = [
   "E1921",
   "E1922",
   "E1923",
+  "E1925",
+  "E1926",
+  "E1927",
 ]
 
 [[entity]]
@@ -1572,6 +1575,27 @@ status = "verified-offline"
 text = "Thirty-three native windows verify face report operands, the local human-body count, the expiry comparison and the proxy-image selector. These extend the existing DRT, CompFace and PROXYPin evidence."
 evidence = ["E1923"]
 
+
+[[claim]]
+id = "C160"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original exposure factor selects a reference, applies calibrated exponent arithmetic and a wide shift, and clamps the result to at least one. The 1,088 native returns cover every stock exponent table cell."
+evidence = ["E1925"]
+
+[[claim]]
+id = "C161"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original lens presentation code normalizes input keys and chooses between stock lens labels and a formatter. A separate formatter window selects prefix strings across all 256 flags. The 478 cases include 24 complete returns."
+evidence = ["E1926"]
+
+[[claim]]
+id = "C162"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original routines prepare aspect-ratio inputs and publish different rectangle layouts. A third packs two picture-area records. The 144 native returns check the exact output bytes for all three routines."
+evidence = ["E1927"]
 
 [[frontier]]
 id = "F01"

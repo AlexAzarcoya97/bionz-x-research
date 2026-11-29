@@ -741,7 +741,8 @@
         "C62",
         "C69",
         "C72",
-        "C75"
+        "C75",
+        "C78"
       ],
       "inactive_claims": []
     },
@@ -964,7 +965,8 @@
         "C66",
         "C67",
         "C70",
-        "C73"
+        "C73",
+        "C79"
       ],
       "inactive_claims": []
     },
@@ -2159,7 +2161,10 @@
         "C155",
         "C156",
         "C157",
-        "C158"
+        "C158",
+        "C160",
+        "C161",
+        "C162"
       ],
       "inactive_claims": [
         "R06",
@@ -14111,6 +14116,47 @@
         "status": "verified-offline"
       }
     ],
+    "E1925": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C78",
+        "file": "1925-avcam-exposure-factor-reference-and-clamp.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C160",
+        "file": "1925-avcam-exposure-factor-reference-and-clamp.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1926": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C161",
+        "file": "1926-avcam-lens-lookup-and-focal-prefix.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1927": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C79",
+        "file": "1927-avcam-paired-image-area-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C162",
+        "file": "1927-avcam-paired-image-area-records.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -17922,6 +17968,17 @@
       "qemu-a6400"
     ],
     "1923-avcam-face-count-and-proxy-report-fields.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1925-avcam-exposure-factor-reference-and-clamp.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1926-avcam-lens-lookup-and-focal-prefix.md": [
+      "qemu-a6400"
+    ],
+    "1927-avcam-paired-image-area-records.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 125 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 127 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -62,6 +62,7 @@ Current knowledge:
 - **C69** `OFFLINE` Three stock photographic operators implement a logarithm difference and two table conversions. The 1,750 complete native returns exercise every cell of the two logarithm tables and the exponent table. ([E1893](../evidence/1893-avcam-capture-logarithm-and-exponent-tables.md))
 - **C72** `OFFLINE` Three original photographic routines implement a signed exposure exponent and two factor encodings. The 737 complete returns check both signs, rounding, table reads and the widths and order of two output fields. ([E1898](../evidence/1898-avcam-stock-exponent-and-exposure-factors.md))
 - **C75** `OFFLINE` An original exposure reducer selects up to eight words, optionally scales each by eight, and returns their unsigned mean. The 1,144 complete returns cover every low mask, both scaling paths and the empty selection. ([E1921](../evidence/1921-avcam-masked-exposure-word-average.md))
+- **C78** `OFFLINE` The original exposure factor selects a reference, applies calibrated exponent arithmetic and a wide shift, and clamps the result to at least one. The 1,088 native returns cover every stock exponent table cell. ([E1925](../evidence/1925-avcam-exposure-factor-reference-and-clamp.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -252,6 +253,7 @@ Current knowledge:
 - **C67** `OFFLINE` Three original split-copy windows calculate strip counts and preserve prepared geometry records. Fifty-five bounded runs distinguish the 8,188 and 8,128 steps. The encoded length producer remains open. ([E1891](../evidence/1891-avcam-split-picture-strip-counts.md))
 - **C70** `OFFLINE` Two original routines compute binary32 strip sizing and prepare rotated rectangle pairs. A separate caller assembles two source records. The replay verifies 36 native returns and 12 bounded handoffs. ([E1894](../evidence/1894-avcam-rotated-pair-and-strip-geometry.md))
 - **C73** `OFFLINE` The existing E1853 Still extent entry now has 320 complete returns across seventeen of its nineteen selectors. Seven additional routes establish geometry rules for rounding, minimum margins and stock width-height pairs. ([E1899](../evidence/1899-avcam-still-extent-selector-routes.md))
+- **C79** `OFFLINE` Two original routines prepare aspect-ratio inputs and publish different rectangle layouts. A third packs two picture-area records. The 144 native returns check the exact output bytes for all three routines. ([E1927](../evidence/1927-avcam-paired-image-area-records.md))
 
 ### <a id="img-fc-score"></a>FC face-score normalization
 
@@ -365,7 +367,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (125 files)
+## Record index (127 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -495,4 +497,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1920](../evidence/1920-avcam-tracking-color-patch-geometry.md) |  | Color-patch geometry and feature parameters |  | Six of the 33 indexed CF formats identify local tracking-image fields. The pinned ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The  / Use Python, Unicorn 2.1.4 and Capstone 5.0.7. Save both blocks to one directory. Run the membership check from the repository root against the corrected stock index. |
 | [E1921](../evidence/1921-avcam-masked-exposure-word-average.md) |  | Masked mean of eight exposure words |  | S9R entry 0x63dbb582 has an exact 98-byte prologue row in the corrected / and the corrected first-party index with string xrefs. Run membership |
 | [E1923](../evidence/1923-avcam-face-count-and-proxy-report-fields.md) |  | Face-count, expiry and proxy-image reports |  |  |
+| [E1925](../evidence/1925-avcam-exposure-factor-reference-and-clamp.md) |  | Exposure-factor reference selection and lower clamp |  | The corrected 58,144-entry index assigns the exact 40-byte prologue at / and the corrected first-party index with string xrefs. Run membership |
+| [E1927](../evidence/1927-avcam-paired-image-area-records.md) |  | Aspect geometry and paired image-area records |  | Use Python, Unicorn 2.1.4 and Capstone 5.0.7. Run membership from the repository root with the corrected image-matched SQLite index and optional ledger paths after the database. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

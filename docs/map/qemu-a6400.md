@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 67 of 267 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 270 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -301,13 +301,16 @@ Current knowledge:
 - **C156** `OFFLINE` An original exposure reducer selects up to eight words, optionally scales each by eight, and returns their unsigned mean. The 1,144 complete returns cover every low mask, both scaling paths and the empty selection. ([E1921](../evidence/1921-avcam-masked-exposure-word-average.md))
 - **C157** `OFFLINE` The original lens presentation routine decodes six packed decimal bytes into four fractions. All 98 stock rows run with both destination forms. The 3,292 native returns cover per-field digit conversion, zero fallback, optional output and return status. ([E1922](../evidence/1922-avcam-lens-focal-length-aperture-fractions.md))
 - **C158** `OFFLINE` Thirty-three native windows verify face report operands, the local human-body count, the expiry comparison and the proxy-image selector. These extend the existing DRT, CompFace and PROXYPin evidence. ([E1923](../evidence/1923-avcam-face-count-and-proxy-report-fields.md))
+- **C160** `OFFLINE` The original exposure factor selects a reference, applies calibrated exponent arithmetic and a wide shift, and clamps the result to at least one. The 1,088 native returns cover every stock exponent table cell. ([E1925](../evidence/1925-avcam-exposure-factor-reference-and-clamp.md))
+- **C161** `OFFLINE` Original lens presentation code normalizes input keys and chooses between stock lens labels and a formatter. A separate formatter window selects prefix strings across all 256 flags. The 478 cases include 24 complete returns. ([E1926](../evidence/1926-avcam-lens-lookup-and-focal-prefix.md))
+- **C162** `OFFLINE` Two original routines prepare aspect-ratio inputs and publish different rectangle layouts. A third packs two picture-area records. The 144 native returns check the exact output bytes for all three routines. ([E1927](../evidence/1927-avcam-paired-image-area-records.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (267 files)
+## Record index (270 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -578,5 +581,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1921](../evidence/1921-avcam-masked-exposure-word-average.md) |  | Masked mean of eight exposure words |  | S9R entry 0x63dbb582 has an exact 98-byte prologue row in the corrected / and the corrected first-party index with string xrefs. Run membership |
 | [E1922](../evidence/1922-avcam-lens-focal-length-aperture-fractions.md) |  | Focal-length and aperture fractions in the stock lens table |  | The packaged ILCE-6400 v2.00 ORIL maps at `0x635c6000`, has 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The original lens lookup routine `0x63855e6c` tail branches at  / Use Python and Unicorn 2.1.4. Membership also needs Capstone 5.0.7 and the corrected matching SQLite project index. Save both Python blocks in the same directory and set `PACKET` to its path. Run membership from the chec |
 | [E1923](../evidence/1923-avcam-face-count-and-proxy-report-fields.md) |  | Face-count, expiry and proxy-image reports |  |  |
+| [E1925](../evidence/1925-avcam-exposure-factor-reference-and-clamp.md) |  | Exposure-factor reference selection and lower clamp |  | The corrected 58,144-entry index assigns the exact 40-byte prologue at / and the corrected first-party index with string xrefs. Run membership |
+| [E1926](../evidence/1926-avcam-lens-lookup-and-focal-prefix.md) |  | Lens lookup and focal-length label prefixes |  | The packaged ILCE-6400 v2.00 ORIL has 16,674,456 bytes, base `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns the exact 136-byte ent / Use Python with Unicorn 2.1.4. Membership uses Capstone 5.0.7 and the corrected project image index with xrefs. Save the two Python blocks in one directory, set `PACKET` to its path, and run the membership check from the |
+| [E1927](../evidence/1927-avcam-paired-image-area-records.md) |  | Aspect geometry and paired image-area records |  | Use Python, Unicorn 2.1.4 and Capstone 5.0.7. Run membership from the repository root with the corrected image-matched SQLite index and optional ledger paths after the database. |
 | [E1963](../evidence/1963-avcam-irq-delivery-contract.md) | 2026-11-29 | IRQ delivery from the GIC through liro.ko into av-cam |  | The first full run reported two failures. The return-value check compared a hex-string receipt with an integer, and the region check for non-stack writes did not list the `__alloc_percpu` fixture page that holds `kstat_i |
 | [E1964](../evidence/1964-avcam-oril-entry-main-contract.md) | 2026-11-29 | ORIL entry(main) contract |  |  |
