@@ -333,6 +333,8 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2076",
+  "E2077",
 ]
 
 [[entity]]
@@ -2132,6 +2134,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C307"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The object-frame distortion fallback completes seven geometry-record copies. A separate original saver copies four halfwords into its destination record and then sets a marker byte."
+evidence = ["E2076"]
+
+[[claim]]
+id = "C308"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock distortion fallback returns zero for an empty object record. An occupied record reaches the first object method selection after resolving its object and table pointer."
+evidence = ["E2077"]
 
 [[frontier]]
 id = "F01"
