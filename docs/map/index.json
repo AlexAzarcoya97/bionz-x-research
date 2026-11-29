@@ -922,7 +922,8 @@
         "C392",
         "C438",
         "C442",
-        "C446"
+        "C446",
+        "C450"
       ],
       "inactive_claims": []
     },
@@ -978,7 +979,8 @@
         "C418",
         "C419",
         "C441",
-        "C443"
+        "C443",
+        "C448"
       ],
       "inactive_claims": []
     },
@@ -1068,7 +1070,8 @@
         "C437",
         "C439",
         "C440",
-        "C444"
+        "C444",
+        "C449"
       ],
       "inactive_claims": []
     },
@@ -1135,7 +1138,8 @@
         "C44",
         "C55",
         "C314",
-        "C445"
+        "C445",
+        "C447"
       ],
       "inactive_claims": []
     },
@@ -2924,7 +2928,11 @@
         "C557",
         "C558",
         "C559",
-        "C560"
+        "C560",
+        "C561",
+        "C562",
+        "C563",
+        "C564"
       ],
       "inactive_claims": [
         "R06",
@@ -20594,6 +20602,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2330": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C447",
+        "file": "2330-avcam-yknee-style-bank-calibration-and-output-arbitration.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C561",
+        "file": "2330-avcam-yknee-style-bank-calibration-and-output-arbitration.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2331": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C448",
+        "file": "2331-avcam-cap-coring-source-calibration-branches.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C562",
+        "file": "2331-avcam-cap-coring-source-calibration-branches.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2332": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C449",
+        "file": "2332-avcam-shared-split-image-strip-work-record.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C563",
+        "file": "2332-avcam-shared-split-image-strip-work-record.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2333": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C450",
+        "file": "2333-avcam-optical-peak-source-priority-and-history-lanes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C564",
+        "file": "2333-avcam-optical-peak-source-priority-and-history-lanes.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -26078,6 +26150,22 @@
       "qemu-a6400"
     ],
     "2329-avcam-three-sample-optical-peak-and-ordinal-admission.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2330-avcam-yknee-style-bank-calibration-and-output-arbitration.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2331-avcam-cap-coring-source-calibration-branches.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2332-avcam-shared-split-image-strip-work-record.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2333-avcam-optical-peak-source-priority-and-history-lanes.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

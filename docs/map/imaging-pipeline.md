@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 395 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 399 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -226,6 +226,7 @@ Current knowledge:
 - **C438** `OFFLINE` The optical fit combines a base coordinate with a signed halfword from a second sample history. Its sample loop tests the result against strict signed bounds. ([E2321](../evidence/2321-avcam-optical-fit-sample-coordinates-and-signed-bounds.md))
 - **C442** `OFFLINE` The optical sample histories retain the latest 60 coordinate and reciprocal pairs across rollover. The original paired append attempts both updates and returns the reciprocal writer’s status. ([E2325](../evidence/2325-avcam-optical-sample-history-rollover.md))
 - **C446** `OFFLINE` The optical fit checks the sample ordinal, fits a quadratic to three prepared samples, and clamps the selected coordinate to the sampled interval. ([E2329](../evidence/2329-avcam-three-sample-optical-peak-and-ordinal-admission.md))
+- **C450** `OFFLINE` The optical fit routines verify source priority, selection of history lanes and the documented numerical peak cases. ([E2333](../evidence/2333-avcam-optical-peak-source-priority-and-history-lanes.md))
 
 ### <a id="img-yc-parameters"></a>YC color parameter interpolation
 
@@ -280,6 +281,7 @@ Current knowledge:
 - **C419** `OFFLINE` The three- and four-output variants construct distinct horizontal bases. The fourth Leo output records negative secondary displacement in quarter units through the last admitted excess of 4095. ([E2306](../evidence/2306-avcam-yc-shading-center-three-and-four-output-paths.md))
 - **C441** `OFFLINE` The YC SYNC coring routine sums four calibrated interpolations per lane. In both tested modes it stores the low halfword of each sum and returns the full second sum. ([E2324](../evidence/2324-avcam-yc-sync-coring-calibration-outputs.md))
 - **C443** `OFFLINE` The original CAP coring mode-five path combines calibrated halfword interpolations, then the original caller clamps the published outputs. ([E2326](../evidence/2326-avcam-yc-cap-coring-and-output-clamps.md))
+- **C448** `OFFLINE` The original YC CAP coring routes select source calibration fields and apply the documented local interpolation and adjustment. ([E2331](../evidence/2331-avcam-cap-coring-source-calibration-branches.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -368,6 +370,7 @@ Current knowledge:
 - **C439** `OFFLINE` The original crop calculation selects a five-bit mask from a full-word control and stores it in the private work record. ([E2322](../evidence/2322-avcam-crop-work-record-mask-selection.md))
 - **C440** `OFFLINE` The image geometry routine prepares a 12-byte record from two halfword extents. Its child reads the first two halfwords before its next call. ([E2323](../evidence/2323-avcam-packed-image-geometry-preparation.md))
 - **C444** `OFFLINE` Two original split-image methods share a local builder that assembles geometry records and initializes the strip fields. ([E2327](../evidence/2327-avcam-split-image-strip-geometry-record-assembly.md))
+- **C449** `OFFLINE` The shared split-image routine prepares a private strip work record under an exact full-word selector and verifies the separate native quiet returns. ([E2332](../evidence/2332-avcam-shared-split-image-strip-work-record.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -424,6 +427,7 @@ Current knowledge:
 - **C55** `OFFLINE` Original imaging callers establish five numeric routines for rounded division, one- and two-stage interpolation, and a histogram recurrence. The comparison includes wrap and negative divisor cases. ([E1873](../evidence/1873-avcam-yc-rounding-and-yknee-recurrence.md))
 - **C314** `OFFLINE` The stock luminance blend treats reversed histogram indices as an empty middle interval. Descending knee coefficients exercise an unsigned slope followed by signed division, and the smoothing accumulator wraps before shifting. ([E2201](../evidence/2201-avcam-luminance-histogram-blend-for-descending-knots.md))
 - **C445** `OFFLINE` Three original YKNEE modes publish a constant pair, a preset pair, or the calculated histogram and derived-knee pair. ([E2328](../evidence/2328-avcam-yknee-numerical-mode-selection-and-publication.md))
+- **C447** `OFFLINE` The original YKNEE style owner selects a calibration bank, applies optional bin shifts and publishes its fixed, manual or calculated pair. ([E2330](../evidence/2330-avcam-yknee-style-bank-calibration-and-output-arbitration.md))
 
 ### <a id="img-fc-attributes"></a>FC face-attribute and blink estimates
 
@@ -699,7 +703,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths)
 
-## Record index (395 files)
+## Record index (399 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1099,4 +1103,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2327](../evidence/2327-avcam-split-image-strip-geometry-record-assembly.md) |  | Split-image strip geometry record assembly |  | The corrected ILCE-6400 v2.00 index contains an exact 298-byte S9R / corrected 58,144-row index, from the repository root. Both packaged |
 | [E2328](../evidence/2328-avcam-yknee-numerical-mode-selection-and-publication.md) |  | YKNEE numerical mode selection and publication |  | Save the two Python fences together under `PACKET`. Run from the repository root so the verifier can load the SHA-pinned original replay harness from E1858's published first script fence. Use Python assertions, Unicorn 2 |
 | [E2329](../evidence/2329-avcam-three-sample-optical-peak-and-ordinal-admission.md) |  | Three-sample optical peak selection and history ordinal admission |  | Run both fences from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-entry index. Both independent stock ILCE-6400 v2.00 extractions contain the 16,674,456-byte ORIL ima |
+| [E2330](../evidence/2330-avcam-yknee-style-bank-calibration-and-output-arbitration.md) |  | YKNEE style-bank calibration and output arbitration |  | Save both Python fences together in `PACKET`. Run from the repository root using Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. The verifier loads the published E2328 mod |
+| [E2331](../evidence/2331-avcam-cap-coring-source-calibration-branches.md) |  | CAP coring source calibration branches |  | E2326 verifies ordinary mode five at the exact 2,004-byte S9R `ModulateCoringCAP` start `0x6399ded8`. This evidence separately enters CAP in modes three, four and six and repeats the same fixtures from the true `CalcCori / Save both Python fences under `PACKET`. Run from the repository root with assertions enabled, Capstone, Unicorn 2.1.4 and the corrected 58,144-function SQLite index. Both independent ILCE-6400 2.00 ORIL extractions have  |
+| [E2332](../evidence/2332-avcam-shared-split-image-strip-work-record.md) |  | Shared split-image strip work record |  | corrected 58,144-row index. Both independently extracted packaged |
+| [E2333](../evidence/2333-avcam-optical-peak-source-priority-and-history-lanes.md) |  | Optical peak-source priority and history lane selection |  | Save the two Python fences under `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function index. Both stock ILCE-6400 v2.00 extractions contain the |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
