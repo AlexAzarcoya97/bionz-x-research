@@ -609,6 +609,7 @@ records = [
   "E2724",
   "E2725",
   "E2726",
+  "E2274",
 ]
 
 [[entity]]
@@ -4319,6 +4320,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The one BLSeq string (0x63f0132e) is referenced only from the timeout report in the 168-byte av-cam dispatcher 0x63855504, by a whole-image scan of data words, LDR-literal+ADD pc pairs and MOVW encodings. The dispatcher is virtual slot +8 of the BLSequencerState_Focus vtable 0x644fc540 (typeinfo 0x64538ef0). Its first instruction computes the selector r3 = r2 - 6 for TBB 0x63855510: r2 < 6 or r2 > 15 and r2 = 7/11/13 tail-call 0x63d12062, r2 = 15 calls the logger 0x6393ff0c with r1 = 0x3a9, and the other cases test object fields +8, +0xc, +0x47, +0x49, +0x4b, +0x4c and +0x59 before returning or tail-calling 0x63855454, 0x63d1204a, 0x638553d4 or (after storing 1 to +0x5a) 0x63855380. A 6,048-case replay from the true entry runs every path as original code without a synthesized return. Which code calls the vtable slot and the meaning of the fields are not established."
 evidence = ["E2726"]
+
+[[claim]]
+id = "C505"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The color initializer links local calibration records and writes fixed-point unity, scaled coefficient bytes and seven source coefficients."
+evidence = ["E2274"]
 
 [[frontier]]
 id = "F01"
