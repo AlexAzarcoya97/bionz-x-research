@@ -10310,7 +10310,7 @@
         "page": "0xfa06f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal is 0xfa06f7ff (function 0x636d240c). The word sits at 0x636d2654 and is the instruction bytes of the BL at 0x636d2654 (halfwords f7ff fa06; BL to 0x636d1a64, also a Phase 0 call edge). Decoding from the function start 0x636d264a (push {r4, lr}) reaches that BL at 0x636d2654; decoding from 0x636d240c reaches the same address. The only pc-relative LDR encodings found by the scan below that reach the word are at 0x636d259c and 0x636d25b8, inside a run of repeated 'ldr r7,[pc,#k]; lsls r7,r7,#1' halfwords (0x636d2590..0x636d25ba) that looks like a data table (it sits between the pop at 0x636d2588 and the push at 0x636d25bc), so no load of the word as an address was found. Method: scan of every aligned T1 LDR literal and LDR.W literal encoding in the whole image for target 0x636d2654. Not established: what the table at 0x636d2590 holds; MOVW/MOVT or other address-forming uses of the word were not scanned.",
         "auto": {
           "domain": "9R"
         }
@@ -10517,7 +10517,7 @@
         "page": "0xfa5cf000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two Phase 0 literals fall in this page, both code bytes. 0xfa5cf38b is the word at 0x639c6868 (Phase 0 literal attributed to function 0x639c6614): the BL at 0x639c6868 to 0x63d51d24 (halfwords f38b, fa5c), a Phase 0 call edge, reached by decoding from the function start 0x639c67e4 (push.w {r4-r8,sb,sl,lr}); the only T1 LDR literal reaching it is at 0x639c66c4, after the pop at 0x639c66c0, in non-code table halfwords. 0xfa5cf7ca is the word at 0x637e3160 (literal attributed to function 0x637e2598): its bytes ca f7 5c fa are the BL at 0x637e3160 to 0x637ad61c (halfwords f7ca fa5c), a Phase 0 call edge, reached by decoding from the function start 0x637e2f70 (push {r3, lr}); the only T1 LDR literal reaching the word is at 0x637e2e7c, after undecodable bytes at 0x637e2e78 (decoding from 0x637e2598 stops there). Neither word is shown loaded as an address. Method: whole-image scan of T1 and LDR.W literal encodings for the word addresses 0x639c6868 and 0x637e3160. Not established: any register block at 0xfa5cf000; what the table halfwords at 0x639c66c4 and 0x637e2e7c hold.",
         "auto": {
           "domain": "9R"
         }
@@ -10814,7 +10814,7 @@
         "page": "0xfb092000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal is 0xfb09202e (function 0x63b2bbbc) at word address 0x63b2c11c. That word is not an instruction-aligned constant: it is the tail of the 4-byte strh.w r2,[sp,#0x2e] at 0x63b2c11a (halfwords f8ad 202e, the 0x202e is the second one) plus the first halfword fb09 of the 4-byte 'mul sb,sb,lr' at 0x63b2c11e, as decoded from 0x63b2bff4 (target of the beq at 0x63b2bf40; 0x63b2bff6, target of the b at 0x63b2bf50, gives the same alignment) inside function 0x63b2bbbc (Phase 0 size 2374). Decoding from the function start 0x63b2bbbc stops at undecodable bytes at 0x63b2bf56 (inside the pool-like halfwords after the b at 0x63b2bf50), before that word. The only T1 LDR literal reaching the word is at 0x63b2bfb8, inside table-like halfwords (0x63b2bfac..) in that skipped region, not shown to be executed as a load. Method: whole-image scan of T1 and LDR.W literal encodings for target 0x63b2c11c. Not established: what data occupies 0x63b2bf54..0x63b2bff3.",
         "auto": {
           "domain": "9R"
         }
@@ -10967,7 +10967,7 @@
         "page": "0xfb80f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal is 0xfb80f0be (function 0x639d3e04) at word address 0x639d4f70. Bytes be f0 80 fb are the BL at 0x639d4f70 (halfwords f0be fb80) to 0x63a93674, a Phase 0 call edge, reached by decoding from the function start 0x639d4f2c (push {r4-r6,lr}; 'add r0,sp,#0x13c' at 0x639d4f6e precedes it). Decoding from 0x639d3e04 stops at undecodable bytes at 0x639d4b20, before that address. The only T1 LDR literal reaching the word is at 0x639d4b94, in table-like halfwords (0x639d4b88..) past that stop, not shown to be a real load. Method: whole-image scan of T1 and LDR.W literal encodings for target 0x639d4f70. Not established: what the table at 0x639d4b88 holds.",
         "auto": {
           "domain": "9R"
         }
@@ -11102,7 +11102,7 @@
         "page": "0xfbf4f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal is 0xfbf4f393 (function 0x639bc228) at word address 0x639bc2c0. It is the BL at 0x639bc2c0 to 0x63d4faac (halfwords f393, fbf4), reached by decoding from 0x639bc228 (push.w at 0x639bc2b4, mov r8,r1 at 0x639bc2be). The only T1 LDR literal reaching it is at 0x639bc29c, within data-like halfwords between the previous function body and the push.w at 0x639bc2b4, so the word is code, not a loaded address. Method: whole-image scan of T1 and LDR.W literal encodings for target 0x639bc2c0. Not established: what the table at 0x639bc290 holds.",
         "auto": {
           "domain": "9R"
         }
