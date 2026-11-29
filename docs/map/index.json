@@ -1231,7 +1231,8 @@
         "C308",
         "C309",
         "C310",
-        "C315"
+        "C315",
+        "C374"
       ],
       "inactive_claims": []
     },
@@ -2770,7 +2771,8 @@
         "C491",
         "C488",
         "C489",
-        "C490"
+        "C490",
+        "C492"
       ],
       "inactive_claims": [
         "R06",
@@ -19314,6 +19316,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2261": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C374",
+        "file": "2261-avcam-still-image-rectangle-rounding.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C492",
+        "file": "2261-avcam-still-image-rectangle-rounding.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24423,6 +24441,10 @@
       "qemu-a6400"
     ],
     "2260-avcam-jpeg-metadata-packing-and-sampling.md": [
+      "qemu-a6400"
+    ],
+    "2261-avcam-still-image-rectangle-rounding.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [

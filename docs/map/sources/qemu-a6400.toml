@@ -584,6 +584,7 @@ records = [
   "E2257",
   "E2258",
   "E2259",
+  "E2261",
 ]
 
 [[entity]]
@@ -4119,6 +4120,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original calibration callback selects two independent record banks by mode. One transfer widens 35 halfwords into words and sets the ready byte. The other widens 12 halfwords into a separate destination."
 evidence = ["E2259"]
+
+[[claim]]
+id = "C492"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The still-image caller derives horizontal and vertical units, checks rectangle containment and can retry its per-axis alignment using alternate rounding."
+evidence = ["E2261"]
 
 [[frontier]]
 id = "F01"

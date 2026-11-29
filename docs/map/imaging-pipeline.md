@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 341 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 342 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -505,6 +505,7 @@ Current knowledge:
 - **C309** `OFFLINE` A local rotated-picture selector checks six unsigned limits in order. Full original returns verify equality, each short-circuit branch and which later fields are left unread. ([E2196](../evidence/2196-avcam-rotated-picture-pair-geometry-selection.md))
 - **C310** `OFFLINE` The per-strip updater handles first, intermediate and final heights and fractional positions. The final branch clamps the distance and uses a binary64 bias of 0.999. The enclosing loop reaches its first downstream call with the verified first strip. ([E2197](../evidence/2197-avcam-strip-heights-and-fractional-positions.md))
 - **C315** `OFFLINE` Two original rectangle helpers independently return the unsigned remainder and the aligned coordinate below or equal to the input. Exact native returns verify both values across 941 input pairs. ([E2202](../evidence/2202-avcam-image-coordinate-remainder-and-downward-alignment.md))
+- **C374** `OFFLINE` The still-image caller derives horizontal and vertical units, checks rectangle containment and can retry its per-axis alignment using alternate rounding. ([E2261](../evidence/2261-avcam-still-image-rectangle-rounding.md))
 
 ### <a id="img-fc-score"></a>FC face-score normalization
 
@@ -625,7 +626,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (341 files)
+## Record index (342 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -971,4 +972,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2257](../evidence/2257-avcam-metering-state-and-record-initialization.md) |  | AED result classification and numerical record initialization |  | Run from the repository root with Python assertions enabled, Capstone and Unicorn, and the corrected 58,144-entry SQLite index. Both independent ILCE-6400 v2.00 stock ORIL images are 16,674,456 bytes at base 0x635c6000,  |
 | [E2258](../evidence/2258-avcam-still-image-quantizer-and-quality-handoff.md) |  | BRC quality fallback and local quantization |  | E1784 and E2254 give the tagged BRC diagnostics their previous credit. The exact still-image owner `0x638bc6e8` has a 896-byte S2A function row and an original direct BL at `0x638bb51a`. Its original call at `0x638bc8a0` / Save both scripts under `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row SQLite index. Both independent ILCE-6400 v2.00 extracts use the 16,674,45 |
 | [E2259](../evidence/2259-avcam-photographic-calibration-record-transfers.md) |  | Two adjacent photographic calibration record transfers |  | Save both Python fences together in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9), and the corrected 58,144-row SQLite index. Use two independent stock ILCE-6400 v2.00 ORIL extractio |
+| [E2261](../evidence/2261-avcam-still-image-rectangle-rounding.md) |  | Still-image nested rectangle alignment and fallback |  | The original still-image caller at `0x638bb184` reaches the exact alignment owner `0x63d2aad8` by BL at `0x638bb400`. The corrected index has a 462-byte row, while the measured native body returns before `0x63d2ac06` and / Save both scripts under `PACKET`. Run from the repository root using Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched 58,144-row index. Both original ILCE-6400 v2.00 images have 16,674,456 |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
