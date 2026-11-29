@@ -324,6 +324,8 @@ records = [
   "E1995",
   "E1996",
   "E1997",
+  "E1999",
+  "E2000",
 ]
 
 [[entity]]
@@ -2074,6 +2076,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original capture exposure routine follows five paths to split prepared exposure codes into two halfwords and a signed residual. The replay checks both writes in each of 648 native returns."
 evidence = ["E1997"]
+
+[[claim]]
+id = "C230"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two version-gated halfword getters read lens calibration fields. The original collector stores both fields, and mode 2 selects among 256 records by index byte."
+evidence = ["E1999"]
+
+[[claim]]
+id = "C231"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A nonzero signed capture value is compared with an unsigned reference byte. The original caller uses this decision to retain or clear a halfword candidate."
+evidence = ["E2000"]
 
 [[frontier]]
 id = "F01"
