@@ -619,6 +619,7 @@ records = [
   "E2280",
   "E2281",
   "E2282",
+  "E2283",
 ]
 
 [[entity]]
@@ -4399,6 +4400,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The still-image record checks two file-format values and the MakerNote pointer before selecting preparation, a report operand, or a direct bypass."
 evidence = ["E2282"]
+
+[[claim]]
+id = "C514"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original weighted white-balance averages use distinct stock sample rows. A four-slot history update consumes their packed lanes."
+evidence = ["E2283"]
 
 [[frontier]]
 id = "F01"

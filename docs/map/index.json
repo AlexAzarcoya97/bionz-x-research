@@ -791,7 +791,8 @@
         "C316",
         "C319",
         "C387",
-        "C393"
+        "C393",
+        "C396"
       ],
       "inactive_claims": []
     },
@@ -2823,7 +2824,8 @@
         "C510",
         "C511",
         "C512",
-        "C513"
+        "C513",
+        "C514"
       ],
       "inactive_claims": [
         "R06",
@@ -19724,6 +19726,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2283": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C396",
+        "file": "2283-avcam-white-balance-weighted-pairs-and-history.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C514",
+        "file": "2283-avcam-white-balance-weighted-pairs-and-history.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -25052,6 +25070,10 @@
       "qemu-a6400"
     ],
     "2282-avcam-still-makernote-format-and-presence.md": [
+      "qemu-a6400"
+    ],
+    "2283-avcam-white-balance-weighted-pairs-and-history.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [
