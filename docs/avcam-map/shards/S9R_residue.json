@@ -92,8 +92,8 @@
       {
         "tag": "APL",
         "strings": 41,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: [APL] unit open/close error reports (41 strings, 0x63f6c245..0x63f6c7d8). 19 exact PIC references verified by Capstone in four functions: 0x63afb240 (size 264, open/close error paths, 4 sites 0x63afb284..0x63afb300, calls SA/HW close 0x63d97854/0x63cba36e and logger 0x6393ff0c), 0x63afb348 (size 296, close sequence with per-halfword unit_hndl checks, 3 sites 0x63afb38c/0x63afb3c0/0x63afb3ec), 0x63afb504 (size 852, main open: builds an 0xac-byte selector table, validates HME_BaseTar/HME_BaseRef/Work/Vec/Result/LineAdd addresses, calls 0x63afc640/0x63afc9ec/0x63cba3be/0x63cba436, 12 sites 0x63afb58c..0x63afb7a4), 0x63afb858 (size 104, SA open error logger, 1 site 0x63afb884). Callers: 0x63931d5a in 0x63931d58 -> 0x63afb858; 0x63931dd0 in 0x63931d74 -> 0x63afb240; 0x63931e3c and 0x63931e62 in 0x63931dfc -> 0x63afb504 and 0x63afb348; all reached from 0x6392eee8 (bl at 0x6392ef2c/0x6392ef56/0x6392ef82). No MMIO page touch in any of the four functions; this tag is the unit-management error layer, not the 0xf3a5xxxx register layer (E0775). E1922.",
         "auto": {
           "domain": "9R"
         }
@@ -101,8 +101,8 @@
       {
         "tag": "APL_ADDR",
         "strings": 11,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "YC: [APL_ADDR] buffer-address reports (11 strings, 0x63ee882d..0x63ee899f). All 11 PIC references verified in a single gated block of 0x63753948 (size 2620): gate ldr r3=[pc] -> 0x644124ec, checks bit 0x08 at 0x63753bd2, skips to 0x63753c62 when clear; enabled path 0x63753bdc..0x63753c5e forwards words from the 0xac-byte selector record (r6=base+0xac*sel, r7/r8 index pair) to logger 0x6393ff0c at sites 0x63753be4 (TAR__IN from [r7+r8]) and 0x63753bf0..0x63753c5c (MBL/ME/COPY_SRC/REF0/REF1/SML_POST/SML_REF0/SML_REF1/LGR_DL/MV from [r6+0x30/0x14/0x20/0x28/0x2c/0x1c/0x0c/0x10/0x34/0x24]). Callers of 0x63753948: bl 0x6392c654 in 0x6392c48c, 0x6392c9da in 0x6392c7b8, 0x6392cca2 in 0x6392ca34. The same function calls the E0775 selector-2 register primitives 0x6374f904 (at 0x63753992), 0x63751448 (at 0x63753f02) and 0x63751528 (at 0x63753f2c), tying these addresses to the 0xf3a50000 bank. E1922.",
         "auto": {
           "domain": "9R"
         }
@@ -110,8 +110,8 @@
       {
         "tag": "APL_ESR",
         "strings": 11,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "YC: [APL_ESR] ESRAM bookkeeping reports (11 strings, 0x63ee81c3..0x63ee83f9). 6 PIC references verified in three functions: 0x637525d8 (size 400, ESRAM open: two 0x63940284 allocations (r0=0x292/0x11 args), stores results at 0x641d519a..0x641d52f6, second block +0x28000 size; sites 0x6375265c, 0x637526c8; caller bl 0x6375354e in 0x637534cc), 0x63752768 (size 262, ESRAM free with ESRMFREE_DONE report at site 0x6375282c; caller bl 0x637537d8 in 0x637536b0), 0x6375286e (size 252, ESRAM info walk over 0xc-byte records (r5=base+0xc*core): ESRMINFO_CORE 0x637528d4, CURRENT_INDEX 0x637528e4, OFFSET__PARAM 0x637528f8; no call_edge caller). All gated on bit 0x80 of 0x644124ec. The ESRAM backing memory 0x641d519a..0x641d52f6 and 0x63dfb7da/0x63dfb880 tables are inside the ORIL image; no MMIO touch. E1922.",
         "auto": {
           "domain": "9R"
         }
@@ -128,8 +128,8 @@
       {
         "tag": "APL_REF",
         "strings": 7,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "YC: [APL_REF] reference-table bookkeeping reports (7 strings, 0x63ee841d..0x63ee851f). 2 PIC references verified in 0x637529fc (size 156, REF info init: r5=r1<<6 over 0x40-byte/core blocks, clears valid flags at +0/+0x14/+0x28/+0x3c, copies byte table 0x6445dfb4[core] to 0x6445dfb6+core; gated on bit 0x01 of 0x644124ec: REFINFO__CORE at site 0x63752a40 then VALID_FLAG_n loop 0x63752a4a..0x63752a76 (format fragments 0x63ee8455/0x63ee8439) and TABLE_NUMBER at 0x63752a80 from 0x6445dfb4[core]; no call_edge caller). E1796 noted the free-address reports (FREE_RDV/FREE_ALL) lead on table bookkeeping; they have no string_ref row in the index and stay unverified. E1922.",
         "auto": {
           "domain": "9R"
         }
@@ -146,8 +146,8 @@
       {
         "tag": "APL_TAR",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "YC: [APL_TAR] target-table bookkeeping reports (5 strings, 0x63ee8546..0x63ee85fc). 3 PIC references verified in two functions: 0x63752cb8 (size 164, TAR info init: r7=0x54*core over 0x54-byte/core records at 0x641d52fe, bfc clears low 2 bits of the state byte, zeros valid flags at +0x4/+0x18/+0x2c/+0x40; gated on bit 0x02 of 0x644124ec: TARINFO__CORE at site 0x63752cf4, CURRENT_INDEX at 0x63752d04, VALID_FLAG loop 0x63752d0a..0x63752d22 walking 0x54-byte strides; caller bl 0x63753538 in 0x637534cc), 0x63752e28 (size 184, free-all: loops core 0..3 calling 0x63752d8c then allocator 0x63940720 (size 0xa, class 2), gated FREE_ALL_TAR_ADDR report at site 0x63752e7c from [sp+0xc]; caller bl 0x637537ea in 0x637536b0). E1922.",
         "auto": {
           "domain": "9R"
         }
