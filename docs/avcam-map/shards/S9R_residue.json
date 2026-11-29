@@ -515,8 +515,8 @@
       {
         "tag": "DEC",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of five \"[GET_HW_LOG][DEC]: ...\" strings in task_resource_dec_video.cpp (0x63f4c799, loaded at e.g. ADD 0x639dfe4a). Function 0x639dfdf6 (198 bytes): \"[GET_HW_LOG][DEC]: codec_ip(%d) is not found.\" 0x63f4c7b5 resolved by LDR 0x639dfe52/ADD 0x639dfe54, logged by BL 0x639dfe5e to log helper 0x63d5ad58 with the first word of the struct at r1 ([r6], 0x639dfe58) as %d; \"[GET_HW_LOG][DEC]: codec_ip(%d) is not active\" 0x63f4c7e3 resolved by LDR 0x639dfe86/ADD 0x639dfe88, BL 0x639dfe92. Function 0x639e09d8 (220 bytes): \"[GET_HW_LOG][DEC]: senser get hw log(start)\" 0x63f4cdb8 (ADD 0x639e0a12, BL 0x639e0a20), then BL at 0x639e0a2c to 0x639dfdf4 (an LDR r3,[r1] two bytes before the PUSH at 0x639dfdf6, which Phase 0 lists as the function start; CMP r3,#3 at 0x639dfdf8 tests that word), then \"[GET_HW_LOG][DEC]: senser get hw log(end)\" 0x63f4cde4 (ADD 0x639e0a42, BL 0x639e0a4c); \"[GET_HW_LOG][DEC]: channel_id(%d) is not within the range\" 0x63f4ce0e (ADD 0x639e0a6c, BL 0x639e0a78, with [r4,#0x128] at 0x639e0a70 as %d). The start/end strings are not in Phase 0 string_ref but resolve at the cited ADDs. Domain note: file name and strings point to the video decoder task resource (codec_ip, channel_id), not an ISP tag. Not established: the meaning of codec_ip numbers and channel ids; what hardware log is read; the types behind r0/r1 of 0x639dfdf6; callers of 0x639e09d8.",
         "auto": {
           "domain": "9R"
         }
@@ -929,8 +929,8 @@
       {
         "tag": "IMLCMNSTATE",
         "strings": 8,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of eight \"[IMLCMNSTATE]...\" strings from source file common/imola_common_state.cpp (0x63f42779). Located five. Function 0x639bd6f4 (356 bytes) contains four guarded allocation steps; each calls a helper with [r3] as r0 and tests r0 with CBNZ: nonzero branches to the log, zero falls through to MOVS/STRB that store 1 in a byte flag and branch past the log (each step is also skipped when its byte flag is already set, and the last two also need a second byte flag nonzero, LDRB 0x639bd796 and 0x639bd7e8): BL 0x639bb120 (CBNZ 0x639bd714) then \"[IMLCMNSTATE][WARN]create_vcd_sw_mem_pool fail\" 0x63f42797 (ADD 0x639bd73a, BL 0x639bd740); BL 0x639bb3e8 (CBNZ 0x639bd75e) then \"...create_getresult_mem_pool fail\" 0x63f427c6 (ADD 0x639bd784, BL 0x639bd78a); BL 0x639bb050 (CBNZ 0x639bd7b4) then \"...alloc_enc_bin_buf fail\" 0x63f427f8 (ADD 0x639bd7da, BL 0x639bd7e0); BL 0x639bb0b8 (CBNZ 0x639bd802) then \"...alloc_dec_bin_buf fail\" 0x63f42822 (ADD 0x639bd828, BL 0x639bd82e). All four BLs to the log helper 0x63d5ad58. Phase 0 string_ref lists only the getresult and alloc_dec strings for this function; the other two resolve at the cited ADDs. Function 0x639be6a4 (232 bytes) logs \"[IMLCMNSTATE]action_reset_command\" 0x63f42e6e (ADD 0x639be6c8, BL 0x639be6ce to 0x63d5ad58). Not established: what the helper callees allocate (pairing of callee to string is by adjacency in code); references to \"[IMLCMNSTATE][guard] alloc_mem_done\" 0x63f4284c, \"send load firmware encdec_mode:%d\" 0x63f428d6, \"adrs:0x%X size:0x%X path:%s\" 0x63f42905 (no Phase 0 string_ref, not searched further); callers; the subsystem meaning of IML/imola.",
         "auto": {
           "domain": "9R"
         }
@@ -1172,8 +1172,8 @@
       {
         "tag": "MINNA",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of two TRK-prefixed log strings. \"[TRK]: [MINNA] ID:%d Command:%d error_code: %d, %d\" 0x63eeebb9 is formatted in function 0x6376d5c4 (68 bytes) at two sites: LDR 0x6376d5ce/ADD 0x6376d5d8/BL 0x6376d5dc when r2 (third argument) is nonzero, and LDR 0x6376d5e6/ADD 0x6376d5f0/BL 0x6376d5f4 when r2 is zero and r3 is nonzero (CBZ 0x6376d5cc, CBZ 0x6376d5e4); BL target is the log helper 0x63763eb4 with r0=3, r2=first argument (ID), r3=second argument (Command); if both are zero the function returns 1 (0x6376d5fc). \"[TRK]: [MINNA] ID:%d ddl_saLoad(): %d\" 0x63eeec7f is formatted in two 100-byte functions: 0x6376d828 (BL 0x63d7d850 at 0x6376d858, CBNZ 0x6376d85e, ADD 0x6376d878, BL 0x6376d87a to 0x63763eb4) and 0x6376d88c (BL 0x63d7d85c at 0x6376d8bc, CBNZ 0x6376d8c2, ADD 0x6376d8dc, BL 0x6376d8de to 0x63763eb4); the log is on the nonzero-return branch, the zero branch calls 0x63763e3c (movw r2 #0x903 at 0x6376d866 and #0x904 at 0x6376d8ca). Domain note: the TRK prefix places this in the tracker log family. Not established: what MINNA stands for; what ddl_saLoad loads or what the callees 0x63d7d850/0x63d7d85c do; callers of these functions.",
         "auto": {
           "domain": "9R"
         }
@@ -2468,8 +2468,8 @@
       {
         "tag": "Warning",
         "strings": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Generic word in four strings with TRK and FW prefixes, located in two. (1) \"[TRK]: [Warning][BT] int_factor: %d, %d\" 0x63eedf56 in function 0x6376af98 (504 bytes): SUBS/CMP at 0x6376afde..0x6376afe0 and BLS 0x6376afe2 branch to 0x6376affc when ([r0,#0xd0] - 6) <= 1 unsigned; there LDR 0x6376affc/ADD 0x6376b004 resolve r1 to 0x63eedf56 and BL 0x6376b006 calls log helper 0x63763eb4 with r0=3, r2=r9 (loaded from [r5,#4] at 0x6376afa8). The fall-through case logs the sibling string \"[TRK]: [BT] int_factor: %d, %d\" 0x63eedf37 (ADD 0x6376afea, BL 0x6376afec). (2) \"FW: [Warning] unknown message in ExecModeHandler: 0x%x\" 0x63f12460 in function 0x638eab06 (282 bytes): LDR 0x638eac06/ADD 0x638eac08 resolve r0 and BL 0x638eac0a calls the register-dump print helper 0x6393ff0c, then LDR r0,[r4,#0x28] at 0x638eac0e and return. Phase 0 also lists function 0x638c6f74 with site 0x638c6f9a for that string; that instruction is ADD.W r3,r0,#0x7100 and a scan of the 1208-byte function (every halfword-aligned data word from the function start to 0x100 bytes past its end, combined with every halfword instruction address in the function as word+address+4, and as an absolute value; MOVW/MOVT: no MOVT, MOVW values only 0xffff and 0x2005) found no match to 0x63f12460, so that Phase 0 ref is not reproduced. Domain note: the strings belong to the tracker (TRK, BT sub-module) and to a firmware (FW) mode handler, so Warning is a severity word, not a subsystem. Not established: references to \"FW: [Warning] SyncResMgr::Free: IDT_TOP_ERR:NOT_GETSEM idt_top_set_state()\" 0x63f132b4 and \"FW: [Warning] SyncResMgr::GetVSyncCSData: ...\" 0x63f1345c (no Phase 0 string_ref, not searched further); meaning of the 6/7 values at [r0,#0xd0]; callers; what ExecModeHandler dispatches.",
         "auto": {
           "domain": "9R"
         }
@@ -3899,8 +3899,8 @@
       {
         "tag": "lt",
         "strings": 8,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Help-text parameter name of four sibling handlers. String 0x63ecf5b1 \"lt  : on/off/blink\" is the last of three strings each handler passes to the stub log helper 0x63c154f4 on its error path. Handler 0x636d64da (180 bytes, usage for \"fnum [str] [lt] {osal}\" 0x63ecf5c4): error path at 0x636d6556 resolves r0 by LDR/ADD pairs to 0x63ecf5c4 (ADD 0x636d6558), 0x63ecf5db \"str : 3byte (ex)8.8\" (ADD 0x636d6560) and 0x63ecf5b1 (ADD 0x636d6568), each passed to the stub log helper 0x63c154f4 (BL 0x636d655a, 0x636d6562, 0x636d656a), then MOV.W r0,#-1 at 0x636d656e. Same shape in 0x636d658e (\"sign [c] [lt] {osal}\" 0x63ecf5ef, ADD 0x636d6610/0x636d6618/0x636d6620), 0x636d6646 (\"remain [str] [lt] {osal}\" 0x63ecf616, ADDs 0x636d66c4/0x636d66cc/0x636d66d4) and 0x636d66fa (\"ss [str] [lt] {osal}\" 0x63ecf646, ADDs 0x636d6778/0x636d6780/0x636d6788). In each handler, when the CMP r0,#4 placed just before the PUSH (0x636d64d8 in the first) is equal, [r1,#0xc] and \"osal\" 0x63ecf50d (ADDs 0x636d64e4, 0x636d6598, 0x636d6650, 0x636d6704) are passed to BLX 0x63aba128 (0x636d64e6, 0x636d659a, 0x636d6652, 0x636d6706); otherwise the handler continues only if r0 equals 3 (CMP 0x636d64ee in the first), else it takes the error path. Neighbouring help strings name sublcd (\"disp_setIcon [lt] [icon]\" 0x63ecf672, \"setSign [lt] [c]\" 0x63ecf6ae, \"disp_set7seg [lt] [area] [c]\" 0x63ecf6ca, \"sublcd.h\" 0x63ecf586). Domain note: these look like sub-LCD (segment display) command usage text rather than a separate subsystem named lt. Not established: code that references the strings 0x63ecf551 (\"icon [pid] [it] [lt] {osal}\"), 0x63ecf672, 0x63ecf6ae, 0x63ecf6ca (no Phase 0 string_ref); what r0 (the 4 and 3 cases) and the call with \"osal\" select; the exact condition that leads to the usage path in each handler; any on/off/blink value encoding.",
         "auto": {
           "domain": "9R"
         }
