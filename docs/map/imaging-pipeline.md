@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 356 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 357 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -207,6 +207,7 @@ Current knowledge:
 - **C389** `OFFLINE` The optical-fit initializer chooses the stock accessor and prepares two matching sample buffers. Each original append stores a signed coordinate and the binary64 reciprocal of a positive measurement. ([E2276](../evidence/2276-avcam-optical-fit-sample-buffers.md))
 - **C390** `OFFLINE` The original fitted vertex changes the sample weights for a second optical fit. Both native passes run on coordinate and response buffers prepared by original code, and publish three independently checked coefficients. ([E2277](../evidence/2277-avcam-optical-two-pass-quadratic-fit.md))
 - **C391** `OFFLINE` The optical result writer checks all five destinations before publishing five halfwords. Caller windows associate the result fields with the early and fitted-vertex paths. ([E2278](../evidence/2278-avcam-optical-fit-halfword-publication.md))
+- **C392** `OFFLINE` The stock fit reads signed coordinates and binary64 responses at strides four and eight through the selector-zero sample headers. ([E2279](../evidence/2279-avcam-optical-fit-indexed-sample-readers.md))
 
 ### <a id="img-yc-parameters"></a>YC color parameter interpolation
 
@@ -640,7 +641,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (356 files)
+## Record index (357 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1001,4 +1002,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2276](../evidence/2276-avcam-optical-fit-sample-buffers.md) |  | Optical sample-buffer initialization and paired appends |  | Run with Python assertions, Capstone, Unicorn and the corrected 58,144-row index. Save both scripts under PACKET. The two original ILCE-6400 v2.00 ORIL extractions are 16,674,456 bytes with SHA-256 `90d515cfec8b936f1ba9a |
 | [E2277](../evidence/2277-avcam-optical-two-pass-quadratic-fit.md) |  | Original two-pass optical quadratic fit on native sample records |  | The 60-byte S9R adapter at `0x63cecf2e` loads the first and last signed coordinates through the context's first sample header at +0x2d0. It forwards them with the supplied center and output pointer to the 260-byte fit at / Save the Python blocks as `verify.py` and `membership.py` in the same directory. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Both st |
 | [E2278](../evidence/2278-avcam-optical-fit-halfword-publication.md) |  | Optical-fit halfword publication |  | Save both scripts under PACKET. Run from the repository root with Python assertions, Unicorn, Capstone and the corrected 58,144-row SQLite index. The two original ILCE-6400 v2.00 stock ORIL extracts are 16,674,456 bytes  |
+| [E2279](../evidence/2279-avcam-optical-fit-indexed-sample-readers.md) |  | Optical fit coordinate and response sample readers |  | Save both Python blocks together in `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row SQLite index. The original ILCE-6400 v2.00 ORIL image is 16,6 |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

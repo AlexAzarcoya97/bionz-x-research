@@ -904,7 +904,8 @@
         "C352",
         "C389",
         "C390",
-        "C391"
+        "C391",
+        "C392"
       ],
       "inactive_claims": []
     },
@@ -2816,7 +2817,8 @@
         "C504",
         "C507",
         "C508",
-        "C509"
+        "C509",
+        "C510"
       ],
       "inactive_claims": [
         "R06",
@@ -19660,6 +19662,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2279": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C392",
+        "file": "2279-avcam-optical-fit-indexed-sample-readers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C510",
+        "file": "2279-avcam-optical-fit-indexed-sample-readers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24972,6 +24990,10 @@
       "qemu-a6400"
     ],
     "2278-avcam-optical-fit-halfword-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2279-avcam-optical-fit-indexed-sample-readers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
