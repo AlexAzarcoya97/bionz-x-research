@@ -10913,7 +10913,7 @@
         "page": "0xfb48f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xfb48f7fb comes from the LDR at 0x639abaec (ldr r7,[pc,#0x230]), which capstone decodes in the literal-pool bytes that follow the epilogue pop.w at 0x639abad8 of function 0x639ab954 (pool data 0x639abadc..0x639abaf6, so that LDR is data, not executed code). Its pool target 0x639abd20 holds bytes fb f7 48 fb, which is the Thumb-2 instruction 'bl 0x639a73b4' at 0x639abd20 in function 0x639abcb0 (decoded from 0x639abcb0; preceded by ldr r2,[sp,#0xc] at 0x639abd1e). The word is therefore a BL encoding, not an address. Not established: whether the pool word 0x00004f8c at 0x639abaec is consumed by any real load; any real MMIO use of page 0xfb48f000.",
         "auto": {
           "domain": "9R"
         }
@@ -11039,7 +11039,7 @@
         "page": "0xfbb6f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xfbb6f7ff comes from the LDR at 0x636334f8 (ldr r0,[pc,#0x20]), which capstone decodes in the literal-pool bytes after the epilogue pop {r4,r5,r6,pc} at 0x636334e6 of function 0x636334b4 (pool data 0x636334e8..0x636334fe, so that LDR is data, not executed code). Its pool target 0x6363351c holds bytes ff f7 b6 fb, which is the Thumb-2 instruction 'bl 0x63632c8c' at 0x6363351c in function 0x63633500 (decoded from 0x63633500; preceded by ldr r2,[r1,#-4] at 0x63633518). The word is therefore a BL encoding, not an address. Not established: any real MMIO use of page 0xfbb6f000.",
         "auto": {
           "domain": "9R"
         }
@@ -11174,7 +11174,7 @@
         "page": "0xfc30f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 value 0xfc30f005 comes from the LDR at 0x63b38db0 (ldr r7,[pc,#0x160]), which capstone decodes in the data after the pop {r3,r4,r5,pc} at 0x63b38da8 and the nop at 0x63b38daa of function 0x63b38d7c (data words at 0x63b38dac and 0x63b38db0, so that LDR is data, not executed code). Its pool target 0x63b38f14 holds bytes 05 f0 30 fc, which is the Thumb-2 instruction 'bl 0x63b3e778' at 0x63b38f14 in function 0x63b38ec4 (decoded from 0x63b38ec4; preceded by mov r0,r5 at 0x63b38f12). The word is therefore a BL encoding, not an address. Not established: any real MMIO use of page 0xfc30f000.",
         "auto": {
           "domain": "9R"
         }
