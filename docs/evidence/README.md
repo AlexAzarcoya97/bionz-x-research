@@ -242,6 +242,8 @@ snapshot or its recorded test count.
 | [E1802](1802-avcam-view-angle-lookup.md) | 2026-11-29 | Three original caller routes select view-angle geometry keys, with observation ending at the provider. |
 | [E1801](1801-avcam-subject-frame-and-stability-count.md) | 2026-11-29 | The DRT fallback halves two unsigned fields and supplies two 24s. CompFace reports a wrapping count when it is within the inclusive limit. |
 | [E1800](1800-avcam-frame-record-diagnostics.md) | 2026-11-29 | Six frame-report tags identify the stock field order and width, including two encoder frame-rate sites and an aligned 64-bit frame-count argument. |
+| [E1999](1999-avcam-lens-calibration-halfwords-and-record-selector.md) | 2026-11-29 | Two lens calibration halfwords and their record selector |
+| [E2000](2000-avcam-capture-exposure-reference-predicate.md) | 2026-11-29 | Capture exposure reference predicate |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

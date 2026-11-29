@@ -750,7 +750,8 @@
         "C105",
         "C107",
         "C108",
-        "C110"
+        "C110",
+        "C113"
       ],
       "inactive_claims": []
     },
@@ -2274,7 +2275,9 @@
         "C225",
         "C226",
         "C227",
-        "C228"
+        "C228",
+        "C230",
+        "C231"
       ],
       "inactive_claims": [
         "R06",
@@ -15130,6 +15133,31 @@
         "status": "verified-offline"
       }
     ],
+    "E1999": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C230",
+        "file": "1999-avcam-lens-calibration-halfwords-and-record-selector.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2000": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C113",
+        "file": "2000-avcam-capture-exposure-reference-predicate.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C231",
+        "file": "2000-avcam-capture-exposure-reference-predicate.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19257,6 +19285,13 @@
       "qemu-a6400"
     ],
     "1997-avcam-capture-exposure-split-and-residual.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1999-avcam-lens-calibration-halfwords-and-record-selector.md": [
+      "qemu-a6400"
+    ],
+    "2000-avcam-capture-exposure-reference-predicate.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

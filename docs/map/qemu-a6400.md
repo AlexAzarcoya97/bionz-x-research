@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 336 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 338 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -364,13 +364,15 @@ Current knowledge:
 - **C226** `OFFLINE` Five consecutive calls in the lens metadata collector normalize distinct source bytes into word flags. Complete getter returns and original call-and-store windows agree on both stock extractions. ([E1995](../evidence/1995-avcam-lens-record-tail-flags.md))
 - **C227** `OFFLINE` Four panorama geometry routines check interval overlap, reuse an edge coordinate and pack fixed-point scalar and batch outputs. The evidence covers 128 bounded native returns. ([E1996](../evidence/1996-avcam-panorama-overlap-edge-reuse-and-q15.md))
 - **C228** `OFFLINE` The original capture exposure routine follows five paths to split prepared exposure codes into two halfwords and a signed residual. The replay checks both writes in each of 648 native returns. ([E1997](../evidence/1997-avcam-capture-exposure-split-and-residual.md))
+- **C230** `OFFLINE` Two version-gated halfword getters read lens calibration fields. The original collector stores both fields, and mode 2 selects among 256 records by index byte. ([E1999](../evidence/1999-avcam-lens-calibration-halfwords-and-record-selector.md))
+- **C231** `OFFLINE` A nonzero signed capture value is compared with an unsigned reference byte. The original caller uses this decision to retain or clear a halfword candidate. ([E2000](../evidence/2000-avcam-capture-exposure-reference-predicate.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (336 files)
+## Record index (338 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -711,4 +713,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1995](../evidence/1995-avcam-lens-record-tail-flags.md) |  | Five flags in the collected lens record |  | The packaged ILCE-6400 v2.00 image is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns five additional Thumb prolog / Save E1993's `verify.py` as `lens_record.py` and its `membership.py` as `lens_membership.py` alongside this record's `verify.py` and `membership.py` in `PACKET`. Use Python, Unicorn 2.1.4 and Capstone 5.0.7 with assertio |
 | [E1996](../evidence/1996-avcam-panorama-overlap-edge-reuse-and-q15.md) |  | Panorama interval overlap, edge reuse and Q15 packing |  | The original ILCE-6400 v2.00 ORIL contains 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index assigns these four exact Thumb ent / Use Python with Unicorn 2.1.4 and Capstone 5.0.7. Place the two scripts together under `PACKET` and supply both local original extractions and the corrected SQLite index. Run from the repository root. The local membershi |
 | [E1997](../evidence/1997-avcam-capture-exposure-split-and-residual.md) |  | Capture exposure components and signed residual |  | Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected project |
+| [E1999](../evidence/1999-avcam-lens-calibration-halfwords-and-record-selector.md) |  | Two lens calibration halfwords and their record selector |  | The packaged ILCE-6400 v2.00 ORIL image contains 16,674,456 bytes at `0x635c6000` and has SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns these thre / Put `verify.py` and `membership.py` together under `PACKET`. Use Python with Unicorn 2.1.4 and Capstone 5.0.7 with assertions enabled. Supply two local original extractions and the corrected SQLite index. Run membership  |
+| [E2000](../evidence/2000-avcam-capture-exposure-reference-predicate.md) |  | Capture exposure reference predicate |  | The corrected index gives the predicate one 56-byte S9R row. Its / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
