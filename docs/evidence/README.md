@@ -40,6 +40,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E6005](6005-avcam-2e-linked-functions-and-tags-closure.md) | 2026-11-29 | Shard 2E: 4-binary linked Unicorn replay (`av-cam.bin` + `osal_uipc.ko` + `liro.ko` + `backup.ko`) proves 16 more `2E` functions to `SPEC_READY` (`39/50 = 78%` `SPEC_READY`), replays the remaining 11 `2E` functions to `DECOMPILED` (`50/50`, `0 UNMAPPED`/`0 LOCATED`), and promotes all 6 remaining `LOCATED` `2E` tags (`AIP`, `AVIO`, `PNL`, `SYSND`, `SndINF`, `SndRMC`) to `DECOMPILED` |
 | [E7009](7009-avcam-call-dag-function-contracts-batch-7.md) | 2026-11-29 | Call-DAG batch 7: complete local contracts of 801 remaining clean direct-call shard-9R functions (`dag-functions-7.jsonl`, depths 0..8, 2,125 paths, 71,440 Unicorn inputs, 2,025,036 accesses compared; combined DAG ledgers now 5,951 `SPEC_READY` rows) |
 | [E7008](7008-avcam-call-dag-function-contracts-batch-6.md) | 2026-11-29 | Call-DAG batch 6: complete local contracts of 1,000 more shard-9R functions (`dag-functions-6.jsonl`, depths 0..5, 1,000 paths, 65,927 Unicorn inputs, 1,548,149 accesses compared; combined DAG ledgers now 5,150 `SPEC_READY` rows) |
 | [E7007](7007-avcam-call-dag-function-contracts-batch-5.md) | 2026-11-29 | Call-DAG batch 5: complete local contracts of 1,000 more shard-9R functions (`dag-functions-5.jsonl`, depths 0..6, 1,280 paths, 68,072 Unicorn inputs, 1,422,389 accesses compared; combined DAG ledgers now 4,150 `SPEC_READY` rows) |

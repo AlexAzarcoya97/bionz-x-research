@@ -3040,7 +3040,8 @@
         "C7006",
         "C7007",
         "C7008",
-        "C7009"
+        "C7009",
+        "C6005"
       ],
       "inactive_claims": [
         "R06",
@@ -14460,6 +14461,13 @@
         "id": "C6003",
         "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6005",
+        "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "status": "verified-offline"
       }
     ],
     "E1844": [
@@ -16222,6 +16230,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C912",
+        "file": "1969-avcam-glee-reg-pnlevf-sio-tag-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6005",
         "file": "1969-avcam-glee-reg-pnlevf-sio-tag-replay.md",
         "status": "verified-offline"
       }
@@ -21823,6 +21838,13 @@
         "id": "C3002",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6005",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E4000": [
@@ -21895,6 +21917,13 @@
         "id": "C6000",
         "file": "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6005",
+        "file": "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E6001": [
@@ -21902,6 +21931,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6001",
+        "file": "6001-avcam-2e-subblocks-actuator-sndrmc-original-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6005",
         "file": "6001-avcam-2e-subblocks-actuator-sndrmc-original-replay.md",
         "status": "verified-offline"
       }
@@ -21913,6 +21949,13 @@
         "id": "C6002",
         "file": "6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6005",
+        "file": "6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E6003": [
@@ -21921,6 +21964,22 @@
         "kind": "claim",
         "id": "C6003",
         "file": "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6005",
+        "file": "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6005": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6005",
+        "file": "6005-avcam-2e-linked-functions-and-tags-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -27880,6 +27939,9 @@
       "qemu-a6400"
     ],
     "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md": [
+      "qemu-a6400"
+    ],
+    "6005-avcam-2e-linked-functions-and-tags-closure.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
