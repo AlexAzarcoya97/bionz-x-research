@@ -1859,7 +1859,8 @@
         "C25",
         "C28",
         "C77",
-        "C78"
+        "C78",
+        "C212"
       ],
       "inactive_claims": []
     },
@@ -1932,7 +1933,8 @@
         "C22",
         "C23",
         "C77",
-        "C78"
+        "C78",
+        "C212"
       ],
       "inactive_claims": []
     },
@@ -12384,6 +12386,21 @@
         "file": "0786-qemu-f01-packaged-fsys-media-flows.md"
       }
     ],
+    "E0789": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C212",
+        "file": "0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md"
+      }
+    ],
     "E1777": [
       {
         "area": "qemu-a6400",
@@ -16899,6 +16916,9 @@
       "qemu-a6400"
     ],
     "0788-avcam-2d-prc-block-and-sfra-diagnostic-tags-located.md": [
+      "qemu-a6400"
+    ],
+    "0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

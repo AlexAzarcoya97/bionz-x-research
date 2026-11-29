@@ -634,6 +634,16 @@ class QemuPrerequisitesHardwareTests(unittest.TestCase):
                 self.assertNotEqual(blk0, bytes(16))
                 io.write(0xF3030104, 1)
 
+                # Verify 0xF3030000 CompressRaw also writes cRAW2 blocks into DDR-B (0x88000000)
+                ddrb_pa = 0x88000000
+                io.write(0xF3031180, ddrb_pa)
+                io.write(0xF3030110, 0x00060000)
+                io.write(0xF303000C, 1)
+                self.assertEqual(io.read(0xF30313F0), 24_000_000)
+                self.assertEqual(io.read(0xF3030104) & 1, 1)
+                self.assertNotEqual(io.read_memory(ddrb_pa, 16), bytes(16))
+                io.write(0xF3030104, 1)
+
                 # Face Detection SA commands + async bank-1 slot completion + ch-B
                 io.write(0xF3030110, 0x00040001)
                 io.write(0xF303000C, 1)
@@ -674,12 +684,17 @@ class QemuPrerequisitesHardwareTests(unittest.TestCase):
                 io.write(0xF2910704, 1 << 15)
                 io.write(0xF2910744, 1 << 15)
                 io.write(0xF2910748, 1 << 15)
-                for exp_cat, exp_sub, exp_len in (
+                for idx, (exp_cat, exp_sub, exp_len) in enumerate((
                     (3, 0, 0x14),
                     (3, 2, 0x60),
                     (3, 10, 0x0A),
-                ):
-                    io.step(2_500_000)
+                )):
+                    if idx == 2:
+                        io.step(500_000)
+                        self.assertEqual((io.read(0xF2910210) >> 5) & 1, 0)
+                        io.step(2_000_000)
+                    else:
+                        io.step(2_500_000)
                     self.assertEqual((io.read(0xF2910210) >> 5) & 1, 1)
                     hdr8 = sio3_exchange(io, bytes(8))
                     self.assertEqual(
@@ -1073,7 +1088,6 @@ class QemuPrerequisitesHardwareTests(unittest.TestCase):
                 # 3. RCRAW/IDT clears consumed +0x00C trigger bit and preserves untouched W1C lanes
                 io.write(0xF3030308, 0x01)
                 io.write(0xF303000C, 1 << 2)
-                io.step(1_000_000)
                 self.assertEqual(io.read(0xF3030304) & 1, 1)
                 self.assertEqual(io.read(0xF303000C) & (1 << 2), 0)
                 io.write(0xF3030305, 0xFF, width="b")  # byte 1 W1C must NOT clear bit 0

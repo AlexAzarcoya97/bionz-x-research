@@ -93,6 +93,100 @@ def verify_photo(before: Path, after: Path, *, reopened: Path | None = None) -> 
     return result
 
 
+def verify_arw(before: Path, after: Path, *, reopened: Path | None = None) -> dict:
+    """Require one new, valid Sony ARW 2.3 (cRAW2) file in an exported DCIM tree."""
+    import io
+    import struct
+    from PIL import Image
+
+    def arws(root: Path) -> dict[str, Path]:
+        dcim = root / 'DCIM'
+        if not root.is_dir():
+            raise ValueError(f'Card export directory does not exist: {root}')
+        return {
+            p.relative_to(dcim).as_posix().upper(): p
+            for p in dcim.glob('*/*')
+            if p.is_file() and p.suffix.lower() == '.arw'
+        }
+
+    def _read_ifd(buf: bytes, off: int) -> dict[int, tuple[int, int, int]]:
+        if off + 2 > len(buf):
+            raise ValueError(f'TIFF IFD offset 0x{off:x} out of bounds')
+        count, = struct.unpack_from('<H', buf, off)
+        if off + 2 + count * 12 > len(buf):
+            raise ValueError(f'TIFF IFD at 0x{off:x} truncated ({count} entries)')
+        entries = {}
+        for i in range(count):
+            tag, typ, cnt, val = struct.unpack_from('<HHII', buf, off + 2 + i * 12)
+            entries[tag] = (typ, cnt, val)
+        return entries
+
+    existing, current = arws(before), arws(after)
+    added = current.keys() - existing.keys()
+    if len(added) != 1:
+        raise ValueError(f'Expected exactly one new DCIM ARW, found {len(added)}')
+    name = added.pop()
+    arw_path = current[name]
+    data = arw_path.read_bytes()
+    if len(data) < 1024 * 1024 or data[:4] != b'II*\x00':
+        raise ValueError(f'Invalid ARW header/size in DCIM/{name}: {len(data)} bytes')
+    sha256 = digest(arw_path)
+    if any(digest(path) == sha256 for path in existing.values()):
+        raise ValueError('New ARW filename contains an unchanged baseline file')
+
+    ifd0_off, = struct.unpack_from('<I', data, 4)
+    ifd0 = _read_ifd(data, ifd0_off)
+    if 0x014A not in ifd0:
+        raise ValueError(f'ARW DCIM/{name} missing SubIFD (0x014A)')
+    sub = _read_ifd(data, ifd0[0x014A][2])
+    width = sub.get(0x0100, (0, 0, 0))[2]
+    height = sub.get(0x0101, (0, 0, 0))[2]
+    compression = sub.get(0x0103, (0, 0, 0))[2]
+    strip_off = sub.get(0x0111, (0, 0, 0))[2]
+    strip_len = sub.get(0x0117, (0, 0, 0))[2]
+    if width <= 0 or height <= 0 or compression != 32767:
+        raise ValueError(f'Unexpected ARW SubIFD geometry/compression: {width}x{height} comp={compression}')
+    if strip_off + strip_len > len(data) or strip_len == 0:
+        raise ValueError(f'ARW strip out of bounds: off=0x{strip_off:x} len={strip_len}')
+
+    sample = data[strip_off:strip_off + min(strip_len, 65536)]
+    if not any(sample):
+        raise ValueError(f'ARW DCIM/{name} RAW strip is all zeros')
+
+    if 0x0201 not in ifd0 or 0x0202 not in ifd0:
+        raise ValueError(f'ARW DCIM/{name} missing embedded preview tags (0x0201/0x0202)')
+    joff, jlen = ifd0[0x0201][2], ifd0[0x0202][2]
+    if joff + jlen > len(data):
+        raise ValueError(f'ARW embedded preview out of bounds: 0x{joff:x}+{jlen}')
+    with Image.open(io.BytesIO(data[joff:joff + jlen]), formats=('JPEG',)) as pim:
+        pim.load()
+        preview_size = pim.size
+
+    result = {
+        'path': f'DCIM/{name}',
+        'sha256': sha256,
+        'size': len(data),
+        'width': width,
+        'height': height,
+        'compression': compression,
+        'strip_offset': strip_off,
+        'strip_bytes': strip_len,
+        'preview_size': list(preview_size) if preview_size else None,
+        'verification': 'new ARW 2.3 cRAW2 with non-zero RAW strip and decodable preview',
+    }
+    if reopened is not None:
+        if reopened.resolve() in (before.resolve(), after.resolve()):
+            raise ValueError('Provide a separate DCIM export from the reopened card')
+        persisted = arws(reopened).get(name)
+        if persisted is None:
+            raise ValueError(f'Reopened card has no DCIM/{name}')
+        reopened_sha256 = digest(persisted)
+        if reopened_sha256 != sha256:
+            raise ValueError(f'Reopened DCIM/{name} does not match the saved ARW')
+        result['reopened_sha256'] = reopened_sha256
+    return result
+
+
 def verify_playback(fixture: Path, empty: Path, inserted: Path,
                     image_box: tuple[int, int, int, int] | None = None) -> dict:
     """Compare QEMU RGB captures against a high-contrast playback fixture."""

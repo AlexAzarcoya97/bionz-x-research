@@ -284,6 +284,21 @@ class QemuWbiMediaFlowUnitTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'out of bounds'):
                 _mbr_part1_offset(img)
 
+    def test_capture_raw_cli_dispatch_passes_raw_jpeg_format(self):
+        import contextlib
+        import io
+        from unittest import mock
+        from tools.research import qemu_wbi_media_flows as flows
+
+        with mock.patch.object(flows, 'run_capture_flow', return_value={'flow': 'capture-raw'}) as m:
+            with mock.patch('sys.argv', ['qemu_wbi_media_flows', 'capture-raw', '--out-dir', '/tmp/x', '--verify-reopen']):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc = flows.main()
+            self.assertEqual(rc, 0)
+            m.assert_called_once()
+            self.assertEqual(m.call_args.kwargs['file_format'], 'raw+jpeg')
+            self.assertTrue(m.call_args.kwargs['verify_reopen'])
+
 
 if __name__ == '__main__':
     unittest.main()
