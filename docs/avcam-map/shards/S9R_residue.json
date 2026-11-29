@@ -173,8 +173,8 @@
       {
         "tag": "AVC_DEC_TASK",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f4c811 \"[AVC_DEC_TASK]: call unset(channel_id=%d)\" is formed in the Phase 0 function at 0x639dffac (prologue push at 0x639dffac, size 140): LDR r3 at 0x639dffca (literal word 0x56c83d at 0x639e002c) then ADD r3,pc at 0x639dffd0 gives 0x639dffd4+0x56c83d = 0x63f4c811, stored with STR r3,[sp,#0x10] at 0x639dffd2 as the format argument of the BL at 0x639dffd8 to the log helper 0x63d5ad58. Other arguments of that call: r1=0x68 (0x639dffbe), r2=2 (0x639dffce), r3=0 (0x639dffd4), [sp]=0x13, [sp,#4]=sxtb of [r4,#8], [sp,#8]=0x63f4c799 \"task_resource_dec_video.cpp\" (LDR 0x639dffb2 + ADD 0x639dffc0), [sp,#0xc]=0xfd, [sp,#0x14]=[r4,#8] (the %d). After the call, 0x639dffe0 calls 0x63d620a2 with r0=[r4,#4], r1=[r4,#8]; if the result is zero (CBNZ at 0x639dffe6) the BL at 0x639dffee calls 0x639d39b8 with r1=the file string and r2=0x101; 0x639dfff4 calls 0x63d62086; a second log call at 0x639e001e uses line 0x104 and the string 0x63f4c83b \"Instance unset\" (LDR 0x639e0016, ADD 0x639e0018). The function ends with pop at 0x639e0024. The function address appears as the data word 0x639dffad (Thumb bit set) at 0x644ff188; no BL/B.W to 0x639dffac was found by a whole-image BL/B.W encoding scan and Phase 0 has no call edge to it. Not established: who calls it through 0x644ff188, what object r4 is, the meaning of the log-helper arguments 0x68/0x13/0xfd, and whether 0x63d5ad58 produces output on a unit.",
         "auto": {
           "domain": "9R"
         }
@@ -722,8 +722,8 @@
       {
         "tag": "END",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f62a85 \"------------ScalarInfraAudioSequenceSysv [END]----------------\" is logged in the Phase 0 function at 0x63a87e60 (prologue push at 0x63a87e60, size 264): LDR r0,[pc,#0x10] at 0x63a87f52 (literal word 0x4dab2d at 0x63a87f64), ADD r0,pc at 0x63a87f54 gives 0x63a87f58+0x4dab2d = 0x63f62a85, then BL at 0x63a87f56 to the stub log helper 0x63c154f4. It is reached from the BEQ at 0x63a87f44 when [r4,#0x50] equals 2 (LDR 0x63a87f40, CMP 0x63a87f42); otherwise 0x63a87f46..0x63a87f4e calls a virtual method at offset 0x78 of r5's vtable with r1=1. The function returns 0 (0x63a87f5a) and also contains a TBB switch at 0x63a87ee4 on r6 (value returned by the call at 0x63a87e94) with an error path logging \"[SFR][SYSV][ERR] ERR OCCUR %d\" (0x63f62a67, via LDR 0x63a87f10/ADD 0x63a87f14, BL 0x63a87f16). The function address appears as the data word 0x63a87e61 (Thumb bit set) at 0x6450099c; no BL/B.W to 0x63a87e60 was found by a whole-image BL/B.W encoding scan and Phase 0 has no call edge to it. Domain note: the string text names ScalarInfraAudioSequenceSysv, which suggests an audio-sequence routine rather than a generic END marker; the code decoded here does not itself show audio processing. Not established: the caller via 0x6450099c, the meaning of [r4,#0x50]==2, the START counterpart, and whether the stub log helper emits anything on a unit.",
         "auto": {
           "domain": "9R"
         }
@@ -875,8 +875,8 @@
       {
         "tag": "GetRelKeyGroup",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f058d8 \"FW: [GetRelKeyGroup] Undefined REL_KEY_TYPE %d\" has no Phase 0 string_ref; it is formed by a PIC pair in the function whose first instruction is CMP r1,#5 at 0x638a384c (PUSH {r3,lr} at 0x638a384e is the Phase 0 prologue, size 42): LDR r0,[pc,#0xc] at 0x638a3864 (literal word 0x66206e at 0x638a3874), ADD r0,pc at 0x638a3866 gives 0x638a386a+0x66206e = 0x63f058d8, then BL at 0x638a3868 to the register-dump print helper 0x6393ff0c with r1 (the type argument) untouched, then MOVS r0,#1 (0x638a386c) and POP (0x638a386e). Logic from the same decode: BHI at 0x638a3850 sends r1>5 to that error path (returns 1); otherwise r3=1<<r1 (0x638a3852/0x638a3854); ANDS r0,r3,#0x22 at 0x638a3858 non-zero (r1=1 or 5) returns 1 via 0x638a3870; TST r3,#0x1d at 0x638a385e non-zero (r1=0,2,3,4) returns 0 via 0x638a3872. Callers found by a whole-image BL/B.W encoding scan: BL at 0x638a38ae (in the Phase 0 function at 0x638a3878, r1 = byte [r4,#8] via 0x638a38a8..0x638a38ac) and BL at 0x63d1f482 (in the Phase 0 function at 0x63d1f472, r1 = byte [r1,#8] loaded at 0x63d1f478/0x63d1f480); both compare the result to 0 and 1 afterwards (0x638a38b4/0x638a38b8, 0x63d1f486/0x63d1f48a). The string text gives the name GetRelKeyGroup and the argument name REL_KEY_TYPE; this code does not show a value-to-name mapping for types 0..5. Not established: what REL_KEY_TYPE values 0..5 denote, what the returned 0/1 group means, and what the callers' message objects are.",
         "auto": {
           "domain": "9R"
         }
@@ -2045,8 +2045,8 @@
       {
         "tag": "SYNC_MGR",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63eb9fce \"[SYNC_MGR]\" is used in the Phase 0 function at 0x636a1644 (prologue push at 0x636a1644, size 424) as the last stack argument ([sp,#0x14]) of four log-helper calls, through the BL at 0x636a16a2 (first call) and the BL at 0x636a176e (the other three) to 0x63d5ad58. First call: LDR r3 at 0x636a169a (literal word 0x81892e at 0x636a17c4), ADD r3,pc at 0x636a169c gives 0x636a16a0+0x81892e = 0x63eb9fce; the same call passes file string 0x63eb9fb7 \"sync/sfmc_sync_mgr.cpp\" ([sp,#8], ADD at 0x636a168c), line 0x34 ([sp,#0xc], 0x636a1690) and format 0x63eba0bd \"[%s]: cannot allocate group info\" ([sp,#0x10], ADD at 0x636a1696), with r1=0x57, r2=0, r3=6. The other three calls reuse the same file string and tag string (tag ADD sites 0x636a16f6, 0x636a172a and 0x636a1760) with line 0x42 and format 0x63eba0de \"[%s]: missmatch sync_id. (%s != %s)\", line 0x49 and format 0x63eba102 \"[%s]: missmatch group_num. (%d != %d)\" (LDR/ADD at 0x636a16ec/0x636a16f0 and 0x636a1722/0x636a1724), and line 0x51 (0x636a1754) and format 0x63eba128 \"[%s]: request is duplicated. (group_self_id = %d)\" (LDR/ADD at 0x636a1758/0x636a175a); these three reach the common tail at 0x636a1768 (MOVS r1,#0x57; MOVS r2,#0; MOVS r3,#6) and the BL at 0x636a176e to the same helper 0x63d5ad58. A tail B.W at 0x63c57598 (in the Phase 0 function at 0x63c5756c) branches to 0x636a1644 with r1=r4+8 (0x63c57590); a whole-image BL/B.W encoding scan found that one branch to 0x636a1644. Not established: what a sync manager is in the product, the field layouts of r4/r5, and callers of the function at 0x63c5756c. Domain note: the file string sync/sfmc_sync_mgr.cpp (0x63eb9fb7) names the source module; no further domain evidence was gathered.",
         "auto": {
           "domain": "9R"
         }
@@ -3134,8 +3134,8 @@
       {
         "tag": "ddl_jpeg_decode_sync",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f583d4 \"[ddl_jpeg_decode_sync][cb] err : %d\" is the format of a small callback that begins at 0x639f5738 (decoded linearly from the previous function at 0x639f5710, whose B.W at 0x639f572c ends it, followed by literal words at 0x639f5730 and 0x639f5734): MOV r1,r0 (0x639f5738); LDR r0,[pc,#8] (0x639f573a, literal word 0x562c94 at 0x639f5744); ADD r0,pc (0x639f573c) gives 0x639f5740+0x562c94 = 0x63f583d4; B.W at 0x639f573e tail-calls 0x63c154f4, the stub log helper, with r1 = the callback's first argument. Phase 0 lists this code inside the function at 0x639f5714 (size 88); the real boundary at 0x639f5738 is the point above. The function directly before it (starting at 0x639f5710) logs \"[ddl_jpeg_tanz_ready][cb] err        : %d\" (0x63f58379, BL at 0x639f571c) and \"[ddl_jpeg_tanz_ready][cb] codeLength : 0x%x (%d)\" (0x63f583a3, B.W at 0x639f572c), both to 0x63c154f4. No BL/B.W to 0x639f5738 and no data word 0x639f5739 or 0x639f5738 was found in the image, so the registration site is unknown. The second string of this tag, 0x63f58843 \"[ddl_jpeg_decode_sync] Not Support\", has no reference in Phase 0 and was not located. Not established: who registers or invokes the callback, what argument r0 carries, and the use of 0x63f58843.",
         "auto": {
           "domain": "9R"
         }
