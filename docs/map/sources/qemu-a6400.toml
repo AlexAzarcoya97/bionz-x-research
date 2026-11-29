@@ -329,6 +329,7 @@ records = [
   "E2002",
   "E2003",
   "E2004",
+  "E1998",
 ]
 
 [[entity]]
@@ -2114,6 +2115,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "An original color-correction routine derives three bounded channel gains from signed matrix coefficients. The numerical replay covers the optional normalization and exact output stores in 625 native returns."
 evidence = ["E2004"]
+id = "C229"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A local Astra window stages ten geometry halfwords and a marker before native 4:3 correction and Q10 scaling. A separate prepared window transfers fourteen result fields. The outer return remains open."
+evidence = ["E1998"]
 
 [[frontier]]
 id = "F01"

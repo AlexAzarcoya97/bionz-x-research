@@ -55,6 +55,7 @@ snapshot or its recorded test count.
 | [E1995](1995-avcam-lens-record-tail-flags.md) | 2026-11-29 | Five flags in the collected lens record |
 | [E1996](1996-avcam-panorama-overlap-edge-reuse-and-q15.md) | 2026-11-29 | Panorama interval overlap, edge reuse and Q15 packing |
 | [E1997](1997-avcam-capture-exposure-split-and-residual.md) | 2026-11-29 | Capture exposure components and signed residual |
+| [E1998](1998-avcam-astra-output-size-and-geometry-transfer.md) | 2026-11-29 | Astra output size and geometry transfer |
 | [E1969](1969-avcam-glee-reg-pnlevf-sio-tag-replay.md) | 2026-11-29 | glee_reg register dump, PNLEVF test dispatcher and SIO request submit: tag replay |
 | [E1968](1968-avcam-restart-release-idt-setaf-sync-tags.md) | 2026-11-29 | RESTART name mapper, gated Release print and idt_SetAF_sync validator |
 | [E1967](1967-avcam-sfr-rc-sdf-diagnostic-contracts.md) | 2026-11-29 | SFRa error helper, RC request-bit overlap logs, SDF message log and SFR not-ready check |
