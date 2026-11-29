@@ -5963,7 +5963,7 @@
         "page": "0xf083e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf083e016 to function 0x635d1c7a (size 1006, ends 0x635d2068). A scan of every halfword offset of the image for 16-bit pc-relative LDR and positive-offset LDR.W literal encodings found one that resolves to a word holding it: the LDR at 0x635d2040 (pool word at 0x635d2438), but 0x635d2040 sits after POP at 0x635d2034 and NOP at 0x635d2036 in non-code bytes (0x635d2038 onward decodes as movs r0,r0 and similar), and the word at 0x635d2438 is surrounded by Thumb-2 instruction halfwords (0x021af10d 0xf756f071 0xf083e016 0x2803f2f1). The value is two adjacent Thumb-2 halfwords (e016, f083), not a loaded address. Not established: where the bytes at 0x635d2438 are really used.",
         "auto": {
           "domain": "9R"
         }
@@ -6143,7 +6143,7 @@
         "page": "0xf0cff000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf0cff045 to function 0x638f5602 (size 92, ends 0x638f565e). A scan of every halfword offset of the image for 16-bit pc-relative LDR and positive-offset LDR.W literal encodings found one that resolves to a word holding it: the LDR at 0x638f5650 (pool word at 0x638f5a44), but it follows the unconditional B.W at 0x638f5646 and a NOP at 0x638f564a, in non-code bytes (0x638f564c decodes as ldm r3!,{r5,r6,r7}), and the word at 0x638f5a44 is surrounded by Thumb-2 halfwords (0x4d0ad10d 0x4628447d 0xf0cff045 0x60332301). The value is two adjacent Thumb-2 halfwords (f045, f0cf), not a loaded address. Not established: where the bytes at 0x638f5a44 are really used.",
         "auto": {
           "domain": "9R"
         }
@@ -6368,7 +6368,7 @@
         "page": "0xf0f5f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf0f5ffff to function 0x637481ba (size 3242). It is a real load: decoding from the function start, LDR r0,[pc,#0xac] at 0x63748412 reads pool word 0x637484c0, which sits in a run of pool words 0xf0f0ffff (at 0x637484b8), 0xf0f1ffff, 0xf0f5ffff, 0xf0f7ffff. r0 is not modified between it and BL at 0x63748420 to 0x63cb5582 (r1 = 0xb at 0x6374841e; r2 loaded by LDR.W at 0x63748406 and UXTH at 0x63748414; r1 = r3 - r1 stored to [sp] at 0x6374841c), so 0xf0f5ffff is a call argument, not an address that is dereferenced here. The second copy of the word at 0x63748e58 (in a run 0xf0f5ffff, 0xf0f6ffff) is loaded the same way by LDR r0,[pc,#0x230] at 0x63748c26, with r0 unmodified up to BL at 0x63748c34 to the same 0x63cb5582 (r1 = 9 at 0x63748c32). Not established: the meaning of the 0xf0f?ffff constants or what 0x63cb5582 does with them.",
         "auto": {
           "domain": "9R"
         }
@@ -6593,7 +6593,7 @@
         "page": "0xf1078000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf1078da3 to function 0x637ad700 (size 8616). Copies of the word are at 0x637adfac (no ldr resolving to it found) and 0x637ae444. A scan of every halfword offset of the image for 16-bit pc-relative LDR and positive-offset LDR.W literal encodings found one resolving to 0x637ae444 and none to 0x637adfac: it is LDR r2,[pc,#0x318] at 0x637ae128, which follows the unconditional B at 0x637ae126, is not the target of any branch decoded from 0x637ad700 to its end (the only branch landing within 0x637ae100-0x637ae150 is BEQ at 0x637ae0f8 to 0x637ae102), and no B, B.W or BL decoded at any halfword offset of the image targets 0x637ae128, and is followed by pool-like halfwords (0x637ae12a lsls r7,r3,#3 and similar). The word at 0x637adfac (decoded from 0x637ad700 as LDRH r3,[r4,#0x2c] at 0x637adfac, with 0x637ae444 decoding likewise) is surrounded by Thumb-2 halfwords (0x808df000 0x0cc0f107 0xf1078da3 0xf8c70e90). The value is code halfwords (8da3, f107), not a loaded address. Not established: the exact end of code before 0x637ae128.",
         "auto": {
           "domain": "9R"
         }
@@ -6827,7 +6827,7 @@
         "page": "0xf168f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf168f14f to function 0x636c5d74 (size 280, ends 0x636c5e8c). A scan of every halfword offset of the image for 16-bit pc-relative LDR and positive-offset LDR.W literal encodings found one that resolves to a word holding it: the LDR at 0x636c5e84 (pool word at 0x636c6220), but it follows BL at 0x636c5e76 and a NOP at 0x636c5e7a in non-code bytes (0x636c5e7c decodes as asrs r5,r3,#0x1a), directly before the next function prologue at 0x636c5e8c, and the word at 0x636c6220 is in a run of Thumb-2 halfword pairs (0xf16cf14f 0x447848b1 0xf168f14f 0x237ef240). The value is two adjacent Thumb-2 halfwords (f14f, f168), not a loaded address. Not established: where the bytes at 0x636c6220 are really used.",
         "auto": {
           "domain": "9R"
         }
