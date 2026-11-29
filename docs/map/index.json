@@ -2213,7 +2213,8 @@
         "C177",
         "C179",
         "C180",
-        "C181"
+        "C181",
+        "C973"
       ],
       "inactive_claims": [
         "R06",
@@ -14525,6 +14526,22 @@
         "id": "C909",
         "file": "1966-avcam-leaf-function-contracts-pilot.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C973",
+        "file": "1966-avcam-leaf-function-contracts-pilot.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2113": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C973",
+        "file": "2113-avcam-leaf-function-contracts-batch-2.md",
+        "status": "verified-offline"
       }
     ],
     "E9001": [
@@ -18432,6 +18449,9 @@
       "qemu-a6400"
     ],
     "1975-avcam-2e-sndrmc-decoder-command-loggers-and-pcm-rp-queue.md": [
+      "qemu-a6400"
+    ],
+    "2113-avcam-leaf-function-contracts-batch-2.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

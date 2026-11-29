@@ -243,6 +243,7 @@ records = [
   "E1963",
   "E1964",
   "E1966",
+  "E2113",
   "E1888",
   "E1889",
   "E1890",
@@ -1776,6 +1777,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A selector in the YC lens-shading sample routine chooses between two stock grids. The replay checks 3,456 halfword stores for interpolated and capped samples across the active paths and four complete inactive returns."
 evidence = ["E1951"]
+
+[[claim]]
+id = "C973"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A second batch adds the complete local contract of 254 more av-cam leaf functions (all in shard 9R) to the E1966 ledger as SPEC_READY, with the same tool, admission rules and 480-character contract limit. The scan excluded every address cited in the repository at 21ac1d48, so the batch is disjoint from the pilot. 319 paths and 2,759 instructions were replayed on 17,462 inputs with 234,728 memory accesses compared and no difference; avcam_leaf_specs verify re-proves all 454 ledger rows."
+evidence = ["E2113", "E1966"]
 
 [[frontier]]
 id = "F01"
