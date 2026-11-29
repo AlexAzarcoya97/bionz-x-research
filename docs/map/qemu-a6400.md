@@ -5,6 +5,7 @@
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 67 of 240 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 232 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -274,6 +275,7 @@ Current knowledge:
 - **C137** `OFFLINE` Two original routines convert signed calibration rows into 15-bit outputs and compute a bounded lens-shading gain. The 279 native returns include zero filling and all five observed gain levels. ([E1875](../evidence/1875-avcam-yc-coefficient-banks-and-shading-gain.md))
 - **C138** `OFFLINE` Two methods copy a 24-byte rectangle and widen three halfwords into output words. Their exact read traces distinguish the source fields used in each layout across 48 native returns. ([E1876](../evidence/1876-avcam-copy-rectangle-extent-fields.md))
 - **C139** `OFFLINE` A bounded original movie YC path constructs its two byte ordinates, interpolates for selectors 3 and 4 and writes a word and a halfword. The 178 cases stop immediately after the output writes. ([E1877](../evidence/1877-avcam-movie-yc-two-knot-coefficient.md))
+- **C212** `OFFLINE` The ORIL resume entry ignores the r0 flag that liro.ko thread_resume passes. It records phase 4 with argument 0x106, calls the entry(main) implementation 0x635dc9f4 directly, records phase 0x14 with 0x11a and returns the second report's status with r4-r12 restored. liro.ko enters entry(pre) and entry(main) in ARM with r0=0 after checking ORIL version 4 and copying 0x344 service-table bytes to 0x635c60d8. It ignores both return values and needs r10 preserved across entry(pre). The raw header entry stores 0xff at 0xfff07d21 and branches to ARM 0xffff0000. ([E1908](../evidence/1908-avcam-oril-resume-entry-and-boot-handshake.md))
 
 Do not rely on:
 
@@ -281,6 +283,7 @@ Do not rely on:
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
 ## Record index (240 files)
+## Record index (232 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -526,3 +529,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1913](../evidence/1913-avcam-2a-2b-tags-and-dfe-mmio.md) |  | `av-cam.bin` Shards 2A & 2B (Tags and 37-Page DFE/IMG MMIO Audit) |  |  |
 | [E1914](../evidence/1914-avcam-2c-2d-tags-and-mmio-audit.md) |  | `av-cam.bin` Shards 2C & 2D (Remaining Tags and MMIO Audit) |  |  |
 | [E1915](../evidence/1915-avcam-2e-2f-tags-and-mmio-audit.md) |  | `av-cam.bin` Shards 2E & 2F (Remaining Tags and 59-Page MMIO Audit) |  |  |
+| [E1908](../evidence/1908-avcam-oril-resume-entry-and-boot-handshake.md) | 2026-11-29 | ORIL resume entry and the liro.ko boot handshake |  |  |
