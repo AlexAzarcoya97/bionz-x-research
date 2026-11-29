@@ -575,6 +575,7 @@ records = [
   "E2247",
   "E2250",
   "E2252",
+  "E2251",
 ]
 
 [[entity]]
@@ -4047,6 +4048,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original writer stores a request byte in the saved word. With marker one the checker compares the full saved word, formats a mismatch and returns quietly on equality. The packaged primary entry has flag zero."
 evidence = ["E2252"]
+
+[[claim]]
+id = "C482"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three movie contrast autofocus methods store a branch result in a halfword and select a direction from signed observation fields. Equality, signed arithmetic and zero fallbacks are verified with the original class tables."
+evidence = ["E2251"]
 
 [[frontier]]
 id = "F01"
