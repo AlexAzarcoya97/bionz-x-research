@@ -228,6 +228,7 @@ records = [
   "E6003",
   "E6004",
   "E6005",
+  "E6006",
   "E0761",
   "E0763",
   "E0762",
@@ -5548,3 +5549,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On the dd8f8d0c av-cam build, shard-2D tags RATECONTROL and SEG are read from their consumers and promoted LOCATED to DECOMPILED: RATECONTROL's 26 [SFRA][RATECONTROL] strings live in four functions (0x63a916c4 option apply, 0x63a91b28 set-compressRate, 0x63a9242c qscale evaluator, 0x63a92560 completion decision); SEG has 23 of 24 [TRK]: [SEG] strings in five functions (0x63781f84 start/set checks, 0x63781b44 stop emitter, 0x63781dc8 and 0x63781e2c callbacks, 0x637824a0 cancel), with 0x63f06d3a unresolved. Every string was re-resolved from its own LDR/LDR.W+ADD-pc pair."
 evidence = ["E1976"]
+
+[[claim]]
+id = "C6006"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "5-binary linked Unicorn 2.1.4 execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin and kemco.txt memrsv= regions, zero unlinked service stubs) promotes Shard 2F tags SIO and SPI from DECOMPILED to SPEC_READY (including a full mode-1 async SPI worker iteration 0x63a5df40 -> 0x63a5e046 through liro_osal_rcv_msg_tmo -> osal_rcv_msg_tmo), proves 43 additional Shard 2F functions to SPEC_READY across all branches (13 -> 56 / 94), and replays the remaining 38 Shard 2F functions (including legacy MMIO dumpers 0x63a5bd4c..0x63a5c0a4 and 0x639f02d0 triggering vmlinux arch_phys_to_noncache printk error -> 0) and all 9 LOCATED Shard 2F tags (BL, BT, Glee, GleeInput, GleeOutput, GleePower, RcvINF, RcvRMC, glee_drv) to DECOMPILED."
+evidence = ["E6006", "E6004", "E3000", "E3002", "E2736", "E1969", "E1843", "E0784", "E0526:qemu"]

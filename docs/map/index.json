@@ -3096,7 +3096,8 @@
         "C1974",
         "C7015",
         "C4006",
-        "C1976"
+        "C1976",
+        "C6006"
       ],
       "inactive_claims": [
         "R06",
@@ -11135,6 +11136,13 @@
         "id": "C6004",
         "file": "0526-qemu-a6400-sio-gpio-adc-and-submicro-link-buffers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6006",
+        "file": "0526-qemu-a6400-sio-gpio-adc-and-submicro-link-buffers.md",
+        "status": "verified-offline"
       }
     ],
     "E0527": [
@@ -13689,6 +13697,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0784": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6006",
+        "file": "0784-avcam-2f-glee-audio-driver-located.md",
+        "status": "verified-offline"
+      }
+    ],
     "E0785": [
       {
         "area": "qemu-a6400",
@@ -14624,6 +14641,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6005",
+        "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6006",
         "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
         "status": "verified-offline"
       }
@@ -16409,6 +16433,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6005",
+        "file": "1969-avcam-glee-reg-pnlevf-sio-tag-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6006",
         "file": "1969-avcam-glee-reg-pnlevf-sio-tag-replay.md",
         "status": "verified-offline"
       }
@@ -22221,6 +22252,13 @@
         "id": "C1236",
         "file": "2736-avcam-spi-flag-message-and-astra-debug-switches.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6006",
+        "file": "2736-avcam-spi-flag-message-and-astra-debug-switches.md",
+        "status": "verified-offline"
       }
     ],
     "E2741": [
@@ -22264,6 +22302,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C908",
+        "file": "3000-avcam-dma-coherency-abi-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6006",
         "file": "3000-avcam-dma-coherency-abi-closure.md",
         "status": "verified-offline"
       }
@@ -22310,6 +22355,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4006",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6006",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
         "status": "verified-offline"
       }
@@ -22537,6 +22589,13 @@
         "id": "C6004",
         "file": "6004-avcam-2f-all-22-mmio-pages-original-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6006",
+        "file": "6004-avcam-2f-all-22-mmio-pages-original-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E6005": [
@@ -22545,6 +22604,15 @@
         "kind": "claim",
         "id": "C6005",
         "file": "6005-avcam-2e-linked-functions-and-tags-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6006": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6006",
+        "file": "6006-avcam-2f-sio-spi-tags-and-functions-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -28719,6 +28787,9 @@
       "qemu-a6400"
     ],
     "6005-avcam-2e-linked-functions-and-tags-closure.md": [
+      "qemu-a6400"
+    ],
+    "6006-avcam-2f-sio-spi-tags-and-functions-closure.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
