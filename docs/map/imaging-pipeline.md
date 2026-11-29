@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 387 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 391 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -224,6 +224,7 @@ Current knowledge:
 - **C391** `OFFLINE` The optical result writer checks all five destinations before publishing five halfwords. Caller windows associate the result fields with the early and fitted-vertex paths. ([E2278](../evidence/2278-avcam-optical-fit-halfword-publication.md))
 - **C392** `OFFLINE` The stock fit reads signed coordinates and binary64 responses at strides four and eight through the selector-zero sample headers. ([E2279](../evidence/2279-avcam-optical-fit-indexed-sample-readers.md))
 - **C438** `OFFLINE` The optical fit combines a base coordinate with a signed halfword from a second sample history. Its sample loop tests the result against strict signed bounds. ([E2321](../evidence/2321-avcam-optical-fit-sample-coordinates-and-signed-bounds.md))
+- **C442** `OFFLINE` The optical sample histories retain the latest 60 coordinate and reciprocal pairs across rollover. The original paired append attempts both updates and returns the reciprocal writer’s status. ([E2325](../evidence/2325-avcam-optical-sample-history-rollover.md))
 
 ### <a id="img-yc-parameters"></a>YC color parameter interpolation
 
@@ -276,6 +277,7 @@ Current knowledge:
 - **C417** `OFFLINE` Two original shading-center callers use distinct coordinate caps and zero-denominator rules. Only the CamHead route mirrors the corrected coordinates on the paired flag path. ([E2304](../evidence/2304-avcam-camhead-and-leo-shading-center-publication.md))
 - **C418** `OFFLINE` Two original assemblers lay out four colors of shading-center values. The Leo layouts preserve different auxiliary halfwords when the first two banks are overwritten. ([E2305](../evidence/2305-avcam-yc-shading-center-bank-layouts.md))
 - **C419** `OFFLINE` The three- and four-output variants construct distinct horizontal bases. The fourth Leo output records negative secondary displacement in quarter units through the last admitted excess of 4095. ([E2306](../evidence/2306-avcam-yc-shading-center-three-and-four-output-paths.md))
+- **C441** `OFFLINE` The YC SYNC coring routine sums four calibrated interpolations per lane. In both tested modes it stores the low halfword of each sum and returns the full second sum. ([E2324](../evidence/2324-avcam-yc-sync-coring-calibration-outputs.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -361,6 +363,8 @@ Current knowledge:
 - **C388** `OFFLINE` The original still-image caller computes block sizes and selects the local arguments for its next operation. ([E2275](../evidence/2275-avcam-still-image-block-and-argument-preparation.md))
 - **C394** `OFFLINE` The two uppercase ASTRA reports independently select a crop value or the processing-flow label. The stock formatter reproduces both complete strings on the a6400. ([E2281](../evidence/2281-avcam-astra-crop-selector-and-flow-label.md))
 - **C437** `OFFLINE` The axis endpoint comparison uses both full-width intermediate values before the second halfword store. The packed extent helper calculates geometry for scale selectors two and four. ([E2319](../evidence/2319-avcam-axis-endpoints-and-packed-image-extents.md))
+- **C439** `OFFLINE` The original crop calculation selects a five-bit mask from a full-word control and stores it in the private work record. ([E2322](../evidence/2322-avcam-crop-work-record-mask-selection.md))
+- **C440** `OFFLINE` The image geometry routine prepares a 12-byte record from two halfword extents. Its child reads the first two halfwords before its next call. ([E2323](../evidence/2323-avcam-packed-image-geometry-preparation.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -691,7 +695,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths)
 
-## Record index (387 files)
+## Record index (391 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1083,4 +1087,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2318](../evidence/2318-avcam-ec-gamma-parameter-transfer-and-bank-selection.md) |  | EC gamma parameter transfer and bank selection |  | The stock EC caller at `0x63b8cca0` passes the same work record in r2 to `0x63dba69e` at `0x63b8ccb4`, then in r0 to `0x63ba9b08` at `0x63b8ccbc`. Its next original call reaches E2317's curve calculation. E0505 links the / Save both script fences under `PACKET`. Run from the repository root using Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Each independent stock ILCE-6400 2.00 extraction |
 | [E2319](../evidence/2319-avcam-axis-endpoints-and-packed-image-extents.md) |  | Axis endpoints and packed image extents |  | \| Stock Thumb entry \| Corrected indexed bytes \| Original photographic evidence \| S9R grade \| / full-width endpoint. This corrects the narrowed-first wording |
 | [E2321](../evidence/2321-avcam-optical-fit-sample-coordinates-and-signed-bounds.md) |  | Optical fit sample coordinates and signed bounds |  | The local sample loop in the E2239 lens curve fit calls `0x63cecc6e` at `0x637e0ae0`. This function reads two histories using the same sample ordinal. One supplies a base coordinate, and the other supplies a signed corre / \| `0x63cecc6e` \| 54 \| Base coordinate plus a signed 16-bit correction, modulo 2³² \| |
+| [E2322](../evidence/2322-avcam-crop-work-record-mask-selection.md) |  | Crop work-record mask selection |  | Save both Python fences together in `PACKET`. From the repository root, use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Each independent ILCE-6400 v2.00 extraction sup |
+| [E2323](../evidence/2323-avcam-packed-image-geometry-preparation.md) |  | Packed image geometry preparation |  | corrected 58,144-row index from the repository root. Both original |
+| [E2324](../evidence/2324-avcam-yc-sync-coring-calibration-outputs.md) |  | YC SYNC coring from calibration knots to output |  | Save the two scripts together under `PACKET` and run from the repository root with assertions enabled, Capstone, Unicorn 2.1.4 and the corrected 58,144-function SQLite index. Both independently extracted stock ILCE-6400  |
+| [E2325](../evidence/2325-avcam-optical-sample-history-rollover.md) |  | Optical sample history rollover and independent coordinate and response updates |  | Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-entry SQLite index. Save the two Python fences under `PACKET`. Both original ILCE-6400 v2.00 extractions have 1 |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
