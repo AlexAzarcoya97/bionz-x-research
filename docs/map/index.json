@@ -2590,6 +2590,7 @@
         "C3001",
         "C3002",
         "C3003",
+        "C3004",
         "C131",
         "C132",
         "C133",
@@ -11167,6 +11168,13 @@
         "id": "C04",
         "file": "0528-qemu-a6400-objmic-stall-is-unanswered-adf-micsense.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3004",
+        "file": "0528-qemu-a6400-objmic-stall-is-unanswered-adf-micsense.md",
+        "status": "verified-offline"
       }
     ],
     "E0529": [
@@ -11174,6 +11182,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C04",
+        "file": "0529-qemu-a6400-adf-decode-sysv-frame-clock-unblocks-objmic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3004",
         "file": "0529-qemu-a6400-adf-decode-sysv-frame-clock-unblocks-objmic.md",
         "status": "verified-offline"
       }
@@ -15646,6 +15661,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C209",
+        "file": "1911-avcam-1b-commands-and-tags-mapped.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3004",
         "file": "1911-avcam-1b-commands-and-tags-mapped.md",
         "status": "verified-offline"
       },
@@ -22052,6 +22074,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3004",
+        "file": "2704-avcam-vef-bug-and-vef-nof-methods.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C1204",
         "file": "2704-avcam-vef-bug-and-vef-nof-methods.md",
         "status": "verified-offline"
@@ -22330,6 +22359,15 @@
         "kind": "claim",
         "id": "C3003",
         "file": "3003-avcam-s1a-periph-gpio-combophy-mmio-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3004": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3004",
+        "file": "3004-avcam-s1b-vef-adf-tag-and-function-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -28691,6 +28729,9 @@
       "qemu-a6400"
     ],
     "3003-avcam-s1a-periph-gpio-combophy-mmio-replay.md": [
+      "qemu-a6400"
+    ],
+    "3004-avcam-s1b-vef-adf-tag-and-function-contracts.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
