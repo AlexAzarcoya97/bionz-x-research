@@ -794,8 +794,8 @@
       {
         "tag": "EvStep",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetEvStep (0x4046) compares u32 at 0x64407e58 with u8 at message+0x08 at 0x63bd7960. Equality branches to 0x63bd7974. With marker 1, mismatch reaches the original logger with format 0x63f7e988, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetEvStep (0x4046) compares u32 at 0x64407e58 with u8 at message+0x08 at 0x63bd7960. Equality branches to 0x63bd7974. With marker 1, mismatch reaches the original logger with format 0x63f7e988, and old/requested in r2/r3. (E0771) Quiet writer zero-extends request byte +8 into word 0x64407e58. Marker-one checker compares the full word to unsigned request and prints it as signed decimal. A mismatch takes the terminal stock formatter to its first consumer. (E2084)",
         "auto": {
           "domain": "9R"
         }
@@ -3278,8 +3278,8 @@
       {
         "tag": "disp_resolution",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetDispResolution (0x4033) compares u32 at 0x64407cec with u8 at message+0x08 at 0x63bd70b8. Equality branches to 0x63bd70cc. With marker 1, mismatch reaches the original logger with format 0x63f7dda5, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetDispResolution (0x4033) compares u32 at 0x64407cec with u8 at message+0x08 at 0x63bd70b8. Equality branches to 0x63bd70cc. With marker 1, mismatch reaches the original logger with format 0x63f7dda5, and old/requested in r2/r3. (E0771) The original quiet writer zero-extends input +8 into word 0x64407cec. Direct marker 1 compares that word to the request byte. Its terminal diagnostic renders signed saved decimal and nonnegative requested decimal. The complete formatted report is verified through its first local handoff. (E2085)",
         "auto": {
           "domain": "9R"
         }
@@ -3395,8 +3395,8 @@
       {
         "tag": "exp_comp",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetExpCmp (0x4072) compares u32 at 0x64407eb8 with u8 at message+0x08 at 0x63bd8630. Equality branches to 0x63bd8644. With marker 1, mismatch reaches the original logger with format 0x63f7fc8f, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetExpCmp (0x4072) compares u32 at 0x64407eb8 with u8 at message+0x08 at 0x63bd8630. Equality branches to 0x63bd8644. With marker 1, mismatch reaches the original logger with format 0x63f7fc8f, and old/requested in r2/r3. (E0771) Quiet writer zero-extends request byte +8 into word 0x64407eb8. Marker-one checker compares the full word to unsigned request and prints it as signed decimal. A mismatch takes the terminal stock formatter to its first consumer. (E2084)",
         "auto": {
           "domain": "9R"
         }
@@ -3908,8 +3908,8 @@
       {
         "tag": "lv_reflect",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetLiveviewDisplay (0x4098) compares u32 at 0x64407ec8 with u8 at message+0x08 at 0x63bd8ac0. Equality branches to 0x63bd8ad4. With marker 1, mismatch reaches the original logger with format 0x63f80225, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetLiveviewDisplay (0x4098) compares u32 at 0x64407ec8 with u8 at message+0x08 at 0x63bd8ac0. Equality branches to 0x63bd8ad4. With marker 1, mismatch reaches the original logger with format 0x63f80225, and old/requested in r2/r3. (E0771) The original quiet writer stores separate zero-extended words from input +8 and +9. Direct marker 1 compares only the first word at 0x64407ec8 and its request byte, and the terminal diagnostic renders signed saved decimal and nonnegative requested decimal. The complete formatted report is verified through its first local handoff. (E2085)",
         "auto": {
           "domain": "9R"
         }
@@ -4331,8 +4331,8 @@
       {
         "tag": "sc_ExposureDrive",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetManualExposureDrive (0x4048) compares s8 at 0x64407e3c with s8 at message+0x08 at 0x63bd79ca. Equality branches to 0x63bd79de. With marker 1, mismatch reaches the original logger with format 0x63f7e9ef, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetManualExposureDrive (0x4048) compares s8 at 0x64407e3c with s8 at message+0x08 at 0x63bd79ca. Equality branches to 0x63bd79de. With marker 1, mismatch reaches the original logger with format 0x63f7e9ef, and old/requested in r2/r3. (E0771) Quiet writer saves raw byte +8 at 0x64407e3c and increments adjacent byte modulo 256. Marker-one checker compares saved and requested as signed bytes. A mismatch takes the terminal stock formatter to its first consumer. (E2084)",
         "auto": {
           "domain": "9R"
         }
@@ -4349,8 +4349,8 @@
       {
         "tag": "sc_MShiftDrive",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetSyncMShiftDrive (0x407b) compares s8 at 0x64407ebc with s8 at message+0x08 at 0x63bd8756. Equality branches to 0x63bd876a. With marker 1, mismatch reaches the original logger with format 0x63f7fdfd, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetSyncMShiftDrive (0x407b) compares s8 at 0x64407ebc with s8 at message+0x08 at 0x63bd8756. Equality branches to 0x63bd876a. With marker 1, mismatch reaches the original logger with format 0x63f7fdfd, and old/requested in r2/r3. (E0771) Quiet writer saves raw byte +8 at 0x64407ebc and increments adjacent byte modulo 256. Marker-one checker compares saved and requested as signed bytes. A mismatch takes the terminal stock formatter to its first consumer. (E2084)",
         "auto": {
           "domain": "9R"
         }
@@ -4376,8 +4376,8 @@
       {
         "tag": "sc_ShutDrive",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetShutDrive (0x4023) compares s8 at 0x64407e71 with s8 at message+0x08 at 0x63bd6e2e. Equality branches to 0x63bd6e42. With marker 1, mismatch reaches the original logger with format 0x63f7da76, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetShutDrive (0x4023) compares s8 at 0x64407e71 with s8 at message+0x08 at 0x63bd6e2e. Equality branches to 0x63bd6e42. With marker 1, mismatch reaches the original logger with format 0x63f7da76, and old/requested in r2/r3. (E0771) Quiet writer saves raw byte +8 at 0x64407e71 and increments adjacent byte modulo 256. Marker-one checker compares saved and requested as signed bytes. A mismatch takes the terminal stock formatter to its first consumer. (E2084)",
         "auto": {
           "domain": "9R"
         }
@@ -4601,8 +4601,8 @@
       {
         "tag": "ss_PictureControlEVShiftCont",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetPictureControlEvShift (0x40f1) compares s16 at 0x64407f14 with s16 at message+0x08 at 0x63bda450. Equality branches to 0x63bda464. With marker 1, mismatch reaches the original logger with format 0x63f8238d, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetPictureControlEvShift (0x40f1) compares s16 at 0x64407f14 with s16 at message+0x08 at 0x63bda450. Equality branches to 0x63bda464. With marker 1, mismatch reaches the original logger with format 0x63f8238d, and old/requested in r2/r3. (E0771) Quiet writer assembles request bytes +8/+9 little-endian into halfword 0x64407f14. Marker-one checker compares the saved and assembled requested values as signed halfwords. A mismatch takes the terminal stock formatter to its first consumer. (E2084)",
         "auto": {
           "domain": "9R"
         }
@@ -5006,8 +5006,8 @@
       {
         "tag": "uc_FaderStatus",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetFaderStatus (0x4059) compares u8 at 0x6440843c with u8 at message+0x08 at 0x63bd7c3c. Equality branches to 0x63bd7c50. With marker 1, mismatch reaches the original logger with format 0x63f7ecfe, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetFaderStatus (0x4059) compares u8 at 0x6440843c with u8 at message+0x08 at 0x63bd7c3c. Equality branches to 0x63bd7c50. With marker 1, mismatch reaches the original logger with format 0x63f7ecfe, and old/requested in r2/r3. (E0771) The original quiet writer stores one byte at 0x6440843c. Direct marker 1 compares unsigned bytes and the terminal diagnostic renders nonnegative decimals. The complete formatted report is verified through its first local handoff. (E2085)",
         "auto": {
           "domain": "9R"
         }
