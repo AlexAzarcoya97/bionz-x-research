@@ -230,6 +230,7 @@ records = [
   "E2148",
   "E2146",
   "E2149",
+  "E2169",
 ]
 
 [[entity]]
@@ -258,6 +259,13 @@ kind = "process"
 name = "Exposure blending and fixed-point coefficient arithmetic"
 aliases = ["CapRawDSLR", "exposure smoothing"]
 summary = "Local scalar arithmetic for a capture-exposure blend and a fixed-point coefficient multiplier."
+
+[[entity]]
+id = "img.motion-sample-transform"
+kind = "process"
+name = "Motion sample coordinate transforms"
+aliases = ["ACTSENS_R_I"]
+summary = "Local numerical conversion and reporting of accelerometer and gyroscope sample triples in av-cam.bin."
 
 [[entity]]
 id = "img.yc-parameters"
@@ -1740,6 +1748,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "Original sweep-entry gates distinguish subtypes 2 and 3 from other bytes. A later sweep-start stage selects one of four record fields. The original formatter also reproduces seven start, end and rotation formats."
 evidence = ["E2149"]
+
+[[claim]]
+id = "C282"
+entities = ["img.motion-sample-transform"]
+status = "verified-offline"
+text = "Two original getters transform a shared sample triple using distinct signed matrices. The accelerometer masks four low bits, the gyroscope preserves them, and both publish signed report operands."
+evidence = ["E2169"]
 
 [[frontier]]
 id = "F01"
