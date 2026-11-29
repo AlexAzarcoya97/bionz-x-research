@@ -191,8 +191,8 @@
       {
         "tag": "AeMeter",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAeMeterMode (0x4038) compares u32 at 0x64407ea0 with u8 at message+0x08 at 0x63bd776e. Equality branches to 0x63bd777e. With marker 1, mismatch reaches the original logger with format 0x63f7e766, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAeMeterMode (0x4038) compares u32 at 0x64407ea0 with u8 at message+0x08 at 0x63bd776e. Equality branches to 0x63bd777e. With marker 1, mismatch reaches the original logger with format 0x63f7e766, and old/requested in r2/r3. (E0771) Original quiet writer saves request +8 as a 4-byte field at 0x64407ea0. The third writer word at 0x64407ea8 is outside the checker comparisons. Full marker 1 compares the original typed operands and formats exact text before the first consumer executes. (E2100)",
         "auto": {
           "domain": "9R"
         }
@@ -200,8 +200,8 @@
       {
         "tag": "AeMeterSpotSize",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAeMeterMode (0x4038) compares u32 at 0x64407ea4 with u8 at message+0x09 at 0x63bd7784. Equality branches to 0x63bd7798. With marker 1, mismatch reaches the original logger with format 0x63f7e79a, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAeMeterMode (0x4038) compares u32 at 0x64407ea4 with u8 at message+0x09 at 0x63bd7784. Equality branches to 0x63bd7798. With marker 1, mismatch reaches the original logger with format 0x63f7e79a, and old/requested in r2/r3. (E0771) Original quiet writer saves request +9 as a 4-byte field at 0x64407ea4. The third writer word at 0x64407ea8 is outside the checker comparisons. Metering mode must match for this to be the first report. Full marker 1 compares the original typed operands and formats exact text before the first consumer executes. (E2100)",
         "auto": {
           "domain": "9R"
         }
@@ -848,8 +848,8 @@
       {
         "tag": "ForceCapLevelOn",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetForceCapLevelControl (0x40ed) compares u32 at 0x64407f00 with u8 at message+0x08 at 0x63bda320. Equality branches to 0x63bda334. With marker 1, mismatch reaches the original logger with format 0x63f82210, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetForceCapLevelControl (0x40ed) compares u32 at 0x64407f00 with u8 at message+0x08 at 0x63bda320. Equality branches to 0x63bda334. With marker 1, mismatch reaches the original logger with format 0x63f82210, and old/requested in r2/r3. (E0771) Original quiet writer saves request +8 as a 4-byte field at 0x64407f00. Full marker 1 compares the original typed operands and formats exact text before the first consumer executes. (E2100)",
         "auto": {
           "domain": "9R"
         }
@@ -4277,8 +4277,8 @@
       {
         "tag": "s1aelock",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetS1AELock (0x40d5) compares u32 at 0x64407ee0 with u8 at message+0x08 at 0x63bd9b14. Equality branches to 0x63bd9b28. With marker 1, mismatch reaches the original logger with format 0x63f8176d, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetS1AELock (0x40d5) compares u32 at 0x64407ee0 with u8 at message+0x08 at 0x63bd9b14. Equality branches to 0x63bd9b28. With marker 1, mismatch reaches the original logger with format 0x63f8176d, and old/requested in r2/r3. (E0771) Original quiet writer saves request +8 as a 4-byte field at 0x64407ee0. Full marker 1 compares the original typed operands and formats exact text before the first consumer executes. (E2100)",
         "auto": {
           "domain": "9R"
         }
@@ -4979,8 +4979,8 @@
       {
         "tag": "uc_AutoLockMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAutoLockMode (0x406d) compares u8 at 0x64407e5c with u8 at message+0x08 at 0x63bd852c. Equality branches to 0x63bd8540. With marker 1, mismatch reaches the original logger with format 0x63f7fb51, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAutoLockMode (0x406d) compares u8 at 0x64407e5c with u8 at message+0x08 at 0x63bd852c. Equality branches to 0x63bd8540. With marker 1, mismatch reaches the original logger with format 0x63f7fb51, and old/requested in r2/r3. (E0771) Original quiet writer saves request +8 as a 1-byte field at 0x64407e5c. Full marker 1 compares the original typed operands and formats exact text before the first consumer executes. (E2100)",
         "auto": {
           "domain": "9R"
         }
@@ -4988,8 +4988,8 @@
       {
         "tag": "uc_CapAESmoothingEnable",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetCapAeSmoothing (0x410f) compares u8 at 0x644083d4 with u8 at message+0x08 at 0x63bdaa04. Equality branches to 0x63bdaa18. With marker 1, mismatch reaches the original logger with format 0x63f82ae6, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetCapAeSmoothing (0x410f) compares u8 at 0x644083d4 with u8 at message+0x08 at 0x63bdaa04. Equality branches to 0x63bdaa18. With marker 1, mismatch reaches the original logger with format 0x63f82ae6, and old/requested in r2/r3. (E0771) Original quiet writer saves request +8 as a 1-byte field at 0x644083d4. Full marker 1 compares the original typed operands and formats exact text before the first consumer executes. (E2100)",
         "auto": {
           "domain": "9R"
         }
@@ -5267,8 +5267,8 @@
       {
         "tag": "us_ForceCapLevel",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetForceCapLevel (0x40ee) compares u16 at 0x64407f04 with u16 at message+0x08 at 0x63bda35a. Equality branches to 0x63bda36e. With marker 1, mismatch reaches the original logger with format 0x63f8224c, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetForceCapLevel (0x40ee) compares u16 at 0x64407f04 with u16 at message+0x08 at 0x63bda35a. Equality branches to 0x63bda36e. With marker 1, mismatch reaches the original logger with format 0x63f8224c, and old/requested in r2/r3. (E0771) Original quiet writer saves request +8 as a 2-byte field at 0x64407f04. Full marker 1 compares the original typed operands and formats exact text before the first consumer executes. (E2100)",
         "auto": {
           "domain": "9R"
         }
@@ -5276,8 +5276,8 @@
       {
         "tag": "us_ForceCapLevelID",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetForceCapLevelID (0x40ef) compares u16 at 0x64407f06 with u16 at message+0x08 at 0x63bda392. Equality branches to 0x63bda3a6. With marker 1, mismatch reaches the original logger with format 0x63f82289, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetForceCapLevelID (0x40ef) compares u16 at 0x64407f06 with u16 at message+0x08 at 0x63bda392. Equality branches to 0x63bda3a6. With marker 1, mismatch reaches the original logger with format 0x63f82289, and old/requested in r2/r3. (E0771) Original quiet writer saves request +8 as a 2-byte field at 0x64407f06. Full marker 1 compares the original typed operands and formats exact text before the first consumer executes. (E2100)",
         "auto": {
           "domain": "9R"
         }
