@@ -333,6 +333,8 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2074",
+  "E2081",
 ]
 
 [[entity]]
@@ -2132,6 +2134,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C305"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The underwater, VOLPF and vignetting-prevention settings have independent saved words. Their marker-one direct checkers produce distinct signed saved-word reports and the three stock table markers are zero."
+evidence = ["E2074"]
+
+[[claim]]
+id = "C312"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Separate original autofocus setting writers and marker-one checkers establish the stored fields and the exact first local reports. Each packaged table flag is independently checked."
+evidence = ["E2081"]
 
 [[frontier]]
 id = "F01"

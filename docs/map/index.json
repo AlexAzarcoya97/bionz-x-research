@@ -2287,7 +2287,9 @@
         "C234",
         "C235",
         "C229",
-        "C232"
+        "C232",
+        "C305",
+        "C312"
       ],
       "inactive_claims": [
         "R06",
@@ -15301,6 +15303,24 @@
         "status": "verified-offline"
       }
     ],
+    "E2074": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C305",
+        "file": "2074-avcam-image-look-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2081": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C312",
+        "file": "2081-avcam-autofocus-control-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19462,6 +19482,12 @@
       "qemu-a6400"
     ],
     "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
+      "qemu-a6400"
+    ],
+    "2074-avcam-image-look-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2081-avcam-autofocus-control-preference-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
