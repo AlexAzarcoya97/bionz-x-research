@@ -4705,6 +4705,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The EC tone-curve routine performs a forward lookup, log-domain adjustment and inverse lookup. An override restores the input in the result record while the return register retains the computed value."
 evidence = ["E2317"]
+
+[[claim]]
 id = "C1231"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -5082,6 +5084,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A third batch adds the complete local contract of 119 more shard-9R av-cam leaf functions to the E1966 ledger as SPEC_READY (--max-contract 10000, excluding raw carry/overflow terms and non-9R rows). Disjoint from E1966, E2113 and setting-functions.jsonl at 38459497, 723 paths and 4,614 instructions were replayed in Unicorn on 15,787 inputs with 349,486 memory accesses compared and no difference; avcam_leaf_specs verify re-proves all 573 ledger rows."
 evidence = ["E7000", "E2113", "E1966"]
+
+[[claim]]
 id = "C6000"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -5094,6 +5098,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "thumb_dag_contract and avcam_dag_specs extend the E1966 symbolic-derivation and zero-stub Unicorn replay engine across bounded, acyclic Thumb-2 BL call chains (depths 1..8) and cross-row B/B.W continuations inside .text, proving 6,034 direct-call av-cam.bin functions with 0 replay mismatches. Pilot batch 1 records 300 shard-9R functions in docs/avcam-map/dag-functions-1.jsonl as SPEC_READY (590 paths, 7,564 instructions, 22,355 Unicorn inputs and 315,214 memory accesses compared)."
 evidence = ["E7001", "E7000", "E1966"]
+
+[[claim]]
 id = "C6001"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -5106,6 +5112,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Whole-image PC-relative LDR/MOVT scans and zero-stub Unicorn replays prove complete local contracts for four Shard 9R MMIO pages (0xf3c30000 across all 17 pure-leaf accessors 0x63763164..0x637634fa; 0xf50a0000, 0xf50b0000 and 0xf50c0000 across all 34 selector x post-flag runs and 17 pure-leaf helpers of snapshotter 0x63a77fa0 writing 0x643a1c78..0x643a1cb7) and the PowerStatus (0x410a) quiet writer 0x63bdba14 and vsnprintf checker 0x63bda988 (796 pairs), promoting 4 MMIO pages, 1 tag and 1 function to SPEC_READY."
 evidence = ["E7002", "E1932", "E1947", "E2100"]
+
+[[claim]]
 id = "C6002"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
