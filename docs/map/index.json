@@ -858,7 +858,8 @@
         "C191",
         "C195",
         "C199",
-        "C201"
+        "C201",
+        "C205"
       ],
       "inactive_claims": []
     },
@@ -2417,7 +2418,8 @@
         "C319",
         "C320",
         "C321",
-        "C322"
+        "C322",
+        "C323"
       ],
       "inactive_claims": [
         "R06",
@@ -16511,6 +16513,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2092": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C205",
+        "file": "2092-avcam-centered-extent-bounds-and-paired-tracking-rectangles.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C323",
+        "file": "2092-avcam-centered-extent-bounds-and-paired-tracking-rectangles.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20972,6 +20990,10 @@
       "qemu-a6400"
     ],
     "2091-avcam-picture-effect-tone-and-color-grading-reports.md": [
+      "qemu-a6400"
+    ],
+    "2092-avcam-centered-extent-bounds-and-paired-tracking-rectangles.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

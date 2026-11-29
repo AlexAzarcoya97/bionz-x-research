@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 210 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 211 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -171,6 +171,7 @@ Current knowledge:
 - **C195** `OFFLINE` Two FC entries reach a source-line report on an empty list or prepare rectangle origins with signed Q12 adjustments. The second routine returns when both candidates are inactive and the list is empty. ([E2082](../evidence/2082-avcam-fc-candidate-geometry-entry-and-gates.md))
 - **C199** `OFFLINE` Three original numerical routines clip a supplied rectangle, place a centered box or expand autofocus overlap using scaled margins. The native replays measure the complete destination writes and returns. ([E2086](../evidence/2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md))
 - **C201** `OFFLINE` The isolated numerical window routine computes one scalar and ten output words from its supplied input dimensions and signed terms. Both stock image extractions reproduce the same values and stores. ([E2088](../evidence/2088-avcam-stock-ten-word-geometry-calculation.md))
+- **C205** `OFFLINE` Three original routines center one extent within its bounds, compose and clip both axes or pack a pair of rectangles and three metadata bytes. Private-record replays measure exact stores and native returns. ([E2092](../evidence/2092-avcam-centered-extent-bounds-and-paired-tracking-rectangles.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -450,7 +451,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (210 files)
+## Record index (211 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -665,4 +666,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2082](../evidence/2082-avcam-fc-candidate-geometry-entry-and-gates.md) |  | FC candidate geometry report and rectangle preparation |  | The stock ILCE-6400 v2.00 ORIL image is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected S9R index gives exact function sizes of 424 bytes at `0x / Save both scripts in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Optional trailing revisions add prior-credit checks. |
 | [E2086](../evidence/2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md) |  | Rectangle clipping, centered box and AF overlap expansion |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected function index assigns these exact S9R entries. / Save both scripts in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and corrected image-matched SQLite index. The second trailing revision is optional. |
 | [E2088](../evidence/2088-avcam-stock-ten-word-geometry-calculation.md) |  | Native image-window descriptor arithmetic |  |  |
+| [E2092](../evidence/2092-avcam-centered-extent-bounds-and-paired-tracking-rectangles.md) |  | Centered extent bounds and paired tracking rectangles |  | The stock ILCE-6400 v2.00 ORIL has 16,674,456 bytes at base `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index identifies three new S9R owners. / Save both scripts under `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Trailing revisions add prior-credit checks. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

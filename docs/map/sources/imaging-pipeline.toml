@@ -196,6 +196,7 @@ records = [
   "E2082",
   "E2086",
   "E2088",
+  "E2092",
 ]
 
 [[entity]]
@@ -1461,6 +1462,13 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The isolated numerical window routine computes one scalar and ten output words from its supplied input dimensions and signed terms. Both stock image extractions reproduce the same values and stores."
 evidence = ["E2088"]
+
+[[claim]]
+id = "C205"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Three original routines center one extent within its bounds, compose and clip both axes or pack a pair of rectangles and three metadata bytes. Private-record replays measure exact stores and native returns."
+evidence = ["E2092"]
 
 [[frontier]]
 id = "F01"

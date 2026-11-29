@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 430 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 431 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -456,6 +456,7 @@ Current knowledge:
 - **C320** `OFFLINE` Drive and capture mode read the most recently stored shared speed and count. The original first reports also establish the capture, timer and panorama fields and their comparison order. ([E2089](../evidence/2089-avcam-capture-drive-timer-and-panorama-sweep-reports.md))
 - **C321** `OFFLINE` Nine original shutter, ISO, gain and program-shift preference reports establish local storage, signed encodings and comparison order. The ISO checker tests the denominator before the numerator. ([E2090](../evidence/2090-avcam-shutter-iso-gain-and-program-shift-reports.md))
 - **C322** `OFFLINE` The original picture-look checkers format the first local disagreement for the effect, tone, grading, gamma and sharpness controls in their applicable numeric settings. ([E2091](../evidence/2091-avcam-picture-effect-tone-and-color-grading-reports.md))
+- **C323** `OFFLINE` Three original routines center one extent within its bounds, compose and clip both axes or pack a pair of rectangles and three metadata bytes. Private-record replays measure exact stores and native returns. ([E2092](../evidence/2092-avcam-centered-extent-bounds-and-paired-tracking-rectangles.md))
 
 Do not rely on:
 
@@ -477,7 +478,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (430 files)
+## Record index (431 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -912,4 +913,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2089](../evidence/2089-avcam-capture-drive-timer-and-panorama-sweep-reports.md) |  | Shared drive and capture values, self timer and panorama sweep |  | Save the two Python scripts in the same directory. Run the following from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock index. |
 | [E2090](../evidence/2090-avcam-shutter-iso-gain-and-program-shift-reports.md) |  | Native shutter and ISO preference storage and first diagnostics |  | The primary rows hold the matching ID, odd writer pointer, zero flag word and odd checker pointer. The corrected index preserves the zero flags. The separate policy row at `0x63f8683e + 6*(id-0x4000)` holds the little-en / Use Unicorn 2.1.4 and Capstone 5.0.7. Save the Python blocks as `verify.py` and `membership.py` together in `PACKET`. Build the corrected SQLite index with `python -m tools.research.avcam_indexer build "$ORIL_IMAGE" --ou |
 | [E2091](../evidence/2091-avcam-picture-effect-tone-and-color-grading-reports.md) |  | Native picture-look preference storage and first diagnostics |  |  |
+| [E2092](../evidence/2092-avcam-centered-extent-bounds-and-paired-tracking-rectangles.md) |  | Centered extent bounds and paired tracking rectangles |  | The stock ILCE-6400 v2.00 ORIL has 16,674,456 bytes at base `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index identifies three new S9R owners. / Save both scripts under `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Trailing revisions add prior-credit checks. |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
