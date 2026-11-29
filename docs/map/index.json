@@ -807,7 +807,9 @@
         "C207",
         "C217",
         "C221",
-        "C236"
+        "C236",
+        "C238",
+        "C242"
       ],
       "inactive_claims": []
     },
@@ -2478,7 +2480,9 @@
         "C352",
         "C353",
         "C354",
-        "C355"
+        "C355",
+        "C356",
+        "C360"
       ],
       "inactive_claims": [
         "R06",
@@ -16974,6 +16978,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2125": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C238",
+        "file": "2125-avcam-exposure-spread-and-corrected-sample.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C356",
+        "file": "2125-avcam-exposure-spread-and-corrected-sample.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2129": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C242",
+        "file": "2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C360",
+        "file": "2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21540,6 +21576,14 @@
       "qemu-a6400"
     ],
     "2124-avcam-key-20-lens-record-consumer.md": [
+      "qemu-a6400"
+    ],
+    "2125-avcam-exposure-spread-and-corrected-sample.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

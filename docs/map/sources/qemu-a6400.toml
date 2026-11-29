@@ -450,6 +450,8 @@ records = [
   "E2122",
   "E2123",
   "E2124",
+  "E2125",
+  "E2129",
 ]
 
 [[entity]]
@@ -3068,6 +3070,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A separate original consumer copies the authored and computed key-20 labels from the lens cache to a second record, preserves the 64 label bytes and records their NUL-inclusive length."
 evidence = ["E2124"]
+
+[[claim]]
+id = "C356"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "For selection one, the original coefficient reducer checks a signed spread against the row limits, routes a sample through the stock correction and supplies the verified fallback fields."
+evidence = ["E2125"]
+
+[[claim]]
+id = "C360"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three routines reached by the same original metering caller implement an unsigned ratio, local reference selection and an adjustment from six numerical bins. The evidence identifies the verified domains of each."
+evidence = ["E2129"]
 
 [[frontier]]
 id = "F01"

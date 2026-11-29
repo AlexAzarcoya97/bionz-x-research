@@ -211,6 +211,8 @@ records = [
   "E2119",
   "E2120",
   "E2123",
+  "E2125",
+  "E2129",
 ]
 
 [[entity]]
@@ -1588,6 +1590,20 @@ entities = ["img.exposure-arithmetic"]
 status = "verified-offline"
 text = "The original numerical selector compares log-scaled channel differences with table thresholds. The measured selector and open alternatives determine the credited scope."
 evidence = ["E2123"]
+
+[[claim]]
+id = "C238"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "For selection one, the original coefficient reducer checks a signed spread against the row limits, routes a sample through the stock correction and supplies the verified fallback fields."
+evidence = ["E2125"]
+
+[[claim]]
+id = "C242"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "Three routines reached by the same original metering caller implement an unsigned ratio, local reference selection and an adjustment from six numerical bins. The evidence identifies the verified domains of each."
+evidence = ["E2129"]
 
 [[frontier]]
 id = "F01"
