@@ -93,7 +93,13 @@ def verify_photo(before: Path, after: Path, *, reopened: Path | None = None) -> 
     return result
 
 
-def verify_arw(before: Path, after: Path, *, reopened: Path | None = None) -> dict:
+def verify_arw(
+    before: Path,
+    after: Path,
+    *,
+    reopened: Path | None = None,
+    expected_size: tuple[int, int] | None = None,
+) -> dict:
     """Require one new, valid Sony ARW 2.3 (cRAW2) file in an exported DCIM tree."""
     import io
     import struct
@@ -110,7 +116,7 @@ def verify_arw(before: Path, after: Path, *, reopened: Path | None = None) -> di
         }
 
     def _read_ifd(buf: bytes, off: int) -> dict[int, tuple[int, int, int]]:
-        if off + 2 > len(buf):
+        if off < 8 or off + 2 > len(buf):
             raise ValueError(f'TIFF IFD offset 0x{off:x} out of bounds')
         count, = struct.unpack_from('<H', buf, off)
         if off + 2 + count * 12 > len(buf):
@@ -120,6 +126,21 @@ def verify_arw(before: Path, after: Path, *, reopened: Path | None = None) -> di
             tag, typ, cnt, val = struct.unpack_from('<HHII', buf, off + 2 + i * 12)
             entries[tag] = (typ, cnt, val)
         return entries
+
+    def _require_scalar(
+        ifd: dict[int, tuple[int, int, int]],
+        tag: int,
+        allowed_types: tuple[int, ...],
+        label: str,
+    ) -> int:
+        if tag not in ifd:
+            raise ValueError(f'ARW DCIM/{name} missing {label} (0x{tag:04x})')
+        typ, cnt, val = ifd[tag]
+        if typ not in allowed_types or cnt != 1:
+            raise ValueError(
+                f'ARW DCIM/{name} unexpected {label} (0x{tag:04x}) type={typ} count={cnt}'
+            )
+        return (val & 0xFFFF) if typ == 3 else val
 
     existing, current = arws(before), arws(after)
     added = current.keys() - existing.keys()
@@ -136,31 +157,34 @@ def verify_arw(before: Path, after: Path, *, reopened: Path | None = None) -> di
 
     ifd0_off, = struct.unpack_from('<I', data, 4)
     ifd0 = _read_ifd(data, ifd0_off)
-    if 0x014A not in ifd0:
-        raise ValueError(f'ARW DCIM/{name} missing SubIFD (0x014A)')
-    sub = _read_ifd(data, ifd0[0x014A][2])
-    width = sub.get(0x0100, (0, 0, 0))[2]
-    height = sub.get(0x0101, (0, 0, 0))[2]
-    compression = sub.get(0x0103, (0, 0, 0))[2]
-    strip_off = sub.get(0x0111, (0, 0, 0))[2]
-    strip_len = sub.get(0x0117, (0, 0, 0))[2]
+    sub_off = _require_scalar(ifd0, 0x014A, (4,), 'SubIFD')
+    sub = _read_ifd(data, sub_off)
+    width = _require_scalar(sub, 0x0100, (3, 4), 'ImageWidth')
+    height = _require_scalar(sub, 0x0101, (3, 4), 'ImageLength')
+    compression = _require_scalar(sub, 0x0103, (3, 4), 'Compression')
+    strip_off = _require_scalar(sub, 0x0111, (4,), 'StripOffsets')
+    strip_len = _require_scalar(sub, 0x0117, (4,), 'StripByteCounts')
     if width <= 0 or height <= 0 or compression != 32767:
         raise ValueError(f'Unexpected ARW SubIFD geometry/compression: {width}x{height} comp={compression}')
-    if strip_off + strip_len > len(data) or strip_len == 0:
+    if expected_size is not None and (width, height) != expected_size:
+        raise ValueError(f'Unexpected ARW geometry: {width}x{height} != {expected_size[0]}x{expected_size[1]}')
+    if strip_off < 8 or strip_len == 0 or strip_off + strip_len > len(data):
         raise ValueError(f'ARW strip out of bounds: off=0x{strip_off:x} len={strip_len}')
 
     sample = data[strip_off:strip_off + min(strip_len, 65536)]
     if not any(sample):
         raise ValueError(f'ARW DCIM/{name} RAW strip is all zeros')
 
-    if 0x0201 not in ifd0 or 0x0202 not in ifd0:
-        raise ValueError(f'ARW DCIM/{name} missing embedded preview tags (0x0201/0x0202)')
-    joff, jlen = ifd0[0x0201][2], ifd0[0x0202][2]
-    if joff + jlen > len(data):
+    joff = _require_scalar(ifd0, 0x0201, (4,), 'JPEGInterchangeFormat')
+    jlen = _require_scalar(ifd0, 0x0202, (4,), 'JPEGInterchangeFormatLength')
+    if joff < 8 or jlen == 0 or joff + jlen > len(data):
         raise ValueError(f'ARW embedded preview out of bounds: 0x{joff:x}+{jlen}')
-    with Image.open(io.BytesIO(data[joff:joff + jlen]), formats=('JPEG',)) as pim:
-        pim.load()
-        preview_size = pim.size
+    try:
+        with Image.open(io.BytesIO(data[joff:joff + jlen]), formats=('JPEG',)) as pim:
+            pim.load()
+            preview_size = pim.size
+    except Exception as exc:
+        raise ValueError(f'ARW DCIM/{name} embedded preview is not a valid JPEG: {exc}') from exc
 
     result = {
         'path': f'DCIM/{name}',

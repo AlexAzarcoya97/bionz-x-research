@@ -599,25 +599,33 @@ def run_playback_flow(
     return receipt
 
 
-def set_file_format_raw_jpeg(sess: WbiQemuSession) -> None:
+def set_file_format_raw_jpeg(sess: WbiQemuSession) -> dict[str, int]:
     """Navigate MENU -> Camera1 (1/14) -> File Format -> RAW & JPEG and exit."""
     sess.press('menu', settle_s=2.5)
-    _, nb = sess.screendump('menu_open')
-    if nb >= 150000:
+    _, nb_open = sess.screendump('menu_open')
+    if nb_open >= 150000:
         sess.press('menu', settle_s=2.5)
-        _, nb = sess.screendump('menu_open_retry')
-    if nb >= 150000:
-        raise RuntimeError(f'Menu did not open cleanly (nonblack={nb})')
+        _, nb_open = sess.screendump('menu_open_retry')
+    if nb_open >= 150000:
+        raise RuntimeError(f'Menu did not open cleanly (nonblack={nb_open})')
     sess.press('center', settle_s=2.0)
+    _, nb_ff = sess.screendump('menu_file_format')
+    if nb_ff >= 150000:
+        raise RuntimeError(f'File Format submenu did not open cleanly (nonblack={nb_ff})')
     sess.press('disp', settle_s=1.2)
     sess.press('center', settle_s=2.0)
     sess.press('menu', settle_s=5.0)
-    _, nb = sess.screendump('menu_exit')
-    if nb < 200000:
+    _, nb_exit = sess.screendump('menu_exit')
+    if nb_exit < 200000:
         sess.press('menu', settle_s=4.0)
-        _, nb = sess.screendump('menu_exit_retry')
-    if nb < 200000:
-        raise RuntimeError(f'Liveview did not return after menu exit (nonblack={nb})')
+        _, nb_exit = sess.screendump('menu_exit_retry')
+    if nb_exit < 200000:
+        raise RuntimeError(f'Liveview did not return after menu exit (nonblack={nb_exit})')
+    return {
+        'menu_open_nonblack': nb_open,
+        'menu_file_format_nonblack': nb_ff,
+        'menu_exit_nonblack': nb_exit,
+    }
 
 
 def run_capture_flow(
@@ -646,14 +654,20 @@ def run_capture_flow(
         sess.insert_sd(settle_s=0.0)
         sess.wait_model_repair(timeout_s=60.0)
         time.sleep(6.0)
+        menu_nav = None
         if file_format == 'raw+jpeg':
-            set_file_format_raw_jpeg(sess)
+            menu_nav = set_file_format_raw_jpeg(sess)
         sess.screendump('before_shutter')
-        sess.hold_shutter(half_s=1.5, full_s=1.5, settle_s=16.0)
+        sess.hold_shutter(half_s=1.5, full_s=1.5, settle_s=20.0)
         after_nb = 0
+        after_polls = 0
+        after_frame = 'after_shutter'
         for idx in range(10):
-            _, after_nb = sess.screendump('after_shutter' if idx == 0 else f'after_shutter_{idx}')
+            after_polls = idx + 1
+            after_frame = 'after_shutter' if idx == 0 else f'after_shutter_{idx}'
+            _, after_nb = sess.screendump(after_frame)
             if after_nb >= 200000:
+                time.sleep(2.0)
                 break
             time.sleep(2.0)
         sess.eject_sd()
@@ -701,9 +715,12 @@ def run_capture_flow(
             arw_check = verify_arw(before_dir, after_dir, reopened=reopened_arg)
 
     receipt = {
-        'flow': 'capture-raw' if file_format == 'raw+jpeg' else 'capture',
+        'flow': 'capture-raw-jpeg' if file_format == 'raw+jpeg' else 'capture',
         'file_format': file_format,
+        'menu_navigation': menu_nav,
         'after_shutter_nonblack': after_nb,
+        'after_shutter_polls': after_polls,
+        'after_shutter_frame': after_frame,
         'boot': boot,
         'reopen_boot': reopen_boot,
         'after_files': after_files,
@@ -896,7 +913,11 @@ def run_movie_flow(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('flow', choices=('playback', 'format', 'capture', 'capture-raw', 'movie', 'all'))
+    parser.add_argument(
+        'flow',
+        choices=('playback', 'format', 'capture', 'capture-raw-jpeg', 'capture-raw', 'movie', 'all'),
+        help='Flow to run (capture-raw is a backwards-compatible alias for capture-raw-jpeg)',
+    )
     parser.add_argument('--out-dir', type=Path, required=True)
     parser.add_argument('--ulogio', type=Path, default=None)
     parser.add_argument('--data-dir', type=Path, default=None)
@@ -910,8 +931,8 @@ def main() -> int:
         res = run_playback_flow(args.out_dir, args.ulogio, **kw)
     elif args.flow == 'format':
         res = run_format_flow(args.out_dir, args.ulogio, **kw)
-    elif args.flow in ('capture', 'capture-raw'):
-        fmt = 'raw+jpeg' if args.flow == 'capture-raw' else args.file_format
+    elif args.flow in ('capture', 'capture-raw', 'capture-raw-jpeg'):
+        fmt = 'raw+jpeg' if args.flow in ('capture-raw', 'capture-raw-jpeg') else args.file_format
         res = run_capture_flow(
             args.out_dir, args.ulogio, verify_reopen=args.verify_reopen, file_format=fmt, **kw
         )

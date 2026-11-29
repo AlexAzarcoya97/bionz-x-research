@@ -265,6 +265,42 @@ class MediaInputTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'does not match'):
                 verify_arw(before, after, reopened=reopen)
 
+            # Missing reopened file
+            (reopen / 'DCIM/100MSDCF/DSC00001.ARW').unlink()
+            with self.assertRaisesRegex(ValueError, 'no DCIM/100MSDCF/DSC00001.ARW'):
+                verify_arw(before, after, reopened=reopen)
+
+            # expected_size enforcement
+            with self.assertRaisesRegex(ValueError, 'Unexpected ARW geometry'):
+                verify_arw(before, after, expected_size=(4000, 3000))
+
+            # Multiple ARWs rejected
+            (after / 'DCIM/100MSDCF/DSC00002.ARW').write_bytes(valid)
+            with self.assertRaisesRegex(ValueError, 'Expected exactly one new DCIM ARW, found 2'):
+                verify_arw(before, after)
+            (after / 'DCIM/100MSDCF/DSC00002.ARW').unlink()
+
+            # Missing SubIFD
+            bad_no_sub = b'II*\x00' + struct.pack('<I', 8) + struct.pack('<HHII', 0x0110, 2, 4, 0) + b'\x00' * (1100 * 1024)
+            bad_no_sub = b'II*\x00' + struct.pack('<I', 8) + struct.pack('<H', 1) + struct.pack('<HHII', 0x0110, 2, 4, 0) + struct.pack('<I', 0) + b'\x00' * (1100 * 1024)
+            (after / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(bad_no_sub)
+            with self.assertRaisesRegex(ValueError, 'missing SubIFD'):
+                verify_arw(before, after)
+
+            # Strip offset pointing into TIFF header (< 8)
+            sub_off = 8 + 2 + 4 * 12 + 4
+            prev_off = sub_off + 2 + 5 * 12 + 4
+            bad_strip_hdr = valid[:sub_off + 2 + 3 * 12] + struct.pack('<HHII', 0x0111, 4, 1, 0) + valid[sub_off + 2 + 4 * 12:]
+            (after / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(bad_strip_hdr)
+            with self.assertRaisesRegex(ValueError, 'strip out of bounds'):
+                verify_arw(before, after)
+
+            # Corrupt/non-JPEG preview
+            bad_prev = valid[:prev_off] + b'NOT_JPEG' + valid[prev_off + 8:]
+            (after / 'DCIM/100MSDCF/DSC00001.ARW').write_bytes(bad_prev)
+            with self.assertRaisesRegex(ValueError, 'not a valid JPEG'):
+                verify_arw(before, after)
+
 
 class Qtest:
     def __init__(self, path):
