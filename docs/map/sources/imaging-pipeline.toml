@@ -341,6 +341,7 @@ records = [
   "E2273",
   "E2276",
   "E2277",
+  "E2278",
 ]
 
 [[entity]]
@@ -2649,6 +2650,13 @@ entities = ["img.optical-curve-fit"]
 status = "verified-offline"
 text = "The original fitted vertex changes the sample weights for a second optical fit. Both native passes run on coordinate and response buffers prepared by original code, and publish three independently checked coefficients."
 evidence = ["E2277"]
+
+[[claim]]
+id = "C391"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The optical result writer checks all five destinations before publishing five halfwords. Caller windows associate the result fields with the early and fitted-vertex paths."
+evidence = ["E2278"]
 
 [[frontier]]
 id = "F01"
