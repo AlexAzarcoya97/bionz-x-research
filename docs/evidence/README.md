@@ -508,6 +508,7 @@ snapshot or its recorded test count.
 | [E2265](2265-avcam-still-image-block-count-and-descriptor.md) | 2026-11-29 | Still-image block alignment and indexed preparation records |
 | [E2267](2267-avcam-spatial-axis-ratio-selection.md) | 2026-11-29 | Photographic axis counts and Q10 scaling |
 | [E2269](2269-avcam-paired-axis-endpoints-and-bounds.md) | 2026-11-29 | Paired photographic axis endpoints and bounds |
+| [E2270](2270-avcam-panorama-rectangle-floor-and-residual-alignment.md) | 2026-11-29 | Panorama rectangle floor and residual alignment |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
