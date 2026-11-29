@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 366 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 370 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -256,6 +256,10 @@ Current knowledge:
 - **C375** `OFFLINE` The original YC caller selects among five results using its mode gates and unsigned ISO thresholds. The tested profile-three condition runs through its original return. The caller handoff stops before later publication. ([E2262](../evidence/2262-avcam-photographic-iso-selection.md))
 - **C377** `OFFLINE` The calibration callback selects each populated bank in order. The third transfer widens twelve halfwords and packs forty-six pairs into the destination. ([E2264](../evidence/2264-avcam-calibration-third-bank-and-callback.md))
 - **C397** `OFFLINE` The original YC aperture adjustment selects two calibration banks and adjusts paired image parameters with byte addition or floor-at-zero subtraction. ([E2284](../evidence/2284-avcam-yc-aperture-byte-adjustment.md))
+- **C412** `OFFLINE` The two original pair routines select interpolation or default shading values. Their verified routes use different ratio widths and include a direct high-column publication path. ([E2299](../evidence/2299-avcam-yc-shading-pair-ratios-and-clamps.md))
+- **C413** `OFFLINE` Two original shading-center routines read the same dimensions through byte and halfword ratio layouts, apply signed scaling and emit paired coordinates. ([E2300](../evidence/2300-avcam-yc-shading-center-record-layouts.md))
+- **C414** `OFFLINE` ShapeQsrfShd selects and scales four signed shading coefficients and writes a fifth unscaled halfword for each of four ordinary color selections. ([E2301](../evidence/2301-avcam-yc-shading-shape-color-lanes.md))
+- **C415** `OFFLINE` The original eight-pair writer visits sixteen shading columns in order and conditionally copies sixteen raw calibration halfwords over the results. ([E2302](../evidence/2302-avcam-yc-shading-eight-pair-writer.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -650,7 +654,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (366 files)
+## Record index (370 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1021,4 +1025,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2288](../evidence/2288-avcam-cap-coring-halfword-adjustment-and-interpolation.md) |  | CAP coring halfword adjustment and interpolation |  | Save both scripts in PACKET and use Python assertions, Unicorn, Capstone and the corrected 58,144-row SQLite index. Both stock ILCE-6400 v2.00 extracts contain the 16,674,456-byte ORIL image at base `0x635c6000`, SHA-256 |
 | [E2295](../evidence/2295-avcam-high-resolution-exposure-ratios-and-codes.md) |  | High-resolution exposure ratios and reference-relative codes |  | Three original numerical callees of `job_SB_HiResMapDvCalc` in `0x63bb94a4` calculate a gain, a unit-interval weight and a bounded reference-relative code. The original `EC_CaptureRaw_DSLRGP.cpp` owner at `0x63b82fac` ca / Save both Python blocks under `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Both original ILCE-6400 v2.00 ORIL extractions |
 | [E2296](../evidence/2296-avcam-calc-coring-scalar-route-and-bounded-triples.md) |  | CalcCoring scalar route and bounded triples |  | Save both scripts in PACKET. Run with Python assertions, Unicorn, Capstone and the corrected 58,144-row SQLite index. Both original ILCE-6400 v2.00 stock ORIL extractions are 16,674,456 bytes at base `0x635c6000`, SHA-25 |
+| [E2299](../evidence/2299-avcam-yc-shading-pair-ratios-and-clamps.md) |  | Paired YC shading coefficients and rate scaling |  | Save both Python fences together. Use Python with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7, and the corrected 58,144-function SQLite index. Both independently extracted ILCE-6400 2.00 stock ORIL images are 16,67 |
+| [E2300](../evidence/2300-avcam-yc-shading-center-record-layouts.md) |  | YC shading-center arithmetic in two record layouts |  | The corrected spans end at 0x63989e70 and 0x6398bf38 respectively. The last native POP instructions in those bodies start at 0x63989e5a and 0x6398bf22. Both functions take two aligned writable word pointers and an aligne / Run from the repository root, using Python assertions, Capstone, Unicorn and the corrected 58,144-row index. The verifier accepts the 16,674,456-byte stock ILCE-6400 2.00 ORIL image at `0x635c6000`, with SHA-256 `90d515c |
+| [E2301](../evidence/2301-avcam-yc-shading-shape-color-lanes.md) |  | ShapeQsrfShd color selection and signed output scaling |  | Save both Python blocks under `PACKET`. Run from the repository root using Python with assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected first-party 58,144-function SQLite index. Both original ILCE-6400 v2.00 O |
+| [E2302](../evidence/2302-avcam-yc-shading-eight-pair-writer.md) |  | Eight shading coefficient pairs and the final calibration override |  | Use two independently extracted ILCE-6400 v2.00 stock images with base `0x635c6000`, length 16,674,456 and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Save the scripts below together in PA |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
