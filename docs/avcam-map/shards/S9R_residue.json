@@ -1145,8 +1145,8 @@
       {
         "tag": "MC",
         "strings": 36,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "LOCATED 2026-11-28 (static disassembly). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. All 20 measured code references confirmed (7 distinct functions, 19 tagged strings): each resolves by the PIC idiom 'ldr rD,[pc,#k] (delta) ; add rD,pc' (or a direct literal) to the exact tagged-string VA. Representative sites: func 0x639def54: ldr@0x639def58+add pc@0x639def5c -> str 0x63f4c15e | func 0x639def98: ldr@0x639defae+add pc@0x639defb0 -> str 0x63f4c1b8 | func 0x639defc8: ldr@0x639defec+add pc@0x639deff4 -> str 0x63f4c1e6. Example string: \"[MC][SENS]: regist_cb\". Attribution is to the referencing functions and exact sites; the tag stays classified in 9R (cross-cutting string, not reassigned here).",
         "auto": {
           "domain": "9R"
         }
@@ -1982,8 +1982,8 @@
       {
         "tag": "SMOD",
         "strings": 21,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "LOCATED 2026-11-28 (static disassembly). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. All 9 measured code references confirmed (5 distinct functions, 7 tagged strings): each resolves by the PIC idiom 'ldr rD,[pc,#k] (delta) ; add rD,pc' (or a direct literal) to the exact tagged-string VA. Representative sites: func 0x63773864: ldr@0x63773870+add pc@0x63773874 -> str 0x63eefc6b | func 0x637738a0: ldr@0x637738ac+add pc@0x637738b0 -> str 0x63eefc6b | func 0x637738dc: ldr@0x637738e8+add pc@0x637738ec -> str 0x63eefc6b. Example string: \"[TRK]: [SMOD] Message Alloc Error\". Attribution is to the referencing functions and exact sites; the tag stays classified in 9R (cross-cutting string, not reassigned here).",
         "auto": {
           "domain": "9R"
         }
@@ -11356,6 +11356,7 @@
     "E0778 lists the exact addresses and evidence for six DFE timing/accessor and eleven class-qualified encoder function promotions.",
     "2026-11-28 - Promoted 5 genuine residue MMIO register pages to LOCATED: 0xf1000000 (51 accessors), 0xf7ff4000 (14 accessors), 0xf7ffb000 (6 accessors), 0xf7ff2000 (6 accessors), 0xf5634000 (4 accessors). Input av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 firmware 2.00, extracted from Update_ILCE6400V200.exe via tools/research/unpack_firmware.py; index reproduces 58144 functions / 285 commands / 748 tags / 1220 MMIO pages). Each is a word-aligned, multi-accessor page with at least one confirmed base+offset register read/write in decoded code - the check that separates real register blocks from the non-word-aligned misdecode literals ruled out elsewhere (E1840). Peripheral identity not asserted. denominators.json untouched.",
     "2026-11-28 - Promoted 4 genuine residue MMIO register pages to LOCATED: 0xf1044000 (4 accessors), 0xf4004000 (2 accessors), 0xf5624000 (2 accessors), 0xf3e00000 (1 accessors). Input av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 firmware 2.00, extracted from Update_ILCE6400V200.exe via tools/research/unpack_firmware.py; index reproduces 58144 functions / 285 commands / 748 tags / 1220 MMIO pages). Each is a word-aligned, multi-accessor page with at least one confirmed base+offset register read/write in decoded code - the check that separates real register blocks from the non-word-aligned misdecode literals ruled out elsewhere (E1840). Peripheral identity not asserted. denominators.json untouched.",
-    "2026-11-28 - Promoted 6 genuine residue MMIO register pages to LOCATED: 0xf19f4000 (1 accessors), 0xf104c000 (1 accessors), 0xf0f13000 (1 accessors), 0xf0d44000 (1 accessors), 0xf06e4000 (1 accessors), 0xf0424000 (1 accessors). Input av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 firmware 2.00, extracted from Update_ILCE6400V200.exe via tools/research/unpack_firmware.py; index reproduces 58144 functions / 285 commands / 748 tags / 1220 MMIO pages). Each is a word-aligned, multi-accessor page with at least one confirmed base+offset register read/write in decoded code - the check that separates real register blocks from the non-word-aligned misdecode literals ruled out elsewhere (E1840). Peripheral identity not asserted. denominators.json untouched."
+    "2026-11-28 - Promoted 6 genuine residue MMIO register pages to LOCATED: 0xf19f4000 (1 accessors), 0xf104c000 (1 accessors), 0xf0f13000 (1 accessors), 0xf0d44000 (1 accessors), 0xf06e4000 (1 accessors), 0xf0424000 (1 accessors). Input av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 firmware 2.00, extracted from Update_ILCE6400V200.exe via tools/research/unpack_firmware.py; index reproduces 58144 functions / 285 commands / 748 tags / 1220 MMIO pages). Each is a word-aligned, multi-accessor page with at least one confirmed base+offset register read/write in decoded code - the check that separates real register blocks from the non-word-aligned misdecode literals ruled out elsewhere (E1840). Peripheral identity not asserted. denominators.json untouched.",
+    "2026-11-28 - Promoted 5 more residue [TAG] subsystems to LOCATED: MC (20 refs/7 funcs), SMOD (9 refs/5 funcs), EC (8 refs/4 funcs), NG (11 refs/4 funcs), DEBUG (4 refs/4 funcs). Input av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 firmware 2.00, extracted from Update_ILCE6400V200.exe via tools/research/unpack_firmware.py; index reproduces 58144 functions / 285 commands / 748 tags / 1220 MMIO pages). Every measured string reference was independently re-derived from the bytes: the 'ldr rD,[pc,#k] ; add rD,pc' PIC idiom (or a direct literal) lands on the exact tagged-string VA in each case. Cross-cutting strings left in 9R; denominators.json untouched."
   ]
 }
