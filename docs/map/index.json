@@ -1082,7 +1082,8 @@
         "C444",
         "C449",
         "C460",
-        "C463"
+        "C463",
+        "C465"
       ],
       "inactive_claims": []
     },
@@ -1376,7 +1377,9 @@
         "C142",
         "C457",
         "C459",
-        "C461"
+        "C461",
+        "C466",
+        "C467"
       ],
       "inactive_claims": []
     },
@@ -2993,6 +2996,9 @@
         "C576",
         "C577",
         "C578",
+        "C579",
+        "C580",
+        "C581",
         "C7000",
         "C6000",
         "C7001",
@@ -21128,6 +21134,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2348": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C465",
+        "file": "2348-avcam-high-resolution-frame-geometry-and-native-status-text.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C579",
+        "file": "2348-avcam-high-resolution-frame-geometry-and-native-status-text.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2349": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C466",
+        "file": "2349-avcam-twin-sequence-timing-report.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C580",
+        "file": "2349-avcam-twin-sequence-timing-report.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2350": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C467",
+        "file": "2350-avcam-frame-start-match-and-clear-and-separate-native-text.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C581",
+        "file": "2350-avcam-frame-start-match-and-clear-and-separate-native-text.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -26892,6 +26946,18 @@
       "qemu-a6400"
     ],
     "2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2348-avcam-high-resolution-frame-geometry-and-native-status-text.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2349-avcam-twin-sequence-timing-report.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2350-avcam-frame-start-match-and-clear-and-separate-native-text.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

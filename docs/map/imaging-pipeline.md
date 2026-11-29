@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 415 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 418 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -382,6 +382,7 @@ Current knowledge:
 - **C449** `OFFLINE` The shared split-image routine prepares a private strip work record under an exact full-word selector and verifies the separate native quiet returns. ([E2332](../evidence/2332-avcam-shared-split-image-strip-work-record.md))
 - **C460** `OFFLINE` Given a prepared width and height, one original still-image route copies both dimensions. The other enforces minimum margins and rounds the width up to 32. ([E2343](../evidence/2343-avcam-still-extent-lookup-output-and-margin-rounding.md))
 - **C463** `OFFLINE` The original still-image extent routine verifies its local table and record selection paths. ([E2346](../evidence/2346-avcam-still-image-extent-table-and-record-selection.md))
+- **C465** `OFFLINE` Original high-resolution geometry computes and formats the local status after constructing its ten-word record. ([E2348](../evidence/2348-avcam-high-resolution-frame-geometry-and-native-status-text.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -635,6 +636,8 @@ Current knowledge:
 - **C457** `OFFLINE` The original local frame-count helper scales the count and conditionally updates the retained unsigned minimum. ([E2340](../evidence/2340-avcam-frame-count-scaling-and-retained-minimum.md))
 - **C459** `OFFLINE` The original still-picture helper clears its private span and publishes the unchanged two-word count. ([E2342](../evidence/2342-avcam-still-picture-frame-count-publication-after-local-clear.md))
 - **C461** `OFFLINE` The original OUTPUT V entry selects two distinct rate values and publishes a negated cache-count quotient. ([E2344](../evidence/2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md))
+- **C466** `OFFLINE` The stock twin-sequence path renders its local timing fields. ([E2349](../evidence/2349-avcam-twin-sequence-timing-report.md))
+- **C467** `OFFLINE` Bounded original evidence clarifies the judge-start record and keeps its existing tag grade. ([E2350](../evidence/2350-avcam-frame-start-match-and-clear-and-separate-native-text.md))
 
 ### <a id="img-rcraw"></a>RCRAW block (0xF3031xxx) and its probes
 
@@ -731,7 +734,7 @@ Current knowledge:
 - **C5000** `OFFLINE` Whole-image literal and MOVW/MOVT scans of ILCE-6400 2.00 av-cam.bin prove that SetINSEL (0x6378af24), SetVirtualChannel (0x6378af4c), SetMIFMode (0x6378af74), and SetMIFDrive (0x6378afec) constitute the entire MIF0 (0xF3122000) and MIF1 (0xF3123000) register interface (+0x000, +0x130, +0x138, +0x144, +0x148, +0x160). Original-code Unicorn execution verifies all four MIF routines, four CamPig/IIF descriptor initializers (0x6375af74, 0x6375afb0, 0x6375afec, 0x6375c298), the PQD 0xF3015E00 7-segment LUT packer (0x63afa39c, 0x63afa454), and six S2C parameter checkers (0x63bd9e04..0x63bd9ea0, 0x63bda4c4, 0x63bda510) at 100% instruction coverage with zero synthesized callee returns. ([E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md))
 - **C5001** `OFFLINE` The master AIF channel table at 0x63e2374c (GOT[0x645ab0bc]) maps channels 0..5 to AIF0 (0xF3002000, R0..W2 at +0x200..+0x480) and channels 6..11 to AIF1 (0xF3102000, R0..W2 at +0x200..+0x480). Original-code Unicorn replay of all 20 accessors in 0x639af9dc..0x639afe4a reproduces the live physical camera MSC and Live View words in E2291 (0x400 = 0x00000802 / 0x00010802, mode-3 +0x20 = 0xff000000, Live View run bit 31 = 0x80000000), while Ydet writers 0x63cc7f76..0x63cc7f9c, dual-instance snapshotter 0x63bb54c4..0x63bb5594, and [TRK] ring-full original logger 0x63763eb4 verify PQD0/PQD1 (0xF3015000, 0xF3115000) and nine additional S2C functions at 100% instruction coverage. ([E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md), [E2291](../evidence/2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md))
 
-## Record index (415 files)
+## Record index (418 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1149,6 +1152,9 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2345](../evidence/2345-avcam-yc-cnr-zero-knot-calibration-curve.md) |  | YC CNR zero-knot calibration curve |  | 0x63d43ffc`, a 304-byte corrected index row. Its native body / the corrected 58,144-row index from the repository root. |
 | [E2346](../evidence/2346-avcam-still-image-extent-table-and-record-selection.md) |  | Still-image extent table and record selection |  | The corrected stock ILCE-6400 index assigns the exact 318-byte Thumb prologue `0x638df0e6` to S9R. It has no indexed incoming direct BL. Two packaged branch tables distinguish the original four orientation values in r3 a / Save both Python fences in `PACKET`. Run from the repository root with Python assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. The verifier loads the SHA-pinned E1858 Pyth |
 | [E2347](../evidence/2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md) |  | Panorama parallel stitch status and geometry reports |  | Each stock extraction reproduces 98 formatted buffers (63 forwarded-error, 14 fixed-error and 21 geometry reports) and 95 stops on branches that bypass the tested format. All twelve observed format addresses match the ca |
+| [E2348](../evidence/2348-avcam-high-resolution-frame-geometry-and-native-status-text.md) |  | High-resolution frame geometry and native status text |  | Run with Python assertions, Unicorn 2.1.4 and Capstone 5.0.7 binding (5.0.9 distribution). Save both Python fences together and run from the repository root using the corrected 58,144-entry index. Both independent ILCE-6 |
+| [E2349](../evidence/2349-avcam-twin-sequence-timing-report.md) |  | Twin-sequence timing report |  | Save the two Python fences in `PACKET` and run from the repository root using Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock SQLite index. Both independently extracted ILCE-6400 v2.00 ORIL image |
+| [E2350](../evidence/2350-avcam-frame-start-match-and-clear-and-separate-native-text.md) |  | Frame-start match-and-clear and separate native text |  | Capstone 5.0.7 and the corrected 58,144-row index. The two original |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

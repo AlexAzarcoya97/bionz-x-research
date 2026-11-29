@@ -626,6 +626,9 @@ snapshot or its recorded test count.
 | [E2345](2345-avcam-yc-cnr-zero-knot-calibration-curve.md) | 2026-11-29 | YC CNR zero-knot calibration curve |
 | [E2346](2346-avcam-still-image-extent-table-and-record-selection.md) | 2026-11-29 | Still-image extent table and record selection |
 | [E2347](2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md) | 2026-11-29 | Panorama parallel stitch status and geometry reports |
+| [E2348](2348-avcam-high-resolution-frame-geometry-and-native-status-text.md) | 2026-11-29 | High-resolution frame geometry and native status text |
+| [E2349](2349-avcam-twin-sequence-timing-report.md) | 2026-11-29 | Twin-sequence timing report |
+| [E2350](2350-avcam-frame-start-match-and-clear-and-separate-native-text.md) | 2026-11-29 | Frame-start match-and-clear and separate native text |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
