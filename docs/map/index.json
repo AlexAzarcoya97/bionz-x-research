@@ -2042,8 +2042,8 @@
         "C125",
         "C126",
         "C127",
-        "C128"
-        "C129"
+        "C128",
+        "C129",
         "C201",
         "C202",
         "C203"
@@ -12899,12 +12899,6 @@
         "kind": "claim",
         "id": "C37",
         "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
-    "E1868": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C50",
-        "file": "1868-avcam-fc-exif-zero-face-trailers.md",
         "status": "verified-offline"
       },
       {
@@ -13196,6 +13190,20 @@
         "kind": "claim",
         "id": "C128",
         "file": "1867-avcam-panorama-rotation-geometry-report.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1868": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C50",
+        "file": "1868-avcam-fc-exif-zero-face-trailers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C129",
         "file": "1868-avcam-fc-exif-zero-face-trailers.md",
         "status": "verified-offline"
@@ -13279,18 +13287,21 @@
         "status": "verified-offline"
       }
     ],
-    "E1905": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C125",
-        "file": "1905-avcam-oril-exit-and-time-base-contracts.md",
     "E1900": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C201",
         "file": "1900-avcam-uipc-queue-and-msgpump-ring.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1905": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C125",
+        "file": "1905-avcam-oril-exit-and-time-base-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -16910,6 +16921,9 @@
       "qemu-a6400"
     ],
     "1867-avcam-panorama-rotation-geometry-report.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "1868-avcam-fc-exif-zero-face-trailers.md": [
       "imaging-pipeline",
       "qemu-a6400"
@@ -16926,8 +16940,10 @@
     "1883-avcam-reverse-translation-of-camera-build-findings.md": [
       "hardware-live"
     ],
-    "1905-avcam-oril-exit-and-time-base-contracts.md": [
     "1900-avcam-uipc-queue-and-msgpump-ring.md": [
+      "qemu-a6400"
+    ],
+    "1905-avcam-oril-exit-and-time-base-contracts.md": [
       "qemu-a6400"
     ],
     "1906-avcam-liro-task-sync-and-irq-delivery-abi.md": [
