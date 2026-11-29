@@ -834,7 +834,8 @@
         "C103",
         "C106",
         "C115",
-        "C111"
+        "C111",
+        "C199"
       ],
       "inactive_claims": []
     },
@@ -2287,7 +2288,8 @@
         "C234",
         "C235",
         "C229",
-        "C232"
+        "C232",
+        "C317"
       ],
       "inactive_claims": [
         "R06",
@@ -15301,6 +15303,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2086": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C199",
+        "file": "2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C317",
+        "file": "2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19462,6 +19480,10 @@
       "qemu-a6400"
     ],
     "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
+      "qemu-a6400"
+    ],
+    "2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
