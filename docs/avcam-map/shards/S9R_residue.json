@@ -11327,7 +11327,7 @@
         "page": "0xfce2f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 records one mmio_ref for this page: function 0x63b28d20 (size 110, ends 0x63b28d8e), address 0xfce2f7ff. The function decodes cleanly from 0x63b28d20 to the pop at 0x63b28d4e. Its two real literal loads are LDR r3,[pc,#0x20] at 0x63b28d2c (word 0x63b28d50 = 0x008a4e6c) and LDR r3,[pc,#0x18] at 0x63b28d38 (word 0x63b28d54 = 0x008a4de6), each followed by ADD r3,pc (PIC offsets). The words at 0x63b28d50 and 0x63b28d54 are those literal-pool data words; a linear decode misreads them as LDR r6,[pc,#0x1b0] (0x63b28d50) and LDR r5,[pc,#0x398] (0x63b28d54). The first resolves to 0x63b28f04, whose 4 bytes ff f7 e2 fc read as the word 0xfce2f7ff. That address is a code instruction: BL #0x63b288cc at 0x63b28f04 (Thumb-2 halfwords 0xf7ff 0xfce2), inside function 0x63b28eb4 (size 240), preceded by ADD r2,pc at 0x63b28f02. The word is a BL encoding, not a loaded address. Not established: whether other pages in this function are real; no whole-image scan for other loaders of this value was performed.",
         "auto": {
           "domain": "9R"
         }
