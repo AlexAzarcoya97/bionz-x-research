@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 341 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 345 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -369,13 +369,30 @@ Current knowledge:
 - **C233** `OFFLINE` Three original image-geometry routines select a pair, rescale signed coordinates to a 640 by 480 reference and clip each axis. The source and destination records are checked across 331 native returns. ([E2002](../evidence/2002-avcam-photo-geometry-selection-scaling-and-clipping.md))
 - **C234** `OFFLINE` Two original panorama routines adjust a pair of halfword endpoints by upward-rounded half overlap. The second subtracts a halfword allowance before deciding whether to adjust. ([E2003](../evidence/2003-avcam-panorama-row-overlap-and-allowance.md))
 - **C235** `OFFLINE` An original color-correction routine derives three bounded channel gains from signed matrix coefficients. The numerical replay covers the optional normalization and exact output stores in 625 native returns. ([E2004](../evidence/2004-avcam-colour-matrix-derived-gains.md))
+- **C229** `OFFLINE` A local Astra window stages ten geometry halfwords and a marker before native 4:3 correction and Q10 scaling. A separate prepared window transfers fourteen result fields. The outer return remains open. ([E1998](../evidence/1998-avcam-astra-output-size-and-geometry-transfer.md))
+- **C232** `OFFLINE` Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch. ([E2001](../evidence/2001-avcam-panorama-callback-registration-and-consumers.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (341 files)
+### <a id="qemu-a7m3-boot"></a>ILCE-7M3 4.04 packaged boot on sony-a7m3
+
+`qemu.a7m3-boot` | process
+
+Packaged ILCE-7M3 4.04 boot on the sony-a7m3 machine: opt-in PCIe link-up/root port/card reader, the av-cam DFE DDR3 polling stall and the opt-in polled FE-DMAC and DDR ready models.
+
+Aliases: `sony-a7m3`, `pcie-linkup`, `fe-dmac-poll`, `dfe-ddr-ready`, `pollingWait_Denali_0E8`, `pollingWait_DdyPhy_F20`, `0xFC01D000`
+
+Current knowledge:
+
+- **C913** `OFFLINE` About half of the packaged ILCE-7M3 4.04 sony-a7m3 boots stalled at about 0.8 s whatever the PCIe options: av-cam's FE-DMAC poll 0x63CE8CCA (channel 5, no timeout) or its 2 s DFE DDR3 polls ran on CPU 0, the eMMC hard handler disabled GIC 227 and its IRQ thread never re-enabled it; boots whose loop ran on CPU 2 reached DMP_2D_Initialize. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
+- **C914** `OFFLINE` av-cam's FE-DMAC dispatcher 0x637AB50C programs 0xFC01D000 + ch*0x10 (+0x10 ctrl start 0xA0800000|(len/4-1), +0x14 cfg with 0x180000 for IRQ mode, +0x18 src, +0x1C dst); channels above 4 only poll, and status (+0x14>>16)&7 == 5 is success. pollingWait_Denali_0E8 reads Denali INT_STATUS 0xFC01C0E8 through channel 5 (id 0 mask 0x8, ids 1-3 mask 0x10000); pollingWait_DdyPhy_F20 waits for 0xFC02CF20 bit 0 to clear. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
+- **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
+- **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
+
+## Record index (345 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -515,6 +532,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0787](../evidence/0787-avcam-2d-ratecontrol-rc-rch-rcv-located.md) | 2026-11-28 | `av-cam.bin` shard 2D: `RATECONTROL`, `RC`, `RCH` and `RCV` tags located |  |  |
 | [E0788](../evidence/0788-avcam-2d-prc-block-and-sfra-diagnostic-tags-located.md) | 2026-11-28 | `av-cam.bin` shard 2D: PRC register block, `CODEC_DIAG`, `SFR_ERR_NOTREADY` and `SFRa` located; two scanner false-positive pages recorded |  |  |
 | [E0789](../evidence/0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md) | 2026-11-28 | QEMU F01: `RAW+JPEG` (`.ARW` + `.JPG`) Still Capture, DDR-B `cRAW2`, and Pre-`CamPig1` Timing Root Causes | yes |  |
+| [E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md) | 2026-11-29 | ILCE-7M3 4.04 in QEMU `sony-a7m3`: PCIe link-up, the av-cam DFE DDR3 polling stall, and opt-in FE-DMAC / DDR models |  | was corrected. |
 | [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) |  | Compound imaging and lens correction |  | Five earlier lens correction prefixes share the original policy helper at / write one word before calling it. Lens Correction Data writes four. |
 | [E1784](../evidence/1784-avcam-rectangle-and-fill-diagnostics.md) |  | Image rectangle and fill diagnostics |  |  |
 | [E1785](../evidence/1785-avcam-manual-restoration-and-recall.md) |  | Manual restoration and memory-recall settings |  |  |
@@ -716,9 +734,12 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1995](../evidence/1995-avcam-lens-record-tail-flags.md) |  | Five flags in the collected lens record |  | The packaged ILCE-6400 v2.00 image is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns five additional Thumb prolog / Save E1993's `verify.py` as `lens_record.py` and its `membership.py` as `lens_membership.py` alongside this record's `verify.py` and `membership.py` in `PACKET`. Use Python, Unicorn 2.1.4 and Capstone 5.0.7 with assertio |
 | [E1996](../evidence/1996-avcam-panorama-overlap-edge-reuse-and-q15.md) |  | Panorama interval overlap, edge reuse and Q15 packing |  | The original ILCE-6400 v2.00 ORIL contains 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index assigns these four exact Thumb ent / Use Python with Unicorn 2.1.4 and Capstone 5.0.7. Place the two scripts together under `PACKET` and supply both local original extractions and the corrected SQLite index. Run from the repository root. The local membershi |
 | [E1997](../evidence/1997-avcam-capture-exposure-split-and-residual.md) |  | Capture exposure components and signed residual |  | Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected project |
+| [E1998](../evidence/1998-avcam-astra-output-size-and-geometry-transfer.md) |  | Astra output size and geometry transfer |  | Stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-row index assigns the unique 504-byte prologue `0x63b1e5f4` / Run from the repository root with pinned main `e888e0ba`. Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected first-party index with xrefs. Set `PACKET` to the directory containing both scripts. E9105 concerns a  |
 | [E1999](../evidence/1999-avcam-lens-calibration-halfwords-and-record-selector.md) |  | Two lens calibration halfwords and their record selector |  | The packaged ILCE-6400 v2.00 ORIL image contains 16,674,456 bytes at `0x635c6000` and has SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns these thre / Put `verify.py` and `membership.py` together under `PACKET`. Use Python with Unicorn 2.1.4 and Capstone 5.0.7 with assertions enabled. Supply two local original extractions and the corrected SQLite index. Run membership  |
 | [E2000](../evidence/2000-avcam-capture-exposure-reference-predicate.md) |  | Capture exposure reference predicate |  | The corrected index gives the predicate one 56-byte S9R row. Its / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock |
+| [E2001](../evidence/2001-avcam-panorama-callback-registration-and-consumers.md) |  | Panorama callback arguments and saved-result consumers |  |  |
 | [E2002](../evidence/2002-avcam-photo-geometry-selection-scaling-and-clipping.md) |  | Photo geometry selection, scaling and clipping |  | The stock ILCE-6400 v2.00 ORIL image contains 16,674,456 bytes at `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index places these three exact Thumb en / Place the accompanying scripts together under `PACKET`. Run from the repository root with Python, Unicorn 2.1.4 and Capstone 5.0.7. Supply two local original extractions and the corrected SQLite index. Membership default |
 | [E2003](../evidence/2003-avcam-panorama-row-overlap-and-allowance.md) |  | Panorama row overlap and allowance |  | The corrected index assigns both exact prologues to S9R. The membership audit checked merged main `dbc5b7e5`, #412, #419 and #421, including the merged exact leaf ledger. E1996 references `0x63d2a1a2` only as the exclusi / Place the two scripts together under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the image-matched corrected index. Optional revisions after the index add local overlap checks. |
 | [E2004](../evidence/2004-avcam-colour-matrix-derived-gains.md) |  | Three gains derived from a color matrix |  | owned by `0x63ae8b02`. The corrected index lists one 310-byte S9R / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock |
+| [E2030](../evidence/2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | `av-cam.bin` shard 2E: the AudioIp `0xF3422000` configuration writer `0x639e4e44` |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
