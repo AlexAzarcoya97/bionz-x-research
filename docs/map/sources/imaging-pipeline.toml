@@ -135,7 +135,7 @@ kind = "process"
 name = "YKNEE luminance processing"
 aliases = ["YKNEE/EC_YCYKnee.cpp"]
 summary = "Histogram weighting, integer interpolation and smoothing in the original luminance knee path."
-[[claim]]
+[[entity]]
 id = "img.fc-attributes"
 kind = "process"
 name = "FC face-attribute and blink estimates"
