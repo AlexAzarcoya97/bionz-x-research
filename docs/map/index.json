@@ -952,7 +952,8 @@
         "C351",
         "C372",
         "C375",
-        "C377"
+        "C377",
+        "C397"
       ],
       "inactive_claims": []
     },
@@ -2825,7 +2826,8 @@
         "C511",
         "C512",
         "C513",
-        "C514"
+        "C514",
+        "C515"
       ],
       "inactive_claims": [
         "R06",
@@ -19742,6 +19744,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2284": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C397",
+        "file": "2284-avcam-yc-aperture-byte-adjustment.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C515",
+        "file": "2284-avcam-yc-aperture-byte-adjustment.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -25073,6 +25091,10 @@
       "qemu-a6400"
     ],
     "2283-avcam-white-balance-weighted-pairs-and-history.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2284-avcam-yc-aperture-byte-adjustment.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
