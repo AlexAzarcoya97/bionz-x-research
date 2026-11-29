@@ -1200,8 +1200,8 @@
         "id": "vector-3",
         "kind": "vector",
         "address": "0x635c6068",
-        "state": "DECOMPILED",
-        "notes": "suspend at 0x635c6068 is an ARM wrapper for Thumb 0x635dca88. The latter records (3,0xed), calls 0x635dcc18 and 0x635dd7e0, zeroes BSS with an ARM fill and copies 0xcee64 bytes from 0x645acf00 to 0x644d3380 with the ARM copy routine, then repeats table setup and records (0x13,0xfc). Unicorn verifies entry and first phase boundary. E0642/E0644 independently support the memory operations. See E0765.",
+        "state": "SPEC_READY",
+        "notes": "suspend: liro.ko liro_suspend/proc_suspend reach ARM 0x635c6068 with r0=(pm_get_state()==4), which the body never reads. Thumb 0x635dca88 logs (3,0xed); ter_tsk+del_tsk for 137 task IDs, del_sem x50, del_flg x36, del_mbf x76, del_mpl x2, del_cyc x1, del_alm x12, def_inh(id,0) x94; malloc_reset; logs (0xb,0x150); zeroes 0x497a26 bytes at 0x6403a000; copies 0xcee64 bytes 0x645acf00->0x644d3380; logs (0x1b,0x163); recreates tasks, semaphores, flags, MBFs and MPLs from the restored tables; tail-logs (0x13,0xfc) and returns the logger's r0 (0 on the primary path). A full Unicorn run with named service stubs preserved r4-r12/SP, found no MMIO, CP15 or cache operations, and covered every branch outcome. Linux service semantics remain open. See E1907.",
         "auto": {
           "source": "ORIL header +0x0c"
         }
@@ -1270,8 +1270,8 @@
         "id": "uipc-ring",
         "kind": "contract",
         "description": "UIPC request/response ring: header, slot size, indices, ownership",
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "No shared-memory ring carries UIPC for av-cam.bin (90d515cf...). Its 18 stubs 0x635dd378..0x635dd554 load GOT 0x645a8af8 -> header+0x14 -> descriptor 0x635c60b4 and call liro table 0x635c60d8+0x19c..+0x204, functions defined in osal_uipc.ko (3743275b...). An osal queue is a priority-ordered linked list (head +0xc, tail +0x10, count +6). Each message has a 12-byte header: +0 next, +4 32-byte size class, +5 priority bits 0-5, +6 refcount, +8 word. av-cam receives commands on 0x00030001 (task 0x638eded0) and runs a CClient/CServer pair on 0x00d100ee/0x00d100ef. The only ring is msgpump::RingBufferQueue: 8 slots of 0x124 bytes for tcub, write +8, read +0xc, capacity 7. Capstone 5.0.7 and Unicorn 2.1.4: 58/58 checks pass. Not established: any ring-UIPC link, the blocking receive and callback delivery, the writer of +8. See E1900.",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
@@ -1290,8 +1290,8 @@
         "id": "irq-delivery",
         "kind": "contract",
         "description": "IRQ delivery: CamPig 0xF3000000 IRQ 36, 0xF3120000 IRQ 35, SIO 201+ch",
-        "state": "LOCATED",
-        "notes": "IRQ-table record alignment corrected, IRQ 36 handler (E0569) E1880 (physical): /proc/interrupts lists 95 liro-N lines forwarded to av-cam, each affine to CPU 0, 1 or 2; in MSC mode liro-35 runs at 60 Hz on CPU 2 and liro-36 is idle.",
+        "state": "DECOMPILED",
+        "notes": "Table 0x64504188 holds 94 {irq, 0, handler, cpu} records. 0x635dcbbc registers each through def_inh (service +0x158), and suspend undefines them. IRQ 35 -> 0x6375b08c (0xF3120000), 36 -> 0x63cc3850 (0xF3000000), 201+ch -> stub r0=ch -> SIO ISR 0x63a5c134. liro calls subsys_request_irq(irq, isr_wrapper, 0x10020, name, handler, cpu), which uses the flow handler handle_simple_irq. isr_wrapper calls handler(irq) only on the record's CPU, writes irq to 0xf8000110 and returns 1. ena_int/dis_int set bits at 0xf8001100/0xf8001180. Handlers read +0x48/+0x4c, acknowledge, tag and dispatch. 44 Unicorn checks verified this. Dispatcher tables and the GIC identity remain open. See E1906. E1880 (physical): /proc/interrupts lists 95 liro-N lines forwarded to av-cam, each affine to CPU 0, 1 or 2; in MSC mode liro-35 runs at 60 Hz on CPU 2 and liro-36 is idle.",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
@@ -1310,8 +1310,8 @@
         "id": "dma-coherency",
         "kind": "contract",
         "description": "Work-DMA / fill-engine completion and cache maintenance contract",
-        "state": "LOCATED",
-        "notes": "DMA quiescence and work-DMA 0xF0102000 contract (E0639, E0640)",
+        "state": "DECOMPILED",
+        "notes": "entry(pre) 0x635dc810 starts the 0xF30A fill (PA from arch_va_to_phys, 0x497a26 bytes, control 0x20 then 0x21). It then copies 0x33b99 words on work-DMA unit 0xF0102000 channel 6 (registers +0x100+0x20*ch) in 0x1000-word chunks (control 0x1c491000 OR remainder). Each chunk polls +0x1c bit 6 with no timeout; then +0x30 is disabled, 0xF30A1284 bit 31 is polled, and +0x1200=0x10. Replays covered every branch outcome and matched the E0640 access counts. Neither entry(pre) nor suspend issues CP15 or cache-service operations; liro.ko applies only coherent_kern_range after loading. Its cache_flush_range/cache_inv_range services were replayed. The runtime 16-channel driver contract remains open. See E1907.",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
@@ -1320,8 +1320,8 @@
         "id": "task-abi",
         "kind": "contract",
         "description": "Task create/switch/exit and semaphore/event ABI",
-        "state": "LOCATED",
-        "notes": "Loader installs 209 service pointers at 0x635c60d8. Paired liro.ko .rel.init.data identifies cre_tsk/sta_tsk/ext_tsk at +4/+0x18/+0x1c, semaphore create/signal/timed wait at +0x50/+0x5c/+0x60, and event flag create/set/timed wait at +0x6c/+0x78/+0x80. Task lifetime and scheduling behavior remain open. See E0766. E1880 (physical): the live table at 0x635c60d8 holds these exact liro+offset values (cre_tsk liro+0x264c ... get_tim liro+0x761c); 202 of 209 words read, 0 mismatches against the camera liro.ko relocations.",
+        "state": "DECOMPILED",
+        "notes": "liro.ko runs each uITRON task as a SCHED_FIFO kernel thread (priority 0x9f-pri, object in TPIDRURO). ID tables in .bss hold 8-byte {IRQ-masking spin lock, object} slots: tasks +0x780 (IDs 1..255), semaphores +0x580 and flags +0xf78 (1..64). Decompiled cre_tsk/CRE_TSK, sta_tsk(id, stacd), ext_tsk (longjmp to dormant), cre/CRE/sig/twai_sem and cre/CRE/set/twai_flg, with 0x98/0x20/0x1c object layouts, wait nodes, TPRI/FIFO queues and returns -18/-33/-41/-42/-43/-49/-50/-51. av-cam boot 0x635dcafc creates 137 tasks, 50 semaphores and 36 flags from static records. Two-thread Unicorn replays (60 checks) run create, start, Thumb entry(stacd), ext_tsk and dormancy. Kernel priority limits and the timeout unit remain open. See E1906. E1880 (physical): the live table at 0x635c60d8 holds these exact liro+offset values (cre_tsk liro+0x264c ... get_tim liro+0x761c); 202 of 209 words read, 0 mismatches against the camera liro.ko relocations.",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }

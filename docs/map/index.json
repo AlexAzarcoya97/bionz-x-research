@@ -1768,7 +1768,8 @@
       "active_claims": [
         "C12",
         "C13",
-        "C24"
+        "C24",
+        "C203"
       ],
       "inactive_claims": [
         "R01"
@@ -1881,7 +1882,10 @@
         "C100",
         "C101",
         "C102",
-        "C103"
+        "C103",
+        "C201",
+        "C202",
+        "C203"
       ],
       "inactive_claims": [
         "R06",
@@ -10823,6 +10827,13 @@
         "id": "C30",
         "file": "0640-a6400-work-dma-0xf0102000-contract.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C203",
+        "file": "0640-a6400-work-dma-0xf0102000-contract.md",
+        "status": "verified-offline"
       }
     ],
     "E0641": [
@@ -11877,6 +11888,13 @@
         "id": "C30",
         "file": "0765-oril-header-loader-roles.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C203",
+        "file": "0765-oril-header-loader-roles.md",
+        "status": "verified-offline"
       }
     ],
     "E0766": [
@@ -12707,6 +12725,33 @@
         "kind": "claim",
         "id": "C49",
         "file": "1883-avcam-reverse-translation-of-camera-build-findings.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1900": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C201",
+        "file": "1900-avcam-uipc-queue-and-msgpump-ring.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1906": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C202",
+        "file": "1906-avcam-liro-task-sync-and-irq-delivery-abi.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1907": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C203",
+        "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
         "status": "verified-offline"
       }
     ],
@@ -16128,6 +16173,15 @@
     ],
     "1883-avcam-reverse-translation-of-camera-build-findings.md": [
       "hardware-live"
+    ],
+    "1900-avcam-uipc-queue-and-msgpump-ring.md": [
+      "qemu-a6400"
+    ],
+    "1906-avcam-liro-task-sync-and-irq-delivery-abi.md": [
+      "qemu-a6400"
+    ],
+    "1907-avcam-work-dma-completion-and-suspend-contract.md": [
+      "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
