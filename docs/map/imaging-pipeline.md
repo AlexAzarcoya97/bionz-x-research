@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 350 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 351 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -108,6 +108,7 @@ Current knowledge:
 - **C313** `OFFLINE` The scalar color interpolator defines equal and reversed knots and word-width rounding. The reference ratio takes a local zero path when its denominator is zero. ([E2200](../evidence/2200-avcam-signed-color-span-and-reference-rounding.md))
 - **C316** `OFFLINE` The stock color selector separates Q8 multiplication wrap from bias wrap. Direct returns verify both gating bytes, all selector encodings and the alternate and hybrid numerical paths. ([E2203](../evidence/2203-avcam-packed-color-selector-word-arithmetic.md))
 - **C319** `OFFLINE` The original packed coefficient coordinator returns through both selector banks. Equal knots, reversed spans, and wrapped arithmetic are verified for the associated scalar interpolator. ([E2206](../evidence/2206-avcam-complete-packed-interpolation-and-coefficient-selection.md))
+- **C387** `OFFLINE` The color initializer links local calibration records and writes fixed-point unity, scaled coefficient bytes and seven source coefficients. ([E2274](../evidence/2274-avcam-optical-color-coefficient-records.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -634,7 +635,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (350 files)
+## Record index (351 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -989,4 +990,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2269](../evidence/2269-avcam-paired-axis-endpoints-and-bounds.md) |  | Paired photographic axis endpoints and bounds |  | Save both Python fences together in `PACKET`. Use assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9) and the corrected 58,144-function SQLite index. Both independent stock ILCE-6400 v2.00 ORIL extract |
 | [E2270](../evidence/2270-avcam-panorama-rectangle-floor-and-residual-alignment.md) |  | Panorama rectangle floor and residual alignment |  | Run from the repository root with assertions enabled, Capstone and Unicorn, and the corrected 58,144-entry SQLite index. Both independent ILCE-6400 v2.00 stock ORIL extractions are 16,674,456 bytes at base 0x635c6000 wit |
 | [E2271](../evidence/2271-avcam-exif-face-record-iteration.md) |  | Populated EXIF face metadata trailers |  | Save both Python fences in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9), and the corrected 58,144-row SQLite index. Both stock ILCE-6400 v2.00 ORIL extractions are 16,674,456 bytes  |
+| [E2274](../evidence/2274-avcam-optical-color-coefficient-records.md) |  | Color calibration record initialization |  | The established E2145 color owner at `0x63acba68` calls stock Thumb entry `0x63ae4230` at BL `0x63acbab2`. The corrected first-party index assigns the exact 154-byte row to S9R and identifies six original BLs. The local  / Save the two Python listings together and use Python with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7, and the corrected 58,144-entry index. Both ILCE-6400 v2.00 stock images are 16,674,456 bytes at base `0x635c600 |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
