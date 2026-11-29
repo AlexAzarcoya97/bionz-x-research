@@ -2287,7 +2287,9 @@
         "C234",
         "C235",
         "C229",
-        "C232"
+        "C232",
+        "C298",
+        "C299"
       ],
       "inactive_claims": [
         "R06",
@@ -15301,6 +15303,24 @@
         "status": "verified-offline"
       }
     ],
+    "E2067": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C298",
+        "file": "2067-avcam-iris-and-auto-exposure-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2068": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C299",
+        "file": "2068-avcam-zoom-ring-and-speed-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19462,6 +19482,12 @@
       "qemu-a6400"
     ],
     "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
+      "qemu-a6400"
+    ],
+    "2067-avcam-iris-and-auto-exposure-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2068-avcam-zoom-ring-and-speed-preference-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
