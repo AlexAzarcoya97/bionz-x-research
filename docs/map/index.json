@@ -789,7 +789,8 @@
         "C55",
         "C57",
         "C59",
-        "C65"
+        "C65",
+        "C88"
       ],
       "inactive_claims": []
     },
@@ -810,7 +811,8 @@
         "C61",
         "C68",
         "C71",
-        "C74"
+        "C74",
+        "C87"
       ],
       "inactive_claims": []
     },
@@ -2169,7 +2171,10 @@
         "C160",
         "C161",
         "C162",
-        "C163"
+        "C163",
+        "C179",
+        "C180",
+        "C181"
       ],
       "inactive_claims": [
         "R06",
@@ -14201,6 +14206,47 @@
         "status": "verified-offline"
       }
     ],
+    "E1949": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C179",
+        "file": "1949-avcam-capture-table-and-record-scaling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1950": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C87",
+        "file": "1950-avcam-crop-arguments-and-record-copies.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C180",
+        "file": "1950-avcam-crop-arguments-and-record-copies.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1951": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C88",
+        "file": "1951-avcam-yc-shading-grid-samples.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C181",
+        "file": "1951-avcam-yc-shading-grid-samples.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -18056,6 +18102,17 @@
       "qemu-a6400"
     ],
     "1933-avcam-9r-jpeg-ctrl-iml-tags.md": [
+      "qemu-a6400"
+    ],
+    "1949-avcam-capture-table-and-record-scaling.md": [
+      "qemu-a6400"
+    ],
+    "1950-avcam-crop-arguments-and-record-copies.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1951-avcam-yc-shading-grid-samples.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "1963-avcam-irq-delivery-contract.md": [
