@@ -2792,8 +2792,8 @@
       {
         "tag": "burst_count_max",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetDriveMode (0x400e) compares u32 at 0x64407cc0 with u32 at message+0x0a at 0x63bd6a70. Equality branches to 0x63bd6a84. CheckSetCapMode (0x401b) compares u32 at 0x64407cc0 with u32 at message+0x0c at 0x63bd6fba. Equality branches to 0x63bd6fce. With marker 1, mismatch reaches the original logger with format 0x63f7d619, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetDriveMode (0x400e) compares u32 at 0x64407cc0 with u32 at message+0x0a at 0x63bd6a70. Equality branches to 0x63bd6a84. CheckSetCapMode (0x401b) compares u32 at 0x64407cc0 with u32 at message+0x0c at 0x63bd6fba. Equality branches to 0x63bd6fce. With marker 1, mismatch reaches the original logger with format 0x63f7d619, and old/requested in r2/r3. (E0771) Both layouts share a full count word, stored from little-endian request +10 by drive and +12 by the prepared capture window. Both readers consume the last write and format the first disagreement as signed decimal. (E2089)",
         "auto": {
           "domain": "9R"
         }
@@ -2855,8 +2855,8 @@
       {
         "tag": "cap_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetCapMode (0x401b) compares u32 at 0x64407cd0 with u8 at message+0x08 at 0x63bd6f52. Equality branches to 0x63bd6f62. With marker 1, mismatch reaches the original logger with format 0x63f7dbd2, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetCapMode (0x401b) compares u32 at 0x64407cd0 with u8 at message+0x08 at 0x63bd6f52. Equality branches to 0x63bd6f62. With marker 1, mismatch reaches the original logger with format 0x63f7dbd2, and old/requested in r2/r3. (E0771) The prepared capture window checks the mode byte before its five stores. The direct checker compares the full saved mode first and formats the difference. A separate path for eleven input modes begins before the stores. (E2089)",
         "auto": {
           "domain": "9R"
         }
@@ -2864,8 +2864,8 @@
       {
         "tag": "cap_stop_enable",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetCapMode (0x401b) compares u32 at 0x64407cd4 with u8 at message+0x0a at 0x63bd6f7e. Equality branches to 0x63bd6f8e. With marker 1, mismatch reaches the original logger with format 0x63f7dc07, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetCapMode (0x401b) compares u32 at 0x64407cd4 with u8 at message+0x0a at 0x63bd6f7e. Equality branches to 0x63bd6f8e. With marker 1, mismatch reaches the original logger with format 0x63f7dc07, and old/requested in r2/r3. (E0771) After capture mode and speed match, the original checker compares the stop-enable word with the requested byte and formats the first disagreement. The prepared capture window stores the field after the mode. (E2089)",
         "auto": {
           "domain": "9R"
         }
@@ -3314,8 +3314,8 @@
       {
         "tag": "drive_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetDriveMode (0x400e) compares u32 at 0x64407cc4 with u8 at message+0x08 at 0x63bd6a32. Equality branches to 0x63bd6a42. With marker 1, mismatch reaches the original logger with format 0x63f7d5aa, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetDriveMode (0x400e) compares u32 at 0x64407cc4 with u8 at message+0x08 at 0x63bd6a32. Equality branches to 0x63bd6a42. With marker 1, mismatch reaches the original logger with format 0x63f7d5aa, and old/requested in r2/r3. (E0771) The drive writer stores the byte in a word. The reader compares that whole word first and the original formatter delivers the first difference with its own label. (E2089)",
         "auto": {
           "domain": "9R"
         }
@@ -3323,8 +3323,8 @@
       {
         "tag": "drive_speed",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetDriveMode (0x400e) compares u32 at 0x64407cc8 with u8 at message+0x09 at 0x63bd6a48. Equality branches to 0x63bd6a58. CheckSetCapMode (0x401b) compares u32 at 0x64407cc8 with u8 at message+0x09 at 0x63bd6f68. Equality branches to 0x63bd6f78. With marker 1, mismatch reaches the original logger with format 0x63f7d5e1, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetDriveMode (0x400e) compares u32 at 0x64407cc8 with u8 at message+0x09 at 0x63bd6a48. Equality branches to 0x63bd6a58. CheckSetCapMode (0x401b) compares u32 at 0x64407cc8 with u8 at message+0x09 at 0x63bd6f68. Equality branches to 0x63bd6f78. With marker 1, mismatch reaches the original logger with format 0x63f7d5e1, and old/requested in r2/r3. (E0771) Both drive and capture readers observe the latest shared speed word, even after the other writer set it. Their local first reports use the same format with distinct original checker names. (E2089)",
         "auto": {
           "domain": "9R"
         }
@@ -4448,8 +4448,8 @@
       {
         "tag": "self_timer",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetSelfTimer (0x400f) compares u32 at 0x64407ccc with u8 at message+0x08 at 0x63bd6ab4. Equality branches to 0x63bd6ac8. With marker 1, mismatch reaches the original logger with format 0x63f7d655, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetSelfTimer (0x400f) compares u32 at 0x64407ccc with u8 at message+0x08 at 0x63bd6ab4. Equality branches to 0x63bd6ac8. With marker 1, mismatch reaches the original logger with format 0x63f7d655, and old/requested in r2/r3. (E0771) The original timer writer saves a zero-extended byte before its next decision. The direct checker compares the full saved word and tail-calls the stock logger on its first difference. (E2089)",
         "auto": {
           "domain": "9R"
         }
@@ -4817,8 +4817,8 @@
       {
         "tag": "stl_file_format",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetCapMode (0x401b) compares u32 at 0x64407cb8 with u8 at message+0x0b at 0x63bd6f92. Equality branches to 0x63bd6fa2. With marker 1, mismatch reaches the original logger with format 0x63f7dc43, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetCapMode (0x401b) compares u32 at 0x64407cb8 with u8 at message+0x0b at 0x63bd6f92. Equality branches to 0x63bd6fa2. With marker 1, mismatch reaches the original logger with format 0x63f7dc43, and old/requested in r2/r3. (E0771) The prepared capture window saves the file-format byte as a word. The direct reader checks that word after mode, speed and stop enable and before the count; its first formatted report is reproduced. (E2089)",
         "auto": {
           "domain": "9R"
         }
@@ -4880,8 +4880,8 @@
       {
         "tag": "sweep_direction",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetPanoramaSetup (0x4037) compares u32 at 0x64407d70 with u8 at message+0x08 at 0x63bd765e. Equality branches to 0x63bd766e. With marker 1, mismatch reaches the original logger with format 0x63f7e5d4, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetPanoramaSetup (0x4037) compares u32 at 0x64407d70 with u8 at message+0x08 at 0x63bd765e. Equality branches to 0x63bd766e. With marker 1, mismatch reaches the original logger with format 0x63f7e5d4, and old/requested in r2/r3. (E0771) The panorama writer saves a zero-extended direction and length. The direct checker compares direction first, including when both differ, and produces the exact first report. (E2089)",
         "auto": {
           "domain": "9R"
         }
@@ -4889,8 +4889,8 @@
       {
         "tag": "sweep_length",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetPanoramaSetup (0x4037) compares u32 at 0x64407d74 with u8 at message+0x09 at 0x63bd7674. Equality branches to 0x63bd7688. With marker 1, mismatch reaches the original logger with format 0x63f7e610, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetPanoramaSetup (0x4037) compares u32 at 0x64407d74 with u8 at message+0x09 at 0x63bd7674. Equality branches to 0x63bd7688. With marker 1, mismatch reaches the original logger with format 0x63f7e610, and old/requested in r2/r3. (E0771) After an equal direction, the panorama reader compares the full saved length against the requested byte and tail-calls the logger on difference. Both quiet return and formatted first report are verified. (E2089)",
         "auto": {
           "domain": "9R"
         }
