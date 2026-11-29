@@ -7861,8 +7861,8 @@
       {
         "page": "0xf4005000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Literal word 0xf4005000 at 0x639d3644 is loaded by LDR r5,[pc,#0x38] at 0x639d360a inside the function entered at 0x639d35ec (Phase 0 start 0x639d35ee; the only Phase 0 call edge to 0x639d35ec/0x639d35ee is the BL at 0x639d28a8 in function 0x639d2848). The function loads a PIC base (LDR r3 at 0x639d35ec, ADD r3,pc at 0x639d35f0) and stores base addresses into GOT-indirect globals: 0xf4000000 (MOV.W at 0x639d35fa), 0xf4001000 (literal 0x639d363c), 0xf4005000 (STR r5,[r6] at 0x639d360c to global 0x644d1a44, and again STR r5,[r3] at 0x639d3628 to global 0x644d1a48), 0xf4006000 (literal 0x639d3640), 0xf4004000 (0x639d3648) and 0xf4004100 (0x639d364c). It also performs direct stores: STR.W r0,[r4,#0x84], STR.W r0,[r4,#0x88] and STR.W r1,[r4,#0x90] at 0x639d362a/0x639d362e/0x639d3632 (r4 = 0xf4000000 from MOV.W at 0x639d35fa), and STR r2,[r5] at 0x639d3636, which writes the third argument (r2) to address 0xf4005000 itself. The caller sets r2 by MOV r2,r0 at 0x639d28a4 (r0 is the return of BL 0x635d9b28 at 0x639d289e), r1=r4 at 0x639d28a2 and r0=r5 at 0x639d28a6, then calls BL 0x639d35ec at 0x639d28a8. Global addresses are the GOT slot contents indexed by the literals at 0x639d3654-0x639d366c from the base 0x645a21e4. Not established: the hardware block name, the register meaning or width of 0xf4005000, the run-time value of r2, other users of globals 0x644d1a44/0x644d1a48, and whether other functions in the image access this page.",
         "auto": {
           "domain": "9R"
         }
