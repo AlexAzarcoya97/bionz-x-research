@@ -848,7 +848,8 @@
         "C289",
         "C292",
         "C295",
-        "C318"
+        "C318",
+        "C408"
       ],
       "inactive_claims": []
     },
@@ -2835,7 +2836,8 @@
         "C517",
         "C518",
         "C519",
-        "C520"
+        "C520",
+        "C526"
       ],
       "inactive_claims": [
         "R06",
@@ -19859,6 +19861,22 @@
         "status": "verified-physical"
       }
     ],
+    "E2295": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C408",
+        "file": "2295-avcam-high-resolution-exposure-ratios-and-codes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C526",
+        "file": "2295-avcam-high-resolution-exposure-ratios-and-codes.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -25195,6 +25213,10 @@
     ],
     "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md": [
       "hardware-live"
+    ],
+    "2295-avcam-high-resolution-exposure-ratios-and-codes.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [
       "qemu-a6400"

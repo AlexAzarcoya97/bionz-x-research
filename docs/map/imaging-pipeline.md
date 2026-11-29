@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 364 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 365 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -160,6 +160,7 @@ Current knowledge:
 - **C292** `OFFLINE` Three original exposure routines average a retained sample history, initialize an eight-halfword adapter window and update a cyclic ten-bit state. Native returns verify the bypass result and both signs of a half-cycle displacement. ([E2179](../evidence/2179-avcam-capture-coefficient-history-and-retained-state.md))
 - **C295** `OFFLINE` The original exposure routine applies a stock exponential factor across all 4,097 admitted coefficient inputs. A second routine returns one for three accepted modes only when the full coefficient word equals one. ([E2182](../evidence/2182-avcam-exposure-grid-coefficient-scale-and-status.md))
 - **C318** `OFFLINE` Four exposure routines have distinct zero-divisor and zero-weight outcomes. The weighted blend sign-extends the remaining weight before composing the wide dividend. ([E2205](../evidence/2205-avcam-exposure-grid-fallbacks-and-word-arithmetic.md))
+- **C408** `OFFLINE` Four original exposure functions compute thresholded gain, a bounded weight, a reference-relative code and three bias-adjusted output values. ([E2295](../evidence/2295-avcam-high-resolution-exposure-ratios-and-codes.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 
@@ -648,7 +649,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (364 files)
+## Record index (365 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1017,4 +1018,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2286](../evidence/2286-avcam-frc-history-reset-and-record-selection.md) |  | FRC geometry history reset and record selection |  | All three exact rows advance from UNMAPPED to SPEC_READY for the verified local records. Membership checks the corrected denominator and S9R attribution, eight incoming BLs, and absence of prior exact credit on `b0716cbf / Save both Python fences in PACKET and run from the repository root with assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-entry SQLite index. Both original ILCE-6400 v2.00 ORIL images are 16,674,456 byte |
 | [E2287](../evidence/2287-avcam-signed-color-calibration-history.md) |  | Signed color calibration history and halfword rounding |  | The corrected 58,144-function index identifies the 208-byte S9R entry at `0x63d908f8`. Its two direct callers are `0x63ae2d4c` and `0x63ae2d72` inside the color calibration owner `0x63ae2b24`, already identified by E2166 / Save the two Python blocks together in `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Both independent ILCE-6400 v2.00 ORIL ext |
 | [E2288](../evidence/2288-avcam-cap-coring-halfword-adjustment-and-interpolation.md) |  | CAP coring halfword adjustment and interpolation |  | Save both scripts in PACKET and use Python assertions, Unicorn, Capstone and the corrected 58,144-row SQLite index. Both stock ILCE-6400 v2.00 extracts contain the 16,674,456-byte ORIL image at base `0x635c6000`, SHA-256 |
+| [E2295](../evidence/2295-avcam-high-resolution-exposure-ratios-and-codes.md) |  | High-resolution exposure ratios and reference-relative codes |  | Three original numerical callees of `job_SB_HiResMapDvCalc` in `0x63bb94a4` calculate a gain, a unit-interval weight and a bounded reference-relative code. The original `EC_CaptureRaw_DSLRGP.cpp` owner at `0x63b82fac` ca / Save both Python blocks under `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Both original ILCE-6400 v2.00 ORIL extractions |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

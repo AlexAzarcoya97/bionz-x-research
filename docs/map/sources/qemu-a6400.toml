@@ -626,6 +626,7 @@ records = [
   "E2287",
   "E2288",
   "E2289",
+  "E2295",
 ]
 
 [[entity]]
@@ -4455,6 +4456,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The native background-music path forms a 64-bit timestamp from whole periods and a phase table. The following sample conversion shifts that timestamp and divides by 15."
 evidence = ["E2289"]
+
+[[claim]]
+id = "C526"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original exposure functions compute thresholded gain, a bounded weight, a reference-relative code and three bias-adjusted output values."
+evidence = ["E2295"]
 
 [[frontier]]
 id = "F01"
