@@ -6431,7 +6431,7 @@
         "page": "0xf1000000",
         "literal_loads": 54,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "False positive: 54 literal loads in 51 functions are all sentinel/type-tag constants in the 0xf1000001..0xf100000f range (e.g. 0x636415ec in 0x63641564 stores 0xf1000001 to [sp,#0x24] beside mov.w r3,#-0x10000000; 0x6368e8e4 in 0x6368e864 stores 0xf1000001 to [sp,#0x1c]; 0x63694150 in 0x63694130 stores 0xf1000005 to [sp,#0x1c]; 0x636e1c1c..0x636e1c90 load 0xf1000003 as an argument passed to a blx r4 callback). No site in any of the 51 functions uses the value as a memory base. E1923",
         "auto": {
           "domain": "9R"
         }
@@ -8060,7 +8060,7 @@
         "page": "0xf44f2000",
         "literal_loads": 6,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "False positive: byte pattern 0xf44fxxxx is the Thumb-2 'mov.w rX, #imm' (4f f4) instruction prefix; scanner words 0xf44f2000/2201/2100/2112/2107 are unaligned overlaps of mov.w encodings or out-of-range literal-pool reads inside the attributed functions (e.g. 0x63a53f24 in 0x63a53d98 is PIC pool data misread as 'ldr r2,[pc,#0x208]' with the 0xf44f2100 word 4 KB away; 0x63b2b4c4 in 0x63b2b480 is the function's own trailing pool word misdecoded). No memory dereference of any 0xf44f2xxx address exists. E1923",
         "auto": {
           "domain": "9R"
         }
@@ -8078,7 +8078,7 @@
         "page": "0xf44f4000",
         "literal_loads": 5,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "False positive: same Thumb-2 'mov.w' (4f f4) prefix family as 0xf44f2000; the five scanner words 0xf44f4479/4b03/480c/480a/4827 are unaligned mov.w instruction-byte overlaps or pool words of adjacent functions attributed by out-of-range pc-relative reads (all five functions 0x63724e7a, 0x6388f212, 0x638b24e0, 0x638b590c, 0x63a8fdc6 contain no literal load or dereference of a 0xf44f4xxx address). No memory dereference exists. E1923",
         "auto": {
           "domain": "9R"
         }
@@ -8446,8 +8446,8 @@
       {
         "page": "0xf50a0000",
         "literal_loads": 16,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "16 literal loads in 0x63a77fa2 (dispatch table with tbh [pc,r3]) all read MMIO: offsets 0x80, 0x84, 0x88, 0x8c, 0x128, 0x12c, 0x180, 0x184, 0x220, 0x224, 0x280, 0x284, 0x320, 0x324, 0x380, 0x384; each is 'ldr r2,[pc,#X]' followed by 'ldr r2,[r2]' (deref sites 0x63a7803a..0x63a7808e via 0x63a78032..0x63a78090, and 0x63a7815e..0x63a78188) storing the register value into a 0x3c-byte snapshot at 0x643a1c76. E1923",
         "auto": {
           "domain": "9R"
         }
@@ -8455,8 +8455,8 @@
       {
         "page": "0xf50b0000",
         "literal_loads": 16,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "16 literal loads in 0x63a77fa2 (dispatch table with tbh [pc,r3]) all read MMIO: offsets 0x80, 0x84, 0x88, 0x8c, 0x128, 0x12c, 0x180, 0x184, 0x220, 0x224, 0x280, 0x284, 0x320, 0x324, 0x380, 0x384; each is 'ldr r2,[pc,#X]' followed by 'ldr r2,[r2]' (deref sites 0x63a7809e..0x63a780f2 and 0x63a7829a..0x63a782c2 via loads at 0x63a78096..0x63a780f4 and 0x63a78298..0x63a782c2) storing the register value into a 0x3c-byte snapshot at 0x643a1c78. E1923",
         "auto": {
           "domain": "9R"
         }
@@ -8464,8 +8464,8 @@
       {
         "page": "0xf50c0000",
         "literal_loads": 16,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "16 literal loads in 0x63a77fa2 (dispatch table with tbh [pc,r3]) all read MMIO: offsets 0x80, 0x84, 0x88, 0x8c, 0x128, 0x12c, 0x180, 0x184, 0x220, 0x224, 0x280, 0x284, 0x320, 0x324, 0x380, 0x384; each is 'ldr r2,[pc,#X]' followed by 'ldr r2,[r2]' (deref sites 0x63a77fd2..0x63a7802c via loads 0x63a77fd0..0x63a7802e, and 0x63a78266..0x63a78296) storing the register value into a 0x3c-byte snapshot at 0x643a1c76. E1923",
         "auto": {
           "domain": "9R"
         }
@@ -9896,7 +9896,7 @@
         "page": "0xf7ff0000",
         "literal_loads": 5,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "False positive: byte pattern 0xf7ffxxxx is the little-endian encoding of the Thumb-2 'bl.w' prefix (f7 ff); the five scanner words 0xf7ff0068/0105/0030/0074/04a2 are unaligned overlaps of bl.w call encodings near the attributed functions (e.g. bytes at 0x63622c8c decode as part of 'bl 0x63622928' inside 0x63622c24's successor code), and no function loads or dereferences a 0xf7ff0xxx address. E1923",
         "auto": {
           "domain": "9R"
         }
@@ -9914,7 +9914,7 @@
         "page": "0xf7ff2000",
         "literal_loads": 6,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "False positive: bl.w-prefix byte overlap family (f7 ff); the six words 0xf7ff2000/2033/2000/2034/2003/2320 sit in the literal pools of functions adjacent to the attributed ones and are read by misdecoded out-of-range pc-relative 'ldr' instructions (e.g. 0x635dd7f4 in 0x635dd7e0 is the function's own trailing pool halfword pair, decoded as reaching 0x635ddbe0 which holds 0xf7ff2000). No 0xf7ff2xxx dereference exists. E1923",
         "auto": {
           "domain": "9R"
         }
@@ -9932,7 +9932,7 @@
         "page": "0xf7ff4000",
         "literal_loads": 14,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "False positive: bl.w-prefix byte overlap family (f7 ff); all 14 words (0xf7ff4804/4668/4638/447c/4628/4630/4617/4000/4628/462b/4620/4478/4638/4621) are unaligned overlaps of Thumb-2 bl.w encodings or PIC pool data reached by out-of-range pc-relative reads in the attributed functions (e.g. 0x6390746c 'add r0,pc' in 0x63906a64 is followed by b.w, its 7844fff7 bytes being the bl.w prefix bytes). No 0xf7ff4xxx dereference exists. E1923",
         "auto": {
           "domain": "9R"
         }
@@ -9968,7 +9968,7 @@
         "page": "0xf7ffb000",
         "literal_loads": 6,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "False positive: bl.w-prefix byte overlap family (f7 ff); the six words 0xf7ffb928/b1f8/b508/b510/b508/b507 are unaligned overlaps of bl.w encodings near the attributed functions or PIC pool words of adjacent functions (e.g. 0x635ee7a0/0x635ee7a4 in 0x635ee760 are the function's own pool offsets 0x6a54/0x4808 with the 0xf7ffb928 word sitting 104 bytes into the next function's code). No 0xf7ffbxxx dereference exists. E1923",
         "auto": {
           "domain": "9R"
         }
