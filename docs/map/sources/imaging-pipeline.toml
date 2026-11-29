@@ -108,6 +108,9 @@ records = [
   "E1897",
   "E1898",
   "E1899",
+  "E1920",
+  "E1921",
+  "E1923",
 ]
 
 [[entity]]
@@ -753,6 +756,28 @@ entities = ["img.aligned-rectangles"]
 status = "verified-offline"
 text = "The existing E1853 Still extent entry now has 320 complete returns across seventeen of its nineteen selectors. Seven additional routes establish geometry rules for rounding, minimum margins and stock width-height pairs."
 evidence = ["E1899"]
+
+
+[[claim]]
+id = "C74"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Six original CF reports identify color-patch bounds and the lambda, clipHog and responseMaskRadius fields. The 599 native windows distinguish inclusive image edges and the three parameter limits."
+evidence = ["E1920"]
+
+[[claim]]
+id = "C75"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "An original exposure reducer selects up to eight words, optionally scales each by eight, and returns their unsigned mean. The 1,144 complete returns cover every low mask, both scaling paths and the empty selection."
+evidence = ["E1921"]
+
+[[claim]]
+id = "C76"
+entities = ["img.proxy-geometry-report"]
+status = "verified-offline"
+text = "Thirty-three native windows verify face report operands, the local human-body count, the expiry comparison and the proxy-image selector. These extend the existing DRT, CompFace and PROXYPin evidence."
+evidence = ["E1923"]
 
 
 [[frontier]]
