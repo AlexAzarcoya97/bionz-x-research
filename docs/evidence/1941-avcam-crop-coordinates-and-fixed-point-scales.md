@@ -37,6 +37,8 @@ Of 72 cases, 40 complete all four writes and restore the original SP and saved r
 
 ## Reproduction
 
+The SQLite index records the source filename in its metadata. Membership accepts the recorded index SHA-256 or the equivalent logical contents under a different input path. The logical SHA-256 is `c7774511663c2b12c50b6933eca19b3e7e54bd1fbf29ba227bad88c6c6c11c0f`. It covers the column names and sorted rows in all eleven tables, omitting only `meta.image_path`.
+
 Use Python, Unicorn 2.1.4 and Capstone 5.0.7 with the corrected index. Run membership from the repository root. The programs use private stack and output records. The original division routines execute normally on the tested nonzero divisors. Each replay has a 2,500-instruction limit and verifies its native return or stated stop.
 
 ```sh
@@ -205,6 +207,7 @@ if __name__ == '__main__':
 from hashlib import sha256
 from pathlib import Path
 import json
+import sqlite3
 import sys
 
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
@@ -219,9 +222,26 @@ EDGES = ((0x63760744,0x637605f4,0x6375f464), (0x63cd0e50,0x63cd0dce,0x6375f464),
          (0x63cd090c,0x63cd08fc,0x63cd0866), (0x63cd08d4,0x63cd0866,0x63cd07e4))
 
 
+def index_content_hash(database):
+    fingerprint = sha256()
+    with sqlite3.connect(database.resolve().as_uri()+'?mode=ro',uri=True) as db:
+        tables = ('call_edge','command','function','literal_ref','meta','mmio_ref','region',
+                  'string','string_pointer','string_ref','string_tag')
+        assert tuple(row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"))==tables
+        for table in tables:
+            columns = [r[1] for r in db.execute(f'PRAGMA table_info("{table}")')]
+            fingerprint.update(json.dumps([table,columns],separators=(',',':')).encode()+b'\n')
+            order = ','.join(str(i) for i in range(1,len(columns)+1))
+            condition = "WHERE key!='image_path'" if table=='meta' else ''
+            for row in db.execute(f'SELECT * FROM "{table}" {condition} ORDER BY {order}'):
+                fingerprint.update(json.dumps(row,separators=(',',':')).encode()+b'\n')
+    return fingerprint.hexdigest()
+
+
 def verify(image, database, table):
     assert __debug__ and len(image)==16_674_456 and sha256(image).hexdigest()==IMAGE
-    assert sha256(database.read_bytes()).hexdigest()==INDEX
+    if sha256(database.read_bytes()).hexdigest()!=INDEX:
+        assert index_content_hash(database)=="c7774511663c2b12c50b6933eca19b3e7e54bd1fbf29ba227bad88c6c6c11c0f"
     with avcam_shards._connect(database) as db:
         signals = avcam_shards._signals(db)
         owners = avcam_shards._propagate(avcam_shards._own_domains(signals),signals)
