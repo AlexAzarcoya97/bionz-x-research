@@ -126,6 +126,9 @@ records = [
   "E1952",
   "E1953",
   "E1954",
+  "E1955",
+  "E1956",
+  "E1957",
 ]
 
 [[entity]]
@@ -899,6 +902,25 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Two YC coefficient-transfer intervals permute pairs within two banks of 21 halfwords and move one associated byte. A third function returns a record slot or zero according to the stored word at offset four."
 evidence = ["E1954"]
+id = "C92"
+entities = ["img.fc-region-geometry"]
+status = "verified-offline"
+text = "The original initializer populates all forty rows of the metering table. The region consumer then returns normally on 128 private inputs spanning every row. Running it before initialization reaches the zero-priority report."
+evidence = ["E1955"]
+
+[[claim]]
+id = "C93"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC routine interpolates a five-by-three coefficient surface and applies its local copy and scale decisions. A second native window prepares capture coefficient arguments and stops at the original consumer call."
+evidence = ["E1956"]
+
+[[claim]]
+id = "C94"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original crop transfer applies two word tables, copies three records, extracts a source bit and follows one of three return paths. The 64 complete returns establish the local contract for the entry previously located in E1950."
+evidence = ["E1957"]
 
 [[frontier]]
 id = "F01"

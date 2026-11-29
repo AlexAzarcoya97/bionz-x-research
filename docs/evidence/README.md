@@ -69,6 +69,9 @@ snapshot or its recorded test count.
 | [E1952](1952-avcam-metering-fallback-records.md) | 2026-11-29 | Metering fallback records and dimension scaling |
 | [E1953](1953-avcam-crop-interval-and-record-composition.md) | 2026-11-29 | Q14 crop intervals and paired record composition |
 | [E1954](1954-avcam-yc-coefficient-bank-exchange.md) | 2026-11-29 | YC coefficient-bank exchange and record-slot selection |
+| [E1955](1955-avcam-original-metering-threshold-initializer.md) | 2026-11-29 | Original initializer for the forty metering thresholds |
+| [E1956](1956-avcam-yc-coefficient-surface-and-capture-fields.md) | 2026-11-29 | YC coefficient surface and capture adapter arguments |
+| [E1957](1957-avcam-paired-crop-record-transfer.md) | 2026-11-29 | Complete paired crop record transfer |
 | [E1965](1965-avcam-dma-cache-maintenance-and-memory-types.md) | 2026-11-29 | av-cam work-DMA cache maintenance: kernel service chain, memory types and path census |
 | [E1924](1924-avcam-photographic-setting-write-contracts.md) | 2026-11-29 | Six photographic settings write contracts |
 | [E1920](1920-avcam-tracking-color-patch-geometry.md) | 2026-11-29 | Color-patch geometry and feature parameters |
