@@ -430,6 +430,7 @@ records = [
   "E2101",
   "E2102",
   "E2103",
+  "E2104",
 ]
 
 [[entity]]
@@ -2908,6 +2909,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The focus-adjustment writer stores thirteen fields and the checker compares three. Its complete first reports and the independent defocus preference are verified on private records."
 evidence = ["E2103"]
+
+[[claim]]
+id = "C335"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original coefficient correction uses a 512-entry exponential table and signed Q16 scaling. A negative wrapped difference or a unity factor writes status 6 and returns the original signed halfword."
+evidence = ["E2104"]
 
 [[frontier]]
 id = "F01"

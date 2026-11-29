@@ -801,7 +801,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-exposure-arithmetic",
       "active_claims": [
-        "C207"
+        "C207",
+        "C217"
       ],
       "inactive_claims": []
     },
@@ -2447,7 +2448,8 @@
         "C331",
         "C332",
         "C333",
-        "C334"
+        "C334",
+        "C335"
       ],
       "inactive_claims": [
         "R06",
@@ -16677,6 +16679,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2104": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C217",
+        "file": "2104-avcam-table-driven-photographic-coefficient-correction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C335",
+        "file": "2104-avcam-table-driven-photographic-coefficient-correction.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21178,6 +21196,10 @@
       "qemu-a6400"
     ],
     "2103-avcam-focus-adjustment-fields-and-defocus-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2104-avcam-table-driven-photographic-coefficient-correction.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

@@ -347,6 +347,7 @@ snapshot or its recorded test count.
 | [E2101](2101-avcam-square-geometry-adapters-and-knot-interpolation.md) | 2026-11-29 | Rectangle side selection, centering and paired publication |
 | [E2102](2102-avcam-zoom-tele-macro-and-stabilization-preference-reports.md) | 2026-11-29 | Native zoom, tele macro and stabilization preference reports |
 | [E2103](2103-avcam-focus-adjustment-fields-and-defocus-preference-reports.md) | 2026-11-29 | Native focus adjustment and background-defocus preference diagnostics |
+| [E2104](2104-avcam-table-driven-photographic-coefficient-correction.md) | 2026-11-29 | Table-driven photographic coefficient correction and fallback status |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
