@@ -116,6 +116,8 @@ records = [
   "E1927",
   "E1935",
   "E1937",
+  "E1939",
+  "E1941",
 ]
 
 [[entity]]
@@ -821,6 +823,18 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "Two original panorama functions check capture modes and dimensions before the next processing stage. The bounded replays establish function ownership for the sweep-start and sweep-end checks."
 evidence = ["E1937"]
+id = "C82"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Two original panorama helpers choose geometry fields from distinct source layouts. The verified windows prepare their outgoing coordinates and frame records before composition."
+evidence = ["E1939"]
+
+[[claim]]
+id = "C83"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Three original crop routines adjust coordinates by a period, build a mode-dependent dimension record and calculate fixed-point scales. Native replays resolve the record-builder output and bound the scale rejection path."
+evidence = ["E1941"]
 
 [[frontier]]
 id = "F01"
