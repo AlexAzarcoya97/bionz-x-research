@@ -1952,7 +1952,8 @@
         "C28",
         "C77",
         "C78",
-        "C216"
+        "C216",
+        "C974"
       ],
       "inactive_claims": []
     },
@@ -12771,6 +12772,15 @@
         "status": "open"
       }
     ],
+    "E0791": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C974",
+        "file": "0791-qemu-peripherals-vmstate-five-devices.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1777": [
       {
         "area": "qemu-a6400",
@@ -18969,6 +18979,9 @@
       "qemu-a6400"
     ],
     "0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md": [
+      "qemu-a6400"
+    ],
+    "0791-qemu-peripherals-vmstate-five-devices.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
