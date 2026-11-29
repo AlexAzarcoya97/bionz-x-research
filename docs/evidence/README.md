@@ -247,6 +247,8 @@ snapshot or its recorded test count.
 | [E2002](2002-avcam-photo-geometry-selection-scaling-and-clipping.md) | 2026-11-29 | Photo geometry selection, scaling and clipping |
 | [E2003](2003-avcam-panorama-row-overlap-and-allowance.md) | 2026-11-29 | Panorama row overlap and allowance |
 | [E2004](2004-avcam-colour-matrix-derived-gains.md) | 2026-11-29 | Three gains derived from a color matrix |
+| [E2005](2005-avcam-color-depth-snapshots-and-consumer.md) | 2026-11-29 | Saved color-depth settings in two imaging snapshots |
+| [E2006](2006-avcam-imaging-snapshot-descriptor-constructor.md) | 2026-11-29 | Imaging snapshot descriptor constructor |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
