@@ -164,8 +164,8 @@
       {
         "tag": "ATTR",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "A count of one through eight passes the local check. A distinct original region report is selected when a supplied earlier result equals 17. (E1892)",
         "auto": {
           "domain": "9R"
         }
@@ -533,8 +533,8 @@
       {
         "tag": "DETSA",
         "strings": 9,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "The subject-count byte is staged from record +24. A count above eight selects the original report with the unchanged count. A separate post-report window caps the working byte at eight. (E1892)",
         "auto": {
           "domain": "9R"
         }
@@ -695,8 +695,8 @@
       {
         "tag": "EDTSA",
         "strings": 19,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Six original formats report box geometry and angle, node, hue, saturation or value fields. The region gate admits an in-bounds square, then checks angle, node and nonzero color ranges in order. (E1892)",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56196,
-    "located": 89,
+    "unmapped": 56190,
+    "located": 90,
     "decompiled": 433,
-    "spec_ready": 64,
+    "spec_ready": 69,
     "entry_points": []
   },
   "notes": [

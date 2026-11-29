@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 106 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 109 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -58,6 +58,7 @@ Current knowledge:
 - **C32** `OFFLINE` The original color routines convert a 12-bit level to fixed-point gain, apply a signed byte adjustment to a halfword coefficient, and normalize eight groups of three coefficients. Native output checks distinguish unity fallback, rounding and saturation. ([E1828](../evidence/1828-avcam-color-gain-and-coefficient-banks.md))
 - **C33** `OFFLINE` Native signed 32-bit and 64-bit coefficient division rounds ties away from zero in the documented bias-safe domain. The matrix routine composes two signed halfword Q10 matrices, rounds ties toward positive infinity and writes nine signed words. The 399 calls include 729 ordered matrix stores. ([E1834](../evidence/1834-avcam-signed-color-rounding-and-matrix-composition.md))
 - **C34** `OFFLINE` The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores. ([E1837](../evidence/1837-avcam-q8-color-gain-and-coefficient-rounding.md))
+- **C69** `OFFLINE` Three stock photographic operators implement a logarithm difference and two table conversions. The 1,750 complete native returns exercise every cell of the two logarithm tables and the exponent table. ([E1893](../evidence/1893-avcam-capture-logarithm-and-exponent-tables.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -110,6 +111,7 @@ Current knowledge:
 - **C38** `OFFLINE` The subject-box helper uses proportional trimming and even width. A second helper assembles the FACE working record. A separate interior slice rescales centers and extents. Ninety-five native returns and 100 interior stops verify 1,560 ordered stores. ([E1843](../evidence/1843-avcam-subject-box-trim-and-face-working-geometry.md))
 - **C39** `OFFLINE` Twenty-four bounded original EC metering cases verify the four coordinate-cap calls, the resulting rectangle and the accepted strict ordering after clipping. Earlier selection and later metering use remain open. ([E1844](../evidence/1844-avcam-exposure-metering-coordinate-caps.md))
 - **C56** `OFFLINE` The copy, rotated-copy and resize methods update image rectangle records. Across 108 native returns the verifiers check the output fields, alignment arithmetic and binary32 scale calculation. ([E1874](../evidence/1874-avcam-still-split-rectangle-records.md))
+- **C68** `OFFLINE` Original subject windows check counts, rectangular bounds and ordered color fields. The replay covers nine reports and 1,366 bounded cases across DETSA, ATTR and EDTSA. ([E1892](../evidence/1892-avcam-subject-count-box-and-color-fields.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -233,6 +235,7 @@ Aliases: `ModuleMath rectangle alignment`
 Current knowledge:
 
 - **C53** `OFFLINE` Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records. ([E1871](../evidence/1871-avcam-aligned-rectangle-records.md))
+- **C70** `OFFLINE` Two original routines compute binary32 strip sizing and prepare rotated rectangle pairs. A separate caller assembles two source records. The replay verifies 36 native returns and 12 bounded handoffs. ([E1894](../evidence/1894-avcam-rotated-pair-and-strip-geometry.md))
 
 ### <a id="img-fc-score"></a>FC face-score normalization
 
@@ -346,7 +349,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (106 files)
+## Record index (109 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -457,4 +460,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1872](../evidence/1872-avcam-fc-exif-face-score-returns.md) |  | Returned FC scores and their EXIF byte fields |  | The ILCE-6400 v2.00 input is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index supplies all five incoming edges and the source-string |
 | [E1873](../evidence/1873-avcam-yc-rounding-and-yknee-recurrence.md) |  | YC rounding, interpolation and YKNEE accumulation |  | The corrected 58,144-row index includes six distinct S9R prologues. / 5.0.7 and a corrected first-party index, run from the repository root |
 | [E1874](../evidence/1874-avcam-still-split-rectangle-records.md) |  | Still-image split rectangle records |  | The source is the 16,674,456-byte ILCE-6400 v2.00 ORIL at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index contains the following unique S9R entries. Each / Run with Python and Unicorn 2.1.4. The independent membership script uses the corrected index with xrefs and accepts optional ledger paths after the database. |
+| [E1892](../evidence/1892-avcam-subject-count-box-and-color-fields.md) |  | Subject counts, square regions and color ranges |  |  |
+| [E1893](../evidence/1893-avcam-capture-logarithm-and-exponent-tables.md) |  | Stock capture photometry lookup operators |  |  |
+| [E1894](../evidence/1894-avcam-rotated-pair-and-strip-geometry.md) |  | Rotated rectangle pairs and strip scale geometry |  | These checks use the packaged ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index has 58,144 rows and SHA-256 `c4 / Use Python, Unicorn 2.1.4 and Capstone 5.0.7. Run membership from the repository root with the corrected image-matched index and optional prior ledger files. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

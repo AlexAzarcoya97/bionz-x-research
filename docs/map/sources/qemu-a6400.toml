@@ -121,6 +121,9 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1894",
+  "E1893",
+  "E1892",
   "E1872",
   "E1874",
   "E1873",
@@ -1337,6 +1340,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Offline audit of remaining av-cam.bin (90d515cf...) domain shards (1C, 2A-2F) locates 27 of 39 UNMAPPED tags (documenting 12 unreferenced strings) and separates 398 UNMAPPED MMIO pages into 54 genuine hardware MMIO pages (LOCATED: 2 in 1C, 33 in 2B, 2 in 2C, 4 in 2E, 13 in 2F) and 344 non-MMIO/literal-pool/Thumb-bl.w scanner false positives (kept UNMAPPED)."
 evidence = ["E1912", "E1913", "E1914", "E1915"]
+
+[[claim]]
+id = "C149"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original subject windows check counts, rectangular bounds and ordered color fields. The replay covers nine reports and 1,366 bounded cases across DETSA, ATTR and EDTSA."
+evidence = ["E1892"]
+
+[[claim]]
+id = "C150"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three stock photographic operators implement a logarithm difference and two table conversions. The 1,750 complete native returns exercise every cell of the two logarithm tables and the exponent table."
+evidence = ["E1893"]
+
+[[claim]]
+id = "C151"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original routines compute binary32 strip sizing and prepare rotated rectangle pairs. A separate caller assembles two source records. The replay verifies 36 native returns and 12 bounded handoffs."
+evidence = ["E1894"]
 
 [[frontier]]
 id = "F01"

@@ -19,6 +19,9 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1894",
+  "E1893",
+  "E1892",
   "E1872",
   "E1874",
   "E1873",
@@ -625,6 +628,27 @@ entities = ["img.fc-score"]
 status = "verified-offline"
 text = "Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types."
 evidence = ["E1872"]
+
+[[claim]]
+id = "C68"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Original subject windows check counts, rectangular bounds and ordered color fields. The replay covers nine reports and 1,366 bounded cases across DETSA, ATTR and EDTSA."
+evidence = ["E1892"]
+
+[[claim]]
+id = "C69"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Three stock photographic operators implement a logarithm difference and two table conversions. The 1,750 complete native returns exercise every cell of the two logarithm tables and the exponent table."
+evidence = ["E1893"]
+
+[[claim]]
+id = "C70"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "Two original routines compute binary32 strip sizing and prepare rotated rectangle pairs. A separate caller assembles two source records. The replay verifies 36 native returns and 12 bounded handoffs."
+evidence = ["E1894"]
 
 [[frontier]]
 id = "F01"
