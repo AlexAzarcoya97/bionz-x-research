@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 405 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 409 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -288,6 +288,7 @@ Current knowledge:
 - **C448** `OFFLINE` The original YC CAP coring routes select source calibration fields and apply the documented local interpolation and adjustment. ([E2331](../evidence/2331-avcam-cap-coring-source-calibration-branches.md))
 - **C451** `OFFLINE` The original CAP coring routine completes the remaining ordinary source calibration routes and publishes their verified local numerical outputs. ([E2334](../evidence/2334-avcam-cap-coring-remaining-source-calibrations.md))
 - **C456** `OFFLINE` The original YC numerical route scales gains and publishes narrowed coefficients. ([E2339](../evidence/2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md))
+- **C458** `OFFLINE` The original YC routine computes and publishes two local square-root scaling results. ([E2341](../evidence/2341-avcam-yc-cnr-square-root-coefficient-scaling.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -377,6 +378,7 @@ Current knowledge:
 - **C440** `OFFLINE` The image geometry routine prepares a 12-byte record from two halfword extents. Its child reads the first two halfwords before its next call. ([E2323](../evidence/2323-avcam-packed-image-geometry-preparation.md))
 - **C444** `OFFLINE` Two original split-image methods share a local builder that assembles geometry records and initializes the strip fields. ([E2327](../evidence/2327-avcam-split-image-strip-geometry-record-assembly.md))
 - **C449** `OFFLINE` The shared split-image routine prepares a private strip work record under an exact full-word selector and verifies the separate native quiet returns. ([E2332](../evidence/2332-avcam-shared-split-image-strip-work-record.md))
+- **C460** `OFFLINE` Given a prepared width and height, one original still-image route copies both dimensions. The other enforces minimum margins and rounds the width up to 32. ([E2343](../evidence/2343-avcam-still-extent-lookup-output-and-margin-rounding.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -626,6 +628,8 @@ Current knowledge:
 - **C21** `PHYSICAL` OpenGateA1 MP4-header hooks now target the captured camera libmpr.so (bb31351c...): tkhd +0x8612AC and stsd +0x8615F4 (unique 12-byte stock patterns, E0756 shift -0xF480; reference VAs 0x079A52AC / 0x079A55F4). The copied prologues are position-independent except tkhd's cbnz, whose taken path (return 4) the hook reproduces; build opengate-a1-build-2 (16f7c974...) passes the Unicorn test. Live (E0757): the stock bytes are at both addresses in im.elf and the mod applies (337 sites, 16 words, both hooks) and restores cleanly, but recording never called the hooked functions and the output stayed 16:9 because the id-0 output descriptors remain 3840x2160. ([E0756](../evidence/0756-opengate-a1-libmpr-hook-sites-and-guarded-test-kit.md), [E0757](../evidence/0757-opengate-a1-captured-libmpr-hooks-and-fast-loop-kit.md))
 - **C22** `PHYSICAL` Codec10 (mods/codec10, tools/codec10) implements a >8-bit Bayer/gray codec (14->10/12-bit minifloat curve, pack/Rice/BFL modes, crash-safe .c10 container) and verifies Cortex-A5 (no NEON, AT_HWCAP 0x1E0D7, ~520 MHz) performance on live ILCE-6400: 3-thread 1080p pack-mf runs in 25.2 ms wall (62.22 MB/s @ 24p, verify PASS), while fused BFL runs in 58.0 ms wall (38.29 MB/s, 1.625x smaller, verify PASS); 13/13 WSL tests match the Python reference bit-exactly, and the >8-bit frame tap remains open. ([E0758](../evidence/0758-codec10-high-bit-depth-cortex-a5-codec.md))
 - **C142** `OFFLINE` The stock local checker compares each saved word with a request byte and prints signed decimal on the first difference. A separate interior window packs size, rate, aspect and sizeh into successive bytes from most to least significant. ([E2029](../evidence/2029-avcam-movie-format-comparison-and-packing.md))
+- **C457** `OFFLINE` The original local frame-count helper scales the count and conditionally updates the retained unsigned minimum. ([E2340](../evidence/2340-avcam-frame-count-scaling-and-retained-minimum.md))
+- **C459** `OFFLINE` The original still-picture helper clears its private span and publishes the unchanged two-word count. ([E2342](../evidence/2342-avcam-still-picture-frame-count-publication-after-local-clear.md))
 
 ### <a id="img-rcraw"></a>RCRAW block (0xF3031xxx) and its probes
 
@@ -709,7 +713,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths)
 
-## Record index (405 files)
+## Record index (409 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1119,4 +1123,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2337](../evidence/2337-avcam-ec-exposure-grid-coefficient-upper-clamp.md) |  | EC exposure-grid coefficient upper clamp |  | Each extraction verifies 1,620 direct returns and 18 original caller windows. The latter prepare r0 from the worker's r4, run the real BL and stop immediately after return at `0x63bc6bc4` or `0x63bc6bfe`. Across both typ / Save both Python fences together and run from the repository root with assertions enabled. The verifier depends on the SHA-pinned E1858 replay fence and Unicorn 2.1.4. Membership uses the corrected 58,144-entry index and |
 | [E2338](../evidence/2338-avcam-ydet-aligned-area-and-dual-window-shift-publication.md) |  | YDET aligned area and dual-window shift publication |  | E2335 verified the original YDET extent shift and width alignment. Its corrected-index caller records identify two additional exact S9R owners. This evidence isolates new original numerical intervals in those owners. Bot / Save the two Python fences under `PACKET`. Run from the repository root so the verifier can load the SHA-pinned E1858 replay harness. Enable Python assertions and use Capstone, Unicorn 2.1.4, and the corrected 58,144-fun |
 | [E2339](../evidence/2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md) |  | YC gain scaling and narrowed coefficient publication |  | corrected 58,144-row index from the repository root. Both independent |
+| [E2340](../evidence/2340-avcam-frame-count-scaling-and-retained-minimum.md) |  | Frame-count scaling and retained minimum |  | Use Python assertions, Unicorn 2.1.4 and the Capstone 5.0.7 binding (5.0.9 distribution). Save both Python fences together and run from the repository root. The numerical probe uses the SHA-pinned E1858 replay fence. Mem |
+| [E2341](../evidence/2341-avcam-yc-cnr-square-root-coefficient-scaling.md) |  | YC CNR square-root coefficient scaling |  | 0x6397c444`, with a 354-byte corrected index extent. Its original / corrected 58,144-row index from the repository root. Both independent |
+| [E2342](../evidence/2342-avcam-still-picture-frame-count-publication-after-local-clear.md) |  | Still-picture frame-count publication after a local clear |  | Save both Python fences under `PACKET`. From the repository root use Python assertions, Capstone, Unicorn 2.1.4, and the corrected 58,144-function index. Both independent ILCE-6400 v2.00 stock ORIL extractions have 16,67 |
+| [E2343](../evidence/2343-avcam-still-extent-lookup-output-and-margin-rounding.md) |  | Still-image extent lookup output and margin rounding |  | The corrected 226-byte S9R lookup entry advances from UNMAPPED to LOCATED. Membership resolves all seven incoming direct calls and four outgoing direct calls. Earlier studies stop at the provider, cite the lookup as a bo / Save the two Python fences in `PACKET`. Run from the repository root with Python assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row index. Each independently unpacked ILCE-6400 v2.00 stock ORI |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

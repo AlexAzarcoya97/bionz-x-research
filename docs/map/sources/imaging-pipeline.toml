@@ -391,6 +391,10 @@ records = [
   "E2337",
   "E2338",
   "E2339",
+  "E2340",
+  "E2341",
+  "E2342",
+  "E2343",
 ]
 
 [[entity]]
@@ -3042,6 +3046,34 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "The original YC numerical route scales gains and publishes narrowed coefficients."
 evidence = ["E2339"]
+
+[[claim]]
+id = "C457"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "The original local frame-count helper scales the count and conditionally updates the retained unsigned minimum."
+evidence = ["E2340"]
+
+[[claim]]
+id = "C458"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC routine computes and publishes two local square-root scaling results."
+evidence = ["E2341"]
+
+[[claim]]
+id = "C459"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "The original still-picture helper clears its private span and publishes the unchanged two-word count."
+evidence = ["E2342"]
+
+[[claim]]
+id = "C460"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Given a prepared width and height, one original still-image route copies both dimensions. The other enforces minimum margins and rounds the width up to 32."
+evidence = ["E2343"]
 
 [[frontier]]
 id = "F01"

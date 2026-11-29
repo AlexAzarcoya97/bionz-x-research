@@ -986,7 +986,8 @@
         "C443",
         "C448",
         "C451",
-        "C456"
+        "C456",
+        "C458"
       ],
       "inactive_claims": []
     },
@@ -1077,7 +1078,8 @@
         "C439",
         "C440",
         "C444",
-        "C449"
+        "C449",
+        "C460"
       ],
       "inactive_claims": []
     },
@@ -1367,7 +1369,9 @@
         "C20",
         "C21",
         "C22",
-        "C142"
+        "C142",
+        "C457",
+        "C459"
       ],
       "inactive_claims": []
     },
@@ -2944,7 +2948,11 @@
         "C567",
         "C568",
         "C569",
-        "C570"
+        "C570",
+        "C571",
+        "C572",
+        "C573",
+        "C574"
       ],
       "inactive_claims": [
         "R06",
@@ -20774,6 +20782,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2340": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C457",
+        "file": "2340-avcam-frame-count-scaling-and-retained-minimum.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C571",
+        "file": "2340-avcam-frame-count-scaling-and-retained-minimum.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2341": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C458",
+        "file": "2341-avcam-yc-cnr-square-root-coefficient-scaling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C572",
+        "file": "2341-avcam-yc-cnr-square-root-coefficient-scaling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2342": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C459",
+        "file": "2342-avcam-still-picture-frame-count-publication-after-local-clear.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C573",
+        "file": "2342-avcam-still-picture-frame-count-publication-after-local-clear.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2343": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C460",
+        "file": "2343-avcam-still-extent-lookup-output-and-margin-rounding.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C574",
+        "file": "2343-avcam-still-extent-lookup-output-and-margin-rounding.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -26298,6 +26370,22 @@
       "qemu-a6400"
     ],
     "2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2340-avcam-frame-count-scaling-and-retained-minimum.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2341-avcam-yc-cnr-square-root-coefficient-scaling.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2342-avcam-still-picture-frame-count-publication-after-local-clear.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2343-avcam-still-extent-lookup-output-and-margin-rounding.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
