@@ -317,8 +317,8 @@
       {
         "tag": "CORE1",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Diagnostic print in function 0x637525d8 (size 400). Literal 0x795b94 at 0x637526fc is added to PC by ADD at 0x6375265c, resolving r0 to 0x63ee81f4 (\"YC: [APL_ESR] Small_ESRAM_ADDRESS[CORE1] = 0x%x \"); r1 is loaded from [r5,#4] at 0x6375265a and the BL at 0x6375265e goes to the print helper 0x6393ff0c. It is the second of three consecutive BL 0x6393ff0c calls at 0x63752654, 0x6375265e, 0x63752668 (the other two use r0 strings resolved to 0x63ee81c3 and 0x63ee8225, text not decoded here). All three sit behind a gate: LDRB at 0x63752646, AND #0x80 at 0x63752648, CBZ at 0x6375264e skips to 0x6375266c when the bit is clear. No other reference to 0x63ee81f4 found by a scan of 16-bit LDR-literal + ADD Rx,PC pairs over the whole image (Phase 0 string_ref also lists only this site). Not established: what the value printed from [r5,#4] is, the meaning of the gate byte, what the \"Small ESRAM\" address denotes, and who calls 0x637525d8.",
         "auto": {
           "domain": "9R"
         }
@@ -596,8 +596,8 @@
       {
         "tag": "DST",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Error print in function 0x638f3f2c (size 3676). BL at 0x638f4018 to 0x638f3450 (r0=r6, r1=r8, r2=sb) stores its result at 0x638f401c; CBZ at 0x638f401e skips the print when the result is zero. Otherwise LDR.W at 0x638f4020 (literal 0x61f367 at 0x638f4714) and ADD at 0x638f4024 resolve r0 to 0x63f1338f (\"FW: SyncResMgr::Get: [DST] unexpected timing\"), the BL at 0x638f4026 calls the print helper 0x6393ff0c, then B.W at 0x638f402a jumps to 0x638f4c30. Phase 0 string_ref lists only this site for the string. Not established: what 0x638f3450 checks, what condition makes it return nonzero, what \"DST\" stands for, and the meaning of 0x638f4c30 (not disassembled).",
         "auto": {
           "domain": "9R"
         }
@@ -713,8 +713,8 @@
       {
         "tag": "ENCSTATE_I",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Logging wrapper in function 0x639ca99e (size 120). ADD at 0x639ca9ec resolves r3 to 0x63f46601 (\"enc/imola_enc_state_i.cpp\", stored at [sp,#8]); MOVS r3,#0x39 at 0x639ca9f0 goes to [sp,#0xc]; LDR/ADD at 0x639ca9f4/0x639ca9f8 resolve r3 to 0x63f4661b (\"[ENCSTATE_I][EVENT:%s][STATE:%s -> %s]\", stored at [sp,#0x10]). The wrapper then calls the log helper 0x63d5ad58 at 0x639caa02 with r0=r7, r1=0x68 (0x639ca9e2), r2=2 (0x639ca9e6), r3=1 (0x639ca9fc), [sp]=4 (0x639ca9d8). The same wrapper shape at 0x639bf1e4 (function size 110) logs \"[DECSTATE_I][NO_TRANS][%s]%s\" with \"dec/imola_dec_state_i.cpp\". Phase 0 string_ref lists only the 0x639ca9f8 site for the string. Not established: the meaning of the helper arguments (0x68, 0x39 as a line number is a guess and unproven), the callers of 0x639ca99e, the origin of the event/state names, and what the state machine is.",
         "auto": {
           "domain": "9R"
         }
@@ -1064,8 +1064,8 @@
       {
         "tag": "KickFOPD",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. One-shot log in two functions. Function 0x63b384f6 (size 1386): CMP r3,#1 at 0x63b38592 on a byte loaded via LDR.W/ADD at 0x63b3858a/0x63b3858e (address 0x6449a9e0); BNE.W at 0x63b38596 goes to 0x63b3890a. There LDR/ADD at 0x63b3890a/0x63b3890c form r4=0x6449a9d9; LDRB at 0x63b3890e and CBNZ at 0x63b38910 skip the print if the byte is nonzero. Otherwise LDR/ADD at 0x63b38912/0x63b38914 resolve r0 to 0x63f76003 (\"[IDT]: [KickFOPD] Kick_Fopd is false, SetFOPD should not work well\"), BL at 0x63b38916 to 0x637645e0, then STRB at 0x63b3891c sets the byte at 0x6449a9d9 to 1. Function 0x63b37fc0 (size 1334) has the same shape: CMP at 0x63b3808e and BNE.W at 0x63b38092 (to 0x63b383d4) on the same byte 0x6449a9e0 (LDR.W/ADD at 0x63b38086/0x63b3808a), LDR/ADD at 0x63b383dc/0x63b383de resolve r0 to 0x63f76003, BL 0x637645e0 at 0x63b383e0, once-flag byte 0x6449a9de (ADD at 0x63b383d6). A 16-bit LDR-literal + ADD Rx,PC scan of the whole image found exactly these two sites for the string (Phase 0 string_ref lists only the first). Not established: what byte 0x6449a9e0 represents, that it equals Kick_Fopd, what SetFOPD or FOPD are, what 0x637645e0 does beyond being the call target, and the callers.",
         "auto": {
           "domain": "9R"
         }
@@ -1271,8 +1271,8 @@
       {
         "tag": "NO_TRANS",
         "strings": 11,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Eleven strings carry this tag: 0x63ea611a \"[%s][NO_TRANS][%s]%s\", 0x63eb174f/0x63eb1d86/0x63eb21af/0x63eb27ac/0x63eb2cca/0x63eb36f5/0x63eb388c/0x63eb39e4/0x63eb56a1 (\"[INPUT A_I ]\", \"[INPUT V_I ]\", \"[OUTPUT A_I]\", \"[OUTPUT_I  ]\", \"[OUTPUT V_I]\", \"[PAUSE A_I]\", \"[PAUSE V_I]\", \"[STATECAC_I]\", \"[STATE_I   ]\" followed by \"[NO_TRANS][%s]: %s\") and 0x63f43079 \"[DECSTATE_I][NO_TRANS][%s]%s\". Phase 0 resolved only the last one (site 0x639bf22a/0x639bf22c in function 0x639bf1e4). A 16-bit LDR-literal + ADD Rx,PC scan of the whole image finds one load site for each of the others (LDR/ADD at 0x6367785e/0x63677862 for 0x63eb174f, 0x6367946a/0x6367946e for 0x63eb1d86, 0x6367b56a/0x6367b56e for 0x63eb21af, 0x6367e3d2/0x6367e3d6 for 0x63eb27ac, 0x63682f6e/0x63682f72 for 0x63eb2cca, 0x6368711e/0x63687122 for 0x63eb36f5, 0x6368791e/0x63687922 for 0x63eb388c, 0x636882da/0x636882de for 0x63eb39e4, 0x6368ff16/0x6368ff1a for 0x63eb56a1) and nine sites for 0x63ea611a (LDR at 0x6363f31c, 0x6364350c, 0x63645b70, 0x6364a298, 0x6364e2ec, 0x63653eb0, 0x6365e15c, 0x63667128, 0x6366d5d0). Disassembled and confirmed as logging wrappers that fill a stack frame and call the log helper 0x63d5ad58: 0x6367785e site (function 0x6367781c, size 100; r1=0x57; file string 0x63eb1707 \"enc/sfmc_enc_input_audio_i.cpp\"; BL at 0x6367786c), 0x6363f31c site (function 0x6363f2d4, size 120; r1=0x57; file string 0x63ea60c1 \"bgm/sfmc_bgm_input_i.cpp\"; BL at 0x6363f332) and 0x639bf22a site (r1=0x68; file string 0x63f4305f \"dec/imola_dec_state_i.cpp\"; BL at 0x639bf236). The remaining sites were located by the scan only and not disassembled. Not established: the meaning of NO_TRANS (the code shows only that it is a literal in these log formats), what the second and third %s arguments are, behavior of the unlisted sites, and that the scan is exhaustive for wide or other encodings.",
         "auto": {
           "domain": "9R"
         }
