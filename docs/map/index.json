@@ -3036,7 +3036,8 @@
         "C7005",
         "C7006",
         "C7007",
-        "C7008"
+        "C7008",
+        "C7009"
       ],
       "inactive_claims": [
         "R06",
@@ -21902,6 +21903,13 @@
         "id": "C7008",
         "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7009",
+        "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
+        "status": "verified-offline"
       }
     ],
     "E7002": [
@@ -21999,6 +22007,22 @@
         "kind": "claim",
         "id": "C7008",
         "file": "7008-avcam-call-dag-function-contracts-batch-6.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7009",
+        "file": "7008-avcam-call-dag-function-contracts-batch-6.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7009": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7009",
+        "file": "7009-avcam-call-dag-function-contracts-batch-7.md",
         "status": "verified-offline"
       }
     ],
@@ -27795,6 +27819,9 @@
       "qemu-a6400"
     ],
     "7008-avcam-call-dag-function-contracts-batch-6.md": [
+      "qemu-a6400"
+    ],
+    "7009-avcam-call-dag-function-contracts-batch-7.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

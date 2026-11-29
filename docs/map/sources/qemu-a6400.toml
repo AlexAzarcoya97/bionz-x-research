@@ -268,6 +268,7 @@ records = [
   "E7006",
   "E7007",
   "E7008",
+  "E7009",
   "E1888",
   "E1889",
   "E1890",
@@ -5302,3 +5303,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 6 of the Thumb-2 call-DAG contract ledger adds 1,000 shard-9R functions (0x635e1878..0x63dc70d4, depths 0..5) in docs/avcam-map/dag-functions-6.jsonl as SPEC_READY, replaying 1,000 paths and 31,256 reachable instructions across 65,927 Unicorn inputs with 1,548,149 memory accesses compared and 0 differences (combined DAG ledgers: 5,150 rows)."
 evidence = ["E7008", "E7001", "E7007"]
+
+[[claim]]
+id = "C7009"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 7 of the Thumb-2 call-DAG contract ledger adds the remaining 801 clean direct-call shard-9R functions (0x635e1314..0x63dbe4e4, depths 0..8) in docs/avcam-map/dag-functions-7.jsonl as SPEC_READY, replaying 2,125 paths and 32,923 reachable instructions across 71,440 Unicorn inputs with 2,025,036 memory accesses compared and 0 differences (combined DAG ledgers: 5,951 rows)."
+evidence = ["E7009", "E7001", "E7008"]
