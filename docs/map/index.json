@@ -2827,7 +2827,8 @@
         "C512",
         "C513",
         "C514",
-        "C515"
+        "C515",
+        "C516"
       ],
       "inactive_claims": [
         "R06",
@@ -19760,6 +19761,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2285": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C516",
+        "file": "2285-avcam-bgm-sample-timing-report.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -25096,6 +25106,9 @@
     ],
     "2284-avcam-yc-aperture-byte-adjustment.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2285-avcam-bgm-sample-timing-report.md": [
       "qemu-a6400"
     ],
     "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [
