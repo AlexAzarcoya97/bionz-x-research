@@ -756,7 +756,9 @@
         "C118",
         "C119",
         "C120",
-        "C123"
+        "C123",
+        "C254",
+        "C258"
       ],
       "inactive_claims": []
     },
@@ -839,7 +841,8 @@
         "C106",
         "C115",
         "C111",
-        "C122"
+        "C122",
+        "C255"
       ],
       "inactive_claims": []
     },
@@ -2299,7 +2302,10 @@
         "C238",
         "C239",
         "C240",
-        "C241"
+        "C241",
+        "C372",
+        "C373",
+        "C376"
       ],
       "inactive_claims": [
         "R06",
@@ -15418,6 +15424,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2141": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C254",
+        "file": "2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C372",
+        "file": "2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2142": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C255",
+        "file": "2142-avcam-photographic-geometry-class-and-bitmap-record.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C373",
+        "file": "2142-avcam-photographic-geometry-class-and-bitmap-record.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2145": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C258",
+        "file": "2145-avcam-color-dot-product-and-two-q12-ratios.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C376",
+        "file": "2145-avcam-color-dot-product-and-two-q12-ratios.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -19597,6 +19651,18 @@
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2142-avcam-photographic-geometry-class-and-bitmap-record.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2145-avcam-color-dot-product-and-two-q12-ratios.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

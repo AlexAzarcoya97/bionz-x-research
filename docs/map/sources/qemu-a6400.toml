@@ -339,6 +339,9 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2141",
+  "E2142",
+  "E2145",
 ]
 
 [[entity]]
@@ -2180,6 +2183,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C372"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original functions rescale paired coefficients, interleave color lanes, and initialize a local color record. Both source extractions reproduce their native returns."
+evidence = ["E2141"]
+
+[[claim]]
+id = "C373"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock class selector maps a mode and variant to a geometry class. The bitmap builder initializes sixteen slots and enumerates selected source bits on its ordinary prepared-record paths."
+evidence = ["E2142"]
+
+[[claim]]
+id = "C376"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original color calculation selects three signed coefficients from a local table, combines three channels and clamps the result. Two separate scalar routines reproduce the capped and rounded Q12 ratios."
+evidence = ["E2145"]
 
 [[frontier]]
 id = "F01"

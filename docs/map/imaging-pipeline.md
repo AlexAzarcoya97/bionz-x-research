@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 171 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 174 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -77,6 +77,8 @@ Current knowledge:
 - **C119** `OFFLINE` A local constructor reads eight words and fills all 47 words of an imaging descriptor. Its original color caller passes the addresses of the second color snapshot and descriptor. ([E2006](../evidence/2006-avcam-imaging-snapshot-descriptor-constructor.md))
 - **C120** `OFFLINE` The stock formatter renders the saved and requested signed bytes for six color-depth tags. Across two stock extractions the verifier reproduced 3,135 complete first-report buffers and 513 direct returns without a report. ([E2007](../evidence/2007-avcam-signed-color-depth-diagnostic-text.md))
 - **C123** `OFFLINE` Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions. ([E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md))
+- **C254** `OFFLINE` Three original functions rescale paired coefficients, interleave color lanes, and initialize a local color record. Both source extractions reproduce their native returns. ([E2141](../evidence/2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md))
+- **C258** `OFFLINE` The original color calculation selects three signed coefficients from a local table, combines three channels and clamps the result. Two separate scalar routines reproduce the capped and rounded Q12 ratios. ([E2145](../evidence/2145-avcam-color-dot-product-and-two-q12-ratios.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -152,6 +154,7 @@ Current knowledge:
 - **C115** `OFFLINE` Three original image-geometry routines select a pair, rescale signed coordinates to a 640 by 480 reference and clip each axis. The source and destination records are checked across 331 native returns. ([E2002](../evidence/2002-avcam-photo-geometry-selection-scaling-and-clipping.md))
 - **C111** `OFFLINE` A local Astra window stages ten geometry halfwords and a marker before native 4:3 correction and Q10 scaling. A separate prepared window transfers fourteen result fields. The outer return remains open. ([E1998](../evidence/1998-avcam-astra-output-size-and-geometry-transfer.md))
 - **C122** `OFFLINE` A 41-byte bitmap selects halfword pairs. Two signed rectangle routines clip endpoints and compute an intersection. The latter clears the result when either signed low-word span is nonpositive. ([E2009](../evidence/2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md))
+- **C255** `OFFLINE` The stock class selector maps a mode and variant to a geometry class. The bitmap builder initializes sixteen slots and enumerates selected source bits on its ordinary prepared-record paths. ([E2142](../evidence/2142-avcam-photographic-geometry-class-and-bitmap-record.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -411,7 +414,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (171 files)
+## Record index (174 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -587,4 +590,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2008](../evidence/2008-avcam-panorama-row-initializer.md) |  | Panorama row initialization and binary32 steps |  | The input is the original ILCE-6400 v2.00 ORIL image, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index assigns exact entry `0x / Place both scripts together under `PACKET`. From the repository root use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Optional trailing revisions check additional local heads. |
 | [E2009](../evidence/2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md) |  | Geometry pairs and signed rectangle operations |  | The packaged ILCE-6400 v2.00 ORIL comprises 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index assigns these three exact prologues to  / Place both scripts under `PACKET` and run from the repository root with Python, Unicorn 2.1.4 and Capstone 5.0.7. Supply the corrected SQLite index and use two local extractions of the pinned image. Membership checks the |
 | [E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md) |  | Signed color coefficient adjustment and paired Q13 ratios |  | The corrected 58,144-entry index assigns both exact prologues / record and an s16 correction from its input record at +0x1ac. |
+| [E2141](../evidence/2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md) |  | Color coefficient rescaling, packing and initialization |  | Use Capstone and Unicorn, the corrected first-party SQLite index, and two independent local extractions of the 16,674,456-byte ILCE-6400 v2.00 ORIL image at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b8 |
+| [E2142](../evidence/2142-avcam-photographic-geometry-class-and-bitmap-record.md) |  | Photographic geometry class and bitmap record |  | Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Save the Python fences in `PACKET`. Supply two independent stock ILCE-6400 v2.00 ORIL extractions and the corrected image-matched SQLite index. Membership de |
+| [E2145](../evidence/2145-avcam-color-dot-product-and-two-q12-ratios.md) |  | Color dot product and two Q12 quotient operations |  | Use Capstone and Unicorn, the corrected first-party SQLite index and two original 16,674,456-byte stock extractions at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Run bo |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
