@@ -151,6 +151,7 @@ records = [
   "E2004",
   "E1998",
   "E2001",
+  "E2107",
 ]
 
 [[entity]]
@@ -1101,6 +1102,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C220"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Two original YC helpers select between four or six coefficient banks, returning zero or 4096 when a selected bank is absent. Their index calculation and exact halfword reads are verified."
+evidence = ["E2107"]
 
 [[frontier]]
 id = "F01"
