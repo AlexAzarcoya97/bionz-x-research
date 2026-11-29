@@ -1026,7 +1026,8 @@
         "C369",
         "C368",
         "C370",
-        "C371"
+        "C371",
+        "C378"
       ],
       "inactive_claims": []
     },
@@ -2776,7 +2777,8 @@
         "C490",
         "C492",
         "C493",
-        "C495"
+        "C495",
+        "C496"
       ],
       "inactive_claims": [
         "R06",
@@ -19368,6 +19370,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2265": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C378",
+        "file": "2265-avcam-still-image-block-count-and-descriptor.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C496",
+        "file": "2265-avcam-still-image-block-count-and-descriptor.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24488,6 +24506,10 @@
       "qemu-a6400"
     ],
     "2264-avcam-calibration-third-bank-and-callback.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2265-avcam-still-image-block-count-and-descriptor.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

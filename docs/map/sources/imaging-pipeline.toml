@@ -330,6 +330,7 @@ records = [
   "E2261",
   "E2262",
   "E2264",
+  "E2265",
 ]
 
 [[entity]]
@@ -2561,6 +2562,13 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "The calibration callback selects each populated bank in order. The third transfer widens twelve halfwords and packs forty-six pairs into the destination."
 evidence = ["E2264"]
+
+[[claim]]
+id = "C378"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The still-image preparation path rounds a size down to a positive block unit and publishes two words in a twelve-byte indexed record."
+evidence = ["E2265"]
 
 [[frontier]]
 id = "F01"
