@@ -124,13 +124,17 @@
   "imports": [
     {
       "symbol": "_ZN5AVBIZ8UNIVERSE5AdfCh21PrcSetAudioOutpinMuteEjhb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN5AVBIZ8UNIVERSE5AdfCh25PrcSetAudioOutpinMuteCompEjPKvPjb",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     }
   ],
   "tags": [

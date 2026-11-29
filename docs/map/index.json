@@ -619,7 +619,8 @@
         "C37",
         "C38",
         "C40",
-        "C58"
+        "C58",
+        "C1241"
       ],
       "inactive_claims": [
         "R01",
@@ -21907,6 +21908,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2741": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1241",
+        "file": "2741-libmpr-libobj-import-providers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -27984,6 +27994,9 @@
     ],
     "2736-avcam-spi-flag-message-and-astra-debug-switches.md": [
       "qemu-a6400"
+    ],
+    "2741-libmpr-libobj-import-providers.md": [
+      "l3-userspace"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
       "qemu-a6400"

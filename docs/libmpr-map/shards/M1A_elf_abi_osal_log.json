@@ -1411,13 +1411,17 @@
   "imports": [
     {
       "symbol": "Fsys_GetFreeSpace",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_PrintLog",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN18DvdRecBufferFilter10PrintUsageEv",
@@ -1501,38 +1505,52 @@
     },
     {
       "symbol": "free",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "globfree64",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "malloc",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "malloc_stats",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "malloc_trim",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "memcpy",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "memset",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "osal_create_waitable_thread",
@@ -1606,113 +1624,157 @@
     },
     {
       "symbol": "printf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_cond_broadcast",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_cond_destroy",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_cond_init",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_cond_signal",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_cond_timedwait",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_cond_wait",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_create",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_detach",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_exit",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_join",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_mutex_destroy",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_mutex_init",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_mutex_lock",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_mutex_unlock",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_mutexattr_destroy",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_mutexattr_init",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_mutexattr_settype",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "pthread_self",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "snprintf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "sprintf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "vsnprintf",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     }
   ],
   "tags": [
