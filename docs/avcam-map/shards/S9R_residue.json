@@ -9122,7 +9122,7 @@
         "page": "0xf6c32000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: the Phase 0 literal 0xf6c328b1 is the byte pair at 0x635d627c, which is the middle of two code instructions in Phase 0 function 0x635d6074 (MOVW r8,#0xa2b1 at 0x635d627a, whose second halfword is 0x28b1, and MOVT r8,#0x3ff0 at 0x635d627e), not a pool word. The pc-relative ldr that targets it is 'ldr r7,[pc,#0x3e0]' at 0x635d5e9a (Phase 0 function 0x635d5cc0). It is a decode artifact: the real instruction at 0x635d5e98 is 'push.w {r3,r4,r5,r6,r7,r8,sb,sl,fp,lr}' (bytes 2d e9 f8 4f), so 0x635d5e9a is the middle of that push, reached by a linear sweep that went wrong after junk bytes at 0x635d5e96 (decoded as vtbl.8). No other pc-relative ldr in 0x635d5cc0..0x635d5fc0 targeting 0x635d627c was found by capstone linear sweep, and the 4-byte pattern occurs once in the image (byte search). No use of the value as an address was found. Not established: the purpose of the code at 0x635d627a (it looks like a floating-point constant build, not proven). (av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e, ILCE-6400 2.00 updater; Thumb disassembly via capstone at base 0x635c6000)",
         "auto": {
           "domain": "9R"
         }
@@ -9257,7 +9257,7 @@
         "page": "0xf772f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: the Phase 0 literal 0xf772f15f is the encoding of 'bl 0x63cbe094' at 0x6375e1ac (bytes 5f f1 72 f7, halfwords 0xf15f 0xf772), inside Phase 0 function 0x6375df9c. The ldr that Phase 0 saw, 'ldr r0,[pc,#0x3d0]' at 0x6375ddd8, targets 0x6375e1ac but is a decode artifact: Phase 0 function 0x6375ddbc (push {r3,r4,r5,lr} at 0x6375ddbc, pop {r3,r4,r5,pc} at 0x6375ddd2) ends before it, and 0x6375ddd8 is its literal-pool word 0x000048f4, loaded by 'ldr r3,[pc,#0xc]' at 0x6375ddc8 and used as the index in 'ldr r3,[r4,r3]' at 0x6375ddcc. The pool word before it at 0x6375ddd4 (0x00e44416) is loaded by 'ldr r4,[pc,#0xc]' at 0x6375ddc4 and added to pc by 'add r4,pc' at 0x6375ddca. The next function starts with 'push {r3,r4,r5,lr}' at 0x6375dddc. The 4-byte pattern occurs once in the image (byte search). Not established: any other pc-relative ldr or address-formation site for this value elsewhere in the image (not searched). (av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e, ILCE-6400 2.00 updater; Thumb disassembly via capstone at base 0x635c6000)",
         "auto": {
           "domain": "9R"
         }
@@ -9455,7 +9455,7 @@
         "page": "0xf7cea000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: the Phase 0 literal 0xf7cea87a has three byte matches in the image, 0x63729e28, 0x63729e4c and 0x63729e62, all inside Phase 0 function 0x63729da0 (push {r4,r5,r6,lr} at 0x63729da0). At each, the bytes are 'add r0,sp,#0x1e8' (0xa87a at 0x63729e28, 0x63729e4c, 0x63729e62) followed by the first halfword 0xf7ce of a BL (BL at 0x63729e2a to 0x636f89f4; BLs at 0x63729e4e and 0x63729e64 to 0x636f8a14), decoded from the function start. The ldr that Phase 0 saw is 'ldr r5,[pc,#0x200]' at 0x63729c48 (Phase 0 function 0x63729c06, size 82), which targets 0x63729e4c. It is a decode artifact: 0x63729c48 lies after 'pop {r4,r5,pc}' at 0x63729c40 in that function's literal pool (word 0x00004d80), so the value is code bytes, not an address. No pc-relative ldr within 0x63729c06..0x63729c58 targets 0x63729e28 (capstone linear sweep). Not established: whether any other code references the three match addresses. (av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e, ILCE-6400 2.00 updater; Thumb disassembly via capstone at base 0x635c6000)",
         "auto": {
           "domain": "9R"
         }
@@ -9617,7 +9617,7 @@
         "page": "0xf7f1e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: the Phase 0 literal 0xf7f1e007 is the byte pair at 0x6387bbd0, which in the sequence of 'bl ...; b 0x6387bbe2' pairs is 'b 0x6387bbe2' (0xe007 at 0x6387bbd0) plus the first halfword (0xf7f1) of 'bl 0x6386d5dc' at 0x6387bbd2, decoded from the start of Phase 0 function 0x6387ae9c. The ldr that Phase 0 saw, 'ldr r1,[pc,#0x220]' at 0x6387b9ac (bytes 88 49), targets 0x6387bbd0 and lies in a table of 32-bit words whose high halfwords decode as 'movs r0,r0' (0x6387b99e..0x6387b9b6), so it is a decode artifact: its pool word is data, and the target is code. Three more byte matches (0x63880726, 0x63909244, 0x63909276) were not examined. Not established: the purpose of those three matches. (av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e, ILCE-6400 2.00 updater; Thumb disassembly via capstone at base 0x635c6000)",
         "auto": {
           "domain": "9R"
         }
@@ -9851,7 +9851,7 @@
         "page": "0xf7fe6000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: the Phase 0 literal 0xf7fe636b is the byte pair at 0x635fd770, 'str r3,[r5,#0x34]' (0x636b) plus the first halfword (0xf7fe) of 'bl 0x635fbefc' at 0x635fd772, inside Phase 0 function 0x635fd698 (push {r4,r5,r6,r7,lr} at 0x635fd698), decoded from the function start. The ldr that Phase 0 saw, 'ldr r6,[pc,#0x388]' at 0x635fd3e4 (Phase 0 function 0x635fd2ec), targets 0x635fd770 and is a decode artifact: it follows 'pop {r4,r5,r6,r7,pc}' at 0x635fd3d8 in literal-pool data (preceded by 'stm r0!,{r0}' at 0x635fd3dc) and is followed by the function push at 0x635fd3ec. Four more byte matches (0x635fd984, 0x635fda4c, 0x635fdca8, 0x635fdd8c) were not examined. Not established: the purpose of those matches. (av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e, ILCE-6400 2.00 updater; Thumb disassembly via capstone at base 0x635c6000)",
         "auto": {
           "domain": "9R"
         }
