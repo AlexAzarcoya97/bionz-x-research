@@ -40,6 +40,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E2741](2741-libmpr-libobj-import-providers.md) | 2026-11-29 | libmpr.so and libObj.so: dynamic-link provider of every imported symbol (2,190 imports located) |
 | [E7009](7009-avcam-call-dag-function-contracts-batch-7.md) | 2026-11-29 | Call-DAG batch 7: complete local contracts of 801 remaining clean direct-call shard-9R functions (`dag-functions-7.jsonl`, depths 0..8, 2,125 paths, 71,440 Unicorn inputs, 2,025,036 accesses compared; combined DAG ledgers now 5,951 `SPEC_READY` rows) |
 | [E7008](7008-avcam-call-dag-function-contracts-batch-6.md) | 2026-11-29 | Call-DAG batch 6: complete local contracts of 1,000 more shard-9R functions (`dag-functions-6.jsonl`, depths 0..5, 1,000 paths, 65,927 Unicorn inputs, 1,548,149 accesses compared; combined DAG ledgers now 5,150 `SPEC_READY` rows) |
 | [E7007](7007-avcam-call-dag-function-contracts-batch-5.md) | 2026-11-29 | Call-DAG batch 5: complete local contracts of 1,000 more shard-9R functions (`dag-functions-5.jsonl`, depths 0..6, 1,280 paths, 68,072 Unicorn inputs, 1,422,389 accesses compared; combined DAG ledgers now 4,150 `SPEC_READY` rows) |

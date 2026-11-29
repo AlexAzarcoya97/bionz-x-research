@@ -1011,273 +1011,381 @@
   "imports": [
     {
       "symbol": "Backup_read",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Backup_write",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Chdir",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Chmod",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_ChmodAll",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_ClearCancelFlag",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_ClearStreamArea",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Close",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_DestroyBackup",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Divide",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_EnterMovieRec",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_ExitMovieRec",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_FindFirst",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_FindNext",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Flush",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Format",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_GetDeviceInfo",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_GetDriveInfo",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_GetDriveLetter",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_GetEmptyEntries",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_GetFormatTime",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_GetMountDrives",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_GetVolumeLabel",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_GetWriteDataInfo",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Getwd",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Init",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Mkdir",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Mount",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Move",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_MovieRecReady",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Open",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Read",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_RemainGet",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_RemainSet",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Remount",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Remove",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_RemoveAll",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Rename",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Rmdir",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_RmdirRecursive",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Seek",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_SetCancelFlag",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_SetDebug",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_SetFileTime",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_SetFlashBackupFunctions",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_SetStreamArea",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_SetVolumeLabel",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Stat",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_StreamArea",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Unmount",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_Write",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_WriteAndFlush",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_WriteDirectFile",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "Fsys_WriteDirectFileAsync",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "_ZN14HeaderSearchIfC1EN10ThreadInfo3TidE",
@@ -1841,13 +1949,17 @@
     },
     {
       "symbol": "fopen64",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "fread",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "fscWorkTaskWriterRemainInfoDataInit",
@@ -1856,48 +1968,66 @@
     },
     {
       "symbol": "fwrite",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "ioctl",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "open",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "open64",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "opendir",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "popen",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "read",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "readdir64",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     },
     {
       "symbol": "write",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2741"
+      ]
     }
   ],
   "tags": [

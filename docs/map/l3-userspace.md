@@ -4,7 +4,7 @@
 
 - **Scope:** Original Sony user-space processes (interpreter, linker, libc/NPTL, UIPC/OSAL, DMM, timers, GRM, GLES/Sugilite) executed under InterpreterProbe with explicit guest contracts.
 - **Evidence span:** see record index; last reviewed 2026-11-26.
-- **Deep review:** 22 of 82 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 22 of 83 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -127,6 +127,7 @@ Current knowledge:
 - **C38** `OFFLINE` libIMDB's entry database yields 197 entries before the sentinel (base +0x84, stride 0x2c, sentinel 0x28); entry 123 at 0xf0f8 names appFw.so and Application_System_Init with selector 0x07fb, and libObj exports Application_System_Init at 0x84320d (Thumb), which calls osal_create_thread at 0x843256 and osal_set_cpu at 0x84325e. ([E0002](../evidence/0002-original-process-startup.md))
 - **C40** `OFFLINE` A loader defect discarded the implicit REL addend for R_ARM_ABS32 and R_ARM_GLOB_DAT; the inventory counts 22,286 ABS32 entries in libObj.so and 69,983 in viewUnified2.so. The bounded loader now preserves addends and Thumb state, wraps to ARM32, maps the page-aligned PT_LOAD span and rolls back after a failed load. ([E0001](../evidence/0001-platform-and-loader.md))
 - **C58** `OFFLINE` The display path names /dev/fb0 (29:0) opened by libObj and /dev/dmac used by libmpr's DrawPixels, and libObj carries ux::wgtsys, ux::gfxeng::TextSprite, GRM_fbrmInitializeYUV/UpdateYUV/RectblitYUV/FillrectYUV and ObjDisplay_Create/Init/Start/Destroy. E0023 observed zero framebuffer transactions and found no driver source for the 960x540 ARGB8888, PA 0x60000000 defaults, so these symbols do not establish a display edge or a camera screen. ([E0021](../evidence/0021-event-dispatch-and-display-subsystem.md), [E0023](../evidence/0023-package-h-entropy-boundary.md))
+- **C1241** `OFFLINE` Walking the DT_NEEDED graph breadth-first (the glibc 2.11 lookup order for a library loaded with its own dependencies) over the DT_SONAME-indexed libraries of nflasha15/lib and nflasha7/lib identifies the providing library of 1,911 of libObj.so's 1,919 imports and 279 of libmpr.so's 586; libmpr.so's other 304 imports have no provider in its own dependency closure (289 are defined by no library in those directories). ([E2741](../evidence/2741-libmpr-libobj-import-providers.md))
 
 Do not rely on:
 
@@ -282,7 +283,7 @@ Current knowledge:
 - **C13** `OFFLINE` Appframework CreateFramebuffer(640,480) is a GRM-MA open for DMM unit 0x4092e; captured unit 0x4092e is OSD A/B and an opt-in mapping opens the authentic 640x480 surface. The post-CreateFramebuffer wait is a fixed 20 ms sleep-poll, not a render loop. ([E9001](../evidence/9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md), [E9002](../evidence/9002-grm-pool-policy-reconcile-and-glcommon-createframebuffer.md), [E9004](../evidence/9004-glcommon-wait-is-20ms-sleep-not-render.md), [E9006](../evidence/9006-captured-dmm-unit-4092e-authentic-osd-surface.md))
 - **C27** `OFFLINE` After CreateFramebuffer the labelled single-pool run idles on a timer wait instead of reaching OSD. ([E9003](../evidence/9003-glcommon-post-createframebuffer-timer-wait.md))
 
-## Record index (82 files)
+## Record index (83 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -363,6 +364,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0526](../evidence/0526-stella-allocator-size-isolation-and-padding-trial.md) | 2026-11-17 | Stella allocation-size isolation and an opt-in padding trial |  | enabled, and the padding trial is not promoted to a verified correction. / the first ownership divergence before choosing a firmware correction. Keep |
 | [E0530](../evidence/0530-gles-tgid-completion-and-shared-memory-boundary.md) | 2026-11-17 | Original GLES TGID completion and the software-shared memory boundary |  | The same-TGID software completion contract is corrected and tested. A / Corrected contracts |
 | [E0657](../evidence/0657-unicorn-l3-allocator-gles-init-and-sugilite-gpu.md) | 2026-11-20 | Unicorn L3 allocator ownership, GLES shared-memory initialization, Sugilite GPU execution, and first `viewRootPowerSw.uxc` OSD frames |  | Tracing allocation/free ownership with `--heap-ownership-trace` and **without** `--guest-patch-logalloc-0x50` from `cold-01.ckpt` (`69,827,675` instructions) refuted the historical `stella::HeapAllocator` `0x4C` pool-bou |
+| [E2741](../evidence/2741-libmpr-libobj-import-providers.md) | 2026-11-29 | libmpr.so and libObj.so: dynamic-link provider of every imported symbol |  |  |
 | [E9001](../evidence/9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md) | 2026-11-20 | Appframework CreateFramebuffer(640,480) is a GRM-MA open refusal for DMM unit 0x4092e, and checkpoint restore no longer fabricates a sys__newselect deadline |  |  |
 | [E9002](../evidence/9002-grm-pool-policy-reconcile-and-glcommon-createframebuffer.md) | 2026-11-21 | Checkpoint resume reconciles the GRM pool policy, and the labelled single-pool boot passes CreateFramebuffer |  |  |
 | [E9003](../evidence/9003-glcommon-post-createframebuffer-timer-wait.md) | 2026-11-21 | After CreateFramebuffer, the labelled single-pool run idles on a timer wait instead of reaching OSD |  |  |
