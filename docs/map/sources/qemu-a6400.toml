@@ -216,6 +216,7 @@ records = [
   "E0783",
   "E0784",
   "E1975",
+  "E1978",
   "E1980",
   "E2030",
   "E2075",
@@ -5273,6 +5274,13 @@ text = "After DMP the full-option a7 III boot is idle; the wait is suspected to 
 evidence = ["E0790"]
 superseded_by = "C917"
 note = "E0792: the guest is not waiting; without sub-micro frames av-cam logs OFF_BY_KEY and suspends. The suspicion about the sub-micro power state was right."
+
+[[claim]]
+id = "C1978"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, 32 of the 34 SFR-tagged diagnostic strings resolve to a real LDR Rd,[pc,#imm] + ADD Rd,pc pair in 23 consumer functions (driver-call RC/VFX/OSAL mappers, the ScalarInfraAudioSequenceSysv audio-encode state machine, and the SubsystemAccessorIf/CpuSelectComp/SystemCmdDebug paths), all passed as the r0 format to the no-op sink 0x63c26e94; two AudioPin*SendToAsyncTask formats (0x63f7be65, 0x63f7bea2) are unreferenced. The index row 0x63a8d674 -> 0x63f76b85 at site 0x63a8d6bc is a false attribution, and the index splits the vtable-addressed entries 0x63a9d47c and 0x63a9d6dc two bytes late."
+evidence = ["E1978"]
 
 [[claim]]
 id = "C917"
