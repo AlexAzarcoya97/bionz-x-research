@@ -9410,7 +9410,7 @@
         "page": "0xf7c6f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal load is the 'ldr r0,[pc,#0x198]' at 0x637243c8 (Phase 0 function 0x6372426c, address 0xf7c6f0f0), which resolves to the word 0xf7c6f0f0 at 0x63724564. 0x637243c8 is not code: the function's last unconditional branch is 'b 0x637242ce' at 0x637243ba, and 0x637243bc..0x637243c4 decode as junk ('movs r7,r0', 'strb r0,[r0]', 'svc #0x66'), i.e. a literal pool (word values 0x70000007, 0x00e7df66, 0x00004d80, 0x007b4866 at 0x637243bc..0x637243c8), and the next function starts at 0x637243d4 ('push {r0,r1,r2,r4,r5,lr}'). The word at 0x63724564 is code: decoding from 0x6372426c gives 0x63724560 'ldr r0,[pc,#0x3c]', 0x63724562 'add r0,pc' and the 4-byte instruction 'bl 0x63c154f4' at 0x63724564 (halfwords 0xf0f0, 0xf7c6; the stub log helper), so the value 0xf7c6f0f0 is a BL encoding, not an address. A raw byte search of the whole image finds the little-endian word f0f0c6f7 only at 0x63724564. Not established: the real role of the neighbouring code; no whole-image scan for MOVW/MOVT forms of this value was done.",
         "auto": {
           "domain": "9R"
         }
@@ -9725,7 +9725,7 @@
         "page": "0xf7fa4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal load is 'ldr r5,[pc,#0xb8]' at 0x63a86554 (Phase 0 function 0x63a86532, address 0xf7fa4630), resolving to the word at 0x63a86610. 0x63a86554 follows 'bx lr' at 0x63a86550 and 'nop' at 0x63a86552, and is itself the literal word targeted by 'ldr r0,[pc,#4]' at 0x63a8654c (target 0x63a86554), so it is pool data decoded as an instruction (next function starts at 0x63a86558, 'push {r3,r4,r5,lr}'). The word 0xf7fa4630 at 0x63a86610 is code bytes (bytes 30 46 fa f7): 0x4630 'mov r0,r6' at 0x63a86610 followed by the first halfword 0xf7fa of 'bl 0x63a80be8' at 0x63a86612. The same four bytes occur at 32 other image offsets (4-byte-aligned or not) found by a raw byte search of the whole image (for example 0x636e85fc, 0x63790c50, 0x63a86652), consistent with a common instruction pair. Not established: the role of the code around 0x63a86610.",
         "auto": {
           "domain": "9R"
         }
@@ -10058,7 +10058,7 @@
         "page": "0xf953f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal load is 'ldr r7,[pc,#0xf4]' at 0x63b74478 (Phase 0 function 0x63b74446, address 0xf953f244), resolving to the word 0xf953f244 at 0x63b74570. 0x63b74478 follows 'pop {r3,pc}' at 0x63b74474 and 'nop' at 0x63b74476, so it is a literal-pool word (neighbouring 'lsls r0,r0,#1' at 0x63b7447a and 'strb r6,[r7,r7]' at 0x63b7447c are pool data), not code. The function entered by the BL at 0x63b744d0 is 0x63b74444 ('cmp r1,r0'); the Phase 0 start 0x63b74446 is its second instruction ('push {r3,lr}'), not the entry. The word at 0x63b74570 is code: decoding from 0x63b74444 gives 0x63b74568 'ldrsh.w r0,[r4,#6]', 0x63b7456c 'rsb r0,r0,r8' and the 4-byte instruction 'bl 0x63db881a' at 0x63b74570 (halfwords 0xf244, 0xf953), so the value 0xf953f244 is a BL encoding, not an address. A raw byte search of the whole image finds the little-endian word 44f253f9 only at 0x63b74570. Not established: the role of the surrounding code.",
         "auto": {
           "domain": "9R"
         }
@@ -10418,7 +10418,7 @@
         "page": "0xfa22f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal load is 'ldr r5,[pc,#0x368]' at 0x639bdf0c (Phase 0 function 0x639bde58, address 0xfa22f390), resolving to the word 0xfa22f390 at 0x639be278. 0x639bdf0c lies in a literal pool after 'pop {r4,r5,pc}' at 0x639bdf04 and 'nop' at 0x639bdf06; its neighbours 'ldr r0,[pc,#0x3c4]' at 0x639bdf08 and 'lsls r0,r3,#1' at 0x639bdf0a are pool data. The word at 0x639be278 is code: decoding from 0x639bde58 gives 0x639be270 'bl 0x63d4ee36', 0x639be274 'mov r0,r8', 0x639be276 'add r1,sp,#0x158' and the 4-byte instruction 'bl 0x63d4e6c0' at 0x639be278 (halfwords 0xf390, 0xfa22), so the value 0xfa22f390 is a BL encoding, not an address. A raw byte search of the whole image finds the little-endian word 90f322fa only at 0x639be278. Not established: the role of the surrounding code.",
         "auto": {
           "domain": "9R"
         }
@@ -10769,7 +10769,7 @@
         "page": "0xfb042000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal load is 'ldr r5,[pc,#0x1a8]' at 0x6373aa30 (Phase 0 function 0x6373a9ac, address 0xfb042418), resolving to the word 0xfb042418 at 0x6373abdc. 0x6373aa30 lies in a literal pool after 'pop {r4,r5,pc}' at 0x6373aa24 and 'nop' at 0x6373aa26 (neighbours 'ldr r5,[pc,#0x1e8]' at 0x6373aa28 and 'lsls r1,r5,#2' at 0x6373aa2a are pool data). The word at 0x6373abdc is inside a function that starts at 0x6373abd0 ('ldr r3,[pc,#0x48]', 'push {r4,r5,lr}'): decoding from 0x6373abd0 gives 0x6373abdc 'movs r4,#0x18' (halfword 0x2418) followed by the 4-byte 'mla r3,r4,r1,r3' at 0x6373abde (first halfword 0xfb04), i.e. instruction bytes, not an address. A raw byte search of the whole image finds the little-endian word 1824 04fb only at 0x6373abdc. Not established: the role of that function.",
         "auto": {
           "domain": "9R"
         }
