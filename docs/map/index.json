@@ -2734,7 +2734,12 @@
         "C464",
         "C465",
         "C466",
-        "C468"
+        "C468",
+        "C1211",
+        "C1212",
+        "C1213",
+        "C1215",
+        "C1216"
       ],
       "inactive_claims": [
         "R06",
@@ -13701,6 +13706,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1830": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1215",
+        "file": "1830-avcam-1a-f0000000-not-mmio-and-sys-console.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1831": [
       {
         "area": "qemu-a6400",
@@ -14811,6 +14825,13 @@
         "id": "C210",
         "file": "1913-avcam-2a-2b-tags-and-dfe-mmio.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1215",
+        "file": "1913-avcam-2a-2b-tags-and-dfe-mmio.md",
+        "status": "verified-offline"
       }
     ],
     "E1914": [
@@ -14978,6 +14999,15 @@
         "kind": "claim",
         "id": "C163",
         "file": "1928-avcam-scalar-photographic-setting-writes.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1933": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1212",
+        "file": "1933-avcam-9r-jpeg-ctrl-iml-tags.md",
         "status": "verified-offline"
       }
     ],
@@ -19000,6 +19030,51 @@
         "id": "C53",
         "file": "2290-avcam-live-msc-oracle-and-mmio-baseline.md",
         "status": "verified-physical"
+      }
+    ],
+    "E2711": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1211",
+        "file": "2711-avcam-acquire-drvsgc0start-and-abb-tags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2712": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1212",
+        "file": "2712-avcam-9r-dmac-encstate-sdf-exec-replays.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2713": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1213",
+        "file": "2713-avcam-s9r-nof-rsw-gate-and-dfm-avio-functions.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2715": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1215",
+        "file": "2715-avcam-system-exectime-and-reclevel-console-handlers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2716": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1216",
+        "file": "2716-avcam-enchandler-stop-dump-and-senser-service-results.md",
+        "status": "verified-offline"
       }
     ],
     "E9001": [
@@ -24015,6 +24090,21 @@
     ],
     "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [
       "hardware-live"
+    ],
+    "2711-avcam-acquire-drvsgc0start-and-abb-tags.md": [
+      "qemu-a6400"
+    ],
+    "2712-avcam-9r-dmac-encstate-sdf-exec-replays.md": [
+      "qemu-a6400"
+    ],
+    "2713-avcam-s9r-nof-rsw-gate-and-dfm-avio-functions.md": [
+      "qemu-a6400"
+    ],
+    "2715-avcam-system-exectime-and-reclevel-console-handlers.md": [
+      "qemu-a6400"
+    ],
+    "2716-avcam-enchandler-stop-dump-and-senser-service-results.md": [
+      "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
