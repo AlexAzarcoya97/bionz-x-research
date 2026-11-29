@@ -7502,7 +7502,7 @@
         "page": "0xf271a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 literal 0xf271a802 comes from the pool-looking word at 0x63b41684, which an `ldr r7,[pc,#0x160]` decoded at 0x63b41520 would read. 0x63b41520 is not an instruction: the function at 0x63b414bc ends with `pop.w` at 0x63b41518 and the halfwords at 0x63b4151c-0x63b41522 are data before the next prologue `push {r3,r4,r5,lr}` at 0x63b41524 (`ldr r4,[pc,#0x58]` at 0x63b414c2 and `ldr r3,[pc,#0x58]` at 0x63b414c6 read the words at 0x63b4151c and 0x63b41520 as pool data). Decoded from the function start 0x63b415f8 (`push {r4,r5,r6,r7,lr}`, Phase 0 size 420), the bytes at 0x63b41684 are `add r0,sp,#8` (0xa802) plus the first half of the BL at 0x63b41686 (0xf271), i.e. code. A whole-image search for the 32-bit little-endian value found it only at 0x63b415fc, 0x63b41684, 0x63b41716 and 0x63b41722; each hit overlaps `add r0,sp,#8` followed by a BL. Not established: whether any other instruction form addresses this page.",
         "auto": {
           "domain": "9R"
         }
@@ -7700,7 +7700,7 @@
         "page": "0xf36f3000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 literal 0xf36f3005 comes from the word at 0x6385db84, which an `ldr r0,[pc,#0x220]` decoded at 0x6385d960 would read. 0x6385d960 is not an instruction: it is the first pool word of the small function at 0x6385d954 (`ldr r3,[pc,#8]` at 0x6385d954 and `ldr r2,[pc,#0xc]` at 0x6385d956 read 0x6385d960 and 0x6385d964, followed by `add r3,pc` at 0x6385d958, `ldr r3,[r3,r2]`, `str r0,[r3,#0x14]` and `bx lr` at 0x6385d95e). Decoded from the function start 0x6385da74 (Phase 0 size 308), the bytes at 0x6385db84 are the second halfword (0x3005) of `ldrb.w r3,[sp,#5]` at 0x6385db82 and the first halfword (0xf36f) of `bfc r3,#5,#1` at 0x6385db86, i.e. code. A whole-image search for the 32-bit little-endian value found only the hit at 0x6385db84. Not established: whether any other instruction form addresses this page.",
         "auto": {
           "domain": "9R"
         }
@@ -7952,7 +7952,7 @@
         "page": "0xf42c4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 literal 0xf42c40c2 comes from the word at 0x63b38614, which an `ldr r7,[pc,#0x160]` decoded at 0x63b384b0 would read. 0x63b384b0 is not an instruction: the function at 0x63b37fc0 ends with `pop.w {r4,r5,r6,r7,r8,sb,sl,fp,pc}` at 0x63b384a6 and the following halfwords are data (literal pool of that function; `ldr.w r3,[pc,#0x4e0]` at 0x63b37fcc reads the word at 0x63b384b0). The bytes at 0x63b38614 decode as `lsrs r2,r0` (0x40c2) followed by the first half of a BL (0xf42c at 0x63b38616, the BL to 0x6376464c), i.e. code. The other hit at 0x63b37a8e is likewise `lsrs r2,r0` followed by a BL (at 0x63b37a90) to 0x6376464c, decoded from the function start 0x63b3797e. A whole-image search for the 32-bit little-endian value found it only at 0x63b37a8e and 0x63b38614. Not established: whether any other instruction form addresses this page.",
         "auto": {
           "domain": "9R"
         }
@@ -8141,7 +8141,7 @@
         "page": "0xf458f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 literal 0xf458f119 comes from the word at 0x637d25b0, which an `ldr r6,[pc,#0xa4]` decoded at 0x637d2508 would read. 0x637d2508 is not an instruction: it is the pool word of the function at 0x637d2500 (`ldr r3,[pc,#4]` at 0x637d2500 reads 0x637d2508, then `add r3,pc`, `ldrb r0,[r3]`, `bx lr` at 0x637d2506), and the next prologue `push.w` is at 0x637d250c. The bytes at 0x637d25b0 are the BL to 0x63cebe64 (size 4), i.e. code. A whole-image search for the 32-bit little-endian value found only the hit at 0x637d25b0. Not established: whether any other instruction form addresses this page.",
         "auto": {
           "domain": "9R"
         }
@@ -8267,7 +8267,7 @@
         "page": "0xf5016000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 literal 0xf50168b9 comes from the word at 0x63928694, which an `ldr r7,[pc,#0x328]` decoded at 0x63928368 would read. 0x63928368 is not an instruction: decoding the function at 0x63927134 shows 0x63928348-0x63928380 as pool words (halfword pairs that decode as `str r5,[sp,#0x360]` / `lsls r2,r4,#2`, which is data, not code; `ldr.w r3,[pc,#0x8e4]` at 0x63927a82 reads the word at 0x63928368 as pool data) between `b #0x639284fa` at 0x63928346 and later code. The word at 0x63928694 decodes from the instruction boundary after `bl #0x638f54dc` at 0x63928690 as `ldr r1,[r7,#8]` (0x68b9 at 0x63928694) plus the first half of `add.w r1,r1,#0x680` (0xf501), i.e. code. A whole-image search for the 32-bit little-endian value found only the hit at 0x63928694. Not established: whether any other instruction form addresses this page.",
         "auto": {
           "domain": "9R"
         }
