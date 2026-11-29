@@ -610,6 +610,7 @@ records = [
   "E2725",
   "E2726",
   "E2274",
+  "E2275",
 ]
 
 [[entity]]
@@ -4327,6 +4328,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The color initializer links local calibration records and writes fixed-point unity, scaled coefficient bytes and seven source coefficients."
 evidence = ["E2274"]
+
+[[claim]]
+id = "C506"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original still-image caller computes block sizes and selects the local arguments for its next operation."
+evidence = ["E2275"]
 
 [[frontier]]
 id = "F01"
