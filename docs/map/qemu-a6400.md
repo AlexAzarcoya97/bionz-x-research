@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 67 of 187 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 188 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -225,13 +225,14 @@ Current knowledge:
 - **C99** `OFFLINE` The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores. ([E1837](../evidence/1837-avcam-q8-color-gain-and-coefficient-rounding.md))
 - **C117** `OFFLINE` Four face-record layouts read their score bytes from different source offsets, pack two halfwords, and prepare the score reported by the EXIF code. ([E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md))
 - **C118** `OFFLINE` Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract. ([E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md))
+- **C125** `OFFLINE` The original calendar writer returns 19 and writes a terminated timestamp. Four original EXIF layouts produce complete 94-byte records under the documented locale and diagnostic-mask fixtures. ([E1864](../evidence/1864-avcam-fc-exif-calendar-and-full-records.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (187 files)
+## Record index (188 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -424,3 +425,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1837](../evidence/1837-avcam-q8-color-gain-and-coefficient-rounding.md) |  | Q8 color gain and coefficient rounding |  |  |
 | [E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md) |  | FC EXIF face-record score layouts |  |  |
 | [E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md) |  | FC EXIF face-data halfword writers |  | Use Python and Unicorn 2.1.4. Run membership from the repository root with Capstone 5.0.7 and the corrected project SQLite index enriched with xrefs. Pass extra ledger paths after the database to check overlap. |
+| [E1864](../evidence/1864-avcam-fc-exif-calendar-and-full-records.md) |  | FC EXIF calendar and complete face records |  | Use Python and Unicorn 2.1.4. The membership script additionally uses Capstone 5.0.7 and the corrected SQLite index with xrefs. The replay checks the original bytes locally and records output hashes without including the / """Verify stock EXIF helper and layout attribution against the corrected index.""" |

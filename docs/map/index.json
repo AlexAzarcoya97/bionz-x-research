@@ -762,7 +762,8 @@
       "anchor": "imaging-pipeline.md#img-fc-exif-face",
       "active_claims": [
         "C42",
-        "C43"
+        "C43",
+        "C46"
       ],
       "inactive_claims": []
     },
@@ -1867,7 +1868,8 @@
         "C98",
         "C99",
         "C117",
-        "C118"
+        "C118",
+        "C125"
       ],
       "inactive_claims": [
         "R06",
@@ -12600,6 +12602,22 @@
         "status": "verified-offline"
       }
     ],
+    "E1864": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C46",
+        "file": "1864-avcam-fc-exif-calendar-and-full-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C125",
+        "file": "1864-avcam-fc-exif-calendar-and-full-records.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1880": [
       {
         "area": "hardware-live",
@@ -16076,6 +16094,10 @@
       "qemu-a6400"
     ],
     "1857-avcam-fc-exif-face-halfword-writers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1864-avcam-fc-exif-calendar-and-full-records.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

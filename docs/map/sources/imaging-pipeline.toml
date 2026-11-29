@@ -19,6 +19,7 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1864",
   "E1857",
   "E1856",
   "E1837",
@@ -373,6 +374,13 @@ entities = ["img.fc-exif-face"]
 status = "verified-offline"
 text = "Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract."
 evidence = ["E1857"]
+
+[[claim]]
+id = "C46"
+entities = ["img.fc-exif-face"]
+status = "verified-offline"
+text = "The original calendar writer returns 19 and writes a terminated timestamp. Four original EXIF layouts produce complete 94-byte records under the documented locale and diagnostic-mask fixtures."
+evidence = ["E1864"]
 
 [[frontier]]
 id = "F01"
