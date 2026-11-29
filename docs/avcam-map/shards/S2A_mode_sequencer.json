@@ -157,8 +157,8 @@
       {
         "tag": "seqClippingDecCallback",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "Original callback 0x638BCB04 saves r0/r1 as words at 0x6432E5D8/0x6432E5DC. Independently supplied later call return is checked for zero and forwarded unchanged through logger tail branch 0x638BCB28 with the sole indexed format 0x63F095CB. Dependencies and rendering are outside replay. E1809. The caller stages its Thumb pointer at stack +8. Each of four zero dimensions reaches the callback with the record pointer and zero. Four nonzero dimensions take the alternate path. E2001.",
+        "state": "DECOMPILED",
+        "notes": "Original callback 0x638BCB04 saves r0/r1 as words at 0x6432E5D8/0x6432E5DC. Independently supplied later call return is checked for zero and forwarded unchanged through logger tail branch 0x638BCB28 with the sole indexed format 0x63F095CB. Dependencies and rendering are outside replay. E1809. The caller stages its Thumb pointer at stack +8. Each of four zero dimensions reaches the callback with the record pointer and zero. Four nonzero dimensions take the alternate path. E2001. The stock callback saves two incoming words. Its separately supplied later 32-bit call result selects a quiet native zero return or restores the saved frame and tail-branches to the reporter. Both stock extractions verify [seqClippingDecCallback] ercd: 0x followed by eight lowercase hexadecimal digits, length, NUL and preserved buffer slack. Outside the measured contract are result production, report delivery and the reporter's final return. (E2268)",
         "auto": {
           "domain": "2A"
         }
@@ -166,8 +166,8 @@
       {
         "tag": "seqSRotateCallBack",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "Original callback 0x638BCAA4 saves r0 as a word at 0x6432E5EC. Independently supplied later call return is checked for zero and forwarded unchanged to logger call 0x638BCAC2 with the sole indexed format 0x63F09588. Dependencies and rendering are outside replay. E1809. The caller stages its Thumb pointer at stack +8 before the rotation call. A later consumer reads the saved word and forwards a nonzero result. E2001.",
+        "state": "DECOMPILED",
+        "notes": "Original callback 0x638BCAA4 saves r0 as a word at 0x6432E5EC. Independently supplied later call return is checked for zero and forwarded unchanged to logger call 0x638BCAC2 with the sole indexed format 0x63F09588. Dependencies and rendering are outside replay. E1809. The caller stages its Thumb pointer at stack +8 before the rotation call. A later consumer reads the saved word and forwards a nonzero result. E2001. The stock callback saves the first incoming word. Its separately supplied later 32-bit call result selects a quiet native zero return or formats its sole report as [seqSRotateCallBack] ercd: 0x followed by eight lowercase hexadecimal digits. Both stock extractions verify complete bytes, length, NUL and preserved buffer slack before the formatter's next instruction. Outside the measured contract are result production and report delivery. (E2268)",
         "auto": {
           "domain": "2A"
         }
@@ -175,8 +175,8 @@
       {
         "tag": "seqStitchCallBack",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "Original callback 0x638BCAD4 saves r0/r1 as words at 0x6432E8D8/0x6432E8DC. Independently supplied later call return is checked for zero and forwarded unchanged to logger call 0x638BCAF4 with the sole indexed format 0x63F095AA. Dependencies and rendering are outside replay. E1809. The caller stages its Thumb pointer at stack +16 before the stitch call. A later consumer treats saved status 0x40 separately and checks mask 0x81 on the other path. E2001.",
+        "state": "DECOMPILED",
+        "notes": "Original callback 0x638BCAD4 saves r0/r1 as words at 0x6432E8D8/0x6432E8DC. Independently supplied later call return is checked for zero and forwarded unchanged to logger call 0x638BCAF4 with the sole indexed format 0x63F095AA. Dependencies and rendering are outside replay. E1809. The caller stages its Thumb pointer at stack +16 before the stitch call. A later consumer treats saved status 0x40 separately and checks mask 0x81 on the other path. E2001. The stock callback saves two incoming words. Its separately supplied later 32-bit call result selects a quiet native zero return or formats its sole report as [seqStitchCallBack] ercd: 0x followed by eight lowercase hexadecimal digits. Both stock extractions verify complete bytes, length, NUL and preserved buffer slack before the formatter's next instruction. Outside the measured contract are result production and report delivery. (E2268)",
         "auto": {
           "domain": "2A"
         }

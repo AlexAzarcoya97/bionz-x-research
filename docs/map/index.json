@@ -1171,7 +1171,8 @@
         "C262",
         "C266",
         "C283",
-        "C383"
+        "C383",
+        "C381"
       ],
       "inactive_claims": []
     },
@@ -2784,7 +2785,8 @@
         "C496",
         "C498",
         "C500",
-        "C501"
+        "C501",
+        "C499"
       ],
       "inactive_claims": [
         "R06",
@@ -19408,6 +19410,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2268": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C381",
+        "file": "2268-avcam-panorama-callback-status-formatting.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C499",
+        "file": "2268-avcam-panorama-callback-status-formatting.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2269": [
       {
         "area": "imaging-pipeline",
@@ -24568,6 +24586,10 @@
       "qemu-a6400"
     ],
     "2267-avcam-spatial-axis-ratio-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2268-avcam-panorama-callback-status-formatting.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

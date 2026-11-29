@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 348 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 349 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -451,6 +451,7 @@ Current knowledge:
 - **C266** `OFFLINE` The panorama stitch and canvas routines select end status differently. The original canvas compares a widened sequence with an incoming byte. A successful local stitch stage publishes two records, and sixteen original formats have verified output. ([E2153](../evidence/2153-avcam-panorama-canvas-sequence-and-stitch-record-publication.md))
 - **C283** `OFFLINE` The original straight-seam method constructs two halfword endpoints from each row coordinate, then subtracts the same coordinate offset from the updated endpoints in its restoration loop. ([E2170](../evidence/2170-avcam-panorama-row-coordinate-restoration.md))
 - **C383** `OFFLINE` The panorama calculation rounds coordinates down to a unit, narrows the result to a halfword, and prepares residual extents on two axes. ([E2270](../evidence/2270-avcam-panorama-rectangle-floor-and-residual-alignment.md))
+- **C381** `OFFLINE` Three panorama callback tags use the original formatter for nonzero statuses and return quietly on zero. The formatter writes the full 32-bit result in eight lowercase hexadecimal digits. ([E2268](../evidence/2268-avcam-panorama-callback-status-formatting.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -632,7 +633,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (348 files)
+## Record index (349 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -983,6 +984,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2264](../evidence/2264-avcam-calibration-third-bank-and-callback.md) |  | Third photographic calibration bank and complete local callback |  | E2259 reproduced the first two photographic calibration transfers in the original callback, with the third slot absent. This replay runs the actual third transfer whenever its slot is present. The corrected index links t / Save the two Python fences in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9), and the corrected 58,144-function SQLite index. Each stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at ba |
 | [E2265](../evidence/2265-avcam-still-image-block-count-and-descriptor.md) |  | Still-image block alignment and indexed preparation records |  | E2261 establishes the original still-image path at `0x638bb184` through its rectangle-alignment call. This evidence follows two different original calls in the same function. The corrected fixed index assigns both entrie / \| `0x63d2afce` \| Five BL sites at `0x638bb362`, `0x638bb370`, `0x638bb38a`, `0x638bb39c` and `0x638bb4d4` in the same owner. The corrected index also identifies two stock calls at `0x638bdb50` and `0x638bdb7c`. \| On u |
 | [E2267](../evidence/2267-avcam-spatial-axis-ratio-selection.md) |  | Photographic axis counts and Q10 scaling |  | The corrected stock ILCE-6400 v2.00 ORIL index assigns the exact 100-byte `0x63767710` and 44-byte `0x63cd26e0` starts to S9R. The stock parent at `0x63767774` invokes the first routine on two separate local axis records / Save the two Python fences together in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9) and the corrected 58,144-row SQLite index. The two stock images are 16,674,456 bytes each at `0x6 |
+| [E2268](../evidence/2268-avcam-panorama-callback-status-formatting.md) |  | Native panorama callback report text |  | All three rows are LOCATED on `92656712` and `7fc25853` and advance to DECOMPILED for local report selection and output. The membership check verifies the exact one-format denominator for each, the original Thumb pointer / Save the two Python listings together as `verify.py` and `membership.py`. From the repository root use Python with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row SQLite index. Both indepen |
 | [E2269](../evidence/2269-avcam-paired-axis-endpoints-and-bounds.md) |  | Paired photographic axis endpoints and bounds |  | Save both Python fences together in `PACKET`. Use assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9) and the corrected 58,144-function SQLite index. Both independent stock ILCE-6400 v2.00 ORIL extract |
 | [E2270](../evidence/2270-avcam-panorama-rectangle-floor-and-residual-alignment.md) |  | Panorama rectangle floor and residual alignment |  | Run from the repository root with assertions enabled, Capstone and Unicorn, and the corrected 58,144-entry SQLite index. Both independent ILCE-6400 v2.00 stock ORIL extractions are 16,674,456 bytes at base 0x635c6000 wit |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
