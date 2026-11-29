@@ -1071,7 +1071,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-yc-coring",
       "active_claims": [
-        "C41"
+        "C41",
+        "C401"
       ],
       "inactive_claims": []
     },
@@ -2832,7 +2833,8 @@
         "C515",
         "C516",
         "C517",
-        "C518"
+        "C518",
+        "C519"
       ],
       "inactive_claims": [
         "R06",
@@ -19806,6 +19808,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2288": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C401",
+        "file": "2288-avcam-cap-coring-halfword-adjustment-and-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C519",
+        "file": "2288-avcam-cap-coring-halfword-adjustment-and-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -25152,6 +25170,10 @@
       "qemu-a6400"
     ],
     "2287-avcam-signed-color-calibration-history.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2288-avcam-cap-coring-halfword-adjustment-and-interpolation.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 363 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 364 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -364,6 +364,7 @@ Aliases: `ModulateCoringSYNC`, `ModulateCoringCAP`, `CalcCoring`
 Current knowledge:
 
 - **C41** `OFFLINE` Two YC coring paths copy band-dependent fields and sum partial values. Their caller orders two independent triples and caps them at 511. ([E1851](../evidence/1851-avcam-yc-coring-layout-and-order.md))
+- **C401** `OFFLINE` The CAP coring helper adjusts two halfwords with fixed offsets and interpolated curves. The original caller and private fixtures identify its optional final reduction. ([E2288](../evidence/2288-avcam-cap-coring-halfword-adjustment-and-interpolation.md))
 
 ### <a id="img-fc-exif-face"></a>FC EXIF face records
 
@@ -647,7 +648,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (363 files)
+## Record index (364 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1015,4 +1016,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2284](../evidence/2284-avcam-yc-aperture-byte-adjustment.md) |  | YC aperture-byte threshold and offset adjustment |  | Save both scripts under PACKET. Use Python assertions, Capstone, Unicorn and the corrected 58,144-row index. The two original ILCE-6400 v2.00 stock extracts contain 16,674,456 bytes at base `0x635c6000` and have SHA-256  |
 | [E2286](../evidence/2286-avcam-frc-history-reset-and-record-selection.md) |  | FRC geometry history reset and record selection |  | All three exact rows advance from UNMAPPED to SPEC_READY for the verified local records. Membership checks the corrected denominator and S9R attribution, eight incoming BLs, and absence of prior exact credit on `b0716cbf / Save both Python fences in PACKET and run from the repository root with assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-entry SQLite index. Both original ILCE-6400 v2.00 ORIL images are 16,674,456 byte |
 | [E2287](../evidence/2287-avcam-signed-color-calibration-history.md) |  | Signed color calibration history and halfword rounding |  | The corrected 58,144-function index identifies the 208-byte S9R entry at `0x63d908f8`. Its two direct callers are `0x63ae2d4c` and `0x63ae2d72` inside the color calibration owner `0x63ae2b24`, already identified by E2166 / Save the two Python blocks together in `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Both independent ILCE-6400 v2.00 ORIL ext |
+| [E2288](../evidence/2288-avcam-cap-coring-halfword-adjustment-and-interpolation.md) |  | CAP coring halfword adjustment and interpolation |  | Save both scripts in PACKET and use Python assertions, Unicorn, Capstone and the corrected 58,144-row SQLite index. Both stock ILCE-6400 v2.00 extracts contain the 16,674,456-byte ORIL image at base `0x635c6000`, SHA-256 |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

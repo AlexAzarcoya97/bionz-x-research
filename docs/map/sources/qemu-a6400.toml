@@ -624,6 +624,7 @@ records = [
   "E2285",
   "E2286",
   "E2287",
+  "E2288",
 ]
 
 [[entity]]
@@ -4439,6 +4440,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two color calibration paths feed signed halfwords into a four-entry Q16 history. Native caller windows reproduce signed rounding and consumption."
 evidence = ["E2287"]
+
+[[claim]]
+id = "C519"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The CAP coring helper adjusts two halfwords with fixed offsets and interpolated curves. The original caller and private fixtures identify its optional final reduction."
+evidence = ["E2288"]
 
 [[frontier]]
 id = "F01"
