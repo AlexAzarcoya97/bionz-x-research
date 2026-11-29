@@ -9383,7 +9383,7 @@
         "page": "0xf7af4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf7af447b is the aligned word at 0x63728ae8, which is the code bytes of the function starting at 0x63728ad0 (push {r0,r1,r4,lr}; decoded from its start: 0x63728ae8 is the 2-byte 'add r3, pc' (7b44) and 0x63728aea starts 'bl 0x636d8a10' (aff791ff)). The decoded 'ldr r0,[pc,#0x20]' at 0x63728ac4 (resolving to 0x63728ae8) lies in the data bytes after the 'b.w 0x63ab27c4' at 0x63728ab4 (the last instruction of function 0x63728a80, whose literal pool follows) and was not shown to be executed. Phase 0 attributes the reference to function 0x63728a80 (size 80, ends 0x63728ad0), so 0x63728ac4 lies inside that function's Phase 0 range. Not established: any real load of this value as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -9572,7 +9572,7 @@
         "page": "0xf7e8f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf7e8f903 is the aligned word at 0x637b2b8c, which is code bytes inside the function starting 0x637b2b80 (0x637b2b8a is 'bl 0x6379fd94' = edf703f9, so the word at 0x637b2b8c is the second half of that BL plus the first half of 'bl 0x6379acd0' at 0x637b2b8e = e8f79ff8). The decoded 'ldr r0,[pc,#0x358]' at 0x637b2830 (resolving to 0x637b2b8c) sits at 0x637b2824-0x637b283e among halfwords that decode as 'ldr rX,[pc,#k]' + 'lsls r5,r1,#3' pairs (e.g. 0x637b2830 d648 cd00), i.e. the PC-relative offset words of a literal pool just before the 'push {r4,r5,r6,lr}' at 0x637b2840, and was not shown to be executed. Phase 0 attributes the reference to function 0x637b2464 (size 988, ends 0x637b2840), whose tail contains that pool. Not established: any real load of this value as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -9734,7 +9734,7 @@
         "page": "0xf7fb5000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf7fb506e is the byte sequence 6e 50 fb f7 found in code, e.g. at 0x63b22194 and 0x63b2221c (aligned) and 0x63b222c2, 0x63b22372 (2-byte aligned). Decoded from function start 0x63b22178 (size 68; push {r0,r1,r2,r4,r5,lr}), 0x63b22192 is 'strb.w r5,[r4,#0x6e]' (84f86e50) and 0x63b22194 is the second half of that instruction (506e) plus the first half of 'bl 0x63b1d5d4' at 0x63b22196 (fbf71dfa). Phase 0 attributes the reference to function 0x63b22136 (size 66, ends 0x63b22178; the real entry 'ldr r2,[pc,#0x28]' is at 0x63b22134, two bytes before the Phase 0 start) and the value 0xf7fb506e is not 4-byte aligned; none of the pool words loaded by the 'ldr [pc]' instructions of that function (pool 0x63b22160-0x63b22174) equals it. Not established: how Phase 0 produced this reference; any real use as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -10004,7 +10004,7 @@
         "page": "0xf914f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf914f62e is the aligned word at 0x637abb74, which is a 'bl 0x635d9da0' (2ef614f9) in code of the function containing 0x637ab9a8 (size 1320), decoded from 0x637abb72 'movs r1,#3' (0321) onward (0x637abb74 bl, 0x637abb78 'mov r4,r0'). The decoded 'ldr r5,[pc,#0x2e0]' at 0x637ab890 (resolving to 0x637abb74) is followed by 0000 padding and 'push {r0,r1,r4,r5,r6,lr}' at 0x637ab894, i.e. it lies in the pool after the 'pop.w' at 0x637ab888, before the function starting at 0x637ab894, and its value is just the code word at 0x637abb74. Phase 0 attributes the reference to function 0x637ab7cc (size 200, ends 0x637ab894), whose tail contains that pool. Not established: any real load of this value as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -10130,7 +10130,7 @@
         "page": "0xf9932000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both Phase 0 values are code bytes. 0xf9932155 is the aligned word at 0x6394b150, straddling two 'ldrsb.w' instructions of the Phase 0 function starting 0x6394b142 (preceded by 'ldr r3,[pc,#0x28]' at 0x6394b13c, 'ldr r2,[pc,#0x2c]' at 0x6394b13e and 'add r3,pc' at 0x6394b140) (0x6394b14e ldrsb.w r2,[r3,#0x155] = 93f95521 and 0x6394b152 ldrsb.w r3,[r3,#0x152] = 93f95231; bytes at 0x6394b150 are 55 21 93 f9). 0xf9932202 is the aligned word at 0x639c48e4, which decodes from function start 0x639c47a8 as 'movs r2,#2' (2202) followed by the first half of 'ldrsb.w r3,[r3]' at 0x639c48e6 (93f90030). The decoded 'ldr r4,[pc,#0x4c]' at 0x6394b100 and 'ldr r5,[pc,#0x144]' at 0x639c479c resolve to those words and sit in pool-like data runs (e.g. 0x6394b0f8-0x6394b106), not shown to be executed. Phase 0 attributes the references to functions 0x6394afa0 (size 366, ends 0x6394b10e) and 0x639c46e0 (size 200, ends 0x639c47a8) respectively. Not established: any real load of these values as addresses.",
         "auto": {
           "domain": "9R"
         }
