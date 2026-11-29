@@ -7538,7 +7538,7 @@
         "page": "0xf2a80000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 reference is address 0xf2a801f0 (fn 0x63aec5e4). The word 0xf2a801f0 occurs twice in the image, at 0x63aec858 and 0x63aeca1c; both are code bytes, not a literal: the second halfword of `add.w r1,r2,#0xf0` (0x01f0, at 0x63aec856 and 0x63aeca1a) followed by the first halfword 0xf2a8 of the BL at 0x63aec85a (to 0x63d94db0) and at 0x63aeca1e (to 0x63d94cf2). The Phase 0 load site is the pool-data word at 0x63aec754 (pool word 0x00004f40, in a run of pool words 0x63aec748..0x63aec756 before the push at 0x63aec758) misdecoded as `ldr r7,[pc,#0x100]`, whose computed target is 0x63aec858. A scan of every halfword position in the image for T1 `ldr rX,[pc,#k]` and T2 `ldr.w rX,[pc,#k]` found no other load reaching either occurrence. Not established: whether any real access to 0xf2a80000..0xf2a8ffff exists through a path that scan did not cover.",
         "auto": {
           "domain": "9R"
         }
@@ -7709,7 +7709,7 @@
         "page": "0xf374f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 reference is address 0xf374f6ac (fn 0x63b2d4ca). The word 0xf374f6ac occurs twice, at 0x63b2d698 and 0x63cdaca4; both are the 4 bytes of a BL instruction (halfwords 0xf6ac, 0xf374): `bl 0x635d9d84` at 0x63b2d698 (after `mov r0,fp` / `str r3,[sp,#4]` at 0x63b2d694/0x63b2d696) and `bl 0x63787390` at 0x63cdaca4 (after `ldrh r2,[r4,#0xc]` at 0x63cdaca2). The Phase 0 load site is the pool-data word at 0x63b2d534 (pool word 0x00004f58, decoded as `ldr r7,[pc,#0x160]` with 0x0000 padding at 0x63b2d536, between the pop/nop at 0x63b2d52c/0x63b2d52e and the push at 0x63b2d53a) whose computed target is 0x63b2d698. A scan of every halfword position in the image for T1/T2 pc-relative ldr found no other load reaching either occurrence. Not established: whether any real access to 0xf374f000..0xf374ffff exists through a path that scan did not cover.",
         "auto": {
           "domain": "9R"
         }
@@ -7870,8 +7870,8 @@
       {
         "page": "0xf4006000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Real literal, not a decode artifact. Fn with push {r4-r7,lr} at 0x639d35ee (preceded by `ldr r3,[pc,#0x60]` at 0x639d35ec; `add r3,pc` at 0x639d35f0 forms a PIC base 0x645a21e4 from pool word 0x00bcebf0 at 0x639d3650). Aligned pool words at 0x639d363c..0x639d364c are 0xf4001000, 0xf4006000, 0xf4005000, 0xf4004000, 0xf4004100. `ldr r7,[pc,#0x48]` at 0x639d35f6 loads 0xf4006000 from pool 0x639d3640. `ldr r6,[pc,#0x50]` at 0x639d360e loads offset 0x1cc from pool 0x639d3660, `ldr r6,[r3,r6]` at 0x639d3610 reads the word at 0x645a23b0 (file value 0x644d1a30), and `str r7,[r6]` at 0x639d3612 stores 0xf4006000 into that variable. The neighbouring stores at 0x639d3604 (0xf4001000), 0x639d361a/0x639d3622 (0xf4004000/0xf4004100) and 0x639d360c (0xf4005000) are the same pattern, so the code stores 0xf4006000 as a plain value in a global, together with 0xf4001000, 0xf4004000, 0xf4004100 and 0xf4005000 (whether these values are used as MMIO base addresses is not shown here). Within this function 0xf4006000 is only stored as a value and is not dereferenced. The other image occurrence of the word, at 0x6455cc35, is unaligned and no ldr reaches it. A scan of every halfword position for T1/T2 pc-relative ldr found one load reaching the aligned pool word 0x639d3640: 0x639d35f6. Phase 0 shows no BL/B call edge to 0x639d35ee. Not established: what block 0xf4006000 is, which registers exist, who reads variable 0x644d1a30 or whether that value is a dereferenced MMIO base, who calls the function (indirect callers not searched), and the meaning of its arguments r0-r2.",
         "auto": {
           "domain": "9R"
         }
@@ -8114,7 +8114,7 @@
         "page": "0xf44fb000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 reference is address 0xf44fbf18 (fn 0x63ac50dc). The word 0xf44fbf18 occurs 66 times in the image; at 0x63ac5510 (inside fn 0x63ac50dc) it is code: `it ne` (halfword 0xbf18) followed by the first halfword 0xf44f of `movne.w r0,#0x166` at 0x63ac5512. A scan of every halfword position in the image for T1 `ldr rX,[pc,#k]` and T2 `ldr.w rX,[pc,#k]` found exactly one load reaching any of the 66 occurrences: 0x63ac516c `ldr r4,[pc,#0x3a0]` (pool word 0x00974ce8) which sits in a run of alternating pool halfwords (0x63ac5164..0x63ac5172, `ldr r4,[pc,#..]` / `lsls r7,r2,#2` pairs) before the push at 0x63ac5176, i.e. misdecoded pool data; its computed target is 0x63ac5510. Not established: whether any real access to 0xf44fb000..0xf44fbfff exists through a path that scan did not cover; the other 65 occurrences were not individually disassembled, only shown not to be reached by a pc-relative ldr.",
         "auto": {
           "domain": "9R"
         }
@@ -8375,7 +8375,7 @@
         "page": "0xf5053000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 reference is address 0xf5053474 (fn 0x638bfa98). The word 0xf5053474 occurs once in the image, at 0x638c0cb8, and it is code bytes: the second halfword 0x3474 of `ldr.w r3,[pc,#0x474]` (at 0x638c0cb6) followed by the first halfword 0xf505 of `add.w r0,r5,#0x190` at 0x638c0cba. The Phase 0 load site is the pool-data word at 0x638c0b54 (pool word 0x00004958, decoded as `ldr r1,[pc,#0x160]` with 0x0000 padding at 0x638c0b56, between pool words at 0x638c0b48..0x638c0b5e) whose computed target is 0x638c0cb8. A scan of every halfword position in the image for T1/T2 pc-relative ldr found no other load reaching that word. Not established: whether any real access to 0xf5053000..0xf5053fff exists through a path that scan did not cover.",
         "auto": {
           "domain": "9R"
         }
