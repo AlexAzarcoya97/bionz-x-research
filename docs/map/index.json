@@ -16468,6 +16468,9 @@
     "0787-avcam-2d-ratecontrol-rc-rch-rcv-located.md": [
       "qemu-a6400"
     ],
+    "0788-avcam-2d-prc-block-and-sfra-diagnostic-tags-located.md": [
+      "qemu-a6400"
+    ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
     ],
