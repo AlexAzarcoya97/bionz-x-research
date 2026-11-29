@@ -1021,7 +1021,8 @@
         "C367",
         "C369",
         "C368",
-        "C370"
+        "C370",
+        "C371"
       ],
       "inactive_claims": []
     },
@@ -2765,7 +2766,8 @@
         "C487",
         "C486",
         "C491",
-        "C488"
+        "C488",
+        "C489"
       ],
       "inactive_claims": [
         "R06",
@@ -19268,6 +19270,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2258": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C371",
+        "file": "2258-avcam-still-image-quantizer-and-quality-handoff.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C489",
+        "file": "2258-avcam-still-image-quantizer-and-quality-handoff.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2260": [
       {
         "area": "qemu-a6400",
@@ -24358,6 +24376,10 @@
       "qemu-a6400"
     ],
     "2257-avcam-metering-state-and-record-initialization.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2258-avcam-still-image-quantizer-and-quality-handoff.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
