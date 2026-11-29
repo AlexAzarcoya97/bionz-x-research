@@ -812,7 +812,8 @@
         "C91",
         "C93",
         "C96",
-        "C186"
+        "C186",
+        "C192"
       ],
       "inactive_claims": []
     },
@@ -853,7 +854,8 @@
         "C154",
         "C168",
         "C189",
-        "C190"
+        "C190",
+        "C191"
       ],
       "inactive_claims": []
     },
@@ -985,7 +987,8 @@
         "C169",
         "C175",
         "C182",
-        "C184"
+        "C184",
+        "C193"
       ],
       "inactive_claims": []
     },
@@ -2396,7 +2399,10 @@
         "C302",
         "C304",
         "C307",
-        "C308"
+        "C308",
+        "C309",
+        "C310",
+        "C311"
       ],
       "inactive_claims": [
         "R06",
@@ -16313,6 +16319,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2078": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C191",
+        "file": "2078-avcam-astra-distortion-entry-and-selector.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C309",
+        "file": "2078-avcam-astra-distortion-entry-and-selector.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2079": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C192",
+        "file": "2079-avcam-yc-table-coordinate-coefficient-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C310",
+        "file": "2079-avcam-yc-table-coordinate-coefficient-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2080": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C193",
+        "file": "2080-avcam-panorama-score-saturation-and-mask-exclusion.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C311",
+        "file": "2080-avcam-panorama-score-saturation-and-mask-exclusion.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20722,6 +20776,18 @@
       "qemu-a6400"
     ],
     "2077-avcam-distortion-fallback-object-iteration.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2078-avcam-astra-distortion-entry-and-selector.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2079-avcam-yc-table-coordinate-coefficient-interpolation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2080-avcam-panorama-score-saturation-and-mask-exclusion.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

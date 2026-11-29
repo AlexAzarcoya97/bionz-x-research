@@ -403,6 +403,9 @@ records = [
   "E2073",
   "E2076",
   "E2077",
+  "E2078",
+  "E2079",
+  "E2080",
 ]
 
 [[entity]]
@@ -2692,6 +2695,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock distortion fallback returns zero for an empty object record. An occupied record reaches the first object method selection after resolving its object and table pointer."
 evidence = ["E2077"]
+
+[[claim]]
+id = "C309"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The Astra distortion entry reports its source and routine label, returns on disabled or zero-count empty-list inputs and passes the selector byte to its original geometry lookup on enabled records."
+evidence = ["E2078"]
+
+[[claim]]
+id = "C310"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "An original YC coefficient routine translates encoded coordinates through a stock table and interpolates the output. The replay exercises all low-byte inputs in each position and checks the caller-visible stack argument."
+evidence = ["E2079"]
+
+[[claim]]
+id = "C311"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original panorama traversal accepts positive rounded origins in bounded fixtures and excludes occupied windows. Its finalized score retains 65536 and clips at signed 32-bit maximum."
+evidence = ["E2080"]
 
 [[frontier]]
 id = "F01"

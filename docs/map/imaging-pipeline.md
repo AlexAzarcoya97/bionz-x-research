@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 204 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 207 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -127,6 +127,7 @@ Current knowledge:
 - **C93** `OFFLINE` The original YC routine interpolates a five-by-three coefficient surface and applies its local copy and scale decisions. A second native window prepares capture coefficient arguments and stops at the original consumer call. ([E1956](../evidence/1956-avcam-yc-coefficient-surface-and-capture-fields.md))
 - **C96** `OFFLINE` Two original YC producers stage ten-byte requests for the same coefficient surface. Their separate five-knot and three-knot selectors return normally. Both producer replays stop at the surface call. ([E1959](../evidence/1959-avcam-yc-coefficient-request-producers.md))
 - **C186** `OFFLINE` The YC coefficient surface calls the original signed interpolator. The capture adapter passes its computed values to the original continuation. The evidence records exact prior-credit accounting and the observed return boundary. ([E2073](../evidence/2073-avcam-yc-signed-interpolation-and-capture-adapter.md))
+- **C192** `OFFLINE` An original YC coefficient routine translates encoded coordinates through a stock table and interpolates the output. The replay exercises all low-byte inputs in each position and checks the caller-visible stack argument. ([E2079](../evidence/2079-avcam-yc-table-coordinate-coefficient-interpolation.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -166,6 +167,7 @@ Current knowledge:
 - **C168** `OFFLINE` The original formatter renders the supplied fill result as eight hexadecimal digits. Both JPG and Rcrt wrappers separately generate a native rectangle-rejection result and format it before the first allocation request. ([E2055](../evidence/2055-avcam-still-fill-result-and-rejection-text.md))
 - **C189** `OFFLINE` The object-frame distortion fallback completes seven geometry-record copies. A separate original saver copies four halfwords into its destination record and then sets a marker byte. ([E2076](../evidence/2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md))
 - **C190** `OFFLINE` The stock distortion fallback returns zero for an empty object record. An occupied record reaches the first object method selection after resolving its object and table pointer. ([E2077](../evidence/2077-avcam-distortion-fallback-object-iteration.md))
+- **C191** `OFFLINE` The Astra distortion entry reports its source and routine label, returns on disabled or zero-count empty-list inputs and passes the selector byte to its original geometry lookup on enabled records. ([E2078](../evidence/2078-avcam-astra-distortion-entry-and-selector.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -279,6 +281,7 @@ Current knowledge:
 - **C175** `OFFLINE` The original paired panorama routine handles the equal-index case through its contribution accumulator. Unequal-index trials reach the first pair and the start of the subsequent processing. ([E2062](../evidence/2062-avcam-panorama-paired-contribution-coordinates.md))
 - **C182** `OFFLINE` The original panorama wrapper and paired traversal complete forward and reverse multi-row fallback runs. Verified results include endpoints, pair scores, mask updates and contribution transfers. ([E2069](../evidence/2069-avcam-panorama-row-pair-mask-computation.md))
 - **C184** `OFFLINE` The original routine selects the nearest eligible window when its sum meets the cutoff and reports zero. Otherwise it minimizes sum, then midpoint distance; an exact tie retains the first ascending candidate. ([E2071](../evidence/2071-avcam-panorama-window-winners-and-tie-breaking.md))
+- **C193** `OFFLINE` The original panorama traversal accepts positive rounded origins in bounded fixtures and excludes occupied windows. Its finalized score retains 65536 and clips at signed 32-bit maximum. ([E2080](../evidence/2080-avcam-panorama-score-saturation-and-mask-exclusion.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -444,7 +447,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (204 files)
+## Record index (207 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -653,4 +656,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2073](../evidence/2073-avcam-yc-signed-interpolation-and-capture-adapter.md) |  | YC CaptureAfterDev interpolation adapter and signed coefficient leaf |  |  |
 | [E2076](../evidence/2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md) |  | Frame distortion fallback and geometry record copy |  | \| Function \| Corrected size \| Native result \| / Two original extractions reproduced receipt SHA-256 `a54cdd98708cfe419da22b31c1088b1a4249122a2ac6e84190417506e85eaa14`. Membership checks the corrected function denominator, the stock instruction and table identities and |
 | [E2077](../evidence/2077-avcam-distortion-fallback-object-iteration.md) |  | Native distortion fallback empty return and occupied object boundary |  | The corrected stock index contains an exact 200-byte S9R prologue at |
+| [E2078](../evidence/2078-avcam-astra-distortion-entry-and-selector.md) |  | Astra distortion report and empty-record return |  | The stock ILCE-6400 v2.00 ORIL image has 16,674,456 bytes at base `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index places exact 1,124-byte entry `0x63b087d8 / Save both scripts under `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Trailing references add prior-credit checks. |
+| [E2079](../evidence/2079-avcam-yc-table-coordinate-coefficient-interpolation.md) |  | YC capture coefficient conversion and interpolation |  | The corrected 58,144-function S9R index contains an 88-byte Thumb prologue at `0x6397feec`. The original E1959 capture continuation `0x639809f8` calls it at `0x63981290`. Immediately before that BL, the original loads ha / Use Capstone 5.0.7 and Unicorn 2.1.4. From the repository root, save the verifier and membership Python blocks as `verify.py` and `membership.py` in `PACKET`. Supply the two stock extractions and a corrected image-matche |
+| [E2080](../evidence/2080-avcam-panorama-score-saturation-and-mask-exclusion.md) |  | Panorama positive origins, occupancy and score limits |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

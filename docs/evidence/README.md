@@ -320,6 +320,9 @@ snapshot or its recorded test count.
 | [E2073](2073-avcam-yc-signed-interpolation-and-capture-adapter.md) | 2026-11-29 | YC CaptureAfterDev interpolation adapter and signed coefficient leaf |
 | [E2076](2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md) | 2026-11-29 | Frame distortion fallback and geometry record copy |
 | [E2077](2077-avcam-distortion-fallback-object-iteration.md) | 2026-11-29 | Native distortion fallback empty return and occupied object boundary |
+| [E2078](2078-avcam-astra-distortion-entry-and-selector.md) | 2026-11-29 | Astra distortion report and empty-record return |
+| [E2079](2079-avcam-yc-table-coordinate-coefficient-interpolation.md) | 2026-11-29 | YC capture coefficient conversion and interpolation |
+| [E2080](2080-avcam-panorama-score-saturation-and-mask-exclusion.md) | 2026-11-29 | Panorama positive origins, occupancy and score limits |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
