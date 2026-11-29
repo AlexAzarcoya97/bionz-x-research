@@ -829,7 +829,8 @@
         "C93",
         "C96",
         "C186",
-        "C192"
+        "C192",
+        "C220"
       ],
       "inactive_claims": []
     },
@@ -2452,7 +2453,8 @@
         "C334",
         "C335",
         "C336",
-        "C337"
+        "C337",
+        "C338"
       ],
       "inactive_claims": [
         "R06",
@@ -16723,6 +16725,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2107": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C220",
+        "file": "2107-avcam-yc-shading-coefficient-bank-lookups.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C338",
+        "file": "2107-avcam-yc-shading-coefficient-bank-lookups.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21234,6 +21252,10 @@
       "qemu-a6400"
     ],
     "2106-avcam-rectangle-history-and-group-geometry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2107-avcam-yc-shading-coefficient-bank-lookups.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

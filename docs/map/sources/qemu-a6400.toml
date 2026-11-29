@@ -433,6 +433,7 @@ records = [
   "E2104",
   "E2105",
   "E2106",
+  "E2107",
 ]
 
 [[entity]]
@@ -2932,6 +2933,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original rectangle-history routine fills a 16-sample window with the oldest populated extent, averages and quantizes its dimensions, and recenters and clips the latest rectangle."
 evidence = ["E2106"]
+
+[[claim]]
+id = "C338"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original YC helpers select between four or six coefficient banks, returning zero or 4096 when a selected bank is absent. Their index calculation and exact halfword reads are verified."
+evidence = ["E2107"]
 
 [[frontier]]
 id = "F01"

@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 216 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 217 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -141,6 +141,7 @@ Current knowledge:
 - **C96** `OFFLINE` Two original YC producers stage ten-byte requests for the same coefficient surface. Their separate five-knot and three-knot selectors return normally. Both producer replays stop at the surface call. ([E1959](../evidence/1959-avcam-yc-coefficient-request-producers.md))
 - **C186** `OFFLINE` The YC coefficient surface calls the original signed interpolator. The capture adapter passes its computed values to the original continuation. The evidence records exact prior-credit accounting and the observed return boundary. ([E2073](../evidence/2073-avcam-yc-signed-interpolation-and-capture-adapter.md))
 - **C192** `OFFLINE` An original YC coefficient routine translates encoded coordinates through a stock table and interpolates the output. The replay exercises all low-byte inputs in each position and checks the caller-visible stack argument. ([E2079](../evidence/2079-avcam-yc-table-coordinate-coefficient-interpolation.md))
+- **C220** `OFFLINE` Two original YC helpers select between four or six coefficient banks, returning zero or 4096 when a selected bank is absent. Their index calculation and exact halfword reads are verified. ([E2107](../evidence/2107-avcam-yc-shading-coefficient-bank-lookups.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -467,7 +468,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (216 files)
+## Record index (217 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -688,4 +689,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2101](../evidence/2101-avcam-square-geometry-adapters-and-knot-interpolation.md) |  | Rectangle side selection, centering and paired publication |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns these three exact starts to S9R. / Save both scripts under `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Optional trailing revisions add prior-credit checks. |
 | [E2104](../evidence/2104-avcam-table-driven-photographic-coefficient-correction.md) |  | Table-driven photographic coefficient correction and fallback status |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns one 88-byte prologue at `0x63b47c58` to S9R. E20 / Save both Python blocks in `PACKET`. Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Supply the two independent stock extractions and the corrected image-matched SQLite index. The membership script default |
 | [E2106](../evidence/2106-avcam-rectangle-history-and-group-geometry.md) |  | Populated rectangle-history extent and recentering |  | The stock ILCE-6400 v2.00 ORIL has 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns exact 366-byte entry `0x63da3106` to S9R. Both  / Save both scripts together in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. The second trailing membership revision is optional. |
+| [E2107](../evidence/2107-avcam-yc-shading-coefficient-bank-lookups.md) |  | YC lens-shading coefficient bank lookups |  | The stock ILCE-6400 v2.00 ORIL has 16,674,456 bytes at `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns exact S9R prologues `0x63984c78` (136 bytes) / Save the two scripts under `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Trailing baseline revisions are optional. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
