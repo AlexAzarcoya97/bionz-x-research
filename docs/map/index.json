@@ -2889,7 +2889,29 @@
         "0x034323A4",
         "0x63770DF0",
         "rear-controls",
-        "/proc/udm/input"
+        "/proc/udm/input",
+        "first-boot wizard",
+        "dfe-ddr-lp",
+        "pollingWait_Denali_060",
+        "imager-thermistor",
+        "GetImagerTemperature",
+        "IDT_CAM",
+        "0x20152000",
+        "CS0/1 combination not found",
+        "dfe-dram-mr8",
+        "ERR_DMM_RET_CODE",
+        "0x646EE9C4",
+        "idt-reg-readback",
+        "0xF30317C4",
+        "0x637C6B6E",
+        "liro-kliro_80",
+        "VPH channel 51",
+        "Backup.bak",
+        "BACKUP_PICK_NEWER",
+        "Data_check",
+        "backup_suspend",
+        "UDIF: suspend start: hdmi",
+        "cxd90045-f292"
       ],
       "anchor": "qemu-a6400.md#qemu-a7m3-boot",
       "active_claims": [
@@ -2899,11 +2921,16 @@
         "C917",
         "C919",
         "C920",
-        "C921"
+        "C922",
+        "C923",
+        "C924",
+        "C925",
+        "C926"
       ],
       "inactive_claims": [
         "C916",
-        "C918"
+        "C918",
+        "C921"
       ]
     },
     "qemu.a6700-board": {
@@ -13377,7 +13404,50 @@
         "kind": "claim",
         "id": "C921",
         "file": "0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md",
+        "status": "retracted"
+      }
+    ],
+    "E0794": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C922",
+        "file": "0794-ilce-7m3-first-boot-wizard-to-shooting-screen.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0795": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C923",
+        "file": "0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C924",
+        "file": "0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md",
         "status": "open"
+      }
+    ],
+    "E0796": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C925",
+        "file": "0796-ilce-7m3-live-view-idt-register-readback.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0797": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C926",
+        "file": "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -23687,6 +23757,18 @@
       "qemu-a6400"
     ],
     "0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md": [
+      "qemu-a6400"
+    ],
+    "0794-ilce-7m3-first-boot-wizard-to-shooting-screen.md": [
+      "qemu-a6400"
+    ],
+    "0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md": [
+      "qemu-a6400"
+    ],
+    "0796-ilce-7m3-live-view-idt-register-readback.md": [
+      "qemu-a6400"
+    ],
+    "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
