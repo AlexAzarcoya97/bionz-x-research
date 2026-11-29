@@ -100,6 +100,7 @@ records = [
   "E0741",
   "E0757:dfe",
   "E5000",
+  "E5001",
   "E9105",
   "E1888",
   "E1890",
@@ -3112,5 +3113,13 @@ entities = ["img.s2c-mif-and-pqd-overlay"]
 status = "verified-offline"
 text = "Whole-image literal and MOVW/MOVT scans of ILCE-6400 2.00 av-cam.bin prove that SetINSEL (0x6378af24), SetVirtualChannel (0x6378af4c), SetMIFMode (0x6378af74), and SetMIFDrive (0x6378afec) constitute the entire MIF0 (0xF3122000) and MIF1 (0xF3123000) register interface (+0x000, +0x130, +0x138, +0x144, +0x148, +0x160). Original-code Unicorn execution verifies all four MIF routines, four CamPig/IIF descriptor initializers (0x6375af74, 0x6375afb0, 0x6375afec, 0x6375c298), the PQD 0xF3015E00 7-segment LUT packer (0x63afa39c, 0x63afa454), and six S2C parameter checkers (0x63bd9e04..0x63bd9ea0, 0x63bda4c4, 0x63bda510) at 100% instruction coverage with zero synthesized callee returns."
 evidence = ["E5000"]
+
+[[claim]]
+id = "C5001"
+entities = ["img.s2c-mif-and-pqd-overlay", "img.ydet-histogram"]
+status = "verified-offline"
+text = "The master AIF channel table at 0x63e2374c (GOT[0x645ab0bc]) maps channels 0..5 to AIF0 (0xF3002000, R0..W2 at +0x200..+0x480) and channels 6..11 to AIF1 (0xF3102000, R0..W2 at +0x200..+0x480). Original-code Unicorn replay of all 20 accessors in 0x639af9dc..0x639afe4a reproduces the live physical camera MSC and Live View words in E2291 (0x400 = 0x00000802 / 0x00010802, mode-3 +0x20 = 0xff000000, Live View run bit 31 = 0x80000000), while Ydet writers 0x63cc7f76..0x63cc7f9c, dual-instance snapshotter 0x63bb54c4..0x63bb5594, and [TRK] ring-full original logger 0x63763eb4 verify PQD0/PQD1 (0xF3015000, 0xF3115000) and nine additional S2C functions at 100% instruction coverage."
+evidence = ["E5001", "E2291"]
+
 
 
