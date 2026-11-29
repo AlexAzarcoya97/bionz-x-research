@@ -218,6 +218,7 @@ records = [
   "E1902",
   "E1903",
   "E1904",
+  "E1908",
 ]
 
 [[entity]]
@@ -1310,6 +1311,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types."
 evidence = ["E1872"]
+
+[[claim]]
+id = "C212"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ORIL resume entry ignores the r0 flag that liro.ko thread_resume passes. It records phase 4 with argument 0x106, calls the entry(main) implementation 0x635dc9f4 directly, records phase 0x14 with 0x11a and returns the second report's status with r4-r12 restored. liro.ko enters entry(pre) and entry(main) in ARM with r0=0 after checking ORIL version 4 and copying 0x344 service-table bytes to 0x635c60d8. It ignores both return values and needs r10 preserved across entry(pre). The raw header entry stores 0xff at 0xfff07d21 and branches to ARM 0xffff0000."
+evidence = ["E1908"]
 
 [[frontier]]
 id = "F01"
