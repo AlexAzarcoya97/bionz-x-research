@@ -9428,7 +9428,7 @@
         "page": "0xf7c78000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf7c780a6 is the aligned data word at 0x637f5480 in function 0x637f5344 (size 776), bytes a6 80 c7 f7 = halfwords 0x80a6 and 0xf7c7. Decoded from 0x637f5344, 0x637f547e is bne.w 0x637f55ce (40f0a680) and 0x637f5482 is bl 0x637bcd80 (c7f77dfc), so the word is the tail of that bne.w plus the head of that BL, i.e. plain code bytes. The Phase 0 load is a spurious decode: a linear decode inside function 0x637f50a4 shows ldr r5,[pc,#0x2e0] at 0x637f519c, but 0x637f519c is a literal-pool word (0x00004db8) loaded by the real ldr r3,[pc,#0xd4] at 0x637f50c4 (the pool words 0x637f5194, 0x637f5198 and 0x637f519c follow pop {r1-r7,pc} at 0x637f5192 and are loaded by ldr r6,[pc,#0xe8] at 0x637f50a8, ldr r3,[pc,#0xe4] at 0x637f50b2 and that ldr at 0x637f50c4). A raw halfword scan of the whole image for 16-bit ldr-literal and ldr.w-literal (f8df/f85f) encodings found only 0x637f519c targeting 0x637f5480. No real load of 0x637f5480 was found. Not established: whether any other code uses 0xf7c78000 as an address (not scanned beyond Phase 0 and that check).",
         "auto": {
           "domain": "9R"
         }
@@ -9599,7 +9599,7 @@
         "page": "0xf7eeb000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf7eeb153 is the aligned data word at 0x638fae78 in function 0x638fae66 (size 194), bytes 53 b1 ee f7 = halfwords 0xb153 and 0xf7ee. Decoded from 0x638fae66, 0x638fae78 is cbz r3,0x638fae90 (53b1) and 0x638fae7a is bl 0x638e91cc (eef7a7f9), so the word is a 2-byte cbz plus the head of a BL, i.e. plain code bytes. The only ldr-literal candidate found (ldr r1,[pc,#0x3f0] at 0x638faa84, function 0x638fa99c) lies in pool data after pop.w {...,pc} at 0x638faa7c, not in executed code. A raw halfword scan of the whole image for 16-bit ldr-literal and ldr.w-literal (f8df/f85f) encodings found only 0x638faa84 targeting 0x638fae78. Not established: whether any other code uses 0xf7eeb000 as an address (not scanned beyond Phase 0 and that check).",
         "auto": {
           "domain": "9R"
         }
@@ -9770,7 +9770,7 @@
         "page": "0xf7fcf000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two Phase 0 values map to this page. 0xf7fcfedf is the aligned data word at 0x6360ebbc in function 0x6360eba0 (size 72): decoded from 0x6360eba0, the BL at 0x6360ebba is bl 0x6360a97c (fbf7dffe) and the BL at 0x6360ebbe is bl 0x6360ae8c (fcf765f9), so the word is the second half of the first BL and the first half of the second. The Phase 0 ldr candidate there (ldr r0,[pc,#0x20] at 0x6360eb98, function 0x6360eb54) is the literal 0x00004808 loaded by the real ldr r3,[pc,#0x1c] at 0x6360eb7a, i.e. pool data decoded as an instruction. 0xf7fcff3d is the aligned word at 0x63b3eef8 in function 0x63b3eee8 (size 32): the BL at 0x63b3eef6 is bl 0x63cd5d74 (96f13dff) and the BL at 0x63b3eefa is bl 0x63b3b3ec (fcf777fa), so again the word is two adjacent BL halves. The candidate ldr r7,[pc,#0x160] at 0x63b3ed94 (function 0x63b3ed24) sits in data after the pop at 0x63b3ed82. The same whole-image halfword scan for ldr-literal encodings (16-bit and f8df/f85f) found only 0x6360eb98 targeting 0x6360ebbc and only 0x63b3ed94 targeting 0x63b3eef8. No real load of either word was found. Not established: whether any other code uses 0xf7fcf000 as an address (not scanned beyond Phase 0 and that check).",
         "auto": {
           "domain": "9R"
         }
@@ -10022,7 +10022,7 @@
         "page": "0xf940f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf940f005 is the aligned data word at 0x6360f6fc in function 0x6360f6d8 (size 592), bytes 05 f0 40 f9 = halfwords 0xf005 and 0xf940, which is the single BL at 0x6360f6fc, bl 0x63614980 (05f040f9), decoded from 0x6360f6d8 and preceded by bl 0x63c154f4 at 0x6360f6f8. So the value is a BL instruction, not a pool address. The Phase 0 ldr candidate (ldr r5,[pc,#0x18c] at 0x6360f56c, function 0x6360f4c8) targets 0x6360f6fc but sits at 0x6360f56c in the literal pool of function 0x6360f4c8 (size 172) after bl 0x63d8939c at 0x6360f55e and nop at 0x6360f562: 0x6360f56c holds the word 0x00884d63, loaded by the real ldr r0,[pc,#0x74] at 0x6360f4f4 (followed by add r0,pc at 0x6360f4f8). A raw halfword scan of the whole image for 16-bit ldr-literal and ldr.w-literal (f8df/f85f) encodings found only 0x6360f56c targeting 0x6360f6fc. So no real load of 0x6360f6fc was found. Not established: whether any other code uses 0xf940f000 as an address (not scanned beyond Phase 0 and that check).",
         "auto": {
           "domain": "9R"
         }
@@ -10157,7 +10157,7 @@
         "page": "0xf9937000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf9937002 is the aligned data word at 0x63be80bc in function 0x63be7c64 (size 2084), bytes 02 70 93 f9 = halfwords 0x7002 and 0xf993. Decoded from 0x63be7c64, 0x63be80bc is strb r2,[r0] (0270) and 0x63be80be is ldrsb.w r2,[r3,#0x45], inside a run of ldrh.w/ldrsb.w/strb field-copy code, so the word is code bytes. The Phase 0 ldr candidate is ldr r1,[pc,#0x270] at 0x63be7e48 (lit 0x63be80bc), which follows bx lr at 0x63be7e3c and nop at 0x63be7e3e in a pool-data gap (real code resumes at 0x63be7e4c with ldr r3,[pc,#0x38]), so it is a pool-data decode, not a load (the pool word 0x63be7e48 holds 0x0000499c and is loaded by the real ldr r2,[pc,#0x20] at 0x63be7e26). A raw halfword scan of the whole image for 16-bit ldr-literal and ldr.w-literal (f8df/f85f) encodings found only 0x63be7e48 targeting 0x63be80bc and none targeting 0x63be8104, 0x63be814c, 0x63be818c or 0x63be8468. Other aligned 0xf9937002 words in the same function (0x63be80bc, 0x63be8104, 0x63be814c, 0x63be818c, 0x63be8468, plus 2-aligned hits at 0x63be7ffa, 0x63be8036, 0x63be8076 and 0x63be8426) are the only further hits of the byte pattern 02 70 93 f9 in a raw byte search of the whole image; they were not individually decoded. Not established: whether any other code uses 0xf9937000 as an address (not scanned beyond Phase 0 and the byte search).",
         "auto": {
           "domain": "9R"
         }
