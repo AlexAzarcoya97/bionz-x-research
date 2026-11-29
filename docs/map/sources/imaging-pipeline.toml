@@ -3287,6 +3287,8 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "The original color calibration helper adds a half-divisor bias before signed division and returns the low halfword. The caller conditionally uses it to quantize a sample in increments of 100."
 evidence = ["E2373"]
+
+[[claim]]
 id = "C489"
 entities = ["img.frame-geometry"]
 status = "verified-offline"

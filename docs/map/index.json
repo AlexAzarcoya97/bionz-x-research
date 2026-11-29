@@ -1100,7 +1100,9 @@
         "C460",
         "C463",
         "C465",
-        "C479"
+        "C479",
+        "C489",
+        "C490"
       ],
       "inactive_claims": []
     },
@@ -2581,6 +2583,7 @@
         "C4004",
         "C137",
         "C4001",
+        "C4005",
         "C138",
         "C139",
         "C212",
@@ -3047,6 +3050,8 @@
         "C602",
         "C603",
         "C604",
+        "C606",
+        "C607",
         "C7000",
         "C6000",
         "C7001",
@@ -3061,7 +3066,12 @@
         "C7007",
         "C7008",
         "C7009",
-        "C6004"
+        "C6004",
+        "C7010",
+        "C7011",
+        "C7012",
+        "C7013",
+        "C7014"
       ],
       "inactive_claims": [
         "R06",
@@ -15108,6 +15118,13 @@
         "id": "C48",
         "file": "1882-avcam-indirect-call-edges-and-missed-function-starts.md",
         "status": "inference"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7010",
+        "file": "1882-avcam-indirect-call-edges-and-missed-function-starts.md",
+        "status": "verified-offline"
       }
     ],
     "E1883": [
@@ -21835,6 +21852,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2375": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C489",
+        "file": "2375-avcam-astra-image-size-caches.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C606",
+        "file": "2375-avcam-astra-image-size-caches.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2376": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C490",
+        "file": "2376-avcam-astra-image-size-presets-and-geometry-calls.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C607",
+        "file": "2376-avcam-astra-image-size-presets-and-geometry-calls.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -21845,6 +21894,13 @@
       }
     ],
     "E2702": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "2702-avcam-panorama-callback-full-replay.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -21908,6 +21964,13 @@
       }
     ],
     "E2715": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "2715-avcam-system-exectime-and-reclevel-console-handlers.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -22074,6 +22137,13 @@
         "id": "C3002",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E4000": [
@@ -22090,6 +22160,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4001",
+        "file": "4001-avcam-s2a-statecache-and-located-tags-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
         "file": "4001-avcam-s2a-statecache-and-located-tags-replay.md",
         "status": "verified-offline"
       }
@@ -22125,6 +22202,15 @@
         "kind": "claim",
         "id": "C4004",
         "file": "4004-avcam-s2b-noncyc-tables-and-setter-bank-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4005": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "4005-avcam-s2a-liro-linked-tags-and-statecache-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -22272,6 +22358,13 @@
         "id": "C7009",
         "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7010",
+        "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
+        "status": "verified-offline"
       }
     ],
     "E7002": [
@@ -22385,6 +22478,100 @@
         "kind": "claim",
         "id": "C7009",
         "file": "7009-avcam-call-dag-function-contracts-batch-7.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7010": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7010",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7011",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7012",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7013",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7014",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7011": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7011",
+        "file": "7011-avcam-call-dag-function-contracts-batch-9.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7012",
+        "file": "7011-avcam-call-dag-function-contracts-batch-9.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7012": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7012",
+        "file": "7012-avcam-call-dag-function-contracts-batch-10.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7013",
+        "file": "7012-avcam-call-dag-function-contracts-batch-10.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7013": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7013",
+        "file": "7013-avcam-call-dag-function-contracts-batch-11.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7014",
+        "file": "7013-avcam-call-dag-function-contracts-batch-11.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7014": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7014",
+        "file": "7014-avcam-call-dag-function-contracts-batch-12.md",
         "status": "verified-offline"
       }
     ],
@@ -28089,6 +28276,14 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "2375-avcam-astra-image-size-caches.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2376-avcam-astra-image-size-presets-and-geometry-calls.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [
       "qemu-a6400"
     ],
@@ -28191,6 +28386,9 @@
     "4004-avcam-s2b-noncyc-tables-and-setter-bank-replay.md": [
       "qemu-a6400"
     ],
+    "4005-avcam-s2a-liro-linked-tags-and-statecache-closure.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -28243,6 +28441,21 @@
       "qemu-a6400"
     ],
     "7009-avcam-call-dag-function-contracts-batch-7.md": [
+      "qemu-a6400"
+    ],
+    "7010-avcam-scale-engine-v2-and-batch-8.md": [
+      "qemu-a6400"
+    ],
+    "7011-avcam-call-dag-function-contracts-batch-9.md": [
+      "qemu-a6400"
+    ],
+    "7012-avcam-call-dag-function-contracts-batch-10.md": [
+      "qemu-a6400"
+    ],
+    "7013-avcam-call-dag-function-contracts-batch-11.md": [
+      "qemu-a6400"
+    ],
+    "7014-avcam-call-dag-function-contracts-batch-12.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

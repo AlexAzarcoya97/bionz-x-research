@@ -5207,6 +5207,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original color calibration helper adds a half-divisor bias before signed division and returns the low halfword. The caller conditionally uses it to quantize a sample in increments of 100."
 evidence = ["E2373"]
+
+[[claim]]
 id = "C606"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -5462,6 +5464,8 @@ status = "verified-offline"
 text = "Whole-image MOVT scans (0 hits across 0xF240/0xF380/0xF381/0xF385/0xF388/0xF390/0xF391/0xF395/0xF398) and bounded Unicorn 2.1.4 original-code replays (zero synthesized callee returns) close all 22 Shard 2F MMIO pages to SPEC_READY (22/22 = 100%): 0xF2405000 (all 15 pure-MMIO SIO leaves 0x63a5b6ec..0x63a5baaa across channels 0..4), 0xF3800000/0xF3900000 & 0xF3801000/0xF3901000 (5-channel AIF units 0/1 and 21-setter two-unit block), 0xF3802000/0xF388C000/0xF388D000/0xF388E000 (pbl_dce units 4, 5, 10 and pbl_dcd unit 2), 0xF3810000..0xF3917000 (SPICA units 0/1 2D Q11 cubic bivariate polynomial engine and AIF windows 0x33..0x38), 0xF3850000..0xF3951000 (all 64 APL sub-functions in 0x63751294..0x63751ff4 plus 0x6374f904), and 0xF3880000/0xF3881000/0xF3980000 (RC0/RC2 HV/H/V constructors 0x63e2ea84..0x63e2ecc4 and AIF ch 25..28 matching live-camera Live View diffs in E2291), promoting 13 2F functions to SPEC_READY and 0x637570ec to DECOMPILED."
 evidence = ["E6004", "E6003", "E2291", "E1843", "E0775", "E0728", "E0618", "E0526:qemu"]
 
+
+[[claim]]
 id = "C7010"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
