@@ -131,6 +131,34 @@ class QemuDfeDramModeRegisterTests(unittest.TestCase):
             self.assertIn(message, result.stderr)
 
 
+@unittest.skipUnless(NATIVE_AVAILABLE, 'Optional WSL/Linux sony-a6400 QEMU build absent')
+class QemuIdtRegisterReadbackTests(unittest.TestCase):
+    """idt-reg-readback: write-only RCRAW/IDT words read back (ILCE-7M3 av-cam 0x63B3EB4E)."""
+    start_qtest = test_qemu_liveview.QemuLiveViewPipelineTests.start_qtest
+    _stop_proc = test_qemu_liveview.QemuLiveViewPipelineTests._stop_proc
+    qtest = test_qemu_liveview.QemuLiveViewPipelineTests.qtest
+
+    PAGE = 0xF3030000
+    WRITE_ONLY = PAGE + 0x17C4   # a6400 rule: write-only 0x16796000, reads 0
+    READ_AFTER_WRITE = PAGE + 0x17C0
+    NEVER_WRITTEN = PAGE + 0x0000  # a6400 rule: read, never written
+
+    def readback(self, machine):
+        proc, _ = self.start_qtest(machine)
+        pending = [b'']
+        self.qtest(proc, pending, f'writel {self.WRITE_ONLY:#x} 0x16796000')
+        self.qtest(proc, pending, f'writel {self.READ_AFTER_WRITE:#x} 0xfe413e80')
+        return [self.qtest(proc, pending, f'readl {address:#x}')
+                for address in (self.WRITE_ONLY, self.READ_AFTER_WRITE, self.NEVER_WRITTEN)]
+
+    def test_option_returns_written_words(self):
+        self.assertEqual(self.readback('sony-a7m3,idt-reg-readback=on'),
+                         [0x16796000, 0xFE413E80, 0])
+
+    def test_default_keeps_a6400_zero_reply(self):
+        self.assertEqual(self.readback('sony-a7m3'), [0, 0xFE413E80, 0])
+
+
 class RunShIdtCamGateTests(unittest.TestCase):
     RUN_SH = PROJECT_ROOT / 'emulators/qemu-a6400/run.sh'
     A7M3_AVCAM = 'e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7'
@@ -157,6 +185,8 @@ class RunShIdtCamGateTests(unittest.TestCase):
                       '    MACHINE="$MACHINE,imager-thermistor=on"', text)
         self.assertIn('if [ -n "${DFE_DRAM_MR8:-}" ]; then\n'
                       '    MACHINE="$MACHINE,dfe-dram-mr8=$DFE_DRAM_MR8"', text)
+        self.assertIn('if [ "${IDT_REG_READBACK:-0}" = 1 ]; then\n'
+                      '    MACHINE="$MACHINE,idt-reg-readback=on"', text)
 
 
 if __name__ == '__main__':
