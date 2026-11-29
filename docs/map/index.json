@@ -1994,7 +1994,8 @@
         "C12",
         "C13",
         "C14",
-        "C15"
+        "C15",
+        "C24"
       ],
       "inactive_claims": []
     },
@@ -21308,6 +21309,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C24",
+        "file": "external-wifisync-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C25",
@@ -25897,6 +25905,9 @@
       "platform-multidevice"
     ],
     "external-open-gate-retail-200/README.md": [
+      "mods"
+    ],
+    "external-wifisync-retail-200/README.md": [
       "mods"
     ],
     "external-zve10-menu/README.md": [

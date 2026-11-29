@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu.
 - **Evidence span:** see record index; last reviewed 2026-11-27.
-- **Deep review:** 0 of 22 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 23 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -96,6 +96,7 @@ Current knowledge:
 - **C13** `OFFLINE` The WiFiSync SMOD v2 mod builds as a 29,672-byte RLC1 mod with one 12-byte ConPutWriteStill hook whose original bytes equal the pinned ILCE-6400 libmpr.so, and a 311,296-byte bss. ([E0698](../evidence/0698-wifisync-camera-side-mod.md))
 - **C14** `OFFLINE` Sony's read-only Fsys contract was re-verified by disassembly: Fsys_Open read is flag bit 0, Fsys_Stat returns a 64-bit size at offset 0, and the mod identity-checks size, first-4-KiB FNV and function prologues before any read. ([E0698](../evidence/0698-wifisync-camera-side-mod.md))
 - **C15** `OPEN` The 5 GHz SoftAP (bcmdhd + wpa_supplicant AP mode + dhcpd) and the on-camera Fsys reads have not been run on a physical camera; the Phase 1/2 gates remain open. ([E0698](../evidence/0698-wifisync-camera-side-mod.md))
+- **C24** `OFFLINE` An ilce_6400_8257 target builds WiFiSync for the public-updater ILCE-6400 2.00 build (8.2.5.7): the libmpr.so/libInfraFsys.so size and first-4-KiB FNV pins and the ConPutWriteStill hook (libmpr.so +0x008791A4, same 12 original bytes) were re-read from the updater, and the six Fsys entry offsets and identity bytes equal the 8.2.6.0 pins. The default package is byte-identical before and after the change; the 8257 package passes the Unicorn packaging checks against the retail libmpr.so. Built offline, not run on a camera. ([README](../evidence/external-wifisync-retail-200/README.md))
 
 ### <a id="mod-rear-lcd-60fps"></a>RearLcd60fps
 
@@ -140,7 +141,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (29 files)
+## Record index (30 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -164,6 +165,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) | 2026-11-26 | Sony ILCE-7C (a7C) QEMU board, hostwin transfers, and Mod Loader v2 port |  |  |
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
 | [README.md](../evidence/external-open-gate-retail-200/README.md) | 2026-11-28 | External receipt: Open Gate 3:2 on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
+| [README.md](../evidence/external-wifisync-retail-200/README.md) | 2026-11-29 | External receipt: WiFiSync build-specific values on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-zve10-menu/README.md) | 2026-11-21 | External ZV-E10 QEMU adapted-menu receipt |  | \| Input \| UART commands injected native function events. Vertical wire labels required correction; after-draw state was awaited after consumption. This is not physical button/ADC/FRONT emulation. \| / This comparison does not supersede the upstream a6400 results in |
 | [acceptance-receipt.json](../evidence/external-zve10-menu/acceptance-receipt.json) |  | attachment |  |  |
 | [english-menu-page2.png](../evidence/external-zve10-menu/english-menu-page2.png) |  | attachment |  |  |
