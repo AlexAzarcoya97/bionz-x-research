@@ -362,8 +362,8 @@
       {
         "tag": "CaExtStrobeMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetCaExtStrobe (0x4030) compares u32 at 0x6440808c with u8 at message+0x09 at 0x63bd71dc. Equality branches to 0x63bd71f0. With marker 1, mismatch reaches the original logger with format 0x63f7df12, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetCaExtStrobe (0x4030) compares u32 at 0x6440808c with u8 at message+0x09 at 0x63bd71dc. Equality branches to 0x63bd71f0. With marker 1, mismatch reaches the original logger with format 0x63f7df12, and old/requested in r2/r3. (E0771) The original trace-clear writer zero-extends request byte +9 into 0x6440808c. Full marker one with status equal reaches the whole-word comparison and terminal first formatted mismatch. (E2111)",
         "auto": {
           "domain": "9R"
         }
@@ -371,8 +371,8 @@
       {
         "tag": "CaExtStrobeStatus",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetCaExtStrobe (0x4030) compares u32 at 0x64408088 with u8 at message+0x08 at 0x63bd71c6. Equality branches to 0x63bd71d6. With marker 1, mismatch reaches the original logger with format 0x63f7ded4, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetCaExtStrobe (0x4030) compares u32 at 0x64408088 with u8 at message+0x08 at 0x63bd71c6. Equality branches to 0x63bd71d6. With marker 1, mismatch reaches the original logger with format 0x63f7ded4, and old/requested in r2/r3. (E0771) The original trace-clear writer zero-extends request byte +8 into 0x64408088. Full marker one checks the entire saved word and formats the original first mismatch ahead of the mode lane. (E2111)",
         "auto": {
           "domain": "9R"
         }
@@ -821,8 +821,8 @@
       {
         "tag": "ExtNdMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetExtNdMode (0x40b7) compares u32 at 0x64407e60 with u8 at message+0x08 at 0x63bd91e4. Equality branches to 0x63bd91f8. With marker 1, mismatch reaches the original logger with format 0x63f80b8f, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetExtNdMode (0x40b7) compares u32 at 0x64407e60 with u8 at message+0x08 at 0x63bd91e4. Equality branches to 0x63bd91f8. With marker 1, mismatch reaches the original logger with format 0x63f80b8f, and old/requested in r2/r3. (E0771) The original trace-clear writer zero-extends request byte +8 into 0x64407e60 and returns one. Full marker one compares the whole word against the request byte and reaches the original terminal formatted report on mismatch. (E2111)",
         "auto": {
           "domain": "9R"
         }
