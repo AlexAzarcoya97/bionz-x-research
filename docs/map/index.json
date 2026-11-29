@@ -2492,6 +2492,7 @@
         "C134",
         "C210",
         "C137",
+        "C4001",
         "C138",
         "C139",
         "C212",
@@ -13285,6 +13286,13 @@
         "id": "C47",
         "file": "0782-avcam-panorama-and-image-fill-diagnostics.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4001",
+        "file": "0782-avcam-panorama-and-image-fill-diagnostics.md",
+        "status": "verified-offline"
       }
     ],
     "E0783": [
@@ -15757,6 +15765,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C4001",
+        "file": "1968-avcam-restart-release-idt-setaf-sync-tags.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C911",
         "file": "1968-avcam-restart-release-idt-setaf-sync-tags.md",
         "status": "verified-offline"
@@ -16840,6 +16855,13 @@
       }
     ],
     "E2057": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4001",
+        "file": "2057-avcam-red-eye-and-refocus-coordinate-reports.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -20437,6 +20459,15 @@
         "kind": "claim",
         "id": "C1226",
         "file": "2726-avcam-blseq-dispatch-and-timeout-report.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4001": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4001",
+        "file": "4001-avcam-s2a-statecache-and-located-tags-replay.md",
         "status": "verified-offline"
       }
     ],
@@ -25768,6 +25799,9 @@
       "qemu-a6400"
     ],
     "2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md": [
+      "qemu-a6400"
+    ],
+    "4001-avcam-s2a-statecache-and-located-tags-replay.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
