@@ -104,6 +104,7 @@ snapshot or its recorded test count.
 | [E1968](1968-avcam-restart-release-idt-setaf-sync-tags.md) | 2026-11-29 | RESTART name mapper, gated Release print and idt_SetAF_sync validator |
 | [E1967](1967-avcam-sfr-rc-sdf-diagnostic-contracts.md) | 2026-11-29 | SFRa error helper, RC request-bit overlap logs, SDF message log and SFR not-ready check |
 | [E4000](4000-avcam-mmio-scanner-in-extent-deref-hardening.md) | 2026-11-29 | `av-cam.bin` MMIO scanner hardened with per-function in-extent pool separation and memory-dereference verification (`1,220 -> 174` genuine MMIO pages, `1,046` false positives removed across `denominators.json` and shards) |
+| [E4002](4002-avcam-s1c-dmac-fill-mmio-and-leaf-contracts.md) | 2026-11-29 | `av-cam.bin` Shard `1C` complete hardware MMIO contracts (`0xf0102000`, `0xf0103000`, `0xf30a1000`, `0xf30ad000` -> `SPEC_READY`) and 9 pure leaf functions (`0x6377d318`, `0x637acadc`, `0x63979b36`, `0x63a10ae6`, `0x63a53b08`, `0x63ad3b6e`, `0x63b868d2`, `0x63bbe93e`, `0x63bc0d8c` -> `SPEC_READY`) |
 | [E1932](1932-avcam-9r-mmio-pages.md) | 2026-11-29 | `av-cam.bin` Shard 9R MMIO Pages (`0xf1000000`, `0xf50a/b/c0000`, `0xf7ffxxxx`, `0xf44fxxxx`) |
 | [E1933](1933-avcam-9r-jpeg-ctrl-iml-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R: `CTRLIF` / `CTRLJPGDEC` / `CTRLJPGENC` / `CdDummyAvCtrlMemoryManager` / `DISCARDCTRL` / `CUT` / `IMLCMNSTATE` / `IMLDMACAPI` Tags Located |
 | [E1934](1934-avcam-reference-exposure-codes.md) | 2026-11-29 | Four reference-based exposure conversions |

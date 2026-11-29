@@ -2390,6 +2390,7 @@
         "C13",
         "C24",
         "C203",
+        "C4002",
         "C215",
         "C908"
       ],
@@ -2550,6 +2551,7 @@
         "C134",
         "C210",
         "C4000",
+        "C4002",
         "C137",
         "C4001",
         "C138",
@@ -15188,6 +15190,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C4002",
+        "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C211",
         "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
         "status": "verified-offline"
@@ -15331,6 +15340,13 @@
       }
     ],
     "E1917": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4002",
+        "file": "1917-avcam-pbl-dmac-runtime-driver-contract.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -20320,6 +20336,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C4002",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C908",
         "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
         "status": "verified-offline"
@@ -21351,6 +21374,15 @@
         "kind": "claim",
         "id": "C4001",
         "file": "4001-avcam-s2a-statecache-and-located-tags-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4002": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4002",
+        "file": "4002-avcam-s1c-dmac-fill-mmio-and-leaf-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -26953,6 +26985,9 @@
       "qemu-a6400"
     ],
     "4001-avcam-s2a-statecache-and-located-tags-replay.md": [
+      "qemu-a6400"
+    ],
+    "4002-avcam-s1c-dmac-fill-mmio-and-leaf-contracts.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
