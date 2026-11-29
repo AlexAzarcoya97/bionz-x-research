@@ -471,6 +471,8 @@ records = [
   "E2145",
   "E2143",
   "E2144",
+  "E2147",
+  "E2148",
 ]
 
 [[entity]]
@@ -3236,6 +3238,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The iris filename builder can concatenate two independent labels. Four prepared keys select Mon, Scan, Lock or Cap. Mode-byte values 3 through 6 separately select the four lowercase bracketed labels."
 evidence = ["E2144"]
+
+[[claim]]
+id = "C378"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original routines publish coefficient-limit bits while preserving unrelated seed bits. A third initializes the mode-four coefficient record. The original reads, writes and returns are verified."
+evidence = ["E2147"]
+
+[[claim]]
+id = "C379"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original coordinate-pair preparation reproduces inactive, cached and scaled shape paths. Its sibling verifies when a cached reference is published and which mode changes the local latch."
+evidence = ["E2148"]
 
 [[frontier]]
 id = "F01"

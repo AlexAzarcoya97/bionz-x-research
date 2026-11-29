@@ -766,7 +766,8 @@
         "C244",
         "C252",
         "C254",
-        "C258"
+        "C258",
+        "C260"
       ],
       "inactive_claims": []
     },
@@ -901,7 +902,8 @@
         "C245",
         "C249",
         "C253",
-        "C255"
+        "C255",
+        "C261"
       ],
       "inactive_claims": []
     },
@@ -2514,7 +2516,9 @@
         "C373",
         "C376",
         "C374",
-        "C375"
+        "C375",
+        "C378",
+        "C379"
       ],
       "inactive_claims": [
         "R06",
@@ -17304,6 +17308,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2147": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C260",
+        "file": "2147-avcam-coefficient-limit-flags-and-mode-four-record.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C378",
+        "file": "2147-avcam-coefficient-limit-flags-and-mode-four-record.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2148": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C261",
+        "file": "2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C379",
+        "file": "2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21947,6 +21983,14 @@
       "qemu-a6400"
     ],
     "2145-avcam-color-dot-product-and-two-q12-ratios.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2147-avcam-coefficient-limit-flags-and-mode-four-record.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
