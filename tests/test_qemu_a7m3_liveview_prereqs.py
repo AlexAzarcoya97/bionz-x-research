@@ -1,0 +1,127 @@
+"""ILCE-7M3 live-view prerequisites: DFE DDR low power, imager thermistor, IDT_CAM (E0795).
+
+Replays the ILCE-7M3 4.04 av-cam sequence at 0x637A75B8: it writes a
+low-power command to the Cadence Denali controller at 0xFC01C060 and
+pollingWait_Denali_060 (0x637A68C4) waits for bits 21:16 to report the
+matching state (0x066 -> 0x24, 0x16E -> 0x33).  The C_Imager temperature
+getter 0x635C9F30 reads ADC unit 0 channel 1 (0xF2406018) as an NTC divider
+and fails at full scale.  Also checks that run.sh admits the ILCE-7M3 4.04
+av-cam and kernel for IDT_CAM.
+"""
+
+import subprocess
+import unittest
+
+from tests.test_qemu_emmc import NATIVE_AVAILABLE, QEMU
+from tests import test_qemu_liveview
+from project_paths import PROJECT_ROOT
+
+DENALI = 0xFC01C000
+LP = DENALI + 0x060
+INT_STATUS = DENALI + 0x0E8
+STATE_MASK = 0x003F0000
+FULL = 'sony-a7m3,dfe-ddr-ready=on,dfe-ddr-lp=on'
+
+
+@unittest.skipUnless(NATIVE_AVAILABLE, 'Optional WSL/Linux sony-a6400 QEMU build absent')
+class QemuDfeDdrLowPowerTests(unittest.TestCase):
+    start_qtest = test_qemu_liveview.QemuLiveViewPipelineTests.start_qtest
+    _stop_proc = test_qemu_liveview.QemuLiveViewPipelineTests._stop_proc
+    qtest = test_qemu_liveview.QemuLiveViewPipelineTests.qtest
+
+    def command(self, machine, value):
+        proc, _ = self.start_qtest(machine)
+        pending = [b'']
+        self.qtest(proc, pending, f'writel {LP:#x} {value:#x}')
+        return proc, pending, self.qtest(proc, pending, f'readl {LP:#x}')
+
+    def test_firmware_commands_report_their_state(self):
+        # av-cam 0x637A75EE: +0x060 = 0x066, then wait for state 0x24 (id 1).
+        _, _, value = self.command(FULL, 0x066)
+        self.assertEqual(value & STATE_MASK, 0x240000)
+        self.assertEqual(value & 0x1FF, 0x066)
+        # av-cam 0x637A75DC: +0x060 = 0x16E, then wait for state 0x33 (id 0).
+        proc, pending, value = self.command(FULL, 0x16E)
+        self.assertEqual(value & STATE_MASK, 0x330000)
+        self.assertEqual(value & 0x1FF, 0x16E)
+        # The existing dfe-ddr-ready INT_STATUS contract is unchanged.
+        self.assertEqual(self.qtest(proc, pending, f'readl {INT_STATUS:#x}') & 0x00010008,
+                         0x00010008)
+
+    def test_other_values_are_plain_storage(self):
+        _, _, value = self.command(FULL, 0x055)
+        self.assertEqual(value, 0x055)
+
+    def test_ready_without_lp_keeps_plain_storage(self):
+        _, _, value = self.command('sony-a7m3,dfe-ddr-ready=on', 0x066)
+        self.assertEqual(value, 0x066)
+
+    def test_lp_requires_ready(self):
+        result = subprocess.run(
+            [str(QEMU), '-M', 'sony-a7m3,dfe-ddr-lp=on', '-accel', 'qtest',
+             '-display', 'none', '-monitor', 'none', '-serial', 'none',
+             '-net', 'none', '-qtest', 'stdio'],
+            input=b'', capture_output=True, timeout=20)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b'dfe-ddr-lp=on requires dfe-ddr-ready=on', result.stderr)
+
+
+@unittest.skipUnless(NATIVE_AVAILABLE, 'Optional WSL/Linux sony-a6400 QEMU build absent')
+class QemuImagerThermistorTests(unittest.TestCase):
+    start_qtest = test_qemu_liveview.QemuLiveViewPipelineTests.start_qtest
+    _stop_proc = test_qemu_liveview.QemuLiveViewPipelineTests._stop_proc
+    qtest = test_qemu_liveview.QemuLiveViewPipelineTests.qtest
+
+    @staticmethod
+    def celsius(adc):
+        """The firmware's own conversion at 0x635C9F30 (constants from its pool)."""
+        import math
+        v = 3.1 * adc / 1023.0
+        r = 4700.0 * v / (3.1 - v)
+        return 1.0 / (1.0 / 298.15 + math.log(r / 10000.0) / 3380.0) - 273.15
+
+    def read_channels(self, machine):
+        proc, _ = self.start_qtest(machine)
+        pending = [b'']
+        return [self.qtest(proc, pending, f'readl {0xF2406014 + 4 * ch:#x}') & 0x3FF
+                for ch in range(12)]
+
+    def test_option_sets_unit0_channel1_to_25c(self):
+        values = self.read_channels('sony-a7m3,imager-thermistor=on')
+        self.assertEqual(values[1], 696)
+        self.assertAlmostEqual(self.celsius(values[1]), 25.0, delta=0.1)
+        # Every other unit-0 channel keeps the released / full-scale level.
+        self.assertEqual([v for i, v in enumerate(values) if i != 1], [1023] * 11)
+
+    def test_default_machine_keeps_full_scale(self):
+        self.assertEqual(self.read_channels('sony-a7m3'), [1023] * 12)
+
+
+class RunShIdtCamGateTests(unittest.TestCase):
+    RUN_SH = PROJECT_ROOT / 'emulators/qemu-a6400/run.sh'
+    A7M3_AVCAM = 'e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7'
+    A7M3_IMAGE = '175df4fc47ddf51c1677cb71066e76552c62cfbe0df1ea5fe752589098a06f4d'
+    IDT_CAM = 'd21e2c0b6b87f49f70ccf451781093037db8093b5a378587ec0029a16dcaef92'
+
+    def test_ilce_7m3_pair_is_admitted_and_idt_hash_is_unchanged(self):
+        text = self.RUN_SH.read_text(encoding='utf-8')
+        start = text.index('IDT_BOOT=()')
+        gate = text[start:text.index('SD=()', start)]
+        self.assertIn(f'{self.A7M3_AVCAM} "$AVCAM"', gate)
+        self.assertIn(f'{self.A7M3_IMAGE} "$D/nflasha3-Image"', gate)
+        # The pair is checked together, inside the packaged/prepared branch.
+        self.assertLess(gate.index(self.A7M3_AVCAM), gate.index(self.A7M3_IMAGE))
+        self.assertIn('if [ "$PREPARED" = 1 ] || [ "$PACKAGED" = 1 ]', gate)
+        self.assertIn(f'{self.IDT_CAM} "$IDT_CAM"', gate)
+        self.assertIn('[ "$(file_size "$IDT_CAM")" != 176528 ]', gate)
+
+    def test_dfe_ddr_lp_maps_to_machine_option(self):
+        text = self.RUN_SH.read_text(encoding='utf-8')
+        self.assertIn('if [ "${DFE_DDR_LP:-0}" = 1 ]; then\n'
+                      '    MACHINE="$MACHINE,dfe-ddr-lp=on"', text)
+        self.assertIn('if [ "${IMAGER_THERMISTOR:-0}" = 1 ]; then\n'
+                      '    MACHINE="$MACHINE,imager-thermistor=on"', text)
+
+
+if __name__ == '__main__':
+    unittest.main()
