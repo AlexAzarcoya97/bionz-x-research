@@ -44,6 +44,7 @@ snapshot or its recorded test count.
 | [E1926](1926-avcam-lens-lookup-and-focal-prefix.md) | 2026-11-29 | Lens lookup and focal-length label prefixes |
 | [E1927](1927-avcam-paired-image-area-records.md) | 2026-11-29 | Aspect geometry and paired image-area records |
 | [E1928](1928-avcam-scalar-photographic-setting-writes.md) | 2026-11-29 | Nine scalar photographic settings writers |
+| [E1948](1948-avcam-metering-region-selection.md) | 2026-11-29 | Metering region selection and search counts |
 | [E1965](1965-avcam-dma-cache-maintenance-and-memory-types.md) | 2026-11-29 | av-cam work-DMA cache maintenance: kernel service chain, memory types and path census |
 | [E1924](1924-avcam-photographic-setting-write-contracts.md) | 2026-11-29 | Six photographic settings write contracts |
 | [E1920](1920-avcam-tracking-color-patch-geometry.md) | 2026-11-29 | Color-patch geometry and feature parameters |

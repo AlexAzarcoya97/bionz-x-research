@@ -902,7 +902,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-fc-region-geometry",
       "active_claims": [
-        "C48"
+        "C48",
+        "C86"
       ],
       "inactive_claims": []
     },
@@ -2169,7 +2170,8 @@
         "C160",
         "C161",
         "C162",
-        "C163"
+        "C163",
+        "C178"
       ],
       "inactive_claims": [
         "R06",
@@ -14201,6 +14203,22 @@
         "status": "verified-offline"
       }
     ],
+    "E1948": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C86",
+        "file": "1948-avcam-metering-region-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C178",
+        "file": "1948-avcam-metering-region-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -18056,6 +18074,10 @@
       "qemu-a6400"
     ],
     "1933-avcam-9r-jpeg-ctrl-iml-tags.md": [
+      "qemu-a6400"
+    ],
+    "1948-avcam-metering-region-selection.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "1963-avcam-irq-delivery-contract.md": [
