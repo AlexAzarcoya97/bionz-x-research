@@ -8033,7 +8033,7 @@
         "page": "0xf4418000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf4418ad1 is the 4-byte word at 0x63bfa568, which is two Thumb instructions in the code stream: ldrh r1,[r2,#0x16] at 0x63bfa568 (bytes d1 8a) and the first halfword of orr.w r1,r1,#0x100 at 0x63bfa56a (bytes 41 f4), followed by strh r1,[r2,#0x16] at 0x63bfa56e (decoded from 0x63bfa550). The decoded 'ldr rX,[pc,#k]' that resolves to it is ldr r4,[pc,#0x130] at 0x63bfa434, which sits among data-like halfwords (movs r0,r0 at 0x63bfa42e, 0x63bfa432, 0x63bfa436, 0x63bfa43a) in a literal-pool run that Phase 0 function 0x63bfa228 (size 1324, ends 0x63bfa754) spans before real code resumes at 0x63bfa43c; it is a decode artifact of a literal-pool word, so the value is code bytes, not an address. A whole-image scan of every even halfword matching the Thumb LDR-literal encodings (16-bit T1 and 32-bit f8df/f85f forms) found no other instruction whose resolved address is this word. Not established: which, if any, real address register the surrounding code uses; the Phase 0 function start was not re-derived beyond the cited addresses.",
         "auto": {
           "domain": "9R"
         }
@@ -8204,7 +8204,7 @@
         "page": "0xf494f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf494f2f6 is the 4-byte word at 0x6366442c, which is the instruction bl 0x63d5ad58 (bytes f6 f2 94 f4), the last call of the routine at 0x6366434c after movs r3,#6 at 0x6366442a (0x63d5ad58 is a log helper). The decoded 'ldr r3,[pc,#0xf0]' at 0x63664338 that resolves to it lies in the data run between the end of the routine at 0x636642a4 (b at 0x6366432e) and the push at 0x6366434c (words at 0x63664330-0x6366434a decode as nonsense such as svc #0x2a at 0x6366433c); it is a decode artifact, so the value is code bytes, not an address. A whole-image scan of every even halfword matching the Thumb LDR-literal encodings (16-bit T1 and 32-bit f8df/f85f forms) found no other instruction whose resolved address is this word. Not established: which, if any, real address register the surrounding code uses; the Phase 0 function start was not re-derived beyond the cited addresses.",
         "auto": {
           "domain": "9R"
         }
@@ -8357,7 +8357,7 @@
         "page": "0xf5048000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf50480a1 is the 4-byte word at 0x638cd5c4, which straddles two Thumb-2 instructions: the second halfword (a1 80) of bne.w 0x638cd708 at 0x638cd5c2 and the first halfword (04 f5) of add.w r3,r4,#0x6700 at 0x638cd5c6 (decoded from the Phase 0 function start 0x638cd518). The decoded 'ldr r7,[pc,#0x3b0]' at 0x638cd210 that resolves to it follows pop {r4-r7,pc} at 0x638cd20e and precedes push.w at 0x638cd218 (function 0x638cd1e4); it is a literal-pool data word decoded as code, so the value is code bytes (an unaligned word), not an address. A whole-image scan of every even halfword matching the Thumb LDR-literal encodings (16-bit T1 and 32-bit f8df/f85f forms) found no other instruction whose resolved address is this word. Not established: which, if any, real address register the surrounding code uses; the Phase 0 function start was not re-derived beyond the cited addresses.",
         "auto": {
           "domain": "9R"
         }
@@ -8735,7 +8735,7 @@
         "page": "0xf598f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf598f21d is the 4-byte word at 0x635f79c0, which is the instruction bl 0x63c154f4 (bytes 1d f2 98 f5), the third call of the print-style stub sequence in the routine at 0x635f79a4 (ldr r0,[pc,#0x7c] at 0x635f79b8, add r0,pc at 0x635f79be; 0x63c154f4 is a stub log helper). The decoded 'ldr r0,[pc,#0x20]' at 0x635f799c that resolves to it lies between pop {r4-r6,pc} at 0x635f798a and push {r0,r1,r4,lr} at 0x635f79a4, in words that decode as nonsense (strh/lsls at 0x635f798c-0x635f7998); it is a decode artifact, so the value is code bytes, not an address. A whole-image scan of every even halfword matching the Thumb LDR-literal encodings (16-bit T1 and 32-bit f8df/f85f forms) found no other instruction whose resolved address is this word. Not established: which, if any, real address register the surrounding code uses; the Phase 0 function start was not re-derived beyond the cited addresses.",
         "auto": {
           "domain": "9R"
         }
@@ -8870,7 +8870,7 @@
         "page": "0xf606f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf606f15f is the 4-byte word at 0x637ad81c, which is the instruction bl 0x63d0d42c (bytes 5f f1 06 f6) following cbz r3,0x637ad83c at 0x637ad81a (decoded from the Phase 0 function start 0x637ad700). The decoded 'ldr r3,[pc,#0x168]' at 0x637ad6b0 that resolves to it follows pop {r4,pc} at 0x637ad6ac and nop at 0x637ad6ae and is followed by a zero halfword at 0x637ad6b6; it is a literal-pool data word decoded as code, so the value is code bytes, not an address. A whole-image scan of every even halfword matching the Thumb LDR-literal encodings (16-bit T1 and 32-bit f8df/f85f forms) found no other instruction whose resolved address is this word. Not established: which, if any, real address register the surrounding code uses; the Phase 0 function start was not re-derived beyond the cited addresses.",
         "auto": {
           "domain": "9R"
         }
