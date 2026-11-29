@@ -737,7 +737,8 @@
         "C28",
         "C32",
         "C33",
-        "C34"
+        "C34",
+        "C62"
       ],
       "inactive_claims": []
     },
@@ -781,6 +782,8 @@
         "C47",
         "C52",
         "C55",
+        "C57",
+        "C59",
         "C65"
       ],
       "inactive_claims": []
@@ -798,7 +801,8 @@
         "C37",
         "C38",
         "C39",
-        "C56"
+        "C56",
+        "C61"
       ],
       "inactive_claims": []
     },
@@ -904,7 +908,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-panorama-geometry",
       "active_claims": [
-        "C49"
+        "C49",
+        "C60"
       ],
       "inactive_claims": []
     },
@@ -947,6 +952,8 @@
       "anchor": "imaging-pipeline.md#img-aligned-rectangles",
       "active_claims": [
         "C53",
+        "C58",
+        "C63",
         "C66",
         "C67"
       ],
@@ -1957,7 +1964,8 @@
         "C12",
         "C13",
         "C24",
-        "C203"
+        "C203",
+        "C215"
       ],
       "inactive_claims": [
         "R01"
@@ -2114,6 +2122,19 @@
         "C136",
         "C134",
         "C210",
+        "C137",
+        "C138",
+        "C139",
+        "C212",
+        "C213",
+        "C211",
+        "C214",
+        "C215",
+        "C140",
+        "C141",
+        "C142",
+        "C143",
+        "C144",
         "C145",
         "C146",
         "C147",
@@ -12218,6 +12239,13 @@
         "id": "C203",
         "file": "0765-oril-header-loader-roles.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C211",
+        "file": "0765-oril-header-loader-roles.md",
+        "status": "verified-offline"
       }
     ],
     "E0766": [
@@ -13401,6 +13429,86 @@
         "status": "verified-offline"
       }
     ],
+    "E1875": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C57",
+        "file": "1875-avcam-yc-coefficient-banks-and-shading-gain.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C137",
+        "file": "1875-avcam-yc-coefficient-banks-and-shading-gain.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1876": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C58",
+        "file": "1876-avcam-copy-rectangle-extent-fields.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C138",
+        "file": "1876-avcam-copy-rectangle-extent-fields.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1877": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C59",
+        "file": "1877-avcam-movie-yc-two-knot-coefficient.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C139",
+        "file": "1877-avcam-movie-yc-two-knot-coefficient.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1878": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C60",
+        "file": "1878-avcam-panorama-report-operands.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C140",
+        "file": "1878-avcam-panorama-report-operands.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1879": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C61",
+        "file": "1879-avcam-scaling-region-coordinate-reports.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C141",
+        "file": "1879-avcam-scaling-region-coordinate-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1880": [
       {
         "area": "hardware-live",
@@ -13483,6 +13591,47 @@
         "kind": "claim",
         "id": "C49",
         "file": "1883-avcam-reverse-translation-of-camera-build-findings.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1885": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C63",
+        "file": "1885-avcam-still-picture-record-and-rescale.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C143",
+        "file": "1885-avcam-still-picture-record-and-rescale.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1886": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C144",
+        "file": "1886-avcam-trinityshot-makernote-packed-field.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1887": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C62",
+        "file": "1887-avcam-gamma-table-interpolation-helpers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C142",
+        "file": "1887-avcam-gamma-table-interpolation-helpers.md",
         "status": "verified-offline"
       }
     ],
@@ -13582,6 +13731,13 @@
         "id": "C201",
         "file": "1900-avcam-uipc-queue-and-msgpump-ring.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C213",
+        "file": "1900-avcam-uipc-queue-and-msgpump-ring.md",
+        "status": "verified-offline"
       }
     ],
     "E1901": [
@@ -13636,6 +13792,13 @@
         "id": "C202",
         "file": "1906-avcam-liro-task-sync-and-irq-delivery-abi.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C214",
+        "file": "1906-avcam-liro-task-sync-and-irq-delivery-abi.md",
+        "status": "verified-offline"
       }
     ],
     "E1907": [
@@ -13644,6 +13807,38 @@
         "kind": "claim",
         "id": "C203",
         "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C211",
+        "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C215",
+        "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1908": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C212",
+        "file": "1908-avcam-oril-resume-entry-and-boot-handshake.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1909": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C213",
+        "file": "1909-avcam-osal-uipc-queue-semantics.md",
         "status": "verified-offline"
       }
     ],
@@ -13698,6 +13893,33 @@
         "kind": "claim",
         "id": "C210",
         "file": "1915-avcam-2e-2f-tags-and-mmio-audit.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1916": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C214",
+        "file": "1916-avcam-task-semaphore-flag-service-contract.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1917": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C215",
+        "file": "1917-avcam-pbl-dmac-runtime-driver-contract.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1918": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C211",
+        "file": "1918-avcam-entry-pre-call-contract.md",
         "status": "verified-offline"
       }
     ],
@@ -17334,6 +17556,26 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "1875-avcam-yc-coefficient-banks-and-shading-gain.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1876-avcam-copy-rectangle-extent-fields.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1877-avcam-movie-yc-two-knot-coefficient.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1878-avcam-panorama-report-operands.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1879-avcam-scaling-region-coordinate-reports.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "1880-avcam-live-service-table-irq-routing-and-build-identity.md": [
       "hardware-live"
     ],
@@ -17345,6 +17587,17 @@
     ],
     "1883-avcam-reverse-translation-of-camera-build-findings.md": [
       "hardware-live"
+    ],
+    "1885-avcam-still-picture-record-and-rescale.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1886-avcam-trinityshot-makernote-packed-field.md": [
+      "qemu-a6400"
+    ],
+    "1887-avcam-gamma-table-interpolation-helpers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
     ],
     "1888-avcam-yc-reference-and-target-records.md": [
       "imaging-pipeline",
@@ -17391,6 +17644,12 @@
     "1907-avcam-work-dma-completion-and-suspend-contract.md": [
       "qemu-a6400"
     ],
+    "1908-avcam-oril-resume-entry-and-boot-handshake.md": [
+      "qemu-a6400"
+    ],
+    "1909-avcam-osal-uipc-queue-semantics.md": [
+      "qemu-a6400"
+    ],
     "1910-avcam-1a-uipc-ring-tag-and-mmio-audit.md": [
       "qemu-a6400"
     ],
@@ -17407,6 +17666,18 @@
       "qemu-a6400"
     ],
     "1915-avcam-2e-2f-tags-and-mmio-audit.md": [
+      "qemu-a6400"
+    ],
+    "1916-avcam-task-semaphore-flag-service-contract.md": [
+      "qemu-a6400"
+    ],
+    "1917-avcam-pbl-dmac-runtime-driver-contract.md": [
+      "qemu-a6400"
+    ],
+    "1918-avcam-entry-pre-call-contract.md": [
+      "qemu-a6400"
+    ],
+    "1919-avcam-2d-sfr-scalarinfra-tags-located.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
