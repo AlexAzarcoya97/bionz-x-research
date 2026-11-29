@@ -8546,7 +8546,7 @@
         "page": "0xf52df000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 ref (mmio_ref and literal_ref rows) is function 0x638c6f74 (listing decoded from its entry), where the word at 0x638c741c is a literal-pool data word (bytes 08 48 00 00 = 0x4808) that capstone mis-decodes as ldr r0,[pc,#0x20]; the literal it 'loads', 0xf52df070 at 0x638c7440, is the 4-byte encoding of a real instruction there (decoded as bl 0x63d37e9e). The word 0x4808 is genuinely loaded as a constant offset by the ldr r3,[pc,#0xe0] at 0x638c7338. A byte search of the whole image found 0xf52df070 only at 0x638c7440. Not established: any use of 0xf52df000 as an address anywhere else.",
         "auto": {
           "domain": "9R"
         }
@@ -9059,7 +9059,7 @@
         "page": "0xf671f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 ref (mmio_ref and literal_ref rows) is function 0x63665050, where the word at 0x63665070 is a literal-pool data word (bytes 3c 4b 09 00 = 0x94b3c) that capstone mis-decodes as ldr r3,[pc,#0xf0]; it is genuinely loaded as a struct offset by the ldr r4,[pc,#0x18] at 0x63665054 (used as r0+r4 at 0x6366505e). The decode-artifact 'literal' 0xf671f1b0 sits at 0x63665164, where code decodes as bl 0x63c15e4a (a real instruction in the following function). A byte search of the whole image found 0xf671f1b0 only at 0x63665164. Not established: any use of 0xf671f000 as an address anywhere else.",
         "auto": {
           "domain": "9R"
         }
@@ -9365,7 +9365,7 @@
         "page": "0xf7ae4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 ref (mmio_ref and literal_ref rows) is function 0x63b04080 (listing decoded from its entry), where the word at 0x63b040c4 is a literal-pool data word (bytes 08 48 00 00 = 0x4808) that capstone mis-decodes as ldr r0,[pc,#0x20]; it is genuinely loaded as a constant offset by the ldr r3,[pc,#0x1c] at 0x63b040a6 (used in ldr r2,[r4,r3] at 0x63b040a8). The artifact 'literal' 0xf7ae4070 at 0x63b040e8 is bytes of adjacent instructions, not a pointer; the same value also appears at 0x63b0435c, 0x63b04778 and 0x63d90ec2 (byte search; those sites were not decoded). Not established: any use of 0xf7ae4000 as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -9689,7 +9689,7 @@
         "page": "0xf7f90000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two Phase 0 refs (mmio_ref and literal_ref rows), both artifacts. (1) Function 0x63794124 (decoded from its entry): the word at 0x63794164 is a literal-pool data word (0x4974) that capstone mis-decodes as ldr r1,[pc,#0x1d0]; it is genuinely loaded as an offset by the ldr r3,[pc,#0x38] at 0x6379412a (used in ldr r3,[r5,r3] at 0x6379412e). The artifact value 0xf7f90006 sits at 0x63794338, not a loaded address. (2) Function 0x639d1b54 (decoded from its entry): the word at 0x639d1f68 is a literal-pool data word (0x574ab6) that capstone mis-decodes as ldr r2,[pc,#0x2d8]; it is genuinely loaded by the ldr r3,[pc,#0xb4] at 0x639d1eb0 followed by an add of pc. The artifact value 0xf7f90108 sits at 0x639d2244. Not established: any use of 0xf7f90000 as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -9923,7 +9923,7 @@
         "page": "0xf7ff3000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two Phase 0 refs (mmio_ref and literal_ref rows), both artifacts. (1) Function 0x63a5fba0 (a Phase 0 start at a push prologue; the instruction boundaries up to 0x63a5fc0c are the same when decoding from 0x63a5fb98, where lsls r0,r0,#0xc / ldr r3,[pc,#0x38] / add.w r0,r0,#-0xe000000 precede the push): the word at 0x63a5fc28 is a literal-pool data word (0x4eb8) that capstone mis-decodes as ldr r6,[pc,#0x2e0]; it is genuinely loaded by the ldr r1,[pc,#0x18] at 0x63a5fc0c. The artifact value 0xf7ff3501 sits at 0x63a5ff0c. (2) Function 0x63b8c0b4 (decoded from its entry): the word at 0x63b8c3d4 is a literal-pool data word (0x00a04940) that capstone mis-decodes as ldr r1,[pc,#0x100]; it is genuinely loaded by the ldr r3,[pc,#0x27c] at 0x63b8c154 followed by add r3,pc (strh r0,[r3] at 0x63b8c158). The artifact value 0xf7ff30a8 sits at 0x63b8c4d8. Not established: any use of 0xf7ff3000 as an address.",
         "auto": {
           "domain": "9R"
         }
