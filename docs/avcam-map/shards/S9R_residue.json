@@ -1253,8 +1253,8 @@
       {
         "tag": "NORMAL",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Single indexed string 0x63f49592 (\"[NORMAL]/RESTART\"; Phase 0 recorded no string_ref row), returned by unindexed prologue-less enum-to-string leaf 0x639d48e8 (0x639d48e8..0x639d490f, inside candidate 0x639d3e04's span). On r0 == 0 (cbz r0, #0x639d48f0 at 0x639d48e8), LDR r0 at 0x639d48f0 (pool 0x639d4904 = 0x00574c9c) and ADD r0, pc at 0x639d48f2 return 0x63f49592 (\"[NORMAL]/RESTART\"); on r0 == 1 (cmp r0, #1 at 0x639d48ea; bne #0x639d48f6; b #0x639d48fc), LDR/ADD 0x639d48fc/0x639d48fe (pool 0x639d490c = 0x00574ca1) returns 0x63f495a3 (\"NORMAL/[RESTART]\"); for any other r0, LDR/ADD 0x639d48f6/0x639d48f8 (pool 0x639d4908 = 0x004d4e7c) returns 0x63ea9778 (\"undefined?\"). Whole-code BL/B.W scan finds two callers, both passing u32 [entry_r1 + 0x48]: BL at 0x63658b5e in parameter dump 0x63658758 (ldr.w at 0x63658b50, dec/sfmc_dec_input_video.cpp 0x63eaa7e4) and BL at 0x639e0528 in parameter dump 0x639e0258 (ldr.w at 0x639e0520). Not established: the semantic meaning and runtime effect of the +0x48 field.",
         "auto": {
           "domain": "9R"
         }
@@ -2801,8 +2801,8 @@
       {
         "tag": "byte",
         "strings": 6,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 and Ghidra 12.1.4 BoundedThumbProcedures at base 0x635c6000. Bracketed unit suffix \"[byte]\" (6 string_tag rows across 4 distinct strings), split across two unrelated subsystems: (1) Debug-console help rows in initialized .data for the \"sstab\" / \"[SND]SystemSoundSetTable\" command entry (0x6450d8fc..0x6450d904, handler 0x6360c359): pointer 0x6450d93c -> 0x63e936ef (\" - (option) arg5:contLen [byte]\") and pointer 0x6450d948 -> 0x63e9370f (\" - (option) arg6:contFirstLen [byte]\"). (2) Work-memory allocator 0x63796200 (400 B; BL callers at 0x63794ee8, 0x637978f8 and 0x63797efa): when trace check 0x63796ee0(4) returns nonzero (0x63796338..0x6379633c), LDR/ADD 0x6379634e/0x63796350 (pool 0x637963e4) resolves 0x63ef83a4 (\"IMG:Alloc_WorkMemory End DmmSize:%d[byte] Used:%d[byte]\", 2 tag occurrences) for 0x6393ff0c at 0x63796352; when required size r4 exceeds 0x635dd850([r5+0x10]) + [r5+0x14] (cmp r4, r0; bls #0x63796384 at 0x63796364..0x63796366), LDR/ADD 0x63796372/0x63796374 (pool 0x637963ec) resolves 0x63ef83dc (\"IMG:!!!ZIT ERROR!!!:: Work Memory is shortage. GetSize:%d[byte] Request:%d[byte]\", 2 tag occurrences) for 0x6393ff0c at 0x63796376, stores u16 0x307 through sl (saved from entry r1 at 0x63796204; strh.w r2, [sl] at 0x6379637e), and skips 0x635dd7fc (0x63796388). Not established: who walks the console help table around 0x6450d8fc..0x6450d94c and the DMM pool layout behind [r5+0x10]/[r5+0x14].",
         "auto": {
           "domain": "9R"
         }
@@ -2828,8 +2828,8 @@
       {
         "tag": "calcaddr",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. SFMC audio encoder ring-buffer address calculation trace in enc/sfmc_enc_input_audio.cpp (0x63eb18c7). Single indexed string 0x63eb1a23 (\"[INPUT A   ][calcaddr] %x, %x, %x, %x, %x\"; Phase 0 recorded no string_ref row), referenced in 0x63678a54 (220 B; sole caller BL at 0x63678b82 in 0x63678b30). 0x63678a54 computes byte offset r6 via 0x63d5b238, 0x63c3ba72, 0x63c3b91e and 0x63c3b9b4 (0x63678a66..0x63678aa8), calls 0x635d9d84(r6, align) at 0x63678ac4 (where align is [r5+0xb4] * 6 when (u8)[r4+1] == 3, [r5+0xb4] << 2 when == 2, else [r5+0xb4] << 1 at 0x63678a9e..0x63678ac2) and subtracts the returned r1 when r1 != 0 (cbz r1, #0x63678acc; subs r6, r6, r1 at 0x63678ac8..0x63678aca), resolves 0x63eb18c7 (LDR/ADD 0x63678ae0/0x63678ae6, pool 0x63678b28, line 0x22A) and 0x63eb1a23 (LDR/ADD 0x63678af0/0x63678af2, pool 0x63678b2c = 0x00838f2d), logs r6 and [r4+0x14], [r4+0x18], [r4+0x1c], [r4+0x20] via 0x63d5ad58 (BL at 0x63678b0e, module 0x57), and returns ([r4+0x1c] - [r4+0x18]) + r6 when r6 >= [r4+0x18], else [r4+0x14] + r6 (0x63678b12..0x63678b20). Not established: the audio sample-format encoding of (u8)[r4+1] and the meaning of [r5+0xb4].",
         "auto": {
           "domain": "9R"
         }
@@ -3008,8 +3008,8 @@
       {
         "tag": "d",
         "strings": 64,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 and Ghidra 12.1.4 BoundedThumbProcedures at base 0x635c6000. SFMC playback/BGM \"[d]\" trace tag family (64 distinct indexed strings across 0x63ea5777..0x63eadbfa, formatted as \"[%s][d]...\", \"[d]...\" or \"[%s]l[d]...\" at 0x63ea6e80). Phase 0 string_ref resolves 32 of the 64 distinct strings across 21 functions in 0x6363ce14..0x6366c6cc; an intra-function PIC LDR+ADD pc scan resolves 59 of the 64 (leaving 5 strings at 0x63ea6ec1, 0x63ea6efa, 0x63ea6f0b, 0x63ea6f40 and 0x63ea6f7f without a resolved code or pointer reference), and the resolved sites pass their strings to 0x63d5ad58 with module ID 0x57 across six SFMC source files: bgm/sfmc_bgm_input_audio.cpp (0x63ea5572, e.g. 0x6363ce14 logging startAdr 0x63ea5777 at LDR/ADD 0x6363cee8/0x6363cef2, basePts32 0x63ea5794 at 0x6363cf20/0x6363cf2a, basePts31_0 0x63ea57b1 at 0x6363cf58/0x6363cf62, playbackModeFlags 0x63ea57ce at 0x6363cf90/0x6363cf9a, decodeMode 0x63ea5856 at 0x6363d0aa/0x6363d0b4 from pool 0x6363d10c), bgm/sfmc_bgm_output_audio.cpp (0x63ea671c, e.g. 0x63641c6c logging \"[%s][d]===set_pcm_buffer\" 0x63ea6762 and pcmBuffSize 0x63ea679e; 0x63641f3c logging audio_start_param 0x63ea68b1 and start_pts 0x63ea68ca; 0x63642394 logging SET_LPCM 0x63ea6a4c), dec/sfmc_dec_input_audio.cpp (0x63ea8dd6), dec/sfmc_dec_output_audio.cpp (0x63eac063), dec/sfmc_dec_output_video.cpp (0x63ead301), and dec/sfmc_dec_timing.cpp (0x63eaed6e). Not established: what the \"[d]\" marker denotes, whether the 5 unresolved strings in 0x63ea6ec1..0x63ea6f7f are dead rodata or reached indirectly, and the severity-level table inside 0x63d5ad58.",
         "auto": {
           "domain": "9R"
         }
