@@ -685,6 +685,7 @@ records = [
   "E0796",
   "E0797",
   "E0798",
+  "E0799",
   "E2311",
   "E2312",
   "E2313",
@@ -5370,6 +5371,13 @@ entities = ["qemu.a7m3-boot"]
 status = "verified-offline"
 text = "The ILCE-7M3 first-boot wizard's settings still do not persist across QEMU boots: backup.ko saves only an early /setting/Backup.bak (save count 1), the wizard's 18 further units stay in RAM, and a reboot with that .bak preloaded (BACKUP_PICK_NEWER, Data_check: cookie 0xAAAAAAAA at +0x04, higher count at +0x2C, tie to .bak) shows the Language menu; a shooting-screen QEMU snapshot resumes with live view in 8 s (rule-window words and idt-reg-readback flags in the vmstate). The declared 'echo warm > /sys/power/state' stall at 'UDIF: suspend start: hdmi' is an hdmi.ko self-deadlock: the suspending task waits in hdmi_detect_exec_suspend -> HPD stop -> hdmi_tx_stop_executor for the HDMI TX worker (hdmi_workqueue), which is itself blocked in the same stop called from hpd_exec_on_completed after the HPD executor ended with -5 on 21 retries of the read_sync_burst of 0xF292C160 checked by hdmi_core_check_oLWAITSTAT (bit 0 = 1 wanted); in QEMU that word is hdmi-cec's hdmi-phy-wait region, which reads 1 only with hdmi-plugged (live stacks from pmemsave, executor state and TCG probes). With opt-in hdmi-lwaitstat (assumed: bit 0 reads 1 with no sink) the warm suspend passes hdmi, buspwr and usb_darwin and stops at '[LIRO]: entry_suspend:635c6068(1)', av-cam's suspend entry, before backup_suspend runs."
 evidence = ["E0797", "E0798"]
+
+[[claim]]
+id = "C928"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "With hdmi-lwaitstat, the ILCE-7M3 declared 'echo warm' suspend stops in av-cam's teardown: liro_suspend -> 0x635C6068 -> body 0x635E2EA0 -> teardown 0x635E3030 -> liro.ko ter_tsk(1) -> schedule. Task 1 (liro-kliro_1) has slept since boot in osal_wai_sem_tmo(TMO_FEVR) on OSAL semaphore 0x00BF04EE (third wait of 0x6361E478), which only task 8's entry 0x635E4150 signals, and task 8 is never started; ter_tsk wakes only targets in liro waits and its ltron_sched_hook (task_struct+0x3D0 on this kernel) runs only when the target is switched in, so it never returns. A live ILCE-6400 shows the same task 1 / task 8 wait channels, so the declared stimulus skips the camera's power-off sequence. On the power-lever path (lever -> app ActionSendPowerOffOk -> upm.ko off-factor machine -> im.elf inact_all -> 0x920144 reply -> 0x92014F -> im.elf writes warm or mem to /sys/power/state) upm waits in state 0x12 for im.elf, which waits for 1 of 74 components, libObj CameraBackground (0x102); its request 0x300E to av-cam (queue 0x30001) is queued by CamMain in state 6 but the step script stays at step 0x60 without its end marker, so it is never handed to the model (no event 0x308) and never answered; task 8 still does not start (stacks from pmemsave, process memory, TCG probes)."
+evidence = ["E0799", "E0798", "E1907", "E1916"]
 
 [[claim]]
 id = "C7000"
