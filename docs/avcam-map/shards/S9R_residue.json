@@ -6224,7 +6224,7 @@
         "page": "0xf0e4f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Enclosing function 0x638a4502 (push {lr} at 0x638a4502); Phase 0 reference value 0xf0e4f0e6 comes from the pc-relative LDR decoded at 0x638a45a0 (r1,[pc,#0x3f0]) that targets 0x638a4994. That LDR sits in literal-pool data after the function (bytes fc49 0000 = word 0x000049fc, preceded by pool data words decoding as STR/LSLS/BGT/LSLS/ASRS/LSLS at 0x638a4594..0x638a459e), not in executable code. The target word at 0x638a4994 (bytes e6 f0 e4 f0) is the second half of the BL at 0x638a4992 (2ff0e6f0, to 0x63cd3b62) plus the first half of the BL at 0x638a4996 (e4f001f5, to 0x63d8939c), which lies in the different function 0x638a48f8 (push {r4,r5,lr} at 0x638a48f8; pop {r4,r5,pc} at 0x638a499c), decoded from that function start through 0x638a498a (BL to 0x635dd308), 0x638a498e (B to 0x638a499a), 0x638a4990 (ADD r0,sp,#4). So the value is instruction bytes, not a register address. Not established: whether any other code uses this value as an address (no whole-image literal scan done beyond the single Phase 0 reference).",
         "auto": {
           "domain": "9R"
         }
@@ -6404,7 +6404,7 @@
         "page": "0xf0fbd000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Enclosing function 0x637ec278 (push {r4,lr}); Phase 0 reference value 0xf0fbd907 comes from the decoded LDR at 0x637ec2a8 (r5,[pc,#0x2e0], bytes b84d 0000) located after the function's pop {r4,pc} at 0x637ec2a0 among pool data words, so it is a data word decoded as an instruction. The target word at 0x637ec58c (bytes 07 d9 fb f0) is BLS at 0x637ec58c (07d9) plus the first half of the BL at 0x637ec58e (fbf010f2, to 0x63ce79b2), in the different function 0x637ec460 (push.w at 0x637ec460), decoded from that function start through 0x637ec582 (BL to 0x637eb658), 0x637ec586 (MOVS r3,#0x32), 0x637ec588 (MULS), 0x637ec58a (CMP r4,r5). The value is instruction bytes, not a register address. Not established: whether any other code uses this value as an address (no whole-image literal scan done beyond the single Phase 0 reference).",
         "auto": {
           "domain": "9R"
         }
@@ -6629,7 +6629,7 @@
         "page": "0xf10b4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Enclosing function 0x6367dc22 (push {r4,r5,lr}); Phase 0 reference value 0xf10b4479 comes from the decoded LDR at 0x6367dc8c (r2,[pc,#0xf4], bytes 3d4a 8300) that sits right after the function epilogue (BL 0x63d5ad58 at 0x6367dc84, ADD sp at 0x6367dc88, POP at 0x6367dc8a), i.e. a pool data word decoded as an instruction. The target word at 0x6367dd84 (bytes 79 44 0b f1) is ADD r1,pc (7944) at 0x6367dd84 plus the first half of ADD.W fp,fp,#1 (0bf1010b) at 0x6367dd86, in the different function 0x6367dc94 (push.w at 0x6367dc94), decoded from that function start, preceded by LDR r1,[pc,#0x40] at 0x6367dd7c, MOVS r2,#8 at 0x6367dd7e and ADD.W r0,r4,#0x20 at 0x6367dd80. The value is instruction bytes, not a register address. Not established: whether any other code uses this value as an address (no whole-image literal scan done beyond the single Phase 0 reference).",
         "auto": {
           "domain": "9R"
         }
@@ -6881,7 +6881,7 @@
         "page": "0xf17da000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Enclosing function 0x63718c8a (push.w at 0x63718c8a); Phase 0 reference value 0xf17da902 comes from the decoded LDR at 0x63718f0c (r5,[pc,#0x200], bytes 804d 0000) that follows pool data words (0x63718f00..0x63718f0a decode as STR/LSLS/STR/LSLS/LDRH/LSLS noise), so it is a data word decoded as an instruction. The target word at 0x63719110 (bytes 02 a9 7d f1) is ADD r1,sp,#8 (02a9) at 0x63719110 plus the first half of the BL at 0x63719112 (7df1caf4, to 0x63c96aaa), in the different function 0x63719090 (push {r4,r5,r6,r7,lr} at 0x63719090), decoded from that function start, preceded by MOV r6,r0 at 0x63719106, ADD r0,sp,#8 at 0x63719108, BL at 0x6371910a (to 0x63c96a96) and MOV r0,r6 at 0x6371910e. The value is instruction bytes, not a register address. Not established: whether any other code uses this value as an address (no whole-image literal scan done beyond the single Phase 0 reference).",
         "auto": {
           "domain": "9R"
         }
@@ -7277,7 +7277,7 @@
         "page": "0xf1d7f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Enclosing function 0x638d1fe4 (push.w at 0x638d1fe4); Phase 0 reference value 0xf1d7f063 comes from the decoded LDR at 0x638d2164 (r1,[pc,#0x3f0], bytes fc49 0000) that follows BL 0x63d8939c at 0x638d215a, NOP at 0x638d215e and data words at 0x638d2160/0x638d2162, i.e. a pool data word decoded as an instruction. The target word at 0x638d2558 (bytes 63 f0 d7 f1) is exactly the 32-bit BL at 0x638d2558 (63f0d7f1, to 0x63d3590a), in the different function 0x638d2544 (push {r4,r5,r6,r7,lr} at 0x638d2544), decoded from that function start, preceded by MOVW r1,#0x246 at 0x638d254e, LDR r5,[pc,#0xa4] at 0x638d2552, ADD r5,pc at 0x638d2554 and MOV r4,r0 at 0x638d2556. The value is instruction bytes, not a register address. Not established: whether any other code uses this value as an address (no whole-image literal scan done beyond the single Phase 0 reference).",
         "auto": {
           "domain": "9R"
         }
