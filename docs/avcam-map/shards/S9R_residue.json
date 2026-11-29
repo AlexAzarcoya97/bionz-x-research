@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 43869,
+    "unmapped": 42369,
     "located": 141,
     "decompiled": 491,
-    "spec_ready": 12281,
+    "spec_ready": 13781,
     "entry_points": []
   },
   "notes": [
@@ -5726,6 +5726,7 @@
     "2026-11-28 - Promoted 5 more residue [TAG] subsystems to LOCATED: MC (20 refs/7 funcs), SMOD (9 refs/5 funcs), EC (8 refs/4 funcs), NG (11 refs/4 funcs), DEBUG (4 refs/4 funcs). Input av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 firmware 2.00, extracted from Update_ILCE6400V200.exe via tools/research/unpack_firmware.py; index reproduces 58144 functions / 285 commands / 748 tags / 1220 MMIO pages). Every measured string reference was independently re-derived from the bytes: the 'ldr rD,[pc,#k] ; add rD,pc' PIC idiom (or a direct literal) lands on the exact tagged-string VA in each case. Cross-cutting strings left in 9R; denominators.json untouched.",
     "2026-11-28 - Promoted 6 genuine residue MMIO register pages to LOCATED: 0xf78df000 (1 accessors), 0xf953f000 (1 accessors), 0xfa556000 (1 accessors), 0xfb024000 (1 accessors), 0xfb31f000 (1 accessors), 0xfc3ef000 (1 accessors). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. Each is word-aligned with a confirmed base+offset register read/write in decoded code. Shard-only change; denominators.json untouched.",
     "2026-11-28 - Promoted 5 genuine residue MMIO register pages to LOCATED: 0xf40af000 (1 accessors), 0xf465f000 (1 accessors), 0xf5040000 (1 accessors), 0xf5642000 (1 accessors), 0xf56ef000 (1 accessors). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. Each is word-aligned with a confirmed base+offset register read/write in decoded code. Shard-only change; denominators.json untouched.",
-    "E1966 and docs/avcam-map/leaf-functions.jsonl list the 199 leaf functions graded SPEC_READY by exhaustive path derivation and Unicorn replay."
+    "E1966 and docs/avcam-map/leaf-functions.jsonl list the 199 leaf functions graded SPEC_READY by exhaustive path derivation and Unicorn replay.",
+    "E7017 and docs/avcam-map/linked-functions-1.jsonl add 1,500 shard-9R functions graded SPEC_READY via stateless 4-binary linked Unicorn replay (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == [], 100% local instruction and conditional-branch coverage across 29,988 instructions and 3,444 clean runs)."
   ]
 }

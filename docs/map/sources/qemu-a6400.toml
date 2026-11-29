@@ -279,6 +279,7 @@ records = [
   "E7014",
   "E7015",
   "E7016",
+  "E7017",
   "E1888",
   "E1889",
   "E1890",
@@ -5556,3 +5557,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "4-binary linked Unicorn replays (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []) close the final two Shard 9R MMIO pages 0xf4001000 (0x639d36f4) and 0xf4004000 (0x639d37cc, 0x639d382c) to SPEC_READY (13/13 = 100% S9R MMIO SPEC_READY), promote 4 S9R tags (AFNR, id, str, dda_jpg_close) to SPEC_READY with 100% local instruction coverage, and promote 4 S9R tags (dda_jpg_stream_anlyze, MINNA, osal_try_valloc_msg, osal_snd_msg) to DECOMPILED."
 evidence = ["E7016", "E7004", "E1929"]
+
+[[claim]]
+id = "C7017"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stateless 4-binary linked Unicorn Function Scale Engine (tools/research/avcam_linked_specs.py: av-cam.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin, non-executable data/scratch/MMIO, stub_hits == [], 100% local instruction and conditional-branch coverage) proves 4,585 uncited shard-9R functions and records batch 1 of 1,500 SPEC_READY contracts (0x635cb1b8..0x63dc9744, 29,988 instructions across 3,444 clean runs) in docs/avcam-map/linked-functions-1.jsonl."
+evidence = ["E7017", "E7016", "E7010"]
