@@ -3386,8 +3386,8 @@
       {
         "tag": "enter_key_on",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetEnterKeyOn (0x40b3) compares u32 at 0x64407dd0 with u8 at message+0x08 at 0x63bd90fc. Equality branches to 0x63bd9110. With marker 1, mismatch reaches the original logger with format 0x63f80a92, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetEnterKeyOn (0x40b3) compares u32 at 0x64407dd0 with u8 at message+0x08 at 0x63bd90fc. Equality branches to 0x63bd9110. With marker 1, mismatch reaches the original logger with format 0x63f80a92, and old/requested in r2/r3. (E0771) The original local writer stores its unsigned byte at 0x64407dd0 and returns one on the packaged trace-clear path. Marker one compares the complete saved word. A difference formats its signed value and the requested byte at the first native handoff. The three body settings preserve their independent values across all six write orders. (E2117)",
         "auto": {
           "domain": "9R"
         }
@@ -3683,8 +3683,8 @@
       {
         "tag": "housing",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetHousingMode (0x404d) compares u32 at 0x644084a0 with u8 at message+0x08 at 0x63bd7994. Equality branches to 0x63bd79a8. With marker 1, mismatch reaches the original logger with format 0x63f7e9bb, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetHousingMode (0x404d) compares u32 at 0x644084a0 with u8 at message+0x08 at 0x63bd7994. Equality branches to 0x63bd79a8. With marker 1, mismatch reaches the original logger with format 0x63f7e9bb, and old/requested in r2/r3. (E0771) The original local writer stores its unsigned byte at 0x644084a0 and returns one on the packaged trace-clear path. Marker one compares the complete saved word. A difference formats its signed value and the requested byte at the first native handoff. The three body settings preserve their independent values across all six write orders. (E2117)",
         "auto": {
           "domain": "9R"
         }
@@ -4268,8 +4268,8 @@
       {
         "tag": "s1_key_on",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetS1KeyOn (0x40b2) compares u32 at 0x64407dcc with u8 at message+0x08 at 0x63bd90c8. Equality branches to 0x63bd90dc. With marker 1, mismatch reaches the original logger with format 0x63f80a5c, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetS1KeyOn (0x40b2) compares u32 at 0x64407dcc with u8 at message+0x08 at 0x63bd90c8. Equality branches to 0x63bd90dc. With marker 1, mismatch reaches the original logger with format 0x63f80a5c, and old/requested in r2/r3. (E0771) The original local writer stores its unsigned byte at 0x64407dcc and returns one on the packaged trace-clear path. Marker one compares the complete saved word. A difference formats its signed value and the requested byte at the first native handoff. The three body settings preserve their independent values across all six write orders. (E2117)",
         "auto": {
           "domain": "9R"
         }

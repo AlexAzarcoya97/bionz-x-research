@@ -359,6 +359,7 @@ snapshot or its recorded test count.
 | [E2114](2114-avcam-color-coefficient-record-builders.md) | 2026-11-29 | Color coefficient records with slot selection and ordered overrides |
 | [E2115](2115-avcam-yc-shading-gains-and-unity-banks.md) | 2026-11-29 | YC shading gain, four curves and unity-bank publication |
 | [E2116](2116-avcam-photographic-indicator-preference-reports.md) | 2026-11-29 | Native photographic indicator preference reports |
+| [E2117](2117-avcam-s1-enter-and-housing-setting-reports.md) | 2026-11-29 | S1 key, Enter key and housing setting reports |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

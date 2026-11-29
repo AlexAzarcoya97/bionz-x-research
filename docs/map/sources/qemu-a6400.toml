@@ -442,6 +442,7 @@ records = [
   "E2114",
   "E2115",
   "E2116",
+  "E2117",
 ]
 
 [[entity]]
@@ -3004,6 +3005,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Five photographic accessory indicator settings retain independent numeric words across all 120 write orders. Their local checkers reproduce the exact first report when the requested and stored values differ."
 evidence = ["E2116"]
+
+[[claim]]
+id = "C348"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S1 key, Enter key and housing have independent saved fields. On a difference the original local diagnostic prints the signed saved word and requested byte. Both key values persist in either write order."
+evidence = ["E2117"]
 
 [[frontier]]
 id = "F01"

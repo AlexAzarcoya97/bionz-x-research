@@ -2466,7 +2466,8 @@
         "C343",
         "C345",
         "C346",
-        "C347"
+        "C347",
+        "C348"
       ],
       "inactive_claims": [
         "R06",
@@ -16862,6 +16863,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2117": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C348",
+        "file": "2117-avcam-s1-enter-and-housing-setting-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21400,6 +21410,9 @@
       "qemu-a6400"
     ],
     "2116-avcam-photographic-indicator-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2117-avcam-s1-enter-and-housing-setting-reports.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
