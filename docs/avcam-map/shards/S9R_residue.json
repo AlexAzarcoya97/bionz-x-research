@@ -182,8 +182,8 @@
       {
         "tag": "Acquire",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Enclosing function per Phase 0 starts at the PUSH at 0x6377e746 (size 64, push {r4-r6,lr}); the three instructions just before it (LDR r3 at 0x6377e740, LDR r2 at 0x6377e742, ADD r3,pc at 0x6377e744) set r3 and r2 for the LDR at 0x6377e74a, so the real entry is probably 0x6377e740. BEQ at 0x6377e752 skips the log when bit 0 of the byte loaded by LDRB at 0x6377e74c is clear. BL at 0x6377e756 to 0x63cd6814 (r0 = incoming r1, moved at 0x6377e754) and BL at 0x6377e75e to 0x63cd645c (r0 = r4, the saved incoming r1). LDR at 0x6377e766 loads the literal at 0x6377e77c (0x00774012); ADD at 0x6377e768 (pc = 0x6377e76c) resolves r0 to 0x63ef277e (\"IMG:[Acquire]id%d, mode%d\"), with r1 = first BL result and r2 = second BL result. POP.W at 0x6377e76a then B.W at 0x6377e76e tail-calls the print helper 0x6393ff0c. Phase 0 string_ref lists only this function for the string. Not established: what the flag byte at [[r3+r2]+0xa] is, which BL result is id and which is mode, what 0x63cd6814 and 0x63cd645c return, what the function's callers pass, and the subsystem.",
         "auto": {
           "domain": "9R"
         }
@@ -830,8 +830,8 @@
       {
         "tag": "FUNC",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The tag is the second bracket group of \"[SFRS][FUNC]********************FUNCCMD_SETRECSTATE 0x%x********************\" at 0x63f5ff9e. Enclosing function 0x63a80758 (Phase 0 size 188, push {r4-r7,lr}). LDRB at 0x63a8076a loads r5 = byte [r0,#8], where r0 is the result of BLX r3 at 0x63a80762. LDR at 0x63a807e8 loads the literal at 0x63a80810 (0x004df7ae); ADD at 0x63a807ec (pc = 0x63a807f0) resolves r0 to 0x63f5ff9e, r1 = r5 (MOV at 0x63a807ea), then BL at 0x63a807ee to the stub log helper 0x63c154f4. Just before, BL at 0x63a807e4 to 0x63d8548a gets r0 = 0x15, r1 = 0x2d, r2 = r5 (MOVS/MOV at 0x63a807d8..0x63a807de). Phase 0 string_ref lists only this function for the string. Not established: what a SETRECSTATE state value r5 means, who calls 0x63a80758, what 0x63d8548a does, and the rest of the SFRS subsystem.",
         "auto": {
           "domain": "9R"
         }
@@ -2099,8 +2099,8 @@
       {
         "tag": "Setter",
         "strings": 6,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Six strings carry the tag; five are referenced from function 0x6375f04c (Phase 0 size 354; Phase 0 string_ref records only the set_func string at site 0x6375f150, the other four were resolved by hand), each loaded by LDR/ADD pairs (pc = ADD address + 4) and printed with BL to 0x6393ff0c. 0x63ee9c68 \"FW: [Setter] DMAC_CH_NONE\": LDR 0x6375f060 (literal 0x6375f18c), ADD 0x6375f062, BL 0x6375f064, reached when the word at [r0] loaded at 0x6375f05a equals 0xff (CMP 0x6375f05c, BNE 0x6375f05e). 0x63ee9c82 \"FW: [Setter] listCount = %d\": LDR 0x6375f06e (literal 0x6375f190), ADD 0x6375f072, r1 = r2 (MOV 0x6375f070), BL 0x6375f074, reached when r2 > 0xf and the word at [r0] is not 0xff (CMP 0x6375f06a, BLS 0x6375f06c). 0x63ee9c9e \"FW: [Setter] DMA Err status [%d]\": LDR 0x6375f122 (literal 0x6375f194), ADD 0x6375f126, r1 = r5 (MOV 0x6375f124), B 0x6375f17c to the BL at 0x6375f17c, reached when BL 0x63d7a07e at 0x6375f11a returns nonzero (CBZ 0x6375f120). 0x63ee9cbf \"FW: [Setter] DMA Err set_func [%d]\": LDR 0x6375f14a (literal 0x6375f198), ADD 0x6375f150, BL 0x6375f152, reached when BL 0x63a5a844 at 0x6375f142 returns nonzero (CBZ 0x6375f148). 0x63ee9ce2 \"FW: [Setter] DMA Err start [%d]\": LDR 0x6375f178 (literal 0x6375f19c), ADD 0x6375f17a, BL 0x6375f17c, reached when BL 0x63a5acb4 at 0x6375f170 returns nonzero (CBZ 0x6375f176). The function also fills 16-byte-stride entries (ADD.W with LSL #4 at 0x6375f094/0x6375f09a) in a loop bounded by r5 before these calls. Not established: any reference to 0x63ee9c49 \"FW: [Setter] DMA Err open [%d]\" (Phase 0 lists no reference and none was traced), what the callees 0x63d7a07e, 0x63a5a844, 0x63a5acb4 do, which DMA controller is used, and callers of 0x6375f04c.",
         "auto": {
           "domain": "9R"
         }
@@ -3152,8 +3152,8 @@
       {
         "tag": "ddl_jpeg_encode_syncFirst",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f587f8 \"[ddl_jpeg_encode_syncFirst] Not Support\". Enclosing function 0x639f6108 (Phase 0 size 156, push {r4-r6,lr}) calls BL 0x63ab662c at 0x639f610e, 0x639f6116 and 0x639f611e on the words at [r5,#4], [r5,#8], [r5,#0xc]; r6 is the first result. CMP r6,#0xa at 0x639f6124 and BHI at 0x639f6126 skip to 0x639f6190; TBB [pc,r6] at 0x639f6128 uses a byte table at 0x639f612c (bytes 06 0a 0e 12 15 19 1d 21 26 29 2f). Entry 7 (byte 0x21 at 0x639f6133) targets 0x639f616e. There LDR at 0x639f616e loads the literal at 0x639f6198 (0x00562684); ADD at 0x639f6170 (pc = 0x639f6174) resolves r0 to 0x63f587f8, then BL at 0x639f6172 to the stub log helper 0x63c154f4, then B to 0x639f6190 (MOVS r0,#0; POP). Entry 3 (target 0x639f6150, LDR/ADD at 0x639f6150/0x639f6152) resolves to 0x63f587d6 \"[ddl_jpeg_estimation] Not Support\" and joins the same BL at 0x639f6172. Phase 0 string_ref lists only this function for the string. Not established: what selector value 7 means, who calls 0x639f6108, what 0x63ab662c returns, and the targets of the other table entries beyond their BL callees. Entries 8 and 9 (targets 0x639f6178 and 0x639f617e) also reach the BL at 0x639f6172 with LDR/ADD strings 0x63f58820 \"[ddl_jpeg_encode_sync] Not Support\" (LDR 0x639f6178, literal 0x639f619c) and 0x63f58843 \"[ddl_jpeg_decode_sync] Not Support\" (LDR 0x639f6184, literal 0x639f61a0, after BL 0x639f6060).",
         "auto": {
           "domain": "9R"
         }
