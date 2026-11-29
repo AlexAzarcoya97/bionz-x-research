@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2035",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C266"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original exposure-bias writer preserves the raw bias and switch bytes and zero-extends the step into a word. The checker compares the signed bias, full step word and unsigned switch in that order."
+evidence = ["E2035"]
 
 [[frontier]]
 id = "F01"
