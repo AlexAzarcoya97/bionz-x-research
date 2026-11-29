@@ -2839,7 +2839,8 @@
         "C519",
         "C520",
         "C526",
-        "C527"
+        "C527",
+        "C528"
       ],
       "inactive_claims": [
         "R06",
@@ -19895,6 +19896,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2297": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C528",
+        "file": "2297-avcam-bgm-sample-byte-spans-and-cursor-advance.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -25238,6 +25248,9 @@
     ],
     "2296-avcam-calc-coring-scalar-route-and-bounded-triples.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2297-avcam-bgm-sample-byte-spans-and-cursor-advance.md": [
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [
