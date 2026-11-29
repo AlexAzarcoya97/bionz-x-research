@@ -119,8 +119,8 @@
       {
         "tag": "APL_PARM",
         "strings": 9,
-        "state": "LOCATED",
-        "notes": "Original call 0x63753630 reports the BL_4K2K_FLAG byte indexed by the word at sp+0x24 from 0x6445dfba. The other APL_PARM reports remain out of scope. E1796.",
+        "state": "DECOMPILED",
+        "notes": "Original call 0x63753630 reports the BL_4K2K_FLAG byte indexed by the word at sp+0x24 from 0x6445dfba. The other APL_PARM reports remain out of scope. E1796. Thirteen original YC report sites supply all nine indexed formats. Acquire and release select the same four table fields using different lane-index sources. Three distinct gate bits, exact access widths and complete formatted handoffs were verified independently. Subsequent report delivery and the origins of the bank values remain open. (E2159)",
         "auto": {
           "domain": "9R"
         }

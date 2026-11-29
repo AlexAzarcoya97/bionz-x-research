@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 491 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 492 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -515,6 +515,7 @@ Current knowledge:
 - **C379** `OFFLINE` The original coordinate-pair preparation reproduces inactive, cached and scaled shape paths. Its sibling verifies when a cached reference is published and which mode changes the local latch. ([E2148](../evidence/2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md))
 - **C377** `OFFLINE` Two metering-region reports and one subject-search count reach the stock formatter. Their distinct original gates select the text, and each report completes the source-name lookup before the first handoff. ([E2146](../evidence/2146-avcam-metering-region-and-subject-search-report-outputs.md))
 - **C380** `OFFLINE` Original sweep-entry gates distinguish subtypes 2 and 3 from other bytes. A later sweep-start stage selects one of four record fields. The original formatter also reproduces seven start, end and rotation formats. ([E2149](../evidence/2149-avcam-panorama-subtype-gates-and-local-result-selection.md))
+- **C390** `OFFLINE` Thirteen original report sites supply all nine YC parameter formats. Two index sources select the same four numerical fields, and three distinct flags gate the report groups. ([E2159](../evidence/2159-avcam-yc-parameter-formats-and-lane-selection.md))
 
 Do not rely on:
 
@@ -544,7 +545,7 @@ Do not rely on:
 - ~~After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body.~~ **C916** `RETRACTED` ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md)); see C917: Without sub-micro frames the full-option ILCE-7M3 4.04 boot powers itself off after DMP (ulogio LOGB: ActionReqPowerOff, OFF_BY_KEY, ALL OFF, Suspend; 2/2). The body's own frames are in its packaged nflasha5 WBI at PA 0x034323A4..0x03432524 (A/C/B, 0x11000 below the a6400 block, slot B TLV 0x03 hibernate); replayed powered (qemu_packaged_inputs --body ilce_7m3) the boot no longer powers off and logs media mount and ModeNtfy (2/2). av-cam 0x63770DF0 reads the link lines from Backup as strobe P0.8, request P2.5, release-lock P0.9, CS P5.14, S2REQ P7.15, exposure P1.2, SIO channel 3, the wiring the machine already models. *Note: E0792: the guest is not waiting; without sub-micro frames av-cam logs OFF_BY_KEY and suspends. The suspicion about the sub-micro power state was right.*
 - ~~With the powered a7 III frames the boot reaches ModeNtfy, logs OFF Err, keeps the YUV layer off and goes quiet; what the application waits for before it turns on the view is not known (first check: whether the CPU sends sub-micro slot A, which on the ILCE-7C needed evsel frame events).~~ **C918** `RETRACTED` ([E0792](../evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)); see C919: With the powered a7 III frames the firmware draws the stock first-boot Language screen on the OSD (VPH channel 53, 640x480 RGBA4444 buffers at PA 0x22A80000 and 0x22B16000) and waits for a key; without frames the same buffers stay transparent. SIO channel 3 carries CPU slot A (0x21), 0x61 and 0x31 frames, all answered by the replay. *Note: E0793: after ModeNtfy the stock first-boot Language screen is on the OSD and the application waits for a key; the CPU does send slot A.*
 
-## Record index (491 files)
+## Record index (492 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1041,3 +1042,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2147](../evidence/2147-avcam-coefficient-limit-flags-and-mode-four-record.md) |  | Color coefficient flag updates and record initialization |  | Use Capstone and Unicorn, the corrected first-party SQLite index, and two local original stock extractions. Both inputs are 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a6524 |
 | [E2148](../evidence/2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md) |  | Photographic reference pair publication |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save the two Python fences in `PACKET`. Run from the repository root with two independent ILCE-6400 v2.00 original extractions and the corrected image-matched av-cam SQLite index. Me |
 | [E2149](../evidence/2149-avcam-panorama-subtype-gates-and-local-result-selection.md) |  | Panorama sweep subtype gates and status selection |  | Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function index. Save the two Python fences in `PACKET` and run the following from the repository root. |
+| [E2159](../evidence/2159-avcam-yc-parameter-formats-and-lane-selection.md) |  | Nine YC parameter formats and their numerical inputs |  | Use Capstone 5.0.7, Unicorn 2.1.4, the corrected first-party SQLite index and two independent stock extractions. Both inputs are 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752 |
