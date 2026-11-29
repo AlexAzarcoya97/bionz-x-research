@@ -230,6 +230,8 @@ records = [
   "E2148",
   "E2146",
   "E2149",
+  "E2153",
+  "E2154",
 ]
 
 [[entity]]
@@ -1740,6 +1742,20 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "Original sweep-entry gates distinguish subtypes 2 and 3 from other bytes. A later sweep-start stage selects one of four record fields. The original formatter also reproduces seven start, end and rotation formats."
 evidence = ["E2149"]
+
+[[claim]]
+id = "C266"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The panorama stitch and canvas routines select end status differently. The original canvas compares a widened sequence with an incoming byte. A successful local stitch stage publishes two records, and sixteen original formats have verified output."
+evidence = ["E2153"]
+
+[[claim]]
+id = "C267"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The stock proxy-frame record supplies the dimensions reported through the original formatter. A preceding state bit gates the path to that report. The entire reporting sequence remains open."
+evidence = ["E2154"]
 
 [[frontier]]
 id = "F01"

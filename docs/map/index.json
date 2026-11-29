@@ -903,7 +903,8 @@
         "C249",
         "C253",
         "C255",
-        "C261"
+        "C261",
+        "C267"
       ],
       "inactive_claims": []
     },
@@ -1039,7 +1040,8 @@
         "C182",
         "C184",
         "C193",
-        "C262"
+        "C262",
+        "C266"
       ],
       "inactive_claims": []
     },
@@ -2524,7 +2526,9 @@
         "C378",
         "C379",
         "C377",
-        "C380"
+        "C380",
+        "C384",
+        "C385"
       ],
       "inactive_claims": [
         "R06",
@@ -17437,6 +17441,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2153": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C266",
+        "file": "2153-avcam-panorama-canvas-sequence-and-stitch-record-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C384",
+        "file": "2153-avcam-panorama-canvas-sequence-and-stitch-record-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2154": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C267",
+        "file": "2154-avcam-proxy-frame-dimensions-and-local-report-gates.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C385",
+        "file": "2154-avcam-proxy-frame-dimensions-and-local-report-gates.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -22108,6 +22144,14 @@
       "qemu-a6400"
     ],
     "2149-avcam-panorama-subtype-gates-and-local-result-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2153-avcam-panorama-canvas-sequence-and-stitch-record-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2154-avcam-proxy-frame-dimensions-and-local-report-gates.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
