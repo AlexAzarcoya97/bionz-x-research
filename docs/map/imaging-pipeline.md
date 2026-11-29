@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 338 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 339 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -320,6 +320,7 @@ Current knowledge:
 - **C367** `OFFLINE` The original BRC size check returns 12 for an unsigned span up to 1,000. Eight diagnostic formats describe local estimation and retry decisions. The retry path tests the encoded size, status, count and mode before choosing the next quality. ([E2254](../evidence/2254-avcam-still-image-size-and-quality-retry.md))
 - **C369** `OFFLINE` The original panorama clipping coordinator checks two nested rectangles. Stream analysis errors return unchanged. Decode failure selects the verified status format, while success selects a callback whose first argument is the destination word. ([E2256](../evidence/2256-avcam-panorama-clipping-geometry-and-decode-status.md))
 - **C368** `OFFLINE` The metering calculator appends a prepared record and reads both history banks through original helpers. Empty records and raw validity markers govern the fields written to the two output records. ([E2255](../evidence/2255-avcam-metering-history-record-projections.md))
+- **C370** `OFFLINE` Three stock routines classify the metering state, test whether either of two words equals two, and initialize the typed metering result. Direct returns and two caller windows verify the decisions and field writes. ([E2257](../evidence/2257-avcam-metering-state-and-record-initialization.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -622,7 +623,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (338 files)
+## Record index (339 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -965,4 +966,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2254](../evidence/2254-avcam-still-image-size-and-quality-retry.md) |  | BRC encode local sizing and retry decisions |  | E1784 verifies the native image rectangle predicate and the first `seq_brcEncode` format. The corrected stock index identifies all eight canonical formats and an original 896-byte owner at `0x638bc6e8`. The original Thum / Save both scripts under `PACKET`. Run from the repository root using Python with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Both independently unpacked ILCE-6400 v2.00 |
 | [E2255](../evidence/2255-avcam-metering-history-record-projections.md) |  | AED history append and current-record projections |  | Run from the repository root with assertions enabled, Capstone and Unicorn, and the corrected 58,144-entry SQLite index. Both independent ILCE-6400 v2.00 stock ORIL extractions have 16,674,456 bytes at base 0x635c6000 an |
 | [E2256](../evidence/2256-avcam-panorama-clipping-geometry-and-decode-status.md) |  | Panorama clipping geometry and decode-status selection |  | The single S2A `seq_panoramaClippingDecode` format belongs to the panorama coordinator at `0x638bd480`. Its only canonical text starts at `0x63f095f1`. The corrected 58,144-function index has no `string_ref` row for it.  / Save the two Python fences as `verify.py` and `membership.py` in the same directory. Use Python with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9), and the corrected image-matched index. Run from |
+| [E2257](../evidence/2257-avcam-metering-state-and-record-initialization.md) |  | AED result classification and numerical record initialization |  | Run from the repository root with Python assertions enabled, Capstone and Unicorn, and the corrected 58,144-entry SQLite index. Both independent ILCE-6400 v2.00 stock ORIL images are 16,674,456 bytes at base 0x635c6000,  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

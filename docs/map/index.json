@@ -1021,7 +1021,8 @@
         "C366",
         "C367",
         "C369",
-        "C368"
+        "C368",
+        "C370"
       ],
       "inactive_claims": []
     },
@@ -2764,7 +2765,8 @@
         "C485",
         "C487",
         "C486",
-        "C491"
+        "C491",
+        "C488"
       ],
       "inactive_claims": [
         "R06",
@@ -19251,6 +19253,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2257": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C370",
+        "file": "2257-avcam-metering-state-and-record-initialization.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C488",
+        "file": "2257-avcam-metering-state-and-record-initialization.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2260": [
       {
         "area": "qemu-a6400",
@@ -24353,6 +24371,10 @@
       "qemu-a6400"
     ],
     "2256-avcam-panorama-clipping-geometry-and-decode-status.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2257-avcam-metering-state-and-record-initialization.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
