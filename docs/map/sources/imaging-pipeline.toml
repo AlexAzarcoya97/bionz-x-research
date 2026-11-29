@@ -889,6 +889,8 @@ entities = ["img.fc-region-geometry"]
 status = "verified-offline"
 text = "The original metering routine selects a threshold row, aligns a crop center and writes its region and priority records. Private threshold fixtures exercise all 40 row choices. The original search-count gate supplies the third AED report."
 evidence = ["E1948"]
+
+[[claim]]
 id = "C89"
 entities = ["img.fc-region-geometry"]
 status = "verified-offline"
@@ -908,6 +910,8 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Two YC coefficient-transfer intervals permute pairs within two banks of 21 halfwords and move one associated byte. A third function returns a record slot or zero according to the stored word at offset four."
 evidence = ["E1954"]
+
+[[claim]]
 id = "C92"
 entities = ["img.fc-region-geometry"]
 status = "verified-offline"
@@ -927,6 +931,8 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The original crop transfer applies two word tables, copies three records, extracts a source bit and follows one of three return paths. The 64 complete returns establish the local contract for the entry previously located in E1950."
 evidence = ["E1957"]
+
+[[claim]]
 id = "C95"
 entities = ["img.fc-region-geometry"]
 status = "verified-offline"
@@ -953,6 +959,8 @@ entities = ["img.fc-region-geometry"]
 status = "verified-offline"
 text = "On bounded positive extents the original FRC leaf accepts a positive intersection when its area strictly exceeds the integer quarter-area of either input rectangle. The replay covers all three native returns."
 evidence = ["E1961"]
+
+[[claim]]
 id = "C99"
 entities = ["img.cc-lut"]
 status = "verified-offline"

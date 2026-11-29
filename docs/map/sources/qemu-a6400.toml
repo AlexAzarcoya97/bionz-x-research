@@ -13,9 +13,9 @@ reviewed = "2026-11-28"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01"]
 records = [
-  "E0789",
+  "E0789:qemu-f01",
   "E0521",
   "E0522:qemu",
   "E0524:reproducible",
@@ -1817,11 +1817,15 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three av-cam tags are replayed in 42 bounded Unicorn cases. glee_reg: the register dump 0x63627060 and its wrapper 0x63c116c0 pass 111 shadow bytes from 0x6445cf75 to the stub logger in seven row reports, ten reports in all. PNLEVF: dispatcher 0x63a9ecd8 stores two bytes and tail-calls 0x63a9ebe8 or 0x63a9ea9c or passes 128 bytes to the stub logger, and the ADJ parser reports a header version other than 0x302 and continues. SIO: request submit 0x63a5c908 validates channel and mode; mode 0 calls 0x63d7a52c and, on a zero result, 0x63a5c8d4, and mode 1 calls the OSAL message functions its reports name. Its post-call paths are replayed only with constructed call results."
 evidence = ["E1969"]
+
+[[claim]]
 id = "C178"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original metering routine selects a threshold row, aligns a crop center and writes its region and priority records. Private threshold fixtures exercise all 40 row choices. The original search-count gate supplies the third AED report."
 evidence = ["E1948"]
+
+[[claim]]
 id = "C182"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1841,6 +1845,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two YC coefficient-transfer intervals permute pairs within two banks of 21 halfwords and move one associated byte. A third function returns a record slot or zero according to the stored word at offset four."
 evidence = ["E1954"]
+
+[[claim]]
 id = "C185"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1860,6 +1866,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original crop transfer applies two word tables, copies three records, extracts a source bit and follows one of three return paths. The 64 complete returns establish the local contract for the entry previously located in E1950."
 evidence = ["E1957"]
+
+[[claim]]
 id = "C188"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1886,6 +1894,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On bounded positive extents the original FRC leaf accepts a positive intersection when its area strictly exceeds the integer quarter-area of either input rectangle. The replay covers all three native returns."
 evidence = ["E1961"]
+
+[[claim]]
 id = "C192"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1912,18 +1922,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original report calls establish the initialization and no-detected-body formats. The latter follows a full-word equality check. All four indexed formats have original call-site evidence. The upstream state producer remains open."
 evidence = ["E1973"]
-id = "C212"
+
+[[claim]]
+id = "C216"
 entities = ["qemu.board", "qemu.display"]
 status = "verified-offline"
 text = "Opt-in Cxd90045RcrawIdtState DDR-B (0x80000000..0xC0000000) cRAW2 compression, synchronous idtsa ch2-ch4 completion, and CAIF 2000 us inter-message spacing with sony_a6400_sm_in_pulse deferral enable offline WBI RAW+JPEG capture+reopen (DSC00001.ARW 6048x4024 + DSC00001.JPG 6000x4000, MAE=6.104 <= 12) while preserving L0105/L0108/L0128b default-machine baselines."
-evidence = ["E0789"]
+evidence = ["E0789:qemu-f01"]
 
 [[frontier]]
 id = "F01"
 title = "Stock playback, still capture and remaining controls in QEMU"
 state = "open"
 entities = ["qemu.board", "qemu.display"]
-evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0785", "E0786", "E0789"]
+evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0785", "E0786", "E0789:qemu-f01"]
 next = "Stock WBI 2a playback, 2b Format, 2c JPEG and RAW+JPEG capture+reopen, and 2d XAVC S movie are verified offline, and both pre-CamPig1 CAIF/idtsa timing races are fixed; remaining F01 work covers additional modes/controls, upstream 4-core PREEMPT_RT TCG SMP Oopses (osal_uipc/free_cb), and residual multi-run capture stress flakiness."
 
 [[hazard]]
