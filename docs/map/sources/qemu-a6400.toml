@@ -267,6 +267,10 @@ records = [
   "E1931",
   "E1932",
   "E1933",
+  "E1938",
+  "E1939",
+  "E1940",
+  "E1941",
 ]
 
 [[entity]]
@@ -1630,6 +1634,34 @@ status = "verified-offline"
 text = "Nine original functions transfer one photographic setting byte into separate 32-bit state fields. Their native replays cover every byte value and verify the complete writes and native returns."
 evidence = ["E1928"]
 
+
+[[claim]]
+id = "C168"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three numerical exposure routines round signed ratios, adjust a value toward a target by a power of two and apply a reference offset. Native returns establish the local integer contracts."
+evidence = ["E1938"]
+
+[[claim]]
+id = "C169"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original panorama helpers choose geometry fields from distinct source layouts. The verified windows prepare their outgoing coordinates and frame records before composition."
+evidence = ["E1939"]
+
+[[claim]]
+id = "C170"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "An original lens presentation function writes adjacent aperture values from ratio or packed decimal fields. The local replays check divisor operands, truncation, zero and fallback cases."
+evidence = ["E1940"]
+
+[[claim]]
+id = "C171"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original crop routines adjust coordinates by a period, build a mode-dependent dimension record and calculate fixed-point scales. Native replays resolve the record-builder output and bound the scale rejection path."
+evidence = ["E1941"]
 
 [[frontier]]
 id = "F01"

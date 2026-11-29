@@ -114,6 +114,8 @@ records = [
   "E1924",
   "E1925",
   "E1927",
+  "E1939",
+  "E1941",
 ]
 
 [[entity]]
@@ -805,6 +807,20 @@ status = "verified-offline"
 text = "Two original routines prepare aspect-ratio inputs and publish different rectangle layouts. A third packs two picture-area records. The 144 native returns check the exact output bytes for all three routines."
 evidence = ["E1927"]
 
+
+[[claim]]
+id = "C82"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Two original panorama helpers choose geometry fields from distinct source layouts. The verified windows prepare their outgoing coordinates and frame records before composition."
+evidence = ["E1939"]
+
+[[claim]]
+id = "C83"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Three original crop routines adjust coordinates by a period, build a mode-dependent dimension record and calculate fixed-point scales. Native replays resolve the record-builder output and bound the scale rejection path."
+evidence = ["E1941"]
 
 [[frontier]]
 id = "F01"

@@ -810,7 +810,8 @@
         "C61",
         "C68",
         "C71",
-        "C74"
+        "C74",
+        "C83"
       ],
       "inactive_claims": []
     },
@@ -917,7 +918,8 @@
       "anchor": "imaging-pipeline.md#img-panorama-geometry",
       "active_claims": [
         "C49",
-        "C60"
+        "C60",
+        "C82"
       ],
       "inactive_claims": []
     },
@@ -2169,7 +2171,11 @@
         "C160",
         "C161",
         "C162",
-        "C163"
+        "C163",
+        "C168",
+        "C169",
+        "C170",
+        "C171"
       ],
       "inactive_claims": [
         "R06",
@@ -14201,6 +14207,56 @@
         "status": "verified-offline"
       }
     ],
+    "E1938": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C168",
+        "file": "1938-avcam-reference-exposure-integer-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1939": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C82",
+        "file": "1939-avcam-panorama-auxiliary-record-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C169",
+        "file": "1939-avcam-panorama-auxiliary-record-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1940": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C170",
+        "file": "1940-avcam-aperture-presentation-values.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1941": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C83",
+        "file": "1941-avcam-crop-coordinates-and-fixed-point-scales.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C171",
+        "file": "1941-avcam-crop-coordinates-and-fixed-point-scales.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -18056,6 +18112,20 @@
       "qemu-a6400"
     ],
     "1933-avcam-9r-jpeg-ctrl-iml-tags.md": [
+      "qemu-a6400"
+    ],
+    "1938-avcam-reference-exposure-integer-arithmetic.md": [
+      "qemu-a6400"
+    ],
+    "1939-avcam-panorama-auxiliary-record-geometry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1940-avcam-aperture-presentation-values.md": [
+      "qemu-a6400"
+    ],
+    "1941-avcam-crop-coordinates-and-fixed-point-scales.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "1963-avcam-irq-delivery-contract.md": [
