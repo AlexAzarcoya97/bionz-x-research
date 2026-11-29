@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 381 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 384 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -115,6 +115,8 @@ Current knowledge:
 - **C400** `OFFLINE` Two color calibration paths feed signed halfwords into a four-entry Q16 history. Native caller windows reproduce signed rounding and consumption. ([E2287](../evidence/2287-avcam-signed-color-calibration-history.md))
 - **C423** `OFFLINE` The color-matrix preparation copies nine matrix halfwords and computes three capped reciprocal gains. Selector one replaces the computed gains and their three input values with fixed values. ([E2310](../evidence/2310-avcam-color-matrix-reciprocal-gain-preparation.md))
 - **C432** `OFFLINE` The white-balance calculation combines two weighted sample pairs with a four-lane history and reduces the result to output bytes. ([E2312](../evidence/2312-avcam-white-balance-history-and-q8-reduction.md))
+- **C434** `OFFLINE` Paired color and scalar white-balance histories insert new Q16 samples and divide by the byte-width weight total. When that total wraps to zero, the original inserted head is retained. ([E2315](../evidence/2315-avcam-paired-and-scalar-color-history-updates.md))
+- **C435** `OFFLINE` The EC tone-curve routine performs a forward lookup, log-domain adjustment and inverse lookup. An override restores the input in the result record while the return register retains the computed value. ([E2317](../evidence/2317-avcam-three-stage-ec-tone-curve-calculation.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -199,6 +201,7 @@ Current knowledge:
 - **C356** `OFFLINE` Thirteen typed direction-mode slots share ten routines that compare the signs of two measurement words. With stable records, zero in either record or matching signs produces one. ([E2243](../evidence/2243-avcam-movie-af-direction-sign-agreement.md))
 - **C364** `OFFLINE` Three movie contrast autofocus methods store a branch result in a halfword and select a direction from signed observation fields. Equality, signed arithmetic and zero fallbacks are verified with the original class tables. ([E2251](../evidence/2251-avcam-movie-af-scaled-direction.md))
 - **C431** `OFFLINE` Two contrast-autofocus routines select a direction from a signed sample and add two observation words from the active measurement record. ([E2311](../evidence/2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md))
+- **C433** `OFFLINE` Two movie autofocus methods compare a numeric observation with an age-dependent margin. Their shared reducer applies up to two separately rounded three-quarter steps. ([E2314](../evidence/2314-avcam-movie-autofocus-observation-margins-and-direction-reduction.md))
 
 ### <a id="img-optical-curve-fit"></a>Lens curve fitting
 
@@ -685,7 +688,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths)
 
-## Record index (381 files)
+## Record index (384 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1071,4 +1074,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2310](../evidence/2310-avcam-color-matrix-reciprocal-gain-preparation.md) |  | Color-matrix reciprocal gain preparation |  | color-correction chain. The downstream matrix operations are established / The corrected 58,144-row index assigns this one exact entry to S9R. |
 | [E2311](../evidence/2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md) |  | Movie autofocus sign fallback and observation sum |  | Save both script fences together in `PACKET`. Use Python with assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Run from the repository root. Both independent ILCE-6400 v2.00 stock |
 | [E2312](../evidence/2312-avcam-white-balance-history-and-q8-reduction.md) |  | Weighted white-balance history reduction |  | assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected |
+| [E2314](../evidence/2314-avcam-movie-autofocus-observation-margins-and-direction-reduction.md) |  | Movie autofocus observation margins and direction reduction |  | E2240 and E2242 established the MovieContrastAF observation selector. E2311 verified the two-observation sum at `0x63cebd2a` and located the two callers that use it. This study executes both complete callers through thei / Save both Python fences in `PACKET`. Run from the repository root with assertions, Unicorn 2.1.4, Capstone 5.0.7, and the corrected 58,144-function SQLite index. Both independent ILCE-6400 v2.00 extractions supply the sa |
+| [E2315](../evidence/2315-avcam-paired-and-scalar-color-history-updates.md) |  | Paired and scalar color history updates |  | \| Stock Thumb entry \| Corrected indexed bytes \| Original photographic source \| S9R change \| / Capstone 5.0.7 and the corrected 58,144-row index. The membership |
+| [E2317](../evidence/2317-avcam-three-stage-ec-tone-curve-calculation.md) |  | Three-stage EC tone-curve calculation |  | E1887 identified the original unsigned segment interpolator through three calls in this EC routine. This record follows its caller from entry to return. The corrected index assigns the 752-byte entry `0x63ba88b8` to S9R. / Save the two Python blocks under `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7, the corrected 58,144-entry index and two independently extracted ILCE-6400 v2.00 ORIL images |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
