@@ -598,6 +598,11 @@ records = [
   "E2703",
   "E2704",
   "E2705",
+  "E2711",
+  "E2712",
+  "E2713",
+  "E2715",
+  "E2716",
 ]
 
 [[entity]]
@@ -4229,6 +4234,39 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original GetRelKeyGroup helper returns 1 for types 1 and 5 and 0 for types 0, 2, 3 and 4. Larger types reach its diagnostic and then return 1, replayed only through a faked logger return, so the tag is DECOMPILED. The DetectPowerOffFactor and FallDetectionMode checkers, DECOMPILED by E1947, are also run from their true entries through the getter call and the executed tails: they compare a full-width context word with a request byte only when the marker is exactly one, and both packaged rows carry marker zero. 386 bounded runs match."
 evidence = ["E2705", "E1947"]
+id = "C1211"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three short tag routines run from their entries in 58 bounded replays. The Acquire and DrvSgc0Start print gates, getters, cached-word update and dispatch calls reached on every path run as original code, the code after each call also in cases without a faked return, so both are SPEC_READY. The ABB routine runs up to the unreplayed callee 0x63d65a0e and stays DECOMPILED."
+evidence = ["E2711"]
+
+[[claim]]
+id = "C1212"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three av-cam residue tags have every instruction of their own code replayed as original code with no synthesized callee return: the IMLDMACAPI three-channel handler lookup and setter at 0x639c7e2c/0x639c7e88, the ENCSTATE_I state-change wrapper at 0x639ca99c, and the SDF EXEC logger at 0x636cb64c. The logger 0x63d5ad58 runs through its suppression branch with the byte at singleton+0x1908 set as constructed state (the E0776 method); its printing path remains open."
+evidence = ["E2712", "E1933"]
+
+[[claim]]
+id = "C1213"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original replays of three short av-cam tag functions execute every instruction of each function. SCALAR_INFRA-NOF, entered at 0x63a8c054 through a code-pointer table, calls three slots of its object's own table, passes their results to the stub logger, calls a fourth slot and returns 0. SetRswConfigExecGard (0x639e9150) returns 0 for an unsigned record word up to 2 and otherwise returns 0x1001 after an optional caller callback, two firmware calls and the logger. SetDfmAVIO (0x635ecc3c) compares a u16 field with a full 32-bit value and logs, calls and stores it on mismatch. All three stay DECOMPILED because their callbacks or firmware callees are faked returns."
+evidence = ["E2713"]
+
+[[claim]]
+id = "C1215"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Sixteen bounded original-code runs cover the branch-free [SYSTEM] getime/cetime console handlers (four exec-time field pairs logged, eight field words cleared) and the RecLevel srl handler (signed argc test, low-byte level, message {0x118, level} to an indirect callee, return 0). SYSTEM is SPEC_READY: with the getter guard set, every handler instruction runs as original code with nothing faked; the one faked return is inside the getter's first-call singleton construction. RecLevel is DECOMPILED: its return code runs only after a faked return of the table callee 0x63d65016."
+evidence = ["E2715", "E1830", "E1913"]
+
+[[claim]]
+id = "C1216"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ENCHANDLER function 0x639b58fc passes four diagnostic records and then tail-branches to 0x639d2fd0 with three zero-extended bytes. The replay executes all 75 instructions as original code, with the logger 0x63d5ad58 run through its suppression branch (SPEC_READY). The two SENSER functions 0x639def54 and 0x639def98 call a runtime service through a table pointer that the file does not resolve and tail-branch to the error format on a nonzero return. Every instruction is replayed, but with a supplied service return and a faked banner-logger return, so the tag moves to DECOMPILED."
+evidence = ["E2716"]
 
 [[frontier]]
 id = "F01"
