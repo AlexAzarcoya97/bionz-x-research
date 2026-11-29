@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 157 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 158 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -142,6 +142,7 @@ Current knowledge:
 - **C97** `OFFLINE` A complete stock routine stages eight crop geometry words from two aligned records and a flag. Across 320 native returns the replay verifies all four branches, store order and returned word. ([E1960](../evidence/1960-avcam-crop-dimension-staging.md))
 - **C103** `OFFLINE` An original instruction immediately before the indexed crop prologue aliases the input pointers. The complete prefix and indexed-entry fixtures distinguish one normal input record from two independently staged pointers. Entry provenance remains open. ([E1985](../evidence/1985-avcam-crop-adapter-entry-and-shared-input.md))
 - **C106** `OFFLINE` Original writer and consumer windows use the same four recording or proxy geometry fields. The native consumer reads the bytes left by the writer in the same VM, with 24 selected reports and 72 bypasses. ([E1989](../evidence/1989-avcam-recording-and-proxy-report-geometry.md))
+- **C111** `OFFLINE` A local Astra window stages ten geometry halfwords and a marker before native 4:3 correction and Q10 scaling. A separate prepared window transfers fourteen result fields. The outer return remains open. ([E1998](../evidence/1998-avcam-astra-output-size-and-geometry-transfer.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -397,7 +398,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (157 files)
+## Record index (158 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -559,4 +560,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1989](../evidence/1989-avcam-recording-and-proxy-report-geometry.md) |  | Recording and proxy report geometry |  | The packaged ILCE-6400 v2.00 ORIL image at `0x635c6000` contains 16,674,456 bytes and has SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index and main `e888e0ba` assign one for / Use Python with Unicorn 2.1.4 and Capstone 5.0.7. Place `verify.py` and `membership.py` together under `PACKET`. Use two separate local stock extractions. Supply the corrected first-party SQLite index for this image. Run |
 | [E1991](../evidence/1991-avcam-color-correction-average-and-gain-lanes.md) |  | Color-correction coefficient averages, ratios and gains |  | Stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Two exact S9R prologues in the corrected 58,144-row index share the original CC  / Use Python, Unicorn 2.1.4 and Capstone 5.0.7 with the corrected first-party SQLite index. Run from the repository root with pinned main `e888e0ba` in Git history. Set `PACKET` to the directory containing both scripts. Th |
 | [E1992](../evidence/1992-avcam-capture-metadata-and-exposure-reference-fields.md) |  | Capture metadata record and paired exposure fields |  | Both exact Thumb prologues belong to S9R in the corrected 58,144-row / zero and nonzero limits, both signs of the reference correction, |
+| [E1998](../evidence/1998-avcam-astra-output-size-and-geometry-transfer.md) |  | Astra output size and geometry transfer |  | Stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-row index assigns the unique 504-byte prologue `0x63b1e5f4` / Run from the repository root with pinned main `e888e0ba`. Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected first-party index with xrefs. Set `PACKET` to the directory containing both scripts. E9105 concerns a  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

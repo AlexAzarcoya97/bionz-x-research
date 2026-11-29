@@ -829,7 +829,8 @@
         "C94",
         "C97",
         "C103",
-        "C106"
+        "C106",
+        "C111"
       ],
       "inactive_claims": []
     },
@@ -2267,7 +2268,8 @@
         "C220",
         "C221",
         "C222",
-        "C223"
+        "C223",
+        "C229"
       ],
       "inactive_claims": [
         "R06",
@@ -15064,6 +15066,22 @@
         "status": "verified-offline"
       }
     ],
+    "E1998": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C111",
+        "file": "1998-avcam-astra-output-size-and-geometry-transfer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C229",
+        "file": "1998-avcam-astra-output-size-and-geometry-transfer.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19174,6 +19192,10 @@
       "qemu-a6400"
     ],
     "1992-avcam-capture-metadata-and-exposure-reference-fields.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1998-avcam-astra-output-size-and-geometry-transfer.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

@@ -319,6 +319,7 @@ records = [
   "E1990",
   "E1991",
   "E1992",
+  "E1998",
 ]
 
 [[entity]]
@@ -2034,6 +2035,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original capture routines populate a mixed-width metadata record and paired exposure fields. The replay checks 960 returns and 15,360 ordered stores across the admitted reference modes."
 evidence = ["E1992"]
+
+[[claim]]
+id = "C229"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A local Astra window stages ten geometry halfwords and a marker before native 4:3 correction and Q10 scaling. A separate prepared window transfers fourteen result fields. The outer return remains open."
+evidence = ["E1998"]
 
 [[frontier]]
 id = "F01"
