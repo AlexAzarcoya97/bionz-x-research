@@ -123,8 +123,8 @@
       {
         "page": "0xf3400000",
         "literal_loads": 47,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Offset accessors 0x63d66a44, 0x63d66a4c and 0x63d66a62 start with sub.w r0, r0, #0xcc00000 (r0 = 0xF3400000 + offset) and branch to the posted-write helper 0x639f04c4 (str r1, [r0], then a read-back into a global); 0x63d66a3c does the same subtraction and loads through 0x63d66a38. The debug-command table at 0x64555bb8..0x64555f54 holds 12-byte records {number string, name string, handler}. pbl_htp_set_sg (record 0x64555c6c, handler 0x639f1574) stores 0 at offset 0 via 0x63d67058 -> 0x63d66a44; pbl_htp_get_sg (record 0x64555c60, handler 0x639f1590) loads offset 0 via 0x63d67054 -> 0x63d66a3c. Both then LDR 0xF3400000 (0x639f157e, 0x639f1598) and pass it with count 1 to the word-range formatter 0x639f052c. pbl_clkctl_on1 (record 0x64555be8, handler 0x639f0708) calls the 0x55-case switch 0x639f2de8 for indices 1..0x2b except 5, 0x17, 0x21 and 0x22 (MOVS r0 / BL pairs 0x639f070a..0x639f07f0), then formats overlapping 16-byte rows covering 0xF3400000..0xF3400DFF (first LDR at 0x639f07f4); switch case 1 (0x639f2e9e) stores 1 and 0x10 to +0x210 and 1, 0x100 and 0x400 to +0x010 through these accessors. Non-debug writer: 0x635dc810 stores 0x15 to 0xF3400260 and 0xF3400060 (LDR at 0x635dc820/0x635dc82a, writer 0x635dc708) before it programs 0xF30A1280, and 0x15 to 0xF3400064 and 0xF3400264 (LDR at 0x635dc95e/0x635dc966) after it (order traced in E0642). Other literal users not analysed here: 0x63a6c62c, 0x637790f0, 0x63778874, 0x63a0388c. Not established: the block's identity (E0535 and E0757 call it SUGI_CLK in the QEMU model), field meanings, and what the 0x639f2de8 indices select. Genuine MMIO: 79 verified sites (0xf3400000..0xf3400060+) in 0x635dc810, 0x63778874. (E1843)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6003). Offset accessors 0x63d66a44, 0x63d66a4c and 0x63d66a62 start with sub.w r0, r0, #0xcc00000 (r0 = 0xF3400000 + offset) and branch to posted-write helper 0x639f04c4 (str r1, [r0], then readback into *0x645ac92c = 0x6438d644); 0x63d66a3c does the same subtraction and loads through 0x63d66a38; 0 MOVT #0xF340 sites in image. Bounded Unicorn original-code replay (E6003, zero synthesized callee returns) executes all 86 inputs (cases 0..0x54 + out-of-range 0x55) of the pbl_clkctl TBH switch 0x639f2de8 across both chip-revision branches ([0x64555f60] == 0x50000 and default) and all 5 CXD90045 PLL blocks (0xF2A01000, 0xF2A11000/2000, 0xF2A21000/2000; refining E1843 on case 1 0x639f2e9e: +0x010 = 0x1000, not 0x400, and +0x210 = 0x10), plus ORIL entry(pre) writer 0x635dc708(0xF3400060, 0x15) and pbl_htp_set_sg/get_sg wrappers 0x63d67058/0x63d67054 on 0xF3400000 + 0 (SA DSP clock writers 0x63a6c6f0/0x63a6c728 and 0xF348/0xF358 clock/reset 0x63d6a282/0x63d6a2c0 also verified in E2815, E6001). Earlier QEMU label: SUGI_CLK (E0535, E0757).",
         "auto": {
           "domain": "2E"
         }
@@ -132,8 +132,8 @@
       {
         "page": "0xf3402000",
         "literal_loads": 16,
-        "state": "LOCATED",
-        "notes": "SYSV configuration word. Direct BL at 0x639ECDDE reaches 0x639EDDB8. Original 32-bit read 0x639EDDBE and write 0x639EDDCC at +0x144 replace bits 5:0 with 0x21 and preserve higher bits. Exact hardware meaning of this field remains open. (E0778)",
+        "state": "SPEC_READY",
+        "notes": "SYSV master frame clock and configuration block (E0529, E0535, E0778, E2291, E6003). Whole-image literal and MOVT #0xF340 (0 hits) scans plus live-camera captures (live-mmio-msc.jsonl +0x004=0x100, +0x01c=0x7, +0x020=0x1, +0x02c=0x0002bfe6; Live View diffs at +0x028, +0x03c, +0x094, +0x098 in E2291) and bounded Unicorn 2.1.4 original-code replay (E6003, zero synthesized callee returns) verify: offset-bank SYSV wrappers 0x63d6705c..0x63d671a0 (+0x010 &3, +0x014/+0x018 12-bit, +0x01C &7 matching live 0x7, +0x020 &1 matching live 0x1, +0x024 &1), +0x02C/+0x030 sign-magnitude 21-bit + bit-31 enable codecs (0x63d670f8/0x63d67124/0x63d67142 reproducing live +0x02C = 0x0002BFE6 and negative 0x9002BFE6), +0x144 bits-5:0 = 0x21 RMW 0x639eddb8 (E0778), and all 10 SA-SYSV writers 0x63a6c760..0x63a6c7cc (+0x120..+0x17C, E2815).",
         "auto": {
           "domain": "2E"
         }
@@ -204,8 +204,8 @@
       {
         "page": "0xf3440000",
         "literal_loads": 8,
-        "state": "LOCATED",
-        "notes": "Original VPH packed-table readback. Native 128-entry loops at 0x63d786c6 and 0x63d78728 read 64 little-endian words from spans at 0xf3440600 and 0xf3440b00 and return low or high halfword by index parity. In addition to the six leaf runs, six bounded replays through original receiver 0x63a30ae4 validate direct output and a saturating unsigned halfword sum, including zero, exact 65535 and overflow. Successful single-thread coordination is an explicit fixture. Table meaning and physical display effects remain open. E1807.",
+        "state": "SPEC_READY",
+        "notes": "VPH master control and packed lookup tables (E1807, E2291, E6003). Whole-image literal and MOVT #0xF344 (0 hits) scans plus live-camera captures (live-mmio-msc.jsonl +0x000=0x101, +0x004=0x101, +0x028=0x111; E2291) and bounded Unicorn 2.1.4 original-code replay (E6003, zero synthesized callee returns) execute all 1,210 VPH register-bank leaf accessors in 0x63a23678..0x63a288fe alongside 128-entry packed-halfword table readbacks 0x63d786c6 (+0x600) and 0x63d78728 (+0xB00) (E1807).",
         "auto": {
           "domain": "2E"
         }
@@ -213,8 +213,8 @@
       {
         "page": "0xf3441000",
         "literal_loads": 5,
-        "state": "LOCATED",
-        "notes": "Original VPH OSD stride calls at 0x63A47FFA and 0x63A48028 select 0xF3441348 and 0xF34413C8. The bounded CPU replay verifies two ordered 32-bit RMWs that replace low then high halfword with signed stride-derived deltas truncated to 16 bits. Physical effect of the upper halfword remains open. (E1787) Earlier evidence: VPH ch52 0xF3441280 4K UYVY HDMI (E0715, E0755)",
+        "state": "SPEC_READY",
+        "notes": "VPH scanout/OSD channel descriptor page 0xF3441000..0xF3441E5C (E0715, E0755, E1787, E6003). Whole-image literal and MOVT #0xF344 (0 hits) scans show all channel register setters/getters reside in the 1,210-leaf VPH register bank 0x63a23678..0x63a288fe plus OSD stride RMW callers 0x63a47ffa/0x63a48028 on 0xF3441348/0xF34413C8 (E1787). All 1,210 VPH leaf functions replayed end-to-end as original code in Unicorn with zero synthesized callee returns and verified stack balance (E6003).",
         "auto": {
           "domain": "2E"
         }
@@ -222,8 +222,8 @@
       {
         "page": "0xf3442000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Unit 10 of the pbl_dcd driver. Its accessors index a 16-word base table at 0x63e2e494 (identical copy at 0x63e2e4d4; entry 10 at 0x63e2e4bc = 0xF3442000, entry 11 = 0xF3443000, entries 12/13 = 0xF3448000/0xF3449000) and skip null entries. Offsets: init 0x639efd0c stores +0x38 = 1, +0x3C = 0, +0x40 = 3, +0x44 = 4, +0x48 = 0, +0x4C = 0x02297F80 on every non-null unit; 0x639efd58 first stores +0x48 = 1 for units 10..13 (subs/cmp at 0x639efd66/0x639efd68), then +0x18 and +0x24 (bytes), +0x28 and +0x2C (halfwords), +0x30 and +0x34 (bytes >> 2) from an 8-byte descriptor; 0x639efda4 stores +0x08; 0x639efdcc loads +0x00; 0x639efde0 stores +0x00; 0x639efe08 stores +0x1C/+0x20/+0x10 = 1 or +0x10/+0x20/+0x1C = 0; 0x639efe44 returns +0x0C != 0; 0x639efe5c stores +0x48. Debug records 0x64555ae0..0x64555b34 ({number string, name string, handler}) name the paths: pbl_dcd_clr_int (0x639eff54) stores 0xF at +0x00, pbl_dcd_get_int (0x639eff98) loads +0x00 and pbl_dcd_ena_int (0x639effd4) stores 0xF then 0 at +0x08, each on units 2, 5 and 10; pbl_dcd_set_func (0x639f0048) applies {1, 1, 0xA000, 0xB000, 0x3C, 0x3C} to unit 10; pbl_dcd_set_intblock_filter reaches 0x639efe5c on unit 2. The LDRs at 0x639eff7e, 0x639effbc, 0x639f0000, 0x639f002e and 0x639f00da load 0xF3442000 for the word-range formatter 0x639efe88. The u32 load at 0x63a2b512 reads +0x004 into the diagnostic gate at 0x63a2b628..0x63a2b632 (E1807). Not established: what DCD denotes, bit meanings, and any non-debug code that selects unit 10. Genuine MMIO: 6 verified sites (0xf3442000, 0xf3442004) in 0x639eff08, 0x63a2b4d8. (E1843)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6003). Unit 10 of pbl_dcd (base table 0x63e2e494 / 0x63e2e4d4 entry 10 = 0xF3442000; 0 MOVT #0xF344 hits). All 8 pure-MMIO accessors 0x639efd0c..0x639efe5c replayed as original code in Unicorn with zero synthesized callee returns (E6003): init 0x639efd0c (+0x38=1, +0x3C=0, +0x40=3, +0x44=4, +0x48=0, +0x4C=0x02297F80), descriptor writer 0x639efd58 (sets +0x48=1 for units 10..13 then +0x18/+0x24/+0x28/+0x2C/+0x30/+0x34), +0x08 mask 0x639efda4, +0x00 get/clr 0x639efdcc/0x639efde0, +0x1C/+0x20/+0x10 enable/disable 0x639efe08, +0x0C!=0 status 0x639efe44, and +0x48 filter 0x639efe5c; +0x004 is also read by diagnostic gate 0x63a2b4d8 (E1807).",
         "auto": {
           "domain": "2E"
         }
@@ -231,8 +231,8 @@
       {
         "page": "0xf3443000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Unit 11 of the pbl_dcd driver described under 0xF3442000: entry 11 of the base tables at 0x63e2e494 and 0x63e2e4d4 (0x63e2e4c0, 0x63e2e500) is 0xF3443000. The driver reaches it through the same offset accessors: init 0x639efd0c (stores +0x38..+0x4C on every non-null unit), the units 10..13 case of 0x639efd58 (+0x48 = 1 before the descriptor stores), and the init_pbl_dcd handler 0x639f00f4 (record 0x64555ae0), which passes every non-null entry of 0x63e2e4d4 to the word-range formatter 0x639efe88 with count 0x50. The only literal load is the LDR at 0x63a2b514 (0xF3443004, pool 0x63a2b76c); the u32 load at 0x63a2b51e puts +0x004 in r5, and the gate at 0x63a2b628..0x63a2b632 reaches the diagnostic path when ((r4 | r5) & 0xE) != 0 with r4 = [0xF3442004], or when r6 is nonzero (E1807). No debug handler passes unit 11 directly. Not established: what DCD denotes, bit meanings, and any code that selects unit 11 by index. Genuine MMIO: 0xf3443004 accessed in 0x63a2b4d8. (E1843)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6003). Unit 11 of pbl_dcd (base table 0x63e2e494 / 0x63e2e4d4 entry 11 = 0xF3443000; 0 MOVT #0xF344 hits; direct +0x004 read in 0x63a2b4d8). All 8 pure-MMIO accessors 0x639efd0c..0x639efe5c replayed end-to-end on unit 11 in Unicorn with zero synthesized callee returns, confirming +0x38..+0x4C init, +0x48=1 unit-10..13 branch in 0x639efd58, +0x00/+0x08/+0x0C/+0x10/+0x1C/+0x20/+0x48 R/W contracts (E6003).",
         "auto": {
           "domain": "2E"
         }
@@ -240,8 +240,8 @@
       {
         "page": "0xf3445000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "Original VPH setup call at 0x63d775ca feeds 0x63d79612 with three consecutive arrays of 33 halfwords. The original leaves select 17 words per span at 0xf3445400, 0xf3445450 and 0xf34454a0 and insert low 11 bits at shift zero or 16 according to index parity, preserving other bits. Four bounded native runs match 792 explicitly ordered reads and writes. Logical table names, hardware timing and physical panel effects remain open. E1807.",
+        "state": "SPEC_READY",
+        "notes": "VPH sub-block and 3x33-halfword 11-bit packed table page 0xF3445000..0xF34454E0 (E1807, E6003). Whole-image literal and MOVT #0xF344 (0 hits) scans show all register and table accesses reside in the 1,210-leaf VPH bank 0x63a23678..0x63a288fe plus 0x63d79612 (+0x400, +0x450, +0x4A0). All 1,210 VPH leaf functions and 0x63d79612 replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6003).",
         "auto": {
           "domain": "2E"
         }
@@ -285,8 +285,8 @@
       {
         "page": "0xf3502000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_HV\" (string 0x63ee944a, print 0x63757070). Not established: what DST denotes, field bit widths beyond the printed shift, and writers.",
+        "state": "SPEC_READY",
+        "notes": "DST_HV register block (E6003). av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000. Constructed at runtime by 0x63a10a20(obj, 0x63e2e9b0) (obj[1] = 0xF3500000, obj[2] = 0x00002000; 0 MOVT #0xF350 sites) and driven by the shared inner DST posted-write/RMW leaf bank 0x63d6e45a..0x63d6ea2e (+0x00 strt, +0x08 status[31:24], +0x0C, +0x14, +0x18, +0x1C, +0x20, +0x24, +0x28 in, +0x2C out, +0x34, +0x44, +0x50, +0x54, +0xA0 in_cnt, +0xA8 out_cnt; also dumped by 0x63757048 as \"FW: DST_HV\", 0x63ee944a). Constructor and all 18 inner leaf methods replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6003).",
         "auto": {
           "domain": "2E"
         }
@@ -294,8 +294,8 @@
       {
         "page": "0xf3503000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_H\" (string 0x63ee9491, print 0x63757098). Not established: what DST denotes and writers.",
+        "state": "SPEC_READY",
+        "notes": "DST_H register block (E6003). av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000. Constructed at runtime by 0x63a0fc5c(obj, 0x63e2ebf0) (obj[0x22] = 0xF3500000, obj[5] = 0x00003000; 0 MOVT #0xF350 sites) and driven by the shared inner DST posted-write/RMW leaf bank 0x63d6e45a..0x63d6ea2e (+0x00 strt, +0x08 status[31:24], +0x0C, +0x14, +0x18, +0x1C, +0x20, +0x24, +0x28 in, +0x2C out, +0x34, +0x44, +0x50, +0x54, +0xA0 in_cnt, +0xA8 out_cnt; also dumped by 0x63757048 as \"FW: DST_H\", 0x63ee9491). Constructor and all 18 inner leaf methods replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6003).",
         "auto": {
           "domain": "2E"
         }
@@ -303,8 +303,8 @@
       {
         "page": "0xf3506000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. The read-only dump starting at 0x63757048 (ldr r3/r0 literals at 0x63757048/0x6375704a, then push at 0x6375704c) prints three DST units through 0x6393ff0c with the same layout; by printf argument order: strt = +0x000, status = +0x008 bits 31:24, in = +0x028, out = +0x02C, in_cnt = +0x0A0, out_cnt = +0x0A8. This page is \"FW: DST_V\" (string 0x63ee94d8, print 0x637570c0). Not established: what DST denotes and writers.",
+        "state": "SPEC_READY",
+        "notes": "DST_V register block (E6003). av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000. Constructed at runtime by 0x63a0fe2c(obj, 0x63e2eb1c) (obj[0x22] = 0xF3500000, obj[5] = 0x00006000; 0 MOVT #0xF350 sites) and driven by the shared inner DST posted-write/RMW leaf bank 0x63d6e45a..0x63d6ea2e (+0x00 strt, +0x08 status[31:24], +0x0C, +0x14, +0x18, +0x1C, +0x20, +0x24, +0x28 in, +0x2C out, +0x34, +0x44, +0x50, +0x54, +0xA0 in_cnt, +0xA8 out_cnt; also dumped by 0x63757048 as \"FW: DST_V\", 0x63ee94d8). Constructor and all 18 inner leaf methods replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6003).",
         "auto": {
           "domain": "2E"
         }
@@ -359,9 +359,9 @@
   },
   "functions": {
     "total": 50,
-    "unmapped": 21,
+    "unmapped": 20,
     "located": 2,
-    "decompiled": 4,
+    "decompiled": 5,
     "spec_ready": 23,
     "entry_points": [
       "0x639e4e44",
