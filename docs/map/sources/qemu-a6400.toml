@@ -228,6 +228,8 @@ records = [
   "E1914",
   "E1915",
   "E1908",
+  "E1909",
+  "E1912",
 ]
 
 [[entity]]
@@ -1337,6 +1339,7 @@ evidence = ["E1872"]
 
 [[claim]]
 [[claim]]
+[[claim]]
 id = "C210"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1368,6 +1371,18 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The ORIL resume entry ignores the r0 flag that liro.ko thread_resume passes. It records phase 4 with argument 0x106, calls the entry(main) implementation 0x635dc9f4 directly, records phase 0x14 with 0x11a and returns the second report's status with r4-r12 restored. liro.ko enters entry(pre) and entry(main) in ARM with r0=0 after checking ORIL version 4 and copying 0x344 service-table bytes to 0x635c60d8. It ignores both return values and needs r10 preserved across entry(pre). The raw header entry stores 0xff at 0xfff07d21 and branches to ARM 0xffff0000."
 evidence = ["E1908"]
+id = "C208"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "osal_uipc.ko, which serves av-cam's UIPC stubs, keeps each queue as a 32-byte object with an IRQ-masking spin lock, a message list ordered by descending priority (FIFO among equals), a callback and waiter record list and one synchronous record. A send delivers in the sender's thread: the first record, either a blocked receiver or a persistent callback, takes the queue's single reference, while broadcast queues add one reference per record. Receive, allocation and unregistering a callback that runs in another thread can sleep in schedule or schedule_timeout; the services return 0xfffffc00-0xfffffc04 on errors. snd_sync_direct runs the handler on the caller's packet. A two-thread Unicorn replay of the relocated module, including av-cam's request helper 0x635dc720, passes 99 checks; user-space subscriber paths remain open."
+evidence = ["E1909", "E1900"]
+
+[[claim]]
+id = "C211"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "ORIL entry(pre) (ARM 0x635c6044, Thumb body 0x635dc810) is called by liro.ko .init.text+0x440 in ARM with r0=0 after the service table is filled, and the caller discards the result. In 56 Unicorn runs over 14 fixtures, two register seeds and both LR parities, it returned r0=0x635c6058 with r4-r12 and SP preserved, at most 0x90 bytes of stack. Incoming r0-r3 are ignored. No CRE, message-service or arch_va_to_phys result changed its return value, device sequence or object creation, and a zero PA is programmed unchecked. In those runs its writes outside the stack went only to the phase record 0x64504130, the read-back word 0x6450413c, message buffers and the 0xF0102000, 0xF30A1000 and 0xF3400000 register pages. Every data-dependent branch outcome was reached. The two status polls have no timeout."
+evidence = ["E1912", "E1907", "E0765"]
 
 [[frontier]]
 id = "F01"

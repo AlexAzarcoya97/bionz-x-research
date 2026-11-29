@@ -6,6 +6,7 @@
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 67 of 240 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 232 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 233 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -276,6 +277,8 @@ Current knowledge:
 - **C138** `OFFLINE` Two methods copy a 24-byte rectangle and widen three halfwords into output words. Their exact read traces distinguish the source fields used in each layout across 48 native returns. ([E1876](../evidence/1876-avcam-copy-rectangle-extent-fields.md))
 - **C139** `OFFLINE` A bounded original movie YC path constructs its two byte ordinates, interpolates for selectors 3 and 4 and writes a word and a halfword. The 178 cases stop immediately after the output writes. ([E1877](../evidence/1877-avcam-movie-yc-two-knot-coefficient.md))
 - **C212** `OFFLINE` The ORIL resume entry ignores the r0 flag that liro.ko thread_resume passes. It records phase 4 with argument 0x106, calls the entry(main) implementation 0x635dc9f4 directly, records phase 0x14 with 0x11a and returns the second report's status with r4-r12 restored. liro.ko enters entry(pre) and entry(main) in ARM with r0=0 after checking ORIL version 4 and copying 0x344 service-table bytes to 0x635c60d8. It ignores both return values and needs r10 preserved across entry(pre). The raw header entry stores 0xff at 0xfff07d21 and branches to ARM 0xffff0000. ([E1908](../evidence/1908-avcam-oril-resume-entry-and-boot-handshake.md))
+- **C208** `OFFLINE` osal_uipc.ko, which serves av-cam's UIPC stubs, keeps each queue as a 32-byte object with an IRQ-masking spin lock, a message list ordered by descending priority (FIFO among equals), a callback and waiter record list and one synchronous record. A send delivers in the sender's thread: the first record, either a blocked receiver or a persistent callback, takes the queue's single reference, while broadcast queues add one reference per record. Receive, allocation and unregistering a callback that runs in another thread can sleep in schedule or schedule_timeout; the services return 0xfffffc00-0xfffffc04 on errors. snd_sync_direct runs the handler on the caller's packet. A two-thread Unicorn replay of the relocated module, including av-cam's request helper 0x635dc720, passes 99 checks; user-space subscriber paths remain open. ([E1909](../evidence/1909-avcam-osal-uipc-queue-semantics.md), [E1900](../evidence/1900-avcam-uipc-queue-and-msgpump-ring.md))
+- **C211** `OFFLINE` ORIL entry(pre) (ARM 0x635c6044, Thumb body 0x635dc810) is called by liro.ko .init.text+0x440 in ARM with r0=0 after the service table is filled, and the caller discards the result. In 56 Unicorn runs over 14 fixtures, two register seeds and both LR parities, it returned r0=0x635c6058 with r4-r12 and SP preserved, at most 0x90 bytes of stack. Incoming r0-r3 are ignored. No CRE, message-service or arch_va_to_phys result changed its return value, device sequence or object creation, and a zero PA is programmed unchecked. In those runs its writes outside the stack went only to the phase record 0x64504130, the read-back word 0x6450413c, message buffers and the 0xF0102000, 0xF30A1000 and 0xF3400000 register pages. Every data-dependent branch outcome was reached. The two status polls have no timeout. ([E1912](../evidence/1912-avcam-entry-pre-call-contract.md), [E1907](../evidence/1907-avcam-work-dma-completion-and-suspend-contract.md), [E0765](../evidence/0765-oril-header-loader-roles.md))
 
 Do not rely on:
 
@@ -284,6 +287,7 @@ Do not rely on:
 
 ## Record index (240 files)
 ## Record index (232 files)
+## Record index (233 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -530,3 +534,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1914](../evidence/1914-avcam-2c-2d-tags-and-mmio-audit.md) |  | `av-cam.bin` Shards 2C & 2D (Remaining Tags and MMIO Audit) |  |  |
 | [E1915](../evidence/1915-avcam-2e-2f-tags-and-mmio-audit.md) |  | `av-cam.bin` Shards 2E & 2F (Remaining Tags and 59-Page MMIO Audit) |  |  |
 | [E1908](../evidence/1908-avcam-oril-resume-entry-and-boot-handshake.md) | 2026-11-29 | ORIL resume entry and the liro.ko boot handshake |  |  |
+| [E1909](../evidence/1909-avcam-osal-uipc-queue-semantics.md) | 2026-11-29 | av-cam UIPC: osal_uipc.ko queue semantics decompiled and replayed with two threads |  | Failures during development, all corrected and none counted as evidence: / The release check first passed a pointer in r2. The code uses r2 as the ID value on release (0x44b0), so the expectation was corrected to the firmware's behaviour. |
+| [E1912](../evidence/1912-avcam-entry-pre-call-contract.md) | 2026-11-29 | ORIL entry(pre) call contract (header +0x0c, VA 0x635c6044) |  | The first summary counted MMIO stores as "other" writes and classified header and service-slot reads as literal-pool reads. The region order was corrected; no count changed. |
