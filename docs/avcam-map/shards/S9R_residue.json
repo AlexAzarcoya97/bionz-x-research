@@ -3026,8 +3026,8 @@
       {
         "tag": "dda_jpg_close",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1920. String 0x63f08e39 ('[dda_jpg_close] WrapJpegClose_Exec Err: 0x%08x : %s:%d') PIC-referenced at 0x638bbaf4 (ldr 0x638bbaea + add r0,pc; literal 0x638bbb00) in wrapper 0x638bbad8 (48 B): calls 0x63d2bbf0 then error getter 0x63d2b05e; nonzero result logs via 0x638bb910 with movw r3,#0x15b. Nearby 0x638bbb9c references source 'still_dda_jpg.cpp'. Role: application-layer (dda) JPEG close wrapper with error diagnostic.",
         "auto": {
           "domain": "9R"
         }
@@ -3062,8 +3062,8 @@
       {
         "tag": "dda_jpg_stream_anlyze",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1920. String 0x63f08e82 ('[dda_jpg_stream_anlyze] WrapJpegAnalyzeStream_Exec Err: 0x%08x : %s:%d') PIC-referenced at 0x638bbb68 (ldr 0x638bbb5e + add r0,pc; literal 0x638bbb94) in wrapper 0x638bbb08 (148 B): memsets 0x58+0x14-byte stack records, fills them from input r5 struct, calls 0x63d2b306 then 0x63d2b860 (WrapJpegAnalyzeStream_Exec), error getter 0x63d2b05e; nonzero logs via 0x638bb910 with line 0x24c, success copies 0x14-byte analysis result to r4 output. Called by 0x638bbb9c ('still_dda_jpg.cpp'). Role: application-layer JPEG stream analysis wrapper.",
         "auto": {
           "domain": "9R"
         }
@@ -3116,8 +3116,8 @@
       {
         "tag": "ddl_jpeg_close",
         "strings": 8,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1920. Referenced strings (4): 0x63f5841b '[cb] err' at site 0x639f575c in callback trampoline 0x639f5714 (88 B; tail-call into logger 0x63c154f4); 0x63f585b2/0x63f585d7 '[NG] uid/err' at 0x639f5d88/0x639f5d90 in close dispatcher 0x639f5d70 (152 B; cbz r1 selects worker 0x639f4f4c vs 0x639f5038, i.e. jpeg_close vs jpeg_sort_close, callers 0x63d67dc6 and 0x63d67dfe); 0x63f585d7/0x63f5a702 '[NG] err/HW TROUBLE' at 0x63a01d9c/0x63a01dd4 in 0x63a01d70 (132 B; event-flag wait 0x635dcf68 with flag 0x4000000, timeout 0x1388, error logs via 0x63c154f4). All 6 refs PIC-verified (ldr+add rX,pc). Role: driver-layer JPEG codec close with synchronous callback-wait and error reporting.",
         "auto": {
           "domain": "9R"
         }
@@ -3134,8 +3134,8 @@
       {
         "tag": "ddl_jpeg_decode_sync",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1920. String 0x63f583d4 ('[ddl_jpeg_decode_sync][cb] err : %d') PIC-referenced at site 0x639f573c (ldr 0x639f573a + add r0,pc; literal 0x639f5744) in callback trampoline 0x639f5714 (88 B): 'cb' branch tail-calls logger 0x63c154f4 with the callback error in r1; entry first delegates to 0x63c154f4. Second string 0x63f58843 ('Not Support') has no code reference. Role: driver-layer synchronous JPEG decode callback error report.",
         "auto": {
           "domain": "9R"
         }
@@ -3152,8 +3152,8 @@
       {
         "tag": "ddl_jpeg_encode_syncFirst",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1920. String 0x63f587f8 ('[ddl_jpeg_encode_syncFirst] Not Support') PIC-referenced at site 0x639f6170 (ldr 0x639f616e + add r0,pc; literal 0x639f6198) in dispatcher 0x639f6108 (156 B): extracts three u32 args from r1 struct via 0x63ab662c, then tbb [pc,r6] jump table over 11 modes; the 'Not Support' branch (mode from literal 0x639f61a4 table) logs via 0x63c154f4, other modes call workers 0x639f5bd0/0x639f5c9c/0x639f5ab4/0x639f5930/0x639f5fd0/0x639f57ec/0x639f6060/0x639f5f28. Role: driver-layer JPEG encode-syncFirst multi-mode command dispatcher.",
         "auto": {
           "domain": "9R"
         }
@@ -3170,8 +3170,8 @@
       {
         "tag": "ddl_jpeg_open",
         "strings": 8,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1920. Referenced strings (4): 0x63f586d2 '[NG] mode' at site 0x639f5e8c in open/sort-open dispatcher 0x639f5e08 (288 B; tbb [pc,r0] over 11 modes, cbz r5 selects worker 0x639f4ed8 (open) vs 0x639f4fc8 (sort_open), callers 0x63d67e3a/0x63d67e44); 0x63f586f0/0x63f5870e/0x63f5a68a '[NG] err/[OK] mode/[NG] TIME OUT' at 0x63a01cc8/0x63a01cf4/0x63a01d0c in 0x63a01c8e (180 B; mode table lookup then IPC send 0x635dcf4c (kind 0xc, ~0x3000000) + worker 0x639f4ed8, event-flag wait 0x635dcf68 flag 0x1000000 timeout 0x1388). All 4 refs PIC-verified (ldr+add r0,pc). Role: driver-layer JPEG codec open with synchronous open-acknowledge wait.",
         "auto": {
           "domain": "9R"
         }
@@ -3179,8 +3179,8 @@
       {
         "tag": "ddl_jpeg_sort_close",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1920. Referenced strings (3): 0x63f583f8 '[cb] err' at site 0x639f574c in callback trampoline 0x639f5714 (88 B; tail-call into logger 0x63c154f4); 0x63f58638/0x63f58662 '[NG] uid/err' at 0x639f5db8/0x639f5dc0 in close dispatcher 0x639f5d70 (152 B; cbnz r1 path calls sort-close worker 0x639f5038, callers 0x63d67dc6/0x63d67dfe). All 3 refs PIC-verified (ldr+add rX,pc). Role: driver-layer JPEG sort-mode codec close path.",
         "auto": {
           "domain": "9R"
         }
@@ -3188,8 +3188,8 @@
       {
         "tag": "ddl_jpeg_sort_open",
         "strings": 6,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1920. Referenced strings (4, all PIC-verified): 0x63f5874a/0x63f5876d/0x63f58790/0x63f587b3 ('[NG] mode/[NG] err/[OK] mode/[OK] err') at sites 0x639f5eb8/0x639f5ec0/0x639f5ec8/0x639f5ed0 in dispatcher 0x639f5e08 (288 B): tbb [pc,r0] mode table (11 modes, literals 0x639f5f08..0x639f5f24), cbnz r5 branch calls sort-open worker 0x639f4fc8, NG/OK result logged via 0x63c154f4. Callers 0x63d67e3a (args r0=0xa, r1=1) and 0x63d67e44 (u32 arg from message). Role: driver-layer JPEG sort-mode codec open.",
         "auto": {
           "domain": "9R"
         }
@@ -3215,8 +3215,8 @@
       {
         "tag": "ddl_set_rcraw_params",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1920. String 0x63eed461 ('[NSX_OPD]: [ddl_set_rcraw_params] StillDepth param err.') PIC-referenced at site 0x637687b8 (ldr 0x637687b6 + add r0,pc; literal 0x63768858) in 0x63768740 (364 B, near ddl/ddl_minna_*.cpp string cluster 0x6376a546+): reads packed Still/Movie depth selectors from r1, validates each against per-context tables via 0x63767acc (param record built at r4+0xd8, sp+0x50/sp+0x7c results), on invalid StillDepth logs via 0x637645e0 and sets one-shot flag byte; returns 0/1/2. Second string 0x63eed499 ('MovieDepth param err.') has no code reference. Role: driver-layer RAW-capture depth parameter validation (NSX_OPD).",
         "auto": {
           "domain": "9R"
         }
@@ -3224,8 +3224,8 @@
       {
         "tag": "ddls_srotate_sa_start_cb",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1920. Referenced strings (2, PIC-verified): 0x63f082ee ('SA DRV Err') at site 0x638b8478 (ldr 0x638b8470 + add r0,pc; literal 0x638b84f0) and 0x63f0836a ('[Debug NG] CallBack Addr = NULL') at site 0x638b84e4 (ldr 0x638b84e0 + add r0,pc; literal 0x638b8518) in callback 0x638b8464 (184 B, in SectionController/SectionQueueManager source cluster 0x638b72xx-0x638b7dxx): validates request bytes r0[6]/r0[7], maps r0[0xa] to mode constants (1->0, 4->6, else 3/0xff) written to a state word, then invokes registered callback via table r2[8] with r0 from a 7-entry pointer table (index>6 -> 0x20); NULL callback logs via 0x638bb910 line 0x1d3. Third string 0x63f08340 ('SA Err') unreferenced. Role: driver-layer smart-rotate SA start callback dispatcher.",
         "auto": {
           "domain": "9R"
         }
