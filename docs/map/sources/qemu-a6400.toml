@@ -454,6 +454,8 @@ records = [
   "E2129",
   "E2126",
   "E2130",
+  "E2127",
+  "E2128",
 ]
 
 [[entity]]
@@ -3100,6 +3102,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original picture-record path computes a centered rectangle and composes two six-halfword rectangle records. The local helpers preserve the measured integer rounding rules."
 evidence = ["E2130"]
+
+[[claim]]
+id = "C358"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The APS-C and frame-size checkers each render both their primary setting and a derived crop diagnostic at the first native output boundary. The cache producer and the continuation beyond the primary report remain open."
+evidence = ["E2127"]
+
+[[claim]]
+id = "C359"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original SPICA tap and noise reports format finite floating-point values to six decimal places. The noise text distinguishes binary32 multiplication before widening, and both reports preserve the signed pair."
+evidence = ["E2128"]
 
 [[frontier]]
 id = "F01"

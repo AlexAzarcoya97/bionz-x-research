@@ -2486,7 +2486,9 @@
         "C356",
         "C360",
         "C357",
-        "C361"
+        "C361",
+        "C358",
+        "C359"
       ],
       "inactive_claims": [
         "R06",
@@ -17014,6 +17016,24 @@
         "status": "verified-offline"
       }
     ],
+    "E2127": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C358",
+        "file": "2127-avcam-apsc-frame-size-and-crop-first-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2128": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C359",
+        "file": "2128-avcam-native-spica-zoom-and-noise-report-text.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2129": [
       {
         "area": "imaging-pipeline",
@@ -21620,6 +21640,12 @@
     ],
     "2126-avcam-picture-mask-and-selected-focal-ratio.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2127-avcam-apsc-frame-size-and-crop-first-reports.md": [
+      "qemu-a6400"
+    ],
+    "2128-avcam-native-spica-zoom-and-noise-report-text.md": [
       "qemu-a6400"
     ],
     "2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md": [

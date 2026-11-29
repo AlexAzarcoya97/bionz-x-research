@@ -2432,8 +2432,8 @@
       {
         "tag": "Vol",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "Original YC SPICA report at 0x63993db8 with context byte equal to 11 passes widened zoom and noiseY, the widened binary32 noiseC product, and two original record words. This format is shared with Zoom. E1816.",
+        "state": "SPEC_READY",
+        "notes": "Original YC SPICA report at 0x63993db8 with context byte equal to 11 passes widened zoom and noiseY, the widened binary32 noiseC product, and two original record words. This format is shared with Zoom. E1816. The single Vol format now has a complete finite-input first text handoff. Native decimal formatting prints widened zoom, noiseY and the result of unsigned-count conversion and multiplication in binary32, followed by the signed pair. The word and byte gates are independently distinguished. (E2128)",
         "auto": {
           "domain": "9R"
         }
@@ -2522,8 +2522,8 @@
       {
         "tag": "Zoom",
         "strings": 2,
-        "state": "DECOMPILED",
-        "notes": "Original YC SPICA reports at 0x639925b0 and 0x63993db8 resolve both formats and pass verified tap, widened zoom/threshold or noise values, and ordered raw word pairs. The reporter and downstream output are outside scope. E1816.",
+        "state": "SPEC_READY",
+        "notes": "Original YC SPICA reports at 0x639925b0 and 0x63993db8 resolve both formats and pass verified tap, widened zoom/threshold or noise values, and ordered raw word pairs. The reporter and downstream output are outside scope. E1816. Both stock Zoom formats reach their first formatted handoff. The tap report prints the comparison-selected step and two floating values; the noise report prints three floating values after original binary32 arithmetic. Both print the two original signed words and produce the measured lengths and exact NUL-terminated text. (E2128)",
         "auto": {
           "domain": "9R"
         }

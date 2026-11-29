@@ -369,6 +369,8 @@ snapshot or its recorded test count.
 | [E2124](2124-avcam-key-20-lens-record-consumer.md) | 2026-11-29 | Key-20 lens presentation cache consumer |
 | [E2125](2125-avcam-exposure-spread-and-corrected-sample.md) | 2026-11-29 | Photographic coefficient spread and corrected sample |
 | [E2126](2126-avcam-picture-mask-and-selected-focal-ratio.md) | 2026-11-29 | Photographic record mask and ratio helpers |
+| [E2127](2127-avcam-apsc-frame-size-and-crop-first-reports.md) | 2026-11-29 | Original APS-C and frame-size diagnostic text |
+| [E2128](2128-avcam-native-spica-zoom-and-noise-report-text.md) | 2026-11-29 | Native text of the SPICA tap, zoom and noise reports |
 | [E2129](2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md) | 2026-11-29 | EC SRP exposure ratio and reference selection |
 | [E2130](2130-avcam-centered-rectangle-and-composition-arithmetic.md) | 2026-11-29 | Photographic rectangle preparation and composition |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
