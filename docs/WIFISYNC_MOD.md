@@ -26,7 +26,7 @@ im.elf (ILCE-6400 2.00)
 ```
 
 All writable state lives in the loader-allocated bss (`struct ws_mod_state`,
-311,028 bytes: `ws_server` with its 1,250-byte delivered bitmap + 256 KiB
+311,032 bytes: `ws_server` with its 1,250-byte delivered bitmap + 256 KiB
 streaming buffer + Fsys table + flags; page-aligned for the loader).
 Nothing is allocated from `im.elf`'s heap. The worker stack is a separate
 64 KiB `mmap2`.
