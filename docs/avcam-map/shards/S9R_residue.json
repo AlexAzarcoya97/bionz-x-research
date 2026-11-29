@@ -3467,8 +3467,8 @@
       {
         "tag": "ezoom_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetEzoomOn (0x4015) compares u32 at 0x6440834c with u8 at message+0x08 at 0x63bd6bf2. Equality branches to 0x63bd6c02. With marker 1, mismatch reaches the original logger with format 0x63f7d79c, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetEzoomOn (0x4015) compares u32 at 0x6440834c with u8 at message+0x08 at 0x63bd6bf2. Equality branches to 0x63bd6c02. With marker 1, mismatch reaches the original logger with format 0x63f7d79c, and old/requested in r2/r3. (E0771) Quiet original writer saves the raw byte from +0x8 at 0x6440834c as a 4-byte field. Full marker 1 compares the saved and requested values. Its first mismatch reaches the complete stock diagnostic by BL with the original continuation LR, stopping before the first consumer. (E2087)",
         "auto": {
           "domain": "9R"
         }
@@ -3476,8 +3476,8 @@
       {
         "tag": "ezoom_rate",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetEzoomOn (0x4015) compares u8 at 0x64408350 with u8 at message+0x09 at 0x63bd6c08. Equality branches to 0x63bd6c18. With marker 1, mismatch reaches the original logger with format 0x63f7d7d3, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetEzoomOn (0x4015) compares u8 at 0x64408350 with u8 at message+0x09 at 0x63bd6c08. Equality branches to 0x63bd6c18. With marker 1, mismatch reaches the original logger with format 0x63f7d7d3, and old/requested in r2/r3. (E0771) Quiet original writer saves the raw byte from +0x9 at 0x64408350 as a 1-byte field. Full marker 1 compares the saved and requested values. Earlier fields ezoom_mode must match. Its first mismatch reaches the complete stock diagnostic by BL with the original continuation LR, stopping before the first consumer. (E2087)",
         "auto": {
           "domain": "9R"
         }
@@ -3485,8 +3485,8 @@
       {
         "tag": "ezoom_rate_dec",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetEzoomOn (0x4015) compares u8 at 0x64408351 with u8 at message+0x0a at 0x63bd6c1e. Equality branches to 0x63bd6c32. With marker 1, mismatch reaches the original logger with format 0x63f7d80a, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetEzoomOn (0x4015) compares u8 at 0x64408351 with u8 at message+0x0a at 0x63bd6c1e. Equality branches to 0x63bd6c32. With marker 1, mismatch reaches the original logger with format 0x63f7d80a, and old/requested in r2/r3. (E0771) Quiet original writer saves the raw byte from +0xa at 0x64408351 as a 1-byte field. Full marker 1 compares the saved and requested values. Earlier fields ezoom_mode, ezoom_rate must match. Its first mismatch reaches the complete stock diagnostic by branch with caller LR, stopping before the first consumer. (E2087)",
         "auto": {
           "domain": "9R"
         }
@@ -5186,8 +5186,8 @@
       {
         "tag": "uc_zoom_speed_type",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetZoomDriveSpeed (0x40dd) compares u32 at 0x644081c8 with u8 at message+0x08 at 0x63bd9ca6. Equality branches to 0x63bd9cb6. With marker 1, mismatch reaches the original logger with format 0x63f81934, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetZoomDriveSpeed (0x40dd) compares u32 at 0x644081c8 with u8 at message+0x08 at 0x63bd9ca6. Equality branches to 0x63bd9cb6. With marker 1, mismatch reaches the original logger with format 0x63f81934, and old/requested in r2/r3. (E0771) Quiet original writer saves the raw byte from +0x8 at 0x644081c8 as a 4-byte field. Full marker 1 compares the saved and requested values. Its first mismatch reaches the complete stock diagnostic by BL with the original continuation LR, stopping before the first consumer. (E2087)",
         "auto": {
           "domain": "9R"
         }
@@ -5222,8 +5222,8 @@
       {
         "tag": "ul_direct_zoom_mag",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetDirectZoom (0x40b9) compares u32 at 0x644083a0 with u32 at message+0x08 at 0x63bd922a. Equality branches to 0x63bd923e. With marker 1, mismatch reaches the original logger with format 0x63f80bc5, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetDirectZoom (0x40b9) compares u32 at 0x644083a0 with u32 at message+0x08 at 0x63bd922a. Equality branches to 0x63bd923e. With marker 1, mismatch reaches the original logger with format 0x63f80bc5, and old/requested in r2/r3. (E0771) Quiet original writer saves the little-endian assembled u32 from +0x8 at 0x644083a0 as a 4-byte field. The writer increments the separate byte at 0x644083a4 modulo 256. Full marker 1 compares the saved and requested values. Its first mismatch reaches the complete stock diagnostic by branch with caller LR, stopping before the first consumer. (E2087)",
         "auto": {
           "domain": "9R"
         }
@@ -5231,8 +5231,8 @@
       {
         "tag": "ul_zoom_fixed_speed_denom",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetZoomDriveSpeed (0x40dd) compares u32 at 0x644081d0 with u32 at message+0x0d at 0x63bd9cf6. Equality branches to 0x63bd9d0a. With marker 1, mismatch reaches the original logger with format 0x63f819b7, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetZoomDriveSpeed (0x40dd) compares u32 at 0x644081d0 with u32 at message+0x0d at 0x63bd9cf6. Equality branches to 0x63bd9d0a. With marker 1, mismatch reaches the original logger with format 0x63f819b7, and old/requested in r2/r3. (E0771) Quiet original writer saves the little-endian assembled u32 from +0xd at 0x644081d0 as a 4-byte field. Full marker 1 compares the saved and requested values. Earlier fields uc_zoom_speed_type, ul_zoom_fixed_speed_num must match. Its first mismatch reaches the complete stock diagnostic by branch with caller LR, stopping before the first consumer. (E2087)",
         "auto": {
           "domain": "9R"
         }
@@ -5240,8 +5240,8 @@
       {
         "tag": "ul_zoom_fixed_speed_num",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetZoomDriveSpeed (0x40dd) compares u32 at 0x644081cc with u32 at message+0x09 at 0x63bd9cce. Equality branches to 0x63bd9cde. With marker 1, mismatch reaches the original logger with format 0x63f81973, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetZoomDriveSpeed (0x40dd) compares u32 at 0x644081cc with u32 at message+0x09 at 0x63bd9cce. Equality branches to 0x63bd9cde. With marker 1, mismatch reaches the original logger with format 0x63f81973, and old/requested in r2/r3. (E0771) Quiet original writer saves the little-endian assembled u32 from +0x9 at 0x644081cc as a 4-byte field. Full marker 1 compares the saved and requested values. Earlier fields uc_zoom_speed_type must match. Its first mismatch reaches the complete stock diagnostic by BL with the original continuation LR, stopping before the first consumer. (E2087)",
         "auto": {
           "domain": "9R"
         }
