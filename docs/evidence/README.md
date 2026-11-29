@@ -419,6 +419,35 @@ snapshot or its recorded test count.
 | [E2169](2169-avcam-motion-sample-matrices-and-signed-report-operands.md) | 2026-11-29 | Accelerometer and gyroscope sample transforms and signed report operands |
 | [E2170](2170-avcam-panorama-row-coordinate-restoration.md) | 2026-11-29 | Straight-seam row endpoint construction and restoration |
 | [E2171](2171-avcam-yc-four-channel-bank-conversions.md) | 2026-11-29 | YC shading coefficient bank widening and saturation |
+| [E2172](2172-avcam-ec-grid-decoding-and-weighted-exposure-coefficients.md) | 2026-11-29 | EC grid decoding, weighted mean and coefficient blend |
+| [E2173](2173-avcam-color-grid-center-and-dimension-publication.md) | 2026-11-29 | Color-grid coordinate and dimension publication |
+| [E2174](2174-avcam-paired-linear-and-fixed-point-color-coefficients.md) | 2026-11-29 | Packed linear curves and a fixed-point color coefficient |
+| [E2175](2175-avcam-hybrid-two-lane-color-coefficient-selection.md) | 2026-11-29 | Packed slope selection and hybrid coefficient interpolation |
+| [E2176](2176-avcam-exposure-grid-spread-and-retained-state-updates.md) | 2026-11-29 | EC capture spread, retained-state recurrence and two-knot interpolation |
+| [E2177](2177-avcam-packed-color-endpoints-and-reciprocal-gains.md) | 2026-11-29 | Packed color endpoints and reciprocal Q13 coefficients |
+| [E2178](2178-avcam-complete-fc-makernote-field-serialization.md) | 2026-11-29 | Complete FC MakerNote field serialization |
+| [E2179](2179-avcam-capture-coefficient-history-and-retained-state.md) | 2026-11-29 | EC history averaging and cyclic coefficient update |
+| [E2180](2180-avcam-signed-color-endpoints-and-hybrid-reciprocal-gains.md) | 2026-11-29 | Scalar endpoints and packed hybrid reciprocal coefficients |
+| [E2181](2181-avcam-still-jpeg-target-dimension-selection.md) | 2026-11-29 | Still-JPEG target dimension selection |
+| [E2182](2182-avcam-exposure-grid-coefficient-scale-and-status.md) | 2026-11-29 | EC exponential coefficient scaling and exact status |
+| [E2183](2183-avcam-still-image-picture-strip-record-construction.md) | 2026-11-29 | Still-image picture-strip record construction |
+| [E2185](2185-avcam-color-reference-normalization-and-packed-coefficient-selection.md) | 2026-11-29 | Color reference normalization and packed coefficient selection |
+| [E2186](2186-avcam-still-image-split-strip-step-alignment.md) | 2026-11-29 | Still-image split strip step alignment |
+| [E2187](2187-avcam-color-lut-parameter-comparison-and-cache-updates.md) | 2026-11-29 | Color LUT parameter comparison and cache updates |
+| [E2188](2188-avcam-rotated-copy-rectangle-delegate.md) | 2026-11-29 | Original split rotation and rectangle delegate composition |
+| [E2189](2189-avcam-copy-strip-clipping-and-padding.md) | 2026-11-29 | Original Copy strip clipping and padding |
+| [E2190](2190-avcam-resize-strip-accumulation-and-extent-clamp.md) | 2026-11-29 | Resize strip accumulation and extent clamp |
+| [E2191](2191-avcam-rotated-resize-strip-step-and-remainder.md) | 2026-11-29 | Rotated resize strip step and remainder selection |
+| [E2192](2192-avcam-resize-and-rotation-rectangle-coordinates.md) | 2026-11-29 | Original Resize and ResizeRotate axis rectangle fields |
+| [E2193](2193-avcam-rotated-strip-origin-and-first-handoff.md) | 2026-11-29 | ResizeRotate initial origin and first strip geometry |
+| [E2194](2194-avcam-resize-rotation-size-class-selection.md) | 2026-11-29 | Resize-rotate dimension selector and scalar counterpart |
+| [E2195](2195-avcam-resize-rotation-pair-preparation.md) | 2026-11-29 | No-memory resize-rotate rectangle preparation |
+| [E2196](2196-avcam-rotated-picture-pair-geometry-selection.md) | 2026-11-29 | Rotated picture-pair geometry selection |
+| [E2197](2197-avcam-strip-heights-and-fractional-positions.md) | 2026-11-29 | Per-strip heights and fractional positions |
+| [E2198](2198-avcam-packed-color-coefficient-provider-selection.md) | 2026-11-29 | Packed Q8 and Q13 color coefficient selection |
+| [E2199](2199-avcam-signed-color-coefficient-clamp.md) | 2026-11-29 | Signed color coefficient clamp |
+| [E2200](2200-avcam-signed-color-span-and-reference-rounding.md) | 2026-11-29 | Complete local color endpoint and reference arithmetic |
+| [E2201](2201-avcam-luminance-histogram-blend-for-descending-knots.md) | 2026-11-29 | Luminance histogram blend for descending knots |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
