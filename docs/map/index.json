@@ -26943,6 +26943,9 @@
     "2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md": [
       "qemu-a6400"
     ],
+    "2830-avcam-2d-sfryc-record-builder.md": [
+      "qemu-a6400"
+    ],
     "3000-avcam-dma-coherency-abi-closure.md": [
       "qemu-a6400"
     ],

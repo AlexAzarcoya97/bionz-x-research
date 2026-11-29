@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 713 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 714 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -763,7 +763,7 @@ Do not rely on:
 - ~~With the powered a7 III frames the boot reaches ModeNtfy, logs OFF Err, keeps the YUV layer off and goes quiet; what the application waits for before it turns on the view is not known (first check: whether the CPU sends sub-micro slot A, which on the ILCE-7C needed evsel frame events).~~ **C918** `RETRACTED` ([E0792](../evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)); see C919: With the powered a7 III frames the firmware draws the stock first-boot Language screen on the OSD (VPH channel 53, 640x480 RGBA4444 buffers at PA 0x22A80000 and 0x22B16000) and waits for a key; without frames the same buffers stay transparent. SIO channel 3 carries CPU slot A (0x21), 0x61 and 0x31 frames, all answered by the replay. *Note: E0793: after ModeNtfy the stock first-boot Language screen is on the OSD and the application waits for a key; the CPU does send slot A.*
 - ~~The first-boot wizard after the Language screen (privacy notice, area, date and time) has not been completed in QEMU, so the a7 III shooting screen and its live-view (YUV) path are not yet reached.~~ **C921** `RETRACTED` ([E0793](../evidence/0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md)); see C922: With the powered a7 III frames and REAR_CONTROLS=1, HMP sendkey completes the stock first-boot wizard (Language, Privacy Notice, Set Area/Date/Time, Area Setting, Date/Time Setup and editor, a PlayMemories screen, a 'latest software version' notice reading Ver. 0.00) to the shooting screen (P, NO CARD, SteadyShot OFF) in 6/6 boots; left/right, MENU (opens Quality/Image Size1) and PLAY ('No memory card inserted. Slot 1') work, a 1 s hold auto-repeats on value screens, and settings do not persist across boots (fresh overlay). VPH channel 51 (YUV) stays unprogrammed on the shooting screen. *Note: E0794: HMP sendkey completes the stock wizard to the P shooting screen in 6/6 boots.*
 
-## Record index (713 files)
+## Record index (714 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1471,6 +1471,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2736](../evidence/2736-avcam-spi-flag-message-and-astra-debug-switches.md) | 2026-11-29 | SPI flag and message functions and ASTRA debug switches |  |  |
 | [E2810](../evidence/2810-avcam-2e-audioip-9e64-span-and-page-coverage.md) | 2026-11-29 | `av-cam.bin` shard 2E: the AudioIp `0x639e9e64` span and a full literal scan of the AudioIp pages |  |  |
 | [E2815](../evidence/2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md) | 2026-11-29 | `av-cam.bin` shard 2E: the SA DSP accessor bank, read in full, and a literal scan of its five pages |  |  |
+| [E2830](../evidence/2830-avcam-2d-sfryc-record-builder.md) | 2026-11-29 | `av-cam.bin` shard 2D: the `SfrYc.cpp` record builder and its `stdYc2sfrYc_*` converters |  |  |
 | [E3000](../evidence/3000-avcam-dma-coherency-abi-closure.md) | 2026-11-29 | av-cam `dma-coherency` ABI closure: `kemco.txt` parameters, runtime `0xF30A1000` drivers, and client buffer contracts |  |  |
 | [E3001](../evidence/3001-avcam-s1b-uipc-linked-command-contracts.md) | 2026-11-29 | av-cam `S1B` UIPC-linked command contracts: 37 commands replayed end to end with `osal_uipc.ko` |  |  |
 | [E4000](../evidence/4000-avcam-mmio-scanner-in-extent-deref-hardening.md) | 2026-11-29 | `av-cam.bin` MMIO Scanner Hardening via In-Extent Load and Memory-Dereference Verification |  | This class includes `0xf2402000` in Shard `1A` (whose sole `mmio_ref` row `(0x638b4f48, 0xf2402000)` came from literal-pool halfword `0x638b4fa8` misdecoding Thumb-2 instruction bytes `00 20 40 f2` at `0x638b5338`; Linux |
