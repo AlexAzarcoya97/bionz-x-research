@@ -31,8 +31,8 @@
       {
         "tag": "CODEC_DIAG",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "String 0x63e9ed15 in 0x6362f6a2, 0x6362f702 via SQLite string_ref. (E1842)",
         "auto": {
           "domain": "2D"
         }
@@ -104,7 +104,7 @@
         "tag": "RC_Acquire",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E0787, E1842)",
         "auto": {
           "domain": "2D"
         }
@@ -112,8 +112,8 @@
       {
         "tag": "RcvMPR",
         "strings": 7,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "7 [RcvMPR] strings, referenced in 0x6366aa9e via SQLite string_ref. (E1842)",
         "auto": {
           "domain": "2D"
         }
@@ -121,8 +121,8 @@
       {
         "tag": "SEG",
         "strings": 24,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "24 [TRK]: [SEG] strings across 4 functions (0x63772e2c..0x6377326c). (E1842)",
         "auto": {
           "domain": "2D"
         }
@@ -130,8 +130,8 @@
       {
         "tag": "SFR",
         "strings": 34,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "34 [SFR] strings across 14 functions (e.g. 0x63a7dbec, 0x63a7dc4c, 0x63a7e6f0). (E1842)",
         "auto": {
           "domain": "2D"
         }
@@ -139,8 +139,8 @@
       {
         "tag": "SFRA",
         "strings": 107,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "107 [SFRA] strings across 35 functions (e.g. 0x63a7d724, 0x63a7e664, 0x63a81cb4). (E1842)",
         "auto": {
           "domain": "2D"
         }
@@ -157,8 +157,8 @@
       {
         "tag": "SFR_ERR_NOTREADY",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "String 0x63f6152a in 0x63a88758 via SQLite string_ref. (E1842)",
         "auto": {
           "domain": "2D"
         }
@@ -166,8 +166,8 @@
       {
         "tag": "SFRa",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "String 0x63f616dd referenced via exact PIC ldr+add pc at 0x63a85496 in 0x63a85488. (E1842)",
         "auto": {
           "domain": "2D"
         }
@@ -205,7 +205,7 @@
         "page": "0xf303a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2D"
         }
@@ -214,7 +214,7 @@
         "page": "0xf303f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2D"
         }
@@ -223,7 +223,7 @@
         "page": "0xf3040000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2D"
         }

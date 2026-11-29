@@ -31,8 +31,8 @@
       {
         "tag": "ADJ",
         "strings": 27,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "27 [ADF][ADJ] strings across 11 functions (e.g. 0x6361124c..0x63611410). (E1842)",
         "auto": {
           "domain": "2C"
         }
@@ -67,8 +67,8 @@
       {
         "tag": "CCNR",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "String 0x63eca1f4 referenced via exact PIC ldr+add pc at 0x636b8ba6 in 0x636b8b9c. (E1842)",
         "auto": {
           "domain": "2C"
         }
@@ -103,8 +103,8 @@
       {
         "tag": "GOLFSHOT",
         "strings": 64,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "64 [GOLFSHOT] strings across 13 functions (e.g. 0x638cfac4, 0x638f7418, 0x6390d928). (E1842)",
         "auto": {
           "domain": "2C"
         }
@@ -175,8 +175,8 @@
       {
         "tag": "STAPLE",
         "strings": 9,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "9 [TRK]: [STAPLE] strings across 0x637749d0, 0x63774bbe. (E1842)",
         "auto": {
           "domain": "2C"
         }
@@ -212,7 +212,7 @@
         "tag": "cmp_fill_validArea",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1842)",
         "auto": {
           "domain": "2C"
         }
@@ -221,7 +221,7 @@
         "tag": "cmp_resizeMirror",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1842)",
         "auto": {
           "domain": "2C"
         }
@@ -330,8 +330,8 @@
       {
         "page": "0xf300c000",
         "literal_loads": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 0xf300c000, 0xf300c9d0 accessed in 0x6375d0c4, 0x6375e3f8. (E1842)",
         "auto": {
           "domain": "2C"
         }
@@ -339,8 +339,8 @@
       {
         "page": "0xf300d000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 0xf300d1c0 accessed in 0x6375d0c4, 0x6375e3f8. (E1842)",
         "auto": {
           "domain": "2C"
         }
@@ -475,7 +475,7 @@
         "page": "0xf3124000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2C"
         }
@@ -484,7 +484,7 @@
         "page": "0xf3126000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2C"
         }
@@ -493,7 +493,7 @@
         "page": "0xf3184000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2C"
         }
@@ -502,7 +502,7 @@
         "page": "0xf3192000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2C"
         }
@@ -511,7 +511,7 @@
         "page": "0xf31df000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1842 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2C"
         }

@@ -76,8 +76,8 @@
       {
         "tag": "idt_SetAF_sync",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "String 0x63f74036 referenced via exact PIC ldr+add pc at 0x63b263ee in 0x63b26394. (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -105,8 +105,8 @@
       {
         "page": "0xfc001000",
         "literal_loads": 16,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc001000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -114,8 +114,8 @@
       {
         "page": "0xfc002000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc002000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -123,8 +123,8 @@
       {
         "page": "0xfc00a000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc00a000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -132,8 +132,8 @@
       {
         "page": "0xfc016000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc016000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -150,8 +150,8 @@
       {
         "page": "0xfc01e000",
         "literal_loads": 7,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc01e000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -168,8 +168,8 @@
       {
         "page": "0xfc020000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc020000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -213,8 +213,8 @@
       {
         "page": "0xfc02d000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc02d000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -222,8 +222,8 @@
       {
         "page": "0xfc02e000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc02e000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -231,8 +231,8 @@
       {
         "page": "0xfc030000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc030000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -240,8 +240,8 @@
       {
         "page": "0xfc033000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc033000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -249,8 +249,8 @@
       {
         "page": "0xfc036000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc036000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -258,8 +258,8 @@
       {
         "page": "0xfc038000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc038000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -267,8 +267,8 @@
       {
         "page": "0xfc03b000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc03b000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -276,8 +276,8 @@
       {
         "page": "0xfc040000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc040000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -285,8 +285,8 @@
       {
         "page": "0xfc060000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc060000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -303,8 +303,8 @@
       {
         "page": "0xfc098000",
         "literal_loads": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc098000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -312,8 +312,8 @@
       {
         "page": "0xfc099000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc099000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -321,8 +321,8 @@
       {
         "page": "0xfc09a000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc09a000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -331,7 +331,7 @@
         "page": "0xfc09b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1841 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2B"
         }
@@ -393,8 +393,8 @@
       {
         "page": "0xfc0a9000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0a9000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -402,8 +402,8 @@
       {
         "page": "0xfc0ac000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0ac000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -412,7 +412,7 @@
         "page": "0xfc0b0000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1841 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2B"
         }
@@ -420,8 +420,8 @@
       {
         "page": "0xfc0b1000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0b1000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -429,8 +429,8 @@
       {
         "page": "0xfc0b2000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0b2000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -438,8 +438,8 @@
       {
         "page": "0xfc0b3000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0b3000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -447,8 +447,8 @@
       {
         "page": "0xfc0b4000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0b4000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -456,8 +456,8 @@
       {
         "page": "0xfc0b5000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0b5000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -465,8 +465,8 @@
       {
         "page": "0xfc0b6000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0b6000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -474,8 +474,8 @@
       {
         "page": "0xfc0b8000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0b8000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -483,8 +483,8 @@
       {
         "page": "0xfc0b9000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0b9000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -492,8 +492,8 @@
       {
         "page": "0xfc0ba000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0ba000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -501,8 +501,8 @@
       {
         "page": "0xfc0bb000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0bb000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -510,8 +510,8 @@
       {
         "page": "0xfc0bc000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0bc000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -519,8 +519,8 @@
       {
         "page": "0xfc0bd000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0bd000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -528,8 +528,8 @@
       {
         "page": "0xfc0be000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine DFE/IMG MMIO page 0xfc0be000 verified in real Thumb code (0x637801cc..0x63788f0c / 0x639a79c8..0x639ad6a8). (E1841)",
         "auto": {
           "domain": "2B"
         }
@@ -538,7 +538,7 @@
         "page": "0xfc0cf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1841 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2B"
         }
@@ -547,7 +547,7 @@
         "page": "0xfc0ef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1841 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
         "auto": {
           "domain": "2B"
         }

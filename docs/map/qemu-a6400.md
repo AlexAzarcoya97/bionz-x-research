@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 67 of 187 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 191 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -225,13 +225,14 @@ Current knowledge:
 - **C99** `OFFLINE` The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores. ([E1837](../evidence/1837-avcam-q8-color-gain-and-coefficient-rounding.md))
 - **C100** `OFFLINE` Shard 1A offline audit of ILCE-6400 2.00 av-cam.bin (90d515cf...) and liro.ko (72cb5700...) resolves uipc-ring to direct osal_uipc.ko service-table dispatch (.rel.init.data +0x19c..+0x1e0, no shared ring), locates [SYS_SENSER_CA_PUTS] at 0x645281a0, and separates all 105 UNMAPPED 1A MMIO pages into 21 genuine 0xF2xxxxxx hardware pages (LOCATED) and 84 non-MMIO constants or literal-pool scanner false positives (kept UNMAPPED). ([E1838](../evidence/1838-avcam-1a-uipc-ring-tag-and-mmio-audit.md))
 - **C101** `OFFLINE` Shard 1B offline disassembly of ILCE-6400 2.00 av-cam.bin (90d515cf...) maps all 43 UNMAPPED command handlers (13 pure-leaf handlers to SPEC_READY, 30 callee/logger-bounded handlers to LOCATED) and locates all 9 UNMAPPED diagnostic tags (SDF, VDF, VEF, VEF-ABT, VEF-BUG, VEF-DFI, VEF-NOF, VEF_DEBUGMON, adf) with SQLite string_ref function VAs. ([E1839](../evidence/1839-avcam-1b-commands-and-tags-mapped.md))
+- **C102** `OFFLINE` Offline audit of remaining av-cam.bin (90d515cf...) domain shards (1C, 2A-2F) locates 27 of 39 UNMAPPED tags (documenting 12 unreferenced strings) and separates 398 UNMAPPED MMIO pages into 54 genuine hardware MMIO pages (LOCATED: 2 in 1C, 33 in 2B, 2 in 2C, 4 in 2E, 13 in 2F) and 344 non-MMIO/literal-pool/Thumb-bl.w scanner false positives (kept UNMAPPED). ([E1840](../evidence/1840-avcam-1c-tags-and-mmio-audit.md), [E1841](../evidence/1841-avcam-2a-2b-tags-and-dfe-mmio.md), [E1842](../evidence/1842-avcam-2c-2d-tags-and-mmio-audit.md), [E1843](../evidence/1843-avcam-2e-2f-tags-and-mmio-audit.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (187 files)
+## Record index (191 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -424,3 +425,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1837](../evidence/1837-avcam-q8-color-gain-and-coefficient-rounding.md) |  | Q8 color gain and coefficient rounding |  |  |
 | [E1838](../evidence/1838-avcam-1a-uipc-ring-tag-and-mmio-audit.md) |  | `av-cam.bin` Shard 1A (`uipc-ring` ABI, `SYS_SENSER_CA_PUTS`, and 105-Page MMIO Audit) |  |  |
 | [E1839](../evidence/1839-avcam-1b-commands-and-tags-mapped.md) |  | `av-cam.bin` Shard 1B (All 43 `UNMAPPED` Commands and 9 `UNMAPPED` Tags Mapped) |  |  |
+| [E1840](../evidence/1840-avcam-1c-tags-and-mmio-audit.md) |  | `av-cam.bin` Shard 1C (`MemAreaMSDebug_*` Tags and 292-Page MMIO Audit) |  |  |
+| [E1841](../evidence/1841-avcam-2a-2b-tags-and-dfe-mmio.md) |  | `av-cam.bin` Shards 2A & 2B (Tags and 37-Page DFE/IMG MMIO Audit) |  |  |
+| [E1842](../evidence/1842-avcam-2c-2d-tags-and-mmio-audit.md) |  | `av-cam.bin` Shards 2C & 2D (Remaining Tags and MMIO Audit) |  |  |
+| [E1843](../evidence/1843-avcam-2e-2f-tags-and-mmio-audit.md) |  | `av-cam.bin` Shards 2E & 2F (Remaining Tags and 59-Page MMIO Audit) |  |  |

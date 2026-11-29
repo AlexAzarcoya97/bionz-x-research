@@ -1827,7 +1827,8 @@
         "C98",
         "C99",
         "C100",
-        "C101"
+        "C101",
+        "C102"
       ],
       "inactive_claims": [
         "R06",
@@ -12546,6 +12547,42 @@
         "status": "verified-offline"
       }
     ],
+    "E1840": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C102",
+        "file": "1840-avcam-1c-tags-and-mmio-audit.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1841": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C102",
+        "file": "1841-avcam-2a-2b-tags-and-dfe-mmio.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1842": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C102",
+        "file": "1842-avcam-2c-2d-tags-and-mmio-audit.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1843": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C102",
+        "file": "1843-avcam-2e-2f-tags-and-mmio-audit.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15943,6 +15980,18 @@
       "qemu-a6400"
     ],
     "1839-avcam-1b-commands-and-tags-mapped.md": [
+      "qemu-a6400"
+    ],
+    "1840-avcam-1c-tags-and-mmio-audit.md": [
+      "qemu-a6400"
+    ],
+    "1841-avcam-2a-2b-tags-and-dfe-mmio.md": [
+      "qemu-a6400"
+    ],
+    "1842-avcam-2c-2d-tags-and-mmio-audit.md": [
+      "qemu-a6400"
+    ],
+    "1843-avcam-2e-2f-tags-and-mmio-audit.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
