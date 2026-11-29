@@ -409,6 +409,7 @@ records = [
   "E2074",
   "E2081",
   "E2082",
+  "E2083",
 ]
 
 [[entity]]
@@ -2740,6 +2741,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two FC entries reach a source-line report on an empty list or prepare rectangle origins with signed Q12 adjustments. The second routine returns when both candidates are inactive and the list is empty."
 evidence = ["E2082"]
+
+[[claim]]
+id = "C314"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The shooting-mode writer increments a byte on changes from an old mode other than two. The two spot-color reports compare unsigned halfwords in X then Y order. Direct checkers and packaged table flags are verified separately."
+evidence = ["E2083"]
 
 [[frontier]]
 id = "F01"

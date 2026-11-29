@@ -2406,7 +2406,8 @@
         "C311",
         "C305",
         "C312",
-        "C313"
+        "C313",
+        "C314"
       ],
       "inactive_claims": [
         "R06",
@@ -16405,6 +16406,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2083": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C314",
+        "file": "2083-avcam-touch-spot-color-and-shooting-mode-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20837,6 +20847,9 @@
     ],
     "2082-avcam-fc-candidate-geometry-entry-and-gates.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2083-avcam-touch-spot-color-and-shooting-mode-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

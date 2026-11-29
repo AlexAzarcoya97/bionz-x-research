@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 421 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 422 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -447,6 +447,7 @@ Current knowledge:
 - **C305** `OFFLINE` The underwater, VOLPF and vignetting-prevention settings have independent saved words. Their marker-one direct checkers produce distinct signed saved-word reports and the three stock table markers are zero. ([E2074](../evidence/2074-avcam-image-look-preference-reports.md))
 - **C312** `OFFLINE` Separate original autofocus setting writers and marker-one checkers establish the stored fields and the exact first local reports. Each packaged table flag is independently checked. ([E2081](../evidence/2081-avcam-autofocus-control-preference-reports.md))
 - **C313** `OFFLINE` Two FC entries reach a source-line report on an empty list or prepare rectangle origins with signed Q12 adjustments. The second routine returns when both candidates are inactive and the list is empty. ([E2082](../evidence/2082-avcam-fc-candidate-geometry-entry-and-gates.md))
+- **C314** `OFFLINE` The shooting-mode writer increments a byte on changes from an old mode other than two. The two spot-color reports compare unsigned halfwords in X then Y order. Direct checkers and packaged table flags are verified separately. ([E2083](../evidence/2083-avcam-touch-spot-color-and-shooting-mode-reports.md))
 
 Do not rely on:
 
@@ -468,7 +469,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (421 files)
+## Record index (422 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -894,4 +895,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2080](../evidence/2080-avcam-panorama-score-saturation-and-mask-exclusion.md) |  | Panorama positive origins, occupancy and score limits |  |  |
 | [E2081](../evidence/2081-avcam-autofocus-control-preference-reports.md) |  | Native focus preference storage and terminal diagnostics |  | Each primary table row has its exact odd Thumb pointers and flag word zero, also checked in the corrected SQLite index. Its separate six-byte policy row at `0x63f8683e + 6*(id-0x4000)` contains the little-endian ID follo / Use Unicorn 2.1.4 and Capstone 5.0.7. Save the Python blocks as `verify.py` and `membership.py` in `PACKET`. Run from the repository root and use a corrected index built from this stock image with `python -m tools.resear |
 | [E2082](../evidence/2082-avcam-fc-candidate-geometry-entry-and-gates.md) |  | FC candidate geometry report and rectangle preparation |  | The stock ILCE-6400 v2.00 ORIL image is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected S9R index gives exact function sizes of 424 bytes at `0x / Save both scripts in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Optional trailing revisions add prior-credit checks. |
+| [E2083](../evidence/2083-avcam-touch-spot-color-and-shooting-mode-reports.md) |  | Touch spot-color selection and shooting-mode reports |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
