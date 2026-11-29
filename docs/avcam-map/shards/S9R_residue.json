@@ -5801,7 +5801,7 @@
         "page": "0xf0524000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf0524478 (page 0xf0524000) to one load; it is a decode artifact. The word is not a loaded address constant: the 4-byte value is two adjacent Thumb halfwords of code (halfword at 0x638ed850 is 0x4478 (add r0,pc), halfword at 0x638ed850+2 is 0xf052, a BL/BLX first half), and the pool address that the Phase 0 'ldr rX,[pc,#k]' decode resolves to is that code word at 0x638ed850. The decoded ldr is 'ldr r4,[pc,#0x320]' at 0x638ed52c inside the Phase 0 function 0x638ed4be; the preceding word at 0x638ed528 is 0xbf004770 (bx lr; nop) and the word at 0x638ed52c is 0x00cb4cc8, so the ldr is its low halfword 0x4cc8. The code at 0x638ed84c is mov r1,r0 / ldr r0,[pc,#0x44] followed by the add r0,pc at 0x638ed850. Other occurrences of the value found by a byte search of the whole image: 0x638ecf60, 0x638ed5e0, 0x638ed63a (unaligned), 0x638ed85e (unaligned), 0x638ed86c, 0x638edda4, 0x638edee4, 0x638edf70. No real literal-pool load of the value was found by that byte search plus a backward scan of 0x400 bytes before each aligned occurrence for a decodable pc-relative ldr: the only decodable pc-relative ldr reaching an aligned occurrence in that scan is the artifact ldr named above, which sits among literal-pool data words. Not established: the true use of any other occurrence, and whether any runtime path computes this address.",
         "auto": {
           "domain": "9R"
         }
@@ -5882,7 +5882,7 @@
         "page": "0xf06eb000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf06eb2c0 (page 0xf06eb000) to one load; it is a decode artifact. The word is not a loaded address constant: the 4-byte value is two adjacent Thumb halfwords of code (halfword at 0x637be53c is 0xb2c0 (uxtb r0,r0), halfword at 0x637be53c+2 is 0xf06e, a BL/BLX first half), and the pool address that the Phase 0 'ldr rX,[pc,#k]' decode resolves to is that code word at 0x637be53c. The decoded ldr is 'ldr r7,[pc,#0xc0]' at 0x637be478 inside the Phase 0 function 0x637be12c; the word at 0x637be478 is 0x00c54f30, so the ldr is its low halfword 0x4f30. The code at 0x637be53a is 'add r6,pc' (0x447e), preceded at 0x637be538 by the halfword 0xf971 (second half of a BL). Other occurrences of the value found by a byte search of the whole image: 0x637be280, 0x637be51a (unaligned), 0x637be5e4. No real literal-pool load of the value was found by that byte search plus a backward scan of 0x400 bytes before each aligned occurrence for a decodable pc-relative ldr: the only decodable pc-relative ldr reaching an aligned occurrence in that scan is the artifact ldr named above, which sits among literal-pool data words. Not established: the true use of any other occurrence, and whether any runtime path computes this address.",
         "auto": {
           "domain": "9R"
         }
@@ -6089,7 +6089,7 @@
         "page": "0xf0c0b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf0c0b024 (page 0xf0c0b000) to one load; it is a decode artifact. The word is not a loaded address constant: the 4-byte value is two adjacent Thumb halfwords of code (halfword at 0x6393ba70 is 0xb024, the second halfword of 'str.w fp,[sp,#0x24]' at 0x6393ba6e, and halfword at 0x6393ba72 is 0xf0c0, the first half of 'blo.w 0x6393bb94' at 0x6393ba72), and the pool address that the Phase 0 'ldr rX,[pc,#k]' decode resolves to is that code word at 0x6393ba70. The decoded ldr is 'ldr r5,[pc,#0x340]' at 0x6393b72c inside the Phase 0 function 0x6393b408; the word at 0x6393b72c is 0x00af4dd0, so the ldr is its low halfword 0x4dd0. The words around the pool are 0xfa1f2bab, 0xf8cdfb8b before and 0xf8df808f after, i.e. code. Other occurrences of the value found by a byte search of the whole image: none besides 0x6393ba70. No real literal-pool load of the value was found by that byte search plus a backward scan of 0x400 bytes before each aligned occurrence for a decodable pc-relative ldr: the only decodable pc-relative ldr reaching an aligned occurrence in that scan is the artifact ldr named above, which sits among literal-pool data words. Not established: the true use of any other occurrence, and whether any runtime path computes this address.",
         "auto": {
           "domain": "9R"
         }
@@ -6233,7 +6233,7 @@
         "page": "0xf0e54000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf0e54010 (page 0xf0e54000) to one load; it is a decode artifact. The word is not a loaded address constant: the 4-byte value is two adjacent Thumb halfwords of code (halfword at 0x63859fcc is 0x4010 (second halfword of the pop.w at 0x63859fca), halfword at 0x63859fcc+2 is 0xf0e5, the first half of the 'b.w 0x6393ff0c' at 0x63859fce), and the pool address that the Phase 0 'ldr rX,[pc,#k]' decode resolves to is that code word at 0x63859fcc. The decoded ldr is 'ldr r5,[pc,#0x1e0]' at 0x63859de8 inside the Phase 0 function 0x63859c78; the word at 0x63859de8 is 0x00aa4d78, so the ldr is its low halfword 0x4d78. At 0x63859fc8 the code is 'add r0,pc' followed at 0x63859fca by 0xe8bd 0x4010 (pop.w {r4,lr}) and at 0x63859fce by 'b.w 0x6393ff0c' (first halfword 0xf0e5). Other occurrences of the value found by a byte search of the whole image: 0x63826eb0, 0x6385adda (unaligned). No real literal-pool load of the value was found by that byte search plus a backward scan of 0x400 bytes before each aligned occurrence for a decodable pc-relative ldr: the only decodable pc-relative ldr reaching an aligned occurrence in that scan is the artifact ldr named above, which sits among literal-pool data words. Not established: the true use of any other occurrence, and whether any runtime path computes this address.",
         "auto": {
           "domain": "9R"
         }
@@ -6422,7 +6422,7 @@
         "page": "0xf0ff7000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf0ff7020 (page 0xf0ff7000) to one load; it is a decode artifact. The word is not a loaded address constant: the 4-byte value is two adjacent Thumb halfwords of code (halfword at 0x637ef8a4 is 0x7020 (strb r0,[r4,#0]), halfword at 0x637ef8a4+2 is 0xf0ff, a BL/BLX first half), and the pool address that the Phase 0 'ldr rX,[pc,#k]' decode resolves to is that code word at 0x637ef8a4. The decoded ldr is 'ldr r5,[pc,#0x2e0]' at 0x637ef5c0 inside the Phase 0 function 0x637ee87c; the word at 0x637ef5c0 is 0x00004db8, so the ldr is its low halfword 0x4db8, and the preceding word at 0x637ef5bc is 0x00000ca4. At 0x637ef8a0 the code decodes as 'strb r3,[r4,#6]' / 'lsrs r0,r0,#8' next to the pool word. Other occurrences of the value found by a byte search of the whole image: none besides 0x637ef8a4. No real literal-pool load of the value was found by that byte search plus a backward scan of 0x400 bytes before each aligned occurrence for a decodable pc-relative ldr: the only decodable pc-relative ldr reaching an aligned occurrence in that scan is the artifact ldr named above, which sits among literal-pool data words. Not established: the true use of any other occurrence, and whether any runtime path computes this address.",
         "auto": {
           "domain": "9R"
         }
