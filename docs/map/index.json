@@ -2287,7 +2287,9 @@
         "C234",
         "C235",
         "C229",
-        "C232"
+        "C232",
+        "C291",
+        "C292"
       ],
       "inactive_claims": [
         "R06",
@@ -15301,6 +15303,24 @@
         "status": "verified-offline"
       }
     ],
+    "E2060": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C291",
+        "file": "2060-avcam-eye-autofocus-selection-and-tracking-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2061": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C292",
+        "file": "2061-avcam-lens-preview-and-view-angle-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19462,6 +19482,12 @@
       "qemu-a6400"
     ],
     "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
+      "qemu-a6400"
+    ],
+    "2060-avcam-eye-autofocus-selection-and-tracking-reports.md": [
+      "qemu-a6400"
+    ],
+    "2061-avcam-lens-preview-and-view-angle-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

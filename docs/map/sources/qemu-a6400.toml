@@ -333,6 +333,8 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2060",
+  "E2061",
 ]
 
 [[entity]]
@@ -2132,6 +2134,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C291"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original eye autofocus preference writers retain separate values in all 24 orders. The packaged table entries have marker zero; direct marker-one checker trials establish the signed saved-word report."
+evidence = ["E2060"]
+
+[[claim]]
+id = "C292"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Five original checkers produce four lens and viewing formats. Optical preview and no-lens release share the same format with separate labels and saved fields. The teleconverter writer and checker use different Boolean predicates."
+evidence = ["E2061"]
 
 [[frontier]]
 id = "F01"
