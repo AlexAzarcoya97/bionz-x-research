@@ -1180,8 +1180,8 @@
         "id": "vector-1",
         "kind": "vector",
         "address": "0x635c6058",
-        "state": "DECOMPILED",
-        "notes": "entry(main) at 0x635c6058 is an ARM wrapper for Thumb 0x635dc9f4. It records phase (2,0xc6), runs two linked callback arrays in order with r0=1/r1=&local1/r2=&local0, clears a linked global, calls 0x635dcbbc then 0x63c01dd8, and records phase (0x12,0xe5). Unicorn verifies entry and first phase boundary. Indirect callback contracts remain open. See E0765.",
+        "state": "SPEC_READY",
+        "notes": "entry(main) (ARM wrapper, Thumb body 0x635dc9f4) reads no register argument. It reports (2,0xc6), calls ARM 0x635c60a8 (result unused), calls array [GOT+0x1d6c]..[GOT+0xa534] (empty) then the 632 Thumb words at 0x63dca700 with r0=1, r1=SP+4, r2=SP (slots hold 'hoge', incoming r2 at SP+8), stores 0 to 0x635c60a4, BLs 0x635dcbbc and 0x63c01dd8, reports (0x12,0xe5). r0 = second report status, r1-r3 = the three slots, r4-r12/SP/LR restored. 156 Unicorn runs; callbacks and callees are declared boundaries. See E1964.",
         "auto": {
           "source": "ORIL header +0x0c"
         }
