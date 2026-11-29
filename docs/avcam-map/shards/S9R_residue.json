@@ -2423,8 +2423,8 @@
       {
         "tag": "VGA",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "Trace bit 2 enables the original Astra VGA report which passes a raw word and three unsigned halfwords from offsets +0x0c/+0x10/+0x12/+0x14. E1800.",
+        "state": "SPEC_READY",
+        "notes": "Trace bit 2 enables the original Astra VGA report which passes a raw word and three unsigned halfwords from offsets +0x0c/+0x10/+0x12/+0x14. E1800. Bit 2 of the supplied flag byte enables the unique VGA report. The native formatter prints the raw word at +0x0c in lowercase hexadecimal and the three zero-extended halfwords at +0x10/+0x12/+0x14 in decimal. The neighboring [40] report reads a separate set of fields. Both stock extractions reproduce the complete text buffer and returned length. (E2122)",
         "auto": {
           "domain": "9R"
         }

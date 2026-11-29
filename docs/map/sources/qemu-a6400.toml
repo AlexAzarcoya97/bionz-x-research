@@ -339,6 +339,7 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2122",
 ]
 
 [[entity]]
@@ -2180,6 +2181,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C353"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The gated VGA report formats one raw word in lowercase hexadecimal and three zero-extended halfwords in decimal. The neighboring picture report reads a separate set of four fields."
+evidence = ["E2122"]
 
 [[frontier]]
 id = "F01"
