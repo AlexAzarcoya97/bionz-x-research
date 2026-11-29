@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 391 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 393 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -417,6 +417,8 @@ Current knowledge:
 - **C280** `OFFLINE` Two original signed-byte comparisons share one white-balance shift format. Both sites produce the exact first report. A second report after a returning consumer remains unverified. ([E2049](../evidence/2049-avcam-white-balance-shift-signed-report-sources.md))
 - **C281** `OFFLINE` The writer stores mode and frame rate separately. The original checker reports mode first when both differ, and reports frame rate when only that field differs. A post-mode second report remains unverified. ([E2050](../evidence/2050-avcam-ou-crank-mode-and-frame-rate-first-reports.md))
 - **C282** `OFFLINE` The three date-setting writers use one configuration flag and store separate words. Their original checkers produce complete first diagnostic handoffs on mismatch and quiet native returns for equal values. ([E2051](../evidence/2051-avcam-date-stamp-and-recording-date-settings.md))
+- **C283** `OFFLINE` Four capture-sequence writers update distinct words. Their original checkers report the first mismatch through a terminal logger handoff and return quietly on equality. ([E2052](../evidence/2052-avcam-capture-sequence-setting-reports.md))
+- **C284** `OFFLINE` Five autofocus drive, sensitivity and pre-AF writers preserve distinct values in all 120 writer orders. Each checker verifies its own full word and formats its own terminal diagnostic. ([E2053](../evidence/2053-avcam-autofocus-preference-setting-reports.md))
 
 Do not rely on:
 
@@ -438,7 +440,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (391 files)
+## Record index (393 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -834,4 +836,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2049](../evidence/2049-avcam-white-balance-shift-signed-report-sources.md) |  | White-balance shift diagnostic shared by two fields |  | Place both scripts together in `PACKET` and use Unicorn 2.1.4, Capstone 5.0.7 and the corrected SQLite index. Run membership from the repository root. Its default Git baseline is `08782a75`. Optional trailing refs add ba |
 | [E2050](../evidence/2050-avcam-ou-crank-mode-and-frame-rate-first-reports.md) |  | Native OU Crank Mode and Frame Rate diagnostic paths |  |  |
 | [E2051](../evidence/2051-avcam-date-stamp-and-recording-date-settings.md) |  | Native date-stamp and date-recording setting diagnostics |  |  |
+| [E2052](../evidence/2052-avcam-capture-sequence-setting-reports.md) |  | Native capture-sequence setting diagnostics |  |  |
+| [E2053](../evidence/2053-avcam-autofocus-preference-setting-reports.md) |  | Autofocus preference diagnostic text |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

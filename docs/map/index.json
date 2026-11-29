@@ -2362,7 +2362,9 @@
         "C279",
         "C280",
         "C281",
-        "C282"
+        "C282",
+        "C283",
+        "C284"
       ],
       "inactive_claims": [
         "R06",
@@ -15993,6 +15995,24 @@
         "status": "verified-offline"
       }
     ],
+    "E2052": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C283",
+        "file": "2052-avcam-capture-sequence-setting-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2053": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C284",
+        "file": "2053-avcam-autofocus-preference-setting-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20321,6 +20341,12 @@
       "qemu-a6400"
     ],
     "2051-avcam-date-stamp-and-recording-date-settings.md": [
+      "qemu-a6400"
+    ],
+    "2052-avcam-capture-sequence-setting-reports.md": [
+      "qemu-a6400"
+    ],
+    "2053-avcam-autofocus-preference-setting-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
