@@ -775,7 +775,8 @@
       "anchor": "imaging-pipeline.md#img-yc-parameters",
       "active_claims": [
         "C36",
-        "C47"
+        "C47",
+        "C55"
       ],
       "inactive_claims": []
     },
@@ -791,7 +792,8 @@
       "active_claims": [
         "C37",
         "C38",
-        "C39"
+        "C39",
+        "C56"
       ],
       "inactive_claims": []
     },
@@ -851,7 +853,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-yknee",
       "active_claims": [
-        "C44"
+        "C44",
+        "C55"
       ],
       "inactive_claims": []
     },
@@ -2046,7 +2049,9 @@
         "C129",
         "C201",
         "C202",
-        "C203"
+        "C203",
+        "C135",
+        "C136"
       ],
       "inactive_claims": [
         "R06",
@@ -13209,6 +13214,38 @@
         "status": "verified-offline"
       }
     ],
+    "E1873": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C55",
+        "file": "1873-avcam-yc-rounding-and-yknee-recurrence.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C135",
+        "file": "1873-avcam-yc-rounding-and-yknee-recurrence.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1874": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C56",
+        "file": "1874-avcam-still-split-rectangle-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C136",
+        "file": "1874-avcam-still-split-rectangle-records.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1880": [
       {
         "area": "hardware-live",
@@ -16925,6 +16962,14 @@
       "qemu-a6400"
     ],
     "1868-avcam-fc-exif-zero-face-trailers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1873-avcam-yc-rounding-and-yknee-recurrence.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1874-avcam-still-split-rectangle-records.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

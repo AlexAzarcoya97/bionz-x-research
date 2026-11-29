@@ -19,6 +19,8 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1874",
+  "E1873",
   "E1867",
   "E1866",
   "E1865",
@@ -545,6 +547,20 @@ entities = ["img.fc-exif-trailer"]
 status = "verified-offline"
 text = "Each of four FC wrappers produced a complete 390-byte EXIF record in the zero-face mode. Two original trailer writers cleared 296 bytes and wrote the zero count. All 48 calls returned 390."
 evidence = ["E1868"]
+
+[[claim]]
+id = "C55"
+entities = ["img.yc-parameters", "img.yknee"]
+status = "verified-offline"
+text = "Original imaging callers establish five numeric routines for rounded division, one- and two-stage interpolation, and a histogram recurrence. The comparison includes wrap and negative divisor cases."
+evidence = ["E1873"]
+
+[[claim]]
+id = "C56"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The copy, rotated-copy and resize methods update image rectangle records. Across 108 native returns the verifiers check the output fields, alignment arithmetic and binary32 scale calculation."
+evidence = ["E1874"]
 
 [[frontier]]
 id = "F01"

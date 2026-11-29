@@ -121,6 +121,8 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1874",
+  "E1873",
   "E1867",
   "E1866",
   "E1865",
@@ -1221,6 +1223,20 @@ entities = ["qemu.avcam-map", "qemu.handover"]
 status = "verified-offline"
 text = "entry(pre) starts the 0xF30A fill, then copies 0xcee64 bytes on work-DMA channel 6 of unit 0xF0102000 (channel registers at +0x100+0x20*ch, channels 8-15 on 0xF0103000). It polls DMA bit 6 per chunk and then fill bit 31, with no timeout, and issues no cache maintenance. Suspend ends av-cam's tasks and kernel objects through liro.ko services, resets malloc, zeroes BSS, restores 0x644d3380 from 0x645acf00 and recreates the static objects. Full replays with named service stubs cover every branch outcome."
 evidence = ["E1907", "E0640", "E0765"]
+
+[[claim]]
+id = "C135"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original imaging callers establish five numeric routines for rounded division, one- and two-stage interpolation, and a histogram recurrence. The comparison includes wrap and negative divisor cases."
+evidence = ["E1873"]
+
+[[claim]]
+id = "C136"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The copy, rotated-copy and resize methods update image rectangle records. Across 108 native returns the verifiers check the output fields, alignment arithmetic and binary32 scale calculation."
+evidence = ["E1874"]
 
 [[frontier]]
 id = "F01"
