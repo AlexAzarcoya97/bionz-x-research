@@ -124,6 +124,8 @@ records = [
   "E1877",
   "E1876",
   "E1875",
+  "E1879",
+  "E1878",
   "E1872",
   "E1874",
   "E1873",
@@ -1348,6 +1350,7 @@ text = "Offline audit of remaining av-cam.bin (90d515cf...) domain shards (1C, 2
 evidence = ["E1912", "E1913", "E1914", "E1915"]
 
 [[claim]]
+[[claim]]
 id = "C137"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1396,6 +1399,18 @@ entities = ["qemu.avcam-map", "qemu.handover"]
 status = "verified-offline"
 text = "The av-cam runtime work-DMA driver (pbl_dmac, units 0xF0102000/0xF0103000, 16 channels) takes a channel semaphore on open, programs +0x110 and a callback in set_func, writes {dst,src,ctrl} to +0x104/+0x100/+0x10c and sets +0x110 bit 0 in set_start, and reports busy as status 3 (+0x110 bit 0). IRQ 173+ch (14 channels) calls the callback with U+0x0c bit c. The synchronous channel-6 copy polls with no timeout. The driver issues no cache maintenance; client buffer maintenance is attributed only one call level deep."
 evidence = ["E1911", "E1907"]
+id = "C140"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "All ten formats for three panorama tags resolve at original calls. Ninety-one bounded cases check status selection, a conditional store, and the capture-start label."
+evidence = ["E1878"]
+
+[[claim]]
+id = "C141"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original image scaling reports distinguish the sign bits of wrapped coordinate sums and a zero priority byte after a 25-byte record copy. Twenty-four bounded cases verify the gates and operands."
+evidence = ["E1879"]
 
 [[frontier]]
 id = "F01"
