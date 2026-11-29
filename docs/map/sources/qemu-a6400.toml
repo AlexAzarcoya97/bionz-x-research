@@ -343,6 +343,7 @@ records = [
   "E1971",
   "E1972",
   "E1973",
+  "E1976",
   "E1981",
   "E1982",
   "E1983",
@@ -5499,3 +5500,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 12 of the Thumb-2 call-DAG contract ledger adds the remaining 726 clean Scale Engine v2 shard-9R functions (0x635e9746..0x63dc8e26, depths 0..6) in docs/avcam-map/dag-functions-12.jsonl as SPEC_READY, replaying 2,620 paths and 49,295 reachable instructions across 75,099 Unicorn inputs with 2,877,625 memory accesses compared and 0 differences (combined DAG ledgers: 10,677 rows)."
 evidence = ["E7014", "E7010", "E7013"]
+
+[[claim]]
+id = "C1976"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, shard-2D tags RATECONTROL and SEG are read from their consumers and promoted LOCATED to DECOMPILED: RATECONTROL's 26 [SFRA][RATECONTROL] strings live in four functions (0x63a916c4 option apply, 0x63a91b28 set-compressRate, 0x63a9242c qscale evaluator, 0x63a92560 completion decision); SEG has 23 of 24 [TRK]: [SEG] strings in five functions (0x63781f84 start/set checks, 0x63781b44 stop emitter, 0x63781dc8 and 0x63781e2c callbacks, 0x637824a0 cancel), with 0x63f06d3a unresolved. Every string was re-resolved from its own LDR/LDR.W+ADD-pc pair."
+evidence = ["E1976"]

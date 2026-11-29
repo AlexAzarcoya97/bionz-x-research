@@ -3071,7 +3071,8 @@
         "C7011",
         "C7012",
         "C7013",
-        "C7014"
+        "C7014",
+        "C1976"
       ],
       "inactive_claims": [
         "R06",
@@ -16382,6 +16383,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1976": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1976",
+        "file": "1976-avcam-s2d-ratecontrol-seg-consumers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1981": [
       {
         "area": "qemu-a6400",
@@ -26849,6 +26859,9 @@
       "qemu-a6400"
     ],
     "1975-avcam-2e-sndrmc-decoder-command-loggers-and-pcm-rp-queue.md": [
+      "qemu-a6400"
+    ],
+    "1976-avcam-s2d-ratecontrol-seg-consumers.md": [
       "qemu-a6400"
     ],
     "1980-avcam-2e-audioip-abb-rsw-routing-switch-page.md": [
