@@ -623,9 +623,10 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             cc_tuning_pa: 0x0442D8C2,
             refadr0_pa: 0x04490025,
             event_push_va: 0x0655A598,
-            // 8.2.5.7 libObj.so is not captured locally, so the 12 prologue bytes are unknown.
-            event_push_orig_bytes: "",
-            event_push_resume_va: 0,
+            // `libObj.so` 60ffd2b0... (the extracted 8.2.5.7 library), file offset 0x842598:
+            // prologue `2de9f04184b0044602af0846`, resume at 0x8425A4 (Thumb 0x0655A5A5).
+            event_push_orig_bytes: "2de9f04184b0044602af0846",
+            event_push_resume_va: 0x0655A5A5,
             oril_b8: 0x644D3380,
             oril_bc: 0x000CEE64,
             osd_a_pa: 0,

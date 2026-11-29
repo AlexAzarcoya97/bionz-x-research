@@ -1101,10 +1101,18 @@ mod tests {
         let message = apply_target_hook(&mut out, layout, &unknown).unwrap_err().to_string();
         assert!(message.contains("differs from the committed skeleton"), "{message}");
 
-        // The packaged 8.2.5.7 body fails closed for the same reason, before any payload is written.
+        // The packaged 8.2.5.7 body carries the same 12 prologue bytes at its own VA, read from the
+        // extracted 8.2.5.7 libObj.so: the hook and the resume word move, the payload tables stay
+        // the open blocker (no A0/A1/B2 on that image yet).
+        let eight257 = known_target("a6400_8257").unwrap();
+        let mut out = live_template_mod().to_vec();
+        apply_target_hook(&mut out, layout, &eight257).unwrap();
+        assert_eq!(u32::from_le_bytes(out[HEADER_LEN..HEADER_LEN + 4].try_into().unwrap()), 0x0655_A598);
+        assert_eq!(u32::from_le_bytes(out[resume..resume + 4].try_into().unwrap()), 0x0655_A5A5);
+
         let looks = shipped_looks("a6400");
         let message = emit_live_smod_v2("a6400_8257", &looks).unwrap_err().to_string();
-        assert!(message.contains("a6400_8257") && message.contains("prologue"), "{message}");
+        assert!(message.contains("a6400_8257") && message.contains("no verified color_a0_pa"), "{message}");
     }
 
     #[test]
@@ -1122,7 +1130,9 @@ mod tests {
         assert_eq!(profile.avcam_sha256_bytes().unwrap()[..4], [0x90, 0xd5, 0x15, 0xcf]);
         let message = crate::emit_film_sim_data("Look", "a6400_8257", &table).unwrap_err().to_string();
         assert!(message.contains("no verified color_a0_pa"), "{message}");
+        assert_eq!(profile.event_push_orig_bytes, "2de9f04184b0044602af0846");
+        assert_eq!(profile.event_push_resume_va, 0x0655_A5A5);
         let message = emit_live_smod_v2("a6400_8257", &[("Look".to_string(), table)]).unwrap_err().to_string();
-        assert!(message.contains("prologue"), "{message}");
+        assert!(message.contains("no verified color_a0_pa"), "{message}");
     }
 }

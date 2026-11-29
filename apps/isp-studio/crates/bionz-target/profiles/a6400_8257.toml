@@ -23,10 +23,14 @@ refadr0_pa = 0x04490025
 cc_tuning_pa = 0x0442D8C2
 movie_cc_pa = 0x0442D8B8
 
-# libObj.so EventManager::push(Event*, bool). The 12-byte prologue needs the 8.2.5.7 libObj.so,
-# which is not captured locally, so event_push_orig_bytes stays unset and the Live Picker packer
-# fails closed for this target (BM-1.5).
+# libObj.so EventManager::push(Event*, bool). VA 0x0655A598 is file offset 0x842598 of the
+# extracted 8.2.5.7 libObj.so (SHA-256 60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1),
+# i.e. the E0261 reference base 0x05D18000 + 0x842598. The 12 bytes are the prologue the hook
+# replaces; the trampoline resumes at 0x8425A4 (0x0655A5A5 with the Thumb bit).
 event_push_va = 0x0655A598
+event_push_orig_bytes = "2de9f04184b0044602af0846"
+event_push_resume_va = 0x0655A5A5
 
 # Still unmapped on 8.2.5.7: color_a0_pa, color_a1_pa, color_b2_pa, color_b8_pa, cc_out_pa,
-# osd_a_pa, osd_b_pa, write_still_va, encode_still_va, event_push_orig_bytes.
+# osd_a_pa, osd_b_pa, write_still_va, encode_still_va. The Live Picker packer therefore still
+# refuses this target (no A0/A1/B2), even though the hook bytes above are now verified.

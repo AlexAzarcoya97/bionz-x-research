@@ -37,6 +37,9 @@ pub struct TargetFile {
     pub event_push_va: u32,
     #[serde(default)]
     pub event_push_orig_bytes: Option<String>,
+    /// Address the hook trampoline resumes at inside `EventManager::push` (Thumb bit included).
+    #[serde(default)]
+    pub event_push_resume_va: u32,
     /// `libmpr.so` `MprIf::WriteStill` / `EncodeStill` VAs and 12-byte prologues.
     #[serde(default)]
     pub write_still_va: u32,
@@ -148,7 +151,8 @@ mod tests {
         ] {
             assert_eq!(unknown, 0, "unknown addresses stay 0, not borrowed from 8.2.6.0");
         }
-        assert_eq!(t.event_push_orig_bytes, None, "the 8.2.5.7 libObj.so prologue is not captured");
+        assert_eq!(t.event_push_orig_bytes.as_deref(), Some("2de9f04184b0044602af0846"));
+        assert_eq!(t.event_push_resume_va, 0x0655_A5A5);
         assert_eq!(t.write_still_orig_bytes, None);
         assert_eq!(t.encode_still_orig_bytes, None);
     }
@@ -158,6 +162,7 @@ mod tests {
         let t = get("a6400").unwrap();
         assert_eq!(t.oril_b8, 0);
         assert_eq!(t.event_push_orig_bytes, None);
+        assert_eq!(t.event_push_resume_va, 0);
         assert_eq!(t.record31_ec_pa, 0);
         assert_eq!(get("ilce_6400a").unwrap().avcam_sha256_bytes(), None);
         assert_eq!(prologue_bytes(Some("2de9f04184b0044602af0846")),
