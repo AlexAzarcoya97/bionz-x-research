@@ -263,8 +263,8 @@
       {
         "tag": "CAMSIG",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Single string 0x63ee997a \"FW: [ERROR][CAMSIG] SEED is 0. seed[%d][%d]\". Phase 0 had no string_ref for it; a whole-image scan (16-bit and 32-bit LDR-literal + ADD pc pairs, MOVW/MOVT pairs, aligned data words) found one reference site, the ADD at 0x6375a052, and no data word holding the string address. Enclosing function 0x63759fe0 (size 0xb0), decoded from its start: r6 = third argument (MOV r6,r2 at 0x63759fe6). LDR r5,[r6] at 0x6375a016; CBZ r5 at 0x6375a018 and CBZ on [r6+4] (LDR 0x6375a01a, CBZ 0x6375a01c) both branch to 0x6375a04c when a seed word is zero. There literal 0x6375a08c (0x78f924) + ADD r0,pc at 0x6375a052 resolves r0 to 0x63ee997a with r1=r5 ([r6]) and r2=[r6+4]; BL 0x6393ff0c at 0x6375a054. When both are nonzero the code instead calls BL 0x63cbe090 / 0x63cc26d4 / 0x63cc26e0 / 0x63cc1cc0 (0x6375a020-0x6375a046) with r1=r5 and [r6+4]. Not established: what the two seed words are, what the callees do, the domain of CAMSIG, and the callers of 0x63759fe0.",
         "auto": {
           "domain": "9R"
         }
@@ -1136,8 +1136,8 @@
       {
         "tag": "MAGIC",
         "strings": 7,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Seven strings with this tag, 0x63f56783 SetiVoice, 0x63f567a7 SetMyvoiceCanceling, 0x63f567d5 SetPremiumCloserVoice, 0x63f56806 SetNwnr, 0x63f56828 GetMagIndicateData, 0x63f56847 GetEeDlyV, 0x63f5685d SetTestWindStage (each ending or continuing with \"[0:OFF, 1:ON]\" for the first four). The whole-image scan named above found no code reference to any of them; the only reference found for each is one aligned data word (also in Phase 0 string_pointer): 0x645558b0, 0x645558bc, 0x645558c8, 0x645558d4, 0x645558e0, 0x645558ec, 0x645558f8. Those words are the middle field of 12-byte records laid out as {short name pointer, usage string pointer, Thumb function pointer}: e.g. 0x645558ac -> \"siv\" (0x63f5677f), 0x645558b0 -> 0x63f56783, 0x645558b4 = 0x639eccd1 (function 0x639eccd0); the other records pair \"smvc\"/0x639ecc65, \"spcv\"/0x639ecbf9, \"snwnr\"/0x639ecb8d, \"gmid\"/0x639ecb4d, \"gdly\"/0x639ecb0d, \"stws\"/0x639ecf7d. The same table also holds \"srl\" with \"[RecLevel]SetRecLevel [volume]\" at 0x645558a0. Handlers decoded from their starts print: 0x639eccd0 \"MAGIC SetiVoice\\n\" (0x63f565e1) and \"iVoice ON\\n\"/\"iVoice OFF\\n\"; 0x639ecc64 \"MAGIC SetMyvoiceCanceling\\n\"; 0x639ecbf8 \"MAGIC SetPremiumCloserVoice\\n\"; 0x639ecb8c \"MAGIC SetNwnr\\n\"; 0x639ecb4c \"MAGIC GetMagIndicateData\\n\" with \"WindStage:%d, MagDataRsv:%d\\n\"; 0x639ecb0c \"MAGIC GetMagGetEeDlyV\\n\" with \"Max:%dV, Min:%dV\\n\"; 0x639ecf7c prints \"arg1 is wrong value.\\n\" and \"TestWindStage is Invalid.\\n\". The prints go through the stub log helper 0x63c154f4. The data word at 0x644ff2c4 holds 0x64555898; the words there are 0x645016d0 and 0x63f57bd0 (string \"15AudioIpCmdQueue\"), 8 bytes before the first record at 0x645558a0 and not on its 12-byte grid, so that pointer is not shown to be the table start. Domain note: the strings are about voice/wind-noise audio settings (iVoice, Myvoice canceling, new WNR), not an ISP topic. Not established: who walks the table, how the short names (siv, smvc, ...) are entered, whether these are debug-only commands, and the semantics of the audio settings.",
         "auto": {
           "domain": "9R"
         }
@@ -1226,8 +1226,8 @@
       {
         "tag": "N",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag is the bracketed token in the format string at 0x63f0605e (\"FW: Dfe StateTrans[N]: state:%d->%d event:%d InitState:%d cbWait:%d psType:%d res:%d\"), the only string Phase 0 lists with this tag (strings: 1). Enclosing function 0x638a7194 (Phase 0 size 0x19a), decoded from its start: at 0x638a7282 CBZ skips when the table entry r3 is zero; BLX r3 at 0x638a7286 calls the callback taken by LDR.W at 0x638a727e from [r5 + sb*4], where r5 is advanced by MLA at 0x638a727a by 12 * the word at [sl] (sl = 0x6431d644, PIC ADD at 0x638a7274). A log is printed only if bit 0x10 of the byte at +0x26 of the structure loaded at 0x638a728a/0x638a728c is set (TST.W at 0x638a7290, BEQ at 0x638a7294). The literal at 0x638a7324 (0x65edb6) plus ADD r0,pc at 0x638a72a4 resolves r0 to 0x63f0605e; BL at 0x638a72ba calls the print helper 0x6393ff0c. Arguments: r1=r4 (the word at 0x6431d644, loaded at 0x638a71a8 and, on the path through 0x638a7262, reloaded at 0x638a7266; both before the callback), r2=[sl] (reloaded at 0x638a72b6, after the callback), r3=sb (the function's first argument), stack args: [sp]=word at 0x6431d640, [sp+4]=byte at 0x6448f9b1, [sp+8]=[r7+0x28], [sp+0xc]=r8 (second argument). So the site is a state-machine dispatch trace that logs the state word before and after a per-state, per-event callback. Domain note: the string says Dfe (DFE), not an N-named subsystem. Not established: the meaning of the state and event values, the callback table contents, what InitState/cbWait/psType denote, and the callers of 0x638a7194.",
         "auto": {
           "domain": "9R"
         }
@@ -2387,8 +2387,8 @@
       {
         "tag": "Transfer",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two strings carry this tag, both in function 0x638f6b30 (size 0x8e8): 0x63f13b57 \"FW: 4KSuperSlowMotion[Transfer] error: SYNC_RAW_OUTPUT_SIZE=%d (enum)\" and 0x63f13b9d \"FW: DFE SuperSlowMotion[Transfer] error: IMAGE_FRAME_RATE=%d (enum)\". First: literal 0x638f73e0 (0x61ca1d) + ADD r0,pc at 0x638f7136 gives 0x63f13b57, BL 0x6393ff0c at 0x638f7138; the path is reached when the byte at [r3+0x48] (LDRB.W 0x638f7128) is nonzero (CBZ 0x638f712c) and the word [r3+0x4c] is not 1 (CMP 0x638f7130, BEQ 0x638f7132), so the printed argument is that [r3+0x4c] value in r1 (LDR 0x638f712e). Second: when that byte is zero, r1=[r3+0x60] (LDR 0x638f713e), SUBS/CMP #3 at 0x638f7140/0x638f7142 with BHI 0x638f7144 to 0x638f7152; there literal 0x638f73e4 (0x61ca45) + ADD at 0x638f7154 gives 0x63f13b9d and BL 0x6393ff0c at 0x638f7156 (an in-range value 1..4 instead goes through TBB 0x638f7146). Same function holds sibling [Buffering] strings with the same pattern with ADD r0,pc at 0x638f70f0, 0x638f70f6 and 0x638f711a (resolving to 0x63f13a88, 0x63f13acb and 0x63f13b12). Phase 0 listed only the second string as referenced; the first is found by a whole-image scan (16-bit and 32-bit LDR-literal + ADD pc pairs, MOVW/MOVT pairs, aligned data words), which finds only the site at 0x638f7136 for it. Not established: what the [r3+0x48/0x4c/0x60] fields are, what the r0 values 0x2a and 0x28 mean (MOVS at 0x638f715a and 0x638f715e, both then continue at 0x638f7164) and the callers of 0x638f6b30.",
         "auto": {
           "domain": "9R"
         }
@@ -3719,8 +3719,8 @@
       {
         "tag": "id",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag is the token at position 2 of the single string 0x63f60851 \"[SFRA][BUF] getReadyBuf: id=%d,  buf[id].handle=0x%04x, addr=0x%08x\" (domain tag is SFRA/BUF). Enclosing function 0x63a82698 (size 0x70), decoded from its start: BL 0x63d82e70 at 0x63a826a6 (r0=r5 first arg, r1=3, r2=sp+6 out halfword, r3=1); CBZ at 0x63a826ac jumps to 0x63a826ea on zero. Otherwise id = LDRH.W [sp+6] at 0x63a826be (r6); the record is r5 + 12*id (MLA at 0x63a826c4); handle r4 = LDRH [record+2] (0x63a826c8); BL 0x63a7d71c at 0x63a826cc takes the handle and returns the value printed as addr; optional out pointer r4 gets [record+8] at 0x63a826ba-0x63a826bc when nonzero. Literal at 0x63a82700 (0x4de175) + ADD r0,pc at 0x63a826d8 resolves r0 to 0x63f60851; args r1=r6 (id), r2=r4 (handle), r3=r0 (addr); BL at 0x63a826da to the stub log helper 0x63c154f4. Then BL 0x63d82e56 at 0x63a826e4 with r0=r5 and the id. Failure path: literal 0x63a82704 + ADD at 0x63a826ec gives 0x63f60895, BL 0x63c154f4 at 0x63a826ee, returns 0xffff (MOVW 0x63a826f6). Not established: the meaning of the 12-byte record fields other than the +2 halfword and +8 word, what 0x63d82e70, 0x63d82e56 and 0x63a7d71c do, and the callers of 0x63a82698.",
         "auto": {
           "domain": "9R"
         }
