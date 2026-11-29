@@ -334,6 +334,7 @@ records = [
   "E2001",
   "E0790",
   "E2086",
+  "E2088",
 ]
 
 [[entity]]
@@ -2140,6 +2141,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three original numerical routines clip a supplied rectangle, place a centered box or expand autofocus overlap using scaled margins. The native replays measure the complete destination writes and returns."
 evidence = ["E2086"]
+
+[[claim]]
+id = "C319"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The isolated numerical window routine computes one scalar and ten output words from its supplied input dimensions and signed terms. Both stock image extractions reproduce the same values and stores."
+evidence = ["E2088"]
 
 [[frontier]]
 id = "F01"

@@ -835,7 +835,8 @@
         "C106",
         "C115",
         "C111",
-        "C199"
+        "C199",
+        "C201"
       ],
       "inactive_claims": []
     },
@@ -2289,7 +2290,8 @@
         "C235",
         "C229",
         "C232",
-        "C317"
+        "C317",
+        "C319"
       ],
       "inactive_claims": [
         "R06",
@@ -15319,6 +15321,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2088": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C201",
+        "file": "2088-avcam-stock-ten-word-geometry-calculation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C319",
+        "file": "2088-avcam-stock-ten-word-geometry-calculation.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19483,6 +19501,10 @@
       "qemu-a6400"
     ],
     "2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2088-avcam-stock-ten-word-geometry-calculation.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
