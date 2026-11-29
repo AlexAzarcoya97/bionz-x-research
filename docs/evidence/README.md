@@ -397,6 +397,9 @@ snapshot or its recorded test count.
 | [E2148](2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md) | 2026-11-29 | Photographic reference pair publication |
 | [E2146](2146-avcam-metering-region-and-subject-search-report-outputs.md) | 2026-11-29 | Native AED region and search report text |
 | [E2149](2149-avcam-panorama-subtype-gates-and-local-result-selection.md) | 2026-11-29 | Panorama sweep subtype gates and status selection |
+| [E2150](2150-avcam-two-axis-color-calibration-and-fixed-point-conversions.md) | 2026-11-29 | Two-axis color calibration and fixed-point helpers |
+| [E2151](2151-avcam-additional-coordinate-shapes-and-crop-argument-packing.md) | 2026-11-29 | Photographic indexed pairs and bounded crop argument packing |
+| [E2152](2152-avcam-subject-candidate-count-arithmetic.md) | 2026-11-29 | DRT candidate-count arithmetic |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
