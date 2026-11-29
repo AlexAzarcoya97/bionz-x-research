@@ -8438,7 +8438,7 @@
         "page": "0xf5084000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf508447d to function 0x63bdf788, but the load is a decode artifact: capstone decodes the pool halfword at 0x63bdf7dc (bytes of the 32-bit data word 0x000049fc at 0x63bdf7dc) as a pc-relative ldr whose target word 0x63bdfbd0 is the value; those bytes 7d 44 08 f5 are the Thumb instruction add r5,pc at 0x63bdfbd0 plus the first halfword of the bl at 0x63bdfbd2, inside the separate function starting at 0x63bdfbc8 (push {r4-r7,lr}); the function at 0x63bdf788 ends at its Phase 0 size 0x5c (0x63bdf7e4). The data word at 0x63bdf7dc is a PIC-relative offset or constant loaded by ldr r2,[pc,#0x28] at 0x63bdf7b0 followed by ldr r3,[r3,r2] at 0x63bdf7b2. The function returns with pop {r4,pc} at 0x63bdf7d0 and the pool starts at 0x63bdf7d4; the decoded ldr at 0x63bdf7dc is past the return. The literal 0xf508447d is at 0x63bdfbd0 reached in the decode by that misdecoded ldr. Not established: what the surrounding pool words are used for beyond the cited loads; no whole-image scan for other references to the value was done.",
         "auto": {
           "domain": "9R"
         }
@@ -8681,7 +8681,7 @@
         "page": "0xf5752000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf5752301 to function 0x63866ffc, but the load is a decode artifact: the function returns with pop.w at 0x63867298, and capstone decodes the pool halfword at 0x638672b4 (bytes 87 4c of the data word 0x00c24c87, loaded by ldr r3,[pc,#0x210] at 0x638670a0 and followed by add r3,pc at 0x638670a4) as ldr r4,[pc,#0x21c], whose target word 0x638674d4 holds 0xf5752301 (bytes 01 23 75 f5 are movs r3,#1 at 0x638674d4 plus the first halfword of the bl at 0x638674d6, inside the separate function starting at 0x638674c8). Not established: what the surrounding pool words are used for beyond the cited loads; no whole-image scan for other references to the value was done.",
         "auto": {
           "domain": "9R"
         }
@@ -8816,7 +8816,7 @@
         "page": "0xf5c7f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf5c7f1d6 to function 0x636437ec, but the load is a decode artifact: capstone decodes the pool halfword at 0x6364380c (bytes of the 32-bit data word 0x00004af0 at 0x6364380c) as a pc-relative ldr whose target word 0x63643bd0 is the value; those bytes are the 4-byte bl at 0x63643bd0 (bl 0x63c1a762) inside the separate function starting at 0x63643b10. The data word at 0x6364380c is a PIC-relative offset or constant loaded by ldr r3,[pc,#0x10] at 0x636437f8 followed by ldr r3,[r4,r3] at 0x636437fe. The function returns with pop {r3,r4,r5,pc} at 0x63643804; the pool starts at 0x63643808. The literal 0xf5c7f1d6 is at 0x63643bd0, reached in the decode by the misdecoded ldr at 0x6364380c. Not established: what the surrounding pool words are used for beyond the cited loads; no whole-image scan for other references to the value was done.",
         "auto": {
           "domain": "9R"
         }
@@ -8942,7 +8942,7 @@
         "page": "0xf6417000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf641719d to function 0x63a51b80, but the load is a decode artifact: the function returns with pop {r4,pc} at 0x63a51c54, and capstone decodes the pool halfword at 0x63a51c5c (bytes ba 4f of the data word 0x00a44fba, loaded by ldr r3,[pc,#0xcc] at 0x63a51b8e followed by add r3,pc at 0x63a51b90 and strb r1,[r3] at 0x63a51b92) as ldr r7,[pc,#0x2e8], whose target word 0x63a51f48 holds 0xf641719d (bytes 9d 71 41 f6 are strb r5,[r3,#6] at 0x63a51f48 plus the first halfword of the movw at 0x63a51f4a, inside the separate function starting at 0x63a51ec8). Not established: what the surrounding pool words are used for beyond the cited loads; no whole-image scan for other references to the value was done.",
         "auto": {
           "domain": "9R"
         }
@@ -9077,7 +9077,7 @@
         "page": "0xf6a30000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf6a30022 to function 0x63b35c58, but the load is a decode artifact: capstone decodes the pool halfword at 0x63b35cfc (bytes of the 32-bit data word 0x00964d28 at 0x63b35cfc) as a pc-relative ldr whose target word 0x63b35da0 is the value; those bytes are the second halfword of stm.w r3,{r1,r5} at 0x63b35d9e plus the first halfword of the bl at 0x63b35da2, inside the separate function starting at 0x63b35d08. The data word at 0x63b35cfc is a PIC-relative offset or constant loaded by ldr r3,[pc,#0x60] at 0x63b35c98 followed by add r3,pc at 0x63b35c9e and ldrb r2,[r3] at 0x63b35ca2. The function returns with pop {r4,r5,pc} at 0x63b35cea; the pool starts at 0x63b35cec. The literal 0xf6a30022 is at 0x63b35da0, reached in the decode by the misdecoded ldr at 0x63b35cfc. Not established: what the surrounding pool words are used for beyond the cited loads; no whole-image scan for other references to the value was done.",
         "auto": {
           "domain": "9R"
         }
