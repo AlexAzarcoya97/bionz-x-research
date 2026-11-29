@@ -2299,7 +2299,8 @@
         "C238",
         "C239",
         "C240",
-        "C241"
+        "C241",
+        "C278"
       ],
       "inactive_claims": [
         "R06",
@@ -15409,6 +15410,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2047": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C278",
+        "file": "2047-avcam-dynamic-range-and-noise-reduction-setting-records.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19594,6 +19604,9 @@
       "qemu-a6400"
     ],
     "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
+      "qemu-a6400"
+    ],
+    "2047-avcam-dynamic-range-and-noise-reduction-setting-records.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

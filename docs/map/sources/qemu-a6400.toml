@@ -339,6 +339,7 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2047",
 ]
 
 [[entity]]
@@ -2180,6 +2181,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C278"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The DRO, HDR and three noise-reduction settings have distinct native storage and first-report formats. All 120 orders of the original five writers preserve each setting."
+evidence = ["E2047"]
 
 [[frontier]]
 id = "F01"
