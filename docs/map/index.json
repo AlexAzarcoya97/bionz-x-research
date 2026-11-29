@@ -806,7 +806,8 @@
       "active_claims": [
         "C207",
         "C217",
-        "C221"
+        "C221",
+        "C236"
       ],
       "inactive_claims": []
     },
@@ -2475,7 +2476,8 @@
         "C350",
         "C351",
         "C352",
-        "C353"
+        "C353",
+        "C354"
       ],
       "inactive_claims": [
         "R06",
@@ -16946,6 +16948,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2123": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C236",
+        "file": "2123-avcam-photographic-coefficient-difference-classification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C354",
+        "file": "2123-avcam-photographic-coefficient-difference-classification.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21505,6 +21523,10 @@
       "qemu-a6400"
     ],
     "2122-avcam-complete-astra-vga-picture-report.md": [
+      "qemu-a6400"
+    ],
+    "2123-avcam-photographic-coefficient-difference-classification.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

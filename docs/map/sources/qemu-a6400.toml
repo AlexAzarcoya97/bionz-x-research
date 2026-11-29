@@ -448,6 +448,7 @@ records = [
   "E2120",
   "E2121",
   "E2122",
+  "E2123",
 ]
 
 [[entity]]
@@ -3052,6 +3053,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The gated VGA report formats one raw word in lowercase hexadecimal and three zero-extended halfwords in decimal. The neighboring picture report reads a separate set of four fields."
 evidence = ["E2122"]
+
+[[claim]]
+id = "C354"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original numerical selector compares log-scaled channel differences with table thresholds. The measured selector and open alternatives determine the credited scope."
+evidence = ["E2123"]
 
 [[frontier]]
 id = "F01"

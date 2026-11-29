@@ -210,6 +210,7 @@ records = [
   "E2118",
   "E2119",
   "E2120",
+  "E2123",
 ]
 
 [[entity]]
@@ -1580,6 +1581,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The second color coefficient builder has a complete local numerical contract, including the selector-set route, scene precedence and the independent gate that forces selection."
 evidence = ["E2120"]
+
+[[claim]]
+id = "C236"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The original numerical selector compares log-scaled channel differences with table thresholds. The measured selector and open alternatives determine the credited scope."
+evidence = ["E2123"]
 
 [[frontier]]
 id = "F01"
