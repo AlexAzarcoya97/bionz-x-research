@@ -32,6 +32,7 @@ records = [
   "E1881",
   "E1882",
   "E1883",
+  "E1884",
 ]
 deep_reviewed = [
   "E0068",
@@ -518,6 +519,20 @@ entities = ["dev.liro-avcam"]
 status = "verified-offline"
 text = "avcam_xbuild translate --reverse plus code-window (16-byte unique match, 0 wrong of 1,417 held-out) and data-window (32-byte, 1 wrong of 1,897) fallbacks carry 635 of 672 Open Gate camera-build (dd8f8d0c) addresses into the 90d515cf map (docs/avcam-map/camera-build-xrefs.jsonl); all 186 checkable code translations reference identical strings and E0722's canvas table 0x63DF199C translates to E0578's 0x63DDF414."
 evidence = ["E1883", "E1881"]
+
+[[claim]]
+id = "C50"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "av-cam's kernel_cfg task table (137 records, stride 0x9c, entry at +0x50) equals the live camera's 137 liro-kliro_<id> kernel threads id for id, and its def_inh table (94 records, IRQ number at +0, handler at +8) accounts for 94 of the 95 liro-N lines in /proc/interrupts; all 77 external service-table names from liro.ko relocations equal /proc/kallsyms at the live addresses."
+evidence = ["E1884", "E1880"]
+
+[[claim]]
+id = "C51"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "In MSC mode av-cam's avlog state is initialized (magic 0xB5, version 4) but disabled and empty: budget 0x64378A10 = 0, enable and level bytes 0, category mask 0 (camera-build addresses), so passive reads cannot recover av-cam log records."
+evidence = ["E1884", "E0754"]
 
 [[hazard]]
 id = "H01"

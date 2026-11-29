@@ -13,3 +13,7 @@ for the ILCE-6400 `av-cam.bin` deep-analysis effort.
 `camera-build-xrefs.jsonl` holds the Open Gate (camera build `dd8f8d0c`) addresses translated into
 this map's build, with method, `usable` flag and citations (E1883). Regenerate it with
 `python -m tools.research.avcam_camera_xrefs`.
+
+`service-roots.tsv` lists the 107 named service thunks and the task, interrupt, alarm and callback
+roots at map-build addresses, with the live camera state per task and IRQ (E1884). Regenerate the
+underlying tables with `python -m tools.research.avcam_services apply`.
