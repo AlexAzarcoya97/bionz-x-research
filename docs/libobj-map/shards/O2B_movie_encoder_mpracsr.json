@@ -2507,8 +2507,10 @@
       "tag": "CallbackPointForMprAcsr",
       "occurrences": 1,
       "sample_vaddr": "0x0104d094",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "InfMovieEncoder",
@@ -2521,15 +2523,19 @@
       "tag": "MP4",
       "occurrences": 9,
       "sample_vaddr": "0x01004e7e",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MP4AVC",
       "occurrences": 1,
       "sample_vaddr": "0x01054328",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MprAcsr",
@@ -2542,29 +2548,37 @@
       "tag": "PARAMID_HAS_XAVC_ERROR",
       "occurrences": 1,
       "sample_vaddr": "0x00fa14d1",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "PARAMID_XAVC_REPAIR",
       "occurrences": 3,
       "sample_vaddr": "0x00f9e56f",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SetMp4CompositeConfig",
       "occurrences": 1,
       "sample_vaddr": "0x01042af1",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "XAVC",
       "occurrences": 2,
       "sample_vaddr": "0x01004b45",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

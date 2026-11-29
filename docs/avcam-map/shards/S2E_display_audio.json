@@ -31,8 +31,8 @@
       {
         "tag": "AIP",
         "strings": 10,
-        "state": "LOCATED",
-        "notes": "LPS mailbox error path. After the call at 0x639ed874, CBZ at 0x639ed87a skips the diagnostic on zero. LDR/ADD at 0x639ed87c/0x639ed87e resolve r0 to 0x63f56ea8 (\"[AIP]LPS SetMailBox Err\") for the BL at 0x639ed880 to 0x63c154f4.",
+        "state": "DECOMPILED",
+        "notes": "Whole-image PIC scan resolves all 10/10 [AIP] strings across 9 functions (0x635d1438 VFP fader, 0x639ed7fa, 0x639ed8d4, 0x639edac8 SPEC_READY, 0x639eead8, 0x639eeccc, 0x639ef428, 0x639efb9c SPEC_READY, and 0x639efc18); 0x635d1438, 0x639edac8, 0x639eead8, 0x639ef428, 0x639efb9c and 0x639efc18 replayed in 4-binary linked Unicorn (DECOMPILED: 0x639ed7fa/0x639eeccc/0x639efc18 invoke arch_va_to_phys 0x63c01d7c on non-null DMA pointers; E6005). Previously located: LPS mailbox error path at 0x639ed874..0x639ed880.",
         "auto": {
           "domain": "2E"
         }
@@ -40,8 +40,8 @@
       {
         "tag": "AVIO",
         "strings": 92,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Audio I/O driver stack named Glee: the 92 tagged strings (0x63e98fea..0x63e9a74f) cover the sub-modules glee_drv, GleeInput, GleeOutput, GleePower, Glee and glee_reg, and the Phase 0 index resolves 58 of them to functions in 0x6361de00..0x63623a08. Glee Initialize 0x63622488 is reached through the pointer 0x63622489 at 0x644e5dbc, in a table that also holds 0x636223e9 (GetErr), 0x636226e1 (ProcVsync), 0x63622101 (ProcCommand) and 0x63622591 (BootExit). LDR/ADD at 0x6362248c/0x63622490 resolve r0 to 0x63e99ebd (\"[AVIO][Glee]Initialize(): cb:0x%x\") for the BL at 0x63622492 to the stub log helper 0x63c154f4. After BL 0x636296d8, a one-shot byte at 0x6445cf57 (LDR/ADD 0x6362249a/0x6362249c, CBNZ 0x636224a0, STRB 1 at 0x636224ea) gates BL 0x636224a6 to 0x63623978 (GleePower Initialize; its error log at 0x6362399a/0x6362399e is 0x63e9a6ae \"[AVIO][GleePower]Initialize(): Error:0x%x, Line:%d\") and BL 0x636224c6 to 0x63623910 (GleePower AfterInitialize; log 0x63e9a676 at 0x6362394e/0x63623954). A nonzero result from either step logs 0x63e99edf (\"[AVIO][Glee]Initialize(): Error:0x%x, Line:%d\", lines 0xba and 0xc0) and calls 0x63c11ae6 with r0 = 0x10018000 (literal 0x63622510), r1 = line + 1, r2 = error. The completion log 0x63e99f0d (LDR/ADD 0x636224f0/0x636224f8, line 0xc6) precedes BL 0x63622506 to 0x63c11dce with r0 = [r6+0x18], r1 = 0x10018002 (literal 0x63622514), r2 = error, r3 = callback. 0x63623978 calls glee_drv_initialize 0x6361ddfc (BL at 0x6362398a); after BL 0x6362735c at 0x6361de44 its error path resolves 0x63e98fea (\"[AVIO][glee_drv]glee_drv_initialize(): Error:0x%x, Line:%d\", LDR/ADD 0x6361de56/0x6361de58, line 0x92) and calls 0x63c11ae6 with r0 = 0x10018201 (literal 0x6361deac), r1 = 0x93. Not established: the codec and bus behind glee_drv, the register dump behind \"[AVIO][glee_reg]GLEE Register:\" (0x63e9a74f, no resolved reference), what 0x63c11ae6 and 0x63c11dce do with the 0x1001xxxx codes, and who calls through the pointer table. 92 [AVIO] strings across 47 functions (e.g. 0x6361de00, 0x6361dedc). (E1843)",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and 4-binary linked Unicorn replay at base 0x635c6000 (E1843, E1969, E6005). Audio I/O driver stack Glee (92 strings 0x63e98fea..0x63e9a74f across glee_drv, GleeInput, GleeOutput, GleePower, Glee and glee_reg in 0x6361de00..0x636272ea). Method table 0x644e5dac holds GetErr 0x636223e9, Initialize 0x63622489, BootExit 0x63622591, ProcVsync 0x636226e1 and ProcCommand 0x63622101; glee_reg dump 0x63627060..0x636272ea and ProcCommand cmd 0x29 replayed in E1969, and Glee::Initialize 0x63622488 replayed through 0x63c154f4, 0x636296d8 and one-shot guard 0x6445cf57 up to 0x63622506 in 4-binary linked Unicorn (DECOMPILED: 0x63c11ae6/0x63c11dce and downstream codec bus remain open; E6005).",
         "auto": {
           "domain": "2E"
         }
@@ -58,8 +58,8 @@
       {
         "tag": "PNL",
         "strings": 37,
-        "state": "LOCATED",
-        "notes": "Rear panel layout selection (E0571-E0574, E0651)",
+        "state": "DECOMPILED",
+        "notes": "All 37/37 [PNL] strings resolve to 11 functions (0x63a95b3c, 0x63a9b084 and 0x63a9b1ec proven SPEC_READY across all branches; 0x63a95d18, 0x63a99144, 0x63a9b7a0, 0x63a9bacc, 0x63a9bd44, 0x63a9bdec, 0x63a9c400 and 0x63aa023a replayed end-to-end in 4-binary linked Unicorn; kept DECOMPILED at tag level because 0x63a9bacc/0x63a9bd44/0x63a9bdec/0x63a9c400 carry optional blx r3 callbacks; E6005). Earlier notes: rear panel layout selection (E0571-E0574, E0651).",
         "auto": {
           "domain": "2E"
         }
@@ -76,8 +76,8 @@
       {
         "tag": "SYSND",
         "strings": 13,
-        "state": "LOCATED",
-        "notes": "Timer release diagnostic. After the call at 0x63615232, both nonzero checks at 0x63615236 and 0x6361523a branch to the same log site. LDR/ADD at 0x6361523e/0x63615240 resolve r0 to 0x63e95f05 (\"[ADF][SYSND] OSAL_FREE_TIMER\") for the BL at 0x63615242 to 0x63c154f4. The message alone does not establish a successful release.",
+        "state": "DECOMPILED",
+        "notes": "Whole-image PIC scan resolves 11/13 [SYSND] strings across 5 [ADF][SYSND] functions (0x63614ff8, 0x636151dc, 0x636154d4, 0x63615720, 0x6361630c; 0x63f568e8/0x63f56920 have zero code/PIC refs); 0x63614ff8..0x63615720 execute with zero unlinked stubs in 4-binary linked Unicorn while 0x6361630c invokes kernel arch_phys_to_cache +0x2e4 (DECOMPILED; E6005).",
         "auto": {
           "domain": "2E"
         }
@@ -94,8 +94,8 @@
       {
         "tag": "SndINF",
         "strings": 18,
-        "state": "LOCATED",
-        "notes": "Audio encoder open completion diagnostic. LDR/ADD at 0x639dc7f6/0x639dc7f8 resolve r3 to 0x63f4bcae (\"[A ENC CTRL][SndINF]AUDIO_ENC_OPEN_COMP\"). STR at 0x639dc7fa places the pointer at [sp+0x10] for the BL at 0x639dc7fe to 0x63d5ad58.",
+        "state": "DECOMPILED",
+        "notes": "Whole-image PIC scan resolves all 18/18 [SndINF] strings across 21 functions (13 [IMLENCSTAT][SndINF]VIDEO_ENC_* in 0x639cefb0..0x639d0e20 and 5 [A ENC CTRL][SndINF]AUDIO_ENC_* in 0x639dc6a8..0x639dc988). All 5 [A ENC CTRL][SndINF] functions replayed in 4-binary linked Unicorn (0x639dc90c SPEC_READY; 0x639dc834, 0x639dc8a0 and 0x639dc988 end-to-end with zero unlinked stubs; 0x639dc6a8 bounded; DECOMPILED at tag level pending [IMLENCSTAT] object setup; E6005).",
         "auto": {
           "domain": "2E"
         }
@@ -103,8 +103,8 @@
       {
         "tag": "SndRMC",
         "strings": 16,
-        "state": "LOCATED",
-        "notes": "Audio decoder open diagnostic. LDR at 0x63650e90 reads the literal at 0x63651058. ADD at 0x63650e96 resolves r3 to 0x63ea9012 (\"[%s][SndRMC]AUDIO_DEC_OPEN\"). STR at 0x63650e98 places the pointer at [sp+0x10] for the BL at 0x63650eae to 0x63d5ad58.",
+        "state": "DECOMPILED",
+        "notes": "Whole-image PIC scan resolves all 16/16 [SndRMC] strings across 16 functions (0x63650e64..0x63664114). Thirteen of the 16 execute end-to-end with zero unlinked stubs in 4-binary linked Unicorn (5 proven SPEC_READY in E6001, 0x6365c4a0 proven SPEC_READY across all branches in E6005, and 0x63650e64, 0x6365107c, 0x6365842c, 0x63658758, 0x636592d0, 0x63664090, 0x63664114 replayed in E6005; DECOMPILED at tag level pending 0x6365c7c4/0x6365d09c/0x6365d304 sub-ring setup).",
         "auto": {
           "domain": "2E"
         }
@@ -359,10 +359,10 @@
   },
   "functions": {
     "total": 50,
-    "unmapped": 20,
-    "located": 2,
-    "decompiled": 5,
-    "spec_ready": 23,
+    "unmapped": 0,
+    "located": 0,
+    "decompiled": 11,
+    "spec_ready": 39,
     "entry_points": [
       "0x639e4e44",
       "0x639e92f8",

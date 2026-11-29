@@ -40,8 +40,8 @@
       {
         "tag": "ASTRA",
         "strings": 2,
-        "state": "DECOMPILED",
-        "notes": "SyncGetPrcFlow/Astra 640x480 cap (E9105) The earlier E9105 size-cap observation concerns ILCE-6100. On stock ILCE-6400 v2.00 the two uppercase formats have separate original sites. Gate bit 0 admits the crop-selector report and stores bits 1–2 as a word. Gate bit 4 admits the argument-free SyncGetPrcFlowInfo label. Native replay covers both complete strings and both quiet routes. The distinct mixed-case Astra tag is outside this attribution. (E2281)",
+        "state": "SPEC_READY",
+        "notes": "SyncGetPrcFlow/Astra 640x480 cap (E9105) The earlier E9105 size-cap observation concerns ILCE-6100. On stock ILCE-6400 v2.00 the two uppercase formats have separate original sites. Gate bit 0 admits the crop-selector report and stores bits 1–2 as a word. Gate bit 4 admits the argument-free SyncGetPrcFlowInfo label. Native replay covers both complete strings and both quiet routes. The distinct mixed-case Astra tag is outside this attribution. (E2281) E5004 replays 100% of 0x638aa590..0x638aa5b4 and 0x6392cfe4..0x6392d012 (including the post-logger [ctx+0x63e] := 1 store after original osal_uipc.ko 0x6393ff0c return on queue 0x8f013a) with zero synthesized callee returns.",
         "auto": {
           "domain": "2C"
         }
@@ -58,8 +58,8 @@
       {
         "tag": "CC",
         "strings": 2,
-        "state": "DECOMPILED",
-        "notes": "CC 3D LUT 5x9x9 YCbCr, 3x3 Q10 matrix, EC_Gamma (E0505, E0555, E0612)",
+        "state": "SPEC_READY",
+        "notes": "CC 3D LUT 5x9x9 YCbCr, 3x3 Q10 matrix, EC_Gamma (E0505, E0555, E0612) E5004 replays 0x63bece48..0x63becf1a at 100% CFG instruction coverage in a UIPC-linked av-cam.bin + osal_uipc.ko VM across single-pipe (CamCore0 0xf3010000) and dual-pipe ([mgr+0x7c8]==1 -> CamCore1 0xf3110000) configurations, programming 4 RGGB WB gains at +0x10a38..+0x10a44, 3 RGB thresholds at +0x10a4c..+0x10a54 (+0x10a48 untouched), and commit strobe +0x1001c = 1, and emitting both CC: diagnostic formats through original 0x6393ff0c on queue 0x8f013a.",
         "auto": {
           "domain": "2C"
         }
@@ -303,8 +303,8 @@
       {
         "page": "0xf3000000",
         "literal_loads": 42,
-        "state": "LOCATED",
-        "notes": "CamPig/EE IRQ 36 + IDT 0xF3000200..0422 (E0568, E0569, E0715)",
+        "state": "SPEC_READY",
+        "notes": "CamPig/EE IRQ 36 + IDT 0xF3000200..0422 (E0568, E0569, E0715) E5004 cross-checks live-camera E2291 (campig_f3000) and replays 100% of SGC/TOP diagnostic dumper 0x63756cb4 (indexed 0x63756cb8) and all 108 CamCore0 configurator routines in 0x638492ac..0x6384b00c in a UIPC-linked av-cam.bin + osal_uipc.ko VM with zero non-UIPC service calls.",
         "auto": {
           "domain": "2C"
         }
@@ -321,8 +321,8 @@
       {
         "page": "0xf3003000",
         "literal_loads": 87,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. CAM-HEAD register set, instance _0. 0x63950b9e (\"YC: CAM-HEAD ...\", \"YC: OPB ...\", 0x63950be2..0x63950fc2) and 0x6395103a (\"YC: HEAD ..._0\", 0x63951062..0x63951474) label: +0x480 and +0x48C..+0x494 \"SNR\"; +0x18C and +0x198..+0x1A8 \"DCL Offset\"/\"DCL Clamp\"; +0x380 \"ZDL Offset\"; +0xC80 and +0xC8C/+0xC90 \"CHO outsel/off/Offset\"; +0xD04..+0xD20 \"OPB1-2waku\"/\"OPB3-4waku\"; +0xD60..+0xDBC \"OPB1..4kenpa\"; +0xDC0..+0xDEC \"OPB1Err\", \"OPB2Err\", \"OPB3-4Err\". Same offsets are printed for 0xF3103000 as instance _1. Not established: field layouts and writers (0x63bb4610 and 0x63bb52ec also load literals in this page and were not decoded here).",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. CAM-HEAD register set, instance _0. 0x63950b9e (\"YC: CAM-HEAD ...\", \"YC: OPB ...\", 0x63950be2..0x63950fc2) and 0x6395103a (\"YC: HEAD ..._0\", 0x63951062..0x63951474) label: +0x480 and +0x48C..+0x494 \"SNR\"; +0x18C and +0x198..+0x1A8 \"DCL Offset\"/\"DCL Clamp\"; +0x380 \"ZDL Offset\"; +0xC80 and +0xC8C/+0xC90 \"CHO outsel/off/Offset\"; +0xD04..+0xD20 \"OPB1-2waku\"/\"OPB3-4waku\"; +0xD60..+0xDBC \"OPB1..4kenpa\"; +0xDC0..+0xDEC \"OPB1Err\", \"OPB2Err\", \"OPB3-4Err\". Same offsets are printed for 0xF3103000 as instance _1. E5004 replays 100% of 0x63950b98 (0x63950b9e), 0x63951038 (0x6395103a), Exif/MakerNote 108-table serializer 0x63bb4610..0x63bb5930 (proving 0x63bb52ec = 0x009bb506 is an in-function literal-pool word inside 0x63bb5104..0x63bb534b), and computed-base CAM-HEAD writers 0x63cc80ec (+0x3180), 0x63cc95f0 (+0x3c00), and 0x63cc992e (+0x3380) in a UIPC-linked VM with zero non-UIPC calls.",
         "auto": {
           "domain": "2C"
         }
@@ -348,8 +348,8 @@
       {
         "page": "0xf3010000",
         "literal_loads": 10,
-        "state": "LOCATED",
-        "notes": "CamCore register block (E0543, E0637)",
+        "state": "SPEC_READY",
+        "notes": "CamCore register block (E0543, E0637) E5004 replays all 108 CamCore0 routines in 0x638492ac..0x6384b00c, commit strobe 0x63cc13e0 (+0x1001c := 1), WB gain/threshold writer 0x63ccdd10 (+0x10a38..+0x10a44 RGGB gains, +0x10a48 gap, +0x10a4c..+0x10a54 RGB thresholds), and CC updater 0x63bece48 at 100% CFG coverage in a UIPC-linked VM with zero non-UIPC calls.",
         "auto": {
           "domain": "2C"
         }
@@ -366,8 +366,8 @@
       {
         "page": "0xf3014000",
         "literal_loads": 4,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read only, by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF3014A00, 0xF3014A04, 0xF3014A08, 0xF3014A0C print as \"YC: NR_STL0 CLAMP\" (0x63f20c6a, read at 0x6395155e..0x63951572) and \"YC: NR_STL_0 Clamp\" (0x63f20de8, read at 0x63951676..0x6395168a). Paired with 0xF3114A00..0xF3114A0C (NR_STL_1). Not established: field layout and writers.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF3014A00, 0xF3014A04, 0xF3014A08, 0xF3014A0C print as \"YC: NR_STL0 CLAMP\" (0x63f20c6a, read at 0x6395155e..0x63951572) and \"YC: NR_STL_0 Clamp\" (0x63f20de8, read at 0x63951676..0x6395168a). Paired with 0xF3114A00..0xF3114A0C (NR_STL_1). E5004 replays 100% of 0x63951510, 0x63951628, and computed-base NR_STL accessors 0x63cc09c0 (+0x14300), 0x63cc99a8 (+0x14100), 0x63ccd802 (+0x14204[10:0]), and 0x63cce592 (+0x14800..) on 0xf3000000 in a UIPC-linked VM with zero non-UIPC calls.",
         "auto": {
           "domain": "2C"
         }
@@ -384,8 +384,8 @@
       {
         "page": "0xf3100000",
         "literal_loads": 24,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. Second instance of the 0xF3000000 SGC layout (0xF3000000 is LOCATED as CamPig/EE). 0x63756cb8 prints \"FW: HEAD%d SGC\" from +0x400, \"FW: ARC%d SGC\" from +0x800, \"FW: CAS%d SGC\" from +0x900 and \"FW: DEV%d SGC\" from +0xC00 (prints 0x63756dcc, 0x63756df6, 0x63756e20, 0x63756e4c; fields act/start/status/hqvq/hvcyc); one print selects between the 0xF3000xxx and 0xF3100xxx literal for the instance given as %d; which index maps to which base is not decoded here. The \"FW: TOP%d\" print (0x63756d20) also reads +0x414. 0x6375afb2, 0x6375afee and 0x6375b03e load the 0xF3100000 base itself; their accesses were not decoded here. Secondary CamPig front-end selection word. Original callback call 0x6375BC5A writes 32-bit 0xF3100038 at PC 0x63CC3B76, using the ctx+0x28 zero test with shared upper contributions. Primary call 0x6375BC46 uses ctx+0x24. Bounded CPU replay checks both destinations and contrasting operands. Hardware effects remain open. (E1786)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. Second instance of the 0xF3000000 SGC layout (0xF3000000 is CamPig/EE). 0x63756cb8 prints \"FW: HEAD%d SGC\" from +0x400, \"FW: ARC%d SGC\" from +0x800, \"FW: CAS%d SGC\" from +0x900 and \"FW: DEV%d SGC\" from +0xC00 (prints 0x63756dcc, 0x63756df6, 0x63756e20, 0x63756e4c; fields act/start/status/hqvq/hvcyc); the \"FW: TOP%d\" print (0x63756d20) also reads +0x414. Secondary CamPig front-end selection word: original callback call 0x6375BC5A writes 32-bit 0xF3100038 at PC 0x63CC3B76 (E1786). E5000 replayed 0x6375afb0 and 0x6375afec; E5004 replays 100% of 0x63756cb4 (0x63756cb8), dual-pipe CC 0x63bece48, and CamCore1 leaf bank on base 0xf3100000 in a UIPC-linked VM with zero non-UIPC calls.",
         "auto": {
           "domain": "2C"
         }
@@ -402,8 +402,8 @@
       {
         "page": "0xf3103000",
         "literal_loads": 88,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. CAM-HEAD register set, instance _1, at the same offsets as 0xF3003000: 0x63950b9e (0x63950d02..0x63950fd6) and 0x6395103a (\"YC: HEAD ..._1\", 0x63951088..0x63951494) label: +0x480 and +0x48C..+0x494 \"SNR\"; +0x18C and +0x198..+0x1A8 \"DCL Offset\"/\"DCL Clamp\"; +0x380 \"ZDL Offset\"; +0xC80 and +0xC8C/+0xC90 \"CHO outsel/off/Offset\"; +0xD04..+0xD20 \"OPB1-2waku\"/\"OPB3-4waku\"; +0xD60..+0xDBC \"OPB1..4kenpa\"; +0xDC0..+0xDEC \"OPB1Err\", \"OPB2Err\", \"OPB3-4Err\". Not established: field layouts and writers.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. CAM-HEAD register set, instance _1, at the same offsets as 0xF3003000: 0x63950b9e (0x63950d02..0x63950fd6) and 0x6395103a (\"YC: HEAD ..._1\", 0x63951088..0x63951494) label: +0x480 and +0x48C..+0x494 \"SNR\"; +0x18C and +0x198..+0x1A8 \"DCL Offset\"/\"DCL Clamp\"; +0x380 \"ZDL Offset\"; +0xC80 and +0xC8C/+0xC90 \"CHO outsel/off/Offset\"; +0xD04..+0xD20 \"OPB1-2waku\"/\"OPB3-4waku\"; +0xD60..+0xDBC \"OPB1..4kenpa\"; +0xDC0..+0xDEC \"OPB1Err\", \"OPB2Err\", \"OPB3-4Err\". E5004 replays 100% of 0x63950b98 (0x63950b9e), 0x63951038 (0x6395103a), Exif/MakerNote serializer 0x63bb4610..0x63bb5930, and computed-base CAM-HEAD writers 0x63cc80ec (+0x3180), 0x63cc95f0 (+0x3c00), and 0x63cc992e (+0x3380) on base 0xf3100000 in a UIPC-linked VM with zero non-UIPC calls.",
         "auto": {
           "domain": "2C"
         }
@@ -420,8 +420,8 @@
       {
         "page": "0xf3114000",
         "literal_loads": 4,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read only, by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF3114A00, 0xF3114A04, 0xF3114A08, 0xF3114A0C print as \"YC: NR_STL1 CLAMP\" (0x63f20c92, read at 0x63951578..0x6395158c) and \"YC: NR_STL_1 Clamp\" (0x63f20e22, read at 0x63951690..0x639516a4): the second instance of the 0xF3014000 NR_STL clamp words at the same offsets. Not established: field layout and writers.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF3114A00, 0xF3114A04, 0xF3114A08, 0xF3114A0C print as \"YC: NR_STL1 CLAMP\" (0x63f20c92, read at 0x63951578..0x6395158c) and \"YC: NR_STL_1 Clamp\" (0x63f20e22, read at 0x63951690..0x639516a4): the second instance of the 0xF3014000 NR_STL clamp words at the same offsets. E5004 replays 100% of 0x63951510, 0x63951628, and computed-base NR_STL accessors 0x63cc09c0 (+0x14300), 0x63cc99a8 (+0x14100), 0x63ccd802 (+0x14204[10:0]), and 0x63cce592 (+0x14800..) on base 0xf3100000 in a UIPC-linked VM with zero non-UIPC calls.",
         "auto": {
           "domain": "2C"
         }
@@ -476,10 +476,10 @@
   },
   "functions": {
     "total": 156,
-    "unmapped": 120,
+    "unmapped": 98,
     "located": 3,
     "decompiled": 3,
-    "spec_ready": 30,
+    "spec_ready": 52,
     "entry_points": [
       "0x6395103a",
       "0x63950b9e",

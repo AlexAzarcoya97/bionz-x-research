@@ -48,6 +48,9 @@ from src.a6400.mod_manager.tools_bundle import (
     validate_mlv2_build,
 )
 
+# The install already succeeded when the post-install camera re-read starts; never let it hold up "done".
+POST_JOB_REFRESH_TIMEOUT_S = 20.0
+
 UI_DIR = bundle_root() / "tools" / "mod_manager_ui"
 
 
@@ -102,6 +105,7 @@ class ModManagerApi:
         self._events: deque[dict[str, Any]] = deque(maxlen=400)
         self._seq = 0
         self._job_active = False
+        self._refresh_thread: threading.Thread | None = None
         self._job_kind: str | None = None
         self._cancel_event: threading.Event | None = None
         self._last_camera: dict[str, Any] = {
@@ -256,10 +260,33 @@ class ModManagerApi:
         )
         return {"plan": plan, "camera": camera, "toolchain": toolchain}
 
+    def _refresh_camera_best_effort(self, mlv2_status: dict[str, Any]) -> dict[str, Any]:
+        """Re-read the camera after a finished job, falling back to the last snapshot.
+
+        Right after an install the camera can be rebooting, and the USB read has no timeout of its own.
+        A hang or error here must not stop the terminal ``job_done`` event from reaching the UI.
+        """
+        fallback = self._last_camera
+        result: dict[str, Any] = {}
+
+        def _read() -> None:
+            try:
+                result["camera"] = self.service.detect_camera(mlv2_status=mlv2_status)
+            except Exception:
+                pass
+
+        reader = threading.Thread(target=_read, name="modmgr-refresh-camera", daemon=True)
+        self._refresh_thread = reader
+        reader.start()
+        reader.join(POST_JOB_REFRESH_TIMEOUT_S)
+        return result.get("camera") or fallback
+
     def _start_worker(self, kind: str, target_fn: Any) -> dict[str, Any]:
         with self._lock:
             if self._job_active:
                 raise RuntimeError(f"Another operation ({self._job_kind}) is already running")
+            if self._refresh_thread is not None and self._refresh_thread.is_alive():
+                raise RuntimeError("The camera is still answering the previous operation; try again in a few seconds")
             self._job_active = True
             self._job_kind = kind
             self._cancel_event = threading.Event()
@@ -328,7 +355,7 @@ class ModManagerApi:
                 progress_cb=lambda ev: self._emit_event("progress", ev),
                 cancel_event=cancel_event,
             )
-            refreshed_camera = self.service.detect_camera(mlv2_status=toolchain["mlv2"])
+            refreshed_camera = self._refresh_camera_best_effort(toolchain["mlv2"])
             self._last_camera = refreshed_camera
             self._emit_event(
                 "job_done",

@@ -446,190 +446,244 @@
       "tag": "AUDIO_CODEC_AAC_24KHZ",
       "occurrences": 1,
       "sample_vaddr": "0x0096b240",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "AUDIO_CODEC_AAC_48KHZ",
       "occurrences": 1,
       "sample_vaddr": "0x0096b258",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "AUDIO_CODEC_DOLBY_AC3",
       "occurrences": 1,
       "sample_vaddr": "0x0096b215",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "AUDIO_CODEC_LPCM",
       "occurrences": 1,
       "sample_vaddr": "0x0096b22d",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "AUDIO_CODEC_UNKNOWN",
       "occurrences": 1,
       "sample_vaddr": "0x0096b270",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CODEC_UNKNOWN",
       "occurrences": 1,
       "sample_vaddr": "0x009dbd86",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CODEC_XX",
       "occurrences": 1,
       "sample_vaddr": "0x009dbe30",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CodecID",
       "occurrences": 1,
       "sample_vaddr": "0x009aec80",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CodecId",
       "occurrences": 1,
       "sample_vaddr": "0x009aec25",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "CodecType",
       "occurrences": 3,
       "sample_vaddr": "0x009aeb30",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DirectEngBaseSequencer",
       "occurrences": 1,
       "sample_vaddr": "0x00a1a449",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DirectEngRssSequencer",
       "occurrences": 1,
       "sample_vaddr": "0x00a1ccfe",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "DirectEngSequencer",
       "occurrences": 1,
       "sample_vaddr": "0x00a1d200",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "EssenceMarkBuffer",
       "occurrences": 5,
       "sample_vaddr": "0x00a610aa",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "MENC",
       "occurrences": 5,
       "sample_vaddr": "0x009af3f8",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "SENC",
       "occurrences": 5,
       "sample_vaddr": "0x009af3f8",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "VIDEO_CODEC_AVC",
       "occurrences": 1,
       "sample_vaddr": "0x0096af19",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "VIDEO_CODEC_AVC_BSF",
       "occurrences": 1,
       "sample_vaddr": "0x0096af2b",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "VIDEO_CODEC_MPEG_1",
       "occurrences": 1,
       "sample_vaddr": "0x0096aeda",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "VIDEO_CODEC_MPEG_2",
       "occurrences": 1,
       "sample_vaddr": "0x0096aeef",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "VIDEO_CODEC_MPEG_4",
       "occurrences": 1,
       "sample_vaddr": "0x0096af04",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "VIDEO_CODEC_UNKNOWN",
       "occurrences": 1,
       "sample_vaddr": "0x0096af41",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "audioEncodeAreaInfo",
       "occurrences": 1,
       "sample_vaddr": "0x00b311c7",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "bDifference",
       "occurrences": 1,
       "sample_vaddr": "0x00b352b2",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "codecType",
       "occurrences": 1,
       "sample_vaddr": "0x00a42e27",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "mb_BadBlockEmergence",
       "occurrences": 2,
       "sample_vaddr": "0x009a69f7",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     },
     {
       "tag": "videoEncodeAreaInfo",
       "occurrences": 1,
       "sample_vaddr": "0x00b31134",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {

@@ -227,6 +227,7 @@ records = [
   "E6002",
   "E6003",
   "E6004",
+  "E6005",
   "E0761",
   "E0763",
   "E0762",
@@ -243,6 +244,7 @@ records = [
   "E1904",
   "E3001",
   "E3002",
+  "E3003",
   "E1910",
   "E1911",
   "E1912",
@@ -275,6 +277,7 @@ records = [
   "E7012",
   "E7013",
   "E7014",
+  "E7015",
   "E1888",
   "E1889",
   "E1890",
@@ -313,6 +316,7 @@ records = [
   "E1938",
   "E4001",
   "E4005",
+  "E4006",
   "E1939",
   "E1940",
   "E1941",
@@ -343,6 +347,7 @@ records = [
   "E1971",
   "E1972",
   "E1973",
+  "E1976",
   "E1981",
   "E1982",
   "E1983",
@@ -748,6 +753,7 @@ records = [
   "E2373",
   "E2375",
   "E2376",
+  "E1974",
 ]
 
 [[entity]]
@@ -1827,6 +1833,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking av-cam.bin with relocated osal_uipc.ko, liro.ko, and backup.ko (Data_init on CX62600_UC2.bin) and running av-cam's static uITRON loops (0x635dcb22), pure-RAM .init_array constructors (0x63dca700), and singleton/task initializers (0x6388eb70, 0x63be06d4, 0x639220a0, 0x638b24a4, 0x638b6140, 0x638edf6c) executes the final 17 S1B av_command_table rows (0x4000, 0x401b, 0x4036, 0x4067, 0x4068, 0x4074, 0x408d, 0x4097, 0x40ba, 0x40bb, 0x40d2, 0x40d4, 0x40de, 0x40fe, 0x40ff, 0x4122, 0x412c) from 0x63be0cd4 entry to return across 639 cases with zero unlinked service calls, bringing commands to 285/285 (100.00% SPEC_READY)."
 evidence = ["E3002", "E3001", "E1902", "E1903", "E1904"]
+
+[[claim]]
+id = "C3003"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linking av-cam.bin with vmlinux.bin (arch_phys_to_noncache 0x6011f130), osal_uipc.ko, liro.ko, and utimer.ko (utimer_init registering queue 0x910041 utimer_kif_delay) executes all peripheral, 18-port PBL GPIO + systemsel, SLVS-EC ComboPHY, and MIPI D-PHY / DSI-CSI2 Host drivers across 18 S1A MMIO pages (0xf2001000, 0xf2006000, 0xf2007000, 0xf2403000, 0xf2404000, 0xf2406000, 0xf2407000, 0xf2910000..0xf2915000, 0xf292a000, 0xf292b000, 0xf292e000, 0xf2931000, 0xf2932000) with zero unlinked service stubs, proving *0x645a2568 -> 0x6439f850 posted-write readback drains and promoting all 18 pages to SPEC_READY."
+evidence = ["E3003", "E2291", "E1838", "E0526:qemu", "E0417"]
 
 [[claim]]
 id = "C131"
@@ -5499,3 +5512,39 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 12 of the Thumb-2 call-DAG contract ledger adds the remaining 726 clean Scale Engine v2 shard-9R functions (0x635e9746..0x63dc8e26, depths 0..6) in docs/avcam-map/dag-functions-12.jsonl as SPEC_READY, replaying 2,620 paths and 49,295 reachable instructions across 75,099 Unicorn inputs with 2,877,625 memory accesses compared and 0 differences (combined DAG ledgers: 10,677 rows)."
 evidence = ["E7014", "E7010", "E7013"]
+
+[[claim]]
+id = "C6005"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "4-binary linked Unicorn 2.1.4 execution (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin, zero unlinked service stubs) proves 16 additional Shard 2E functions to SPEC_READY across all branches (0x6365c4a0, 0x636cea50, 0x6375704c, 0x6383b4f8, 0x639dc90c, 0x639e5982, 0x639edac8, 0x639efb9c, 0x63a235e0, 0x63a2b350, 0x63a2be1a, 0x63a6c62c, 0x63a6d1ae, 0x63a95b3c, 0x63a9b084, 0x63a9b1ec -> 39/50 SPEC_READY), replays the remaining 11 Shard 2E functions to DECOMPILED (0 UNMAPPED, 0 LOCATED), and promotes all 6 remaining LOCATED Shard 2E tags (AIP, AVIO, PNL, SYSND, SndINF, SndRMC) to DECOMPILED."
+evidence = ["E6005", "E6003", "E6002", "E6001", "E6000", "E3002", "E1969", "E1843"]
+
+
+[[claim]]
+id = "C1974"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, the shard-2D tags IMLDECSTAT, RcvMPR and rcraw_spatial_equal are read from their consumers and promoted LOCATED to DECOMPILED: IMLDECSTAT logs 'can't free yc' from 0x639d0920/0x639d0cac when helper 0x639d08c4 returns 0 and 'receive fatal_error_callback' unconditionally from 0x639d1d04; RcvMPR is decoder message handler 0x63679806, whose tbh on the message-0x201 cid builds all seven DEC_* strings; rcraw_spatial_equal logs 'Invalid idx' from 0x6377648c only when the index exceeds 15. Every string was re-resolved from its own LDR/ADD pc pair."
+evidence = ["E1974"]
+
+[[claim]]
+id = "C7015"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Call-DAG Scale Engine v3 adds interworking ARM-mode BLX #imm execution (0x63ab877c memset, 0x63ab8098 memcpy) and switch/VFP caller BL and .text literal-pool entry witnesses, recording 490 additional shard-9R SPEC_READY contracts (0x635fbe38..0x63dc518c, 2,785 paths, 66,473 Unicorn inputs, 3,135,727 accesses compared) in docs/avcam-map/dag-functions-13.jsonl (combined DAG ledgers: 11,163 rows)."
+evidence = ["E7015", "E7010", "E7001"]
+
+[[claim]]
+id = "C4006"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four-binary linked Unicorn Cortex-A9 replays (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko with CX62600_UC2.bin, TPIDRURO current-TCB initialization, liro.ko-to-osal_uipc.ko import binding, thread_info->addr_limit = 0x5f000000, and stub_hits == [] across all 209 ORIL service slots) promote 16 Shard 2B hardware MMIO pages (0xfc00a000 TrsSgc, 0xfc016000 Ifmt_RcvSgc, 0xfc01e000, 0xfc020000, 0xfc02b000 Aif-2, 0xfc02d000/0xfc02e000 MipiCsi2TxCtrl, 0xfc038000 Leo wake-up/Backup calibration, 0xfc080000 SyncSeq 23-accessor bank, 0xfc098000 Aif-1, 0xfc0a3000..0xfc0a6000 DFE register dumpers/setters, 0xfc0a7000 Ofmt_OutSgc/Ofmt_Mwrap, and 0xfc0f0000 SLVS-EC dump + 17-code DFE top ISR 0x6377dc08), 2 string tags (SENSER resolving E2716 via real osal_reg_msg_queue_cb/osal_unreg_msg_queue_cb and 0x63d5acec, and idt_SetAF_sync resolving E1968's 0x63b263f4 rejected-call tail), and 14 S2B functions (spec_ready: 18 -> 32) to SPEC_READY, plus 0x639a79c8 to DECOMPILED."
+evidence = ["E4006", "E4003", "E4004", "E2716", "E1968", "E3002"]
+
+[[claim]]
+id = "C1976"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, shard-2D tags RATECONTROL and SEG are read from their consumers and promoted LOCATED to DECOMPILED: RATECONTROL's 26 [SFRA][RATECONTROL] strings live in four functions (0x63a916c4 option apply, 0x63a91b28 set-compressRate, 0x63a9242c qscale evaluator, 0x63a92560 completion decision); SEG has 23 of 24 [TRK]: [SEG] strings in five functions (0x63781f84 start/set checks, 0x63781b44 stop emitter, 0x63781dc8 and 0x63781e2c callbacks, 0x637824a0 cancel), with 0x63f06d3a unresolved. Every string was re-resolved from its own LDR/LDR.W+ADD-pc pair."
+evidence = ["E1976"]

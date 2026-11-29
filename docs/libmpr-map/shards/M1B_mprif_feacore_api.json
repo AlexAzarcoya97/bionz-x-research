@@ -36,8 +36,10 @@
       "vaddr": "0x0051c318",
       "size": 56,
       "cpp_class": "FeaCore",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN7FeaCore13SetRegionInfoEPN3MPR10RegionInfoEPm",
@@ -604,8 +606,10 @@
       "vaddr": "0x005311e4",
       "size": 36,
       "cpp_class": "FeaCore",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN7FeaCore17PrepareRelayMediaEPN5MprIf16RelayTargetParamEm",
@@ -764,8 +768,10 @@
       "vaddr": "0x00537c6c",
       "size": 28,
       "cpp_class": "FeaCore",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN7FeaCore15SetStillCamInfoEbPN3MPR7CamInfoE",
@@ -2276,8 +2282,10 @@
       "vaddr": "0x005488a8",
       "size": 22,
       "cpp_class": "FeaIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5FeaIf18EndContentGroupingEPN5MprIf23EndContentGroupingParamE",
@@ -2676,8 +2684,10 @@
       "vaddr": "0x0054ae50",
       "size": 8,
       "cpp_class": "FeaIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5FeaIf19MakeWriteStillImageEPN5MprIf20WriteStillImageParamEPN3MPR9StillInfoE",
@@ -3612,8 +3622,10 @@
       "vaddr": "0x0088149c",
       "size": 8,
       "cpp_class": "MprIfMcmd",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd16FileIfChangeFileElPPc",
@@ -3868,16 +3880,20 @@
       "vaddr": "0x008835ac",
       "size": 8,
       "cpp_class": "MprIfMcmd",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd13DebugEditDispElPPc",
       "vaddr": "0x008835b4",
       "size": 8,
       "cpp_class": "MprIfMcmd",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd15MbpDebugCommandElPPc",
@@ -6596,24 +6612,30 @@
       "vaddr": "0x00893500",
       "size": 8,
       "cpp_class": "MprIfMcmd",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd31SetDecodeStillOnMemoryDispParamElPPc",
       "vaddr": "0x00893508",
       "size": 8,
       "cpp_class": "MprIfMcmd",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd39SetDecodeStillOnMemoryToRegionDispParamElPPc",
       "vaddr": "0x00893510",
       "size": 8,
       "cpp_class": "MprIfMcmd",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd28SetEncodeStillOnMemorySetSrcElPPc",
@@ -7716,8 +7738,10 @@
       "vaddr": "0x00899184",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd18SetEnterRecOUCrankElPPc",
@@ -7732,16 +7756,20 @@
       "vaddr": "0x00899248",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5MprIf20testSetRecTvScanModeEN3MPR9FrameRateE",
       "vaddr": "0x00899250",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd16SetRecTvScanModeElPPc",
@@ -7756,16 +7784,20 @@
       "vaddr": "0x008995a8",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5MprIf17testSetRecQualityEN3MPR8VQualityE",
       "vaddr": "0x008995b0",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd13SetRecQualityElPPc",
@@ -7780,16 +7812,20 @@
       "vaddr": "0x008999f4",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5MprIf38testSetRecOUCrankInfo_imagingFrameRateEt",
       "vaddr": "0x008999fc",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd17SetRecOUCrankInfoElPPc",
@@ -7804,24 +7840,30 @@
       "vaddr": "0x00899b88",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5MprIf25testPreRecStart_frameRateEN3MPR9FrameRateE",
       "vaddr": "0x00899b90",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5MprIf32testPreRecStart_imagingFrameRateEt",
       "vaddr": "0x00899b98",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9MprIfMcmd14SetPreRecStartElPPc",
@@ -8908,8 +8950,10 @@
       "vaddr": "0x0089cb34",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5MprIf9EndImportEv",
@@ -9348,16 +9392,20 @@
       "vaddr": "0x0089d448",
       "size": 8,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5MprIf4InitEP5FeaIf",
       "vaddr": "0x0089d450",
       "size": 10,
       "cpp_class": "MprIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5MprIf4InitEv",
@@ -12981,16 +13029,18 @@
       "tag": "MprIf",
       "occurrences": 3,
       "sample_vaddr": "0x00a38dd7",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E2742"
+      ]
     }
   ],
   "functions": {
     "total": 1616,
     "unmapped": 0,
-    "located": 1615,
+    "located": 1591,
     "decompiled": 1,
-    "spec_ready": 0,
+    "spec_ready": 24,
     "sample_entries": [
       {
         "vaddr": "0x0051c284",
