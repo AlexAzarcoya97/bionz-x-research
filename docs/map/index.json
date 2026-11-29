@@ -82,8 +82,8 @@
     "qemu-a6700": {
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
-      "reviewed": "2026-11-28",
-      "evidence_span": "E9201-E9202, E9205-E9212"
+      "reviewed": "2026-11-29",
+      "evidence_span": "E9201-E9202, E9205-E9213"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -2274,7 +2274,9 @@
         "C24",
         "C25",
         "C28",
-        "C29"
+        "C29",
+        "C33",
+        "C34"
       ],
       "inactive_claims": [
         "C09"
@@ -2433,7 +2435,9 @@
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-uipc",
       "active_claims": [
-        "C25"
+        "C25",
+        "C32",
+        "C33"
       ],
       "inactive_claims": []
     },
@@ -2451,6 +2455,48 @@
       "anchor": "qemu-a6700.md#qemu-a6700-crypt-window",
       "active_claims": [
         "C29"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-appfw": {
+      "area": "qemu-a6700",
+      "name": "im.elf AppFw thread (appFw.so, AppConfig personality)",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "AppFw",
+        "appFw.so",
+        "AppConfig.so",
+        "0x811D619B",
+        "0x0094016A",
+        "0x940021",
+        "0x940022"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-appfw",
+      "active_claims": [
+        "C31"
+      ],
+      "inactive_claims": [
+        "C30"
+      ]
+    },
+    "qemu.a6700-cp-link": {
+      "area": "qemu-a6700",
+      "name": "AP-to-CP link (pcie-if) and CP-bound UIPC ids",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "0x912503D0",
+        "pcie-if",
+        "udtr_ufp_exit",
+        "libupdaterufp",
+        "P17.4",
+        "Trigger from other chip"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-cp-link",
+      "active_claims": [
+        "C31",
+        "C32"
       ],
       "inactive_claims": []
     },
@@ -15460,6 +15506,13 @@
       },
       {
         "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C32",
+        "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md",
+        "status": "inference"
+      },
+      {
+        "area": "qemu-a6700",
         "kind": "frontier",
         "id": "F05",
         "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md"
@@ -15493,6 +15546,79 @@
         "kind": "hazard",
         "id": "H05",
         "file": "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md"
+      }
+    ],
+    "E9213": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C30",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md",
+        "status": "refuted"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C31",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C32",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md",
+        "status": "inference"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C33",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C34",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F09",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F05",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H06",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H07",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H08",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H09",
+        "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md"
       }
     ],
     "README": [
@@ -18879,6 +19005,9 @@
       "qemu-a6700"
     ],
     "9212-a6700-gpe-sysv-gpio-and-uipc-boundaries.md": [
+      "qemu-a6700"
+    ],
+    "9213-a6700-appconfig-ufp-exit-cp-wait.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
