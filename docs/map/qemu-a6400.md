@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 67 of 279 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 282 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -308,13 +308,16 @@ Current knowledge:
 - **C161** `OFFLINE` Original lens presentation code normalizes input keys and chooses between stock lens labels and a formatter. A separate formatter window selects prefix strings across all 256 flags. The 478 cases include 24 complete returns. ([E1926](../evidence/1926-avcam-lens-lookup-and-focal-prefix.md))
 - **C162** `OFFLINE` Two original routines prepare aspect-ratio inputs and publish different rectangle layouts. A third packs two picture-area records. The 144 native returns check the exact output bytes for all three routines. ([E1927](../evidence/1927-avcam-paired-image-area-records.md))
 - **C163** `OFFLINE` Nine original functions transfer one photographic setting byte into separate 32-bit state fields. Their native replays cover every byte value and verify the complete writes and native returns. ([E1928](../evidence/1928-avcam-scalar-photographic-setting-writes.md))
+- **C174** `OFFLINE` Two original exposure metadata routines return the numerator for a zero divisor. On nonzero divisors the signed path truncates toward zero and the unsigned path rounds down. ([E1944](../evidence/1944-avcam-exposure-metadata-division.md))
+- **C175** `OFFLINE` A Q14 crop routine calculates a pixel interval and phase. A second routine uses it on both axes and publishes three crop records. The replays check 148 complete native returns. ([E1945](../evidence/1945-avcam-paired-crop-windows.md))
+- **C176** `OFFLINE` An original YC shading function interpolates four 32-sample curves and can remap them in place. The measured windows establish call operands and 24,960 ordered byte stores. ([E1946](../evidence/1946-avcam-yc-shading-curve-interpolation.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (279 files)
+## Record index (282 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -596,6 +599,9 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1931](../evidence/1931-avcam-9r-apl-tags.md) |  | `av-cam.bin` Shard 9R `APL*` Residue Tags (APL, APL_ADDR, APL_ESR, APL_REF, APL_TAR) |  |  |
 | [E1932](../evidence/1932-avcam-9r-mmio-pages.md) |  | `av-cam.bin` Shard 9R MMIO Pages (`0xf1000000`, `0xf50a/b/c0000`, `0xf7ffxxxx`, `0xf44fxxxx`) |  |  |
 | [E1933](../evidence/1933-avcam-9r-jpeg-ctrl-iml-tags.md) |  | `av-cam.bin` Shard 9R: `CTRLIF` / `CTRLJPGDEC` / `CTRLJPGENC` / `CdDummyAvCtrlMemoryManager` / `DISCARDCTRL` / `CUT` / `IMLCMNSTATE` / `IMLDMACAPI` Tags Located |  |  |
+| [E1944](../evidence/1944-avcam-exposure-metadata-division.md) |  | Signed and unsigned exposure metadata division |  | The corrected 58,144-entry index places both exact prologues in S9R. / the corrected first-party index with string xrefs. Run membership |
+| [E1945](../evidence/1945-avcam-paired-crop-windows.md) |  | Paired image crop windows and output records |  | The two local stock extractions of ILCE-6400 v2.00 each provide a 16,674,456-byte ORIL at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-row index used here |
+| [E1946](../evidence/1946-avcam-yc-shading-curve-interpolation.md) |  | Four YC lens-shading curves and their optional remapping |  | The packaged ILCE-6400 v2.00 ORIL maps at `0x635c6000`, has 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns the exact 786-byte  / Run from the checkout using Python, Unicorn 2.1.4 and, for membership, Capstone 5.0.7 plus the corrected image SQLite index. Set `PACKET` to this directory. |
 | [E1963](../evidence/1963-avcam-irq-delivery-contract.md) | 2026-11-29 | IRQ delivery from the GIC through liro.ko into av-cam |  | The first full run reported two failures. The return-value check compared a hex-string receipt with an integer, and the region check for non-stack writes did not list the `__alloc_percpu` fixture page that holds `kstat_i |
 | [E1964](../evidence/1964-avcam-oril-entry-main-contract.md) | 2026-11-29 | ORIL entry(main) contract |  |  |
 | [E1965](../evidence/1965-avcam-dma-cache-maintenance-and-memory-types.md) | 2026-11-29 | av-cam work-DMA cache maintenance: kernel service chain, memory types and path census |  | Observation, not a correction: in the l2x0_init replay, l2x0_inv_all runs before l2x0_init stores the way count (`0x604950ac`), so with that `.bss` word at 0 the call wrote only the sync register. |

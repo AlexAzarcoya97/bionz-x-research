@@ -114,6 +114,8 @@ records = [
   "E1924",
   "E1925",
   "E1927",
+  "E1945",
+  "E1946",
 ]
 
 [[entity]]
@@ -805,6 +807,20 @@ status = "verified-offline"
 text = "Two original routines prepare aspect-ratio inputs and publish different rectangle layouts. A third packs two picture-area records. The 144 native returns check the exact output bytes for all three routines."
 evidence = ["E1927"]
 
+
+[[claim]]
+id = "C84"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "A Q14 crop routine calculates a pixel interval and phase. A second routine uses it on both axes and publishes three crop records. The replays check 148 complete native returns."
+evidence = ["E1945"]
+
+[[claim]]
+id = "C85"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "An original YC shading function interpolates four 32-sample curves and can remap them in place. The measured windows establish call operands and 24,960 ordered byte stores."
+evidence = ["E1946"]
 
 [[frontier]]
 id = "F01"

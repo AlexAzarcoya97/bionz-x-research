@@ -267,6 +267,9 @@ records = [
   "E1931",
   "E1932",
   "E1933",
+  "E1944",
+  "E1945",
+  "E1946",
 ]
 
 [[entity]]
@@ -1630,6 +1633,27 @@ status = "verified-offline"
 text = "Nine original functions transfer one photographic setting byte into separate 32-bit state fields. Their native replays cover every byte value and verify the complete writes and native returns."
 evidence = ["E1928"]
 
+
+[[claim]]
+id = "C174"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original exposure metadata routines return the numerator for a zero divisor. On nonzero divisors the signed path truncates toward zero and the unsigned path rounds down."
+evidence = ["E1944"]
+
+[[claim]]
+id = "C175"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A Q14 crop routine calculates a pixel interval and phase. A second routine uses it on both axes and publishes three crop records. The replays check 148 complete native returns."
+evidence = ["E1945"]
+
+[[claim]]
+id = "C176"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "An original YC shading function interpolates four 32-sample curves and can remap them in place. The measured windows establish call operands and 24,960 ordered byte stores."
+evidence = ["E1946"]
 
 [[frontier]]
 id = "F01"

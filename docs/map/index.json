@@ -789,7 +789,8 @@
         "C55",
         "C57",
         "C59",
-        "C65"
+        "C65",
+        "C85"
       ],
       "inactive_claims": []
     },
@@ -810,7 +811,8 @@
         "C61",
         "C68",
         "C71",
-        "C74"
+        "C74",
+        "C84"
       ],
       "inactive_claims": []
     },
@@ -2169,7 +2171,10 @@
         "C160",
         "C161",
         "C162",
-        "C163"
+        "C163",
+        "C174",
+        "C175",
+        "C176"
       ],
       "inactive_claims": [
         "R06",
@@ -14201,6 +14206,47 @@
         "status": "verified-offline"
       }
     ],
+    "E1944": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C174",
+        "file": "1944-avcam-exposure-metadata-division.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1945": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C84",
+        "file": "1945-avcam-paired-crop-windows.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C175",
+        "file": "1945-avcam-paired-crop-windows.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1946": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C85",
+        "file": "1946-avcam-yc-shading-curve-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C176",
+        "file": "1946-avcam-yc-shading-curve-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -18056,6 +18102,17 @@
       "qemu-a6400"
     ],
     "1933-avcam-9r-jpeg-ctrl-iml-tags.md": [
+      "qemu-a6400"
+    ],
+    "1944-avcam-exposure-metadata-division.md": [
+      "qemu-a6400"
+    ],
+    "1945-avcam-paired-crop-windows.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1946-avcam-yc-shading-curve-interpolation.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "1963-avcam-irq-delivery-contract.md": [
