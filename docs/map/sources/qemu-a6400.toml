@@ -479,6 +479,8 @@ records = [
   "E2148",
   "E2146",
   "E2149",
+  "E2164",
+  "E2165",
 ]
 
 [[entity]]
@@ -3279,6 +3281,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original sweep-entry gates distinguish subtypes 2 and 3 from other bytes. A later sweep-start stage selects one of four record fields. The original formatter also reproduces seven start, end and rotation formats."
 evidence = ["E2149"]
+
+[[claim]]
+id = "C395"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original paths in the grid caller project nine center pairs and two lengths or form a first sample from a coordinate and half the grid height. Both stop at the bounded continuation."
+evidence = ["E2164"]
+
+[[claim]]
+id = "C396"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "An optical numerical window scales a prepared provider value. The measured bounds and the original call sites establish the extent of the local result."
+evidence = ["E2165"]
 
 [[frontier]]
 id = "F01"
