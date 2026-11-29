@@ -24,7 +24,7 @@ about 60 s of wall time, not the earlier 5 minutes.
 | QEMU | v11.1.3 (`005c61c0…`, pinned by `setup-qemu.sh`) + `patches/qemu-v11.1.3-sony-a6400.patch` + `qemu-overlay/`, `--target-list=arm-softmmu --enable-sdl --disable-werror` |
 | repository base | `main` `21ac1d48` |
 | boot inputs | built locally from the 4.04 package with `tools.research.qemu_packaged_inputs` (sub-micro frames skipped: the a6400 WBI addresses fail the CRC on this body). Not tracked, not published |
-| kernel | `vmlinux.bin` `175df4fc…` (the E0482 / E0789 image) |
+| kernel | `vmlinux.bin` `175df4fc…` (the image of [E0482](0482-three-stubs-gain-sourced-values.md) and [E0789 (ILCE-7M3 host USB identity)](0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md)) |
 | `av-cam.bin` | 18,449,784 bytes, SHA-256 `e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7`, ORIL loaded at PA `0x035C6000` (VA `0x635C6000`) |
 | `libObj.so` | from the package's `nflasha15` |
 | observer | `emulators/qemu-a6400/tools/tcg_trace.c` built on macOS with `cc -O2 -Wall -Wextra -Wno-unused-parameter -fPIC -shared -undefined dynamic_lookup` against QEMU's `include/plugins` (the repository's `-Werror` gcc build does not run on this host); QEMU `-trace gic_set_irq,gic_dist_write,gic_acknowledge_irq,sdhci_*` |
@@ -178,7 +178,7 @@ was corrected.
 
 ### 6.1 Post-rebase check
 
-Two boots per configuration on base `21ac1d48`: `pcie-linkup` + both reached DMP and
+Two boots per configuration on base `21ac1d48` (the later rebase onto `e888e0ba` merged `sony_a6400.c` without conflict and was re-checked the same way): `pcie-linkup` + both reached DMP and
 `RC not found` in 2/2; the card-reader configuration with both reached DMP in 2/2 with no BUG.
 
 Full suite on this host: 2,943 tests, 18 failures and 1 error, the same set that fails on
