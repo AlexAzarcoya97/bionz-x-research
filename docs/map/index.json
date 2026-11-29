@@ -2573,6 +2573,7 @@
         "C4000",
         "C4002",
         "C4003",
+        "C4004",
         "C137",
         "C4001",
         "C138",
@@ -14456,6 +14457,13 @@
         "id": "C4003",
         "file": "1841-avcam-stop-frame-report-tag.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4004",
+        "file": "1841-avcam-stop-frame-report-tag.md",
+        "status": "verified-offline"
       }
     ],
     "E1842": [
@@ -21967,6 +21975,22 @@
         "id": "C4003",
         "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4004",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4004": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4004",
+        "file": "4004-avcam-s2b-noncyc-tables-and-setter-bank-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E5000": [
@@ -27989,6 +28013,9 @@
       "qemu-a6400"
     ],
     "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md": [
+      "qemu-a6400"
+    ],
+    "4004-avcam-s2b-noncyc-tables-and-setter-bank-replay.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
