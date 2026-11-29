@@ -204,6 +204,7 @@ records = [
   "E2106",
   "E2107",
   "E2108",
+  "E2112",
 ]
 
 [[entity]]
@@ -1532,6 +1533,13 @@ entities = ["img.exposure-arithmetic"]
 status = "verified-offline"
 text = "The original exposure conversion rounds a corrected unsigned reference code to units of 32, subtracts the rounded value from 176, and returns its low byte."
 evidence = ["E2108"]
+
+[[claim]]
+id = "C225"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The stock shading routine follows the sampled grid through gain selection and descending thresholds to one of fourteen levels. The replay checks its active and inactive returns and each admitted output destination."
+evidence = ["E2112"]
 
 [[frontier]]
 id = "F01"

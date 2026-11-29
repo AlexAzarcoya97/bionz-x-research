@@ -438,6 +438,7 @@ records = [
   "E2109",
   "E2110",
   "E2111",
+  "E2112",
 ]
 
 [[entity]]
@@ -2972,6 +2973,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The local external ND, strobe status and strobe mode settings reproduce their first reports. The separate shutter tag remains at its prior grade because its shared format has a fourth owner."
 evidence = ["E2111"]
+
+[[claim]]
+id = "C343"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock shading routine follows the sampled grid through gain selection and descending thresholds to one of fourteen levels. The replay checks its active and inactive returns and each admitted output destination."
+evidence = ["E2112"]
 
 [[frontier]]
 id = "F01"
