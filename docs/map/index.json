@@ -880,7 +880,8 @@
         "C335",
         "C353",
         "C355",
-        "C356"
+        "C356",
+        "C364"
       ],
       "inactive_claims": []
     },
@@ -2753,7 +2754,8 @@
         "C477",
         "C478",
         "C481",
-        "C483"
+        "C483",
+        "C482"
       ],
       "inactive_claims": [
         "R06",
@@ -19151,6 +19153,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2251": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C364",
+        "file": "2251-avcam-movie-af-scaled-direction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C482",
+        "file": "2251-avcam-movie-af-scaled-direction.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2252": [
       {
         "area": "qemu-a6400",
@@ -24230,6 +24248,10 @@
       "qemu-a6400"
     ],
     "2250-avcam-eye-selection-area-geometry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2251-avcam-movie-af-scaled-direction.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

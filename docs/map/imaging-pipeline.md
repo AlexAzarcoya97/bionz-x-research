@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 333 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 334 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -186,6 +186,7 @@ Current knowledge:
 - **C353** `OFFLINE` Thirteen MovieContrastAF class tables share ten threshold methods. The methods compare one or two halfwords with an unsigned limit, select their observation record, and skip the second read when the first comparison succeeds. ([E2240](../evidence/2240-avcam-movie-af-direction-thresholds.md))
 - **C355** `OFFLINE` Ten typed MovieContrastAF direction methods use signed measurement words to choose a software result. The replay checks zero fallbacks, signed addition with wrapping, and the distinct unsigned override. ([E2242](../evidence/2242-avcam-movie-af-direction-choice.md))
 - **C356** `OFFLINE` Thirteen typed direction-mode slots share ten routines that compare the signs of two measurement words. With stable records, zero in either record or matching signs produces one. ([E2243](../evidence/2243-avcam-movie-af-direction-sign-agreement.md))
+- **C364** `OFFLINE` Three movie contrast autofocus methods store a branch result in a halfword and select a direction from signed observation fields. Equality, signed arithmetic and zero fallbacks are verified with the original class tables. ([E2251](../evidence/2251-avcam-movie-af-scaled-direction.md))
 
 ### <a id="img-optical-curve-fit"></a>Lens curve fitting
 
@@ -617,7 +618,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (333 files)
+## Record index (334 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -955,4 +956,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2242](../evidence/2242-avcam-movie-af-direction-choice.md) |  | Movie autofocus direction measurement results |  | Save the Python fences together in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9), and the corrected image-matched 58,144-row SQLite index. Membership defaults to Git revisions `8acf5 |
 | [E2243](../evidence/2243-avcam-movie-af-direction-sign-agreement.md) |  | Movie autofocus direction sign agreement |  | The corrected index assigns eight 94-byte and two 82-byte rows to S9R. The fifth-slot pointers and original type records establish identity. All ten rows were UNMAPPED and qualify for SPEC_READY on this local contract. T / Use Python with assertions enabled, Capstone and Unicorn from the repository root. Both independent ILCE-6400 v2.00 stock ORIL extractions are 16,674,456 bytes at base 0x635c6000 with SHA-256 90d515cfec8b936f1ba9a69dcac4 |
 | [E2250](../evidence/2250-avcam-eye-selection-area-geometry.md) |  | Eye-selection rectangle, containment and distance ranking |  | Original RTTI identifies `Camera::FC::EyeSelectAreaImpl` at table `0x64502480`. Slots +8, +0xc and +0x10 contain the three Thumb methods below. The corrected index assigns each exact entry to S9R, with no incoming direct / Save both scripts together under `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row SQLite index. Both independently extracted ILCE-6400 v2.00 ORIL  |
+| [E2251](../evidence/2251-avcam-movie-af-scaled-direction.md) |  | MovieContrastAF five-case numerical direction selection |  | Three original `Camera::LC::MovieContrastAF` class tables identify the exact Thumb methods. Each table carries a distinct `CDirMode_wob_…_t` RTTI name and an original first method slot. The corrected 58,144-row index ass / Save both scripts under `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock SQLite index. Both separately extracted ILCE-6400 v2.00 ORIL files have 16,674 |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

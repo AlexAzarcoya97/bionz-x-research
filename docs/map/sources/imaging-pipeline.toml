@@ -319,6 +319,7 @@ records = [
   "E2242",
   "E2243",
   "E2250",
+  "E2251",
 ]
 
 [[entity]]
@@ -2473,6 +2474,13 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The eye-selection method expands the rectangle with per-axis padding. Its two callers reach it through the stock class table, then test inclusive containment or compare the low 32 bits of squared distances to a separately stored reference point."
 evidence = ["E2250"]
+
+[[claim]]
+id = "C364"
+entities = ["img.contrast-af"]
+status = "verified-offline"
+text = "Three movie contrast autofocus methods store a branch result in a halfword and select a direction from signed observation fields. Equality, signed arithmetic and zero fallbacks are verified with the original class tables."
+evidence = ["E2251"]
 
 [[frontier]]
 id = "F01"

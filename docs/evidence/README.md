@@ -492,6 +492,7 @@ snapshot or its recorded test count.
 | [E2246](2246-avcam-wireless-flash-preference-report.md) | 2026-11-29 | Local StrobeWirelessMode preference report |
 | [E2247](2247-avcam-local-capture-preference-reports.md) | 2026-11-29 | Local capture preference reports |
 | [E2250](2250-avcam-eye-selection-area-geometry.md) | 2026-11-29 | Eye-selection rectangle, containment and distance ranking |
+| [E2251](2251-avcam-movie-af-scaled-direction.md) | 2026-11-29 | MovieContrastAF five-case numerical direction selection |
 | [E2252](2252-avcam-local-fall-detection-preference.md) | 2026-11-29 | Local FallDetectionMode preference text |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
