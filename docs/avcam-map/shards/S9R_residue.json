@@ -8195,7 +8195,7 @@
         "page": "0xf493f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists one literal 0xf493f1b2 in function 0x636632f0 (decode artifact). The word at 0x63663520 (bytes b2 f1 93 f4) is not a literal-pool entry: decoding from the Phase 0 function start 0x636634f4 gives a 4-byte BL at 0x63663520 (bl 0x63c15e4a) between 'ldr r0,[r3]' at 0x6366351e and 'movs r3,#2' at 0x63663524. The value is the BL encoding, not an address. Not established: the Phase 0 attribution of the reference to function 0x636632f0 was not traced.",
         "auto": {
           "domain": "9R"
         }
@@ -8348,7 +8348,7 @@
         "page": "0xf5047000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists literal 0xf504705e in functions 0x6386ab2c and 0x6386b268 (decode artifact). The word at 0x6386b214 (bytes 5e 70 04 f5) straddles two instructions: decoding from the Phase 0 function start 0x6386ab2c gives 'add.w r0,r5,#0x378' at 0x6386b212 and 'add.w r1,r4,#0x3b0' at 0x6386b216, so 0x6386b214 is not an instruction boundary. The same byte pattern at 0x6386b934 (function 0x6386b268) sits inside 'add.w r0,r7,#0x378' at 0x6386b932 and 'add.w r1,r4,#0x3b0' at 0x6386b936 when decoded from 0x6386b268. The value is code bytes, not an address. Not established: whether the pc-relative loads that read these words (0x6386b0ee and 0x6386b80e per a linear decode) are real instructions was not checked.",
         "auto": {
           "domain": "9R"
         }
@@ -8726,7 +8726,7 @@
         "page": "0xf591f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists one literal 0xf591f1c9 in function 0x63667580 (decode artifact). The word at 0x63667854 (bytes c9 f1 91 f5) is code: decoding from the Phase 0 function start 0x636677fc gives a 4-byte BL at 0x63667854 (bl 0x63c3137a) between 'mov r1,r8' at 0x63667852 and 'str r0,[sp,#0x100]' at 0x63667858. The value is the BL encoding, not an address. Not established: the Phase 0 attribution of the reference to function 0x63667580 was not traced.",
         "auto": {
           "domain": "9R"
         }
@@ -8861,7 +8861,7 @@
         "page": "0xf602f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists one literal 0xf602f0f6 in function 0x63800464 (decode artifact). The word at 0x63800710 (bytes f6 f0 02 f6) is code: decoding from the Phase 0 function start 0x63800694 gives a 4-byte BL at 0x63800710 (bl 0x63cf7318) between 'mov r0,r7' at 0x6380070e and 'str r0,[r4,#0x24]' at 0x63800714. The value is the BL encoding, not an address. Not established: the Phase 0 attribution of the reference to function 0x63800464 was not traced.",
         "auto": {
           "domain": "9R"
         }
@@ -8987,7 +8987,7 @@
         "page": "0xf64ea000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists one literal 0xf64ea902 in function 0x6360f574 (decode artifact). The word at 0x6360f9ec (bytes 02 a9 4e f6) straddles two instructions: decoding from the Phase 0 function start 0x6360f928 gives a 2-byte 'add r1,sp,#8' at 0x6360f9ec and a 4-byte 'movw r2,#0xefff' at 0x6360f9ee (preceded by 'mov r0,r4' at 0x6360f9ea). The value is code bytes, not an address. Not established: the Phase 0 attribution of the reference to function 0x6360f574 was not traced.",
         "auto": {
           "domain": "9R"
         }
