@@ -83,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-29",
-      "evidence_span": "E9201-E9202, E9205-E9213"
+      "evidence_span": "E9201-E9202, E9205-E9214"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -2644,7 +2644,9 @@
         "C28",
         "C29",
         "C33",
-        "C34"
+        "C34",
+        "C35",
+        "C37"
       ],
       "inactive_claims": [
         "C09"
@@ -2864,7 +2866,46 @@
       "anchor": "qemu-a6700.md#qemu-a6700-cp-link",
       "active_claims": [
         "C31",
-        "C32"
+        "C32",
+        "C36",
+        "C37"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-pcie-ep": {
+      "area": "qemu-a6700",
+      "name": "Opt-in PCIe root port + 1556:1100 endpoint storage",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "pcie-ep",
+        "0xF7000000",
+        "0xDFFC0000",
+        "0xF11E0000",
+        "pci_ep_cp",
+        "DBI+0x104"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-pcie-ep",
+      "active_claims": [
+        "C35"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a6700-pciedma": {
+      "area": "qemu-a6700",
+      "name": "Opt-in pcidma channel-0 engine",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "pciedma",
+        "0xF7380000",
+        "INTID 198",
+        "kind 9",
+        "queue_get_direct"
+      ],
+      "anchor": "qemu-a6700.md#qemu-a6700-pciedma",
+      "active_claims": [
+        "C36"
       ],
       "inactive_claims": []
     },
@@ -18587,6 +18628,41 @@
         "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md"
       }
     ],
+    "E9214": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C35",
+        "file": "9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C36",
+        "file": "9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C37",
+        "file": "9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F09",
+        "file": "9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H10",
+        "file": "9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -22675,6 +22751,9 @@
       "qemu-a6700"
     ],
     "9213-a6700-appconfig-ufp-exit-cp-wait.md": [
+      "qemu-a6700"
+    ],
+    "9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [

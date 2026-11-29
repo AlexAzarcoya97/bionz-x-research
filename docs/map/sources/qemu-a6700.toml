@@ -11,15 +11,15 @@ initrd and device tree, eMMC/partition path, Backup.bin and LIRO av-cam hand-off
 GPE FIFO and IRQ contract, PBL timer, SCU PLL readiness, the PE-sync boundary, the SYSV frame
 clock, the GPIO/FUSB polling alias, the UIPC 0x86F transport boundary, the stock AppConfig AppFw
 wait for the CP-bound updater queue 0x912503D0 and the socket-console harness wedge."""
-evidence_span = "E9201-E9202, E9205-E9213"
+evidence_span = "E9201-E9202, E9205-E9214"
 reviewed = "2026-11-29"
-# E9205-E9213 were read in full for this page; E9201/E9202 are summarised from their
-# lead paragraphs and the E9205-E9213 references.
-deep_reviewed = ["E9205-E9213"]
+# E9205-E9214 were read in full for this page; E9201/E9202 are summarised from their
+# lead paragraphs and the E9205-E9214 references.
+deep_reviewed = ["E9205-E9214"]
 records = [
   "E9201",
   "E9202",
-  "E9205-E9213",
+  "E9205-E9214",
 ]
 
 [[entity]]
@@ -97,7 +97,21 @@ id = "qemu.a6700-cp-link"
 kind = "device"
 name = "AP-to-CP link (pcie-if) and CP-bound UIPC ids"
 aliases = ["0x912503D0", "pcie-if", "udtr_ufp_exit", "libupdaterufp", "P17.4", "Trigger from other chip"]
-summary = "UIPC ids with bit 31 and any of bits 28..30 set go to the single public callback of pcie-if.ko, i.e. to the separate co-processor LSI. The CP-ready handshake (P17.4 or IRQ 92) never completes on sony-a6700; the machine has no PCIe endpoint, CP core or ring consumer."
+summary = "UIPC ids with bit 31 and any of bits 28..30 set go to the single public callback of pcie-if.ko, i.e. to the separate co-processor LSI. With the E9214 opt-in set the P17.4 handshake completes (flag=1 via the 5.05 s pulse), the endpoint enumerates and the first send reaches the ring page; the cp-stub's descriptor decode is the open boundary."
+
+[[entity]]
+id = "qemu.a6700-pcie-ep"
+kind = "device"
+name = "Opt-in PCIe root port + 1556:1100 endpoint storage"
+aliases = ["pcie-ep", "0xF7000000", "0xDFFC0000", "0xF11E0000", "pci_ep_cp", "DBI+0x104"]
+summary = "pcie-ep=on: DBI/ctrl storage at 0xF7000000 (guest writes read back, clearing 'outbound iATU is not being enabled'; +0x104 is a W1C error latch), an iATU-owned config window at 0xDFFC0000 serving one static type-0 endpoint 0000:01:00.0 (no BAR, no IRQ), and a PHY link-up page at 0xF11E0000. The root port is dev 0; pci_ep_cp's probe then runs."
+
+[[entity]]
+id = "qemu.a6700-pciedma"
+kind = "device"
+name = "Opt-in pcidma channel-0 engine"
+aliases = ["pciedma", "0xF7380000", "INTID 198", "kind 9", "queue_get_direct"]
+summary = "pciedma=on (requires pcie-ep=on): one channel block at 0xF7380000. Issue write (0x010/0x030) triggers; slot cmd 8 = single copy, cmd 0x300 = 3-segment command list in guest DRAM with kinds 1/9 and terminator 6; copies bounded to guest DRAM; latched status 0x04C/0x0A0 with W1C ack 0x058/0x0AC, error bit 16+q instead of fabricated success; completion raises INTID 198 while the guest-armed enable latch is set. Slot arithmetic per queue_get_direct: slot = window + 0x20*((((i+1)&7)-1) + ((i+1)>>3)*32 + 1)."
 
 [[claim]]
 id = "C01"
@@ -342,13 +356,34 @@ status = "verified-offline"
 text = "The serial 'console wedge' is a harness artifact, not a PL011/GIC model bug: a client of the -chardev socket console that never recv()s freezes QEMU after exactly 8,192 bytes (macOS AF_UNIX recvspace), because qemu_chr_fe_write_all retries EAGAIN with g_usleep on the only TCG vCPU thread under the BQL. Reproduced observer-free 3/3 (wedge at uart0.log byte 23,648, resumes on close); draining controls pass 40/40 x3 and 600/600 commands (4.9 MB, guest 5.52-250.90 s) with no lost UART interrupt. This supersedes the uipc table lock / console path attribution of the working note uipc-dump-stall.md and the run-dmm-state-1/-3 receipts. Unexplained: run-dmm-bp-2 stopped at 2,972 bytes under gdbstub, and a -serial file: run stalled at guest ~5.35 s with a vCPU polling in emmc.ko."
 evidence = ["E9213"]
 
+[[claim]]
+id = "C35"
+entities = ["qemu.a6700-pcie-ep", "qemu.a6700-board"]
+status = "verified-offline"
+text = "With pcie-ep=on the guest enumerates the pcie_i root port (PCI bridge to [bus 01-ff]) and runs pci_ep_cp_probe at 4.404 s, observer-free. Two decoded contracts were required: DBI+0x104 is a write-1-to-clear error latch that dw_plat_pcie_err_clr clears before every below-root config read (plain storage made every endpoint read fail), and bus!=0 config reads go through iATU region 1 (0x900=1, target bus<<24|devfn<<16 at 0x918, type 4/5, enable 0x908), not through the address bits; the endpoint is owned only for bus 1 dev 0 fn 0."
+evidence = ["E9214"]
+
+[[claim]]
+id = "C36"
+entities = ["qemu.a6700-pciedma", "qemu.a6700-cp-link"]
+status = "verified-offline"
+text = "With pciedma=on (requires pcie-ep=on) the first pcie-if send executes end to end, observer-free: the guest arms both DMA IRQ-enable latches itself (pcidma_host_cb via pcie_dwc_host_notify at RC host init), programs the slot in the order kick(+0x128) -> list PA(+0x21c/+0x220) -> cmd 0x300(+0x200) -> issue(+0x010, last), and the engine performs the three list segments - descriptor 32 B into the ring page at 0x403F82020, index publish (ring+0x1CE4 -> +0x2004) and the kind-9 request publish (ring+0x1CE0 -> +0x3CE8). The third entry is kind 9 (mov w1,#9 over the last segment's kind after the loop, pcieif_start_dma_multi 0x104128), not kind 1. Four decoding defects were measured and fixed to reach this state: slot fields read with the guest-DRAM reader instead of the register file, kind 9 rejected, the cp-stub slot base double-adding the +0x20 that off(i) already contains (queue_get_direct: slot = window + 0x20*((((i+1)&7)-1) + ((i+1)>>3)*32 + 1)), and the stub never consuming +0x3CE8 (50k-poll flood)."
+evidence = ["E9214"]
+
+[[claim]]
+id = "C37"
+entities = ["qemu.a6700-cp-link", "qemu.a6700-board"]
+status = "verified-offline"
+text = "Sony's arch_va_to_phys works in QEMU and the loaded pcie-if.ko is byte-identical to the analyzed file: a gdb one-stop measured input 0xffffff80005ea980 -> PA 0x408497980 on the SUCCESS path with no ERROR printk (every failure path printk's), refuting the silent-null theory; the apparent code difference was placement, not build - the loaded module's late .text sits 0x28 below the ELF/Ghidra layout (real arch_va_to_phys call at base+0x4078 vs analyzed 0x40a0), so ELF-derived breakpoints in functions past ~0x4000 read the wrong code."
+evidence = ["E9214"]
+
 [[frontier]]
 id = "F09"
 title = "AppFw udtr_ufp_exit reply from CP-bound queue 0x912503D0"
 state = "open"
 entities = ["qemu.a6700-appfw", "qemu.a6700-cp-link"]
-evidence = ["E9213"]
-next = "Repeat the stop location with a second independent snapshot and an observer-free control (tools.research.a6700_run). Search 0x912503D0 across all of usr_full to rule out an AP-side registrant; decode the reply udtr_ufp_exit expects (0x19c4, udtr_conv_stat2err 0x3cd0) and why AppConfig's BLE service path runs udtr_ufp_exit. Then decide between an opt-in fail-closed 0x912503D0 cmd-4 responder derived from that contract and a CP endpoint stub for the P17.4 / IRQ 92 handshake. No GPE draw has run yet and the machine has no display model."
+evidence = ["E9213", "E9214"]
+next = "E9214 closes the transport half of this frontier in the opt-in machine: pci_ep_cp probes (endpoint + DBI W1C + iATU-owned config), pcidma_connect arms, the first send's command list executes (descriptor into the ring page at 0x403F82020, kind-9 request publish) and the cp-stub consumes the request - all observer-free. The remaining blocker is the stub's descriptor decode (len=0 dst=0 at page+0x2020, head=0 tail=1): dump the 32 bytes at the slot against the loaded FUN_001034e8 field writes, then service the cmd-4 reply {4,0} with the +0x1CE8 send-ack and re-run the observer-free receipt expecting the cp-reply gate. Downstream (git-ignored local enumeration): one further proven CP contract (DMM pool 0x9061003C, infinite timeout, twice) plus five IM_open unknowns before the frame loop; the frame loop has no CP gate and draws after ~25 ms of utimer time."
 
 [[frontier]]
 id = "F05"
@@ -476,3 +511,10 @@ title = "Boot-time gdb breakpoints starve eMMC interrupts"
 effect = "With software breakpoints armed from -S and step-over, the guest logged SDHCI command-done timeouts and panicked in va_emmc_reset (run-dmm-bp-3)."
 rule = "Use breakpoint runs only for 'where / on what'; never for stop or block claims, and treat later eMMC errors in such runs as perturbation."
 evidence = ["E9213"]
+
+[[hazard]]
+id = "H10"
+title = "ELF-derived runtime offsets are wrong for late pcie-if .text"
+effect = "The loaded pcie_if module's functions past ~0x4000 sit 0x28 below the ELF/Ghidra layout: a breakpoint set from the analyzed address hit the segment loop and a loop index was read as the arch_va_to_phys argument (run-arg-9). The early .text, .rodata, this_module and .bss offsets of pcieif-runtime-layout.md remain validated (run-cp-hs-6)."
+rule = "Re-derive the runtime offset per section (kernel 4.9 layout_sections pass boundaries) before setting breakpoints or reading globals in module functions past ~0x4000; never treat a register read from the wrong site as evidence."
+evidence = ["E9214"]
