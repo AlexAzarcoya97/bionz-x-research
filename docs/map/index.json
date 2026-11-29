@@ -789,7 +789,8 @@
         "C312",
         "C313",
         "C316",
-        "C319"
+        "C319",
+        "C387"
       ],
       "inactive_claims": []
     },
@@ -1029,7 +1030,8 @@
         "C371",
         "C378",
         "C380",
-        "C382"
+        "C382",
+        "C388"
       ],
       "inactive_claims": []
     },
@@ -2804,7 +2806,9 @@
         "C1223",
         "C1224",
         "C1225",
-        "C1226"
+        "C1226",
+        "C505",
+        "C506"
       ],
       "inactive_claims": [
         "R06",
@@ -19552,6 +19556,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2274": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C387",
+        "file": "2274-avcam-optical-color-coefficient-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C505",
+        "file": "2274-avcam-optical-color-coefficient-records.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2275": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C388",
+        "file": "2275-avcam-still-image-block-and-argument-preparation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C506",
+        "file": "2275-avcam-still-image-block-and-argument-preparation.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24840,6 +24876,14 @@
       "qemu-a6400"
     ],
     "2271-avcam-exif-face-record-iteration.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2274-avcam-optical-color-coefficient-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2275-avcam-still-image-block-and-argument-preparation.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

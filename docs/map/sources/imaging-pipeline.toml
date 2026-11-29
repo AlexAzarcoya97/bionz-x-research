@@ -336,6 +336,8 @@ records = [
   "E2270",
   "E2268",
   "E2271",
+  "E2274",
+  "E2275",
 ]
 
 [[entity]]
@@ -2609,6 +2611,20 @@ entities = ["img.fc-exif-trailer"]
 status = "verified-offline"
 text = "Two EXIF trailer writers traverse populated private face records and emit the verified fields for type zero. Four local helpers preserve the list sentinel and advance the cursor."
 evidence = ["E2271"]
+
+[[claim]]
+id = "C387"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The color initializer links local calibration records and writes fixed-point unity, scaled coefficient bytes and seven source coefficients."
+evidence = ["E2274"]
+
+[[claim]]
+id = "C388"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original still-image caller computes block sizes and selects the local arguments for its next operation."
+evidence = ["E2275"]
 
 [[frontier]]
 id = "F01"
