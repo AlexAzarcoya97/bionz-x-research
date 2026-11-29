@@ -284,6 +284,7 @@ records = [
   "E7015",
   "E7016",
   "E7017",
+  "E7018",
   "E1888",
   "E1889",
   "E1890",
@@ -5618,3 +5619,8 @@ status = "verified-offline"
 text = "5-binary linked Unicorn 2.1.4 execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko with CX62600_UC2.bin, kemco.txt memrsv= regions, and TPIDRURO TCB pointer, stub_hits == []) promotes 4 Shard 2E tags from DECOMPILED to SPEC_READY (AIP 10/10 strings across 9 functions, PNL 37/37 strings across 11 functions on inactive/null/active callback paths, SYSND 11/11 referenced strings across 5 functions via vmlinux arch_phys_to_cache, and SndRMC 16/16 functions -> 6/10 SPEC_READY) and 8 Shard 2E functions from DECOMPILED to SPEC_READY (0x6365323c, 0x63854690, 0x639edd78, 0x639f1576, 0x63a2b4d8, 0x63a9bacc, 0x63a9bdec, 0x63afa668 -> 47/50 = 94% SPEC_READY)."
 evidence = ["E6007", "E6005", "E6001", "E3000", "E3002", "E0651"]
 
+id = "C7018"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 2 of the stateless 4-binary linked Unicorn Function Scale Engine adds 1,550 disjoint shard-9R SPEC_READY contracts (0x635dab04..0x63dc9b02, 32,417 instructions across 3,637 clean runs) in docs/avcam-map/linked-functions-2.jsonl (combined linked ledgers: 3,050 SPEC_READY rows)."
+evidence = ["E7018", "E7017"]
