@@ -1785,7 +1785,7 @@
         "tag": "PanoramaSweepEnd",
         "strings": 2,
         "state": "LOCATED",
-        "notes": "Original entry 0x638BAE10 follows caller BL 0x63D34678. Its signed compare against 4 on word +0x20 distinguishes 5 from 4. The former reaches logger BL 0x638BAEFC with format 0x63F0899E, status 1, source 0x63F08903, line 0x2F0. Actual rendering and full stage behavior remain open. (E0782)",
+        "notes": "Original entry 0x638BAE10 follows caller BL 0x63D34678. Its signed compare against 4 on word +0x20 distinguishes 5 from 4. The former reaches logger BL 0x638BAEFC with format 0x63F0899E, status 1, source 0x63F08903, line 0x2F0. Actual rendering and full stage behavior remain open. (E0782) E2056 verifies five native admission report paths from 0x638bae10. They pass the early Err format 0x63f0899e, status 1, source 0x63f08903 and exact lines 0x301, 0x309, 0x2f7, 0x318 and 0x311 to three original logger calls. Admitted controls reach 0x638baf04 before reporting. The other indexed format remains outside this replay. (E2056)",
         "auto": {
           "domain": "9R"
         }
@@ -1794,7 +1794,7 @@
         "tag": "PanoramaSweepStart",
         "strings": 4,
         "state": "LOCATED",
-        "notes": "Original entry 0x638BABC0 follows caller BL 0x635CD65A. Word +0x08 and byte +0x0C in {2,3} reach logger BL 0x638BAC6A with format 0x63F088DA, status 1, source 0x63F08903, line 0x84. A byte value of 1 at +0x0C takes a distinct continuation. Actual rendering and full stage behavior remain open. (E0782)",
+        "notes": "Original entry 0x638BABC0 follows caller BL 0x635CD65A. Word +0x08 and byte +0x0C in {2,3} reach logger BL 0x638BAC6A with format 0x63F088DA, status 1, source 0x63F08903, line 0x84. A byte value of 1 at +0x0C takes a distinct continuation. Actual rendering and full stage behavior remain open. (E0782) E2056 verifies five native admission report paths from 0x638babc0. They pass the early Err format 0x63f088da, status 1, source 0x63f08903 and exact lines 0x8e, 0x96, 0x84, 0xa5 and 0x9e to three original logger calls. Admitted controls reach 0x638bac8e before reporting. The other three indexed formats remain outside this replay. (E2056)",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 55568,
+    "unmapped": 55567,
     "located": 107,
     "decompiled": 431,
-    "spec_ready": 676,
+    "spec_ready": 677,
     "entry_points": []
   },
   "notes": [

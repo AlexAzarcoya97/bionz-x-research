@@ -180,6 +180,9 @@ records = [
   "E2042",
   "E2044",
   "E2048",
+  "E2054",
+  "E2055",
+  "E2056",
 ]
 
 [[entity]]
@@ -1333,6 +1336,27 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "Across the admitted multi-row panorama records, the original parent stores the rounded extent, clears exactly the mask span and completes both endpoint traversals. A nonzero origin preserves the extent and skips both traversals."
 evidence = ["E2048"]
+
+[[claim]]
+id = "C167"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The native panorama accumulator clears the work row and adds a weighted signed difference over each inclusive segment, with 32-bit wrapping. It passes the completed work array to the original table copier."
+evidence = ["E2054"]
+
+[[claim]]
+id = "C168"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original formatter renders the supplied fill result as eight hexadecimal digits. Both JPG and Rcrt wrappers separately generate a native rectangle-rejection result and format it before the first allocation request."
+evidence = ["E2055"]
+
+[[claim]]
+id = "C169"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The original sweep-start and sweep-end guards select five source-line and status combinations for each operation. The later-stage report formats remain open."
+evidence = ["E2056"]
 
 [[frontier]]
 id = "F01"

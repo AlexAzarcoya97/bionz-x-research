@@ -202,8 +202,8 @@
       {
         "tag": "cmp_fill",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "E1799 verifies the still-image fill route. The sole cmp_fill format 0x63F085C5 is forwarded with its unchanged renderer result, source pointer and line 47 at original call 0x638B9FD2. Zero bypasses that call. Renderer and logger remain boundaries; no duplicate function credit. E1819.",
+        "state": "DECOMPILED",
+        "notes": "E1799 verifies the still-image fill route. The sole cmp_fill format 0x63F085C5 is forwarded with its unchanged renderer result, source pointer and line 47 at original call 0x638B9FD2. Zero bypasses that call. Renderer and logger remain boundaries; no duplicate function credit. E1819. A staged zero post-render status returns quietly. Eight staged nonzero status words reach the original formatter unchanged and yield the complete sole diagnostic including lowercase eight-digit hexadecimal status and still_cmp_effect.cpp:47. Execution stops at the first allocation entry before it runs. (E2055)",
         "auto": {
           "domain": "2C"
         }

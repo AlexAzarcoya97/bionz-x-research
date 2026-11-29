@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 393 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 396 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -419,6 +419,9 @@ Current knowledge:
 - **C282** `OFFLINE` The three date-setting writers use one configuration flag and store separate words. Their original checkers produce complete first diagnostic handoffs on mismatch and quiet native returns for equal values. ([E2051](../evidence/2051-avcam-date-stamp-and-recording-date-settings.md))
 - **C283** `OFFLINE` Four capture-sequence writers update distinct words. Their original checkers report the first mismatch through a terminal logger handoff and return quietly on equality. ([E2052](../evidence/2052-avcam-capture-sequence-setting-reports.md))
 - **C284** `OFFLINE` Five autofocus drive, sensitivity and pre-AF writers preserve distinct values in all 120 writer orders. Each checker verifies its own full word and formats its own terminal diagnostic. ([E2053](../evidence/2053-avcam-autofocus-preference-setting-reports.md))
+- **C285** `OFFLINE` The native panorama accumulator clears the work row and adds a weighted signed difference over each inclusive segment, with 32-bit wrapping. It passes the completed work array to the original table copier. ([E2054](../evidence/2054-avcam-panorama-contribution-accumulator.md))
+- **C286** `OFFLINE` The original formatter renders the supplied fill result as eight hexadecimal digits. Both JPG and Rcrt wrappers separately generate a native rectangle-rejection result and format it before the first allocation request. ([E2055](../evidence/2055-avcam-still-fill-result-and-rejection-text.md))
+- **C287** `OFFLINE` The original sweep-start and sweep-end guards select five source-line and status combinations for each operation. The later-stage report formats remain open. ([E2056](../evidence/2056-avcam-panorama-sweep-admission-report-operands.md))
 
 Do not rely on:
 
@@ -440,7 +443,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (393 files)
+## Record index (396 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -838,4 +841,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2051](../evidence/2051-avcam-date-stamp-and-recording-date-settings.md) |  | Native date-stamp and date-recording setting diagnostics |  |  |
 | [E2052](../evidence/2052-avcam-capture-sequence-setting-reports.md) |  | Native capture-sequence setting diagnostics |  |  |
 | [E2053](../evidence/2053-avcam-autofocus-preference-setting-reports.md) |  | Autofocus preference diagnostic text |  |  |
+| [E2054](../evidence/2054-avcam-panorama-contribution-accumulator.md) |  | Panorama contribution accumulation by row interval |  | The reference is the original ILCE-6400 v2.00 ORIL image, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns exact en / Save both scripts together under `PACKET`. From the repository root use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Optional trailing revisions check other prior local refs. |
+| [E2055](../evidence/2055-avcam-still-fill-result-and-rejection-text.md) |  | Still-image fill diagnostic text |  |  |
+| [E2056](../evidence/2056-avcam-panorama-sweep-admission-report-operands.md) |  | Panorama sweep admission report arguments |  | Place both scripts under `PACKET` and run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected SQLite index. The membership default is merged baseline `14eada64`. It also passed against `a709aa0c |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

@@ -848,7 +848,8 @@
         "C147",
         "C152",
         "C153",
-        "C154"
+        "C154",
+        "C168"
       ],
       "inactive_claims": []
     },
@@ -975,7 +976,9 @@
         "C150",
         "C155",
         "C157",
-        "C161"
+        "C161",
+        "C167",
+        "C169"
       ],
       "inactive_claims": []
     },
@@ -2364,7 +2367,10 @@
         "C281",
         "C282",
         "C283",
-        "C284"
+        "C284",
+        "C285",
+        "C286",
+        "C287"
       ],
       "inactive_claims": [
         "R06",
@@ -16013,6 +16019,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2054": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C167",
+        "file": "2054-avcam-panorama-contribution-accumulator.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C285",
+        "file": "2054-avcam-panorama-contribution-accumulator.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2055": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C168",
+        "file": "2055-avcam-still-fill-result-and-rejection-text.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C286",
+        "file": "2055-avcam-still-fill-result-and-rejection-text.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2056": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C169",
+        "file": "2056-avcam-panorama-sweep-admission-report-operands.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C287",
+        "file": "2056-avcam-panorama-sweep-admission-report-operands.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20347,6 +20401,18 @@
       "qemu-a6400"
     ],
     "2053-avcam-autofocus-preference-setting-reports.md": [
+      "qemu-a6400"
+    ],
+    "2054-avcam-panorama-contribution-accumulator.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2055-avcam-still-fill-result-and-rejection-text.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2056-avcam-panorama-sweep-admission-report-operands.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

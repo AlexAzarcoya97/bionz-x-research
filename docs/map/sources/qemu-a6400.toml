@@ -381,6 +381,9 @@ records = [
   "E2051",
   "E2052",
   "E2053",
+  "E2054",
+  "E2055",
+  "E2056",
 ]
 
 [[entity]]
@@ -2516,6 +2519,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Five autofocus drive, sensitivity and pre-AF writers preserve distinct values in all 120 writer orders. Each checker verifies its own full word and formats its own terminal diagnostic."
 evidence = ["E2053"]
+
+[[claim]]
+id = "C285"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The native panorama accumulator clears the work row and adds a weighted signed difference over each inclusive segment, with 32-bit wrapping. It passes the completed work array to the original table copier."
+evidence = ["E2054"]
+
+[[claim]]
+id = "C286"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original formatter renders the supplied fill result as eight hexadecimal digits. Both JPG and Rcrt wrappers separately generate a native rectangle-rejection result and format it before the first allocation request."
+evidence = ["E2055"]
+
+[[claim]]
+id = "C287"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original sweep-start and sweep-end guards select five source-line and status combinations for each operation. The later-stage report formats remain open."
+evidence = ["E2056"]
 
 [[frontier]]
 id = "F01"
