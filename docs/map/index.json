@@ -3095,7 +3095,16 @@
         "Data_check",
         "backup_suspend",
         "UDIF: suspend start: hdmi",
-        "cxd90045-f292"
+        "cxd90045-f292",
+        "hdmi-lwaitstat",
+        "lwaitstat-done",
+        "hdmi-phy-wait",
+        "oLWAITSTAT",
+        "hdmi_core_check_oLWAITSTAT",
+        "0xF292C160",
+        "hdmi_tx_stop_executor",
+        "hpd_exec_on_completed",
+        "entry_suspend"
       ],
       "anchor": "qemu-a6400.md#qemu-a7m3-boot",
       "active_claims": [
@@ -3109,12 +3118,13 @@
         "C923",
         "C924",
         "C925",
-        "C926"
+        "C927"
       ],
       "inactive_claims": [
         "C916",
         "C918",
-        "C921"
+        "C921",
+        "C926"
       ]
     },
     "qemu.a6700-board": {
@@ -13815,6 +13825,22 @@
         "kind": "claim",
         "id": "C926",
         "file": "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C927",
+        "file": "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0798": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C927",
+        "file": "0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md",
         "status": "verified-offline"
       }
     ],
@@ -25803,6 +25829,9 @@
       "qemu-a6400"
     ],
     "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md": [
+      "qemu-a6400"
+    ],
+    "0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
