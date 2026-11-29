@@ -662,6 +662,9 @@ records = [
   "E2734",
   "E2735",
   "E2736",
+  "E2318",
+  "E2319",
+  "E2321",
 ]
 
 [[entity]]
@@ -4685,6 +4688,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two av-cam tags are decompiled and replayed in 70 bounded Unicorn cases. SPI: flag-clear helper 0x63a5dcfc, request submit 0x63a5dd40, flag-set function 0x63a5de84 and task loop 0x63a5df40 use a two-entry channel table at 0x64559898 and two 32-byte slots at 0x6439f790; their entry paths are replayed to the first OSAL thunk call and their post-call paths only with constructed results. ASTRA: 0x638aa590 stores debug-switch bits 1..2 at object+0x580 and tail-calls the common logger 0x6393ff0c when bit 0 is set; the entry gate of 0x6392cfe4 calls the logger when bit 4 is set and then sets object+0x63e, a store replayed only with a constructed logger return. ASTRA itself is graded DECOMPILED by E2281; these ASTRA cases are supporting evidence."
 evidence = ["E2736", "E2281"]
+
+[[claim]]
+id = "C549"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Gamma preparation copies two 28-knot arrays and transfers typed fields. A separate native continuation selects four gamma values from the stock tables in mode three."
+evidence = ["E2318"]
+
+[[claim]]
+id = "C550"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The axis endpoint comparison uses both full-width intermediate values before the second halfword store. The packed extent helper calculates geometry for scale selectors two and four."
+evidence = ["E2319"]
+
+[[claim]]
+id = "C552"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The optical fit combines a base coordinate with a signed halfword from a second sample history. Its sample loop tests the result against strict signed bounds."
+evidence = ["E2321"]
 
 [[frontier]]
 id = "F01"

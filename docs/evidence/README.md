@@ -579,6 +579,9 @@ snapshot or its recorded test count.
 | [E2314](2314-avcam-movie-autofocus-observation-margins-and-direction-reduction.md) | 2026-11-29 | Movie autofocus observation margins and direction reduction |
 | [E2315](2315-avcam-paired-and-scalar-color-history-updates.md) | 2026-11-29 | Paired and scalar color history updates |
 | [E2317](2317-avcam-three-stage-ec-tone-curve-calculation.md) | 2026-11-29 | Three-stage EC tone-curve calculation |
+| [E2318](2318-avcam-ec-gamma-parameter-transfer-and-bank-selection.md) | 2026-11-29 | EC gamma parameter transfer and bank selection |
+| [E2319](2319-avcam-axis-endpoints-and-packed-image-extents.md) | 2026-11-29 | Axis endpoints and packed image extents |
+| [E2321](2321-avcam-optical-fit-sample-coordinates-and-signed-bounds.md) | 2026-11-29 | Optical fit sample coordinates and signed bounds |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
