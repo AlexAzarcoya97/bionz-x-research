@@ -97,6 +97,40 @@ class QemuImagerThermistorTests(unittest.TestCase):
         self.assertEqual(self.read_channels('sony-a7m3'), [1023] * 12)
 
 
+@unittest.skipUnless(NATIVE_AVAILABLE, 'Optional WSL/Linux sony-a6400 QEMU build absent')
+class QemuDfeDramModeRegisterTests(unittest.TestCase):
+    """av-cam 0x637A73B4 / 0x637A7234 mode-register reads through Denali +0x080/+0x084."""
+    start_qtest = test_qemu_liveview.QemuLiveViewPipelineTests.start_qtest
+    _stop_proc = test_qemu_liveview.QemuLiveViewPipelineTests._stop_proc
+    qtest = test_qemu_liveview.QemuLiveViewPipelineTests.qtest
+
+    def mrr(self, proc, pending, command):
+        self.qtest(proc, pending, f'writel {DENALI + 0x080:#x} {command:#x}')
+        return self.qtest(proc, pending, f'readl {DENALI + 0x084:#x}')
+
+    def test_mr8_on_both_ranks_and_unknown_manufacturer(self):
+        proc, _ = self.start_qtest('sony-a7m3,dfe-ddr-ready=on,dfe-dram-mr8=0x1f')
+        pending = [b'']
+        self.assertEqual(self.mrr(proc, pending, 0x1000800), 0x1F)   # MR8, CS0
+        self.assertEqual(self.mrr(proc, pending, 0x1010800), 0x1F)   # MR8, CS1
+        self.assertEqual(self.mrr(proc, pending, 0x1000500), 0)      # MR5 stays unknown
+
+    def test_without_option_mrr_data_stays_zero(self):
+        proc, _ = self.start_qtest('sony-a7m3,dfe-ddr-ready=on')
+        pending = [b'']
+        self.assertEqual(self.mrr(proc, pending, 0x1000800), 0)
+
+    def test_option_requires_ready_and_a_byte(self):
+        for machine, message in (('sony-a7m3,dfe-dram-mr8=0x1f', b'requires dfe-ddr-ready=on'),
+                                 ('sony-a7m3,dfe-ddr-ready=on,dfe-dram-mr8=0x100', b'0x01..0xff')):
+            result = subprocess.run(
+                [str(QEMU), '-M', machine, '-accel', 'qtest', '-display', 'none',
+                 '-monitor', 'none', '-serial', 'none', '-net', 'none', '-qtest', 'stdio'],
+                input=b'', capture_output=True, timeout=20)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(message, result.stderr)
+
+
 class RunShIdtCamGateTests(unittest.TestCase):
     RUN_SH = PROJECT_ROOT / 'emulators/qemu-a6400/run.sh'
     A7M3_AVCAM = 'e1b0f84e8323005a34b43de6dd0083fca712d2c654f0d9716512e0a54631bbe7'
@@ -121,6 +155,8 @@ class RunShIdtCamGateTests(unittest.TestCase):
                       '    MACHINE="$MACHINE,dfe-ddr-lp=on"', text)
         self.assertIn('if [ "${IMAGER_THERMISTOR:-0}" = 1 ]; then\n'
                       '    MACHINE="$MACHINE,imager-thermistor=on"', text)
+        self.assertIn('if [ -n "${DFE_DRAM_MR8:-}" ]; then\n'
+                      '    MACHINE="$MACHINE,dfe-dram-mr8=$DFE_DRAM_MR8"', text)
 
 
 if __name__ == '__main__':

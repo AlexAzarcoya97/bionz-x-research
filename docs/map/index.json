@@ -2320,7 +2320,10 @@
         "GetImagerTemperature",
         "IDT_CAM",
         "0x20152000",
-        "CS0/1 combination not found"
+        "CS0/1 combination not found",
+        "dfe-dram-mr8",
+        "ERR_DMM_RET_CODE",
+        "0x646EE9C4"
       ],
       "anchor": "qemu-a6400.md#qemu-a7m3-boot",
       "active_claims": [

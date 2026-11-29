@@ -1,4 +1,4 @@
-# E0795 — ILCE-7M3 4.04 live-view prerequisites in QEMU `sony-a7m3`: DFE DDR low-power handshake, `IDT_CAM`, imager thermistor; the YUV layer still does not start
+# E0795 — ILCE-7M3 4.04 live-view prerequisites in QEMU `sony-a7m3`: DFE DDR low-power handshake, `IDT_CAM`, imager thermistor, assumed DFE DRAM id; the YUV layer still does not start
 
 Date: 2026-11-29. Offline only: QEMU on a macOS host, boot inputs built from the public 4.04
 updater package. No camera, USB device, SD card or service mode was involved. Follows
@@ -19,7 +19,7 @@ every run.
 | `[IDT]: IDT : Init NG : address = 20152000` | `sabin/idt_cam.bin` not at PA `0x20152000` | `run.sh` `IDT_CAM` admits the ILCE-7M3 4.04 av-cam + kernel | gone (run37–run41) |
 | `HS_Root#3 wait timeout` | not traced | existing a6400 options of the F01 media-flow profile (§3) | gone (run38, run39, run41) |
 | `Error : GetImagerTemperature` (×8–11) | NTC divider on ADC unit 0 channel 1 reads full scale | new `imager-thermistor=on` (`IMAGER_THERMISTOR=1`) | gone (run41) |
-| `DFE DDR Initialize : CS0/1 combination not found` | DFE DRAM ID read returns 0; appears once the low-power handshake completes | none (§5) | **open** |
+| `DFE DDR Initialize : CS0/1 combination not found` | DFE DRAM ID read returns 0; appears once the low-power handshake completes | `dfe-dram-mr8=0x1F` (`DFE_DRAM_MR8=0x1F`), **assumed** MR8 = the firmware's compiled default (§5) | gone (run44); the camera's real part stays open |
 
 ## 1. DFE Denali low-power handshake (`dfe-ddr-lp`)
 
@@ -93,6 +93,7 @@ Counts of LOGB lines (one dump per run; LOGB is a ring, so counts are a lower bo
 | run38 | + F01 | 0 | 0 | 0 | 10 | 1 | 93 / 93 | 0 |
 | run39 | + F01 + `DFE_SENSOR=1` | 0 | 0 | 0 | 11 | 1 | 43 / 43 (+ 43 `ERR_DMM_RET_CODE`) | 0 |
 | run41 | + F01 + `IMAGER_THERMISTOR=1` | 0 | 0 | 0 | **0** | 1 | 0 / 0 | 0 |
+| run44 | + F01 + `IMAGER_THERMISTOR=1 DFE_DRAM_MR8=0x1F` | 0 | 0 | 0 | 0 | **0** | 42 / 42 (+ 43 `ERR_DMM_RET_CODE`) | 0 |
 
 In every run `[VPH] YUV layer still off at vsync 3600 … ch51=0x00000000`; `liveview-source=bars`
 reached QEMU (run35, run38, run39, run41) but the firmware never programs channel 51, so no
@@ -109,22 +110,53 @@ word written to `0xFC02CF40`). The CS0 ids are `0x10`, `0x14`, `0x18`, `0x1B`, `
 `+0x084` reading 0 nothing matches and `0xFC02CF40` is not written.
 
 The message appears only once the low-power handshake completes (run36 onwards), so it was
-hidden behind the 2 s timeout before [I]. Picking a table entry would assert the camera's DFE
-DRAM part without evidence; this record does not do it. The DFE DRAM is not modelled (E0790),
-and the DFE side is where the sensor data path starts [I], so the YUV layer is not expected
-before that memory and its identification are modelled.
+hidden behind the 2 s timeout before [I].
+
+### 5.1 What the firmware itself narrows down (run42, run43)
+
+- [C] The commands are LPDDR mode-register reads: `0x1000800` = MR8 of CS0, `0x1010800` = MR8 of
+  CS1, and a second pass at `0x637A7234` sends `0x1000500` = MR5 (manufacturer) and stores it at
+  `0x646EE9DF`. The global block is VA `0x646EE9C4` (rank count at `+0`, parameters `+1..+5`,
+  ids `+0x19..+0x1B`, low-power flag `+0x18`).
+- [C] The rank count is detected, not configured: `0x637A72AA` first trains the PHY for two chip
+  selects (`0xFC02C0B8 = 3`, `+0 = 2`) and falls back to one (`+0 = 1`) when `0xFC02CF20` bit 1
+  reports an error. In the model that bit reads 0, so the live value `2` (run42, HMP `xp`;
+  writer `0x637A72B8` caught by a TCG `vmem` watch in run43) is a model artefact.
+- [C] The parameter bytes compiled into the image before detection (`+1..+5` = `03 08 08 00 00`)
+  equal the parameters of table entry 7 (CS0 = CS1 = `0x1F`, word `0x301`). Read as LPDDR MR8,
+  `0x1F` is x32, 8 Gb, S8 (LPDDR3) [I].
+- [C] A 15-pair MR5 table at `0x63EFE829` sets `+0x18`: `0x01` and `0x06` give 0 (the
+  `0x066` / state `0x24` branch seen in every run), all other listed ids (`0x02..0x05`,
+  `0x07..0x09`, `0x0B..0x0E`, `0xFE`, `0xFF`) give 1 (`0x16E` / `0x33`). With MR5 unread the
+  default 0 stays.
+
+### 5.2 Assumed MR8 (`dfe-dram-mr8`, run44)
+
+Model (opt-in, requires `dfe-ddr-ready`): after a write of `0x01xx08xx` to `+0x080`, `+0x084`
+holds the configured byte on both ranks; any other mode-register read gives 0. [A] `0x1F` is the
+firmware's compiled default, not a camera reading; the real part, rank count and manufacturer
+remain unknown.
+
+[C] With `DFE_DRAM_MR8=0x1F` the ids read `1F 1F`, entry 7 matches, `0xFC02CF40 = 0x301`, and
+the `CS0/1 combination not found` line is gone. The frame sequence then logs, once per frame
+with an increasing counter (`VD_Post wait timeout 8249V0` … `8268V0`):
+`AllocNew: ERR_DMM_RET_CODE!: -1, 0xe0b00, 0x1, 0` → `Can't get sds face mem` →
+`FATAL! ImageParam_Sync.cpp:203`. The same loop appeared in run38 and run39 but not in run41,
+so with one run per configuration it is not attributed to the assumed MR8 [I]. The YUV layer
+stays off.
 
 ## 6. Tests and checks
 
-- `tests/test_qemu_a7m3_liveview_prereqs.py` (new, 8 tests, qtest against the built machine):
+- `tests/test_qemu_a7m3_liveview_prereqs.py` (new, 11 tests, qtest against the built machine):
   `0x066 → 0x24` and `0x16E → 0x33` in bits 21:16, other values plain, no change without the
   option, refusal without `dfe-ddr-ready`; ADC unit 0 channel 1 reads 696 (25.0 °C by the
-  firmware formula) only with `imager-thermistor`, 1023 otherwise; the `run.sh` gate and option
-  mapping.
+  firmware formula) only with `imager-thermistor`, 1023 otherwise; MR8 `0x1F` on both ranks and
+  0 for MR5 only with `dfe-dram-mr8`, refusals without `dfe-ddr-ready` or with a non-byte; the
+  `run.sh` gate and option mapping.
 
 ## 7. Assumptions and limits
 
-- [A] Instant low-power transition; 25 °C thermistor; F01 options are a6400 models used here as
+- [A] Instant low-power transition; 25 °C thermistor; MR8 `0x1F` on both ranks; F01 options are a6400 models used here as
   an experiment, not qualified for this body.
 - `HS_Root#3` and the ImageParam_Sync / VD_Post lines were not traced; their disappearance is
   an observation from single runs.
