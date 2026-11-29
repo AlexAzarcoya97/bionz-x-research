@@ -632,6 +632,10 @@ snapshot or its recorded test count.
 | [E2348](2348-avcam-high-resolution-frame-geometry-and-native-status-text.md) | 2026-11-29 | High-resolution frame geometry and native status text |
 | [E2349](2349-avcam-twin-sequence-timing-report.md) | 2026-11-29 | Twin-sequence timing report |
 | [E2350](2350-avcam-frame-start-match-and-clear-and-separate-native-text.md) | 2026-11-29 | Frame-start match-and-clear and separate native text |
+| [E2351](2351-avcam-paired-high-resolution-exposure-grid-reductions.md) | 2026-11-29 | Paired high-resolution exposure grid reductions |
+| [E2352](2352-avcam-high-resolution-exposure-calibration-and-publication.md) | 2026-11-29 | High-resolution exposure calibration and publication |
+| [E2353](2353-avcam-high-resolution-exposure-code-calibration.md) | 2026-11-29 | High-resolution exposure code calibration |
+| [E2354](2354-avcam-retained-exposure-quotients-table-scaling-and-cyclic-limits.md) | 2026-11-29 | Retained exposure quotients, table scaling and cyclic limits |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
