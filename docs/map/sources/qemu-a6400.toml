@@ -385,6 +385,7 @@ records = [
   "E2055",
   "E2056",
   "E2057",
+  "E2058",
 ]
 
 [[entity]]
@@ -2548,6 +2549,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The red-eye setting has a terminal full-word diagnostic. Two refocus coordinate reports are verified through their first handoff; the post-X report remains open."
 evidence = ["E2057"]
+
+[[claim]]
+id = "C289"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The two internal writers store one for any nonzero request; the priority and recording writers store one only for request one. The recording checker compares the raw saved byte with that exact-one predicate and forwards the raw request to its formatter."
+evidence = ["E2058"]
 
 [[frontier]]
 id = "F01"
