@@ -969,7 +969,7 @@ evidence = ["E1885"]
 id = "C65"
 entities = ["img.yc-parameters"]
 status = "verified-offline"
-text = "Original YC report windows and initializers distinguish index, validity, table-number and reference-count fields in three record layouts. The replay covers ten formats and 250 bounded cases."
+text = "Original YC report windows and initializers distinguish index, validity, table-number and reference-count fields across ten formats and 250 bounded cases. Reference banks are 64 bytes wide with three validity flags. Target banks are 84 bytes wide with four. Flags are 20 bytes apart within both layouts."
 evidence = ["E1888"]
 
 [[claim]]
