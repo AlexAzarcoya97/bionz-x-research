@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 202 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 204 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -164,6 +164,8 @@ Current knowledge:
 - **C153** `OFFLINE` The AF-area writer stores its mode and area-number fields and conditionally increments a byte counter. The shared checker compares the saved values at their original widths and reports the first differing field. ([E2040](../evidence/2040-avcam-autofocus-area-field-diagnostics.md))
 - **C154** `OFFLINE` Each distortion, shading and chromatic-aberration writer updates one correction request and reruns the local policy. Its decisions reflect the most recent availability and request values in each independently tested field. ([E2041](../evidence/2041-avcam-automatic-lens-correction-request-words.md))
 - **C168** `OFFLINE` The original formatter renders the supplied fill result as eight hexadecimal digits. Both JPG and Rcrt wrappers separately generate a native rectangle-rejection result and format it before the first allocation request. ([E2055](../evidence/2055-avcam-still-fill-result-and-rejection-text.md))
+- **C189** `OFFLINE` The object-frame distortion fallback completes seven geometry-record copies. A separate original saver copies four halfwords into its destination record and then sets a marker byte. ([E2076](../evidence/2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md))
+- **C190** `OFFLINE` The stock distortion fallback returns zero for an empty object record. An occupied record reaches the first object method selection after resolving its object and table pointer. ([E2077](../evidence/2077-avcam-distortion-fallback-object-iteration.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -442,7 +444,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (202 files)
+## Record index (204 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -649,4 +651,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2070](../evidence/2070-avcam-histogram-count-source-and-zero-tests.md) |  | YDET normalization count-source boundary and local zero tests |  | interior slice of the original YDET routine. The corrected index contains |
 | [E2071](../evidence/2071-avcam-panorama-window-winners-and-tie-breaking.md) |  | Panorama scored-window winner selection |  | Run with Unicorn 2.1.4 and the same two stock extractions. For membership, use Capstone 5.0.7 and the corrected image-matched index. Trailing references are optional. Pass an E2069/E2070 integration revision to check the |
 | [E2073](../evidence/2073-avcam-yc-signed-interpolation-and-capture-adapter.md) |  | YC CaptureAfterDev interpolation adapter and signed coefficient leaf |  |  |
+| [E2076](../evidence/2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md) |  | Frame distortion fallback and geometry record copy |  | \| Function \| Corrected size \| Native result \| / Two original extractions reproduced receipt SHA-256 `a54cdd98708cfe419da22b31c1088b1a4249122a2ac6e84190417506e85eaa14`. Membership checks the corrected function denominator, the stock instruction and table identities and |
+| [E2077](../evidence/2077-avcam-distortion-fallback-object-iteration.md) |  | Native distortion fallback empty return and occupied object boundary |  | The corrected stock index contains an exact 200-byte S9R prologue at |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

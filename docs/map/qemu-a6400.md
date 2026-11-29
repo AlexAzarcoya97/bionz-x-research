@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 413 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 415 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -439,6 +439,8 @@ Current knowledge:
 - **C303** `OFFLINE` High-speed recording time and movie recording mode have separate saved words. Their original writers and marker-one checkers preserve values and produce distinct complete reports. ([E2072](../evidence/2072-avcam-high-speed-recording-time-and-mode-preferences.md))
 - **C302** `OFFLINE` The original routine selects the nearest eligible window when its sum meets the cutoff and reports zero. Otherwise it minimizes sum, then midpoint distance; an exact tie retains the first ascending candidate. ([E2071](../evidence/2071-avcam-panorama-window-winners-and-tie-breaking.md))
 - **C304** `OFFLINE` The YC coefficient surface calls the original signed interpolator. The capture adapter passes its computed values to the original continuation. The evidence records exact prior-credit accounting and the observed return boundary. ([E2073](../evidence/2073-avcam-yc-signed-interpolation-and-capture-adapter.md))
+- **C307** `OFFLINE` The object-frame distortion fallback completes seven geometry-record copies. A separate original saver copies four halfwords into its destination record and then sets a marker byte. ([E2076](../evidence/2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md))
+- **C308** `OFFLINE` The stock distortion fallback returns zero for an empty object record. An occupied record reaches the first object method selection after resolving its object and table pointer. ([E2077](../evidence/2077-avcam-distortion-fallback-object-iteration.md))
 
 Do not rely on:
 
@@ -460,7 +462,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (413 files)
+## Record index (415 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -878,4 +880,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2071](../evidence/2071-avcam-panorama-window-winners-and-tie-breaking.md) |  | Panorama scored-window winner selection |  | Run with Unicorn 2.1.4 and the same two stock extractions. For membership, use Capstone 5.0.7 and the corrected image-matched index. Trailing references are optional. Pass an E2069/E2070 integration revision to check the |
 | [E2072](../evidence/2072-avcam-high-speed-recording-time-and-mode-preferences.md) |  | Native recording time and mode preference diagnostics |  |  |
 | [E2073](../evidence/2073-avcam-yc-signed-interpolation-and-capture-adapter.md) |  | YC CaptureAfterDev interpolation adapter and signed coefficient leaf |  |  |
+| [E2076](../evidence/2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md) |  | Frame distortion fallback and geometry record copy |  | \| Function \| Corrected size \| Native result \| / Two original extractions reproduced receipt SHA-256 `a54cdd98708cfe419da22b31c1088b1a4249122a2ac6e84190417506e85eaa14`. Membership checks the corrected function denominator, the stock instruction and table identities and |
+| [E2077](../evidence/2077-avcam-distortion-fallback-object-iteration.md) |  | Native distortion fallback empty return and occupied object boundary |  | The corrected stock index contains an exact 200-byte S9R prologue at |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

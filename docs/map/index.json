@@ -851,7 +851,9 @@
         "C152",
         "C153",
         "C154",
-        "C168"
+        "C168",
+        "C189",
+        "C190"
       ],
       "inactive_claims": []
     },
@@ -2392,7 +2394,9 @@
         "C301",
         "C303",
         "C302",
-        "C304"
+        "C304",
+        "C307",
+        "C308"
       ],
       "inactive_claims": [
         "R06",
@@ -16277,6 +16281,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2076": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C189",
+        "file": "2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C307",
+        "file": "2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2077": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C190",
+        "file": "2077-avcam-distortion-fallback-object-iteration.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C308",
+        "file": "2077-avcam-distortion-fallback-object-iteration.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20678,6 +20714,14 @@
       "qemu-a6400"
     ],
     "2073-avcam-yc-signed-interpolation-and-capture-adapter.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2077-avcam-distortion-fallback-object-iteration.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

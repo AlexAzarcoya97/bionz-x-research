@@ -188,6 +188,8 @@ records = [
   "E2070",
   "E2071",
   "E2073",
+  "E2076",
+  "E2077",
 ]
 
 [[entity]]
@@ -1397,6 +1399,20 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "The YC coefficient surface calls the original signed interpolator. The capture adapter passes its computed values to the original continuation. The evidence records exact prior-credit accounting and the observed return boundary."
 evidence = ["E2073"]
+
+[[claim]]
+id = "C189"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The object-frame distortion fallback completes seven geometry-record copies. A separate original saver copies four halfwords into its destination record and then sets a marker byte."
+evidence = ["E2076"]
+
+[[claim]]
+id = "C190"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The stock distortion fallback returns zero for an empty object record. An occupied record reaches the first object method selection after resolving its object and table pointer."
+evidence = ["E2077"]
 
 [[frontier]]
 id = "F01"
