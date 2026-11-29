@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2042",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C273"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original helpers copy distinct word ranges into the panorama contribution table. Their rounded-extent parent retains the extent on a nonzero-origin return and clears its mask on the verified single-row path."
+evidence = ["E2042"]
 
 [[frontier]]
 id = "F01"
