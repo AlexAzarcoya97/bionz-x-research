@@ -1289,8 +1289,8 @@
       {
         "tag": "OK",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "E1867. Original panorama rotation path publishes a local geometry record before reporting SRotateLeftProc OK at 0x638be3dc with format 0x63f09bb1, source 0x63f0962d and line 0x1d3. Four bounded replays verify ordered geometry stores and reporter operands. Upstream rotation and remaining formats are outside this proof.",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56257,
-    "located": 60,
+    "unmapped": 56251,
+    "located": 63,
     "decompiled": 423,
-    "spec_ready": 42,
+    "spec_ready": 45,
     "entry_points": []
   },
   "notes": [

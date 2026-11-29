@@ -774,7 +774,37 @@
       ],
       "anchor": "imaging-pipeline.md#img-yc-parameters",
       "active_claims": [
-        "C36"
+        "C36",
+        "C47"
+      ],
+      "inactive_claims": []
+    },
+    "img.fc-region-geometry": {
+      "area": "imaging-pipeline",
+      "name": "FC region geometry and smoothing",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "fc_alg_frc.cpp",
+        "fc_alg_smoothing.cpp"
+      ],
+      "anchor": "imaging-pipeline.md#img-fc-region-geometry",
+      "active_claims": [
+        "C48"
+      ],
+      "inactive_claims": []
+    },
+    "img.panorama-geometry": {
+      "area": "imaging-pipeline",
+      "name": "Panorama geometry records",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "SRotateLeftProc"
+      ],
+      "anchor": "imaging-pipeline.md#img-panorama-geometry",
+      "active_claims": [
+        "C49"
       ],
       "inactive_claims": []
     },
@@ -1881,7 +1911,10 @@
         "C100",
         "C101",
         "C102",
-        "C103"
+        "C103",
+        "C126",
+        "C127",
+        "C128"
       ],
       "inactive_claims": [
         "R06",
@@ -12632,6 +12665,54 @@
         "status": "verified-offline"
       }
     ],
+    "E1865": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C47",
+        "file": "1865-avcam-yc-apgain-composition.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C126",
+        "file": "1865-avcam-yc-apgain-composition.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1866": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C48",
+        "file": "1866-avcam-fc-rectangle-ranking-and-smoothing.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C127",
+        "file": "1866-avcam-fc-rectangle-ranking-and-smoothing.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1867": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C49",
+        "file": "1867-avcam-panorama-rotation-geometry-report.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C128",
+        "file": "1867-avcam-panorama-rotation-geometry-report.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1880": [
       {
         "area": "hardware-live",
@@ -16115,6 +16196,18 @@
       "qemu-a6400"
     ],
     "1841-avcam-stop-frame-report-tag.md": [
+      "qemu-a6400"
+    ],
+    "1865-avcam-yc-apgain-composition.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1866-avcam-fc-rectangle-ranking-and-smoothing.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1867-avcam-panorama-rotation-geometry-report.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "1880-avcam-live-service-table-irq-routing-and-build-identity.md": [

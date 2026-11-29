@@ -120,6 +120,9 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1867",
+  "E1866",
+  "E1865",
   "E1841",
   "E1840",
   "E1839",
@@ -994,6 +997,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Fourteen offline replays link one of the five indexed STOP formats to the shared 120p/240p frame report. Five words are formatted and one additional word is passed. The PBX labels have no verified numeric operand source in this packet."
 evidence = ["E1841"]
+
+[[claim]]
+id = "C126"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three routines compose calibrated gains, rescale a four-factor product, and apply selected scalar or curve adjustments. All 600 bounded cases returned through the original code."
+evidence = ["E1865"]
+
+[[claim]]
+id = "C127"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original interior windows construct a rectangle descriptor, rank signed 16-sample histories and classify Q8 smoothing bands. The 740 cases stop before downstream calls."
+evidence = ["E1866"]
+
+[[claim]]
+id = "C128"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four fixtures reproduce eleven ordered geometry writes followed by the SRotateLeftProc success report. One of ten formats justifies locating the OK tag."
+evidence = ["E1867"]
 
 [[frontier]]
 id = "F01"
