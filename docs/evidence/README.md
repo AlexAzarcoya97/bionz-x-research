@@ -40,6 +40,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E7013](7013-avcam-call-dag-function-contracts-batch-11.md) | 2026-11-29 | Call-DAG batch 11: complete local contracts of 1,000 more shard-9R functions (`dag-functions-11.jsonl`, depths 0..6, 1,000 paths, 65,169 Unicorn inputs, 1,120,731 accesses compared; combined DAG ledgers now 9,951 `SPEC_READY` rows) |
 | [E7012](7012-avcam-call-dag-function-contracts-batch-10.md) | 2026-11-29 | Call-DAG batch 10: complete local contracts of 1,000 more shard-9R functions (`dag-functions-10.jsonl`, depths 0..6, 1,119 paths, 66,823 Unicorn inputs, 1,161,341 accesses compared; combined DAG ledgers now 8,951 `SPEC_READY` rows) |
 | [E7011](7011-avcam-call-dag-function-contracts-batch-9.md) | 2026-11-29 | Call-DAG batch 9: complete local contracts of 1,000 more shard-9R functions (`dag-functions-9.jsonl`, depths 0..6, 2,130 paths, 77,398 Unicorn inputs, 1,300,425 accesses compared; combined DAG ledgers now 7,951 `SPEC_READY` rows) |
 | [E7010](7010-avcam-scale-engine-v2-and-batch-8.md) | 2026-11-29 | Call-DAG Scale Engine v2 (`TBB`/`TBH` switch tables, `.rodata`/`.data` vtable/pointer-table witnesses, verified pre-prologue Thumb-2 entries): proves 4,952 more functions across `av-cam.bin` and records 1,000 shard-9R contracts in `dag-functions-8.jsonl` (6,951 combined `SPEC_READY` DAG rows) |
