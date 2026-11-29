@@ -6953,7 +6953,7 @@
         "page": "0xf18ef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the value 0xf18efa4f (literal word at 0x63bff4b4) to function 0x63bff19a via an `ldr r2,[pc,#0x2c0]` at 0x63bff1f0. Decoding 0x63bff19a from its start, the code ends with the b.w tail calls at 0x63bff1da and 0x63bff1e6 (after pop.w) and the 0x63bff1ea nop; the real instruction `ldr r3,[pc,#0x3c]` at 0x63bff1b2 loads the word at 0x63bff1f0, which is the constant 0x00004ab0 (used by `ldr r3,[r4,r3]` at 0x63bff1ba after `add r4,pc` at 0x63bff1b4). So 0x63bff1f0 is a literal-pool data word, and the 'ldr' at 0x63bff1f0 is its bytes decoded as code. No cited instruction loads 0x63bff4b4 or uses 0xf18efa4f as an address. Not established: whether the unreferenced literal words (0x63bff4b4, 0x638f5b4c, 0x63a0dedc, 0x636619cc, 0x6391ab5c) are loaded by any other code; whole-image literal-pool scanning was not performed.",
         "auto": {
           "domain": "9R"
         }
@@ -7142,7 +7142,7 @@
         "page": "0xf1bc5000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes 0xf1bc58e2 (literal word at 0x638f5b4c) to the function at 0x638f572a via an `ldr r1,[pc,#0x3f0]` at 0x638f5758. Decoded from 0x638f56ee (push {r4, lr}, followed linearly through the preceding function's tail and pool bytes), the `ldr r3,[pc,#0x2c]` at 0x638f5724 and `ldr r2,[pc,#0x30]` at 0x638f5726 precede the push at 0x638f572a; the ldr at 0x638f5726 loads the word at 0x638f5758, which is the constant 0x000049fc (used by `ldr r3,[r3,r2]` at 0x638f572c after `ldr r3,[pc,#0x2c]` at 0x638f5724 and `add r3,pc` at 0x638f5728). The neighbouring pool word at 0x638f575c (0x0061e127) is loaded by the `ldr r0,[pc,#0x1c]` at 0x638f573c and added to pc at 0x638f5740 for the print helper call at 0x638f5744 to 0x6393ff0c. So 0x638f5758 is a literal-pool data word decoded as code. No cited instruction loads 0x638f5b4c or uses 0xf1bc58e2 as an address. Not established: whether the unreferenced literal words (0x63bff4b4, 0x638f5b4c, 0x63a0dedc, 0x636619cc, 0x6391ab5c) are loaded by any other code; whole-image literal-pool scanning was not performed.",
         "auto": {
           "domain": "9R"
         }
@@ -7394,7 +7394,7 @@
         "page": "0xf2415000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes 0xf24158f6 (literal word at 0x63a0dedc) to the function at 0x63a0d920 via an `ldr r0,[pc,#0x288]` at 0x63a0dc50. Decoded from 0x63a0d920, the real `ldr.w r8,[pc,#0x314]` at 0x63a0d93a loads the word at 0x63a0dc50, which is the constant 0x00b948a2. So 0x63a0dc50 is a literal-pool data word (in the pool that also holds 0x63a0dc64 = 0x000089a0, loaded at 0x63a0d99c), decoded as code. No cited instruction loads 0x63a0dedc or uses 0xf24158f6 as an address. Not established: whether the unreferenced literal words (0x63bff4b4, 0x638f5b4c, 0x63a0dedc, 0x636619cc, 0x6391ab5c) are loaded by any other code; whole-image literal-pool scanning was not performed.",
         "auto": {
           "domain": "9R"
         }
@@ -7601,7 +7601,7 @@
         "page": "0xf2f94000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes 0xf2f94613 (literal word at 0x636619cc) to the function at 0x636617f4 via an `ldr r3,[pc,#0x1a0]` at 0x63661828. Decoded from 0x636617f4, the real `ldr r0,[pc,#0x14]` at 0x63661812 loads the word at 0x63661828, which is the constant 0x00094b68 (used by `adds r0,r5,r0` at 0x63661816 and passed to the call at 0x63661818 to 0x6365c690). The word at 0x63661824 (0x0009987c) is loaded at 0x6366180c. So 0x63661828 is a literal-pool data word decoded as code. No cited instruction loads 0x636619cc or uses 0xf2f94613 as an address. Not established: whether the unreferenced literal words (0x63bff4b4, 0x638f5b4c, 0x63a0dedc, 0x636619cc, 0x6391ab5c) are loaded by any other code; whole-image literal-pool scanning was not performed.",
         "auto": {
           "domain": "9R"
         }
@@ -7817,7 +7817,7 @@
         "page": "0xf3f2f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes 0xf3f2f011 (literal word at 0x6391ab5c) to the function at 0x6391a4f0 via an `ldr r1,[pc,#0x3f0]` at 0x6391a768. Decoded from 0x6391a4f0, the real `ldr r3,[pc,#0x258]` at 0x6391a50c loads the word at 0x6391a768, which is the constant 0x000049fc. So 0x6391a768 is a literal-pool data word decoded as code, placed after the `b` at 0x6391a760. No cited instruction loads 0x6391ab5c or uses 0xf3f2f011 as an address. Not established: whether the unreferenced literal words (0x63bff4b4, 0x638f5b4c, 0x63a0dedc, 0x636619cc, 0x6391ab5c) are loaded by any other code; whole-image literal-pool scanning was not performed.",
         "auto": {
           "domain": "9R"
         }
