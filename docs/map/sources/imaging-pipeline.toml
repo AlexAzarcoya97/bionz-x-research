@@ -193,6 +193,7 @@ records = [
   "E2078",
   "E2079",
   "E2080",
+  "E2082",
 ]
 
 [[entity]]
@@ -1437,6 +1438,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "The original panorama traversal accepts positive rounded origins in bounded fixtures and excludes occupied windows. Its finalized score retains 65536 and clips at signed 32-bit maximum."
 evidence = ["E2080"]
+
+[[claim]]
+id = "C195"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Two FC entries reach a source-line report on an empty list or prepare rectangle origins with signed Q12 adjustments. The second routine returns when both candidates are inactive and the list is empty."
+evidence = ["E2082"]
 
 [[frontier]]
 id = "F01"

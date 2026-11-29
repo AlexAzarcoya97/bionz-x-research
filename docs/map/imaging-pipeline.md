@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 207 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 208 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -168,6 +168,7 @@ Current knowledge:
 - **C189** `OFFLINE` The object-frame distortion fallback completes seven geometry-record copies. A separate original saver copies four halfwords into its destination record and then sets a marker byte. ([E2076](../evidence/2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md))
 - **C190** `OFFLINE` The stock distortion fallback returns zero for an empty object record. An occupied record reaches the first object method selection after resolving its object and table pointer. ([E2077](../evidence/2077-avcam-distortion-fallback-object-iteration.md))
 - **C191** `OFFLINE` The Astra distortion entry reports its source and routine label, returns on disabled or zero-count empty-list inputs and passes the selector byte to its original geometry lookup on enabled records. ([E2078](../evidence/2078-avcam-astra-distortion-entry-and-selector.md))
+- **C195** `OFFLINE` Two FC entries reach a source-line report on an empty list or prepare rectangle origins with signed Q12 adjustments. The second routine returns when both candidates are inactive and the list is empty. ([E2082](../evidence/2082-avcam-fc-candidate-geometry-entry-and-gates.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -447,7 +448,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (207 files)
+## Record index (208 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -659,4 +660,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2078](../evidence/2078-avcam-astra-distortion-entry-and-selector.md) |  | Astra distortion report and empty-record return |  | The stock ILCE-6400 v2.00 ORIL image has 16,674,456 bytes at base `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index places exact 1,124-byte entry `0x63b087d8 / Save both scripts under `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Trailing references add prior-credit checks. |
 | [E2079](../evidence/2079-avcam-yc-table-coordinate-coefficient-interpolation.md) |  | YC capture coefficient conversion and interpolation |  | The corrected 58,144-function S9R index contains an 88-byte Thumb prologue at `0x6397feec`. The original E1959 capture continuation `0x639809f8` calls it at `0x63981290`. Immediately before that BL, the original loads ha / Use Capstone 5.0.7 and Unicorn 2.1.4. From the repository root, save the verifier and membership Python blocks as `verify.py` and `membership.py` in `PACKET`. Supply the two stock extractions and a corrected image-matche |
 | [E2080](../evidence/2080-avcam-panorama-score-saturation-and-mask-exclusion.md) |  | Panorama positive origins, occupancy and score limits |  |  |
+| [E2082](../evidence/2082-avcam-fc-candidate-geometry-entry-and-gates.md) |  | FC candidate geometry report and rectangle preparation |  | The stock ILCE-6400 v2.00 ORIL image is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected S9R index gives exact function sizes of 424 bytes at `0x / Save both scripts in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Optional trailing revisions add prior-credit checks. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

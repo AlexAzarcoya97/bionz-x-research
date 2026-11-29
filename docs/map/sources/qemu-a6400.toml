@@ -408,6 +408,7 @@ records = [
   "E2080",
   "E2074",
   "E2081",
+  "E2082",
 ]
 
 [[entity]]
@@ -2732,6 +2733,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Separate original autofocus setting writers and marker-one checkers establish the stored fields and the exact first local reports. Each packaged table flag is independently checked."
 evidence = ["E2081"]
+
+[[claim]]
+id = "C313"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two FC entries reach a source-line report on an empty list or prepare rectangle origins with signed Q12 adjustments. The second routine returns when both candidates are inactive and the list is empty."
+evidence = ["E2082"]
 
 [[frontier]]
 id = "F01"

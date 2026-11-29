@@ -855,7 +855,8 @@
         "C168",
         "C189",
         "C190",
-        "C191"
+        "C191",
+        "C195"
       ],
       "inactive_claims": []
     },
@@ -2404,7 +2405,8 @@
         "C310",
         "C311",
         "C305",
-        "C312"
+        "C312",
+        "C313"
       ],
       "inactive_claims": [
         "R06",
@@ -16387,6 +16389,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2082": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C195",
+        "file": "2082-avcam-fc-candidate-geometry-entry-and-gates.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C313",
+        "file": "2082-avcam-fc-candidate-geometry-entry-and-gates.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20815,6 +20833,10 @@
       "qemu-a6400"
     ],
     "2081-avcam-autofocus-control-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2082-avcam-fc-candidate-geometry-entry-and-gates.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

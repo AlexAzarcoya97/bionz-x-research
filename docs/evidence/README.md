@@ -325,6 +325,7 @@ snapshot or its recorded test count.
 | [E2079](2079-avcam-yc-table-coordinate-coefficient-interpolation.md) | 2026-11-29 | YC capture coefficient conversion and interpolation |
 | [E2080](2080-avcam-panorama-score-saturation-and-mask-exclusion.md) | 2026-11-29 | Panorama positive origins, occupancy and score limits |
 | [E2081](2081-avcam-autofocus-control-preference-reports.md) | 2026-11-29 | Native focus preference storage and terminal diagnostics |
+| [E2082](2082-avcam-fc-candidate-geometry-entry-and-gates.md) | 2026-11-29 | FC candidate geometry report and rectangle preparation |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
