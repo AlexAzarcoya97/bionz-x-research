@@ -11346,9 +11346,9 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 55586,
-    "located": 107,
-    "decompiled": 431,
+    "unmapped": 55585,
+    "located": 106,
+    "decompiled": 433,
     "spec_ready": 658,
     "entry_points": []
   },

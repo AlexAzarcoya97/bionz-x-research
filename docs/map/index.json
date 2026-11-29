@@ -803,7 +803,8 @@
         "C88",
         "C91",
         "C93",
-        "C96"
+        "C96",
+        "C228"
       ],
       "inactive_claims": []
     },
@@ -2287,7 +2288,8 @@
         "C234",
         "C235",
         "C229",
-        "C232"
+        "C232",
+        "C346"
       ],
       "inactive_claims": [
         "R06",
@@ -15310,6 +15312,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2115": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C228",
+        "file": "2115-avcam-yc-shading-gains-and-unity-banks.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C346",
+        "file": "2115-avcam-yc-shading-gains-and-unity-banks.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -19465,6 +19483,10 @@
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "2115-avcam-yc-shading-gains-and-unity-banks.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
