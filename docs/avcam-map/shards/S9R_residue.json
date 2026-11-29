@@ -704,8 +704,8 @@
       {
         "tag": "ENC",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag ENC covers five strings with the prefix \"[TSKVIDENC ][GET_HW_LOG][ENC]: \". Three are referenced by Phase 0, all inside the function at 0x639e2a84 (push.w), which passes the source-file string 0x63f4ce48 (\"task_resource_enc_video.cpp\") on its stack: \"senser get hw log(start)\" (LDR 0x639e2ad2, ADD 0x639e2ad8, resolves to 0x63f4e566), \"senser get hw log(end)\" (LDR 0x639e2b02, ADD 0x639e2b08, 0x63f4e59e) and \"channel_id(%d) is not within the range\" (LDR 0x639e2b2c, ADD 0x639e2b30, 0x63f4e5d4, with [r4+0x12c] loaded at 0x639e2b34 and stored to [sp,#0x14] at 0x639e2b3a as the %d argument). Each is stored to [sp,#0x10] and fed to the log helper 0x63d5ad58 by BL at 0x639e2ae6, 0x639e2b12 and 0x639e2b3e. Between the start and end logs the function calls 0x639e0d88 at 0x639e2af2 with r1=r4+0x128 and r2=sp+0x34. The path with the channel_id string is reached when the call at 0x639e2ab4 returns 0 (CBZ at 0x639e2ac4). The function dispatches on halfword [r0+0x122] being 0 or 1 (0x639e2a8a-0x639e2a96). Domain note: the string prefix TSKVIDENC and the source-file string task_resource_enc_video.cpp point to a video encoder task. Not established: the two \"codec_ip(%d) is not found\" / \"is not active\" strings at 0x63f4ce64 and 0x63f4ce9e have no Phase 0 reference and were not located; the meaning of the 0x639e2a84 return value, of fields 0x122/0x128/0x12c, and of what the hardware log contains.",
         "auto": {
           "domain": "9R"
         }
@@ -1109,8 +1109,8 @@
       {
         "tag": "LIF",
         "strings": 7,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag LIF covers seven \"LIF: [LIF]...\" error strings, all passed to the print helper 0x6393ff0c or loaded for it. Function at 0x6385cc7c (push {r4,lr}): CMP r1 with the literal 0x10002 at 0x6385cc7e (loaded at 0x6385cc7a); if equal it reads [r0+8] and calls 0x638586d8 with r0=1 when zero, then if [r4+4] (r4 is the original r0; CBZ at 0x6385cc90) is nonzero loads \"LIF: [LIF] CPU CHANGE ERROR[%d]\" (LDR 0x6385cc92, ADD 0x6385cc94, 0x63f02d20) and calls BL 0x6393ff0c at 0x6385cc9c; if not equal it loads \"CPU CHANGE COMP MESSAGE IS STRANGE[%d]\" (LDR 0x6385cc98, ADD 0x6385cc9a, 0x63f02d40) and falls into the same BL. It then frees the message with BL 0x635dd4c8 (r0=literal 0xd0552, r1=r4) at 0x6385cca4 and on nonzero result tail-calls 0x6393ff0c at 0x6385ccb4 with \"LIF: [LIF]osal free error [%d]\" (ADD 0x6385ccae, 0x63f02d72). Function at 0x6385cefc (push {r0,r1,r2,r4,r5,lr}): allocates with BL 0x635dd4ac (r0=literal 0xff0481, r2=0x80) at 0x6385cf06, fills the block (stores 2 and 1 at 0x6385cf16-0x6385cf1a, BL 0x63d13220 at 0x6385cf1c), sends with BL 0x635dd3e8 at 0x6385cf24; on send failure logs \"osal send error [%d].Cpu Switch failed[3]\" (ADD 0x6385cf30, 0x63f02d91, BL 0x6393ff0c at 0x6385cf32) and frees via 0x635dd4c8; on allocation failure logs \"osal valloc error [%d].Cpu Switch failed[3]\" (ADD 0x6385cf44, 0x63f02dc5, BL at 0x6385cf46). A sibling function at 0x6385cf60 has the same alloc/send structure (literals 0xff0481 at 0x6385cf64 and 0x6385cf82, stores of 2 at 0x6385cf74-0x6385cf7a) and loads literal-pool words at 0x6385cfc0, 0x6385cfc4 and 0x6385cfc8. Domain note: the string texts mention CPU CHANGE, Cpu Switch and osal alloc (valloc), send and free errors. In the sibling, the literal words at 0x6385cfc0, 0x6385cfc4 and 0x6385cfc8 resolve through ADD at 0x6385cf92, 0x6385cfa6 and 0x6385cfae to 0x63f02dfb (\"LIF: [LIF]osal send error [%d].Cpu Switch failed[2]\"), 0x63f02d72 (the osal free error string) and 0x63f02e2f (\"LIF: [LIF]osal valloc error [%d].Cpu Switch failed[2]\"); Phase 0 has no reference for 0x63f02dfb, 0x63f02e2f, 0x63f02d40 or 0x63f02d72. Not established: the meaning of constants 0x10002, 0xd0552, 0xff0481, or what 0x635dd4ac/0x635dd3e8/0x635dd4c8 are beyond their use as alloc/send/free-shaped calls.",
         "auto": {
           "domain": "9R"
         }
@@ -2000,8 +2000,8 @@
       {
         "tag": "STATECAC_I",
         "strings": 9,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag STATECAC_I covers nine \"[STATECAC_I]...\" strings; three are referenced by Phase 0. All three sites are in functions that load the source-path string 0x63eb3999 (\"enc/sfmc_enc_state_cacherec_i.cpp\"), a line number and the format string, store them to the stack and call the log helper 0x63d5ad58 after BL 0x639d3d68. (1) Function 0x63688238 (push.w): \"[STATECAC_I][CANNOT_QUEUE_EVENT][%s]: %s\" via LDR 0x63688274, ADD 0x63688278 -> 0x63eb39bb, line 0x48 (MOVS 0x63688270), BL 0x63d5ad58 at 0x63688286; the two %s arguments come from calls to 0x63688220 and 0x63688208 at 0x63688256 and 0x63688262. (2) Function 0x6368834e (push.w): \"[STATECAC_I][CHANGE_STATE][%s]: %s -> %s\" via LDR 0x6368839e, ADD 0x636883a4 -> 0x63eb3a1a, line 0x5b (0x6368839a), BL 0x63d5ad58 at 0x636883b0; three %s arguments built by calls 0x63688208 (0x63688370) and 0x63688220 (0x6368837a, 0x63688384). (3) Function 0x63688414 (push.w): header \"[STATECAC_I]===STATE CHART TRANSITION COVERAGE=\" via LDR 0x6368843e, ADD 0x63688444 -> 0x63eb3a5b, line 0x19b (MOVW 0x63688438), BL 0x63d5ad58 at 0x6368844a, followed by a loop starting at 0x63688450 that reads a byte table (LDRB 0x63688454) and skips when zero (CBZ 0x63688456). Domain note: the source-path text \"enc/sfmc_enc_state_cacherec_i.cpp\" and the \"STATE CHART\" header suggest an encoder-side state-chart logger; this rests on string text only. Not established: the other six strings (NO_TRANS, EXIT, ENTRY, TRANS(%-26s, %-24s), the \"=====\" footer, \"not define id = %x\") have no Phase 0 reference and were not located; the state machine's states, events and table layout; what the helpers 0x63688208/0x63688220/0x63c501f8 return.",
         "auto": {
           "domain": "9R"
         }
@@ -2495,8 +2495,8 @@
       {
         "tag": "ZDL",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag ZDL covers two strings, both loaded PIC-style and passed to the print helper 0x6393ff0c as NULL-pointer guards: \"YC: [ZDL] CamCore HeadZdlSetter is NULL\" (0x63f896a0) and \"YC: [ZDL] DFECore ImgSrswSetter is NULL\" (0x63f896c8). Sites: code at 0x63bee8bc: CBNZ r0 at 0x63bee8bc; on zero LDR 0x63bee8be, ADD 0x63bee8c0 -> 0x63f896a0, tail B.W 0x6393ff0c at 0x63bee8c2; on nonzero B.W 0x63cc993a at 0x63bee8c6. Code at 0x63bee8d0 (push {r0,r1,r2,lr}): CBNZ r0 at 0x63bee8d2; on zero LDR 0x63bee8d4, ADD 0x63bee8d6 -> 0x63f896a0, BL 0x6393ff0c at 0x63bee8d8; on nonzero it zeroes two bytes at sp+4 and sp+5 (0x63bee8e2, 0x63bee8e6) and calls 0x63cc993a with r1=sp+4 (0x63bee8ea). Code at 0x63bee8f4: CBNZ r0; on zero LDR 0x63bee8f6, ADD 0x63bee8f8 -> 0x63f896c8, tail B.W 0x6393ff0c at 0x63bee8fa; on nonzero B.W 0x63cdd10a at 0x63bee8fe. The neighbouring function at 0x63bee874 prints \"EC: PQD_ASSERT %s:%d\" with file \"PQD_YdetRegValBufWrapper.cpp\" line 0x87. Not established: what ZDL stands for, which object the r0 checks test, the setter semantics of 0x63cc993a and 0x63cdd10a, and the exact function boundaries (the three sites above are described by instruction address, not by Phase 0 function start).",
         "auto": {
           "domain": "9R"
         }
@@ -3377,8 +3377,8 @@
       {
         "tag": "end",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag \"end\" is an artifact of the bracketed word at the end of two audio strings, not a subsystem: \"[SFRS] *****SET_PATH_AUDIO Initialize [end]*****\" (0x63f622d7) and \"[SFRS] *****SET_PATH_AUDIO Finalize [end]*****\" (0x63f62330). Both are loaded PIC-style and passed to the stub log helper 0x63c154f4. Initialize string: function at 0x63a86f10 (push.w), LDR 0x63a86f4a, ADD 0x63a86f50, BL 0x63c154f4 at 0x63a86f52; this is on the branch where byte [r0+8] of the result of the virtual call at 0x63a86f28 equals 1 (CMP 0x63a86f2c), after logging \"[SFRS] ScalarInfraAudioManager::ExecSaEncodeOpenConfirmWait SFR_SA_LOAD_COMPLETE\" (0x63f62286, ADD 0x63a86f32) and calling 0x63a86ac0 and 0x63a86e8c; the other branch logs \"[SFRS] SFR_SA_ENCODE_OPEN_CONFIRM_RETRY\" (0x63f62308, ADD 0x63a86f80). Finalize string: function at 0x63a86fb0 (push {r0,r1,r2,r4,r5,lr}), LDR 0x63a86fea, ADD 0x63a86fec, BL 0x63c154f4 at 0x63a86fee, after calling 0x63d83bf0 (0x63a86fc0) and virtual calls through [[r4]+0x5c] and [[r4]+0x78]. Domain note: the string texts say SET_PATH_AUDIO, and the Initialize function also logs a ScalarInfraAudioManager string (0x63f62286), so this is audio-path code rather than an ISP item. Not established: the SFRS acronym, the object types behind r0/r4/r5, and what the callees 0x63a86ac0, 0x63a86e8c, 0x63a8d6d8 and 0x63d83bf0 do.",
         "auto": {
           "domain": "9R"
         }
