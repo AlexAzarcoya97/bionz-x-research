@@ -192,7 +192,7 @@ kind = "process"
 name = "Aligned image rectangle records"
 aliases = ["ModuleMath rectangle alignment"]
 summary = "Original integer arithmetic for aligning origins and extents in rectangle records."
-[[claim]]
+[[entity]]
 id = "img.fc-score"
 kind = "process"
 name = "FC face-score normalization"

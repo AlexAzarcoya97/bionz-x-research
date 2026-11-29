@@ -776,7 +776,7 @@
       "active_claims": [
         "C36",
         "C47",
-        "C52"
+        "C52",
         "C55"
       ],
       "inactive_claims": []
@@ -943,6 +943,9 @@
       "anchor": "imaging-pipeline.md#img-aligned-rectangles",
       "active_claims": [
         "C53"
+      ],
+      "inactive_claims": []
+    },
     "img.fc-score": {
       "area": "imaging-pipeline",
       "name": "FC face-score normalization",
@@ -2098,7 +2101,7 @@
         "C207",
         "C131",
         "C132",
-        "C133"
+        "C133",
         "C135",
         "C136",
         "C134"
@@ -13286,12 +13289,6 @@
         "kind": "claim",
         "id": "C51",
         "file": "1869-avcam-proxy-geometry-report.md",
-    "E1872": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C54",
-        "file": "1872-avcam-fc-exif-face-score-returns.md",
         "status": "verified-offline"
       },
       {
@@ -13308,17 +13305,6 @@
         "kind": "claim",
         "id": "C52",
         "file": "1870-avcam-yc-interpolated-byte-outputs.md",
-        "id": "C134",
-        "file": "1872-avcam-fc-exif-face-score-returns.md",
-        "status": "verified-offline"
-      }
-    ],
-    "E1873": [
-      {
-        "area": "imaging-pipeline",
-        "kind": "claim",
-        "id": "C55",
-        "file": "1873-avcam-yc-rounding-and-yknee-recurrence.md",
         "status": "verified-offline"
       },
       {
@@ -13335,6 +13321,43 @@
         "kind": "claim",
         "id": "C53",
         "file": "1871-avcam-aligned-rectangle-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C133",
+        "file": "1871-avcam-aligned-rectangle-records.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1872": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C54",
+        "file": "1872-avcam-fc-exif-face-score-returns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C134",
+        "file": "1872-avcam-fc-exif-face-score-returns.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1873": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C55",
+        "file": "1873-avcam-yc-rounding-and-yknee-recurrence.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C135",
         "file": "1873-avcam-yc-rounding-and-yknee-recurrence.md",
         "status": "verified-offline"
@@ -13351,8 +13374,6 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C133",
-        "file": "1871-avcam-aligned-rectangle-records.md",
         "id": "C136",
         "file": "1874-avcam-still-split-rectangle-records.md",
         "status": "verified-offline"
@@ -17126,6 +17147,9 @@
       "qemu-a6400"
     ],
     "1871-avcam-aligned-rectangle-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "1872-avcam-fc-exif-face-score-returns.md": [
       "imaging-pipeline",
       "qemu-a6400"
