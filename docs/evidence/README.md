@@ -257,6 +257,7 @@ snapshot or its recorded test count.
 | [E2009](2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md) | 2026-11-29 | Geometry pairs and signed rectangle operations |
 | [E2010](2010-avcam-signed-color-coefficient-and-paired-ratios.md) | 2026-11-29 | Signed color coefficient adjustment and paired Q13 ratios |
 | [E2115](2115-avcam-yc-shading-gains-and-unity-banks.md) | 2026-11-29 | YC shading gain, four curves and unity-bank publication |
+| [E2119](2119-avcam-active-yc-shading-bank-arithmetic.md) | 2026-11-29 | Active YC coefficient banks and saturating Q12 multiplication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
