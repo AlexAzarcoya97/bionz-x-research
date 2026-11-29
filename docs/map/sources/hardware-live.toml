@@ -33,6 +33,7 @@ records = [
   "E1882",
   "E1883",
   "E1884",
+  "E1885",
 ]
 deep_reviewed = [
   "E0068",
@@ -533,6 +534,13 @@ entities = ["dev.liro-avcam"]
 status = "verified-physical"
 text = "In MSC mode av-cam's avlog state is initialized (magic 0xB5, version 4) but disabled and empty: budget 0x64378A10 = 0, enable and level bytes 0, category mask 0 (camera-build addresses), so passive reads cannot recover av-cam log records."
 evidence = ["E1884", "E0754"]
+
+[[claim]]
+id = "C52"
+entities = ["dev.liro-avcam"]
+status = "verified-physical"
+text = "On the live camera, 12 LIRO interrupts (36 CamPig, 40, 41, 70, 73, 88, 89, 136, 143, 151, 163, 174) run only in live view and recording, 3 (42, 43, 64) only in live view and 8 (37, 44, 45, 58, 74, 75, 81, 82) only while recording; IRQ 99 rises from 60 to 238.5 Hz while recording and the frame-clock group drops from 60 to 47.7 Hz; 100 of 137 av-cam tasks stay idle in all three modes. Handlers and task entries are named in docs/avcam-map/mode-activity.tsv."
+evidence = ["E1885", "E1884"]
 
 [[hazard]]
 id = "H01"

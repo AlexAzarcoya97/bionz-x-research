@@ -402,7 +402,8 @@
         "C48",
         "C49",
         "C50",
-        "C51"
+        "C51",
+        "C52"
       ],
       "inactive_claims": []
     },
@@ -13319,6 +13320,22 @@
         "id": "C51",
         "file": "1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C52",
+        "file": "1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
+        "status": "verified-physical"
+      }
+    ],
+    "E1885": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C52",
+        "file": "1885-avcam-mode-differential-tasks-and-irqs.md",
+        "status": "verified-physical"
       }
     ],
     "E1900": [
@@ -16975,6 +16992,9 @@
       "hardware-live"
     ],
     "1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md": [
+      "hardware-live"
+    ],
+    "1885-avcam-mode-differential-tasks-and-irqs.md": [
       "hardware-live"
     ],
     "1900-avcam-uipc-queue-and-msgpump-ring.md": [
