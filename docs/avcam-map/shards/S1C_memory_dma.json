@@ -1879,7 +1879,7 @@
         "page": "0xf8bd1000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 values 0xf8bd1008 and 0xf8bd1a8a are not addresses. Their high halfword 0xf8bd is the first halfword of a 32-bit Thumb-2 ldrh.w Rt,[sp,#imm12] (e.g. 0x6371cb8e and 0x63b34466 for 0xf8bd1a8a; 0x6360f6ae for 0xf8bd1008) and the low halfword is the preceding 16-bit instruction. Whole-image little-endian word scan: 0xf8bd1a8a occurs at 0x6371cb8c, 0x6371cca8, 0x63721f8a, 0x63722096, 0x63903c00, 0x6392d09e, 0x63988964, 0x63b34464; 0xf8bd1008 at 0x6360f6ac, 0x63acb9c4, 0x63ae29bc, 0x63becee8, 0x63d2c164; three of the 0xf8bd1a8a sites are not 4-byte aligned. The two Phase 0 mmio_ref rows (functions 0x6360f574 and 0x63b342c0) are the pc-relative loads ldr r7,[pc,#0x160] at 0x63b34300 -> 0x63b34464 (inside the run 0x63b342fc..0x63b34304) and ldr r5,[pc,#0x30] at 0x6360f678 -> 0x6360f6ac; both sit in pool data decoded as code (the second in a run of ldr [pc,#k] / lsls pairs, see 0x6360f670..0x6360f686), and no use of the loaded value as a base address was found at them. Not established: any register block at 0xf8bd1000.",
         "auto": {
           "domain": "1C"
         }
@@ -1978,7 +1978,7 @@
         "page": "0xf8c03000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf8c03170 is not an address. Its high halfword 0xf8c0 starts a 32-bit Thumb-2 str.w Rt,[Rn,#imm12] and 0x3170 is the preceding halfword. The word occurs at 0x637acbf8 and unaligned at 0x63cb96f6 (whole-image scan). The ldr r7,[pc,#0xb0] at 0x637acb44 that resolves to 0x637acbf8 lies in a stretch of pool data decoded as code (0x637acb40..0x637acb46 follow the pop {r4,r5,r6,pc} at 0x637acb3e) attributed by Phase 0 to the function at 0x637acadc, whose real str.w r3,[r0,#0xb0] is at 0x637acb3a. No use of the word as an address was found at that load. Not established: any register block at 0xf8c03000.",
         "auto": {
           "domain": "1C"
         }
@@ -2302,7 +2302,7 @@
         "page": "0xf8d39000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf8d39108 is not an address. Its high halfword 0xf8d3 starts a 32-bit Thumb-2 ldr.w Rt,[Rn,#imm12] whose operand halfword is the next halfword after the word, and 0x9108 is the preceding halfword. The word occurs at 0x6371fc14 and 0x639292ac (whole-image scan). The ldr r3,[pc,#0x200] at 0x6371fa10 that resolves to 0x6371fc14 sits among pool-data halfwords (0x6371fa00..0x6371fa14) attributed by Phase 0 to the function at 0x6371f698. No use of the word as an address was found at that load. Not established: any register block at 0xf8d39000.",
         "auto": {
           "domain": "1C"
         }
@@ -2401,7 +2401,7 @@
         "page": "0xf8d4d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf8d4d110 is not an address. Its high halfword 0xf8d4 starts a 32-bit Thumb-2 ldr.w Rt,[Rn,#imm12] and 0xd110 is the preceding halfword. The word occurs at 0x635d04d0, 0x636a65ec, 0x638d4e8c, 0x63a15196, 0x63b4d8e0, 0x63b5941e, 0x63b8c518, 0x63bc143c, 0x63dbea52 (whole-image scan), several unaligned. The ldr r1,[pc,#0x148] at 0x63b8c3cc that resolves to 0x63b8c518 is in a run of ldr r1,[pc,#k] / lsls r0,r4,#2 pairs (0x63b8c3b8..0x63b8c3de) that is pool data decoded as code (the pop.w at 0x63b8c3ae precedes it), attributed by Phase 0 to the function at 0x63b8c0b4. No use of the word as an address was found at that load. Not established: any register block at 0xf8d4d000.",
         "auto": {
           "domain": "1C"
         }
@@ -2518,7 +2518,7 @@
         "page": "0xf8dc9000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 values 0xf8dc9034 and 0xf8dc9503 are not addresses. Their high halfword 0xf8dc starts a 32-bit Thumb-2 ldr.w Rt,[ip,#imm12] and the low halfword is the preceding 16-bit instruction. 0xf8dc9034 occurs at 0x638fc10c and 0xf8dc9503 at 0x63904fdc (whole-image little-endian word scan, aligned or not). The ldr r1,[pc,#0x3f0] at 0x638fbd18 and at 0x63904be8 that resolve to these words lie in pool-data runs decoded as code (0x638fbd10..0x638fbd24, 0x63904be0..0x63904bf4), attributed by Phase 0 to the functions at 0x638fba30 and 0x639049fc. No use of either word as an address was found at those loads. Not established: any register block at 0xf8dc9000.",
         "auto": {
           "domain": "1C"
         }
