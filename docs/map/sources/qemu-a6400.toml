@@ -630,6 +630,10 @@ records = [
   "E2296",
   "E2297",
   "E2298",
+  "E2299",
+  "E2300",
+  "E2301",
+  "E2302",
 ]
 
 [[entity]]
@@ -4487,6 +4491,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Both original media label callers pass the full numeric input and stock name pointer into their argument frames. The replay stops before formatting."
 evidence = ["E2298"]
+
+[[claim]]
+id = "C530"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The two original pair routines select interpolation or default shading values. Their verified routes use different ratio widths and include a direct high-column publication path."
+evidence = ["E2299"]
+
+[[claim]]
+id = "C531"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original shading-center routines read the same dimensions through byte and halfword ratio layouts, apply signed scaling and emit paired coordinates."
+evidence = ["E2300"]
+
+[[claim]]
+id = "C532"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "ShapeQsrfShd selects and scales four signed shading coefficients and writes a fifth unscaled halfword for each of four ordinary color selections."
+evidence = ["E2301"]
+
+[[claim]]
+id = "C533"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original eight-pair writer visits sixteen shading columns in order and conditionally copies sixteen raw calibration halfwords over the results."
+evidence = ["E2302"]
 
 [[frontier]]
 id = "F01"

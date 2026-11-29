@@ -955,7 +955,11 @@
         "C372",
         "C375",
         "C377",
-        "C397"
+        "C397",
+        "C412",
+        "C413",
+        "C414",
+        "C415"
       ],
       "inactive_claims": []
     },
@@ -2841,7 +2845,11 @@
         "C526",
         "C527",
         "C528",
-        "C529"
+        "C529",
+        "C530",
+        "C531",
+        "C532",
+        "C533"
       ],
       "inactive_claims": [
         "R06",
@@ -19915,6 +19923,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2299": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C412",
+        "file": "2299-avcam-yc-shading-pair-ratios-and-clamps.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C530",
+        "file": "2299-avcam-yc-shading-pair-ratios-and-clamps.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2300": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C413",
+        "file": "2300-avcam-yc-shading-center-record-layouts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C531",
+        "file": "2300-avcam-yc-shading-center-record-layouts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2301": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C414",
+        "file": "2301-avcam-yc-shading-shape-color-lanes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C532",
+        "file": "2301-avcam-yc-shading-shape-color-lanes.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2302": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C415",
+        "file": "2302-avcam-yc-shading-eight-pair-writer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C533",
+        "file": "2302-avcam-yc-shading-eight-pair-writer.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -25264,6 +25336,22 @@
       "qemu-a6400"
     ],
     "2298-avcam-normal-media-label-and-caller-operands.md": [
+      "qemu-a6400"
+    ],
+    "2299-avcam-yc-shading-pair-ratios-and-clamps.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2300-avcam-yc-shading-center-record-layouts.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2301-avcam-yc-shading-shape-color-lanes.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2302-avcam-yc-shading-eight-pair-writer.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [

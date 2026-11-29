@@ -548,6 +548,10 @@ snapshot or its recorded test count.
 | [E2296](2296-avcam-calc-coring-scalar-route-and-bounded-triples.md) | 2026-11-29 | CalcCoring scalar route and bounded triples |
 | [E2297](2297-avcam-bgm-sample-byte-spans-and-cursor-advance.md) | 2026-11-29 | Recorded-audio sample byte spans and cursor advance |
 | [E2298](2298-avcam-normal-media-label-and-caller-operands.md) | 2026-11-29 | The NORMAL media label in two original callers |
+| [E2299](2299-avcam-yc-shading-pair-ratios-and-clamps.md) | 2026-11-29 | Paired YC shading coefficients and rate scaling |
+| [E2300](2300-avcam-yc-shading-center-record-layouts.md) | 2026-11-29 | YC shading-center arithmetic in two record layouts |
+| [E2301](2301-avcam-yc-shading-shape-color-lanes.md) | 2026-11-29 | ShapeQsrfShd color selection and signed output scaling |
+| [E2302](2302-avcam-yc-shading-eight-pair-writer.md) | 2026-11-29 | Eight shading coefficient pairs and the final calibration override |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
