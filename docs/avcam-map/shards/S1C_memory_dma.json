@@ -961,7 +961,7 @@
         "page": "0xf8926000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 refs 0xf8926019 (function 0x63b265c0) and 0xf8926ac2 (function 0x63bdcec2). Phase 0 sites: 'ldr r7,[pc,#0x160]' at 0x63b2660c, reading 0x63b26770 (the function's 'pop {r3, pc}' is at 0x63b26604), and 'ldr r1,[pc,#0x3f0]' at 0x63bdcf14, reading 0x63bdd308 ('pop {r3, pc}' at 0x63bdcf08). Word 0xf8926019 (bytes 19 60 92 f8) at 0x63b26770 is 'strne r1,[r3]' followed by 'ldrb.w r3,[r2,#0x71]' at 0x63b26772, and at 0x63bd5fb0 is 'str r1,[r3]' followed by 'ldrb.w r2,[r2,#0x4a]' at 0x63bd5fb2. Word 0xf8926ac2 (bytes c2 6a 92 f8) at 0x63bdd308, 0x63be2b82 and 0x63be2bce is 'ldr r2,[r0,#0x2c]' followed by a ldrb.w (r1,[r2,#0x46] at 0x63bdd30a; r2,[r2,#0x45] at 0x63be2b84 and 0x63be2bd0). Phase 0 recorded each value as a literal load, but the 'ldr rX,[pc,#k]' site it used is a literal-pool halfword pair after the function's final return, decoded as code, and the address that ldr reads is ordinary code (the word is a 16-bit instruction, or the tail of one, followed by the first halfword 0xf892 or 0xf893 of a Thumb-2 ldrb.w). Not established: whether any real register in this page exists; only the Phase 0 refs and the occurrences listed here were examined.",
         "auto": {
           "domain": "1C"
         }
@@ -970,7 +970,7 @@
         "page": "0xf892b000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 refs 0xf892b1e0 (function 0x63bdcbe2) and 0xf892b121 (function 0x63bddd3e). Phase 0 sites: 'ldr r1,[pc,#0x3f0]' at 0x63bdcc14, reading 0x63bdd008 (the function's 'pop {r3, pc}' is at 0x63bdcc08), and 'ldr r1,[pc,#0x3f0]' at 0x63bddd70, reading 0x63bde164 ('pop {r3, pc}' at 0x63bddd66). Word 0xf892b1e0 (bytes e0 b1 92 f8) at 0x63bdcecc, 0x63bdcfac, 0x63bdd008 and 0x63bdd064 is a 'cbz r0,...' followed by a ldrb.w (r2,[r2,#0x8e] at 0x63bdcece, inside function 0x63bdcec2; r2,[r2,#0x79] at 0x63bdcfae; r2,[r2,#0x77] at 0x63bdd00a; r2,[r2,#0x75] at 0x63bdd066). Word 0xf892b121 (bytes 21 b1 92 f8) at 0x637cc034 and 0x63bde164 is 'cbz r1,...' followed by a ldrb.w (r2,[r2,#0x1ac] at 0x637cc036; r1,[r2,#0x5c9] at 0x63bde166). Phase 0 recorded each value as a literal load, but the 'ldr rX,[pc,#k]' site it used is a literal-pool halfword pair after the function's final return, decoded as code, and the address that ldr reads is ordinary code (the word is a 16-bit instruction, or the tail of one, followed by the first halfword 0xf892 or 0xf893 of a Thumb-2 ldrb.w). Not established: whether any real register in this page exists; only the Phase 0 refs and the occurrences listed here were examined.",
         "auto": {
           "domain": "1C"
         }
@@ -979,7 +979,7 @@
         "page": "0xf892d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 ref 0xf892d155 (function 0x63bd24a8). Phase 0 site: 'ldr r3,[pc,#0x298]' at 0x63bd24fc, reading 0x63bd2798; it follows 'bx lr' at 0x63bd24fa, after the function's 'b.w' at 0x63bd24c6 and its literal pool. Word 0xf892d155 (bytes 55 d1 92 f8) occurs once, at 0x63bd2798: 'bne #0x63bd2846' followed by 'ldrb.w r7,[r2,#0x21]' at 0x63bd279a. Phase 0 recorded each value as a literal load, but the 'ldr rX,[pc,#k]' site it used is a literal-pool halfword pair after the function's final return, decoded as code, and the address that ldr reads is ordinary code (the word is a 16-bit instruction, or the tail of one, followed by the first halfword 0xf892 or 0xf893 of a Thumb-2 ldrb.w). Not established: whether any real register in this page exists; only the Phase 0 refs and the occurrences listed here were examined.",
         "auto": {
           "domain": "1C"
         }
@@ -988,7 +988,7 @@
         "page": "0xf8930000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 ref 0xf8930040 (function 0x63ad5518). Phase 0 site: 'ldr r3,[pc,#0xe0]' at 0x63ad5624, reading 0x63ad5708; it follows the function's 'pop.w' at 0x63ad561c. Word 0xf8930040 (bytes 40 00 93 f8) occurs at 0x63ad56f6 and 0x63ad5708, both in the code after function 0x63ad5518 (it spans 0x63ad5518..0x63ad5660), inside the function that starts at 0x63ad5660. At 0x63ad56f6 and 0x63ad5708 the halfword 0x0040 is the tail of an 'add.w r0,r4,r0,lsl #1' (at 0x63ad56f4 and 0x63ad5706); the following ldrb.w are 'ldrb.w r3,[r3,#0x416]' at 0x63ad56f8 and 'ldrb.w r3,[r3,#0x420]' at 0x63ad570a. Phase 0 recorded each value as a literal load, but the 'ldr rX,[pc,#k]' site it used is a literal-pool halfword pair after the function's final return, decoded as code, and the address that ldr reads is ordinary code (the word is a 16-bit instruction, or the tail of one, followed by the first halfword 0xf892 or 0xf893 of a Thumb-2 ldrb.w). Not established: whether any real register in this page exists; only the Phase 0 refs and the occurrences listed here were examined.",
         "auto": {
           "domain": "1C"
         }
@@ -997,7 +997,7 @@
         "page": "0xf8931000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 ref 0xf89314b8 (function 0x63bdb29a). Phase 0 site: 'ldr r1,[pc,#0x3f0]' at 0x63bdb2cc, reading 0x63bdb6c0 (the function's 'pop {r3, pc}' is at 0x63bdb2c0). Word 0xf89314b8 (bytes b8 14 93 f8) occurs once, at 0x63bdb6c0: halfword 0x14b8 is the tail of 'ldr.w r1,[r3,#0x4b8]' at 0x63bdb6be, followed by 'ldrb.w r2,[r3,#0x4ad]' at 0x63bdb6c2, then 'bl 0x6393ff0c' at 0x63bdb6c6. Phase 0 recorded each value as a literal load, but the 'ldr rX,[pc,#k]' site it used is a literal-pool halfword pair after the function's final return, decoded as code, and the address that ldr reads is ordinary code (the word is a 16-bit instruction, or the tail of one, followed by the first halfword 0xf892 or 0xf893 of a Thumb-2 ldrb.w). Not established: whether any real register in this page exists; only the Phase 0 refs and the occurrences listed here were examined.",
         "auto": {
           "domain": "1C"
         }
