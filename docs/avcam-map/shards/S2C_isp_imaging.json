@@ -31,8 +31,8 @@
       {
         "tag": "ADJ",
         "strings": 27,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Static Thumb-2 xref in av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. Function 0x6361124c: LDR at 0x636112a6 reads literal 0x00883833 from 0x636112d0; ADD PC at 0x636112a8 forms 0x63e94adf in r0 for the AdfSenserCtrl::SetParamSetMicMode error format on the input-mode byte > 7 branch at 0x63611256. BL at 0x636112aa forwards the format to #0x63c154f4. One format located.",
         "auto": {
           "domain": "2C"
         }
@@ -103,8 +103,8 @@
       {
         "tag": "GOLFSHOT",
         "strings": 64,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Static Thumb-2 xref in av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. Function 0x638f7418: LDR at 0x638f744c reads literal 0x0061c7d2 from 0x638f7498; ADD PC at 0x638f7454 forms 0x63f13c2a in r0 for the SA_BGEST execution error format with the zero-byte branch at 0x638f744a falling through to the format load. B.W at 0x638f745c forwards the format to #0x6393ff0c. One format located.",
         "auto": {
           "domain": "2C"
         }
@@ -175,8 +175,8 @@
       {
         "tag": "STAPLE",
         "strings": 9,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Static Thumb-2 xref in av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. Function 0x637749d0: LDR at 0x637749dc reads literal 0x0077b804 from 0x63774a0c; ADD PC at 0x637749e0 forms 0x63ef01e8 in r1 for the TRK/STAPLE comp_cbfunc NULL OSAL handle format on the zero-return path after BL 0x637749d4. B.W at 0x637749e6 forwards the format to #0x63763eb4. One format located.",
         "auto": {
           "domain": "2C"
         }
