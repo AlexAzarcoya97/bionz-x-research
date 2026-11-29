@@ -205,6 +205,7 @@ records = [
   "E2107",
   "E2108",
   "E2112",
+  "E2114",
 ]
 
 [[entity]]
@@ -1540,6 +1541,13 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "The stock shading routine follows the sampled grid through gain selection and descending thresholds to one of fourteen levels. The replay checks its active and inactive returns and each admitted output destination."
 evidence = ["E2112"]
+
+[[claim]]
+id = "C227"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The two native builders produce eight- and seven-byte color coefficient records. One has complete signed interpolation and clearing rules. The seven-byte builder retains an unverified selector branch."
+evidence = ["E2114"]
 
 [[frontier]]
 id = "F01"
