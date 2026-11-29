@@ -216,6 +216,7 @@ records = [
   "E0783",
   "E0784",
   "E1975",
+  "E1979",
   "E1980",
   "E2030",
   "E2075",
@@ -5273,6 +5274,13 @@ text = "After DMP the full-option a7 III boot is idle; the wait is suspected to 
 evidence = ["E0790"]
 superseded_by = "C917"
 note = "E0792: the guest is not waiting; without sub-micro frames av-cam logs OFF_BY_KEY and suspends. The suspicion about the sub-micro power state was right."
+
+[[claim]]
+id = "C1979"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, all 209 SFRS-tagged strings (0x63f76bc3..0x63f7bf96) resolve to real LDR Rd,[pc,#imm] + ADD Rd,pc loads: 225 sites in 98 functions (222 sites in 95 indexed extents plus 3 at the true entries 0x63a8eacc/0x63a8f024/0x63a95fdc), all passed as the r0 format to the no-op sink 0x63c26e94. The strings cover the UPM/DFS state machine, ScalarInfraFuncCmdJpeg/LiveView, PathCmd/SET_PATH, ScalarInfraAudioManager and AudioSequence, EFFECTMOVIEREC, MOTIONSHOTVIDEO, SUPERSTABLEMOVIE, PIN/Async and SA_CALC. The index has 106 SFRS string_ref rows in 62 functions covering 102 strings: 104 via=base rows are genuine, while the two via=direct rows 0x63aa1424/0x63aa14a4 -> 0x63f76e12 are interior-pointer 'ETRY' data references to 0x63ac7970/0x63aca81c, not format consumers; the index misses 107 strings and 36 consumer functions."
+evidence = ["E1979"]
 
 [[claim]]
 id = "C917"

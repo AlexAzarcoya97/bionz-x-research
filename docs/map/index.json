@@ -3052,6 +3052,7 @@
         "C604",
         "C606",
         "C607",
+        "C1979",
         "C7000",
         "C6000",
         "C7001",
@@ -16382,6 +16383,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1979": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1979",
+        "file": "1979-avcam-s2d-sfrs-consumers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1981": [
       {
         "area": "qemu-a6400",
@@ -26849,6 +26859,9 @@
       "qemu-a6400"
     ],
     "1975-avcam-2e-sndrmc-decoder-command-loggers-and-pcm-rp-queue.md": [
+      "qemu-a6400"
+    ],
+    "1979-avcam-s2d-sfrs-consumers.md": [
       "qemu-a6400"
     ],
     "1980-avcam-2e-audioip-abb-rsw-routing-switch-page.md": [
