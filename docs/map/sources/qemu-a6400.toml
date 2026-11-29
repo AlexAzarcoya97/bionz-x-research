@@ -685,6 +685,10 @@ records = [
   "E2333",
   "E2334",
   "E2335",
+  "E2336",
+  "E2337",
+  "E2338",
+  "E2339",
 ]
 
 [[entity]]
@@ -4841,6 +4845,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original YDET helpers select the extent shift, align the width and place its origin in ordinary software records before device logic."
 evidence = ["E2335"]
+
+[[claim]]
+id = "C567"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original numerical routines compute capture exposure corrections and calibration outputs with the stock logarithm."
+evidence = ["E2336"]
+
+[[claim]]
+id = "C568"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original EC worker conditionally upper-clamps a seven-by-nine exposure coefficient grid."
+evidence = ["E2337"]
+
+[[claim]]
+id = "C569"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original YDET software windows publish aligned area or dual-window shifts before later consumers."
+evidence = ["E2338"]
+
+[[claim]]
+id = "C570"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YC numerical route scales gains and publishes narrowed coefficients."
+evidence = ["E2339"]
 
 [[frontier]]
 id = "F01"
