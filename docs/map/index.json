@@ -772,7 +772,8 @@
         "C271",
         "C273",
         "C274",
-        "C275"
+        "C275",
+        "C277"
       ],
       "inactive_claims": []
     },
@@ -912,7 +913,8 @@
         "C261",
         "C264",
         "C267",
-        "C270"
+        "C270",
+        "C278"
       ],
       "inactive_claims": []
     },
@@ -2551,7 +2553,9 @@
         "C391",
         "C392",
         "C393",
-        "C394"
+        "C394",
+        "C395",
+        "C396"
       ],
       "inactive_claims": [
         "R06",
@@ -17681,6 +17685,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2164": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C277",
+        "file": "2164-avcam-color-grid-center-projection-and-first-sample.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C395",
+        "file": "2164-avcam-color-grid-center-projection-and-first-sample.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2165": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C278",
+        "file": "2165-avcam-optical-reference-scaling-and-caller-use.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C396",
+        "file": "2165-avcam-optical-reference-scaling-and-caller-use.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -22407,6 +22443,14 @@
       "qemu-a6400"
     ],
     "2163-avcam-subject-framing-coordinates-count-and-drt-reports.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2164-avcam-color-grid-center-projection-and-first-sample.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2165-avcam-optical-reference-scaling-and-caller-use.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

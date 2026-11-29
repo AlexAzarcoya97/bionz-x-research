@@ -243,6 +243,8 @@ records = [
   "E2161",
   "E2162",
   "E2163",
+  "E2164",
+  "E2165",
 ]
 
 [[entity]]
@@ -1844,6 +1846,20 @@ entities = ["img.fc-attributes"]
 status = "verified-offline"
 text = "All four original subject-framing reports return through the selected mask or formatter path. The frame and count windows supply original numerical results and the face window uses staged coordinates."
 evidence = ["E2163"]
+
+[[claim]]
+id = "C277"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Two original paths in the grid caller project nine center pairs and two lengths or form a first sample from a coordinate and half the grid height. Both stop at the bounded continuation."
+evidence = ["E2164"]
+
+[[claim]]
+id = "C278"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "An optical numerical window scales a prepared provider value. The measured bounds and the original call sites establish the extent of the local result."
+evidence = ["E2165"]
 
 [[frontier]]
 id = "F01"

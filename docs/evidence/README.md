@@ -411,6 +411,8 @@ snapshot or its recorded test count.
 | [E2161](2161-avcam-color-grid-single-cell-and-rectangle-sampling.md) | 2026-11-29 | Original packed photographic grid sampling |
 | [E2162](2162-avcam-color-grid-dimension-and-class-presets.md) | 2026-11-29 | Color-grid size and class presets |
 | [E2163](2163-avcam-subject-framing-coordinates-count-and-drt-reports.md) | 2026-11-29 | Subject-framing coordinates, count and four original DRT reports |
+| [E2164](2164-avcam-color-grid-center-projection-and-first-sample.md) | 2026-11-29 | Photographic grid parameter preparation and first sample |
+| [E2165](2165-avcam-optical-reference-scaling-and-caller-use.md) | 2026-11-29 | Focal-record scaling and two halfword publications |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
