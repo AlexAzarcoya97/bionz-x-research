@@ -786,6 +786,21 @@
       ],
       "inactive_claims": []
     },
+    "img.exposure-arithmetic": {
+      "area": "imaging-pipeline",
+      "name": "Exposure blending and fixed-point coefficient arithmetic",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "CapRawDSLR",
+        "exposure smoothing"
+      ],
+      "anchor": "imaging-pipeline.md#img-exposure-arithmetic",
+      "active_claims": [
+        "C236"
+      ],
+      "inactive_claims": []
+    },
     "img.yc-parameters": {
       "area": "imaging-pipeline",
       "name": "YC color parameter interpolation",
@@ -2299,7 +2314,8 @@
         "C238",
         "C239",
         "C240",
-        "C241"
+        "C241",
+        "C354"
       ],
       "inactive_claims": [
         "R06",
@@ -15418,6 +15434,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2123": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C236",
+        "file": "2123-avcam-photographic-coefficient-difference-classification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C354",
+        "file": "2123-avcam-photographic-coefficient-difference-classification.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -19597,6 +19629,10 @@
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "2123-avcam-photographic-coefficient-difference-classification.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

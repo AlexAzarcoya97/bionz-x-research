@@ -339,6 +339,7 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2123",
 ]
 
 [[entity]]
@@ -2180,6 +2181,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C354"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original numerical selector compares log-scaled channel differences with table thresholds. The measured selector and open alternatives determine the credited scope."
+evidence = ["E2123"]
 
 [[frontier]]
 id = "F01"

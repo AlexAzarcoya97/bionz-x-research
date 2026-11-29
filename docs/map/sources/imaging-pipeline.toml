@@ -157,6 +157,7 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2123",
 ]
 
 [[entity]]
@@ -178,6 +179,13 @@ kind = "process"
 name = "YDET luminance histogram"
 aliases = ["YDET/EC_YDET.cpp"]
 summary = "Normalization of 40 luminance counts, conversion to 32 byte bins, and table-directed rebinning."
+
+[[entity]]
+id = "img.exposure-arithmetic"
+kind = "process"
+name = "Exposure blending and fixed-point coefficient arithmetic"
+aliases = ["CapRawDSLR", "exposure smoothing"]
+summary = "Local scalar arithmetic for a capture-exposure blend and a fixed-point coefficient multiplier."
 
 [[entity]]
 id = "img.yc-parameters"
@@ -1149,6 +1157,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C236"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The original numerical selector compares log-scaled channel differences with table thresholds. The measured selector and open alternatives determine the credited scope."
+evidence = ["E2123"]
 
 [[frontier]]
 id = "F01"
