@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E2030](2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | Shard 2E: AudioIp configuration writer `0x639e4e44` read in full: it builds a 9-word record and writes about 150 registers of page `0xF3422000` (two signed coefficient banks, byte-lane groups, `+0x000 = 0x83`); with `0x639e54ce`, 2 functions `DECOMPILED`; page stays `LOCATED` |
 | [E1980](1980-avcam-2e-audioip-abb-rsw-routing-switch-page.md) | 2026-11-29 | Shard 2E: AudioIp page `0xF3428000` is the ABB `RSW` routing switch: 27 one-hot output selects (`+0x800..+0x868`) checked against a per-output guard table, control fields written through per-register stubs and a `0x63d635xx` API, and two presets applied by `EXEC_SET_RSW_CONFIG`; page `DECOMPILED`, 4 functions `DECOMPILED` |
 | [E2113](2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Batch 2: complete local contracts of 254 more leaf functions with the E1966 tool and rules (ledger now 454 rows) |
 | [E1975](1975-avcam-2e-sndrmc-decoder-command-loggers-and-pcm-rp-queue.md) | 2026-11-29 | Shard 2E: the six `[SndRMC]` functions are SFMC decoder command loggers (`AUDIO_DEC_STOP_DECODE`, `SET_AUGI`, `SET_ES_WP`, `VIDEO_DEC_STOP`, `VIDEO_DEC_CLOSE`) with their argument-record offsets, plus `AUDIO_DEC_SET_PCM_RP`, which drains a 46-entry `{vfc, pcm_read_address}` ring and sends a 16-byte message; 5 functions `DECOMPILED`, 3 `LOCATED` |
@@ -50,6 +51,12 @@ snapshot or its recorded test count.
 | [E1990](1990-avcam-lens-metadata-classification-and-focal-pair.md) | 2026-11-29 | Lens metadata getters, classification and rounded focal pair |
 | [E1991](1991-avcam-color-correction-average-and-gain-lanes.md) | 2026-11-29 | Color-correction coefficient averages, ratios and gains |
 | [E1992](1992-avcam-capture-metadata-and-exposure-reference-fields.md) | 2026-11-29 | Capture metadata record and paired exposure fields |
+| [E1993](1993-avcam-lens-record-flags-and-selectors.md) | 2026-11-29 | Lens record flags and table selectors |
+| [E1994](1994-avcam-lens-record-identity-and-fields.md) | 2026-11-29 | Lens record identity and numeric fields |
+| [E1995](1995-avcam-lens-record-tail-flags.md) | 2026-11-29 | Five flags in the collected lens record |
+| [E1996](1996-avcam-panorama-overlap-edge-reuse-and-q15.md) | 2026-11-29 | Panorama interval overlap, edge reuse and Q15 packing |
+| [E1997](1997-avcam-capture-exposure-split-and-residual.md) | 2026-11-29 | Capture exposure components and signed residual |
+| [E1998](1998-avcam-astra-output-size-and-geometry-transfer.md) | 2026-11-29 | Astra output size and geometry transfer |
 | [E1969](1969-avcam-glee-reg-pnlevf-sio-tag-replay.md) | 2026-11-29 | glee_reg register dump, PNLEVF test dispatcher and SIO request submit: tag replay |
 | [E1968](1968-avcam-restart-release-idt-setaf-sync-tags.md) | 2026-11-29 | RESTART name mapper, gated Release print and idt_SetAF_sync validator |
 | [E1967](1967-avcam-sfr-rc-sdf-diagnostic-contracts.md) | 2026-11-29 | SFRa error helper, RC request-bit overlap logs, SDF message log and SFR not-ready check |
@@ -237,6 +244,12 @@ snapshot or its recorded test count.
 | [E1802](1802-avcam-view-angle-lookup.md) | 2026-11-29 | Three original caller routes select view-angle geometry keys, with observation ending at the provider. |
 | [E1801](1801-avcam-subject-frame-and-stability-count.md) | 2026-11-29 | The DRT fallback halves two unsigned fields and supplies two 24s. CompFace reports a wrapping count when it is within the inclusive limit. |
 | [E1800](1800-avcam-frame-record-diagnostics.md) | 2026-11-29 | Six frame-report tags identify the stock field order and width, including two encoder frame-rate sites and an aligned 64-bit frame-count argument. |
+| [E1999](1999-avcam-lens-calibration-halfwords-and-record-selector.md) | 2026-11-29 | Two lens calibration halfwords and their record selector |
+| [E2000](2000-avcam-capture-exposure-reference-predicate.md) | 2026-11-29 | Capture exposure reference predicate |
+| [E2002](2002-avcam-photo-geometry-selection-scaling-and-clipping.md) | 2026-11-29 | Photo geometry selection, scaling and clipping |
+| [E2003](2003-avcam-panorama-row-overlap-and-allowance.md) | 2026-11-29 | Panorama row overlap and allowance |
+| [E2004](2004-avcam-colour-matrix-derived-gains.md) | 2026-11-29 | Three gains derived from a color matrix |
+| [E2001](2001-avcam-panorama-callback-registration-and-consumers.md) | 2026-11-29 | Panorama callback arguments and saved-result consumers |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
