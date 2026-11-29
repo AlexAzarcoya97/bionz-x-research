@@ -291,6 +291,7 @@ snapshot or its recorded test count.
 | [E2044](2044-avcam-panorama-adjacent-row-endpoints.md) | 2026-11-29 | Panorama adjacent-row endpoint adjustment |
 | [E2045](2045-avcam-photographic-color-setting-reports.md) | 2026-11-29 | Four standalone photographic color setting reports |
 | [E2046](2046-avcam-photographic-scene-selection-reports.md) | 2026-11-29 | Photographic scene-selection diagnostic text |
+| [E2047](2047-avcam-dynamic-range-and-noise-reduction-setting-records.md) | 2026-11-29 | Dynamic-range and noise-reduction setting records |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
