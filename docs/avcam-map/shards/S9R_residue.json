@@ -2621,8 +2621,8 @@
       {
         "tag": "af_range_limit_drive_near",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40da 0x63bd9be8 compares s8 [0x644081c0] and s8 message+0x08 with marker one. Equality branches to 0x63bd9bf8; mismatch reaches the original logger with format 0x63f8186c. 0x40da 0x63bd9c00 compares s8 [0x644081c1] and s8 message+0x09 with marker one. Equality branches to 0x63bd9c14; mismatch reaches the original logger with format 0x63f8186c. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40da 0x63bd9be8 compares s8 [0x644081c0] and s8 message+0x08 with marker one. Equality branches to 0x63bd9bf8; mismatch reaches the original logger with format 0x63f8186c. 0x40da 0x63bd9c00 compares s8 [0x644081c1] and s8 message+0x09 with marker one. Equality branches to 0x63bd9c14; mismatch reaches the original logger with format 0x63f8186c. The probe stops before executing the common logger. (E0780) The quiet writer stores bytes +8/+9 and increments adjacent byte 0x644081c2 modulo 256. Both first-report sites use the same format with sign-extended byte arguments. The second can report first only when the first lane equals its request. Each path executes the stock formatter to the first consumer boundary. (E2105)",
         "auto": {
           "domain": "9R"
         }
@@ -4457,8 +4457,8 @@
       {
         "tag": "set_af_range_limit",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40d9 0x63bd9bb0 compares u32 [0x644081bc] and u8 message+0x08 with marker one. Equality branches to 0x63bd9bc4; mismatch reaches the original logger with format 0x63f8182d. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40d9 0x63bd9bb0 compares u32 [0x644081bc] and u8 message+0x08 with marker one. Equality branches to 0x63bd9bc4; mismatch reaches the original logger with format 0x63f8182d. The probe stops before executing the common logger. (E0780) The original leaf writer zero-extends request byte +8 into word 0x644081bc. At direct marker one the complete word is compared with the unsigned byte, and the original terminal diagnostic text is verified before its first consumer. (E2105)",
         "auto": {
           "domain": "9R"
         }
@@ -4475,8 +4475,8 @@
       {
         "tag": "set_focal_plane_phase_detection",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "Single original format. With marker 1, 0x63bd9b7c compares the complete saved word at context+0x578 and zero-extended byte at request+8. Equality reaches 0x63bd9b90; mismatch stops at the original logger reached by tail branch 0x63bd9b8c with format 0x63f817e1, checker name and raw current/requested words. (E1943) FOPD gate (E9105)",
+        "state": "SPEC_READY",
+        "notes": "Single original format. With marker 1, 0x63bd9b7c compares the complete saved word at context+0x578 and zero-extended byte at request+8. Equality reaches 0x63bd9b90; mismatch stops at the original logger reached by tail branch 0x63bd9b8c with format 0x63f817e1, checker name and raw current/requested words. (E1943) FOPD gate (E9105) The original leaf writer zero-extends request byte +8 into word 0x644081b8. At direct marker one the complete word is compared with the unsigned byte, and the original terminal diagnostic text is verified before its first consumer. (E2105)",
         "auto": {
           "domain": "9R"
         }
