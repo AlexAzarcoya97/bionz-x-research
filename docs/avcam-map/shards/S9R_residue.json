@@ -47,8 +47,8 @@
       {
         "tag": "AED",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Two calcScalingRegion formats reach the original report boundary after the wrapped halfword sign tests or the zero staged priority byte. The third AED format remains outside this evidence. (E1879)",
         "auto": {
           "domain": "9R"
         }
@@ -1748,8 +1748,8 @@
       {
         "tag": "Panorama",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Three staged conditions gate a pre-report call with 150. The separate following original window supplies the sole CAPTURE_START format at 0x63f0a888. (E1878)",
         "auto": {
           "domain": "9R"
         }
@@ -2405,8 +2405,8 @@
       {
         "tag": "UpdateSweepCanvas",
         "strings": 8,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Eight original sweep-canvas formats and their operands are verified. The end report forwards the first nonzero status. A separate report latches a nonzero status only when its earlier word is zero. (E1878)",
         "auto": {
           "domain": "9R"
         }
@@ -2819,8 +2819,8 @@
       {
         "tag": "calcScalingRegion",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Original slices verify both format addresses and report operands. One site uses sign tests on low-16-bit coordinate sums. The other checks the copied priority byte. The priority producer's return domain and reporter execution remain open. (E1879)",
         "auto": {
           "domain": "9R"
         }
@@ -4115,8 +4115,8 @@
       {
         "tag": "panoramaSRotateLeftStitchImage",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "The original PC-relative pair resolves the sole end-report format at 0x63f09b78. The report forwards the full incoming r5 word. Its producer remains open. (E1878)",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56196,
-    "located": 89,
-    "decompiled": 433,
-    "spec_ready": 64,
+    "unmapped": 56179,
+    "located": 86,
+    "decompiled": 437,
+    "spec_ready": 80,
     "entry_points": []
   },
   "notes": [
