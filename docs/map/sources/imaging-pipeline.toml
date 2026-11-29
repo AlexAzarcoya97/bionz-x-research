@@ -151,6 +151,7 @@ records = [
   "E2004",
   "E1998",
   "E2001",
+  "E2037",
 ]
 
 [[entity]]
@@ -1101,6 +1102,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C150"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The original panorama extent function rounds each row position to the nearest integer with ties away from zero. A separate native loop compacts inclusive ranges of four-word records."
+evidence = ["E2037"]
 
 [[frontier]]
 id = "F01"

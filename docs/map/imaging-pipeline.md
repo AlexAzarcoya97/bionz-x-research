@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 165 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 166 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -247,6 +247,7 @@ Current knowledge:
 - **C109** `OFFLINE` Four panorama geometry routines check interval overlap, reuse an edge coordinate and pack fixed-point scalar and batch outputs. The evidence covers 128 bounded native returns. ([E1996](../evidence/1996-avcam-panorama-overlap-edge-reuse-and-q15.md))
 - **C116** `OFFLINE` Two original panorama routines adjust a pair of halfword endpoints by upward-rounded half overlap. The second subtracts a halfword allowance before deciding whether to adjust. ([E2003](../evidence/2003-avcam-panorama-row-overlap-and-allowance.md))
 - **C114** `OFFLINE` Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch. ([E2001](../evidence/2001-avcam-panorama-callback-registration-and-consumers.md))
+- **C150** `OFFLINE` The original panorama extent function rounds each row position to the nearest integer with ties away from zero. A separate native loop compacts inclusive ranges of four-word records. ([E2037](../evidence/2037-avcam-panorama-vertical-extent-and-four-word-records.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -405,7 +406,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (165 files)
+## Record index (166 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -575,4 +576,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2002](../evidence/2002-avcam-photo-geometry-selection-scaling-and-clipping.md) |  | Photo geometry selection, scaling and clipping |  | The stock ILCE-6400 v2.00 ORIL image contains 16,674,456 bytes at `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index places these three exact Thumb en / Place the accompanying scripts together under `PACKET`. Run from the repository root with Python, Unicorn 2.1.4 and Capstone 5.0.7. Supply two local original extractions and the corrected SQLite index. Membership default |
 | [E2003](../evidence/2003-avcam-panorama-row-overlap-and-allowance.md) |  | Panorama row overlap and allowance |  | The corrected index assigns both exact prologues to S9R. The membership audit checked merged main `dbc5b7e5`, #412, #419 and #421, including the merged exact leaf ledger. E1996 references `0x63d2a1a2` only as the exclusi / Place the two scripts together under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the image-matched corrected index. Optional revisions after the index add local overlap checks. |
 | [E2004](../evidence/2004-avcam-colour-matrix-derived-gains.md) |  | Three gains derived from a color matrix |  | owned by `0x63ae8b02`. The corrected index lists one 310-byte S9R / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock |
+| [E2037](../evidence/2037-avcam-panorama-vertical-extent-and-four-word-records.md) |  | Panorama vertical extent and four-word records |  | Copy both scripts under `PACKET`. From the repository root, provide the corrected SQLite index and two stock extractions. Use Unicorn 2.1.4 and Capstone 5.0.7. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
