@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2117",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C348"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S1 key, Enter key and housing have independent saved fields. On a difference the original local diagnostic prints the signed saved word and requested byte. Both key values persist in either write order."
+evidence = ["E2117"]
 
 [[frontier]]
 id = "F01"
