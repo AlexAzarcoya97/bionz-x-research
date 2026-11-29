@@ -776,7 +776,9 @@
       "active_claims": [
         "C36",
         "C47",
-        "C52"
+        "C52",
+        "C57",
+        "C59"
       ],
       "inactive_claims": []
     },
@@ -939,7 +941,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-aligned-rectangles",
       "active_claims": [
-        "C53"
+        "C53",
+        "C58"
       ],
       "inactive_claims": []
     },
@@ -2084,7 +2087,10 @@
         "C207",
         "C131",
         "C132",
-        "C133"
+        "C133",
+        "C137",
+        "C138",
+        "C139"
       ],
       "inactive_claims": [
         "R06",
@@ -13311,6 +13317,54 @@
         "status": "verified-offline"
       }
     ],
+    "E1875": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C57",
+        "file": "1875-avcam-yc-coefficient-banks-and-shading-gain.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C137",
+        "file": "1875-avcam-yc-coefficient-banks-and-shading-gain.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1876": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C58",
+        "file": "1876-avcam-copy-rectangle-extent-fields.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C138",
+        "file": "1876-avcam-copy-rectangle-extent-fields.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1877": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C59",
+        "file": "1877-avcam-movie-yc-two-knot-coefficient.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C139",
+        "file": "1877-avcam-movie-yc-two-knot-coefficient.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1880": [
       {
         "area": "hardware-live",
@@ -17079,6 +17133,18 @@
       "qemu-a6400"
     ],
     "1871-avcam-aligned-rectangle-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1875-avcam-yc-coefficient-banks-and-shading-gain.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1876-avcam-copy-rectangle-extent-fields.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1877-avcam-movie-yc-two-knot-coefficient.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
