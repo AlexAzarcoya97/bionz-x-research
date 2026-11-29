@@ -1307,8 +1307,8 @@
       {
         "tag": "OUT",
         "strings": 11,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The 11 \"[OUT]\" strings are the name fields of consecutive 24-byte entries in a data table at 0x6450d1a4 to 0x6450d294 (name pointers at 0x6450d1a4 + 24*i; 0x6450d1a4 \"[OUT]SetOutput\", 0x6450d1bc \"[OUT]SetOutputContinue2\", ... 0x6450d294 \"[OUT]SetAdjI2sMute\"; the same 24-byte layout continues on both sides: the entry before, 0x6450d18c, has name \"[PRC]GetProispStreaming\", and the entry after, 0x6450d2ac, has name \"[ IN]SetInput\"). Each entry holds, at +4, a Thumb function pointer (0x6360c925 for SetOutput, 0x6360c8e9, 0x6360c89d, 0x6360c839, 0x6360c9a5, 0x6360ca25, 0x6360caa5, 0x6360cb21, 0x6360cba1, 0x6360cc21, 0x6360cca1 in order) whose cleared-bit-0 address is a Phase 0 function start; at +8 the word 0x63ed8aa6; at +12 a usage string (e.g. \" - arg1:OutType [0:Off,\\t1:Sp, 2:Line, 4:Hp 16:Hdmi]\" for SetOutput). The handler words sit at 0x6450d1a8 + 24*i (a byte-wise search of the whole image at any alignment for the words 0x6360c925 and 0x6360c8e9 found only 0x6450d1a8 and 0x6450d1c0). No word equal to 0x6450d1a4 or 0x6450d1a8 was found by that same whole-image byte-wise search, so the code that walks the table is not located. Domain note: names and usage strings refer to audio output (Sp, Line, Hp, Hdmi, jack, I2S mute), not ISP. Not established: the table's reader, the meaning of the +8 and +20 fields, handler bodies, and any xref from code.",
         "auto": {
           "domain": "9R"
         }
@@ -1928,8 +1928,8 @@
       {
         "tag": "SCALAR_INFRA-NOF",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x63a8c058 (Phase 0 size 62). Three indirect calls (BLX r3 at 0x63a8c05e, 0x63a8c068, 0x63a8c072; the latter two through [r4] vtable slots +0x20 and +0x18) leave results in r6, r5 and r0. MOV at 0x63a8c074/0x63a8c076/0x63a8c078 place them in r1, r2, r3. LDR at 0x63a8c07a reads the literal at 0x63a8c090 (0x004d8191); ADD at 0x63a8c07c adds PC (0x63a8c080), giving 0x63f64211 (\"[SCALAR_INFRA-NOF] cid:%x,mid:%x,src:%x\"). BL at 0x63a8c07e calls 0x63c154f4 (stub log helper). It then calls [r4]+0x14 (LDR 0x63a8c086, BLX 0x63a8c088) and returns 0 (0x63a8c08a). Phase 0 shows no direct BL edge to 0x63a8c058. Not established: which of the three calls yields cid, mid or src, the class of r4, the caller or registration of 0x63a8c058, and the meaning of the NOF suffix.",
         "auto": {
           "domain": "9R"
         }
@@ -3107,8 +3107,8 @@
       {
         "tag": "ddl_jpeg_analyze_stream_info",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x639f5ab4 (Phase 0 size 284). It builds a request on the stack, then BL at 0x639f5b6c calls 0x63d67732 with r0=r4, r1=sp+4, r2=0x64. MOV r2,r0 at 0x639f5b70 keeps the return value and CBZ at 0x639f5b72 skips the error report when it is zero. On nonzero, LDR 0x639f5b74 (literal 0x639f5bb8) plus ADD 0x639f5b78 resolve r0 to 0x63f5853b (\"[%s][ddl_jpeg_analyze_stream_info] NG. jpegErr : 0x%x\"); LDR 0x639f5b76 (literal 0x639f5bbc) plus ADD 0x639f5b7a resolve r1 to 0x63f5a85c (\"jpeg_debug_decode\"). B at 0x639f5b7c goes to 0x639f5b92, a BL to 0x63c154f4 (stub log helper), with r2 = the nonzero return value, then B 0x639f5b96 to the epilogue at 0x639f5ba4. If the first call returns zero, BL 0x63d67786 at 0x639f5b82 follows with the same pattern and the string \"[%s][ddl_jpeg_decode] NG. jpegErr : 0x%x\" at 0x63f58571. Phase 0 lists 11 BL edges into 0x639f5ab4 (site 0x639f614a in function 0x639f6108, and ten sites from 0x63d67cca to 0x63d67d6c in ten distinct Phase 0 caller functions, 0x63d67cc0 to 0x63d67d62). Not established: what 0x63d67732 computes, the layout of the stack request, and the callers' roles.",
         "auto": {
           "domain": "9R"
         }
@@ -5402,8 +5402,8 @@
       {
         "tag": "usec",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x638ea57a (Phase 0 size 184, starts right after the previous function ends). It loads r4 from [r3,r2] (0x638ea57e), then three print sites each call the register-dump print helper 0x6393ff0c: LDR 0x638ea5a8 (literal 0x638ea608) plus ADD 0x638ea5aa resolve r0 to 0x63f12344 (\"FW: SyncProcMargin[usec] HS0:%u HS1:%u HS2:%u HS3@CPU2:%u HS0:%u HS1:%u HS2:%u HS3@CPU1:%u\"), BL at 0x638ea5ac; LDR 0x638ea5da (literal 0x638ea60c) plus ADD 0x638ea5dc resolve r0 to 0x63f1239f (\"...HS3@startIDT:%u ... HS3@startRCH:%u\"), BL at 0x638ea5de; LDR 0x638ea5f0 (literal 0x638ea610) plus ADD 0x638ea5f6 resolve r0 to 0x63f12402 (\"FW: SyncProcMargin[usec] VDDrive:%u VDSequence:%u VDPost:%u EC_VD_Post:%u\"), BL at 0x638ea5f8. Each printed argument is a word at an r4 offset (0x00 to 0x4c) shifted right by 1 with LSRS (e.g. 0x638ea586, 0x638ea5ea). The Phase 0 string_ref table lists only 0x63f1239f for this function; the other two strings are resolved here by the loads above. Phase 0 shows no direct BL edge to 0x638ea57a. Not established: what r4 points to, why values are halved, the unit conversion, the caller, and what HS0..HS3 or VD denote.",
         "auto": {
           "domain": "9R"
         }
