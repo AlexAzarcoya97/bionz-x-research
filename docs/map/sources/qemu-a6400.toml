@@ -588,6 +588,7 @@ records = [
   "E2262",
   "E2264",
   "E2265",
+  "E2267",
 ]
 
 [[entity]]
@@ -4151,6 +4152,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The still-image preparation path rounds a size down to a positive block unit and publishes two words in a twelve-byte indexed record."
 evidence = ["E2265"]
+
+[[claim]]
+id = "C498"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The spatial geometry calculation selects a count and a fixed-point ratio for each axis of an image. Its local ratio helper chooses whole-unit or fractional precision."
+evidence = ["E2267"]
 
 [[frontier]]
 id = "F01"
