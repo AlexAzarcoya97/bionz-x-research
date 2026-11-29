@@ -725,6 +725,7 @@ records = [
   "E2359",
   "E2360",
   "E2361",
+  "E2362",
 ]
 
 [[entity]]
@@ -5086,6 +5087,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original color calibration paths verify level selection and two complete local reciprocal and signed comparison calculations."
 evidence = ["E2361"]
+id = "C593"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A read-only merge audit restores 45 distinct S9R function credits omitted from the batch-13 aggregate after excluding two exact-address duplicates. The fixed inventory and existing evidence are preserved."
+evidence = ["E2362"]
 
 [[frontier]]
 id = "F01"
