@@ -1511,7 +1511,8 @@
       "anchor": "imaging-pipeline.md#img-s2c-mif-and-pqd-overlay",
       "active_claims": [
         "C5000",
-        "C5001"
+        "C5001",
+        "C5002"
       ],
       "inactive_claims": []
     },
@@ -21640,6 +21641,15 @@
         "status": "verified-offline"
       }
     ],
+    "E5002": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5002",
+        "file": "5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
     "E6000": [
       {
         "area": "qemu-a6400",
@@ -27479,6 +27489,9 @@
       "imaging-pipeline"
     ],
     "5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
