@@ -617,6 +617,7 @@ records = [
   "E2278",
   "E2279",
   "E2280",
+  "E2281",
 ]
 
 [[entity]]
@@ -4383,6 +4384,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The packed color interpolator independently resolves each 16-bit lane, including equal and reversed endpoints, extrapolation, round control and wrapped arithmetic."
 evidence = ["E2280"]
+
+[[claim]]
+id = "C512"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The two uppercase ASTRA reports independently select a crop value or the processing-flow label. The stock formatter reproduces both complete strings on the a6400."
+evidence = ["E2281"]
 
 [[frontier]]
 id = "F01"

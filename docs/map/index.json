@@ -1036,7 +1036,8 @@
         "C378",
         "C380",
         "C382",
-        "C388"
+        "C388",
+        "C394"
       ],
       "inactive_claims": []
     },
@@ -2820,7 +2821,8 @@
         "C508",
         "C509",
         "C510",
-        "C511"
+        "C511",
+        "C512"
       ],
       "inactive_claims": [
         "R06",
@@ -19696,6 +19698,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2281": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C394",
+        "file": "2281-avcam-astra-crop-selector-and-flow-label.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C512",
+        "file": "2281-avcam-astra-crop-selector-and-flow-label.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -25016,6 +25034,10 @@
       "qemu-a6400"
     ],
     "2280-avcam-complete-packed-color-endpoint-pairs.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2281-avcam-astra-crop-selector-and-flow-label.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
