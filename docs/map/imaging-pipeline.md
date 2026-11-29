@@ -4,8 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 95 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
-- **Deep review:** 0 of 79 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 98 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -95,30 +94,6 @@ Current knowledge:
 - **C36** `OFFLINE` The YC color parameter path brackets a key against monotonic unsigned halfword knots. Exact equality selects different adjacent intervals in ascending and descending tables. The 79 complete original calls check endpoint preservation, both interior modes and ordered stores. ([E1840](../evidence/1840-avcam-yc-color-interpolation-bracket.md))
 - **C47** `OFFLINE` Three routines compose calibrated gains, rescale a four-factor product, and apply selected scalar or curve adjustments. All 600 bounded cases returned through the original code. ([E1865](../evidence/1865-avcam-yc-apgain-composition.md))
 
-### <a id="img-fc-region-geometry"></a>FC region geometry and smoothing
-
-`img.fc-region-geometry` | process
-
-Rectangle descriptors, circular history ranking and directional comparison bands.
-
-Aliases: `fc_alg_frc.cpp`, `fc_alg_smoothing.cpp`
-
-Current knowledge:
-
-- **C48** `OFFLINE` Original interior windows construct a rectangle descriptor, rank signed 16-sample histories and classify Q8 smoothing bands. The 740 cases stop before downstream calls. ([E1866](../evidence/1866-avcam-fc-rectangle-ranking-and-smoothing.md))
-
-### <a id="img-panorama-geometry"></a>Panorama geometry records
-
-`img.panorama-geometry` | process
-
-Geometry fields written around panorama rotation results.
-
-Aliases: `SRotateLeftProc`
-
-Current knowledge:
-
-- **C49** `OFFLINE` Four fixtures reproduce eleven ordered geometry writes followed by the SRotateLeftProc success report. One of ten formats justifies locating the OK tag. ([E1867](../evidence/1867-avcam-panorama-rotation-geometry-report.md))
-
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
 `img.frame-geometry` | process
@@ -193,6 +168,30 @@ Aliases: `fc_alg_attribute.cpp`, `fc_alg_blink.cpp`
 Current knowledge:
 
 - **C45** `OFFLINE` Four FC routines contain signed category thresholds, two attribute output layouts and a weighted blink score. The evidence covers 765 bounded interior stops. ([E1862](../evidence/1862-avcam-fc-attributes-and-blink-scoring.md))
+
+### <a id="img-fc-region-geometry"></a>FC region geometry and smoothing
+
+`img.fc-region-geometry` | process
+
+Rectangle descriptors, circular history ranking and directional comparison bands.
+
+Aliases: `fc_alg_frc.cpp`, `fc_alg_smoothing.cpp`
+
+Current knowledge:
+
+- **C48** `OFFLINE` Original interior windows construct a rectangle descriptor, rank signed 16-sample histories and classify Q8 smoothing bands. The 740 cases stop before downstream calls. ([E1866](../evidence/1866-avcam-fc-rectangle-ranking-and-smoothing.md))
+
+### <a id="img-panorama-geometry"></a>Panorama geometry records
+
+`img.panorama-geometry` | process
+
+Geometry fields written around panorama rotation results.
+
+Aliases: `SRotateLeftProc`
+
+Current knowledge:
+
+- **C49** `OFFLINE` Four fixtures reproduce eleven ordered geometry writes followed by the SRotateLeftProc success report. One of ten formats justifies locating the OK tag. ([E1867](../evidence/1867-avcam-panorama-rotation-geometry-report.md))
 
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
@@ -294,8 +293,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (95 files)
-## Record index (79 files)
+## Record index (98 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
