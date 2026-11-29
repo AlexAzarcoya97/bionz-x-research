@@ -415,6 +415,7 @@ records = [
   "E2086",
   "E2087",
   "E2088",
+  "E2089",
 ]
 
 [[entity]]
@@ -2788,6 +2789,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The isolated numerical window routine computes one scalar and ten output words from its supplied input dimensions and signed terms. Both stock image extractions reproduce the same values and stores."
 evidence = ["E2088"]
+
+[[claim]]
+id = "C320"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Drive and capture mode read the most recently stored shared speed and count. The original first reports also establish the capture, timer and panorama fields and their comparison order."
+evidence = ["E2089"]
 
 [[frontier]]
 id = "F01"

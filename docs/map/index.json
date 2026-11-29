@@ -2414,7 +2414,8 @@
         "C316",
         "C317",
         "C318",
-        "C319"
+        "C319",
+        "C320"
       ],
       "inactive_claims": [
         "R06",
@@ -16481,6 +16482,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2089": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C320",
+        "file": "2089-avcam-capture-drive-timer-and-panorama-sweep-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20933,6 +20943,9 @@
     ],
     "2088-avcam-stock-ten-word-geometry-calculation.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2089-avcam-capture-drive-timer-and-panorama-sweep-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
