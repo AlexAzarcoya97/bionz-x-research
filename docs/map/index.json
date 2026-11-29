@@ -402,7 +402,8 @@
         "C48",
         "C49",
         "C50",
-        "C51"
+        "C51",
+        "C52"
       ],
       "inactive_claims": []
     },
@@ -13586,22 +13587,6 @@
         "status": "verified-offline"
       }
     ],
-    "E1884": [
-      {
-        "area": "hardware-live",
-        "kind": "claim",
-        "id": "C50",
-        "file": "1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
-        "status": "verified-physical"
-      },
-      {
-        "area": "hardware-live",
-        "kind": "claim",
-        "id": "C51",
-        "file": "1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
-        "status": "verified-physical"
-      }
-    ],
     "E1885": [
       {
         "area": "imaging-pipeline",
@@ -13641,6 +13626,38 @@
         "id": "C142",
         "file": "1887-avcam-gamma-table-interpolation-helpers.md",
         "status": "verified-offline"
+      }
+    ],
+    "E1895": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C50",
+        "file": "1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C51",
+        "file": "1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C52",
+        "file": "1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
+        "status": "verified-physical"
+      }
+    ],
+    "E1896": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C52",
+        "file": "1896-avcam-mode-differential-tasks-and-irqs.md",
+        "status": "verified-physical"
       }
     ],
     "E1900": [
@@ -17507,9 +17524,6 @@
     "1883-avcam-reverse-translation-of-camera-build-findings.md": [
       "hardware-live"
     ],
-    "1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md": [
-      "hardware-live"
-    ],
     "1885-avcam-still-picture-record-and-rescale.md": [
       "imaging-pipeline",
       "qemu-a6400"
@@ -17520,6 +17534,12 @@
     "1887-avcam-gamma-table-interpolation-helpers.md": [
       "imaging-pipeline",
       "qemu-a6400"
+    ],
+    "1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md": [
+      "hardware-live"
+    ],
+    "1896-avcam-mode-differential-tasks-and-irqs.md": [
+      "hardware-live"
     ],
     "1900-avcam-uipc-queue-and-msgpump-ring.md": [
       "qemu-a6400"
