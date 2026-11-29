@@ -1,12 +1,12 @@
 {
   "schema": "bionz-live-picker-template/1",
   "source": "mods/film_sims/live_picker/film_sim_live_template.c",
-  "source_sha256": "81644511eb7004be259d555504838704ec67a8b1e70a6d07107d719b90b8ecc0",
+  "source_sha256": "72ddf381bcdebd72e14bde2e2c5369b74810ea58e4f5d800f52747735d035ceb",
   "compiler": "Homebrew clang version 22.1.8",
   "flags": "--target=thumbv7-linux-gnueabi -mthumb -mcpu=cortex-a5 -mfloat-abi=softfp -mfpu=vfpv4-d16 -mno-movt -Os -ffreestanding -fno-builtin -nostdlib -fno-stack-protector -fomit-frame-pointer -Wall -Wextra -Werror -fpie -fvisibility=hidden -Imods/film_sims/live_picker",
   "hook": "0x0655a528",
-  "mod_bytes": 41316,
-  "mod_sha256": "ecc10824636d4b2223ffea533da1d7ee5ce864dcbe87e68292e2efed3e81f42b",
+  "mod_bytes": 41520,
+  "mod_sha256": "cfbe290507e74b0fe240fec2b5c3f3cb0ed259847cf8e80bf5a1be9aac204676",
   "name": "Film Simulations",
   "smod_flags": 20,
   "hook_count": 1,
@@ -14,8 +14,8 @@
   "on_off": "0x16d",
   "off_off": "0x0",
   "code_offset": 108,
-  "code_len": 41160,
-  "code_fnv1a_32": "0xbe35f94c",
+  "code_len": 41364,
+  "code_fnv1a_32": "0x40ba076c",
   "reloc": {
     "libs": 1,
     "words": 1,
@@ -24,7 +24,7 @@
   "event_push_offset": "0x1",
   "payload": {
     "magic": "0x4c564c31",
-    "offset": 2836,
+    "offset": 3020,
     "size": 38012,
     "fields": {
       "magic": 0,
