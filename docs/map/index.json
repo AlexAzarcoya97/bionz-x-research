@@ -19177,6 +19177,9 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
+      "qemu-a6400"
+    ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
       "qemu-a6400"
     ],
