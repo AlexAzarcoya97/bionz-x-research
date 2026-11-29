@@ -833,7 +833,8 @@
         "C186",
         "C192",
         "C220",
-        "C225"
+        "C225",
+        "C228"
       ],
       "inactive_claims": []
     },
@@ -2463,7 +2464,8 @@
         "C341",
         "C342",
         "C343",
-        "C345"
+        "C345",
+        "C346"
       ],
       "inactive_claims": [
         "R06",
@@ -16834,6 +16836,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2115": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C228",
+        "file": "2115-avcam-yc-shading-gains-and-unity-banks.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C346",
+        "file": "2115-avcam-yc-shading-gains-and-unity-banks.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21364,6 +21382,10 @@
       "qemu-a6400"
     ],
     "2114-avcam-color-coefficient-record-builders.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2115-avcam-yc-shading-gains-and-unity-banks.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
