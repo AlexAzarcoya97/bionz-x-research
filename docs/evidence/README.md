@@ -306,6 +306,7 @@ snapshot or its recorded test count.
 | [E2059](2059-avcam-shutter-and-exposure-preference-reports.md) | 2026-11-29 | Native shutter and exposure preference diagnostics |
 | [E2060](2060-avcam-eye-autofocus-selection-and-tracking-reports.md) | 2026-11-29 | Eye autofocus selection and tracking preference diagnostics |
 | [E2061](2061-avcam-lens-preview-and-view-angle-reports.md) | 2026-11-29 | Lens and viewing preference diagnostic text |
+| [E2062](2062-avcam-panorama-paired-contribution-coordinates.md) | 2026-11-29 | Panorama traversal first-pair preparation |
 | [E2063](2063-avcam-manual-and-long-flash-preference-reports.md) | 2026-11-29 | Local photographic flash preference diagnostics |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |

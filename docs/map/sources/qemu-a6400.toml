@@ -390,6 +390,7 @@ records = [
   "E2061",
   "E2059",
   "E2063",
+  "E2062",
 ]
 
 [[entity]]
@@ -2588,6 +2589,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The native manual flash level and long flash setting writers store separate words. The two original checkers compare their own field and format the saved and requested operands."
 evidence = ["E2063"]
+
+[[claim]]
+id = "C293"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original paired panorama routine handles the equal-index case through its contribution accumulator. Unequal-index trials reach the first pair and the start of the subsequent processing."
+evidence = ["E2062"]
 
 [[frontier]]
 id = "F01"

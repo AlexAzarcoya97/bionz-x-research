@@ -978,7 +978,8 @@
         "C157",
         "C161",
         "C167",
-        "C169"
+        "C169",
+        "C175"
       ],
       "inactive_claims": []
     },
@@ -2376,7 +2377,8 @@
         "C291",
         "C292",
         "C290",
-        "C294"
+        "C294",
+        "C293"
       ],
       "inactive_claims": [
         "R06",
@@ -16118,6 +16120,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2062": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C175",
+        "file": "2062-avcam-panorama-paired-contribution-coordinates.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C293",
+        "file": "2062-avcam-panorama-paired-contribution-coordinates.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2063": [
       {
         "area": "qemu-a6400",
@@ -20488,6 +20506,10 @@
       "qemu-a6400"
     ],
     "2061-avcam-lens-preview-and-view-angle-reports.md": [
+      "qemu-a6400"
+    ],
+    "2062-avcam-panorama-paired-contribution-coordinates.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2063-avcam-manual-and-long-flash-preference-reports.md": [

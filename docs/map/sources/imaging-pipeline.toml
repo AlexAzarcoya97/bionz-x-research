@@ -183,6 +183,7 @@ records = [
   "E2054",
   "E2055",
   "E2056",
+  "E2062",
 ]
 
 [[entity]]
@@ -1357,6 +1358,13 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "The original sweep-start and sweep-end guards select five source-line and status combinations for each operation. The later-stage report formats remain open."
 evidence = ["E2056"]
+
+[[claim]]
+id = "C175"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The original paired panorama routine handles the equal-index case through its contribution accumulator. Unequal-index trials reach the first pair and the start of the subsequent processing."
+evidence = ["E2062"]
 
 [[frontier]]
 id = "F01"
