@@ -339,6 +339,9 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2135",
+  "E2137",
+  "E2138",
 ]
 
 [[entity]]
@@ -2180,6 +2183,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C366"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Thirteen local size-report sites reproduce exact hexadecimal text. A distinct original lookup writes a 4K2K flag. Its producer and the two-bank report are independently verified, with three intervening calls still open."
+evidence = ["E2135"]
+
+[[claim]]
+id = "C368"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six stock app, target and video frame-record sites render their expected short text. One site reads the rate from an independently selected record. Their consecutive enabled reporting sequence remains open."
+evidence = ["E2137"]
+
+[[claim]]
+id = "C369"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two preview functions reach each of their distinct diagnostic formats directly from their original entries. A separate output path checks a single state bit before rendering its resource number. Two predicates have complete native return receipts."
+evidence = ["E2138"]
 
 [[frontier]]
 id = "F01"

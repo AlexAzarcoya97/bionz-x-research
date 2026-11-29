@@ -807,7 +807,8 @@
         "C88",
         "C91",
         "C93",
-        "C96"
+        "C96",
+        "C248"
       ],
       "inactive_claims": []
     },
@@ -2299,7 +2300,10 @@
         "C238",
         "C239",
         "C240",
-        "C241"
+        "C241",
+        "C366",
+        "C368",
+        "C369"
       ],
       "inactive_claims": [
         "R06",
@@ -15418,6 +15422,40 @@
         "status": "verified-offline"
       }
     ],
+    "E2135": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C248",
+        "file": "2135-avcam-yc-size-reports-and-4k2k-flag-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C366",
+        "file": "2135-avcam-yc-size-reports-and-4k2k-flag-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2137": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C368",
+        "file": "2137-avcam-six-local-frame-record-report-formats.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2138": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C369",
+        "file": "2138-avcam-preview-report-gates-and-output-state-predicates.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -19597,6 +19635,16 @@
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "2135-avcam-yc-size-reports-and-4k2k-flag-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2137-avcam-six-local-frame-record-report-formats.md": [
+      "qemu-a6400"
+    ],
+    "2138-avcam-preview-report-gates-and-output-state-predicates.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

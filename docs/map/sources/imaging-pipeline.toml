@@ -157,6 +157,7 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2135",
 ]
 
 [[entity]]
@@ -1149,6 +1150,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C248"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Thirteen local size-report sites reproduce exact hexadecimal text. A distinct original lookup writes a 4K2K flag. Its producer and the two-bank report are independently verified, with three intervening calls still open."
+evidence = ["E2135"]
 
 [[frontier]]
 id = "F01"
