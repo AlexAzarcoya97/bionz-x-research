@@ -791,7 +791,8 @@
         "C59",
         "C65",
         "C85",
-        "C88"
+        "C88",
+        "C96"
       ],
       "inactive_claims": []
     },
@@ -815,7 +816,8 @@
         "C74",
         "C83",
         "C84",
-        "C87"
+        "C87",
+        "C97"
       ],
       "inactive_claims": []
     },
@@ -907,7 +909,9 @@
       ],
       "anchor": "imaging-pipeline.md#img-fc-region-geometry",
       "active_claims": [
-        "C48"
+        "C48",
+        "C95",
+        "C98"
       ],
       "inactive_claims": []
     },
@@ -2213,7 +2217,11 @@
         "C177",
         "C179",
         "C180",
-        "C181"
+        "C181",
+        "C188",
+        "C189",
+        "C190",
+        "C191"
       ],
       "inactive_claims": [
         "R06",
@@ -14491,6 +14499,70 @@
         "status": "verified-offline"
       }
     ],
+    "E1958": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C95",
+        "file": "1958-avcam-metering-grid-and-region-comparison.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C188",
+        "file": "1958-avcam-metering-grid-and-region-comparison.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1959": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C96",
+        "file": "1959-avcam-yc-coefficient-request-producers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C189",
+        "file": "1959-avcam-yc-coefficient-request-producers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1960": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C97",
+        "file": "1960-avcam-crop-dimension-staging.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C190",
+        "file": "1960-avcam-crop-dimension-staging.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1961": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C98",
+        "file": "1961-avcam-frc-rectangle-overlap.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C191",
+        "file": "1961-avcam-frc-rectangle-overlap.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -18416,6 +18488,22 @@
       "qemu-a6400"
     ],
     "1951-avcam-yc-shading-grid-samples.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1958-avcam-metering-grid-and-region-comparison.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1959-avcam-yc-coefficient-request-producers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1960-avcam-crop-dimension-staging.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1961-avcam-frc-rectangle-overlap.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

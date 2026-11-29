@@ -286,6 +286,10 @@ records = [
   "E1949",
   "E1950",
   "E1951",
+  "E1958",
+  "E1959",
+  "E1960",
+  "E1961",
 ]
 
 [[entity]]
@@ -1776,6 +1780,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A selector in the YC lens-shading sample routine chooses between two stock grids. The replay checks 3,456 halfword stores for interpolated and capped samples across the active paths and four complete inactive returns."
 evidence = ["E1951"]
+
+[[claim]]
+id = "C188"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original metering selector reads nine ordered points. Two post-provider continuations establish mode-specific positions and extents. A separate complete comparator checks region fields in order and ignores padding."
+evidence = ["E1958"]
+
+[[claim]]
+id = "C189"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original YC producers stage ten-byte requests for the same coefficient surface. Their separate five-knot and three-knot selectors return normally. Both producer replays stop at the surface call."
+evidence = ["E1959"]
+
+[[claim]]
+id = "C190"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A complete stock routine stages eight crop geometry words from two aligned records and a flag. Across 320 native returns the replay verifies all four branches, store order and returned word."
+evidence = ["E1960"]
+
+[[claim]]
+id = "C191"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On bounded positive extents the original FRC leaf accepts a positive intersection when its area strictly exceeds the integer quarter-area of either input rectangle. The replay covers all three native returns."
+evidence = ["E1961"]
 
 [[frontier]]
 id = "F01"
