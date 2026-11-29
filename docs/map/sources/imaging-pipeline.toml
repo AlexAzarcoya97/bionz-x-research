@@ -340,6 +340,7 @@ records = [
   "E2275",
   "E2273",
   "E2276",
+  "E2277",
 ]
 
 [[entity]]
@@ -2641,6 +2642,13 @@ entities = ["img.optical-curve-fit"]
 status = "verified-offline"
 text = "The optical-fit initializer chooses the stock accessor and prepares two matching sample buffers. Each original append stores a signed coordinate and the binary64 reciprocal of a positive measurement."
 evidence = ["E2276"]
+
+[[claim]]
+id = "C390"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The original fitted vertex changes the sample weights for a second optical fit. Both native passes run on coordinate and response buffers prepared by original code, and publish three independently checked coefficients."
+evidence = ["E2277"]
 
 [[frontier]]
 id = "F01"
