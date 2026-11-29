@@ -835,7 +835,8 @@
         "C192",
         "C220",
         "C225",
-        "C228"
+        "C228",
+        "C232"
       ],
       "inactive_claims": []
     },
@@ -2469,7 +2470,8 @@
         "C346",
         "C347",
         "C348",
-        "C349"
+        "C349",
+        "C350"
       ],
       "inactive_claims": [
         "R06",
@@ -16890,6 +16892,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2119": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C232",
+        "file": "2119-avcam-active-yc-shading-bank-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C350",
+        "file": "2119-avcam-active-yc-shading-bank-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21434,6 +21452,10 @@
       "qemu-a6400"
     ],
     "2118-avcam-color-coefficient-record-assembly.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2119-avcam-active-yc-shading-bank-arithmetic.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

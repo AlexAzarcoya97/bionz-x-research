@@ -208,6 +208,7 @@ records = [
   "E2114",
   "E2115",
   "E2118",
+  "E2119",
 ]
 
 [[entity]]
@@ -1564,6 +1565,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The original parent assembles the outputs from the two color coefficient builders into the destination record. The measured span and remaining continuation are recorded separately."
 evidence = ["E2118"]
+
+[[claim]]
+id = "C232"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original active shading bank consumes precomputed or permuted channel values and applies fixed-point scaling and saturation. Three measured routes extend E2115 while preserving the existing grade."
+evidence = ["E2119"]
 
 [[frontier]]
 id = "F01"

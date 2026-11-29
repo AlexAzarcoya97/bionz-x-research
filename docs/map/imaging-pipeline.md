@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 222 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 223 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -147,6 +147,7 @@ Current knowledge:
 - **C220** `OFFLINE` Two original YC helpers select between four or six coefficient banks, returning zero or 4096 when a selected bank is absent. Their index calculation and exact halfword reads are verified. ([E2107](../evidence/2107-avcam-yc-shading-coefficient-bank-lookups.md))
 - **C225** `OFFLINE` The stock shading routine follows the sampled grid through gain selection and descending thresholds to one of fourteen levels. The replay checks its active and inactive returns and each admitted output destination. ([E2112](../evidence/2112-avcam-yc-shading-grid-level-selection.md))
 - **C228** `OFFLINE` On the measured YC shading route the original code computes four gains, optionally remaps interpolated curves and publishes four banks of unity values. The other dispatch branches remain open. ([E2115](../evidence/2115-avcam-yc-shading-gains-and-unity-banks.md))
+- **C232** `OFFLINE` The original active shading bank consumes precomputed or permuted channel values and applies fixed-point scaling and saturation. Three measured routes extend E2115 while preserving the existing grade. ([E2119](../evidence/2119-avcam-active-yc-shading-bank-arithmetic.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -473,7 +474,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (222 files)
+## Record index (223 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -700,4 +701,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2114](../evidence/2114-avcam-color-coefficient-record-builders.md) |  | Color coefficient records with slot selection and ordered overrides |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns these two starts to S9R. / The shared parent calls E1805's color matrix owner at `0x63ae8ff2` and is itself called at `0x63aea528` from the coefficient path discussed in E1987/E1991. This is photographic color-record provenance. The two proposed g |
 | [E2115](../evidence/2115-avcam-yc-shading-gains-and-unity-banks.md) |  | YC shading gain, four curves and unity-bank publication |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-row index assigns two exact prologues to S9R. / Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python blocks in `PACKET` and run from the repository root. Build a corrected stock index with `python -m tools.research.avcam_indexer build "$ORIL_IMAGE" --out artifacts/a |
 | [E2118](../evidence/2118-avcam-color-coefficient-record-assembly.md) |  | Parent publication of two color coefficient records |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns the exact 776-byte entry `0x63ae8fd8` to S9 / Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Optional trailing revisions add prior-credit checks. |
+| [E2119](../evidence/2119-avcam-active-yc-shading-bank-arithmetic.md) |  | Active YC coefficient banks and saturating Q12 multiplication |  | Separate complete calls to the two original Q12 helpers vary both u16 factors so rounding has observable effects. The first returns `min(16383, floor(a×b/4096))`. The second adds 2048 before the shift, so exact half ties / Save the two blocks as `verify.py` and `membership.py` together in `PACKET`. Use Capstone 5.0.7, Unicorn 2.1.4 and the corrected image-matched index. Membership defaults to upstream `14eada64`, which precedes E2115. Appe |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
