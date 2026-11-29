@@ -303,6 +303,8 @@ snapshot or its recorded test count.
 | [E2056](2056-avcam-panorama-sweep-admission-report-operands.md) | 2026-11-29 | Panorama sweep admission report arguments |
 | [E2057](2057-avcam-red-eye-and-refocus-coordinate-reports.md) | 2026-11-29 | Red Eye Reduction and Movie AF Refocus Point diagnostic text |
 | [E2058](2058-avcam-face-preference-flag-and-report-values.md) | 2026-11-29 | Four photographic face preference diagnostics |
+| [E2060](2060-avcam-eye-autofocus-selection-and-tracking-reports.md) | 2026-11-29 | Eye autofocus selection and tracking preference diagnostics |
+| [E2061](2061-avcam-lens-preview-and-view-angle-reports.md) | 2026-11-29 | Lens and viewing preference diagnostic text |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

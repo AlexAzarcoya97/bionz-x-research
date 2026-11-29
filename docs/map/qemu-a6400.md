@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 398 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 400 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -424,6 +424,8 @@ Current knowledge:
 - **C287** `OFFLINE` The original sweep-start and sweep-end guards select five source-line and status combinations for each operation. The later-stage report formats remain open. ([E2056](../evidence/2056-avcam-panorama-sweep-admission-report-operands.md))
 - **C288** `OFFLINE` The red-eye setting has a terminal full-word diagnostic. Two refocus coordinate reports are verified through their first handoff; the post-X report remains open. ([E2057](../evidence/2057-avcam-red-eye-and-refocus-coordinate-reports.md))
 - **C289** `OFFLINE` The two internal writers store one for any nonzero request; the priority and recording writers store one only for request one. The recording checker compares the raw saved byte with that exact-one predicate and forwards the raw request to its formatter. ([E2058](../evidence/2058-avcam-face-preference-flag-and-report-values.md))
+- **C291** `OFFLINE` Four original eye autofocus preference writers retain separate values in all 24 orders. The packaged table entries have marker zero; direct marker-one checker trials establish the signed saved-word report. ([E2060](../evidence/2060-avcam-eye-autofocus-selection-and-tracking-reports.md))
+- **C292** `OFFLINE` Five original checkers produce four lens and viewing formats. Optical preview and no-lens release share the same format with separate labels and saved fields. The teleconverter writer and checker use different Boolean predicates. ([E2061](../evidence/2061-avcam-lens-preview-and-view-angle-reports.md))
 
 Do not rely on:
 
@@ -445,7 +447,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (398 files)
+## Record index (400 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -848,4 +850,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2056](../evidence/2056-avcam-panorama-sweep-admission-report-operands.md) |  | Panorama sweep admission report arguments |  | Place both scripts under `PACKET` and run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected SQLite index. The membership default is merged baseline `14eada64`. It also passed against `a709aa0c |
 | [E2057](../evidence/2057-avcam-red-eye-and-refocus-coordinate-reports.md) |  | Red Eye Reduction and Movie AF Refocus Point diagnostic text |  |  |
 | [E2058](../evidence/2058-avcam-face-preference-flag-and-report-values.md) |  | Four photographic face preference diagnostics |  | Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. |
+| [E2060](../evidence/2060-avcam-eye-autofocus-selection-and-tracking-reports.md) |  | Eye autofocus selection and tracking preference diagnostics |  |  |
+| [E2061](../evidence/2061-avcam-lens-preview-and-view-angle-reports.md) |  | Lens and viewing preference diagnostic text |  | The original table row at `0x64578008` for `CheckSetViewAngleType` has marker byte 1 at +8. The rows for `CheckSetConvertLensMode`, `CheckSetOpticalPreview`, `CheckSetNoLensRelease` and `CheckSetETelecon` have marker 0 a / Both stock receipts contain 5,040 trials, with 3,860 first-consumer stops and 1,180 quiet checker returns. Twin SHA-256 is `b85e4a0d1d504f3603e10c15bf05e8c0c1cc3c53126305ba25321e3d6e72a585`. The corrected index has five  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

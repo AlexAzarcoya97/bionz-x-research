@@ -2972,8 +2972,8 @@
       {
         "tag": "conv_lens",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetConvertLensMode (0x4018) compares u32 at 0x6440849c with u8 at message+0x08 at 0x63bd6cc8. Equality branches to 0x63bd6cdc. With marker 1, mismatch reaches the original logger with format 0x63f7d8af, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetConvertLensMode (0x4018) compares u32 at 0x6440849c with u8 at message+0x08 at 0x63bd6cc8. Equality branches to 0x63bd6cdc. With marker 1, mismatch reaches the original logger with format 0x63f7d8af, and old/requested in r2/r3. (E0771) Exact quiet writer, stock full-word mismatch predicate and first formatted handoff. Separate staged words preserve signed %d evidence. (E2061)",
         "auto": {
           "domain": "9R"
         }
@@ -3440,8 +3440,8 @@
       {
         "tag": "eye_af_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetEyeAfMode (0x4138) compares u32 at 0x6440841c with u8 at message+0x08 at 0x63bdabdc. Equality branches to 0x63bdabf0. With marker 1, mismatch reaches the original logger with format 0x63f82db3, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetEyeAfMode (0x4138) compares u32 at 0x6440841c with u8 at message+0x08 at 0x63bdabdc. Equality branches to 0x63bdabf0. With marker 1, mismatch reaches the original logger with format 0x63f82db3, and old/requested in r2/r3. (E0771) The stock writer stores an unsigned byte in a distinct word. The packaged table marker is zero. Direct marker-one replay establishes the full-word comparison and exact signed decimal report to the first consumer; all 24 writer orders preserve independent values. (E2060)",
         "auto": {
           "domain": "9R"
         }
@@ -3449,8 +3449,8 @@
       {
         "tag": "eye_select_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetEyeSelectMode (0x4133) compares u32 at 0x64408418 with u8 at message+0x08 at 0x63bdab74. Equality branches to 0x63bdab88. With marker 1, mismatch reaches the original logger with format 0x63f82d37, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetEyeSelectMode (0x4133) compares u32 at 0x64408418 with u8 at message+0x08 at 0x63bdab74. Equality branches to 0x63bdab88. With marker 1, mismatch reaches the original logger with format 0x63f82d37, and old/requested in r2/r3. (E0771) The stock writer stores an unsigned byte in a distinct word. The packaged table marker is zero. Direct marker-one replay establishes the full-word comparison and exact signed decimal report to the first consumer; all 24 writer orders preserve independent values. (E2060)",
         "auto": {
           "domain": "9R"
         }
@@ -3458,8 +3458,8 @@
       {
         "tag": "eye_start_af",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetEyeStartAF (0x4054) compares u32 at 0x64408130 with u8 at message+0x08 at 0x63bd7ac4. Equality branches to 0x63bd7ad8. With marker 1, mismatch reaches the original logger with format 0x63f7eb26, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetEyeStartAF (0x4054) compares u32 at 0x64408130 with u8 at message+0x08 at 0x63bd7ac4. Equality branches to 0x63bd7ad8. With marker 1, mismatch reaches the original logger with format 0x63f7eb26, and old/requested in r2/r3. (E0771) The stock writer stores an unsigned byte in a distinct word. The packaged table marker is zero. Direct marker-one replay establishes the full-word comparison and exact signed decimal report to the first consumer; all 24 writer orders preserve independent values. (E2060)",
         "auto": {
           "domain": "9R"
         }
@@ -3809,8 +3809,8 @@
       {
         "tag": "is_telecon_on",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40af 0x63bd9060 compares u8 [0x64407d78] and u8 message+0x08 after exact-one Boolean conversion with marker one. Equality branches to 0x63bd9074; mismatch reaches the original logger with format 0x63f809e6, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40af 0x63bd9060 compares u8 [0x64407d78] and u8 message+0x08 after exact-one Boolean conversion with marker one. Equality branches to 0x63bd9074; mismatch reaches the original logger with format 0x63f809e6, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780) Quiet writer stores nonzero Boolean. Checker compares raw saved byte to request == 1 and reports raw unsigned operands through the first native consumer. (E2061)",
         "auto": {
           "domain": "9R"
         }
@@ -4079,8 +4079,8 @@
       {
         "tag": "optical_preview",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetOpticalPreview (0x4084) compares u32 at 0x64407ec0 with u8 at message+0x08 at 0x63bd88cc. Equality branches to 0x63bd88e0. CheckSetNoLensRelease (0x4085) compares u32 at 0x6440816c with u8 at message+0x08 at 0x63bd8900. Equality branches to 0x63bd8914. With marker 1, mismatch reaches the original logger with format 0x63f7fff0, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetOpticalPreview (0x4084) compares u32 at 0x64407ec0 with u8 at message+0x08 at 0x63bd88cc. Equality branches to 0x63bd88e0. CheckSetNoLensRelease (0x4085) compares u32 at 0x6440816c with u8 at message+0x08 at 0x63bd8900. Equality branches to 0x63bd8914. With marker 1, mismatch reaches the original logger with format 0x63f7fff0, and old/requested in r2/r3. (E0771) Both original word writers and checker labels independently reach the same sole format at the first native consumer. Each reads its own saved slot. (E2061)",
         "auto": {
           "domain": "9R"
         }
@@ -4943,8 +4943,8 @@
       {
         "tag": "tracking_eye_select",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetTrackingEyeSelectMode (0x4135) compares u32 at 0x64408420 with u8 at message+0x08 at 0x63bdaba8. Equality branches to 0x63bdabbc. With marker 1, mismatch reaches the original logger with format 0x63f82d73, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetTrackingEyeSelectMode (0x4135) compares u32 at 0x64408420 with u8 at message+0x08 at 0x63bdaba8. Equality branches to 0x63bdabbc. With marker 1, mismatch reaches the original logger with format 0x63f82d73, and old/requested in r2/r3. (E0771) The stock writer stores an unsigned byte in a distinct word. The packaged table marker is zero. Direct marker-one replay establishes the full-word comparison and exact signed decimal report to the first consumer; all 24 writer orders preserve independent values. (E2060)",
         "auto": {
           "domain": "9R"
         }
@@ -5438,8 +5438,8 @@
       {
         "tag": "view_angle_type",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetViewAngleType (0x40de) compares u32 at 0x64408388 with u8 at message+0x08 at 0x63bd9db0. Equality branches to 0x63bd9dc4. With marker 1, mismatch reaches the original logger with format 0x63f81ab9, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetViewAngleType (0x40de) compares u32 at 0x64408388 with u8 at message+0x08 at 0x63bd9db0. Equality branches to 0x63bd9dc4. With marker 1, mismatch reaches the original logger with format 0x63f81ab9, and old/requested in r2/r3. (E0771) Original writer store verified up to the geometric helper call. Exact local checker mismatch and stock formatter first handoff complete. Geometry provider outside scope. (E2061)",
         "auto": {
           "domain": "9R"
         }
