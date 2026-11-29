@@ -289,6 +289,7 @@ records = [
   "E1967",
   "E1968",
   "E1969",
+  "E1948",
 ]
 
 [[entity]]
@@ -1801,6 +1802,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three av-cam tags are replayed in 42 bounded Unicorn cases. glee_reg: the register dump 0x63627060 and its wrapper 0x63c116c0 pass 111 shadow bytes from 0x6445cf75 to the stub logger in seven row reports, ten reports in all. PNLEVF: dispatcher 0x63a9ecd8 stores two bytes and tail-calls 0x63a9ebe8 or 0x63a9ea9c or passes 128 bytes to the stub logger, and the ADJ parser reports a header version other than 0x302 and continues. SIO: request submit 0x63a5c908 validates channel and mode; mode 0 calls 0x63d7a52c and, on a zero result, 0x63a5c8d4, and mode 1 calls the OSAL message functions its reports name. Its post-call paths are replayed only with constructed call results."
 evidence = ["E1969"]
+id = "C178"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original metering routine selects a threshold row, aligns a crop center and writes its region and priority records. Private threshold fixtures exercise all 40 row choices. The original search-count gate supplies the third AED report."
+evidence = ["E1948"]
 
 [[frontier]]
 id = "F01"
