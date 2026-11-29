@@ -5918,7 +5918,7 @@
         "page": "0xf076a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The value 0xf076a875 occurs once in the image by byte-wise scan, at 0x639068f0. That is not a literal: decoding function 0x63905978 from the branch target 0x639068de gives add r0,sp,#0x1d4 (2 bytes, 0x639068f0) followed by bl 0x63d7d7ec at 0x639068f2 (first halfword 0xf076 is the BL prefix), so the word is code bytes. The Phase 0 reference comes from a decoded ldr r1,[pc,#0x3f0] at 0x639064fc, which sits in data after b.w 0x63905b40 at 0x639064f2 and is not executed code. Not established: any other use of 0xf076a875.",
         "auto": {
           "domain": "9R"
         }
@@ -6116,7 +6116,7 @@
         "page": "0xf0c55000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The value 0xf0c558e2 occurs at 12 offsets by byte-wise scan (0x635ec910, 0x635ec9f0, 0x635eca80, 0x635ecbbc, 0x635ecce0, 0x635ecf6c, 0x635ed328, 0x635ed44c, 0x639ed054, 0x639ed198, 0x639ed2a8, 0x639ed3ac). At every one capstone decodes, from the enclosing function start, ldr r2,[r4,r3] (2 bytes, 0x58e2) followed by bl 0x63ab27c4 (first halfword 0xf0c5), so each hit is code bytes of a repeated stub, not a literal. Example: 0x635ed328 ldr r2,[r4,r3] and 0x635ed32a bl 0x63ab27c4 in function 0x635ed300. The Phase 0 reference (function 0x635ed3c4) comes from a decoded ldr r6,[pc,#0x48] at 0x635ed400 with pool target 0x635ed44c; that ldr sits in data after pop {r3,r4,r5,r6,r7,pc} at 0x635ed3fe, so it is not executed code, and the word at its target is the same ldr r2,[r4,r3] / bl 0x63ab27c4 byte pair (0x635ed44c, 0x635ed44e, function 0x635ed424). Not established: any use of 0xf0c558e2 as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -6566,7 +6566,7 @@
         "page": "0xf1062000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The value 0xf1062086 occurs at two offsets by byte-wise scan, 0x637df80c and 0x637dfa90. Each is the second halfword 0x2086 of ldrh.w r2,[rX,#0x86] followed by the first halfword 0xf106 of bl 0x63ce6458: 0x637df80a ldrh.w r2,[r5,#0x86] then 0x637df80e bl 0x63ce6458 (function 0x637df7b0), and 0x637dfa8e ldrh.w r2,[r4,#0x86] then 0x637dfa92 bl 0x63ce6458 (function 0x637df9d8); both decoded from function start. The word straddles two instructions. The Phase 0 reference (function 0x637df8de) comes from a decoded ldr r2,[pc,#0x180] at 0x637df90c with pool target 0x637dfa90; that ldr sits in data after pop {r4,r5,r6,pc} at 0x637df904, so it is not executed code, and the word at its target is the ldrh.w/bl byte pair listed above. Not established: any use of 0xf1062086 as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -10562,7 +10562,7 @@
         "page": "0xfa84f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. A byte-wise scan of the whole image finds the 32-bit value 0xfa84f000 at exactly three offsets, 0x63602688, 0x637da31c and 0x63888d50. Each is a BL instruction (bytes 00 f0 84 fa; hw1 0xf000, hw2 0xfa84), not data: 0x63602688 bl 0x63602b94 (function 0x6360267e, decoded from its start), 0x637da31c bl 0x637da828 (function 0x637da2c4), 0x63888d50 bl 0x6388925c (function 0x63888c80). The Phase 0 reference (function 0x63888966) comes from a decoded ldr at 0x63888ad8 [pc,#0x274] with target 0x63888d50; that ldr sits in the data after the pop.w at 0x63888abc, so it is not executed code. Not established: any use of 0xfa84f000 as an address.",
         "auto": {
           "domain": "9R"
         }
@@ -10931,7 +10931,7 @@
         "page": "0xfb66f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 reference is the word 0xfb66fc00 at literal-pool address 0x639a6080, the only occurrence of that value in the image by byte-wise scan. It is loaded by ldr r3,[pc,#0x48] at 0x639a6034 in function 0x639a5e9c (decoded from its start; pc-aligned target 0x639a6080). The use is arithmetic: movw r3,#0x310b at 0x639a6028, smulbb r1,r1,r3 at 0x639a6030, adds r3,r1,r3 at 0x639a6036, asrs r3,r3,#0xb at 0x639a6038, adds r0,r3,r0 at 0x639a603a (r0 = movw 0xa487 at 0x639a602c), then b 0x639a606e at 0x639a603c (rsbs r0,r0,#0 at 0x639a606e; bx lr at 0x639a6070). The word is a signed constant of a piecewise-linear integer mapping (sibling branches use pool words 0x639a6074, 0x639a6078, 0x639a607c, 0x639a6084, 0x639a6088 the same way), not a pointer. Not established: the meaning of the mapping or of its input r1.",
         "auto": {
           "domain": "9R"
         }
