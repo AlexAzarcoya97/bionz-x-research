@@ -516,8 +516,6 @@ status = "verified-offline"
 text = "Two YC coring paths copy band-dependent fields and sum partial values. Their caller orders two independent triples and caps them at 511."
 evidence = ["E1851"]
 [[claim]]
-
-[[claim]]
 id = "C42"
 entities = ["img.fc-exif-face"]
 status = "verified-offline"

@@ -1123,8 +1123,6 @@ status = "verified-offline"
 text = "The still-JPEG quantizer uses six size thresholds, a signed delta and two counters before bounding the new value."
 evidence = ["E1855"]
 [[claim]]
-
-[[claim]]
 id = "C117"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
