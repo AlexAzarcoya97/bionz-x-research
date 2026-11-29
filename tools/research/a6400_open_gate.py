@@ -17,9 +17,20 @@ import struct
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Iterable, List, Mapping, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
 
 from project_paths import PROJECT_ROOT
+from src.a6400.testing import (
+    BinaryPin,
+    InvariantRule,
+    InvariantSuite,
+    Prediction,
+    PredictionOutcome,
+    PredictionStatus,
+    ReadOnlyVerdict,
+    VerdictLevel,
+    evaluate_predictions,
+)
 
 AVCAM_ORIL_BASE = 0x635C6000
 AVCAM_PHYS_BASE = 0x035C6000
@@ -534,6 +545,220 @@ def verify_offline(avcam_path: Path = DEFAULT_AVCAM_PATH) -> List[Dict[str, obje
 
         reports.append(rep)
     return reports
+
+
+@dataclass(frozen=True)
+class OpenGateLintSubject:
+    """Geometry, FE, and timing parameters checked by the Open Gate invariant linter."""
+
+    y_start: int
+    y_size: int
+    fe_count: int
+    fe_20e: int
+    dy: int
+    hv_24p: Tuple[int, int]
+    hv_25p: Tuple[int, int]
+
+
+def build_open_gate_linter() -> InvariantSuite[OpenGateLintSubject]:
+    """Return the structural invariant suite for ILCE-6400 squeezed Open Gate designs."""
+
+    def _g1(s: OpenGateLintSubject) -> Tuple[bool, str]:
+        center_sum = s.y_start * 2 + s.y_size
+        return center_sum == STOCK_Y_CENTER_SUM, f"2*y_start+y_size={center_sum} (expected {STOCK_Y_CENTER_SUM})"
+
+    def _g2(s: OpenGateLintSubject) -> Tuple[bool, str]:
+        return s.y_start % 4 == 2, f"y_start={s.y_start} (mod 4 = {s.y_start % 4}, expected 2)"
+
+    def _g3(s: OpenGateLintSubject) -> Tuple[bool, str]:
+        ok = s.y_start >= 0 and s.y_size >= 3200
+        return ok, f"y_start={s.y_start}, y_size={s.y_size}"
+
+    def _t1(s: OpenGateLintSubject) -> Tuple[bool, str]:
+        for mode_idx, (h, v) in ((MODE_24P_INDEX, s.hv_24p), (MODE_25P_INDEX, s.hv_25p)):
+            h0, v0 = STOCK_TIMING_HV[mode_idx]
+            err = abs(h * v - h0 * v0) / (h0 * v0)
+            if err >= 0.001:
+                return False, f"mode={mode_idx} h*v={h*v} drift={err:.5f} >= 0.001"
+        return True, "24p/25p h*v drift < 0.001"
+
+    def _t2(s: OpenGateLintSubject) -> Tuple[bool, str]:
+        min_v = (STOCK_V_ACTIVE + s.dy) // 2
+        for mode_idx, (_h, v) in ((MODE_24P_INDEX, s.hv_24p), (MODE_25P_INDEX, s.hv_25p)):
+            if v <= min_v:
+                return False, f"mode={mode_idx} v={v} <= min_v={min_v}"
+        return True, f"v > {min_v} for 24p/25p"
+
+    def _fe1(s: OpenGateLintSubject) -> Tuple[bool, str]:
+        expected_20e = compute_fe_field_value(FE_OFFSET_SCALED, FE_SCALE_BASE_20E, s.dy)
+        ok = s.fe_count == 66 and s.fe_20e == expected_20e
+        return ok, f"fe_count={s.fe_count}, +0x20e={s.fe_20e} (expected {expected_20e})"
+
+    return InvariantSuite(
+        "a6400_open_gate",
+        [
+            InvariantRule("G1", "vertical sensor center preserved", _g1),
+            InvariantRule("G2", "Bayer row parity y_start % 4 == 2", _g2),
+            InvariantRule("G3", "sensor window within active bounds", _g3),
+            InvariantRule("T1", "lockstep timing h*v within 0.1%", _t1),
+            InvariantRule("T2", "vertical total exceeds half-height active", _t2),
+            InvariantRule("FE1", "66 FE fields and +0x20E scaling match", _fe1),
+        ],
+    )
+
+
+def subject_from_step(step_name: str) -> OpenGateLintSubject:
+    """Construct an OpenGateLintSubject from a named step in ``STEPS``."""
+    spec = STEPS[step_name]
+    ys, ysz = compute_sensor_geometry(spec.dy if spec.patch_sensor else 0)
+    fe_dy = spec.dy if spec.patch_fe else 0
+    t_dy = spec.dy if spec.patch_timing else 0
+    return OpenGateLintSubject(
+        y_start=ys,
+        y_size=ysz,
+        fe_count=len(FE_ALL_OFFSETS),
+        fe_20e=compute_fe_field_value(FE_OFFSET_SCALED, FE_SCALE_BASE_20E, fe_dy),
+        dy=fe_dy,
+        hv_24p=compute_timing_hv(MODE_24P_INDEX, t_dy),
+        hv_25p=compute_timing_hv(MODE_25P_INDEX, t_dy),
+    )
+
+
+def apply_step_to_image(image: bytes, step_name: str, verify_stock: bool = True) -> bytes:
+    """Return a modified copy of ``image`` with all ROM-backed patches for ``step_name`` applied."""
+    patches = build_patch_plan(image, step_name, verify_stock=verify_stock)
+    buf = bytearray(image)
+    for p in patches:
+        off = p.file_offset
+        buf[off : off + len(p.patched)] = p.patched
+    return bytes(buf)
+
+
+def putback_image(image: bytes, from_step: str = "test2") -> bytes:
+    """Restore ``image`` from ``from_step`` back to stock (fail-closed if any site mismatches)."""
+    patches = build_patch_plan(image, from_step, verify_stock=False)
+    buf = bytearray(image)
+    for p in patches:
+        off = p.file_offset
+        actual = bytes(buf[off : off + len(p.patched)])
+        if actual != p.patched:
+            raise ValueError(
+                f"Putback mismatch for {from_step} at {p.va:#x} ({p.block}): "
+                f"got {actual.hex()}, expected {p.patched.hex()}"
+            )
+        buf[off : off + len(p.expected)] = p.expected
+    return bytes(buf)
+
+
+def check_readonly_image(
+    image: bytes,
+    expected_sha256: str = AVCAM_SHA256,
+) -> ReadOnlyVerdict:
+    """Non-destructive identity and patch-site check returning a ReadOnlyVerdict."""
+    if len(image) != AVCAM_SIZE or image[:4] != b"LIRO":
+        return ReadOnlyVerdict(
+            VerdictLevel.NOT_READY,
+            "ilce_6400",
+            f"foreign or truncated image (size={len(image)}, magic={image[:4]!r})",
+        )
+    pin = BinaryPin("av-cam.bin", expected_sha256, AVCAM_SIZE, AVCAM_SIZE)
+    ok_pin, pin_msg = pin.verify_bytes(image)
+    if ok_pin:
+        return ReadOnlyVerdict(
+            VerdictLevel.READY,
+            "ilce_6400",
+            "stock av-cam.bin verified",
+            {"pin": pin_msg, "state": "stock"},
+        )
+
+    patches = build_patch_plan(image, "test2", verify_stock=False)
+    matched_applied = 0
+    matched_stock = 0
+    for p in patches:
+        actual = image[p.file_offset : p.file_offset + len(p.patched)]
+        if actual == p.patched:
+            matched_applied += 1
+        elif actual == p.expected:
+            matched_stock += 1
+
+    if matched_applied == len(patches):
+        return ReadOnlyVerdict(
+            VerdictLevel.READY,
+            "ilce_6400",
+            "applied test2 state detected",
+            {"pin": pin_msg, "state": "applied:test2"},
+        )
+    return ReadOnlyVerdict(
+        VerdictLevel.NOT_MATCHING,
+        "ilce_6400",
+        f"image does not match stock or full test2 ({matched_applied} applied, {matched_stock} stock / {len(patches)})",
+        {"pin": pin_msg, "state": "partial_or_foreign"},
+    )
+
+
+OPEN_GATE_PREDICTIONS: Tuple[Prediction, ...] = (
+    Prediction(
+        "P1",
+        "av-cam.bin starts with LIRO header and matches expected size",
+        lambda s: (
+            PredictionStatus.CONFIRMED
+            if s.get("magic") == "LIRO" and s.get("size") == AVCAM_SIZE
+            else PredictionStatus.REFUTED,
+            f"magic={s.get('magic')!r} size={s.get('size')}",
+        ),
+    ),
+    Prediction(
+        "P2",
+        "Sensor Y window preserves center 4080 and Bayer parity mod 4 == 2",
+        lambda s: (
+            PredictionStatus.CONFIRMED
+            if s.get("y_start", -1) * 2 + s.get("y_size", -1) == STOCK_Y_CENTER_SUM
+            and s.get("y_start", -1) % 4 == 2
+            else PredictionStatus.REFUTED,
+            f"y_start={s.get('y_start')} y_size={s.get('y_size')}",
+        ),
+    ),
+    Prediction(
+        "P3",
+        "24p and 25p lockstep t14 timing keeps h1==h2 and v1==v2",
+        lambda s: (
+            PredictionStatus.CONFIRMED
+            if s.get("t14_24p") == (731, 2052, 731, 2052)
+            and s.get("t14_25p") == (701, 2052, 701, 2052)
+            else PredictionStatus.REFUTED,
+            f"24p={s.get('t14_24p')} 25p={s.get('t14_25p')}",
+        ),
+    ),
+    Prediction(
+        "P4",
+        "v_active reaches 4000 for 24p and 25p",
+        lambda s: (
+            PredictionStatus.CONFIRMED
+            if s.get("vactive_24p") == 4000 and s.get("vactive_25p") == 4000
+            else PredictionStatus.REFUTED,
+            f"vactive=({s.get('vactive_24p')}, {s.get('vactive_25p')})",
+        ),
+    ),
+    Prediction(
+        "P5",
+        "Camera uptime remained monotonic across probe (no warm reboot)",
+        lambda s: (
+            PredictionStatus.NOT_RUN
+            if "uptime_before" not in s or "uptime_after" not in s
+            else (
+                PredictionStatus.CONFIRMED
+                if s["uptime_after"] >= s["uptime_before"]
+                else PredictionStatus.REFUTED
+            ),
+            f"uptime=({s.get('uptime_before')} -> {s.get('uptime_after')})",
+        ),
+    ),
+)
+
+
+def evaluate_open_gate_predictions(snapshot: Mapping[str, Any] | None) -> List[PredictionOutcome]:
+    """Evaluate frozen Open Gate predictions P1..P5 against a captured snapshot."""
+    return evaluate_predictions(OPEN_GATE_PREDICTIONS, snapshot)
 
 
 def print_plan() -> None:

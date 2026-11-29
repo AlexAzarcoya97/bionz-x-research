@@ -1426,6 +1426,32 @@
       ],
       "inactive_claims": []
     },
+    "img.opengate-user-space-gates": {
+      "area": "imaging-pipeline",
+      "name": "Open Gate user-space recording gates and XAVC S muxer",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "MprLibCore::GetPictureSize",
+        "AviSeqCommon size_id table",
+        "RecStartXavcContent",
+        "Ff4RecIf",
+        "mp4libIf",
+        "NonRealTimeMeta",
+        "XavcMultiplexFilter"
+      ],
+      "anchor": "imaging-pipeline.md#img-opengate-user-space-gates",
+      "active_claims": [
+        "C424",
+        "C425",
+        "C426",
+        "C427",
+        "C428",
+        "C429",
+        "C430"
+      ],
+      "inactive_claims": []
+    },
     "tool.unicorn-machine": {
       "area": "l2-kernel-boot",
       "name": "UnicornMachine (L2 full-system executor)",
@@ -13418,6 +13444,61 @@
     ],
     "E0795": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C424",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C425",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C426",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C427",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C428",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C429",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C430",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "hazard",
+        "id": "H02",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C923",
@@ -18261,6 +18342,20 @@
       }
     ],
     "E2172": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C53",
+        "file": "2172-avcam-live-msc-oracle-and-mmio-baseline.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C54",
+        "file": "2172-avcam-live-msc-oracle-and-mmio-baseline.md",
+        "status": "verified-physical"
+      },
       {
         "area": "imaging-pipeline",
         "kind": "claim",
@@ -23759,8 +23854,14 @@
     "0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md": [
       "qemu-a6400"
     ],
+    "0794-custom-os-ui-handshake-console-stall-and-layout-paths.md": [
+      "qemu-a6400"
+    ],
     "0794-ilce-7m3-first-boot-wizard-to-shooting-screen.md": [
       "qemu-a6400"
+    ],
+    "0795-a6400-libmpr-libobj-opengate-swarm.md": [
+      "imaging-pipeline"
     ],
     "0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md": [
       "qemu-a6400"
@@ -25121,6 +25222,9 @@
     "2172-avcam-ec-grid-decoding-and-weighted-exposure-coefficients.md": [
       "imaging-pipeline",
       "qemu-a6400"
+    ],
+    "2172-avcam-live-msc-oracle-and-mmio-baseline.md": [
+      "hardware-live"
     ],
     "2173-avcam-color-grid-center-and-dimension-publication.md": [
       "imaging-pipeline",

@@ -74,6 +74,7 @@ records = [
   "E0710",
   "E0711",
   "E0712",
+  "E0794:custom-os-ui",
   "E0715",
   "E0716:custom-os",
   "E0729",
@@ -503,7 +504,7 @@ records = [
   "E2169",
   "E2170",
   "E2171",
-  "E2172",
+  "E2172:avcam-ec",
   "E2173",
   "E2174",
   "E2175",
@@ -644,8 +645,8 @@ records = [
   "E2308",
   "E2309",
   "E2310",
-  "E0794",
-  "E0795",
+  "E0794:ilce-7m3",
+  "E0795:ilce-7m3",
   "E0796",
   "E0797",
 ]
@@ -3608,7 +3609,7 @@ id = "C403"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original EC routines decode a seven-row, nine-column coefficient grid into two banks, compute a weighted mean, and blend two values using a widened dividend."
-evidence = ["E2172"]
+evidence = ["E2172:avcam-ec"]
 
 [[claim]]
 id = "C404"
@@ -4686,21 +4687,21 @@ id = "C922"
 entities = ["qemu.a7m3-boot"]
 status = "verified-offline"
 text = "With the powered a7 III frames and REAR_CONTROLS=1, HMP sendkey completes the stock first-boot wizard (Language, Privacy Notice, Set Area/Date/Time, Area Setting, Date/Time Setup and editor, a PlayMemories screen, a 'latest software version' notice reading Ver. 0.00) to the shooting screen (P, NO CARD, SteadyShot OFF) in 6/6 boots; left/right, MENU (opens Quality/Image Size1) and PLAY ('No memory card inserted. Slot 1') work, a 1 s hold auto-repeats on value screens, and settings do not persist across boots (fresh overlay). VPH channel 51 (YUV) stays unprogrammed on the shooting screen."
-evidence = ["E0794"]
+evidence = ["E0794:ilce-7m3"]
 
 [[claim]]
 id = "C923"
 entities = ["qemu.a7m3-boot"]
 status = "verified-offline"
 text = "Three ILCE-7M3 shooting-screen LOGB errors are traced and removed by opt-in contracts: pollingWait_Denali_060 (0x637A68C4) waits for Denali +0x060 bits 21:16 = 0x24 after command 0x066 (or 0x33 after 0x16E), answered by dfe-ddr-lp; IDT Init NG at 0x20152000 is the missing sabin/idt_cam.bin, byte-identical to the a6400 file (d21e2c0b), now admitted by run.sh IDT_CAM for the 4.04 av-cam/kernel; Error : GetImagerTemperature is C_Imager vtable +0x9C (0x635C9F30) dividing by zero when its NTC on ADC unit 0 channel 1 reads full scale (3.1 V, 4.7k, 10k at 25 C, beta 3380), answered by imager-thermistor (696 = 25.0 C, assumed operating point). With these and the a6400 F01 options the YUV layer still never starts (run36-run41, one run each)."
-evidence = ["E0795"]
+evidence = ["E0795:ilce-7m3"]
 
 [[claim]]
 id = "C924"
 entities = ["qemu.a7m3-boot"]
 status = "open"
 text = "The ILCE-7M3 DFE DRAM part is not known: av-cam 0x637A73B4 reads LPDDR MR8 (Denali +0x080 = 0x1000800 CS0 / 0x1010800 CS1, data +0x084) and 0x637A7234 MR5 (0x1000500), matches them against a 14-entry table at 0x63E14E04 and otherwise logs 'CS0/1 combination not found'; the rank count is detected by PHY training (2, falling back to 1). The firmware's compiled defaults equal table entry 7 (CS0 = CS1 = 0x1F, 8 Gb LPDDR3, word 0x301); with that MR8 assumed (opt-in dfe-dram-mr8) the check passes and the frame sequence loops on 'AllocNew: ERR_DMM_RET_CODE -1, 0xe0b00' / 'Can't get sds face mem' / FATAL ImageParam_Sync.cpp:203, a loop also seen without it; the YUV layer stays off."
-evidence = ["E0795"]
+evidence = ["E0795:ilce-7m3"]
 note = "E0796: the frame loop follows the liro-kliro_80 fault at 0x637C6B6E and is gone with idt-reg-readback; the live view starts with or without the assumed MR8."
 
 [[claim]]
