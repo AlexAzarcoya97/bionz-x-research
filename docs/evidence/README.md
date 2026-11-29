@@ -35,6 +35,15 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1932](1932-avcam-9r-mmio-pages.md) | 2026-11-29 | `av-cam.bin` Shard 9R MMIO Pages (`0xf1000000`, `0xf50a/b/c0000`, `0xf7ffxxxx`, `0xf44fxxxx`) |
+| [E1933](1933-avcam-9r-jpeg-ctrl-iml-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R: `CTRLIF` / `CTRLJPGDEC` / `CTRLJPGENC` / `CdDummyAvCtrlMemoryManager` / `DISCARDCTRL` / `CUT` / `IMLCMNSTATE` / `IMLDMACAPI` Tags Located |
+| [E1929](1929-avcam-9r-jpeg-ddl-dda-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R JPEG `ddl`/`dda`/`ddls` Tag Locations |
+| [E1930](1930-avcam-9r-log-error-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R Log/Error/Debug Tag Family Audit |
+| [E1931](1931-avcam-9r-apl-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R `APL*` Residue Tags (APL, APL_ADDR, APL_ESR, APL_REF, APL_TAR) |
+| [E1925](1925-avcam-exposure-factor-reference-and-clamp.md) | 2026-11-29 | Exposure-factor reference selection and lower clamp |
+| [E1926](1926-avcam-lens-lookup-and-focal-prefix.md) | 2026-11-29 | Lens lookup and focal-length label prefixes |
+| [E1927](1927-avcam-paired-image-area-records.md) | 2026-11-29 | Aspect geometry and paired image-area records |
+| [E1928](1928-avcam-scalar-photographic-setting-writes.md) | 2026-11-29 | Nine scalar photographic settings writers |
 | [E1965](1965-avcam-dma-cache-maintenance-and-memory-types.md) | 2026-11-29 | av-cam work-DMA cache maintenance: kernel service chain, memory types and path census |
 | [E1924](1924-avcam-photographic-setting-write-contracts.md) | 2026-11-29 | Six photographic settings write contracts |
 | [E1920](1920-avcam-tracking-color-patch-geometry.md) | 2026-11-29 | Color-patch geometry and feature parameters |

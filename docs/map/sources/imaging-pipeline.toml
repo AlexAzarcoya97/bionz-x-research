@@ -112,6 +112,8 @@ records = [
   "E1921",
   "E1923",
   "E1924",
+  "E1925",
+  "E1927",
 ]
 
 [[entity]]
@@ -787,6 +789,21 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "Six existing settings writers now have exact input widths, ordered state writes and native returns established for 10,024 calls. The evidence includes byte-domain sweeps and both orderings of still and movie stabilization settings."
 evidence = ["E1924"]
+
+
+[[claim]]
+id = "C78"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original exposure factor selects a reference, applies calibrated exponent arithmetic and a wide shift, and clamps the result to at least one. The 1,088 native returns cover every stock exponent table cell."
+evidence = ["E1925"]
+
+[[claim]]
+id = "C79"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "Two original routines prepare aspect-ratio inputs and publish different rectangle layouts. A third packs two picture-area records. The 144 native returns check the exact output bytes for all three routines."
+evidence = ["E1927"]
 
 
 [[frontier]]
