@@ -1937,8 +1937,8 @@
       {
         "tag": "SCN",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f0b941 \"FW: EncodeJpeg [SCN] ERR\" is referenced by one PIC pair in the function at 0x638c9c44 (Phase 0 size 328): LDR r0,[pc] at 0x638c9d18 loads the literal 0x00641c23 from 0x638c9d88, ADD r0,pc at 0x638c9d1a (pc 0x638c9d1e) gives 0x63f0b941, and BL at 0x638c9d1c calls the print helper 0x6393ff0c. Error path: BL at 0x638c9d12 calls 0x638c9688 (args r0=r4, r1=sp+0x148, r2=sp+0x16c, r3=0); CBNZ at 0x638c9d16 continues to 0x638c9d22 on nonzero, so the message is printed only when it returns zero; B at 0x638c9d20 then goes to 0x638c9d60 (MOVS r4,#2), which is the value returned after the cleanup call at 0x638c9d64. The whole-image scan (Thumb decode of every Phase 0 function, tracking LDR-literal, MOVW/MOVT and LDR+ADD pc) found no other reference to this string. Not established: what 0x638c9688 does, the meaning of SCN, the meaning of return code 2, and the caller of 0x638c9c44.",
         "auto": {
           "domain": "9R"
         }
@@ -2531,8 +2531,8 @@
       {
         "tag": "af_adjust_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f7ff30 \"FW: LiroSeq ParamCheckErr@%s[af_adjust_mode] cur:%d req:%d\" is referenced by one PIC pair in the function at 0x63bd8844 (Phase 0 size 116): LDR r0,[pc] at 0x63bd885e loads the literal 0x003a76ca from 0x63bd88a0, ADD r0,pc at 0x63bd8862 (pc 0x63bd8866) gives 0x63f7ff30. LDR r1,[pc] at 0x63bd8860 loads 0x003ada5c from 0x63bd88a4 and ADD r1,pc at 0x63bd8864 gives 0x63f862c4 (\"CheckSetAfAdjust\", the %s argument). BL at 0x63bd8866 calls the print helper 0x6393ff0c. Gating: BL at 0x63bd884a calls 0x63be0c7c (result kept in r5); BNE at 0x63bd8852 leaves the function when r6 (second argument) is not 1; LDR.W r2,[r0,#0x514] at 0x63bd8854 and LDRB r3,[r4,#8] at 0x63bd8858 supply cur and req, and BEQ at 0x63bd885c skips the message when they are equal. r2 and r3 are not modified between 0x63bd885a and the call at 0x63bd8866. Two later compares in the same function (LDRSB.W at 0x63bd886a/0x63bd886e and 0x63bd8882/0x63bd8886) use other format strings that were not decoded. The whole-image scan (Thumb decode of every Phase 0 function, tracking LDR-literal, MOVW/MOVT and LDR+ADD pc) found no other reference to this string. Not established: what 0x63be0c7c returns, what the fields at +0x514 of its result and +8 of the r4 structure mean, and the caller of 0x63bd8844.",
         "auto": {
           "domain": "9R"
         }
@@ -3125,8 +3125,8 @@
       {
         "tag": "ddl_jpeg_decode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f58571 \"[%s][ddl_jpeg_decode] NG. jpegErr : 0x%x\" is referenced by one PIC pair in the function at 0x639f5ab4 (Phase 0 size 284): LDR r0,[pc] at 0x639f5b8a loads the literal 0x005629df from 0x639f5bc0, ADD r0,pc at 0x639f5b8e (pc 0x639f5b92) gives 0x63f58571. LDR r1,[pc] at 0x639f5b8c loads 0x00564cc8 from 0x639f5bc4 and ADD r1,pc at 0x639f5b90 gives 0x63f5a85c (\"jpeg_debug_decode\", the %s argument). r2 is the result of the BL at 0x639f5b82 to 0x63d67786 (r0=r4, r1=sp+4), copied by MOV at 0x639f5b86, and BL at 0x639f5b92 calls 0x63c154f4, which decodes as the stub log helper (PUSH {r0-r3}; MOVS r0,#0; ADD sp,#0x10; BX lr). CBZ at 0x639f5b88 sends a zero result to 0x639f5b98, which logs \"[%s] OK.\" (0x63f584f5) through the same helper at 0x639f5ba0. Before it, BL at 0x639f5b6c calls 0x63d67732; if its result is nonzero (CBZ at 0x639f5b72) the path at 0x639f5b74 logs \"[%s][ddl_jpeg_analyze_stream_info] NG. jpegErr : 0x%x\" (0x63f5853b) instead. The whole-image scan (Thumb decode of every Phase 0 function, tracking LDR-literal, MOVW/MOVT and LDR+ADD pc) found no other reference to the ddl_jpeg_decode string. Not established: what 0x63d67732 and 0x63d67786 do, that 0x63d67786 is the decode step itself, the meaning of the jpegErr values, and the caller of 0x639f5ab4.",
         "auto": {
           "domain": "9R"
         }
