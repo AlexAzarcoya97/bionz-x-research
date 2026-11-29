@@ -2834,7 +2834,8 @@
         "C516",
         "C517",
         "C518",
-        "C519"
+        "C519",
+        "C520"
       ],
       "inactive_claims": [
         "R06",
@@ -19824,6 +19825,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2289": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C520",
+        "file": "2289-avcam-bgm-timestamp-generation-and-conversion.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -25175,6 +25185,9 @@
     ],
     "2288-avcam-cap-coring-halfword-adjustment-and-interpolation.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2289-avcam-bgm-timestamp-generation-and-conversion.md": [
       "qemu-a6400"
     ],
     "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [
