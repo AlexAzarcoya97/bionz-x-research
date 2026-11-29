@@ -727,6 +727,7 @@ records = [
   "E2360",
   "E2361",
   "E2362",
+  "E1974",
 ]
 
 [[entity]]
@@ -5328,3 +5329,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 7 of the Thumb-2 call-DAG contract ledger adds the remaining 801 clean direct-call shard-9R functions (0x635e1314..0x63dbe4e4, depths 0..8) in docs/avcam-map/dag-functions-7.jsonl as SPEC_READY, replaying 2,125 paths and 32,923 reachable instructions across 71,440 Unicorn inputs with 2,025,036 memory accesses compared and 0 differences (combined DAG ledgers: 5,951 rows)."
 evidence = ["E7009", "E7001", "E7008"]
+
+[[claim]]
+id = "C1974"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, the shard-2D tags IMLDECSTAT, RcvMPR and rcraw_spatial_equal are read from their consumers and promoted LOCATED to DECOMPILED: IMLDECSTAT logs 'can't free yc' from 0x639d0920/0x639d0cac when helper 0x639d08c4 returns 0 and 'receive fatal_error_callback' unconditionally from 0x639d1d04; RcvMPR is decoder message handler 0x63679806, whose tbh on the message-0x201 cid builds all seven DEC_* strings; rcraw_spatial_equal logs 'Invalid idx' from 0x6377648c only when the index exceeds 15. Every string was re-resolved from its own LDR/ADD pc pair."
+evidence = ["E1974"]
