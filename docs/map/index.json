@@ -744,7 +744,12 @@
         "C75",
         "C77",
         "C78",
-        "C99"
+        "C99",
+        "C102",
+        "C104",
+        "C105",
+        "C107",
+        "C108"
       ],
       "inactive_claims": []
     },
@@ -822,7 +827,9 @@
         "C87",
         "C90",
         "C94",
-        "C97"
+        "C97",
+        "C103",
+        "C106"
       ],
       "inactive_claims": []
     },
@@ -937,7 +944,8 @@
         "C49",
         "C60",
         "C81",
-        "C82"
+        "C82",
+        "C101"
       ],
       "inactive_claims": []
     },
@@ -2246,7 +2254,20 @@
         "C192",
         "C193",
         "C194",
-        "C195"
+        "C195",
+        "C973",
+        "C196",
+        "C197",
+        "C198",
+        "C199",
+        "C200",
+        "C217",
+        "C218",
+        "C219",
+        "C220",
+        "C221",
+        "C222",
+        "C223"
       ],
       "inactive_claims": [
         "R06",
@@ -14793,6 +14814,13 @@
         "id": "C909",
         "file": "1966-avcam-leaf-function-contracts-pilot.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C973",
+        "file": "1966-avcam-leaf-function-contracts-pilot.md",
+        "status": "verified-offline"
       }
     ],
     "E1967": [
@@ -14869,6 +14897,179 @@
         "kind": "claim",
         "id": "C195",
         "file": "1973-avcam-compface-init-and-no-body-reports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1981": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C196",
+        "file": "1981-avcam-complete-stock-lens-labels-and-aperture.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1982": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C197",
+        "file": "1982-avcam-lens-cache-label-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1983": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C101",
+        "file": "1983-avcam-panorama-alignment-clipping-and-parity.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C198",
+        "file": "1983-avcam-panorama-alignment-clipping-and-parity.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1984": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C102",
+        "file": "1984-avcam-ec-weighted-log-correction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C199",
+        "file": "1984-avcam-ec-weighted-log-correction.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1985": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C103",
+        "file": "1985-avcam-crop-adapter-entry-and-shared-input.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C200",
+        "file": "1985-avcam-crop-adapter-entry-and-shared-input.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1986": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C217",
+        "file": "1986-avcam-lens-cache-reuse-and-replacement.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1987": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C104",
+        "file": "1987-avcam-color-correction-record-transfers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C218",
+        "file": "1987-avcam-color-correction-record-transfers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1988": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C105",
+        "file": "1988-avcam-chroma-gain-and-capture-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C219",
+        "file": "1988-avcam-chroma-gain-and-capture-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1989": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C106",
+        "file": "1989-avcam-recording-and-proxy-report-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C220",
+        "file": "1989-avcam-recording-and-proxy-report-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1990": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C221",
+        "file": "1990-avcam-lens-metadata-classification-and-focal-pair.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1991": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C107",
+        "file": "1991-avcam-color-correction-average-and-gain-lanes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C222",
+        "file": "1991-avcam-color-correction-average-and-gain-lanes.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1992": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C108",
+        "file": "1992-avcam-capture-metadata-and-exposure-reference-fields.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C223",
+        "file": "1992-avcam-capture-metadata-and-exposure-reference-fields.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2113": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C973",
+        "file": "2113-avcam-leaf-function-contracts-batch-2.md",
         "status": "verified-offline"
       }
     ],
@@ -18930,6 +19131,53 @@
       "qemu-a6400"
     ],
     "1980-avcam-2e-audioip-abb-rsw-routing-switch-page.md": [
+      "qemu-a6400"
+    ],
+    "1981-avcam-complete-stock-lens-labels-and-aperture.md": [
+      "qemu-a6400"
+    ],
+    "1982-avcam-lens-cache-label-publication.md": [
+      "qemu-a6400"
+    ],
+    "1983-avcam-panorama-alignment-clipping-and-parity.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1984-avcam-ec-weighted-log-correction.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1985-avcam-crop-adapter-entry-and-shared-input.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1986-avcam-lens-cache-reuse-and-replacement.md": [
+      "qemu-a6400"
+    ],
+    "1987-avcam-color-correction-record-transfers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1988-avcam-chroma-gain-and-capture-interpolation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1989-avcam-recording-and-proxy-report-geometry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1990-avcam-lens-metadata-classification-and-focal-pair.md": [
+      "qemu-a6400"
+    ],
+    "1991-avcam-color-correction-average-and-gain-lanes.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1992-avcam-capture-metadata-and-exposure-reference-fields.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2113-avcam-leaf-function-contracts-batch-2.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
