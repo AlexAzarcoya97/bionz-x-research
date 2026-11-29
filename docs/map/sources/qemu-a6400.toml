@@ -259,6 +259,7 @@ records = [
   "E7000",
   "E7001",
   "E7002",
+  "E7003",
   "E1888",
   "E1889",
   "E1890",
@@ -5038,3 +5039,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Bounded Unicorn 2.1.4 original-code replays (VFP enabled, zero synthesized callee returns) execute all 111 sub-functions of the six AudioIp shard-2E spans (0x639e442a, 0x639e488e, 0x639e4d7e, 0x639e4e44, 0x639e54ce, 0x639e9e64), the 26 MMIO/state setters in 0x639e5980..0x639e5d64 and the pre-message boot init 0x639e8b78 across pages 0xF3420000..0xF3423000 (refining 0x639e4e44 +0x000=0/+0x004=0x83 and 0x639e4428's gains-pointer argument), plus posted-write/read wrappers on 0xF3405000 and 0xF3408000 and the 5 lens-ID sub-functions of 0x63856aa0, promoting 6 MMIO pages and 7 shard-2E functions to SPEC_READY."
 evidence = ["E6002"]
+
+[[claim]]
+id = "C7003"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 2 of the Thumb-2 call-DAG contract ledger adds 900 shard-9R functions (0x635e1334..0x63dc90f8, depths 0..5) in docs/avcam-map/dag-functions-2.jsonl as SPEC_READY, replaying 1,635 paths and 21,384 reachable instructions across 65,462 Unicorn inputs with 958,484 memory accesses compared and 0 differences (combined DAG ledgers: 1,200 rows)."
+evidence = ["E7003", "E7001", "E1966"]
