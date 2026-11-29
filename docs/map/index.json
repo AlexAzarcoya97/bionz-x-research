@@ -1073,7 +1073,8 @@
       "anchor": "imaging-pipeline.md#img-yc-coring",
       "active_claims": [
         "C41",
-        "C401"
+        "C401",
+        "C409"
       ],
       "inactive_claims": []
     },
@@ -2837,7 +2838,8 @@
         "C518",
         "C519",
         "C520",
-        "C526"
+        "C526",
+        "C527"
       ],
       "inactive_claims": [
         "R06",
@@ -19877,6 +19879,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2296": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C409",
+        "file": "2296-avcam-calc-coring-scalar-route-and-bounded-triples.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C527",
+        "file": "2296-avcam-calc-coring-scalar-route-and-bounded-triples.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -25215,6 +25233,10 @@
       "hardware-live"
     ],
     "2295-avcam-high-resolution-exposure-ratios-and-codes.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2296-avcam-calc-coring-scalar-route-and-bounded-triples.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

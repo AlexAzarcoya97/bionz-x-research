@@ -627,6 +627,7 @@ records = [
   "E2288",
   "E2289",
   "E2295",
+  "E2296",
 ]
 
 [[entity]]
@@ -4463,6 +4464,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Four original exposure functions compute thresholded gain, a bounded weight, a reference-relative code and three bias-adjusted output values."
 evidence = ["E2295"]
+
+[[claim]]
+id = "C527"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The scalar CalcCoring route computes both output triples and applies its ordered clamps. Two other mode families stop at their actual call boundaries."
+evidence = ["E2296"]
 
 [[frontier]]
 id = "F01"
