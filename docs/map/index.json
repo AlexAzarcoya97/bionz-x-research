@@ -991,7 +991,8 @@
       "active_claims": [
         "C45",
         "C100",
-        "C256"
+        "C256",
+        "C276"
       ],
       "inactive_claims": []
     },
@@ -2549,7 +2550,8 @@
         "C390",
         "C391",
         "C392",
-        "C393"
+        "C393",
+        "C394"
       ],
       "inactive_claims": [
         "R06",
@@ -17663,6 +17665,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2163": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C276",
+        "file": "2163-avcam-subject-framing-coordinates-count-and-drt-reports.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C394",
+        "file": "2163-avcam-subject-framing-coordinates-count-and-drt-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -22385,6 +22403,10 @@
       "qemu-a6400"
     ],
     "2162-avcam-color-grid-dimension-and-class-presets.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2163-avcam-subject-framing-coordinates-count-and-drt-reports.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

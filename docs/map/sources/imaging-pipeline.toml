@@ -242,6 +242,7 @@ records = [
   "E2160",
   "E2161",
   "E2162",
+  "E2163",
 ]
 
 [[entity]]
@@ -1836,6 +1837,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "Two original selectors normalize the shared ordinary preset byte and return packed dimensions or a numerical class. Their local stores, exact table reads and native returns were reproduced."
 evidence = ["E2162"]
+
+[[claim]]
+id = "C276"
+entities = ["img.fc-attributes"]
+status = "verified-offline"
+text = "All four original subject-framing reports return through the selected mask or formatter path. The frame and count windows supply original numerical results and the face window uses staged coordinates."
+evidence = ["E2163"]
 
 [[frontier]]
 id = "F01"

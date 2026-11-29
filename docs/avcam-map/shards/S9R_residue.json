@@ -578,8 +578,8 @@
       {
         "tag": "DRT",
         "strings": 4,
-        "state": "LOCATED",
-        "notes": "One of four original formats. The null-target path in 0x63B14F14 halves u16 object +0x30/+0x32, writes the results and two constants of 24, and reports the four values at original call 0x63B1502E with format 0x63F71365. Other reports and target selection remain open. E1801. One of four original formats. The null-target path in 0x63B14F14 halves u16 object +0x30/+0x32, writes the results and two constants of 24, and reports the four values at original call 0x63B1502E with format 0x63F71365. Other reports and target selection remain open. E1801. In addition to target frame, original target-face preparation stages four u16 values and the original HumanBody report receives a count computed from six local record words. Three of four formats covered. (E1923)",
+        "state": "DECOMPILED",
+        "notes": "One of four original formats. The null-target path in 0x63B14F14 halves u16 object +0x30/+0x32, writes the results and two constants of 24, and reports the four values at original call 0x63B1502E with format 0x63F71365. Other reports and target selection remain open. E1801. In addition to target frame, original target-face preparation stages four u16 values and the original HumanBody report receives a count computed from six local record words. Three of four formats covered. (E1923) All four original subject-framing formats have verified source sites and masked and formatted native reporter returns. The frame and count paths establish local numeric production. The face path uses previously staged coordinates and the fixed status text begins after an earlier call. (E2163)",
         "auto": {
           "domain": "9R"
         }
