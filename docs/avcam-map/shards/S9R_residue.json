@@ -4034,8 +4034,8 @@
       {
         "tag": "ms",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63e92186 \" - arg2:Time[ms] [ 0, 2700-]\" is referenced by the data word 0x63e92186 at 0x6450cfb8 (Phase 0 string_pointer; a whole-image scan for 32-bit words equal to any address inside the string found only this one). It sits in a pointer table of console command descriptors: 0x6450cf9c = 0x63e9214f (\"sfade\"), 0x6450cfa0 = 0x63e92155 (\"[PRC]SetFader\"), 0x6450cfa4 = 0x6360bd75 (Thumb pointer to function 0x6360bd74, size 140 in Phase 0), then argument triples (0x63ed8aa6, text pointer, 0): arg1 at 0x6450cfa8..0x6450cfb0 with text 0x63e92163 \" - arg1:Type [0:FadeIn, 1:FadeOut]\", arg2 at 0x6450cfb4..0x6450cfbc with the \"Time[ms]\" text at 0x6450cfb8. The next entry starts at 0x6450cfc0 (\"sznr\"). The handler 0x6360bd74 compares r0 with 2 (CMP at 0x6360bd98) and passes argv[1] and argv[2] ([r4,#4], [r4,#8], loaded at 0x6360bda0/0x6360bdaa) to BL 0x63ab662c at 0x6360bda2/0x6360bdac and stores the results at [sp,#0x11c] (byte) and [sp,#0x120]. The table position suggests the tag is the help line for the second argument (text \"Time[ms] [ 0, 2700-]\") of the sfade / [PRC]SetFader console command. Domain note: this is a command help string with a [PRC] command label, not a generic timing-unit tag. Not established: what the handler does with the converted values, the meaning of the 0x63ed8aa6 field, and what 0x63ab662c does, whether the descriptor-table layout is the exact command ABI.",
         "auto": {
           "domain": "9R"
         }
