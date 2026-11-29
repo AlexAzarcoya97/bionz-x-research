@@ -2419,7 +2419,8 @@
         "C320",
         "C321",
         "C322",
-        "C323"
+        "C323",
+        "C324"
       ],
       "inactive_claims": [
         "R06",
@@ -16529,6 +16530,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2093": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C324",
+        "file": "2093-avcam-local-autofocus-and-tracking-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20994,6 +21004,9 @@
     ],
     "2092-avcam-centered-extent-bounds-and-paired-tracking-rectangles.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2093-avcam-local-autofocus-and-tracking-preference-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

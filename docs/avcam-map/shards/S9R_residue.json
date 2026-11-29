@@ -2576,8 +2576,8 @@
       {
         "tag": "af_area_point_ctrl",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAfAreaPointCtrl (0x40e4) compares u32 at 0x6440817c with u8 at message+0x08 at 0x63bd9f50. Equality branches to 0x63bd9f64. With marker 1, mismatch reaches the original logger with format 0x63f81caf, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAfAreaPointCtrl (0x40e4) compares u32 at 0x6440817c with u8 at message+0x08 at 0x63bd9f50. Equality branches to 0x63bd9f64. With marker 1, mismatch reaches the original logger with format 0x63f81caf, and old/requested in r2/r3. (E0771) Original quiet writer zero-extends request byte +8 into word 0x6440817c. Full marker 1 compares the complete saved word against the unsigned request. Native text, signed saved-word rendering, and length/NUL are established before the first consumer executes. (E2093)",
         "auto": {
           "domain": "9R"
         }
@@ -3404,8 +3404,8 @@
       {
         "tag": "expand_focus_spinal",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetExpandFocusSpinal (0x40a9) compares u32 at 0x64408364 with u8 at message+0x08 at 0x63bd8ec0. Equality branches to 0x63bd8ed4. With marker 1, mismatch reaches the original logger with format 0x63f807ee, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetExpandFocusSpinal (0x40a9) compares u32 at 0x64408364 with u8 at message+0x08 at 0x63bd8ec0. Equality branches to 0x63bd8ed4. With marker 1, mismatch reaches the original logger with format 0x63f807ee, and old/requested in r2/r3. (E0771) Original quiet writer zero-extends request byte +8 into word 0x64408364. Full marker 1 compares the complete saved word against the unsigned request. Native text, signed saved-word rendering, and length/NUL are established before the first consumer executes. (E2093)",
         "auto": {
           "domain": "9R"
         }
@@ -3413,8 +3413,8 @@
       {
         "tag": "expand_focus_time",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetExpandFocusTime (0x40a7) compares u32 at 0x64408360 with u8 at message+0x08 at 0x63bd8e58. Equality branches to 0x63bd8e6c. With marker 1, mismatch reaches the original logger with format 0x63f807b0, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetExpandFocusTime (0x40a7) compares u32 at 0x64408360 with u8 at message+0x08 at 0x63bd8e58. Equality branches to 0x63bd8e6c. With marker 1, mismatch reaches the original logger with format 0x63f807b0, and old/requested in r2/r3. (E0771) Original quiet writer zero-extends request byte +8 into word 0x64408360. Full marker 1 compares the complete saved word against the unsigned request. Native text, signed saved-word rendering, and length/NUL are established before the first consumer executes. (E2093)",
         "auto": {
           "domain": "9R"
         }
@@ -4196,8 +4196,8 @@
       {
         "tag": "priority_setup",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetPrioritySetupAfRelease (0x4073) compares u32 at 0x64408140 with u8 at message+0x08 at 0x63bd8666. Equality branches to 0x63bd8676. With marker 1, mismatch reaches the original logger with format 0x63f7fcc4, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetPrioritySetupAfRelease (0x4073) compares u32 at 0x64408140 with u8 at message+0x08 at 0x63bd8666. Equality branches to 0x63bd8676. With marker 1, mismatch reaches the original logger with format 0x63f7fcc4, and old/requested in r2/r3. (E0771) Original quiet writer zero-extends request byte +8 into word 0x64408140. Full marker 1 compares the complete saved word against the unsigned request. Native text, signed saved-word rendering, and length/NUL are established before the first consumer executes. (E2093)",
         "auto": {
           "domain": "9R"
         }
@@ -4205,8 +4205,8 @@
       {
         "tag": "priority_setup_af_c",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetPrioritySetupAfRelease (0x4073) compares u32 at 0x64408144 with u8 at message+0x09 at 0x63bd867c. Equality branches to 0x63bd8690. With marker 1, mismatch reaches the original logger with format 0x63f7fcff, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetPrioritySetupAfRelease (0x4073) compares u32 at 0x64408144 with u8 at message+0x09 at 0x63bd867c. Equality branches to 0x63bd8690. With marker 1, mismatch reaches the original logger with format 0x63f7fcff, and old/requested in r2/r3. (E0771) Original quiet writer zero-extends request byte +9 into word 0x64408144. Full marker 1 compares the complete saved word against the unsigned request. The prior priority field must match before this report can be first. Native text, signed saved-word rendering, and length/NUL are established before the first consumer executes. (E2093)",
         "auto": {
           "domain": "9R"
         }
@@ -4241,8 +4241,8 @@
       {
         "tag": "ring_focus_direction",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x4110 0x63bdaa38 compares u32 [0x644081f4] and u8 message+0x08 with marker one. Equality branches to 0x63bdaa4c; mismatch reaches the original logger with format 0x63f82b2a. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x4110 0x63bdaa38 compares u32 [0x644081f4] and u8 message+0x08 with marker one. Equality branches to 0x63bdaa4c; mismatch reaches the original logger with format 0x63f82b2a. The probe stops before executing the common logger. (E0780) Original quiet writer zero-extends request byte +8 into word 0x644081f4. Full marker 1 compares the complete saved word against the unsigned request. Native text, signed saved-word rendering, and length/NUL are established before the first consumer executes. (E2093)",
         "auto": {
           "domain": "9R"
         }
@@ -4484,8 +4484,8 @@
       {
         "tag": "set_hybrid_af_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40d7 0x63bd9b48 compares u32 [0x644081b4] and u8 message+0x08 with marker one. Equality branches to 0x63bd9b5c; mismatch reaches the original logger with format 0x63f817a2. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40d7 0x63bd9b48 compares u32 [0x644081b4] and u8 message+0x08 with marker one. Equality branches to 0x63bd9b5c; mismatch reaches the original logger with format 0x63f817a2. The probe stops before executing the common logger. (E0780) Original quiet writer zero-extends request byte +8 into word 0x644081b4. Full marker 1 compares the complete saved word against the unsigned request. Native text, signed saved-word rendering, and length/NUL are established before the first consumer executes. (E2093)",
         "auto": {
           "domain": "9R"
         }
