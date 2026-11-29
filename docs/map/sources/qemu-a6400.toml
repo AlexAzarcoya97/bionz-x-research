@@ -313,6 +313,7 @@ records = [
   "E1938",
   "E4001",
   "E4005",
+  "E4006",
   "E1939",
   "E1940",
   "E1941",
@@ -5499,3 +5500,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 12 of the Thumb-2 call-DAG contract ledger adds the remaining 726 clean Scale Engine v2 shard-9R functions (0x635e9746..0x63dc8e26, depths 0..6) in docs/avcam-map/dag-functions-12.jsonl as SPEC_READY, replaying 2,620 paths and 49,295 reachable instructions across 75,099 Unicorn inputs with 2,877,625 memory accesses compared and 0 differences (combined DAG ledgers: 10,677 rows)."
 evidence = ["E7014", "E7010", "E7013"]
+
+[[claim]]
+id = "C4006"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four-binary linked Unicorn Cortex-A9 replays (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko with CX62600_UC2.bin, TPIDRURO current-TCB initialization, liro.ko-to-osal_uipc.ko import binding, thread_info->addr_limit = 0x5f000000, and stub_hits == [] across all 209 ORIL service slots) promote 16 Shard 2B hardware MMIO pages (0xfc00a000 TrsSgc, 0xfc016000 Ifmt_RcvSgc, 0xfc01e000, 0xfc020000, 0xfc02b000 Aif-2, 0xfc02d000/0xfc02e000 MipiCsi2TxCtrl, 0xfc038000 Leo wake-up/Backup calibration, 0xfc080000 SyncSeq 23-accessor bank, 0xfc098000 Aif-1, 0xfc0a3000..0xfc0a6000 DFE register dumpers/setters, 0xfc0a7000 Ofmt_OutSgc/Ofmt_Mwrap, and 0xfc0f0000 SLVS-EC dump + 17-code DFE top ISR 0x6377dc08), 2 string tags (SENSER resolving E2716 via real osal_reg_msg_queue_cb/osal_unreg_msg_queue_cb and 0x63d5acec, and idt_SetAF_sync resolving E1968's 0x63b263f4 rejected-call tail), and 14 S2B functions (spec_ready: 18 -> 32) to SPEC_READY, plus 0x639a79c8 to DECOMPILED."
+evidence = ["E4006", "E4003", "E4004", "E2716", "E1968", "E3002"]

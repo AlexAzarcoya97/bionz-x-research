@@ -3071,7 +3071,8 @@
         "C7011",
         "C7012",
         "C7013",
-        "C7014"
+        "C7014",
+        "C4006"
       ],
       "inactive_claims": [
         "R06",
@@ -16321,6 +16322,13 @@
         "id": "C911",
         "file": "1968-avcam-restart-release-idt-setaf-sync-tags.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4006",
+        "file": "1968-avcam-restart-release-idt-setaf-sync-tags.md",
+        "status": "verified-offline"
       }
     ],
     "E1969": [
@@ -21986,6 +21994,13 @@
         "id": "C1216",
         "file": "2716-avcam-enchandler-stop-dump-and-senser-service-results.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4006",
+        "file": "2716-avcam-enchandler-stop-dump-and-senser-service-results.md",
+        "status": "verified-offline"
       }
     ],
     "E2721": [
@@ -22144,6 +22159,13 @@
         "id": "C4005",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4006",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E4000": [
@@ -22194,6 +22216,13 @@
         "id": "C4004",
         "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4006",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
       }
     ],
     "E4004": [
@@ -22201,6 +22230,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4004",
+        "file": "4004-avcam-s2b-noncyc-tables-and-setter-bank-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4006",
         "file": "4004-avcam-s2b-noncyc-tables-and-setter-bank-replay.md",
         "status": "verified-offline"
       }
@@ -22211,6 +22247,15 @@
         "kind": "claim",
         "id": "C4005",
         "file": "4005-avcam-s2a-liro-linked-tags-and-statecache-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4006": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4006",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -28387,6 +28432,9 @@
       "qemu-a6400"
     ],
     "4005-avcam-s2a-liro-linked-tags-and-statecache-closure.md": [
+      "qemu-a6400"
+    ],
+    "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
