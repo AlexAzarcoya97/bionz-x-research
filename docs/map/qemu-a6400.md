@@ -229,7 +229,7 @@ Current knowledge:
 - **C103** `OFFLINE` Fourteen offline replays link one of the five indexed STOP formats to the shared 120p/240p frame report. Five words are formatted and one additional word is passed. The PBX labels have no verified numeric operand source in this packet. ([E1841](../evidence/1841-avcam-stop-frame-report-tag.md))
 - **C117** `OFFLINE` Four face-record layouts read their score bytes from different source offsets, pack two halfwords, and prepare the score reported by the EXIF code. ([E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md))
 - **C118** `OFFLINE` Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract. ([E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md))
-- **C125** `OFFLINE` The original calendar writer returns 19 and writes a terminated timestamp. Four original EXIF layouts produce complete 94-byte records under the documented locale and diagnostic-mask fixtures. ([E1864](../evidence/1864-avcam-fc-exif-calendar-and-full-records.md))
+- **C130** `OFFLINE` The original calendar writer returns 19 and writes a terminated timestamp. Four original EXIF layouts produce complete 94-byte records under the documented locale and diagnostic-mask fixtures. ([E1864](../evidence/1864-avcam-fc-exif-calendar-and-full-records.md))
 
 Do not rely on:
 

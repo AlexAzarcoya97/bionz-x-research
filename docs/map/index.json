@@ -1901,7 +1901,7 @@
         "C103",
         "C117",
         "C118",
-        "C125"
+        "C130"
       ],
       "inactive_claims": [
         "R06",
@@ -12695,7 +12695,7 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C125",
+        "id": "C130",
         "file": "1864-avcam-fc-exif-calendar-and-full-records.md",
         "status": "verified-offline"
       }

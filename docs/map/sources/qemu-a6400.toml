@@ -1013,7 +1013,7 @@ text = "Three original halfword writers serialize little-endian values at offset
 evidence = ["E1857"]
 
 [[claim]]
-id = "C125"
+id = "C130"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original calendar writer returns 19 and writes a terminated timestamp. Four original EXIF layouts produce complete 94-byte records under the documented locale and diagnostic-mask fixtures."
