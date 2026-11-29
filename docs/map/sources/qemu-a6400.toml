@@ -255,6 +255,7 @@ records = [
   "E1921",
   "E1922",
   "E1923",
+  "E1928",
 ]
 
 [[entity]]
@@ -1572,6 +1573,13 @@ status = "verified-offline"
 text = "Thirty-three native windows verify face report operands, the local human-body count, the expiry comparison and the proxy-image selector. These extend the existing DRT, CompFace and PROXYPin evidence."
 evidence = ["E1923"]
 
+
+[[claim]]
+id = "C163"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Nine original functions transfer one photographic setting byte into separate 32-bit state fields. Their native replays cover every byte value and verify the complete writes and native returns."
+evidence = ["E1928"]
 
 [[frontier]]
 id = "F01"

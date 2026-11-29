@@ -2159,7 +2159,8 @@
         "C155",
         "C156",
         "C157",
-        "C158"
+        "C158",
+        "C163"
       ],
       "inactive_claims": [
         "R06",
@@ -14111,6 +14112,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1928": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C163",
+        "file": "1928-avcam-scalar-photographic-setting-writes.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -17923,6 +17933,9 @@
     ],
     "1923-avcam-face-count-and-proxy-report-fields.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1928-avcam-scalar-photographic-setting-writes.md": [
       "qemu-a6400"
     ],
     "1963-avcam-irq-delivery-contract.md": [
