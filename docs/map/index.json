@@ -1018,7 +1018,9 @@
         "C350",
         "C354",
         "C363",
-        "C366"
+        "C366",
+        "C367",
+        "C369"
       ],
       "inactive_claims": []
     },
@@ -2757,7 +2759,9 @@
         "C481",
         "C483",
         "C482",
-        "C484"
+        "C484",
+        "C485",
+        "C487"
       ],
       "inactive_claims": [
         "R06",
@@ -19196,6 +19200,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2254": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C367",
+        "file": "2254-avcam-still-image-size-and-quality-retry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C485",
+        "file": "2254-avcam-still-image-size-and-quality-retry.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2256": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C369",
+        "file": "2256-avcam-panorama-clipping-geometry-and-decode-status.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C487",
+        "file": "2256-avcam-panorama-clipping-geometry-and-decode-status.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24277,6 +24313,14 @@
       "qemu-a6400"
     ],
     "2253-avcam-split-image-size-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2254-avcam-still-image-size-and-quality-retry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2256-avcam-panorama-clipping-geometry-and-decode-status.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

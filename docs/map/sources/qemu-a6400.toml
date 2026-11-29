@@ -577,6 +577,8 @@ records = [
   "E2252",
   "E2251",
   "E2253",
+  "E2254",
+  "E2256",
 ]
 
 [[entity]]
@@ -1688,7 +1690,7 @@ evidence = ["E1872"]
 id = "C210"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
-text = "Offline audit of remaining av-cam.bin (90d515cf...) domain shards (1C, 2A-2F) locates 27 of 39 UNMAPPED tags (documenting 12 unreferenced strings) and separates 398 UNMAPPED MMIO pages into 54 genuine hardware MMIO pages (LOCATED: 2 in 1C, 33 in 2B, 2 in 2C, 4 in 2E, 13 in 2F) and 344 non-MMIO/literal-pool/Thumb-bl.w scanner false positives (kept UNMAPPED)."
+text = "Offline audit of remaining av-cam.bin (90d515cf...) domain shards (1C, 2A-2F) locates 27 of 39 UNMAPPED tags (documenting 12 tags whose references the scan did not resolve) and separates 398 UNMAPPED MMIO pages into 54 genuine hardware MMIO pages (LOCATED: 2 in 1C, 33 in 2B, 2 in 2C, 4 in 2E, 13 in 2F) and 344 non-MMIO/literal-pool/Thumb-bl.w scanner false positives (kept UNMAPPED)."
 evidence = ["E1912", "E1913", "E1914", "E1915"]
 
 [[claim]]
@@ -4063,6 +4065,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Four split-image copy and resize classes use one size-row selector. It tests decreasing divisors against two minimum dimensions and swaps those bounds for two orientation values."
 evidence = ["E2253"]
+
+[[claim]]
+id = "C485"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original BRC size check returns 12 for an unsigned span up to 1,000. Eight diagnostic formats describe local estimation and retry decisions. The retry path tests the encoded size, status, count and mode before choosing the next quality."
+evidence = ["E2254"]
+
+[[claim]]
+id = "C487"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original panorama clipping coordinator checks two nested rectangles. Stream analysis errors return unchanged. Decode failure selects the verified status format, while success selects a callback whose first argument is the destination word."
+evidence = ["E2256"]
 
 [[frontier]]
 id = "F01"
