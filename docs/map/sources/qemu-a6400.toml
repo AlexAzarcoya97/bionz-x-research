@@ -305,6 +305,7 @@ records = [
   "E1937",
   "E1938",
   "E4001",
+  "E4005",
   "E1939",
   "E1940",
   "E1941",
@@ -1889,6 +1890,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Unicorn original-code replays in Shard 2A prove five functions to SPEC_READY with 100% instruction coverage and zero synthesized callee returns (Release 0x6377e780, CheckSetRedEyeReductionMode 0x63bd6ea0, and STATECACHE tail-wrappers 0x6368c198, 0x6368cf2c, 0x6368d08c), replay 13 more S2A functions to DECOMPILED (completing 20/20 S2A function coverage: 5 SPEC_READY, 15 DECOMPILED), resolve all 31 SQLite [STATECACHE] strings via PIC, and replay all 7 remaining LOCATED S2A tags (STATECACHE, CDIAG, DBGCMD, PMV, RE, SEQID, seq_panoramaParallelStitch) to DECOMPILED."
 evidence = ["E4001", "E1968", "E2057", "E0782"]
+
+[[claim]]
+id = "C4005"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "4-binary linked Unicorn Cortex-A9 execution (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko across the 209-slot ORIL service table with stub_hits == []) closes nine Shard 2A tags (RefocusPoint_X, RefocusPoint_Y, rev_af_mode, SEQID, RecLevel, seqSRotateCallBack, seqStitchCallBack, seqClippingDecCallback, STATECACHE) and 14 Shard 2A functions (0x63bd9968, 0x638bcaa4, and all 12 remaining STATECACHE methods 0x6368bd94..0x6368f654; spec_ready 5 -> 19) to SPEC_READY with zero synthesized callee returns."
+evidence = ["E4005", "E3002", "E4001", "E2702", "E2715"]
 
 [[claim]]
 id = "C138"

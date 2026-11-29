@@ -2571,6 +2571,7 @@
         "C4003",
         "C137",
         "C4001",
+        "C4005",
         "C138",
         "C139",
         "C212",
@@ -21606,6 +21607,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C4005",
+        "file": "2702-avcam-panorama-callback-full-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C1202",
         "file": "2702-avcam-panorama-callback-full-replay.md",
         "status": "verified-offline"
@@ -21666,6 +21674,13 @@
       }
     ],
     "E2715": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "2715-avcam-system-exectime-and-reclevel-console-handlers.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -21823,6 +21838,13 @@
         "id": "C3002",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E4000": [
@@ -21839,6 +21861,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4001",
+        "file": "4001-avcam-s2a-statecache-and-located-tags-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
         "file": "4001-avcam-s2a-statecache-and-located-tags-replay.md",
         "status": "verified-offline"
       }
@@ -21858,6 +21887,15 @@
         "kind": "claim",
         "id": "C4003",
         "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4005": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4005",
+        "file": "4005-avcam-s2a-liro-linked-tags-and-statecache-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -27859,6 +27897,9 @@
       "qemu-a6400"
     ],
     "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md": [
+      "qemu-a6400"
+    ],
+    "4005-avcam-s2a-liro-linked-tags-and-statecache-closure.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
