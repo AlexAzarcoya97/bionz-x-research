@@ -388,6 +388,8 @@ records = [
   "E2058",
   "E2060",
   "E2061",
+  "E2059",
+  "E2063",
 ]
 
 [[entity]]
@@ -2572,6 +2574,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Five original checkers produce four lens and viewing formats. Optical preview and no-lens release share the same format with separate labels and saved fields. The teleconverter writer and checker use different Boolean predicates."
 evidence = ["E2061"]
+
+[[claim]]
+id = "C290"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four native exposure and shutter preference writers preserve separate full words. Each original checker formats its own signed saved value and requested byte at its first report consumer."
+evidence = ["E2059"]
+
+[[claim]]
+id = "C294"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The native manual flash level and long flash setting writers store separate words. The two original checkers compare their own field and format the saved and requested operands."
+evidence = ["E2063"]
 
 [[frontier]]
 id = "F01"

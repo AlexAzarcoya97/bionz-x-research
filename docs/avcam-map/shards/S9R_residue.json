@@ -920,8 +920,8 @@
       {
         "tag": "HyperGainMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40e2 0x63bd9ee8 compares u32 [0x64407ef4] and u8 message+0x08 with marker one. Equality branches to 0x63bd9efc; mismatch reaches the original logger with format 0x63f81c37. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40e2 0x63bd9ee8 compares u32 [0x64407ef4] and u8 message+0x08 with marker one. Equality branches to 0x63bd9efc; mismatch reaches the original logger with format 0x63f81c37. The probe stops before executing the common logger. (E0780) The original writer zero-extends the preference byte into word 0x64407ef4 and returns on the stock quiet path. Full marker 1 compares the saved word to the request byte. Its terminal diagnostic renders signed saved decimal and nonnegative requested decimal at the original first consumer. (E2059)",
         "auto": {
           "domain": "9R"
         }
@@ -1127,8 +1127,8 @@
       {
         "tag": "LongFlashMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40df 0x63bd9de4 compares u32 [0x644080c0] and u8 message+0x08 with marker one. Equality branches to 0x63bd9df8; mismatch reaches the original logger with format 0x63f81af5. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40df 0x63bd9de4 compares u32 [0x644080c0] and u8 message+0x08 with marker one. Equality branches to 0x63bd9df8; mismatch reaches the original logger with format 0x63f81af5. The probe stops before executing the common logger. (E0780) The original leaf writer zero-extends the byte into word 0x644080c0 and returns. Direct marker 1 enables the exact word-versus-byte comparison. A mismatch takes the original terminal diagnostic with signed current decimal and nonnegative request decimal through its first formatted handoff. (E2063)",
         "auto": {
           "domain": "9R"
         }
@@ -1208,8 +1208,8 @@
       {
         "tag": "MovieAutoSlowshutMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetMovieAutoSlowShutMode (0x40db) compares u32 at 0x64407ee4 with u8 at message+0x08 at 0x63bd9c3c. Equality branches to 0x63bd9c50. With marker 1, mismatch reaches the original logger with format 0x63f818b2, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetMovieAutoSlowShutMode (0x40db) compares u32 at 0x64407ee4 with u8 at message+0x08 at 0x63bd9c3c. Equality branches to 0x63bd9c50. With marker 1, mismatch reaches the original logger with format 0x63f818b2, and old/requested in r2/r3. (E0771) The original writer zero-extends the preference byte into word 0x64407ee4 and returns on the stock quiet path. Full marker 1 compares the saved word to the request byte. Its terminal diagnostic renders signed saved decimal and nonnegative requested decimal at the original first consumer. (E2059)",
         "auto": {
           "domain": "9R"
         }
@@ -2153,8 +2153,8 @@
       {
         "tag": "SilentShutterMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x40e3 0x63bd9f1c compares u32 [0x64407ef8] and u8 message+0x08 with marker one. Equality branches to 0x63bd9f30; mismatch reaches the original logger with format 0x63f81c71. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x40e3 0x63bd9f1c compares u32 [0x64407ef8] and u8 message+0x08 with marker one. Equality branches to 0x63bd9f30; mismatch reaches the original logger with format 0x63f81c71. The probe stops before executing the common logger. (E0780) The original writer zero-extends the preference byte into word 0x64407ef8 and returns on the stock quiet path. Full marker 1 compares the saved word to the request byte. Its terminal diagnostic renders signed saved decimal and nonnegative requested decimal at the original first consumer. (E2059)",
         "auto": {
           "domain": "9R"
         }
@@ -3926,8 +3926,8 @@
       {
         "tag": "manual_strobe_level",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetManualStrobeLevel (0x40a5) compares u32 at 0x644080bc with u8 at message+0x08 at 0x63bd8df0. Equality branches to 0x63bd8e04. With marker 1, mismatch reaches the original logger with format 0x63f8072f, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetManualStrobeLevel (0x40a5) compares u32 at 0x644080bc with u8 at message+0x08 at 0x63bd8df0. Equality branches to 0x63bd8e04. With marker 1, mismatch reaches the original logger with format 0x63f8072f, and old/requested in r2/r3. (E0771) The original writer zero-extends the byte into word 0x644080bc and returns with the stock writer flag clear. Direct marker 1 enables the exact word-versus-byte comparison. A mismatch takes the original terminal diagnostic with signed current decimal and nonnegative request decimal through its first formatted handoff. (E2063)",
         "auto": {
           "domain": "9R"
         }
@@ -4529,8 +4529,8 @@
       {
         "tag": "shutterType",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetShutterType (0x4105) compares u32 at 0x64407efc with u8 at message+0x08 at 0x63bda8e0. Equality branches to 0x63bda8f4. With marker 1, mismatch reaches the original logger with format 0x63f82990, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetShutterType (0x4105) compares u32 at 0x64407efc with u8 at message+0x08 at 0x63bda8e0. Equality branches to 0x63bda8f4. With marker 1, mismatch reaches the original logger with format 0x63f82990, and old/requested in r2/r3. (E0771) The original writer zero-extends the preference byte into word 0x64407efc and returns on the stock quiet path. Full marker 1 compares the saved word to the request byte. Its terminal diagnostic renders signed saved decimal and nonnegative requested decimal at the original first consumer. (E2059)",
         "auto": {
           "domain": "9R"
         }
