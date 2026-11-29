@@ -6,6 +6,7 @@
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 67 of 220 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 192 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 193 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -261,6 +262,10 @@ Current knowledge:
 - **C117** `OFFLINE` Four face-record layouts read their score bytes from different source offsets, pack two halfwords, and prepare the score reported by the EXIF code. ([E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md))
 - **C118** `OFFLINE` Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract. ([E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md))
 - **C130** `OFFLINE` The original calendar writer returns 19 and writes a terminated timestamp. Four original EXIF layouts produce complete 94-byte records under the documented locale and diagnostic-mask fixtures. ([E1864](../evidence/1864-avcam-fc-exif-calendar-and-full-records.md))
+- **C204** `OFFLINE` For LIRO rows 0x4000, 0x400f, 0x401b, 0x4035 and 0x4036, policy byte +5 is 1, so the original dispatcher stages a forwarded message copy through 0x63d38394 before any checker runs. The checker fields and the setter boundaries of these rows were replayed separately. The direct AF Mode row 0x402a completes in original code except mode word 1 and the 0x638ea4cc event-sender branch. 4,037 assertions pass and no row is promoted. ([E1901](../evidence/1901-avcam-forwarded-setting-rows-and-af-mode-boundaries.md))
+- **C205** `OFFLINE` Policy 1/1 rows 0x4052, 0x4053, 0x4082 and 0x408e make the original dispatcher forward a type-8 record to the liro.ko osal_valloc_msg_wait import before their checker. Focus Hold 0x408c and Object Tracking Mode 0x40a6 reach the same import on one state-gated branch. The other checker, setter and return paths replay in 3,097 cases, and all six rows remain LOCATED. ([E1902](../evidence/1902-avcam-liro-forward-and-osal-boundaries.md))
+- **C206** `OFFLINE` Frame lock on SteadyShot (0x40c2) completes through the original direct dispatcher, its one-byte checker and setter in 1,634 cases. Its ulogio trace call returns when category 4 is masked and stops at the transport otherwise. Face select and APS-C stop at a queue allocator and a settings-apply call. Three policy 1/1 rows reach an ungated forward record before their checkers, so they stay unpromoted. ([E1903](../evidence/1903-avcam-frame-lock-trace-gate-and-forward-rows.md))
+- **C207** `OFFLINE` Six remaining LIRO movie and AF setting rows were replayed through the original dispatcher in 1,472 cases and none qualifies as SPEC_READY. AF lock-on range has policy 0/0 and is refused before either callback. AF area with comparison has policy 1/1 and always enters the message tracer before its checker. Frame size and movie EE init reach the shared event recorder 0x63d403e0, view angle reaches 0x638df004 and refocus reaches the message sender 0x63b13848. Their checker fields, local stores and logger operands are verified up to those boundaries. ([E1904](../evidence/1904-avcam-setting-dispatch-boundaries.md))
 
 Do not rely on:
 
@@ -269,6 +274,7 @@ Do not rely on:
 
 ## Record index (220 files)
 ## Record index (192 files)
+## Record index (193 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -497,3 +503,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md) |  | FC EXIF face-record score layouts |  |  |
 | [E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md) |  | FC EXIF face-data halfword writers |  | Use Python and Unicorn 2.1.4. Run membership from the repository root with Capstone 5.0.7 and the corrected project SQLite index enriched with xrefs. Pass extra ledger paths after the database to check overlap. |
 | [E1864](../evidence/1864-avcam-fc-exif-calendar-and-full-records.md) |  | FC EXIF calendar and complete face records |  | Use Python and Unicorn 2.1.4. The membership script additionally uses Capstone 5.0.7 and the corrected SQLite index with xrefs. The replay checks the original bytes locally and records output hashes without including the / """Verify stock EXIF helper and layout attribution against the corrected index.""" |
+| [E1901](../evidence/1901-avcam-forwarded-setting-rows-and-af-mode-boundaries.md) | 2026-11-29 | Forwarded setting rows and the AF Mode setter boundary |  |  |
+| [E1902](../evidence/1902-avcam-liro-forward-and-osal-boundaries.md) | 2026-11-29 | Policy 1/1 forwards and OSAL message boundaries for six setting commands |  |  |
+| [E1903](../evidence/1903-avcam-frame-lock-trace-gate-and-forward-rows.md) | 2026-11-29 | Frame-lock trace gate and forward-policy command rows |  | [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md), the command |
+| [E1904](../evidence/1904-avcam-setting-dispatch-boundaries.md) |  | Dispatch boundaries of six LIRO movie and AF setting commands |  | This record corrects the earlier 0x412d note: byte 0x64408124 is / [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) to six |

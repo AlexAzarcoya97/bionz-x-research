@@ -91,6 +91,7 @@ The last recorded full offline suite had 2899 tests (2026-11-28, [`docs/TOOLCHAI
 
 ![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=9a98c006d5b2)
 ![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=f623f60aea0e)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=bfa1863c5566)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](https://raw.githubusercontent.com/ivica00/bionz-x-research/status-assets/avcam-status.svg) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 

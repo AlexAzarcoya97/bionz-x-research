@@ -2053,6 +2053,10 @@
         "C117",
         "C118",
         "C130"
+        "C204",
+        "C205",
+        "C206",
+        "C207"
       ],
       "inactive_claims": [
         "R06",
@@ -13334,6 +13338,39 @@
         "kind": "claim",
         "id": "C203",
         "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
+    "E1901": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C204",
+        "file": "1901-avcam-forwarded-setting-rows-and-af-mode-boundaries.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1902": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C205",
+        "file": "1902-avcam-liro-forward-and-osal-boundaries.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1903": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C206",
+        "file": "1903-avcam-frame-lock-trace-gate-and-forward-rows.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1904": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C207",
+        "file": "1904-avcam-setting-dispatch-boundaries.md",
         "status": "verified-offline"
       }
     ],
@@ -16965,6 +17002,16 @@
       "qemu-a6400"
     ],
     "1907-avcam-work-dma-completion-and-suspend-contract.md": [
+    "1901-avcam-forwarded-setting-rows-and-af-mode-boundaries.md": [
+      "qemu-a6400"
+    ],
+    "1902-avcam-liro-forward-and-osal-boundaries.md": [
+      "qemu-a6400"
+    ],
+    "1903-avcam-frame-lock-trace-gate-and-forward-rows.md": [
+      "qemu-a6400"
+    ],
+    "1904-avcam-setting-dispatch-boundaries.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
