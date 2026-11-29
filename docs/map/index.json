@@ -741,7 +741,8 @@
         "C62",
         "C69",
         "C72",
-        "C75"
+        "C75",
+        "C77"
       ],
       "inactive_claims": []
     },
@@ -2159,7 +2160,8 @@
         "C155",
         "C156",
         "C157",
-        "C158"
+        "C158",
+        "C159"
       ],
       "inactive_claims": [
         "R06",
@@ -14111,6 +14113,22 @@
         "status": "verified-offline"
       }
     ],
+    "E1924": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C77",
+        "file": "1924-avcam-photographic-setting-write-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C159",
+        "file": "1924-avcam-photographic-setting-write-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -17922,6 +17940,10 @@
       "qemu-a6400"
     ],
     "1923-avcam-face-count-and-proxy-report-fields.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1924-avcam-photographic-setting-write-contracts.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

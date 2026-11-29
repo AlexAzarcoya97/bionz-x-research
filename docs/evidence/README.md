@@ -39,6 +39,7 @@ snapshot or its recorded test count.
 | [E1921](1921-avcam-masked-exposure-word-average.md) | 2026-11-29 | Masked mean of eight exposure words |
 | [E1922](1922-avcam-lens-focal-length-aperture-fractions.md) | 2026-11-29 | Focal-length and aperture fractions in the stock lens table |
 | [E1923](1923-avcam-face-count-and-proxy-report-fields.md) | 2026-11-29 | Face-count, expiry and proxy-image reports |
+| [E1924](1924-avcam-photographic-setting-write-contracts.md) | 2026-11-29 | Six existing settings writers now have exact input widths, ordered state writes and native returns established for 10,024 calls. The evidence includes byte-domain sweeps and both orderings of still and movie stabilization settings. |
 | [E1897](1897-avcam-focus-point-spot-metering.md) | 2026-11-29 | Focus-point linked spot metering |
 | [E1898](1898-avcam-stock-exponent-and-exposure-factors.md) | 2026-11-29 | Stock exponent lookup and two exposure-factor encodings |
 | [E1899](1899-avcam-still-extent-selector-routes.md) | 2026-11-29 | Still-image extents across seventeen selectors |
