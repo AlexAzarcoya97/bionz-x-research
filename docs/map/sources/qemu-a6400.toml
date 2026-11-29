@@ -449,6 +449,7 @@ records = [
   "E2121",
   "E2122",
   "E2123",
+  "E2124",
 ]
 
 [[entity]]
@@ -3060,6 +3061,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original numerical selector compares log-scaled channel differences with table thresholds. The measured selector and open alternatives determine the credited scope."
 evidence = ["E2123"]
+
+[[claim]]
+id = "C355"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A separate original consumer copies the authored and computed key-20 labels from the lens cache to a second record, preserves the 64 label bytes and records their NUL-inclusive length."
+evidence = ["E2124"]
 
 [[frontier]]
 id = "F01"

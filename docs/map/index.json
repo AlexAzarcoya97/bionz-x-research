@@ -2477,7 +2477,8 @@
         "C351",
         "C352",
         "C353",
-        "C354"
+        "C354",
+        "C355"
       ],
       "inactive_claims": [
         "R06",
@@ -16964,6 +16965,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2124": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C355",
+        "file": "2124-avcam-key-20-lens-record-consumer.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21527,6 +21537,9 @@
     ],
     "2123-avcam-photographic-coefficient-difference-classification.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2124-avcam-key-20-lens-record-consumer.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

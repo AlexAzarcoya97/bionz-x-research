@@ -366,6 +366,7 @@ snapshot or its recorded test count.
 | [E2121](2121-avcam-autofocus-request-and-dial-setting-reports.md) | 2026-11-29 | Native AF request and dial preference diagnostics |
 | [E2122](2122-avcam-complete-astra-vga-picture-report.md) | 2026-11-29 | Text of the Astra VGA picture report |
 | [E2123](2123-avcam-photographic-coefficient-difference-classification.md) | 2026-11-29 | Three-lane photographic coefficient comparison |
+| [E2124](2124-avcam-key-20-lens-record-consumer.md) | 2026-11-29 | Key-20 lens presentation cache consumer |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
