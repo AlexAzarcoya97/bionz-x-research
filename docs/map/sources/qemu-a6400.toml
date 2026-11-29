@@ -317,6 +317,7 @@ records = [
   "E4001",
   "E4005",
   "E4006",
+  "E4007",
   "E1939",
   "E1940",
   "E1941",
@@ -5548,3 +5549,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On the dd8f8d0c av-cam build, shard-2D tags RATECONTROL and SEG are read from their consumers and promoted LOCATED to DECOMPILED: RATECONTROL's 26 [SFRA][RATECONTROL] strings live in four functions (0x63a916c4 option apply, 0x63a91b28 set-compressRate, 0x63a9242c qscale evaluator, 0x63a92560 completion decision); SEG has 23 of 24 [TRK]: [SEG] strings in five functions (0x63781f84 start/set checks, 0x63781b44 stop emitter, 0x63781dc8 and 0x63781e2c callbacks, 0x637824a0 cancel), with 0x63f06d3a unresolved. Every string was re-resolved from its own LDR/LDR.W+ADD-pc pair."
 evidence = ["E1976"]
+
+[[claim]]
+id = "C4007"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four-binary linked Unicorn Cortex-A9 replays (stub_hits == []) close the final 13 Shard 2B hardware MMIO pages (0xf3020000 and 0xf3021000 OPD AF engine, 0xfc001000 DFE top unit/clock gate, 0xfc01c000 and 0xfc02c000 DFE PHY/calibration banks, 0xfc02a000 MIPI CSI-2 D-PHY TX, 0xfc030000/0xfc033000/0xfc036000/0xfc099000 composite DFE constructors 0x63d48e56/0x63d48ee4 + 0x639ad62c..0x639ad6a8 + 0x63788f0c, 0xfc03b000 DFE DMA ch-5 readback 0x63782944, 0xfc09a000 0x639ad5c4, and 0xfc0a0000 0x63782130/0x63780ed4) to SPEC_READY (51/51 = 100.00% S2B MMIO), promote GENLOCK (all 11 console handlers + 0x636349bc across normal delivery and genuine 455-message osal_uipc.ko vpool exhaustion, resolving E2735) and 16 S2B functions (spec_ready: 32 -> 48) to SPEC_READY, and promote SENS, NSX_OPD, and 20 S2B functions (decompiled: 3 -> 23) to DECOMPILED."
+evidence = ["E4007", "E4006", "E4003", "E2735", "E0563"]

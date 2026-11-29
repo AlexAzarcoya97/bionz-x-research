@@ -3096,7 +3096,8 @@
         "C1974",
         "C7015",
         "C4006",
-        "C1976"
+        "C1976",
+        "C4007"
       ],
       "inactive_claims": [
         "R06",
@@ -11576,6 +11577,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C08",
+        "file": "0563-qemu-ydet-adapter-and-opd-comparison.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4007",
         "file": "0563-qemu-ydet-adapter-and-opd-comparison.md",
         "status": "verified-offline"
       }
@@ -22212,6 +22220,13 @@
         "id": "C1235",
         "file": "2735-avcam-genlock-console-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4007",
+        "file": "2735-avcam-genlock-console-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E2736": [
@@ -22378,6 +22393,13 @@
         "id": "C4006",
         "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4007",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
       }
     ],
     "E4004": [
@@ -22411,6 +22433,22 @@
         "kind": "claim",
         "id": "C4006",
         "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4007",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4007": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4007",
+        "file": "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md",
         "status": "verified-offline"
       }
     ],
@@ -28686,6 +28724,9 @@
       "qemu-a6400"
     ],
     "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md": [
+      "qemu-a6400"
+    ],
+    "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
