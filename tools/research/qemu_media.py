@@ -521,32 +521,89 @@ def encode_firmware_compliant_jpeg(image, *, quality: int = 92, model: str = 'IL
     return data
 
 
-def extract_setting_backup(setting_part_bytes: bytes) -> bytes:
-    """Extract and validate /Backup.bin from the 20 MiB FAT12 /setting partition."""
+BK4_COOKIE = b'\xaa\xaa\xaa\xaa'
+
+
+def _bk4_header_ok(data: bytes) -> bool:
+    return len(data) >= 0x30 and data[4:8] == BK4_COOKIE and data[12:16] == b'BK4\x00'
+
+
+def _bk4_save_count(data: bytes) -> int:
+    return struct.unpack_from('<i', data, 0x2C)[0]
+
+
+def select_setting_backup(bin_data: bytes | None, bak_data: bytes | None) -> str | None:
+    """Pick 'bin' or 'bak' with backup.ko's own Data_check rule (load path, no write-complete check).
+
+    backup.ko (ILCE-7M3 4.04 kmod/backup.ko, Data_check at .text 0x3E04, called by
+    backupfile_load with Backup.bin first and Backup.bak second) treats a header as valid when
+    its cookie at +0x04 is 0xAAAAAAAA. It compares the signed save counts at +0x2C: a strictly
+    higher Backup.bin count wins when that header is valid; otherwise Backup.bak wins when valid,
+    and Backup.bin is the fallback. backupfile_save writes each save to the other file with the
+    count incremented, so the newest valid copy is loaded.
+    """
+    bin_ok = bin_data is not None and _bk4_header_ok(bin_data)
+    bak_ok = bak_data is not None and _bk4_header_ok(bak_data)
+    bin_count = _bk4_save_count(bin_data) if bin_ok else 0
+    bak_count = _bk4_save_count(bak_data) if bak_ok else 0
+    if bin_ok and bak_ok and bin_count > bak_count:
+        return 'bin'
+    if bak_ok:
+        return 'bak'
+    if bin_ok:
+        return 'bin'
+    return None
+
+
+def extract_setting_backup(setting_part_bytes: bytes, pick: str = 'bin') -> bytes:
+    """Extract and validate the backup image from the 20 MiB FAT12 /setting partition.
+
+    pick='bin' reads /Backup.bin (the original behaviour). pick='newer' reads /Backup.bin and
+    /Backup.bak and returns the copy select_setting_backup chooses.
+    """
+    return extract_setting_backup_named(setting_part_bytes, pick)[1]
+
+
+def extract_setting_backup_named(setting_part_bytes: bytes, pick: str = 'bin') -> tuple[str, bytes]:
+    if pick not in ('bin', 'newer'):
+        raise ValueError(f'Unknown backup pick: {pick}')
     image = VfatImage(setting_part_bytes, expected_size=len(setting_part_bytes))
-    matches = [
-        entry for entry in image.list_dir()
-        if not entry.is_dir and entry.display_name.casefold() == 'backup.bin'
-    ]
-    if len(matches) != 1:
-        raise ValueError(f'Expected one Backup.bin in /setting, found {len(matches)}')
-    data = image.read_file(matches[0])
-    if len(data) < 16 or data[4:8] != b'\xaa\xaa\xaa\xaa' or data[12:16] != b'BK4\x00':
+    files = {}
+    for name in ('backup.bin', 'backup.bak'):
+        matches = [
+            entry for entry in image.list_dir()
+            if not entry.is_dir and entry.display_name.casefold() == name
+        ]
+        if len(matches) > 1:
+            raise ValueError(f'Expected at most one {name} in /setting, found {len(matches)}')
+        files[name] = image.read_file(matches[0]) if matches else None
+    if pick == 'bin':
+        if files['backup.bin'] is None:
+            raise ValueError('Expected one Backup.bin in /setting, found 0')
+        chosen = 'bin'
+    else:
+        chosen = select_setting_backup(files['backup.bin'], files['backup.bak'])
+        if chosen is None:
+            raise ValueError('Neither Backup.bin nor Backup.bak passed BK4 header validation')
+    data = files['backup.' + chosen]
+    if not _bk4_header_ok(data):
         raise ValueError('Extracted Backup.bin failed BK4 header validation')
     load_pa = struct.unpack_from('<I', data, 0)[0]
     if load_pa % 4 != 0 or load_pa == 0:
         raise ValueError(f'Invalid Backup.bin preload PA: 0x{load_pa:08x}')
-    return data
+    return 'Backup.' + chosen, data
 
 
-def extract_setting_backup_file(part_image: Path, output: Path) -> dict:
+def extract_setting_backup_file(part_image: Path, output: Path, pick: str = 'bin') -> dict:
     raw = part_image.read_bytes()
-    backup = extract_setting_backup(raw)
+    name, backup = extract_setting_backup_named(raw, pick)
     tmp = output.with_suffix(output.suffix + '.tmp')
     tmp.write_bytes(backup)
     tmp.replace(output)
     return {
         'output': str(output),
+        'source': name,
+        'save_count': _bk4_save_count(backup),
         'bytes': len(backup),
         'sha256': hashlib.sha256(backup).hexdigest(),
         'load_pa': struct.unpack_from('<I', backup, 0)[0],
@@ -572,6 +629,8 @@ def main() -> None:
     )
     ext_bk.add_argument('--part-image', type=Path, required=True)
     ext_bk.add_argument('--out', type=Path, required=True)
+    ext_bk.add_argument('--pick', choices=('bin', 'newer'), default='bin',
+                        help="'newer': Backup.bin or Backup.bak by backup.ko's Data_check rule")
     media = commands.add_parser('sd-event', help='Insert or eject the predeclared card')
     media.add_argument('action', choices=('insert', 'eject'))
     media.add_argument('--qmp', type=Path, required=True)
@@ -595,7 +654,7 @@ def main() -> None:
                 cluster_kib=args.cluster_kib, volume_label=args.label,
             ), indent=2))
         elif args.command == 'extract-setting-backup':
-            print(json.dumps(extract_setting_backup_file(args.part_image, args.out), indent=2))
+            print(json.dumps(extract_setting_backup_file(args.part_image, args.out, args.pick), indent=2))
         elif args.command == 'sd-event':
             from tools.research.qemu_boot_probe import Qmp
 

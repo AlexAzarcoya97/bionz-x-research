@@ -9,12 +9,16 @@ and fails at full scale.  Also checks that run.sh admits the ILCE-7M3 4.04
 av-cam and kernel for IDT_CAM.
 """
 
+from pathlib import Path
 import subprocess
+import tempfile
+import time
 import unittest
 
 from tests.test_qemu_emmc import NATIVE_AVAILABLE, QEMU
 from tests import test_qemu_liveview
 from project_paths import PROJECT_ROOT
+from tools.research.qemu_boot_probe import Qmp
 
 DENALI = 0xFC01C000
 LP = DENALI + 0x060
@@ -158,6 +162,43 @@ class QemuIdtRegisterReadbackTests(unittest.TestCase):
     def test_default_keeps_a6400_zero_reply(self):
         self.assertEqual(self.readback('sony-a7m3'), [0, 0xFE413E80, 0])
 
+    def wait_migration(self, qmp):
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            status = qmp.request('query-migrate').get('status')
+            if status in ('completed', 'failed', 'cancelled'):
+                return status
+            time.sleep(0.1)
+        self.fail('migration did not finish')
+
+    def test_snapshot_state_carries_written_words(self):
+        """E0797: a migration stream restores the window words and the read-back flags."""
+        machine = 'sony-a7m3,idt-reg-readback=on'
+        sockets = tempfile.TemporaryDirectory(dir=PROJECT_ROOT / 'artifacts/tests')
+        self.addCleanup(sockets.cleanup)
+        sock_a, sock_b = Path(sockets.name) / 'a.sock', Path(sockets.name) / 'b.sock'
+        source, root = self.start_qtest(machine, '-qmp', f'unix:{sock_a},server=on,wait=off')
+        pending = [b'']
+        self.qtest(source, pending, f'writel {self.WRITE_ONLY:#x} 0x16796000')
+        self.qtest(source, pending, f'writel {self.READ_AFTER_WRITE:#x} 0xfe413e80')
+        stream = root / 'state.bin'
+        qmp = Qmp(sock_a, time.monotonic() + 30)
+        self.addCleanup(qmp.close)
+        qmp.request('stop')
+        qmp.request('migrate', {'uri': f'file:{stream}'})
+        self.assertEqual(self.wait_migration(qmp), 'completed')
+
+        target, _ = self.start_qtest(machine, '-qmp', f'unix:{sock_b},server=on,wait=off',
+                                     '-incoming', f'file:{stream}')
+        qmp_b = Qmp(sock_b, time.monotonic() + 30)
+        self.addCleanup(qmp_b.close)
+        self.assertEqual(self.wait_migration(qmp_b), 'completed')
+        pending = [b'']
+        self.assertEqual([self.qtest(target, pending, f'readl {address:#x}')
+                          for address in (self.WRITE_ONLY, self.READ_AFTER_WRITE,
+                                          self.NEVER_WRITTEN)],
+                         [0x16796000, 0xFE413E80, 0])
+
 
 class RunShIdtCamGateTests(unittest.TestCase):
     RUN_SH = PROJECT_ROOT / 'emulators/qemu-a6400/run.sh'
@@ -187,6 +228,29 @@ class RunShIdtCamGateTests(unittest.TestCase):
                       '    MACHINE="$MACHINE,dfe-dram-mr8=$DFE_DRAM_MR8"', text)
         self.assertIn('if [ "${IDT_REG_READBACK:-0}" = 1 ]; then\n'
                       '    MACHINE="$MACHINE,idt-reg-readback=on"', text)
+
+
+
+class RunShSettingPersistenceTests(unittest.TestCase):
+    """E0797: reused-overlay /setting extraction, Backup.bin/.bak pick and macOS snapshot copy."""
+    RUN_SH = PROJECT_ROOT / 'emulators/qemu-a6400/run.sh'
+
+    def test_whole_setting_partition_is_read_back(self):
+        text = self.RUN_SH.read_text(encoding='utf-8')
+        # qemu-img dd counts from the start of the input, skipped blocks included.
+        self.assertIn('count=$(((SET_OFF + SET_LEN) >> 20)) if="$EMMC_OVERLAY"', text)
+        self.assertNotIn('count=$((SET_LEN >> 20)) \\\n        if="$EMMC_OVERLAY"', text)
+
+    def test_backup_pick_newer_is_opt_in(self):
+        text = self.RUN_SH.read_text(encoding='utf-8')
+        self.assertIn('BACKUP_PICK=bin\n'
+                      '    if [ "${BACKUP_PICK_NEWER:-0}" = 1 ]; then BACKUP_PICK=newer; fi', text)
+        self.assertIn('--pick "$BACKUP_PICK"', text)
+
+    def test_snapshot_copy_falls_back_without_reflink(self):
+        text = self.RUN_SH.read_text(encoding='utf-8')
+        self.assertIn('cp --reflink=auto -- "$SNAPSHOT_OVERLAY" "$EMMC_OVERLAY" 2>/dev/null ||\n'
+                      '        cp -- "$SNAPSHOT_OVERLAY" "$EMMC_OVERLAY"', text)
 
 
 if __name__ == '__main__':

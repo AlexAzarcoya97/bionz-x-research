@@ -2328,7 +2328,13 @@
         "0xF30317C4",
         "0x637C6B6E",
         "liro-kliro_80",
-        "VPH channel 51"
+        "VPH channel 51",
+        "Backup.bak",
+        "BACKUP_PICK_NEWER",
+        "Data_check",
+        "backup_suspend",
+        "UDIF: suspend start: hdmi",
+        "cxd90045-f292"
       ],
       "anchor": "qemu-a6400.md#qemu-a7m3-boot",
       "active_claims": [
@@ -2341,7 +2347,8 @@
         "C922",
         "C923",
         "C924",
-        "C925"
+        "C925",
+        "C926"
       ],
       "inactive_claims": [
         "C916",
@@ -12848,6 +12855,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0797": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C926",
+        "file": "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1777": [
       {
         "area": "qemu-a6400",
@@ -18833,6 +18849,9 @@
       "qemu-a6400"
     ],
     "0796-ilce-7m3-live-view-idt-register-readback.md": [
+      "qemu-a6400"
+    ],
+    "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
