@@ -799,7 +799,8 @@
         "C432",
         "C434",
         "C435",
-        "C436"
+        "C436",
+        "C5004"
       ],
       "inactive_claims": []
     },
@@ -1528,6 +1529,7 @@
       ],
       "anchor": "imaging-pipeline.md#img-s2c-mif-and-pqd-overlay",
       "active_claims": [
+        "C5004",
         "C5000",
         "C5001",
         "C5002"
@@ -11602,6 +11604,13 @@
     ],
     "E0569": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5004",
+        "file": "0569-qemu-sgc1-event-a.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C08",
@@ -20645,6 +20654,13 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
+        "id": "C5004",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
         "id": "C5001",
         "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
         "status": "verified-offline"
@@ -22238,6 +22254,15 @@
         "kind": "claim",
         "id": "C5002",
         "file": "5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5004": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5004",
+        "file": "5004-avcam-s2c-camcore-pages-astra-cc-and-uipc-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -28396,6 +28421,9 @@
       "imaging-pipeline"
     ],
     "5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "5004-avcam-s2c-camcore-pages-astra-cc-and-uipc-contracts.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
