@@ -3561,13 +3561,17 @@
     },
     {
       "symbol": "ff4_l_vuplay_del_iseg",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2744"
+      ]
     },
     {
       "symbol": "ff4_l_vuplay_del_mseg",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2744"
+      ]
     },
     {
       "symbol": "ff4_l_vuplay_get_leva_entry_num",
@@ -3701,13 +3705,17 @@
     },
     {
       "symbol": "ff4_l_vurec_del_media_segment",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2744"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_del_segment",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2744"
+      ]
     },
     {
       "symbol": "ff4_l_vurec_get_sidx_num",
@@ -3938,8 +3946,10 @@
     },
     {
       "symbol": "mbpClearStreamArea",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2744"
+      ]
     },
     {
       "symbol": "mbpFileFormatTypeGet",
@@ -3958,8 +3968,10 @@
     },
     {
       "symbol": "mbpSetStreamArea",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2744"
+      ]
     },
     {
       "symbol": "mediaCpProxyCountGet",

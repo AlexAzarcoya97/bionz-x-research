@@ -29,6 +29,7 @@ records = [
   "E0657",
   "E9001-E9006",
   "E2741",
+  "E2744",
 ]
 deep_reviewed = [
   "E0001-E0008",
@@ -670,6 +671,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Walking the DT_NEEDED graph breadth-first (the glibc 2.11 lookup order for a library loaded with its own dependencies) over the DT_SONAME-indexed libraries of nflasha15/lib and nflasha7/lib identifies the providing library of 1,911 of libObj.so's 1,919 imports and 279 of libmpr.so's 586; libmpr.so's other 304 imports have no provider in its own dependency closure (289 are defined by no library in those directories)."
 evidence = ["E2741"]
+
+[[claim]]
+id = "C1244"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Of libmpr.so's 289 imports that no ELF file in the nflasha15, nflasha7 and nflasha3 trees defines, 281 have direct Thumb BLX callers of their PLT stubs and six have none, no data relocation and a name found only in libmpr.so (ff4_l_vuplay_del_iseg, ff4_l_vuplay_del_mseg, ff4_l_vurec_del_media_segment, ff4_l_vurec_del_segment, mbpClearStreamArea, mbpSetStreamArea). The three XavcMultiplexFilter stubs graded dead in E0795 are called from one unexported function 0x59a33c..0x59a3f4 that has no branch, data-word or R_ARM_RELATIVE reference."
+evidence = ["E2744", "E0795:a6400-libmpr"]
 
 [[frontier]]
 id = "F01"

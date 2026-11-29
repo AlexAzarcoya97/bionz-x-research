@@ -620,7 +620,8 @@
         "C38",
         "C40",
         "C58",
-        "C1241"
+        "C1241",
+        "C1244"
       ],
       "inactive_claims": [
         "R01",
@@ -13846,6 +13847,13 @@
         "file": "0795-a6400-libmpr-libobj-opengate-swarm.md"
       },
       {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1244",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C923",
@@ -22105,6 +22113,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2744": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1244",
+        "file": "2744-libmpr-dead-imports-and-xavc-callers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -28351,6 +28368,9 @@
       "qemu-a6400"
     ],
     "2741-libmpr-libobj-import-providers.md": [
+      "l3-userspace"
+    ],
+    "2744-libmpr-dead-imports-and-xavc-callers.md": [
       "l3-userspace"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
