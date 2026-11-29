@@ -3167,7 +3167,8 @@
         "C923",
         "C924",
         "C925",
-        "C927"
+        "C927",
+        "C928"
       ],
       "inactive_claims": [
         "C916",
@@ -13961,6 +13962,22 @@
         "id": "C927",
         "file": "0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C928",
+        "file": "0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0799": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C928",
+        "file": "0799-ilce-7m3-avcam-suspend-ter-tsk-stall-and-power-lever-chain.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -15613,6 +15630,13 @@
         "id": "C908",
         "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C928",
+        "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
+        "status": "verified-offline"
       }
     ],
     "E1908": [
@@ -15741,6 +15765,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C1202",
+        "file": "1916-avcam-task-semaphore-flag-service-contract.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C928",
         "file": "1916-avcam-task-semaphore-flag-service-contract.md",
         "status": "verified-offline"
       }
@@ -26536,6 +26567,9 @@
       "qemu-a6400"
     ],
     "0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md": [
+      "qemu-a6400"
+    ],
+    "0799-ilce-7m3-avcam-suspend-ter-tsk-stall-and-power-lever-chain.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
