@@ -839,8 +839,8 @@
       {
         "tag": "FallDetectionMode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Enclosing function 0x63bd911c (push {r4-r6,lr}; no Phase 0 call edge targets it). It calls 0x63be0c7c at 0x63bd9122, then if r1 (saved in r5) equals 1 (CMP/BNE at 0x63bd9126/0x63bd9128) it loads r2 = word [r0+0x874] at 0x63bd912a and r3 = byte [r4+8] at 0x63bd912e; if they differ (CMP/BEQ 0x63bd9130/0x63bd9132) it falls through to the diagnostic. LDR/ADD at 0x63bd9134/0x63bd9138 resolve r0 to 0x63f80acb (\"FW: LiroSeq ParamCheckErr@%s[FallDetectionMode] cur:%d req:%d\"); LDR/ADD at 0x63bd9136/0x63bd913a resolve r1 to 0x63f86637 (\"CheckSetFallDetectionMode\"), the %s argument. r2 (cur) and r3 (req) are the two compared values, still in registers at the tail call B.W at 0x63bd9140 to print helper 0x6393ff0c. Equal values or r1 != 1 return via POP at 0x63bd9144. Not established: what object r0/r4 are, the meaning of offset 0x874, who calls this function, and what the FallDetection feature does.",
         "auto": {
           "domain": "9R"
         }
@@ -2162,8 +2162,8 @@
       {
         "tag": "Snd",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The tag is the prefix of the string 0x63ea45d6 (\"[MCMSGIF   ][Snd]GET_HW_VERSION_COMP\"), referenced by LDR 0x6363915c / ADD 0x63639160 (r3 = 0x63ea45d6) inside function 0x63639050, whose log strings name it McMsgIf::send_get_hw_version_comp(OSAL_ID, void*, __uint32_t) (string 0x63eba1ca, file \"mcMsgIf.cpp\" at 0x63ea4553). The string is stored to [sp,#0x10] at 0x63639162 and passed with r1=0x57, r2=2, r3=r4 (0), line value 0xf6 (MOVS r3,#0xf6 at 0x63639158, STR [sp,#0xc] at 0x6363915a), MOVS r1,#0x57 at 0x63639150, MOVS r2,#2 at 0x63639152 and the file name to log helper 0x63d5ad58 (BL at 0x6363916c). This block is entered at 0x63639142 from BEQ at 0x636390ca after BL 0x635dd3e8 at 0x636390c2 returned zero (CMP/BEQ 0x636390c8/0x636390ca). Sibling blocks in the same function log \"[MCMSGIF   ]OSAL SEND ERROR.%s %u @%s:\" (0x63ea4588, line 0xed) and \"[MCMSGIF   ]OSAL FREE ERROR.%s %u @%s:\" (0x63ea45af, line 0xf1) through the same helper. Function 0x63639050 has one Phase 0 call edge, from site 0x63639230 inside 0x6363919c. Not established: the meaning of r2=2 and r1=0x57 in the helper, what the message payload contains, the target task of the OSAL send, and the semantics of the hardware version comparison.",
         "auto": {
           "domain": "9R"
         }
@@ -3215,8 +3215,8 @@
       {
         "tag": "ddl_set_rcraw_params",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both strings are used in function 0x63768740 (push {r4-r7,lr}) and passed to helper 0x637645e0 (push {r0-r3}; builds a message in a 0x8c-byte frame). StillDepth: LDR/ADD at 0x637687b6/0x637687b8 resolve r0 to 0x63eed461 (\"[NSX_OPD]: [ddl_set_rcraw_params] StillDepth param err.\"), BL 0x637645e0 at 0x637687ba, then STRB r5,[r6] at 0x637687be; the path is reached when BL 0x63767acc at 0x637687a6 returns nonzero (CBZ at 0x637687aa) and is guarded by a byte loaded at 0x637687b0 (LDR/ADD 0x637687ac/0x637687ae resolve r6 to 0x6445e2dc; BNE at 0x637687b4 skips the print). MovieDepth: BL 0x63767acc at 0x63768804 returning nonzero (CBNZ at 0x63768808) goes to 0x6376881c; LDR/ADD at 0x6376881c/0x6376881e resolve r4 to 0x6445e2dc, LDRB at 0x63768820, CBNZ at 0x63768822 skips; otherwise LDR/ADD at 0x63768824/0x63768826 resolve r0 to 0x63eed499 (\"[NSX_OPD]: [ddl_set_rcraw_params] MovieDepth param err.\"), BL 0x637645e0 at 0x63768828, STRB r5,[r4] at 0x6376882c, then the function returns r6=2 (0x6376882e). 0x6445e2dc is the same address in both paths (also LDR/ADD 0x63768836/0x63768838 resolve r5 to it). A second StillDepth print site exists in the same function: the paths through 0x63768836 do LDRB at 0x6376883a, CMP/BEQ 0x6376883c/0x6376883e to 0x637687d6, where LDR/ADD 0x637687d6/0x637687da resolve r0 to 0x63eed461, BL 0x637645e0 at 0x637687dc and STRB r6,[r5] at 0x637687e0 (r6 = 1 from MOVS at 0x637687d8); so three STRB stores through that address are visible (0x637687be, 0x637687e0, 0x6376882c), and a byte load from it (0x637687b0, 0x6376883a, 0x63768820) precedes each of the three print calls. The 0x63eed499 string has no Phase 0 string_ref; this note resolves it from the PIC pair above. The function name is taken from the log text only. Not established: the meaning of the 'Depth' parameters, the layout of the objects in r0/r1/r4, the callee 0x63767acc contract, and whether code outside this function writes or reads the 0x6445e2dc byte (no whole-image scan was done).",
         "auto": {
           "domain": "9R"
         }
