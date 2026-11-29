@@ -793,7 +793,8 @@
         "C387",
         "C393",
         "C396",
-        "C400"
+        "C400",
+        "C423"
       ],
       "inactive_claims": []
     },
@@ -849,7 +850,10 @@
         "C292",
         "C295",
         "C318",
-        "C408"
+        "C408",
+        "C420",
+        "C421",
+        "C422"
       ],
       "inactive_claims": []
     },
@@ -959,7 +963,11 @@
         "C412",
         "C413",
         "C414",
-        "C415"
+        "C415",
+        "C416",
+        "C417",
+        "C418",
+        "C419"
       ],
       "inactive_claims": []
     },
@@ -1415,6 +1423,32 @@
       "active_claims": [
         "C23",
         "C24"
+      ],
+      "inactive_claims": []
+    },
+    "img.opengate-user-space-gates": {
+      "area": "imaging-pipeline",
+      "name": "Open Gate user-space recording gates and XAVC S muxer",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "MprLibCore::GetPictureSize",
+        "AviSeqCommon size_id table",
+        "RecStartXavcContent",
+        "Ff4RecIf",
+        "mp4libIf",
+        "NonRealTimeMeta",
+        "XavcMultiplexFilter"
+      ],
+      "anchor": "imaging-pipeline.md#img-opengate-user-space-gates",
+      "active_claims": [
+        "C424",
+        "C425",
+        "C426",
+        "C427",
+        "C428",
+        "C429",
+        "C430"
       ],
       "inactive_claims": []
     },
@@ -2849,7 +2883,15 @@
         "C530",
         "C531",
         "C532",
-        "C533"
+        "C533",
+        "C534",
+        "C535",
+        "C536",
+        "C537",
+        "C538",
+        "C539",
+        "C540",
+        "C541"
       ],
       "inactive_claims": [
         "R06",
@@ -2873,7 +2915,29 @@
         "0x034323A4",
         "0x63770DF0",
         "rear-controls",
-        "/proc/udm/input"
+        "/proc/udm/input",
+        "first-boot wizard",
+        "dfe-ddr-lp",
+        "pollingWait_Denali_060",
+        "imager-thermistor",
+        "GetImagerTemperature",
+        "IDT_CAM",
+        "0x20152000",
+        "CS0/1 combination not found",
+        "dfe-dram-mr8",
+        "ERR_DMM_RET_CODE",
+        "0x646EE9C4",
+        "idt-reg-readback",
+        "0xF30317C4",
+        "0x637C6B6E",
+        "liro-kliro_80",
+        "VPH channel 51",
+        "Backup.bak",
+        "BACKUP_PICK_NEWER",
+        "Data_check",
+        "backup_suspend",
+        "UDIF: suspend start: hdmi",
+        "cxd90045-f292"
       ],
       "anchor": "qemu-a6400.md#qemu-a7m3-boot",
       "active_claims": [
@@ -2883,11 +2947,16 @@
         "C917",
         "C919",
         "C920",
-        "C921"
+        "C922",
+        "C923",
+        "C924",
+        "C925",
+        "C926"
       ],
       "inactive_claims": [
         "C916",
-        "C918"
+        "C918",
+        "C921"
       ]
     },
     "qemu.a6700-board": {
@@ -13361,7 +13430,105 @@
         "kind": "claim",
         "id": "C921",
         "file": "0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md",
+        "status": "retracted"
+      }
+    ],
+    "E0794": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C922",
+        "file": "0794-ilce-7m3-first-boot-wizard-to-shooting-screen.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0795": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C424",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C425",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C426",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C427",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C428",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C429",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C430",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "hazard",
+        "id": "H02",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C923",
+        "file": "0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C924",
+        "file": "0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md",
         "status": "open"
+      }
+    ],
+    "E0796": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C925",
+        "file": "0796-ilce-7m3-live-view-idt-register-readback.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0797": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C926",
+        "file": "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -18176,6 +18343,20 @@
     ],
     "E2172": [
       {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C53",
+        "file": "2172-avcam-live-msc-oracle-and-mmio-baseline.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C54",
+        "file": "2172-avcam-live-msc-oracle-and-mmio-baseline.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C285",
@@ -19984,6 +20165,134 @@
         "kind": "claim",
         "id": "C533",
         "file": "2302-avcam-yc-shading-eight-pair-writer.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2303": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C416",
+        "file": "2303-avcam-yc-shading-rate-bank-order.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C534",
+        "file": "2303-avcam-yc-shading-rate-bank-order.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2304": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C417",
+        "file": "2304-avcam-camhead-and-leo-shading-center-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C535",
+        "file": "2304-avcam-camhead-and-leo-shading-center-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2305": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C418",
+        "file": "2305-avcam-yc-shading-center-bank-layouts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C536",
+        "file": "2305-avcam-yc-shading-center-bank-layouts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2306": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C419",
+        "file": "2306-avcam-yc-shading-center-three-and-four-output-paths.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C537",
+        "file": "2306-avcam-yc-shading-center-three-and-four-output-paths.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2307": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C420",
+        "file": "2307-avcam-exposure-curve-weight-and-output.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C538",
+        "file": "2307-avcam-exposure-curve-weight-and-output.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2308": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C421",
+        "file": "2308-avcam-capture-exposure-threshold-ratio.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C539",
+        "file": "2308-avcam-capture-exposure-threshold-ratio.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2309": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C422",
+        "file": "2309-avcam-eight-lane-exposure-coefficient-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C540",
+        "file": "2309-avcam-eight-lane-exposure-coefficient-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2310": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C423",
+        "file": "2310-avcam-color-matrix-reciprocal-gain-preparation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C541",
+        "file": "2310-avcam-color-matrix-reciprocal-gain-preparation.md",
         "status": "verified-offline"
       }
     ],
@@ -23545,6 +23854,24 @@
     "0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md": [
       "qemu-a6400"
     ],
+    "0794-custom-os-ui-handshake-console-stall-and-layout-paths.md": [
+      "qemu-a6400"
+    ],
+    "0794-ilce-7m3-first-boot-wizard-to-shooting-screen.md": [
+      "qemu-a6400"
+    ],
+    "0795-a6400-libmpr-libobj-opengate-swarm.md": [
+      "imaging-pipeline"
+    ],
+    "0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md": [
+      "qemu-a6400"
+    ],
+    "0796-ilce-7m3-live-view-idt-register-readback.md": [
+      "qemu-a6400"
+    ],
+    "0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md": [
+      "qemu-a6400"
+    ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
     ],
@@ -24896,6 +25223,9 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "2172-avcam-live-msc-oracle-and-mmio-baseline.md": [
+      "hardware-live"
+    ],
     "2173-avcam-color-grid-center-and-dimension-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
@@ -25354,6 +25684,38 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "2303-avcam-yc-shading-rate-bank-order.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2304-avcam-camhead-and-leo-shading-center-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2305-avcam-yc-shading-center-bank-layouts.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2306-avcam-yc-shading-center-three-and-four-output-paths.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2307-avcam-exposure-curve-weight-and-output.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2308-avcam-capture-exposure-threshold-ratio.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2309-avcam-eight-lane-exposure-coefficient-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2310-avcam-color-matrix-reciprocal-gain-preparation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [
       "qemu-a6400"
     ],
@@ -25403,6 +25765,9 @@
       "qemu-a6400"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
+      "qemu-a6400"
+    ],
+    "2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

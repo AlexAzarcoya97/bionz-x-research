@@ -1,0 +1,177 @@
+{
+  "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
+  "image_bytes": 20860436,
+  "overall_pct": 13.283718043086997,
+  "metrics": {
+    "abi": {
+      "weight": 0.15,
+      "denominator": 10,
+      "maturity_pct": 46.99999999999999,
+      "states": {
+        "SPEC_READY": 2,
+        "LOCATED": 6,
+        "DECOMPILED": 2
+      }
+    },
+    "exports": {
+      "weight": 0.2,
+      "denominator": 1853,
+      "maturity_pct": 25.075553157042634,
+      "states": {
+        "LOCATED": 1849,
+        "DECOMPILED": 4
+      }
+    },
+    "tags": {
+      "weight": 0.15,
+      "denominator": 1548,
+      "maturity_pct": 0.24224806201550386,
+      "states": {
+        "UNMAPPED": 1533,
+        "LOCATED": 15
+      }
+    },
+    "functions": {
+      "weight": 0.3,
+      "denominator": 60213,
+      "maturity_pct": 0.7708468270971385,
+      "states": {
+        "UNMAPPED": 58362,
+        "LOCATED": 1847,
+        "DECOMPILED": 4,
+        "SPEC_READY": 0
+      }
+    },
+    "imports": {
+      "weight": 0.2,
+      "denominator": 1919,
+      "maturity_pct": 4.7550807712350185,
+      "states": {
+        "UNMAPPED": 1554,
+        "LOCATED": 365
+      }
+    }
+  },
+  "domains": [
+    {
+      "id": "O1A",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "ELF ABI, .init_array, OSAL/UIPC & DefRootView",
+      "abi": 5,
+      "exports": 22,
+      "imports": 95,
+      "tags": 10,
+      "functions": 22,
+      "maturity_pct": 8.928571428571429
+    },
+    {
+      "id": "O1B",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "ux, ViewBase, InputService & Layout core",
+      "abi": 1,
+      "exports": 409,
+      "imports": 0,
+      "tags": 13,
+      "functions": 407,
+      "maturity_pct": 24.60843373493976
+    },
+    {
+      "id": "O1C",
+      "phase": 1,
+      "milestone": "M1",
+      "title": "GEN_* widgets & CmnViewMenuData",
+      "abi": 1,
+      "exports": 472,
+      "imports": 0,
+      "tags": 36,
+      "functions": 472,
+      "maturity_pct": 24.08256880733945
+    },
+    {
+      "id": "O2A",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "ModelCamera, M_MEDIA, M_REPAIR & InfBase",
+      "abi": 1,
+      "exports": 188,
+      "imports": 0,
+      "tags": 19,
+      "functions": 188,
+      "maturity_pct": 23.98989898989899
+    },
+    {
+      "id": "O2B",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "InfMovieEncoder, MprAcsr & Movie/Open Gate",
+      "abi": 1,
+      "exports": 14,
+      "imports": 442,
+      "tags": 9,
+      "functions": 14,
+      "maturity_pct": 21.135416666666668
+    },
+    {
+      "id": "O2C",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "ObjEffect, InfAVEFCT, InfDecoder & Still",
+      "abi": 0,
+      "exports": 21,
+      "imports": 0,
+      "tags": 61,
+      "functions": 21,
+      "maturity_pct": 10.922330097087379
+    },
+    {
+      "id": "O2D",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "ObjRenderer, ObjDisplay & HighlightManager",
+      "abi": 1,
+      "exports": 35,
+      "imports": 59,
+      "tags": 7,
+      "functions": 35,
+      "maturity_pct": 14.087591240875911
+    },
+    {
+      "id": "O2E",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "ObjSpeaker, AudioProcessor & ObjMixer",
+      "abi": 0,
+      "exports": 14,
+      "imports": 2,
+      "tags": 12,
+      "functions": 14,
+      "maturity_pct": 19.047619047619047
+    },
+    {
+      "id": "O2F",
+      "phase": 2,
+      "milestone": "M2",
+      "title": "USB, PTP, Network & External Interfaces",
+      "abi": 0,
+      "exports": 48,
+      "imports": 74,
+      "tags": 18,
+      "functions": 48,
+      "maturity_pct": 12.76595744680851
+    },
+    {
+      "id": "O9R",
+      "phase": 2,
+      "milestone": "none",
+      "title": "Residue: unclassified tags, exports, imports & functions",
+      "abi": 0,
+      "exports": 630,
+      "imports": 1247,
+      "tags": 1363,
+      "functions": 58992,
+      "maturity_pct": 0.5065721815143335
+    }
+  ]
+}

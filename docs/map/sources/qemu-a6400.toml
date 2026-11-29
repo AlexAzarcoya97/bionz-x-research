@@ -74,6 +74,7 @@ records = [
   "E0710",
   "E0711",
   "E0712",
+  "E0794:custom-os-ui",
   "E0715",
   "E0716:custom-os",
   "E0729",
@@ -219,6 +220,7 @@ records = [
   "E2030",
   "E2075",
   "E2810",
+  "E2815",
   "E0761",
   "E0763",
   "E0762",
@@ -502,7 +504,7 @@ records = [
   "E2169",
   "E2170",
   "E2171",
-  "E2172",
+  "E2172:avcam-ec",
   "E2173",
   "E2174",
   "E2175",
@@ -635,6 +637,18 @@ records = [
   "E2300",
   "E2301",
   "E2302",
+  "E2303",
+  "E2304",
+  "E2305",
+  "E2306",
+  "E2307",
+  "E2308",
+  "E2309",
+  "E2310",
+  "E0794:ilce-7m3",
+  "E0795:ilce-7m3",
+  "E0796",
+  "E0797",
 ]
 
 [[entity]]
@@ -3595,7 +3609,7 @@ id = "C403"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original EC routines decode a seven-row, nine-column coefficient grid into two banks, compute a weighted mean, and blend two values using a widened dividend."
-evidence = ["E2172"]
+evidence = ["E2172:avcam-ec"]
 
 [[claim]]
 id = "C404"
@@ -4521,6 +4535,62 @@ status = "verified-offline"
 text = "The original eight-pair writer visits sixteen shading columns in order and conditionally copies sixteen raw calibration halfwords over the results."
 evidence = ["E2302"]
 
+[[claim]]
+id = "C534"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original shading-rate writer selects one of two four-lane orders or publishes high columns directly. Raw calibration replaces both eight-halfword banks in physical order."
+evidence = ["E2303"]
+
+[[claim]]
+id = "C535"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original shading-center callers use distinct coordinate caps and zero-denominator rules. Only the CamHead route mirrors the corrected coordinates on the paired flag path."
+evidence = ["E2304"]
+
+[[claim]]
+id = "C536"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original assemblers lay out four colors of shading-center values. The Leo layouts preserve different auxiliary halfwords when the first two banks are overwritten."
+evidence = ["E2305"]
+
+[[claim]]
+id = "C537"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The three- and four-output variants construct distinct horizontal bases. The fourth Leo output records negative secondary displacement in quarter units through the last admitted excess of 4095."
+evidence = ["E2306"]
+
+[[claim]]
+id = "C538"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original exposure-curve routine combines calibrated gain limits with the requested code. A suppression flag preserves the two output records while the arithmetic still runs."
+evidence = ["E2307"]
+
+[[claim]]
+id = "C539"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A stock raw-capture routine selects one of two reference paths at exposure code 5607 and writes a scale-normalized unsigned quotient."
+evidence = ["E2308"]
+
+[[claim]]
+id = "C540"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Eight documented selector values select a lane of exposure coefficients. The stock weights produce a weighted value and the fixed-selector adapter copies the unweighted result to both output fields."
+evidence = ["E2309"]
+
+[[claim]]
+id = "C541"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The color-matrix preparation copies nine matrix halfwords and computes three capped reciprocal gains. Selector one replaces the computed gains and their three input values with fixed values."
+evidence = ["E2310"]
+
 [[frontier]]
 id = "F01"
 title = "Stock playback, still capture and remaining controls in QEMU"
@@ -4540,7 +4610,7 @@ evidence = ["E0647"]
 id = "qemu.a7m3-boot"
 kind = "process"
 name = "ILCE-7M3 4.04 packaged boot on sony-a7m3"
-aliases = ["sony-a7m3", "pcie-linkup", "fe-dmac-poll", "dfe-ddr-ready", "pollingWait_Denali_0E8", "pollingWait_DdyPhy_F20", "0xFC01D000", "OFF_BY_KEY", "0x034323A4", "0x63770DF0", "rear-controls", "/proc/udm/input"]
+aliases = ["sony-a7m3", "pcie-linkup", "fe-dmac-poll", "dfe-ddr-ready", "pollingWait_Denali_0E8", "pollingWait_DdyPhy_F20", "0xFC01D000", "OFF_BY_KEY", "0x034323A4", "0x63770DF0", "rear-controls", "/proc/udm/input", "first-boot wizard", "dfe-ddr-lp", "pollingWait_Denali_060", "imager-thermistor", "GetImagerTemperature", "IDT_CAM", "0x20152000", "CS0/1 combination not found", "dfe-dram-mr8", "ERR_DMM_RET_CODE", "0x646EE9C4", "idt-reg-readback", "0xF30317C4", "0x637C6B6E", "liro-kliro_80", "VPH channel 51", "Backup.bak", "BACKUP_PICK_NEWER", "Data_check", "backup_suspend", "UDIF: suspend start: hdmi", "cxd90045-f292"]
 summary = "Packaged ILCE-7M3 4.04 boot on the sony-a7m3 machine: opt-in PCIe link-up/root port/card reader, the av-cam DFE DDR3 polling stall and the opt-in polled FE-DMAC and DDR ready models."
 
 [[claim]]
@@ -4606,6 +4676,44 @@ evidence = ["E0793"]
 [[claim]]
 id = "C921"
 entities = ["qemu.a7m3-boot"]
-status = "open"
+status = "retracted"
 text = "The first-boot wizard after the Language screen (privacy notice, area, date and time) has not been completed in QEMU, so the a7 III shooting screen and its live-view (YUV) path are not yet reached."
 evidence = ["E0793"]
+superseded_by = "C922"
+note = "E0794: HMP sendkey completes the stock wizard to the P shooting screen in 6/6 boots."
+
+[[claim]]
+id = "C922"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "With the powered a7 III frames and REAR_CONTROLS=1, HMP sendkey completes the stock first-boot wizard (Language, Privacy Notice, Set Area/Date/Time, Area Setting, Date/Time Setup and editor, a PlayMemories screen, a 'latest software version' notice reading Ver. 0.00) to the shooting screen (P, NO CARD, SteadyShot OFF) in 6/6 boots; left/right, MENU (opens Quality/Image Size1) and PLAY ('No memory card inserted. Slot 1') work, a 1 s hold auto-repeats on value screens, and settings do not persist across boots (fresh overlay). VPH channel 51 (YUV) stays unprogrammed on the shooting screen."
+evidence = ["E0794:ilce-7m3"]
+
+[[claim]]
+id = "C923"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "Three ILCE-7M3 shooting-screen LOGB errors are traced and removed by opt-in contracts: pollingWait_Denali_060 (0x637A68C4) waits for Denali +0x060 bits 21:16 = 0x24 after command 0x066 (or 0x33 after 0x16E), answered by dfe-ddr-lp; IDT Init NG at 0x20152000 is the missing sabin/idt_cam.bin, byte-identical to the a6400 file (d21e2c0b), now admitted by run.sh IDT_CAM for the 4.04 av-cam/kernel; Error : GetImagerTemperature is C_Imager vtable +0x9C (0x635C9F30) dividing by zero when its NTC on ADC unit 0 channel 1 reads full scale (3.1 V, 4.7k, 10k at 25 C, beta 3380), answered by imager-thermistor (696 = 25.0 C, assumed operating point). With these and the a6400 F01 options the YUV layer still never starts (run36-run41, one run each)."
+evidence = ["E0795:ilce-7m3"]
+
+[[claim]]
+id = "C924"
+entities = ["qemu.a7m3-boot"]
+status = "open"
+text = "The ILCE-7M3 DFE DRAM part is not known: av-cam 0x637A73B4 reads LPDDR MR8 (Denali +0x080 = 0x1000800 CS0 / 0x1010800 CS1, data +0x084) and 0x637A7234 MR5 (0x1000500), matches them against a 14-entry table at 0x63E14E04 and otherwise logs 'CS0/1 combination not found'; the rank count is detected by PHY training (2, falling back to 1). The firmware's compiled defaults equal table entry 7 (CS0 = CS1 = 0x1F, 8 Gb LPDDR3, word 0x301); with that MR8 assumed (opt-in dfe-dram-mr8) the check passes and the frame sequence loops on 'AllocNew: ERR_DMM_RET_CODE -1, 0xe0b00' / 'Can't get sds face mem' / FATAL ImageParam_Sync.cpp:203, a loop also seen without it; the YUV layer stays off."
+evidence = ["E0795:ilce-7m3"]
+note = "E0796: the frame loop follows the liro-kliro_80 fault at 0x637C6B6E and is gone with idt-reg-readback; the live view starts with or without the assumed MR8."
+
+[[claim]]
+id = "C925"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "On the ILCE-7M3 shooting screen the av-cam task liro-kliro_80 faults at 0x637C6B6E (NULL read at 0xB0) because 0x637C6B00 converts the RCRAW/IDT word 0xF30317C4 (load at 0x63B3EB4E, liro service +0x304) and the 0xF3030000 page rule from the ILCE-6400 boot answers 0 for this write-only word (7/7 faults, YUV layer never on). With opt-in idt-reg-readback (assumed read/write register file; written ZERO words read back, av-cam writes 0x16796000 as on the a6400) the fault, the ERR_DMM 0xe0b00 / FATAL ImageParam_Sync loop and the VD_Post timeouts are gone and the firmware programs VPH channel 51 with DMM extents 0x38/0x39 (0x14E90000/0x14FBC000, root 0005), scanning out the synthetic liveview-source bars under the stock shooting OSD in 4/4 boots, also without dfe-dram-mr8; the chart does not qualify the sensor."
+evidence = ["E0796"]
+
+[[claim]]
+id = "C926"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "The ILCE-7M3 first-boot wizard's settings do not persist across QEMU boots: backup.ko saves only an early /setting/Backup.bak (save count 1) and the wizard's further changes (18 units) stay in RAM, so a reboot on the kept eMMC with that .bak preloaded (BACKUP_PICK_NEWER, backup.ko Data_check rule: valid cookie 0xAAAAAAAA at +0x04, higher count at +0x2C wins, tie to .bak) still shows the Language menu. The saves that would write them are backup_suspend/backup_shutdown; the power lever reaches only ActionSendPowerOffOk, and a declared console 'echo warm > /sys/power/state' stalls at 'UDIF: suspend start: hdmi' (hdmi_task_suspend waits on queue 0x00910040) before backup.ko runs. A QEMU snapshot of the shooting screen resumes it with live view in 8 s once the rule windows' words and idt-reg-readback flags are part of the vmstate (without them the 0x637C6B6E fault returned after loadvm)."
+evidence = ["E0797"]

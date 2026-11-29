@@ -16,6 +16,11 @@ Status: planned
 - Comparison metrics, tolerances and declared masks:
 - Baseline repeat count and measured variation:
 - Negative/control experiment:
+- Binary helper SHA-256 pins (`BinaryPin`):
+- Frozen predictions (`P1..Pn`) & comparison script:
+- State matrix & cross-body fail-closed cases:
+- Putback / rollback bit-exact verification:
+- Sanitization / PII redaction rules (`redact_private_fields`):
 - Unsupported dependencies or substitutions:
 - Results and evidence locations:
 - Limitations / next experiment:
