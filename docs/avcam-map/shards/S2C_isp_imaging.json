@@ -456,8 +456,8 @@
       {
         "page": "0xf3122000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "MIF selector 0. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). Value encoding verified on two synthetic records; physical field meanings remain open. (E0775)",
+        "state": "SPEC_READY",
+        "notes": "MIF selector 0. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). Value encoding verified on two synthetic records; physical field meanings remain open. (E0775) E5000 proves by whole-image literal/MOVW-MOVT scan (0x635c6000..0x645ace98) that only SetINSEL (0x6378af24 -> +0x000), SetVirtualChannel (0x6378af4c -> +0x130), SetMIFMode (0x6378af74 -> +0x138/+0x148/+0x160/+0x144), and SetMIFDrive (0x6378afec) access 0xf3122000..0xf3122fff in av-cam.bin, and replays all four routines plus leaves 0x63cdd796..0x63cdd7ce across every valid/skip/error branch at 100% instruction coverage with zero synthesized callee returns.",
         "auto": {
           "domain": "2C"
         }
@@ -465,8 +465,8 @@
       {
         "page": "0xf3123000",
         "literal_loads": 3,
-        "state": "LOCATED",
-        "notes": "MIF selector 1. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). E0695's +0x000 write is a separate observation. (E0775)",
+        "state": "SPEC_READY",
+        "notes": "MIF selector 1. Original Thumb 0x6378AF74 selects this page and writes 32-bit fields at +0x138/+0x148/+0x144, with separate 32-bit read-modify-writes of bit 0 and bits 29:16 at +0x160 (PCs 0x63CDD7B4/BC and 0x63CDD7C2/CA). E0695's +0x000 write is a separate observation. (E0775) E5000 proves by whole-image literal/MOVW-MOVT scan that only SetINSEL (0x6378af24 -> +0x000, matching E0695), SetVirtualChannel (0x6378af4c -> +0x130), SetMIFMode (0x6378af74 -> +0x138/+0x148/+0x160/+0x144), and SetMIFDrive (0x6378afec) access 0xf3123000..0xf3123fff (Phase 0 row 0x637a5c48 -> 0xf312301b is a literal-pool decode artifact targeting add.w + blx at 0x637a5df4), and replays all four routines plus leaves 0x63cdd796..0x63cdd7ce at 100% instruction coverage with zero synthesized callee returns.",
         "auto": {
           "domain": "2C"
         }
@@ -521,10 +521,10 @@
   },
   "functions": {
     "total": 156,
-    "unmapped": 152,
+    "unmapped": 139,
     "located": 3,
     "decompiled": 1,
-    "spec_ready": 0,
+    "spec_ready": 13,
     "entry_points": [
       "0x6395103a",
       "0x63950b9e",
