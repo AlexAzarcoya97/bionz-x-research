@@ -6,7 +6,7 @@
   "milestone": "M1",
   "summary": "DDR-A/DDR-B use from DmmConfig.bin, the work DMA at 0xF0102000, the 0xF30A fill engine and the cache maintenance that keeps Linux and av-cam coherent.",
   "owner": "unassigned",
-  "status": "LOCATED",
+  "status": "DECOMPILED",
   "image": {
     "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
     "base": "0x635c6000"
@@ -60,8 +60,8 @@
       {
         "page": "0xf0102000",
         "literal_loads": 21,
-        "state": "DECOMPILED",
-        "notes": "Work DMA start/stop/busy contract (E0640, E0641, E0644); pbl_dmac unit 0, driver channels 0..7, PL080 channel layout +0x100+ch*0x20 (E1820)",
+        "state": "SPEC_READY",
+        "notes": "Work DMA start/stop/busy contract (E0640, E0641, E0644); pbl_dmac unit 0, driver channels 0..7, PL080 channel layout +0x100+ch*0x20 (E1820). Boot channel-6 copy and runtime pbl_dmac open/set_func/set_start/IRQ replayed in E1907 and E1917; policy-GO live snapshots recorded in E2291; remaining unstubbed channel splitter 0x63d79f0c, status reader 0x63a5a094, progress readers 0x63a5a0d0/0x63a5a0f8, per-channel clear 0x63a59e70 (+0x08/+0x10), and descriptor builder 0x63a10ae0 (S1C row 0x63a10ae6) replayed in Unicorn with zero synthesized callee returns (E4002).",
         "auto": {
           "domain": "1C"
         }
@@ -69,8 +69,8 @@
       {
         "page": "0xf0103000",
         "literal_loads": 7,
-        "state": "DECOMPILED",
-        "notes": "pbl_dmac unit 1, driver channels 8..15 (split 0x63d79f0c); PL080 layout: IntTCClear +0x008, IntErrClr +0x010, channel SrcAddr/DestAddr/LLI/Control/Configuration at +0x100+ch*0x20 (E1820)",
+        "state": "SPEC_READY",
+        "notes": "pbl_dmac unit 1, driver channels 8..15 (split 0x63d79f0c); PL080 layout: IntTCClear +0x008, IntErrClr +0x010, channel SrcAddr/DestAddr/LLI/Control/Configuration at +0x100+ch*0x20 (E1820). Runtime pbl_dmac channels 8..15 replayed in E1917, policy-GO live snapshots recorded in E2291, and unstubbed channel splitter 0x63d79f0c, status reader 0x63a5a094, progress readers 0x63a5a0d0/0x63a5a0f8, per-channel clear 0x63a59e70, and descriptor builder 0x63a10ae0 (ch 8..15 -> 0xf0103000) replayed in Unicorn with zero synthesized callee returns (E4002).",
         "auto": {
           "domain": "1C"
         }
@@ -78,8 +78,8 @@
       {
         "page": "0xf30a1000",
         "literal_loads": 10,
-        "state": "DECOMPILED",
-        "notes": "Memory-fill engine (E0642): base +0x12A0, length +0x12A4, fill words +0x12AC/B4/BC/C4, control +0x1280 0x20 then 0x21, busy +0x1284 bit 31; only programmed by 0x635DC810, zero fill (E1850) Genuine MMIO: 11 verified sites (0xf30a1200, 0xf30a1280, 0xf30a1284, etc.) in entry(pre) 0x635dc810. (E1840)",
+        "state": "SPEC_READY",
+        "notes": "Memory-fill engine (E0642): base +0x12A0, length +0x12A4, fill words +0x12AC/B4/BC/C4, control +0x1280 0x20 then 0x21, busy +0x1284 bit 31; entry(pre) 0x635DC810 proven in E1840, E1850, E1907, E1918 and policy-GO live-view deltas (+0x21c=0x0b0b, +0x29c=0x7b0b) recorded in E2291. Sole runtime driver path (0x63e2374c rows 41 -> 0xf30a1200 flag=0 and 42 -> 0xf30a1280 flag=1 via pure table-driver functions 0x639af9dc, 0x639afaa4, 0x639afad8, 0x639afb20 covering +0x00, +0x08 nibble 0/1, +0x200/+0x280 control, +0x284 bit-31 busy guard, +0x20c/+0x28c, +0x220/+0x2a0 sentinel/PA, +0x224/+0x2a4 length, and posted-write readback into 0x643681a4) replayed in Unicorn with zero synthesized callee returns (E4002).",
         "auto": {
           "domain": "1C"
         }
@@ -87,8 +87,8 @@
       {
         "page": "0xf30ad000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "Register block read 0x50 bytes by the dump helper 0x639EFE88 from 0x639EFF08 (E1850) Genuine MMIO: 5 verified sites (0xf30ad000) in 0x639eff08. (E1840)",
+        "state": "SPEC_READY",
+        "notes": "0xF30A AXI bus-monitor / QoS performance-counter unit 5 (0x63e2e494[5] = 0xf30ad000, 0x50-byte register block; located in E1840/E1850 via dump caller 0x639eff08 -> 0x639efe88). All 8 pure original-code register-driver functions (0x639efd0c +0x38..+0x4c window=0x02297f80 init, 0x639efd58 +0x18/+0x24..+0x34 threshold config, 0x639efda4 +0x08, 0x639efdcc/0x639efde0/0x63d66972 +0x00, 0x639efe08 +0x10/+0x1c/+0x20 start/stop, 0x639efe44/0x63d669ac +0x0c status, 0x639efe5c/0x63d669b0 +0x48, posted-write sink 0x6438d63c) plus self-check 0x63d66976(5) replayed in Unicorn with zero synthesized callee returns (E4002).",
         "auto": {
           "domain": "1C"
         }
@@ -98,10 +98,10 @@
   },
   "functions": {
     "total": 336,
-    "unmapped": 322,
+    "unmapped": 313,
     "located": 6,
     "decompiled": 7,
-    "spec_ready": 1,
+    "spec_ready": 10,
     "entry_points": [
       "0x63be0f34",
       "0x63bdec24",
@@ -118,6 +118,7 @@
     ]
   },
   "notes": [
-    "E1966 and docs/avcam-map/leaf-functions.jsonl list the one leaf function (0x636845ec) graded SPEC_READY by exhaustive path derivation and Unicorn replay."
+    "E1966 and docs/avcam-map/leaf-functions.jsonl list leaf function 0x636845ec graded SPEC_READY by exhaustive path derivation and Unicorn replay.",
+    "E4002 proves all 4 S1C hardware MMIO pages (0xf0102000, 0xf0103000, 0xf30a1000, 0xf30ad000) and 9 additional pure S1C leaf functions (0x6377d318, 0x637acadc, 0x63979b36, 0x63a10ae6, 0x63a53b08, 0x63ad3b6e, 0x63b868d2, 0x63bbe93e, 0x63bc0d8c; spec_ready=10) with 100% instruction coverage and zero synthesized callee returns in tests/test_avcam_s2_s1c_mmio_and_leaves.py."
   ]
 }

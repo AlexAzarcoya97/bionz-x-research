@@ -221,25 +221,28 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-29",
     latest=EvidenceRef(
-        evidence_id="E9213",
-        path="docs/evidence/9213-a6700-appconfig-ufp-exit-cp-wait.md",
+        evidence_id="E9216",
+        path="docs/evidence/9216-a6700-cp-reply-chain-first-draw-and-framebuffer-capture.md",
         date="2026-11-29",
-        title="ILCE-6700 stock AppConfig AppFw waits in udtr_ufp_exit for CP-bound queue 0x912503D0",
+        title="ILCE-6700 opt-in CP reply contracts unblock the whole cold-boot RPC chain; the first GPE draw executes and the first UI framebuffer is captured",
         demonstrated=(
-            "One gdbstub-attached stop (no breakpoints, no stepping) of the full opt-in sony-a6700 machine with the stock "
-            "Backup.bin shows the AppConfig AppFw thread sleeping in osal_rcv_msg_tmo on reply queue 0x811D619B with "
-            "timeout -1: App init sends 0x940021 to im.elf, the BLE service creation calls pvtImClose (0x940022), and "
-            "libupdaterufp udtr_ufp_exit posts cmd 4 to 0x912503D0 and waits with no retry. 0x912503D0 is a CP-forwarded "
-            "id and the AP-CP handshake never completes, so the frame loop is not reached. The earlier DMM helper "
-            "(0x191a2f0) and DMM allocator attributions are refuted; memmgr answered every request seen under gdbstub. "
-            "The serial 'console wedge' is a harness artifact: an undrained -chardev socket client freezes QEMU after "
-            "8,192 bytes (3/3, draining controls pass)."
+            "Observer-free sony-a6700 runs with five fail-closed, decode-backed stage-3 reply properties "
+            "(cp-dmm-reply, cp-opt-reply, cp-capid-reply, cp-capidtbl-reply, cp-seq-reply) walk the stock cold-boot "
+            "CP-bound RPC chain end to end: both E9215 freezes are decoded as av-cam.bin senders (a task notify and a "
+            "front/CA-key relay), the ring drains through the updater cmd-4 (gate cp-reply at guest 14.95 s), the "
+            "OptionInstall, capidtbl, table-transfer and HDMI-setup RPCs and the E9215-predicted DMM pool-1 allocs - "
+            "12 replies published, pulled and receive-acked, zero tripwires, UART progress unchanged against the "
+            "controls. The first GPE draw of any recorded run executes (draw #1 fill16 640x480 dst=0x38fb4100) and the "
+            "first framebuffer capture from a live guest returns all-zero bytes, which fit both a drawn transparent "
+            "clear and untouched DRAM (the receipt does not distinguish them)."
         ),
         boundary=(
-            "The stop location is one gdbstub-attached snapshot, not yet repeated or observer-free. An AP-side registrant "
-            "of 0x912503D0 is not ruled out, the cmd-4 reply layout is undecoded, and no CP responder or endpoint stub "
-            "exists. No GPE draw has run and the machine has no display model. /proc/osal/minfo oopses the guest and "
-            "/proc/udm/dmm_global_que is destructive on read."
+            "The first frame is not visible content: the captured all-zero bytes fit both a drawn transparent clear "
+            "and untouched DRAM, and the ring freezes again at 0x9281074E (av-cam osdTrans 0x2001, decoded but "
+            "unanswered) after exactly one draw - an icdt handle resolve and the AP-to-CP transfer follow before "
+            "any content. Every reply value the AP does not validate is a labelled [A] constant; the real CP's "
+            "behaviour for all answered requests is unobserved. Progress with cp-stub and pciedma but without "
+            "cp-peer is the AP answering itself and is not CP progress."
         ),
         tier="OFFLINE EMULATION + STATIC ANALYSIS (QEMU, camera-derived inputs)",
     ),
@@ -1079,10 +1082,10 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=2899,
-        recorded_at="2026-11-28",
-        evidence_id="E9212",
-        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 2899 run, 367 skipped)",
+        test_count=3206,
+        recorded_at="2026-11-29",
+        evidence_id="E9216",
+        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 3206 run, 380 skipped)",
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1215,6 +1218,13 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
         808,
         "E9212",
         "a6700 S-FIFO SP sync, SYSV line 69, GPIO/FUSB poll and UIPC 0x86F boundary",
+    ),
+    DailyTestPoint(
+        "2026-11-29",
+        3206,
+        307,
+        "E9216",
+        "a6700 CP reply chain to the first GPE draw, framebuffer capture, cp reply property tests",
     ),
 )
 

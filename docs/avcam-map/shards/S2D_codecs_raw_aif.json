@@ -140,7 +140,7 @@
         "tag": "SFRA",
         "strings": 107,
         "state": "LOCATED",
-        "notes": "E1836 verifies 12 of 107 SFRA formats. Six target-size numerators use unsigned bytes and six quantizer differences use signed bytes. All twelve formats also carry RATECONTROL and OPTION. 107 [SFRA] strings across 35 functions (e.g. 0x63a7d724, 0x63a7e664, 0x63a81cb4). (E1842)",
+        "notes": "E1836 verifies 12 of 107 SFRA formats. Six target-size numerators use unsigned bytes and six quantizer differences use signed bytes. All twelve formats also carry RATECONTROL and OPTION. 107 [SFRA] strings across 35 functions (e.g. 0x63a7d724, 0x63a7e664, 0x63a81cb4). (E1842) E2830: the SfrYc.cpp record builder 0x63a862ec and its helpers are read in full (13 index functions between 0x63a85980 and 0x63a862ec). 0x63a862ec acquires block 0xE0B00 through 0x63a7d5d8, looks up sections 0, 1, 2, 4, 5, 6 and 0x12 by id (0x63d8314c), writes a 0x318-byte record (header {2, 0x80, 8, 0x318}, bytes 0x48..0x7F zeroed, sub-records at +0x80, +0xB8, +0xC0, +0xD4 FACE_INFO, +0x1B4 CAMERA_INFO, +0x224 MOVIE_QUALIY_INFO, +0x2E8 FOCUS_INFO, word 0xE1E3E5E7 at +0x314) and releases the block (0x63a7d660). Each stdYc2sfrYc_* converter copies named fields; with a NULL source the sized ones fill the destination with 0xEE (0x63d838b2). Also read: the byte dump 0x63a85980 and getSeq 0x63a85cd8 (selects one of four sequence pointers by message 0x8120 field +0xC = 1, 0x30/0x31, 0x20 or 0x42).",
         "auto": {
           "domain": "2D"
         }
@@ -215,9 +215,9 @@
   },
   "functions": {
     "total": 95,
-    "unmapped": 78,
+    "unmapped": 65,
     "located": 16,
-    "decompiled": 1,
+    "decompiled": 14,
     "spec_ready": 0,
     "entry_points": [
       "0x63b306fc",
