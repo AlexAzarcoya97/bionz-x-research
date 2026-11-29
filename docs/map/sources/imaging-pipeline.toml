@@ -19,6 +19,8 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1879",
+  "E1878",
   "E1872",
   "E1874",
   "E1873",
@@ -625,6 +627,20 @@ entities = ["img.fc-score"]
 status = "verified-offline"
 text = "Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types."
 evidence = ["E1872"]
+
+[[claim]]
+id = "C60"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "All ten formats for three panorama tags resolve at original calls. Ninety-one bounded cases check status selection, a conditional store, and the capture-start label."
+evidence = ["E1878"]
+
+[[claim]]
+id = "C61"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Two original image scaling reports distinguish the sign bits of wrapped coordinate sums and a zero priority byte after a 25-byte record copy. Twenty-four bounded cases verify the gates and operands."
+evidence = ["E1879"]
 
 [[frontier]]
 id = "F01"

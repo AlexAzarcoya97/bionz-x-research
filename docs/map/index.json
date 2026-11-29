@@ -794,7 +794,8 @@
         "C37",
         "C38",
         "C39",
-        "C56"
+        "C56",
+        "C61"
       ],
       "inactive_claims": []
     },
@@ -900,7 +901,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-panorama-geometry",
       "active_claims": [
-        "C49"
+        "C49",
+        "C60"
       ],
       "inactive_claims": []
     },
@@ -2107,7 +2109,9 @@
         "C135",
         "C136",
         "C134",
-        "C210"
+        "C210",
+        "C140",
+        "C141"
       ],
       "inactive_claims": [
         "R06",
@@ -13382,6 +13386,38 @@
         "status": "verified-offline"
       }
     ],
+    "E1878": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C60",
+        "file": "1878-avcam-panorama-report-operands.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C140",
+        "file": "1878-avcam-panorama-report-operands.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1879": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C61",
+        "file": "1879-avcam-scaling-region-coordinate-reports.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C141",
+        "file": "1879-avcam-scaling-region-coordinate-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1880": [
       {
         "area": "hardware-live",
@@ -17216,6 +17252,14 @@
       "qemu-a6400"
     ],
     "1874-avcam-still-split-rectangle-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1878-avcam-panorama-report-operands.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1879-avcam-scaling-region-coordinate-reports.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
