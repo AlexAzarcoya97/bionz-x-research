@@ -10121,7 +10121,7 @@
         "page": "0xf9927000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the only reference, literal 0xf9927043, to function 0x63964f3e. Capstone decoded from that function start shows 'ldr r5,[pc,#0xf0]' at 0x63965038, followed by 'movs r0,r0' at 0x6396503a, in a stretch of data-like halfwords (neighbours 'subs r6,#0xb0' at 0x63965030, 'ldr r4,[r5,#0x4c]' at 0x63965034); the pool word it resolves to is at 0x6396512c, bytes 43 70 92 f9: halfword 0x7043 is 'strb r3,[r0,#1]' at 0x6396512c and 0xf992 is the first half of 'ldrsb.w r3,[r2,#5]' at 0x6396512e (capstone decoded from 0x63965042, the start of the next Phase 0 function, which contains 0x6396512c; 'ldrh r3,[r2,#4]' at 0x6396512a precedes them). So the value is two adjacent code halfwords, not an address. Not established: what the surrounding region at 0x63965034-0x6396503a really is beyond looking like data.",
         "auto": {
           "domain": "9R"
         }
@@ -10256,7 +10256,7 @@
         "page": "0xf9d0f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the only reference, literal 0xf9d0f7ed, to function 0x636f1e24. Capstone decoding from that function start shows 'ldr r5,[pc,#0x360]' at 0x636f1ec4 (followed by 'movs r0,r0' at 0x636f1ec6, in a run of data-like halfwords after 'b.w' at 0x636f1eb8). It resolves to pool address 0x636f2228, the bytes from 0x636f2224 are 04 46 04 a8 ed f7 d0 f9 06 a8 ed f7, i.e. 'mov r4,r0' at 0x636f2224, 'add r0,sp,#0x10' at 0x636f2226, 'bl #0x636df5cc' at 0x636f2228 (halfwords 0xf7ed, 0xf9d0), 'add r0,sp,#0x18' at 0x636f222c; capstone decoded from 0x636f21cc, the Phase 0 function containing 0x636f2228. So 0xf9d0f7ed is the encoding of a BL, not an address. Not established: the intended function boundaries around 0x636f1ebc-0x636f1ed2.",
         "auto": {
           "domain": "9R"
         }
@@ -10481,7 +10481,7 @@
         "page": "0xfa4ff000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the only reference, literal 0xfa4ffb3f, to function 0x63b27bb8. Capstone decoding from that function start shows 'ldr r7,[pc,#0x160]' at 0x63b2817c (preceded by 'adr r6,#0x48' at 0x63b28178 right after the function pop.w at 0x63b28174, followed by 'movs r0,r0' at 0x63b2817e), which resolves to pool address 0x63b282e0 where the word 0xfa4ffb3f is stored. Capstone decoded from 0x63b28224 (the Phase 0 function containing it) shows 'uxtb r5,r6' then 'bl #0x63b34960' at 0x63b282de, whose second half 0xfb3f is the low half of that word, followed by 0xfa4f (first half of the next 32-bit instruction at 0x63b282e2); so the value is instruction bytes, not an address, and the loading 'ldr' sits in data after the epilogue. Not established: what instruction starts at 0x63b282e2.",
         "auto": {
           "domain": "9R"
         }
@@ -10607,7 +10607,7 @@
         "page": "0xfa92f000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Three Phase 0 literals fall on this page, none an address. (1) 0xfa92f001 (function 0x638b2830): 'ldr r1,[pc,#0x3f0]' at 0x638b2940 lies after 'pop {r4,r5,r6,pc}' at 0x638b293a and a garbage 'vld1.8' at 0x638b293c; it resolves to pool address 0x638b2d34, which capstone, decoding from 0x638b2bd4 (the Phase 0 function containing it), shows as 'bl #0x638b425c' at 0x638b2d34 (bytes 01 f0 92 fa). (2) 0xfa92f4d1 (function 0x63b72d4e): 'ldr r3,[pc,#0x210]' at 0x63b72e3c followed by 'movs r0,r0'; pool address 0x63b73050 decodes as 'bl #0x63844578' (bytes d1 f4 92 fa; decoded from 0x63b72e40, the Phase 0 function containing it). (3) 0xfa92f392 (function 0x639bdf22): the word is at 0x639be6d4 and decodes as 'bl #0x63d50bfc' (bytes 92 f3 92 fa) after 'mov r0,r5' at 0x639be6d2, in the Phase 0 function 0x639be6a4. A scan of every halfword offset from 0x639bdf22 to 0x639be6d4 for 16-bit literal-form loads (halfword 0x4xxx) resolving to 0x639be6d4 found one candidate, 0x4cf5 'ldr r4,[pc,#0x3d4]' at 0x639be2fc; that address lies in data-like words (0x00584xxx) after 'bx lr' at 0x639be2e8 of function 0x639bdf22 (0x639be2f8 is undecodable, so 0x639be2fc is not reached by decoding from the function start). 32-bit ldr.w forms were not scanned. So each value is the encoding of a BL pair, not a register address. Not established: that the 0x639be2fc candidate is the only loader of the 0xfa92f392 word, and the original function boundaries.",
         "auto": {
           "domain": "9R"
         }
@@ -10787,7 +10787,7 @@
         "page": "0xfb064000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the only reference, literal 0xfb064629, to function 0x63ac6e24 (size 8). Capstone from 0x63ac6e24 shows 'push {r1,r3,r5,r6,lr}' at 0x63ac6e24, 'lsls r5,r5,#2' at 0x63ac6e26, 'ldr r7,[pc,#0x100]' at 0x63ac6e28, then 'movs r0,r0' at 0x63ac6e2a; real code starts with 'push.w {r4-r8,sb,sl,fp,lr}' at 0x63ac6e2c, so the 8 bytes before it look like data (the Phase 0 function of size 8 looks like a mis-delimited fragment). The 'ldr' resolves to pool address 0x63ac6f2c, where capstone (from 0x63ac6e2c, the Phase 0 function of size 356 that contains it) decodes 'mov r1,r5' (0x4629) at 0x63ac6f2c and 'mul r0,r6,sl' at 0x63ac6f2e whose first half is 0xfb06, so the word 0xfb064629 is two adjacent code halfwords, not an address. Not established: whether the Phase 0 function boundaries around 0x63ac6e24-0x63ac6e2c are the original ones.",
         "auto": {
           "domain": "9R"
         }
