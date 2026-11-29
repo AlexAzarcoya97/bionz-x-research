@@ -747,7 +747,9 @@
         "C99",
         "C102",
         "C104",
-        "C105"
+        "C105",
+        "C107",
+        "C108"
       ],
       "inactive_claims": []
     },
@@ -2261,7 +2263,10 @@
         "C217",
         "C218",
         "C219",
-        "C220"
+        "C220",
+        "C221",
+        "C222",
+        "C223"
       ],
       "inactive_claims": [
         "R06",
@@ -14964,6 +14969,47 @@
         "status": "verified-offline"
       }
     ],
+    "E1990": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C221",
+        "file": "1990-avcam-lens-metadata-classification-and-focal-pair.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1991": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C107",
+        "file": "1991-avcam-color-correction-average-and-gain-lanes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C222",
+        "file": "1991-avcam-color-correction-average-and-gain-lanes.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1992": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C108",
+        "file": "1992-avcam-capture-metadata-and-exposure-reference-fields.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C223",
+        "file": "1992-avcam-capture-metadata-and-exposure-reference-fields.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -18971,6 +19017,17 @@
       "qemu-a6400"
     ],
     "1989-avcam-recording-and-proxy-report-geometry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1990-avcam-lens-metadata-classification-and-focal-pair.md": [
+      "qemu-a6400"
+    ],
+    "1991-avcam-color-correction-average-and-gain-lanes.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1992-avcam-capture-metadata-and-exposure-reference-fields.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
