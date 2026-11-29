@@ -94,6 +94,11 @@ still-file types, not a path, so the mod does not interpret its layout.
 * A growth in an already queued file updates its size and re-arms the CRC.
 * `/ack` is idempotent; a size/CRC mismatch returns `409` and keeps the
   watermark. The client acks only after `fsync` + atomic rename.
+* Each accepted `/ack` also sets the stem's bit in a 1,250-byte delivered
+  bitmap (DCF stems 0..9999). OFF saves it to `/tmp_bt/wifisync/delivered.bin`
+  with a magic and a key of the folder and prefix; with `folder=`, ON restores
+  it and stops using the `acked_index` high-water mark as a skip floor, so a
+  photo is skipped only if the phone acknowledged that photo (B17).
 
 ## 6. Power state machine
 
