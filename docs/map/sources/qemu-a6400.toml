@@ -574,6 +574,7 @@ records = [
   "E2246",
   "E2247",
   "E2250",
+  "E2252",
 ]
 
 [[entity]]
@@ -4039,6 +4040,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The eye-selection method expands the rectangle with per-axis padding. Its two callers reach it through the stock class table, then test inclusive containment or compare the low 32 bits of squared distances to a separately stored reference point."
 evidence = ["E2250"]
+
+[[claim]]
+id = "C483"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original writer stores a request byte in the saved word. With marker one the checker compares the full saved word, formats a mismatch and returns quietly on equality. The packaged primary entry has flag zero."
+evidence = ["E2252"]
 
 [[frontier]]
 id = "F01"

@@ -2751,7 +2751,8 @@
         "C476",
         "C477",
         "C478",
-        "C481"
+        "C481",
+        "C483"
       ],
       "inactive_claims": [
         "R06",
@@ -19149,6 +19150,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2252": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C483",
+        "file": "2252-avcam-local-fall-detection-preference.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24204,6 +24214,9 @@
     ],
     "2250-avcam-eye-selection-area-geometry.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2252-avcam-local-fall-detection-preference.md": [
       "qemu-a6400"
     ],
     "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [
