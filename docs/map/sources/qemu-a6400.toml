@@ -174,6 +174,10 @@ records = [
   "E0785",
   "E0786",
   "E0787",
+  "E1901",
+  "E1902",
+  "E1903",
+  "E1904",
 ]
 
 [[entity]]
@@ -994,6 +998,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Fourteen offline replays link one of the five indexed STOP formats to the shared 120p/240p frame report. Five words are formatted and one additional word is passed. The PBX labels have no verified numeric operand source in this packet."
 evidence = ["E1841"]
+
+[[claim]]
+id = "C204"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "For LIRO rows 0x4000, 0x400f, 0x401b, 0x4035 and 0x4036, policy byte +5 is 1, so the original dispatcher stages a forwarded message copy through 0x63d38394 before any checker runs. The checker fields and the setter boundaries of these rows were replayed separately. The direct AF Mode row 0x402a completes in original code except mode word 1 and the 0x638ea4cc event-sender branch. 4,037 assertions pass and no row is promoted."
+evidence = ["E1901"]
+
+[[claim]]
+id = "C205"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Policy 1/1 rows 0x4052, 0x4053, 0x4082 and 0x408e make the original dispatcher forward a type-8 record to the liro.ko osal_valloc_msg_wait import before their checker. Focus Hold 0x408c and Object Tracking Mode 0x40a6 reach the same import on one state-gated branch. The other checker, setter and return paths replay in 3,097 cases, and all six rows remain LOCATED."
+evidence = ["E1902"]
+
+[[claim]]
+id = "C206"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Frame lock on SteadyShot (0x40c2) completes through the original direct dispatcher, its one-byte checker and setter in 1,634 cases. Its ulogio trace call returns when category 4 is masked and stops at the transport otherwise. Face select and APS-C stop at a queue allocator and a settings-apply call. Three policy 1/1 rows reach an ungated forward record before their checkers, so they stay unpromoted."
+evidence = ["E1903"]
+
+[[claim]]
+id = "C207"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six remaining LIRO movie and AF setting rows were replayed through the original dispatcher in 1,472 cases and none qualifies as SPEC_READY. AF lock-on range has policy 0/0 and is refused before either callback. AF area with comparison has policy 1/1 and always enters the message tracer before its checker. Frame size and movie EE init reach the shared event recorder 0x63d403e0, view angle reaches 0x638df004 and refocus reaches the message sender 0x63b13848. Their checker fields, local stores and logger operands are verified up to those boundaries."
+evidence = ["E1904"]
 
 [[frontier]]
 id = "F01"
