@@ -2585,8 +2585,8 @@
       {
         "tag": "af_drive_speed",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAfDriveSpeed (0x4028) compares u32 at 0x64408100 with u8 at message+0x08 at 0x63bd73e8. Equality branches to 0x63bd73fc. With marker 1, mismatch reaches the original logger with format 0x63f7e224, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAfDriveSpeed (0x4028) compares u32 at 0x64408100 with u8 at message+0x08 at 0x63bd73e8. Equality branches to 0x63bd73fc. With marker 1, mismatch reaches the original logger with format 0x63f7e224, and old/requested in r2/r3. (E0771) Original quiet-path byte-to-word writer, exact marker and full-word checker, and sole native first formatted handoff. All five local settings retain independent storage across 120 writer permutations. (E2053)",
         "auto": {
           "domain": "9R"
         }
@@ -2684,8 +2684,8 @@
       {
         "tag": "auto_advance_cont",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAutoAdvanceCont (0x407f) compares u32 at 0x64407cf4 with u8 at message+0x08 at 0x63bd87f0. Equality branches to 0x63bd8804. With marker 1, mismatch reaches the original logger with format 0x63f7feaf, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAutoAdvanceCont (0x407f) compares u32 at 0x64407cf4 with u8 at message+0x08 at 0x63bd87f0. Equality branches to 0x63bd8804. With marker 1, mismatch reaches the original logger with format 0x63f7feaf, and old/requested in r2/r3. (E0771) The original quiet writer zero-extends the capture-sequence setting byte into independent word 0x64407cf4. Full marker 1 compares the full saved word to the requested unsigned byte. The terminal mismatch diagnostic renders the saved word as signed decimal and the request as nonnegative decimal at the original first consumer. (E2052)",
         "auto": {
           "domain": "9R"
         }
@@ -2693,8 +2693,8 @@
       {
         "tag": "auto_advance_image_extract",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAutoAdvanceImageExtract (0x4087) compares u32 at 0x64407cf8 with u8 at message+0x08 at 0x63bd8934. Equality branches to 0x63bd8948. With marker 1, mismatch reaches the original logger with format 0x63f8002c, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAutoAdvanceImageExtract (0x4087) compares u32 at 0x64407cf8 with u8 at message+0x08 at 0x63bd8934. Equality branches to 0x63bd8948. With marker 1, mismatch reaches the original logger with format 0x63f8002c, and old/requested in r2/r3. (E0771) The original quiet writer zero-extends the capture-sequence setting byte into independent word 0x64407cf8. Full marker 1 compares the full saved word to the requested unsigned byte. The terminal mismatch diagnostic renders the saved word as signed decimal and the request as nonnegative decimal at the original first consumer. (E2052)",
         "auto": {
           "domain": "9R"
         }
@@ -3746,8 +3746,8 @@
       {
         "tag": "interval_rec_exec_state",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetIntervalRecExecState (0x4134) compares u32 at 0x64407d30 with u8 at message+0x08 at 0x63bdac10. Equality branches to 0x63bdac24. With marker 1, mismatch reaches the original logger with format 0x63f82deb, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetIntervalRecExecState (0x4134) compares u32 at 0x64407d30 with u8 at message+0x08 at 0x63bdac10. Equality branches to 0x63bdac24. With marker 1, mismatch reaches the original logger with format 0x63f82deb, and old/requested in r2/r3. (E0771) The original quiet writer zero-extends the capture-sequence setting byte into independent word 0x64407d30. Full marker 1 compares the full saved word to the requested unsigned byte. The terminal mismatch diagnostic renders the saved word as signed decimal and the request as nonnegative decimal at the original first consumer. (E2052)",
         "auto": {
           "domain": "9R"
         }
@@ -3989,8 +3989,8 @@
       {
         "tag": "movie_af_drive_speed",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetMovieAfDriveSpeed (0x40ea) compares u32 at 0x644081e4 with u8 at message+0x08 at 0x63bda088. Equality branches to 0x63bda09c. With marker 1, mismatch reaches the original logger with format 0x63f81e1d, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetMovieAfDriveSpeed (0x40ea) compares u32 at 0x644081e4 with u8 at message+0x08 at 0x63bda088. Equality branches to 0x63bda09c. With marker 1, mismatch reaches the original logger with format 0x63f81e1d, and old/requested in r2/r3. (E0771) Original quiet-path byte-to-word writer, exact marker and full-word checker, and sole native first formatted handoff. All five local settings retain independent storage across 120 writer permutations. (E2053)",
         "auto": {
           "domain": "9R"
         }
@@ -4007,8 +4007,8 @@
       {
         "tag": "movie_af_sensibility",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetMovieAFSensibility (0x40d1) compares u32 at 0x644081ac with u8 at message+0x08 at 0x63bd9914. Equality branches to 0x63bd9928. With marker 1, mismatch reaches the original logger with format 0x63f815ba, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetMovieAFSensibility (0x40d1) compares u32 at 0x644081ac with u8 at message+0x08 at 0x63bd9914. Equality branches to 0x63bd9928. With marker 1, mismatch reaches the original logger with format 0x63f815ba, and old/requested in r2/r3. (E0771) Original quiet-path byte-to-word writer, exact marker and full-word checker, and sole native first formatted handoff. All five local settings retain independent storage across 120 writer permutations. (E2053)",
         "auto": {
           "domain": "9R"
         }
@@ -4187,8 +4187,8 @@
       {
         "tag": "pre_af",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetPreAf (0x40e8) compares u32 at 0x644081e0 with u8 at message+0x08 at 0x63bda020. Equality branches to 0x63bda034. With marker 1, mismatch reaches the original logger with format 0x63f81daf, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetPreAf (0x40e8) compares u32 at 0x644081e0 with u8 at message+0x08 at 0x63bda020. Equality branches to 0x63bda034. With marker 1, mismatch reaches the original logger with format 0x63f81daf, and old/requested in r2/r3. (E0771) Original quiet-path byte-to-word writer, exact marker and full-word checker, and sole native first formatted handoff. All five local settings retain independent storage across 120 writer permutations. (E2053)",
         "auto": {
           "domain": "9R"
         }
@@ -4547,8 +4547,8 @@
       {
         "tag": "smile_shutter_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetSmileShutterMode (0x40ad) compares u32 at 0x64407d10 with u8 at message+0x08 at 0x63bd8fec. Equality branches to 0x63bd9000. With marker 1, mismatch reaches the original logger with format 0x63f809a7, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetSmileShutterMode (0x40ad) compares u32 at 0x64407d10 with u8 at message+0x08 at 0x63bd8fec. Equality branches to 0x63bd9000. With marker 1, mismatch reaches the original logger with format 0x63f809a7, and old/requested in r2/r3. (E0771) The original quiet writer zero-extends the capture-sequence setting byte into independent word 0x64407d10. Full marker 1 compares the full saved word to the requested unsigned byte. The terminal mismatch diagnostic renders the saved word as signed decimal and the request as nonnegative decimal at the original first consumer. (E2052)",
         "auto": {
           "domain": "9R"
         }
@@ -4772,8 +4772,8 @@
       {
         "tag": "still_af_sensibility",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetStillAFSensibility (0x40e5) compares u32 at 0x644081b0 with u8 at message+0x08 at 0x63bd9f84. Equality branches to 0x63bd9f98. With marker 1, mismatch reaches the original logger with format 0x63f81cee, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetStillAFSensibility (0x40e5) compares u32 at 0x644081b0 with u8 at message+0x08 at 0x63bd9f84. Equality branches to 0x63bd9f98. With marker 1, mismatch reaches the original logger with format 0x63f81cee, and old/requested in r2/r3. (E0771) Original quiet-path byte-to-word writer, exact marker and full-word checker, and sole native first formatted handoff. All five local settings retain independent storage across 120 writer permutations. (E2053)",
         "auto": {
           "domain": "9R"
         }
