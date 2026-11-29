@@ -329,6 +329,7 @@ records = [
   "E2259",
   "E2261",
   "E2262",
+  "E2264",
 ]
 
 [[entity]]
@@ -2553,6 +2554,13 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "The original YC caller selects among five results using its mode gates and unsigned ISO thresholds. The tested profile-three condition runs through its original return. The caller handoff stops before later publication."
 evidence = ["E2262"]
+
+[[claim]]
+id = "C377"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The calibration callback selects each populated bank in order. The third transfer widens twelve halfwords and packs forty-six pairs into the destination."
+evidence = ["E2264"]
 
 [[frontier]]
 id = "F01"

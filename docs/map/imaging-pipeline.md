@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 343 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 344 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -245,6 +245,7 @@ Current knowledge:
 - **C351** `OFFLINE` A white-balance publisher handles two optional private records in order. Direct original returns verify single, paired and aliased destinations, including the scalar stored by each child. ([E2238](../evidence/2238-avcam-paired-white-balance-record-publication.md))
 - **C372** `OFFLINE` The original calibration callback selects two independent record banks by mode. One transfer widens 35 halfwords into words and sets the ready byte. The other widens 12 halfwords into a separate destination. ([E2259](../evidence/2259-avcam-photographic-calibration-record-transfers.md))
 - **C375** `OFFLINE` The original YC caller selects among five results using its mode gates and unsigned ISO thresholds. The tested profile-three condition runs through its original return. The caller handoff stops before later publication. ([E2262](../evidence/2262-avcam-photographic-iso-selection.md))
+- **C377** `OFFLINE` The calibration callback selects each populated bank in order. The third transfer widens twelve halfwords and packs forty-six pairs into the destination. ([E2264](../evidence/2264-avcam-calibration-third-bank-and-callback.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -627,7 +628,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (343 files)
+## Record index (344 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -975,4 +976,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2259](../evidence/2259-avcam-photographic-calibration-record-transfers.md) |  | Two adjacent photographic calibration record transfers |  | Save both Python fences together in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9), and the corrected 58,144-row SQLite index. Use two independent stock ILCE-6400 v2.00 ORIL extractio |
 | [E2261](../evidence/2261-avcam-still-image-rectangle-rounding.md) |  | Still-image nested rectangle alignment and fallback |  | The original still-image caller at `0x638bb184` reaches the exact alignment owner `0x63d2aad8` by BL at `0x638bb400`. The corrected index has a 462-byte row, while the measured native body returns before `0x63d2ac06` and / Save both scripts under `PACKET`. Run from the repository root using Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched 58,144-row index. Both original ILCE-6400 v2.00 images have 16,674,456 |
 | [E2262](../evidence/2262-avcam-photographic-iso-selection.md) |  | YC ISO conditions and local result preparation |  | E1811 covers the earlier nonzero override report slice. This packet checks stock numerical dataflow from the actual original caller. BL `0x638dca86` targets `0x639a1708`, where a byte load from input +0x50 precedes the i / Save both scripts under `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row SQLite index. Both original ILCE-6400 v2.00 ORIL images contain 16,674,45 |
+| [E2264](../evidence/2264-avcam-calibration-third-bank-and-callback.md) |  | Third photographic calibration bank and complete local callback |  | E2259 reproduced the first two photographic calibration transfers in the original callback, with the third slot absent. This replay runs the actual third transfer whenever its slot is present. The corrected index links t / Save the two Python fences in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9), and the corrected 58,144-function SQLite index. Each stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at ba |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
