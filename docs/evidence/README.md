@@ -597,6 +597,9 @@ snapshot or its recorded test count.
 | [E2341](2341-avcam-yc-cnr-square-root-coefficient-scaling.md) | 2026-11-29 | YC CNR square-root coefficient scaling |
 | [E2342](2342-avcam-still-picture-frame-count-publication-after-local-clear.md) | 2026-11-29 | Still-picture frame-count publication after a local clear |
 | [E2343](2343-avcam-still-extent-lookup-output-and-margin-rounding.md) | 2026-11-29 | Still-image extent lookup output and margin rounding |
+| [E2344](2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md) | 2026-11-29 | OUTPUT V frame-rate and cache-count arithmetic |
+| [E2345](2345-avcam-yc-cnr-zero-knot-calibration-curve.md) | 2026-11-29 | YC CNR zero-knot calibration curve |
+| [E2346](2346-avcam-still-image-extent-table-and-record-selection.md) | 2026-11-29 | Still-image extent table and record selection |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

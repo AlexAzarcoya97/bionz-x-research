@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 409 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 412 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -289,6 +289,7 @@ Current knowledge:
 - **C451** `OFFLINE` The original CAP coring routine completes the remaining ordinary source calibration routes and publishes their verified local numerical outputs. ([E2334](../evidence/2334-avcam-cap-coring-remaining-source-calibrations.md))
 - **C456** `OFFLINE` The original YC numerical route scales gains and publishes narrowed coefficients. ([E2339](../evidence/2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md))
 - **C458** `OFFLINE` The original YC routine computes and publishes two local square-root scaling results. ([E2341](../evidence/2341-avcam-yc-cnr-square-root-coefficient-scaling.md))
+- **C462** `OFFLINE` The original YC CNR route computes the local numerical zero-knot calibration curve. ([E2345](../evidence/2345-avcam-yc-cnr-zero-knot-calibration-curve.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -379,6 +380,7 @@ Current knowledge:
 - **C444** `OFFLINE` Two original split-image methods share a local builder that assembles geometry records and initializes the strip fields. ([E2327](../evidence/2327-avcam-split-image-strip-geometry-record-assembly.md))
 - **C449** `OFFLINE` The shared split-image routine prepares a private strip work record under an exact full-word selector and verifies the separate native quiet returns. ([E2332](../evidence/2332-avcam-shared-split-image-strip-work-record.md))
 - **C460** `OFFLINE` Given a prepared width and height, one original still-image route copies both dimensions. The other enforces minimum margins and rounds the width up to 32. ([E2343](../evidence/2343-avcam-still-extent-lookup-output-and-margin-rounding.md))
+- **C463** `OFFLINE` The original still-image extent routine verifies its local table and record selection paths. ([E2346](../evidence/2346-avcam-still-image-extent-table-and-record-selection.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -630,6 +632,7 @@ Current knowledge:
 - **C142** `OFFLINE` The stock local checker compares each saved word with a request byte and prints signed decimal on the first difference. A separate interior window packs size, rate, aspect and sizeh into successive bytes from most to least significant. ([E2029](../evidence/2029-avcam-movie-format-comparison-and-packing.md))
 - **C457** `OFFLINE` The original local frame-count helper scales the count and conditionally updates the retained unsigned minimum. ([E2340](../evidence/2340-avcam-frame-count-scaling-and-retained-minimum.md))
 - **C459** `OFFLINE` The original still-picture helper clears its private span and publishes the unchanged two-word count. ([E2342](../evidence/2342-avcam-still-picture-frame-count-publication-after-local-clear.md))
+- **C461** `OFFLINE` The original OUTPUT V entry selects two distinct rate values and publishes a negated cache-count quotient. ([E2344](../evidence/2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md))
 
 ### <a id="img-rcraw"></a>RCRAW block (0xF3031xxx) and its probes
 
@@ -713,7 +716,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths)
 
-## Record index (409 files)
+## Record index (412 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1127,4 +1130,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2341](../evidence/2341-avcam-yc-cnr-square-root-coefficient-scaling.md) |  | YC CNR square-root coefficient scaling |  | 0x6397c444`, with a 354-byte corrected index extent. Its original / corrected 58,144-row index from the repository root. Both independent |
 | [E2342](../evidence/2342-avcam-still-picture-frame-count-publication-after-local-clear.md) |  | Still-picture frame-count publication after a local clear |  | Save both Python fences under `PACKET`. From the repository root use Python assertions, Capstone, Unicorn 2.1.4, and the corrected 58,144-function index. Both independent ILCE-6400 v2.00 stock ORIL extractions have 16,67 |
 | [E2343](../evidence/2343-avcam-still-extent-lookup-output-and-margin-rounding.md) |  | Still-image extent lookup output and margin rounding |  | The corrected 226-byte S9R lookup entry advances from UNMAPPED to LOCATED. Membership resolves all seven incoming direct calls and four outgoing direct calls. Earlier studies stop at the provider, cite the lookup as a bo / Save the two Python fences in `PACKET`. Run from the repository root with Python assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row index. Each independently unpacked ILCE-6400 v2.00 stock ORI |
+| [E2344](../evidence/2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md) |  | OUTPUT V frame-rate and cache-count arithmetic |  | The stock 364-byte S9R function at `0x63685386` prepares the original `[OUTPUT V ]frame_rate` and `[OUTPUT V ]cache_num` reports. The former reads the word prepared at SP+0x3c. The latter reads the stored cache word and  / Each extraction verifies 2,592 exact entry windows using all ten distinct selector positions, out-of-range byte controls, zero and nonzero mode bytes, and six weight bytes. Assertions check child arguments, the three ord |
+| [E2345](../evidence/2345-avcam-yc-cnr-zero-knot-calibration-curve.md) |  | YC CNR zero-knot calibration curve |  | 0x63d43ffc`, a 304-byte corrected index row. Its native body / the corrected 58,144-row index from the repository root. |
+| [E2346](../evidence/2346-avcam-still-image-extent-table-and-record-selection.md) |  | Still-image extent table and record selection |  | The corrected stock ILCE-6400 index assigns the exact 318-byte Thumb prologue `0x638df0e6` to S9R. It has no indexed incoming direct BL. Two packaged branch tables distinguish the original four orientation values in r3 a / Save both Python fences in `PACKET`. Run from the repository root with Python assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. The verifier loads the SHA-pinned E1858 Pyth |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
