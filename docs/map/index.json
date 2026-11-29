@@ -623,7 +623,8 @@
         "C1241",
         "C1242",
         "C1243",
-        "C1244"
+        "C1244",
+        "C1245"
       ],
       "inactive_claims": [
         "R01",
@@ -22259,6 +22260,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2745": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1245",
+        "file": "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -28644,6 +28654,9 @@
       "l3-userspace"
     ],
     "2744-libmpr-dead-imports-and-xavc-callers.md": [
+      "l3-userspace"
+    ],
+    "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md": [
       "l3-userspace"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
