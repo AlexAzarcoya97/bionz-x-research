@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2038",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C269"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The still and movie SteadyShot writers update a mode-specific record and a shared record. Both checkers compare the most recently written shared settings before their own mode settings."
+evidence = ["E2038"]
 
 [[frontier]]
 id = "F01"
