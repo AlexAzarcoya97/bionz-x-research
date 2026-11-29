@@ -121,6 +121,9 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1872",
+  "E1874",
+  "E1873",
   "E1867",
   "E1866",
   "E1865",
@@ -1287,6 +1290,26 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records."
 evidence = ["E1871"]
+[[claim]]
+id = "C135"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original imaging callers establish five numeric routines for rounded division, one- and two-stage interpolation, and a histogram recurrence. The comparison includes wrap and negative divisor cases."
+evidence = ["E1873"]
+
+[[claim]]
+id = "C136"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The copy, rotated-copy and resize methods update image rectangle records. Across 108 native returns the verifiers check the output fields, alignment arithmetic and binary32 scale calculation."
+evidence = ["E1874"]
+
+[[claim]]
+id = "C134"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types."
+evidence = ["E1872"]
 
 [[frontier]]
 id = "F01"
