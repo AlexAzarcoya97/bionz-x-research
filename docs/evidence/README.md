@@ -505,6 +505,7 @@ snapshot or its recorded test count.
 | [E2261](2261-avcam-still-image-rectangle-rounding.md) | 2026-11-29 | Still-image nested rectangle alignment and fallback |
 | [E2262](2262-avcam-photographic-iso-selection.md) | 2026-11-29 | YC ISO conditions and local result preparation |
 | [E2264](2264-avcam-calibration-third-bank-and-callback.md) | 2026-11-29 | Third photographic calibration bank and complete local callback |
+| [E2265](2265-avcam-still-image-block-count-and-descriptor.md) | 2026-11-29 | Still-image block alignment and indexed preparation records |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
