@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 357 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 358 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -109,6 +109,7 @@ Current knowledge:
 - **C316** `OFFLINE` The stock color selector separates Q8 multiplication wrap from bias wrap. Direct returns verify both gating bytes, all selector encodings and the alternate and hybrid numerical paths. ([E2203](../evidence/2203-avcam-packed-color-selector-word-arithmetic.md))
 - **C319** `OFFLINE` The original packed coefficient coordinator returns through both selector banks. Equal knots, reversed spans, and wrapped arithmetic are verified for the associated scalar interpolator. ([E2206](../evidence/2206-avcam-complete-packed-interpolation-and-coefficient-selection.md))
 - **C387** `OFFLINE` The color initializer links local calibration records and writes fixed-point unity, scaled coefficient bytes and seven source coefficients. ([E2274](../evidence/2274-avcam-optical-color-coefficient-records.md))
+- **C393** `OFFLINE` The packed color interpolator independently resolves each 16-bit lane, including equal and reversed endpoints, extrapolation, round control and wrapped arithmetic. ([E2280](../evidence/2280-avcam-complete-packed-color-endpoint-pairs.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -641,7 +642,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (357 files)
+## Record index (358 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1003,4 +1004,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2277](../evidence/2277-avcam-optical-two-pass-quadratic-fit.md) |  | Original two-pass optical quadratic fit on native sample records |  | The 60-byte S9R adapter at `0x63cecf2e` loads the first and last signed coordinates through the context's first sample header at +0x2d0. It forwards them with the supplied center and output pointer to the 260-byte fit at / Save the Python blocks as `verify.py` and `membership.py` in the same directory. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Both st |
 | [E2278](../evidence/2278-avcam-optical-fit-halfword-publication.md) |  | Optical-fit halfword publication |  | Save both scripts under PACKET. Run from the repository root with Python assertions, Unicorn, Capstone and the corrected 58,144-row SQLite index. The two original ILCE-6400 v2.00 stock ORIL extracts are 16,674,456 bytes  |
 | [E2279](../evidence/2279-avcam-optical-fit-indexed-sample-readers.md) |  | Optical fit coordinate and response sample readers |  | Save both Python blocks together in `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row SQLite index. The original ILCE-6400 v2.00 ORIL image is 16,6 |
+| [E2280](../evidence/2280-avcam-complete-packed-color-endpoint-pairs.md) |  | Complete packed color endpoint pairs |  | Use Python assertions, Capstone, Unicorn and the corrected 58,144-row index. Save both scripts under PACKET. Both stock ILCE-6400 v2.00 ORIL extractions contain 16,674,456 bytes at base `0x635c6000` with SHA-256 `90d515c |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

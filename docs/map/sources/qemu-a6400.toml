@@ -616,6 +616,7 @@ records = [
   "E2277",
   "E2278",
   "E2279",
+  "E2280",
 ]
 
 [[entity]]
@@ -4375,6 +4376,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock fit reads signed coordinates and binary64 responses at strides four and eight through the selector-zero sample headers."
 evidence = ["E2279"]
+
+[[claim]]
+id = "C511"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The packed color interpolator independently resolves each 16-bit lane, including equal and reversed endpoints, extrapolation, round control and wrapped arithmetic."
+evidence = ["E2280"]
 
 [[frontier]]
 id = "F01"
