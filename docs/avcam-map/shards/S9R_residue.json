@@ -218,8 +218,8 @@
       {
         "tag": "BASE",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of five \"[FACE]: [BASE] ...\" log strings at 0x63eec2fa, 0x63eec31d, 0x63eec34c, 0x63eec36a, 0x63eec385. A whole-image scan of LDR-literal + ADD Rx,pc pairs finds loads in the function at 0x637650cc: Init State Error %d at 0x637650de/0x637650e2 (r0=2 at 0x637650e0, after BL 0x637655f0(0) at 0x637650d6 returned zero; branch to 0x63765158); Init State Error %d, %d, %d, %d at 0x6376510e/0x63765116 (taken when any of the values from BL 0x637655f0 with args 1..4 at 0x637650e8..0x63765100 is nonzero, CBNZ r6/r4/r7 at 0x63765106/0x63765108/0x6376510a, and CBZ r0 at 0x6376510c skips the log to 0x63765122 when the fourth value is also zero); Param Error at 0x63765150/0x63765154; TIME OUT at 0x637651ea/0x637651f0 (after BL 0x635dcf68 at 0x637651e2 returned nonzero, branch to 0x63765158); SA Rerurn Error : %08x (spelled \"Rerurn\" in the string) at 0x63765218/0x6376521c. Domain note: BASE is a state of a [FACE] module, the strings follow a common [FACE]: [<state>] prefix, so BASE appears to be a state label inside a [FACE]-prefixed log set rather than a standalone subsystem. Not established: what 0x637655f0, 0x63765158 and 0x635dcf68 do; the meaning of SA.",
         "auto": {
           "domain": "9R"
         }
@@ -344,8 +344,8 @@
       {
         "tag": "CTRLJPGENC",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of ten log strings containing [CDIAG][CTRLJPGENC] at 0x63f5a04a..0x63f5a2a7. A whole-image scan of Thumb LDR-literal + ADD Rx,pc pairs found nine of them loaded as r0 for BL 0x63c154f4 (stub log helper), with ADD at the second address of each pair: MEM ALLOC err (0x63f5a04a) at 0x63a01100/0x63a01102 and MEM ALLOC COUNT NOT 1 (0x63f5a074) at 0x63a0110c/0x63a01110, both in the function at 0x63a010e4 (BL 0x63a0161c at 0x63a010f8, returns r0=3 at 0x63a01116 after either log; the count check is LDRH [r4,#4] vs 1 at 0x63a01106/0x63a01108; caller BL at 0x63a01150); MEM FREE err (0x63f5a15e) at 0x63a011fa/0x63a011fc in 0x63a011e0 (BL 0x63d68f6c at 0x63a011f2, returns 5 on error); index/unit/addr/size/hdl line (0x63f5a187) at 0x63a0123a/0x63a0123c in the function entered at 0x63a0120c (CMP r1,#2 at 0x63a0120c; Phase 0 start is 0x63a0120e; calls 0x63a011e0 at 0x63a01226, element stride 0x6c at 0x63a01218); the fsize variant of the index line (0x63f5a0a2) at 0x63a01178/0x63a0117a, BL 0x63c154f4 at 0x63a0117c, in the function entered at 0x63a01124 (CMP r1,#2 at 0x63a01124; Phase 0 start is 0x63a01126; BL 0x63a010e4 at 0x63a01150; element stride 0x6c via MUL at 0x63a0113c); ERR!! (0x63f5a117) with LDR at 0x63a011b6 and ADD at 0x63a011be, and LDR at 0x63a01272 and ADD at 0x63a0127a; Invalid File ID (0x63f5a24e) at 0x63a01318/0x63a01320 in 0x63a012f0 (loop compares r4 against a table of 8-byte entries at 0x63a012fa, loads 0xeeee into r5 at 0x63a0131c on the not-found path; called from 0x63a004a4); Run Codec JPEG ENC (0x63f5a281) at 0x63a013e4/0x63a013e8 and JPEG ENC FAILED (0x63f5a2a7) at 0x63a01422/0x63a01424 in 0x63a013e0 (BL 0x63d68eea at 0x63a013f0, BL 0x63a01fc4 at 0x63a0141a, returns 0xd on failure; called from 0x63a00052). The strings and these call sites indicate a JPEG-encode control/diagnostic layer that logs memory alloc/free and file-ID lookup. Not established: no resolved load found by this scan for MEM SHARE err (0x63f5a134); what 0x63a0161c, 0x63d68f6c, 0x63d68eea and 0x63a01fc4 do; the ownership of the JPEG codec hardware; field layouts.",
         "auto": {
           "domain": "9R"
         }
@@ -605,8 +605,8 @@
       {
         "tag": "DST_BASE",
         "strings": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of four \"[DST_BASE]\" log strings at 0x63f4b05b (AAUGInfo(augi.pts31_0@48kHz, augi.esLength, augi.FadeIn/Out)), 0x63f4b0c3 (SA Warn Report), 0x63f4b0eb (SA Error Report), 0x63f4b114 (ReleaseAugiInfo error %d). A whole-image scan of LDR-literal + ADD Rx,pc pairs finds loads at 0x639d8e96/0x639d8e9c (AAUGInfo, Phase 0 function 0x639d8de8; stack stores at 0x639d8e92/0x639d8e94, LDRB.W r3,[sp,#0x2b] at 0x639d8e98), 0x639d8f76/0x639d8f7a (SA Warn Report), 0x639d8fc0/0x639d8fc4 (SA Error Report, Phase 0 function 0x639d8efc), 0x639d915e/0x639d9160 (ReleaseAugiInfo error, Phase 0 function 0x639d90c4). Phase 0 call edges: 0x639d8de8 is called at 0x63d5db44, 0x63d5dcfc, 0x63d5e99e; 0x639d8efc at 0x639d9446; 0x639d90c4 at 0x639d7d9a and 0x639d80f6. Domain note: the strings (pts at 48kHz, es length, fade in/out, augi) describe audio access-unit info, so the tag belongs to the audio domain although it sits in this residue shard. Not established: print helper used at each site; the meaning of SA and AUGI; field layouts; the stack structure.",
         "auto": {
           "domain": "9R"
         }
@@ -965,8 +965,8 @@
       {
         "tag": "INIT",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of five \"[FACE]: [INIT] ...\" log strings at 0x63eec502, 0x63eec87d, 0x63eec89f, 0x63eec8b7, 0x63eec8dd. A whole-image scan of LDR-literal + ADD Rx,pc pairs finds loads: Message Alloc Error at 0x6376576c/0x63765770 in the function at 0x63765760 (BL 0x63763f3c at 0x63765766; CBNZ r0 at 0x6376576a skips the log when nonzero, otherwise BL 0x63763eb4 log helper at 0x63765772 and MOVS r0,#1); Init State Eror %d at 0x637667c0/0x637667c4, TIME OUT at 0x6376680e/0x63766812, SA Return Error : %08x at 0x63766838/0x6376683c, Init SA Malloc Error at 0x6376684e/0x63766852, all in the code after 0x637667b6 (BL 0x637655f0(0) at 0x637667b8). Domain note: INIT is a state of a [FACE] module (same [FACE]: [<state>] prefix as BASE), appears to be a state label inside a [FACE]-prefixed log set rather than a standalone subsystem. Phase 0 lists a function at 0x63766760 with size 452 that spans these addresses, but the routine starting at 0x63766760 ends with POP {r4,pc} at 0x6376678a and 0x637667b6 follows data words and a B.W at 0x637667b2, so the 0x637667b6 range is not claimed to belong to it. Not established: the exact start of the function holding the 0x637667c0..0x63766852 loads; what 0x63763f3c, 0x637655f0 do; the meaning of SA.",
         "auto": {
           "domain": "9R"
         }
@@ -3170,8 +3170,8 @@
       {
         "tag": "ddl_jpeg_open",
         "strings": 8,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of eight [ddl_jpeg_open] log strings (0x63f58484, 0x63f584a1, 0x63f586d2, 0x63f586f0, 0x63f5870e, 0x63f5872c, 0x63f5a68a, 0x63f5a6a7). A whole-image scan of LDR-literal + ADD Rx,pc pairs resolves all eight, each loaded as r0 for a call to 0x63c154f4 (stub log helper): BL in seven cases, and the [cb] uid string is passed through a tail B.W 0x63c154f4 at 0x639f57ac. Two copies of the open-result logging exist. Copy 1, function at 0x639f5e08 (CMP r0,#0xa and TBB mode switch at 0x639f5e0e/0x639f5e12, calls 0x639f4ed8 at 0x639f5e80 or 0x639f4fc8 at 0x639f5eac; callers BL at 0x63d67e3c and 0x63d67e4e): [NG] mode at 0x639f5e88/0x639f5e8c with r1=r4 and [NG] err at 0x639f5e92/0x639f5e96 with r1=r6 when the call result is nonzero; [OK] mode at 0x639f5e9a/0x639f5e9e and [OK] err at 0x639f5ea4/0x639f5ea6. Copy 2, function entered at 0x63a01c8c (CMP r0,#1 at 0x63a01c8c; Phase 0 start is 0x63a01c8e; BL callers at 0x63a01e18 and 0x63a01fe6; BHI at 0x63a01c94 and table LDR.W at 0x63a01c9a, BL 0x635dcf4c at 0x63a01ca8, BL 0x639f4ed8 at 0x63a01cb2, BL 0x635dcf68 at 0x63a01ce2 with MOVW r3,#0x1388 at 0x63a01cd2 stored as stack argument, then TST r3,#0x1000000 at 0x63a01cea): [NG] mode at 0x63a01cba/0x63a01cbe and [NG] err at 0x63a01cc4/0x63a01cc8 when 0x639f4ed8 returns nonzero; [OK] mode at 0x63a01cf0/0x63a01cf4; [NG] TIME OUT at 0x63a01d0a/0x63a01d0c (reached when 0x635dcf68 returns nonzero and CMN r0,#0x32 at 0x63a01d04 is equal); [NG] HW TROUBLE at 0x63a01d10/0x63a01d12 (BEQ at 0x63a01cee targets 0x63a01d10). The [cb] err / [cb] uid strings (0x63f58484, 0x63f584a1) are loaded at 0x639f5792/0x639f5796 and 0x639f57a0/0x639f57a6 in a short routine at 0x639f5790; the first is passed to BL 0x63c154f4 at 0x639f579c. The code shows a JPEG device-driver-layer open routine that logs per-mode open results. Not established: what 0x639f4ed8, 0x639f4fc8, 0x635dcf4c and 0x635dcf68 do; the meaning of bit 0x1000000 and the timeout 0x1388 units; the mode values; what [cb] uid identifies.",
         "auto": {
           "domain": "9R"
         }
