@@ -937,7 +937,8 @@
         "C89",
         "C92",
         "C95",
-        "C98"
+        "C98",
+        "C259"
       ],
       "inactive_claims": []
     },
@@ -959,7 +960,8 @@
         "C109",
         "C116",
         "C114",
-        "C121"
+        "C121",
+        "C262"
       ],
       "inactive_claims": []
     },
@@ -2299,7 +2301,9 @@
         "C238",
         "C239",
         "C240",
-        "C241"
+        "C241",
+        "C377",
+        "C380"
       ],
       "inactive_claims": [
         "R06",
@@ -15418,6 +15422,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2146": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C259",
+        "file": "2146-avcam-metering-region-and-subject-search-report-outputs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C377",
+        "file": "2146-avcam-metering-region-and-subject-search-report-outputs.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2149": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C262",
+        "file": "2149-avcam-panorama-subtype-gates-and-local-result-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C380",
+        "file": "2149-avcam-panorama-subtype-gates-and-local-result-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -19597,6 +19633,14 @@
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "2146-avcam-metering-region-and-subject-search-report-outputs.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2149-avcam-panorama-subtype-gates-and-local-result-selection.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
