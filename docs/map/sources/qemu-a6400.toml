@@ -749,6 +749,7 @@ records = [
   "E2373",
   "E2375",
   "E2376",
+  "E1974",
 ]
 
 [[entity]]
@@ -5506,3 +5507,8 @@ status = "verified-offline"
 text = "4-binary linked Unicorn 2.1.4 execution (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin, zero unlinked service stubs) proves 16 additional Shard 2E functions to SPEC_READY across all branches (0x6365c4a0, 0x636cea50, 0x6375704c, 0x6383b4f8, 0x639dc90c, 0x639e5982, 0x639edac8, 0x639efb9c, 0x63a235e0, 0x63a2b350, 0x63a2be1a, 0x63a6c62c, 0x63a6d1ae, 0x63a95b3c, 0x63a9b084, 0x63a9b1ec -> 39/50 SPEC_READY), replays the remaining 11 Shard 2E functions to DECOMPILED (0 UNMAPPED, 0 LOCATED), and promotes all 6 remaining LOCATED Shard 2E tags (AIP, AVIO, PNL, SYSND, SndINF, SndRMC) to DECOMPILED."
 evidence = ["E6005", "E6003", "E6002", "E6001", "E6000", "E3002", "E1969", "E1843"]
 
+id = "C1974"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, the shard-2D tags IMLDECSTAT, RcvMPR and rcraw_spatial_equal are read from their consumers and promoted LOCATED to DECOMPILED: IMLDECSTAT logs 'can't free yc' from 0x639d0920/0x639d0cac when helper 0x639d08c4 returns 0 and 'receive fatal_error_callback' unconditionally from 0x639d1d04; RcvMPR is decoder message handler 0x63679806, whose tbh on the message-0x201 cid builds all seven DEC_* strings; rcraw_spatial_equal logs 'Invalid idx' from 0x6377648c only when the index exceeds 15. Every string was re-resolved from its own LDR/ADD pc pair."
+evidence = ["E1974"]
