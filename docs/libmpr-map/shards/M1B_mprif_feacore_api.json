@@ -858,8 +858,10 @@
       "vaddr": "0x005423cc",
       "size": 16,
       "cpp_class": "FeaIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "_ZN5FeaIf13NewHddAviMMgrEPN5MprIf17HddAviCreateParamEPm",
@@ -13038,9 +13040,9 @@
   "functions": {
     "total": 1616,
     "unmapped": 0,
-    "located": 1591,
+    "located": 1590,
     "decompiled": 1,
-    "spec_ready": 24,
+    "spec_ready": 25,
     "sample_entries": [
       {
         "vaddr": "0x0051c284",

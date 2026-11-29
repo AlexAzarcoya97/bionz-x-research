@@ -1695,8 +1695,10 @@
       "vaddr": "0x0041dbbc",
       "size": 14,
       "cpp_class": "PrmNumberList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "_ZN13PrmNumberListC1Ev",
@@ -2003,8 +2005,10 @@
       "vaddr": "0x00578fa4",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "TsOtClassDef_init",
@@ -2215,16 +2219,20 @@
       "vaddr": "0x005ed4b8",
       "size": 14,
       "cpp_class": "K2ux6wgtsys6Widget8getWidthEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys6Widget9getHeightEv",
       "vaddr": "0x005ed4c6",
       "size": 14,
       "cpp_class": "K2ux6wgtsys6Widget9getHeightEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys6Widget11getLocalPosEv",
@@ -2255,8 +2263,10 @@
       "vaddr": "0x005ed536",
       "size": 14,
       "cpp_class": "K2ux6wgtsys6Widget13getLocalScaleEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys6Widget9getParentEv",
@@ -2467,16 +2477,20 @@
       "vaddr": "0x005ff47e",
       "size": 24,
       "cpp_class": "K2ux6gfxeng10TextSprite9getStringEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "_ZNK2ux6gfxeng10TextSprite7getFontEv",
       "vaddr": "0x005ff4ba",
       "size": 24,
       "cpp_class": "K2ux6gfxeng10TextSprite7getFontEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "_ZNK2ux6gfxeng10TextSprite18getHorizontalAlignEv",
@@ -26171,10 +26185,10 @@
   ],
   "functions": {
     "total": 58992,
-    "unmapped": 58362,
-    "located": 537,
+    "unmapped": 55897,
+    "located": 530,
     "decompiled": 0,
-    "spec_ready": 93,
+    "spec_ready": 2565,
     "sample_entries": [
       {
         "vaddr": "0x000fcb30",

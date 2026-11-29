@@ -29,6 +29,7 @@ records = [
   "E0657",
   "E2742",
   "E2743",
+  "E2745",
   "E9001-E9006",
   "E2741",
   "E2744",
@@ -700,6 +701,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Of libmpr.so's 289 imports that no ELF file in the nflasha15, nflasha7 and nflasha3 trees defines, 281 have direct Thumb BLX callers of their PLT stubs and six have none, no data relocation and a name found only in libmpr.so (ff4_l_vuplay_del_iseg, ff4_l_vuplay_del_mseg, ff4_l_vurec_del_media_segment, ff4_l_vurec_del_segment, mbpClearStreamArea, mbpSetStreamArea). The three XavcMultiplexFilter stubs graded dead in E0795 are called from one unexported function 0x59a33c..0x59a3f4 that has no branch, data-word or R_ARM_RELATIVE reference."
 evidence = ["E2744", "E0795:a6400-libmpr"]
+
+[[claim]]
+id = "C1245"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "3,359 more Thumb-2 functions of libmpr.so and libObj.so have a complete local contract replayed under Unicorn with no mismatch. 2,716 are internal (.ARM.exidx-only) leaves (777 + 1,939), each admitted only with a confirmed direct BL from a caller known to be Thumb code (an export, an R_ARM_RELATIVE pointer with bit 0 set, or a BL from such a row) and only when no address of its row is cited in the repository. 643 are call-DAG functions (105 + 538) admitted bottom-up over three levels with the unchanged E7001 engine; every executed callee is a recorded function of a lower level, and calls through the PLT block admission. With the E2743 rules on relocations and PC values, each contract is independent of the load base. 17 export items move LOCATED to SPEC_READY, and 3,359 function rows move to spec_ready (17 from located, 3,342 from unmapped)."
+evidence = ["E2745"]
 
 [[frontier]]
 id = "F01"
