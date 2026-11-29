@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 351 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 353 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -377,6 +377,8 @@ Current knowledge:
 - **C239** `OFFLINE` The original initializer seeds the first panorama row, then accumulates two binary32 step streams into later rows and returns the last row pointer. ([E2008](../evidence/2008-avcam-panorama-row-initializer.md))
 - **C240** `OFFLINE` A 41-byte bitmap selects halfword pairs. Two signed rectangle routines clip endpoints and compute an intersection. The latter clears the result when either signed low-word span is nonpositive. ([E2009](../evidence/2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md))
 - **C241** `OFFLINE` Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions. ([E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md))
+- **C356** `OFFLINE` For selection one, the original coefficient reducer checks a signed spread against the row limits, routes a sample through the stock correction and supplies the verified fallback fields. ([E2125](../evidence/2125-avcam-exposure-spread-and-corrected-sample.md))
+- **C360** `OFFLINE` Three routines reached by the same original metering caller implement an unsigned ratio, local reference selection and an adjustment from six numerical bins. The evidence identifies the verified domains of each. ([E2129](../evidence/2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md))
 
 Do not rely on:
 
@@ -398,7 +400,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (351 files)
+## Record index (353 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -755,3 +757,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md) |  | Signed color coefficient adjustment and paired Q13 ratios |  | The corrected 58,144-entry index assigns both exact prologues / record and an s16 correction from its input record at +0x1ac. |
 | [E2030](../evidence/2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | `av-cam.bin` shard 2E: the AudioIp `0xF3422000` configuration writer `0x639e4e44` |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
+| [E2125](../evidence/2125-avcam-exposure-spread-and-corrected-sample.md) |  | Photographic coefficient spread and corrected sample |  | The corrected index assigns one 1,124-byte S9R prologue to `0x63b47cb0`. E2123's coefficient classifier at `0x63b48114` calls it directly at `0x63b48174` when the outer selector is `0x14`, `0x24`, `0x34` or `0x44`. The c / The code also reduces the sum of the three source levels modulo 2³², divides it by three as an unsigned word, and applies the same log and reference adjustment to that average. It stores the adjusted value shifted right  |
+| [E2129](../evidence/2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md) |  | EC SRP exposure ratio and reference selection |  | Private fixture records preserve the packaged pointer slot identities. The test admits numerical halfword codes, byte-sized reference settings and distinct private pages, with fixture controls and signed request values n / Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET` and run from the repository root with the two original ILCE-6400 v2.00 file extractions and corrected image-matched SQLite index. Membership defau |

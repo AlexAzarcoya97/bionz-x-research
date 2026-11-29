@@ -339,6 +339,8 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2125",
+  "E2129",
 ]
 
 [[entity]]
@@ -2180,6 +2182,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C356"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "For selection one, the original coefficient reducer checks a signed spread against the row limits, routes a sample through the stock correction and supplies the verified fallback fields."
+evidence = ["E2125"]
+
+[[claim]]
+id = "C360"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three routines reached by the same original metering caller implement an unsigned ratio, local reference selection and an adjustment from six numerical bins. The evidence identifies the verified domains of each."
+evidence = ["E2129"]
 
 [[frontier]]
 id = "F01"
