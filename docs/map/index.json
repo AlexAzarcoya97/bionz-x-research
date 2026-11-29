@@ -2999,7 +2999,8 @@
         "C6001",
         "C7002",
         "C6002",
-        "C7003"
+        "C7003",
+        "C6003"
       ],
       "inactive_claims": [
         "R06",
@@ -13350,6 +13351,13 @@
         "id": "C43",
         "file": "0778-avcam-dfe-timing-and-typed-encoder-methods.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
+        "file": "0778-avcam-dfe-timing-and-typed-encoder-methods.md",
+        "status": "verified-offline"
       }
     ],
     "E0779": [
@@ -13689,6 +13697,13 @@
         "id": "C52",
         "file": "1787-avcam-display-stride-fields.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
+        "file": "1787-avcam-display-stride-fields.md",
+        "status": "verified-offline"
       }
     ],
     "E1788": [
@@ -13895,6 +13910,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C72",
+        "file": "1807-avcam-vph-packed-display-tables.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
         "file": "1807-avcam-vph-packed-display-tables.md",
         "status": "verified-offline"
       }
@@ -14267,6 +14289,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C105",
+        "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
         "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
         "status": "verified-offline"
       }
@@ -20323,6 +20352,13 @@
         "id": "C908",
         "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
       }
     ],
     "E2295": [
@@ -21396,6 +21432,15 @@
         "kind": "claim",
         "id": "C6002",
         "file": "6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6003": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6003",
+        "file": "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md",
         "status": "verified-offline"
       }
     ],
@@ -26968,6 +27013,9 @@
       "qemu-a6400"
     ],
     "6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md": [
+      "qemu-a6400"
+    ],
+    "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [

@@ -224,6 +224,7 @@ records = [
   "E6000",
   "E6001",
   "E6002",
+  "E6003",
   "E0761",
   "E0763",
   "E0762",
@@ -5126,3 +5127,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 2 of the Thumb-2 call-DAG contract ledger adds 900 shard-9R functions (0x635e1334..0x63dc90f8, depths 0..5) in docs/avcam-map/dag-functions-2.jsonl as SPEC_READY, replaying 1,635 paths and 21,384 reachable instructions across 65,462 Unicorn inputs with 958,484 memory accesses compared and 0 differences (combined DAG ledgers: 1,200 rows)."
 evidence = ["E7003", "E7001", "E1966"]
+
+[[claim]]
+id = "C6003"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounded Unicorn 2.1.4 original-code replays (zero synthesized callee returns) close all 10 remaining Shard 2E MMIO pages to SPEC_READY (26/26 = 100%): 0xF3400000 (all 86 inputs of pbl_clkctl TBH switch 0x639f2de8 across 5 PLL blocks and both chip-revision branches, refining case 1 +0x010 = 0x1000), 0xF3402000 (SYSV wrappers 0x63d6705c..0x63d671a0 and sign-magnitude 21-bit +0x02C codec matching live hardware 0x0002BFE6 in E2291), 0xF3440000/0xF3441000/0xF3445000 (all 1,210 VPH leaf accessors 0x63a23678..0x63a288fe plus packed-table helpers), 0xF3442000/0xF3443000 (all 8 pbl_dcd accessors on units 10 and 11), and 0xF3502000/0xF3503000/0xF3506000 (DST_HV/DST_H/DST_V constructors 0x63a10a20/0x63a0fc5c/0x63a0fe2c and 18 inner leaf methods 0x63d6e45a..0x63d6ea18), while promoting 2E function 0x6375704c to DECOMPILED."
+evidence = ["E6003", "E2291", "E1843", "E1807", "E1787", "E0778"]
+
