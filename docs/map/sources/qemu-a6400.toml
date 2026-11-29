@@ -501,6 +501,10 @@ records = [
   "E2169",
   "E2170",
   "E2171",
+  "E2194",
+  "E2195",
+  "E2196",
+  "E2197",
 ]
 
 [[entity]]
@@ -3455,6 +3459,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original YC shading routines widen four banks of 32 halfword coefficients. One caps each value at 16383 and the other multiplies it by four and caps it at 65535 before its next call."
 evidence = ["E2171"]
+
+[[claim]]
+id = "C425"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original resize methods compare photographic dimensions against the same eight thresholds and pass their size class to a common provider. The shared method is counted once across three original class tables."
+evidence = ["E2194"]
+
+[[claim]]
+id = "C426"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The resize-and-rotation parent clears two temporary rectangles, executes the original pair geometry and hands off both populated records. The replay distinguishes changed extents, aligned origins and the area threshold."
+evidence = ["E2195"]
+
+[[claim]]
+id = "C427"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A local rotated-picture selector checks six unsigned limits in order. Full original returns verify equality, each short-circuit branch and which later fields are left unread."
+evidence = ["E2196"]
+
+[[claim]]
+id = "C428"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The per-strip updater handles first, intermediate and final heights and fractional positions. The final branch clamps the distance and uses a binary64 bias of 0.999. The enclosing loop reaches its first downstream call with the verified first strip."
+evidence = ["E2197"]
 
 [[frontier]]
 id = "F01"

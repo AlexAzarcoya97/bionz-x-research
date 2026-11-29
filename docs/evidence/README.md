@@ -419,6 +419,10 @@ snapshot or its recorded test count.
 | [E2169](2169-avcam-motion-sample-matrices-and-signed-report-operands.md) | 2026-11-29 | Accelerometer and gyroscope sample transforms and signed report operands |
 | [E2170](2170-avcam-panorama-row-coordinate-restoration.md) | 2026-11-29 | Straight-seam row endpoint construction and restoration |
 | [E2171](2171-avcam-yc-four-channel-bank-conversions.md) | 2026-11-29 | YC shading coefficient bank widening and saturation |
+| [E2194](2194-avcam-resize-rotation-size-class-selection.md) | 2026-11-29 | Resize-rotate dimension selector and scalar counterpart |
+| [E2195](2195-avcam-resize-rotation-pair-preparation.md) | 2026-11-29 | No-memory resize-rotate rectangle preparation |
+| [E2196](2196-avcam-rotated-picture-pair-geometry-selection.md) | 2026-11-29 | Rotated picture-pair geometry selection |
+| [E2197](2197-avcam-strip-heights-and-fractional-positions.md) | 2026-11-29 | Per-strip heights and fractional positions |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
