@@ -271,6 +271,7 @@ records = [
   "E7008",
   "E7009",
   "E7010",
+  "E7011",
   "E1888",
   "E1889",
   "E1890",
@@ -5441,3 +5442,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Call-DAG Scale Engine v2 extends thumb_dag_contract and avcam_dag_specs with bounded Thumb-2 TBB/TBH switch tables, .rodata/.data vtable and pointer-table witnesses, and verified straight-line pre-prologue entries (entry_va = va - d), proving 4,952 additional functions with 0 replay mismatches and recording 1,000 shard-9R contracts (0x635e7832..0x63dca624, 2,501 paths, 82,578 Unicorn inputs, 1,218,955 accesses compared) in docs/avcam-map/dag-functions-8.jsonl (combined DAG ledgers: 6,951 rows)."
 evidence = ["E7010", "E1882", "E7001"]
+
+[[claim]]
+id = "C7011"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 9 of the Thumb-2 call-DAG contract ledger adds 1,000 shard-9R functions (0x635e4bc6..0x63dca5da, depths 0..6) in docs/avcam-map/dag-functions-9.jsonl as SPEC_READY, replaying 2,130 paths and 34,692 reachable instructions across 77,398 Unicorn inputs with 1,300,425 memory accesses compared and 0 differences (combined DAG ledgers: 7,951 rows)."
+evidence = ["E7011", "E7010"]
