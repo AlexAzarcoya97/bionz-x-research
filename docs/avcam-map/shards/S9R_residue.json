@@ -7304,7 +7304,7 @@
         "page": "0xf1e34000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf1e34620 (attributed to function 0x63be00fc) matches the bytes 20 46 e3 f1 at 0x63be01e6, which is not word aligned: they are the instruction MOV r0,r4 (0x63be01e6) plus the first halfword of the BL at 0x63be01e8 to 0x63dc41e0, right after the BL to the print helper 0x6393ff0c at 0x63be01e2. A linear capstone decode of 0x63be00fc..0x63be04fc finds no LDR Rd,[pc,#k] that resolves to 0xf1e34620. Other byte matches of the same value (e.g. 0x6363123c, 0x63be025e) were not examined individually. Not established: whether any genuine MMIO page near 0xf1e34000 is used by the image.",
         "auto": {
           "domain": "9R"
         }
@@ -7466,7 +7466,7 @@
         "page": "0xf24f2000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf24f2208 (attributed to function 0x63868a40, which spans 0x63868a40..0x63868adf) is read from 0x63868b00 by an 'ldr r0,[pc,#0x20]' decoded at 0x63868adc. 0x63868adc is the literal-pool word 0x00004808 (bytes 08 48 00 00) that the LDR r2,[pc,#0x10] at 0x63868ac8 loads as data; the next function starts at 0x63868ae0 (push {r3,r4,r5,lr}). The bytes at 0x63868b00 are 08 22 4f f2: MOVS r2,#8 at 0x63868b00 and the first halfword of the BLX at 0x63868b02 to 0x63ab8098. A whole-image scan of 16-bit LDR literal encodings at halfword steps found 0x63868adc as the only load resolving to 0x63868b00. Not established: whether any genuine MMIO page near 0xf24f2000 is used by the image.",
         "auto": {
           "domain": "9R"
         }
@@ -7970,7 +7970,7 @@
         "page": "0xf4324000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf4324478 (function 0x63b31834 area) is read from 0x63b319fc by an 'ldr r7,[pc,#0x160]' decoded at 0x63b31898. 0x63b31898 is a literal-pool word (the next function starts at 0x63b318a8, push {r4,r5,r6,lr}). The bytes at 0x63b319fc are 78 44 32 f4: ADD r0,pc at 0x63b319fc (PIC pair with the LDR r0,[pc,#0x1cc] at 0x63b319fa, literal 0x00443882) plus the first halfword of the BL at 0x63b319fe to 0x637645e0. Many other byte matches of 0xf4324478 (e.g. 0x63b316f0, 0x63b3172c) were not examined individually. Not established: whether any genuine MMIO page near 0xf4324000 is used by the image.",
         "auto": {
           "domain": "9R"
         }
@@ -8285,7 +8285,7 @@
         "page": "0xf5022000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two Phase 0 values map to this page. (1) 0xf5022000 (function 0x639e2ea0, 0x639e2ea0..0x639e2ee1) is decoded as 'ldr r0,[pc,#0x20]' at 0x639e2ed8, which reads 0x639e2efc. 0x639e2ed8 is the literal-pool word 0x00004808 (bytes 08 48 00 00) that the LDR r3,[pc,#0x20] at 0x639e2eb6 loads as data. The bytes at 0x639e2efc are 00 20 02 f5: MOVS r0,#0 at 0x639e2efc plus the first halfword of ADD.W r7,r2,#0x1240 at 0x639e2efe (inside function 0x639e2ee2). Two other byte matches of 0xf5022000 are code bytes of the same shape: 0x63b614a2 (halfword aligned only; MOVS r0,#0 at 0x63b614a2, ADD.W r3,r2,#0x640 at 0x63b614a4) and 0x63bf12a4 (word aligned; MOVS r0,#0 at 0x63bf12a4, ADD.W r2,r2,#0x4300 at 0x63bf12a6). A whole-image scan of 16-bit LDR literal and LDR.W [pc,#imm] encodings at halfword steps found no load resolving to either of them. (2) 0xf5022203 (function 0x63b407bc) is read from 0x63b40970 by an 'ldr r7,[pc,#0x160]' decoded at 0x63b4080c; 0x63b4080c is a literal-pool word (bytes 58 4f 00 00, loaded as data by the LDR r2,[pc,#0x44] at 0x63b407c6) before the function at 0x63b40810 (push {r3,r4,r5,r6,r7,lr}), and the bytes at 0x63b40970 are 03 22 02 f5: MOVS r2,#3 plus the first halfword of ADD.W r0,r2,#0x384 at 0x63b40972. Not established: whether any genuine MMIO page near 0xf5022000 is used by the image.",
         "auto": {
           "domain": "9R"
         }
