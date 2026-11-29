@@ -13,6 +13,8 @@ REVS = [
     "refs/review/pr257",
     "refs/review/pr265",
     "refs/review/pr267",
+    "refs/review/pr276",
+    "refs/review/pr282",
 ]
 
 

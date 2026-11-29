@@ -774,7 +774,37 @@
       ],
       "anchor": "imaging-pipeline.md#img-yc-parameters",
       "active_claims": [
-        "C36"
+        "C36",
+        "C47"
+      ],
+      "inactive_claims": []
+    },
+    "img.fc-region-geometry": {
+      "area": "imaging-pipeline",
+      "name": "FC region geometry and smoothing",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "fc_alg_frc.cpp",
+        "fc_alg_smoothing.cpp"
+      ],
+      "anchor": "imaging-pipeline.md#img-fc-region-geometry",
+      "active_claims": [
+        "C48"
+      ],
+      "inactive_claims": []
+    },
+    "img.panorama-geometry": {
+      "area": "imaging-pipeline",
+      "name": "Panorama geometry records",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "SRotateLeftProc"
+      ],
+      "anchor": "imaging-pipeline.md#img-panorama-geometry",
+      "active_claims": [
+        "C49"
       ],
       "inactive_claims": []
     },
@@ -1995,6 +2025,9 @@
         "C123",
         "C124",
         "C125"
+        "C126",
+        "C127",
+        "C128"
       ],
       "inactive_claims": [
         "R06",
@@ -12833,6 +12866,12 @@
         "kind": "claim",
         "id": "C37",
         "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+    "E1865": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C47",
+        "file": "1865-avcam-yc-apgain-composition.md",
         "status": "verified-offline"
       },
       {
@@ -12849,6 +12888,17 @@
         "kind": "claim",
         "id": "C38",
         "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "id": "C126",
+        "file": "1865-avcam-yc-apgain-composition.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1866": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C48",
+        "file": "1866-avcam-fc-rectangle-ranking-and-smoothing.md",
         "status": "verified-offline"
       },
       {
@@ -12865,6 +12915,17 @@
         "kind": "claim",
         "id": "C39",
         "file": "1844-avcam-exposure-metering-coordinate-caps.md",
+        "id": "C127",
+        "file": "1866-avcam-fc-rectangle-ranking-and-smoothing.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1867": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C49",
+        "file": "1867-avcam-panorama-rotation-geometry-report.md",
         "status": "verified-offline"
       },
       {
@@ -13076,6 +13137,8 @@
         "kind": "claim",
         "id": "C124",
         "file": "1863-avcam-jpeg-code-length-report-operands.md",
+        "id": "C128",
+        "file": "1867-avcam-panorama-rotation-geometry-report.md",
         "status": "verified-offline"
       }
     ],
@@ -16752,6 +16815,15 @@
       "qemu-a6400"
     ],
     "1863-avcam-jpeg-code-length-report-operands.md": [
+    "1865-avcam-yc-apgain-composition.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1866-avcam-fc-rectangle-ranking-and-smoothing.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1867-avcam-panorama-rotation-geometry-report.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

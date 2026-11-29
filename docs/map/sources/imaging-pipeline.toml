@@ -19,6 +19,9 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1867",
+  "E1866",
+  "E1865",
   "E1840",
   "E1838",
   "E1844",
@@ -141,6 +144,20 @@ kind = "process"
 name = "FC face-attribute and blink estimates"
 aliases = ["fc_alg_attribute.cpp", "fc_alg_blink.cpp"]
 summary = "Local face classifications, attribute record fields and numerical blink estimates."
+
+[[entity]]
+id = "img.fc-region-geometry"
+kind = "process"
+name = "FC region geometry and smoothing"
+aliases = ["fc_alg_frc.cpp", "fc_alg_smoothing.cpp"]
+summary = "Rectangle descriptors, circular history ranking and directional comparison bands."
+
+[[entity]]
+id = "img.panorama-geometry"
+kind = "process"
+name = "Panorama geometry records"
+aliases = ["SRotateLeftProc"]
+summary = "Geometry fields written around panorama rotation results."
 
 [[entity]]
 id = "img.detail-psf"
@@ -492,6 +509,27 @@ entities = ["img.fc-attributes"]
 status = "verified-offline"
 text = "Four FC routines contain signed category thresholds, two attribute output layouts and a weighted blink score. The evidence covers 765 bounded interior stops."
 evidence = ["E1862"]
+
+[[claim]]
+id = "C47"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Three routines compose calibrated gains, rescale a four-factor product, and apply selected scalar or curve adjustments. All 600 bounded cases returned through the original code."
+evidence = ["E1865"]
+
+[[claim]]
+id = "C48"
+entities = ["img.fc-region-geometry"]
+status = "verified-offline"
+text = "Original interior windows construct a rectangle descriptor, rank signed 16-sample histories and classify Q8 smoothing bands. The 740 cases stop before downstream calls."
+evidence = ["E1866"]
+
+[[claim]]
+id = "C49"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Four fixtures reproduce eleven ordered geometry writes followed by the SRotateLeftProc success report. One of ten formats justifies locating the OK tag."
+evidence = ["E1867"]
 
 [[frontier]]
 id = "F01"
