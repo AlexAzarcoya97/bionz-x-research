@@ -40,6 +40,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E7006](7006-avcam-call-dag-function-contracts-batch-4.md) | 2026-11-29 | Call-DAG batch 4: complete local contracts of 1,000 more shard-9R functions (`dag-functions-4.jsonl`, depths 0..5, 1,798 paths, 72,639 Unicorn inputs, 1,320,059 accesses compared; combined DAG ledgers now 3,150 `SPEC_READY` rows) |
 | [E7005](7005-avcam-call-dag-function-contracts-batch-3.md) | 2026-11-29 | Call-DAG batch 3: complete local contracts of 950 more shard-9R functions (`dag-functions-3.jsonl`, depths 0..5, 1,917 paths, 71,229 Unicorn inputs, 1,102,510 accesses compared; combined DAG ledgers now 2,150 `SPEC_READY` rows) |
 | [E7004](7004-avcam-9r-remaining-real-mmio-replays.md) | 2026-11-29 | Shard 9R remaining 9 real MMIO pages: zero-stub Unicorn replay of `0xf3200000` (`DgimBase` binders + 4 setters), `0xf3a50000`/`0xf3a51000` (all 218 APL selector-2 sub-functions), `0xf3e00000` (all 54 pure leaves), `0xf4005000`/`0xf4006000` (`0x639d35ec`), and `0xf500e000` (`0x63a2dd30`+`0x63a2dd60`) -> `SPEC_READY` (7 pages + `0x639d35ee`), plus `0xf4001000`/`0xf4004000` pure-leaf replays -> `DECOMPILED` (2 pages) |
 | [E7003](7003-avcam-call-dag-function-contracts-batch-2.md) | 2026-11-29 | Call-DAG batch 2: complete local contracts of 900 more shard-9R functions (`dag-functions-2.jsonl`, depths 0..5, 1,635 paths, 65,462 Unicorn inputs, 958,484 accesses compared; combined DAG ledgers now 1,200 `SPEC_READY` rows) |
