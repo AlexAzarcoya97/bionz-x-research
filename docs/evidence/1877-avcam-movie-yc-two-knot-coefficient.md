@@ -1,11 +1,5 @@
 # E1877 — Movie YC two-knot coefficient and output fields
 
-At upstream main `7652d80`, tags have 15% weight across 748 canonical rows. One DECOMPILED-to-SPEC_READY tag raises the total by about 0.00802 percentage points. Three to eight such upgrades would add about 0.02406–0.06417 percentage points. The baseline dashboard is 34.089850%, with 398 tag rows DECOMPILED and 3 SPEC_READY. One new LOCATED function contributes about 0.000129 percentage points across 58,144 functions at 30% weight.
-
-The five single-format tags `wb_adjust_LB`, `wb_adjust_CC`, `wb_adjust_LB_Decimal`, `wb_adjust_CC_Decimal` and `wb_daylight_level` remain DECOMPILED on main, the integration ref `98af4ad`, and the audited topic refs. E0770 and E0771 establish the signed byte or halfword comparisons and their exact diagnostic output. Their prior values occupy `0x64408268..0x6440826d` and `0x64408271`. E1840 and E1859 establish numerical interpolation on separately sourced unsigned keys and calibration values. No inspected evidence connects any of these five exact stored fields to those numerical inputs, field units, or normal photographic use. This leaves all five tag grades in place.
-
-## Native photographic numerical output
-
 The verifier operates on the packaged ILCE-6400 v2.00 ORIL, 16,674,456 bytes mapped at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Original movie YC caller `0x6397137c` reaches exact S9R Thumb entry `0x6395c414` at BL `0x6397149c`. The containing function has a unique 1,884-byte prologue row. E0609 and E1840 cite it as context. E1840 credits the separate bracket and E1870 examines two different calibrated byte-output entries. The three original Wbgain format strings referenced by this parent have no canonical bracket-tag rows. Their exact operands and relation to this coefficient are outside the claim.
 
 The replay enters at `0x6395c436` with the two-node bracket record initialized and r9 pointing at three staged u16 values. The original reads the lookup key from +0, and loads knots at +2 and +4. It stages fixed ordinates 0 and 128 on the stack. For the observed original selector values 3 and 4, the two native calls at `0x6395c490` and `0x6395c498` use the expected stack ranges. The original stores word zero at sp+0x44, then the zero-extended interpolated byte as a halfword at sp+0x42. The fixture selector is at the original table location `0x6433bc88`, resolved through the original pointer slot `0x645a8420`.
@@ -14,17 +8,16 @@ For unequal knots, pair each raw knot with its original ordinate and sort by kno
 
 ## Reproduction
 
-Use Python with Unicorn 2.1.4. The membership check requires Capstone 5.0.7 and a corrected project SQLite index with xrefs. From the checkout, set `PACKET` to this directory.
+Use Unicorn 2.1.4, Capstone 5.0.7 and the corrected index for the stock image. Save the two Python blocks below as `verify.py` and `membership.py`.
 
 ```sh
-python "$PACKET/verify.py" "$ORIL_IMAGE" > receipt.json
-python "$PACKET/verify.py" "$ORIL_IMAGE" > receipt-repeat.json
-cmp receipt.json receipt-repeat.json
-PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python "$PACKET/membership.py" "$ORIL_IMAGE" "$AVCAM_INDEX"
-python "$PACKET/audit.py" upstream/main upstream/pr-278-review HEAD
+python verify.py "$ORIL_IMAGE" > first.json
+python verify.py "$ORIL_IMAGE" > second.json
+cmp first.json second.json
+PYTHONPATH=. python membership.py "$ORIL_IMAGE" "$AVCAM_INDEX"
 ```
 
-Both receipts have SHA-256 `e74bba7856e875b3179dbe85f103507395f8f0d20e0c0a12da39912f19be7fb2`. Exact-address overlap searches covered main, integration, 49 local origin research refs, current HEAD, the tracked setting ledger, and existing ignored proposal ledgers. The only existing named address references on those refs were E0609 and E1840. Aggregate earlier counts without exact attribution cannot be resolved through address searches alone.
+Both receipts have SHA-256 `e74bba7856e875b3179dbe85f103507395f8f0d20e0c0a12da39912f19be7fb2`. The exact-address comparison covered prior proposals, the tracked setting ledger and evidence on the checked Git refs. E0609 and E1840 cite this function as caller context. The new LOCATED grade covers only the measured interior window.
 
 ### verify.py
 
