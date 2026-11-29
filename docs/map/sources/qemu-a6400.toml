@@ -310,6 +310,10 @@ records = [
   "E1983",
   "E1984",
   "E1985",
+  "E1986",
+  "E1987",
+  "E1988",
+  "E1989",
 ]
 
 [[entity]]
@@ -1969,6 +1973,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "An original instruction immediately before the indexed crop prologue aliases the input pointers. The complete prefix and indexed-entry fixtures distinguish one normal input record from two independently staged pointers. Entry provenance remains open."
 evidence = ["E1985"]
+
+[[claim]]
+id = "C217"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The lens publisher tests eight payload bytes and the cached key. Four consecutive native calls distinguish retaining a replacement on a cache hit from regenerating the label when the payload changes."
+evidence = ["E1986"]
+
+[[claim]]
+id = "C218"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original color-correction adapters transfer 165 bytes across 11 spans in opposite directions and preserve the intervening bytes. One shared helper copies 18 halfwords."
+evidence = ["E1987"]
+
+[[claim]]
+id = "C219"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original calls verify six 10-bit-saturating chroma-coefficient writes and capture calibration interpolation between seven stock knots in 6,164 native returns."
+evidence = ["E1988"]
+
+[[claim]]
+id = "C220"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original writer and consumer windows use the same four recording or proxy geometry fields. The native consumer reads the bytes left by the writer in the same VM, with 24 selected reports and 72 bypasses."
+evidence = ["E1989"]
 
 [[frontier]]
 id = "F01"

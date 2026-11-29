@@ -745,7 +745,9 @@
         "C77",
         "C78",
         "C99",
-        "C102"
+        "C102",
+        "C104",
+        "C105"
       ],
       "inactive_claims": []
     },
@@ -824,7 +826,8 @@
         "C90",
         "C94",
         "C97",
-        "C103"
+        "C103",
+        "C106"
       ],
       "inactive_claims": []
     },
@@ -2254,7 +2257,11 @@
         "C197",
         "C198",
         "C199",
-        "C200"
+        "C200",
+        "C217",
+        "C218",
+        "C219",
+        "C220"
       ],
       "inactive_claims": [
         "R06",
@@ -14900,6 +14907,63 @@
         "status": "verified-offline"
       }
     ],
+    "E1986": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C217",
+        "file": "1986-avcam-lens-cache-reuse-and-replacement.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1987": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C104",
+        "file": "1987-avcam-color-correction-record-transfers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C218",
+        "file": "1987-avcam-color-correction-record-transfers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1988": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C105",
+        "file": "1988-avcam-chroma-gain-and-capture-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C219",
+        "file": "1988-avcam-chroma-gain-and-capture-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1989": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C106",
+        "file": "1989-avcam-recording-and-proxy-report-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C220",
+        "file": "1989-avcam-recording-and-proxy-report-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -18892,6 +18956,21 @@
       "qemu-a6400"
     ],
     "1985-avcam-crop-adapter-entry-and-shared-input.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1986-avcam-lens-cache-reuse-and-replacement.md": [
+      "qemu-a6400"
+    ],
+    "1987-avcam-color-correction-record-transfers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1988-avcam-chroma-gain-and-capture-interpolation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1989-avcam-recording-and-proxy-report-geometry.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

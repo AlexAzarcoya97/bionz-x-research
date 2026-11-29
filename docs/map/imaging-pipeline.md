@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 152 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 155 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -66,6 +66,8 @@ Current knowledge:
 - **C78** `OFFLINE` The original exposure factor selects a reference, applies calibrated exponent arithmetic and a wide shift, and clamps the result to at least one. The 1,088 native returns cover every stock exponent table cell. ([E1925](../evidence/1925-avcam-exposure-factor-reference-and-clamp.md))
 - **C99** `OFFLINE` Two original EC numeric routines implement a table-based log adjustment and a five-limit reduction. Prepared record replays verify their native returns and ordered stores. ([E1972](../evidence/1972-avcam-ec-log-adjustment-and-limit-reduction.md))
 - **C102** `OFFLINE` The EC tone consumer weights a clipped log correction using the native five-limit result. The replay verifies the parent stores and conditional state update in 2,304 complete returns. ([E1984](../evidence/1984-avcam-ec-weighted-log-correction.md))
+- **C104** `OFFLINE` Two original color-correction adapters transfer 165 bytes across 11 spans in opposite directions and preserve the intervening bytes. One shared helper copies 18 halfwords. ([E1987](../evidence/1987-avcam-color-correction-record-transfers.md))
+- **C105** `OFFLINE` Original calls verify six 10-bit-saturating chroma-coefficient writes and capture calibration interpolation between seven stock knots in 6,164 native returns. ([E1988](../evidence/1988-avcam-chroma-gain-and-capture-interpolation.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -137,6 +139,7 @@ Current knowledge:
 - **C94** `OFFLINE` The original crop transfer applies two word tables, copies three records, extracts a source bit and follows one of three return paths. The 64 complete returns establish the local contract for the entry previously located in E1950. ([E1957](../evidence/1957-avcam-paired-crop-record-transfer.md))
 - **C97** `OFFLINE` A complete stock routine stages eight crop geometry words from two aligned records and a flag. Across 320 native returns the replay verifies all four branches, store order and returned word. ([E1960](../evidence/1960-avcam-crop-dimension-staging.md))
 - **C103** `OFFLINE` An original instruction immediately before the indexed crop prologue aliases the input pointers. The complete prefix and indexed-entry fixtures distinguish one normal input record from two independently staged pointers. Entry provenance remains open. ([E1985](../evidence/1985-avcam-crop-adapter-entry-and-shared-input.md))
+- **C106** `OFFLINE` Original writer and consumer windows use the same four recording or proxy geometry fields. The native consumer reads the bytes left by the writer in the same VM, with 24 selected reports and 72 bypasses. ([E1989](../evidence/1989-avcam-recording-and-proxy-report-geometry.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -392,7 +395,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (152 files)
+## Record index (155 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -549,4 +552,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1983](../evidence/1983-avcam-panorama-alignment-clipping-and-parity.md) |  | Panorama extent alignment, clipping and row parity |  | The original ILCE-6400 v2.00 ORIL image has 16,674,456 bytes mapped at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected first-party index assigns all three entries t / Place the accompanying scripts in the `PACKET` directory. Use Python with Unicorn 2.1.4 and Capstone 5.0.7. Run membership from the repository root with the corrected SQLite index for the pinned image. Optional Git refs  |
 | [E1984](../evidence/1984-avcam-ec-weighted-log-correction.md) |  | EC weighted log correction |  | Stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index assigns the 216-byte prologue `0x63baa5c4` to S / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected first-party SQLite index. Set `PACKET` to the directory containing both scripts. Run from the repository root with main `21ac1d48` in local history. The members |
 | [E1985](../evidence/1985-avcam-crop-adapter-entry-and-shared-input.md) |  | Crop adapter entry and shared input record |  | The corrected 58,144-function index lists a 116-byte S9R prologue / entry at 0x63cd08fc. The prior proposal for that row is withdrawn. |
+| [E1987](../evidence/1987-avcam-color-correction-record-transfers.md) |  | Color-correction coefficient record transfers |  | Stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index attributes all three addresses to S9R. / Run from the repository root with pinned main `e888e0ba`. Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected first-party SQLite index. Set `PACKET` to the directory containing both scripts. Three sets of 96 call |
+| [E1988](../evidence/1988-avcam-chroma-gain-and-capture-interpolation.md) |  | Chroma gain and capture calibration interpolation |  | The corrected 58,144-entry index assigns both exact prologues to S9R. / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected project |
+| [E1989](../evidence/1989-avcam-recording-and-proxy-report-geometry.md) |  | Recording and proxy report geometry |  | The packaged ILCE-6400 v2.00 ORIL image at `0x635c6000` contains 16,674,456 bytes and has SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index and main `e888e0ba` assign one for / Use Python with Unicorn 2.1.4 and Capstone 5.0.7. Place `verify.py` and `membership.py` together under `PACKET`. Use two separate local stock extractions. Supply the corrected first-party SQLite index for this image. Run |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
