@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 232 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 235 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -84,6 +84,7 @@ Current knowledge:
 - **C231** `OFFLINE` The original parent assembles the outputs from the two color coefficient builders into the destination record. The measured span and remaining continuation are recorded separately. ([E2118](../evidence/2118-avcam-color-coefficient-record-assembly.md))
 - **C233** `OFFLINE` The second color coefficient builder has a complete local numerical contract, including the selector-set route, scene precedence and the independent gate that forces selection. ([E2120](../evidence/2120-avcam-complete-seven-byte-color-coefficient-selection.md))
 - **C244** `OFFLINE` The stock color path publishes seven coefficients and a separate mode byte. Two original calls use a signed 64-bit minimum to bound a coefficient intermediate. ([E2131](../evidence/2131-avcam-color-parameter-publication-and-signed-minimum.md))
+- **C252** `OFFLINE` Two original color functions compute byte coefficient ratios. A third routine computes twelve signed coefficient differences and a mask identifying the affected lanes. ([E2139](../evidence/2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -204,6 +205,8 @@ Current knowledge:
 - **C239** `OFFLINE` Three local functions compute a mask-intersection flag and a selector-dependent unsigned ratio. The adapter publishes the low halfword to its original focal-record caller. ([E2126](../evidence/2126-avcam-picture-mask-and-selected-focal-ratio.md))
 - **C243** `OFFLINE` The original picture-record path computes a centered rectangle and composes two six-halfword rectangle records. The local helpers preserve the measured integer rounding rules. ([E2130](../evidence/2130-avcam-centered-rectangle-and-composition-arithmetic.md))
 - **C245** `OFFLINE` A rectangle composition caller compares its input records. Three other original functions supply a table-based ratio and two class predicates to the focal and geometry caller. ([E2132](../evidence/2132-avcam-geometry-record-comparison-ratio-and-class-tests.md))
+- **C249** `OFFLINE` Three original functions scale and translate photographic centers and reconstruct rectangle edges. The original caps the number of records processed at nineteen. ([E2136](../evidence/2136-avcam-center-table-scaling-translation-and-edges.md))
+- **C253** `OFFLINE` A geometry caller selects an eleven-byte output record. The original builder fills every byte across its mode branches and preserves the measured integer narrowing and store order. ([E2140](../evidence/2140-avcam-geometry-mode-and-eleven-byte-output-record.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -483,7 +486,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (232 files)
+## Record index (235 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -720,4 +723,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2131](../evidence/2131-avcam-color-parameter-publication-and-signed-minimum.md) |  | Color parameter publication and signed minimum |  | The corrected 58,144-function index for the pinned ILCE-6400 v2.00 image identifies these exact S9R Thumb starts. All three move from UNMAPPED to SPEC_READY for the bounded local data contracts below. / Use Capstone and Unicorn, the corrected SQLite index, and two local original stock extractions at base `0x635c6000`. Each image is 16,674,456 bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba3912 |
 | [E2132](../evidence/2132-avcam-geometry-record-comparison-ratio-and-class-tests.md) |  | Photographic geometry record comparisons and ratio |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET` and run from the repository root with the two independently extracted ILCE-6400 v2.00 files and corrected image-matched av-cam SQLite index. Membe |
 | [E2133](../evidence/2133-avcam-metering-source-selection-and-log-bias.md) |  | EC SRP metering source selection and log bias |  | The corrected index assigns the exact 84-byte Thumb start `0x63bbf7f4` to S9R. Original BL `0x63bbd21c` belongs to the 2,392-byte EC SRP imaging caller `0x63bbd08c` identified by E1938 and E2129. The caller's instruction |
+| [E2136](../evidence/2136-avcam-center-table-scaling-translation-and-edges.md) |  | Photographic center-table scaling, translation and edges |  | Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Save the two Python fences in `PACKET`. Supply two independent stock ILCE-6400 v2.00 ORIL extractions and the corrected image-matched SQLite index. Membershi |
+| [E2139](../evidence/2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md) |  | Signed color coefficient ratios and delta mask |  | Use Python with Capstone and Unicorn, the corrected image-matched av-cam SQLite index, and two independently extracted 16,674,456-byte originals at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a |
+| [E2140](../evidence/2140-avcam-geometry-mode-and-eleven-byte-output-record.md) |  | Photographic mode-based geometry subrecord |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET`, then run from the repository root with two independent ILCE-6400 v2.00 stock extractions and the corrected image-matched SQLite index. Membership |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

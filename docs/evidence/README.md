@@ -377,6 +377,9 @@ snapshot or its recorded test count.
 | [E2132](2132-avcam-geometry-record-comparison-ratio-and-class-tests.md) | 2026-11-29 | Photographic geometry record comparisons and ratio |
 | [E2133](2133-avcam-metering-source-selection-and-log-bias.md) | 2026-11-29 | EC SRP metering source selection and log bias |
 | [E2134](2134-avcam-subject-calculation-report-text-and-source-identification.md) | 2026-11-29 | Subject-calculation report text and source identification |
+| [E2136](2136-avcam-center-table-scaling-translation-and-edges.md) | 2026-11-29 | Photographic center-table scaling, translation and edges |
+| [E2139](2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md) | 2026-11-29 | Signed color coefficient ratios and delta mask |
+| [E2140](2140-avcam-geometry-mode-and-eleven-byte-output-record.md) | 2026-11-29 | Photographic mode-based geometry subrecord |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

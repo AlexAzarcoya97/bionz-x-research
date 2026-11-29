@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 472 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 475 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -498,6 +498,9 @@ Current knowledge:
 - **C363** `OFFLINE` A rectangle composition caller compares its input records. Three other original functions supply a table-based ratio and two class predicates to the focal and geometry caller. ([E2132](../evidence/2132-avcam-geometry-record-comparison-ratio-and-class-tests.md))
 - **C364** `OFFLINE` An original metering function selects four sources. Both calculated routes use stock logarithm tables, while two fallback routes preserve a full word. ([E2133](../evidence/2133-avcam-metering-source-selection-and-log-bias.md))
 - **C365** `OFFLINE` The two subject-calculation reports render their original finite-value text. Both compare their source name with 100 stock entries before reporting the fallback index 65535 and the original line number. ([E2134](../evidence/2134-avcam-subject-calculation-report-text-and-source-identification.md))
+- **C367** `OFFLINE` Three original functions scale and translate photographic centers and reconstruct rectangle edges. The original caps the number of records processed at nineteen. ([E2136](../evidence/2136-avcam-center-table-scaling-translation-and-edges.md))
+- **C370** `OFFLINE` Two original color functions compute byte coefficient ratios. A third routine computes twelve signed coefficient differences and a mask identifying the affected lanes. ([E2139](../evidence/2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md))
+- **C371** `OFFLINE` A geometry caller selects an eleven-byte output record. The original builder fills every byte across its mode branches and preserves the measured integer narrowing and store order. ([E2140](../evidence/2140-avcam-geometry-mode-and-eleven-byte-output-record.md))
 
 Do not rely on:
 
@@ -519,7 +522,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (472 files)
+## Record index (475 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -997,3 +1000,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2132](../evidence/2132-avcam-geometry-record-comparison-ratio-and-class-tests.md) |  | Photographic geometry record comparisons and ratio |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET` and run from the repository root with the two independently extracted ILCE-6400 v2.00 files and corrected image-matched av-cam SQLite index. Membe |
 | [E2133](../evidence/2133-avcam-metering-source-selection-and-log-bias.md) |  | EC SRP metering source selection and log bias |  | The corrected index assigns the exact 84-byte Thumb start `0x63bbf7f4` to S9R. Original BL `0x63bbd21c` belongs to the 2,392-byte EC SRP imaging caller `0x63bbd08c` identified by E1938 and E2129. The caller's instruction |
 | [E2134](../evidence/2134-avcam-subject-calculation-report-text-and-source-identification.md) |  | Subject-calculation report text and source identification |  | The corrected stock index counts two formats for `Calc` and one each for `updateResultByBeta` and `startCalc`. Its string-reference table resolves only the beta format. The membership verifier resolves both original Thum |
+| [E2136](../evidence/2136-avcam-center-table-scaling-translation-and-edges.md) |  | Photographic center-table scaling, translation and edges |  | Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Save the two Python fences in `PACKET`. Supply two independent stock ILCE-6400 v2.00 ORIL extractions and the corrected image-matched SQLite index. Membershi |
+| [E2139](../evidence/2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md) |  | Signed color coefficient ratios and delta mask |  | Use Python with Capstone and Unicorn, the corrected image-matched av-cam SQLite index, and two independently extracted 16,674,456-byte originals at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a |
+| [E2140](../evidence/2140-avcam-geometry-mode-and-eleven-byte-output-record.md) |  | Photographic mode-based geometry subrecord |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET`, then run from the repository root with two independent ILCE-6400 v2.00 stock extractions and the corrected image-matched SQLite index. Membership |

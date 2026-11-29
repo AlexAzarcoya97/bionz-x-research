@@ -218,6 +218,9 @@ records = [
   "E2131",
   "E2132",
   "E2133",
+  "E2136",
+  "E2139",
+  "E2140",
 ]
 
 [[entity]]
@@ -1644,6 +1647,27 @@ entities = ["img.exposure-arithmetic"]
 status = "verified-offline"
 text = "An original metering function selects four sources. Both calculated routes use stock logarithm tables, while two fallback routes preserve a full word."
 evidence = ["E2133"]
+
+[[claim]]
+id = "C249"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Three original functions scale and translate photographic centers and reconstruct rectangle edges. The original caps the number of records processed at nineteen."
+evidence = ["E2136"]
+
+[[claim]]
+id = "C252"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Two original color functions compute byte coefficient ratios. A third routine computes twelve signed coefficient differences and a mask identifying the affected lanes."
+evidence = ["E2139"]
+
+[[claim]]
+id = "C253"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "A geometry caller selects an eleven-byte output record. The original builder fills every byte across its mode branches and preserves the measured integer narrowing and store order."
+evidence = ["E2140"]
 
 [[frontier]]
 id = "F01"
