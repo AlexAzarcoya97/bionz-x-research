@@ -2370,7 +2370,8 @@
         "C284",
         "C285",
         "C286",
-        "C287"
+        "C287",
+        "C288"
       ],
       "inactive_claims": [
         "R06",
@@ -16067,6 +16068,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2057": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C288",
+        "file": "2057-avcam-red-eye-and-refocus-coordinate-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20413,6 +20423,9 @@
     ],
     "2056-avcam-panorama-sweep-admission-report-operands.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2057-avcam-red-eye-and-refocus-coordinate-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

@@ -384,6 +384,7 @@ records = [
   "E2054",
   "E2055",
   "E2056",
+  "E2057",
 ]
 
 [[entity]]
@@ -2540,6 +2541,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original sweep-start and sweep-end guards select five source-line and status combinations for each operation. The later-stage report formats remain open."
 evidence = ["E2056"]
+
+[[claim]]
+id = "C288"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The red-eye setting has a terminal full-word diagnostic. Two refocus coordinate reports are verified through their first handoff; the post-X report remains open."
+evidence = ["E2057"]
 
 [[frontier]]
 id = "F01"

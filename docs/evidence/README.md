@@ -301,6 +301,7 @@ snapshot or its recorded test count.
 | [E2054](2054-avcam-panorama-contribution-accumulator.md) | 2026-11-29 | Panorama contribution accumulation by row interval |
 | [E2055](2055-avcam-still-fill-result-and-rejection-text.md) | 2026-11-29 | Still-image fill diagnostic text |
 | [E2056](2056-avcam-panorama-sweep-admission-report-operands.md) | 2026-11-29 | Panorama sweep admission report arguments |
+| [E2057](2057-avcam-red-eye-and-refocus-coordinate-reports.md) | 2026-11-29 | Red Eye Reduction and Movie AF Refocus Point diagnostic text |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
