@@ -6584,7 +6584,7 @@
         "page": "0xf1065000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 linear-sweep decode artifact(s): in candidate 0x63b8d5bc, site 0x63b8d6f4 (halfword 0x4b04, ldr r3, [pc, #0x10]) is the low halfword of literal-pool word 0x00a14b04 at 0x63b8d6f4 loaded by real `ldr r3, [pc, #0x18]` at 0x63b8d6d8, and target 0x63b8d708 holds 0xf10658ee, pairing `ldr r6, [r5, r3]` at 0x63b8d708 with halfword 0xf106 of `add.w r1, r6, #0x18` at 0x63b8d70a. No reachable PC-relative LDR targets 0xf1065000..0xf1065fff, and no real MOVT #0xf106 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xf1065000.",
         "auto": {
           "domain": "9R"
         }
@@ -6602,7 +6602,7 @@
         "page": "0xf1080000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 linear-sweep decode artifact(s): in candidate 0x638ff564, site 0x63900114 (halfword 0x4895, ldr r0, [pc, #0x254]) is the low halfword of literal-pool word 0x00614895 at 0x63900114 loaded by real `ldr r0, [pc, #0x168]` at 0x638fffa8, and target 0x6390036c holds 0xf1080b01, spanning the second halfword of `mov.w fp, #1` at 0x6390036a and `add.w r0, r8, #1` at 0x6390036e. No reachable PC-relative LDR targets 0xf1080000..0xf1080fff, and no real MOVT #0xf108 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xf1080000.",
         "auto": {
           "domain": "9R"
         }
@@ -6611,7 +6611,7 @@
         "page": "0xf1082000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 linear-sweep decode artifact(s): in candidate 0x63729aa6, site 0x63729ae8 (halfword 0x4d80, ldr r5, [pc, #0x200], inside data word 0x00004d80 at 0x63729ae8) sits in non-executed pool/table data after `pop {r4, r5, pc}` at 0x63729ae0, and target 0x63729cec holds 0xf1082202, pairing `movs r2, #2` at 0x63729cec with halfword 0xf108 of `add.w r0, r8, #0x10` at 0x63729cee. No reachable PC-relative LDR targets 0xf1082000..0xf1082fff, and no real MOVT #0xf108 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xf1082000.",
         "auto": {
           "domain": "9R"
         }
@@ -6656,7 +6656,7 @@
         "page": "0xf11df000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 linear-sweep decode artifact(s): in candidate 0x63684658, site 0x6368467c (halfword 0x4814, ldr r0, [pc, #0x50]) is the low halfword of literal-pool word 0x00084814 at 0x6368467c loaded by real `ldr r3, [pc, #0x24]` at 0x63684654, and target 0x636846d0 holds 0xf11df1ba, which is 32-bit instruction `bl #0x63c3e90e`. No reachable PC-relative LDR targets 0xf11df000..0xf11dffff, and no real MOVT #0xf11d instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xf11df000.",
         "auto": {
           "domain": "9R"
         }
@@ -6674,7 +6674,7 @@
         "page": "0xf127f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 linear-sweep decode artifact(s): in candidate 0x637bf7e2, site 0x637bf8d8 (halfword 0x48c6, ldr r0, [pc, #0x318]) is the low halfword of literal-pool word 0x00a348c6 at 0x637bf8d8 loaded by real `ldr r3, [pc, #8]` at 0x637bf8cc, and target 0x637bfbf4 holds 0xf127f2b4, spanning the second halfword of `bl #0x63d0315e` at 0x637bfbf2 and `bl #0x63ce7afa` at 0x637bfbf6. No reachable PC-relative LDR targets 0xf127f000..0xf127ffff, and no real MOVT #0xf127 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xf127f000.",
         "auto": {
           "domain": "9R"
         }
@@ -6683,7 +6683,7 @@
         "page": "0xf12e5000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 linear-sweep decode artifact(s): in candidate 0x637bf7e2, site 0x637bf8ac (halfword 0x48f4, ldr r0, [pc, #0x3d0]) is the low halfword of literal-pool word 0x00a348f4 at 0x637bf8ac loaded by real `ldr r3, [pc, #0xc]` at 0x637bf89e, and target 0x637bfc80 holds 0xf12e519d, spanning the second halfword of `strb.w r5, [r4, #0x19d]` at 0x637bfc7e and `bl #0x63cee096` at 0x637bfc82. No reachable PC-relative LDR targets 0xf12e5000..0xf12e5fff, and no real MOVT #0xf12e instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xf12e5000.",
         "auto": {
           "domain": "9R"
         }
@@ -6710,7 +6710,7 @@
         "page": "0xf1424000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 linear-sweep decode artifact(s): in candidate 0x636d2a04, site 0x636d2a88 (halfword 0x4a24, ldr r2, [pc, #0x90]) is the low halfword of literal-pool word 0x007f4a24 at 0x636d2a88 loaded by real `ldr r0, [pc, #0x28]` at 0x636d2a5c, and target 0x636d2b1c holds 0xf1424478, pairing `add r0, pc` at 0x636d2b1c with halfword 0xf142 of `bl #0x63c154f4` at 0x636d2b1e. No reachable PC-relative LDR targets 0xf1424000..0xf1424fff, and no real MOVT #0xf142 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xf1424000.",
         "auto": {
           "domain": "9R"
         }
@@ -6719,7 +6719,7 @@
         "page": "0xf1494000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 linear-sweep decode artifact(s): in candidate 0x63793eb4, site 0x63794048 (halfword 0x4974, ldr r1, [pc, #0x1d0]) is the low halfword of literal-pool word 0x00004974 at 0x63794048 loaded by real `ldr r3, [pc, #0x134]` at 0x63793f10, and target 0x6379421c holds 0xf1494630, pairing `mov r0, r6` at 0x6379421c with halfword 0xf149 of `bl #0x63cdda20` at 0x6379421e. No reachable PC-relative LDR targets 0xf1494000..0xf1494fff, and no real MOVT #0xf149 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xf1494000.",
         "auto": {
           "domain": "9R"
         }
@@ -6728,7 +6728,7 @@
         "page": "0xf14a2000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 linear-sweep decode artifact(s): in candidate 0x6379436c, site 0x637944e0 (halfword 0x4974, ldr r1, [pc, #0x1d0]) is the low halfword of literal-pool word 0x00004974 at 0x637944e0 loaded by real `ldr r3, [pc, #0x168]` at 0x63794376, and target 0x637946b4 holds 0xf14a2104, pairing `movs r1, #4` at 0x637946b4 with halfword 0xf14a of `bl #0x63cdf2c6` at 0x637946b6. No reachable PC-relative LDR targets 0xf14a2000..0xf14a2fff, and no real MOVT #0xf14a instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xf14a2000.",
         "auto": {
           "domain": "9R"
         }
@@ -6764,7 +6764,7 @@
         "page": "0xf154f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 linear-sweep decode artifact(s): in candidate 0x638f3f2c, site 0x638f4d40 (halfword 0x49fc, ldr r1, [pc, #0x3f0]) is the low halfword of literal-pool word 0x000049fc at 0x638f4d40 loaded by real `ldr r3, [pc, #0x3ec]` at 0x638f4950, and target 0x638f5134 holds 0xf154f04b, which is 32-bit instruction `bl #0x63d403e0`. No reachable PC-relative LDR targets 0xf154f000..0xf154ffff, and no real MOVT #0xf154 instruction exists in .text. Not established: whether code outside av-cam.bin maps 0xf154f000.",
         "auto": {
           "domain": "9R"
         }
