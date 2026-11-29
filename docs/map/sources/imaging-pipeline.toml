@@ -158,6 +158,7 @@ records = [
   "E2009",
   "E2010",
   "E2114",
+  "E2120",
 ]
 
 [[entity]]
@@ -1157,6 +1158,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The two native builders produce eight- and seven-byte color coefficient records. One has complete signed interpolation and clearing rules. The seven-byte builder retains an unverified selector branch."
 evidence = ["E2114"]
+
+[[claim]]
+id = "C233"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The second color coefficient builder has a complete local numerical contract, including the selector-set route, scene precedence and the independent gate that forces selection."
+evidence = ["E2120"]
 
 [[frontier]]
 id = "F01"
