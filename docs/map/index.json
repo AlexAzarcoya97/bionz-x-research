@@ -2446,7 +2446,8 @@
         "C330",
         "C331",
         "C332",
-        "C333"
+        "C333",
+        "C334"
       ],
       "inactive_claims": [
         "R06",
@@ -16667,6 +16668,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2103": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C334",
+        "file": "2103-avcam-focus-adjustment-fields-and-defocus-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21165,6 +21175,9 @@
       "qemu-a6400"
     ],
     "2102-avcam-zoom-tele-macro-and-stabilization-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2103-avcam-focus-adjustment-fields-and-defocus-preference-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

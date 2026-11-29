@@ -429,6 +429,7 @@ records = [
   "E2100",
   "E2101",
   "E2102",
+  "E2103",
 ]
 
 [[entity]]
@@ -2900,6 +2901,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The local zoom checker compares speed, drive and trigger in sequence. Two additional checkers reproduce the tele-macro and stabilization preferences."
 evidence = ["E2102"]
+
+[[claim]]
+id = "C334"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The focus-adjustment writer stores thirteen fields and the checker compares three. Its complete first reports and the independent defocus preference are verified on private records."
+evidence = ["E2103"]
 
 [[frontier]]
 id = "F01"
