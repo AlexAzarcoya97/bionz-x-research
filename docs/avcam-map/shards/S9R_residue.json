@@ -6746,7 +6746,7 @@
         "page": "0xf14d0000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the word 0xf14d0028 to function 0x637915ec (size 248, ends 0x637916e4) through the apparent LDR at 0x637916d4 ([pc,#0x1d0] -> 0x637918a8). That LDR sits in the data pool after the POP at 0x637916ce, and the word at 0x637918a8 lies inside executable code: bytes at 0x637918a6 decode as add.w r0,r4,#0x28 and the BL at 0x637918aa (to 0x63cdf2c6) follows, so 0xf14d0028 is the byte overlap of those two Thumb-2 instructions (04 f1 28 00 | 4d f1 ..), not a literal. An image-wide 32-bit scan for words in 0xf14d0000-0xf14d0fff found 14 hits (e.g. 0x637917fe, 0x6379185c, 0x6379189a); only the neighbours 0x637918a0-0x637918b0 were decoded and they are code. Not established: whether any other word in that range is a real literal; whether any hardware lives at 0xf14d0000.",
         "auto": {
           "domain": "9R"
         }
@@ -6872,7 +6872,7 @@
         "page": "0xf17c8000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes 0xf17c801c to function 0x6393b408 (size 2408, ends 0x6393bd70). The matching aligned word is at 0x6393c07c, beyond that function, inside code: bytes at 0x6393c070-0x6393c07e decode as ldr/ldr/mov/add/movs/add then strh r4,[r3] at 0x6393c07c followed by blx 0x63ab877c at 0x6393c07e, so the word is the overlap of strh (1c 80) and the first halfword of a BL/BLX (7c f1). The other aligned hit, 0xf17c8000 at 0x6393b7c4, is likewise inside code (ldrh.w r8,[r3] at 0x6393b7c2, blx 0x63ab877c at 0x6393b7c6). Image-wide scan of 0xf17c8000-0xf17c8fff found 6 hits (the other four unaligned at 0x63fe79d6, 0x63ff5e96, 0x640065ce, 0x64015bf6 were not decoded). Not established: whether any hardware lives at 0xf17c8000; whether the unaligned hits are literals.",
         "auto": {
           "domain": "9R"
         }
@@ -7232,7 +7232,7 @@
         "page": "0xf1d46000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes 0xf1d46818 to function 0x636416be (size 1238, ends 0x63641b94). The aligned matches inside that function (e.g. 0x63641710, 0x63641898) and the matches at 0x636415fc and 0x6364157e (both before the function start 0x636416be) all have the same shape: the word is bytes 18 68 d4 f1, i.e. a Thumb ldr r0,[r3] (0x6818) followed by the first halfword (0xf1d4) of a BL; at 0x6364157a-0x63641580 this decodes as ldr r3,[r5]; mov r7,r0; ldr r0,[r3]; bl 0x63c15e4a. So 0xf1d46818 is code-byte overlap, not a literal. The image-wide scan (50 hits) of 0xf1d46000-0xf1d46fff also lists other words (0xf1d46800, 0xf1d46865, 0xf1d46828, 0xf1d46803, 0xf1d46824) with the same d4 f1 BL-prefix pattern in their context; only the 0x6364157a window was decoded. Not established: whether any hardware lives at 0xf1d46000; whether any listed hit is a true literal.",
         "auto": {
           "domain": "9R"
         }
@@ -7331,7 +7331,7 @@
         "page": "0xf1e63000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes 0xf1e630d4 to function 0x6362d7e0 (size 686, ends 0x6362da8e). The only hit of an image-wide 32-bit scan (every byte offset) for words in 0xf1e63000-0xf1e63fff is the aligned word at 0x6362dbec, beyond that function, inside code: 0x6362dbea is ldr.w r3,[r4,#0xd4] (bytes d4 f8 d4 30) and the next bytes (0x6362dbee) are bl 0x63c13d2c, so the word is the overlap of 'd4 30' with the first halfword (0xf1e6) of a BL-like pair, not a literal. Not established: whether any hardware lives at 0xf1e63000.",
         "auto": {
           "domain": "9R"
         }
@@ -7493,7 +7493,7 @@
         "page": "0xf26ff000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes 0xf26ff02c to function 0x638f319a (size 130, ends 0x638f321c) through the apparent LDR at 0x638f3218 ([pc,#0x240] -> 0x638f345c). That LDR (0x638f3218) lies in the data bytes just before the function end 0x638f321c (the LDR is followed by a 0x0000 halfword at 0x638f321a and the next function prologue push at 0x638f321c), and the word at 0x638f345c is the BL itself: 0x638f345c is bl 0x63d1f93e (halfwords 0xf02c, 0xf26f; preceded by add r4,pc at 0x638f345a) followed by bl 0x63d3aa30 at 0x638f3460. So 0xf26ff02c is a Thumb-2 BL encoding, not an address. The image-wide scan of 0xf26ff000-0xf26fffff found 54 hits (14 aligned); only the site at 0x638f345a-0x638f3460 was decoded. Not established: whether any hardware lives at 0xf26ff000.",
         "auto": {
           "domain": "9R"
         }
