@@ -1102,37 +1102,64 @@ mod tests {
         assert!(message.contains("differs from the committed skeleton"), "{message}");
 
         // The packaged 8.2.5.7 body carries the same 12 prologue bytes at its own VA, read from the
-        // extracted 8.2.5.7 libObj.so: the hook and the resume word move, the payload tables stay
-        // the open blocker (no A0/A1/B2 on that image yet).
+        // extracted 8.2.5.7 libObj.so: the hook and the resume word move.
         let eight257 = known_target("a6400_8257").unwrap();
         let mut out = live_template_mod().to_vec();
         apply_target_hook(&mut out, layout, &eight257).unwrap();
         assert_eq!(u32::from_le_bytes(out[HEADER_LEN..HEADER_LEN + 4].try_into().unwrap()), 0x0655_A598);
         assert_eq!(u32::from_le_bytes(out[resume..resume + 4].try_into().unwrap()), 0x0655_A5A5);
-
-        let looks = shipped_looks("a6400");
-        let message = emit_live_smod_v2("a6400_8257", &looks).unwrap_err().to_string();
-        assert!(message.contains("a6400_8257") && message.contains("no verified color_a0_pa"), "{message}");
     }
 
     #[test]
-    fn profiles_with_unverified_addresses_are_refused() {
-        let table = table_of("classic-chrome", "a6400");
+    fn a6400_8257_packs_with_its_own_addresses_and_hook() {
         let profile = known_target("a6400_8257").unwrap();
-        assert!(!profile.addresses_known);
+        assert!(profile.addresses_known);
         assert_eq!(profile.ec_gamma_pa, 0x03E3_E6CC);
         assert_eq!(profile.fc_gamma_pa, 0x03E7_84F0);
+        assert_eq!(profile.color_a0_pa, 0x0442_D968);
+        assert_eq!(profile.color_a1_pa, 0x0442_D97A);
+        assert_eq!(profile.color_b2_pa, 0x0442_E88C);
         assert_eq!(profile.refadr0_pa, 0x0449_0025);
         assert_eq!(profile.cc_tuning_pa, 0x0442_D8C2);
         assert_eq!(profile.oril_b8, 0x644D_3380);
         assert_eq!(profile.oril_bc, 0x000C_EE64);
-        assert_eq!(profile.color_a0_pa, 0, "A0 is not mapped on 8.2.5.7 yet");
-        assert_eq!(profile.avcam_sha256_bytes().unwrap()[..4], [0x90, 0xd5, 0x15, 0xcf]);
-        let message = crate::emit_film_sim_data("Look", "a6400_8257", &table).unwrap_err().to_string();
-        assert!(message.contains("no verified color_a0_pa"), "{message}");
         assert_eq!(profile.event_push_orig_bytes, "2de9f04184b0044602af0846");
         assert_eq!(profile.event_push_resume_va, 0x0655_A5A5);
-        let message = emit_live_smod_v2("a6400_8257", &[("Look".to_string(), table)]).unwrap_err().to_string();
-        assert!(message.contains("no verified color_a0_pa"), "{message}");
+        assert_eq!(profile.avcam_sha256_bytes().unwrap()[..4], [0x90, 0xd5, 0x15, 0xcf]);
+
+        let looks = shipped_looks("a6400");
+        let blob = emit_live_smod_v2("a6400_8257", &looks).unwrap();
+        assert_eq!(live_u32(&blob, "ec_gamma_pa"), 0x03E3_E6CC);
+        assert_eq!(live_u32(&blob, "color_a0_pa"), 0x0442_D968);
+        assert_eq!(live_u32(&blob, "color_a1_pa"), 0x0442_D97A);
+        assert_eq!(live_u32(&blob, "color_b2_pa"), 0x0442_E88C);
+        assert_eq!(live_u32(&blob, "cc_tuning_pa"), 0x0442_D8C2);
+        assert_eq!(live_u32(&blob, "refadr0_pa"), 0x0449_0025);
+        assert_eq!(live_u32(&blob, "oril_b8"), 0x644D_3380);
+        assert_eq!(live_u32(&blob, "oril_bc"), 0x000C_EE64);
+        assert_eq!(u32::from_le_bytes(blob[HEADER_LEN..HEADER_LEN + 4].try_into().unwrap()), 0x0655_A598);
+        let layout = live_template_layout().unwrap();
+        let resume = layout.code_offset + layout.reloc_words[0] as usize;
+        assert_eq!(u32::from_le_bytes(blob[resume..resume + 4].try_into().unwrap()), 0x0655_A5A5);
+        assert_eq!(live_u32(&blob, "n_presets"), looks.len() as u32 + 1);
+        assert_eq!(fnv1a_32(&blob[layout.code_offset..layout.code_offset + layout.code_len]),
+                   u32::from_le_bytes(blob[48..52].try_into().unwrap()));
+        // The matrix emitter now carries the same tables.
+        let data = crate::emit_film_sim_data("Look", "a6400_8257", &table_of("classic-chrome", "a6400")).unwrap();
+        assert!(data.contains("COLOR_A0_PA 0x0442d968u"), "{data}");
+        assert!(data.contains("COLOR_B2_PA 0x0442e88cu"), "{data}");
+    }
+
+    #[test]
+    fn an_unverified_address_still_refuses_the_pack() {
+        let mut profile = known_target("a6400_8257").unwrap();
+        profile.color_a1_pa = 0;
+        let message = profile.require_known().unwrap_err().to_string();
+        assert!(message.contains("no verified color_a1_pa"), "{message}");
+        // The stock A0/A1/B2/B8 values the emitter writes are the live-verified E0505 set.
+        assert_eq!(crate::stock_a6400_8257::STOCK_A0[..3], [1241, -205, -12]);
+        assert_eq!(crate::stock_a6400_8257::STOCK_A1_PA, 0x0442_D97A);
+        assert_eq!(crate::stock_a6400_8257::STOCK_B8[..3], [1181, -188, 31]);
+        assert_eq!(crate::stock_a6400_8257::STOCK_B8_PA, 0x0442_E8F8);
     }
 }
