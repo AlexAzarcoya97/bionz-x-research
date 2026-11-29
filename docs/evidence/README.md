@@ -656,6 +656,7 @@ snapshot or its recorded test count.
 | [E2364](2364-avcam-signed-color-interpolation-and-scalar-packing.md) | 2026-11-29 | Signed color interpolation and scalar packing |
 | [E2365](2365-avcam-timing-constructor-and-unsigned-ceiling.md) | 2026-11-29 | High-rate frame records and ceiling division |
 | [E2366](2366-avcam-high-frame-rate-timing-diagnostics.md) | 2026-11-29 | Local high-frame-rate timing diagnostics |
+| [E2367](2367-avcam-batch14-function-accounting.md) | 2026-11-29 | Reconciliation of batch 14 function credits |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
