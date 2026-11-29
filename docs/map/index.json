@@ -70,7 +70,7 @@
     "platform-multidevice": {
       "title": "CXD90045 multi-device platform",
       "doc": "docs/map/platform-multidevice.md",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-11-28",
       "evidence_span": "see record index"
     },
     "qemu-a6400": {
@@ -1864,6 +1864,24 @@
       "anchor": "platform-multidevice.md#platform-ilce7rm4a",
       "active_claims": [
         "C12"
+      ],
+      "inactive_claims": []
+    },
+    "platform.ilce7m3": {
+      "area": "platform-multidevice",
+      "name": "ILCE-7M3 (a7 III) reference body",
+      "kind": "usb-identity",
+      "address": null,
+      "aliases": [
+        "054C:0C02",
+        "a7 III",
+        "ilce_7m3",
+        "PMHOME"
+      ],
+      "anchor": "platform-multidevice.md#platform-ilce7m3",
+      "active_claims": [
+        "C15",
+        "C16"
       ],
       "inactive_claims": []
     },
@@ -9422,6 +9440,13 @@
         "id": "C05",
         "file": "0482-three-stubs-gain-sourced-values.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C16",
+        "file": "0482-three-stubs-gain-sourced-values.md",
+        "status": "verified-offline"
       }
     ],
     "E0483": [
@@ -11745,6 +11770,13 @@
         "id": "C08",
         "file": "0674-a6400a-readonly-msc-lun-capture-and-flash-boundary.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C15",
+        "file": "0674-a6400a-readonly-msc-lun-capture-and-flash-boundary.md",
+        "status": "verified-physical"
       }
     ],
     "E0675": [
@@ -12494,6 +12526,22 @@
         "kind": "frontier",
         "id": "F01",
         "file": "0786-qemu-f01-packaged-fsys-media-flows.md"
+      }
+    ],
+    "E0789": [
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C15",
+        "file": "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C16",
+        "file": "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -17731,6 +17779,9 @@
     ],
     "0788-avcam-2d-prc-block-and-sfra-diagnostic-tags-located.md": [
       "qemu-a6400"
+    ],
+    "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md": [
+      "platform-multidevice"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
