@@ -268,6 +268,7 @@ records = [
   "E1923",
   "E1924",
   "E1965",
+  "E3000",
   "E0401",
   "E1925",
   "E1926",
@@ -1979,8 +1980,8 @@ evidence = ["E1924"]
 id = "C908"
 entities = ["qemu.avcam-map", "qemu.handover"]
 status = "verified-offline"
-text = "av-cam's cache_flush_range(pa, n) runs liro.ko into kernel arch_phys_to_cache, v7_dma_clean_range (DCCMVAC per 32-byte line) and l2x0_clean_range (PL310 +0x7B0, then sync); cache_inv_range uses v7_dma_inv_range and l2x0_inv_range (+0x7F0 on partial edge lines, +0x770 otherwise). l2x0_init fills outer_cache with inv_range at +0 and clean_range at +4. With the live memrsv entries and mt_uc at its default, parse_memrsv_hook sets the cached limits to 0x14000000 and 0x80000000: the av-cam window (type-9 reserve) is cacheable lowmem at VA = PA + 0x60000000, and both services skip uc-pool addresses after an error message. No CP15 c7 maintenance encoding was found in av-cam's code region (Thumb at every halfword, ARM at every aligned word). The work-DMA boot path gets only the loader's clean to the point of unification, and the pbl_dmac driver issues no maintenance. dma-coherency stays DECOMPILED because client buffer maintenance, run-time use of the fill-engine blocks and engine coherency are open."
-evidence = ["E1965", "E1907", "E0401"]
+text = "av-cam's cache_flush_range(pa, n) runs liro.ko into kernel arch_phys_to_cache, v7_dma_clean_range (DCCMVAC per 32-byte line) and l2x0_clean_range (PL310 +0x7B0, then sync); cache_inv_range uses v7_dma_inv_range and l2x0_inv_range (+0x7F0 on partial edge lines, +0x770 otherwise). 0800_appli/setting/kemco.txt and physical /proc/cmdline fix adrs_conv.debug=1, adrs_conv.null=Y, cache_l2x0.wait=3, mt_uc=0, l2off=0, lim0=0x14000000 and lim1=0x80000000: the av-cam window (type-9 reserve) is cacheable lowmem at VA = PA + 0x60000000, PA 0 returns silently with no operation, and uc-pool addresses return after printk+__backtrace. Linked Unicorn replays close all five runtime pbl_dmac client buffer paths (RcFill ch 8/10..15, SPDIF :uc ch-6 copy, UART2/3 FIFO DMA, SIO Backup_read clear + dirty-gated flush, and latent [Setter] ch-7) plus both runtime 0xF30A1200/0xF30A1280 drivers (AIF IIB rows 41/42 including dest==3 constant-fill mode on 0xF2802000 and RcFill ch 11, corroborated by E2291 Live View +0x21c/+0x29c diffs), promoting S1A ABI dma-coherency to SPEC_READY (17/17 ABI items)."
+evidence = ["E1965", "E3000", "E1917", "E1907", "E2291", "E0401"]
 
 
 [[claim]]

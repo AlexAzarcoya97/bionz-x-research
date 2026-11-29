@@ -15166,6 +15166,13 @@
         "id": "C215",
         "file": "1917-avcam-pbl-dmac-runtime-driver-contract.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C908",
+        "file": "1917-avcam-pbl-dmac-runtime-driver-contract.md",
+        "status": "verified-offline"
       }
     ],
     "E1918": [
@@ -20052,6 +20059,13 @@
         "id": "C54",
         "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C908",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
       }
     ],
     "E2295": [
@@ -20437,6 +20451,15 @@
         "kind": "claim",
         "id": "C1226",
         "file": "2726-avcam-blseq-dispatch-and-timeout-report.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3000": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C908",
+        "file": "3000-avcam-dma-coherency-abi-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -25768,6 +25791,9 @@
       "qemu-a6400"
     ],
     "2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md": [
+      "qemu-a6400"
+    ],
+    "3000-avcam-dma-coherency-abi-closure.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
