@@ -740,7 +740,8 @@
         "C34",
         "C62",
         "C69",
-        "C72"
+        "C72",
+        "C75"
       ],
       "inactive_claims": []
     },
@@ -806,7 +807,8 @@
         "C56",
         "C61",
         "C68",
-        "C71"
+        "C71",
+        "C74"
       ],
       "inactive_claims": []
     },
@@ -941,7 +943,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-proxy-geometry-report",
       "active_claims": [
-        "C51"
+        "C51",
+        "C76"
       ],
       "inactive_claims": []
     },
@@ -2152,7 +2155,11 @@
         "C151",
         "C152",
         "C153",
-        "C154"
+        "C154",
+        "C155",
+        "C156",
+        "C157",
+        "C158"
       ],
       "inactive_claims": [
         "R06",
@@ -14047,6 +14054,63 @@
         "status": "verified-offline"
       }
     ],
+    "E1920": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C74",
+        "file": "1920-avcam-tracking-color-patch-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C155",
+        "file": "1920-avcam-tracking-color-patch-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1921": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C75",
+        "file": "1921-avcam-masked-exposure-word-average.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C156",
+        "file": "1921-avcam-masked-exposure-word-average.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1922": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C157",
+        "file": "1922-avcam-lens-focal-length-aperture-fractions.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1923": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C76",
+        "file": "1923-avcam-face-count-and-proxy-report-fields.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C158",
+        "file": "1923-avcam-face-count-and-proxy-report-fields.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -17844,6 +17908,21 @@
       "qemu-a6400"
     ],
     "1919-avcam-2d-sfr-scalarinfra-tags-located.md": [
+      "qemu-a6400"
+    ],
+    "1920-avcam-tracking-color-patch-geometry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1921-avcam-masked-exposure-word-average.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1922-avcam-lens-focal-length-aperture-fractions.md": [
+      "qemu-a6400"
+    ],
+    "1923-avcam-face-count-and-proxy-report-fields.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "1963-avcam-irq-delivery-contract.md": [

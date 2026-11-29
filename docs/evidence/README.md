@@ -35,6 +35,10 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1920](1920-avcam-tracking-color-patch-geometry.md) | 2026-11-29 | Color-patch geometry and feature parameters |
+| [E1921](1921-avcam-masked-exposure-word-average.md) | 2026-11-29 | Masked mean of eight exposure words |
+| [E1922](1922-avcam-lens-focal-length-aperture-fractions.md) | 2026-11-29 | Focal-length and aperture fractions in the stock lens table |
+| [E1923](1923-avcam-face-count-and-proxy-report-fields.md) | 2026-11-29 | Face-count, expiry and proxy-image reports |
 | [E1897](1897-avcam-focus-point-spot-metering.md) | 2026-11-29 | Focus-point linked spot metering |
 | [E1898](1898-avcam-stock-exponent-and-exposure-factors.md) | 2026-11-29 | Stock exponent lookup and two exposure-factor encodings |
 | [E1899](1899-avcam-still-extent-selector-routes.md) | 2026-11-29 | Still-image extents across seventeen selectors |
