@@ -410,6 +410,8 @@ records = [
   "E2081",
   "E2082",
   "E2083",
+  "E2084",
+  "E2085",
 ]
 
 [[entity]]
@@ -2748,6 +2750,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The shooting-mode writer increments a byte on changes from an old mode other than two. The two spot-color reports compare unsigned halfwords in X then Y order. Direct checkers and packaged table flags are verified separately."
 evidence = ["E2083"]
+
+[[claim]]
+id = "C315"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six direct exposure preference checkers reproduce complete reports for two word settings, three signed drive bytes and one signed shift halfword. The three drive writers also increment their own counters modulo 256."
+evidence = ["E2084"]
+
+[[claim]]
+id = "C316"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The display resolution, fader status and Live View preferences produce distinct original reports. The Live View writer saves two independent words and the compared field is the first."
+evidence = ["E2085"]
 
 [[frontier]]
 id = "F01"

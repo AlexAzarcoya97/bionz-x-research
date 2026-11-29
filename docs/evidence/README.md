@@ -327,6 +327,8 @@ snapshot or its recorded test count.
 | [E2081](2081-avcam-autofocus-control-preference-reports.md) | 2026-11-29 | Native focus preference storage and terminal diagnostics |
 | [E2082](2082-avcam-fc-candidate-geometry-entry-and-gates.md) | 2026-11-29 | FC candidate geometry report and rectangle preparation |
 | [E2083](2083-avcam-touch-spot-color-and-shooting-mode-reports.md) | 2026-11-29 | Touch spot-color selection and shooting-mode reports |
+| [E2084](2084-avcam-exposure-step-drive-and-shift-reports.md) | 2026-11-29 | Native exposure preference storage and terminal diagnostics |
+| [E2085](2085-avcam-display-resolution-fader-and-live-view-reports.md) | 2026-11-29 | Native preview and appearance preference diagnostics |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
