@@ -6278,7 +6278,7 @@
         "page": "0xf0efa000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf0efa802 is a 32-bit data word at pool address 0x63811230 (the same word is also found at 0x6380391e unaligned, 0x6381471c and 0x638149dc). The one decoded loader, 'ldr r1,[pc,#0x128]' at 0x63811104 (resolves to 0x63811230), sits in a data run inside Phase 0 function 0x638106b0 (size 2868): after 'b.w 0x63810808' at 0x638110f6 and 'nop' at 0x638110fa, the bytes at 0x638110fc..0x63811102 decode as subs/lsls/ldrsb/movs r0,r0 and the bytes after the loader decode as lsls r0,r4,#1; str r3,[sp,#0x318]; lsls r3,r4,#1. The bne.w at 0x63810d6e targets 0x6381110c, where real code (ldrh r1,[r0,#0x14] ...) resumes, so 0x63811104 is a pool word decoded as code. A scan of ldr-literal halfwords in the 0x1000 bytes before 0x6381471c and 0x638149dc found no loader. Not established: what the repeated data word is used for (it may be a PIC offset or table entry), and whether any real code uses it, since the check covered only ldr-literal (16-bit and ldr.w) halfwords within 0x1000 bytes before each pool word, not MOVW/MOVT pairs, PIC ldr+add pairs or indirect uses.",
         "auto": {
           "domain": "9R"
         }
@@ -6521,7 +6521,7 @@
         "page": "0xf104f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 values 0xf104ffb1 and 0xf104ffe9 are data words at pool addresses 0x636e1ce4 (the same word is also at 0x636305f4, 0x636e0b50 and 0x636e1608) and 0x636e5cfc. The decoded loaders 'ldr r3,[pc,#0x260]' at 0x636e1a80 (resolves to 0x636e1ce4) and 'ldr r2,[pc,#0x290]' at 0x636e5a68 (resolves to 0x636e5cfc) come after 'bx lr' at 0x636e1a78 (then nop at 0x636e1a7a) and after 'pop {r4,r5,r6,pc}' at 0x636e5a62; the preceding pool halfwords decode as lsls/lsls at 0x636e1a7c/0x636e1a7e and stm/lsls at 0x636e5a64/0x636e5a66, and each loader is followed by 'movs r0,r0'. They are pool words decoded as code. The real code that follows is at 0x636e1a84 (ldr r3,[pc,#0x1c]; ldr r2,[pc,#0x20]; add r3,pc; push {r4,lr}; mov r4,r0; ldr r3,[r3,r2]; BL at 0x636e1ac2 targets 0x636e1a84) and at 0x636e5a6c (ldr r3,[pc,#0xc]; ldr r2,[pc,#0x10]; add r3,pc; ldr r3,[r3,r2]; BL at 0x636e5a8a targets 0x636e5a6c), a pc-relative base plus indexed load, not an MMIO access. A scan of ldr-literal halfwords in the 0x1000 bytes before 0x636305f4, 0x636e0b50 and 0x636e1608 found no loader. Not established: what the repeated data word is used for (it may be a PIC offset or table entry), and whether any real code uses it, since the check covered only ldr-literal (16-bit and ldr.w) halfwords within 0x1000 bytes before each pool word, not MOVW/MOVT pairs, PIC ldr+add pairs or indirect uses.",
         "auto": {
           "domain": "9R"
         }
@@ -6665,7 +6665,7 @@
         "page": "0xf121f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf121f13d is a data word at pool address 0x637a61f0. The decoded loaders 'ldr r3,[pc,#0x290]' at 0x637a5f5c (after 'bx lr' at 0x637a5f5a, followed by 'lsls r4,r4,#2' at 0x637a5f5e; real code 'push {r3,r4,r5,r6,r7,lr}' at 0x637a5f60) and 'ldr r2,[pc,#0x60]' at 0x637a618c (after 'b 0x637a6174' and 'nop' at 0x637a6188/0x637a618a, followed by alternating ldr/lsls r4,r4,#2 up to the real 'push {r4,r5,r6,lr}' at 0x637a619c) both resolve to 0x637a61f0 and are pool words decoded as code, inside Phase 0 functions 0x637a5ef0 and 0x637a60d4. Not established: what the repeated data word is used for (it may be a PIC offset or table entry), and whether any real code uses it, since the check covered only ldr-literal (16-bit and ldr.w) halfwords within 0x1000 bytes before each pool word, not MOVW/MOVT pairs, PIC ldr+add pairs or indirect uses.",
         "auto": {
           "domain": "9R"
         }
@@ -6926,7 +6926,7 @@
         "page": "0xf18bf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf18bf1ae is a data word at pool address 0x636bd534. The decoded loader 'ldr r6,[pc,#0x198]' at 0x636bd398 (resolves to 0x636bd534) follows 'bl 0x63d8939c' at 0x636bd392 and the 'nop' at 0x636bd396, and is followed by 'lsls r6,r5,#3; str r0,[r1,r6]; movs r0,r0', which are pool words, not code; real code 'push {r0,r1,r2,r3,r4,lr}' starts at 0x636bd3a0 (BL at 0x636bd69e targets it). The loader is inside Phase 0 function 0x636bd36c (size 52). Not established: what the repeated data word is used for (it may be a PIC offset or table entry), and whether any real code uses it, since the check covered only ldr-literal (16-bit and ldr.w) halfwords within 0x1000 bytes before each pool word, not MOVW/MOVT pairs, PIC ldr+add pairs or indirect uses.",
         "auto": {
           "domain": "9R"
         }
@@ -7106,7 +7106,7 @@
         "page": "0xf1b83000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf1b8306a is a data word at pool address 0x63b3ce5c. The decoded loader 'ldr r7,[pc,#0x2c8]' at 0x63b3cb90 (resolves to 0x63b3ce5c) follows 'bx lr' at 0x63b3cb8e and is followed by 'lsls r1,r1,#2' at 0x63b3cb92; the real code starts at 0x63b3cb94 ('ldr r3,[pc,#0xc]; ldr r2,[r1]; add r3,pc', BL at 0x63b3cbe2 targets 0x63b3cb94), so the loader is a pool word decoded as code inside Phase 0 function 0x63b3cafc (size 188). Not established: what the repeated data word is used for (it may be a PIC offset or table entry), and whether any real code uses it, since the check covered only ldr-literal (16-bit and ldr.w) halfwords within 0x1000 bytes before each pool word, not MOVW/MOVT pairs, PIC ldr+add pairs or indirect uses.",
         "auto": {
           "domain": "9R"
         }
