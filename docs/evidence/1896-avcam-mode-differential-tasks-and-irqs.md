@@ -1,4 +1,4 @@
-# E1885 — av-cam tasks and interrupt handlers by camera mode (MSC, live view, recording)
+# E1896 — av-cam tasks and interrupt handlers by camera mode (MSC, live view, recording)
 
 - **Date:** 2026-11-29
 - **Scope:** Read-only `/proc` observations of the physical `ILCE-6400`. The user put the camera into
@@ -19,7 +19,7 @@
 - `/proc/interrupts`.
 
 A rate is the delta divided by the time between the bracket means (21.05, 21.89 and 22.12 s). The
-camera had booted 308–522 s earlier. The roots come from `docs/avcam-map/service-roots.tsv` (E1884),
+camera had booted 308–522 s earlier. The roots come from `docs/avcam-map/service-roots.tsv` (E1895),
 so task ids and IRQ numbers map to map-build entry functions and handlers. A task or IRQ counts as
 active in a mode at ≥ 0.5 ticks/s or ≥ 0.5 Hz. "all-modes" means the rate varies by at most 1.5×
 across modes.

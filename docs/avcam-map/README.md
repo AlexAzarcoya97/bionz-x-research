@@ -15,8 +15,8 @@ this map's build, with method, `usable` flag and citations (E1883). Regenerate i
 `python -m tools.research.avcam_camera_xrefs`.
 
 `service-roots.tsv` lists the 107 named service thunks and the task, interrupt, alarm and callback
-roots at map-build addresses, with the live camera state per task and IRQ (E1884). Regenerate the
+roots at map-build addresses, with the live camera state per task and IRQ (E1895). Regenerate the
 underlying tables with `python -m tools.research.avcam_services apply`.
 
 `mode-activity.tsv` gives per-mode (MSC, live view, recording) rates of every av-cam task and LIRO
-interrupt with its map-build entry or handler (E1885).
+interrupt with its map-build entry or handler (E1896).

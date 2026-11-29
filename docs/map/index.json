@@ -13306,35 +13306,35 @@
         "status": "verified-offline"
       }
     ],
-    "E1884": [
+    "E1895": [
       {
         "area": "hardware-live",
         "kind": "claim",
         "id": "C50",
-        "file": "1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
+        "file": "1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
         "status": "verified-physical"
       },
       {
         "area": "hardware-live",
         "kind": "claim",
         "id": "C51",
-        "file": "1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
+        "file": "1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
         "status": "verified-physical"
       },
       {
         "area": "hardware-live",
         "kind": "claim",
         "id": "C52",
-        "file": "1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
+        "file": "1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md",
         "status": "verified-physical"
       }
     ],
-    "E1885": [
+    "E1896": [
       {
         "area": "hardware-live",
         "kind": "claim",
         "id": "C52",
-        "file": "1885-avcam-mode-differential-tasks-and-irqs.md",
+        "file": "1896-avcam-mode-differential-tasks-and-irqs.md",
         "status": "verified-physical"
       }
     ],
@@ -16991,10 +16991,10 @@
     "1883-avcam-reverse-translation-of-camera-build-findings.md": [
       "hardware-live"
     ],
-    "1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md": [
+    "1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md": [
       "hardware-live"
     ],
-    "1885-avcam-mode-differential-tasks-and-irqs.md": [
+    "1896-avcam-mode-differential-tasks-and-irqs.md": [
       "hardware-live"
     ],
     "1900-avcam-uipc-queue-and-msgpump-ring.md": [

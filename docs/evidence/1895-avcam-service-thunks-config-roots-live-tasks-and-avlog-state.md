@@ -1,4 +1,4 @@
-# E1884 — av-cam service thunks, kernel_cfg roots, live tasks and IRQs, and the avlog state
+# E1895 — av-cam service thunks, kernel_cfg roots, live tasks and IRQs, and the avlog state
 
 - **Date:** 2026-11-29
 - **Scope:** Offline analysis of both av-cam builds plus read-only observations of the physical

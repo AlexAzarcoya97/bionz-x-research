@@ -9,7 +9,7 @@ The rates are deltas over the mean of the two brackets. Only ``/proc`` is read; 
 
 ``compare`` joins several captures by label and reports the tasks and IRQs whose rate changes
 between modes. With ``--roots docs/avcam-map/service-roots.tsv`` it names the map-build entry function
-of each task id and the handler of each IRQ (E1884).
+of each task id and the handler of each IRQ (E1895).
 
 Usage::
 
