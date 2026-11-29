@@ -778,6 +778,20 @@
       ],
       "inactive_claims": []
     },
+    "img.fc-exif-trailer": {
+      "area": "imaging-pipeline",
+      "name": "FC EXIF face-record trailer",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "zero-face EXIF record"
+      ],
+      "anchor": "imaging-pipeline.md#img-fc-exif-trailer",
+      "active_claims": [
+        "C50"
+      ],
+      "inactive_claims": []
+    },
     "img.detail-psf": {
       "area": "imaging-pipeline",
       "name": "Debayer, dcv_psf / spica and detail stages",
@@ -1881,7 +1895,8 @@
         "C100",
         "C101",
         "C102",
-        "C103"
+        "C103",
+        "C129"
       ],
       "inactive_claims": [
         "R06",
@@ -12632,6 +12647,22 @@
         "status": "verified-offline"
       }
     ],
+    "E1868": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C50",
+        "file": "1868-avcam-fc-exif-zero-face-trailers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C129",
+        "file": "1868-avcam-fc-exif-zero-face-trailers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1880": [
       {
         "area": "hardware-live",
@@ -16115,6 +16146,10 @@
       "qemu-a6400"
     ],
     "1841-avcam-stop-frame-report-tag.md": [
+      "qemu-a6400"
+    ],
+    "1868-avcam-fc-exif-zero-face-trailers.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "1880-avcam-live-service-table-irq-routing-and-build-identity.md": [

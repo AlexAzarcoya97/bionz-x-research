@@ -120,6 +120,7 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1868",
   "E1841",
   "E1840",
   "E1839",
@@ -994,6 +995,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Fourteen offline replays link one of the five indexed STOP formats to the shared 120p/240p frame report. Five words are formatted and one additional word is passed. The PBX labels have no verified numeric operand source in this packet."
 evidence = ["E1841"]
+
+[[claim]]
+id = "C129"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Each of four FC wrappers produced a complete 390-byte EXIF record in the zero-face mode. Two original trailer writers cleared 296 bytes and wrote the zero count. All 48 calls returned 390."
+evidence = ["E1868"]
 
 [[frontier]]
 id = "F01"
