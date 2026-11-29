@@ -643,6 +643,8 @@ records = [
   "E2308",
   "E2309",
   "E2310",
+  "E2311",
+  "E2312",
 ]
 
 [[entity]]
@@ -4584,6 +4586,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The color-matrix preparation copies nine matrix halfwords and computes three capped reciprocal gains. Selector one replaces the computed gains and their three input values with fixed values."
 evidence = ["E2310"]
+
+[[claim]]
+id = "C542"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two contrast-autofocus routines select a direction from a signed sample and add two observation words from the active measurement record."
+evidence = ["E2311"]
+
+[[claim]]
+id = "C543"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The white-balance calculation combines two weighted sample pairs with a four-lane history and reduces the result to output bytes."
+evidence = ["E2312"]
 
 [[frontier]]
 id = "F01"
