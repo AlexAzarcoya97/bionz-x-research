@@ -278,6 +278,7 @@ records = [
   "E7013",
   "E7014",
   "E7015",
+  "E7016",
   "E1888",
   "E1889",
   "E1890",
@@ -5554,3 +5555,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On the dd8f8d0c av-cam build, shard-2D tag IMLENCSTAT is read from its 22 consumers and promoted LOCATED to DECOMPILED: all 26 strings resolve to 33 LDR/LDR.W+ADD-pc pairs logged through 0x63d6c784, covering reset/fatal/command dispatch (0x639dca20/0x639dcd64/0x639dce40/0x639dced4/0x639dcffc/0x639dd52c), the per-op encoder completion handlers OPEN/CLOSE/INITIALIZE/FINALIZE/START/STOP x2 (0x639ddd0c..0x639dec1c), and the SET_QOS/GOP/RESET/RELEASE_PICTURE/GET_ES/ERROR_NOTIFY/ENCODE_PICTURE handlers (0x639dedc4..0x639dfb7c)."
 evidence = ["E1977"]
+
+[[claim]]
+id = "C7016"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "4-binary linked Unicorn replays (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []) close the final two Shard 9R MMIO pages 0xf4001000 (0x639d36f4) and 0xf4004000 (0x639d37cc, 0x639d382c) to SPEC_READY (13/13 = 100% S9R MMIO SPEC_READY), promote 4 S9R tags (AFNR, id, str, dda_jpg_close) to SPEC_READY with 100% local instruction coverage, and promote 4 S9R tags (dda_jpg_stream_anlyze, MINNA, osal_try_valloc_msg, osal_snd_msg) to DECOMPILED."
+evidence = ["E7016", "E7004", "E1929"]

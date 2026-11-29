@@ -65,8 +65,8 @@
       {
         "tag": "AFNR",
         "strings": 2,
-        "state": "DECOMPILED",
-        "notes": "Both original AFNR report windows pass exact formats to 0x63c154f4. Start forwards the full 32-bit earlier call result. Stop has no format operand. The earlier result and AFNR processing are outside scope. E1811.",
+        "state": "SPEC_READY",
+        "notes": "E7016: SPEC_READY. Both AFNR functions 0x635ecbe0 (14/14 instructions) and 0x635ecc10 (12/12 instructions) replayed end-to-end through 0x6386137c, 0x63c154f4, and tail callees 0x63c05fa8 / 0x63c05fbc in the 4-binary linked Unicorn VM with stub_hits == [].",
         "auto": {
           "domain": "9R"
         }
@@ -1172,8 +1172,8 @@
       {
         "tag": "MINNA",
         "strings": 2,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of two TRK-prefixed log strings. \"[TRK]: [MINNA] ID:%d Command:%d error_code: %d, %d\" 0x63eeebb9 is formatted in function 0x6376d5c4 (68 bytes) at two sites: LDR 0x6376d5ce/ADD 0x6376d5d8/BL 0x6376d5dc when r2 (third argument) is nonzero, and LDR 0x6376d5e6/ADD 0x6376d5f0/BL 0x6376d5f4 when r2 is zero and r3 is nonzero (CBZ 0x6376d5cc, CBZ 0x6376d5e4); BL target is the log helper 0x63763eb4 with r0=3, r2=first argument (ID), r3=second argument (Command); if both are zero the function returns 1 (0x6376d5fc). \"[TRK]: [MINNA] ID:%d ddl_saLoad(): %d\" 0x63eeec7f is formatted in two 100-byte functions: 0x6376d828 (BL 0x63d7d850 at 0x6376d858, CBNZ 0x6376d85e, ADD 0x6376d878, BL 0x6376d87a to 0x63763eb4) and 0x6376d88c (BL 0x63d7d85c at 0x6376d8bc, CBNZ 0x6376d8c2, ADD 0x6376d8dc, BL 0x6376d8de to 0x63763eb4); the log is on the nonzero-return branch, the zero branch calls 0x63763e3c (movw r2 #0x903 at 0x6376d866 and #0x904 at 0x6376d8ca). Domain note: the TRK prefix places this in the tracker log family. Not established: what MINNA stands for; what ddl_saLoad loads or what the callees 0x63d7d850/0x63d7d85c do; callers of these functions.",
+        "state": "DECOMPILED",
+        "notes": "E7016: DECOMPILED. Error reporter 0x6376d5c4 executes 28/28 instructions across all 3 arms, and UIPC 0x101 senders 0x6376d828 and 0x6376d88c execute 29/34 instructions through 0x63d7d850/0x63d7d85c -> 0x63a6fbe0 and 0x63763e3c with stub_hits == [] (UIPC 0x101 allocation-failure arm 0x6376d872/0x6376d8d6 remains unexercised).",
         "auto": {
           "domain": "9R"
         }
@@ -3026,8 +3026,8 @@
       {
         "tag": "dda_jpg_close",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "E1920. String 0x63f08e39 ('[dda_jpg_close] WrapJpegClose_Exec Err: 0x%08x : %s:%d') PIC-referenced at 0x638bbaf4 (ldr 0x638bbaea + add r0,pc; literal 0x638bbb00) in wrapper 0x638bbad8 (48 B): calls 0x63d2bbf0 then error getter 0x63d2b05e; nonzero result logs via 0x638bb910 with movw r3,#0x15b. Nearby 0x638bbb9c references source 'still_dda_jpg.cpp'. Role: application-layer (dda) JPEG close wrapper with error diagnostic.",
+        "state": "SPEC_READY",
+        "notes": "E7016 (extending E1929): SPEC_READY. Wrapper 0x638bbad8 (16/16 instructions) replayed across both success (r0 == 0) and error-log (0x638bb910 line 0x15b) paths through 0x63d2bbf0 -> 0x638be740 and 0x63d2b05e in the 4-binary linked Unicorn VM with stub_hits == [].",
         "auto": {
           "domain": "9R"
         }
@@ -3063,7 +3063,7 @@
         "tag": "dda_jpg_stream_anlyze",
         "strings": 1,
         "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Single string 0x63f08e82 \"[dda_jpg_stream_anlyze] WrapJpegAnalyzeStream_Exec Err: 0x%08x : %s:%d\". One use found, in the function at 0x638bbb08 (148 bytes): BL 0x63d2b05e at 0x638bbb56 result is moved to r5 (MOV at 0x638bbb5a); CBZ r0 at 0x638bbb5c (r0 still equals r5) branches to 0x638bbb72 on zero (that path does LDRH/STRH at 0x638bbb72/0x638bbb76, no log). On nonzero, LDR r0 at 0x638bbb5e (literal 0x638bbb94) plus ADD r0,pc at 0x638bbb68 resolve r0 to 0x63f08e82; MOV r1,r5 at 0x638bbb60; LDR r2 at 0x638bbb62 (literal 0x638bbb98) plus ADD r2,pc at 0x638bbb6a resolve r2 to 0x63f08e70 \"still_dda_jpg.cpp\"; MOV.W r3,#0x24c at 0x638bbb64; BL 0x638bb910 at 0x638bbb6c (begins PUSH {r0-r3}, then MOVS r1,#0x81 at 0x638bb912; not analysed further). The format has three arguments (r1 value, file name, line 0x24c = 588) and matches the register setup. Search method: whole-image scan of LDR rd,[pc,#imm] followed within 12 bytes by ADD rd,pc, and of aligned 32-bit words equal to 0x63f08e82; no other reference found by those scans (MOVW/MOVT pairs not scanned). Domain note: the string names a JPEG stream analyze wrapper in a still-image (still_dda_jpg.cpp) path. Not established: what the callee 0x63d2b05e does, the meaning of its return value, what BL 0x638bb910 does, the function name, and its other callers. Phase 0 lists one call edge into 0x638bbb08: the BL at 0x638bbba8, inside the separate function at 0x638bbb9c (PUSH {r4,r5,lr} at 0x638bbb9c; R2 is set to sp+4 at 0x638bbba6 and R1 to r2+0x10 at 0x638bbba2); what that caller is was not analysed. E1920. String 0x63f08e82 ('[dda_jpg_stream_anlyze] WrapJpegAnalyzeStream_Exec Err: 0x%08x : %s:%d') PIC-referenced at 0x638bbb68 (ldr 0x638bbb5e + add r0,pc; literal 0x638bbb94) in wrapper 0x638bbb08 (148 B): memsets 0x58+0x14-byte stack records, fills them from input r5 struct, calls 0x63d2b306 then 0x63d2b860 (WrapJpegAnalyzeStream_Exec), error getter 0x63d2b05e; nonzero logs via 0x638bb910 with line 0x24c, success copies 0x14-byte analysis result to r4 output. Called by 0x638bbb9c ('still_dda_jpg.cpp'). Role: application-layer JPEG stream analysis wrapper. The original wrapper packs all 88 descriptor bytes. A successful staged result publishes two halfwords and four words; on error it preserves the output and selects the translated status. The codec and logger remain external boundaries. (E2260)",
+        "notes": "E7016 (extending E1929): DECOMPILED. Wrapper 0x638bbb08 (29/41 instructions) replayed through ARM memset 0x63ab877c, 0x63d2b306, 0x63d2b860, 0x63d2b05e, and error logger 0x638bb910 (line 0x24c) in the 4-binary linked Unicorn VM with stub_hits == [] (20-byte output copy arm on valid JPEG stream header remains unexercised).",
         "auto": {
           "domain": "9R"
         }
@@ -3719,8 +3719,8 @@
       {
         "tag": "id",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag is the token at position 2 of the single string 0x63f60851 \"[SFRA][BUF] getReadyBuf: id=%d,  buf[id].handle=0x%04x, addr=0x%08x\" (domain tag is SFRA/BUF). Enclosing function 0x63a82698 (size 0x70), decoded from its start: BL 0x63d82e70 at 0x63a826a6 (r0=r5 first arg, r1=3, r2=sp+6 out halfword, r3=1); CBZ at 0x63a826ac jumps to 0x63a826ea on zero. Otherwise id = LDRH.W [sp+6] at 0x63a826be (r6); the record is r5 + 12*id (MLA at 0x63a826c4); handle r4 = LDRH [record+2] (0x63a826c8); BL 0x63a7d71c at 0x63a826cc takes the handle and returns the value printed as addr; optional out pointer r4 gets [record+8] at 0x63a826ba-0x63a826bc when nonzero. Literal at 0x63a82700 (0x4de175) + ADD r0,pc at 0x63a826d8 resolves r0 to 0x63f60851; args r1=r6 (id), r2=r4 (handle), r3=r0 (addr); BL at 0x63a826da to the stub log helper 0x63c154f4. Then BL 0x63d82e56 at 0x63a826e4 with r0=r5 and the id. Failure path: literal 0x63a82704 + ADD at 0x63a826ec gives 0x63f60895, BL 0x63c154f4 at 0x63a826ee, returns 0xffff (MOVW 0x63a826f6). Not established: the meaning of the 12-byte record fields other than the +2 halfword and +8 word, what 0x63d82e70, 0x63d82e56 and 0x63a7d71c do, and the callers of 0x63a81cb4 (Phase 0 call edges BL 0x63a82698 at 0x63a82b22 in 0x63a82ab8, and BL 0x63a82ab8 at 0x63a81fb2 in 0x63a81cb4).",
+        "state": "SPEC_READY",
+        "notes": "E7016: SPEC_READY. [SFRA][BUF] getReadyBuf 0x63a82698 (39/39 instructions) replayed across empty-table and ready-slot (byte +0 == 3) paths with null and non-null output pointers through 0x63d82e70, 0x63a7d71c, 0x63c154f4, and 0x63d82e56 with stub_hits == [].",
         "auto": {
           "domain": "9R"
         }
@@ -4088,8 +4088,8 @@
       {
         "tag": "osal_snd_msg",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "OSAL message send (E0525, E0700)",
+        "state": "DECOMPILED",
+        "notes": "E7016: DECOMPILED. Sender 0x639f61a4 executes through osal_valloc_msg_wait (0x635dd4ac), 12x strtol (0x63ab662c), and osal_snd_msg (0x635dd3e8 on queue 0x640100) in the 4-binary linked Unicorn VM with stub_hits == [] (send-error log arm at 0x639f61ee remains unexercised).",
         "auto": {
           "domain": "9R"
         }
@@ -4097,8 +4097,8 @@
       {
         "tag": "osal_try_valloc_msg",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "OSAL vpool message alloc (E0525)",
+        "state": "DECOMPILED",
+        "notes": "E7016: DECOMPILED. Sender 0x639f61a4 executes through osal_valloc_msg_wait (0x635dd4ac on queue 0x640100), 12x strtol (0x63ab662c), and osal_snd_msg (0x635dd3e8, marker 0xbebeaf) in the 4-binary linked Unicorn VM with stub_hits == [] (valloc failure log arm at 0x639f61be remains unexercised).",
         "auto": {
           "domain": "9R"
         }
@@ -4862,8 +4862,8 @@
       {
         "tag": "str",
         "strings": 3,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag 'str' is a usage placeholder inside three help strings, not a module name. Three handler functions share one layout (Phase 0 starts 0x636d64da, 0x636d6646, 0x636d66fa; each is entered at a CMP r0,#4 two bytes earlier, at 0x636d64d8, 0x636d6644, 0x636d66f8). After CMP r0,#4, BNE goes to a CMP r0,#3 (0x636d64ee, 0x636d665a, 0x636d670e) whose BNE goes to the usage block (0x636d6556, 0x636d66c2, 0x636d6776). When r0 is 4, BLX 0x63aba128 is called with r0=[r1,#0xc] and r1 resolved from LDR/ADD at 0x636d64e2/0x636d64e4, 0x636d664e/0x636d6650 and 0x636d6702/0x636d6704 to 0x63ecf50d (\"osal\"); a nonzero result branches to the same usage block. Each usage block prints three lines through the stub log helper 0x63c154f4 and then returns -1. fnum: LDR/ADD at 0x636d6556/0x636d6558 resolve r0 to 0x63ecf5c4 (\"fnum [str] [lt] {osal}\"), BL at 0x636d655a; LDR/ADD at 0x636d655e/0x636d6560 give 0x63ecf5db (\"str : 3byte (ex)8.8\"), BL at 0x636d6562; LDR/ADD at 0x636d6566/0x636d6568 give 0x63ecf5b1 (\"lt  : on/off/blink\"), BL at 0x636d656a. remain: LDR/ADD at 0x636d66c2/0x636d66c4 give 0x63ecf616 (\"remain [str] [lt] {osal}\"), BL at 0x636d66c6; 0x636d66ca/0x636d66cc give 0x63ecf62f (\"str : 6byte (ex)[8888]\"), BL at 0x636d66ce; 0x636d66d2/0x636d66d4 give 0x63ecf5b1, BL at 0x636d66d6. ss: LDR/ADD at 0x636d6776/0x636d6778 give 0x63ecf646 (\"ss [str] [lt] {osal}\"), BL at 0x636d677a; 0x636d677e/0x636d6780 give 0x63ecf65b (the string text is str : 6byte (ex)888.8 followed by a double quote character), BL at 0x636d6782; 0x636d6786/0x636d6788 give 0x63ecf5b1, BL at 0x636d678a. Non-usage paths: each handler calls BL 0x636d62c0 on [r4,#8] (0x636d64fa, 0x636d6666, 0x636d671a) and then, on a CBZ of r6 (0x636d6500, 0x636d666c, 0x636d6720), either calls a helper (BL 0x63c7e46a at 0x636d6548, 0x63c7e47a at 0x636d66b4, 0x63c7e44a at 0x636d6768, followed by BL 0x636d7b80) or, in the other branch, prints 0x63ecf512 (\"result : %x\", LDR/ADD at 0x636d652e/0x636d6532, 0x636d669a/0x636d669e, 0x636d674e/0x636d6752) with r1=[r6,#0x18] through 0x63c154f4 at 0x636d6534, 0x636d66a0, 0x636d6754. Not established: what fnum, remain and ss control (they look like display-field commands from the names only), what 0x63aba128, 0x636d62c0 and the other helpers do, the exact meaning of r0 and r6 (r0 is compared with 4 and 3, which looks like an argument count), the command table registering these handlers, and the callers.",
+        "state": "SPEC_READY",
+        "notes": "E7016: SPEC_READY. All three CLI command handlers 0x636d64d8/0x636d64da, 0x636d6644/0x636d6646, and 0x636d66f8/0x636d66fa (64/64 instructions each) replayed across invalid argc (-1 usage log), argc==3 direct setter, argc==4 non-osal (-1), and argc==4 'osal' UIPC sync send/free path with stub_hits == [].",
         "auto": {
           "domain": "9R"
         }
@@ -5638,8 +5638,8 @@
       {
         "page": "0xf4001000",
         "literal_loads": 1,
-        "state": "DECOMPILED",
-        "notes": "E7004: DECOMPILED. Base 0xf4001000 stored to [0x644d1a34] by pure leaf 0x639d35ec, and +0x004 written with 5 / 0 by pure leaves 0x639d36bc / 0x639d36d8 (all three replayed in Unicorn with zero synthesized returns); status-poll routine 0x639d36f4 (+0x000 == 0 via [0x644d1a40] + 0x1000) invokes OS sleep wrapper 0x639d35bc -> liro.ko service thunk 0x635dd420 (+0x1dc), keeping the page DECOMPILED until dynamic trace confirmation.",
+        "state": "SPEC_READY",
+        "notes": "E7016 (extending E7004): SPEC_READY. Linked 4-binary Unicorn replay (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko) executes status poller 0x639d36f4 (+0x000 == 0 via 0x639d35bc -> osal_snd_sync_direct 0x635dd420 on queue 0x910041) across both immediate-ready and busy-to-ready transitions with 100% instruction coverage and stub_hits == [], alongside the pure leaves 0x639d35ec, 0x639d36bc (+0x004 = 5), and 0x639d36d8 (+0x004 = 0).",
         "auto": {
           "domain": "9R"
         }
@@ -5647,8 +5647,8 @@
       {
         "page": "0xf4004000",
         "literal_loads": 3,
-        "state": "DECOMPILED",
-        "notes": "E7004: DECOMPILED. Bases 0xf4004000 / 0xf4004100 stored to [0x644d1a3c] / [0x644d1a38] by pure leaf 0x639d35ec; pure leaves 0x639d3728 (+0x00..+0x0c = 0x80000000), 0x639d377c (+0x00 = 0x40000000), 0x639d3798 (reads 0xf4004208 / 0xf4004200 via 0x63e2aa0c), and 0x639d37b0 (masked RMW + dsb sy on 0xf4004204) replayed in Unicorn with zero synthesized returns; channel-pollers 0x639d37cc / 0x639d382c (+0x20..+0x2c) call 0x639d35bc -> liro.ko service thunk 0x635dd420.",
+        "state": "SPEC_READY",
+        "notes": "E7016 (extending E7004): SPEC_READY. Linked 4-binary Unicorn replay executes both TBB channel pollers 0x639d37cc and 0x639d382c (+0x20..+0x2c via 0x639d35bc -> osal_snd_sync_direct 0x635dd420 and clear leaf 0x639d3574) across channels 0..3, out-of-range channel 4 (-1), busy-to-ready transition, and timeout (0x80001000) with 100% instruction coverage and stub_hits == [], completing 13/13 SPEC_READY MMIO coverage in S9R.",
         "auto": {
           "domain": "9R"
         }
@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 43883,
+    "unmapped": 43869,
     "located": 141,
-    "decompiled": 487,
-    "spec_ready": 12271,
+    "decompiled": 491,
+    "spec_ready": 12281,
     "entry_points": []
   },
   "notes": [
