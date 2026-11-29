@@ -628,6 +628,7 @@ records = [
   "E2289",
   "E2295",
   "E2296",
+  "E2297",
 ]
 
 [[entity]]
@@ -4471,6 +4472,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The scalar CalcCoring route computes both output triples and applies its ordered clamps. Two other mode families stop at their actual call boundaries."
 evidence = ["E2296"]
+
+[[claim]]
+id = "C528"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three local background-music routines convert a sample count to its byte length, describe up to two spans in an initialized ring and advance the sample cursor."
+evidence = ["E2297"]
 
 [[frontier]]
 id = "F01"
