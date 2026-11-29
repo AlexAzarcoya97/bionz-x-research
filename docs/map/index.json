@@ -2379,7 +2379,8 @@
         "C290",
         "C294",
         "C293",
-        "C295"
+        "C295",
+        "C296"
       ],
       "inactive_claims": [
         "R06",
@@ -16155,6 +16156,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2065": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C296",
+        "file": "2065-avcam-component-staging-and-gain-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20526,6 +20536,9 @@
       "qemu-a6400"
     ],
     "2064-avcam-macro-manual-focus-and-assist-preferences.md": [
+      "qemu-a6400"
+    ],
+    "2065-avcam-component-staging-and-gain-arithmetic.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

@@ -392,6 +392,7 @@ records = [
   "E2063",
   "E2062",
   "E2064",
+  "E2065",
 ]
 
 [[entity]]
@@ -2604,6 +2605,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The three original macro, AF to MF switching and manual focus assist checkers read separate saved words. Direct marker-one replay verifies their terminal formatted diagnostics."
 evidence = ["E2064"]
+
+[[claim]]
+id = "C296"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three stock routines implement halfword fan-out, rounded gain and conditional component-record stores. Two original callback-table entries lead to the measured routines. The owning imaging subsystem remains unidentified."
+evidence = ["E2065"]
 
 [[frontier]]
 id = "F01"
