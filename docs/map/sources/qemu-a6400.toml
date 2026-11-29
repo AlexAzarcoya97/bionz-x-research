@@ -656,6 +656,12 @@ records = [
   "E2314",
   "E2315",
   "E2317",
+  "E2731",
+  "E2732",
+  "E2733",
+  "E2734",
+  "E2735",
+  "E2736",
 ]
 
 [[entity]]
@@ -4639,6 +4645,46 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The EC tone-curve routine performs a forward lookup, log-domain adjustment and inverse lookup. An override restores the input in the result record while the return register retains the computed value."
 evidence = ["E2317"]
+id = "C1231"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Shard 9R tag DISCARDCTRL is replayed in 42 bounded Unicorn cases with no synthesized callee return, so it is SPEC_READY. Decision function 0x636791e0 returns 0 when byte +4 is zero, reports 'there is no yc pin' or 'discard ... not supported' through the typed logger 0x63d5ad58 (run to its suppression return) and returns 0, and otherwise returns a 0/1 result from 64-bit modulo or lcm-quotient comparisons; a zero divisor reaches a store to address 0 at 0x63c01de6 in a routine that never returns. The same record replays 48 ACTSENS_R_I cases as supporting evidence only; E2169 grades that tag and its grade is unchanged."
+evidence = ["E2731"]
+
+[[claim]]
+id = "C1232"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three shard 9R tags are replayed over their complete observed code in 296 bounded Unicorn cases. ENTRY and EXIT are 36 straight-line wrappers, 18 per tag, found by a whole-image reference scan. Each calls singleton getter 0x639d3d68, a category getter and a state-name table leaf, then typed logger 0x63d5ad58 with the tag format, and returns. MC_ASSERT 0x639d39b8 returns at once for nonzero r0 and otherwise logs format 0x63f49199 with lib_assert.cpp and line 0x13 before the same epilogue. The logger runs as original code through its gate at singleton+0x1908, as E0776 did for SFD_IN_A_SAMPLE, so all three tags are graded SPEC_READY."
+evidence = ["E2732"]
+
+[[claim]]
+id = "C1233"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three shard 9R tags are decompiled and replayed in 1,117 bounded Unicorn runs that match models of their outputs. SIG_STL 0x63762348 writes 21 position words through its last stack argument and logs next_pos < in_pos before any store. allocOutputArea 0x638bb9c8 rounds a size to the object's alignment, logs an oversize before any store, and fills one of two placement forms and an RBHD ring header. The set7seg console handler 0x636d6850 prints its usage through the stub logger for argc other than 4 and otherwise calls set7seg table entry number-1 for numbers 1..10. Each tag is graded DECOMPILED because a few instructions after a real logger or 0x636d7b80 run only behind a constructed return."
+evidence = ["E2733"]
+
+[[claim]]
+id = "C1234"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three shard 9R tags are replayed over their complete observed code in 73 bounded Unicorn cases. Dispatcher 0x639f6108, the handler word of table entry cmdexe, converts three argument strings with the base-10 wrapper 0x63ab662c. Selectors 3, 7 and 8 pass the ddl_jpeg_estimation, ddl_jpeg_encode_syncFirst and ddl_jpeg_encode_sync Not Support formats to the stub log helper 0x63c154f4 with the third value in r1 and return 0. Unsigned selectors above 10 return 0 without a log. The conversion, its divide and overflow helpers and the stub log helper run as original code with no synthesized callee return, so the three tags are SPEC_READY."
+evidence = ["E2734"]
+
+[[claim]]
+id = "C1235"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The GENLOCK debug-console handlers are replayed as original code in 76 bounded cases. Eight message handlers print their [GENLOCK][DBG] name through the stub logger 0x63c154f4, build a request {code, word 1, word 2} plus 0xf4 copied stack bytes and reach the OSAL wrapper 0x635dd4ac with (0x02330662, &msg, 0x100, 1); gsstart and gsend run through return with preloaded singleton state and report Err 1 because the leaf 0x63c1557c accepts only request word 0x1003; gclkf is replayed to 0x63d87346. The sender and handler tails after the OSAL calls run only behind constructed OSAL returns, so the tags GENLOCK and DBG are graded DECOMPILED."
+evidence = ["E2735"]
+
+[[claim]]
+id = "C1236"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two av-cam tags are decompiled and replayed in 70 bounded Unicorn cases. SPI: flag-clear helper 0x63a5dcfc, request submit 0x63a5dd40, flag-set function 0x63a5de84 and task loop 0x63a5df40 use a two-entry channel table at 0x64559898 and two 32-byte slots at 0x6439f790; their entry paths are replayed to the first OSAL thunk call and their post-call paths only with constructed results. ASTRA: 0x638aa590 stores debug-switch bits 1..2 at object+0x580 and tail-calls the common logger 0x6393ff0c when bit 0 is set; the entry gate of 0x6392cfe4 calls the logger when bit 4 is set and then sets object+0x63e, a store replayed only with a constructed logger return. ASTRA itself is graded DECOMPILED by E2281; these ASTRA cases are supporting evidence."
+evidence = ["E2736", "E2281"]
 
 [[frontier]]
 id = "F01"

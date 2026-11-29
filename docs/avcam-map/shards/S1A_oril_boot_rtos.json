@@ -40,8 +40,8 @@
       {
         "tag": "DBG",
         "strings": 19,
-        "state": "LOCATED",
-        "notes": "[GENLOCK][DBG] console strings of the GENLOCK command family (E1825, E1830)",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The 19 [GENLOCK][DBG] strings 0x63ea3748..0x63ea39c3 are loaded at 29 PIC sites, all inside the GENLOCK console handlers 0x63634860..0x63634d38 and the sender 0x636349bc (e.g. 0x63ea384d set_status at ADD 0x63634a2e in gsts 0x63634a24; 0x63ea3773 \"Err : %x\" at nine sites; 0x63ea37fe/0x63ea3827 OSAL error reports at 0x636349da/0x63634a08). No other reference was found by a whole-image add-pc/ldr-literal pair scan (31 hits in 0x63ea3740..0x63ea3b90: the 29 sites, 0x636349a0 -> 0x63ea37f6 \"genlock\", the console name passed to 0x63633a90, and 0x636de6c8 -> 0x63ea3b52 \"send\", a substring of the short name gsend), an aligned data-word scan of the whole image and a MOVW/MOVT pair scan. The E2735 replay (76 cases, stub logger 0x63c154f4 run as original code) prints 16 of the strings as original code; \"Err : %x\" and the two sender error reports print only behind constructed OSAL returns, so the grade is DECOMPILED like GENLOCK. Domain note: every DBG string is a report of the GENLOCK console (shard 2B tag GENLOCK); the tag stays in shard 1A. Located by E1830 (section 3.6) and E1825; replayed in E2735. Not established: the receiver of the GENLOCK messages, gclkf beyond 0x63d87346 and any camera-side effect.",
         "auto": {
           "domain": "1A"
         }
