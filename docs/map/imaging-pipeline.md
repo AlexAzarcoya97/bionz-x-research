@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 106 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 109 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -95,6 +95,8 @@ Current knowledge:
 - **C47** `OFFLINE` Three routines compose calibrated gains, rescale a four-factor product, and apply selected scalar or curve adjustments. All 600 bounded cases returned through the original code. ([E1865](../evidence/1865-avcam-yc-apgain-composition.md))
 - **C52** `OFFLINE` Two YC routines select table values and write calibrated byte outputs. The 2,016 original returns check table operands and ordered writes, including the branch that preserves its first destination. ([E1870](../evidence/1870-avcam-yc-interpolated-byte-outputs.md))
 - **C55** `OFFLINE` Original imaging callers establish five numeric routines for rounded division, one- and two-stage interpolation, and a histogram recurrence. The comparison includes wrap and negative divisor cases. ([E1873](../evidence/1873-avcam-yc-rounding-and-yknee-recurrence.md))
+- **C57** `OFFLINE` Two original routines convert signed calibration rows into 15-bit outputs and compute a bounded lens-shading gain. The 279 native returns include zero filling and all five observed gain levels. ([E1875](../evidence/1875-avcam-yc-coefficient-banks-and-shading-gain.md))
+- **C59** `OFFLINE` A bounded original movie YC path constructs its two byte ordinates, interpolates for selectors 3 and 4 and writes a word and a halfword. The 178 cases stop immediately after the output writes. ([E1877](../evidence/1877-avcam-movie-yc-two-knot-coefficient.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -233,6 +235,7 @@ Aliases: `ModuleMath rectangle alignment`
 Current knowledge:
 
 - **C53** `OFFLINE` Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records. ([E1871](../evidence/1871-avcam-aligned-rectangle-records.md))
+- **C58** `OFFLINE` Two methods copy a 24-byte rectangle and widen three halfwords into output words. Their exact read traces distinguish the source fields used in each layout across 48 native returns. ([E1876](../evidence/1876-avcam-copy-rectangle-extent-fields.md))
 
 ### <a id="img-fc-score"></a>FC face-score normalization
 
@@ -346,7 +349,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (106 files)
+## Record index (109 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -457,4 +460,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1872](../evidence/1872-avcam-fc-exif-face-score-returns.md) |  | Returned FC scores and their EXIF byte fields |  | The ILCE-6400 v2.00 input is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index supplies all five incoming edges and the source-string |
 | [E1873](../evidence/1873-avcam-yc-rounding-and-yknee-recurrence.md) |  | YC rounding, interpolation and YKNEE accumulation |  | The corrected 58,144-row index includes six distinct S9R prologues. / 5.0.7 and a corrected first-party index, run from the repository root |
 | [E1874](../evidence/1874-avcam-still-split-rectangle-records.md) |  | Still-image split rectangle records |  | The source is the 16,674,456-byte ILCE-6400 v2.00 ORIL at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index contains the following unique S9R entries. Each / Run with Python and Unicorn 2.1.4. The independent membership script uses the corrected index with xrefs and accepts optional ledger paths after the database. |
+| [E1875](../evidence/1875-avcam-yc-coefficient-banks-and-shading-gain.md) |  | YC coefficient banks and lens-shading gain |  | The two exact prologue rows belong to S9R in the corrected / The membership check pins the original image and corrected index |
+| [E1876](../evidence/1876-avcam-copy-rectangle-extent-fields.md) |  | Rectangle copy and rotated-copy extent fields |  | The packaged ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index used here has SHA-256 `c441291adff179 / Use Python and Unicorn 2.1.4. Run the independent membership check from the repository root with a corrected image-matched SQLite index with xrefs. Pass any additional prior ledger paths after the database. |
+| [E1877](../evidence/1877-avcam-movie-yc-two-knot-coefficient.md) |  | Movie YC two-knot coefficient and output fields |  | Use Unicorn 2.1.4, Capstone 5.0.7 and the corrected index for the stock image. Save the two Python blocks below as `verify.py` and `membership.py`. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
