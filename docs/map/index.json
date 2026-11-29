@@ -762,7 +762,8 @@
         "C146",
         "C227",
         "C231",
-        "C233"
+        "C233",
+        "C244"
       ],
       "inactive_claims": []
     },
@@ -809,7 +810,8 @@
         "C221",
         "C236",
         "C238",
-        "C242"
+        "C242",
+        "C246"
       ],
       "inactive_claims": []
     },
@@ -891,7 +893,8 @@
         "C214",
         "C219",
         "C239",
-        "C243"
+        "C243",
+        "C245"
       ],
       "inactive_claims": []
     },
@@ -2488,7 +2491,10 @@
         "C357",
         "C361",
         "C358",
-        "C359"
+        "C359",
+        "C362",
+        "C363",
+        "C364"
       ],
       "inactive_claims": [
         "R06",
@@ -17066,6 +17072,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2131": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C244",
+        "file": "2131-avcam-color-parameter-publication-and-signed-minimum.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C362",
+        "file": "2131-avcam-color-parameter-publication-and-signed-minimum.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2132": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C245",
+        "file": "2132-avcam-geometry-record-comparison-ratio-and-class-tests.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C363",
+        "file": "2132-avcam-geometry-record-comparison-ratio-and-class-tests.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2133": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C246",
+        "file": "2133-avcam-metering-source-selection-and-log-bias.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C364",
+        "file": "2133-avcam-metering-source-selection-and-log-bias.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21653,6 +21707,18 @@
       "qemu-a6400"
     ],
     "2130-avcam-centered-rectangle-and-composition-arithmetic.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2131-avcam-color-parameter-publication-and-signed-minimum.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2132-avcam-geometry-record-comparison-ratio-and-class-tests.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2133-avcam-metering-source-selection-and-log-bias.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

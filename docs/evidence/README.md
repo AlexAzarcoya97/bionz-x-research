@@ -373,6 +373,9 @@ snapshot or its recorded test count.
 | [E2128](2128-avcam-native-spica-zoom-and-noise-report-text.md) | 2026-11-29 | Native text of the SPICA tap, zoom and noise reports |
 | [E2129](2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md) | 2026-11-29 | EC SRP exposure ratio and reference selection |
 | [E2130](2130-avcam-centered-rectangle-and-composition-arithmetic.md) | 2026-11-29 | Photographic rectangle preparation and composition |
+| [E2131](2131-avcam-color-parameter-publication-and-signed-minimum.md) | 2026-11-29 | Color parameter publication and signed minimum |
+| [E2132](2132-avcam-geometry-record-comparison-ratio-and-class-tests.md) | 2026-11-29 | Photographic geometry record comparisons and ratio |
+| [E2133](2133-avcam-metering-source-selection-and-log-bias.md) | 2026-11-29 | EC SRP metering source selection and log bias |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

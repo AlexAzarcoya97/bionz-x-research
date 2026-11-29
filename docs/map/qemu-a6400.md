@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 468 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 471 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -494,6 +494,9 @@ Current knowledge:
 - **C361** `OFFLINE` The original picture-record path computes a centered rectangle and composes two six-halfword rectangle records. The local helpers preserve the measured integer rounding rules. ([E2130](../evidence/2130-avcam-centered-rectangle-and-composition-arithmetic.md))
 - **C358** `OFFLINE` The APS-C and frame-size checkers each render both their primary setting and a derived crop diagnostic at the first native output boundary. The cache producer and the continuation beyond the primary report remain open. ([E2127](../evidence/2127-avcam-apsc-frame-size-and-crop-first-reports.md))
 - **C359** `OFFLINE` The original SPICA tap and noise reports format finite floating-point values to six decimal places. The noise text distinguishes binary32 multiplication before widening, and both reports preserve the signed pair. ([E2128](../evidence/2128-avcam-native-spica-zoom-and-noise-report-text.md))
+- **C362** `OFFLINE` The stock color path publishes seven coefficients and a separate mode byte. Two original calls use a signed 64-bit minimum to bound a coefficient intermediate. ([E2131](../evidence/2131-avcam-color-parameter-publication-and-signed-minimum.md))
+- **C363** `OFFLINE` A rectangle composition caller compares its input records. Three other original functions supply a table-based ratio and two class predicates to the focal and geometry caller. ([E2132](../evidence/2132-avcam-geometry-record-comparison-ratio-and-class-tests.md))
+- **C364** `OFFLINE` An original metering function selects four sources. Both calculated routes use stock logarithm tables, while two fallback routes preserve a full word. ([E2133](../evidence/2133-avcam-metering-source-selection-and-log-bias.md))
 
 Do not rely on:
 
@@ -515,7 +518,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (468 files)
+## Record index (471 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -989,3 +992,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2128](../evidence/2128-avcam-native-spica-zoom-and-noise-report-text.md) |  | Native text of the SPICA tap, zoom and noise reports |  | The corrected stock index contains two tagged strings for Zoom and one for Vol. The noise format contains both tags. Its automatic function-to-string index misses both addresses. The membership check resolves the origina / Save the scripts together and use Python with assertions enabled, Unicorn 2.1.4 and Capstone 5.0.7. Run from the repository root with the corrected stock index and the two independently extracted inputs. The two receipts |
 | [E2129](../evidence/2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md) |  | EC SRP exposure ratio and reference selection |  | Private fixture records preserve the packaged pointer slot identities. The test admits numerical halfword codes, byte-sized reference settings and distinct private pages, with fixture controls and signed request values n / Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET` and run from the repository root with the two original ILCE-6400 v2.00 file extractions and corrected image-matched SQLite index. Membership defau |
 | [E2130](../evidence/2130-avcam-centered-rectangle-and-composition-arithmetic.md) |  | Photographic rectangle preparation and composition |  | Use Capstone and Unicorn, the corrected av-cam SQLite index, and two independent local extractions of the 16,674,456-byte ILCE-6400 v2.00 ORIL image at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297 |
+| [E2131](../evidence/2131-avcam-color-parameter-publication-and-signed-minimum.md) |  | Color parameter publication and signed minimum |  | The corrected 58,144-function index for the pinned ILCE-6400 v2.00 image identifies these exact S9R Thumb starts. All three move from UNMAPPED to SPEC_READY for the bounded local data contracts below. / Use Capstone and Unicorn, the corrected SQLite index, and two local original stock extractions at base `0x635c6000`. Each image is 16,674,456 bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba3912 |
+| [E2132](../evidence/2132-avcam-geometry-record-comparison-ratio-and-class-tests.md) |  | Photographic geometry record comparisons and ratio |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET` and run from the repository root with the two independently extracted ILCE-6400 v2.00 files and corrected image-matched av-cam SQLite index. Membe |
+| [E2133](../evidence/2133-avcam-metering-source-selection-and-log-bias.md) |  | EC SRP metering source selection and log bias |  | The corrected index assigns the exact 84-byte Thumb start `0x63bbf7f4` to S9R. Original BL `0x63bbd21c` belongs to the 2,392-byte EC SRP imaging caller `0x63bbd08c` identified by E1938 and E2129. The caller's instruction |
