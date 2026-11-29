@@ -99,6 +99,8 @@ records = [
   "E0739",
   "E0741",
   "E0757:dfe",
+  "E5000",
+  "E5001",
   "E9105",
   "E1888",
   "E1890",
@@ -365,6 +367,40 @@ records = [
   "E2308",
   "E2309",
   "E2310",
+  "E2311",
+  "E2312",
+  "E2314",
+  "E2315",
+  "E2317",
+  "E2318",
+  "E2319",
+  "E2321",
+  "E2322",
+  "E2323",
+  "E2324",
+  "E2325",
+  "E2326",
+  "E2327",
+  "E2328",
+  "E2329",
+  "E2330",
+  "E2331",
+  "E2332",
+  "E2333",
+  "E2334",
+  "E2335",
+  "E2336",
+  "E2337",
+  "E2338",
+  "E2339",
+  "E2340",
+  "E2341",
+  "E2342",
+  "E2343",
+  "E2344",
+  "E2345",
+  "E2346",
+  "E2347",
 ]
 
 [[entity]]
@@ -2835,6 +2871,244 @@ status = "verified-offline"
 text = "The color-matrix preparation copies nine matrix halfwords and computes three capped reciprocal gains. Selector one replaces the computed gains and their three input values with fixed values."
 evidence = ["E2310"]
 
+[[claim]]
+id = "C431"
+entities = ["img.contrast-af"]
+status = "verified-offline"
+text = "Two contrast-autofocus routines select a direction from a signed sample and add two observation words from the active measurement record."
+evidence = ["E2311"]
+
+[[claim]]
+id = "C432"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The white-balance calculation combines two weighted sample pairs with a four-lane history and reduces the result to output bytes."
+evidence = ["E2312"]
+
+[[claim]]
+id = "C433"
+entities = ["img.contrast-af"]
+status = "verified-offline"
+text = "Two movie autofocus methods compare a numeric observation with an age-dependent margin. Their shared reducer applies up to two separately rounded three-quarter steps."
+evidence = ["E2314"]
+
+[[claim]]
+id = "C434"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Paired color and scalar white-balance histories insert new Q16 samples and divide by the byte-width weight total. When that total wraps to zero, the original inserted head is retained."
+evidence = ["E2315"]
+
+[[claim]]
+id = "C435"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The EC tone-curve routine performs a forward lookup, log-domain adjustment and inverse lookup. An override restores the input in the result record while the return register retains the computed value."
+evidence = ["E2317"]
+
+[[claim]]
+id = "C436"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Gamma preparation copies two 28-knot arrays and transfers typed fields. A separate native continuation selects four gamma values from the stock tables in mode three."
+evidence = ["E2318"]
+
+[[claim]]
+id = "C437"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The axis endpoint comparison uses both full-width intermediate values before the second halfword store. The packed extent helper calculates geometry for scale selectors two and four."
+evidence = ["E2319"]
+
+[[claim]]
+id = "C438"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The optical fit combines a base coordinate with a signed halfword from a second sample history. Its sample loop tests the result against strict signed bounds."
+evidence = ["E2321"]
+
+[[claim]]
+id = "C439"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original crop calculation selects a five-bit mask from a full-word control and stores it in the private work record."
+evidence = ["E2322"]
+
+[[claim]]
+id = "C440"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The image geometry routine prepares a 12-byte record from two halfword extents. Its child reads the first two halfwords before its next call."
+evidence = ["E2323"]
+
+[[claim]]
+id = "C441"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The YC SYNC coring routine sums four calibrated interpolations per lane. In both tested modes it stores the low halfword of each sum and returns the full second sum."
+evidence = ["E2324"]
+
+[[claim]]
+id = "C442"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The optical sample histories retain the latest 60 coordinate and reciprocal pairs across rollover. The original paired append attempts both updates and returns the reciprocal writer\u2019s status."
+evidence = ["E2325"]
+
+[[claim]]
+id = "C443"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original CAP coring mode-five path combines calibrated halfword interpolations, then the original caller clamps the published outputs."
+evidence = ["E2326"]
+
+[[claim]]
+id = "C444"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Two original split-image methods share a local builder that assembles geometry records and initializes the strip fields."
+evidence = ["E2327"]
+
+[[claim]]
+id = "C445"
+entities = ["img.yknee"]
+status = "verified-offline"
+text = "Three original YKNEE modes publish a constant pair, a preset pair, or the calculated histogram and derived-knee pair."
+evidence = ["E2328"]
+
+[[claim]]
+id = "C446"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The optical fit checks the sample ordinal, fits a quadratic to three prepared samples, and clamps the selected coordinate to the sampled interval."
+evidence = ["E2329"]
+
+[[claim]]
+id = "C447"
+entities = ["img.yknee"]
+status = "verified-offline"
+text = "The original YKNEE style owner selects a calibration bank, applies optional bin shifts and publishes its fixed, manual or calculated pair."
+evidence = ["E2330"]
+
+[[claim]]
+id = "C448"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC CAP coring routes select source calibration fields and apply the documented local interpolation and adjustment."
+evidence = ["E2331"]
+
+[[claim]]
+id = "C449"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The shared split-image routine prepares a private strip work record under an exact full-word selector and verifies the separate native quiet returns."
+evidence = ["E2332"]
+
+[[claim]]
+id = "C450"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The optical fit routines verify source priority, selection of history lanes and the documented numerical peak cases."
+evidence = ["E2333"]
+
+[[claim]]
+id = "C451"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original CAP coring routine completes the remaining ordinary source calibration routes and publishes their verified local numerical outputs."
+evidence = ["E2334"]
+
+[[claim]]
+id = "C452"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "Original YDET helpers select the extent shift, align the width and place its origin in ordinary software records before device logic."
+evidence = ["E2335"]
+
+[[claim]]
+id = "C453"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "Three original numerical routines compute capture exposure corrections and calibration outputs with the stock logarithm."
+evidence = ["E2336"]
+
+[[claim]]
+id = "C454"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The original EC worker conditionally upper-clamps a seven-by-nine exposure coefficient grid."
+evidence = ["E2337"]
+
+[[claim]]
+id = "C455"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "Two original YDET software windows publish aligned area or dual-window shifts before later consumers."
+evidence = ["E2338"]
+
+[[claim]]
+id = "C456"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC numerical route scales gains and publishes narrowed coefficients."
+evidence = ["E2339"]
+
+[[claim]]
+id = "C457"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "The original local frame-count helper scales the count and conditionally updates the retained unsigned minimum."
+evidence = ["E2340"]
+
+[[claim]]
+id = "C458"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC routine computes and publishes two local square-root scaling results."
+evidence = ["E2341"]
+
+[[claim]]
+id = "C459"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "The original still-picture helper clears its private span and publishes the unchanged two-word count."
+evidence = ["E2342"]
+
+[[claim]]
+id = "C460"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Given a prepared width and height, one original still-image route copies both dimensions. The other enforces minimum margins and rounds the width up to 32."
+evidence = ["E2343"]
+
+[[claim]]
+id = "C461"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "The original OUTPUT V entry selects two distinct rate values and publishes a negated cache-count quotient."
+evidence = ["E2344"]
+
+[[claim]]
+id = "C462"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC CNR route computes the local numerical zero-knot calibration curve."
+evidence = ["E2345"]
+
+[[claim]]
+id = "C463"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original still-image extent routine verifies its local table and record selection paths."
+evidence = ["E2346"]
+
+[[claim]]
+id = "C464"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Nine panorama stitch errors report the supplied status and two print a fixed code. The success report follows eleven geometry writes."
+evidence = ["E2347"]
+
 [[frontier]]
 id = "F01"
 title = "From RCRAW enable to an actual RAW/high-bit-depth recording"
@@ -2929,4 +3203,27 @@ title = "Shared prologue across RecStartXavcContent and RecStartAvcHdContent"
 effect = "In libmpr.so the XAVC S and AVCHD record-start routines begin with the identical 12 bytes f0b597b00e4605460aaf0620 (updater +0x2BCDD0 and +0x2B4F6C, captured +0x2BB9A4 and +0x2B3B24), so any 12-byte unique-pattern hook would install into both routines."
 rule = "Anchor AviSeqRec hooks on at least 16 bytes including the first bl displacement, or verify the resolved call site by the literal-pool operand before installing."
 evidence = ["E0795:a6400-libmpr"]
+
+[[entity]]
+id = "img.s2c-mif-and-pqd-overlay"
+kind = "process"
+name = "MIF0/MIF1 register pages (0xF3122000, 0xF3123000) and PQD 0xF3015E00 7-segment overlay"
+aliases = ["SetINSEL", "SetVirtualChannel", "SetMIFMode", "SetMIFDrive", "0xF3122000", "0xF3123000", "0xF3015E00"]
+summary = "Symmetric MIF0/MIF1 register writers (+0x000, +0x130, +0x138, +0x144, +0x148, +0x160), CamPig/IIF descriptor initializers, and the PQD 0xF3015E00..0xF3015E3F 7-segment glyph programmer."
+
+[[claim]]
+id = "C5000"
+entities = ["img.s2c-mif-and-pqd-overlay"]
+status = "verified-offline"
+text = "Whole-image literal and MOVW/MOVT scans of ILCE-6400 2.00 av-cam.bin prove that SetINSEL (0x6378af24), SetVirtualChannel (0x6378af4c), SetMIFMode (0x6378af74), and SetMIFDrive (0x6378afec) constitute the entire MIF0 (0xF3122000) and MIF1 (0xF3123000) register interface (+0x000, +0x130, +0x138, +0x144, +0x148, +0x160). Original-code Unicorn execution verifies all four MIF routines, four CamPig/IIF descriptor initializers (0x6375af74, 0x6375afb0, 0x6375afec, 0x6375c298), the PQD 0xF3015E00 7-segment LUT packer (0x63afa39c, 0x63afa454), and six S2C parameter checkers (0x63bd9e04..0x63bd9ea0, 0x63bda4c4, 0x63bda510) at 100% instruction coverage with zero synthesized callee returns."
+evidence = ["E5000"]
+
+[[claim]]
+id = "C5001"
+entities = ["img.s2c-mif-and-pqd-overlay", "img.ydet-histogram"]
+status = "verified-offline"
+text = "The master AIF channel table at 0x63e2374c (GOT[0x645ab0bc]) maps channels 0..5 to AIF0 (0xF3002000, R0..W2 at +0x200..+0x480) and channels 6..11 to AIF1 (0xF3102000, R0..W2 at +0x200..+0x480). Original-code Unicorn replay of all 20 accessors in 0x639af9dc..0x639afe4a reproduces the live physical camera MSC and Live View words in E2291 (0x400 = 0x00000802 / 0x00010802, mode-3 +0x20 = 0xff000000, Live View run bit 31 = 0x80000000), while Ydet writers 0x63cc7f76..0x63cc7f9c, dual-instance snapshotter 0x63bb54c4..0x63bb5594, and [TRK] ring-full original logger 0x63763eb4 verify PQD0/PQD1 (0xF3015000, 0xF3115000) and nine additional S2C functions at 100% instruction coverage."
+evidence = ["E5001", "E2291"]
+
+
 

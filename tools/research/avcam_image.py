@@ -35,8 +35,10 @@ from pathlib import Path
 import re
 import struct
 
-from capstone import CS_ARCH_ARM, CS_MODE_THUMB, Cs
+from capstone import CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB, Cs
 from capstone.arm import (
+    ARM_CC_AL,
+    ARM_CC_INVALID,
     ARM_GRP_CALL,
     ARM_GRP_JUMP,
     ARM_INS_LDR,
@@ -44,6 +46,11 @@ from capstone.arm import (
     ARM_OP_MEM,
     ARM_OP_REG,
     ARM_REG_PC,
+    ARM_REG_R0,
+    ARM_REG_R1,
+    ARM_REG_R2,
+    ARM_REG_R3,
+    ARM_REG_SP,
 )
 
 #: Mapping base used by every body observed so far (E0521, E0644, av_command_table).
@@ -455,16 +462,17 @@ def scan_image(data: bytes, path: Path = Path("av-cam.bin")) -> ImageIndex:
             literals.append(Literal(caller, value))
 
     refs: set[tuple[int, int]] = set()
-    mmio: set[tuple[int, int]] = set()
+    mmio_candidates: set[int] = set()
     for literal in literals:
         value = literal.value
-        if 0xF0000000 <= value <= 0xFFFFFFFF:
-            mmio.add((literal.function_va, value))
+        if 0xF0000000 <= value <= 0xFEFFFFFF:
+            mmio_candidates.add(literal.function_va)
         index = bisect.bisect_right(string_starts, value) - 1
         if index >= 0:
             rec = strings[index]
             if rec.va <= value < rec.end_va:
                 refs.add((literal.function_va, rec.va))
+    mmio = _collect_mmio_refs(data, functions, mmio_candidates, header.base)
 
     try:  # imported as tools.research.avcam_image
         from tools.research import avcam_xrefs
@@ -536,6 +544,497 @@ def _ranges(ordered, code_regions: tuple[Region, ...]) -> list[FunctionRec]:
             end = region.end_va
         functions.append(FunctionRec(addr, end - addr, region.kind, origins))
     return functions
+
+
+_ARG_REGS = (ARM_REG_R0, ARM_REG_R1, ARM_REG_R2, ARM_REG_R3)
+_COPROC_PREFIXES = ("ldc", "stc", "cdp", "mcr", "mrc", "vtbl")
+
+
+def _written_regs(ins) -> set[int]:
+    try:
+        _reads, writes = ins.regs_access()
+        return set(writes)
+    except Exception:
+        return set(ins.regs_write)
+
+
+def _mem_ptr_regs(op) -> tuple[int, ...]:
+    """Registers acting as an unscaled pointer in ``[base]`` or ``[base, index]``."""
+    out: list[int] = []
+    if op.mem.base != 0 and op.mem.base != ARM_REG_PC:
+        out.append(op.mem.base)
+    if op.mem.index != 0 and op.mem.index != ARM_REG_PC and op.shift.value == 0:
+        out.append(op.mem.index)
+    return tuple(out)
+
+
+def _collect_mmio_refs(
+    data: bytes,
+    functions: list[FunctionRec],
+    candidate_vas: set[int],
+    base: int,
+) -> set[tuple[int, int]]:
+    """Return verified ``(function_va, address)`` MMIO references (E4000).
+
+    Excludes Phase-0 linear-sweep false positives and scalar constants via two
+    gates:
+
+    1. **In-extent code/pool separation:** per-function Thumb disassembly skips
+       bytes inside 4-byte literal-pool words and ``tbb``/``tbh`` jump tables,
+       and requires each ``LDR Rd,[pc,#imm]`` literal target to lie within the
+       owning function's extent (allowing up to 8 bytes of pre-``push`` setup
+       before the immediately following function) and outside decoded code
+       bytes. This eliminates ``bl.w`` (``0xF7FFxxxx`` / ``0xF8xxxxxx``),
+       ``mov.w`` (``0xF44Fxxxx``), and adjacent-function pool/code overlaps.
+    2. **Memory-dereference / peripheral-base use:** a loaded ``0xF0000000..``
+       word counts as an MMIO reference only when the register (tracked across
+       moves, ``add``/``sub`` offsets, stack spill/reload slots, intra-function
+       branches, and loop back-edges) is:
+       - dereferenced as an unscaled memory pointer,
+       - passed in ``r0..r3`` to a direct callee or tail target (including
+         Thumb-to-ARM ``bx pc`` veneers) that dereferences that argument or
+         stores a word-aligned address into ``[this, #off]``,
+       - stored as a 256-byte-aligned peripheral base into a non-stack,
+         non-MMIO RAM object/global slot, or
+       - compared as a 256-byte-aligned loop end-pointer against an active
+         memory-base pointer register.
+    """
+    if not candidate_vas:
+        return set()
+
+    func_size_map = {f.va: f.size for f in functions}
+    func_idx_by_va = {f.va: idx for idx, f in enumerate(functions)}
+    expanded: set[int] = set()
+    for fva in candidate_vas:
+        idx = func_idx_by_va.get(fva)
+        if idx is None:
+            continue
+        for k in (idx - 1, idx, idx + 1):
+            if 0 <= k < len(functions):
+                expanded.add(k)
+
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+    md.detail = True
+    md.skipdata = True
+    md_arm = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+    md_arm.detail = True
+
+    pool_bytes: set[int] = set()
+    jt_bytes: set[int] = set()
+    fn_insns: dict[int, list] = {}
+
+    for idx in sorted(expanded):
+        func = functions[idx]
+        fva = func.va
+        fend = fva + func.size
+        next_end = (
+            functions[idx + 1].va + functions[idx + 1].size
+            if idx + 1 < len(functions)
+            else fend
+        )
+        ins_list = list(md.disasm(data[fva - base:fend - base], fva))
+        fn_insns[idx] = ins_list
+        last_cmp: int | None = None
+        for ins in ins_list:
+            if ins.id == 0:
+                continue
+            if ins.address in pool_bytes or (ins.address + 1) in pool_bytes or ins.address in jt_bytes:
+                last_cmp = None
+                continue
+            if ins.mnemonic in ("cmp", "cmp.w") and len(ins.operands) == 2 and ins.operands[1].type == ARM_OP_IMM:
+                last_cmp = ins.operands[1].imm
+            elif ins.mnemonic in ("tbb", "tbh"):
+                entries = (last_cmp + 1) if (last_cmp is not None and 0 <= last_cmp <= 256) else 2
+                stride = 1 if ins.mnemonic == "tbb" else 2
+                t_start = ins.address + 4
+                t_end = t_start + ((entries * stride + 1) & ~1)
+                for b in range(t_start, t_end):
+                    jt_bytes.add(b)
+                last_cmp = None
+            elif ins.mnemonic.startswith(("ldr", "vldr")):
+                for op in ins.operands:
+                    if op.type == ARM_OP_MEM and op.mem.base == ARM_REG_PC:
+                        target = ((ins.address + 4) & ~3) + op.mem.disp
+                        max_end = next_end if ins.address >= fend - 8 else fend
+                        if fva <= target <= max_end - 4:
+                            for b in range(target, target + 4):
+                                pool_bytes.add(b)
+                        break
+
+    code_bytes: set[int] = set()
+    fn_writes: dict[int, set[int]] = {}
+    for idx, ins_list in fn_insns.items():
+        for ins in ins_list:
+            if ins.id == 0:
+                continue
+            if ins.address in pool_bytes or (ins.address + 1) in pool_bytes or ins.address in jt_bytes:
+                continue
+            fn_writes[ins.address] = _written_regs(ins)
+            for b in range(ins.address, ins.address + ins.size):
+                code_bytes.add(b)
+
+    callee_cache: dict[tuple[int, int, bool], tuple[set[int], set[int], bool]] = {}
+
+    def analyze_callee(cva: int, depth: int = 0, arm_mode: bool = False) -> tuple[set[int], set[int], bool]:
+        key = (cva, depth, arm_mode)
+        if key in callee_cache:
+            return callee_cache[key]
+        off = cva - base
+        if depth > 2 or not (0 <= off <= len(data) - 4):
+            return set(), set(), False
+        callee_cache[key] = (set(), set(), False)
+        fsz = func_size_map.get(cva, 0xC0)
+        c_end = cva + min(max(fsz, 0xC0), 0x180)
+        limit = min(len(data), c_end - base)
+
+        dis = md_arm if arm_mode else md
+        insns = list(dis.disasm(data[off:limit], cva))
+        if not arm_mode and insns and insns[0].mnemonic == "bx" and insns[0].op_str == "pc":
+            res = analyze_callee((cva + 4) & ~3, depth, arm_mode=True)
+            callee_cache[key] = res
+            return res
+
+        local_pool: set[int] = set()
+        local_writes: dict[int, set[int]] = {}
+        for ins in insns:
+            if ins.id == 0 or ins.address in local_pool or (ins.address + 1) in local_pool:
+                continue
+            local_writes[ins.address] = _written_regs(ins)
+            for op in ins.operands:
+                if op.type == ARM_OP_MEM and op.mem.base == ARM_REG_PC:
+                    pc_base = (ins.address + 8) if arm_mode else ((ins.address + 4) & ~3)
+                    target = pc_base + op.mem.disp
+                    for b in range(target, target + 4):
+                        local_pool.add(b)
+
+        derefed: set[int] = set()
+        stored_to_this: set[int] = set()
+        returns_r0 = False
+        branch_in: dict[int, dict[int, set[int]]] = {}
+
+        for _pass in range(3):
+            taint: dict[int, set[int]] = {r: {r} for r in _ARG_REGS}
+            this_regs: set[int] = {ARM_REG_R0}
+            for ins in insns:
+                if ins.id == 0 or ins.address in local_pool or (ins.address + 1) in local_pool:
+                    continue
+                if ins.address in branch_in:
+                    for r, s in branch_in[ins.address].items():
+                        taint.setdefault(r, set()).update(s)
+                uncond = ins.cc in (ARM_CC_INVALID, ARM_CC_AL)
+
+                if not ins.mnemonic.startswith(_COPROC_PREFIXES):
+                    for op in ins.operands:
+                        if op.type == ARM_OP_MEM:
+                            for pr in _mem_ptr_regs(op):
+                                if pr in taint:
+                                    derefed.update(taint[pr])
+                    if ins.mnemonic.startswith("str") and len(ins.operands) >= 2:
+                        rt = ins.operands[0]
+                        mem_op = ins.operands[1]
+                        if (rt.type == ARM_OP_REG and rt.reg in taint
+                                and mem_op.type == ARM_OP_MEM and mem_op.mem.base in this_regs):
+                            for orig_r in taint[rt.reg]:
+                                if orig_r != ARM_REG_R0:
+                                    stored_to_this.add(orig_r)
+
+                if ARM_GRP_CALL in ins.groups or (
+                    ins.mnemonic.startswith(("b", "cbz", "cbnz"))
+                    and not ins.mnemonic.startswith(("bx", "bic", "bfc", "bfi"))
+                ):
+                    target_imm = None
+                    for op in ins.operands:
+                        if op.type == ARM_OP_IMM:
+                            target_imm = op.imm
+                    if ARM_GRP_CALL in ins.groups:
+                        saved_r0 = set(taint.get(ARM_REG_R0, ()))
+                        sub_ret_r0 = False
+                        callee_arm = (not arm_mode) if ins.mnemonic.startswith("blx") else arm_mode
+                        if (target_imm is not None and (callee_arm or not (target_imm & 1))
+                                and any(r in taint for r in _ARG_REGS)):
+                            sub_d, sub_s, sub_ret_r0 = analyze_callee(target_imm, depth + 1, arm_mode=callee_arm)
+                            for r in sub_d:
+                                if r in taint:
+                                    derefed.update(taint[r])
+                            for r in sub_s:
+                                if r in taint:
+                                    stored_to_this.update(taint[r])
+                        for r in (ARM_REG_R0, ARM_REG_R1, ARM_REG_R2, ARM_REG_R3, 12):
+                            taint.pop(r, None)
+                            this_regs.discard(r)
+                        if sub_ret_r0 and saved_r0:
+                            taint[ARM_REG_R0] = saved_r0
+                        continue
+                    if target_imm is not None:
+                        if cva <= target_imm < c_end:
+                            snap = branch_in.setdefault(target_imm, {})
+                            for r, s in taint.items():
+                                snap.setdefault(r, set()).update(s)
+                            if uncond and ins.mnemonic in ("b", "b.w"):
+                                taint.clear()
+                            continue
+                        if uncond and ins.mnemonic in ("b", "b.w") and (arm_mode or not (target_imm & 1)):
+                            if any(r in taint for r in _ARG_REGS):
+                                sub_d, sub_s, sub_ret_r0 = analyze_callee(target_imm, depth + 1, arm_mode=arm_mode)
+                                for r in sub_d:
+                                    if r in taint:
+                                        derefed.update(taint[r])
+                                for r in sub_s:
+                                    if r in taint:
+                                        stored_to_this.update(taint[r])
+                                if sub_ret_r0 and ARM_REG_R0 in taint.get(ARM_REG_R0, ()):
+                                    returns_r0 = True
+                            taint.clear()
+                            continue
+
+                if (ins.mnemonic.startswith("pop") and "pc" in ins.op_str) or ins.mnemonic == "bx":
+                    if ARM_REG_R0 in taint.get(ARM_REG_R0, ()):
+                        returns_r0 = True
+                    if uncond:
+                        taint.clear()
+                    continue
+
+                writes = local_writes[ins.address]
+                prop = False
+                if ins.mnemonic.startswith(("mov", "add", "sub")) and len(ins.operands) >= 2:
+                    dst = ins.operands[0]
+                    src = ins.operands[1]
+                    if dst.type == ARM_OP_REG and src.type == ARM_OP_REG:
+                        ok_op3 = ins.mnemonic.startswith("mov") or (
+                            len(ins.operands) == 3 and ins.operands[2].type in (ARM_OP_IMM, ARM_OP_REG)
+                        )
+                        if ok_op3:
+                            new_t = set(taint.get(src.reg, ()))
+                            is_this = src.reg in this_regs
+                            if uncond:
+                                for w in writes:
+                                    taint.pop(w, None)
+                                    this_regs.discard(w)
+                            if new_t:
+                                taint.setdefault(dst.reg, set()).update(new_t)
+                            if is_this:
+                                this_regs.add(dst.reg)
+                            prop = True
+                if not prop and uncond:
+                    for w in writes:
+                        taint.pop(w, None)
+                        this_regs.discard(w)
+
+        res = (derefed, stored_to_this, returns_r0)
+        callee_cache[key] = res
+        return res
+
+    verified_mmio: set[tuple[int, int]] = set()
+
+    for idx in sorted(expanded):
+        func = functions[idx]
+        if func.va not in candidate_vas and (idx == 0 or functions[idx - 1].va not in candidate_vas):
+            continue
+        fva = func.va
+        fsz = func.size
+        fend = fva + fsz
+        next_end = (
+            functions[idx + 1].va + functions[idx + 1].size
+            if idx + 1 < len(functions)
+            else fend
+        )
+        stream = list(fn_insns[idx])
+        has_tail_ldr = any(
+            ins.id == ARM_INS_LDR and ins.address >= fend - 8 and ins.address in code_bytes
+            for ins in stream
+        )
+        if has_tail_ldr and (idx + 1) in fn_insns:
+            stream = stream + list(fn_insns[idx + 1])
+        stream_end = next_end if (has_tail_ldr and (idx + 1) in fn_insns) else fend
+
+        mem_base_regs_in_fn: set[int] = set()
+        for ins in stream:
+            if ins.id != 0 and ins.address in code_bytes and not ins.mnemonic.startswith(_COPROC_PREFIXES):
+                for op in ins.operands:
+                    if op.type == ARM_OP_MEM and op.mem.base not in (0, ARM_REG_PC, ARM_REG_SP):
+                        mem_base_regs_in_fn.add(op.mem.base)
+
+        branch_in: dict[int, dict[int, set[tuple[int, int]]]] = {}
+        sp_branch_in: dict[int, dict[int, set[tuple[int, int]]]] = {}
+        for _pass in range(2):
+            reg_vals: dict[int, set[tuple[int, int]]] = {}
+            sp_vals: dict[int, set[tuple[int, int]]] = {}
+            for ins in stream:
+                if ins.id == 0 or ins.address not in code_bytes:
+                    continue
+                if ins.address in branch_in:
+                    for r, s in branch_in[ins.address].items():
+                        reg_vals.setdefault(r, set()).update(s)
+                if ins.address in sp_branch_in:
+                    for off_sp, s in sp_branch_in[ins.address].items():
+                        sp_vals.setdefault(off_sp, set()).update(s)
+                uncond = ins.cc in (ARM_CC_INVALID, ARM_CC_AL)
+
+                loaded_pair: tuple[int, int] | None = None
+                sp_reloaded_pairs: set[tuple[int, int]] | None = None
+                if ins.id == ARM_INS_LDR:
+                    for op in ins.operands:
+                        if op.type == ARM_OP_MEM and op.mem.base == ARM_REG_PC:
+                            target = ((ins.address + 4) & ~3) + op.mem.disp
+                            if ins.address < fend:
+                                c_fva, c_fend, c_next_end = fva, fend, next_end
+                            else:
+                                nf = functions[idx + 1]
+                                c_fva, c_fend, c_next_end = nf.va, nf.va + nf.size, nf.va + nf.size
+                            max_end = c_next_end if ins.address >= c_fend - 8 else c_fend
+                            if (c_fva <= target <= max_end - 4
+                                    and target not in code_bytes
+                                    and (target + 2) not in code_bytes):
+                                val = struct.unpack_from("<I", data, target - base)[0]
+                                if 0xF0000000 <= val <= 0xFEFFFFFF:
+                                    loaded_pair = (fva if ins.address < fend else c_fva, val)
+                            break
+                        if op.type == ARM_OP_MEM and op.mem.base == ARM_REG_SP and op.mem.index == 0:
+                            if op.mem.disp in sp_vals:
+                                sp_reloaded_pairs = set(sp_vals[op.mem.disp])
+                            break
+
+                if not ins.mnemonic.startswith(_COPROC_PREFIXES):
+                    for op in ins.operands:
+                        if op.type == ARM_OP_MEM:
+                            for pr in _mem_ptr_regs(op):
+                                if pr in reg_vals:
+                                    verified_mmio.update(reg_vals[pr])
+
+                    if ins.mnemonic in ("str", "str.w") and len(ins.operands) >= 2:
+                        rt = ins.operands[0]
+                        mem_op = ins.operands[1]
+                        if rt.type == ARM_OP_REG and mem_op.type == ARM_OP_MEM:
+                            if mem_op.mem.base == ARM_REG_SP and mem_op.mem.index == 0:
+                                if rt.reg in reg_vals:
+                                    if uncond:
+                                        sp_vals[mem_op.mem.disp] = set(reg_vals[rt.reg])
+                                    else:
+                                        sp_vals.setdefault(mem_op.mem.disp, set()).update(reg_vals[rt.reg])
+                                elif uncond:
+                                    sp_vals.pop(mem_op.mem.disp, None)
+                            elif (rt.reg in reg_vals
+                                  and mem_op.mem.base not in (ARM_REG_SP, ARM_REG_PC)
+                                  and mem_op.mem.base not in reg_vals):
+                                for pair in reg_vals[rt.reg]:
+                                    if (pair[1] & 0xFF) == 0:
+                                        verified_mmio.add(pair)
+
+                    if ins.mnemonic in ("cmp", "cmp.w") and len(ins.operands) == 2:
+                        op0, op1 = ins.operands[0], ins.operands[1]
+                        if op0.type == ARM_OP_REG and op1.type == ARM_OP_REG:
+                            r0_ptr = (op0.reg in mem_base_regs_in_fn) or any(
+                                p in verified_mmio for p in reg_vals.get(op0.reg, ())
+                            )
+                            r1_ptr = (op1.reg in mem_base_regs_in_fn) or any(
+                                p in verified_mmio for p in reg_vals.get(op1.reg, ())
+                            )
+                            if r0_ptr and op1.reg in reg_vals:
+                                for pair in reg_vals[op1.reg]:
+                                    if (pair[1] & 0xFF) == 0:
+                                        verified_mmio.add(pair)
+                            if r1_ptr and op0.reg in reg_vals:
+                                for pair in reg_vals[op0.reg]:
+                                    if (pair[1] & 0xFF) == 0:
+                                        verified_mmio.add(pair)
+
+                if ARM_GRP_CALL in ins.groups or (
+                    ins.mnemonic.startswith(("b", "cbz", "cbnz"))
+                    and not ins.mnemonic.startswith(("bx", "bic", "bfc", "bfi"))
+                ):
+                    target_imm = None
+                    for op in ins.operands:
+                        if op.type == ARM_OP_IMM:
+                            target_imm = op.imm
+                    if ARM_GRP_CALL in ins.groups:
+                        saved_r0 = set(reg_vals.get(ARM_REG_R0, ()))
+                        sub_ret_r0 = False
+                        callee_arm = ins.mnemonic.startswith("blx")
+                        if (target_imm is not None and (callee_arm or not (target_imm & 1))
+                                and any(r in reg_vals for r in _ARG_REGS)):
+                            c_deref, c_store, sub_ret_r0 = analyze_callee(target_imm, 0, arm_mode=callee_arm)
+                            for r in c_deref:
+                                if r in reg_vals:
+                                    verified_mmio.update(reg_vals[r])
+                            for r in c_store:
+                                if r in reg_vals:
+                                    for pair in reg_vals[r]:
+                                        if (pair[1] & 0x3) == 0:
+                                            verified_mmio.add(pair)
+                        for r in (ARM_REG_R0, ARM_REG_R1, ARM_REG_R2, ARM_REG_R3, 12):
+                            reg_vals.pop(r, None)
+                        if sub_ret_r0 and saved_r0:
+                            reg_vals[ARM_REG_R0] = saved_r0
+                        continue
+                    if target_imm is not None:
+                        if fva <= target_imm < stream_end:
+                            snap = branch_in.setdefault(target_imm, {})
+                            for r, s in reg_vals.items():
+                                snap.setdefault(r, set()).update(s)
+                            sp_snap = sp_branch_in.setdefault(target_imm, {})
+                            for off_sp, s in sp_vals.items():
+                                sp_snap.setdefault(off_sp, set()).update(s)
+                            if uncond and ins.mnemonic in ("b", "b.w"):
+                                reg_vals.clear()
+                                sp_vals.clear()
+                            continue
+                        if uncond and ins.mnemonic in ("b", "b.w") and not (target_imm & 1):
+                            if any(r in reg_vals for r in _ARG_REGS):
+                                c_deref, c_store, _ = analyze_callee(target_imm, 0, arm_mode=False)
+                                for r in c_deref:
+                                    if r in reg_vals:
+                                        verified_mmio.update(reg_vals[r])
+                                for r in c_store:
+                                    if r in reg_vals:
+                                        for pair in reg_vals[r]:
+                                            if (pair[1] & 0x3) == 0:
+                                                verified_mmio.add(pair)
+                            reg_vals.clear()
+                            sp_vals.clear()
+                            continue
+
+                if uncond and ((ins.mnemonic.startswith("pop") and "pc" in ins.op_str) or ins.mnemonic == "bx"):
+                    reg_vals.clear()
+                    sp_vals.clear()
+                    continue
+
+                writes = fn_writes[ins.address]
+                if ARM_REG_SP in writes:
+                    sp_vals.clear()
+                prop = False
+                if loaded_pair is not None and ins.operands and ins.operands[0].type == ARM_OP_REG:
+                    dst_r = ins.operands[0].reg
+                    if uncond:
+                        for w in writes:
+                            reg_vals.pop(w, None)
+                    reg_vals.setdefault(dst_r, set()).add(loaded_pair)
+                    prop = True
+                elif sp_reloaded_pairs is not None and ins.operands and ins.operands[0].type == ARM_OP_REG:
+                    dst_r = ins.operands[0].reg
+                    if uncond:
+                        for w in writes:
+                            reg_vals.pop(w, None)
+                    reg_vals.setdefault(dst_r, set()).update(sp_reloaded_pairs)
+                    prop = True
+                elif ins.mnemonic.startswith(("mov", "add", "sub")) and len(ins.operands) >= 2:
+                    dst = ins.operands[0]
+                    src = ins.operands[1]
+                    if dst.type == ARM_OP_REG and src.type == ARM_OP_REG and src.reg in reg_vals:
+                        ok_op3 = ins.mnemonic.startswith("mov") or (
+                            len(ins.operands) == 3 and ins.operands[2].type in (ARM_OP_IMM, ARM_OP_REG)
+                        )
+                        if ok_op3:
+                            copied = set(reg_vals[src.reg])
+                            if uncond:
+                                for w in writes:
+                                    reg_vals.pop(w, None)
+                            reg_vals.setdefault(dst.reg, set()).update(copied)
+                            prop = True
+                if not prop and uncond:
+                    for w in writes:
+                        reg_vals.pop(w, None)
+
+    return verified_mmio
 
 
 def _in_regions(address: int, regions: tuple[Region, ...]) -> bool:

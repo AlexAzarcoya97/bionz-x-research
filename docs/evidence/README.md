@@ -26,6 +26,11 @@ snapshot or its recorded test count.
   `ilce_6400_8257` target for `mods/open_gate/` on the public-updater build (`8.2.5.7`);
   addresses located from content, four QEMU receipts equal to E0741, Unicorn e2e on
   the retail images. No physical camera, no recorded clip.
+- [ILCE-6400 retail FW 2.00 WiFiSync receipt, 2026-11-29](external-wifisync-retail-200/README.md):
+  `ilce_6400_8257` target for `mods/wifisync/` on the public-updater build (`8.2.5.7`);
+  library identities, hook site and Fsys entry points re-read from the updater, default
+  package byte-identical, Unicorn packaging checks on the retail `libmpr.so`. Built
+  offline, not run on a camera.
 - [ILCE-7C USB IDs receipt, 2026-11-21](external-ilce7c-usb-ids/README.md):
   external contributor (`mavanha`, Issue #60) `pmca` MSC `model_code` (`0032852231`)
   and Windows PnP USB PIDs (`054C:0D29`, `0D2A`, `0D2B`, `0DE6`, `bcdDevice 0x0200`)
@@ -35,6 +40,16 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E7003](7003-avcam-call-dag-function-contracts-batch-2.md) | 2026-11-29 | Call-DAG batch 2: complete local contracts of 900 more shard-9R functions (`dag-functions-2.jsonl`, depths 0..5, 1,635 paths, 65,462 Unicorn inputs, 958,484 accesses compared; combined DAG ledgers now 1,200 `SPEC_READY` rows) |
+| [E7002](7002-avcam-9r-f3c3-f50abc-mmio-and-powerstatus-replays.md) | 2026-11-29 | Shard 9R: whole-image `LDR`/`MOVT` scan and zero-stub Unicorn replay of all 17 `0xf3c30000` leaf accessors (`0x63763164..0x637634fc`), all 34 mode/flag paths of snapshotter `0x63a77fa0` (`0xf50a0000`, `0xf50b0000`, `0xf50c0000`), and `PowerStatus` (`0x410a`) writer+`vsnprintf` checker (796 pairs); 4 MMIO pages, 1 tag and 1 function `SPEC_READY` |
+| [E7001](7001-avcam-call-dag-function-contracts-batch-1.md) | 2026-11-29 | Bottom-up Thumb-2 call-DAG contract verifier (`thumb_dag_contract`, `avcam_dag_specs`): 6,034 direct-call DAG functions proven across `av-cam.bin` with zero-stub Unicorn replay; pilot batch 1 records 300 shard-9R functions (`dag-functions-1.jsonl`, depths 0..4, 590 paths, 22,355 inputs, 315,214 accesses compared) as `SPEC_READY` |
+| [E7000](7000-avcam-leaf-function-contracts-batch-3.md) | 2026-11-29 | Batch 3: complete local contracts of 119 more shard-9R leaf functions (`--max-contract 10000`) with the E1966 tool and rules (ledger now 573 rows; 723 paths, 15,787 replayed inputs, 349,486 accesses compared) |
+| [E6002](6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md) | 2026-11-29 | Shard 2E: bounded Unicorn original-code replay (VFP enabled, zero synthesized callee returns) across all four AudioIp pages (`0xF3420000..0xF3423000`), six AudioIp `2E` spans (`0x639e442a`, `0x639e488e`, `0x639e4d7e`, `0x639e4e44`, `0x639e54ce`, `0x639e9e64`), `0xF3405000`/`0xF3408000` posted-write/read wrappers and `0x63856aa0`; 6 MMIO pages and 7 functions promoted to `SPEC_READY` |
+| [E6001](6001-avcam-2e-subblocks-actuator-sndrmc-original-replay.md) | 2026-11-29 | Shard 2E: bounded Unicorn original-code replay (zero synthesized callee returns) across `0xF3480000`/`0xF3580000` (34-method posted-write/status/clock bank), `0xF3C04000` (69 leaves, unit map and 64-bit scaled dispatcher), `0xF3C08000` (3-channel speed/brake block identified via `.data` descriptors `ch2_CPUBrake`/`ch2_speed1..3`), five `[SndRMC]` spans (including 51-case `TBH` stream-type switch `0x636519e0`) and `[EVF]` PS setter `0x63a9d32c`; 4 MMIO pages and 10 functions promoted to `SPEC_READY` |
+| [E6000](6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md) | 2026-11-29 | Shard 2E: bounded Unicorn original-code replay (zero synthesized callee returns) across all 39 SA DSP accessors (890/890 instructions), the 5-core ID verifier `0x63a6fdcc`, all ABB `RSW` `0xF3428000` writers/presets (matching live-camera `+0x000 = 0x00001000` in `E2291`) and `PNLEVF` dispatcher `0x63a9ecdc`; 6 MMIO pages and 6 functions promoted to `SPEC_READY` |
+| [E5001](5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | Shard 2C: `aif_drv` channel table `0x63e2374c` (`ch=0..5 -> 0xF3002000`, `ch=6..11 -> 0xF3102000`) and 20-accessor bank `0x639af9dc..0x639afe4a` replayed in Unicorn (reproducing live camera `E2291` MSC/LiveView words), PQD0/PQD1 (`0xF3015000`, `0xF3115000`) writers/readers replayed, and 9 S2C functions (`0x63614980`, `0x63641e44`, `0x6375a9a6`, `0x6375bbbc`, `0x6376a0b0`, `0x637749d0`, `0x6395aad8`, `0x63afa112`, `0x63afa4dc`) promoted to `SPEC_READY` with zero synthesized callee returns |
+| [E5000](5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | Shard 2C: whole-image scan and 100% original-code Unicorn replay prove the complete MIF0/MIF1 register surface (`0xF3122000`, `0xF3123000` `LOCATED -> SPEC_READY`) plus 13 S2C ISP/PQD/checker functions (`0x6378af74`, `0x6375af74`, `0x6375afb2`, `0x6375afee`, `0x6375c298`, `0x63afa39e`, `0x63afa456`, `0x63bd9e04..0x63bd9ea0`, `0x63bda4c4`, `0x63bda510` `UNMAPPED -> SPEC_READY`) with zero synthesized callee returns |
+| [E3000](3000-avcam-dma-coherency-abi-closure.md) | 2026-11-29 | Shard 1A ABI `dma-coherency`: `0800_appli/setting/kemco.txt` and physical `/proc/cmdline` fix `adrs_conv.debug=1`, `adrs_conv.null=Y`, `cache_l2x0.wait=3`, and `mt_uc=0`; linked Unicorn replays prove both runtime `0xF30A1200`/`0xF30A1280` drivers (`[AIF]` IIB rows 41/42 incl. `dest==3` constant-fill mode + `RcFill.cpp` ch 11, corroborated by E2291 Live View `+0x21c`/`+0x29c` diffs) and all five `pbl_dmac` client buffer/cache contracts; `DECOMPILED` -> `SPEC_READY` (`abi` = 100%) |
 | [E2815](2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md) | 2026-11-29 | Shard 2E: the four SA DSP index spans read in full (39-accessor core bank matching the existing page notes, per-core `0xF3400000` writers, `0xF3402000` setters, a message sender); a whole-image literal scan shows they hold every loader of the five SA DSP pages; 5 pages and 4 functions `DECOMPILED` |
 | [E2810](2810-avcam-2e-audioip-9e64-span-and-page-coverage.md) | 2026-11-29 | Shard 2E: the last AudioIp span `0x639e9e64` read in full (`[AIP][SYSND] UPDATE_SP` check and 48 setters/getters); a whole-image literal scan shows every loader of `0xF3420000..0xF3423FFF` is now read; pages `0xF3420000`, `0xF3421000`, `0xF3423000` `DECOMPILED`, 1 function `DECOMPILED` |
 | [E2705](2705-avcam-rel-key-group-and-liroseq-check-tags.md) | 2026-11-29 | GetRelKeyGroup lookup replayed on every path, the return after its diagnostic only through a faked logger return (DECOMPILED); DetectPowerOffFactor and FallDetectionMode checkers run from their true entries as evidence added to E1947 |
@@ -43,6 +58,7 @@ snapshot or its recorded test count.
 | [E2702](2702-avcam-panorama-callback-full-replay.md) | 2026-11-29 | Three panorama completion callbacks replayed from entry to return through the sns_ctx and set_flg wrappers, with faked liro service returns, adding to the E2001 caller and consumer replays (DECOMPILED) |
 | [E2701](2701-avcam-sysv-ccnr-cmp-fill-replays.md) | 2026-11-29 | Sysv timing block and CCNR timeout report replays (DECOMPILED); cmp_fill helper replay adds both selector outcomes and the nonzero return to E2055 (grade unchanged) |
 | [E2716](2716-avcam-enchandler-stop-dump-and-senser-service-results.md) | 2026-11-29 | Shard 2D/2B: `ENCHANDLER` 0x639b58fc runs all 75 instructions as original code, the logger 0x63d5ad58 through its suppression branch (constructed byte singleton+0x1908 = 1, E0776 method), `SPEC_READY`; `SENSER` replayed with supplied service returns and a faked banner-logger return, `DECOMPILED` |
+| [E3001](3001-avcam-s1b-uipc-linked-command-contracts.md) | 2026-11-29 | Shard 1B: linking `av-cam.bin` with relocated `osal_uipc.ko` (`k_uipc_init`) replays `0x63d38394`, `0x63d403e0`/`0x6393f640`, `0x6393ff0c`, `0x63dc421c`, `0x63dc4284`, `0x63b1ce9c`/`0x63b1cf9c`, and `0x638ea49c`/`0x638ea4cc` as original code across 1,360 cases with zero non-UIPC service calls, promoting 37 `av_command_table` rows (`34 LOCATED + 3 DECOMPILED`) to `SPEC_READY` (`commands`: `86.1579% -> 95.5263%`) |
 | [E2715](2715-avcam-system-exectime-and-reclevel-console-handlers.md) | 2026-11-29 | Shard 1A/2A: `SYSTEM` `getime`/`cetime` handlers (last two rows of the "adf" console table 0x6450cf0c) run as original code with nothing faked, `SPEC_READY`; `RecLevel` `srl` handler needs a faked table-callee return, `DECOMPILED` |
 | [E2713](2713-avcam-s9r-nof-rsw-gate-and-dfm-avio-functions.md) | 2026-11-29 | Shard 9R: replays execute every instruction of the `SCALAR_INFRA-NOF` (entry 0x63a8c054), `SetRswConfigExecGard` and `SetDfmAVIO` tag functions; all three `DECOMPILED` (faked callback or firmware callee returns) |
 | [E2712](2712-avcam-9r-dmac-encstate-sdf-exec-replays.md) | 2026-11-29 | Shard 9R: `IMLDMACAPI`, `ENCSTATE_I` and `EXEC` replayed on every instruction of their own code with no synthesized callee return (logger 0x63d5ad58 run through its suppression branch, E0776 method) and graded `SPEC_READY` |
@@ -53,6 +69,12 @@ snapshot or its recorded test count.
 | [E2723](2723-avcam-zdl-znr-set-diag-mode-replays.md) | 2026-11-29 | Shard 9R: `ZDL`, `ZNR` and `SET_DIAG_MODE` original guard, selector and store paths replayed in 90 cases to their first unreplayed callee; all three `LOCATED` -> `DECOMPILED` |
 | [E2722](2722-avcam-9r-pk-mcsens-msgif-tags.md) | 2026-11-29 | Shard 9R: `PK` payload-keeper Get methods replayed on every path as original code (`LOCATED` -> `SPEC_READY`); `MCSENS` record functions and `MSGIF` register/unregister paths replayed to the OS-dispatch callee (both `LOCATED` -> `DECOMPILED`); 39 cases |
 | [E2721](2721-avcam-decoder-state-and-channel-unset-tags.md) | 2026-11-29 | Shard 9R: `DECSTATE_I` no-transition and state-change reports replayed on every path through the original logger's suppression branch (`LOCATED` -> `SPEC_READY`); `AVC_DEC_TASK` channel-unset routine stops at a store to address 4 on the nonzero-channel path (`LOCATED` -> `DECOMPILED`); 6,308 cases |
+| [E2736](2736-avcam-spi-flag-message-and-astra-debug-switches.md) | 2026-11-29 | SPI flag and message functions and ASTRA debug switches: tag replay |
+| [E2735](2735-avcam-genlock-console-replay.md) | 2026-11-29 | GENLOCK debug-console handlers and their `[GENLOCK][DBG]` reports replayed to the OSAL boundary in 76 cases; `GENLOCK` and `DBG` `DECOMPILED` |
+| [E2734](2734-avcam-cmdexe-jpeg-not-support-tags.md) | 2026-11-29 | cmdexe dispatcher `0x639f6108`: `ddl_jpeg_estimation`, `ddl_jpeg_encode_syncFirst` and `ddl_jpeg_encode_sync` Not Support cases replayed as original code |
+| [E2733](2733-avcam-sig-stl-alloc-output-area-and-set7seg-tags.md) | 2026-11-29 | `SIG_STL` position words, `allocOutputArea` ring placement and `set7seg` console usage decompiled and replayed in 1,117 runs; all three `DECOMPILED` |
+| [E2732](2732-avcam-entry-exit-trace-wrappers-and-mc-assert.md) | 2026-11-29 | `ENTRY`/`EXIT` state trace wrappers and the `MC_ASSERT` check replayed over their complete observed code in 296 cases; all three `SPEC_READY` |
+| [E2731](2731-avcam-discardctrl-decision-and-actsens-rows.md) | 2026-11-29 | `DISCARDCTRL` decision function replayed in 42 cases (`SPEC_READY`); 48 `ACTSENS_R_I` cases as supporting evidence for E2169 (grade unchanged) |
 | [E0791](0791-qemu-peripherals-vmstate-five-devices.md) | 2026-11-29 | The five peripheral models (`cxd90045-i2c`, `cxd90045-touch`, `cxd90045-emount-lens`, `cxd90045-bcm4339-sdio`, `cxd90045-tpu`) now serialize all mutable state (`post_load` bounds checks + preserved timer deadlines); a bare-metal `peripherals=on` roundtrip saves/mutates/restores MMIO+I2C registers in the live instance and a fresh `-loadvm` process (7/7 snapshot tests, 17/17 peripherals, 12/12 clkrst; `L0105` 41/41, `L0108` 22/22, `L0128b` 3/3; rebuilt `qemu-system-arm` `d581a305...`). |
 | [E2075](2075-avcam-2e-audioip-remaining-writers-and-init-sequence.md) | 2026-11-29 | Shard 2E: the three remaining AudioIp `0xF3422000` writers read in full (coefficient updates, the `adj` setter, `+0x2400` setup and about 70 small setters on pages `0xF3420000`/`0xF3422000`/`0xF3423000`); the init sequence `0x639e8b78` writes `0xF3420800 = 1`, `0xF3420810 = 1` and `0xF3420C50 = 6`, matching E0529; page `0xF3422000` `DECOMPILED`, 3 functions `DECOMPILED` |
 | [E2030](2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | Shard 2E: AudioIp configuration writer `0x639e4e44` read in full: it builds a 9-word record and writes about 150 registers of page `0xF3422000` (two signed coefficient banks, byte-lane groups, `+0x000 = 0x83`); with `0x639e54ce`, 2 functions `DECOMPILED`; page stays `LOCATED` |
@@ -78,8 +100,10 @@ snapshot or its recorded test count.
 | [E1997](1997-avcam-capture-exposure-split-and-residual.md) | 2026-11-29 | Capture exposure components and signed residual |
 | [E1998](1998-avcam-astra-output-size-and-geometry-transfer.md) | 2026-11-29 | Astra output size and geometry transfer |
 | [E1969](1969-avcam-glee-reg-pnlevf-sio-tag-replay.md) | 2026-11-29 | glee_reg register dump, PNLEVF test dispatcher and SIO request submit: tag replay |
+| [E4001](4001-avcam-s2a-statecache-and-located-tags-replay.md) | 2026-11-29 | Shard 2A: 5 functions replayed to `SPEC_READY` with zero synthesized returns (`0x6377e786`, `0x63bd6ea0`, `0x6368c198`, `0x6368cf2c`, `0x6368d08c`), 13 functions replayed to `DECOMPILED` (`20/20` S2A functions covered), and all 7 `LOCATED` S2A tags (`STATECACHE`, `CDIAG`, `DBGCMD`, `PMV`, `RE`, `SEQID`, `seq_panoramaParallelStitch`) replayed to `DECOMPILED` |
 | [E1968](1968-avcam-restart-release-idt-setaf-sync-tags.md) | 2026-11-29 | RESTART name mapper, gated Release print and idt_SetAF_sync validator |
 | [E1967](1967-avcam-sfr-rc-sdf-diagnostic-contracts.md) | 2026-11-29 | SFRa error helper, RC request-bit overlap logs, SDF message log and SFR not-ready check |
+| [E4000](4000-avcam-mmio-scanner-in-extent-deref-hardening.md) | 2026-11-29 | `av-cam.bin` MMIO scanner hardened with per-function in-extent pool separation and memory-dereference verification (`1,220 -> 174` genuine MMIO pages, `1,046` false positives removed across `denominators.json` and shards) |
 | [E1932](1932-avcam-9r-mmio-pages.md) | 2026-11-29 | `av-cam.bin` Shard 9R MMIO Pages (`0xf1000000`, `0xf50a/b/c0000`, `0xf7ffxxxx`, `0xf44fxxxx`) |
 | [E1933](1933-avcam-9r-jpeg-ctrl-iml-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R: `CTRLIF` / `CTRLJPGDEC` / `CTRLJPGENC` / `CdDummyAvCtrlMemoryManager` / `DISCARDCTRL` / `CUT` / `IMLCMNSTATE` / `IMLDMACAPI` Tags Located |
 | [E1934](1934-avcam-reference-exposure-codes.md) | 2026-11-29 | Four reference-based exposure conversions |
@@ -566,6 +590,41 @@ snapshot or its recorded test count.
 | [E2308](2308-avcam-capture-exposure-threshold-ratio.md) | 2026-11-29 | Raw-capture exposure reference and quotient |
 | [E2309](2309-avcam-eight-lane-exposure-coefficient-publication.md) | 2026-11-29 | Eight-lane exposure coefficient publication |
 | [E2310](2310-avcam-color-matrix-reciprocal-gain-preparation.md) | 2026-11-29 | Color-matrix reciprocal gain preparation |
+| [E2311](2311-avcam-movie-autofocus-sign-fallback-and-observation-sum.md) | 2026-11-29 | Movie autofocus sign fallback and observation sum |
+| [E2312](2312-avcam-white-balance-history-and-q8-reduction.md) | 2026-11-29 | Weighted white-balance history reduction |
+| [E2313](2313-avcam-still-jpeg-quantizer-native-adjustment.md) | 2026-11-29 | Still-JPEG quantizer from original dimensions to native return |
+| [E2314](2314-avcam-movie-autofocus-observation-margins-and-direction-reduction.md) | 2026-11-29 | Movie autofocus observation margins and direction reduction |
+| [E2315](2315-avcam-paired-and-scalar-color-history-updates.md) | 2026-11-29 | Paired and scalar color history updates |
+| [E2317](2317-avcam-three-stage-ec-tone-curve-calculation.md) | 2026-11-29 | Three-stage EC tone-curve calculation |
+| [E2318](2318-avcam-ec-gamma-parameter-transfer-and-bank-selection.md) | 2026-11-29 | EC gamma parameter transfer and bank selection |
+| [E2319](2319-avcam-axis-endpoints-and-packed-image-extents.md) | 2026-11-29 | Axis endpoints and packed image extents |
+| [E2321](2321-avcam-optical-fit-sample-coordinates-and-signed-bounds.md) | 2026-11-29 | Optical fit sample coordinates and signed bounds |
+| [E2322](2322-avcam-crop-work-record-mask-selection.md) | 2026-11-29 | Crop work-record mask selection |
+| [E2323](2323-avcam-packed-image-geometry-preparation.md) | 2026-11-29 | Packed image geometry preparation |
+| [E2324](2324-avcam-yc-sync-coring-calibration-outputs.md) | 2026-11-29 | YC SYNC coring from calibration knots to output |
+| [E2325](2325-avcam-optical-sample-history-rollover.md) | 2026-11-29 | Optical sample history rollover and independent coordinate and response updates |
+| [E2326](2326-avcam-yc-cap-coring-and-output-clamps.md) | 2026-11-29 | YC CAP coring and CalcCoring output clamps |
+| [E2327](2327-avcam-split-image-strip-geometry-record-assembly.md) | 2026-11-29 | Split-image strip geometry record assembly |
+| [E2328](2328-avcam-yknee-numerical-mode-selection-and-publication.md) | 2026-11-29 | YKNEE numerical mode selection and publication |
+| [E2329](2329-avcam-three-sample-optical-peak-and-ordinal-admission.md) | 2026-11-29 | Three-sample optical peak selection and history ordinal admission |
+| [E2330](2330-avcam-yknee-style-bank-calibration-and-output-arbitration.md) | 2026-11-29 | YKNEE style-bank calibration and output arbitration |
+| [E2331](2331-avcam-cap-coring-source-calibration-branches.md) | 2026-11-29 | CAP coring source calibration branches |
+| [E2332](2332-avcam-shared-split-image-strip-work-record.md) | 2026-11-29 | Shared split-image strip work record |
+| [E2333](2333-avcam-optical-peak-source-priority-and-history-lanes.md) | 2026-11-29 | Optical peak-source priority and history lane selection |
+| [E2334](2334-avcam-cap-coring-remaining-source-calibrations.md) | 2026-11-29 | CAP coring remaining source calibrations |
+| [E2335](2335-avcam-exposure-window-extent-alignment-and-origin.md) | 2026-11-29 | Exposure-window extent alignment and origin |
+| [E2336](2336-avcam-capture-exposure-logarithmic-corrections.md) | 2026-11-29 | Capture-exposure logarithmic corrections |
+| [E2337](2337-avcam-ec-exposure-grid-coefficient-upper-clamp.md) | 2026-11-29 | EC exposure-grid coefficient upper clamp |
+| [E2338](2338-avcam-ydet-aligned-area-and-dual-window-shift-publication.md) | 2026-11-29 | YDET aligned area and dual-window shift publication |
+| [E2339](2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md) | 2026-11-29 | YC gain scaling and narrowed coefficient publication |
+| [E2340](2340-avcam-frame-count-scaling-and-retained-minimum.md) | 2026-11-29 | Frame-count scaling and retained minimum |
+| [E2341](2341-avcam-yc-cnr-square-root-coefficient-scaling.md) | 2026-11-29 | YC CNR square-root coefficient scaling |
+| [E2342](2342-avcam-still-picture-frame-count-publication-after-local-clear.md) | 2026-11-29 | Still-picture frame-count publication after a local clear |
+| [E2343](2343-avcam-still-extent-lookup-output-and-margin-rounding.md) | 2026-11-29 | Still-image extent lookup output and margin rounding |
+| [E2344](2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md) | 2026-11-29 | OUTPUT V frame-rate and cache-count arithmetic |
+| [E2345](2345-avcam-yc-cnr-zero-knot-calibration-curve.md) | 2026-11-29 | YC CNR zero-knot calibration curve |
+| [E2346](2346-avcam-still-image-extent-table-and-record-selection.md) | 2026-11-29 | Still-image extent table and record selection |
+| [E2347](2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md) | 2026-11-29 | Panorama parallel stitch status and geometry reports |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

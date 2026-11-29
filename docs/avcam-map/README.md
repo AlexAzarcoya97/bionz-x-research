@@ -45,11 +45,13 @@ a6400 static matches and the runtime questions they leave open.
 
 `leaf-functions.jsonl` is a per-address ledger of small leaf functions (no call, no indirect
 branch, bounded paths) whose complete local contract was derived by exhaustive path enumeration
-and replayed against the original bytes (E1966, a 200-function pilot; E2113 adds 254 more). Each line has the fields of
+and replayed against the original bytes (E1966, a 200-function pilot; E2113 adds 254 more; E7000 adds 119 more). Each line has the fields of
 `setting-functions.jsonl` plus the contract as one line, the direct call that shows the address
 is an entry, and the hash of its replay receipt. Check it from the image with
 `python -m tools.research.avcam_leaf_specs verify <av-cam.bin> <avcam_map.sqlite> docs/avcam-map/leaf-functions.jsonl`;
 `... counts docs/avcam-map/leaf-functions.jsonl` prints the shard totals it stands for.
+
+`dag-functions-*.jsonl` extends that exact symbolic-derivation + zero-stub Unicorn replay ledger across bounded, acyclic direct `BL` call chains and cross-row `B`/`B.W` continuations (`tools.research.thumb_dag_contract`, `tools.research.avcam_dag_specs`, E7001), recording transitive `callees` and `max_call_depth` alongside the replay receipt hash while remaining strictly disjoint from `setting-functions.jsonl` and `leaf-functions.jsonl`. Verify with `python -m tools.research.avcam_dag_specs verify <av-cam.bin> <avcam_map.sqlite> docs/avcam-map/dag-functions-*.jsonl`.
 
 [`live-bss-pointers.tsv`](live-bss-pointers.tsv), [`live-mmio-msc.jsonl`](live-mmio-msc.jsonl), [`live-mmio-msc-vs-liveview.jsonl`](live-mmio-msc-vs-liveview.jsonl),
 and [`live-runtime-answers.md`](live-runtime-answers.md) provide policy-verified, cross-build-translated
