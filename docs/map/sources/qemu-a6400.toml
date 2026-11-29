@@ -583,6 +583,7 @@ records = [
   "E2260",
   "E2257",
   "E2258",
+  "E2259",
 ]
 
 [[entity]]
@@ -4111,6 +4112,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original BRC owner passes the fallback quality through its clamp on the zero-slope path. A separately staged positive-ratio path continues through the original quantizer and clamp up to the next quality handoff."
 evidence = ["E2258"]
+
+[[claim]]
+id = "C490"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original calibration callback selects two independent record banks by mode. One transfer widens 35 halfwords into words and sets the ready byte. The other widens 12 halfwords into a separate destination."
+evidence = ["E2259"]
 
 [[frontier]]
 id = "F01"
