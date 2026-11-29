@@ -541,6 +541,7 @@ snapshot or its recorded test count.
 | [E2284](2284-avcam-yc-aperture-byte-adjustment.md) | 2026-11-29 | YC aperture-byte threshold and offset adjustment |
 | [E2285](2285-avcam-bgm-sample-timing-report.md) | 2026-11-29 | Background-music output sample timing |
 | [E2286](2286-avcam-frc-history-reset-and-record-selection.md) | 2026-11-29 | FRC geometry history reset and record selection |
+| [E2287](2287-avcam-signed-color-calibration-history.md) | 2026-11-29 | Signed color calibration history and halfword rounding |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
