@@ -4207,6 +4207,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two EXIF trailer writers traverse populated private face records and emit the verified fields for type zero. Four local helpers preserve the list sentinel and advance the cursor."
 evidence = ["E2271"]
+
+[[claim]]
 id = "C1201"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -4240,6 +4242,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original GetRelKeyGroup helper returns 1 for types 1 and 5 and 0 for types 0, 2, 3 and 4. Larger types reach its diagnostic and then return 1, replayed only through a faked logger return, so the tag is DECOMPILED. The DetectPowerOffFactor and FallDetectionMode checkers, DECOMPILED by E1947, are also run from their true entries through the getter call and the executed tails: they compare a full-width context word with a request byte only when the marker is exactly one, and both packaged rows carry marker zero. 386 bounded runs match."
 evidence = ["E2705", "E1947"]
+
+[[claim]]
 id = "C1211"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -4273,6 +4277,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The ENCHANDLER function 0x639b58fc passes four diagnostic records and then tail-branches to 0x639d2fd0 with three zero-extended bytes. The replay executes all 75 instructions as original code, with the logger 0x63d5ad58 run through its suppression branch (SPEC_READY). The two SENSER functions 0x639def54 and 0x639def98 call a runtime service through a table pointer that the file does not resolve and tail-branch to the error format on a nonzero return. Every instruction is replayed, but with a supplied service return and a faked banner-logger return, so the tag moves to DECOMPILED."
 evidence = ["E2716"]
+
+[[claim]]
 id = "C1221"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
