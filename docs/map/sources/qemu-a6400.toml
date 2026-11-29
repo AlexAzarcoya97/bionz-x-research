@@ -660,6 +660,7 @@ records = [
   "E0795:ilce-7m3",
   "E0796",
   "E0797",
+  "E0798",
   "E2311",
   "E2312",
   "E2313",
@@ -4970,7 +4971,7 @@ evidence = ["E0647"]
 id = "qemu.a7m3-boot"
 kind = "process"
 name = "ILCE-7M3 4.04 packaged boot on sony-a7m3"
-aliases = ["sony-a7m3", "pcie-linkup", "fe-dmac-poll", "dfe-ddr-ready", "pollingWait_Denali_0E8", "pollingWait_DdyPhy_F20", "0xFC01D000", "OFF_BY_KEY", "0x034323A4", "0x63770DF0", "rear-controls", "/proc/udm/input", "first-boot wizard", "dfe-ddr-lp", "pollingWait_Denali_060", "imager-thermistor", "GetImagerTemperature", "IDT_CAM", "0x20152000", "CS0/1 combination not found", "dfe-dram-mr8", "ERR_DMM_RET_CODE", "0x646EE9C4", "idt-reg-readback", "0xF30317C4", "0x637C6B6E", "liro-kliro_80", "VPH channel 51", "Backup.bak", "BACKUP_PICK_NEWER", "Data_check", "backup_suspend", "UDIF: suspend start: hdmi", "cxd90045-f292"]
+aliases = ["sony-a7m3", "pcie-linkup", "fe-dmac-poll", "dfe-ddr-ready", "pollingWait_Denali_0E8", "pollingWait_DdyPhy_F20", "0xFC01D000", "OFF_BY_KEY", "0x034323A4", "0x63770DF0", "rear-controls", "/proc/udm/input", "first-boot wizard", "dfe-ddr-lp", "pollingWait_Denali_060", "imager-thermistor", "GetImagerTemperature", "IDT_CAM", "0x20152000", "CS0/1 combination not found", "dfe-dram-mr8", "ERR_DMM_RET_CODE", "0x646EE9C4", "idt-reg-readback", "0xF30317C4", "0x637C6B6E", "liro-kliro_80", "VPH channel 51", "Backup.bak", "BACKUP_PICK_NEWER", "Data_check", "backup_suspend", "UDIF: suspend start: hdmi", "cxd90045-f292", "hdmi-lwaitstat", "lwaitstat-done", "hdmi-phy-wait", "oLWAITSTAT", "hdmi_core_check_oLWAITSTAT", "0xF292C160", "hdmi_tx_stop_executor", "hpd_exec_on_completed", "entry_suspend"]
 summary = "Packaged ILCE-7M3 4.04 boot on the sony-a7m3 machine: opt-in PCIe link-up/root port/card reader, the av-cam DFE DDR3 polling stall and the opt-in polled FE-DMAC and DDR ready models."
 
 [[claim]]
@@ -5074,9 +5075,18 @@ evidence = ["E0796"]
 [[claim]]
 id = "C926"
 entities = ["qemu.a7m3-boot"]
-status = "verified-offline"
+status = "retracted"
 text = "The ILCE-7M3 first-boot wizard's settings do not persist across QEMU boots: backup.ko saves only an early /setting/Backup.bak (save count 1) and the wizard's further changes (18 units) stay in RAM, so a reboot on the kept eMMC with that .bak preloaded (BACKUP_PICK_NEWER, backup.ko Data_check rule: valid cookie 0xAAAAAAAA at +0x04, higher count at +0x2C wins, tie to .bak) still shows the Language menu. The saves that would write them are backup_suspend/backup_shutdown; the power lever reaches only ActionSendPowerOffOk, and a declared console 'echo warm > /sys/power/state' stalls at 'UDIF: suspend start: hdmi' (hdmi_task_suspend waits on queue 0x00910040) before backup.ko runs. A QEMU snapshot of the shooting screen resumes it with live view in 8 s once the rule windows' words and idt-reg-readback flags are part of the vmstate (without them the 0x637C6B6E fault returned after loadvm)."
 evidence = ["E0797"]
+superseded_by = "C927"
+note = "E0798: the hdmi stall is not a wait on queue 0x00910040 (a generic osal service called directly); it is an HDMI TX worker self-deadlock after 21 oLWAITSTAT retries. The persistence, Data_check and snapshot parts carry over to C927."
+
+[[claim]]
+id = "C927"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "The ILCE-7M3 first-boot wizard's settings still do not persist across QEMU boots: backup.ko saves only an early /setting/Backup.bak (save count 1), the wizard's 18 further units stay in RAM, and a reboot with that .bak preloaded (BACKUP_PICK_NEWER, Data_check: cookie 0xAAAAAAAA at +0x04, higher count at +0x2C, tie to .bak) shows the Language menu; a shooting-screen QEMU snapshot resumes with live view in 8 s (rule-window words and idt-reg-readback flags in the vmstate). The declared 'echo warm > /sys/power/state' stall at 'UDIF: suspend start: hdmi' is an hdmi.ko self-deadlock: the suspending task waits in hdmi_detect_exec_suspend -> HPD stop -> hdmi_tx_stop_executor for the HDMI TX worker (hdmi_workqueue), which is itself blocked in the same stop called from hpd_exec_on_completed after the HPD executor ended with -5 on 21 retries of the read_sync_burst of 0xF292C160 checked by hdmi_core_check_oLWAITSTAT (bit 0 = 1 wanted); in QEMU that word is hdmi-cec's hdmi-phy-wait region, which reads 1 only with hdmi-plugged (live stacks from pmemsave, executor state and TCG probes). With opt-in hdmi-lwaitstat (assumed: bit 0 reads 1 with no sink) the warm suspend passes hdmi, buspwr and usb_darwin and stops at '[LIRO]: entry_suspend:635c6068(1)', av-cam's suspend entry, before backup_suspend runs."
+evidence = ["E0797", "E0798"]
 
 [[claim]]
 id = "C7000"
