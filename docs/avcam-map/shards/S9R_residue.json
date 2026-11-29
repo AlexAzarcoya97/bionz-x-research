@@ -506,8 +506,8 @@
       {
         "tag": "DEBUG",
         "strings": 8,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Log/diagnostic convention (severity token inside bracketed string prefixes, e.g. '[SDF][DEBUG] ...'). 8 strings, 4 refs in 4 functions (SDF 2, SFRS 2, VDF 1, FW/Panorama 1). Verified PIC refs (ldr pc-lit + add rX,pc, Capstone Thumb): '[SDF][DEBUG] detaNum:%d' 0x63ec792d at 0x636a49f8 in 0x636a49dc (callers 0x636a4ad4, 0x636a4b78); '[SFRS][DEBUG] NowVfc=%d, lastSendTime=%d' 0x63f5fbce at 0x63a80e58 in 0x63a80da6; '[SFRS][DEBUG][PINSEND] IP trans: file=%s line=%d' 0x63f647fb at 0x63a8ffd8 in 0x63a8fdc6 (lit 0x63a90084 val 0x4d481f + pc). All 4 functions call the variadic logger stub 0x63c154f4. 4 strings unreferenced. E1921",
         "auto": {
           "domain": "9R"
         }
@@ -632,8 +632,8 @@
       {
         "tag": "Debug",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Log/diagnostic convention (severity token in 'YC: [Error]' / 'FW: [Error]' prefixes). 31 strings, 23 refs in 15 functions (YC APL memory manager 13, panorama FW 2). Representative PIC refs: 'YC: [Error] MemOpen (%X)' 0x63ee868a at 0x6375459c in 0x637544cc (callers 0x6392c48c/0x6392c7b8/0x6392ca34); 'YC: [Error] WiriteMsDebug = %x' 0x63f225bf at 0x6395ab48 in 0x6395ab1c (caller 0x638c5634); '[VDF][Error] Invalid EvfParallax design index' 0x63eda7b5 at 0x6372158c in 0x637212a4. 13/15 functions call the YC log-emitter 0x6393ff0c (varargs copied to a 0x81-byte stack buffer, formatted by vsnprintf-like 0x63abea24, emitted via 0x6393f794 ring). E1921",
         "auto": {
           "domain": "9R"
         }
@@ -740,8 +740,8 @@
       {
         "tag": "ERR",
         "strings": 191,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Log/diagnostic convention (severity token inside bracketed string prefixes, e.g. '[ADF][ERR]...', '[SFRS][ERR]...'). 191 strings across 79 referenced functions (95 refs); subsystem prefixes: [ADF] 71, [SFRS] 71, [CDiag CdCtrlCore] 11, [SFR] 9, [TCUB] 4, [SFRA] 4. Representative PIC refs (ldr pc-lit + add rX,pc verified in Capstone Thumb): '[ADF][ERR]AdfInputProMsgSetChSource::ConvProRecLevelLimitterChBiz2Avio err %x' 0x63e84b16 at 0x635e8784 in 0x635e876a; '[TCUB][RG][ERR]RegeneHandlerErrImpl...' 0x63ed16a3 at 0x636f41d4 in 0x636f41cc; '[SFRS][ERR][PINSEND]  ERROR!!: file=%s line=%d' 0x63f646f1 at 0x63a90b7c in 0x63a90aec (caller 0x63a90d3e). 72/79 referencing functions call the variadic no-op logger stub 0x63c154f4. E1921",
         "auto": {
           "domain": "9R"
         }
@@ -749,8 +749,8 @@
       {
         "tag": "ERROR",
         "strings": 98,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Log/diagnostic convention (severity token inside bracketed string prefixes, e.g. '[SDF][ERROR] ...'). 98 strings across 79 referenced functions (109 refs); subsystem prefixes: [SDF] 64, [SFRA] 14, [MC] 8, [RC] 6. Representative PIC refs (ldr pc-lit + add rX,pc verified in Capstone Thumb): '[SDF][ERROR] [%s][%d] %s() err:%x' 0x63ec61af at 0x636a2144 in 0x636a20a0 (30 callers e.g. 0x636a59fc); '[RC][ERROR]     ' 0x63f5c614 (48 refs, e.g. 0x63a0dfe4 in 0x63a0df50); '[ERROR] divide by zero' 0x63f70781 at 0x63b0e188 in 0x63b0e158. 72/79 referencing functions call the variadic no-op logger stub 0x63c154f4. E1921",
         "auto": {
           "domain": "9R"
         }
@@ -777,7 +777,7 @@
         "tag": "Err",
         "strings": 5,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Kept UNMAPPED: all 5 strings ('[seq_bigImageResizeEncode][Err] ...' / '[seq_bigImageEncode][Err] RetryEnc err: 0x%08x qva...', string VAs 0x63f09334, 0x63f09373, 0x63f093b4, 0x63f0949f, 0x63f09543) have zero string_ref rows in the index — no PIC reference, no string_pointer table entry; unreferenced rodata. E1921",
         "auto": {
           "domain": "9R"
         }
@@ -785,8 +785,8 @@
       {
         "tag": "Error",
         "strings": 31,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Log/diagnostic convention (severity token inside bracketed string prefixes, e.g. 'YC: [Error] ...'). 31 strings, 23 refs in 15 functions. Representative PIC refs: 'YC: [Error] MemOpen (%X)' 0x63ee868a at 0x6375459c in 0x637544cc (callers 0x6392c48c/0x6392c7b8/0x6392ca34); 'YC: [Error] WiriteMsDebug = %x' 0x63f225bf at 0x6395ab48 in 0x6395ab1c (caller 0x638c5634). 13/15 functions call the YC log-emitter 0x6393ff0c (varargs to a 0x81-byte stack buffer, formatted by vsnprintf-like 0x63abea24, emitted via 0x6393f794 ring). E1921",
         "auto": {
           "domain": "9R"
         }
@@ -974,8 +974,8 @@
       {
         "tag": "INT_ERROR",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Log/diagnostic convention (severity token inside bracketed string prefixes, e.g. '[SDF][INT_ERROR] '). 3 strings; the prefix '[SDF][INT_ERROR] ' (0x63ec7486) is referenced 189 times from 189 distinct SDF still-image codec functions (ModulePanoramaCcnrEncode.cpp/ModuleOnePassBase.cpp/ModuleOnePassCcnrEncode.cpp families), always passed as the format string of the variadic no-op logger stub 0x63c154f4; representative PIC refs: 0x635c7cac in 0x635c7c70 (callers 0x636b9f30, 0x636c01ac, 0x636c5e8c, 0x63c6a40c), 0x636c31f4 in 0x636c30ec, 0x636d5e48 in 0x636d5de8 (callers 0x63c6b2cc, 0x63c6c31a). 134/189 also call SDF event logger 0x636c8ec0. Two long CCNR TimeOut variants (0x63eca177, 0x63eca1cb) unreferenced. E1921",
         "auto": {
           "domain": "9R"
         }
@@ -1235,8 +1235,8 @@
       {
         "tag": "NG",
         "strings": 13,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Log/diagnostic convention (severity token in '[ddl_jpeg_*][NG]' prefixes). 13 strings, 11 refs in 4 functions of the JPEG DDL driver: 0x639f5d70 (ddl_jpeg_close, callers 0x63d67dc6/0x63d67dfe), 0x639f5e08 (ddl_jpeg_sort_close, callers 0x63d67e3a/0x63d67e44), 0x63a01c8e (ddl_jpeg_open), 0x63a01d70 (ddl_jpeg_sort_open). Representative PIC refs (ldr pc-lit + add rX,pc verified in Capstone Thumb): '[ddl_jpeg_close][NG] uid : 0x%x (%d)' 0x63f585b2 at 0x639f5d88 in 0x639f5d70; '[ddl_jpeg_sort_open][NG] mode : %d' 0x63f5874a at 0x639f5eb8 in 0x639f5e08; '[ddl_jpeg_close][NG] HW TROUBLE' 0x63f5a702 at 0x63a01dd4 in 0x63a01d70. All 4 functions call logger stub 0x63c154f4. E1921",
         "auto": {
           "domain": "9R"
         }
@@ -2468,8 +2468,8 @@
       {
         "tag": "Warning",
         "strings": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Log/diagnostic convention (severity token in 'FW: [Warning]' / '[TRK]: [Warning]' prefixes). 4 strings, 3 refs in 3 functions. Verified PIC refs: '[TRK]: [Warning][BT] int_factor: %d, %d' 0x63eedf56 at 0x6376b004 in 0x6376af98 (ldr r1,[pc,#0x180] lit 0x6376b180 val 0x782f4e + pc; passed with class id 3 to logger 0x63763eb4, a 0x81-byte formatted emitter); 'FW: [Warning] unknown message in ExecModeHandler: 0x%x' 0x63f12460 at 0x638eac08 in 0x638eab06 (lit 0x638eac1c val 0x627854 + pc, call 0x6393ff0c). The third index row (0x63f12460 at 0x638c6f9a in 0x638c6f74) is a scanner mis-anchor: 0x638c6f9a is 'add.w r3, r0, #0x7100' with no pc-relative load of the string; two SyncResMgr strings (0x63f132b4, 0x63f1345c) unreferenced. E1921",
         "auto": {
           "domain": "9R"
         }
@@ -3251,8 +3251,8 @@
       {
         "tag": "debug",
         "strings": 13,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Log/diagnostic convention (severity token in '[VDF][debug]' prefixes). 13 strings, 15 refs in 14 VDF display functions (12 [VDF] + 1 '[%s][debug] pcm_rp'). All 14 functions call logger stub 0x63c154f4. Verified PIC refs (ldr pc-lit + add rX,pc): '[VDF][debug] Entry2DIndex = 2D Index' 0x63ed95f5 at 0x63708868 in 0x63708830 and 0x637081b0 in 0x63708178; '[VDF][debug] Exit2DIndex = 2D OFF' 0x63ed95d3 at 0x63708168 in 0x63708130 (also 0x63708820, 0x63708320); '[VDF][debug] EntryEoIndex = EO Index' 0x63ed95ae at 0x63708120 in 0x637080e8 and 0x637087d8 in 0x637087a0. Index row (0x636fa300 in 0x636f9fe0) is a scanner mis-anchor ('ldr.w r3,[r3,#0xa2c]' vtable call, not a string load); 5 strings unreferenced. E1921",
         "auto": {
           "domain": "9R"
         }
