@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 464 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 466 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -490,6 +490,8 @@ Current knowledge:
 - **C355** `OFFLINE` A separate original consumer copies the authored and computed key-20 labels from the lens cache to a second record, preserves the 64 label bytes and records their NUL-inclusive length. ([E2124](../evidence/2124-avcam-key-20-lens-record-consumer.md))
 - **C356** `OFFLINE` For selection one, the original coefficient reducer checks a signed spread against the row limits, routes a sample through the stock correction and supplies the verified fallback fields. ([E2125](../evidence/2125-avcam-exposure-spread-and-corrected-sample.md))
 - **C360** `OFFLINE` Three routines reached by the same original metering caller implement an unsigned ratio, local reference selection and an adjustment from six numerical bins. The evidence identifies the verified domains of each. ([E2129](../evidence/2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md))
+- **C357** `OFFLINE` Three local functions compute a mask-intersection flag and a selector-dependent unsigned ratio. The adapter publishes the low halfword to its original focal-record caller. ([E2126](../evidence/2126-avcam-picture-mask-and-selected-focal-ratio.md))
+- **C361** `OFFLINE` The original picture-record path computes a centered rectangle and composes two six-halfword rectangle records. The local helpers preserve the measured integer rounding rules. ([E2130](../evidence/2130-avcam-centered-rectangle-and-composition-arithmetic.md))
 
 Do not rely on:
 
@@ -511,7 +513,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (464 files)
+## Record index (466 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -980,4 +982,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2123](../evidence/2123-avcam-photographic-coefficient-difference-classification.md) |  | Three-lane photographic coefficient comparison |  | The corrected index assigns one 532-byte S9R prologue to `0x63b48114`. Original callers branch to it at `0x63b4880c` and `0x63b48a4c`. The second caller loads mode `0x50` and passes its record in r1. It then stores the r / Use Unicorn 2.1.4 and Capstone 5.0.7 with the exact ILCE-6400 v2.00 image in two independently extracted files. The stock image hash is checked by both scripts. The membership checker accepts the image-matched corrected  |
 | [E2124](../evidence/2124-avcam-key-20-lens-record-consumer.md) |  | Key-20 lens presentation cache consumer |  | Use Python with Capstone and Unicorn and the corrected av-cam SQLite index generated from an independently obtained original `av-cam.bin` of 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a65247 |
 | [E2125](../evidence/2125-avcam-exposure-spread-and-corrected-sample.md) |  | Photographic coefficient spread and corrected sample |  | The corrected index assigns one 1,124-byte S9R prologue to `0x63b47cb0`. E2123's coefficient classifier at `0x63b48114` calls it directly at `0x63b48174` when the outer selector is `0x14`, `0x24`, `0x34` or `0x44`. The c / The code also reduces the sum of the three source levels modulo 2³², divides it by three as an unsigned word, and applies the same log and reference adjustment to that average. It stores the adjusted value shifted right  |
+| [E2126](../evidence/2126-avcam-picture-mask-and-selected-focal-ratio.md) |  | Photographic record mask and ratio helpers |  | Use Python, Capstone and Unicorn with the corrected av-cam SQLite index and two independent original stock extractions. Each input is 16,674,456 bytes at image base `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69dcac4 |
 | [E2129](../evidence/2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md) |  | EC SRP exposure ratio and reference selection |  | Private fixture records preserve the packaged pointer slot identities. The test admits numerical halfword codes, byte-sized reference settings and distinct private pages, with fixture controls and signed request values n / Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET` and run from the repository root with the two original ILCE-6400 v2.00 file extractions and corrected image-matched SQLite index. Membership defau |
+| [E2130](../evidence/2130-avcam-centered-rectangle-and-composition-arithmetic.md) |  | Photographic rectangle preparation and composition |  | Use Capstone and Unicorn, the corrected av-cam SQLite index, and two independent local extractions of the 16,674,456-byte ILCE-6400 v2.00 ORIL image at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297 |

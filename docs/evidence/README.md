@@ -368,7 +368,9 @@ snapshot or its recorded test count.
 | [E2123](2123-avcam-photographic-coefficient-difference-classification.md) | 2026-11-29 | Three-lane photographic coefficient comparison |
 | [E2124](2124-avcam-key-20-lens-record-consumer.md) | 2026-11-29 | Key-20 lens presentation cache consumer |
 | [E2125](2125-avcam-exposure-spread-and-corrected-sample.md) | 2026-11-29 | Photographic coefficient spread and corrected sample |
+| [E2126](2126-avcam-picture-mask-and-selected-focal-ratio.md) | 2026-11-29 | Photographic record mask and ratio helpers |
 | [E2129](2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md) | 2026-11-29 | EC SRP exposure ratio and reference selection |
+| [E2130](2130-avcam-centered-rectangle-and-composition-arithmetic.md) | 2026-11-29 | Photographic rectangle preparation and composition |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

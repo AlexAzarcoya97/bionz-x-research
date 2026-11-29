@@ -213,6 +213,8 @@ records = [
   "E2123",
   "E2125",
   "E2129",
+  "E2126",
+  "E2130",
 ]
 
 [[entity]]
@@ -1604,6 +1606,20 @@ entities = ["img.exposure-arithmetic"]
 status = "verified-offline"
 text = "Three routines reached by the same original metering caller implement an unsigned ratio, local reference selection and an adjustment from six numerical bins. The evidence identifies the verified domains of each."
 evidence = ["E2129"]
+
+[[claim]]
+id = "C239"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Three local functions compute a mask-intersection flag and a selector-dependent unsigned ratio. The adapter publishes the low halfword to its original focal-record caller."
+evidence = ["E2126"]
+
+[[claim]]
+id = "C243"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original picture-record path computes a centered rectangle and composes two six-halfword rectangle records. The local helpers preserve the measured integer rounding rules."
+evidence = ["E2130"]
 
 [[frontier]]
 id = "F01"

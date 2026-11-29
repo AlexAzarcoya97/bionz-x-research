@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 227 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 229 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -199,6 +199,8 @@ Current knowledge:
 - **C211** `OFFLINE` Three original numerical routines adjust four rectangles, construct origins from separate half-dimensions and narrow an unsigned bin midpoint to a signed halfword. ([E2098](../evidence/2098-avcam-four-rectangle-adjustment-origin-and-midpoint.md))
 - **C214** `OFFLINE` Three original functions select a square size, center it and publish two geometry records. The interpolator uses the original byte-knot data. ([E2101](../evidence/2101-avcam-square-geometry-adapters-and-knot-interpolation.md))
 - **C219** `OFFLINE` The original rectangle-history routine fills a 16-sample window with the oldest populated extent, averages and quantizes its dimensions, and recenters and clips the latest rectangle. ([E2106](../evidence/2106-avcam-rectangle-history-and-group-geometry.md))
+- **C239** `OFFLINE` Three local functions compute a mask-intersection flag and a selector-dependent unsigned ratio. The adapter publishes the low halfword to its original focal-record caller. ([E2126](../evidence/2126-avcam-picture-mask-and-selected-focal-ratio.md))
+- **C243** `OFFLINE` The original picture-record path computes a centered rectangle and composes two six-halfword rectangle records. The local helpers preserve the measured integer rounding rules. ([E2130](../evidence/2130-avcam-centered-rectangle-and-composition-arithmetic.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -478,7 +480,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (227 files)
+## Record index (229 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -709,5 +711,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2120](../evidence/2120-avcam-complete-seven-byte-color-coefficient-selection.md) |  | Color coefficient pair selection with both gate states |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns the exact 188-byte S9R entry `0x63ad58bc` t / Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Membership defaults to the merged baseline. Pass the additional revisions wh |
 | [E2123](../evidence/2123-avcam-photographic-coefficient-difference-classification.md) |  | Three-lane photographic coefficient comparison |  | The corrected index assigns one 532-byte S9R prologue to `0x63b48114`. Original callers branch to it at `0x63b4880c` and `0x63b48a4c`. The second caller loads mode `0x50` and passes its record in r1. It then stores the r / Use Unicorn 2.1.4 and Capstone 5.0.7 with the exact ILCE-6400 v2.00 image in two independently extracted files. The stock image hash is checked by both scripts. The membership checker accepts the image-matched corrected  |
 | [E2125](../evidence/2125-avcam-exposure-spread-and-corrected-sample.md) |  | Photographic coefficient spread and corrected sample |  | The corrected index assigns one 1,124-byte S9R prologue to `0x63b47cb0`. E2123's coefficient classifier at `0x63b48114` calls it directly at `0x63b48174` when the outer selector is `0x14`, `0x24`, `0x34` or `0x44`. The c / The code also reduces the sum of the three source levels modulo 2³², divides it by three as an unsigned word, and applies the same log and reference adjustment to that average. It stores the adjusted value shifted right  |
+| [E2126](../evidence/2126-avcam-picture-mask-and-selected-focal-ratio.md) |  | Photographic record mask and ratio helpers |  | Use Python, Capstone and Unicorn with the corrected av-cam SQLite index and two independent original stock extractions. Each input is 16,674,456 bytes at image base `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69dcac4 |
 | [E2129](../evidence/2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md) |  | EC SRP exposure ratio and reference selection |  | Private fixture records preserve the packaged pointer slot identities. The test admits numerical halfword codes, byte-sized reference settings and distinct private pages, with fixture controls and signed request values n / Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET` and run from the repository root with the two original ILCE-6400 v2.00 file extractions and corrected image-matched SQLite index. Membership defau |
+| [E2130](../evidence/2130-avcam-centered-rectangle-and-composition-arithmetic.md) |  | Photographic rectangle preparation and composition |  | Use Capstone and Unicorn, the corrected av-cam SQLite index, and two independent local extractions of the 16,674,456-byte ILCE-6400 v2.00 ORIL image at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297 |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

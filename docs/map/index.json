@@ -889,7 +889,9 @@
         "C205",
         "C211",
         "C214",
-        "C219"
+        "C219",
+        "C239",
+        "C243"
       ],
       "inactive_claims": []
     },
@@ -2482,7 +2484,9 @@
         "C354",
         "C355",
         "C356",
-        "C360"
+        "C360",
+        "C357",
+        "C361"
       ],
       "inactive_claims": [
         "R06",
@@ -16994,6 +16998,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2126": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C239",
+        "file": "2126-avcam-picture-mask-and-selected-focal-ratio.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C357",
+        "file": "2126-avcam-picture-mask-and-selected-focal-ratio.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2129": [
       {
         "area": "imaging-pipeline",
@@ -17007,6 +17027,22 @@
         "kind": "claim",
         "id": "C360",
         "file": "2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2130": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C243",
+        "file": "2130-avcam-centered-rectangle-and-composition-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C361",
+        "file": "2130-avcam-centered-rectangle-and-composition-arithmetic.md",
         "status": "verified-offline"
       }
     ],
@@ -21582,7 +21618,15 @@
       "imaging-pipeline",
       "qemu-a6400"
     ],
+    "2126-avcam-picture-mask-and-selected-focal-ratio.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2130-avcam-centered-rectangle-and-composition-arithmetic.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
