@@ -198,6 +198,7 @@ records = [
   "E2088",
   "E2092",
   "E2094",
+  "E2098",
 ]
 
 [[entity]]
@@ -1484,6 +1485,13 @@ entities = ["img.exposure-arithmetic"]
 status = "verified-offline"
 text = "The stock capture-exposure blend returns the historical value within its enabled threshold. A separate coefficient multiplier accumulates individually shifted terms at the observed Q16 caller."
 evidence = ["E2094"]
+
+[[claim]]
+id = "C211"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Three original numerical routines adjust four rectangles, construct origins from separate half-dimensions and narrow an unsigned bin midpoint to a signed halfword."
+evidence = ["E2098"]
 
 [[frontier]]
 id = "F01"

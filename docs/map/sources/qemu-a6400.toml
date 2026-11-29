@@ -424,6 +424,7 @@ records = [
   "E2095",
   "E2096",
   "E2097",
+  "E2098",
 ]
 
 [[entity]]
@@ -2860,6 +2861,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The iris drive, iris dial and ND checkers reproduce eight local preference reports including signed drive, a wrapping saved counter, full word switches and paired halfword values."
 evidence = ["E2097"]
+
+[[claim]]
+id = "C329"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original numerical routines adjust four rectangles, construct origins from separate half-dimensions and narrow an unsigned bin midpoint to a signed halfword."
+evidence = ["E2098"]
 
 [[frontier]]
 id = "F01"
