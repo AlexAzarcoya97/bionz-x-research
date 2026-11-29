@@ -99,6 +99,7 @@ records = [
   "E0739",
   "E0741",
   "E0757:dfe",
+  "E5004",
   "E5000",
   "E5001",
   "E5002",
@@ -3397,6 +3398,13 @@ title = "Shared prologue across RecStartXavcContent and RecStartAvcHdContent"
 effect = "In libmpr.so the XAVC S and AVCHD record-start routines begin with the identical 12 bytes f0b597b00e4605460aaf0620 (updater +0x2BCDD0 and +0x2B4F6C, captured +0x2BB9A4 and +0x2B3B24), so any 12-byte unique-pattern hook would install into both routines."
 rule = "Anchor AviSeqRec hooks on at least 16 bytes including the first bl displacement, or verify the resolved call site by the literal-pool operand before installing."
 evidence = ["E0795:a6400-libmpr"]
+
+[[claim]]
+id = "C5004"
+entities = ["img.cc-lut", "img.s2c-mif-and-pqd-overlay"]
+status = "verified-offline"
+text = "UIPC-linked Unicorn execution of unmodified ILCE-6400 2.00 av-cam.bin with osal_uipc.ko (k_uipc_init) plus live E2291 cross-check closes all seven remaining S2C MMIO pages (19/19 = 100% SPEC_READY): 0xF3000000 CamPig0 (IRQ 36 per E0569, 0x63756cb4, 0x638492ac..0x6384b00c), 0xF3100000 CamPig1, 0xF3010000 CamCore0 (0x63cc13e0 +0x1001c, 0x63ccdd10 +0x10a38..+0x10a44 RGGB WB gains + gap +0x10a48 + +0x10a4c..+0x10a54 thresholds), 0xF3003000/0xF3103000 CAM-HEAD (0x63950b98, 0x63951038, 108-table Exif serializer 0x63bb4610..0x63bb5930, 0x63cc80ec/95f0/992e), and 0xF3014000/0xF3114000 NR_STL (0x63951510, 0x63951628, 0x63cc09c0/99a8/d802/e592), while verifying S2C tags ASTRA and CC and 14 [TRK]/[FACE]/[Staple] async/sync UIPC senders."
+evidence = ["E5004", "E0569", "E2291"]
 
 [[entity]]
 id = "img.s2c-mif-and-pqd-overlay"
