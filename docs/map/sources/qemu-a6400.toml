@@ -326,6 +326,9 @@ records = [
   "E1997",
   "E1999",
   "E2000",
+  "E2002",
+  "E2003",
+  "E2004",
 ]
 
 [[entity]]
@@ -2090,6 +2093,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A nonzero signed capture value is compared with an unsigned reference byte. The original caller uses this decision to retain or clear a halfword candidate."
 evidence = ["E2000"]
+
+[[claim]]
+id = "C233"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original image-geometry routines select a pair, rescale signed coordinates to a 640 by 480 reference and clip each axis. The source and destination records are checked across 331 native returns."
+evidence = ["E2002"]
+
+[[claim]]
+id = "C234"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original panorama routines adjust a pair of halfword endpoints by upward-rounded half overlap. The second subtracts a halfword allowance before deciding whether to adjust."
+evidence = ["E2003"]
+
+[[claim]]
+id = "C235"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "An original color-correction routine derives three bounded channel gains from signed matrix coefficients. The numerical replay covers the optional normalization and exact output stores in 625 native returns."
+evidence = ["E2004"]
 
 [[frontier]]
 id = "F01"

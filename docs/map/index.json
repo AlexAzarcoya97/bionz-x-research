@@ -751,7 +751,8 @@
         "C107",
         "C108",
         "C110",
-        "C113"
+        "C113",
+        "C117"
       ],
       "inactive_claims": []
     },
@@ -831,7 +832,8 @@
         "C94",
         "C97",
         "C103",
-        "C106"
+        "C106",
+        "C115"
       ],
       "inactive_claims": []
     },
@@ -948,7 +950,8 @@
         "C81",
         "C82",
         "C101",
-        "C109"
+        "C109",
+        "C116"
       ],
       "inactive_claims": []
     },
@@ -2277,7 +2280,10 @@
         "C227",
         "C228",
         "C230",
-        "C231"
+        "C231",
+        "C233",
+        "C234",
+        "C235"
       ],
       "inactive_claims": [
         "R06",
@@ -15158,6 +15164,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2002": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C115",
+        "file": "2002-avcam-photo-geometry-selection-scaling-and-clipping.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C233",
+        "file": "2002-avcam-photo-geometry-selection-scaling-and-clipping.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2003": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C116",
+        "file": "2003-avcam-panorama-row-overlap-and-allowance.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C234",
+        "file": "2003-avcam-panorama-row-overlap-and-allowance.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2004": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C117",
+        "file": "2004-avcam-colour-matrix-derived-gains.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C235",
+        "file": "2004-avcam-colour-matrix-derived-gains.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19292,6 +19346,18 @@
       "qemu-a6400"
     ],
     "2000-avcam-capture-exposure-reference-predicate.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2002-avcam-photo-geometry-selection-scaling-and-clipping.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2003-avcam-panorama-row-overlap-and-allowance.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2004-avcam-colour-matrix-derived-gains.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

@@ -244,6 +244,9 @@ snapshot or its recorded test count.
 | [E1800](1800-avcam-frame-record-diagnostics.md) | 2026-11-29 | Six frame-report tags identify the stock field order and width, including two encoder frame-rate sites and an aligned 64-bit frame-count argument. |
 | [E1999](1999-avcam-lens-calibration-halfwords-and-record-selector.md) | 2026-11-29 | Two lens calibration halfwords and their record selector |
 | [E2000](2000-avcam-capture-exposure-reference-predicate.md) | 2026-11-29 | Capture exposure reference predicate |
+| [E2002](2002-avcam-photo-geometry-selection-scaling-and-clipping.md) | 2026-11-29 | Photo geometry selection, scaling and clipping |
+| [E2003](2003-avcam-panorama-row-overlap-and-allowance.md) | 2026-11-29 | Panorama row overlap and allowance |
+| [E2004](2004-avcam-colour-matrix-derived-gains.md) | 2026-11-29 | Three gains derived from a color matrix |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

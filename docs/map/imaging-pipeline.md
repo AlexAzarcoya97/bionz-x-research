@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 160 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 163 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -72,6 +72,7 @@ Current knowledge:
 - **C108** `OFFLINE` Two original capture routines populate a mixed-width metadata record and paired exposure fields. The replay checks 960 returns and 15,360 ordered stores across the admitted reference modes. ([E1992](../evidence/1992-avcam-capture-metadata-and-exposure-reference-fields.md))
 - **C110** `OFFLINE` The original capture exposure routine follows five paths to split prepared exposure codes into two halfwords and a signed residual. The replay checks both writes in each of 648 native returns. ([E1997](../evidence/1997-avcam-capture-exposure-split-and-residual.md))
 - **C113** `OFFLINE` A nonzero signed capture value is compared with an unsigned reference byte. The original caller uses this decision to retain or clear a halfword candidate. ([E2000](../evidence/2000-avcam-capture-exposure-reference-predicate.md))
+- **C117** `OFFLINE` An original color-correction routine derives three bounded channel gains from signed matrix coefficients. The numerical replay covers the optional normalization and exact output stores in 625 native returns. ([E2004](../evidence/2004-avcam-colour-matrix-derived-gains.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -144,6 +145,7 @@ Current knowledge:
 - **C97** `OFFLINE` A complete stock routine stages eight crop geometry words from two aligned records and a flag. Across 320 native returns the replay verifies all four branches, store order and returned word. ([E1960](../evidence/1960-avcam-crop-dimension-staging.md))
 - **C103** `OFFLINE` An original instruction immediately before the indexed crop prologue aliases the input pointers. The complete prefix and indexed-entry fixtures distinguish one normal input record from two independently staged pointers. Entry provenance remains open. ([E1985](../evidence/1985-avcam-crop-adapter-entry-and-shared-input.md))
 - **C106** `OFFLINE` Original writer and consumer windows use the same four recording or proxy geometry fields. The native consumer reads the bytes left by the writer in the same VM, with 24 selected reports and 72 bypasses. ([E1989](../evidence/1989-avcam-recording-and-proxy-report-geometry.md))
+- **C115** `OFFLINE` Three original image-geometry routines select a pair, rescale signed coordinates to a 640 by 480 reference and clip each axis. The source and destination records are checked across 331 native returns. ([E2002](../evidence/2002-avcam-photo-geometry-selection-scaling-and-clipping.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -242,6 +244,7 @@ Current knowledge:
 - **C82** `OFFLINE` Two original panorama helpers choose geometry fields from distinct source layouts. The verified windows prepare their outgoing coordinates and frame records before composition. ([E1939](../evidence/1939-avcam-panorama-auxiliary-record-geometry.md))
 - **C101** `OFFLINE` Three original geometry routines align two extents to 64, translate and clip row coordinates, and adjust parity. The replay checks 565 complete returns with exact record accesses. ([E1983](../evidence/1983-avcam-panorama-alignment-clipping-and-parity.md))
 - **C109** `OFFLINE` Four panorama geometry routines check interval overlap, reuse an edge coordinate and pack fixed-point scalar and batch outputs. The evidence covers 128 bounded native returns. ([E1996](../evidence/1996-avcam-panorama-overlap-edge-reuse-and-q15.md))
+- **C116** `OFFLINE` Two original panorama routines adjust a pair of halfword endpoints by upward-rounded half overlap. The second subtracts a halfword allowance before deciding whether to adjust. ([E2003](../evidence/2003-avcam-panorama-row-overlap-and-allowance.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -400,7 +403,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (160 files)
+## Record index (163 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -565,4 +568,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1996](../evidence/1996-avcam-panorama-overlap-edge-reuse-and-q15.md) |  | Panorama interval overlap, edge reuse and Q15 packing |  | The original ILCE-6400 v2.00 ORIL contains 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index assigns these four exact Thumb ent / Use Python with Unicorn 2.1.4 and Capstone 5.0.7. Place the two scripts together under `PACKET` and supply both local original extractions and the corrected SQLite index. Run from the repository root. The local membershi |
 | [E1997](../evidence/1997-avcam-capture-exposure-split-and-residual.md) |  | Capture exposure components and signed residual |  | Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected project |
 | [E2000](../evidence/2000-avcam-capture-exposure-reference-predicate.md) |  | Capture exposure reference predicate |  | The corrected index gives the predicate one 56-byte S9R row. Its / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock |
+| [E2002](../evidence/2002-avcam-photo-geometry-selection-scaling-and-clipping.md) |  | Photo geometry selection, scaling and clipping |  | The stock ILCE-6400 v2.00 ORIL image contains 16,674,456 bytes at `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index places these three exact Thumb en / Place the accompanying scripts together under `PACKET`. Run from the repository root with Python, Unicorn 2.1.4 and Capstone 5.0.7. Supply two local original extractions and the corrected SQLite index. Membership default |
+| [E2003](../evidence/2003-avcam-panorama-row-overlap-and-allowance.md) |  | Panorama row overlap and allowance |  | The corrected index assigns both exact prologues to S9R. The membership audit checked merged main `dbc5b7e5`, #412, #419 and #421, including the merged exact leaf ledger. E1996 references `0x63d2a1a2` only as the exclusi / Place the two scripts together under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the image-matched corrected index. Optional revisions after the index add local overlap checks. |
+| [E2004](../evidence/2004-avcam-colour-matrix-derived-gains.md) |  | Three gains derived from a color matrix |  | owned by `0x63ae8b02`. The corrected index lists one 310-byte S9R / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
