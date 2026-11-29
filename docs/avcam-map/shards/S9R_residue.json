@@ -308,8 +308,8 @@
       {
         "tag": "CORE0",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63ee81c3 \"YC: [APL_ESR] Small_ESRAM_ADDRESS[CORE0] = 0x%x \" (next string 0x63ee81f4 is the CORE1 twin). Enclosing function 0x637525d8 (size 400 in Phase 0), decoded from its push at 0x637525d8. In the path entered at 0x63752624, LDR r1,[sp,#0x18] at 0x6375262e and STR r1,[r5] at 0x63752638; after the CBZ r3 at 0x6375264e, LDR r0 at 0x63752650 (literal 0x637526f8 = 0x00795b6d) and ADD r0,pc at 0x63752652 resolve r0 to 0x63ee81c3, and BL at 0x63752654 calls 0x6393ff0c with r1 still the value loaded at 0x6375262e. The CORE1 print follows at 0x63752658-0x6375265e (ADD at 0x6375265c resolves 0x63ee81f4, r1=[r5,#4]). Phase 0 string_ref lists only the CORE1 site; the CORE0 site was found by a PIC ldr+add scan (16-bit LDR literal followed by ADD Rd,pc) over the whole image, which gave one hit for this string, at 0x63752652. Not established: what the value at [sp,#0x18] is, the meaning of the bit-7 flag byte tested at 0x63752646-0x6375264c, callers of 0x637525d8 and the meaning of its r0 argument (0 or 1), and any reference to the string by other encodings (ldr.w literals, MOVW/MOVT).",
         "auto": {
           "domain": "9R"
         }
@@ -1199,8 +1199,8 @@
       {
         "tag": "Main",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f05dd8 \"FW: [%d][DFE][Main]SetSyncParam Error 0x%x\"; the sibling \"FW: [%d][DFE][Sub]SetSyncParam Error 0x%x\" is at 0x63f05e03. Enclosing function 0x638a62f0 (size 354 in Phase 0), decoded from its push.w at 0x638a62f0. BL 0x63d1fff2 at 0x638a63c6 (r2=fp, r3=sp+0x30) returns r0 into r4 (0x638a63ca); CBZ at 0x638a63cc skips the diagnostic on zero. Otherwise LDR r0 at 0x638a63ce (literal 0x638a642c = 0x0065f9fe), MOV r1,#0x1c4 at 0x638a63d0, MOV r2,r4 at 0x638a63d4 and ADD r0,pc at 0x638a63d6 resolve r0 to 0x63f05dd8, and BL 0x6393ff0c at 0x638a63d8 prints it. The [Sub] twin is the same pattern at 0x638a63ea-0x638a640a (BL 0x63d1fff2 at 0x638a63f8, MOVW r1,#0x1cb at 0x638a6402, BL 0x6393ff0c at 0x638a640a). Domain note: Main is a DFE API sub-label (Main/Sub parameter set), not an image-wide module tag. Phase 0 string_ref has no entry for this string (it lists 0x638a6408 for the [Sub] twin). A whole-image PIC scan (16-bit LDR literal or LDR.W literal, then ADD Rd,pc within 18 bytes, resolved against this string) finds one site for this string, ADD at 0x638a63d6. Not established: what SetSyncParam programs, the meaning of 0x1c4 and 0x1cb, the callee 0x63d1fff2 semantics, and any reference to the string by other encodings (MOVW/MOVT, data pointers).",
         "auto": {
           "domain": "9R"
         }
@@ -2324,8 +2324,8 @@
       {
         "tag": "T4.5",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f0140c \"135mm F2.8 [T4.5] STF\" sits in a pool of lens-name strings (0x63f013e7 \"MACRO 50mm F3.5\", 0x63f013f7 \"SOFTFOCUS 100mm F2.8\", 0x63f01422 \"MACRO 200mm F4\"). The only data word equal to 0x63f0140c found by a whole-image little-endian 4-byte word scan (aligned and unaligned offsets both scanned) is at 0x64539340 (also listed by Phase 0 string_pointer); nearby words hold pointers to the other lens-name strings: 0x645392f0 -> 0x63f013e7, 0x64539300 -> 0x63f013f7 and 0x64539360 -> 0x63f01422. So the string is referenced from a data table near 0x64539340 that also holds pointers to other lens names; the words between the pointers (for example 0x64539344 = 0x00350100, 0x64539348 = 0x20002800, 0x6453934c = 0x11) are not decoded and the entry size is not established. Domain note: T4.5 is a T-stop in a lens model name, not a code or timing tag. No ldr+add or literal reader of the table base was resolved. Not established: who reads the table, field layout and size of the table entries, the table start and end, and the lens-ID mapping.",
         "auto": {
           "domain": "9R"
         }
@@ -2450,8 +2450,8 @@
       {
         "tag": "WARNING",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two strings: (1) 0x63ee802d \"YC: [WARNING] EN_APL_AIC_PORT_W2_DDR1 not available\": enclosing function 0x63752138 (size 310 in Phase 0), decoded from its push.w at 0x63752138; LDR r0 at 0x6375224c (literal 0x63752258 = 0x00795ddb) and ADD r0,pc at 0x6375224e resolve r0 to 0x63ee802d, BL 0x6393ff0c at 0x63752250, then pop at 0x63752254. The block follows an unconditional B at 0x6375224a and a TBB dispatch at 0x637521a4; the jump-table targets were not decoded, so how it is reached is not established. (2) 0x63f616a2 \"[SFRA][WARNING] MEMORY SHORTAGE!!! file=%s line=%d\": enclosing function 0x63a84f7c (size 408), decoded from its push.w at 0x63a84f7c; r7 is zeroed at 0x63a84fa2, CBZ r7 at 0x63a84fdc skips the diagnostic while r7 is 0, and r7 is incremented at 0x63a8503c with a branch back to 0x63a84fa4. When r7 is nonzero: LDR r6 (literal 0x63a850f0) and ADD r6,pc at 0x63a84fe6 resolve r6 to 0x63f6163a \"ScalarInfraSequenceSaStage.cpp\", MOV r2,#0x136 at 0x63a84fe0, ADD r0,pc at 0x63a84fe8 resolves 0x63f616a2, and BL 0x63c154f4 (stub log helper) at 0x63a84fec is called with line 0x136. Domain note: WARNING is a generic word shared by an APL/YC driver and the SFRA stage, not one subsystem. Not established: the TBB table targets and callers of 0x63752138, what the retry loop in 0x63a84f7c waits for, other references to either string, and the meaning of the EN_APL_AIC_PORT_W2_DDR1 condition.",
         "auto": {
           "domain": "9R"
         }
@@ -3854,8 +3854,8 @@
       {
         "tag": "job_SB_ConvZpdHiResFrame",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f7a58e \"EC: [job_SB_ConvZpdHiResFrame] ERR_SETINFO: %d\" (next string 0x63f7a5bd is \"EC: job_SB_HiResMapDvCalc IsoCont error!!! ...\"). Enclosing function 0x63bb94a4 (size 8332 in Phase 0), decoded from its push.w at 0x63bb94a4. BL 0x63db8530 at 0x63bb9608 (r0=sp+0xbc0), then BL 0x63db5ca2 at 0x63bb9616 (r0=sp+0xbc0, r1=sp+0xbe8) with MOV r1,r0 at 0x63bb961a; CBZ r0 at 0x63bb961c skips on zero. Otherwise LDR.W r0 at 0x63bb961e (literal 0x63bba08c = 0x003c0f68) and ADD r0,pc at 0x63bb9622 resolve r0 to 0x63f7a58e and BL 0x6393ff0c at 0x63bb9624 prints the nonzero result of 0x63db5ca2 as %d, then B 0x63bb9bae. The Phase 0 string_ref site 0x63bba308 is not a string load (it is ADD.W sl,sl,#1 inside a loop), so that Phase 0 site is not a string load; the real site was found by a whole-image PIC scan (16-bit LDR literal or LDR.W literal, then ADD Rd,pc within 18 bytes, resolved against this string), which finds one site, ADD at 0x63bb9622. Not established: what the two callees 0x63db8530 and 0x63db5ca2 do (the name suggests a ZPD hi-res frame conversion job; the code does not show it), what 0x63bb9bae is, and any reference to the string by other encodings (MOVW/MOVT, data pointers).",
         "auto": {
           "domain": "9R"
         }
