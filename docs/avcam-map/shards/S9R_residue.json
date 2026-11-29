@@ -9140,7 +9140,7 @@
         "page": "0xf6cff000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The only Phase 0 literal for this page is 0xf6cff15e (Phase 0 function 0x63772dfc). Searching the whole image for that 32-bit little-endian word finds it once, at 0x637730bc. There the bytes are the first instruction of a BL: decoded from the PUSH at 0x637730b0 (push {r4,r5,r6,lr}), 0x637730bc is `bl 0x63cd1e5e` (bytes 5e f1 cf f6). The word is therefore code bytes, not a literal-pool value. Phase 0 function 0x63772dfc has size 48 (0x63772dfc-0x63772e2b). Decoded from its PUSH at 0x63772dfc, the function returns at the pop at 0x63772e22 and the bytes 0x63772e24-0x63772e2b are two pool words (0x00e2f3d6, 0x000048a4); the word 0x000048a4 at 0x63772e28 is loaded by the LDR at 0x63772e08 and added to a PC-relative base. A linear decode also reads 0x63772e28 as `ldr r0,[pc,#0x290]`, which resolves to 0x637730bc (0x63772e2c + 0x290); that decode of a pool word is the only pc-relative LDR in the function range that targets 0x637730bc, so the Phase 0 literal comes from a decode artifact. Not established: no other search for the value as data was done beyond the whole-image word scan (one hit).",
         "auto": {
           "domain": "9R"
         }
@@ -9275,7 +9275,7 @@
         "page": "0xf77bf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal for this page is 0xf77bf067 (Phase 0 function 0x638cd518). It is loaded by a decode artifact: `ldr r4,[pc,#0x2f0]` at 0x638cd71c resolves to 0x638cda10. 0x638cd71c lies in non-code bytes between the unconditional `b 0x638cd61a` at 0x638cd712 and the PUSH.W at 0x638cd744 (a separate Phase 0 function); the words at 0x638cd714-0x638cd743 do not decode as a plausible instruction stream. The target 0x638cda10 is real code: decoded from the PUSH.W at 0x638cd9f8 (push.w {r4-r8,sb,sl,lr}), 0x638cda10 is `bl 0x63d3590a` (bytes 67 f0 7b f7), whose bytes read as the word 0xf77bf067. Not established: what the pool-like bytes at 0x638cd714-0x638cd743 are; no other search for 0xf77bf067 as data was done.",
         "auto": {
           "domain": "9R"
         }
@@ -9500,7 +9500,7 @@
         "page": "0xf7d4f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal for this page is 0xf7d4f0a5 (Phase 0 function 0x635eca58). The loader is a decode artifact: `ldr r0,[pc,#0x20]` at 0x635eca9c resolves to 0x635ecac0. 0x635eca9c lies in the pool after the function 0x635eca58 returns (pop {r4,r5,r6,pc} at 0x635eca8a; bytes 0x635eca8c-0x635ecaa5 are not code). 0x635ecac0 is real code: decoded from the PUSH at 0x635ecaa6 (push {r4,r5,lr}), 0x635ecac0 is `bl 0x63a92a6c` (bytes a5 f0 d4 f7), i.e. the word 0xf7d4f0a5 is a BL encoding. Not established: what the bytes at 0x635eca8c-0x635ecaa5 hold; no other search for 0xf7d4f0a5 as data was done.",
         "auto": {
           "domain": "9R"
         }
@@ -9635,7 +9635,7 @@
         "page": "0xf7f42000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal for this page is 0xf7f42001 (Phase 0 function 0x6387c830). The word is the byte sequence 01 20 f4 f7 = `movs r0,#1` followed by the first halfword of a BL. Decoded from the PUSH.W at 0x6387c920 (Phase 0 function, push.w {r0-r2,r4-r8,sb,sl,fp,lr}) the instructions at 0x6387ca00 (movs r0,#1; bl 0x63871644 at 0x6387ca02), 0x6387ca40 (movs r0,#1; bl 0x6387166c at 0x6387ca42), 0x6387ca56 (movs r0,#1; bl 0x6387166c at 0x6387ca58) and 0x6387ca80 (movs r0,#1; bl 0x63871678 at 0x6387ca82) all have these bytes. A whole-image word scan finds 0xf7f42001 at 0x6387ca00, 0x6387ca40, 0x6387ca56, 0x6387ca80, 0x6387cd26, 0x63a7a85e, 0x63a7cfa4, 0x63a7cfc8; only the first four were decoded here. Linear decode of Phase 0 function 0x6387c830 (size 96, 0x6387c830-0x6387c88f) finds one pc-relative LDR targeting one of those four addresses: `ldr r3,[pc,#0x220]` at 0x6387c85c resolves to 0x6387ca80. 0x6387c85c is a pool word (bytes 88 4b 00 00) that follows the pop at 0x6387c854 and is loaded by the `ldr r3,[pc,#8]` at 0x6387c850, so the Phase 0 literal comes from a decode artifact. Decoding the function at 0x6387c920 (size 928) finds no pc-relative LDR targeting any of the four addresses. Not established: the last four addresses of the word scan were not decoded.",
         "auto": {
           "domain": "9R"
         }
@@ -9887,7 +9887,7 @@
         "page": "0xf7fef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal for this page is 0xf7fefe9b (Phase 0 function 0x637be12c). A pc-relative `ldr r7,[pc,#0x118]` at 0x637be470 resolves to 0x637be58c. 0x637be470 lies in non-code bytes (a run of pool-like halfwords starting at 0x637be458 and containing 0x637be470, after `b 0x637be4ea` at 0x637be454 and the nop at 0x637be456), so that load is a decode artifact. 0x637be58c is not an instruction boundary: decoded from the PUSH.W at 0x637be12c, the real code there is a chain of BLs (`bl 0x6382d2c4` at 0x637be58a, `bl 0x637bd590` at 0x637be58e), and the word 0xf7fefe9b is the last halfword of the first plus the first halfword of the second (bytes 9b fe fe f7). A whole-image word scan finds the value at 0x637be58c and 0x63b1c5b4; the second was not decoded. Not established: what the bytes at 0x63b1c5b4 are.",
         "auto": {
           "domain": "9R"
         }
