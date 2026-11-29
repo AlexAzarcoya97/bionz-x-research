@@ -790,7 +790,8 @@
         "C313",
         "C316",
         "C319",
-        "C387"
+        "C387",
+        "C393"
       ],
       "inactive_claims": []
     },
@@ -2818,7 +2819,8 @@
         "C507",
         "C508",
         "C509",
-        "C510"
+        "C510",
+        "C511"
       ],
       "inactive_claims": [
         "R06",
@@ -19678,6 +19680,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2280": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C393",
+        "file": "2280-avcam-complete-packed-color-endpoint-pairs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C511",
+        "file": "2280-avcam-complete-packed-color-endpoint-pairs.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24994,6 +25012,10 @@
       "qemu-a6400"
     ],
     "2279-avcam-optical-fit-indexed-sample-readers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2280-avcam-complete-packed-color-endpoint-pairs.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

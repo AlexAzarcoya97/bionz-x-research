@@ -534,6 +534,7 @@ snapshot or its recorded test count.
 | [E2277](2277-avcam-optical-two-pass-quadratic-fit.md) | 2026-11-29 | Original two-pass optical quadratic fit on native sample records |
 | [E2278](2278-avcam-optical-fit-halfword-publication.md) | 2026-11-29 | Optical-fit halfword publication |
 | [E2279](2279-avcam-optical-fit-indexed-sample-readers.md) | 2026-11-29 | Optical fit coordinate and response sample readers |
+| [E2280](2280-avcam-complete-packed-color-endpoint-pairs.md) | 2026-11-29 | Complete packed color endpoint pairs |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
