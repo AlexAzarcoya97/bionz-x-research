@@ -19,6 +19,9 @@ records = [
   "E0556",
   "E0578",
   "E0599-E0610",
+  "E1872",
+  "E1874",
+  "E1873",
   "E1867",
   "E1866",
   "E1865",
@@ -189,6 +192,12 @@ kind = "process"
 name = "Aligned image rectangle records"
 aliases = ["ModuleMath rectangle alignment"]
 summary = "Original integer arithmetic for aligning origins and extents in rectangle records."
+[[entity]]
+id = "img.fc-score"
+kind = "process"
+name = "FC face-score normalization"
+aliases = ["fc_alg_normalize.cpp"]
+summary = "Signed score normalization using stock breakpoints and two EXIF byte consumers."
 
 [[entity]]
 id = "img.detail-psf"
@@ -596,6 +605,26 @@ entities = ["img.aligned-rectangles"]
 status = "verified-offline"
 text = "Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records."
 evidence = ["E1871"]
+[[claim]]
+id = "C55"
+entities = ["img.yc-parameters", "img.yknee"]
+status = "verified-offline"
+text = "Original imaging callers establish five numeric routines for rounded division, one- and two-stage interpolation, and a histogram recurrence. The comparison includes wrap and negative divisor cases."
+evidence = ["E1873"]
+
+[[claim]]
+id = "C56"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The copy, rotated-copy and resize methods update image rectangle records. Across 108 native returns the verifiers check the output fields, alignment arithmetic and binary32 scale calculation."
+evidence = ["E1874"]
+
+[[claim]]
+id = "C54"
+entities = ["img.fc-score"]
+status = "verified-offline"
+text = "Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types."
+evidence = ["E1872"]
 
 [[frontier]]
 id = "F01"
