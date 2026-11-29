@@ -501,6 +501,9 @@ records = [
   "E2169",
   "E2170",
   "E2171",
+  "E2176",
+  "E2177",
+  "E2178",
 ]
 
 [[entity]]
@@ -3455,6 +3458,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original YC shading routines widen four banks of 32 halfword coefficients. One caps each value at 16383 and the other multiplies it by four and caps it at 65535 before its next call."
 evidence = ["E2171"]
+
+[[claim]]
+id = "C407"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The EC capture routine reduces nine exposure values to a spread. The original child routines update retained state and interpolate between positive-span endpoints."
+evidence = ["E2176"]
+
+[[claim]]
+id = "C408"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original packed operators evaluate independent color lanes with signed endpoint adjustments or positive Q13 divisors. Native returns verify both lanes and the rounding and saturation rules."
+evidence = ["E2177"]
+
+[[claim]]
+id = "C409"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two FC MakerNote writers select five and thirteen records through the original lookup. Complete returns reproduce all byte stores, source read widths, field order and preserved destination bits."
+evidence = ["E2178"]
 
 [[frontier]]
 id = "F01"
