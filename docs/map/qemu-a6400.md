@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 435 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 436 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -461,6 +461,7 @@ Current knowledge:
 - **C325** `OFFLINE` The stock capture-exposure blend returns the historical value within its enabled threshold. A separate coefficient multiplier accumulates individually shifted terms at the observed Q16 caller. ([E2094](../evidence/2094-avcam-capture-exposure-blend-and-binary-coefficient-multiplication.md))
 - **C326** `OFFLINE` The original shot-transition writers retain four independent selectors. The execute and check settings share a time word observed by both local checkers. ([E2095](../evidence/2095-avcam-shot-transition-settings-and-shared-time-reports.md))
 - **C327** `OFFLINE` The flash exposure checkers reproduce six local preference reports. Charge-enable and popup compare a normalized boolean and print the original request byte. ([E2096](../evidence/2096-avcam-flash-exposure-and-local-preference-reports.md))
+- **C328** `OFFLINE` The iris drive, iris dial and ND checkers reproduce eight local preference reports including signed drive, a wrapping saved counter, full word switches and paired halfword values. ([E2097](../evidence/2097-avcam-iris-drive-dial-and-nd-preference-reports.md))
 
 Do not rely on:
 
@@ -482,7 +483,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (435 files)
+## Record index (436 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -922,4 +923,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2094](../evidence/2094-avcam-capture-exposure-blend-and-binary-coefficient-multiplication.md) |  | Capture-exposure blend and binary coefficient arithmetic |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index includes three previously unmapped S9R s / Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. The trailing membership refs are optional. |
 | [E2095](../evidence/2095-avcam-shot-transition-settings-and-shared-time-reports.md) |  | Native shot-transition numeric settings and first diagnostics |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python blocks in `PACKET` as `verify.py` and `membership.py`. From the repository root, build the corrected index with `python -m tools.research.avcam_indexer build "$ORIL_ |
 | [E2096](../evidence/2096-avcam-flash-exposure-and-local-preference-reports.md) |  | Six local flash exposure preference diagnostics in ILCE-6400 |  | The portable scripts require Python with Unicorn and Capstone, and a corrected Phase-0 index for the same image for membership. Use normal Python assertion mode. Membership checks both published ledger baselines by defau |
+| [E2097](../evidence/2097-avcam-iris-drive-dial-and-nd-preference-reports.md) |  | Native iris and ND preferences and first formatted diagnostics |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python blocks under `PACKET` and run from the repository root. Build the corrected index with `python -m tools.research.avcam_indexer build "$ORIL_IMAGE" --out artifacts/an |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

@@ -340,6 +340,7 @@ snapshot or its recorded test count.
 | [E2094](2094-avcam-capture-exposure-blend-and-binary-coefficient-multiplication.md) | 2026-11-29 | Capture-exposure blend and binary coefficient arithmetic |
 | [E2095](2095-avcam-shot-transition-settings-and-shared-time-reports.md) | 2026-11-29 | Native shot-transition numeric settings and first diagnostics |
 | [E2096](2096-avcam-flash-exposure-and-local-preference-reports.md) | 2026-11-29 | Six local flash exposure preference diagnostics in ILCE-6400 |
+| [E2097](2097-avcam-iris-drive-dial-and-nd-preference-reports.md) | 2026-11-29 | Native iris and ND preferences and first formatted diagnostics |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

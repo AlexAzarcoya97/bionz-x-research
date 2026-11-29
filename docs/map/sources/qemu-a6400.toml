@@ -423,6 +423,7 @@ records = [
   "E2094",
   "E2095",
   "E2096",
+  "E2097",
 ]
 
 [[entity]]
@@ -2852,6 +2853,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The flash exposure checkers reproduce six local preference reports. Charge-enable and popup compare a normalized boolean and print the original request byte."
 evidence = ["E2096"]
+
+[[claim]]
+id = "C328"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The iris drive, iris dial and ND checkers reproduce eight local preference reports including signed drive, a wrapping saved counter, full word switches and paired halfword values."
+evidence = ["E2097"]
 
 [[frontier]]
 id = "F01"

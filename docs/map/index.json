@@ -2438,7 +2438,8 @@
         "C324",
         "C325",
         "C326",
-        "C327"
+        "C327",
+        "C328"
       ],
       "inactive_claims": [
         "R06",
@@ -16591,6 +16592,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2097": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C328",
+        "file": "2097-avcam-iris-drive-dial-and-nd-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21069,6 +21079,9 @@
       "qemu-a6400"
     ],
     "2096-avcam-flash-exposure-and-local-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2097-avcam-iris-drive-dial-and-nd-preference-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
