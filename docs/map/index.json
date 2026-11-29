@@ -1186,7 +1186,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-fc-exif-trailer",
       "active_claims": [
-        "C50"
+        "C50",
+        "C384"
       ],
       "inactive_claims": []
     },
@@ -2786,7 +2787,8 @@
         "C498",
         "C500",
         "C501",
-        "C499"
+        "C499",
+        "C502"
       ],
       "inactive_claims": [
         "R06",
@@ -19458,6 +19460,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2271": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C384",
+        "file": "2271-avcam-exif-face-record-iteration.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C502",
+        "file": "2271-avcam-exif-face-record-iteration.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24598,6 +24616,10 @@
       "qemu-a6400"
     ],
     "2270-avcam-panorama-rectangle-floor-and-residual-alignment.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2271-avcam-exif-face-record-iteration.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
