@@ -394,7 +394,7 @@
         "page": "0xf8334000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists one literal load, in function 0x63b4d2d8, for the word 0xf833447b. The load decodes as `ldr r6,[pc,#0x3e8]` at 0x63b4d2fc and resolves to the word at 0x63b4d6e8. The bytes at 0x63b4d6e8 are the Thumb instruction `add r3,pc` (0x447b) at 0x63b4d6e8 followed by the first halfword 0xf833 of `ldrh.w r0,[r3,r0,lsl #1]` at 0x63b4d6ea, so the word is code bytes. The `ldr` at 0x63b4d2fc is itself a data word decoded as an instruction (neighbours 0x63b4d2fe and 0x63b4d300 decode as `lsls`, 0x63b4d302 as `movs r0,r0`, after the `pop {r3,r4,r5,pc}` at 0x63b4d2fa). The unaligned constant 0xf833447b occurs at many other addresses in the image (first hits 0x63615348, 0x6362e05c, 0x6363a8cc), consistent with a recurring code-byte pattern. Not established: that no real code uses 0xf833447b as an address.",
         "auto": {
           "domain": "1C"
         }
@@ -457,7 +457,7 @@
         "page": "0xf8492000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists one literal load, in function 0x635fe6f4, for the word 0xf8492001. The load decodes as `ldr r7,[pc,#8]` at 0x635fe736 and resolves to the word at 0x635fe740. That position lies right after `tbb [pc,r6]` at 0x635fe732, so 0x635fe736 and 0x635fe738 are TBB jump-table bytes decoded as instructions. The word at 0x635fe740 is code: 0x2001 is `movs r0,#1` at 0x635fe740 and 0xf849 starts `str r3,[sb,#-4]!` at 0x635fe742. A whole-image search for the little-endian word 0xf8492001 found one hit, 0x635fe740. Not established: that no real code loads 0xf8492001 by a method this search did not cover.",
         "auto": {
           "domain": "1C"
         }
@@ -520,7 +520,7 @@
         "page": "0xf8536000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists one literal load, in function 0x6376f988, for the word 0xf8536823. The load decodes as `ldr r0,[pc,#0x300]` at 0x6376fa44 and resolves to the word at 0x6376fd48. The bytes there are `ldr r3,[r4]` (0x6823) at 0x6376fd48 and the first halfword 0xf853 of `ldr r0,[r3,#-4]` at 0x6376fd4a, i.e. code bytes straight after `bl 0x6393ff0c` at 0x6376fd44. The `ldr` at 0x6376fa44 is itself a data word decoded as an instruction (0x6376fa46 decodes as `movs r0,r0`, following the data words at 0x6376fa40). The unaligned constant 0xf8536823 occurs at many other addresses in the image (first hits 0x63756ab0, 0x63756b58, 0x63756be4). Not established: that no real code uses 0xf8536823 as an address.",
         "auto": {
           "domain": "1C"
         }
@@ -556,7 +556,7 @@
         "page": "0xf8564000",
         "literal_loads": 14,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists loads of the word 0xf8564606 in 14 functions (0x635ed8a4, 0x635ef224, 0x635efd3c, 0x635f0854, 0x635f1760, 0x635f1e2c, 0x635f2fa8, 0x635f3b1c, 0x635f4420, 0x635f4f28, 0x635f5a2c, 0x635f61e0, 0x635f6534, 0x635f703c). Only the first was checked in detail: its load decodes as `ldr r0,[pc,#0x20]` at 0x635ed8e8 and resolves to the word at 0x635ed90c. The bytes there are `mov r6,r0` (0x4606) at 0x635ed90c and the first halfword 0xf856 of `ldr r5,[r6,#4]!` at 0x635ed90e, i.e. code bytes. The `ldr` at 0x635ed8e8 is itself a data word decoded as an instruction (0x635ed8e6 and 0x635ed8ea decode as `movs r0,r0`). A whole-image search for the little-endian word 0xf8564606 found 25 hits, including 0x635ed90c, 0x635ef28c, 0x635ef7c0 and 0x635efda4, consistent with a repeated code sequence. Not established: the other 13 load sites were not individually decoded, and that no real code uses 0xf8564606 as an address.",
         "auto": {
           "domain": "1C"
         }
@@ -2563,7 +2563,7 @@
         "page": "0xf8dde000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists one literal load, in function 0x63bb94a4, for the word 0xf8dde054. The load decodes as `ldr r7,[pc,#0x370]` at 0x63bba088 and resolves to the word at 0x63bba3fc. That word is not a literal-pool constant: it overlaps two code instructions, `ldr.w lr,[sp,#0x54]` at 0x63bba3fa and `ldr.w fp,[sp,#0x3c]` at 0x63bba3fe (the word at 0x63bba3f8 is 0xf8dde021, also code bytes). The `ldr` at 0x63bba088 sits among zero-padded data halfwords (0x63bba086 and 0x63bba08a decode as `movs r0,r0`), so it is itself a data word decoded as an instruction. A whole-image search for the little-endian word 0xf8dde054 found one hit, 0x63bba3fc. Not established: that no real code loads 0xf8dde054 by a method this search did not cover.",
         "auto": {
           "domain": "1C"
         }
