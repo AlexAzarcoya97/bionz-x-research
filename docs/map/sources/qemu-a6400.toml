@@ -277,6 +277,7 @@ records = [
   "E1930",
   "E1931",
   "E1932",
+  "E4000",
   "E1933",
   "E1934",
   "E1935",
@@ -1762,6 +1763,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Offline audit of remaining av-cam.bin (90d515cf...) domain shards (1C, 2A-2F) locates 27 of 39 UNMAPPED tags (documenting 12 tags whose references the scan did not resolve) and separates 398 UNMAPPED MMIO pages into 54 genuine hardware MMIO pages (LOCATED: 2 in 1C, 33 in 2B, 2 in 2C, 4 in 2E, 13 in 2F) and 344 non-MMIO/literal-pool/Thumb-bl.w scanner false positives (kept UNMAPPED)."
 evidence = ["E1912", "E1913", "E1914", "E1915"]
+
+[[claim]]
+id = "C4000"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "avcam_image.py and avcam_indexer.py enforce per-function in-extent literal-pool/jump-table separation and intra/inter-procedural memory-dereference verification for MMIO loads on av-cam.bin (90d515cf...), eliminating all 1,046 non-MMIO false positives (1,021 UNMAPPED constants/bl.w/mov.w/pool artifacts plus 25 mis-marked literal-pool/constant artifacts in 1A and 9R) and reducing denominators.json and the ten shards from 1,220 to the 174 verified hardware MMIO pages (157 LOCATED, 17 DECOMPILED)."
+evidence = ["E4000", "E1830", "E1910", "E1912", "E1932"]
 
 [[claim]]
 id = "C137"

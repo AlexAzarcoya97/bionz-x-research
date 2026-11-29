@@ -2491,6 +2491,7 @@
         "C136",
         "C134",
         "C210",
+        "C4000",
         "C137",
         "C138",
         "C139",
@@ -13994,6 +13995,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C4000",
+        "file": "1830-avcam-1a-f0000000-not-mmio-and-sys-console.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C1215",
         "file": "1830-avcam-1a-f0000000-not-mmio-and-sys-console.md",
         "status": "verified-offline"
@@ -15082,6 +15090,13 @@
         "id": "C208",
         "file": "1910-avcam-1a-uipc-ring-tag-and-mmio-audit.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4000",
+        "file": "1910-avcam-1a-uipc-ring-tag-and-mmio-audit.md",
+        "status": "verified-offline"
       }
     ],
     "E1911": [
@@ -15105,6 +15120,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C210",
+        "file": "1912-avcam-1c-tags-and-mmio-audit.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4000",
         "file": "1912-avcam-1c-tags-and-mmio-audit.md",
         "status": "verified-offline"
       }
@@ -15297,6 +15319,15 @@
         "kind": "claim",
         "id": "C163",
         "file": "1928-avcam-scalar-photographic-setting-writes.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1932": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4000",
+        "file": "1932-avcam-9r-mmio-pages.md",
         "status": "verified-offline"
       }
     ],
@@ -20437,6 +20468,15 @@
         "kind": "claim",
         "id": "C1226",
         "file": "2726-avcam-blseq-dispatch-and-timeout-report.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4000": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4000",
+        "file": "4000-avcam-mmio-scanner-in-extent-deref-hardening.md",
         "status": "verified-offline"
       }
     ],
@@ -25768,6 +25808,9 @@
       "qemu-a6400"
     ],
     "2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md": [
+      "qemu-a6400"
+    ],
+    "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

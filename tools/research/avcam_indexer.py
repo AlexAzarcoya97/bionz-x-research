@@ -217,8 +217,8 @@ def report(index: image.ImageIndex, out_dir: Path) -> Path:
         "tags_with_function_refs": "distinct tags with at least one referenced string",
         "strings_with_stored_pointer": "strings whose address is stored as a 4-byte word",
         "stored_string_pointers": "4-byte words equal to an indexed string address",
-        "mmio_literals": "literal loads with a value >= `0xf0000000`",
-        "mmio_pages": "distinct 4 KiB pages in `0xf0000000..0xfcffffff`",
+        "mmio_literals": "verified MMIO literal loads (`0xf0000000..0xfeffffff`, in-extent + deref)",
+        "mmio_pages": "distinct verified 4 KiB MMIO pages in `0xf0000000..0xfcffffff`",
         "commands": "`av_command_table` records",
     }
     for key, value in index.stats.items():
@@ -264,8 +264,11 @@ def report(index: image.ImageIndex, out_dir: Path) -> Path:
         "- `avcam_ghidra stage` writes the raw-import inputs; `import`/`verify` record a",
         "  receipt that the flat image opens in Ghidra as ARM:LE:32:v7 at the ORIL base",
         "  with the measured blocks and decompiles by address.",
-        "- MMIO values are literal-pool words in `0xf0000000..0xffffffff`; a value above",
-        "  `0xfcffffff` is kept in the JSON but excluded from the page denominator.",
+        "- MMIO references require an in-extent `LDR Rd,[pc,#imm]` outside literal-pool",
+        "  and `tbb`/`tbh` table bytes whose loaded `0xf0000000..0xfeffffff` value is",
+        "  dereferenced as a memory pointer, passed to an MMIO accessor/setter callee, or",
+        "  stored/compared as a 256-byte-aligned peripheral base (`E4000`); pages above",
+        "  `0xfcffffff` are kept in the index but excluded from the page denominator.",
         "- Thumb code is swept linearly, so a data table inside a code block can decode",
         "  as instructions. That is why every start is called a candidate.",
         "",
@@ -331,7 +334,7 @@ def cmd_report(args: argparse.Namespace) -> int:
             "tags": connection.execute("SELECT COUNT(DISTINCT tag) FROM string_tag").fetchone()[0],
             "commands": connection.execute("SELECT COUNT(*) FROM command").fetchone()[0],
             "mmio_pages": connection.execute(
-                "SELECT COUNT(DISTINCT page) FROM mmio_ref WHERE page <= 0xfcfff000").fetchone()[0],
+                "SELECT COUNT(DISTINCT page) FROM mmio_ref WHERE address <= 0xfcffffff").fetchone()[0],
         }
     finally:
         connection.close()
