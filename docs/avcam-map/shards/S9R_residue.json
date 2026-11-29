@@ -2351,8 +2351,8 @@
       {
         "tag": "TIMING120p",
         "strings": 4,
-        "state": "LOCATED",
-        "notes": "One of four indexed formats. Original epilogue 0x6369B886 supplies label 0x63EB859D and the frame-record pointer to original helper 0x6369DFE8. Replay verifies six u32 report operands and the preceding zero-flag caller path with stack factor 2. Interpolation and other formats remain open. E1812.",
+        "state": "DECOMPILED",
+        "notes": "Four of four indexed items. E1812 verifies the nominal label handoff and six raw frame-record operands, with factor 2 on the preceding zero-flag caller path. E2366 verifies stock diagnostic selection and bounded logger operands at 0x6369B908, 0x6369B9C2 and 0x6369BB00, including exact source, format, context accessor and selector word. Provider result is staged. Logger behavior and frame state remain open.",
         "auto": {
           "domain": "9R"
         }
@@ -2360,8 +2360,8 @@
       {
         "tag": "TIMING240p",
         "strings": 4,
-        "state": "LOCATED",
-        "notes": "One of four indexed formats. Original epilogue 0x6369BD34 supplies label 0x63EB872A and the frame-record pointer to original helper 0x6369DFE8. Replay verifies six u32 report operands and the preceding zero-flag caller path with stack factor 4. Interpolation and other formats remain open. E1812.",
+        "state": "DECOMPILED",
+        "notes": "Four of four indexed items. E1812 verifies the nominal label handoff and six raw frame-record operands, with factor 4 on the preceding zero-flag caller path. E2366 verifies stock diagnostic selection and bounded logger operands at 0x6369BDB8, 0x6369BE72 and 0x6369BF8E, including exact source, format, context accessor and selector word. Provider result is staged. Logger behavior and frame state remain open.",
         "auto": {
           "domain": "9R"
         }
@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 49171,
-    "located": 138,
-    "decompiled": 481,
-    "spec_ready": 6992,
+    "unmapped": 49103,
+    "located": 141,
+    "decompiled": 485,
+    "spec_ready": 7053,
     "entry_points": []
   },
   "notes": [
