@@ -1730,8 +1730,8 @@
       {
         "tag": "PROXYPin",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "E1869. Selector 2 at the bounded original local geometry report reads four u16 values at +0x98/+0x9a/+0x8c/+0x8e of original record base 0x64359a08 and forwards them with format 0x63f18b33 at BL 0x6392bbd4. Producer and physical meanings remain open. E1869. Selector 2 at the bounded original local geometry report reads four u16 values at +0x98/+0x9a/+0x8c/+0x8e of original record base 0x64359a08 and forwards them with format 0x63f18b33 at BL 0x6392bbd4. Producer and physical meanings remain open. The original selector predicate admits 1 and 2. A negative signed byte at context +3 enables the report, and selector 2 selects PROXYPin. Four prior u16 source fields are verified again. Their upstream producer remains open. (E1923)",
+        "state": "DECOMPILED",
+        "notes": "E1869. Selector 2 at the bounded original local geometry report reads four u16 values at +0x98/+0x9a/+0x8c/+0x8e of original record base 0x64359a08 and forwards them with format 0x63f18b33 at BL 0x6392bbd4. Producer and physical meanings remain open. E1869. Selector 2 at the bounded original local geometry report reads four u16 values at +0x98/+0x9a/+0x8c/+0x8e of original record base 0x64359a08 and forwards them with format 0x63f18b33 at BL 0x6392bbd4. Producer and physical meanings remain open. The original selector predicate admits 1 and 2. A negative signed byte at context +3 enables the report, and selector 2 selects PROXYPin. Four prior u16 source fields are verified again. Their upstream producer remains open. (E1923) E1989: Native descriptor producer stages exact four u16 operands in row 2. A separate native consumer window in the same VM reads those bytes unchanged and reaches the proxy report for a negative signed gate. No higher-level provider or delivery behavior inferred.",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 55893,
+    "unmapped": 55886,
     "located": 107,
-    "decompiled": 426,
-    "spec_ready": 356,
+    "decompiled": 427,
+    "spec_ready": 362,
     "entry_points": []
   },
   "notes": [
