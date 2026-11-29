@@ -252,6 +252,7 @@ records = [
   "E1964",
   "E1966",
   "E2113",
+  "E7000",
   "E1888",
   "E1889",
   "E1890",
@@ -4717,3 +4718,10 @@ entities = ["qemu.a7m3-boot"]
 status = "verified-offline"
 text = "The ILCE-7M3 first-boot wizard's settings do not persist across QEMU boots: backup.ko saves only an early /setting/Backup.bak (save count 1) and the wizard's further changes (18 units) stay in RAM, so a reboot on the kept eMMC with that .bak preloaded (BACKUP_PICK_NEWER, backup.ko Data_check rule: valid cookie 0xAAAAAAAA at +0x04, higher count at +0x2C wins, tie to .bak) still shows the Language menu. The saves that would write them are backup_suspend/backup_shutdown; the power lever reaches only ActionSendPowerOffOk, and a declared console 'echo warm > /sys/power/state' stalls at 'UDIF: suspend start: hdmi' (hdmi_task_suspend waits on queue 0x00910040) before backup.ko runs. A QEMU snapshot of the shooting screen resumes it with live view in 8 s once the rule windows' words and idt-reg-readback flags are part of the vmstate (without them the 0x637C6B6E fault returned after loadvm)."
 evidence = ["E0797"]
+
+[[claim]]
+id = "C7000"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A third batch adds the complete local contract of 119 more shard-9R av-cam leaf functions to the E1966 ledger as SPEC_READY (--max-contract 10000, excluding raw carry/overflow terms and non-9R rows). Disjoint from E1966, E2113 and setting-functions.jsonl at 38459497, 723 paths and 4,614 instructions were replayed in Unicorn on 15,787 inputs with 349,486 memory accesses compared and no difference; avcam_leaf_specs verify re-proves all 573 ledger rows."
+evidence = ["E7000", "E2113", "E1966"]
