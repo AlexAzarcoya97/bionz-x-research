@@ -2550,6 +2550,7 @@
         "C134",
         "C210",
         "C4000",
+        "C4003",
         "C137",
         "C4001",
         "C138",
@@ -11021,6 +11022,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4003",
+        "file": "0534-qemu-a6400-leo-pll-and-mipi-dphy-lock.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "usb-emulated",
         "kind": "claim",
         "id": "C05",
@@ -14235,6 +14243,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C103",
+        "file": "1841-avcam-stop-frame-report-tag.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4003",
         "file": "1841-avcam-stop-frame-report-tag.md",
         "status": "verified-offline"
       }
@@ -21354,6 +21369,15 @@
         "status": "verified-offline"
       }
     ],
+    "E4003": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4003",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      }
+    ],
     "E5000": [
       {
         "area": "imaging-pipeline",
@@ -26953,6 +26977,9 @@
       "qemu-a6400"
     ],
     "4001-avcam-s2a-statecache-and-located-tags-replay.md": [
+      "qemu-a6400"
+    ],
+    "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
