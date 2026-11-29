@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 67 of 222 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 223 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -259,13 +259,14 @@ Current knowledge:
 - **C203** `OFFLINE` entry(pre) starts the 0xF30A fill, then copies 0xcee64 bytes on work-DMA channel 6 of unit 0xF0102000 (channel registers at +0x100+0x20*ch, channels 8-15 on 0xF0103000). It polls DMA bit 6 per chunk and then fill bit 31, with no timeout, and issues no cache maintenance. Suspend ends av-cam's tasks and kernel objects through liro.ko services, resets malloc, zeroes BSS, restores 0x644d3380 from 0x645acf00 and recreates the static objects. Full replays with named service stubs cover every branch outcome. ([E1907](../evidence/1907-avcam-work-dma-completion-and-suspend-contract.md), [E0640](../evidence/0640-a6400-work-dma-0xf0102000-contract.md), [E0765](../evidence/0765-oril-header-loader-roles.md))
 - **C135** `OFFLINE` Original imaging callers establish five numeric routines for rounded division, one- and two-stage interpolation, and a histogram recurrence. The comparison includes wrap and negative divisor cases. ([E1873](../evidence/1873-avcam-yc-rounding-and-yknee-recurrence.md))
 - **C136** `OFFLINE` The copy, rotated-copy and resize methods update image rectangle records. Across 108 native returns the verifiers check the output fields, alignment arithmetic and binary32 scale calculation. ([E1874](../evidence/1874-avcam-still-split-rectangle-records.md))
+- **C134** `OFFLINE` Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types. ([E1872](../evidence/1872-avcam-fc-exif-face-score-returns.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (222 files)
+## Record index (223 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -487,6 +488,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1866](../evidence/1866-avcam-fc-rectangle-ranking-and-smoothing.md) |  | FC rectangle construction, history ranking and smoothing |  |  |
 | [E1867](../evidence/1867-avcam-panorama-rotation-geometry-report.md) |  | Panorama geometry writeback and its success report |  |  |
 | [E1868](../evidence/1868-avcam-fc-exif-zero-face-trailers.md) |  | FC EXIF zero-face records and their 296-byte trailer |  | The verifier is self-contained. The membership script uses the corrected |
+| [E1872](../evidence/1872-avcam-fc-exif-face-score-returns.md) |  | Returned FC scores and their EXIF byte fields |  | The ILCE-6400 v2.00 input is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index supplies all five incoming edges and the source-string |
 | [E1873](../evidence/1873-avcam-yc-rounding-and-yknee-recurrence.md) |  | YC rounding, interpolation and YKNEE accumulation |  | The corrected 58,144-row index includes six distinct S9R prologues. / 5.0.7 and a corrected first-party index, run from the repository root |
 | [E1874](../evidence/1874-avcam-still-split-rectangle-records.md) |  | Still-image split rectangle records |  | The source is the 16,674,456-byte ILCE-6400 v2.00 ORIL at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index contains the following unique S9R entries. Each / Run with Python and Unicorn 2.1.4. The independent membership script uses the corrected index with xrefs and accepts optional ledger paths after the database. |
 | [E1900](../evidence/1900-avcam-uipc-queue-and-msgpump-ring.md) | 2026-11-29 | av-cam UIPC transport: osal_uipc queues, av-cam stubs and the msgpump request ring |  | Instruction caps are 40 (stubs), 200 (receive loop), 20,000 (ring) and 4,000 (module functions). With Unicorn 2.1.4 the run reports 58 PASS and 0 failures. Two independent runs produced identical output, SHA-256 `a9afb6a |
