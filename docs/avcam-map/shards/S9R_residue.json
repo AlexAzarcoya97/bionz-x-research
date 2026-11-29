@@ -6638,7 +6638,7 @@
         "page": "0xf10bf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 records the literal 0xf10bfde5 for function 0x637deb6a. The only file occurrence of that 32-bit word found by a whole-image byte search is at 0x637deca8, inside function 0x637dec70 (decoded from its start): it is the second half of the BL at 0x637deca6 (bytes e5 fd) plus the first half of the BL at 0x637decaa (bytes 0b f1), i.e. instruction bytes, not a literal-pool word. No pc-relative LDR in 0x637dec70 targets 0x637deca8. Not established: why Phase 0 attributes the reference to 0x637deb6a; no other occurrence of the word was found by the byte search.",
         "auto": {
           "domain": "9R"
         }
@@ -6899,7 +6899,7 @@
         "page": "0xf1872000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 records the literal 0xf1872102 for function 0x6372024e. A whole-image byte search finds that 32-bit word at three addresses, all instruction bytes (decoded from each enclosing function start): 0x637204a4 (movs r1,#2 followed by the first half of the BL at 0x637204a6 to 0x63ca840c, function 0x637203ca), 0x63720584 (movs r1,#2 followed by the first half of the BL at 0x63720586 to 0x63ca840c, function 0x637204ce) and 0x6370e5b4 (movs r1,#2 followed by the first half of the BL at 0x6370e5b6 to 0x63c964e2, function 0x6370e59a). No pc-relative LDR in those functions targets these addresses. Not established: why Phase 0 attributes the reference to 0x6372024e.",
         "auto": {
           "domain": "9R"
         }
@@ -7079,7 +7079,7 @@
         "page": "0xf1b2f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 records the literal 0xf1b2f0ad for function 0x635e62a4. A whole-image byte search finds that 32-bit word only at 0x635e630c, inside function 0x635e62f2 (decoded from its start): it is the BL at 0x635e630c to 0x63a93674 (bytes ad f0 b2 f1), preceded by ADD r0,sp,#0x11c at 0x635e630a. No pc-relative LDR in 0x635e62f2 targets 0x635e630c. Not established: why Phase 0 attributes the reference to 0x635e62a4.",
         "auto": {
           "domain": "9R"
         }
@@ -7313,7 +7313,7 @@
         "page": "0xf1e36000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 records the literal 0xf1e36553 for function 0x63be0648. A whole-image byte search finds that 32-bit word only at 0x63be08c0, inside function 0x63be078e (decoded from its start): STR r3,[r2,#0x54] at 0x63be08c0 (bytes 53 65) followed by the first half of the BL at 0x63be08c2 to 0x63dc41e0 (bytes e3 f1). No pc-relative LDR in 0x63be078e targets 0x63be08c0. Not established: why Phase 0 attributes the reference to 0x63be0648.",
         "auto": {
           "domain": "9R"
         }
@@ -7529,7 +7529,7 @@
         "page": "0xf27ef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 records the literal 0xf27ef0ad for function 0x635e610c. A whole-image byte search finds that 32-bit word only at 0x635e6174, inside function 0x635e615a (decoded from its start): it is the BL at 0x635e6174 to 0x63a93674 (bytes ad f0 7e f2), preceded by ADD r0,sp,#0x11c at 0x635e6172. No pc-relative LDR in 0x635e615a targets 0x635e6174. Not established: why Phase 0 attributes the reference to 0x635e610c.",
         "auto": {
           "domain": "9R"
         }
