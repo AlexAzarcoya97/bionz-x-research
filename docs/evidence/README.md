@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1924](1924-avcam-photographic-setting-write-contracts.md) | 2026-11-29 | Six photographic settings write contracts |
 | [E1920](1920-avcam-tracking-color-patch-geometry.md) | 2026-11-29 | Color-patch geometry and feature parameters |
 | [E1921](1921-avcam-masked-exposure-word-average.md) | 2026-11-29 | Masked mean of eight exposure words |
 | [E1922](1922-avcam-lens-focal-length-aperture-fractions.md) | 2026-11-29 | Focal-length and aperture fractions in the stock lens table |

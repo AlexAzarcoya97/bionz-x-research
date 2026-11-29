@@ -255,6 +255,7 @@ records = [
   "E1921",
   "E1922",
   "E1923",
+  "E1924",
 ]
 
 [[entity]]
@@ -1571,6 +1572,14 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Thirty-three native windows verify face report operands, the local human-body count, the expiry comparison and the proxy-image selector. These extend the existing DRT, CompFace and PROXYPin evidence."
 evidence = ["E1923"]
+
+
+[[claim]]
+id = "C159"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six existing settings writers now have exact input widths, ordered state writes and native returns established for 10,024 calls. The evidence includes byte-domain sweeps and both orderings of still and movie stabilization settings."
+evidence = ["E1924"]
 
 
 [[frontier]]
