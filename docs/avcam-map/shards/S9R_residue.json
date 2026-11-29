@@ -7475,7 +7475,7 @@
         "page": "0xf25ef000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists two refs: 0xf25ef2cb (function 0x6368ee92) and 0xf25ef74c (function 0x63a8d6d8). 0xf25ef2cb is the little-endian word cb f2 5e f2 at 0x6368f898, which follows 'mov r0,r6' at 0x6368f896 inside a straight-line code run (not a literal pool); the Phase 0 'load' is a pool-region halfword pattern at 0x6368f558 (after the pop.w at 0x6368f554) decoded as ldr [pc,#k] with target 0x6368f898. 0xf25ef74c is the word 4c f7 5e f2 at 0x63a8d8e0, which capstone decodes as 'bl #0x635d9da0' (preceded by 'mov r1,r3' at 0x63a8d8de); the apparent loading ldr at 0x63a8d79c sits in the pool after 'bx lr' at 0x63a8d798. Both values are Thumb-2 instruction bytes, so no MMIO access is shown. Not established: that no other code uses these words as data; the other 32-bit instruction bytes of function 0x6368ee92 were not otherwise reviewed.",
         "auto": {
           "domain": "9R"
         }
@@ -7655,7 +7655,7 @@
         "page": "0xf3334000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists 0xf3334070 and 0xf3334770 (function 0x63a41a78). 0xf3334770 is the word 70 47 33 f3 at 0x63a41c28: 'bx lr' (0x4770) at 0x63a41c28 followed by the first halfword of 'b.w #0x63d75206' at 0x63a41c2a; the preceding code at 0x63a41c20..0x63a41c26 is ldr r3,[pc,#0x10]; add r3,pc; ldrb r3,[r3]; strb r3,[r0]. The same bytes recur at 0x63a41c48 (not individually disassembled). 0xf3334070 is the word 70 40 33 f3, the tail of 'pop.w {r4,r5,r6,lr}' (e8bd 4070) plus the first halfword of a b.w tail jump; checked at 0x63a411c4/0x63a411c6 (preceded by 'pop {r4,r5,r6,pc}' at 0x63a411c2). The same bytes occur at 22 byte-search hits between 0x63a411c6 and 0x63a41e1c; only 0x63a411c6 was disassembled. These are Thumb-2 instruction bytes, not MMIO addresses. Not established: that every one of the 22 byte hits is the same pop.w/b.w pattern, or which hit Phase 0 attributes to function 0x63a41a78.",
         "auto": {
           "domain": "9R"
         }
@@ -7826,7 +7826,7 @@
         "page": "0xf3f74000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists 0xf3f74630 (function 0x63927134, 1 literal load). The word 30 46 f7 f3 occurs at 0x63928844, 0x6392887a and 0x6394c37a by byte search; at 0x63928844 it is 'mov r0,r6' (0x4630) followed by the first halfword (0xf7f3) of a 32-bit BL/BLX, after 'bl #0x638f4f3c' at 0x6392883c, 'cmp r0,r6' at 0x63928840 and 'beq #0x6392884a' at 0x63928842. The apparent load is a ldr [pc,#k] decoded at 0x63928470 from a pool region (data-like words around 0x63928460..0x6392846c) with target 0x63928844. The value is Thumb-2 instruction bytes, not an MMIO address. Not established: the instruction context at 0x6392887a and 0x6394c37a was not disassembled.",
         "auto": {
           "domain": "9R"
         }
@@ -7979,7 +7979,7 @@
         "page": "0xf434f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists 0xf434f120 (function 0x636f49e8, 1 literal load). The word 20 f1 34 f4 at 0x636f4c88 is the 32-bit instruction 'bl #0x63c154f4' (encoding 20f134f4), preceded by 'add r0,pc' at 0x636f4c86 (the log-helper stub 0x63c154f4 is the BL target). The apparent load is 'ldr [pc,#k]' decoded at 0x636f4a14 in the data-like halfwords after 'b.w #0x63ab27c4' at 0x636f4a06, with target 0x636f4c88. Only one occurrence of the word was found by whole-image byte search. The value is a BL encoding, not an MMIO address. Not established: what string r0 resolves to at that BL (the ldr feeding 'add r0,pc' at 0x636f4c86 was not traced).",
         "auto": {
           "domain": "9R"
         }
@@ -8312,7 +8312,7 @@
         "page": "0xf5033000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists 0xf50333bc (function 0x63b044dc, 1 literal load). The word bc 33 03 f5 at 0x63b04544 spans two instructions: the second halfword (0x33bc) of 'ldr.w r3,[r6,#0x3bc]' at 0x63b04542 (d6f8bc33) and the first halfword (0xf503) of 'add.w r3,r3,#0x3700' at 0x63b04546 (03f55c53). The word also occurs at 0x63b0456a by byte search (not disassembled). The apparent load is a 'ldr [pc,#k]' decoded at 0x63b04520 from data-like halfwords (cmp/lsls/bgt/strb junk at 0x63b04510..0x63b0451c) with target 0x63b04544. The value is two Thumb-2 instruction halves, not an MMIO address. Not established: context at 0x63b0456a.",
         "auto": {
           "domain": "9R"
         }
