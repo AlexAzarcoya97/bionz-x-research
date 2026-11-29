@@ -281,6 +281,7 @@ records = [
   "E1946",
   "E1942",
   "E1943",
+  "E1947",
 ]
 
 [[entity]]
@@ -1729,6 +1730,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original photographic setting checkers compare stored and requested output and focus-detection fields. Replays verify operand widths, marker gates and the original reporting boundaries."
 evidence = ["E1943"]
+id = "C177"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original diagnostic windows compare a saved word and request byte when the full-width marker equals one. Native replays identify the exact comparison operands, condition and original report arguments."
+evidence = ["E1947"]
 
 [[frontier]]
 id = "F01"
