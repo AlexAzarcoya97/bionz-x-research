@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 438 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 439 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -464,6 +464,7 @@ Current knowledge:
 - **C328** `OFFLINE` The iris drive, iris dial and ND checkers reproduce eight local preference reports including signed drive, a wrapping saved counter, full word switches and paired halfword values. ([E2097](../evidence/2097-avcam-iris-drive-dial-and-nd-preference-reports.md))
 - **C329** `OFFLINE` Three original numerical routines adjust four rectangles, construct origins from separate half-dimensions and narrow an unsigned bin midpoint to a signed halfword. ([E2098](../evidence/2098-avcam-four-rectangle-adjustment-origin-and-midpoint.md))
 - **C330** `OFFLINE` The original custom white-balance display writer and checker verify the local display preference. Two channel checkers produce complete reports in isolation and their writer continuations remain open. ([E2099](../evidence/2099-avcam-custom-white-balance-setting-and-shift-reports.md))
+- **C331** `OFFLINE` Eight photographic metering and exposure settings reproduce their local numeric reports. The metering writer also stores an independent third field that its checker does not compare. ([E2100](../evidence/2100-avcam-metering-and-capture-exposure-option-reports.md))
 
 Do not rely on:
 
@@ -485,7 +486,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (438 files)
+## Record index (439 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -928,4 +929,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2097](../evidence/2097-avcam-iris-drive-dial-and-nd-preference-reports.md) |  | Native iris and ND preferences and first formatted diagnostics |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python blocks under `PACKET` and run from the repository root. Build the corrected index with `python -m tools.research.avcam_indexer build "$ORIL_IMAGE" --out artifacts/an |
 | [E2098](../evidence/2098-avcam-four-rectangle-adjustment-origin-and-midpoint.md) |  | Four-record rectangle adjustment and origin arithmetic |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns three exact starts to S9R. / Save both scripts in `PACKET`. Run with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index from the repository root. Trailing revisions add prior-credit checks. |
 | [E2099](../evidence/2099-avcam-custom-white-balance-setting-and-shift-reports.md) |  | Native custom white-balance display preference and two bounded channel reports |  |  |
+| [E2100](../evidence/2100-avcam-metering-and-capture-exposure-option-reports.md) |  | Native AE metering and capture exposure preferences |  | Each primary row contains its stock ID, odd writer pointer, zero flag word and odd checker pointer. The separate policy row at `0x63f8683e + 6*(id-0x4000)` contains the little-endian ID followed by `00 00 01 00`. The cor / Use Unicorn 2.1.4 and Capstone 5.0.7. Save the two Python blocks under `PACKET` as `verify.py` and `membership.py`. From the repository root build the corrected index with `python -m tools.research.avcam_indexer build "$ |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

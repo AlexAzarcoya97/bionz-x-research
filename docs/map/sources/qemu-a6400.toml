@@ -426,6 +426,7 @@ records = [
   "E2097",
   "E2098",
   "E2099",
+  "E2100",
 ]
 
 [[entity]]
@@ -2876,6 +2877,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original custom white-balance display writer and checker verify the local display preference. Two channel checkers produce complete reports in isolation and their writer continuations remain open."
 evidence = ["E2099"]
+
+[[claim]]
+id = "C331"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Eight photographic metering and exposure settings reproduce their local numeric reports. The metering writer also stores an independent third field that its checker does not compare."
+evidence = ["E2100"]
 
 [[frontier]]
 id = "F01"
