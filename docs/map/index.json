@@ -2169,7 +2169,9 @@
         "C160",
         "C161",
         "C162",
-        "C163"
+        "C163",
+        "C172",
+        "C173"
       ],
       "inactive_claims": [
         "R06",
@@ -14201,6 +14203,24 @@
         "status": "verified-offline"
       }
     ],
+    "E1942": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C172",
+        "file": "1942-avcam-autofocus-and-parallax-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1943": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C173",
+        "file": "1943-avcam-photographic-output-field-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -18056,6 +18076,12 @@
       "qemu-a6400"
     ],
     "1933-avcam-9r-jpeg-ctrl-iml-tags.md": [
+      "qemu-a6400"
+    ],
+    "1942-avcam-autofocus-and-parallax-diagnostics.md": [
+      "qemu-a6400"
+    ],
+    "1943-avcam-photographic-output-field-diagnostics.md": [
       "qemu-a6400"
     ],
     "1963-avcam-irq-delivery-contract.md": [
