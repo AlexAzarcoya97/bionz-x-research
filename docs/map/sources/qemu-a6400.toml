@@ -413,6 +413,7 @@ records = [
   "E2084",
   "E2085",
   "E2086",
+  "E2087",
 ]
 
 [[entity]]
@@ -2772,6 +2773,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three original numerical routines clip a supplied rectangle, place a centered box or expand autofocus overlap using scaled margins. The native replays measure the complete destination writes and returns."
 evidence = ["E2086"]
+
+[[claim]]
+id = "C318"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original digital zoom writers and direct checkers establish saved rates, magnification and fixed-speed fields, the comparison order and the first formatted report."
+evidence = ["E2087"]
 
 [[frontier]]
 id = "F01"

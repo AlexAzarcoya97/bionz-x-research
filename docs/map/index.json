@@ -2411,7 +2411,8 @@
         "C314",
         "C315",
         "C316",
-        "C317"
+        "C317",
+        "C318"
       ],
       "inactive_claims": [
         "R06",
@@ -16453,6 +16454,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2087": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C318",
+        "file": "2087-avcam-digital-zoom-setting-precedence-and-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20898,6 +20908,9 @@
     ],
     "2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2087-avcam-digital-zoom-setting-precedence-and-diagnostics.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
