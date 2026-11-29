@@ -6062,7 +6062,7 @@
         "page": "0xf0b46000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists mmio_ref 0xf0b46818 in fn 0x6385e3f8. The word 0xf0b46818 at 0x6385e828 is two Thumb halfwords of live code, not a literal: 0x6818 = `ldr r0,[r3]` at 0x6385e828 and 0xf0b4 = first halfword of the BL at 0x6385e82a to 0x63d13330 (preceded by `ldr.w r3,[pc,#0x7e0]` at 0x6385e822 and `ldr r3,[r6,r3]` at 0x6385e826). The only load site found, `ldr r4,[pc,#0x3ec]` at 0x6385e438, is a misdecode inside a table of small data words (0x6385e3f8..0x6385e436 decode as push/lsls/bmi noise, so Phase 0 fn 0x6385e3f8 is not a real function). Located by a backward 0x1100-byte scan of PC-relative loads; no exhaustive scan of other loaders was done. Not established: whether any real access to 0xf0b46xxx exists elsewhere.",
         "auto": {
           "domain": "9R"
         }
@@ -6206,7 +6206,7 @@
         "page": "0xf0e14000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists mmio_ref 0xf0e14650 in fn 0x6381ef8a. The word 0xf0e14650 at 0x6381f528 (also present at 0x6381f588, 0x6381f632, 0x6381f6f8; only the first was checked in detail) is code: 0x4650 = `mov r0,sl` at 0x6381f528, a cbz target of 0x6381f50e, followed by the 0xf0e1 first halfword of the BL at 0x6381f52a to 0x63d014ee. The load site found, `ldr r7,[pc,#0x3c0]` at 0x6381f166, lies two bytes inside the `push.w {r4-r8,sb,sl,fp,lr}` at 0x6381f164 (data word 0xffff8000 at 0x6381f160, after `pop {r2-r6,pc}` at 0x6381f15c and `nop` at 0x6381f15e), so it is not an instruction boundary. Not established: the other three occurrences were not decoded, and whether any real 0xf0e14xxx access exists.",
         "auto": {
           "domain": "9R"
         }
@@ -6359,7 +6359,7 @@
         "page": "0xf0f58000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists mmio_ref 0xf0f58998 in fn 0x6380d902. The word 0xf0f58998 at 0x6380dd20 is code: 0x8998 = `ldrh r0,[r3,#0xc]` at 0x6380dd20 (after `add.w r3,r5,#0x1e40` at 0x6380dd1c) and 0xf0f5 = first halfword of the BL at 0x6380dd22 to 0x63d038ce. The load site found, `ldr r7,[pc,#0x3e0]` at 0x6380d93e, lies two bytes inside the `push.w {r3-r8,sb,sl,fp,lr}` at 0x6380d93c, right after the data bytes at 0x6380d938, so it is not an instruction boundary. Not established: whether any real 0xf0f58xxx access exists.",
         "auto": {
           "domain": "9R"
         }
@@ -6503,7 +6503,7 @@
         "page": "0xf1046000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists mmio_ref 0xf1046000 in fn 0x638e37f0 and 0xf10460cb in fn 0x639d3e04. (1) Word 0xf1046000 at 0x638e3d4c is the second halfword 0x6000 of `str.w r6,[lr]` (0x638e3d4a) plus the first halfword 0xf104 of `add.w lr,r4,#8` (0x638e3d4e); the load site `ldr r1,[pc,#0x3f0]` at 0x638e3958 follows `pop.w {r4-r8,sb,sl,fp,pc}` at 0x638e3950 inside a data table (ldm/lsls noise). (2) Word 0xf10460cb at 0x639d4c20 is code: 0x60cb = `str r3,[r1,#0xc]` at 0x639d4c20 plus 0xf104 first halfword of `add.w r1,r4,#0x10` at 0x639d4c22; load site `ldr r2,[pc,#0x1d0]` at 0x639d4a4c sits in a table of PC-relative data words after `bx lr`/`nop` at 0x639d4a44/46. Unaligned copies of the word also exist at 0x63766fba and 0x638bdbb6 (the latter is `strb.w r6,[sl]` at 0x638bdbb4 followed by `add.w r0,r4,#8` at 0x638bdbb8); not traced to a load site. Not established: whether any real 0xf1046xxx access exists.",
         "auto": {
           "domain": "9R"
         }
@@ -6701,7 +6701,7 @@
         "page": "0xf13b0000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists mmio_ref 0xf13b0080 in fn 0x636c53f0. The word 0xf13b0080 at 0x636c5e00 (copies also at 0x636c5e16 and 0x636c5e2c, same pattern) straddles live code: 0x0080 is the second halfword of `ldr.w r0,[r4,#0x80]` at 0x636c5dfe and 0xf13b is the first halfword of the BL at 0x636c5e02 to 0x63c01d7c. The load site found, `ldr r7,[pc,#0x2d0]` at 0x636c5b2c, is inside a table of small data words ending just before `push.w` at 0x636c5b34 (0x636c5b10..0x636c5b32 decode as subs/lsls/strh noise). Not established: whether any real 0xf13bxxxx access exists elsewhere.",
         "auto": {
           "domain": "9R"
         }
