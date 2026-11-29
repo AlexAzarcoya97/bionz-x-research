@@ -538,7 +538,7 @@
         "page": "0xf2154000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the value 0xf2154669 to the function at 0x635f92c8, but the literal is not a pool constant. The little-endian words 0xf2154669 at 0x635f9330 and 0x635f93f0 are code bytes: 0x635f9330 decodes as MOV r1,sp (0x4669) followed by the first halfword (0xf215) of the BL at 0x635f9332 to 0x63c0edfc, and 0x635f93f0 as MOV r1,sp followed by the BL at 0x635f93f2 to 0x63c0edc4 (preceding BLs at 0x635f932c and 0x635f93ec go to 0x63614588). A whole-image scan of halfword-aligned Thumb LDR-literal encodings (16-bit 0x48xx-0x4fxx and LDR.W) finds one whose pool address is 0x635f9330: the halfword 0x4808 at 0x635f930c (decoded as LDR r0,[pc,#0x20]). That address lies in data after the POP at 0x635f92fa that ends the code of the function 0x635f92c8 (inside its Phase 0 extent of 78 bytes) and before the code at 0x635f9314, so it is a literal-pool word, not an executed instruction. Not established: that no other reference to the value exists beyond the Phase 0 literal scan and the word search for 0xf2154669 (two hits, both above).",
         "auto": {
           "domain": "1A"
         }
@@ -1042,7 +1042,7 @@
         "page": "0xf2988000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the value 0xf2988920 to the function at 0x63affa8c, but the word is not a literal constant. A whole-image word search for 0xf2988920 finds it at 0x63affc60 and 0x63affcf8 only; both lie in the function at 0x63affc32 and are code bytes: the word is LDRH r0,[r4,#8] (halfword 0x8920) followed by the first halfword (0xf298) of the BL at 0x63affc62 to 0x63d97d5e (second instance: LDRH at 0x63affcf8, BL at 0x63affcfa). A whole-image scan of halfword-aligned Thumb LDR-literal encodings (16-bit 0x48xx-0x4fxx and LDR.W) finds one whose pool address is 0x63affcf8: the halfword 0x4a84 at 0x63affae4 (decoded as LDR r2,[pc,#0x210]). That address lies in data after the POP.W at 0x63affad0 that ends the code of the function 0x63affa8c (inside its Phase 0 extent of 92 bytes) and before the code at 0x63affae8, so it is a literal-pool word, not an executed instruction. Not established: that no other reference to the value exists beyond the Phase 0 scan and the word search above.",
         "auto": {
           "domain": "1A"
         }
@@ -1051,7 +1051,7 @@
         "page": "0xf29af000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the value 0xf29af086 to the function at 0x6360cee4, but the word is not a literal constant. A whole-image word search for 0xf29af086 finds it only at 0x6360d12c, in the function at 0x6360d0c4: those four bytes are the Thumb-2 encoding of the BL at 0x6360d12c to 0x63a93664 (preceded by ADD r0,sp,#0x11c at 0x6360d12a). A whole-image scan of halfword-aligned Thumb LDR-literal encodings (16-bit 0x48xx-0x4fxx and LDR.W) finds one whose pool address is 0x6360d12c: the halfword 0x4b82 at 0x6360cf20 (decoded as LDR r3,[pc,#0x208]). That address lies immediately after the POP at 0x6360cf1e that ends the code of the function 0x6360cee4 (inside its Phase 0 extent of 64 bytes) and before the code at 0x6360cf24, so it is a literal-pool word, not an executed instruction. Not established: that no other reference to the value exists beyond the Phase 0 scan and the word search above.",
         "auto": {
           "domain": "1A"
         }
