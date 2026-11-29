@@ -8384,7 +8384,7 @@
         "page": "0xf5056000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf505683b (function 0x63927134, size 11158, ends 0x63929cca) comes from the instruction 'ldr r2,[pc,#0x168]' at 0x63928464, which is literal-pool data decoded as code: decoding from the function start, 0x63927ff2 ldr.w r3,[pc,#0x470] and 0x63927ff6 add r3,pc load the word at 0x63928464 (0x00a24a5a, a PC-relative offset) as a PIC literal. That decode reads 0x639285d0. A byte search of the whole image (4-byte little-endian pattern at every offset) finds the value 0xf505683b only once, at 0x639285d0, where the bytes 3b 68 05 f5 are code: 0x639285cc add r7,pc; 0x639285ce add r5,pc; 0x639285d0 ldr r3,[r7] (3b 68); then the first halfword (f505) of 0x639285d2 add.w sb,r5,#0x3e80. Not established: the role of the code around 0x639285d0 or of the data behind the PIC base.",
         "auto": {
           "domain": "9R"
         }
@@ -8564,7 +8564,7 @@
         "page": "0xf543f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf543f0dd (function 0x6382f8ae, size 222, ends 0x6382f98c) comes from 'ldr r5,[pc,#0x3b0]' at 0x6382f944, which resolves to 0x6382fcf8. That instruction is pool data decoded as code: the real code of 0x6382f8ae ends with pop {r4,r5,r6,pc} at 0x6382f930, and 0x6382f8b6 ldr r3,[pc,#0x7c] with 0x6382f8b8 add r3,pc loads the pool word at 0x6382f934 (0x00c589b2, a PC-relative offset) just before it. A byte search of the whole image (4-byte little-endian pattern at every offset) finds 0xf543f0dd only once, at 0x6382fcf8, where the bytes dd f0 43 f5 are the 32-bit instruction 'bl #0x63d0d782' inside function 0x6382fbec (size 284, ends 0x6382fd08), decoded from its start: 0x6382fcf0 str.w fp,[sp,#0x20]; 0x6382fcf4 strh.w r7,[sp,#0x24]; 0x6382fcf8 bl #0x63d0d782; 0x6382fcfc add sp,#0x2c. Not established: what the callee 0x63d0d782 does.",
         "auto": {
           "domain": "9R"
         }
@@ -8762,7 +8762,7 @@
         "page": "0xf5aa4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf5aa4641 (function 0x6382f8ae, size 222, ends 0x6382f98c) comes from 'ldr r1,[pc,#0x148]' at 0x6382f988, which resolves to 0x6382fad4. That instruction is pool data decoded as code: decoding from the function start, 0x6382f974 ldr r1,[pc,#0x10] with 0x6382f978 add r1,pc loads the word at 0x6382f988 (0x00be4952, a PC-relative offset) as a PIC literal. A byte search of the whole image (4-byte little-endian pattern at every offset) finds 0xf5aa4641 only once, at 0x6382fad4, inside function 0x6382fab4 (size 312), which is code: 0x6382fad0 beq #0x6382fae6; 0x6382fad2 mov r0,r4; 0x6382fad4 mov r1,r8 (bytes 41 46); then the first halfword (f5aa) of 0x6382fad6 bl #0x635d9b28. Not established: any use of 0xf5aa4641 as data.",
         "auto": {
           "domain": "9R"
         }
@@ -8897,7 +8897,7 @@
         "page": "0xf62a4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf62a462a (function 0x63ac557c, size 136, ends 0x63ac5604) comes from 'ldr r0,[pc,#0x280]' at 0x63ac55bc, which resolves to 0x63ac5840. That instruction is pool data decoded as code: it follows pop {r3,r4,r5,pc} at 0x63ac55b8 and nop at 0x63ac55ba, and decoding from the function start, 0x63ac5580 ldr r5,[pc,#0x38] with 0x63ac5582 add r5,pc loads the word at 0x63ac55bc (0x009748a0, a PC-relative offset) as a PIC literal. A byte search of the whole image (4-byte little-endian pattern at every offset) finds 0xf62a462a only once, at 0x63ac5840, outside function 0x63ac557c, where the bytes 2a 46 2a f6 are code: 0x63ac583c ldrh r0,[r4]; 0x63ac583e mov r1,r6; 0x63ac5840 mov r2,r5 (2a 46); then the first halfword (f62a) of 0x63ac5842 bl #0x638f0558. Not established: the role of the code around 0x63ac5840.",
         "auto": {
           "domain": "9R"
         }
@@ -9023,7 +9023,7 @@
         "page": "0xf6604000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xf6604819 (function 0x6377d354, size 92, ends 0x6377d3b0) comes from 'ldr r6,[pc,#0x100]' at 0x6377d3a8, which resolves to 0x6377d4ac. That instruction is pool data decoded as code: decoding from the function start, 0x6377d3a6 bx lr precedes it, and 0x6377d39c ldr r3,[pc,#8] with 0x6377d3a0 add r3,pc loads the word at 0x6377d3a8 (0x00e24e40, a PC-relative offset) as a PIC literal. A byte search of the whole image (4-byte little-endian pattern at every offset) finds 0xf6604819 only once, at 0x6377d4ac, outside function 0x6377d354 and inside function 0x6377d3b0 (size 422), where the bytes 19 48 60 f6 are code: 0x6377d49e bl #0x63cd6580; 0x6377d4a2 cbz r0,#0x6377d4ac; 0x6377d4a4 ldr r0,[sp,#0xc]; 0x6377d4a6 bl #0x635dd308; 0x6377d4aa b #0x6377d4c6; 0x6377d4ac ldr r0,[pc,#0x64] (19 48); then the first halfword (f660) of 0x6377d4ae bl #0x635dd754. Not established: the role of the code around 0x6377d4ac.",
         "auto": {
           "domain": "9R"
         }
