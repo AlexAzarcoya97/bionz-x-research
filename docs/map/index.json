@@ -877,7 +877,8 @@
         "C201",
         "C205",
         "C211",
-        "C214"
+        "C214",
+        "C219"
       ],
       "inactive_claims": []
     },
@@ -2450,7 +2451,8 @@
         "C333",
         "C334",
         "C335",
-        "C336"
+        "C336",
+        "C337"
       ],
       "inactive_claims": [
         "R06",
@@ -16705,6 +16707,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2106": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C219",
+        "file": "2106-avcam-rectangle-history-and-group-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C337",
+        "file": "2106-avcam-rectangle-history-and-group-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21213,6 +21231,10 @@
       "qemu-a6400"
     ],
     "2105-avcam-focus-range-and-phase-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2106-avcam-rectangle-history-and-group-geometry.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

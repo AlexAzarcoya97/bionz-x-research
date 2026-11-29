@@ -201,6 +201,7 @@ records = [
   "E2098",
   "E2101",
   "E2104",
+  "E2106",
 ]
 
 [[entity]]
@@ -1508,6 +1509,13 @@ entities = ["img.exposure-arithmetic"]
 status = "verified-offline"
 text = "The original coefficient correction uses a 512-entry exponential table and signed Q16 scaling. A negative wrapped difference or a unity factor writes status 6 and returns the original signed halfword."
 evidence = ["E2104"]
+
+[[claim]]
+id = "C219"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The original rectangle-history routine fills a 16-sample window with the oldest populated extent, averages and quantizes its dimensions, and recenters and clips the latest rectangle."
+evidence = ["E2106"]
 
 [[frontier]]
 id = "F01"

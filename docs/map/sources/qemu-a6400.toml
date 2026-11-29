@@ -432,6 +432,7 @@ records = [
   "E2103",
   "E2104",
   "E2105",
+  "E2106",
 ]
 
 [[entity]]
@@ -2924,6 +2925,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two signed near-range comparisons share a report format. Their documented local stores and those of two other focus preference checkers are reproduced."
 evidence = ["E2105"]
+
+[[claim]]
+id = "C337"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original rectangle-history routine fills a 16-sample window with the oldest populated extent, averages and quantizes its dimensions, and recenters and clips the latest rectangle."
+evidence = ["E2106"]
 
 [[frontier]]
 id = "F01"
