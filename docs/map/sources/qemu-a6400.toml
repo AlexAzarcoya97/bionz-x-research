@@ -437,6 +437,7 @@ records = [
   "E2108",
   "E2109",
   "E2110",
+  "E2111",
 ]
 
 [[entity]]
@@ -2964,6 +2965,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "All 120 write orders preserve five independent lighting preference words. The five original checkers reproduce their first formatted output and retain the original signed representation of a saved word."
 evidence = ["E2110"]
+
+[[claim]]
+id = "C342"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The local external ND, strobe status and strobe mode settings reproduce their first reports. The separate shutter tag remains at its prior grade because its shared format has a fourth owner."
+evidence = ["E2111"]
 
 [[frontier]]
 id = "F01"

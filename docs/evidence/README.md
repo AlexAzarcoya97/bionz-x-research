@@ -354,6 +354,7 @@ snapshot or its recorded test count.
 | [E2108](2108-avcam-quantized-exposure-reference-byte.md) | 2026-11-29 | Exposure reference code to byte conversion |
 | [E2109](2109-avcam-local-s1-autofocus-preference-report.md) | 2026-11-29 | Native S1 autofocus preference diagnostic |
 | [E2110](2110-avcam-independent-lighting-preference-reports.md) | 2026-11-29 | Five independent lighting preference words and their original reports |
+| [E2111](2111-avcam-external-nd-and-paired-strobe-preference-reports.md) | 2026-11-29 | Native exposure-option preference and shared-label reports |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
