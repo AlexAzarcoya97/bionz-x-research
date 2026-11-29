@@ -2436,7 +2436,8 @@
         "C322",
         "C323",
         "C324",
-        "C325"
+        "C325",
+        "C326"
       ],
       "inactive_claims": [
         "R06",
@@ -16571,6 +16572,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2095": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C326",
+        "file": "2095-avcam-shot-transition-settings-and-shared-time-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21043,6 +21053,9 @@
     ],
     "2094-avcam-capture-exposure-blend-and-binary-coefficient-multiplication.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2095-avcam-shot-transition-settings-and-shared-time-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

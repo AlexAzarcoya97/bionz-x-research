@@ -2108,8 +2108,8 @@
       {
         "tag": "ShotTransitionCheck",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetShotTransitionCheck (0x40cf) compares u32 at 0x644081a0 with u8 at message+0x08 at 0x63bd987e. Equality branches to 0x63bd988e. With marker 1, mismatch reaches the original logger with format 0x63f8153e, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetShotTransitionCheck (0x40cf) compares u32 at 0x644081a0 with u8 at message+0x08 at 0x63bd987e. Equality branches to 0x63bd988e. With marker 1, mismatch reaches the original logger with format 0x63f8153e, and old/requested in r2/r3. (E0771) The original writer saves the companion, zero-extended Check word and shared little-endian Time in order. Check's mismatch is checked before Time and the first formatted output is verified at its consumer boundary. (E2095)",
         "auto": {
           "domain": "9R"
         }
@@ -2117,8 +2117,8 @@
       {
         "tag": "ShotTransitionExec",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetShotTransitionExec (0x40c1) compares u32 at 0x64408198 with u8 at message+0x08 at 0x63bd93b2. Equality branches to 0x63bd93c2. With marker 1, mismatch reaches the original logger with format 0x63f80d75, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetShotTransitionExec (0x40c1) compares u32 at 0x64408198 with u8 at message+0x08 at 0x63bd93b2. Equality branches to 0x63bd93c2. With marker 1, mismatch reaches the original logger with format 0x63f80d75, and old/requested in r2/r3. (E0771) The original writer saves the companion, zero-extended Exec word and shared little-endian Time in order. Exec's mismatch is checked before Time and the first formatted output is verified at its consumer boundary. (E2095)",
         "auto": {
           "domain": "9R"
         }
@@ -2126,8 +2126,8 @@
       {
         "tag": "ShotTransitionMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetShotTransitionMode (0x40bf) compares u32 at 0x64408188 with u8 at message+0x08 at 0x63bd9348. Equality branches to 0x63bd935c. With marker 1, mismatch reaches the original logger with format 0x63f80cf6, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetShotTransitionMode (0x40bf) compares u32 at 0x64408188 with u8 at message+0x08 at 0x63bd9348. Equality branches to 0x63bd935c. With marker 1, mismatch reaches the original logger with format 0x63f80cf6, and old/requested in r2/r3. (E0771) The original writer saves the independent companion word and zero-extends request byte +8 into the Mode word. Direct marker one verifies the full comparison and exact first formatted text before its consumer. (E2095)",
         "auto": {
           "domain": "9R"
         }
@@ -2135,8 +2135,8 @@
       {
         "tag": "ShotTransitionStore",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetShotTransitionStore (0x40c0) compares u32 at 0x64408190 with u8 at message+0x08 at 0x63bd937c. Equality branches to 0x63bd9390. With marker 1, mismatch reaches the original logger with format 0x63f80d35, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetShotTransitionStore (0x40c0) compares u32 at 0x64408190 with u8 at message+0x08 at 0x63bd937c. Equality branches to 0x63bd9390. With marker 1, mismatch reaches the original logger with format 0x63f80d35, and old/requested in r2/r3. (E0771) The original writer stores the companion and zero-extended Store word before its first dependent call at 0x63bdf7ca, which is not executed. The standalone checker has a complete first formatted report and quiet returns. (E2095)",
         "auto": {
           "domain": "9R"
         }
@@ -2144,8 +2144,8 @@
       {
         "tag": "ShotTransitionTime",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetShotTransitionExec (0x40c1) compares u32 at 0x644081a4 with u32 at message+0x09 at 0x63bd93da. Equality branches to 0x63bd93ee. CheckSetShotTransitionCheck (0x40cf) compares u32 at 0x644081a4 with u32 at message+0x09 at 0x63bd98a6. Equality branches to 0x63bd98ba. With marker 1, mismatch reaches the original logger with format 0x63f80db4, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetShotTransitionExec (0x40c1) compares u32 at 0x644081a4 with u32 at message+0x09 at 0x63bd93da. Equality branches to 0x63bd93ee. CheckSetShotTransitionCheck (0x40cf) compares u32 at 0x644081a4 with u32 at message+0x09 at 0x63bd98a6. Equality branches to 0x63bd98ba. With marker 1, mismatch reaches the original logger with format 0x63f80db4, and old/requested in r2/r3. (E0771) Exec and Check both set the same little-endian Time word. The latest original write is visible to both checkers. Each visits its independent primary word first, then compares full Time and formats its signed decimal values through the first consumer boundary using its original owner label and their shared format. (E2095)",
         "auto": {
           "domain": "9R"
         }

@@ -421,6 +421,7 @@ records = [
   "E2092",
   "E2093",
   "E2094",
+  "E2095",
 ]
 
 [[entity]]
@@ -2836,6 +2837,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock capture-exposure blend returns the historical value within its enabled threshold. A separate coefficient multiplier accumulates individually shifted terms at the observed Q16 caller."
 evidence = ["E2094"]
+
+[[claim]]
+id = "C326"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original shot-transition writers retain four independent selectors. The execute and check settings share a time word observed by both local checkers."
+evidence = ["E2095"]
 
 [[frontier]]
 id = "F01"
