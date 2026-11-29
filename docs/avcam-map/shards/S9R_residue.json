@@ -2630,8 +2630,8 @@
       {
         "tag": "af_request",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAfRequest (0x402b) compares u32 at 0x64408128 with u8 at message+0x08 at 0x63bd75f4. Equality branches to 0x63bd7608. With marker 1, mismatch reaches the original logger with format 0x63f7e55f, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAfRequest (0x402b) compares u32 at 0x64408128 with u8 at message+0x08 at 0x63bd75f4. Equality branches to 0x63bd7608. With marker 1, mismatch reaches the original logger with format 0x63f7e55f, and old/requested in r2/r3. (E0771) The trace-clear native writer zero-extends request byte +8 into word 0x64408128 and returns one. Exact marker one enables the whole-word comparison and a terminal original report with signed current and unsigned-byte request. (E2121)",
         "auto": {
           "domain": "9R"
         }
@@ -3269,8 +3269,8 @@
       {
         "tag": "dial_spinal",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetDialSpinal (0x4058) compares u32 at 0x644084a4 with u8 at message+0x08 at 0x63bd7c08. Equality branches to 0x63bd7c1c. With marker 1, mismatch reaches the original logger with format 0x63f7ecc6, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetDialSpinal (0x4058) compares u32 at 0x644084a4 with u8 at message+0x08 at 0x63bd7c08. Equality branches to 0x63bd7c1c. With marker 1, mismatch reaches the original logger with format 0x63f7ecc6, and old/requested in r2/r3. (E0771) The trace-clear native writer zero-extends request bytes +8 and +9 into words 0x644084a4 and 0x644084a8 in order. Exact marker one compares the first word alone, and the original terminal report formats signed current and unsigned-byte request. (E2121)",
         "auto": {
           "domain": "9R"
         }
