@@ -839,7 +839,9 @@
         "C106",
         "C115",
         "C111",
-        "C122"
+        "C122",
+        "C239",
+        "C243"
       ],
       "inactive_claims": []
     },
@@ -2299,7 +2301,9 @@
         "C238",
         "C239",
         "C240",
-        "C241"
+        "C241",
+        "C357",
+        "C361"
       ],
       "inactive_claims": [
         "R06",
@@ -15418,6 +15422,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2126": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C239",
+        "file": "2126-avcam-picture-mask-and-selected-focal-ratio.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C357",
+        "file": "2126-avcam-picture-mask-and-selected-focal-ratio.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2130": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C243",
+        "file": "2130-avcam-centered-rectangle-and-composition-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C361",
+        "file": "2130-avcam-centered-rectangle-and-composition-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -19597,6 +19633,14 @@
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "2126-avcam-picture-mask-and-selected-focal-ratio.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2130-avcam-centered-rectangle-and-composition-arithmetic.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

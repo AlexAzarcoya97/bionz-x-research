@@ -339,6 +339,8 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2126",
+  "E2130",
 ]
 
 [[entity]]
@@ -2180,6 +2182,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C357"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three local functions compute a mask-intersection flag and a selector-dependent unsigned ratio. The adapter publishes the low halfword to its original focal-record caller."
+evidence = ["E2126"]
+
+[[claim]]
+id = "C361"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original picture-record path computes a centered rectangle and composes two six-halfword rectangle records. The local helpers preserve the measured integer rounding rules."
+evidence = ["E2130"]
 
 [[frontier]]
 id = "F01"
