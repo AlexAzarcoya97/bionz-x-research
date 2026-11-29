@@ -227,6 +227,7 @@ records = [
   "E6002",
   "E6003",
   "E6004",
+  "E6006",
   "E0761",
   "E0763",
   "E0762",
@@ -5499,3 +5500,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 12 of the Thumb-2 call-DAG contract ledger adds the remaining 726 clean Scale Engine v2 shard-9R functions (0x635e9746..0x63dc8e26, depths 0..6) in docs/avcam-map/dag-functions-12.jsonl as SPEC_READY, replaying 2,620 paths and 49,295 reachable instructions across 75,099 Unicorn inputs with 2,877,625 memory accesses compared and 0 differences (combined DAG ledgers: 10,677 rows)."
 evidence = ["E7014", "E7010", "E7013"]
+
+[[claim]]
+id = "C6006"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "5-binary linked Unicorn 2.1.4 execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin and kemco.txt memrsv= regions, zero unlinked service stubs) promotes Shard 2F tags SIO and SPI from DECOMPILED to SPEC_READY (including a full mode-1 async SPI worker iteration 0x63a5df40 -> 0x63a5e046 through liro_osal_rcv_msg_tmo -> osal_rcv_msg_tmo), proves 43 additional Shard 2F functions to SPEC_READY across all branches (13 -> 56 / 94), and replays the remaining 38 Shard 2F functions (including legacy MMIO dumpers 0x63a5bd4c..0x63a5c0a4 and 0x639f02d0 triggering vmlinux arch_phys_to_noncache printk error -> 0) and all 9 LOCATED Shard 2F tags (BL, BT, Glee, GleeInput, GleeOutput, GleePower, RcvINF, RcvRMC, glee_drv) to DECOMPILED."
+evidence = ["E6006", "E6004", "E3000", "E3002", "E2736", "E1969", "E1843", "E0784", "E0526:qemu"]
+
