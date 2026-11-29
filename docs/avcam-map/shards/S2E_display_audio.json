@@ -31,8 +31,8 @@
       {
         "tag": "AIP",
         "strings": 10,
-        "state": "DECOMPILED",
-        "notes": "Whole-image PIC scan resolves all 10/10 [AIP] strings across 9 functions (0x635d1438 VFP fader, 0x639ed7fa, 0x639ed8d4, 0x639edac8 SPEC_READY, 0x639eead8, 0x639eeccc, 0x639ef428, 0x639efb9c SPEC_READY, and 0x639efc18); 0x635d1438, 0x639edac8, 0x639eead8, 0x639ef428, 0x639efb9c and 0x639efc18 replayed in 4-binary linked Unicorn (DECOMPILED: 0x639ed7fa/0x639eeccc/0x639efc18 invoke arch_va_to_phys 0x63c01d7c on non-null DMA pointers; E6005). Previously located: LPS mailbox error path at 0x639ed874..0x639ed880.",
+        "state": "SPEC_READY",
+        "notes": "5-binary linked Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko with TPIDRURO TCB, zero synthesized callee returns, stub_hits == []) executes all 9 functions owning all 10/10 [AIP] strings end-to-end: 0x635d1438 VFP fader, 0x639ed7f8 LPS 3-pointer arch_va_to_phys packer, 0x639ed8d4 dly_tsk + 1..255 wrap counter, 0x639edac8, 0x639eead8, 0x639eeccc arch_phys_to_noncache(0x14001000)->0x74001000 shared-data initializer, 0x639ef428, 0x639efb9c, and 0x639efc18 (E6007; builds on E6005).",
         "auto": {
           "domain": "2E"
         }
@@ -58,8 +58,8 @@
       {
         "tag": "PNL",
         "strings": 37,
-        "state": "DECOMPILED",
-        "notes": "All 37/37 [PNL] strings resolve to 11 functions (0x63a95b3c, 0x63a9b084 and 0x63a9b1ec proven SPEC_READY across all branches; 0x63a95d18, 0x63a99144, 0x63a9b7a0, 0x63a9bacc, 0x63a9bd44, 0x63a9bdec, 0x63a9c400 and 0x63aa023a replayed end-to-end in 4-binary linked Unicorn; kept DECOMPILED at tag level because 0x63a9bacc/0x63a9bd44/0x63a9bdec/0x63a9c400 carry optional blx r3 callbacks; E6005). Earlier notes: rear panel layout selection (E0571-E0574, E0651).",
+        "state": "SPEC_READY",
+        "notes": "All 37/37 [PNL] strings resolve to 11 functions (0x63a95b3c, 0x63a95d18, 0x63a99144, 0x63a9b084, 0x63a9b1ec, 0x63a9b7a0, 0x63a9bacc, 0x63a9bd44, 0x63a9bdec, 0x63a9c400, 0x63aa023a), all replayed end-to-end with zero unlinked service stubs (stub_hits == []) across inactive ([0x644d2fc0+0x10]==0), cb == NULL ([0x644d2eb4+8]==0), and active cb != NULL completion-callback paths in 5-binary linked Unicorn (E6007; builds on E0571-E0574, E0651, E6005).",
         "auto": {
           "domain": "2E"
         }
@@ -76,8 +76,8 @@
       {
         "tag": "SYSND",
         "strings": 13,
-        "state": "DECOMPILED",
-        "notes": "Whole-image PIC scan resolves 11/13 [SYSND] strings across 5 [ADF][SYSND] functions (0x63614ff8, 0x636151dc, 0x636154d4, 0x63615720, 0x6361630c; 0x63f568e8/0x63f56920 have zero code/PIC refs); 0x63614ff8..0x63615720 execute with zero unlinked stubs in 4-binary linked Unicorn while 0x6361630c invokes kernel arch_phys_to_cache +0x2e4 (DECOMPILED; E6005).",
+        "state": "SPEC_READY",
+        "notes": "Whole-image PIC scan resolves 11/13 [SYSND] strings across 5 [ADF][SYSND] functions (0x63614ff8, 0x636151dc, 0x636154d4, 0x63615720, 0x6361630c; 0x63f568e8 and 0x63f56920 have zero code/PIC refs); all 5 functions execute end-to-end with zero unlinked stubs (stub_hits == []) in 5-binary linked Unicorn with vmlinux.bin arch_phys_to_cache linked at slot +0x2e4 (E6007; builds on E6005).",
         "auto": {
           "domain": "2E"
         }
@@ -103,8 +103,8 @@
       {
         "tag": "SndRMC",
         "strings": 16,
-        "state": "DECOMPILED",
-        "notes": "Whole-image PIC scan resolves all 16/16 [SndRMC] strings across 16 functions (0x63650e64..0x63664114). Thirteen of the 16 execute end-to-end with zero unlinked stubs in 4-binary linked Unicorn (5 proven SPEC_READY in E6001, 0x6365c4a0 proven SPEC_READY across all branches in E6005, and 0x63650e64, 0x6365107c, 0x6365842c, 0x63658758, 0x636592d0, 0x63664090, 0x63664114 replayed in E6005; DECOMPILED at tag level pending 0x6365c7c4/0x6365d09c/0x6365d304 sub-ring setup).",
+        "state": "SPEC_READY",
+        "notes": "Whole-image PIC scan resolves all 16/16 [SndRMC] strings across 16 functions (0x63650e64..0x63664114), and all 16/16 execute end-to-end with zero unlinked service stubs (stub_hits == []) in 5-binary linked Unicorn (closing 0x6365c7c4 AUDIO_DEC_PAUSE_DECODE, 0x6365d09c AUDIO_DEC_DISCARD_SAMPLE, and 0x6365d304 AUDIO_DEC_RESUME_DECODE alongside the 13 functions from E6001/E6005; E6007).",
         "auto": {
           "domain": "2E"
         }
@@ -361,8 +361,8 @@
     "total": 50,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 11,
-    "spec_ready": 39,
+    "decompiled": 3,
+    "spec_ready": 47,
     "entry_points": [
       "0x639e4e44",
       "0x639e92f8",
