@@ -389,8 +389,8 @@
       {
         "tag": "CdDummyAvCtrlMemoryManager",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both tag strings are in function 0x6362f8bc. LDR r3,[pc] at 0x6362fa0e and ADD r3,pc at 0x6362fa10 resolve r3 to 0x63e9f024 (\"[CdDummyAvCtrlMemoryManager]m_areaDecOpenParam.u32Address = 0x%x\"); LDR/ADD at 0x6362fa36/0x6362fa38 resolve r3 to 0x63e9f065 (\"[CdDummyAvCtrlMemoryManager]m_areaDecStartParam.u32Address = 0x%x\"). Each is followed by BL 0x6362f700 with r1=0, r2=2, r3=format string and [sp]=a pointer loaded from [r4,#0x208] (Open, site 0x6362fa12) or [r4,#0x210] (Start, site 0x6362fa3a); 0x6362f700 is a printf-style wrapper (buffer 0x100 bytes, calls 0x63abea24 and 0x63d5acec). The pointers are the return values of BL 0x63c14646 at 0x6362f9f2 and 0x6362fa1a (r1=0x60 and 0x40) stored at 0x6362f9fc and 0x6362fa24. Not established: what 0x63c14646 allocates, the meaning of 'DecOpen/DecStart' area parameters, the callers of 0x6362f8bc, and whether any other code references these two strings (only the Phase 0 string_ref hits were checked).",
         "auto": {
           "domain": "9R"
         }
@@ -938,8 +938,8 @@
       {
         "tag": "IMLDMACAPI",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two error-log sites, both calling log helper 0x63d5ad58 with r1=0x68, r2=0, r3=6, [sp]=4, [sp+4]=-1, [sp+8]=0x63f45724 (\"enc/imola_enc_dmac_api.cpp\"), [sp+0xc]=line number, [sp+0x10]=format, [sp+0x14]=channel argument. Function entered at CMP r1,#2 at 0x639c7e2c (Phase 0 lists its start as 0x639c7e2e; BL at 0x639c7e92 targets 0x639c7e2c); BLS at 0x639c7e34 follows that CMP, so the log path is the one taken when channel r1 > 2 (unsigned). LDR/ADD at 0x639c7e44/0x639c7e4a give the file name, line 0x25 (MOVS at 0x639c7e4e), LDR/ADD at 0x639c7e52/0x639c7e54 resolve r3 to 0x63f4573f (\"[IMLDMACAPI]no handler ch:%d\"), arg r4 stored at 0x639c7e48, BL at 0x639c7e5a. Function 0x639c7e88 (calls 0x639c7e2c at 0x639c7e92): LDR/ADD at 0x639c7eac/0x639c7eb2 give the file name, line 0x37 (MOVS at 0x639c7eb6), LDR/ADD at 0x639c7eba/0x639c7ebc resolve r3 to 0x63f4575c (\"[IMLDMACAPI]handler list shortage ch:%d\"), arg r5 stored at 0x639c7eb0, BL at 0x639c7ec2. In 0x639c7e88 the else-branch at 0x639c7ec8-0x639c7ecc stores r6 into a word table indexed by r5 (CMP r5,#2 at 0x639c7e96; the log path is the one taken when channel r5 > 2, via BLS at 0x639c7e9c). Domain note: the file name string suggests an Imola encoder DMAC API source file. Not established: what channels 0..2 are, what the handler table holds, and callers of 0x639c7e88.",
         "auto": {
           "domain": "9R"
         }
@@ -1739,8 +1739,8 @@
       {
         "tag": "PanelEvf",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Three of the five PanelEvf strings are loaded by plain LDR r0,[pc] from literal-pool words and passed to the stub log helper 0x63c154f4. (1) Function 0x63a9bdec: LDR r0,[pc,#0x100] at 0x63a9bf66 loads pool word 0x63a9c068 = 0x63f69992 (\"[PanelEvf]Seq vo Term ,TermCnt %d %d\"), BL 0x63c154f4 at 0x63a9bf68. (2) Function 0x63a9ccec: LDR r0,[pc,#0x184] at 0x63a9cd8e loads pool word 0x63a9cf14 = 0x63f69a95 (\"[PanelEvf] INIT CALDAC %x minTab %x maxTab %x\"), r1=[r1] at 0x63a9cd90, BL 0x63c154f4 at 0x63a9cd92. (3) Function 0x63a9d734: LDR r0,[pc,#0xc] at 0x63a9d75a loads pool word 0x63a9d768 = 0x63f69ba7 (\"[PanelEvf] temp Add %d\"), then tail call B.W 0x63c154f4 at 0x63a9d762; before it r1 = [r4,#0x1c] + result of BL 0x635d9da0 at 0x63a9d752 (arithmetic using MOVW #0xc1c at 0x63a9d744), stored back at 0x63a9d75c. The other two strings, 0x63f69bbe (\"[PanelEvf]vom4 addedTemp, loopCnt %d %d\") and 0x63f69be6 (\"[PanelEvf]vom4 avrTemp:%d\"), have no Phase 0 string_ref or string_pointer and were not located. Domain note: PanelEvf strings suggest an EVF/panel display driver (DAC calibration, temperature, sequence termination); this is inferred from the string text only. Not established: what the three functions do overall, the type of the CALDAC tables, callers, and the users of the two vom4 strings.",
         "auto": {
           "domain": "9R"
         }
@@ -1955,8 +1955,8 @@
       {
         "tag": "SET_DIAG_MODE",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both tag strings are used in function 0x63a003b0 (push at 0x63a003b0; r0=object, r1=mode, r2=func). It stores r6 (mode) and r7 (func) to bytes [r5,#4] and [r5,#5] at 0x63a003cc/0x63a003d0. LDR/ADD at 0x63a003c0/0x63a003c2 resolve r0 to 0x63f5971b (\"[CDIAG][CTRLCORE]SetDiagMode !!\\n\") for BL 0x63c154f4 at 0x63a003c4. LDR at 0x63a003d6 and ADD at 0x63a003dc resolve r0 to 0x63f5973c (\"[CDIAG][CTRLCORE][SET_DIAG_MODE] mode[0x%02X] func[0x%02X]\") with r1=[r5,#4], r2=[r5,#5] for BL 0x63c154f4 at 0x63a003de. LDR r3 at 0x63a003f2 and ADD at 0x63a003f4 resolve r3 to 0x63f59777 (\"[CDiag CdCtrlCore][SET_DIAG_MODE] mode[0x%02X] func[0x%02X]\") for BL 0x63d691f6 at 0x63a003f6 with r1=0, r2=2, [sp]=[r5,#4], [sp+4]=[r5,#5]. Also BL 0x63d68e5e at 0x63a003ba, BL 0x63d68e3e at 0x63a003d2 and BL 0x63a01bbc at 0x63a003e2 occur in the function; function returns r4 (result of 0x63d68e5e). Domain note: the string text names CDIAG/CdCtrlCore (a diagnostic controller), not an ISP item; this is inferred from the strings only. Not established: what 0x63d68e5e/0x63d68e3e/0x63a01bbc/0x63d691f6 do, mode/func value meanings, callers of 0x63a003b0.",
         "auto": {
           "domain": "9R"
         }
@@ -4862,8 +4862,8 @@
       {
         "tag": "str",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag 'str' is a usage placeholder inside three help strings, not a module name. Three handler functions share one layout (Phase 0 starts 0x636d64da, 0x636d6646, 0x636d66fa; each is entered at a CMP r0,#4 two bytes earlier, at 0x636d64d8, 0x636d6644, 0x636d66f8). After CMP r0,#4, BNE goes to a CMP r0,#3 (0x636d64ee, 0x636d665a, 0x636d670e) whose BNE goes to the usage block (0x636d6556, 0x636d66c2, 0x636d6776). When r0 is 4, BLX 0x63aba128 is called with r0=[r1,#0xc] and r1 resolved from LDR/ADD at 0x636d64e2/0x636d64e4, 0x636d664e/0x636d6650 and 0x636d6702/0x636d6704 to 0x63ecf50d (\"osal\"); a nonzero result branches to the same usage block. Each usage block prints three lines through the stub log helper 0x63c154f4 and then returns -1. fnum: LDR/ADD at 0x636d6556/0x636d6558 resolve r0 to 0x63ecf5c4 (\"fnum [str] [lt] {osal}\"), BL at 0x636d655a; LDR/ADD at 0x636d655e/0x636d6560 give 0x63ecf5db (\"str : 3byte (ex)8.8\"), BL at 0x636d6562; LDR/ADD at 0x636d6566/0x636d6568 give 0x63ecf5b1 (\"lt  : on/off/blink\"), BL at 0x636d656a. remain: LDR/ADD at 0x636d66c2/0x636d66c4 give 0x63ecf616 (\"remain [str] [lt] {osal}\"), BL at 0x636d66c6; 0x636d66ca/0x636d66cc give 0x63ecf62f (\"str : 6byte (ex)[8888]\"), BL at 0x636d66ce; 0x636d66d2/0x636d66d4 give 0x63ecf5b1, BL at 0x636d66d6. ss: LDR/ADD at 0x636d6776/0x636d6778 give 0x63ecf646 (\"ss [str] [lt] {osal}\"), BL at 0x636d677a; 0x636d677e/0x636d6780 give 0x63ecf65b (the string text is str : 6byte (ex)888.8 followed by a double quote character), BL at 0x636d6782; 0x636d6786/0x636d6788 give 0x63ecf5b1, BL at 0x636d678a. Non-usage paths: each handler calls BL 0x636d62c0 on [r4,#8] (0x636d64fa, 0x636d6666, 0x636d671a) and then, on a CBZ of r6 (0x636d6500, 0x636d666c, 0x636d6720), either calls a helper (BL 0x63c7e46a at 0x636d6548, 0x63c7e47a at 0x636d66b4, 0x63c7e44a at 0x636d6768, followed by BL 0x636d7b80) or, in the other branch, prints 0x63ecf512 (\"result : %x\", LDR/ADD at 0x636d652e/0x636d6532, 0x636d669a/0x636d669e, 0x636d674e/0x636d6752) with r1=[r6,#0x18] through 0x63c154f4 at 0x636d6534, 0x636d66a0, 0x636d6754. Not established: what fnum, remain and ss control (they look like display-field commands from the names only), what 0x63aba128, 0x636d62c0 and the other helpers do, the exact meaning of r0 and r6 (r0 is compared with 4 and 3, which looks like an argument count), the command table registering these handlers, and the callers.",
         "auto": {
           "domain": "9R"
         }
