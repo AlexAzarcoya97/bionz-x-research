@@ -34,14 +34,14 @@ OBJECT_DECLARE_SIMPLE_TYPE(AdcState, CXD_ADC)
 
 struct AdcState {
     SysBusDevice parent_obj;
+    /* Board option: one channel that reads a fixed level after reset. */
+    int32_t fixed_channel;
+    uint32_t fixed_level;
     MemoryRegion mr;
     uint32_t reg[0x100 / 4];
     uint16_t result[12];
     QEMUTimer *t;
     qemu_irq irq;
-    /* Board option: one channel that reads a fixed level after reset. */
-    int32_t fixed_channel;
-    uint32_t fixed_level;
 };
 
 static void adc_update(AdcState *s)
@@ -110,9 +110,6 @@ static void adc_reset(DeviceState *dev)
     for (int i = 0; i < 12; i++) {
         s->result[i] = 1023;
     }
-    if (s->fixed_channel >= 0 && s->fixed_channel < 12) {
-        s->result[s->fixed_channel] = s->fixed_level & 0x3ff;
-    }
     timer_del(s->t);
 }
 
@@ -123,6 +120,19 @@ static void adc_init(Object *obj)
     sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->mr);
     sysbus_init_irq(SYS_BUS_DEVICE(obj), &s->irq);
     s->t = timer_new_ns(QEMU_CLOCK_VIRTUAL, adc_done, s);
+}
+
+/*
+ * Reset, then the board's fixed channel. Kept outside adc_reset so the
+ * sony-a6000 patch, which edits adc_reset, still applies on this file.
+ */
+static void adc_reset_with_fixed(DeviceState *dev)
+{
+    AdcState *s = CXD_ADC(dev);
+    adc_reset(dev);
+    if (s->fixed_channel >= 0 && s->fixed_channel < 12) {
+        s->result[s->fixed_channel] = s->fixed_level & 0x3ff;
+    }
 }
 
 static const VMStateDescription vmstate_cxd_adc = {
@@ -147,7 +157,7 @@ static void adc_class_init(ObjectClass *klass, const void *data)
     DeviceClass *dc = DEVICE_CLASS(klass);
     dc->vmsd = &vmstate_cxd_adc;
     device_class_set_props(dc, adc_properties);
-    device_class_set_legacy_reset(dc, adc_reset);
+    device_class_set_legacy_reset(dc, adc_reset_with_fixed);
 }
 
 static const TypeInfo adc_info = {
