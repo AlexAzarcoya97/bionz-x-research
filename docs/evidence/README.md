@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1884](1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md) | 2026-11-29 | av-cam's 107 service thunks are named, confirmed by kallsyms. Its kernel_cfg tables (137 tasks, 94 interrupt handlers, 12 alarms) match the camera's live threads and IRQs exactly and raise root reachability from 6,410 to 10,591 functions. avlog is initialized but disabled. |
 | [E1883](1883-avcam-reverse-translation-of-camera-build-findings.md) | 2026-11-29 | Reverse translation carries 635 of 672 Open Gate camera-build addresses into the av-cam map. All 186 checkable code translations have identical string references, and E0722's canvas table lands on E0578's address. |
 | [E1882](1882-avcam-indirect-call-edges-and-missed-function-starts.md) | 2026-11-29 | 19,058 indirect call edges (2,274 pointer tables, 96–97 % consistent across builds) reach 4,988 isolated av-cam functions. 7,679 table targets show that the catalogue misses function starts. |
 | [E1881](1881-avcam-cross-build-address-translation.md) | 2026-11-29 | `avcam_xbuild` pairs 51,387 of 58,144 functions between `90d515cf…` and the camera's `dd8f8d0c…`, with 285/285 held-out command handlers and five live BLX targets confirmed. |
