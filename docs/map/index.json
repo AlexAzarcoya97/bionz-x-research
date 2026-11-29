@@ -1993,8 +1993,8 @@
         "C121",
         "C122",
         "C123",
-        "C124"
-        "C100"
+        "C124",
+        "C125"
       ],
       "inactive_claims": [
         "R06",
@@ -13161,7 +13161,7 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
-        "id": "C100",
+        "id": "C125",
         "file": "1905-avcam-oril-exit-and-time-base-contracts.md",
         "status": "verified-offline"
       }

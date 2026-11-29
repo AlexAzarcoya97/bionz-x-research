@@ -1158,6 +1158,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two nominal JPEG reports pass the same 32-bit length to hexadecimal and decimal format fields. The corresponding two named tags and their shared cb tag receive partial report-boundary credit."
 evidence = ["E1863"]
+
+[[claim]]
+id = "C125"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
 text = "The ORIL exit entry ignores r0-r3 and records phase 5 with argument 0x137 at 0x64504130. It sends a 0x2c-byte report to queue 0x8f013a and falls back to a freed 0x20-byte sync message to 0x8f0313. It returns 0 or the fallback status. get_tim reports floor(C/1000) of the current CPU's hwtimer counter and wraps from 4294967 to 0. liro.ko arms every timeout, cyclic and alarm as 1000*ms counts modulo 2^32, and the kernel's hwtimer_usleep treats a count as one microsecond."
 evidence = ["E1905"]
 
