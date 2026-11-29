@@ -416,6 +416,7 @@ records = [
   "E2087",
   "E2088",
   "E2089",
+  "E2090",
 ]
 
 [[entity]]
@@ -2796,6 +2797,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Drive and capture mode read the most recently stored shared speed and count. The original first reports also establish the capture, timer and panorama fields and their comparison order."
 evidence = ["E2089"]
+
+[[claim]]
+id = "C321"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Nine original shutter, ISO, gain and program-shift preference reports establish local storage, signed encodings and comparison order. The ISO checker tests the denominator before the numerator."
+evidence = ["E2090"]
 
 [[frontier]]
 id = "F01"

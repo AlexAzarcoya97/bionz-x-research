@@ -333,6 +333,7 @@ snapshot or its recorded test count.
 | [E2087](2087-avcam-digital-zoom-setting-precedence-and-diagnostics.md) | 2026-11-29 | Native digital zoom preference storage and first diagnostics |
 | [E2088](2088-avcam-stock-ten-word-geometry-calculation.md) | 2026-11-29 | Native image-window descriptor arithmetic |
 | [E2089](2089-avcam-capture-drive-timer-and-panorama-sweep-reports.md) | 2026-11-29 | Shared drive and capture values, self timer and panorama sweep |
+| [E2090](2090-avcam-shutter-iso-gain-and-program-shift-reports.md) | 2026-11-29 | Native shutter and ISO preference storage and first diagnostics |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

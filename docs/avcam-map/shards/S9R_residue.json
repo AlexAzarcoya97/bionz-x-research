@@ -3836,8 +3836,8 @@
       {
         "tag": "isoAutoMinShutSpeedMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetIsoAutoMinShutSpeed (0x4104) compares u32 at 0x64407f2c with u8 at message+0x08 at 0x63bda85a. Equality branches to 0x63bda86a. With marker 1, mismatch reaches the original logger with format 0x63f828bc, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetIsoAutoMinShutSpeed (0x4104) compares u32 at 0x64407f2c with u8 at message+0x08 at 0x63bda85a. Equality branches to 0x63bda86a. With marker 1, mismatch reaches the original logger with format 0x63f828bc, and old/requested in r2/r3. (E0771) Original quiet writer saves request byte +0x8 at 0x64407f2c as a 4-byte field. Marker one compares the original typed operands. The native first report has verified complete text and stops before the first consumer. (E2090)",
         "auto": {
           "domain": "9R"
         }
@@ -4313,8 +4313,8 @@
       {
         "tag": "sc_AgcLimit",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAgcLimit (0x406a) compares s8 at 0x64407e8c with s8 at message+0x08 at 0x63bd8474. Equality branches to 0x63bd8484. With marker 1, mismatch reaches the original logger with format 0x63f7fa63, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAgcLimit (0x406a) compares s8 at 0x64407e8c with s8 at message+0x08 at 0x63bd8474. Equality branches to 0x63bd8484. With marker 1, mismatch reaches the original logger with format 0x63f7fa63, and old/requested in r2/r3. (E0771) Original quiet writer saves request byte +0x8 at 0x64407e8c as a 1-byte field. The writer increments byte 0x64407e8e modulo 256. Marker one compares sign-extended bytes. The native first report has verified complete text and stops before the first consumer. (E2090)",
         "auto": {
           "domain": "9R"
         }
@@ -4358,8 +4358,8 @@
       {
         "tag": "sc_PShiftDrive",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetPShiftDrive (0x4022) compares s8 at 0x64407e4b with s8 at message+0x08 at 0x63bd6ddc. Equality branches to 0x63bd6dec. With marker 1, mismatch reaches the original logger with format 0x63f7d9fe, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetPShiftDrive (0x4022) compares s8 at 0x64407e4b with s8 at message+0x08 at 0x63bd6ddc. Equality branches to 0x63bd6dec. With marker 1, mismatch reaches the original logger with format 0x63f7d9fe, and old/requested in r2/r3. (E0771) Original quiet writer saves request byte +0x8 at 0x64407e4b as a 1-byte field. The writer increments byte 0x64407e4c modulo 256. It also clears byte 0x64407e4d. Marker one compares sign-extended bytes. The native first report has verified complete text and stops before the first consumer. (E2090)",
         "auto": {
           "domain": "9R"
         }
@@ -4961,8 +4961,8 @@
       {
         "tag": "uc_AgcLimitMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAgcLimit (0x406a) compares u8 at 0x64407e8d with u8 at message+0x09 at 0x63bd848a. Equality branches to 0x63bd849e. With marker 1, mismatch reaches the original logger with format 0x63f7fa9b, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAgcLimit (0x406a) compares u8 at 0x64407e8d with u8 at message+0x09 at 0x63bd848a. Equality branches to 0x63bd849e. With marker 1, mismatch reaches the original logger with format 0x63f7fa9b, and old/requested in r2/r3. (E0771) Original quiet writer saves request byte +0x9 at 0x64407e8d as a 1-byte field. The writer increments byte 0x64407e8e modulo 256. First report requires equal sc_AgcLimit. Marker one compares the original typed operands. The native first report has verified complete text and stops before the first consumer. (E2090)",
         "auto": {
           "domain": "9R"
         }
@@ -5060,8 +5060,8 @@
       {
         "tag": "uc_PShiftTimeout",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetPShiftDrive (0x4022) compares u8 at 0x64407e4e with u8 at message+0x09 at 0x63bd6df2. Equality branches to 0x63bd6e06. With marker 1, mismatch reaches the original logger with format 0x63f7da39, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetPShiftDrive (0x4022) compares u8 at 0x64407e4e with u8 at message+0x09 at 0x63bd6df2. Equality branches to 0x63bd6e06. With marker 1, mismatch reaches the original logger with format 0x63f7da39, and old/requested in r2/r3. (E0771) Original quiet writer saves request byte +0x9 at 0x64407e4e as a 1-byte field. The writer increments byte 0x64407e4c modulo 256. It also clears byte 0x64407e4d. First report requires equal sc_PShiftDrive. Marker one compares the original typed operands. The native first report has verified complete text and stops before the first consumer. (E2090)",
         "auto": {
           "domain": "9R"
         }
@@ -5069,8 +5069,8 @@
       {
         "tag": "uc_ShutDriveMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetShutDriveMode (0x406c) compares u8 at 0x64407e70 with u8 at message+0x08 at 0x63bd84f8. Equality branches to 0x63bd850c. With marker 1, mismatch reaches the original logger with format 0x63f7fb14, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetShutDriveMode (0x406c) compares u8 at 0x64407e70 with u8 at message+0x08 at 0x63bd84f8. Equality branches to 0x63bd850c. With marker 1, mismatch reaches the original logger with format 0x63f7fb14, and old/requested in r2/r3. (E0771) Original quiet writer saves request byte +0x8 at 0x64407e70 as a 1-byte field. Marker one compares the original typed operands. The native first report has verified complete text and stops before the first consumer. (E2090)",
         "auto": {
           "domain": "9R"
         }
@@ -5204,8 +5204,8 @@
       {
         "tag": "ul_IsoAutoMinShutSpeedDenom",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetIsoAutoMinShutSpeed (0x4104) compares u32 at 0x64407f30 with u32 at message+0x09 at 0x63bda882. Equality branches to 0x63bda892. With marker 1, mismatch reaches the original logger with format 0x63f82900, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetIsoAutoMinShutSpeed (0x4104) compares u32 at 0x64407f30 with u32 at message+0x09 at 0x63bda882. Equality branches to 0x63bda892. With marker 1, mismatch reaches the original logger with format 0x63f82900, and old/requested in r2/r3. (E0771) Original quiet writer saves little-endian 4-byte field at request +0x9 at 0x64407f30 as a 4-byte field. First report requires equal isoAutoMinShutSpeedMode. Marker one compares the original typed operands. The native first report has verified complete text and stops before the first consumer. (E2090)",
         "auto": {
           "domain": "9R"
         }
@@ -5213,8 +5213,8 @@
       {
         "tag": "ul_ShutLowLimit",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetShutLowLimit (0x40ce) compares u32 at 0x64407edc with u32 at message+0x08 at 0x63bd984a. Equality branches to 0x63bd985e. With marker 1, mismatch reaches the original logger with format 0x63f81502, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetShutLowLimit (0x40ce) compares u32 at 0x64407edc with u32 at message+0x08 at 0x63bd984a. Equality branches to 0x63bd985e. With marker 1, mismatch reaches the original logger with format 0x63f81502, and old/requested in r2/r3. (E0771) Original quiet writer saves little-endian 4-byte field at request +0x8 at 0x64407edc as a 4-byte field. Marker one compares the original typed operands. The native first report has verified complete text and stops before the first consumer. (E2090)",
         "auto": {
           "domain": "9R"
         }
@@ -5285,8 +5285,8 @@
       {
         "tag": "us_IsoAutoMinShutSpeedNumer",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetIsoAutoMinShutSpeed (0x4104) compares u16 at 0x64407f34 with u16 at message+0x0d at 0x63bda89e. Equality branches to 0x63bda8b2. With marker 1, mismatch reaches the original logger with format 0x63f82948, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetIsoAutoMinShutSpeed (0x4104) compares u16 at 0x64407f34 with u16 at message+0x0d at 0x63bda89e. Equality branches to 0x63bda8b2. With marker 1, mismatch reaches the original logger with format 0x63f82948, and old/requested in r2/r3. (E0771) Original quiet writer saves little-endian 2-byte field at request +0xd at 0x64407f34 as a 2-byte field. First report requires equal isoAutoMinShutSpeedMode, ul_IsoAutoMinShutSpeedDenom. Marker one compares the original typed operands. The native first report has verified complete text and stops before the first consumer. (E2090)",
         "auto": {
           "domain": "9R"
         }
