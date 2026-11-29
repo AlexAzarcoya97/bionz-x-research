@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 119 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 122 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -60,6 +60,7 @@ Current knowledge:
 - **C34** `OFFLINE` The original color routines compose two Q8 factors, apply the resulting gain to three unsigned coefficients with a 12-bit cap, and implement two rounded division variants. The signed variant narrows the result to a halfword when the divisor is nonzero. The offline replay verifies 428 returns and 243 ordered stores. ([E1837](../evidence/1837-avcam-q8-color-gain-and-coefficient-rounding.md))
 - **C62** `OFFLINE` Four original arithmetic helpers interpolate tone-table entries and divide signed values. The 554 complete returns distinguish signed endpoints, zero-extended interiors and the zero-divisor fallback. ([E1887](../evidence/1887-avcam-gamma-table-interpolation-helpers.md))
 - **C69** `OFFLINE` Three stock photographic operators implement a logarithm difference and two table conversions. The 1,750 complete native returns exercise every cell of the two logarithm tables and the exponent table. ([E1893](../evidence/1893-avcam-capture-logarithm-and-exponent-tables.md))
+- **C75** `OFFLINE` An original exposure reducer selects up to eight words, optionally scales each by eight, and returns their unsigned mean. The 1,144 complete returns cover every low mask, both scaling paths and the empty selection. ([E1921](../evidence/1921-avcam-masked-exposure-word-average.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -117,6 +118,7 @@ Current knowledge:
 - **C56** `OFFLINE` The copy, rotated-copy and resize methods update image rectangle records. Across 108 native returns the verifiers check the output fields, alignment arithmetic and binary32 scale calculation. ([E1874](../evidence/1874-avcam-still-split-rectangle-records.md))
 - **C61** `OFFLINE` Two original image scaling reports distinguish the sign bits of wrapped coordinate sums and a zero priority byte after a 25-byte record copy. Twenty-four bounded cases verify the gates and operands. ([E1879](../evidence/1879-avcam-scaling-region-coordinate-reports.md))
 - **C68** `OFFLINE` Original subject windows check counts, rectangular bounds and ordered color fields. The replay covers nine reports and 1,366 bounded cases across DETSA, ATTR and EDTSA. ([E1892](../evidence/1892-avcam-subject-count-box-and-color-fields.md))
+- **C74** `OFFLINE` Six original CF reports identify color-patch bounds and the lambda, clipHog and responseMaskRadius fields. The 599 native windows distinguish inclusive image edges and the three parameter limits. ([E1920](../evidence/1920-avcam-tracking-color-patch-geometry.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -229,6 +231,7 @@ Aliases: `PROXYPin`
 Current knowledge:
 
 - **C51** `OFFLINE` For selector 2, the original PROXYPin report forwards four unsigned halfwords in the observed order. The 24 runs also distinguish the adjacent recording report and the bypass paths. ([E1869](../evidence/1869-avcam-proxy-geometry-report.md))
+- **C76** `OFFLINE` Thirty-three native windows verify face report operands, the local human-body count, the expiry comparison and the proxy-image selector. These extend the existing DRT, CompFace and PROXYPin evidence. ([E1923](../evidence/1923-avcam-face-count-and-proxy-report-fields.md))
 
 ### <a id="img-aligned-rectangles"></a>Aligned image rectangle records
 
@@ -359,7 +362,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (119 files)
+## Record index (122 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -483,4 +486,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1892](../evidence/1892-avcam-subject-count-box-and-color-fields.md) |  | Subject counts, square regions and color ranges |  |  |
 | [E1893](../evidence/1893-avcam-capture-logarithm-and-exponent-tables.md) |  | Stock capture photometry lookup operators |  |  |
 | [E1894](../evidence/1894-avcam-rotated-pair-and-strip-geometry.md) |  | Rotated rectangle pairs and strip scale geometry |  | These checks use the packaged ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index has 58,144 rows and SHA-256 `c4 / Use Python, Unicorn 2.1.4 and Capstone 5.0.7. Run membership from the repository root with the corrected image-matched index and optional prior ledger files. |
+| [E1920](../evidence/1920-avcam-tracking-color-patch-geometry.md) |  | Color-patch geometry and feature parameters |  | Six of the 33 indexed CF formats identify local tracking-image fields. The pinned ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The  / Use Python, Unicorn 2.1.4 and Capstone 5.0.7. Save both blocks to one directory. Run the membership check from the repository root against the corrected stock index. |
+| [E1921](../evidence/1921-avcam-masked-exposure-word-average.md) |  | Masked mean of eight exposure words |  | S9R entry 0x63dbb582 has an exact 98-byte prologue row in the corrected / and the corrected first-party index with string xrefs. Run membership |
+| [E1923](../evidence/1923-avcam-face-count-and-proxy-report-fields.md) |  | Face-count, expiry and proxy-image reports |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

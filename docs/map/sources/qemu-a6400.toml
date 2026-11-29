@@ -121,6 +121,10 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1923",
+  "E1922",
+  "E1921",
+  "E1920",
   "E1877",
   "E1876",
   "E1875",
@@ -1514,6 +1518,34 @@ status = "verified-offline"
 text = "Two original routines compute binary32 strip sizing and prepare rotated rectangle pairs. A separate caller assembles two source records. The replay verifies 36 native returns and 12 bounded handoffs."
 evidence = ["E1894"]
 
+
+[[claim]]
+id = "C155"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six original CF reports identify color-patch bounds and the lambda, clipHog and responseMaskRadius fields. The 599 native windows distinguish inclusive image edges and the three parameter limits."
+evidence = ["E1920"]
+
+[[claim]]
+id = "C156"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "An original exposure reducer selects up to eight words, optionally scales each by eight, and returns their unsigned mean. The 1,144 complete returns cover every low mask, both scaling paths and the empty selection."
+evidence = ["E1921"]
+
+[[claim]]
+id = "C157"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original lens presentation routine decodes six packed decimal bytes into four fractions. All 98 stock rows run with both destination forms. The 3,292 native returns cover per-field digit conversion, zero fallback, optional output and return status."
+evidence = ["E1922"]
+
+[[claim]]
+id = "C158"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Thirty-three native windows verify face report operands, the local human-body count, the expiry comparison and the proxy-image selector. These extend the existing DRT, CompFace and PROXYPin evidence."
+evidence = ["E1923"]
 
 [[frontier]]
 id = "F01"
