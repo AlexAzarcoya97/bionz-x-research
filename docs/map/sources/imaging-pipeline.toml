@@ -378,6 +378,10 @@ records = [
   "E2323",
   "E2324",
   "E2325",
+  "E2326",
+  "E2327",
+  "E2328",
+  "E2329",
 ]
 
 [[entity]]
@@ -2931,6 +2935,34 @@ entities = ["img.optical-curve-fit"]
 status = "verified-offline"
 text = "The optical sample histories retain the latest 60 coordinate and reciprocal pairs across rollover. The original paired append attempts both updates and returns the reciprocal writer\u2019s status."
 evidence = ["E2325"]
+
+[[claim]]
+id = "C443"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original CAP coring mode-five path combines calibrated halfword interpolations, then the original caller clamps the published outputs."
+evidence = ["E2326"]
+
+[[claim]]
+id = "C444"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Two original split-image methods share a local builder that assembles geometry records and initializes the strip fields."
+evidence = ["E2327"]
+
+[[claim]]
+id = "C445"
+entities = ["img.yknee"]
+status = "verified-offline"
+text = "Three original YKNEE modes publish a constant pair, a preset pair, or the calculated histogram and derived-knee pair."
+evidence = ["E2328"]
+
+[[claim]]
+id = "C446"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The optical fit checks the sample ordinal, fits a quadratic to three prepared samples, and clamps the selected coordinate to the sampled interval."
+evidence = ["E2329"]
 
 [[frontier]]
 id = "F01"

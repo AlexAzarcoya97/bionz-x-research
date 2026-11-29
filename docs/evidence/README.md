@@ -588,6 +588,10 @@ snapshot or its recorded test count.
 | [E2323](2323-avcam-packed-image-geometry-preparation.md) | 2026-11-29 | Packed image geometry preparation |
 | [E2324](2324-avcam-yc-sync-coring-calibration-outputs.md) | 2026-11-29 | YC SYNC coring from calibration knots to output |
 | [E2325](2325-avcam-optical-sample-history-rollover.md) | 2026-11-29 | Optical sample history rollover and independent coordinate and response updates |
+| [E2326](2326-avcam-yc-cap-coring-and-output-clamps.md) | 2026-11-29 | YC CAP coring and CalcCoring output clamps |
+| [E2327](2327-avcam-split-image-strip-geometry-record-assembly.md) | 2026-11-29 | Split-image strip geometry record assembly |
+| [E2328](2328-avcam-yknee-numerical-mode-selection-and-publication.md) | 2026-11-29 | YKNEE numerical mode selection and publication |
+| [E2329](2329-avcam-three-sample-optical-peak-and-ordinal-admission.md) | 2026-11-29 | Three-sample optical peak selection and history ordinal admission |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
