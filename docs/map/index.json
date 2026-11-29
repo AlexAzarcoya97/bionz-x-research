@@ -2445,7 +2445,8 @@
         "C329",
         "C330",
         "C331",
-        "C332"
+        "C332",
+        "C333"
       ],
       "inactive_claims": [
         "R06",
@@ -16657,6 +16658,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2102": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C333",
+        "file": "2102-avcam-zoom-tele-macro-and-stabilization-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21152,6 +21162,9 @@
     ],
     "2101-avcam-square-geometry-adapters-and-knot-interpolation.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2102-avcam-zoom-tele-macro-and-stabilization-preference-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

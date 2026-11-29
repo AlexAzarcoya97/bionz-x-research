@@ -428,6 +428,7 @@ records = [
   "E2099",
   "E2100",
   "E2101",
+  "E2102",
 ]
 
 [[entity]]
@@ -2892,6 +2893,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three original functions select a square size, center it and publish two geometry records. The interpolator uses the original byte-knot data."
 evidence = ["E2101"]
+
+[[claim]]
+id = "C333"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The local zoom checker compares speed, drive and trigger in sequence. Two additional checkers reproduce the tele-macro and stabilization preferences."
+evidence = ["E2102"]
 
 [[frontier]]
 id = "F01"

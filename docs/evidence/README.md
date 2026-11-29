@@ -345,6 +345,7 @@ snapshot or its recorded test count.
 | [E2099](2099-avcam-custom-white-balance-setting-and-shift-reports.md) | 2026-11-29 | Native custom white-balance display preference and two bounded channel reports |
 | [E2100](2100-avcam-metering-and-capture-exposure-option-reports.md) | 2026-11-29 | Native AE metering and capture exposure preferences |
 | [E2101](2101-avcam-square-geometry-adapters-and-knot-interpolation.md) | 2026-11-29 | Rectangle side selection, centering and paired publication |
+| [E2102](2102-avcam-zoom-tele-macro-and-stabilization-preference-reports.md) | 2026-11-29 | Native zoom, tele macro and stabilization preference reports |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
