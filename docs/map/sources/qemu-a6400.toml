@@ -479,6 +479,7 @@ records = [
   "E2148",
   "E2146",
   "E2149",
+  "E2163",
 ]
 
 [[entity]]
@@ -3279,6 +3280,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original sweep-entry gates distinguish subtypes 2 and 3 from other bytes. A later sweep-start stage selects one of four record fields. The original formatter also reproduces seven start, end and rotation formats."
 evidence = ["E2149"]
+
+[[claim]]
+id = "C394"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "All four original subject-framing reports return through the selected mask or formatter path. The frame and count windows supply original numerical results and the face window uses staged coordinates."
+evidence = ["E2163"]
 
 [[frontier]]
 id = "F01"
