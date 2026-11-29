@@ -126,6 +126,9 @@ records = [
   "E1875",
   "E1879",
   "E1878",
+  "E1886",
+  "E1885",
+  "E1884",
   "E1872",
   "E1874",
   "E1873",
@@ -1351,6 +1354,7 @@ evidence = ["E1912", "E1913", "E1914", "E1915"]
 
 [[claim]]
 [[claim]]
+[[claim]]
 id = "C137"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1411,6 +1415,25 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original image scaling reports distinguish the sign bits of wrapped coordinate sums and a zero priority byte after a 25-byte record copy. Twenty-four bounded cases verify the gates and operands."
 evidence = ["E1879"]
+id = "C142"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original arithmetic helpers interpolate tone-table entries and divide signed values. The 554 complete returns distinguish signed endpoints, zero-extended interiors and the zero-divisor fallback."
+evidence = ["E1884"]
+
+[[claim]]
+id = "C143"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original still-image geometry methods compute sampling-unit extents, copy a 124-byte picture record and calculate two binary32 scale ratios. The replay checks 51 complete returns."
+evidence = ["E1885"]
+
+[[claim]]
+id = "C144"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original six-byte TrinityShot MakerNote preparation builds a packed word or reuses its cached value. The 268 bounded cases verify every source bit and the native store order."
+evidence = ["E1886"]
 
 [[frontier]]
 id = "F01"

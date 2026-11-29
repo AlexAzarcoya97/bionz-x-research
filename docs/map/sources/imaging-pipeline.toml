@@ -24,6 +24,8 @@ records = [
   "E1875",
   "E1879",
   "E1878",
+  "E1885",
+  "E1884",
   "E1872",
   "E1874",
   "E1873",
@@ -633,6 +635,7 @@ evidence = ["E1872"]
 
 [[claim]]
 [[claim]]
+[[claim]]
 id = "C57"
 entities = ["img.yc-parameters"]
 status = "verified-offline"
@@ -664,6 +667,18 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "Two original image scaling reports distinguish the sign bits of wrapped coordinate sums and a zero priority byte after a 25-byte record copy. Twenty-four bounded cases verify the gates and operands."
 evidence = ["E1879"]
+id = "C62"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Four original arithmetic helpers interpolate tone-table entries and divide signed values. The 554 complete returns distinguish signed endpoints, zero-extended interiors and the zero-divisor fallback."
+evidence = ["E1884"]
+
+[[claim]]
+id = "C63"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "Three original still-image geometry methods compute sampling-unit extents, copy a 124-byte picture record and calculate two binary32 scale ratios. The replay checks 51 complete returns."
+evidence = ["E1885"]
 
 [[frontier]]
 id = "F01"
