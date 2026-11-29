@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 67 of 189 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 192 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -227,13 +227,16 @@ Current knowledge:
 - **C101** `OFFLINE` The scene-image aspect selector writes five fixed ratios or a supplied pair. The rectangle formatter produces two full-frame rectangles for the tested neighboring dimensions and centers and aligns the second rectangle for a 160-by-120 input. Verification covers 24 selector and 96 formatter returns. ([E1839](../evidence/1839-avcam-scene-aspect-ratios-and-rectangle-formatting.md))
 - **C102** `OFFLINE` The YC color parameter path brackets a key against monotonic unsigned halfword knots. Exact equality selects different adjacent intervals in ascending and descending tables. The 79 complete original calls check endpoint preservation, both interior modes and ordered stores. ([E1840](../evidence/1840-avcam-yc-color-interpolation-bracket.md))
 - **C103** `OFFLINE` Fourteen offline replays link one of the five indexed STOP formats to the shared 120p/240p frame report. Five words are formatted and one additional word is passed. The PBX labels have no verified numeric operand source in this packet. ([E1841](../evidence/1841-avcam-stop-frame-report-tag.md))
+- **C131** `OFFLINE` For selector 2, the original PROXYPin report forwards four unsigned halfwords in the observed order. The 24 runs also distinguish the adjacent recording report and the bypass paths. ([E1869](../evidence/1869-avcam-proxy-geometry-report.md))
+- **C132** `OFFLINE` Two YC routines select table values and write calibrated byte outputs. The 2,016 original returns check table operands and ordered writes, including the branch that preserves its first destination. ([E1870](../evidence/1870-avcam-yc-interpolated-byte-outputs.md))
+- **C133** `OFFLINE` Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records. ([E1871](../evidence/1871-avcam-aligned-rectangle-records.md))
 
 Do not rely on:
 
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (189 files)
+## Record index (192 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -428,3 +431,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1839](../evidence/1839-avcam-scene-aspect-ratios-and-rectangle-formatting.md) |  | Scene aspect ratios and rectangle formatting |  | Run the included `verify.py` using Unicorn 2.1.4 and the packaged image. The membership verifier additionally uses Capstone 5.0.7 and a corrected repository SQLite index that includes xrefs. |
 | [E1840](../evidence/1840-avcam-yc-color-interpolation-bracket.md) |  | YC color interpolation bracket and weights |  | Use Python and Unicorn 2.1.4. The membership check additionally needs Capstone 5.0.7 and a corrected project index with xrefs. |
 | [E1841](../evidence/1841-avcam-stop-frame-report-tag.md) |  | STOP tag attribution for the high-rate frame report |  |  |
+| [E1869](../evidence/1869-avcam-proxy-geometry-report.md) |  | Proxy image geometry report operands |  |  |
+| [E1870](../evidence/1870-avcam-yc-interpolated-byte-outputs.md) |  | YC calibrated byte-output routines |  |  |
+| [E1871](../evidence/1871-avcam-aligned-rectangle-records.md) |  | Aligned rectangle origins and extents |  | The input is the packaged ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Both candidates are exact prologue rows in S9R in the 58,1 / Use Python and Unicorn 2.1.4. Membership uses Capstone 5.0.7 and a corrected, hash-matched SQLite index with xrefs. Pass optional ledger paths after the database. |

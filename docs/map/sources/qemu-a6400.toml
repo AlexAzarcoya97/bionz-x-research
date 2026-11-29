@@ -120,6 +120,9 @@ records = [
   "E1788",
   "E1789",
   "E1790",
+  "E1871",
+  "E1870",
+  "E1869",
   "E1841",
   "E1840",
   "E1839",
@@ -994,6 +997,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Fourteen offline replays link one of the five indexed STOP formats to the shared 120p/240p frame report. Five words are formatted and one additional word is passed. The PBX labels have no verified numeric operand source in this packet."
 evidence = ["E1841"]
+
+[[claim]]
+id = "C131"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "For selector 2, the original PROXYPin report forwards four unsigned halfwords in the observed order. The 24 runs also distinguish the adjacent recording report and the bypass paths."
+evidence = ["E1869"]
+
+[[claim]]
+id = "C132"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two YC routines select table values and write calibrated byte outputs. The 2,016 original returns check table operands and ordered writes, including the branch that preserves its first destination."
+evidence = ["E1870"]
+
+[[claim]]
+id = "C133"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records."
+evidence = ["E1871"]
 
 [[frontier]]
 id = "F01"
