@@ -380,8 +380,8 @@
       {
         "tag": "Calc",
         "strings": 2,
-        "state": "DECOMPILED",
-        "notes": "Original FC/aed/result_calculator.cpp reports at 0x63b02c16 and 0x63b02da6 forward exact beta values and start-result operands to 0x63b1d2ec. Both format paths were replayed. E1804.",
+        "state": "SPEC_READY",
+        "notes": "Original FC/aed/result_calculator.cpp reports at 0x63b02c16 and 0x63b02da6 forward exact beta values and start-result operands to 0x63b1d2ec. Both format paths were replayed. E1804. Both subject-result formats produce the original finite-value text and use source index 65535 after 100 stock name comparisons. (E2134)",
         "auto": {
           "domain": "9R"
         }
@@ -4700,8 +4700,8 @@
       {
         "tag": "startCalc",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "Original call at 0x63b02da6 reports A and S words plus six record floats widened into 8-byte-aligned binary64 stack slots with format 0x63f6f351. E1804.",
+        "state": "SPEC_READY",
+        "notes": "Original call at 0x63b02da6 reports A and S words plus six record floats widened into 8-byte-aligned binary64 stack slots with format 0x63f6f351. E1804. Two signed words and six widened record coordinates produce the original three one-decimal pairs with the native source line 478. (E2134)",
         "auto": {
           "domain": "9R"
         }
@@ -5258,8 +5258,8 @@
       {
         "tag": "updateResultByBeta",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "Original call at 0x63b02c16 widens binary32 beta scale, gain and low/high-limit inputs to four ordered binary64 stack operands with format 0x63f6f304. E1804.",
+        "state": "SPEC_READY",
+        "notes": "Original call at 0x63b02c16 widens binary32 beta scale, gain and low/high-limit inputs to four ordered binary64 stack operands with format 0x63f6f304. E1804. The four finite binary32 values are widened in order, rendered to six decimal places, and identified with the original line 462 at the first post-format handoff. (E2134)",
         "auto": {
           "domain": "9R"
         }
