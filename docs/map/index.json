@@ -403,7 +403,8 @@
         "C49",
         "C50",
         "C51",
-        "C52"
+        "C52",
+        "C53"
       ],
       "inactive_claims": []
     },
@@ -14367,6 +14368,13 @@
         "id": "C50",
         "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C53",
+        "file": "1880-avcam-live-service-table-irq-routing-and-build-identity.md",
+        "status": "verified-physical"
       }
     ],
     "E1881": [
@@ -19037,6 +19045,15 @@
         "id": "C472",
         "file": "2241-avcam-astra-calibration-mode-output-size.md",
         "status": "verified-offline"
+      }
+    ],
+    "E2290": [
+      {
+        "area": "hardware-live",
+        "kind": "claim",
+        "id": "C53",
+        "file": "2290-avcam-live-msc-oracle-and-mmio-baseline.md",
+        "status": "verified-physical"
       }
     ],
     "E9001": [
@@ -24061,6 +24078,9 @@
     "2241-avcam-astra-calibration-mode-output-size.md": [
       "imaging-pipeline",
       "qemu-a6400"
+    ],
+    "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [
+      "hardware-live"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
