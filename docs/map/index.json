@@ -3073,7 +3073,8 @@
         "C7011",
         "C7012",
         "C7013",
-        "C7014"
+        "C7014",
+        "C7015"
       ],
       "inactive_claims": [
         "R06",
@@ -22413,6 +22414,13 @@
         "id": "C7010",
         "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7015",
+        "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
+        "status": "verified-offline"
       }
     ],
     "E7002": [
@@ -22564,6 +22572,13 @@
         "id": "C7014",
         "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7015",
+        "file": "7010-avcam-scale-engine-v2-and-batch-8.md",
+        "status": "verified-offline"
       }
     ],
     "E7011": [
@@ -22620,6 +22635,15 @@
         "kind": "claim",
         "id": "C7014",
         "file": "7014-avcam-call-dag-function-contracts-batch-12.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7015": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7015",
+        "file": "7015-avcam-scale-engine-v3-and-batch-13.md",
         "status": "verified-offline"
       }
     ],
@@ -28510,6 +28534,9 @@
       "qemu-a6400"
     ],
     "7014-avcam-call-dag-function-contracts-batch-12.md": [
+      "qemu-a6400"
+    ],
+    "7015-avcam-scale-engine-v3-and-batch-13.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

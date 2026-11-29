@@ -107,9 +107,12 @@ class WitnessBook:
         self.code_high = code_high
         self.sorted_vas = sorted(index.rows)
         self.call_site_cache: dict[int, dict[int, int]] = {}
+        self.perm_call_cache: dict[int, tuple[dict[int, int], set[int]]] = {}
         self.md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
         self.md.detail = True
         self.md.skipdata = True
+        self.md_strict = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+        self.md_strict.detail = True
 
         raw = image.data
         base = image.base
@@ -118,11 +121,12 @@ class WitnessBook:
         table_lookup = ind._Tables(tables)
 
         self.data_ptrs: dict[int, dict] = {}
+        self.code_pool_slots: dict[int, list[int]] = defaultdict(list)
         for i, w in enumerate(words):
             if (w & 1) and code_low <= (w & ~1) < code_high:
                 slot = base + 4 * i
+                target = w & ~1
                 if not index.in_code(slot):
-                    target = w & ~1
                     if target not in self.data_ptrs:
                         tbl = table_lookup.at(slot)
                         if tbl is not None:
@@ -137,6 +141,8 @@ class WitnessBook:
                                 "kind": "data-pointer",
                                 "slot": f"{slot:#010x}",
                             }
+                else:
+                    self.code_pool_slots[target].append(slot)
 
         self.raw_bl_sites: dict[int, list[int]] = defaultdict(list)
         pos = code_low - base
@@ -227,6 +233,111 @@ class WitnessBook:
             cur += ins.size
         return cur == va
 
+    def _permissive_calls_of(self, caller: int) -> tuple[dict[int, int], set[int]]:
+        """Recursive-descent BL sites and PC-relative literal loads across switch/VFP callers."""
+        cached = self.perm_call_cache.get(caller)
+        if cached is not None:
+            return cached
+        end = caller + self.index.rows[caller][0]
+        seeds = [caller]
+        k = bisect.bisect_left(self.sorted_vas, caller)
+        prev_va = self.sorted_vas[k - 1] if k > 0 else self.code_low
+        for d in range(2, MAX_PROLOGUE_OFFSET + 2, 2):
+            cand = caller - d
+            if cand <= prev_va:
+                break
+            if (cand in self.raw_bl_sites or cand in self.data_ptrs) and self._valid_pre_prologue(cand, caller):
+                seeds.append(cand)
+                break
+        lo_bound = min(seeds)
+        seen: set[int] = set()
+        sites: dict[int, int] = {}
+        lit_slots: set[int] = set()
+        queue = list(seeds)
+        while queue and len(seen) < 20000:
+            pc = queue.pop()
+            if pc in seen or (pc & 1) or not (lo_bound <= pc < end):
+                continue
+            decoded = list(self.md_strict.disasm(self.image.read(pc, min(4, end - pc)), pc, count=1))
+            if not decoded:
+                continue
+            ins = decoded[0]
+            seen.add(ins.address)
+            name = ins.insn_name()
+            conditional = (ins.cc or leaf.AL) != leaf.AL and name != "it"
+            imm_tgt = next((op.imm & leaf.MASK for op in ins.operands if op.type == 2), None)
+            if name == "ldr" and "[pc" in ins.op_str:
+                for op in ins.operands:
+                    if op.type == 3:  # ARM_OP_MEM
+                        disp = -op.mem.disp if op.subtracted else op.mem.disp
+                        lit_slots.add(((ins.address + 4) & ~3) + disp)
+            falls_through = True
+            if name == "bl" and imm_tgt is not None:
+                sites[ins.address] = imm_tgt
+            elif name in ("b", "cbz", "cbnz") and imm_tgt is not None:
+                queue.append(imm_tgt)
+                falls_through = conditional or name != "b"
+            elif name in ("tbb", "tbh") and ins.op_str.startswith("[pc,"):
+                width = 2 if name == "tbh" else 1
+                tva = ins.address + 4
+                limit_va = end
+                cur_slot = tva
+                while cur_slot + width <= limit_va and (cur_slot - tva) // width < 64:
+                    off = int.from_bytes(self.image.read(cur_slot, width), "little")
+                    if off == 0:
+                        break
+                    arm_pc = (ins.address + 4 + 2 * off) & leaf.MASK
+                    if not (lo_bound <= arm_pc < end):
+                        break
+                    if arm_pc > tva:
+                        limit_va = min(limit_va, arm_pc)
+                    if cur_slot < limit_va:
+                        queue.append(arm_pc)
+                    cur_slot += width
+                falls_through = conditional
+            elif name == "bx" or (name == "pop" and "pc" in ins.op_str) or (
+                    name in ("ldm", "ldr", "mov", "add") and ins.op_str.startswith("pc")):
+                falls_through = conditional
+            if falls_through:
+                queue.append(ins.address + ins.size)
+        result = (sites, lit_slots)
+        self.perm_call_cache[caller] = result
+        return result
+
+    def _permissive_bl_witness(self, entry_va: int, prologue_offset: int) -> dict | None:
+        for site in self.raw_bl_sites.get(entry_va, ()):
+            caller = self._caller_for_site(site)
+            if caller is None:
+                continue
+            sites, _lits = self._permissive_calls_of(caller)
+            if sites.get(site) == entry_va:
+                w = {
+                    "kind": "switch-or-vfp-caller-bl",
+                    "site": f"{site:#010x}",
+                    "caller": f"{caller:#010x}",
+                }
+                if prologue_offset:
+                    w["prologue_offset"] = prologue_offset
+                return w
+        return None
+
+    def _code_pool_witness(self, entry_va: int, prologue_offset: int) -> dict | None:
+        for slot in self.code_pool_slots.get(entry_va, ()):
+            caller = self._caller_for_site(slot)
+            if caller is None:
+                continue
+            _sites, lits = self._permissive_calls_of(caller)
+            if slot in lits:
+                w = {
+                    "kind": "code-literal-pointer",
+                    "slot": f"{slot:#010x}",
+                    "caller": f"{caller:#010x}",
+                }
+                if prologue_offset:
+                    w["prologue_offset"] = prologue_offset
+                return w
+        return None
+
     def resolve(self, va: int) -> tuple[int, dict, set[int]] | None:
         w = self._indexed_bl_witness(va)
         if w is not None:
@@ -250,6 +361,23 @@ class WitnessBook:
                 w_cand = dict(dp_cand)
                 w_cand["prologue_offset"] = d
                 return cand, w_cand, set()
+
+        pbl0 = self._permissive_bl_witness(va, 0)
+        if pbl0 is not None:
+            return va, pbl0, {int(pbl0["caller"], 16)}
+        cp0 = self._code_pool_witness(va, 0)
+        if cp0 is not None:
+            return va, cp0, {int(cp0["caller"], 16)}
+        for d in range(2, MAX_PROLOGUE_OFFSET + 2, 2):
+            cand = va - d
+            if cand <= prev_va:
+                break
+            pbl = self._permissive_bl_witness(cand, d)
+            if pbl is not None and self._valid_pre_prologue(cand, va):
+                return cand, pbl, {int(pbl["caller"], 16)}
+            cp = self._code_pool_witness(cand, d)
+            if cp is not None and self._valid_pre_prologue(cand, va):
+                return cand, cp, {int(cp["caller"], 16)}
         return None
 
 

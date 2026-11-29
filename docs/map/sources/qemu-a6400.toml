@@ -277,6 +277,7 @@ records = [
   "E7012",
   "E7013",
   "E7014",
+  "E7015",
   "E1888",
   "E1889",
   "E1890",
@@ -5520,3 +5521,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On the dd8f8d0c av-cam build, the shard-2D tags IMLDECSTAT, RcvMPR and rcraw_spatial_equal are read from their consumers and promoted LOCATED to DECOMPILED: IMLDECSTAT logs 'can't free yc' from 0x639d0920/0x639d0cac when helper 0x639d08c4 returns 0 and 'receive fatal_error_callback' unconditionally from 0x639d1d04; RcvMPR is decoder message handler 0x63679806, whose tbh on the message-0x201 cid builds all seven DEC_* strings; rcraw_spatial_equal logs 'Invalid idx' from 0x6377648c only when the index exceeds 15. Every string was re-resolved from its own LDR/ADD pc pair."
 evidence = ["E1974"]
+
+[[claim]]
+id = "C7015"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Call-DAG Scale Engine v3 adds interworking ARM-mode BLX #imm execution (0x63ab877c memset, 0x63ab8098 memcpy) and switch/VFP caller BL and .text literal-pool entry witnesses, recording 490 additional shard-9R SPEC_READY contracts (0x635fbe38..0x63dc518c, 2,785 paths, 66,473 Unicorn inputs, 3,135,727 accesses compared) in docs/avcam-map/dag-functions-13.jsonl (combined DAG ledgers: 11,163 rows)."
+evidence = ["E7015", "E7010", "E7001"]

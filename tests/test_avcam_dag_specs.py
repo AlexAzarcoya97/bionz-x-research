@@ -176,6 +176,18 @@ class DagContractTests(unittest.TestCase):
             dag.derive_dag(self.image, INDIRECT_FN, INDIRECT_FN + 6, BASE, END_CODE)
         self.assertEqual(ind_ctx.exception.reason, "indirect-call")
 
+    @unittest.skipUnless(HAVE_UNICORN, "unicorn is not installed")
+    def test_proves_thumb_blx_imm_to_arm_callee(self) -> None:
+        # +0x00 Thumb entry: push {r4, lr}; blx +0x0c; pop {r4, pc}
+        #   10b5 00f004e8 10bd 00bf 00bf (12 B)
+        # +0x0c ARM callee: add r0, r0, #9; bx lr
+        #   090080e2 1eff2fe1 (8 B)
+        arm_mix = bytes.fromhex("10b500f004e810bd00bf00bf090080e21eff2fe1")
+        mix_img = leaf.CodeImage(arm_mix, BASE)
+        dc, proof = dag.prove_dag(mix_img, BASE, BASE + 12, BASE, BASE + len(arm_mix), random_cases=8)
+        self.assertEqual(dc.callees, (BASE + 0x0C,))
+        self.assertIn("ret r0=r0+9", proof.text)
+
 
 class TrackedDagLedgerTests(unittest.TestCase):
     """Offline structural checks for docs/avcam-map/dag-functions*.jsonl."""

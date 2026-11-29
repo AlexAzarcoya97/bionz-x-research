@@ -23,7 +23,13 @@ bounded, acyclic Thumb-2 call graphs inside ``[code_low, code_high)``:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from capstone import CS_ARCH_ARM, CS_MODE_THUMB, Cs
+import struct
+import sys
+from capstone import CS_ARCH_ARM, CS_MODE_ARM, CS_MODE_THUMB, Cs
+from capstone import arm as cs_arm
+
+if sys.getrecursionlimit() < 5000:
+    sys.setrecursionlimit(5000)
 
 try:
     from tools.research import thumb_leaf_contract as leaf
@@ -35,13 +41,13 @@ except ImportError:
 
 @dataclass(frozen=True)
 class DagLimits(leaf.Limits):
-    max_instructions: int = 512
-    max_steps: int = 1280
+    max_instructions: int = 640
+    max_steps: int = 1920
     max_paths: int = 32
-    max_events: int = 320
+    max_events: int = 400
     max_expression_nodes: int = 240
-    max_call_depth: int = 12
-    max_callees: int = 24
+    max_call_depth: int = 14
+    max_callees: int = 32
 
 
 @dataclass
@@ -53,11 +59,12 @@ class DagContract:
 
 
 class _DagState(leaf._State):
-    __slots__ = ("call_stack",)
+    __slots__ = ("call_stack", "arm_mode")
 
     def __init__(self) -> None:
         super().__init__()
-        self.call_stack: tuple[int, ...] = ()
+        self.call_stack: tuple[tuple[int, bool], ...] = ()
+        self.arm_mode: bool = False
 
     def fork(self) -> "_DagState":
         other = _DagState.__new__(_DagState)
@@ -70,7 +77,63 @@ class _DagState(leaf._State):
         other.facts = list(self.facts)
         other.steps = self.steps
         other.call_stack = self.call_stack
+        other.arm_mode = self.arm_mode
         return other
+
+
+def _normalise_arm(ins) -> leaf.Insn:
+    name = ins.insn_name()
+    if name in leaf.SVC_NAMES:
+        raise leaf.Reject("svc", f"{ins.address:#x} {ins.mnemonic} {ins.op_str}")
+    if name in leaf.SYSTEM_NAMES or name[:1] in ("v", "f"):
+        raise leaf.Reject("system-or-coprocessor", f"{ins.address:#x} {ins.mnemonic} {ins.op_str}")
+    ops = []
+    for op in ins.operands:
+        if op.type == cs_arm.ARM_OP_REG:
+            ops.append(("reg", leaf._reg_name(ins, op.reg), op.shift.type, op.shift.value))
+        elif op.type == cs_arm.ARM_OP_IMM:
+            ops.append(("imm", (-op.imm if op.subtracted else op.imm) & leaf.MASK))
+        elif op.type == cs_arm.ARM_OP_MEM:
+            if op.mem.scale != 1:
+                raise leaf.Reject("unsupported-instruction", f"{ins.mnemonic} {ins.op_str}")
+            disp = -op.mem.disp if op.subtracted else op.mem.disp
+            if op.subtracted and op.mem.index:
+                raise leaf.Reject("unsupported-instruction", f"{ins.mnemonic} {ins.op_str}")
+            ops.append(("mem",
+                        leaf._reg_name(ins, op.mem.base) if op.mem.base else None,
+                        leaf._reg_name(ins, op.mem.index) if op.mem.index else None,
+                        disp, op.shift.type, op.shift.value))
+        else:
+            raise leaf.Reject("unsupported-instruction", f"{ins.mnemonic} {ins.op_str}")
+    if name == "movs":
+        name = "mov"
+    if name == "hint" and ins.mnemonic.startswith("nop"):
+        name = "nop"
+    if name in ("lsl", "lsr", "asr", "ror") and len(ops) == 2 and ops[1][0] == "reg" and ops[1][2] != 0:
+        if ops[1][2] not in (cs_arm.ARM_SFT_LSL, cs_arm.ARM_SFT_LSR,
+                             cs_arm.ARM_SFT_ASR, cs_arm.ARM_SFT_ROR):
+            raise leaf.Reject("unsupported-instruction", f"{ins.mnemonic} {ins.op_str}")
+        ops = [ops[0], ("reg", ops[1][1], 0, 0), ("imm", ops[1][3])]
+    for op in ops:
+        if op[0] == "reg" and op[2] not in (0, cs_arm.ARM_SFT_LSL, cs_arm.ARM_SFT_LSR,
+                                            cs_arm.ARM_SFT_ASR, cs_arm.ARM_SFT_ROR):
+            raise leaf.Reject("unsupported-instruction", f"{ins.mnemonic} {ins.op_str}")
+    cc = ins.cc or leaf.AL
+    mn = ins.mnemonic
+    if cc != leaf.AL and mn.endswith(leaf.CC_NAMES.get(cc, "?")):
+        mn = mn[:-2]
+    if name in ("cmp", "cmn", "tst", "teq"):
+        sets = True
+    elif name in leaf.FLAG_FORMS:
+        sets = mn == name + "s"
+        word = struct.unpack("<I", bytes(ins.bytes))[0]
+        if bool((word >> 20) & 1) != sets:
+            raise leaf.Reject("decoder-disagreement", f"ARM S bit of {ins.mnemonic} at {ins.address:#x}")
+    else:
+        sets = False
+    return leaf.Insn(ins.address, ins.size, bytes(ins.bytes), name,
+                     f"{ins.mnemonic} {ins.op_str}".strip(), cc,
+                     sets, bool(ins.writeback), tuple(ops), False)
 
 
 def _fold_non_null_frame_eq(pred: tuple) -> tuple:
@@ -104,13 +167,45 @@ class _DagDeriver(leaf._Deriver):
         self.code_high = code_high
         self.md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
         self.md.detail = True
+        self.md_arm = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+        self.md_arm.detail = True
         self.decoded_insns: dict[int, leaf.Insn] = {}
+        self.decoded_mode: dict[int, bool] = {}
         self.visited_insns: set[int] = set()
         self.return_sites: set[int] = set()
         self.callees: set[int] = set()
         self.max_depth_used = 0
 
-    def _ensure_decoded(self, pc: int, jumped: bool) -> leaf.Insn:
+    def _operand2(self, st: _DagState, insn: leaf.Insn, op: tuple, want_carry: bool):
+        if st.arm_mode and op[0] == "imm":
+            w = struct.unpack("<I", insn.raw)[0]
+            rot = (w >> 8) & 0xF
+            carry = None if (not want_carry or rot == 0) else leaf.const((op[1] >> 31) & 1)
+            return leaf.const(op[1]), carry
+        return super()._operand2(st, insn, op, want_carry)
+
+    def _ensure_decoded(self, pc: int, jumped: bool, arm_mode: bool = False) -> leaf.Insn:
+        if arm_mode:
+            if (pc & 3) or not (self.code_low <= pc <= self.code_high - 4):
+                raise leaf.Reject("target-outside-code", f"{pc:#x}")
+            insn = self.decoded_insns.get(pc)
+            if insn is None:
+                decoded = list(self.md_arm.disasm(self.image.read(pc, 4), pc, count=1))
+                if len(decoded) != 1:
+                    raise leaf.Reject("undecodable", f"{pc:#x}")
+                item = _normalise_arm(decoded[0])
+                for half in range(item.address, item.end, 2):
+                    if half != item.address and half in self.decoded_insns:
+                        raise leaf.Reject("overlapping-decode", f"{half:#x}")
+                self.decoded_insns[pc] = item
+                self.decoded_mode[pc] = True
+                if len(self.decoded_insns) > self.dag_limits.max_instructions:
+                    raise leaf.Reject("body-too-large",
+                                      f"more than {self.dag_limits.max_instructions} instructions")
+                insn = item
+            elif not self.decoded_mode.get(pc, False):
+                raise leaf.Reject("overlapping-decode", f"{pc:#x}")
+            return insn
         if pc & 1 or not (self.code_low <= pc < self.code_high):
             raise leaf.Reject("target-outside-code", f"{pc:#x}")
         insn = self.decoded_insns.get(pc)
@@ -126,10 +221,13 @@ class _DagDeriver(leaf._Deriver):
                     if half != item.address and half in self.decoded_insns:
                         raise leaf.Reject("overlapping-decode", f"{half:#x}")
                 self.decoded_insns[item.address] = item
+                self.decoded_mode[item.address] = False
             if len(self.decoded_insns) > self.dag_limits.max_instructions:
                 raise leaf.Reject("body-too-large",
                                   f"more than {self.dag_limits.max_instructions} instructions")
             insn = self.decoded_insns[pc]
+        elif self.decoded_mode.get(pc, False):
+            raise leaf.Reject("overlapping-decode", f"{pc:#x}")
         if jumped and insn.it_member:
             raise leaf.Reject("target-inside-it-block", f"{pc:#x}")
         return insn
@@ -159,19 +257,24 @@ class _DagDeriver(leaf._Deriver):
 
     def _return_or_continue(self, st: _DagState, insn: leaf.Insn, kind: str, target: tuple):
         if st.call_stack:
-            expected_pc = st.call_stack[-1]
-            if target != leaf.const(expected_pc | 1):
+            expected_pc, caller_arm = st.call_stack[-1]
+            expected_lr = expected_pc if caller_arm else (expected_pc | 1)
+            if target != leaf.const(expected_lr):
                 raise leaf.Reject("return-target-not-lr", f"{insn.address:#x}")
             st.call_stack = st.call_stack[:-1]
+            st.arm_mode = caller_arm
             return expected_pc, True
         return self._top_return(st, insn, kind, target), False
 
     def _exec_dag(self, st: _DagState, insn: leaf.Insn, events: list):
         name, ops = insn.name, insn.ops
-        if name == "bl":
-            if ops[0][0] != "imm":
+        if name in ("bl", "blx"):
+            if not ops or ops[0][0] != "imm":
                 raise leaf.Reject("indirect-call", f"{insn.address:#x}")
             target = ops[0][1]
+            callee_arm = st.arm_mode if name == "bl" else (not st.arm_mode)
+            if callee_arm:
+                target &= ~3
             depth = len(st.call_stack) + 1
             if depth > self.dag_limits.max_call_depth:
                 raise leaf.Reject("call-depth", f"more than {self.dag_limits.max_call_depth}")
@@ -179,11 +282,11 @@ class _DagDeriver(leaf._Deriver):
                 raise leaf.Reject("call-budget", f"more than {self.dag_limits.max_callees}")
             self.callees.add(target)
             self.max_depth_used = max(self.max_depth_used, depth)
-            st.call_stack = (*st.call_stack, insn.end)
-            self._set(st, insn, "lr", leaf.const(insn.end | 1))
+            ret_lr = insn.end if st.arm_mode else (insn.end | 1)
+            st.call_stack = (*st.call_stack, (insn.end, st.arm_mode))
+            self._set(st, insn, "lr", leaf.const(ret_lr))
+            st.arm_mode = callee_arm
             return target, True
-        if name == "blx":
-            raise leaf.Reject("indirect-call", f"{insn.address:#x}")
         if name in ("tbb", "tbh"):
             raise leaf.Reject("indirect-branch", f"{insn.address:#x}")
         if name == "b":
@@ -209,6 +312,19 @@ class _DagDeriver(leaf._Deriver):
                 else:
                     self._set(st, insn, reg_name, value)
             return self._return_or_continue(st, insn, "pop pc", target)
+        if st.arm_mode and name in ("and", "tst") and ops[-1][0] == "imm" and ops[-1][1] in (1, 3):
+            mask = ops[-1][1]
+            src_reg = ops[-2][1]
+            src_val = self._reg(st, insn, src_reg)
+            k, terms = leaf.linear(src_val)
+            if terms and all((coeff & mask) == 0 or term == ("in", "sp")
+                             for term, coeff in terms.items()):
+                res = leaf.const(k & mask)
+                if name == "and":
+                    self._set(st, insn, ops[0][1], res)
+                if name == "tst" or insn.setflags:
+                    self._set_nz(st, res)
+                return insn.end, False
         nxt = super()._exec(st, insn, events)
         if isinstance(nxt, leaf.Ret):
             raise leaf.Reject("unexpected-return", f"{insn.address:#x}")
@@ -301,7 +417,7 @@ class _DagDeriver(leaf._Deriver):
                 raise leaf.Reject("step-budget", f"more than {self.limits.max_steps} steps")
             if len(events) > self.limits.max_events:
                 raise leaf.Reject("event-budget", f"more than {self.limits.max_events} accesses")
-            insn = self._ensure_decoded(pc, jumped)
+            insn = self._ensure_decoded(pc, jumped, st.arm_mode)
             self.visited_insns.add(pc)
             predicate = None
             if insn.name in ("cbz", "cbnz"):
