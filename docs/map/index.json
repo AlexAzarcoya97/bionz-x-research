@@ -2441,7 +2441,8 @@
         "C326",
         "C327",
         "C328",
-        "C329"
+        "C329",
+        "C330"
       ],
       "inactive_claims": [
         "R06",
@@ -16619,6 +16620,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2099": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C330",
+        "file": "2099-avcam-custom-white-balance-setting-and-shift-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21104,6 +21114,9 @@
     ],
     "2098-avcam-four-rectangle-adjustment-origin-and-midpoint.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2099-avcam-custom-white-balance-setting-and-shift-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

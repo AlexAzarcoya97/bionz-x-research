@@ -425,6 +425,7 @@ records = [
   "E2096",
   "E2097",
   "E2098",
+  "E2099",
 ]
 
 [[entity]]
@@ -2868,6 +2869,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three original numerical routines adjust four rectangles, construct origins from separate half-dimensions and narrow an unsigned bin midpoint to a signed halfword."
 evidence = ["E2098"]
+
+[[claim]]
+id = "C330"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original custom white-balance display writer and checker verify the local display preference. Two channel checkers produce complete reports in isolation and their writer continuations remain open."
+evidence = ["E2099"]
 
 [[frontier]]
 id = "F01"
