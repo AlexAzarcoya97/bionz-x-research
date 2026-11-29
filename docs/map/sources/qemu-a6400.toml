@@ -349,6 +349,7 @@ records = [
   "E2018",
   "E2019",
   "E2020",
+  "E2021",
 ]
 
 [[entity]]
@@ -2260,6 +2261,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock Picture Effect writer and checker select an option for ten of the 256 raw selectors. With the selector held equal, the other 246 skip the option comparison. The toy camera path separately checks its shade byte."
 evidence = ["E2020"]
+
+[[claim]]
+id = "C252"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six independent settings write one color-mode word and five adjacent byte fields. The native checkers compare the full word or sign-extend both byte operands before formatting the exact diagnostic."
+evidence = ["E2021"]
 
 [[frontier]]
 id = "F01"
