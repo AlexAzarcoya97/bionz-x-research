@@ -878,7 +878,8 @@
         "C323",
         "C326",
         "C335",
-        "C353"
+        "C353",
+        "C355"
       ],
       "inactive_claims": []
     },
@@ -2743,7 +2744,8 @@
         "C469",
         "C470",
         "C472",
-        "C471"
+        "C471",
+        "C473"
       ],
       "inactive_claims": [
         "R06",
@@ -19066,6 +19068,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2242": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C355",
+        "file": "2242-avcam-movie-af-direction-choice.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C473",
+        "file": "2242-avcam-movie-af-direction-choice.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24115,6 +24133,10 @@
       "qemu-a6400"
     ],
     "2241-avcam-astra-calibration-mode-output-size.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2242-avcam-movie-af-direction-choice.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
