@@ -679,6 +679,8 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Walking the DT_NEEDED graph breadth-first (the glibc 2.11 lookup order for a library loaded with its own dependencies) over the DT_SONAME-indexed libraries of nflasha15/lib and nflasha7/lib identifies the providing library of 1,911 of libObj.so's 1,919 imports and 279 of libmpr.so's 586; libmpr.so's other 304 imports have no provider in its own dependency closure (289 are defined by no library in those directories)."
 evidence = ["E2741"]
+
+[[claim]]
 id = "C1242"
 entities = ["lib.libobj", "lib.libmpr"]
 status = "verified-offline"

@@ -5512,12 +5512,16 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 12 of the Thumb-2 call-DAG contract ledger adds the remaining 726 clean Scale Engine v2 shard-9R functions (0x635e9746..0x63dc8e26, depths 0..6) in docs/avcam-map/dag-functions-12.jsonl as SPEC_READY, replaying 2,620 paths and 49,295 reachable instructions across 75,099 Unicorn inputs with 2,877,625 memory accesses compared and 0 differences (combined DAG ledgers: 10,677 rows)."
 evidence = ["E7014", "E7010", "E7013"]
+
+[[claim]]
 id = "C6005"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "4-binary linked Unicorn 2.1.4 execution (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin, zero unlinked service stubs) proves 16 additional Shard 2E functions to SPEC_READY across all branches (0x6365c4a0, 0x636cea50, 0x6375704c, 0x6383b4f8, 0x639dc90c, 0x639e5982, 0x639edac8, 0x639efb9c, 0x63a235e0, 0x63a2b350, 0x63a2be1a, 0x63a6c62c, 0x63a6d1ae, 0x63a95b3c, 0x63a9b084, 0x63a9b1ec -> 39/50 SPEC_READY), replays the remaining 11 Shard 2E functions to DECOMPILED (0 UNMAPPED, 0 LOCATED), and promotes all 6 remaining LOCATED Shard 2E tags (AIP, AVIO, PNL, SYSND, SndINF, SndRMC) to DECOMPILED."
 evidence = ["E6005", "E6003", "E6002", "E6001", "E6000", "E3002", "E1969", "E1843"]
 
+
+[[claim]]
 id = "C1974"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
