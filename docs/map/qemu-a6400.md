@@ -7,6 +7,7 @@
 - **Deep review:** 67 of 220 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 192 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 193 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 192 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -266,6 +267,9 @@ Current knowledge:
 - **C205** `OFFLINE` Policy 1/1 rows 0x4052, 0x4053, 0x4082 and 0x408e make the original dispatcher forward a type-8 record to the liro.ko osal_valloc_msg_wait import before their checker. Focus Hold 0x408c and Object Tracking Mode 0x40a6 reach the same import on one state-gated branch. The other checker, setter and return paths replay in 3,097 cases, and all six rows remain LOCATED. ([E1902](../evidence/1902-avcam-liro-forward-and-osal-boundaries.md))
 - **C206** `OFFLINE` Frame lock on SteadyShot (0x40c2) completes through the original direct dispatcher, its one-byte checker and setter in 1,634 cases. Its ulogio trace call returns when category 4 is masked and stops at the transport otherwise. Face select and APS-C stop at a queue allocator and a settings-apply call. Three policy 1/1 rows reach an ungated forward record before their checkers, so they stay unpromoted. ([E1903](../evidence/1903-avcam-frame-lock-trace-gate-and-forward-rows.md))
 - **C207** `OFFLINE` Six remaining LIRO movie and AF setting rows were replayed through the original dispatcher in 1,472 cases and none qualifies as SPEC_READY. AF lock-on range has policy 0/0 and is refused before either callback. AF area with comparison has policy 1/1 and always enters the message tracer before its checker. Frame size and movie EE init reach the shared event recorder 0x63d403e0, view angle reaches 0x638df004 and refocus reaches the message sender 0x63b13848. Their checker fields, local stores and logger operands are verified up to those boundaries. ([E1904](../evidence/1904-avcam-setting-dispatch-boundaries.md))
+- **C131** `OFFLINE` For selector 2, the original PROXYPin report forwards four unsigned halfwords in the observed order. The 24 runs also distinguish the adjacent recording report and the bypass paths. ([E1869](../evidence/1869-avcam-proxy-geometry-report.md))
+- **C132** `OFFLINE` Two YC routines select table values and write calibrated byte outputs. The 2,016 original returns check table operands and ordered writes, including the branch that preserves its first destination. ([E1870](../evidence/1870-avcam-yc-interpolated-byte-outputs.md))
+- **C133** `OFFLINE` Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records. ([E1871](../evidence/1871-avcam-aligned-rectangle-records.md))
 
 Do not rely on:
 
@@ -275,6 +279,7 @@ Do not rely on:
 ## Record index (220 files)
 ## Record index (192 files)
 ## Record index (193 files)
+## Record index (192 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -507,3 +512,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1902](../evidence/1902-avcam-liro-forward-and-osal-boundaries.md) | 2026-11-29 | Policy 1/1 forwards and OSAL message boundaries for six setting commands |  |  |
 | [E1903](../evidence/1903-avcam-frame-lock-trace-gate-and-forward-rows.md) | 2026-11-29 | Frame-lock trace gate and forward-policy command rows |  | [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md), the command |
 | [E1904](../evidence/1904-avcam-setting-dispatch-boundaries.md) |  | Dispatch boundaries of six LIRO movie and AF setting commands |  | This record corrects the earlier 0x412d note: byte 0x64408124 is / [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) to six |
+| [E1869](../evidence/1869-avcam-proxy-geometry-report.md) |  | Proxy image geometry report operands |  |  |
+| [E1870](../evidence/1870-avcam-yc-interpolated-byte-outputs.md) |  | YC calibrated byte-output routines |  |  |
+| [E1871](../evidence/1871-avcam-aligned-rectangle-records.md) |  | Aligned rectangle origins and extents |  | The input is the packaged ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Both candidates are exact prologue rows in S9R in the 58,1 / Use Python and Unicorn 2.1.4. Membership uses Capstone 5.0.7 and a corrected, hash-matched SQLite index with xrefs. Pass optional ledger paths after the database. |

@@ -206,6 +206,31 @@ Current knowledge:
 
 - **C50** `OFFLINE` Each of four FC wrappers produced a complete 390-byte EXIF record in the zero-face mode. Two original trailer writers cleared 296 bytes and wrote the zero count. All 48 calls returned 390. ([E1868](../evidence/1868-avcam-fc-exif-zero-face-trailers.md))
 - **C46** `OFFLINE` The original calendar writer returns 19 and writes a terminated timestamp. Four original EXIF layouts produce complete 94-byte records under the documented locale and diagnostic-mask fixtures. ([E1864](../evidence/1864-avcam-fc-exif-calendar-and-full-records.md))
+- **C52** `OFFLINE` Two YC routines select table values and write calibrated byte outputs. The 2,016 original returns check table operands and ordered writes, including the branch that preserves its first destination. ([E1870](../evidence/1870-avcam-yc-interpolated-byte-outputs.md))
+
+### <a id="img-proxy-geometry-report"></a>Proxy image geometry report
+
+`img.proxy-geometry-report` | process
+
+Four unsigned geometry fields forwarded to the proxy image report.
+
+Aliases: `PROXYPin`
+
+Current knowledge:
+
+- **C51** `OFFLINE` For selector 2, the original PROXYPin report forwards four unsigned halfwords in the observed order. The 24 runs also distinguish the adjacent recording report and the bypass paths. ([E1869](../evidence/1869-avcam-proxy-geometry-report.md))
+
+### <a id="img-aligned-rectangles"></a>Aligned image rectangle records
+
+`img.aligned-rectangles` | process
+
+Original integer arithmetic for aligning origins and extents in rectangle records.
+
+Aliases: `ModuleMath rectangle alignment`
+
+Current knowledge:
+
+- **C53** `OFFLINE` Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records. ([E1871](../evidence/1871-avcam-aligned-rectangle-records.md))
 
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
@@ -415,4 +440,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md) |  | FC EXIF face-record score layouts |  |  |
 | [E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md) |  | FC EXIF face-data halfword writers |  | Use Python and Unicorn 2.1.4. Run membership from the repository root with Capstone 5.0.7 and the corrected project SQLite index enriched with xrefs. Pass extra ledger paths after the database to check overlap. |
 | [E1864](../evidence/1864-avcam-fc-exif-calendar-and-full-records.md) |  | FC EXIF calendar and complete face records |  | Use Python and Unicorn 2.1.4. The membership script additionally uses Capstone 5.0.7 and the corrected SQLite index with xrefs. The replay checks the original bytes locally and records output hashes without including the / """Verify stock EXIF helper and layout attribution against the corrected index.""" |
+| [E1869](../evidence/1869-avcam-proxy-geometry-report.md) |  | Proxy image geometry report operands |  |  |
+| [E1870](../evidence/1870-avcam-yc-interpolated-byte-outputs.md) |  | YC calibrated byte-output routines |  |  |
+| [E1871](../evidence/1871-avcam-aligned-rectangle-records.md) |  | Aligned rectangle origins and extents |  | The input is the packaged ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Both candidates are exact prologue rows in S9R in the 58,1 / Use Python and Unicorn 2.1.4. Membership uses Capstone 5.0.7 and a corrected, hash-matched SQLite index with xrefs. Pass optional ledger paths after the database. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

@@ -128,6 +128,9 @@ records = [
   "E1864",
   "E1857",
   "E1856",
+  "E1871",
+  "E1870",
+  "E1869",
   "E1841",
   "E1840",
   "E1839",
@@ -1265,6 +1268,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Six remaining LIRO movie and AF setting rows were replayed through the original dispatcher in 1,472 cases and none qualifies as SPEC_READY. AF lock-on range has policy 0/0 and is refused before either callback. AF area with comparison has policy 1/1 and always enters the message tracer before its checker. Frame size and movie EE init reach the shared event recorder 0x63d403e0, view angle reaches 0x638df004 and refocus reaches the message sender 0x63b13848. Their checker fields, local stores and logger operands are verified up to those boundaries."
 evidence = ["E1904"]
+
+[[claim]]
+id = "C131"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "For selector 2, the original PROXYPin report forwards four unsigned halfwords in the observed order. The 24 runs also distinguish the adjacent recording report and the bypass paths."
+evidence = ["E1869"]
+
+[[claim]]
+id = "C132"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two YC routines select table values and write calibrated byte outputs. The 2,016 original returns check table operands and ordered writes, including the branch that preserves its first destination."
+evidence = ["E1870"]
+
+[[claim]]
+id = "C133"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records."
+evidence = ["E1871"]
 
 [[frontier]]
 id = "F01"

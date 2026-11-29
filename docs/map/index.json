@@ -823,6 +823,35 @@
       "active_claims": [
         "C41"
         "C36"
+        "C52"
+      ],
+      "inactive_claims": []
+    },
+    "img.proxy-geometry-report": {
+      "area": "imaging-pipeline",
+      "name": "Proxy image geometry report",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "PROXYPin"
+      ],
+      "anchor": "imaging-pipeline.md#img-proxy-geometry-report",
+      "active_claims": [
+        "C51"
+      ],
+      "inactive_claims": []
+    },
+    "img.aligned-rectangles": {
+      "area": "imaging-pipeline",
+      "name": "Aligned image rectangle records",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "ModuleMath rectangle alignment"
+      ],
+      "anchor": "imaging-pipeline.md#img-aligned-rectangles",
+      "active_claims": [
+        "C53"
       ],
       "inactive_claims": []
     },
@@ -2057,6 +2086,9 @@
         "C205",
         "C206",
         "C207"
+        "C131",
+        "C132",
+        "C133"
       ],
       "inactive_claims": [
         "R06",
@@ -12909,6 +12941,12 @@
         "kind": "claim",
         "id": "C37",
         "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+    "E1869": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C51",
+        "file": "1869-avcam-proxy-geometry-report.md",
         "status": "verified-offline"
       },
       {
@@ -12925,6 +12963,17 @@
         "kind": "claim",
         "id": "C38",
         "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "id": "C131",
+        "file": "1869-avcam-proxy-geometry-report.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1870": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C52",
+        "file": "1870-avcam-yc-interpolated-byte-outputs.md",
         "status": "verified-offline"
       },
       {
@@ -12941,6 +12990,17 @@
         "kind": "claim",
         "id": "C39",
         "file": "1844-avcam-exposure-metering-coordinate-caps.md",
+        "id": "C132",
+        "file": "1870-avcam-yc-interpolated-byte-outputs.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1871": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C53",
+        "file": "1871-avcam-aligned-rectangle-records.md",
         "status": "verified-offline"
       },
       {
@@ -13224,6 +13284,8 @@
         "file": "1868-avcam-fc-exif-zero-face-trailers.md",
         "id": "C130",
         "file": "1864-avcam-fc-exif-calendar-and-full-records.md",
+        "id": "C133",
+        "file": "1871-avcam-aligned-rectangle-records.md",
         "status": "verified-offline"
       }
     ],
@@ -16977,6 +17039,15 @@
     ],
     "1868-avcam-fc-exif-zero-face-trailers.md": [
     "1864-avcam-fc-exif-calendar-and-full-records.md": [
+    "1869-avcam-proxy-geometry-report.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1870-avcam-yc-interpolated-byte-outputs.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1871-avcam-aligned-rectangle-records.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
