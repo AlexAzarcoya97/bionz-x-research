@@ -1027,7 +1027,8 @@
         "C368",
         "C370",
         "C371",
-        "C378"
+        "C378",
+        "C380"
       ],
       "inactive_claims": []
     },
@@ -2778,7 +2779,8 @@
         "C492",
         "C493",
         "C495",
-        "C496"
+        "C496",
+        "C498"
       ],
       "inactive_claims": [
         "R06",
@@ -19386,6 +19388,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2267": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C380",
+        "file": "2267-avcam-spatial-axis-ratio-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C498",
+        "file": "2267-avcam-spatial-axis-ratio-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24510,6 +24528,10 @@
       "qemu-a6400"
     ],
     "2265-avcam-still-image-block-count-and-descriptor.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2267-avcam-spatial-axis-ratio-selection.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
