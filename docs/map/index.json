@@ -742,7 +742,8 @@
         "C69",
         "C72",
         "C75",
-        "C77"
+        "C77",
+        "C78"
       ],
       "inactive_claims": []
     },
@@ -965,7 +966,8 @@
         "C66",
         "C67",
         "C70",
-        "C73"
+        "C73",
+        "C79"
       ],
       "inactive_claims": []
     },
@@ -2163,7 +2165,11 @@
         "C157",
         "C158",
         "C159",
-        "C908"
+        "C908",
+        "C160",
+        "C161",
+        "C162",
+        "C163"
       ],
       "inactive_claims": [
         "R06",
@@ -14145,6 +14151,56 @@
         "status": "verified-offline"
       }
     ],
+    "E1925": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C78",
+        "file": "1925-avcam-exposure-factor-reference-and-clamp.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C160",
+        "file": "1925-avcam-exposure-factor-reference-and-clamp.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1926": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C161",
+        "file": "1926-avcam-lens-lookup-and-focal-prefix.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1927": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C79",
+        "file": "1927-avcam-paired-image-area-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C162",
+        "file": "1927-avcam-paired-image-area-records.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1928": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C163",
+        "file": "1928-avcam-scalar-photographic-setting-writes.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -17971,6 +18027,29 @@
     ],
     "1924-avcam-photographic-setting-write-contracts.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1925-avcam-exposure-factor-reference-and-clamp.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1926-avcam-lens-lookup-and-focal-prefix.md": [
+      "qemu-a6400"
+    ],
+    "1927-avcam-paired-image-area-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1928-avcam-scalar-photographic-setting-writes.md": [
+      "qemu-a6400"
+    ],
+    "1929-avcam-9r-jpeg-ddl-dda-tags.md": [
+      "qemu-a6400"
+    ],
+    "1930-avcam-9r-log-error-tags.md": [
+      "qemu-a6400"
+    ],
+    "1931-avcam-9r-apl-tags.md": [
       "qemu-a6400"
     ],
     "1963-avcam-irq-delivery-contract.md": [
