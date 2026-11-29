@@ -54,8 +54,10 @@
       "vaddr": "0x003e8984",
       "size": 52,
       "cpp_class": "XavcMRecFltMgr_bni",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr38RunConvertMp4AutoDividedGrpToConditionEN11pub_EntryId16ContentConditionENS0_7EntryIdEmmmPN3MPR7EntryIdEm",
@@ -78,8 +80,10 @@
       "vaddr": "0x007ae124",
       "size": 26,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6MsmAvi15SetXavcTvSystemEN3MPR8TvSystemE",
@@ -102,16 +106,20 @@
       "vaddr": "0x008a98b0",
       "size": 6,
       "cpp_class": "MsmIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5MsmIf15SetXavcTvSystemEN3MPR8TvSystemE",
       "vaddr": "0x008a98bc",
       "size": 6,
       "cpp_class": "MsmIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     }
   ],
   "imports": [
@@ -259,9 +267,9 @@
   "functions": {
     "total": 10,
     "unmapped": 0,
-    "located": 9,
+    "located": 5,
     "decompiled": 1,
-    "spec_ready": 0,
+    "spec_ready": 4,
     "sample_entries": [
       {
         "vaddr": "0x00386404",

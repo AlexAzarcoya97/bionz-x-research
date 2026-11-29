@@ -28,6 +28,7 @@ records = [
   "E0530:gles",
   "E0657",
   "E2742",
+  "E2743",
   "E9001-E9006",
   "E2741",
 ]
@@ -682,6 +683,13 @@ entities = ["lib.libobj", "lib.libmpr"]
 status = "verified-offline"
 text = "tools/research/elf_tag_xrefs.py (capstone flow-following decode from .ARM.exidx/export starts, reaching-definitions check on LDR+ADD PC pairs) finds verified code references to the [TAG] strings of the updater 2.00 libraries. libmpr.so: 876 of 984 UNMAPPED tags LOCATED via 8,411 Thumb LDR loads of R_ARM_RELATIVE literal words; 102 stay UNMAPPED with only relocated data pointers and 6 with unreached candidates. libObj.so: 1,505 of 1,533 LOCATED via 33,764 Thumb LDR+ADD PC pairs and 591 relocated literal loads; 6 data-only and 22 unreached stay UNMAPPED. Both libraries are Thumb-2 (every exported FUNC symbol is odd) and both carry DT_TEXTREL. A located string is not a decoded behaviour."
 evidence = ["E2742"]
+
+[[claim]]
+id = "C1243"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "583 exported Thumb-2 leaf functions have a complete local contract derived by the E1966 engine and replayed under Unicorn with no mismatch: 256 of 2,997 exported addresses of libmpr.so and 327 of 1,851 of libObj.so. PT_LOAD segments are mapped at their link-time addresses, each exported FUNC symbol (st_value bit 0 set for all 3,020 + 1,853) is its own entry witness, and functions whose literal words or code are dynamic relocation targets (both libraries carry DT_TEXTREL) or that read PC as a value are rejected, so each contract is independent of the load base. 587 export items and 583 function rows move LOCATED to SPEC_READY."
+evidence = ["E2743"]
 
 [[frontier]]
 id = "F01"

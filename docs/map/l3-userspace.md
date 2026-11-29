@@ -4,7 +4,7 @@
 
 - **Scope:** Original Sony user-space processes (interpreter, linker, libc/NPTL, UIPC/OSAL, DMM, timers, GRM, GLES/Sugilite) executed under InterpreterProbe with explicit guest contracts.
 - **Evidence span:** see record index; last reviewed 2026-11-26.
-- **Deep review:** 22 of 83 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 22 of 84 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -128,6 +128,7 @@ Current knowledge:
 - **C40** `OFFLINE` A loader defect discarded the implicit REL addend for R_ARM_ABS32 and R_ARM_GLOB_DAT; the inventory counts 22,286 ABS32 entries in libObj.so and 69,983 in viewUnified2.so. The bounded loader now preserves addends and Thumb state, wraps to ARM32, maps the page-aligned PT_LOAD span and rolls back after a failed load. ([E0001](../evidence/0001-platform-and-loader.md))
 - **C58** `OFFLINE` The display path names /dev/fb0 (29:0) opened by libObj and /dev/dmac used by libmpr's DrawPixels, and libObj carries ux::wgtsys, ux::gfxeng::TextSprite, GRM_fbrmInitializeYUV/UpdateYUV/RectblitYUV/FillrectYUV and ObjDisplay_Create/Init/Start/Destroy. E0023 observed zero framebuffer transactions and found no driver source for the 960x540 ARGB8888, PA 0x60000000 defaults, so these symbols do not establish a display edge or a camera screen. ([E0021](../evidence/0021-event-dispatch-and-display-subsystem.md), [E0023](../evidence/0023-package-h-entropy-boundary.md))
 - **C1241** `OFFLINE` Walking the DT_NEEDED graph breadth-first (the glibc 2.11 lookup order for a library loaded with its own dependencies) over the DT_SONAME-indexed libraries of nflasha15/lib and nflasha7/lib identifies the providing library of 1,911 of libObj.so's 1,919 imports and 279 of libmpr.so's 586; libmpr.so's other 304 imports have no provider in its own dependency closure (289 are defined by no library in those directories). ([E2741](../evidence/2741-libmpr-libobj-import-providers.md))
+- **C1243** `OFFLINE` 583 exported Thumb-2 leaf functions have a complete local contract derived by the E1966 engine and replayed under Unicorn with no mismatch: 256 of 2,997 exported addresses of libmpr.so and 327 of 1,851 of libObj.so. PT_LOAD segments are mapped at their link-time addresses, each exported FUNC symbol (st_value bit 0 set for all 3,020 + 1,853) is its own entry witness, and functions whose literal words or code are dynamic relocation targets (both libraries carry DT_TEXTREL) or that read PC as a value are rejected, so each contract is independent of the load base. 587 export items and 583 function rows move LOCATED to SPEC_READY. ([E2743](../evidence/2743-libmpr-libobj-exported-leaf-function-contracts.md))
 
 Do not rely on:
 
@@ -283,7 +284,7 @@ Current knowledge:
 - **C13** `OFFLINE` Appframework CreateFramebuffer(640,480) is a GRM-MA open for DMM unit 0x4092e; captured unit 0x4092e is OSD A/B and an opt-in mapping opens the authentic 640x480 surface. The post-CreateFramebuffer wait is a fixed 20 ms sleep-poll, not a render loop. ([E9001](../evidence/9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md), [E9002](../evidence/9002-grm-pool-policy-reconcile-and-glcommon-createframebuffer.md), [E9004](../evidence/9004-glcommon-wait-is-20ms-sleep-not-render.md), [E9006](../evidence/9006-captured-dmm-unit-4092e-authentic-osd-surface.md))
 - **C27** `OFFLINE` After CreateFramebuffer the labelled single-pool run idles on a timer wait instead of reaching OSD. ([E9003](../evidence/9003-glcommon-post-createframebuffer-timer-wait.md))
 
-## Record index (83 files)
+## Record index (84 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -365,6 +366,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0530](../evidence/0530-gles-tgid-completion-and-shared-memory-boundary.md) | 2026-11-17 | Original GLES TGID completion and the software-shared memory boundary |  | The same-TGID software completion contract is corrected and tested. A / Corrected contracts |
 | [E0657](../evidence/0657-unicorn-l3-allocator-gles-init-and-sugilite-gpu.md) | 2026-11-20 | Unicorn L3 allocator ownership, GLES shared-memory initialization, Sugilite GPU execution, and first `viewRootPowerSw.uxc` OSD frames |  | Tracing allocation/free ownership with `--heap-ownership-trace` and **without** `--guest-patch-logalloc-0x50` from `cold-01.ckpt` (`69,827,675` instructions) refuted the historical `stella::HeapAllocator` `0x4C` pool-bou |
 | [E2741](../evidence/2741-libmpr-libobj-import-providers.md) | 2026-11-29 | libmpr.so and libObj.so: dynamic-link provider of every imported symbol |  |  |
+| [E2743](../evidence/2743-libmpr-libobj-exported-leaf-function-contracts.md) | 2026-11-29 | Complete local contracts of 583 exported leaf functions of libmpr.so and libObj.so |  |  |
 | [E9001](../evidence/9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md) | 2026-11-20 | Appframework CreateFramebuffer(640,480) is a GRM-MA open refusal for DMM unit 0x4092e, and checkpoint restore no longer fabricates a sys__newselect deadline |  |  |
 | [E9002](../evidence/9002-grm-pool-policy-reconcile-and-glcommon-createframebuffer.md) | 2026-11-21 | Checkpoint resume reconciles the GRM pool policy, and the labelled single-pool boot passes CreateFramebuffer |  |  |
 | [E9003](../evidence/9003-glcommon-post-createframebuffer-timer-wait.md) | 2026-11-21 | After CreateFramebuffer, the labelled single-pool run idles on a timer wait instead of reaching OSD |  |  |

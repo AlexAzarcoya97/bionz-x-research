@@ -85,8 +85,10 @@
       "vaddr": "0x00798c88",
       "size": 12,
       "cpp_class": "MMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9AviMMgrIf20SetM2psNumberingModeEN3MPR9NumberingE",
@@ -101,16 +103,20 @@
       "vaddr": "0x007ade74",
       "size": 8,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf20SetAvcHdPlayListTypeEN3MPR17AvcHdPlayListTypeE",
       "vaddr": "0x007ae1ae",
       "size": 8,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN16MMgrAvcHdIfoAcsr15GetGpsBasicInfoERKN11pub_EntryId7EntryIdEPbPN3MPR12GpsBasicInfoE",
@@ -285,16 +291,20 @@
       "vaddr": "0x008a98a4",
       "size": 6,
       "cpp_class": "MsmIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5MsmIf15SetM2psTvSystemEN3MPR8TvSystemE",
       "vaddr": "0x008a98aa",
       "size": 6,
       "cpp_class": "MsmIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     }
   ],
   "imports": [
@@ -343,9 +353,9 @@
   "functions": {
     "total": 36,
     "unmapped": 0,
-    "located": 36,
+    "located": 31,
     "decompiled": 0,
-    "spec_ready": 0,
+    "spec_ready": 5,
     "sample_entries": [
       {
         "vaddr": "0x00385744",

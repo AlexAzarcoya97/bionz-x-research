@@ -620,7 +620,8 @@
         "C38",
         "C40",
         "C58",
-        "C1241"
+        "C1241",
+        "C1243"
       ],
       "inactive_claims": [
         "R01",
@@ -22134,6 +22135,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2743": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1243",
+        "file": "2743-libmpr-libobj-exported-leaf-function-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -28389,6 +28399,9 @@
       "qemu-a6400"
     ],
     "2741-libmpr-libobj-import-providers.md": [
+      "l3-userspace"
+    ],
+    "2743-libmpr-libobj-exported-leaf-function-contracts.md": [
       "l3-userspace"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [

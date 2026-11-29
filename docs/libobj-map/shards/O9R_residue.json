@@ -21,40 +21,50 @@
       "vaddr": "0x00104992",
       "size": 6,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "uniobj_exit",
       "vaddr": "0x00104998",
       "size": 6,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "unigi_init",
       "vaddr": "0x0010499e",
       "size": 6,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "unigi_exit",
       "vaddr": "0x001049a4",
       "size": 6,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "uniinfra_init",
       "vaddr": "0x00104aa4",
       "size": 6,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "ObjMic_Create",
@@ -333,8 +343,10 @@
       "vaddr": "0x003478d0",
       "size": 8,
       "cpp_class": "K5Event5getIdEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5Event12addParameterEmP9ParamBase",
@@ -357,16 +369,20 @@
       "vaddr": "0x0035dbb4",
       "size": 8,
       "cpp_class": "K5Event12getParamListEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN7PrmBool7setBoolEb",
       "vaddr": "0x0036eb68",
       "size": 8,
       "cpp_class": "PrmBool",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN14UpdaterWrapper8callbackEPvS0_",
@@ -573,16 +589,20 @@
       "vaddr": "0x003ce684",
       "size": 8,
       "cpp_class": "LayouterWrapper",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5Event7setDestEh",
       "vaddr": "0x003cef78",
       "size": 8,
       "cpp_class": "Event",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5Event12getParameterEmm",
@@ -597,8 +617,10 @@
       "vaddr": "0x003cef96",
       "size": 8,
       "cpp_class": "PrmNumber",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "snd_InfraInputEvent_to_InputServant",
@@ -669,8 +691,10 @@
       "vaddr": "0x003df934",
       "size": 8,
       "cpp_class": "K9PrmObjMsg18getParamTypeObjMsgEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9PrmObjMsg3GETEPK9ParamListm",
@@ -877,40 +901,50 @@
       "vaddr": "0x003e8486",
       "size": 10,
       "cpp_class": "K12GEN_GridList16getCashLineCountEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK12GEN_GridList14getItemGapLineEv",
       "vaddr": "0x003e8d10",
       "size": 10,
       "cpp_class": "K12GEN_GridList14getItemGapLineEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK12GEN_GridList14getItemGapStepEv",
       "vaddr": "0x003e8e1c",
       "size": 10,
       "cpp_class": "K12GEN_GridList14getItemGapStepEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK12GEN_GridList18getSingleSelectPosEv",
       "vaddr": "0x003e8e58",
       "size": 10,
       "cpp_class": "K12GEN_GridList18getSingleSelectPosEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK12GEN_GridList6isLoopEv",
       "vaddr": "0x003e8ece",
       "size": 10,
       "cpp_class": "K12GEN_GridList6isLoopEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK8ViewBase10GetEventIdEv",
@@ -965,48 +999,60 @@
       "vaddr": "0x003f6750",
       "size": 6,
       "cpp_class": "ScalarView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10ScalarView4OpenEPKcS1_S1_j",
       "vaddr": "0x003f6756",
       "size": 6,
       "cpp_class": "ScalarView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10ScalarView11SpecialOpenEP8ViewBaseiPKcS3_S3_b",
       "vaddr": "0x003f675c",
       "size": 6,
       "cpp_class": "ScalarView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10ScalarView4HaltEv",
       "vaddr": "0x003f676e",
       "size": 6,
       "cpp_class": "ScalarView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10ScalarView6ReopenEP8ViewBasePKc",
       "vaddr": "0x003f678c",
       "size": 6,
       "cpp_class": "ScalarView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10ScalarView19ExistsScalarPackageEPKc",
       "vaddr": "0x003f67ea",
       "size": 8,
       "cpp_class": "ScalarView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8SelfDiag11getPriorityEtt",
@@ -1277,16 +1323,20 @@
       "vaddr": "0x0040dd48",
       "size": 6,
       "cpp_class": "LkmDispmode",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11LkmDispmode15executeFunctionEP9ParamList",
       "vaddr": "0x0040dd4e",
       "size": 6,
       "cpp_class": "LkmDispmode",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11LkmDispmodeD2Ev",
@@ -1325,24 +1375,30 @@
       "vaddr": "0x0040de10",
       "size": 8,
       "cpp_class": "LkmDispmode",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN11LkmDispmode10GetOldModeEv",
       "vaddr": "0x0040de18",
       "size": 8,
       "cpp_class": "LkmDispmode",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12LkmIconguide16getIconGuideModeEv",
       "vaddr": "0x0040ef2c",
       "size": 8,
       "cpp_class": "LkmIconguide",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12LkmIconguide11getResIDNumEv",
@@ -1613,8 +1669,10 @@
       "vaddr": "0x0041db88",
       "size": 8,
       "cpp_class": "PrmNumberList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN13PrmNumberList3GETEPK9ParamListm",
@@ -1677,8 +1735,10 @@
       "vaddr": "0x00529e00",
       "size": 8,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "TextRM_loadFont",
@@ -1749,40 +1809,50 @@
       "vaddr": "0x0055fb54",
       "size": 18,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "TsOtGlyphID_init",
       "vaddr": "0x0055fb66",
       "size": 18,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "TsOtScriptList_init",
       "vaddr": "0x0055ff9e",
       "size": 26,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "TsOtFeatureList_init",
       "vaddr": "0x005600d6",
       "size": 26,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "TsOtLookupList_init",
       "vaddr": "0x0056011e",
       "size": 24,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "TsOtDeviceTable_init",
@@ -1877,16 +1947,20 @@
       "vaddr": "0x0057264c",
       "size": 40,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "TsOtWordBlockIter_init",
       "vaddr": "0x005732f8",
       "size": 52,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "TsLayoutText_init",
@@ -1901,16 +1975,20 @@
       "vaddr": "0x00574916",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "TsIndicControl_init",
       "vaddr": "0x00575b98",
       "size": 44,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "TsThaiDict_init",
@@ -2077,16 +2155,20 @@
       "vaddr": "0x005e9ee4",
       "size": 8,
       "cpp_class": "K2ux6wgtsys8KeyEvent12getEventTypeEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys8KeyEvent6getKeyEv",
       "vaddr": "0x005e9eec",
       "size": 8,
       "cpp_class": "K2ux6wgtsys8KeyEvent6getKeyEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8UXEngine6resmgrEv",
@@ -2245,48 +2327,60 @@
       "vaddr": "0x005ed9ac",
       "size": 10,
       "cpp_class": "K2ux6wgtsys6Widget16getLeftHitMarginEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys6Widget15getTopHitMarginEv",
       "vaddr": "0x005ed9b6",
       "size": 10,
       "cpp_class": "K2ux6wgtsys6Widget15getTopHitMarginEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys6Widget17getRightHitMarginEv",
       "vaddr": "0x005ed9c0",
       "size": 10,
       "cpp_class": "K2ux6wgtsys6Widget17getRightHitMarginEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys6Widget18getBottomHitMarginEv",
       "vaddr": "0x005ed9ca",
       "size": 10,
       "cpp_class": "K2ux6wgtsys6Widget18getBottomHitMarginEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys9UserEvent12getUserValueEv",
       "vaddr": "0x005edec8",
       "size": 8,
       "cpp_class": "K2ux6wgtsys9UserEvent12getUserValueEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys12WidgetSystem16sys_getFrameStepEv",
       "vaddr": "0x005f0de6",
       "size": 14,
       "cpp_class": "K2ux6wgtsys12WidgetSystem16sys_getFrameStepEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys12WidgetSystem19sys_calcInterpRatioEf",
@@ -2333,32 +2427,40 @@
       "vaddr": "0x005fe6c8",
       "size": 8,
       "cpp_class": "K2ux6wgtsys10MouseEvent12getEventTypeEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys10MouseEvent8getMouseEv",
       "vaddr": "0x005fe6d0",
       "size": 8,
       "cpp_class": "K2ux6wgtsys10MouseEvent8getMouseEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys10MouseEvent9getButtonEv",
       "vaddr": "0x005fe6d8",
       "size": 16,
       "cpp_class": "K2ux6wgtsys10MouseEvent9getButtonEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys10MouseEvent9getParam1Ev",
       "vaddr": "0x005fe6e8",
       "size": 10,
       "cpp_class": "K2ux6wgtsys10MouseEvent9getParam1Ev",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6gfxeng10TextSprite9getStringEv",
@@ -2397,16 +2499,20 @@
       "vaddr": "0x00600f8c",
       "size": 6,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "uxengine_exit",
       "vaddr": "0x0060106c",
       "size": 6,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "uxengine_sus",
@@ -2429,8 +2535,10 @@
       "vaddr": "0x006010f4",
       "size": 6,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6gfxeng7Element9isVisibleEv",
@@ -2445,8 +2553,10 @@
       "vaddr": "0x00601710",
       "size": 8,
       "cpp_class": "K2ux6gfxeng7Element11getLocalPosEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6gfxeng6Sprite12getRectWidthEt",
@@ -2485,48 +2595,60 @@
       "vaddr": "0x0060661a",
       "size": 8,
       "cpp_class": "K2ux6wgtsys10WidgetBase10isWidget3DEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys10WidgetBase5getIDEv",
       "vaddr": "0x0060687a",
       "size": 8,
       "cpp_class": "K2ux6wgtsys10WidgetBase5getIDEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux6wgtsys10WidgetBase9isAnimateEv",
       "vaddr": "0x006069ba",
       "size": 14,
       "cpp_class": "K2ux6wgtsys10WidgetBase9isAnimateEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux4core2IDeqES1_",
       "vaddr": "0x0063dcf0",
       "size": 16,
       "cpp_class": "K2ux4core2IDeqES1_",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux4core2IDneES1_",
       "vaddr": "0x0063dd00",
       "size": 14,
       "cpp_class": "K2ux4core2IDneES1_",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK2ux4core2ID8getValueEv",
       "vaddr": "0x0063dd1c",
       "size": 8,
       "cpp_class": "K2ux4core2ID8getValueEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_Z13ux_sint32_sini",
@@ -2613,8 +2735,10 @@
       "vaddr": "0x0065dc14",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "GRM_bitmapGetSubRectangle",
@@ -2661,56 +2785,70 @@
       "vaddr": "0x0065e8a0",
       "size": 8,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "GRM_fbrmInitializeYUV",
       "vaddr": "0x0065e8c0",
       "size": 8,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "GRM_fbrmTerminateYUV",
       "vaddr": "0x0065e8c8",
       "size": 8,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "GRM_fbrmPrepareUpdateYUV",
       "vaddr": "0x0065e8e8",
       "size": 8,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "GRM_fbrmUpdateYUV",
       "vaddr": "0x0065e8f8",
       "size": 8,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "GRM_fbrmFillrectYUV",
       "vaddr": "0x0065e900",
       "size": 8,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "GRM_fbrmRectblitYUV",
       "vaddr": "0x0065e908",
       "size": 8,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "grm_init",
@@ -2925,24 +3063,30 @@
       "vaddr": "0x0078b03a",
       "size": 16,
       "cpp_class": "alcor",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5alcor21LayoutAttributeWriter16setLineBreakTypeENS_15LayoutAttribute13LineBreakTypeE",
       "vaddr": "0x0078b04a",
       "size": 26,
       "cpp_class": "alcor",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5alcor21LayoutAttributeWriter16setVerticalAlignENS_15LayoutAttribute13VerticalAlignE",
       "vaddr": "0x0078b064",
       "size": 26,
       "cpp_class": "alcor",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5libra6StringC1ERKS0_",
@@ -3029,24 +3173,30 @@
       "vaddr": "0x007a8242",
       "size": 30,
       "cpp_class": "libra",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5libra16CreateImageParam10setArenaIDEh",
       "vaddr": "0x007a82a4",
       "size": 8,
       "cpp_class": "libra",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5libra9RecordPtrC1Ev",
       "vaddr": "0x007ab3ec",
       "size": 12,
       "cpp_class": "libra",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5libra9RecordPtrD1Ev",
@@ -3077,8 +3227,10 @@
       "vaddr": "0x007b3b76",
       "size": 18,
       "cpp_class": "stella",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6stella6CColorC1ERKNS_5ColorE",
@@ -3381,32 +3533,40 @@
       "vaddr": "0x00840d40",
       "size": 8,
       "cpp_class": "View",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN4View15getTriggerTableEv",
       "vaddr": "0x00840d74",
       "size": 8,
       "cpp_class": "View",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZNK4View7getViewEv",
       "vaddr": "0x00840d8c",
       "size": 8,
       "cpp_class": "K4View7getViewEv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN4View19requestTriggerTableEPFmmE",
       "vaddr": "0x00840dd2",
       "size": 8,
       "cpp_class": "View",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN4View25requestApplicationExecuteEP5Event",
@@ -3469,8 +3629,10 @@
       "vaddr": "0x00841022",
       "size": 32,
       "cpp_class": "Event",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN5EventD1Ev",
@@ -3557,8 +3719,10 @@
       "vaddr": "0x0084247c",
       "size": 8,
       "cpp_class": "Event",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN12EventManager4pushEP5Eventb",
@@ -3621,8 +3785,10 @@
       "vaddr": "0x00843344",
       "size": 12,
       "cpp_class": "TimerEvent",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10TimerEvent3setEP5Event",
@@ -3637,8 +3803,10 @@
       "vaddr": "0x00843374",
       "size": 14,
       "cpp_class": "TimerEvent",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN10TimerEvent8scheduleEj",
@@ -4477,16 +4645,20 @@
       "vaddr": "0x008ed962",
       "size": 8,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "ObjImporter_Exit",
       "vaddr": "0x008ed96a",
       "size": 8,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "ObjImporter_RegisterCommand",
@@ -4701,16 +4873,20 @@
       "vaddr": "0x00d64f5c",
       "size": 34,
       "cpp_class": "MprCnv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6MprCnv15Exchg_LocalTimeEPN9DefStruct9LocalTimeEPN3MPR5T_LTME",
       "vaddr": "0x00d64f7e",
       "size": 34,
       "cpp_class": "MprCnv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN6MprCnv13Exchg_GpsInfoEPN3MPR7GpsInfoEPN9DefStruct7GpsInfoE",
@@ -4845,8 +5021,10 @@
       "vaddr": "0x00d684ea",
       "size": 34,
       "cpp_class": "UtilList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8UtilList18RemoveCellFromListEPNS_8_utlListEPNS_8_utlCellE",
@@ -4861,32 +5039,40 @@
       "vaddr": "0x00d685f2",
       "size": 8,
       "cpp_class": "UtilList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8UtilList19GetTailCellFromListEPNS_8_utlListE",
       "vaddr": "0x00d685fa",
       "size": 8,
       "cpp_class": "UtilList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8UtilList11GetNextCellEPNS_8_utlCellE",
       "vaddr": "0x00d68602",
       "size": 8,
       "cpp_class": "UtilList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN8UtilList12GetCellCountEPNS_8_utlListE",
       "vaddr": "0x00d68612",
       "size": 16,
       "cpp_class": "UtilList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2743"
+      ]
     },
     {
       "symbol": "_ZN9StopWatch5StartEPNS_4TimeE",
@@ -25986,9 +26172,9 @@
   "functions": {
     "total": 58992,
     "unmapped": 58362,
-    "located": 630,
+    "located": 537,
     "decompiled": 0,
-    "spec_ready": 0,
+    "spec_ready": 93,
     "sample_entries": [
       {
         "vaddr": "0x000fcb30",
