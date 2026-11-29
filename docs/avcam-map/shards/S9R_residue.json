@@ -8717,7 +8717,7 @@
         "page": "0xf58af000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf58afa4f (attributed to function 0x63bdd2f6) occurs in the image only at 0x63bdd740, inside the body of function 0x63bdd580 (size 716). Decoded from that function start, the halfwords there are instructions: 0x63bdd73c sxtb.w r3, ip; 0x63bdd740 sxtb.w r5, sl; 0x63bdd744 str r5, [sp, #0x14]. The word is two misaligned code halfwords (0xfa4f 0xf58a), not a data literal. The Phase 0 reference comes from the tail of 0x63bdd2f6, where 0x63bdd34c decodes as ldr r1, [pc, #0x3f0] (target 0x63bdd740) after the function's final pop at 0x63bdd342; that region (0x63bdd344 onward) is data decoded as code: 0x63bdd34c holds the bytes fc 49 00 00 (word 0x000049fc), which 0x63bdd31c ldr r2, [pc, #0x2c] loads as a literal and 0x63bdd324 ldr r3, [r3, r2] uses as an offset. Not established: any real load of 0xf58afa4f as an address (none found in the decoded function bodies cited above).",
         "auto": {
           "domain": "9R"
         }
@@ -8852,7 +8852,7 @@
         "page": "0xf5ff4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf5ff447b (attributed to function 0x63b4141c) occurs in the image at 0x63b4161c and 0x63b41894 only (whole-image search for the 4-byte little-endian pattern). Both are code: decoded from function 0x63b415f8, 0x63b41618 ldr r3, [pc, #0x114]; 0x63b4161c add r3, pc; 0x63b4161e bl 0x63940978; decoded from function 0x63b417dc, 0x63b41890 mov.w r2, #-1; 0x63b41894 add r3, pc; 0x63b41896 bl 0x63940978. The word is 'add r3, pc' (0x447b) plus the first halfword (0xf5ff) of a following 32-bit instruction. The Phase 0 reference comes from 0x63b414b8 ldr r7, [pc, #0x160] (target 0x63b4161c), which sits after the bx lr at 0x63b414b2 in the pool tail of 0x63b4141c (data decoded as code): 0x63b414b8 holds the bytes 58 4f 00 00 (word 0x00004f58), which 0x63b414a2 ldr r2, [pc, #0x14] loads as a literal and 0x63b414a6 ldr r3, [r3, r2] uses as an offset. Not established: any real load of 0xf5ff447b as an address (none found in the decoded code cited above).",
         "auto": {
           "domain": "9R"
         }
@@ -8978,7 +8978,7 @@
         "page": "0xf64cf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf64cf152 (attributed to function 0x637879ec) occurs in the image only at 0x63787eb0 (whole-image search for the 4-byte pattern). It is code inside function 0x63787ea0 (size 52): decoded from that start, 0x63787eac adds r5, #0x18; 0x63787eae mov r0, r5; 0x63787eb0 bl 0x63cdab4c; 0x63787eb4 cbz r0, 0x63787ec8. The word is the Thumb-2 BL encoding itself. The Phase 0 reference comes from 0x63787b6c, where the bytes d0 4b 00 00 (word 0x00004bd0) decode as ldr r3, [pc, #0x340] (target 0x63787eb0); 0x63787b6c is a literal-pool word after the bx lr at 0x63787b66, loaded by 0x63787b56 ldr r1, [pc, #0x14] and used by 0x63787b5a ldr r3, [r3, r1], inside the size-388 function 0x637879ec. Not established: any real load of 0xf64cf152 as an address (none found in the decoded code cited above).",
         "auto": {
           "domain": "9R"
         }
@@ -9131,7 +9131,7 @@
         "page": "0xf6c7f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf6c7f1b7 (attributed to function 0x63686a80) occurs in the image only at 0x63686b74 (whole-image search for the 4-byte pattern). It is code inside function 0x63686b68 (size 400): decoded from that start, 0x63686b70 mov r0, r1; 0x63686b72 mov r7, r1; 0x63686b74 bl 0x63c3e906; 0x63686b78 ldr r6, [pc, #0x13c]. The word is a Thumb-2 BL encoding. The Phase 0 reference comes from 0x63686ac0 ldr r0, [pc, #0xb0] (target 0x63686b74), located after the pop {r2, r3, r4, r5, r6, pc} at 0x63686aba, i.e. data decoded as code in the pool tail of 0x63686a80: 0x63686ac0 holds the bytes 2c 48 08 00 (word 0x0008482c), which 0x63686aaa ldr r3, [pc, #0x14] loads as a literal and 0x63686ab0 str r6, [r4, r3] uses as an offset. Not established: any real load of 0xf6c7f1b7 as an address (none found in the decoded code cited above).",
         "auto": {
           "domain": "9R"
         }
@@ -9266,7 +9266,7 @@
         "page": "0xf775f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf775f19f (attributed to function 0x636ee170) occurs in the image only at 0x636ee3c4 (whole-image search for the 4-byte pattern). It is code inside function 0x636ee350 (size 156): decoded from that start, 0x636ee3c0 blx r3; 0x636ee3c2 add r0, sp, #0x14; 0x636ee3c4 bl 0x63c8e2b2; 0x636ee3c8 add r0, sp, #0x1c. The word is a Thumb-2 BL encoding. The Phase 0 reference comes from 0x636ee2b0 ldr r1, [pc, #0x110] (target 0x636ee3c4), located in the data tail of 0x636ee170 (0x636ee2b0 holds the bytes 44 49 e3 00, word 0x00e34944, which 0x636ee242 ldr r1, [pc, #0x6c] loads as a literal and 0x636ee248 add r1, pc turns into a pc-relative address; its neighbours 0x636ee2aa-0x636ee2b6 decode as nonsensical movs/strb/lsls). Not established: any real load of 0xf775f19f as an address (none found in the decoded code cited above).",
         "auto": {
           "domain": "9R"
         }
