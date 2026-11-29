@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 345 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 346 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -49,6 +49,7 @@ Current knowledge:
 - **C77** `OFFLINE` F01 WBI media flow runner (tools/research/qemu_wbi_media_flows.py) and unit tests (tests/test_qemu_wbi_media_flows.py + tests.test_qemu_media PASS with Pillow) are implemented, with packaged sabin/idt_cam.bin (d21e2c0b..., 176,528 B) extracted in qemu_packaged_inputs.py and wired via A6400_PACKAGED_DATA_DIR + IDT_CAM in run.sh. Earlier milestone on packaged ILCE-6400 2.00 inputs verified live 2a Playback (MAE=4.71 <= 12) and live 2b Setup5->Format (9 Sony DB files); superseded by C78/E0786. ([E0785](../evidence/0785-qemu-f01-wbi-playback-capture-and-movie-flows.md))
 - **C78** `OFFLINE` All four interactive stock WBI media flows pass offline on packaged ILCE-6400 2.00 inputs (emulators/qemu-a6400/data/) on a single clean qemu-system-arm binary with zero force probes and preserved default -M sony-a6400, L0108/E0761 0xF304, and E0757 dfe-sensor baselines: 2a Playback (MAE=4.786 <= 12), 2b Setup5->Format (9 Sony DB files, sentinel_present=false), 2c Still Capture + Fresh-Restart Reopen (5/6 overall including 4/4 determinism batch; DSC00001.JPG 6000x4000 819,200 B, reopen MAE=5.793 <= 12) after fixing CAIF SM_STROBE parity and VFX/RC1 AIF channel-pair gating, and 2d XAVC S Movie Recording (C0001.MP4 4,197,977 B + C0001M01.XML + MEDIAPRO.XML via opt-in cxd90045-imola and cxd90045-fe). ([E0786](../evidence/0786-qemu-f01-packaged-fsys-media-flows.md))
 - **C216** `OFFLINE` Opt-in Cxd90045RcrawIdtState DDR-B (0x80000000..0xC0000000) cRAW2 compression, synchronous idtsa ch2-ch4 completion, and CAIF 2000 us inter-message spacing with sony_a6400_sm_in_pulse deferral enable offline WBI RAW+JPEG capture+reopen (DSC00001.ARW 6048x4024 + DSC00001.JPG 6000x4000, MAE=6.104 <= 12) while preserving L0105/L0108/L0128b default-machine baselines. ([E0789](../evidence/0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md))
+- **C974** `OFFLINE` The five peripheral QEMU devices (cxd90045-i2c, cxd90045-tpu — unconditional on default sony-a6400 — plus peripherals=on devices cxd90045-touch, cxd90045-emount-lens, cxd90045-bcm4339-sdio) serialize all mutable register/FSM/latch state, the BCM4339 768 KiB TCM, their timers (VMSTATE_TIMER_PTR preserving restored deadlines in post_load) and their IRQ lines (re-driven in post_load) at version_id=1 with -EINVAL post_load bounds validation on migrated buffer indices. A bare-metal savevm/loadvm roundtrip under -M sony-a6400,peripherals=on restores the pre-save MMIO/I2C registers (including I2C1 and I2C0 +0x28 IRQ pending) in-process and from a fresh -loadvm process (test_qemu_snapshot 7/7, peripherals 17/17, clkrst 12/12; L0105 41/41, L0108 22/22, L0128b 3/3) with sony_a6400.c unchanged and rebuilt qemu-system-arm d581a305.... ([E0791](../evidence/0791-qemu-peripherals-vmstate-five-devices.md))
 
 ### <a id="qemu-avcam-sequencer"></a>av-cam mode sequencer and CamCore
 
@@ -392,7 +393,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (345 files)
+## Record index (346 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -533,6 +534,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0788](../evidence/0788-avcam-2d-prc-block-and-sfra-diagnostic-tags-located.md) | 2026-11-28 | `av-cam.bin` shard 2D: PRC register block, `CODEC_DIAG`, `SFR_ERR_NOTREADY` and `SFRa` located; two scanner false-positive pages recorded |  |  |
 | [E0789](../evidence/0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md) | 2026-11-28 | QEMU F01: `RAW+JPEG` (`.ARW` + `.JPG`) Still Capture, DDR-B `cRAW2`, and Pre-`CamPig1` Timing Root Causes | yes |  |
 | [E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md) | 2026-11-29 | ILCE-7M3 4.04 in QEMU `sony-a7m3`: PCIe link-up, the av-cam DFE DDR3 polling stall, and opt-in FE-DMAC / DDR models |  | was corrected. |
+| [E0791](../evidence/0791-qemu-peripherals-vmstate-five-devices.md) | 2026-11-29 | QEMU `PERIPHERALS=1`: VMState Serialization for the Five Peripheral Devices | yes |  |
 | [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) |  | Compound imaging and lens correction |  | Five earlier lens correction prefixes share the original policy helper at / write one word before calling it. Lens Correction Data writes four. |
 | [E1784](../evidence/1784-avcam-rectangle-and-fill-diagnostics.md) |  | Image rectangle and fill diagnostics |  |  |
 | [E1785](../evidence/1785-avcam-manual-restoration-and-recall.md) |  | Manual restoration and memory-recall settings |  |  |
