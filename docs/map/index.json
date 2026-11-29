@@ -878,7 +878,8 @@
         "C326",
         "C335",
         "C353",
-        "C355"
+        "C355",
+        "C356"
       ],
       "inactive_claims": []
     },
@@ -2744,7 +2745,8 @@
         "C470",
         "C472",
         "C471",
-        "C473"
+        "C473",
+        "C474"
       ],
       "inactive_claims": [
         "R06",
@@ -19083,6 +19085,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2243": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C356",
+        "file": "2243-avcam-movie-af-direction-sign-agreement.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C474",
+        "file": "2243-avcam-movie-af-direction-sign-agreement.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24120,6 +24138,10 @@
       "qemu-a6400"
     ],
     "2242-avcam-movie-af-direction-choice.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2243-avcam-movie-af-direction-sign-agreement.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
