@@ -868,7 +868,8 @@
         "C470",
         "C471",
         "C472",
-        "C474"
+        "C474",
+        "C476"
       ],
       "inactive_claims": []
     },
@@ -997,7 +998,9 @@
         "C458",
         "C462",
         "C473",
-        "C475"
+        "C475",
+        "C477",
+        "C478"
       ],
       "inactive_claims": []
     },
@@ -3019,6 +3022,9 @@
         "C587",
         "C588",
         "C589",
+        "C590",
+        "C591",
+        "C592",
         "C7000",
         "C6000",
         "C7001",
@@ -21477,6 +21483,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2359": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C476",
+        "file": "2359-avcam-high-resolution-fitting-grid-table-conversion.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C590",
+        "file": "2359-avcam-high-resolution-fitting-grid-table-conversion.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2360": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C477",
+        "file": "2360-avcam-yc-calc-nr-lfnr-coefficient-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C591",
+        "file": "2360-avcam-yc-calc-nr-lfnr-coefficient-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2361": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C478",
+        "file": "2361-avcam-calibrated-color-level-selection-and-reciprocal-limits.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C592",
+        "file": "2361-avcam-calibrated-color-level-selection-and-reciprocal-limits.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -27590,6 +27644,18 @@
       "qemu-a6400"
     ],
     "2358-avcam-paired-color-calibration-curves-and-round-trip.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2359-avcam-high-resolution-fitting-grid-table-conversion.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2360-avcam-yc-calc-nr-lfnr-coefficient-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2361-avcam-calibrated-color-level-selection-and-reciprocal-limits.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

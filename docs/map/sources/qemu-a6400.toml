@@ -721,6 +721,9 @@ records = [
   "E2356",
   "E2357",
   "E2358",
+  "E2359",
+  "E2360",
+  "E2361",
 ]
 
 [[entity]]
@@ -5061,6 +5064,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original photographic color-calibration curves verify bounded numerical round-trip behavior."
 evidence = ["E2358"]
+
+[[claim]]
+id = "C590"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original high-resolution ZPD fitting routine converts valid private grid cells through three stock tables."
+evidence = ["E2359"]
+
+[[claim]]
+id = "C591"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YC CalcNrLfnr routine selects table-driven coefficients and publishes local numerical results."
+evidence = ["E2360"]
+
+[[claim]]
+id = "C592"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original color calibration paths verify level selection and two complete local reciprocal and signed comparison calculations."
+evidence = ["E2361"]
 
 [[frontier]]
 id = "F01"
