@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 415 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 416 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -730,8 +730,9 @@ Current knowledge:
 
 - **C5000** `OFFLINE` Whole-image literal and MOVW/MOVT scans of ILCE-6400 2.00 av-cam.bin prove that SetINSEL (0x6378af24), SetVirtualChannel (0x6378af4c), SetMIFMode (0x6378af74), and SetMIFDrive (0x6378afec) constitute the entire MIF0 (0xF3122000) and MIF1 (0xF3123000) register interface (+0x000, +0x130, +0x138, +0x144, +0x148, +0x160). Original-code Unicorn execution verifies all four MIF routines, four CamPig/IIF descriptor initializers (0x6375af74, 0x6375afb0, 0x6375afec, 0x6375c298), the PQD 0xF3015E00 7-segment LUT packer (0x63afa39c, 0x63afa454), and six S2C parameter checkers (0x63bd9e04..0x63bd9ea0, 0x63bda4c4, 0x63bda510) at 100% instruction coverage with zero synthesized callee returns. ([E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md))
 - **C5001** `OFFLINE` The master AIF channel table at 0x63e2374c (GOT[0x645ab0bc]) maps channels 0..5 to AIF0 (0xF3002000, R0..W2 at +0x200..+0x480) and channels 6..11 to AIF1 (0xF3102000, R0..W2 at +0x200..+0x480). Original-code Unicorn replay of all 20 accessors in 0x639af9dc..0x639afe4a reproduces the live physical camera MSC and Live View words in E2291 (0x400 = 0x00000802 / 0x00010802, mode-3 +0x20 = 0xff000000, Live View run bit 31 = 0x80000000), while Ydet writers 0x63cc7f76..0x63cc7f9c, dual-instance snapshotter 0x63bb54c4..0x63bb5594, and [TRK] ring-full original logger 0x63763eb4 verify PQD0/PQD1 (0xF3015000, 0xF3115000) and nine additional S2C functions at 100% instruction coverage. ([E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md), [E2291](../evidence/2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md))
+- **C5002** `OFFLINE` Whole-image literal, MOVW/MOVT, and Thumb-2 shifted-immediate scans plus 100% original-code Unicorn replay verify the complete IIF0/IIF1 (0xF3120000, 0xF3121000) 64-leaf register bank (0x63cc2c34..0x63cc2f50 and vtable 0x644f9a90 methods 0x6375a090, 0x6375a11c, 0x6375a1cc, 0x6375a2b0), the computed-base ARC0/ARC1 (0xF3011000, 0xF3111000) register bank (0x63cc42de..0x63cc46dc), the selector-gated 0xF300C000/0xF300D000 configurators (0x6375d0c4, 0x6375e3f8, with zero C++ sub-object getters in ILCE-6400 2.00 .text), [TRK] pyramid generator 0x63766538, and Imola state dispatcher 0x6364149c. ([E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md))
 
-## Record index (415 files)
+## Record index (416 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1151,4 +1152,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2347](../evidence/2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md) |  | Panorama parallel stitch status and geometry reports |  | Each stock extraction reproduces 98 formatted buffers (63 forwarded-error, 14 fixed-error and 21 geometry reports) and 95 stops on branches that bypass the tested format. All twelve observed format addresses match the ca |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
+| [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
