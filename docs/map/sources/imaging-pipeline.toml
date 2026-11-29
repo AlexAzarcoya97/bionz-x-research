@@ -186,6 +186,7 @@ records = [
   "E2062",
   "E2069",
   "E2070",
+  "E2071",
 ]
 
 [[entity]]
@@ -1381,6 +1382,13 @@ entities = ["img.ydet-histogram"]
 status = "verified-offline"
 text = "The original YDET entry initializes forty count words and passes their address to its provider. Two local zero tests return after the first nonzero word or byte. The provider output and enclosing return remain open."
 evidence = ["E2070"]
+
+[[claim]]
+id = "C184"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The original routine selects the nearest eligible window when its sum meets the cutoff and reports zero. Otherwise it minimizes sum, then midpoint distance; an exact tie retains the first ascending candidate."
+evidence = ["E2071"]
 
 [[frontier]]
 id = "F01"

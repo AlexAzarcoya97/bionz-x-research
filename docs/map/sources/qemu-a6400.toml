@@ -399,6 +399,7 @@ records = [
   "E2069",
   "E2070",
   "E2072",
+  "E2071",
 ]
 
 [[entity]]
@@ -2660,6 +2661,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "High-speed recording time and movie recording mode have separate saved words. Their original writers and marker-one checkers preserve values and produce distinct complete reports."
 evidence = ["E2072"]
+
+[[claim]]
+id = "C302"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original routine selects the nearest eligible window when its sum meets the cutoff and reports zero. Otherwise it minimizes sum, then midpoint distance; an exact tie retains the first ascending candidate."
+evidence = ["E2071"]
 
 [[frontier]]
 id = "F01"

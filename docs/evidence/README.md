@@ -315,6 +315,7 @@ snapshot or its recorded test count.
 | [E2068](2068-avcam-zoom-ring-and-speed-preference-reports.md) | 2026-11-29 | Local zoom ring and drive preference diagnostics |
 | [E2069](2069-avcam-panorama-row-pair-mask-computation.md) | 2026-11-29 | Panorama mask wrapper and wide-span row fallback |
 | [E2070](2070-avcam-histogram-count-source-and-zero-tests.md) | 2026-11-29 | YDET normalization count-source boundary and local zero tests |
+| [E2071](2071-avcam-panorama-window-winners-and-tie-breaking.md) | 2026-11-29 | Panorama scored-window winner selection |
 | [E2072](2072-avcam-high-speed-recording-time-and-mode-preferences.md) | 2026-11-29 | Native recording time and mode preference diagnostics |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |

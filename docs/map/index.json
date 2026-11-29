@@ -981,7 +981,8 @@
         "C167",
         "C169",
         "C175",
-        "C182"
+        "C182",
+        "C184"
       ],
       "inactive_claims": []
     },
@@ -2388,7 +2389,8 @@
         "C299",
         "C300",
         "C301",
-        "C303"
+        "C303",
+        "C302"
       ],
       "inactive_claims": [
         "R06",
@@ -16232,6 +16234,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2071": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C184",
+        "file": "2071-avcam-panorama-window-winners-and-tie-breaking.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C302",
+        "file": "2071-avcam-panorama-window-winners-and-tie-breaking.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2072": [
       {
         "area": "qemu-a6400",
@@ -20631,6 +20649,10 @@
       "qemu-a6400"
     ],
     "2070-avcam-histogram-count-source-and-zero-tests.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2071-avcam-panorama-window-winners-and-tie-breaking.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

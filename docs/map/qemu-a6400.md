@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 411 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 412 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -437,6 +437,7 @@ Current knowledge:
 - **C300** `OFFLINE` The original panorama wrapper and paired traversal complete forward and reverse multi-row fallback runs. Verified results include endpoints, pair scores, mask updates and contribution transfers. ([E2069](../evidence/2069-avcam-panorama-row-pair-mask-computation.md))
 - **C301** `OFFLINE` The original YDET entry initializes forty count words and passes their address to its provider. Two local zero tests return after the first nonzero word or byte. The provider output and enclosing return remain open. ([E2070](../evidence/2070-avcam-histogram-count-source-and-zero-tests.md))
 - **C303** `OFFLINE` High-speed recording time and movie recording mode have separate saved words. Their original writers and marker-one checkers preserve values and produce distinct complete reports. ([E2072](../evidence/2072-avcam-high-speed-recording-time-and-mode-preferences.md))
+- **C302** `OFFLINE` The original routine selects the nearest eligible window when its sum meets the cutoff and reports zero. Otherwise it minimizes sum, then midpoint distance; an exact tie retains the first ascending candidate. ([E2071](../evidence/2071-avcam-panorama-window-winners-and-tie-breaking.md))
 
 Do not rely on:
 
@@ -458,7 +459,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (411 files)
+## Record index (412 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -873,5 +874,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2068](../evidence/2068-avcam-zoom-ring-and-speed-preference-reports.md) |  | Local zoom ring and drive preference diagnostics |  |  |
 | [E2069](../evidence/2069-avcam-panorama-row-pair-mask-computation.md) |  | Panorama mask wrapper and wide-span row fallback |  | The stock ILCE-6400 v2.00 ORIL image is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns the 144-byte wrapper `0x63d28f96` and / Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. The optional aggregate revision enables the E2062 overlap check. |
 | [E2070](../evidence/2070-avcam-histogram-count-source-and-zero-tests.md) |  | YDET normalization count-source boundary and local zero tests |  | interior slice of the original YDET routine. The corrected index contains |
+| [E2071](../evidence/2071-avcam-panorama-window-winners-and-tie-breaking.md) |  | Panorama scored-window winner selection |  | Run with Unicorn 2.1.4 and the same two stock extractions. For membership, use Capstone 5.0.7 and the corrected image-matched index. Trailing references are optional. Pass an E2069/E2070 integration revision to check the |
 | [E2072](../evidence/2072-avcam-high-speed-recording-time-and-mode-preferences.md) |  | Native recording time and mode preference diagnostics |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

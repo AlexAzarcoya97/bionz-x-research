@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 200 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 201 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -275,6 +275,7 @@ Current knowledge:
 - **C169** `OFFLINE` The original sweep-start and sweep-end guards select five source-line and status combinations for each operation. The later-stage report formats remain open. ([E2056](../evidence/2056-avcam-panorama-sweep-admission-report-operands.md))
 - **C175** `OFFLINE` The original paired panorama routine handles the equal-index case through its contribution accumulator. Unequal-index trials reach the first pair and the start of the subsequent processing. ([E2062](../evidence/2062-avcam-panorama-paired-contribution-coordinates.md))
 - **C182** `OFFLINE` The original panorama wrapper and paired traversal complete forward and reverse multi-row fallback runs. Verified results include endpoints, pair scores, mask updates and contribution transfers. ([E2069](../evidence/2069-avcam-panorama-row-pair-mask-computation.md))
+- **C184** `OFFLINE` The original routine selects the nearest eligible window when its sum meets the cutoff and reports zero. Otherwise it minimizes sum, then midpoint distance; an exact tie retains the first ascending candidate. ([E2071](../evidence/2071-avcam-panorama-window-winners-and-tie-breaking.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -440,7 +441,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (200 files)
+## Record index (201 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -645,4 +646,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2062](../evidence/2062-avcam-panorama-paired-contribution-coordinates.md) |  | Panorama traversal first-pair preparation |  | The reference is the stock ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns exact entry `0x63 / Save both scripts in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Optional trailing revisions add overlap checks. |
 | [E2069](../evidence/2069-avcam-panorama-row-pair-mask-computation.md) |  | Panorama mask wrapper and wide-span row fallback |  | The stock ILCE-6400 v2.00 ORIL image is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns the 144-byte wrapper `0x63d28f96` and / Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. The optional aggregate revision enables the E2062 overlap check. |
 | [E2070](../evidence/2070-avcam-histogram-count-source-and-zero-tests.md) |  | YDET normalization count-source boundary and local zero tests |  | interior slice of the original YDET routine. The corrected index contains |
+| [E2071](../evidence/2071-avcam-panorama-window-winners-and-tie-breaking.md) |  | Panorama scored-window winner selection |  | Run with Unicorn 2.1.4 and the same two stock extractions. For membership, use Capstone 5.0.7 and the corrected image-matched index. Trailing references are optional. Pass an E2069/E2070 integration revision to check the |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
