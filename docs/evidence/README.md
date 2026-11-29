@@ -35,6 +35,9 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1897](1897-avcam-focus-point-spot-metering.md) | 2026-11-29 | Focus-point linked spot metering |
+| [E1898](1898-avcam-stock-exponent-and-exposure-factors.md) | 2026-11-29 | Stock exponent lookup and two exposure-factor encodings |
+| [E1899](1899-avcam-still-extent-selector-routes.md) | 2026-11-29 | Still-image extents across seventeen selectors |
 | [E1963](1963-avcam-irq-delivery-contract.md) | 2026-11-29 | IRQ delivery from the GIC through liro.ko into av-cam |
 | [E1964](1964-avcam-oril-entry-main-contract.md) | 2026-11-29 | ORIL entry(main) contract |
 | [E1888](1888-avcam-yc-reference-and-target-records.md) | 2026-11-29 | YC reference, target and count fields |

@@ -739,7 +739,8 @@
         "C33",
         "C34",
         "C62",
-        "C69"
+        "C69",
+        "C72"
       ],
       "inactive_claims": []
     },
@@ -804,7 +805,8 @@
         "C39",
         "C56",
         "C61",
-        "C68"
+        "C68",
+        "C71"
       ],
       "inactive_claims": []
     },
@@ -958,7 +960,8 @@
         "C63",
         "C66",
         "C67",
-        "C70"
+        "C70",
+        "C73"
       ],
       "inactive_claims": []
     },
@@ -2146,7 +2149,10 @@
         "C148",
         "C149",
         "C150",
-        "C151"
+        "C151",
+        "C152",
+        "C153",
+        "C154"
       ],
       "inactive_claims": [
         "R06",
@@ -13787,6 +13793,54 @@
         "status": "verified-physical"
       }
     ],
+    "E1897": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C71",
+        "file": "1897-avcam-focus-point-spot-metering.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C152",
+        "file": "1897-avcam-focus-point-spot-metering.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1898": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C72",
+        "file": "1898-avcam-stock-exponent-and-exposure-factors.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C153",
+        "file": "1898-avcam-stock-exponent-and-exposure-factors.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1899": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C73",
+        "file": "1899-avcam-still-extent-selector-routes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C154",
+        "file": "1899-avcam-still-extent-selector-routes.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1900": [
       {
         "area": "qemu-a6400",
@@ -17719,6 +17773,18 @@
     ],
     "1896-avcam-mode-differential-tasks-and-irqs.md": [
       "hardware-live"
+    ],
+    "1897-avcam-focus-point-spot-metering.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1898-avcam-stock-exponent-and-exposure-factors.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1899-avcam-still-extent-selector-routes.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
     ],
     "1900-avcam-uipc-queue-and-msgpump-ring.md": [
       "qemu-a6400"
