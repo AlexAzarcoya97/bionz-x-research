@@ -3,27 +3,27 @@
 - image `libObj.so` (`20,860,436` B)
 - sha256 `60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1`
 
-**Overall maturity: 16.05 %**
+**Overall maturity: 25.06 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
 | ELF ABI & Init | 15% | 47.00 % | 10 |
-| Exported C++ API | 20% | 38.31 % | 1,853 |
-| `[TAG]` Subsystems | 15% | 0.24 % | 1,548 |
-| `.ARM.exidx` Functions | 30% | 1.18 % | 60,213 |
-| External `UND` Imports | 20% | 4.76 % | 1,919 |
+| Exported C++ API | 20% | 38.80 % | 1,853 |
+| `[TAG]` Subsystems | 15% | 24.55 % | 1,548 |
+| `.ARM.exidx` Functions | 30% | 5.29 % | 60,213 |
+| External `UND` Imports | 20% | 24.90 % | 1,919 |
 
 ## Domains
 
 | Domain | Phase | Functions | Exports | Imports | Tags | ABI | Maturity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| O1A ELF ABI, .init_array, OSAL/UIPC & DefRootView | 1 | 22 | 22 | 95 | 10 | 5 | 8.93 % |
-| O1B ux, ViewBase, InputService & Layout core | 1 | 407 | 409 | 0 | 13 | 1 | 45.21 % |
-| O1C GEN_* widgets & CmnViewMenuData | 1 | 472 | 472 | 0 | 36 | 1 | 40.29 % |
-| O2A ModelCamera, M_MEDIA, M_REPAIR & InfBase | 2 | 188 | 188 | 0 | 19 | 1 | 25.51 % |
-| O2B InfMovieEncoder, MprAcsr & Movie/Open Gate | 2 | 14 | 14 | 442 | 9 | 1 | 21.14 % |
-| O2C ObjEffect, InfAVEFCT, InfDecoder & Still | 2 | 21 | 21 | 0 | 61 | 0 | 13.83 % |
-| O2D ObjRenderer, ObjDisplay & HighlightManager | 2 | 35 | 35 | 59 | 7 | 1 | 19.56 % |
-| O2E ObjSpeaker, AudioProcessor & ObjMixer | 2 | 14 | 14 | 2 | 12 | 0 | 19.05 % |
-| O2F USB, PTP, Network & External Interfaces | 2 | 48 | 48 | 74 | 18 | 0 | 15.16 % |
-| O9R Residue: unclassified tags, exports, imports & functions | 2 | 58,992 | 630 | 1,247 | 1,363 | 0 | 0.73 % |
+| O1A ELF ABI, .init_array, OSAL/UIPC & DefRootView | 1 | 22 | 22 | 95 | 10 | 5 | 25.97 % |
+| O1B ux, ViewBase, InputService & Layout core | 1 | 407 | 409 | 0 | 13 | 1 | 45.60 % |
+| O1C GEN_* widgets & CmnViewMenuData | 1 | 472 | 472 | 0 | 36 | 1 | 41.97 % |
+| O2A ModelCamera, M_MEDIA, M_REPAIR & InfBase | 2 | 188 | 188 | 0 | 19 | 1 | 26.52 % |
+| O2B InfMovieEncoder, MprAcsr & Movie/Open Gate | 2 | 14 | 14 | 442 | 9 | 1 | 25.51 % |
+| O2C ObjEffect, InfAVEFCT, InfDecoder & Still | 2 | 21 | 21 | 0 | 61 | 0 | 27.43 % |
+| O2D ObjRenderer, ObjDisplay & HighlightManager | 2 | 35 | 35 | 59 | 7 | 1 | 31.24 % |
+| O2E ObjSpeaker, AudioProcessor & ObjMixer | 2 | 14 | 14 | 2 | 12 | 0 | 25.00 % |
+| O2F USB, PTP, Network & External Interfaces | 2 | 48 | 48 | 74 | 18 | 0 | 27.13 % |
+| O9R Residue: unclassified tags, exports, imports & functions | 2 | 58,992 | 630 | 1,247 | 1,363 | 0 | 5.74 % |

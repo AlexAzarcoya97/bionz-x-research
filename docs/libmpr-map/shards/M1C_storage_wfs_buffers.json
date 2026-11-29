@@ -60,16 +60,20 @@
       "vaddr": "0x0020d4c4",
       "size": 18,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "smf_AviEn_SetThumbPictFileAccessFlag",
       "vaddr": "0x00211738",
       "size": 30,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "smf_AviEa_SetThumbPictFileAccessFlag",
@@ -376,8 +380,10 @@
       "vaddr": "0x00608faa",
       "size": 22,
       "cpp_class": "MxfWriterMetaManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E2745"
+      ]
     },
     {
       "symbol": "_ZN31MxfWriterCommandProcessorDivide25ProcInWaitFileAccessStartERK20MxfWriterCommandData",
@@ -2078,9 +2084,9 @@
   "functions": {
     "total": 120,
     "unmapped": 0,
-    "located": 110,
+    "located": 107,
     "decompiled": 0,
-    "spec_ready": 10,
+    "spec_ready": 13,
     "sample_entries": [
       {
         "vaddr": "0x001a5a34",
