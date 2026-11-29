@@ -601,7 +601,7 @@
         "page": "0xf85cf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists one literal load, in function 0x63768740, for the word 0xf85cf671 (address f85cf671). The load decodes as `ldr r4,[pc,#0x20c]` at 0x6376885c and resolves to the word at 0x63768a6c. The bytes there are the Thumb-2 `bl #0x635d9b28` (bytes 71f65cf8) at 0x63768a6c, so the word is code bytes. The `ldr` at 0x6376885c is itself a data halfword decoded as an instruction: it is the low half of the word 0x00784c83 at 0x6376885c, next to the words 0x00784ca5 at 0x63768858 and 0x00a7a5d4 at 0x63768860 (they decode as `ldr`+`lsls` and `adr`+`lsls` pairs). Scan: every halfword of the whole image was tested as a T16 `ldr rX,[pc,#imm]` and its literal compared with this value; the only match is the site cited above. Not established: whether any other load of this value exists by another encoding (T32 ldr.w literal loads, MOVW/MOVT pairs, PIC ldr+add pairs were not scanned), and the meaning of the data tables.",
         "auto": {
           "domain": "1C"
         }
@@ -700,7 +700,7 @@
         "page": "0xf8832000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists three literal loads, in functions 0x637becd4 (word 0xf883204e), 0x638b48ee (0xf8832201) and 0x63bfd154 (0xf88322ff). Each load is a decode artifact. (1) `ldr r7,[pc,#0x90]` at 0x637bf0cc resolves to 0x637bf160; the word straddles the last halfword 0x204e of `strb.w r2,[r3,#0x4e]` at 0x637bf15e and the first halfword 0xf883 of `strb.w r2,[r3,#0x4f]` at 0x637bf162. The halfword 0x4f24 at 0x637bf0cc is the low half of the data word 0x00a34f24, in a run of words 0x00a34f4c, 0x00a34f42, 0x00a34f38, 0x00a34f2e, 0x00a34f24 (0x637bf0bc..0x637bf0cc). (2) the halfword 0x4fa6 at 0x638b49d8 (`ldr r7,[pc,#0x298]`) resolves to 0x638b4c74, which holds `movs r2,#1` (0x2201) followed by the first halfword 0xf883 of `strb.w r2,[r3,#0x21e]` at 0x638b4c76; the halfword 0x4fa6 is the low half of the word 0x00a74fa6 at 0x638b49d8, after 0x00a75010, 0x00a74fd4, 0x00a74fb6 at 0x638b49c8..0x638b49d0. (3) the halfword 0x4a3c at 0x63bfd23c (`ldr r2,[pc,#0xf0]`) resolves to 0x63bfd330, which holds `movs r2,#0xff` (0x22ff) followed by the first halfword 0xf883 of `strb.w r2,[r3,#0xed]` at 0x63bfd332; the word at 0x63bfd23c is 0x00004a3c, between data words 0x008d47e9 (0x63bfd238) and 0x008d47d0 (0x63bfd240). So all three values are code bytes that straddle two adjacent instructions. Scan: every halfword of the whole image was tested as a T16 `ldr rX,[pc,#imm]` and its literal compared with these values; the only match for each value is the site cited above. Not established: whether any other load of these values exists by another encoding (T32 ldr.w literal loads, MOVW/MOVT pairs, PIC ldr+add pairs were not scanned), and the meaning of the data tables.",
         "auto": {
           "domain": "1C"
         }
@@ -1033,7 +1033,7 @@
         "page": "0xf8936000",
         "literal_loads": 4,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists four literal loads for the words 0xf8936081 (function 0x637a5f60), 0xf893681b (0x637bc518), 0xf89368c3 (0x63826438) and 0xf8936833 (0x63850178); all are decode artifacts. The `ldr` sites at 0x637a5ff0 (`ldr r3,[pc,#0xb0]`), 0x637bc558 (`ldr r1,[pc,#0x60]`), 0x63826468 (`ldr r0,[pc,#0x20]`) and 0x63850ce4 (`ldr r7,[pc,#0x200]`) resolve to 0x637a60a4, 0x637bc5bc, 0x6382648c and 0x63850ee8. Each resolved word is the last halfword of one instruction plus the first halfword 0xf893 of the next `ldrb.w`: 0x6081 (`strb.w r6,[r5,#0x81]` at 0x637a60a2) + `ldrb.w r1,[r3,#0xd1]` at 0x637a60a6; 0x681b (`ldr r3,[r3]` at 0x637bc5bc) + `ldrb.w r0,[r3,#0x284]` at 0x637bc5be; 0x68c3 (`ldr r3,[r0,#0xc]` at 0x6382648c) + `ldrb.w r3,[r3,#0x200]` at 0x6382648e; 0x6833 (`ldr r3,[r6]` at 0x63850ee8) + `ldrb.w r3,[r3,#0x3c]` at 0x63850eea. The `ldr` sites are data halfwords: 0x637a5ff0 is the low half of the word 0x00a44b2c (neighbours 0x00a44b62 at 0x637a5fec, 0x00a44bb0 at 0x637a5ff4); 0x637bc558 is the low half of the word 0x00004918 (neighbours 0x00de5ccc, 0x00a3760e); 0x63826468 is the low half of the word 0x00004808 (neighbours 0x00d7bd9e at 0x63826460 and 0x00006a1c at 0x63826464); 0x63850ce4 is the low half of the word 0x00bc4f80 (neighbours 0x00bc4f9c at 0x63850ce0 and 0x00bc4f7a at 0x63850ce8). Scan: every halfword of the whole image was tested as a T16 `ldr rX,[pc,#imm]` and its literal compared with these values; the only match for each value is the site cited above. Not established: whether any other load of these values exists by another encoding (T32 ldr.w literal loads, MOVW/MOVT pairs, PIC ldr+add pairs were not scanned), and the meaning of the data tables.",
         "auto": {
           "domain": "1C"
         }
@@ -1123,7 +1123,7 @@
         "page": "0xf894b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 lists one literal load, in function 0x6382646e, for the word 0xf894b913 (address f894b913). The load decodes as `ldr r7,[pc,#0xb0]` at 0x63826728 and resolves to 0x638267dc, which holds `cbnz r3,#0x638267e4` (0xb913) followed by the first halfword 0xf894 of `ldrb.w r2,[r4,#0xc4]` at 0x638267de, so the word is code bytes. The halfword 0x4f2c at 0x63826728 is the low half of the data word 0x00004f2c, between the words 0x00d7bd6a (0x63826724) and 0x00d0c3d0 (0x6382672c). Scan: every halfword of the whole image was tested as a T16 `ldr rX,[pc,#imm]` and its literal compared with this value; the only match is the site cited above. Not established: whether any other load of this value exists by another encoding (T32 ldr.w literal loads, MOVW/MOVT pairs, PIC ldr+add pairs were not scanned), and the meaning of the data tables.",
         "auto": {
           "domain": "1C"
         }
