@@ -857,7 +857,8 @@
         "C190",
         "C191",
         "C195",
-        "C199"
+        "C199",
+        "C201"
       ],
       "inactive_claims": []
     },
@@ -2412,7 +2413,8 @@
         "C315",
         "C316",
         "C317",
-        "C318"
+        "C318",
+        "C319"
       ],
       "inactive_claims": [
         "R06",
@@ -16463,6 +16465,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2088": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C201",
+        "file": "2088-avcam-stock-ten-word-geometry-calculation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C319",
+        "file": "2088-avcam-stock-ten-word-geometry-calculation.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20911,6 +20929,10 @@
       "qemu-a6400"
     ],
     "2087-avcam-digital-zoom-setting-precedence-and-diagnostics.md": [
+      "qemu-a6400"
+    ],
+    "2088-avcam-stock-ten-word-geometry-calculation.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

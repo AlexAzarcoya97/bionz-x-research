@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 426 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 427 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -452,6 +452,7 @@ Current knowledge:
 - **C316** `OFFLINE` The display resolution, fader status and Live View preferences produce distinct original reports. The Live View writer saves two independent words and the compared field is the first. ([E2085](../evidence/2085-avcam-display-resolution-fader-and-live-view-reports.md))
 - **C317** `OFFLINE` Three original numerical routines clip a supplied rectangle, place a centered box or expand autofocus overlap using scaled margins. The native replays measure the complete destination writes and returns. ([E2086](../evidence/2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md))
 - **C318** `OFFLINE` Original digital zoom writers and direct checkers establish saved rates, magnification and fixed-speed fields, the comparison order and the first formatted report. ([E2087](../evidence/2087-avcam-digital-zoom-setting-precedence-and-diagnostics.md))
+- **C319** `OFFLINE` The isolated numerical window routine computes one scalar and ten output words from its supplied input dimensions and signed terms. Both stock image extractions reproduce the same values and stores. ([E2088](../evidence/2088-avcam-stock-ten-word-geometry-calculation.md))
 
 Do not rely on:
 
@@ -473,7 +474,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (426 files)
+## Record index (427 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -904,4 +905,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2085](../evidence/2085-avcam-display-resolution-fader-and-live-view-reports.md) |  | Native preview and appearance preference diagnostics |  |  |
 | [E2086](../evidence/2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md) |  | Rectangle clipping, centered box and AF overlap expansion |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected function index assigns these exact S9R entries. / Save both scripts in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and corrected image-matched SQLite index. The second trailing revision is optional. |
 | [E2087](../evidence/2087-avcam-digital-zoom-setting-precedence-and-diagnostics.md) |  | Native digital zoom preference storage and first diagnostics |  | Each primary row contains the matching ID, the odd writer pointer, flag word zero and the odd checker pointer. The corrected index preserves that zero. Each separate policy row at `0x63f8683e + 6*(id-0x4000)` contains it / Use Unicorn 2.1.4 and Capstone 5.0.7. Save the Python blocks as `verify.py` and `membership.py` together in `PACKET`, then run from the repository root. Build the corrected SQLite index with `python -m tools.research.avc |
+| [E2088](../evidence/2088-avcam-stock-ten-word-geometry-calculation.md) |  | Native image-window descriptor arithmetic |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

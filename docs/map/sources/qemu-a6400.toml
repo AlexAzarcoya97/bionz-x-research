@@ -414,6 +414,7 @@ records = [
   "E2085",
   "E2086",
   "E2087",
+  "E2088",
 ]
 
 [[entity]]
@@ -2780,6 +2781,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original digital zoom writers and direct checkers establish saved rates, magnification and fixed-speed fields, the comparison order and the first formatted report."
 evidence = ["E2087"]
+
+[[claim]]
+id = "C319"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The isolated numerical window routine computes one scalar and ten output words from its supplied input dimensions and signed terms. Both stock image extractions reproduce the same values and stores."
+evidence = ["E2088"]
 
 [[frontier]]
 id = "F01"

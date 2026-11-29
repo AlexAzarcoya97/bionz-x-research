@@ -331,6 +331,7 @@ snapshot or its recorded test count.
 | [E2085](2085-avcam-display-resolution-fader-and-live-view-reports.md) | 2026-11-29 | Native preview and appearance preference diagnostics |
 | [E2086](2086-avcam-rectangle-clip-centered-box-and-af-overlap-expansion.md) | 2026-11-29 | Rectangle clipping, centered box and AF overlap expansion |
 | [E2087](2087-avcam-digital-zoom-setting-precedence-and-diagnostics.md) | 2026-11-29 | Native digital zoom preference storage and first diagnostics |
+| [E2088](2088-avcam-stock-ten-word-geometry-calculation.md) | 2026-11-29 | Native image-window descriptor arithmetic |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
