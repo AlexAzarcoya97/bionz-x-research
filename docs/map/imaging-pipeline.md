@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 376 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 378 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -112,6 +112,7 @@ Current knowledge:
 - **C393** `OFFLINE` The packed color interpolator independently resolves each 16-bit lane, including equal and reversed endpoints, extrapolation, round control and wrapped arithmetic. ([E2280](../evidence/2280-avcam-complete-packed-color-endpoint-pairs.md))
 - **C396** `OFFLINE` Two original weighted white-balance averages use distinct stock sample rows. A four-slot history update consumes their packed lanes. ([E2283](../evidence/2283-avcam-white-balance-weighted-pairs-and-history.md))
 - **C400** `OFFLINE` Two color calibration paths feed signed halfwords into a four-entry Q16 history. Native caller windows reproduce signed rounding and consumption. ([E2287](../evidence/2287-avcam-signed-color-calibration-history.md))
+- **C423** `OFFLINE` The color-matrix preparation copies nine matrix halfwords and computes three capped reciprocal gains. Selector one replaces the computed gains and their three input values with fixed values. ([E2310](../evidence/2310-avcam-color-matrix-reciprocal-gain-preparation.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -163,6 +164,7 @@ Current knowledge:
 - **C408** `OFFLINE` Four original exposure functions compute thresholded gain, a bounded weight, a reference-relative code and three bias-adjusted output values. ([E2295](../evidence/2295-avcam-high-resolution-exposure-ratios-and-codes.md))
 - **C420** `OFFLINE` The original exposure-curve routine combines calibrated gain limits with the requested code. A suppression flag preserves the two output records while the arithmetic still runs. ([E2307](../evidence/2307-avcam-exposure-curve-weight-and-output.md))
 - **C421** `OFFLINE` A stock raw-capture routine selects one of two reference paths at exposure code 5607 and writes a scale-normalized unsigned quotient. ([E2308](../evidence/2308-avcam-capture-exposure-threshold-ratio.md))
+- **C422** `OFFLINE` Eight documented selector values select a lane of exposure coefficients. The stock weights produce a weighted value and the fixed-selector adapter copies the unweighted result to both output fields. ([E2309](../evidence/2309-avcam-eight-lane-exposure-coefficient-publication.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 
@@ -660,7 +662,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (376 files)
+## Record index (378 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1041,4 +1043,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2306](../evidence/2306-avcam-yc-shading-center-three-and-four-output-paths.md) |  | Three- and four-output shading-center calculations |  | The stock CamHead and Leo paths use distinct coordinate bases and output layouts. The corrected S9R index gives CamHead `0x63989f8c` a 594-byte row. Its measured body returns at the POP starting at `0x6398a112`. The Leo  / The active path takes one horizontal and one vertical column for each of four colors. Each signed projection subtracts its calibration reference from the interpolated sample, multiplies by the axis numerator and divides  |
 | [E2307](../evidence/2307-avcam-exposure-curve-weight-and-output.md) |  | Calibrated high-resolution exposure selection |  | Save the two Python blocks together in `PACKET`. Run from the repository root with assertions, Unicorn 2.1.4, Capstone 5.0.7, and the corrected 58,144-function SQLite index. Both independent stock ILCE-6400 v2.00 extract |
 | [E2308](../evidence/2308-avcam-capture-exposure-threshold-ratio.md) |  | Raw-capture exposure reference and quotient |  | The corrected 58,144-function index and frozen Git refs `34fad715` and / for mode,code,stride,pair,baseline,correction in product( |
+| [E2309](../evidence/2309-avcam-eight-lane-exposure-coefficient-publication.md) |  | Eight-lane exposure coefficient publication |  | Save the two Python blocks together in `PACKET`. Run from the repository root with assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Each independent stock ILCE-6400 v2.00 extracti |
+| [E2310](../evidence/2310-avcam-color-matrix-reciprocal-gain-preparation.md) |  | Color-matrix reciprocal gain preparation |  | color-correction chain. The downstream matrix operations are established / The corrected 58,144-row index assigns this one exact entry to S9R. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
