@@ -368,7 +368,7 @@ def pmemsave_command(pa: int, size: int, raw_path: Path) -> str:
     if " " in str(raw_path):
         raise ValueError(f"HMP splits on whitespace; path must not contain "
                          f"spaces: {raw_path}")
-    return f"pmemsave {RAM_BASE + pa:#x} {size} {raw_path}"
+    return f"pmemsave {RAM_BASE + pa:#x} {size} {raw_path.as_posix()}"
 
 
 # --------------------------------------------------------------------------- #

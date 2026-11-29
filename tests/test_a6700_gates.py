@@ -140,15 +140,15 @@ class RunnerGateTests(unittest.TestCase):
     def test_line_tail_handles_partial_lines_and_unlink(self) -> None:
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "uart0.log"
-            p.write_text("[  0.1] first\n[  0.2] par")
+            p.write_bytes(b"[  0.1] first\n[  0.2] par")
             tail = r.LineTail(p)
             self.assertEqual(tail.poll(), ["[  0.1] first"])
-            with open(p, "a") as fh:
-                fh.write("tial\n")
+            with open(p, "ab") as fh:
+                fh.write(b"tial\n")
             self.assertEqual(tail.poll(), ["[  0.2] partial"])
             p.unlink()
             self.assertEqual(tail.poll(), [])
-            p.write_text("[  0.3] recreated\n")
+            p.write_bytes(b"[  0.3] recreated\n")
             self.assertEqual(tail.poll(), ["[  0.3] recreated"])
 
     def test_scan_logs_counts_multi_dash_prefixes(self) -> None:
