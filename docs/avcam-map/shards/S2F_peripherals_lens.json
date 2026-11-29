@@ -240,8 +240,8 @@
       {
         "page": "0xf2405000",
         "literal_loads": 40,
-        "state": "LOCATED",
-        "notes": "SIO 5 channels, IRQ 201+ch (E0526)",
+        "state": "SPEC_READY",
+        "notes": "SIO 5-channel serial controller (0xF2405000 + ch*0x200 for ch 0..4, IRQ 201+ch; E0526, E6004). Whole-image MOVT #0xF240 scan finds 0 hits. Bounded Unicorn 2.1.4 original-code replay (E6004, zero synthesized callee returns) executes all 15 pure-MMIO sub-functions in 0x63a5b6ec..0x63a5baaa across channels 0..4 (covering 100% of 2F functions 0x63a5b6ec, 0x63a5b72c [0x63a5b728], 0x63a5b85e [0x63a5b85c], and 0x63a5b91a [0x63a5b918]): config packer 0x63a5b6ec (+0x04/+0x0C/+0x40), status unpacker 0x63a5b728 (+0x00..+0x18), bit-29 set/clear 0x63a5b7ac/0x63a5b7d4, status/error checks 0x63a5b7fc/0x63a5b81c (all 4 branch outcomes), TX/RX FIFO copiers 0x63a5b85c/0x63a5b918 (aligned, unaligned, tail remainders 0..3, over-limit -1), and control leaves 0x63a5b994..0x63a5ba8c (+0x00/+0x04/+0x08/+0x30).",
         "auto": {
           "domain": "2F"
         }
@@ -249,8 +249,8 @@
       {
         "page": "0xf3800000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Unit 0 of a five-channel register layout (unit 1 is 0xF3900000). Status read: 0x63a20b08 loads 0xF3800000 (LDR 0x63a20b0e, literal 0x63a20b50), reads +0x008 and returns bit 0, 4, 8, 12 or 16 for r0 = 0..4 through the TBB at 0x63a20b18 (0 otherwise); its only caller is the BL at 0x63d72272 (r0 = 4) in 0x63d72232. Channel records 0x41..0x45 of the 12-byte channel table at 0x63e2374c (pointer in GOT slot 0x645ab0bc = 0x645a21e4 + 0x8ed8, loaded e.g. by LDR 0x639afb22 / ADD 0x639afb24 / LDR 0x639afb26) are {word0 0xF3800000, word1 0xF3800200 + 0x80*n, byte 8 flag, byte 9 n} for n = 0..4 (record 0x41 at 0x63e23a58). Accessors on a record: 0x639afb20 returns 4-bit field n of word0 +0x000; 0x639afb4c stores (value & 0xF) << 4n to word0 +0x000; 0x639afad8 read-modify-writes field n of word0 +0x008; 0x639afb84 and 0x639afbd0 write word1 +0x028..+0x044 and +0x050..+0x05C. 0x639b1198, which takes a channel index of this table in r0, logs it as \"[AIF%d]\" (string 0x63f3ded0 \"[AIF%d]BAD startadrs 0x%08X\"). 0x63d72232 (0x63d72233 is word 0 of the 16-byte record {0x63d72233, 1, 0x4e, 0} at 0x64504300) writes 0xF to the fields of records 0x41..0x43 and 0xE to 0x44..0x45 (0x63d4dfbc -> 0x639afb4c), reads field 0x44 (0x63d4dfb8 -> 0x639afb20), then calls 0x63a20b08(4). The data array 0x64556620 (GOT slot 0x645ab650, offset 0x946c) lists the windows 0xF3800200..0xF3800400; 0x63a20a34, 0x63a20a78 and 0x63a20abc select it for r1 = 0, index it by r0 and read window +0x000 (bits 2:1, bit 11, bits 19:16 respectively). Not established: the block's identity, the meaning of the 4-bit fields and the flag byte, what 0x4e in the 0x64504300 record selects, and when 0x63d72232 runs. Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6004). Unit 0 of a five-channel AIF register layout (unit 1 is 0xF3900000; 0 MOVT #0xF380 sites). Status read 0x63a20b08 reads +0x008 and returns bit 4*r0 for r0 = 0..4 (0 otherwise). Channel records 0x41..0x45 of 0x63e2374c are {0xF3800000, 0xF3800200 + 0x80*n, flag, n} for n = 0..4, served by aif_drv 0x639afb20/0x639afb4c/0x639afad8/0x639afb84/0x639afbd0. 0x63d72232 writes 0xF to records 0x41..0x43 and 0xE to 0x44..0x45 (leaving +0x000 = 0xE0000), reads 0x44, and calls 0x63a20b08(4); window readers 0x63a20a34/0x63a20a78/0x63a20abc index 0x64556620 -> 0x63e2f6d4. Replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -258,8 +258,8 @@
       {
         "page": "0xf3801000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Two-unit register block: leaf setters at 0x63a1fb88..0x63a20a30 take a unit index (r1 with a config struct in r0, or r0 alone) and write 0xF3801000/0xF3801100 for unit 0 or 0xF3901000/0xF3901100 for unit 1; any other index skips the store (e.g. 0x63a1fc4a..0x63a1fc50). This page is unit 0. Only writes were found: +0x000/+0x004 bit fields packed from the struct (0x63a1ffe8, stores 0x63a201d2/0x63a201d6) and +0x000 := 0x40000 (0x63a20938); +0x008..+0x01C (0x63a203cc); +0x020..+0x030 (0x63a20290); +0x034..+0x03C (0x63a20544); +0x040..+0x04C (0x63a20604); +0x050 (0x63a206dc); +0x058..+0x064 (0x63a20734); +0x06C (0x63a207d0); +0x070 (0x63a20848); +0x074/+0x078/+0x07C (0x63a201e4) and +0x074 := 1, +0x07C := 0x13000000 (0x63a20964); +0x080 through the RAM shadow 0x64396f50: bits 2:0, 6:4, 10:8, 14:12, 18:16, 21:20 (0x63a1fb88, store 0x63a1fc28), bits 25:24 (0x63a1fc44) and := 0x110001 (0x63a2099c); +0x088 (0x63a208ac); +0x100 through the RAM shadow 0x64396f48: whole word (0x63a1fc98, store 0x63a1fd72), single bits 5, 6, 8..10, 12..20 and 28 (0x63a1fda0) and bits 4:0 (0x63a1ff10) read-modify-written from the shadow, and := 0x10100169 (0x63a209ec, store 0x63a20a02); +0x118 bit 0 (0x63a1ffb8). Callers: 0x63d71ef6 applies a config struct through the +0x000..+0x07C setters for the index in r1; 0x63d71f5e adds the +0x080 and +0x100 struct setters (0x63a1fb88, 0x63a1fc98); 0x63d71f80 calls the four constant setters with that index, then 0x63a207d0 and 0x63a208ac. Not established: the block's identity, field meanings, and when these callers run. Genuine MMIO page 0xf3801000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and Unicorn 2.1.4 original-code replay at base 0x635c6000 (E1843, E6004). Unit 0 of the two-unit config block (unit 1 is 0xF3901000; 0 MOVT #0xF380 sites). Leaf setters 0x63a1fb88..0x63a20a30 write +0x000..+0x088 (RAM shadow 0x64396f50 for +0x080) and +0x100/+0x118 (RAM shadow 0x64396f48 for +0x100) for unit 0 and skip stores when unit > 1. All 21 setters and callers 0x63d71ef6, 0x63d71f5e, 0x63d71f80 replayed across units 0, 1 and out-of-range 2 as original code in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -267,8 +267,8 @@
       {
         "page": "0xf3802000",
         "literal_loads": 3,
-        "state": "LOCATED",
-        "notes": "Genuine MMIO page 0xf3802000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "pbl_dce unit 10 register page (entry 10 of 0x63e2e514 / 0x63e2e548 = 0xF3802000; 0 MOVT #0xF380 sites; also read at +0x000..+0x00C by 0x636b1c30 for \"[SDF] COPY_IMAGE : State4 : %x %x %x %x\" at 0x63ec9bac; E1843, E6004). All 5 pure-MMIO pbl_dce accessors 0x639f0198 (+0x08), 0x639f01c0 (+0x00 read), 0x639f01d4 (+0x00 write), 0x639f01fc (+0x1C/+0x20/+0x10 enable/disable) and 0x639f0238 (+0x0C != 0) replayed end-to-end on unit 10 in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -276,8 +276,8 @@
       {
         "page": "0xf3810000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Main register page of SPICA unit 0 (unit 1 is 0xF3910000). Class names from RTTI: constructor 0x63a1b9a8 stores the vptr 0x64500010 ([GOT slot 0x645a5078] + 8); the vtable at 0x64500008 has typeinfo 0x64556584, name 0x63f5da61 \"13SpicaHwAccess\". SpicaControl (constructor 0x63a19dc0, typeinfo name 0x63f5d9cb \"12SpicaControl\") embeds it at +0x3C. The SpicaFactory singleton 0x64393a14 (getter 0x63a1b750, constructor 0x63a1b6e8, typeinfo name 0x63f5da52 \"12SpicaFactory\") holds two SpicaControl objects at +0xC and +0xC0 (BL 0x63a1b700/0x63a1b710 to 0x63a19dc0); 0x63d7095e (called by BL at 0x63a19caa in 0x63a19c80, with r0 = the factory returned by BL 0x63a1b750 at 0x63a19ca6) initialises them with unit 0 (BL 0x63d70968) and unit 1 (B.W 0x63d70976) through 0x63d7068e -> 0x63a1b9f4. In 0x63a1b9f4 unit 0 stores 0xF3810000 (LDR 0x63a1ba02, literal 0x63a1ba3c, STR 0x63a1ba04) to this+0x2C and 0xF3817000 to this+0x30, with 0x1E at +0x34 and 0x27 at +0x38; any other unit logs 0x060102ee through 0x63a1c234 and clears +0x2C. Methods reach the page through this+0x2C: 0x63a1ba50 writes +0x000 := 0xF, +0x008 := 0xFF, +0x014 := 0x111111, +0x018 := 0x111010, +0x020/+0x028/+0x078/+0x0B0 := 0 and, for mode r1 = 0, +0x0BC := 0 and +0x0B8 := 1 (else +0x0B8 := 0) (0x63a1ba7e..0x63a1baec); 0x63a1bd70 reads +0x010 and writes the value to +0x014 (0x63a1bd78/0x63a1bd7c), then tests bit 20; 0x63a1bddc writes +0x014 := 0x111111 and +0x018 := 0; 0x63d70b4c writes +0x020 := 1; 0x63d70b8a writes +0x020 := 0, +0x004 := 8 then 0xF, +0x00C := 0xFF; 0x63a1bba8 writes +0x034, +0x024 (bits 8, 9), +0x028, +0x0B8, +0x0BC, +0x200..+0x27C (loop at 0x63a1bc3c) and +0x204/+0x208/+0x244/+0x248; 0x63a1be30 writes +0x024; 0x63a1bc7c and 0x63a1bcec write +0x040..+0x070; 0x63d709c4 writes +0x100..+0x148 and +0x038; 0x63a1bb24 reads +0x020/+0x028/+0x030 for a log. Callers pass SpicaControl+0x3C (e.g. 0x63a1a2f2/0x63a1a2fa, 0x63a19eba/0x63a19ec2). Not established: what the SPICA block computes, the register meanings, and what the values at +0x34/+0x38 select (they are passed to 0x63d66df8 and 0x63d671aa). Genuine MMIO page 0xf3810000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "Main register page of SPICA unit 0 (2D Q11 cubic bivariate polynomial engine; unit 1 is 0xF3910000; RTTI \"13SpicaHwAccess\", E1843, E6004). 0 MOVT #0xF381 sites. 0x63a1b9f4 stores 0xF3810000 at this+0x2C, 0xF3817000 at +0x30, pbl_clkctl index 0x1E at +0x34 (0x63d66df8) and SYSV slot 0x27 at +0x38 (0x63d671aa). 0x63d709c4 computes Q11 fixed-point cubic monomials (x, x^2>>11, x^3, x^2*y, x*y, x*y^2, y^2, y^3) into +0x100..+0x148 and sets +0x038. Bounded Unicorn original-code replay (E6004, zero synthesized callee returns) executes 0x63a1b9f4 (promoted to SPEC_READY), 0x63a1ba50 (modes 0..3), 0x63a1bba8, 0x63a1bc7c, 0x63a1bcec, 0x63a1bd70, 0x63a1bddc, 0x63a1be30, 0x63d709c4, 0x63d70b4c and 0x63d70b8a.",
         "auto": {
           "domain": "2F"
         }
@@ -285,8 +285,8 @@
       {
         "page": "0xf3811000",
         "literal_loads": 3,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Channel windows of SPICA unit 0 (unit 1 is 0xF3911000). The SpicaHwAccess init 0x63a1b9f4 tail-calls 0x63a1b284 (B.W 0x63a1ba36) with r0 = this+4, its SpicaEtcDriverWrapper member (constructor 0x63a1b250 stores the vptr 0x644ffff0; vtable 0x644fffe8, typeinfo 0x64556574, name 0x63f5da3a \"21SpicaEtcDriverWrapper\"). For unit 0, 0x63a1b284 stores +0x04 := 0x35, +0x08 := 0x33, +0x0C := 0x34, +0x1C := 0xF3811280 (LDR 0x63a1b294, literal 0x63a1b2c0), +0x20 := 0xF3811200 (SUBS #0x80 at 0x63a1b298) and +0x24 := 0xF3811300 (LDR 0x63a1b29c, literal 0x63a1b2c4). The three indices are records of the 12-byte channel table at 0x63e2374c (pointer in GOT slot 0x645ab0bc = 0x645a21e4 + 0x8ed8, loaded e.g. by LDR 0x639afb22 / ADD 0x639afb24 / LDR 0x639afb26): 0x33 = {0xF3811000, 0xF3811200, flag 0, field 0} at 0x63e239b0, 0x34 = {0xF3811000, 0xF3811300, flag 0, field 2}, 0x35 = {0xF3811000, 0xF3811280, flag 1, field 1}, so each index names the window the wrapper stores beside it. Wrapper methods pass these indices to 0x639b1198, which logs its r0 index as \"[AIF%d]\" (string 0x63f3ded0): index +0x04 at 0x63a1b3b6 and 0x63a1b536, +0x08 at 0x63a1b352 and 0x63a1b474, +0x0C at 0x63a1b2fa (in 0x63a1b2d0, called from 0x63d709c4). 0x63a1b568 reads +0x000, +0x004, +0x008, +0x010, +0x020 and +0x024 of all three windows for a log (codes 0x070602ee..0x070608ee via 0x63a1c13c); 0x63a1b638 reads the three 4-bit fields of 0xF3811000 +0x000 (0x63d4dfb8 -> 0x639afb20), returns 9 when one equals 2 or 4, then writes 0xF to each (0x63d4dfbc -> 0x639afb4c). The third Phase 0 load of this page (0xF3811828: LDR at 0x639d4a14, literal 0x639d4c38) is a decode artifact: 0x639d4a14 lies in the literal pool whose word 0x639d4a18 the LDR at 0x639d49f0 loads, and the 'literal' is the ADDS at 0x639d4c38 plus the first halfword of the BL at 0x639d4c3a. Not established: what the three channels carry, the meaning of the fields and flag, and the window register meanings. Genuine MMIO page 0xf3811000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "Channel windows of SPICA unit 0 (unit 1 is 0xF3911000; RTTI \"21SpicaEtcDriverWrapper\", E1843, E6004). 0 MOVT #0xF381 sites. 0x63a1b284 stores AIF channel indices 0x35/0x33/0x34 (table 0x63e2374c: windows 0xF3811280, 0xF3811200, 0xF3811300). Bounded Unicorn original-code replay (E6004, zero synthesized callee returns) executes 0x63a1b250, 0x63a1b284, 0x63a1b638 (+0x000 4-bit field check/reset), physical-address mode (+0x60 = +0x64 = 2 -> 0x63d708dc) in 0x63a1be30, and direct aif_drv window writers 0x639afb84/0x639afbd0 on channels 0x33..0x35.",
         "auto": {
           "domain": "2F"
         }
@@ -294,8 +294,8 @@
       {
         "page": "0xf3817000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Second register page of SPICA unit 0 (unit 1 is 0xF3917000), held in SpicaHwAccess+0x30 (RTTI: vtable 0x64500008, typeinfo name 0x63f5da61 \"13SpicaHwAccess\"; see 0xF3810000). 0x63a1b9f4 stores it for unit 0 (LDR 0x63a1ba06, literal 0x63a1ba40, STR 0x63a1ba08). Writers through this+0x30: 0x63a1be30 (r5 = this, called by the BL at 0x63a1a2fa with SpicaControl+0x3C) stores +0x00C := 1 when parameter word +0xF8 is 1 (CMP at 0x63a1bee8, STR at 0x63a1bef0; the B at 0x63a1bef2 then skips the other writes to 0x63a1bf92), and otherwise +0x00C := 0 (0x63a1bef6), bits 13:0 and 29:16 of +0x014 (0x63a1bf18..0x63a1bf68; fixed 0x3C00/0x117 or 0x3C00/0x129 when the parameter pair at +0x58/+0x5C is 0x7C0/0x870 or 0x840/0x870), bits 29:16 of +0x018 (0x63a1bf78), and +0x01C/+0x024/+0x02C from parameter words +0x100/+0x104/+0x108 (0x63a1bf80/0x63a1bf88/0x63a1bf90); 0x63d70bb0 (BL at 0x63a1bfa0 and 0x63d70f7c) packs a parameter block into +0x000, +0x004, +0x008 and the words +0x034..+0x0D0 except +0x094 (0x63d70bc2..0x63d70e2a). The field writes to +0x014 and +0x018 are read-modify-write: the LDRs of +0x014 at 0x63a1bf12, 0x63a1bf1c, 0x63a1bf38, 0x63a1bf42, 0x63a1bf54 and 0x63a1bf60 and of +0x018 at 0x63a1bf72 in 0x63a1be30 read the page through the base held at this+0x30. No other read was found in these two writers. Not established: the page's function and the field meanings. Genuine MMIO page 0xf3817000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "Second register page of SPICA unit 0 (unit 1 is 0xF3917000; SpicaHwAccess+0x30, E1843, E6004). 0 MOVT #0xF381 sites. Writers 0x63a1be30 (+0x00C = 0/1, +0x014/+0x018 14-bit RMWs, +0x01C/+0x024/+0x02C) and 0x63d70bb0 (+0x000..+0x008, +0x034..+0x0D0 except +0x094) replayed end-to-end on unit 0 as original code in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -303,8 +303,8 @@
       {
         "page": "0xf3850000",
         "literal_loads": 14,
-        "state": "LOCATED",
-        "notes": "APL selector 0. 0x6374F904 writes its caller word to +0x000. 0x63751448 performs two 32-bit read-modify-write pairs on each low halfword at +0x200..+0x224. Replayed with synthetic buffer and register values. Physical field meanings remain open. (E0775)",
+        "state": "SPEC_READY",
+        "notes": "APL unit 0 core register page (selector 0; unit 1 is 0xF3950000; 0 MOVT #0xF385 sites; E0775, E6004). Bounded Unicorn 2.1.4 original-code replay (E6004, zero synthesized callee returns) executes 0x6374f904 (+0x000) and all 64 sub-functions in 0x63751294..0x63751ff4 (promoting all 8 2F spans 0x63751296..0x6375160a to SPEC_READY) across selectors 0, 1, 2 and out-of-range 3.",
         "auto": {
           "domain": "2F"
         }
@@ -312,8 +312,8 @@
       {
         "page": "0xf3851000",
         "literal_loads": 13,
-        "state": "LOCATED",
-        "notes": "Open Gate F3851 MMIO (E0728)",
+        "state": "SPEC_READY",
+        "notes": "APL unit 0 parameter/LUT register page (selector 0; unit 1 is 0xF3951000; 0 MOVT #0xF385 sites; E0728, E0775, E6004). Bounded Unicorn 2.1.4 original-code replay (E6004, zero synthesized callee returns) executes all 64 sub-functions in 0x63751294..0x63751ff4 (including paired RMWs 0x63751528..0x637515bc and ARM memcpy 0x63ab8098 table loader 0x63751608 on +0x800/+0x900/+0xA00/+0xB00/+0xF00) across selectors 0..3.",
         "auto": {
           "domain": "2F"
         }
@@ -321,8 +321,8 @@
       {
         "page": "0xf3880000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "Read-back register file (E0618)",
+        "state": "SPEC_READY",
+        "notes": "RC0 (RC0_HV +0x2000, RC0_H +0x3000, RC0_V +0x6000) register group (unit 1 sibling 0xF3980000 = RC2; 0 MOVT #0xF388 sites; E0618, E1843, E6004). Selected at indices 5..7 (and out-of-range default) of 0x63e2ed94 by 0x63a11060, constructed via .rodata descriptors 0x63e2ec78 (RC0_HV -> 0x63a10a20), 0x63e2ec2c (RC0_H -> 0x63a0fc5c) and 0x63e2ecc4 (RC0_V -> 0x63a0fe2c), driven by the shared 18-leaf bank 0x63d6e45a..0x63d6ea18, and dumped by 0x637570ec (DECOMPILED). Replayed as original code in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -330,8 +330,8 @@
       {
         "page": "0xf3881000",
         "literal_loads": 10,
-        "state": "LOCATED",
-        "notes": "Genuine MMIO page 0xf3881000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "AIF channels 25..28 (0x19..0x1C in 0x63e2374c: windows 0xF3881200, 0xF3881300, 0xF3881280, 0xF3881380; 0 MOVT #0xF388 sites; E1843, E2291, E6004). Live-camera diff live-mmio-msc-vs-liveview.jsonl (E2291) confirms Live View transitions at 0xF3881200..0xF388125C (channel 25). Bounded Unicorn original-code replay (E6004, zero synthesized callee returns) executes aif_drv accessors on channels 0x19..0x1C plus direct +0x280..+0x2AC readers 0x636b5b76 and 0x636b5c5a through 0x636c8f34.",
         "auto": {
           "domain": "2F"
         }
@@ -339,8 +339,8 @@
       {
         "page": "0xf388c000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Literal pool word 0x639f02fc (also 0x639f0338, 0x639f0374, 0x639f03e8, 0x639f0494) holds 0xf388c000. The map lists these inside function 0x639f02d0 (size 0x25c), which spans several small push {r3,lr}/pop {r3,pc} routines. In the routine at 0x639f02e8, BL 0x63d669fe (r0=4) at 0x639f02ec precedes LDR r0,[pc,#8] at 0x639f02f0 (pool 0x639f02fc = 0xf388c000), r1=0x50 at 0x639f02f2 and BL 0x639f0250 at 0x639f02f4. In the routine at 0x639f02d0, BL 0x63d66a34 (r0=4) at 0x639f02d4 (a b.w to 0x639f0238, which indexes a table by r0 and returns whether [entry+0xc] is nonzero) is followed by LDR at 0x639f02d8 loading 0xf388c00c from pool 0x639f02e4, r1=4 and BL 0x639f0250 at 0x639f02dc; the bytes after pool 0x639f02e4 decode as junk but the load is real code. In the routine at 0x639f0300, BL 0x63d669fa (r0=4, r1=0xf) at 0x639f0306 precedes LDR at 0x639f030c (pool 0x639f0338 = 0xf388c000), r1=0x50 and BL 0x639f0250 at 0x639f030e. Dump helper 0x639f0250 (map function 0x639f0250) saves r0 (start address) in r7 and r1 (size) in r8, calls 0x63c01d7c(r0 unchanged, r1=0x11, r2=3) at 0x639f025c, which branches (b.w at 0x63c01db6) to 0x635dd834 (indirect blx through [[table]+0x14]+0x304); r6 receives its return value. It then walks r1 as a BYTE count (r4 advances by 4 per word and the loop stops when r4 >= r1), four words per row: each row start calls 0x63ab9ecc with format \"0x%08X:\" (0x63f3d87b) and r3 = row address (r7, +0x10 per row), and each word, read with ldr r3,[r5],#4 from the pointer in r6, is formatted with \" 0x%08X\" (0x63ea3181) and passed to 0x63abaecc(r0=buffer, r1=word text, r2=0x10). So r1=0x50 gives 20 words in 5 rows and r1=4 gives one word. The observed use is a call pattern passing 0x50 bytes (20 words) with start address 0xf388c000 (instance index 4) to the dump helper. The instance index selects entry r0 of the base table at 0x63e2e514 used by the pbl_dce debug handlers (entry 4 = 0xF388C000 at 0x63e2e524; copy at 0x63e2e558), and code reached from the three routines accesses the page directly through that entry: 0x639f0238 (via the thunk 0x63d66a34, BL at 0x639f02d4) reads +0x00C; 0x639f01d4 (via the thunk 0x63d669fa, BL at 0x639f0306 with r1 = 0xF) stores r1 to +0x000 and reads it back; 0x63d669fe (BL at 0x639f02ec) calls 0x639f01fc with r1 = 1 and then 0, which stores that value to +0x01C, +0x020 and +0x010, and reads +0x00C twice through 0x639f0238 in between. The routines at 0x639f02d0, 0x639f02e8 and 0x639f0300 are the handlers of the debug command rows pbl_dce_get_run (0x64555ba0), pbl_dce_stop (0x64555b94) and pbl_dce_clr_int (0x64555b88). Not established: peripheral name or function, field layouts, what the indirect reader at the 0x304 slot returns or whether it reads the page at all (the row addresses may only be printed labels), and where the formatted text goes (no print call inside the helper). Genuine MMIO page 0xf388c000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "pbl_dce unit 4 register page (entry 4 of 0x63e2e514 / 0x63e2e548 = 0xF388C000; 0 MOVT #0xF388 sites; debug handlers pbl_dce_get_run / pbl_dce_stop / pbl_dce_clr_int in 0x639f02d0; E1843, E6004). All 5 pure-MMIO pbl_dce accessors 0x639f0198 (+0x08), 0x639f01c0 (+0x00 read), 0x639f01d4 (+0x00 write), 0x639f01fc (+0x1C/+0x20/+0x10 enable/disable) and 0x639f0238 (+0x0C != 0) replayed end-to-end on unit 4 in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -348,8 +348,8 @@
       {
         "page": "0xf388d000",
         "literal_loads": 3,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Literal pool word 0x639eff8c (also 0x639eff50, 0x639effc8, 0x639f003c, 0x639f00e8) holds 0xf388d000. The map lists these inside function 0x639eff08 (size 0x348), which spans several small routines. LDR r0,[pc,#imm] at 0x639eff44 (#8), 0x639eff60 (#0x28), 0x639effe0 (#0x58), 0x639f0010 (#0x28) and 0x639f0078 (#0x6c) load it with r1=0x50 and the one at 0x639effa2 with r1=4 (set at 0x639effa0), each followed by BL 0x639efe88 (e.g. at 0x639eff48, 0x639eff62, 0x639effa4). The same code loads 0xf388d00c (pool 0x639eff38) and 0xf388d048 (pool 0x639eff20) with r1=4 for BL 0x639efe88. Each dump is preceded by a BL with r0=2 to a thunk in 0x63d669xx; for the thunk at 0x63d669b0 (b.w 0x639efe5c, called at 0x639eff0e with r1=1) the target stores r1 normalised to 0 or 1 at [table[r0]+0x48] when the table entry is nonzero, and at 0x639f0072 an 8-byte stack struct is passed to thunk 0x63d66966 (b.w 0x639efd58, which copies fields of that struct into table[r0]). The sibling dumps in the same code use instances 5 and 10 with 0xf30ad000 and 0xf3442000. Dump helper 0x639efe88 (map function 0x639efe88) saves r0 (start address) in r7 and r1 (size) in r8, calls 0x63c01d7c(r0 unchanged, r1=0x11, r2=3) at 0x639efe94, which branches (b.w at 0x63c01db6) to 0x635dd834 (indirect blx through [[table]+0x14]+0x304); r6 receives its return value. It then walks r1 as a BYTE count (r4 advances by 4 per word and the loop stops when r4 >= r1), four words per row: each row start calls 0x63ab9ecc with format \"0x%08X:\" (0x63f3d87b) and r3 = row address (r7, +0x10 per row), and each word, read with ldr r3,[r5],#4 from the pointer in r6, is formatted with \" 0x%08X\" (0x63ea3181) and passed to 0x63abaecc(r0=buffer, r1=word text, r2=0x10). So r1=0x50 gives 20 words in 5 rows and r1=4 gives one word. The observed use is a call pattern passing 0x50 bytes (20 words) with start address 0xf388d000 (instance index 2) to the dump helper. The instance index selects entry r0 of the base table at 0x63e2e494 used by the pbl_dcd debug handlers (entry 2 = 0xF388D000 at 0x63e2e49c), so the thunk targets access the page directly: 0x639efe5c stores +0x048 (BL 0x63d669b0 at 0x639eff0e), 0x639efd58 stores +0x018..+0x034 from the stack struct (BL 0x63d66966 at 0x639f0072), and 0x639efde0, 0x639efdcc and 0x639efda4 store +0x000, read +0x000 and store +0x008 (through the thunks 0x63d66972, 0x63d6696e and 0x63d6696a, BLs at 0x639eff5a, 0x639eff9c and 0x639effda). Not established: peripheral name or function, field layouts, what the indirect reader at the 0x304 slot returns or whether it reads the page at all (the row addresses may only be printed labels), and where the formatted text goes (no print call inside the helper). Genuine MMIO page 0xf388d000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "pbl_dcd unit 2 register page (entry 2 of 0x63e2e494 / 0x63e2e4d4 = 0xF388D000; 0 MOVT #0xF388 sites; debug handlers in 0x639eff08; E1843, E6003, E6004). All 8 pure-MMIO pbl_dcd accessors 0x639efd0c..0x639efe5c replayed end-to-end on unit 2 in Unicorn with zero synthesized callee returns, confirming +0x48 = 0 on unit 2 (vs 1 on units 10..13) and +0x00/+0x08/+0x0C/+0x10/+0x18..+0x4C R/W contracts (E6003, E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -357,8 +357,8 @@
       {
         "page": "0xf388e000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Literal pool word 0x639f033c (also 0x639f0378, 0x639f03ec, 0x639f0498) holds 0xf388e000. The map lists it inside function 0x639f02d0 (size 0x25c); the load is in the routine at 0x639f0300 (push {r3,lr} to pop {r3,pc}). There BL 0x63d669fa (r0=5, r1=0xf) at 0x639f0316 precedes LDR r0,[pc,#0x1c] at 0x639f031c (pool 0x639f033c = 0xf388e000), r1=0x50 at 0x639f031a and BL 0x639f0250 at 0x639f031e. The neighbouring dumps in that routine use 0xf388c000 at 0x639f030c (r0=4) and 0xf3802000 at 0x639f032a (r0=0xa). Dump helper 0x639f0250 (map function 0x639f0250) saves r0 (start address) in r7 and r1 (size) in r8, calls 0x63c01d7c(r0 unchanged, r1=0x11, r2=3) at 0x639f025c, which branches (b.w at 0x63c01db6) to 0x635dd834 (indirect blx through [[table]+0x14]+0x304); r6 receives its return value. It then walks r1 as a BYTE count (r4 advances by 4 per word and the loop stops when r4 >= r1), four words per row: each row start calls 0x63ab9ecc with format \"0x%08X:\" (0x63f3d87b) and r3 = row address (r7, +0x10 per row), and each word, read with ldr r3,[r5],#4 from the pointer in r6, is formatted with \" 0x%08X\" (0x63ea3181) and passed to 0x63abaecc(r0=buffer, r1=word text, r2=0x10). So r1=0x50 gives 20 words in 5 rows and r1=4 gives one word. The observed use is a call pattern passing 0x50 bytes (20 words) with start address 0xf388e000 (instance index 5) to the dump helper. The instance index selects entry r0 of the base table at 0x63e2e514 used by the pbl_dce debug handlers (entry 5 = 0xF388E000 at 0x63e2e528), so the BL 0x63d669fa (r0 = 5, r1 = 0xF) at 0x639f0316 reaches 0x639f01d4, which stores 0xF to 0xF388E000 +0x000 directly (STR r1,[r2] at 0x639f01e2) and reads it back (LDR at 0x639f01e6). Not established: peripheral name or function, field layouts, what the indirect reader at the 0x304 slot returns or whether it reads the page at all (the row addresses may only be printed labels), and where the formatted text goes (no print call inside the helper). Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
+        "state": "SPEC_READY",
+        "notes": "pbl_dce unit 5 register page (entry 5 of 0x63e2e514 / 0x63e2e548 = 0xF388E000; 0 MOVT #0xF388 sites; debug handler 0x639f0300 in 0x639f02d0; E1843, E6004). All 5 pure-MMIO pbl_dce accessors 0x639f0198 (+0x08), 0x639f01c0 (+0x00 read), 0x639f01d4 (+0x00 write), 0x639f01fc (+0x1C/+0x20/+0x10 enable/disable) and 0x639f0238 (+0x0C != 0) replayed end-to-end on unit 5 in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -366,8 +366,8 @@
       {
         "page": "0xf3900000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Unit 1 of the five-channel layout described for 0xF3800000. Status read: 0x63a20b54 loads 0xF3900000 (LDR 0x63a20b5a, literal 0x63a20b9c), reads +0x008 and returns bit 4*r0 for r0 = 0..4 through the TBB at 0x63a20b64 (0 otherwise); its only caller is the BL at 0x63d72338 (r0 = 4) in 0x63d722f8. Channel records 0x46..0x4A of the 12-byte channel table at 0x63e2374c (pointer in GOT slot 0x645ab0bc = 0x645a21e4 + 0x8ed8, loaded e.g. by LDR 0x639afb22 / ADD 0x639afb24 / LDR 0x639afb26) are {word0 0xF3900000, word1 0xF3900200 + 0x80*n, byte 8 flag, byte 9 n} for n = 0..4 (record 0x46 at 0x63e23a94), served by the same accessors (0x639afb20 field read of +0x000, 0x639afb4c field write of +0x000, 0x639afad8 field read-modify-write of +0x008; 0x639b1198 logs the index as \"[AIF%d]\", string 0x63f3ded0). 0x63d722f8 (0x63d722f9 is word 0 of the record {0x63d722f9, 1, 0x4f, 0} at 0x64504310) writes 0xF to the fields of records 0x46..0x48 and 0xE to 0x49..0x4A, reads field 0x49, then calls 0x63a20b54(4). The data array 0x64556634 (GOT slot 0x645aaf70, offset 0x8d8c) lists the windows 0xF3900200..0xF3900400; 0x63a20a34, 0x63a20a78 and 0x63a20abc select it for r1 = 1 and read window +0x000. Not established: the block's identity, the meaning of the fields and the flag byte, what 0x4f selects, and when 0x63d722f8 runs. Not an MMIO page: verified in E1843 as non-MMIO constant or Phase-0 literal-pool/Thumb-bl.w scanner false positive.",
+        "state": "SPEC_READY",
+        "notes": "Unit 1 of the five-channel AIF register layout (unit 0 is 0xF3800000; 0 MOVT #0xF390 sites; E1843, E6004). Status read 0x63a20b54 reads +0x008 and returns bit 4*r0 for r0 = 0..4. Channel records 0x46..0x4A of 0x63e2374c are {0xF3900000, 0xF3900200 + 0x80*n, flag, n} for n = 0..4, served by aif_drv 0x639afad8..0x639afbd0; 0x63d722f8 writes 0xF to 0x46..0x48 and 0xE to 0x49..0x4A (leaving +0x000 = 0xE0000), reads 0x49 and calls 0x63a20b54(4); window readers 0x63a20a34/0x63a20a78/0x63a20abc index 0x64556634 -> 0x63e2f6d4. Replayed end-to-end as original code in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -375,8 +375,8 @@
       {
         "page": "0xf3901000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Two-unit register block: leaf setters at 0x63a1fb88..0x63a20a30 take a unit index (r1 with a config struct in r0, or r0 alone) and write 0xF3801000/0xF3801100 for unit 0 or 0xF3901000/0xF3901100 for unit 1; any other index skips the store (e.g. 0x63a1fc4a..0x63a1fc50). This page is unit 1, same offsets as 0xF3801000. Only writes were found: +0x000/+0x004 bit fields packed from the struct (0x63a1ffe8, stores 0x63a201d2/0x63a201d6) and +0x000 := 0x40000 (0x63a20938); +0x008..+0x01C (0x63a203cc); +0x020..+0x030 (0x63a20290); +0x034..+0x03C (0x63a20544); +0x040..+0x04C (0x63a20604); +0x050 (0x63a206dc); +0x058..+0x064 (0x63a20734); +0x06C (0x63a207d0); +0x070 (0x63a20848); +0x074/+0x078/+0x07C (0x63a201e4) and +0x074 := 1, +0x07C := 0x13000000 (0x63a20964); +0x080 through the RAM shadow 0x64396f44: bits 2:0, 6:4, 10:8, 14:12, 18:16, 21:20 (0x63a1fb88, store 0x63a1fc28), bits 25:24 (0x63a1fc44) and := 0x110001 (0x63a2099c); +0x088 (0x63a208ac); +0x100 through the RAM shadow 0x64396f4c: whole word (0x63a1fc98, store 0x63a1fd80), single bits 5, 6, 8..10, 12..20 and 28 (0x63a1fda0) and bits 4:0 (0x63a1ff10) read-modify-written from the shadow, and := 0x10100169 (0x63a209ec, store 0x63a20a10); +0x118 bit 0 (0x63a1ffb8). Callers: 0x63d71ef6 applies a config struct through the +0x000..+0x07C setters for the index in r1; 0x63d71f5e adds the +0x080 and +0x100 struct setters (0x63a1fb88, 0x63a1fc98); 0x63d71f80 calls the four constant setters with that index, then 0x63a207d0 and 0x63a208ac. Not established: the block's identity, field meanings, and when these callers run. Genuine MMIO page 0xf3901000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "Unit 1 of the two-unit config block (unit 0 is 0xF3801000; 0 MOVT #0xF390 sites; E1843, E6004). Leaf setters 0x63a1fb88..0x63a20a30 write +0x000..+0x088 (RAM shadow 0x64396f44 for +0x080) and +0x100/+0x118 (RAM shadow 0x64396f4c for +0x100) for unit 1. All 21 setters and callers 0x63d71ef6, 0x63d71f5e, 0x63d71f80 replayed end-to-end on unit 1 as original code in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -384,8 +384,8 @@
       {
         "page": "0xf3910000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Main register page of SPICA unit 1, the same SpicaHwAccess layout as 0xF3810000 (RTTI: vtable 0x64500008, typeinfo 0x64556584, name 0x63f5da61 \"13SpicaHwAccess\"). 0x63d7095e calls 0x63d7068e with r1 = 1 on the second SpicaControl object, at SpicaFactory+0xC0 (B.W 0x63d70976), which calls 0x63a1b9f4 on SpicaControl+0x3C; for unit 1 0x63a1b9f4 stores 0xF3910000 (LDR 0x63a1ba12, literal 0x63a1ba44, STR 0x63a1ba14) to this+0x2C and 0xF3917000 to this+0x30, with 0x1F at +0x34 and 0x28 at +0x38. The methods listed for 0xF3810000 then address this page through this+0x2C with the same offsets: e.g. 0x63a1ba50 (+0x000 := 0xF, +0x008 := 0xFF, +0x014, +0x018, +0x020, +0x028, +0x078, +0x0B0, +0x0B8, +0x0BC), 0x63a1bd70 (+0x010 read, written back to +0x014), 0x63d70b8a (+0x004, +0x00C, +0x020), 0x63a1bba8 (+0x024, +0x028, +0x034, +0x200..+0x27C), 0x63a1bcec (+0x040..+0x070), 0x63d709c4 (+0x038, +0x100..+0x148). Not established: what the SPICA block computes, the register meanings, and when each unit is used. Genuine MMIO page 0xf3910000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "Main register page of SPICA unit 1 (2D Q11 cubic bivariate polynomial engine; unit 0 is 0xF3810000; RTTI \"13SpicaHwAccess\", E1843, E6004). 0 MOVT #0xF391 sites. 0x63a1b9f4 stores 0xF3910000 at this+0x2C, 0xF3917000 at +0x30, pbl_clkctl index 0x1F at +0x34 and SYSV slot 0x28 at +0x38. All SpicaHwAccess methods (0x63a1ba50 modes 0..3, 0x63a1bba8, 0x63a1bc7c, 0x63a1bcec, 0x63a1bd70, 0x63a1bddc, 0x63a1be30, 0x63d709c4 Q11 cubic monomials +0x100..+0x148, 0x63d70b4c, 0x63d70b8a) replayed on unit 1 as original code in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -393,8 +393,8 @@
       {
         "page": "0xf3911000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Channel windows of SPICA unit 1, the same layout as 0xF3811000. For unit 1, 0x63a1b284 (tail-called by the SpicaHwAccess init 0x63a1b9f4 with r0 = this+4, the SpicaEtcDriverWrapper member; RTTI name 0x63f5da3a \"21SpicaEtcDriverWrapper\") stores +0x04 := 0x38, +0x08 := 0x36, +0x0C := 0x37, +0x1C := 0xF3911280 (LDR 0x63a1b2b2, literal 0x63a1b2c8), +0x20 := 0xF3911200 (SUBS #0x80 at 0x63a1b2b6) and +0x24 := 0xF3911300 (LDR 0x63a1b2ba, literal 0x63a1b2cc). The indices are records of the 12-byte channel table at 0x63e2374c (pointer in GOT slot 0x645ab0bc = 0x645a21e4 + 0x8ed8, loaded e.g. by LDR 0x639afb22 / ADD 0x639afb24 / LDR 0x639afb26): 0x36 = {0xF3911000, 0xF3911200, flag 0, field 0} at 0x63e239d4, 0x37 = {0xF3911000, 0xF3911300, flag 0, field 2}, 0x38 = {0xF3911000, 0xF3911280, flag 1, field 1}. The wrapper methods listed for 0xF3811000 use them the same way: calls to 0x639b1198 (\"[AIF%d]\", string 0x63f3ded0), the register dump 0x63a1b568 (window words +0x000..+0x024) and the field check/reset 0x63a1b638 on 0xF3911000 +0x000. Not established: what the three channels carry, the meaning of the fields and flag, and the window register meanings. Genuine MMIO page 0xf3911000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "Channel windows of SPICA unit 1 (unit 0 is 0xF3811000; RTTI \"21SpicaEtcDriverWrapper\", E1843, E6004). 0 MOVT #0xF391 sites. 0x63a1b284 stores AIF channel indices 0x38/0x36/0x37 (table 0x63e2374c: windows 0xF3911280, 0xF3911200, 0xF3911300). 0x63a1b250, 0x63a1b284, 0x63a1b638, physical-address mode (+0x60 = +0x64 = 2 -> 0x63d708dc) in 0x63a1be30, and direct aif_drv window writers 0x639afb84/0x639afbd0 on channels 0x36..0x38 replayed on unit 1 as original code in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -402,8 +402,8 @@
       {
         "page": "0xf3917000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Second register page of SPICA unit 1, the same layout as 0xF3817000. For unit 1 the SpicaHwAccess init 0x63a1b9f4 (RTTI name 0x63f5da61 \"13SpicaHwAccess\"; reached from 0x63d7095e through B.W 0x63d70976 with r1 = 1) stores 0xF3917000 to this+0x30 (LDR 0x63a1ba16, literal 0x63a1ba48, STR 0x63a1ba18). The writers listed for 0xF3817000 then address this page through this+0x30: 0x63a1be30 (+0x00C, +0x014 bits 13:0 and 29:16, +0x018 bits 29:16, +0x01C, +0x024, +0x02C) and 0x63d70bb0 (+0x000, +0x004, +0x008, +0x034..+0x0D0 except +0x094). The field writes of 0x63a1be30 to +0x014 and +0x018 are read-modify-write (the same LDRs at 0x63a1bf12..0x63a1bf72 through this+0x30), so those two registers are read. No other read was found in these two writers. Not established: the page's function and the field meanings. Genuine MMIO page 0xf3917000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "Second register page of SPICA unit 1 (unit 0 is 0xF3817000; SpicaHwAccess+0x30, E1843, E6004). 0 MOVT #0xF391 sites. Writers 0x63a1be30 (+0x00C, +0x014/+0x018 14-bit RMWs, +0x01C/+0x024/+0x02C) and 0x63d70bb0 (+0x000..+0x008, +0x034..+0x0D0 except +0x094) replayed end-to-end on unit 1 as original code in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -411,8 +411,8 @@
       {
         "page": "0xf3950000",
         "literal_loads": 10,
-        "state": "LOCATED",
-        "notes": "APL selector 1. 0x6374F904 writes its caller word to +0x000. 0x63751448 performs two 32-bit read-modify-write pairs on each low halfword at +0x200..+0x224. Replayed with synthetic buffer and register values. Physical field meanings remain open. (E0775)",
+        "state": "SPEC_READY",
+        "notes": "APL unit 1 core register page (selector 1; unit 0 is 0xF3850000; 0 MOVT #0xF395 sites; E0775, E6004). Bounded Unicorn 2.1.4 original-code replay (E6004, zero synthesized callee returns) executes 0x6374f904 (+0x000) and all 64 sub-functions in 0x63751294..0x63751ff4 across selector 1.",
         "auto": {
           "domain": "2F"
         }
@@ -420,8 +420,8 @@
       {
         "page": "0xf3951000",
         "literal_loads": 10,
-        "state": "LOCATED",
-        "notes": "APL selector 1. 0x63751528 performs paired 32-bit read-modify-writes at +0x000..+0x024. 0x63751608 uses the original ARM copy helper for +0x800/+0x900/+0xA00/+0xB00/+0xF00. Replayed for aligned fixture inputs. Physical field meanings remain open. (E0775)",
+        "state": "SPEC_READY",
+        "notes": "APL unit 1 parameter/LUT register page (selector 1; unit 0 is 0xF3851000; 0 MOVT #0xF395 sites; E0775, E6004). Bounded Unicorn 2.1.4 original-code replay (E6004, zero synthesized callee returns) executes all 64 sub-functions in 0x63751294..0x63751ff4 (including paired RMWs 0x63751528..0x637515bc and ARM memcpy 0x63ab8098 table loader 0x63751608 on +0x800/+0x900/+0xA00/+0xB00/+0xF00) across selector 1.",
         "auto": {
           "domain": "2F"
         }
@@ -429,8 +429,8 @@
       {
         "page": "0xf3980000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Function 0x637570ec (180 bytes) is a read-only register dump loop over two instances. LDR at 0x637570f2 loads r3 = 0xf3880000 from literal 0x6375718c; LDR at 0x637570f6 loads r5 = 0xf3980000 from literal 0x63757190; CMP r4,#0 / IT EQ / MOVEQ r5,r3 at 0x637570f8-0x637570fc selects 0xf3880000 on the first pass and 0xf3980000 on the second (loop ends at CMP r4,#2 at 0x63757184). The base is then read at +0x2000, +0x3000 and +0x6000 (e.g. ADD.W r1,r5,#0x2000 at 0x63757100, LDR r2,[r1] at 0x63757104, LDR r3,[r1,#8] then LSRS r3,r3,#0x18, plus +0x28 and +0x2c; the RC_HV and RC_H blocks also read +0x20a0/+0x20a8 and +0x30a0/+0x30a8 via ADD.W r1,r5,#0x2080 / #0x3080 at 0x6375710e / 0x6375713a, and RC_V reads +0x60a0/+0x60a8 at 0x63757166/0x6375716c). Each block calls the print helper 0x6393ff0c (BL at 0x63757128, 0x63757158, 0x63757180) with the format strings at 0x63ee951f \"FW: RC%d_HV strt:%d,status:%d,in:%08x,out:%08x,in_cnt:%08x,out_cnt:%08x\", 0x63ee9567 \"FW: RC%d_H  strt:%d,status:%d,in:%08x,out:%08x,in_cnt:%08x,out_cnt:%08x\" and 0x63ee95af \"FW: RC%d_V  strt:%d,status:%d,in:%08x,out:%08x,in_cnt:%08x,out_cnt:%08x\", so offsets +0x2000, +0x3000 and +0x6000 correspond to the RC_HV, RC_H and RC_V blocks of this register group; the %d argument is 0 on the first pass and 2 on the second (r6 = r4<<1 at 0x637570f4). The literal 0xf3980000 also appears as a data word at 0x63e2ea84, 0x63e2eb58 and other addresses in a data table, which were not decoded. Not established: what the RC blocks are functionally, the exact mapping of each printed argument to a register field (only the load order was read), the callers of 0x63cbc56c (0x637570ec is reached by the tail branch B.W 0x637570ec at 0x63cbc582 in Phase 0 function 0x63cbc56c, which Phase 0 calls by BL at 0x638dba8c from 0x638dba52; no Phase 0 call edge, other BL/B.W, data word or PIC pair targets 0x637570ec in whole-image scans), and whether the 0xf3880000/0xf3980000 pair are two instances of the same peripheral. Genuine MMIO page 0xf3980000 verified in real Thumb code (0x63a1b210..0x63a1fb54 / 0x639eff08..0x639f02d0 / 0x636b5b76 / 0x637570ec). (E1843)",
+        "state": "SPEC_READY",
+        "notes": "RC2 (RC2_HV +0x2000, RC2_H +0x3000, RC2_V +0x6000) register group (unit 0 sibling 0xF3880000 = RC0; 0 MOVT #0xF398 sites; E1843, E6004). Selected at indices 8..10 of 0x63e2ed94 by 0x63a11060, constructed via .rodata descriptors 0x63e2eba4 (RC2_HV -> 0x63a10a20), 0x63e2ea84 (RC2_H -> 0x63a0fc5c) and 0x63e2eb58 (RC2_V -> 0x63a0fe2c), driven by the shared 18-leaf bank 0x63d6e45a..0x63d6ea18, and dumped by 0x637570ec (DECOMPILED). Replayed as original code in Unicorn with zero synthesized callee returns (E6004).",
         "auto": {
           "domain": "2F"
         }
@@ -440,10 +440,10 @@
   },
   "functions": {
     "total": 94,
-    "unmapped": 90,
+    "unmapped": 76,
     "located": 1,
-    "decompiled": 3,
-    "spec_ready": 0,
+    "decompiled": 4,
+    "spec_ready": 13,
     "entry_points": [
       "0x6375160a",
       "0x63a5bdac",

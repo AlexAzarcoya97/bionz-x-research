@@ -3060,7 +3060,8 @@
         "C7006",
         "C7007",
         "C7008",
-        "C7009"
+        "C7009",
+        "C6004"
       ],
       "inactive_claims": [
         "R06",
@@ -11078,6 +11079,13 @@
         "id": "C17",
         "file": "0526-qemu-a6400-sio-gpio-adc-and-submicro-link-buffers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
+        "file": "0526-qemu-a6400-sio-gpio-adc-and-submicro-link-buffers.md",
+        "status": "verified-offline"
       }
     ],
     "E0527": [
@@ -12078,6 +12086,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C11",
+        "file": "0618-f388-readback-contributor-boot-score.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
         "file": "0618-f388-readback-contributor-boot-score.md",
         "status": "verified-offline"
       }
@@ -13233,6 +13248,13 @@
         "id": "C20",
         "file": "0728-a6400-open-gate-f3851-mmio-live.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
+        "file": "0728-a6400-open-gate-f3851-mmio-live.md",
+        "status": "verified-offline"
       }
     ],
     "E0739": [
@@ -13516,6 +13538,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7004",
+        "file": "0775-avcam-camcore-sgc-mif-apl-accesses.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
         "file": "0775-avcam-camcore-sgc-mif-apl-accesses.md",
         "status": "verified-offline"
       }
@@ -14511,6 +14540,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6003",
+        "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
         "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
         "status": "verified-offline"
       }
@@ -20616,6 +20652,13 @@
         "id": "C6003",
         "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
       }
     ],
     "E2295": [
@@ -22145,6 +22188,22 @@
         "kind": "claim",
         "id": "C6003",
         "file": "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
+        "file": "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6004": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6004",
+        "file": "6004-avcam-2f-all-22-mmio-pages-original-replay.md",
         "status": "verified-offline"
       }
     ],
@@ -28151,6 +28210,9 @@
       "qemu-a6400"
     ],
     "6003-avcam-2e-sugi-clk-sysv-vph-dcd-dst-mmio-replay.md": [
+      "qemu-a6400"
+    ],
+    "6004-avcam-2f-all-22-mmio-pages-original-replay.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
