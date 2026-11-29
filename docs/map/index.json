@@ -980,7 +980,8 @@
         "C419",
         "C441",
         "C443",
-        "C448"
+        "C448",
+        "C451"
       ],
       "inactive_claims": []
     },
@@ -2932,7 +2933,8 @@
         "C561",
         "C562",
         "C563",
-        "C564"
+        "C564",
+        "C565"
       ],
       "inactive_claims": [
         "R06",
@@ -20666,6 +20668,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2334": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C451",
+        "file": "2334-avcam-cap-coring-remaining-source-calibrations.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C565",
+        "file": "2334-avcam-cap-coring-remaining-source-calibrations.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -26166,6 +26184,10 @@
       "qemu-a6400"
     ],
     "2333-avcam-optical-peak-source-priority-and-history-lanes.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2334-avcam-cap-coring-remaining-source-calibrations.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

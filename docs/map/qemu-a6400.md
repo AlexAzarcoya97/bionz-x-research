@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 682 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 683 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -699,6 +699,7 @@ Current knowledge:
 - **C562** `OFFLINE` The original YC CAP coring routes select source calibration fields and apply the documented local interpolation and adjustment. ([E2331](../evidence/2331-avcam-cap-coring-source-calibration-branches.md))
 - **C563** `OFFLINE` The shared split-image routine prepares a private strip work record under an exact full-word selector and verifies the separate native quiet returns. ([E2332](../evidence/2332-avcam-shared-split-image-strip-work-record.md))
 - **C564** `OFFLINE` The optical fit routines verify source priority, selection of history lanes and the documented numerical peak cases. ([E2333](../evidence/2333-avcam-optical-peak-source-priority-and-history-lanes.md))
+- **C565** `OFFLINE` The original CAP coring routine completes the remaining ordinary source calibration routes and publishes their verified local numerical outputs. ([E2334](../evidence/2334-avcam-cap-coring-remaining-source-calibrations.md))
 
 Do not rely on:
 
@@ -733,7 +734,7 @@ Do not rely on:
 - ~~With the powered a7 III frames the boot reaches ModeNtfy, logs OFF Err, keeps the YUV layer off and goes quiet; what the application waits for before it turns on the view is not known (first check: whether the CPU sends sub-micro slot A, which on the ILCE-7C needed evsel frame events).~~ **C918** `RETRACTED` ([E0792](../evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)); see C919: With the powered a7 III frames the firmware draws the stock first-boot Language screen on the OSD (VPH channel 53, 640x480 RGBA4444 buffers at PA 0x22A80000 and 0x22B16000) and waits for a key; without frames the same buffers stay transparent. SIO channel 3 carries CPU slot A (0x21), 0x61 and 0x31 frames, all answered by the replay. *Note: E0793: after ModeNtfy the stock first-boot Language screen is on the OSD and the application waits for a key; the CPU does send slot A.*
 - ~~The first-boot wizard after the Language screen (privacy notice, area, date and time) has not been completed in QEMU, so the a7 III shooting screen and its live-view (YUV) path are not yet reached.~~ **C921** `RETRACTED` ([E0793](../evidence/0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md)); see C922: With the powered a7 III frames and REAR_CONTROLS=1, HMP sendkey completes the stock first-boot wizard (Language, Privacy Notice, Set Area/Date/Time, Area Setting, Date/Time Setup and editor, a PlayMemories screen, a 'latest software version' notice reading Ver. 0.00) to the shooting screen (P, NO CARD, SteadyShot OFF) in 6/6 boots; left/right, MENU (opens Quality/Image Size1) and PLAY ('No memory card inserted. Slot 1') work, a 1 s hold auto-repeats on value screens, and settings do not persist across boots (fresh overlay). VPH channel 51 (YUV) stays unprogrammed on the shooting screen. *Note: E0794: HMP sendkey completes the stock wizard to the P shooting screen in 6/6 boots.*
 
-## Record index (682 files)
+## Record index (683 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1403,6 +1404,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2331](../evidence/2331-avcam-cap-coring-source-calibration-branches.md) |  | CAP coring source calibration branches |  | E2326 verifies ordinary mode five at the exact 2,004-byte S9R `ModulateCoringCAP` start `0x6399ded8`. This evidence separately enters CAP in modes three, four and six and repeats the same fixtures from the true `CalcCori / Save both Python fences under `PACKET`. Run from the repository root with assertions enabled, Capstone, Unicorn 2.1.4 and the corrected 58,144-function SQLite index. Both independent ILCE-6400 2.00 ORIL extractions have  |
 | [E2332](../evidence/2332-avcam-shared-split-image-strip-work-record.md) |  | Shared split-image strip work record |  | corrected 58,144-row index. Both independently extracted packaged |
 | [E2333](../evidence/2333-avcam-optical-peak-source-priority-and-history-lanes.md) |  | Optical peak-source priority and history lane selection |  | Save the two Python fences under `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function index. Both stock ILCE-6400 v2.00 extractions contain the |
+| [E2334](../evidence/2334-avcam-cap-coring-remaining-source-calibrations.md) |  | CAP coring remaining source calibrations |  | Save the two Python fences under `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Both independently extracted stock ILCE-6400  |
 | [E2701](../evidence/2701-avcam-sysv-ccnr-cmp-fill-replays.md) | 2026-11-29 | Sysv timing block, CCNR timeout report and cmp_fill result report |  |  |
 | [E2702](../evidence/2702-avcam-panorama-callback-full-replay.md) | 2026-11-29 | Panorama completion callbacks replayed from entry to return |  |  |
 | [E2703](../evidence/2703-avcam-memarea-debug-print-and-codec-diag-wrappers.md) | 2026-11-29 | MemAreaMSDebug YC/MiniRAW print functions and the CODEC_DIAG wrappers |  |  |

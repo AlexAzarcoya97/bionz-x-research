@@ -670,6 +670,7 @@ records = [
   "E2331",
   "E2332",
   "E2333",
+  "E2334",
 ]
 
 [[entity]]
@@ -4758,6 +4759,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The optical fit routines verify source priority, selection of history lanes and the documented numerical peak cases."
 evidence = ["E2333"]
+
+[[claim]]
+id = "C565"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original CAP coring routine completes the remaining ordinary source calibration routes and publishes their verified local numerical outputs."
+evidence = ["E2334"]
 
 [[frontier]]
 id = "F01"

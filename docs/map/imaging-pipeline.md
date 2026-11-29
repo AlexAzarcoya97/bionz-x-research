@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 399 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 400 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -282,6 +282,7 @@ Current knowledge:
 - **C441** `OFFLINE` The YC SYNC coring routine sums four calibrated interpolations per lane. In both tested modes it stores the low halfword of each sum and returns the full second sum. ([E2324](../evidence/2324-avcam-yc-sync-coring-calibration-outputs.md))
 - **C443** `OFFLINE` The original CAP coring mode-five path combines calibrated halfword interpolations, then the original caller clamps the published outputs. ([E2326](../evidence/2326-avcam-yc-cap-coring-and-output-clamps.md))
 - **C448** `OFFLINE` The original YC CAP coring routes select source calibration fields and apply the documented local interpolation and adjustment. ([E2331](../evidence/2331-avcam-cap-coring-source-calibration-branches.md))
+- **C451** `OFFLINE` The original CAP coring routine completes the remaining ordinary source calibration routes and publishes their verified local numerical outputs. ([E2334](../evidence/2334-avcam-cap-coring-remaining-source-calibrations.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -703,7 +704,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths)
 
-## Record index (399 files)
+## Record index (400 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1107,4 +1108,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2331](../evidence/2331-avcam-cap-coring-source-calibration-branches.md) |  | CAP coring source calibration branches |  | E2326 verifies ordinary mode five at the exact 2,004-byte S9R `ModulateCoringCAP` start `0x6399ded8`. This evidence separately enters CAP in modes three, four and six and repeats the same fixtures from the true `CalcCori / Save both Python fences under `PACKET`. Run from the repository root with assertions enabled, Capstone, Unicorn 2.1.4 and the corrected 58,144-function SQLite index. Both independent ILCE-6400 2.00 ORIL extractions have  |
 | [E2332](../evidence/2332-avcam-shared-split-image-strip-work-record.md) |  | Shared split-image strip work record |  | corrected 58,144-row index. Both independently extracted packaged |
 | [E2333](../evidence/2333-avcam-optical-peak-source-priority-and-history-lanes.md) |  | Optical peak-source priority and history lane selection |  | Save the two Python fences under `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function index. Both stock ILCE-6400 v2.00 extractions contain the |
+| [E2334](../evidence/2334-avcam-cap-coring-remaining-source-calibrations.md) |  | CAP coring remaining source calibrations |  | Save the two Python fences under `PACKET`. Run from the repository root with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Both independently extracted stock ILCE-6400  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
