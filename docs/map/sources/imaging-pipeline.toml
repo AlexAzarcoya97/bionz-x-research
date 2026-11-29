@@ -133,6 +133,8 @@ records = [
   "E1959",
   "E1960",
   "E1961",
+  "E1972",
+  "E1973",
 ]
 
 [[entity]]
@@ -951,6 +953,18 @@ entities = ["img.fc-region-geometry"]
 status = "verified-offline"
 text = "On bounded positive extents the original FRC leaf accepts a positive intersection when its area strictly exceeds the integer quarter-area of either input rectangle. The replay covers all three native returns."
 evidence = ["E1961"]
+id = "C99"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Two original EC numeric routines implement a table-based log adjustment and a five-limit reduction. Prepared record replays verify their native returns and ordered stores."
+evidence = ["E1972"]
+
+[[claim]]
+id = "C100"
+entities = ["img.fc-attributes"]
+status = "verified-offline"
+text = "Original report calls establish the initialization and no-detected-body formats. The latter follows a full-word equality check. All four indexed formats have original call-site evidence. The upstream state producer remains open."
+evidence = ["E1973"]
 
 [[frontier]]
 id = "F01"

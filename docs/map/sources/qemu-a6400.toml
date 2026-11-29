@@ -300,6 +300,10 @@ records = [
   "E1959",
   "E1960",
   "E1961",
+  "E1970",
+  "E1971",
+  "E1972",
+  "E1973",
 ]
 
 [[entity]]
@@ -1881,6 +1885,32 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On bounded positive extents the original FRC leaf accepts a positive intersection when its area strictly exceeds the integer quarter-area of either input rectangle. The replay covers all three native returns."
 evidence = ["E1961"]
+id = "C192"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The aperture presenter rechecks stable lens state after the native ratio calculation. On the returning class-5 stock-label path it clears both previously written halfwords. The class-4 path preserves its calculated fields. Alternate formatter paths stop at the call."
+evidence = ["E1970"]
+
+[[claim]]
+id = "C193"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original lens helper returns a gated 16-bit sum and conditionally clears its low five bits. Its caller prepares four presentation fields and converts a selected byte. The packaged 256-byte lookup window is zero throughout."
+evidence = ["E1971"]
+
+[[claim]]
+id = "C194"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original EC numeric routines implement a table-based log adjustment and a five-limit reduction. Prepared record replays verify their native returns and ordered stores."
+evidence = ["E1972"]
+
+[[claim]]
+id = "C195"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original report calls establish the initialization and no-detected-body formats. The latter follows a full-word equality check. All four indexed formats have original call-site evidence. The upstream state producer remains open."
+evidence = ["E1973"]
 
 [[frontier]]
 id = "F01"
