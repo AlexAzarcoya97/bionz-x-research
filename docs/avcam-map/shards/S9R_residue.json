@@ -7565,7 +7565,7 @@
         "page": "0xf2d54000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf2d54640 is the little-endian word at 0x63684f60, which is instruction bytes: decoded from the function start 0x63684ee8 (PUSH.W), MOV r0,r8 at 0x63684f60 (halfword 0x4640) and the first halfword 0xf2d5 of the BL at 0x63684f62 (to 0x63d5ad58) make up the word. The same bytes occur at 0x63684eae (MOV r0,r8 before the BL at 0x63684eb0 to 0x63d5ad58, decoded from function start 0x63684e1c) and at 0x636857ee (MOV r0,r8 before the BL at 0x636857f0 to 0x63d5ad58, decoded from function start 0x636857a0); no aligned LDR can load the latter two. The only LDR found that resolves to 0x63684f60 is at 0x63684ecc (LDR r0,[pc,#0x90], pc 0x63684ed0 + 0x90 = 0x63684f60), and it is a decode artifact: it follows POP.W {r4,r5,r6,r7,r8,pc} at 0x63684ec8 (function 0x63684e1c, Phase 0 size 204, ends 0x63684ee8) and is followed by MOVS r0,r1 / BLXNS ip at 0x63684ece/0x63684ed0, i.e. a literal-pool word decoded as code. So the literal is not shown to be loaded as an address. The search was a halfword-step raw decode over the 0x1100 bytes before the target word for T1 LDR-literal and T2 LDR.W-literal encodings whose target equals that word; no other match found by that method. Not established: what the word 0xf2d54640 is for the artifact LDR, and whether any code reaches an address in this page by another route (no exhaustive scan).",
         "auto": {
           "domain": "9R"
         }
@@ -7843,8 +7843,8 @@
       {
         "page": "0xf4001000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Literal word 0xf4001000 is at pool address 0x639d363c (first of the pool words 0xf4001000, 0xf4006000, 0xf4005000, 0xf4004000, 0xf4004100 at 0x639d363c..0x639d364c) and is loaded by LDR r6,[pc,#0x44] at 0x639d35f4 in the routine that starts at 0x639d35ec (LDR r3 before the PUSH at 0x639d35ee, the Phase 0 entry 0x639d35ee). The routine never dereferences r6 (the register holding 0xf4001000) as an address. STR r6,[r5] at 0x639d3604 stores the value 0xf4001000 into the global at 0x644d1a34, reached by PIC base r3 = 0x639d35f4 + 0xbcebf0 (literal at 0x639d3650) = 0x645a21e4, LDR r5,[pc,#0x54] at 0x639d3600 (literal 0x90c at 0x639d3658), LDR r5,[r3,r5] at 0x639d3602 (slot 0x645a2af0 holds 0x644d1a34). Sibling stores in the same routine put the immediate 0xf4000000 (MOV.W r4,#-0xc000000 at 0x639d35fa, STR at 0x639d35fe) into global 0x644d1a40 (slot 0x645a8d94), and the other pool words into further globals. STR.W r0,[r4,#0x84], STR.W r0,[r4,#0x88] and STR.W r1,[r4,#0x90] at 0x639d362a/0x639d362e/0x639d3632 use r4 = 0xf4000000 (set at 0x639d35fa) as a base, so those are offsets in the 0xf4000000 page, not the 0xf4001000 page. The routine also loads the pool word 0xf4005000 (0x639d3644) into r5 at 0x639d360a and dereferences it with STR r2,[r5] at 0x639d3636; that is the 0xf4005000 page, not this one. The only call edge to 0x639d35ec in the Phase 0 call_edge table is the BL at 0x639d28a8 (in function 0x639d2848); the BL at 0x639d28ac then calls 0x639d36a4, which loads a global through the same PIC base (slot offset 0x6bb0 from literal 0x639d36b8, slot 0x645a8d94, i.e. global 0x644d1a40, the 0xf4000000 one) and does LDR.W r0,[r3,#0x80] at 0x639d36ae, so that read is on the 0xf4000000 page, not on global 0x644d1a34. Not established: what block lives at 0xf4001000, which code (if any) dereferences global 0x644d1a34 (a whole-image 4-byte scan, at any alignment, for the data word 0x644d1a34 found only the slot at 0x645a2af0; MOVW/MOVT or other address-forming code was not scanned), register meanings, the argument values passed at 0x639d28a8, and whether other code reaches the page by another route (no exhaustive scan).",
         "auto": {
           "domain": "9R"
         }
@@ -8159,7 +8159,7 @@
         "page": "0xf465f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf465f058 is the little-endian word at 0x638cd8f0, which is a real instruction: decoded from the function start 0x638cd8e8 (PUSH.W {r4,r5,r6,r7,r8,lr}; SUB sp,#0xc8 at 0x638cd8ec; MOV r6,r0 at 0x638cd8ee), the 4-byte BL at 0x638cd8f0 to 0x63d261be has bytes 58 f0 65 f4. The only LDR found that resolves to 0x638cd8f0 is at 0x638cd4fc (LDR r1,[pc,#0x3f0], pc 0x638cd500 + 0x3f0 = 0x638cd8f0) in function 0x638cd218 (Phase 0 size 768, ends 0x638cd518), and it is a decode artifact: its neighbors at 0x638cd4f8/0x638cd4fa/0x638cd500 decode as MOVS r0,#0xf0 / MOVS r0,r0 / SUBS r5,#0xd4, after the BL at 0x638cd4ee and NOP at 0x638cd4f2, i.e. a literal-pool word decoded as code. So the literal is not shown to be loaded as an address. The search was a halfword-step raw decode over the 0x1100 bytes before the target word for T1 LDR-literal and T2 LDR.W-literal encodings whose target equals that word; no other match found by that method. Not established: what the artifact LDR at 0x638cd4fc was meant to load, and whether any code reaches an address in this page by another route (no exhaustive scan).",
         "auto": {
           "domain": "9R"
         }
@@ -8969,7 +8969,7 @@
         "page": "0xf64a4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf64a4c08 is the little-endian word at 0x637a28d0, which is instruction bytes: decoded from the function start 0x637a28cc (PUSH {r4,lr}; MOVS r0,#3 at 0x637a28ce), LDR r4,[pc,#0x20] at 0x637a28d0 (halfword 0x4c08) and the first halfword 0xf64a of MOVW r1,#0xaa01 at 0x637a28d2 make up the word. The same word also occurs at 0x637a2900, again LDR r4,[pc,#0x20] in the next function 0x637a28fc (PUSH {r4,lr}; MOVS r0,#3 at 0x637a28fe; MOVW r1,#0xaa01 at 0x637a2902); no LDR was found that resolves to it. The only LDR found that resolves to 0x637a28d0 is at 0x637a2644 (LDR r3,[pc,#0x288], pc 0x637a2648 + 0x288 = 0x637a28d0) in function 0x637a1a08 (Phase 0 size 3470, ends 0x637a2796), and it is a decode artifact: it sits in a run of mostly alternating LDR-literal and LSLS r6,r1,#3 decodes at 0x637a2630..0x637a264a, a literal-pool pattern. So the literal is not shown to be loaded as an address. The search was a halfword-step raw decode over the 0x1100 bytes before the target word for T1 LDR-literal and T2 LDR.W-literal encodings whose target equals that word; no other match found by that method. Not established: what the artifact LDR at 0x637a2644 was meant to load, and whether any code reaches an address in this page by another route (no exhaustive scan).",
         "auto": {
           "domain": "9R"
         }
@@ -9320,7 +9320,7 @@
         "page": "0xf798f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf798f188 is the little-endian word at 0x6370fddc, which is a real instruction in function 0x6370f8c6 (Phase 0 size 1456, ends 0x6370fe76): decoded from the function start, the 4-byte BL at 0x6370fddc to 0x63c98d10 has bytes 88 f1 98 f7 (preceded by MOV r1,r0 at 0x6370fdd8 and ADD r0,sp,#0x60 at 0x6370fdda). The only LDR found that resolves to 0x6370fddc is at 0x6370fbd8 (LDR r5,[pc,#0x200], pc 0x6370fbdc + 0x200 = 0x6370fddc) in the same function, and it is a decode artifact: it sits among pool-like decodes (LDR r6,[sp,#0x38c] at 0x6370fbd4, STR r1,[sp,#0x350] at 0x6370fbdc, LSLS r4,r7,#1 at 0x6370fbd6/0x6370fbde). So the literal is not shown to be loaded as an address. The search was a halfword-step raw decode over the 0x1100 bytes before the target word for T1 LDR-literal and T2 LDR.W-literal encodings whose target equals that word; no other match found by that method. Not established: what the artifact LDR at 0x6370fbd8 was meant to load, and whether any code reaches an address in this page by another route (no exhaustive scan).",
         "auto": {
           "domain": "9R"
         }
