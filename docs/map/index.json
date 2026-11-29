@@ -812,6 +812,19 @@
       "anchor": "imaging-pipeline.md#img-yc-coring",
       "active_claims": [
         "C41"
+    "img.fc-exif-face": {
+      "area": "imaging-pipeline",
+      "name": "FC EXIF face records",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "fc_alg_exif_face_data.cpp",
+        "POWER SCORE"
+      ],
+      "anchor": "imaging-pipeline.md#img-fc-exif-face",
+      "active_claims": [
+        "C42",
+        "C43"
       ],
       "inactive_claims": []
     },
@@ -1932,6 +1945,8 @@
         "C114",
         "C115"
         "C116"
+        "C117",
+        "C118"
       ],
       "inactive_claims": [
         "R06",
@@ -12656,6 +12671,12 @@
         "kind": "claim",
         "id": "C41",
         "file": "1851-avcam-yc-coring-layout-and-order.md",
+    "E1856": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C42",
+        "file": "1856-avcam-fc-exif-face-record-layouts.md",
         "status": "verified-offline"
       },
       {
@@ -12692,6 +12713,17 @@
         "kind": "claim",
         "id": "C38",
         "file": "1843-avcam-subject-box-trim-and-face-working-geometry.md",
+        "id": "C117",
+        "file": "1856-avcam-fc-exif-face-record-layouts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1857": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C43",
+        "file": "1857-avcam-fc-exif-face-halfword-writers.md",
         "status": "verified-offline"
       },
       {
@@ -12799,6 +12831,8 @@
         "kind": "claim",
         "id": "C116",
         "file": "1855-avcam-still-jpeg-quantizer-adjustment.md",
+        "id": "C118",
+        "file": "1857-avcam-fc-exif-face-halfword-writers.md",
         "status": "verified-offline"
       }
     ],
@@ -16326,6 +16360,11 @@
     ],
     "1854-avcam-thm-proxy-interlace-metadata.md": [
     "1855-avcam-still-jpeg-quantizer-adjustment.md": [
+    "1856-avcam-fc-exif-face-record-layouts.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1857-avcam-fc-exif-face-halfword-writers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

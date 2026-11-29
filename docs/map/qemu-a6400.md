@@ -9,6 +9,7 @@
 - **Deep review:** 67 of 186 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 188 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Deep review:** 67 of 186 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 187 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -244,6 +245,8 @@ Current knowledge:
 - **C114** `OFFLINE` Ten Still geometry selectors set dimensions and alignment. A separate FACE routine packs selected geometry fields into 24-byte records. ([E1853](../evidence/1853-avcam-still-extent-and-face-records.md))
 - **C115** `OFFLINE` One of 13 THM formats forwards three 64-bit values and a zero-extended marker byte from a proxy interlace record. ([E1854](../evidence/1854-avcam-thm-proxy-interlace-metadata.md))
 - **C116** `OFFLINE` The still-JPEG quantizer uses six size thresholds, a signed delta and two counters before bounding the new value. ([E1855](../evidence/1855-avcam-still-jpeg-quantizer-adjustment.md))
+- **C117** `OFFLINE` Four face-record layouts read their score bytes from different source offsets, pack two halfwords, and prepare the score reported by the EXIF code. ([E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md))
+- **C118** `OFFLINE` Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract. ([E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md))
 
 Do not rely on:
 
@@ -255,6 +258,7 @@ Do not rely on:
 ## Record index (186 files)
 ## Record index (188 files)
 ## Record index (186 files)
+## Record index (187 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -463,3 +467,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1853](../evidence/1853-avcam-still-extent-and-face-records.md) |  | Still extent selection and FACE record packing |  |  |
 | [E1854](../evidence/1854-avcam-thm-proxy-interlace-metadata.md) |  | THM proxy interlace metadata report |  |  |
 | [E1855](../evidence/1855-avcam-still-jpeg-quantizer-adjustment.md) |  | Still-JPEG quantizer adjustment |  | Run with Python and Unicorn 2.1.4. Membership uses Capstone 5.0.7 and the corrected SQLite index with xrefs. |
+| [E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md) |  | FC EXIF face-record score layouts |  |  |
+| [E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md) |  | FC EXIF face-data halfword writers |  | Use Python and Unicorn 2.1.4. Run membership from the repository root with Capstone 5.0.7 and the corrected project SQLite index enriched with xrefs. Pass extra ledger paths after the database to check overlap. |

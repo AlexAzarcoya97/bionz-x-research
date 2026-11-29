@@ -130,6 +130,18 @@ Aliases: `ModulateCoringSYNC`, `ModulateCoringCAP`, `CalcCoring`
 Current knowledge:
 
 - **C41** `OFFLINE` Two YC coring paths copy band-dependent fields and sum partial values. Their caller orders two independent triples and caps them at 511. ([E1851](../evidence/1851-avcam-yc-coring-layout-and-order.md))
+### <a id="img-fc-exif-face"></a>FC EXIF face records
+
+`img.fc-exif-face` | process
+
+Score fields and halfword placement in four original face metadata layouts.
+
+Aliases: `fc_alg_exif_face_data.cpp`, `POWER SCORE`
+
+Current knowledge:
+
+- **C42** `OFFLINE` Four face-record layouts read their score bytes from different source offsets, pack two halfwords, and prepare the score reported by the EXIF code. ([E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md))
+- **C43** `OFFLINE` Three original halfword writers serialize little-endian values at offsets zero or two and return one for the documented nonnull contract. ([E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md))
 
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
@@ -326,4 +338,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1853](../evidence/1853-avcam-still-extent-and-face-records.md) |  | Still extent selection and FACE record packing |  |  |
 | [E1854](../evidence/1854-avcam-thm-proxy-interlace-metadata.md) |  | THM proxy interlace metadata report |  |  |
 | [E1855](../evidence/1855-avcam-still-jpeg-quantizer-adjustment.md) |  | Still-JPEG quantizer adjustment |  | Run with Python and Unicorn 2.1.4. Membership uses Capstone 5.0.7 and the corrected SQLite index with xrefs. |
+| [E1856](../evidence/1856-avcam-fc-exif-face-record-layouts.md) |  | FC EXIF face-record score layouts |  |  |
+| [E1857](../evidence/1857-avcam-fc-exif-face-halfword-writers.md) |  | FC EXIF face-data halfword writers |  | Use Python and Unicorn 2.1.4. Run membership from the repository root with Capstone 5.0.7 and the corrected project SQLite index enriched with xrefs. Pass extra ledger paths after the database to check overlap. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
