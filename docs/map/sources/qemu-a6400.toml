@@ -621,6 +621,7 @@ records = [
   "E2282",
   "E2283",
   "E2284",
+  "E2285",
 ]
 
 [[entity]]
@@ -4415,6 +4416,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original YC aperture adjustment selects two calibration banks and adjusts paired image parameters with byte addition or floor-at-zero subtraction."
 evidence = ["E2284"]
+
+[[claim]]
+id = "C516"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original audio output code prepares eight timing operands, including the 64-bit sample position and its difference from a 32-bit base. Separate windows verify the limit test and counter update."
+evidence = ["E2285"]
 
 [[frontier]]
 id = "F01"
