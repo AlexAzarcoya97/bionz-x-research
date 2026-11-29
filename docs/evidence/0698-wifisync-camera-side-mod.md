@@ -75,7 +75,7 @@ bounded manifest paging, ack idempotence, long-poll wake, and the power machine
 * 15-photo mixed burst: all discovered, no `.JPG` duplicate of a RAW+JPG stem,
   every downloaded file SHA-256-identical
 * manifest empty after ack; a repeat scan adds nothing
-* **63/63 pass**, receipt `artifacts/tests/wifisync-host-matrix/receipt.json`
+* **67/67 pass**, receipt `artifacts/tests/wifisync-host-matrix/receipt.json`
 
 ## 5. Mod packaging (SMOD v2)
 `bash mods/wifisync/build_wsl.sh artifacts/tests/wifisync-build` prints

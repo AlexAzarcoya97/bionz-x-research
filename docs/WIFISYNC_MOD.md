@@ -126,7 +126,7 @@ useful once the Phase 2.5 BLE wake exists; the phone currently has to retry, so
 | --- | --- | --- |
 | Core assertions (x86-64) | 78/78 | command output in E0698 |
 | Unicorn Cortex-A5 Thumb + packaging | 93/93 | `artifacts/tests/wifisync-unicorn/receipt.json` |
-| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst) | 63/63 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
+| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst) | 67/67 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
 | Phase 0 contracts | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard tests | 8/8 | `tests/test_wifisync_scripts.py` |
 | Contract unittest | 6/6 | `tests/test_wifisync_contracts.py` |
