@@ -752,7 +752,11 @@
         "C108",
         "C110",
         "C113",
-        "C117"
+        "C117",
+        "C118",
+        "C119",
+        "C120",
+        "C123"
       ],
       "inactive_claims": []
     },
@@ -834,7 +838,8 @@
         "C103",
         "C106",
         "C115",
-        "C111"
+        "C111",
+        "C122"
       ],
       "inactive_claims": []
     },
@@ -953,7 +958,8 @@
         "C101",
         "C109",
         "C116",
-        "C114"
+        "C114",
+        "C121"
       ],
       "inactive_claims": []
     },
@@ -2288,6 +2294,12 @@
         "C235",
         "C229",
         "C232",
+        "C236",
+        "C237",
+        "C238",
+        "C239",
+        "C240",
+        "C241",
         "C341"
       ],
       "inactive_claims": [
@@ -15302,6 +15314,102 @@
         "status": "verified-offline"
       }
     ],
+    "E2005": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C118",
+        "file": "2005-avcam-color-depth-snapshots-and-consumer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C236",
+        "file": "2005-avcam-color-depth-snapshots-and-consumer.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2006": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C119",
+        "file": "2006-avcam-imaging-snapshot-descriptor-constructor.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C237",
+        "file": "2006-avcam-imaging-snapshot-descriptor-constructor.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2007": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C120",
+        "file": "2007-avcam-signed-color-depth-diagnostic-text.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C238",
+        "file": "2007-avcam-signed-color-depth-diagnostic-text.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2008": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C121",
+        "file": "2008-avcam-panorama-row-initializer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C239",
+        "file": "2008-avcam-panorama-row-initializer.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2009": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C122",
+        "file": "2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C240",
+        "file": "2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2010": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C123",
+        "file": "2010-avcam-signed-color-coefficient-and-paired-ratios.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C241",
+        "file": "2010-avcam-signed-color-coefficient-and-paired-ratios.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2110": [
       {
         "area": "qemu-a6400",
@@ -19468,6 +19576,30 @@
       "qemu-a6400"
     ],
     "2004-avcam-colour-matrix-derived-gains.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2005-avcam-color-depth-snapshots-and-consumer.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2006-avcam-imaging-snapshot-descriptor-constructor.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2007-avcam-signed-color-depth-diagnostic-text.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2008-avcam-panorama-row-initializer.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2010-avcam-signed-color-coefficient-and-paired-ratios.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
