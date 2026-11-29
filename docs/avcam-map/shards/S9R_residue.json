@@ -1253,8 +1253,8 @@
       {
         "tag": "NORMAL",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone and Ghidra 12.1.4 BoundedThumbProcedures at base 0x635c6000. Single string 0x63f49592 (\"[NORMAL]/RESTART\"), loaded in 26-byte enum-to-string leaf helper 0x639d48e8..0x639d490f (40 B with literal pool; omitted from Phase 0 function table because it lacks a PUSH prologue and is absorbed into 0x639d3e04). CBZ r0,0x639d48f0 at 0x639d48e8 handles r0 == 0 via LDR r0,[pc,#0x10] at 0x639d48f0 (pool 0x639d4904 = 0x00574c9c) + ADD r0,pc at 0x639d48f2 (0x639d48f6 + 0x00574c9c = 0x63f49592) and BX lr at 0x639d48f4; CMP r0,#1 at 0x639d48ea sends r0 == 1 to 0x63f495a3 (\"NORMAL/[RESTART]\", S2A tag RESTART) via LDR 0x639d48fc / ADD 0x639d48fe; any other value returns 0x63ea9778 (\"undefined?\") via LDR 0x639d48f6 / ADD 0x639d48f8. Sole static callers across the image: (1) BL 0x639d48e8 at 0x63658b5e in 0x63658758 (1288 B, called by 0x63c2840a at 0x63c2851e), formatting [r7+0x48] for 0x63eaadda (\"[%s]start_mode                  = 0x%02X(%s)\") in dec/sfmc_dec_input_video.cpp (0x63eaa7e4, line 0x62a) via BL 0x63d5ad58; (2) BL 0x639d48e8 at 0x639e0528 in 0x639e0258 (924 B, reached via B.W 0x63d620e4 <- BL 0x639e0b76 in 0x639e0ab4), formatting [r5+0x48] for 0x63f4cbe1 (\" .start_mode                  = 0x%02X(%s)\") in task_resource_dec_video.cpp (0x63f4c799, line 0x182). Domain candidate: 2D (video playback decode). Not established: decoder behavioral difference between start_mode 0 and 1 and who populates offset +0x48.",
         "auto": {
           "domain": "9R"
         }
@@ -2801,8 +2801,8 @@
       {
         "tag": "byte",
         "strings": 6,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone and Ghidra 12.1.4 BoundedThumbProcedures at base 0x635c6000. Unit-annotation token \"[byte]\" producing 6 string_tag rows across 4 distinct live strings in two subsystems: (1) ADF console help lines 0x63e936ef (\" - (option) arg5:contLen [byte]\") and 0x63e9370f (\" - (option) arg6:contFirstLen [byte]\"), stored as help pointers at 0x6450d93c (row 0x6450d938 = {0x63ed8aa6 \"\", 0x63e936ef, 0x0}) and 0x6450d948 (row 0x6450d944 = {0x63ed8aa6 \"\", 0x63e9370f, 0x0}) under 3-word command entry 0x6450d8fc (\"sstab\" / \"[SND]SystemSoundSetTable\" / 0x6360c359, table terminator 0x6450daf4). Handler 0x6360c358 (SQLite size 232 B) logs 0x63e91729 (\"[ADF][DBGCMD]SystemSound SetTable\", LDR 0x6360c35c, pool 0x6360c43c = 0x008853c3, ADD 0x6360c362 -> stub BL 0x63c154f4 at 0x6360c364) and, when argc > 6 (CMP r5,#6; BLE 0x6360c3b8 at 0x6360c37a..0x6360c37c), converts argv[5] ([r4+0x14]) and argv[6] ([r4+0x18]) via BL 0x63ab662c into 32-bit words [sp+0x12c] (0x6360c3ac) and [sp+0x130] (0x6360c3b4) of a 0x24-byte payload sent to Dataflow ID 0x0058003f (pool 0x6360c438) via 0x63a92bfc/0x63a93934. (2) ZIT work-memory allocator 0x63796200 (496 B; callers BL 0x63794ee8 in 0x63794e7e, BL 0x637978f8 in 0x637976b0, BL 0x63797efa in 0x63797d40), where each string carries two \"[byte]\" tokens: when BL 0x63796ee0(4) at 0x63796338 returns nonzero (CBZ 0x6379633c not taken), LDR 0x6379634e (pool 0x637963e4 = 0x00762050) + ADD r0,pc at 0x63796350 resolves 0x63ef83a4 (\"IMG:Alloc_WorkMemory End DmmSize:%d[byte] Used:%d[byte]\") with r1=[0x641e7580] and r2=r4-0x635dd850([0x641e757c]) for BL 0x6393ff0c at 0x63796352; then if total r4 exceeds base + [0x641e7580] (CMP r4,r0; BLS 0x63796384 at 0x63796364..0x63796366), LDR 0x63796372 (pool 0x637963ec = 0x00762064) + ADD r0,pc at 0x63796374 resolves 0x63ef83dc (\"IMG:!!!ZIT ERROR!!!:: Work Memory is shortage. GetSize:%d[byte] Request:%d[byte]\") for BL 0x6393ff0c at 0x63796376 and stores u16 0x307 to [r10] at 0x6379637e. Not established: receiver of Dataflow ID 0x0058003f, meaning of ZIT and error 0x307, and who initializes 0x641e756c.",
         "auto": {
           "domain": "9R"
         }
@@ -2828,8 +2828,8 @@
       {
         "tag": "calcaddr",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone and Ghidra 12.1.4 BoundedThumbProcedures at base 0x635c6000. Single string 0x63eb1a23 (\"[INPUT A   ][calcaddr] %x, %x, %x, %x, %x\"), referenced unconditionally in audio-encoder input ring address helper 0x63678a54..0x63678b28 (SQLite 0x63678a54, 220 B; omitted from Phase 0 string_ref because ADD r3,pc at 0x63678af2 sits at a 2 mod 4 address). After computing byte offset r6 from 0x63d5b238/0x63c3ba72/0x63c3b91e/0x63c3b9b4 and aligning r6 via remainder helper 0x635d9d84(r6, stride) (stride = [r5+0xb4] * 6 when u8 [r4+1] == 3, << 2 when == 2, else << 1 at 0x63678a9e..0x63678aca), LDR r3,[pc,#0x44] at 0x63678ae0 (pool 0x63678b28 = 0x00838ddd) + ADD r3,pc at 0x63678ae6 stores source file 0x63eb18c7 (\"enc/sfmc_enc_input_audio.cpp\") at [sp+8] with line 0x22a (MOVW at 0x63678aea) at [sp+0xc], and LDR r3,[pc,#0x38] at 0x63678af0 (pool 0x63678b2c = 0x00838f2d) + ADD r3,pc at 0x63678af2 stores format 0x63eb1a23 at [sp+0x10], followed by five 32-bit operands r6 ([sp+0x14]) and [r4+0x14..0x20] ([sp+0x18..0x24]) for SFMC logger BL 0x63d5ad58 (r0 = 0x639d3d68(), r1 = 0x57, r2 = 3, r3 = 0) at 0x63678b0e. Returns ([r4+0x14] when r6 < [r4+0x18], else [r4+0x1c] - [r4+0x18]) + r6 at 0x63678b12..0x63678b24. Sole static caller: BL 0x63678a54 at 0x63678b82 in 0x63678b30. Domain candidate: 2D/2E (SFMC audio encoder input). Not established: exact struct types of r0 (r5) and [sp_in+0] (r4) and channel-format codes 2/3 at [r4+1].",
         "auto": {
           "domain": "9R"
         }
@@ -3008,8 +3008,8 @@
       {
         "tag": "d",
         "strings": 64,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater 00016147); Thumb disassembly via Capstone at base 0x635c6000. Debug-severity token (\"[%s][d]...\" / \"[d]...\") across 64 distinct strings (0x63ea5777..0x63eadbfa) in the SFMC BGM and AV playback decoder modules (bgm/sfmc_bgm_*.cpp and dec/sfmc_dec_*.cpp, e.g. 0x63ea671c \"bgm/sfmc_bgm_output_audio.cpp\", 0x63ea8dd6 \"dec/sfmc_dec_input_audio.cpp\", 0x63eac063 \"dec/sfmc_dec_output_audio.cpp\", 0x63ead301 \"dec/sfmc_dec_output_video.cpp\"). Per-function Thumb LDR/LDR.W + ADD Rd,pc propagation resolves 59 of the 64 strings across 24 SQLite functions in 0x6363ce14..0x6366c6cc (Phase 0 string_ref recorded 32 because 27 have ADD Rd,pc at a 2 mod 4 address); every resolved site stores source file at [sp+8], line number at [sp+0xc], and the [d] format string at [sp+0x10] before calling SFMC logger BL 0x63d5ad58 with r0 = 0x639d3d68() and r1 = 0x57. Representative bounds: first live string 0x63ea5777 (\"[%s][d]startAdr         = %x\") in 0x6363ce14 (764 B) via LDR r3,[pc,#0x200] at 0x6363cee8 (pool 0x6363d0ec = 0x00868881) + ADD r3,pc at 0x6363cef2, line 0x2fa -> BL 0x63d5ad58 at 0x6363cf06; last live string 0x63eadbfa (\"[%s][d]yc_create_start_time=0x%06X\") in 0x63665444 (1460 B) via LDR r3,[pc,#0x15c] at 0x6366588a (pool 0x636659e8 = 0x00848362) + ADD r3,pc at 0x63665894, line 0x31f -> BL 0x63d5ad58 at 0x636658a8. The remaining 5 strings in bgm/sfmc_bgm_output_audio.cpp's .rodata range (0x63ea6ec1, 0x63ea6efa, 0x63ea6f0b, 0x63ea6f40, 0x63ea6f7f: MSG_AVC_DEC_AUDIO_DISCARD_SAMPLE / discard logs) have 0 PIC or 32-bit pointer references anywhere in av-cam.bin. Domain candidate: 2D (SFMC playback decode). Not established: runtime log-level gate inside 0x63d5ad58 for category 0x57 and the stripped BGM discard routine behind 0x63ea6ec1..0x63ea6f7f.",
         "auto": {
           "domain": "9R"
         }
