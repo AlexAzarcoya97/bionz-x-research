@@ -2892,7 +2892,8 @@
         "C539",
         "C540",
         "C541",
-        "C7000"
+        "C7000",
+        "C7001"
       ],
       "inactive_claims": [
         "R06",
@@ -15750,6 +15751,13 @@
         "id": "C7000",
         "file": "1966-avcam-leaf-function-contracts-pilot.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7001",
+        "file": "1966-avcam-leaf-function-contracts-pilot.md",
+        "status": "verified-offline"
       }
     ],
     "E1967": [
@@ -20461,6 +20469,22 @@
         "kind": "claim",
         "id": "C7000",
         "file": "7000-avcam-leaf-function-contracts-batch-3.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7001",
+        "file": "7000-avcam-leaf-function-contracts-batch-3.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7001": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7001",
+        "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
         "status": "verified-offline"
       }
     ],
@@ -25795,6 +25819,9 @@
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
+      "qemu-a6400"
+    ],
+    "7001-avcam-call-dag-function-contracts-batch-1.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

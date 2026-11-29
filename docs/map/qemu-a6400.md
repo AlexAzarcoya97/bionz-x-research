@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 662 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 663 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -679,6 +679,7 @@ Current knowledge:
 - **C540** `OFFLINE` Eight documented selector values select a lane of exposure coefficients. The stock weights produce a weighted value and the fixed-selector adapter copies the unweighted result to both output fields. ([E2309](../evidence/2309-avcam-eight-lane-exposure-coefficient-publication.md))
 - **C541** `OFFLINE` The color-matrix preparation copies nine matrix halfwords and computes three capped reciprocal gains. Selector one replaces the computed gains and their three input values with fixed values. ([E2310](../evidence/2310-avcam-color-matrix-reciprocal-gain-preparation.md))
 - **C7000** `OFFLINE` A third batch adds the complete local contract of 119 more shard-9R av-cam leaf functions to the E1966 ledger as SPEC_READY (--max-contract 10000, excluding raw carry/overflow terms and non-9R rows). Disjoint from E1966, E2113 and setting-functions.jsonl at 38459497, 723 paths and 4,614 instructions were replayed in Unicorn on 15,787 inputs with 349,486 memory accesses compared and no difference; avcam_leaf_specs verify re-proves all 573 ledger rows. ([E7000](../evidence/7000-avcam-leaf-function-contracts-batch-3.md), [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md), [E1966](../evidence/1966-avcam-leaf-function-contracts-pilot.md))
+- **C7001** `OFFLINE` thumb_dag_contract and avcam_dag_specs extend the E1966 symbolic-derivation and zero-stub Unicorn replay engine across bounded, acyclic Thumb-2 BL call chains (depths 1..8) and cross-row B/B.W continuations inside .text, proving 6,034 direct-call av-cam.bin functions with 0 replay mismatches. Pilot batch 1 records 300 shard-9R functions in docs/avcam-map/dag-functions-1.jsonl as SPEC_READY (590 paths, 7,564 instructions, 22,355 Unicorn inputs and 315,214 memory accesses compared). ([E7001](../evidence/7001-avcam-call-dag-function-contracts-batch-1.md), [E7000](../evidence/7000-avcam-leaf-function-contracts-batch-3.md), [E1966](../evidence/1966-avcam-leaf-function-contracts-pilot.md))
 
 Do not rely on:
 
@@ -713,7 +714,7 @@ Do not rely on:
 - ~~With the powered a7 III frames the boot reaches ModeNtfy, logs OFF Err, keeps the YUV layer off and goes quiet; what the application waits for before it turns on the view is not known (first check: whether the CPU sends sub-micro slot A, which on the ILCE-7C needed evsel frame events).~~ **C918** `RETRACTED` ([E0792](../evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)); see C919: With the powered a7 III frames the firmware draws the stock first-boot Language screen on the OSD (VPH channel 53, 640x480 RGBA4444 buffers at PA 0x22A80000 and 0x22B16000) and waits for a key; without frames the same buffers stay transparent. SIO channel 3 carries CPU slot A (0x21), 0x61 and 0x31 frames, all answered by the replay. *Note: E0793: after ModeNtfy the stock first-boot Language screen is on the OSD and the application waits for a key; the CPU does send slot A.*
 - ~~The first-boot wizard after the Language screen (privacy notice, area, date and time) has not been completed in QEMU, so the a7 III shooting screen and its live-view (YUV) path are not yet reached.~~ **C921** `RETRACTED` ([E0793](../evidence/0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md)); see C922: With the powered a7 III frames and REAR_CONTROLS=1, HMP sendkey completes the stock first-boot wizard (Language, Privacy Notice, Set Area/Date/Time, Area Setting, Date/Time Setup and editor, a PlayMemories screen, a 'latest software version' notice reading Ver. 0.00) to the shooting screen (P, NO CARD, SteadyShot OFF) in 6/6 boots; left/right, MENU (opens Quality/Image Size1) and PLAY ('No memory card inserted. Slot 1') work, a 1 s hold auto-repeats on value screens, and settings do not persist across boots (fresh overlay). VPH channel 51 (YUV) stays unprogrammed on the shooting screen. *Note: E0794: HMP sendkey completes the stock wizard to the P shooting screen in 6/6 boots.*
 
-## Record index (662 files)
+## Record index (663 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1381,3 +1382,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2810](../evidence/2810-avcam-2e-audioip-9e64-span-and-page-coverage.md) | 2026-11-29 | `av-cam.bin` shard 2E: the AudioIp `0x639e9e64` span and a full literal scan of the AudioIp pages |  |  |
 | [E2815](../evidence/2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md) | 2026-11-29 | `av-cam.bin` shard 2E: the SA DSP accessor bank, read in full, and a literal scan of its five pages |  |  |
 | [E7000](../evidence/7000-avcam-leaf-function-contracts-batch-3.md) | 2026-11-29 | Complete local contracts of 119 more av-cam leaf functions in shard 9R (batch 3) |  |  |
+| [E7001](../evidence/7001-avcam-call-dag-function-contracts-batch-1.md) | 2026-11-29 | Bottom-up Thumb-2 call-DAG contract verifier and pilot batch of 300 shard-9R functions |  |  |

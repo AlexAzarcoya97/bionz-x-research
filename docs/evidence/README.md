@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E7001](7001-avcam-call-dag-function-contracts-batch-1.md) | 2026-11-29 | Bottom-up Thumb-2 call-DAG contract verifier (`thumb_dag_contract`, `avcam_dag_specs`): 6,034 direct-call DAG functions proven across `av-cam.bin` with zero-stub Unicorn replay; pilot batch 1 records 300 shard-9R functions (`dag-functions-1.jsonl`, depths 0..4, 590 paths, 22,355 inputs, 315,214 accesses compared) as `SPEC_READY` |
 | [E7000](7000-avcam-leaf-function-contracts-batch-3.md) | 2026-11-29 | Batch 3: complete local contracts of 119 more shard-9R leaf functions (`--max-contract 10000`) with the E1966 tool and rules (ledger now 573 rows; 723 paths, 15,787 replayed inputs, 349,486 accesses compared) |
 | [E2815](2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md) | 2026-11-29 | Shard 2E: the four SA DSP index spans read in full (39-accessor core bank matching the existing page notes, per-core `0xF3400000` writers, `0xF3402000` setters, a message sender); a whole-image literal scan shows they hold every loader of the five SA DSP pages; 5 pages and 4 functions `DECOMPILED` |
 | [E2810](2810-avcam-2e-audioip-9e64-span-and-page-coverage.md) | 2026-11-29 | Shard 2E: the last AudioIp span `0x639e9e64` read in full (`[AIP][SYSND] UPDATE_SP` check and 48 setters/getters); a whole-image literal scan shows every loader of `0xF3420000..0xF3423FFF` is now read; pages `0xF3420000`, `0xF3421000`, `0xF3423000` `DECOMPILED`, 1 function `DECOMPILED` |
