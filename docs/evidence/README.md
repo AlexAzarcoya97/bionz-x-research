@@ -35,13 +35,109 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E2030](2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | Shard 2E: AudioIp configuration writer `0x639e4e44` read in full: it builds a 9-word record and writes about 150 registers of page `0xF3422000` (two signed coefficient banks, byte-lane groups, `+0x000 = 0x83`); with `0x639e54ce`, 2 functions `DECOMPILED`; page stays `LOCATED` |
+| [E1980](1980-avcam-2e-audioip-abb-rsw-routing-switch-page.md) | 2026-11-29 | Shard 2E: AudioIp page `0xF3428000` is the ABB `RSW` routing switch: 27 one-hot output selects (`+0x800..+0x868`) checked against a per-output guard table, control fields written through per-register stubs and a `0x63d635xx` API, and two presets applied by `EXEC_SET_RSW_CONFIG`; page `DECOMPILED`, 4 functions `DECOMPILED` |
+| [E2113](2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Batch 2: complete local contracts of 254 more leaf functions with the E1966 tool and rules (ledger now 454 rows) |
+| [E1975](1975-avcam-2e-sndrmc-decoder-command-loggers-and-pcm-rp-queue.md) | 2026-11-29 | Shard 2E: the six `[SndRMC]` functions are SFMC decoder command loggers (`AUDIO_DEC_STOP_DECODE`, `SET_AUGI`, `SET_ES_WP`, `VIDEO_DEC_STOP`, `VIDEO_DEC_CLOSE`) with their argument-record offsets, plus `AUDIO_DEC_SET_PCM_RP`, which drains a 46-entry `{vfc, pcm_read_address}` ring and sends a 16-byte message; 5 functions `DECOMPILED`, 3 `LOCATED` |
+| [E1981](1981-avcam-complete-stock-lens-labels-and-aperture.md) | 2026-11-29 | Stock lens labels, generated names and returned aperture |
+| [E1982](1982-avcam-lens-cache-label-publication.md) | 2026-11-29 | Publication of the cached lens label |
+| [E1983](1983-avcam-panorama-alignment-clipping-and-parity.md) | 2026-11-29 | Panorama extent alignment, clipping and row parity |
+| [E1984](1984-avcam-ec-weighted-log-correction.md) | 2026-11-29 | EC weighted log correction |
+| [E1985](1985-avcam-crop-adapter-entry-and-shared-input.md) | 2026-11-29 | Crop adapter entry and shared input record |
+| [E1986](1986-avcam-lens-cache-reuse-and-replacement.md) | 2026-11-29 | Lens record reuse and replacement |
+| [E1987](1987-avcam-color-correction-record-transfers.md) | 2026-11-29 | Color-correction coefficient record transfers |
+| [E1988](1988-avcam-chroma-gain-and-capture-interpolation.md) | 2026-11-29 | Chroma gain and capture calibration interpolation |
+| [E1989](1989-avcam-recording-and-proxy-report-geometry.md) | 2026-11-29 | Recording and proxy report geometry |
+| [E1990](1990-avcam-lens-metadata-classification-and-focal-pair.md) | 2026-11-29 | Lens metadata getters, classification and rounded focal pair |
+| [E1991](1991-avcam-color-correction-average-and-gain-lanes.md) | 2026-11-29 | Color-correction coefficient averages, ratios and gains |
+| [E1992](1992-avcam-capture-metadata-and-exposure-reference-fields.md) | 2026-11-29 | Capture metadata record and paired exposure fields |
+| [E1993](1993-avcam-lens-record-flags-and-selectors.md) | 2026-11-29 | Lens record flags and table selectors |
+| [E1994](1994-avcam-lens-record-identity-and-fields.md) | 2026-11-29 | Lens record identity and numeric fields |
+| [E1995](1995-avcam-lens-record-tail-flags.md) | 2026-11-29 | Five flags in the collected lens record |
+| [E1996](1996-avcam-panorama-overlap-edge-reuse-and-q15.md) | 2026-11-29 | Panorama interval overlap, edge reuse and Q15 packing |
+| [E1997](1997-avcam-capture-exposure-split-and-residual.md) | 2026-11-29 | Capture exposure components and signed residual |
+| [E1998](1998-avcam-astra-output-size-and-geometry-transfer.md) | 2026-11-29 | Astra output size and geometry transfer |
+| [E1969](1969-avcam-glee-reg-pnlevf-sio-tag-replay.md) | 2026-11-29 | glee_reg register dump, PNLEVF test dispatcher and SIO request submit: tag replay |
+| [E1968](1968-avcam-restart-release-idt-setaf-sync-tags.md) | 2026-11-29 | RESTART name mapper, gated Release print and idt_SetAF_sync validator |
+| [E1967](1967-avcam-sfr-rc-sdf-diagnostic-contracts.md) | 2026-11-29 | SFRa error helper, RC request-bit overlap logs, SDF message log and SFR not-ready check |
+| [E1932](1932-avcam-9r-mmio-pages.md) | 2026-11-29 | `av-cam.bin` Shard 9R MMIO Pages (`0xf1000000`, `0xf50a/b/c0000`, `0xf7ffxxxx`, `0xf44fxxxx`) |
+| [E1933](1933-avcam-9r-jpeg-ctrl-iml-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R: `CTRLIF` / `CTRLJPGDEC` / `CTRLJPGENC` / `CdDummyAvCtrlMemoryManager` / `DISCARDCTRL` / `CUT` / `IMLCMNSTATE` / `IMLDMACAPI` Tags Located |
+| [E1934](1934-avcam-reference-exposure-codes.md) | 2026-11-29 | Four reference-based exposure conversions |
+| [E1935](1935-avcam-image-area-and-split-rotation.md) | 2026-11-29 | Image-area preparation and split-rotation records |
+| [E1936](1936-avcam-six-channel-color-additions.md) | 2026-11-29 | Six-channel color adjustment and output ordering |
+| [E1937](1937-avcam-panorama-sweep-admission.md) | 2026-11-29 | Panorama sweep mode and dimension checks |
+| [E1929](1929-avcam-9r-jpeg-ddl-dda-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R JPEG `ddl`/`dda`/`ddls` Tag Locations |
+| [E1930](1930-avcam-9r-log-error-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R Log/Error/Debug Tag Family Audit |
+| [E1931](1931-avcam-9r-apl-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R `APL*` Residue Tags (APL, APL_ADDR, APL_ESR, APL_REF, APL_TAR) |
+| [E1925](1925-avcam-exposure-factor-reference-and-clamp.md) | 2026-11-29 | Exposure-factor reference selection and lower clamp |
+| [E1926](1926-avcam-lens-lookup-and-focal-prefix.md) | 2026-11-29 | Lens lookup and focal-length label prefixes |
+| [E1927](1927-avcam-paired-image-area-records.md) | 2026-11-29 | Aspect geometry and paired image-area records |
+| [E1928](1928-avcam-scalar-photographic-setting-writes.md) | 2026-11-29 | Nine scalar photographic settings writers |
+| [E1938](1938-avcam-reference-exposure-integer-arithmetic.md) | 2026-11-29 | Signed exposure rounding, target adjustment and reference offset |
+| [E1939](1939-avcam-panorama-auxiliary-record-geometry.md) | 2026-11-29 | Two panorama geometry records before composition |
+| [E1940](1940-avcam-aperture-presentation-values.md) | 2026-11-29 | Aperture presentation from ratios and packed decimal fields |
+| [E1941](1941-avcam-crop-coordinates-and-fixed-point-scales.md) | 2026-11-29 | Crop-coordinate periods, dimension records and fixed-point scales |
+| [E1944](1944-avcam-exposure-metadata-division.md) | 2026-11-29 | Signed and unsigned exposure metadata division |
+| [E1945](1945-avcam-paired-crop-windows.md) | 2026-11-29 | Paired image crop windows and output records |
+| [E1946](1946-avcam-yc-shading-curve-interpolation.md) | 2026-11-29 | Four YC lens-shading curves and their optional remapping |
+| [E1942](1942-avcam-autofocus-and-parallax-diagnostics.md) | 2026-11-29 | Five autofocus and parallax setting comparisons |
+| [E1943](1943-avcam-photographic-output-field-diagnostics.md) | 2026-11-29 | Three photographic output and focus-detection comparisons |
+| [E1947](1947-avcam-three-status-field-comparisons.md) | 2026-11-29 | Three saved status-field comparisons |
+| [E1948](1948-avcam-metering-region-selection.md) | 2026-11-29 | Metering region selection and search counts |
+| [E1949](1949-avcam-capture-table-and-record-scaling.md) | 2026-11-29 | Capture value lookup and Q8 exposure record scaling |
+| [E1950](1950-avcam-crop-arguments-and-record-copies.md) | 2026-11-29 | Crop arguments, record selection and a 40-byte copy |
+| [E1951](1951-avcam-yc-shading-grid-samples.md) | 2026-11-29 | Sampling two original YC shading grids |
+| [E1952](1952-avcam-metering-fallback-records.md) | 2026-11-29 | Metering fallback records and dimension scaling |
+| [E1953](1953-avcam-crop-interval-and-record-composition.md) | 2026-11-29 | Q14 crop intervals and paired record composition |
+| [E1954](1954-avcam-yc-coefficient-bank-exchange.md) | 2026-11-29 | YC coefficient-bank exchange and record-slot selection |
+| [E1955](1955-avcam-original-metering-threshold-initializer.md) | 2026-11-29 | Original initializer for the forty metering thresholds |
+| [E1956](1956-avcam-yc-coefficient-surface-and-capture-fields.md) | 2026-11-29 | YC coefficient surface and capture adapter arguments |
+| [E1957](1957-avcam-paired-crop-record-transfer.md) | 2026-11-29 | Complete paired crop record transfer |
+| [E1958](1958-avcam-metering-grid-and-region-comparison.md) | 2026-11-29 | Metering point selection and region comparison |
+| [E1959](1959-avcam-yc-coefficient-request-producers.md) | 2026-11-29 | Two YC coefficient request producers |
+| [E1960](1960-avcam-crop-dimension-staging.md) | 2026-11-29 | Eight-word crop dimension staging |
+| [E1961](1961-avcam-frc-rectangle-overlap.md) | 2026-11-29 | FRC rectangle overlap threshold |
+| [E1965](1965-avcam-dma-cache-maintenance-and-memory-types.md) | 2026-11-29 | av-cam work-DMA cache maintenance: kernel service chain, memory types and path census |
+| [E1924](1924-avcam-photographic-setting-write-contracts.md) | 2026-11-29 | Six photographic settings write contracts |
+| [E1920](1920-avcam-tracking-color-patch-geometry.md) | 2026-11-29 | Color-patch geometry and feature parameters |
+| [E1921](1921-avcam-masked-exposure-word-average.md) | 2026-11-29 | Masked mean of eight exposure words |
+| [E1922](1922-avcam-lens-focal-length-aperture-fractions.md) | 2026-11-29 | Focal-length and aperture fractions in the stock lens table |
+| [E1923](1923-avcam-face-count-and-proxy-report-fields.md) | 2026-11-29 | Face-count, expiry and proxy-image reports |
+| [E1897](1897-avcam-focus-point-spot-metering.md) | 2026-11-29 | Focus-point linked spot metering |
+| [E1898](1898-avcam-stock-exponent-and-exposure-factors.md) | 2026-11-29 | Stock exponent lookup and two exposure-factor encodings |
+| [E1899](1899-avcam-still-extent-selector-routes.md) | 2026-11-29 | Still-image extents across seventeen selectors |
+| [E1963](1963-avcam-irq-delivery-contract.md) | 2026-11-29 | IRQ delivery from the GIC through liro.ko into av-cam |
+| [E1964](1964-avcam-oril-entry-main-contract.md) | 2026-11-29 | ORIL entry(main) contract |
+| [E1966](1966-avcam-leaf-function-contracts-pilot.md) | 2026-11-29 | Pilot: complete local contracts of 200 leaf functions by path enumeration and Unicorn replay |
+| [E1970](1970-avcam-aperture-presentation-at-return.md) | 2026-11-29 | Aperture presentation at native return |
+| [E1971](1971-avcam-lens-presentation-gates-and-output-fields.md) | 2026-11-29 | Lens presentation gates and output fields |
+| [E1972](1972-avcam-ec-log-adjustment-and-limit-reduction.md) | 2026-11-29 | EC log adjustment and five-limit reduction |
+| [E1973](1973-avcam-compface-init-and-no-body-reports.md) | 2026-11-29 | CompFace initialization and no-body report sites |
+| [E1888](1888-avcam-yc-reference-and-target-records.md) | 2026-11-29 | YC reference, target and count fields |
+| [E1889](1889-avcam-lens-label-lookup-and-copy.md) | 2026-11-29 | Native lookup and copy of the T4.5 lens label |
+| [E1890](1890-avcam-dual-axis-rectangle-conversion.md) | 2026-11-29 | Dual-axis rectangle alignment |
+| [E1891](1891-avcam-split-picture-strip-counts.md) | 2026-11-29 | Still-image split-copy sizing |
+| [E1892](1892-avcam-subject-count-box-and-color-fields.md) | 2026-11-29 | Subject counts, square regions and color ranges |
+| [E1893](1893-avcam-capture-logarithm-and-exponent-tables.md) | 2026-11-29 | Stock capture photometry lookup operators |
+| [E1894](1894-avcam-rotated-pair-and-strip-geometry.md) | 2026-11-29 | Rotated rectangle pairs and strip scale geometry |
+| [E1908](1908-avcam-oril-resume-entry-and-boot-handshake.md) | 2026-11-29 | The ORIL resume entry and the liro.ko boot handshake have original-instruction contracts from the liro.ko caller to return, with entry(main) and the message services as declared boundaries. |
+| [E1909](1909-avcam-osal-uipc-queue-semantics.md) | 2026-11-29 | osal_uipc.ko queue code behind the av-cam UIPC stubs decompiled: queue object, message header, callback records, priority insertion, delivery ownership and broadcast reference counts, blocking receive, pool waits and every error return. A two-thread Unicorn replay of the relocated module passes 99 checks. |
+| [E1917](1917-avcam-pbl-dmac-runtime-driver-contract.md) | 2026-11-29 | Unicorn replays of the av-cam pbl_dmac runtime work-DMA driver establish its open/set_func/set_start/set_sc_start/status/close contract, completion by IRQ 173+ch callback or status poll, and no driver-side cache maintenance. Client buffer maintenance is attributed one call level deep only. |
+| [E1916](1916-avcam-task-semaphore-flag-service-contract.md) | 2026-11-29 | The 33 task, semaphore, event-flag, dispatch and CPU-lock services av-cam calls, replayed from the av-cam wrappers through liro.ko on the av-cam records: 217 checks, 2,376 of 2,414 reachable instructions executed, kernel SCHED_FIFO priority window, termination-hook behavior. |
+| [E1918](1918-avcam-entry-pre-call-contract.md) | 2026-11-29 | The ORIL entry(pre) (ARM `0x635c6044`, Thumb body `0x635dc810`) has a register and memory contract from the liro.ko call to the return. In 60 Unicorn runs over 15 fixtures it returned r0 = `0x635c6058` with r4-r12 and SP preserved, no service result changed its return value, device sequence or object creation, and its two status polls have no timeout. |
+| [E1896](1896-avcam-mode-differential-tasks-and-irqs.md) | 2026-11-29 | Live-camera comparison of MSC, live view and recording sorts av-cam's 94 interrupt handlers and 137 tasks by mode. 12 IRQs run only in live view and recording, 8 only while recording, and IRQ 99 quadruples while recording, all with named handlers. |
+| [E1895](1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md) | 2026-11-29 | av-cam's 107 service thunks are named, confirmed by kallsyms. Its kernel_cfg tables (137 tasks, 94 interrupt handlers, 12 alarms) match the camera's live threads and IRQs exactly and raise root reachability from 6,410 to 10,591 functions. avlog is initialized but disabled. |
 | [E0789](0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md) | 2026-11-28 | Offline QEMU `RAW+JPEG` (`DSC00001.ARW` `6048x4024` `cRAW2` + `DSC00001.JPG` `6000x4000`) capture+reopen (`MAE=6.104`), DDR-B (`0x80000000..0xBF800000`) `rcraw_pa_valid()`, `after_shutter` `settle_s=20.0`, and root-caused CAIF/`idtsa ch2` pre-`CamPig1` timing fixes verified (`148 tests, 0 failures, 3 skipped`) while preserving `L0105`/`L0108`/`L0128b` baselines; rebuilt `qemu-system-arm` `46c4e9f2...`. |
 | [E1905](1905-avcam-oril-exit-and-time-base-contracts.md) | 2026-11-29 | The ORIL exit entry and the av-cam millisecond time base have complete original-instruction contracts up to the liro.ko service boundary. |
+| [E1919](1919-avcam-2d-sfr-scalarinfra-tags-located.md) | 2026-11-28 | `av-cam.bin` shard 2D: tag `SFR` located — the ScalarInfra movie-encoder framework diagnostics (self-named by `ScalarInfraAudioSequenceSysv [END]` and `ScalarInfraSequenceSaStage.cpp`/`DrvCallRc.cpp` strings): 34 strings in four groups (SYSV audio-encode sequencing, RC/VFX IIB remap errors, OSAL mailbox pairing, exec-time/AudioPin) with 15 strings resolving to 14 functions `0x63a7dbec..0x63a8e804`; `RC_Acquire` re-checked and still unmapped; offline static analysis only, nothing decompiled |
 | [E1907](1907-avcam-work-dma-completion-and-suspend-contract.md) | 2026-11-29 | Full replays of av-cam entry(pre) and suspend establish the fill and work-DMA completion polls (channel 6 at `+0x100+0x20*ch`, no timeout, no cache maintenance) and the complete suspend service-call, BSS and data-restore contract from both liro.ko callers to return. |
 | [E1906](1906-avcam-liro-task-sync-and-irq-delivery-abi.md) | 2026-11-29 | liro.ko task, semaphore, event-flag and IRQ services decompiled with Unicorn replays: SCHED_FIFO task threads, uITRON return codes, 94 av-cam IRQ records through def_inh to isr_wrapper. |
-| [E1900](1900-avcam-uipc-queue-and-msgpump-ring.md) | 2026-11-29 | av-cam UIPC runs over osal_uipc.ko linked-list queues with a 12-byte message header. No request/response ring is involved. The only av-cam ring is msgpump::RingBufferQueue, whose link to UIPC is open. |
-| [E1903](1903-avcam-frame-lock-trace-gate-and-forward-rows.md) | 2026-11-29 | Frame lock on SteadyShot becomes a complete local command contract behind a masked trace gate. Five neighbouring rows stop at named queue, settings-apply or forward-policy boundaries. |
+| [E1900](1900-avcam-uipc-queue-and-msgpump-ring.md) | 2026-11-29 | av-cam UIPC runs over osal_uipc.ko linked-list queues with a 12-byte message header. No request/response ring is involved. The av-cam ring examined, msgpump::RingBufferQueue, has no established link to UIPC; other av-cam rings were not examined. |
+| [E1903](1903-avcam-frame-lock-trace-gate-and-forward-rows.md) | 2026-11-29 | Frame lock on SteadyShot is a complete local command contract only behind a masked trace gate; with the image's open gate every setter run stops at the trace transport, so it is DECOMPILED. Five neighbouring rows stop at named queue, settings-apply or forward-policy boundaries. |
 | [E1901](1901-avcam-forwarded-setting-rows-and-af-mode-boundaries.md) | 2026-11-29 | Six LIRO setting rows stay LOCATED: five take the policy 1/1 forwarding call before their checkers, and the AF Mode setter reaches a mode-word path and an event sender outside local code. |
+| [E1902](1902-avcam-liro-forward-and-osal-boundaries.md) | 2026-11-29 | Six LIRO setting rows stay LOCATED: 0x4052, 0x4053, 0x4082 and 0x408e forward a type-8 record to the liro.ko osal_valloc_msg_wait import before their checker, and 0x408c and 0x40a6 reach the same import on their release and request-2 branches. 3,097 replay cases pass. |
+| [E1904](1904-avcam-setting-dispatch-boundaries.md) | 2026-11-29 | Six LIRO movie and AF setting rows (0x40d4, 0x40de, 0x4109, 0x4121, 0x4122, 0x412d) replayed in 1,472 cases; none qualifies as SPEC_READY: one 0/0 refusal, one 1/1 forward row, and four setters that leave local code at 0x63d403e0, 0x638df004 or 0x63b13848. |
+| [E1884](1884-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md) | 2026-11-29 | av-cam's 107 service thunks are named, confirmed by kallsyms. Its kernel_cfg tables (137 tasks, 94 interrupt handlers, 12 alarms) match the camera's live threads and IRQs exactly and raise root reachability from 6,410 to 10,591 functions. avlog is initialized but disabled. |
 | [E1883](1883-avcam-reverse-translation-of-camera-build-findings.md) | 2026-11-29 | Reverse translation carries 635 of 672 Open Gate camera-build addresses into the av-cam map. All 186 checkable code translations have identical string references, and E0722's canvas table lands on E0578's address. |
 | [E1882](1882-avcam-indirect-call-edges-and-missed-function-starts.md) | 2026-11-29 | 19,058 indirect call edges (2,274 pointer tables, 96–97 % consistent across builds) reach 4,988 isolated av-cam functions. 7,679 table targets show that the catalogue misses function starts. |
 | [E1881](1881-avcam-cross-build-address-translation.md) | 2026-11-29 | `avcam_xbuild` pairs 51,387 of 58,144 functions between `90d515cf…` and the camera's `dd8f8d0c…`, with 285/285 held-out command handlers and five live BLX targets confirmed. |
@@ -84,6 +180,14 @@ snapshot or its recorded test count.
 | [E1869](1869-avcam-proxy-geometry-report.md) | 2026-11-29 | For selector 2, the original PROXYPin report forwards four unsigned halfwords in the observed order. The 24 runs also distinguish the adjacent recording report and the bypass paths. |
 | [E1870](1870-avcam-yc-interpolated-byte-outputs.md) | 2026-11-29 | Two YC routines select table values and write calibrated byte outputs. The 2,016 original returns check table operands and ordered writes, including the branch that preserves its first destination. |
 | [E1871](1871-avcam-aligned-rectangle-records.md) | 2026-11-29 | Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records. |
+| [E1875](1875-avcam-yc-coefficient-banks-and-shading-gain.md) | 2026-11-29 | Two original routines convert signed calibration rows into 15-bit outputs and compute a bounded lens-shading gain. The 279 native returns include zero filling and all five observed gain levels. |
+| [E1876](1876-avcam-copy-rectangle-extent-fields.md) | 2026-11-29 | Two methods copy a 24-byte rectangle and widen three halfwords into output words. Their exact read traces distinguish the source fields used in each layout across 48 native returns. |
+| [E1877](1877-avcam-movie-yc-two-knot-coefficient.md) | 2026-11-29 | A bounded original movie YC path constructs its two byte ordinates, interpolates for selectors 3 and 4 and writes a word and a halfword. The 178 cases stop immediately after the output writes. |
+| [E1878](1878-avcam-panorama-report-operands.md) | 2026-11-29 | All ten formats for three panorama tags resolve at original calls. Ninety-one bounded cases check status selection, a conditional store, and the capture-start label. |
+| [E1879](1879-avcam-scaling-region-coordinate-reports.md) | 2026-11-29 | Two original image scaling reports distinguish the sign bits of wrapped coordinate sums and a zero priority byte after a 25-byte record copy. Twenty-four bounded cases verify the gates and operands. |
+| [E1887](1887-avcam-gamma-table-interpolation-helpers.md) | 2026-11-29 | Four original arithmetic helpers interpolate tone-table entries and divide signed values. The 554 complete returns distinguish signed endpoints, zero-extended interiors and the zero-divisor fallback. |
+| [E1885](1885-avcam-still-picture-record-and-rescale.md) | 2026-11-29 | Three original still-image geometry methods compute sampling-unit extents, copy a 124-byte picture record and calculate two binary32 scale ratios. The replay checks 51 complete returns. |
+| [E1886](1886-avcam-trinityshot-makernote-packed-field.md) | 2026-11-29 | The original six-byte TrinityShot MakerNote preparation builds a packed word or reuses its cached value. The 268 bounded cases verify every source bit and the native store order. |
 | [E1839](1839-avcam-scene-aspect-ratios-and-rectangle-formatting.md) | 2026-11-29 | Two complete local scene-image helpers establish aspect pair selection and the 160-by-120 centered rectangle case. |
 | [E1838](1838-avcam-luminance-histogram-normalization-and-rebinning.md) | 2026-11-29 | One bounded YDET slice and one complete table-directed histogram helper distinguish normalization, bin selection, and interpolation. |
 | [E1833](1833-avcam-face-region-clip-shift-and-scale.md) | 2026-11-29 | Three original FACE geometry helpers establish the local overlap, dimension conversion and scale-update contracts. |
@@ -140,6 +244,12 @@ snapshot or its recorded test count.
 | [E1802](1802-avcam-view-angle-lookup.md) | 2026-11-29 | Three original caller routes select view-angle geometry keys, with observation ending at the provider. |
 | [E1801](1801-avcam-subject-frame-and-stability-count.md) | 2026-11-29 | The DRT fallback halves two unsigned fields and supplies two 24s. CompFace reports a wrapping count when it is within the inclusive limit. |
 | [E1800](1800-avcam-frame-record-diagnostics.md) | 2026-11-29 | Six frame-report tags identify the stock field order and width, including two encoder frame-rate sites and an aligned 64-bit frame-count argument. |
+| [E1999](1999-avcam-lens-calibration-halfwords-and-record-selector.md) | 2026-11-29 | Two lens calibration halfwords and their record selector |
+| [E2000](2000-avcam-capture-exposure-reference-predicate.md) | 2026-11-29 | Capture exposure reference predicate |
+| [E2002](2002-avcam-photo-geometry-selection-scaling-and-clipping.md) | 2026-11-29 | Photo geometry selection, scaling and clipping |
+| [E2003](2003-avcam-panorama-row-overlap-and-allowance.md) | 2026-11-29 | Panorama row overlap and allowance |
+| [E2004](2004-avcam-colour-matrix-derived-gains.md) | 2026-11-29 | Three gains derived from a color matrix |
+| [E2001](2001-avcam-panorama-callback-registration-and-consumers.md) | 2026-11-29 | Panorama callback arguments and saved-result consumers |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
