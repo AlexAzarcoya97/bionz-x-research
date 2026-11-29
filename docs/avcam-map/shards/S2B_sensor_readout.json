@@ -76,8 +76,8 @@
       {
         "tag": "idt_SetAF_sync",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Single tagged string 0x63f74036 (\"[IDT]: [idt_SetAF_sync] ParamError. isCommon: %d, isAstra: %d, isLeo: %d\"). Phase 0 recorded no reference, but 0x63b26394 (called by BL at 0x638024bc in 0x63802318) loads PIC offset [0x63b26404] = 0x0044dc44 at 0x63b263e6, adds pc at 0x63b263ee (0x63b263f2 + 0x0044dc44 = 0x63f74036), and logs through 0x637645e0 at 0x63b263f0. 0x63b26394(r0, r1, r2) normalizes r0, r1, r2 to 0/1 flags r6, r5, r4 (0x63b26398..0x63b263b4), traces (1, 0x8a, r6, r4 + (r5 << 4)) via 0x6376464c when byte [*(0x645a713c) + 0xc1] is non-zero, and checks r6 != 0 and r5 != r4 (0x63b263cc..0x63b263d4). When valid (r0 != 0 and exactly one of r1 or r2 non-zero), it calls 0x63b267a0(r0, r1, r2) at 0x63b263dc and returns 0; otherwise it logs 0x63f74036 with (r6, r5, r4) and returns 1. 0x63b267a0 copies 0x140 bytes from r0 to 0x643cd938 via 0x63ab8098, stores u8 1 to 0x6449a959, copies 16 bytes (ldm.w/stm.w at 0x63b267c4/0x63b267cc) from r1 to 0x643cd880 when r1 != 0, and copies 6 bytes from r2 to 0x6449a95e via 0x63ab8098 when r2 != 0. Not established: the field layouts of the 0x140-, 16-, and 6-byte structures and their downstream readers.",
         "auto": {
           "domain": "2B"
         }
@@ -231,8 +231,8 @@
       {
         "page": "0xfc030000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Base page of the 64 KiB DFE shared SRAM/mailbox window (0xFC030000, size 0x10000 at 0x63e21ef8/0x63e21efc). Phase 0's two literal loads are descriptor builders 0x639ad62c ([0x639ad648] = 0xFC030000 -> [r4+0x0c] and [r4+0x14], called at 0x63d48e16 and 0x63d48ec6) and 0x639ad64c ([0x639ad660] = 0xFC030000 -> [r4+0x0c], called at 0x63d48e88 and 0x63d48ece); 0x63d48dba copies [r0+0x0c] to [r0] (read by 0x63d49188). Through the pair initialized by 0x63d48ebc/0x639ad4b4, accessors 0x63d4c766..0x63d4c7ba (wrapped by 0x63d4ca26..0x63d4cac2 in 0x63d4c1ba..0x63d4c3b2) read +0x0EC (0x63d4c780), +0x0F0 (0x63d4c786), +0x0F4 (read-then-zero 0x63d4c76c), and +0x0F8 (0x63d4c77a), and read/write +0x0FC (0x63d4c766/0x63d4c78c plus bit 0, 16, and 28 BFI writes in 0x63d4c792, 0x63d4c7a0, and 0x63d4c7ae before triggering 0xFC01E018), matching E0757's 0xFC0300F4..0xFC0300FC mailbox. Pointer table 0x63e21fc4..0x63e21fe0 also places unit 0 parameter buffers on this page: 0xFC030100 (size 0x64, 0x63d4cad0/0x63d4caf4), 0xFC030164 (size 0x6A8, 0x63d4cbe4/0x63d4cc0a), and 0xFC03080C (size 0x1000, 0x63d4ccb8/0x63d4ccde). Not established: remote-side mailbox state transitions and parameter field semantics.",
         "auto": {
           "domain": "2B"
         }
@@ -240,8 +240,8 @@
       {
         "page": "0xfc033000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Shared SRAM buffer page inside the 64 KiB 0xFC030000 window (0x63e21ef8). Phase 0's literal load is descriptor builder 0x639ad664 (ldr r1, [pc, #0x14] from [0x639ad684] = 0xFC033100), which zeroes a 24-byte descriptor via 0x63d4c466 and sets [r4+0x0c] = 0xFC033100 (0x63d4c71a) and [r4+0x14] = 0x3A08 (movw r1, #0x3a08, 0x63d4c71e, spanning 0xFC033100..0xFC036B07); called at 0x63d48e9a in 0x63d48e56 (slot 4 at [r4+0x84]). Per-unit builder 0x63d4cd00 (called at 0x63d48e94) also indexes table 0x63e21fd4 via 0x639ad61c, mapping unit 0 to 0xFC033100 (0x63e21fd4) and unit 1 to 0xFC034B00 (0x63e21fd8), each with size 0x19D8 (0x63d4cd1a). Not established: the payload format in 0xFC033100..0xFC036B07 and why the combined span is 0x3A08 bytes while each unit slice is 0x19D8 bytes.",
         "auto": {
           "domain": "2B"
         }
@@ -249,8 +249,8 @@
       {
         "page": "0xfc036000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Shared SRAM page near the end of the 0xFC033100..0xFC036FFF region inside the 64 KiB 0xFC030000 window (0x63e21ef8), covering the tail of 0xFC033100 + 0x3A08 (up to 0xFC036B07) and a 4-byte slot at 0xFC036FF8 (+0xFF8). Phase 0's literal load is descriptor builder 0x639ad688 (ldr r1, [pc, #0x10] from [0x639ad6a4] = 0xFC036FF8), which zeroes a 24-byte descriptor via 0x63d4c466 and sets [r4+0x0c] = 0xFC036FF8 (0x63d4c71a) and [r4+0x14] = 4 (movs r1, #4, 0x63d4c71e); called at 0x63d48ea0 in 0x63d48e56 (slot 5 at [r4+0x9c]). Helpers 0x63d4c5b6 and 0x63d4c658 iterate the 6-slot descriptor array ([r4+0x18] = 6) initialized by 0x63d48e56, programming per-slot transfer addresses/lengths (+0x08, +0x10) capped by [slot+0x14]. Not established: the meaning of the 4-byte word at 0xFC036FF8 and which DMA or processor consumes the 6-slot list.",
         "auto": {
           "domain": "2B"
         }
@@ -276,8 +276,8 @@
       {
         "page": "0xfc040000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Filtered word-stream destination window in 0x63788cf0 (called by BL at 0x63dc4bbc in 0x63dc4b18). When count r3 != 0, 0x63788cf0 selects CPU base 0xFC040000 ([0x63788d78]) and paired alias 0xFF040000 ([0x63788d70]) when [sp+0x18] == 2 (0x63788d00..0x63788d1c) or when [sp+0x14] == 0 (0x63788d08..0x63788d12), else 0xFC060000/0xFF060000. It adds offset r5 ([sp+0x28]), stores alias + r5 to [r1] (0x63788d24), scans up to r3 words from r2 while ubfx(word, 16, 14) <= [sp+0x1c] + [sp+0x20] (0x63788d3a..0x63788d42), copies words whose ubfx(word, 4, 12) lies in [r4 .. r4 + ([sp+0x1e] >> 2)] sequentially to 0xFC040000 + r5 (str r1, [r5], #4 at 0x63788d50), pads with one more word from [r2] if the byte count is not 8-byte aligned (tst r0, #7 at 0x63788d5c..0x63788d66), and returns the byte count (passed to 0x63788d7c at 0x63dc4bda). No valid MOVT #0xFC04 exists in code. Not established: the hardware consumer of the 0xFF040000 alias and the meaning of the 32-bit command/table entries.",
         "auto": {
           "domain": "2B"
         }
@@ -285,8 +285,8 @@
       {
         "page": "0xfc060000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Alternate/unit-1 filtered word-stream destination window in 0x63788cf0 (called by BL at 0x63dc4bbc in 0x63dc4b18). Selected when [sp+0x18] != 2 and [sp+0x14] != 0 (0x63788d00..0x63788d16), pairing CPU destination 0xFC060000 + r5 ([0x63788d74]) with [r1] = 0xFF060000 + r5 ([0x63788d6c]) and executing the same bitfield-filtered copy and 8-byte alignment pad (0x63788d3a..0x63788d66) as 0xFC040000. No valid MOVT #0xFC06 exists in code. Not established: the hardware consumer of the 0xFF060000 alias and the meaning of the copied 32-bit entries.",
         "auto": {
           "domain": "2B"
         }
@@ -312,8 +312,8 @@
       {
         "page": "0xfc099000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Register and descriptor sub-block page with two Phase 0 literal loads plus base+offset users: (1) leaf setter 0x63789520 (ldr r3, [pc, #4] from [0x63789528] = 0xFC099A14; str r0, [r3]; bx lr, attributed by Phase 0 to candidate 0x63788f0c), adjacent to base+offset leaves 0x6378952c/0x6378953c (bits 11:0 and 27:16 of [r0 + 0x00099A18]) and 0x6378954c ([r0 + 0x00099A1C]); (2) descriptor builder 0x639ad6a8 ([0x639ad6c4] = 0xFC099B00), which zeroes a 24-byte descriptor via 0x63d4c466 and stores 0xFC099B00 at [r4+0x0c] and [r4+0x14] (0x63d4c71a/0x63d4c71e), called at 0x63d48f24 in 0x63d48ee4 (r0 = r4 + 0x338, copied to [r4+0x338] by 0x63d48dba). Also accessed via base 0xFC000000 (constructor 0x63780ca4) + 0x00099110..0x00099118 in ZpdPreSGC helpers 0x63780c30..0x63780ca2 (strings \"IMG:ZpdPreSGC:KickRepeat is unsupported.\" 0x63ef2da9 and \"IMG:ZpdPreSGC:Last frame is not started.\" 0x63ef2dd2: +0x110 bits 0 and 16, +0x114 write, +0x118 read) and listed in register tables 0x63e0dcf8..0x63e0dd50, 0x63e0ea58..0x63e0eab0, and 0x63e10d68..0x63e10dc0 (+0x100..+0x13C). Not established: register field meanings at +0xA14..+0xA1C and +0xB00.",
         "auto": {
           "domain": "2B"
         }
@@ -321,8 +321,8 @@
       {
         "page": "0xfc09a000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. 0xA00-byte sub-window at 0xFC09A400..0xFC09ADFF (entry 0xFC09A400, size 0x00000A00 in region table 0x63e21ee8/0x63e21eec). Phase 0's literal load is leaf 0x639ad5e0 (ldr r3, [pc, #4] from [0x639ad5e8] = 0xFC09A400; str r3, [r0, #0xc]; bx lr, attributed by Phase 0 to candidate 0x639ad5c4), called at 0x63d4c56c (0x63d4c562) and 0x63d4c584 (0x63d4c57a). Both callers zero a 24-byte descriptor via 0x63d4c466, set [r4+0x0c] = 0xFC09A400 via 0x639ad5e0, and set [r4+0x14] = 0xA00 via 0x63d4c55a, initializing slot 1 ([r4+0x3c], stored at [r4+4]) of the 6-slot descriptor arrays in 0x63d48de4 (0x63d48e08) and 0x63d48e56 (0x63d48e7a). Not established: the payload layout in 0xFC09A400..0xFC09ADFF and which hardware block owns it.",
         "auto": {
           "domain": "2B"
         }
