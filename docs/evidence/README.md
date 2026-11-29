@@ -403,6 +403,9 @@ snapshot or its recorded test count.
 | [E2153](2153-avcam-panorama-canvas-sequence-and-stitch-record-publication.md) | 2026-11-29 | Panorama canvas sequence checks and stitch record publication |
 | [E2154](2154-avcam-proxy-frame-dimensions-and-local-report-gates.md) | 2026-11-29 | Proxy-frame geometry text and adjacent report gate |
 | [E2155](2155-avcam-s9r-accounting-reconciliation.md) | 2026-11-29 | AV-Cam S9R photographic evidence accounting reconciliation |
+| [E2156](2156-avcam-sibling-subject-count-arithmetic.md) | 2026-11-29 | Second subject-candidate count calculation |
+| [E2157](2157-avcam-optical-metadata-record-packing.md) | 2026-11-29 | Fixed-width optical metadata record packing |
+| [E2158](2158-avcam-four-lane-color-adjustment-and-bank-publication.md) | 2026-11-29 | Photographic color lane adjustment and reference bank publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

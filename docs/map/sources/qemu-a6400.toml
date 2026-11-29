@@ -485,6 +485,9 @@ records = [
   "E2152",
   "E2153",
   "E2154",
+  "E2156",
+  "E2157",
+  "E2158",
 ]
 
 [[entity]]
@@ -3327,6 +3330,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock proxy-frame record supplies the dimensions reported through the original formatter. A preceding state bit gates the path to that report. The entire reporting sequence remains open."
 evidence = ["E2154"]
+
+[[claim]]
+id = "C387"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A second original subject-count routine computes a scaled count from six source words. Two original paths reach it, and native returns cover separate, equal and overlapping aligned records."
+evidence = ["E2156"]
+
+[[claim]]
+id = "C388"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original optical metadata packer publishes three scalar fields and copies 65 bytes into an 80-byte record. Original callers, copied bytes and preserved padding establish the local output."
+evidence = ["E2157"]
+
+[[claim]]
+id = "C389"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A four-lane color builder and its bank wrapper complete their native returns. A mode router publishes selected reference pairs and reaches the original tail boundary."
+evidence = ["E2158"]
 
 [[frontier]]
 id = "F01"
