@@ -945,7 +945,8 @@
         "C60",
         "C81",
         "C82",
-        "C101"
+        "C101",
+        "C114"
       ],
       "inactive_claims": []
     },
@@ -2267,7 +2268,8 @@
         "C220",
         "C221",
         "C222",
-        "C223"
+        "C223",
+        "C232"
       ],
       "inactive_claims": [
         "R06",
@@ -15064,6 +15066,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2001": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C114",
+        "file": "2001-avcam-panorama-callback-registration-and-consumers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C232",
+        "file": "2001-avcam-panorama-callback-registration-and-consumers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19174,6 +19192,10 @@
       "qemu-a6400"
     ],
     "1992-avcam-capture-metadata-and-exposure-reference-fields.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2001-avcam-panorama-callback-registration-and-consumers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
