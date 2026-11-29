@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 346 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 347 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -327,6 +327,7 @@ Current knowledge:
 - **C371** `OFFLINE` The original BRC owner passes the fallback quality through its clamp on the zero-slope path. A separately staged positive-ratio path continues through the original quantizer and clamp up to the next quality handoff. ([E2258](../evidence/2258-avcam-still-image-quantizer-and-quality-handoff.md))
 - **C378** `OFFLINE` The still-image preparation path rounds a size down to a positive block unit and publishes two words in a twelve-byte indexed record. ([E2265](../evidence/2265-avcam-still-image-block-count-and-descriptor.md))
 - **C380** `OFFLINE` The spatial geometry calculation selects a count and a fixed-point ratio for each axis of an image. Its local ratio helper chooses whole-unit or fractional precision. ([E2267](../evidence/2267-avcam-spatial-axis-ratio-selection.md))
+- **C382** `OFFLINE` The paired-axis adapter checks the two axes in order. Its finalizer calculates endpoint and exponent fields, and a separate rectangle predicate compares five coordinates with inclusive bounds. ([E2269](../evidence/2269-avcam-paired-axis-endpoints-and-bounds.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -630,7 +631,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (346 files)
+## Record index (347 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -981,4 +982,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2264](../evidence/2264-avcam-calibration-third-bank-and-callback.md) |  | Third photographic calibration bank and complete local callback |  | E2259 reproduced the first two photographic calibration transfers in the original callback, with the third slot absent. This replay runs the actual third transfer whenever its slot is present. The corrected index links t / Save the two Python fences in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9), and the corrected 58,144-function SQLite index. Each stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at ba |
 | [E2265](../evidence/2265-avcam-still-image-block-count-and-descriptor.md) |  | Still-image block alignment and indexed preparation records |  | E2261 establishes the original still-image path at `0x638bb184` through its rectangle-alignment call. This evidence follows two different original calls in the same function. The corrected fixed index assigns both entrie / \| `0x63d2afce` \| Five BL sites at `0x638bb362`, `0x638bb370`, `0x638bb38a`, `0x638bb39c` and `0x638bb4d4` in the same owner. The corrected index also identifies two stock calls at `0x638bdb50` and `0x638bdb7c`. \| On u |
 | [E2267](../evidence/2267-avcam-spatial-axis-ratio-selection.md) |  | Photographic axis counts and Q10 scaling |  | The corrected stock ILCE-6400 v2.00 ORIL index assigns the exact 100-byte `0x63767710` and 44-byte `0x63cd26e0` starts to S9R. The stock parent at `0x63767774` invokes the first routine on two separate local axis records / Save the two Python fences together in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9) and the corrected 58,144-row SQLite index. The two stock images are 16,674,456 bytes each at `0x6 |
+| [E2269](../evidence/2269-avcam-paired-axis-endpoints-and-bounds.md) |  | Paired photographic axis endpoints and bounds |  | Save both Python fences together in `PACKET`. Use assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9) and the corrected 58,144-function SQLite index. Both independent stock ILCE-6400 v2.00 ORIL extract |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
