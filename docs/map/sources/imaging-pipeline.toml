@@ -324,6 +324,7 @@ records = [
   "E2254",
   "E2256",
   "E2255",
+  "E2257",
 ]
 
 [[entity]]
@@ -2513,6 +2514,13 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The metering calculator appends a prepared record and reads both history banks through original helpers. Empty records and raw validity markers govern the fields written to the two output records."
 evidence = ["E2255"]
+
+[[claim]]
+id = "C370"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Three stock routines classify the metering state, test whether either of two words equals two, and initialize the typed metering result. Direct returns and two caller windows verify the decisions and field writes."
+evidence = ["E2257"]
 
 [[frontier]]
 id = "F01"
