@@ -417,6 +417,7 @@ records = [
   "E2088",
   "E2089",
   "E2090",
+  "E2091",
 ]
 
 [[entity]]
@@ -2804,6 +2805,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Nine original shutter, ISO, gain and program-shift preference reports establish local storage, signed encodings and comparison order. The ISO checker tests the denominator before the numerator."
 evidence = ["E2090"]
+
+[[claim]]
+id = "C322"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original picture-look checkers format the first local disagreement for the effect, tone, grading, gamma and sharpness controls in their applicable numeric settings."
+evidence = ["E2091"]
 
 [[frontier]]
 id = "F01"

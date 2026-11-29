@@ -2416,7 +2416,8 @@
         "C318",
         "C319",
         "C320",
-        "C321"
+        "C321",
+        "C322"
       ],
       "inactive_claims": [
         "R06",
@@ -16501,6 +16502,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2091": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C322",
+        "file": "2091-avcam-picture-effect-tone-and-color-grading-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20959,6 +20969,9 @@
       "qemu-a6400"
     ],
     "2090-avcam-shutter-iso-gain-and-program-shift-reports.md": [
+      "qemu-a6400"
+    ],
+    "2091-avcam-picture-effect-tone-and-color-grading-reports.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

@@ -452,8 +452,8 @@
       {
         "tag": "ColorGradingSW",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetSharpnessGain (0x40f4) compares u32 at 0x64408450 with u8 at message+0x09 at 0x63bda49e. Equality branches to 0x63bda4b2. With marker 1, mismatch reaches the original logger with format 0x63f82414, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetSharpnessGain (0x40f4) compares u32 at 0x64408450 with u8 at message+0x09 at 0x63bda49e. Equality branches to 0x63bda4b2. With marker 1, mismatch reaches the original logger with format 0x63f82414, and old/requested in r2/r3. (E0771) The native writer zero-extends the second byte. With sharpness equal, mismatch reaches the terminal formatted first handoff. Both-lane masks establish priority. (E2091)",
         "auto": {
           "domain": "9R"
         }
@@ -803,8 +803,8 @@
       {
         "tag": "ExGammaTableOn",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetExGammaTableControl (0x40f0) compares u32 at 0x64407f08 with u8 at message+0x08 at 0x63bda3c6. Equality branches to 0x63bda3d6. With marker 1, mismatch reaches the original logger with format 0x63f822c8, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetExGammaTableControl (0x40f0) compares u32 at 0x64407f08 with u8 at message+0x08 at 0x63bda3c6. Equality branches to 0x63bda3d6. With marker 1, mismatch reaches the original logger with format 0x63f822c8, and old/requested in r2/r3. (E0771) The native writer zero-extends the first byte. The first mismatch converts the saved word and unsigned request to exact formatted decimal. All three-lane masks establish ordering. (E2091)",
         "auto": {
           "domain": "9R"
         }
@@ -1811,8 +1811,8 @@
       {
         "tag": "PictureEffectGammaForceOFF",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetExGammaTableControl (0x40f0) compares u32 at 0x64407f0c with u8 at message+0x09 at 0x63bda3dc. Equality branches to 0x63bda3ec. With marker 1, mismatch reaches the original logger with format 0x63f82303, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetExGammaTableControl (0x40f0) compares u32 at 0x64407f0c with u8 at message+0x09 at 0x63bda3dc. Equality branches to 0x63bda3ec. With marker 1, mismatch reaches the original logger with format 0x63f82303, and old/requested in r2/r3. (E0771) The native writer zero-extends the second byte. The checker reaches its first formatted mismatch when gamma on matches. All three-lane masks establish ordering without dereferencing the opaque third value. (E2091)",
         "auto": {
           "domain": "9R"
         }
@@ -2018,8 +2018,8 @@
       {
         "tag": "STFLevel",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetSTFMode (0x4106) compares u32 at 0x64408528 with u8 at message+0x09 at 0x63bda92c. Equality branches to 0x63bda940. With marker 1, mismatch reaches the original logger with format 0x63f829fc, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetSTFMode (0x4106) compares u32 at 0x64408528 with u8 at message+0x09 at 0x63bda92c. Equality branches to 0x63bda940. With marker 1, mismatch reaches the original logger with format 0x63f829fc, and old/requested in r2/r3. (E0771) The native writer zero-extends the level byte. With mode equal, the terminal mismatch emits the complete first formatted report. (E2091)",
         "auto": {
           "domain": "9R"
         }
@@ -2027,8 +2027,8 @@
       {
         "tag": "STFMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetSTFMode (0x4106) compares u32 at 0x64408524 with u8 at message+0x08 at 0x63bda916. Equality branches to 0x63bda926. With marker 1, mismatch reaches the original logger with format 0x63f829c8, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetSTFMode (0x4106) compares u32 at 0x64408524 with u8 at message+0x08 at 0x63bda916. Equality branches to 0x63bda926. With marker 1, mismatch reaches the original logger with format 0x63f829c8, and old/requested in r2/r3. (E0771) The native writer zero-extends the mode byte. The first comparison wins ahead of level and emits the complete first formatted report. (E2091)",
         "auto": {
           "domain": "9R"
         }
@@ -4151,8 +4151,8 @@
       {
         "tag": "picture_effect",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x409a CheckSetPictureEffect at 0x63bd8b2c compares u32 [0x64407d34] with u8 message+0x8. Marker 1 enables comparison, equality branches to 0x63bd8b3a, inequality passes r0=0x63f80297 and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
+        "state": "SPEC_READY",
+        "notes": "0x409a CheckSetPictureEffect at 0x63bd8b2c compares u32 [0x64407d34] with u8 message+0x8. Marker 1 enables comparison, equality branches to 0x63bd8b3a, inequality passes r0=0x63f80297 and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773) The native writer zero-extends the selector byte. A full-width selector mismatch takes the first terminal report before any option read. All 256 selectors, applicable mismatch masks and quiet gates were checked. (E2091)",
         "auto": {
           "domain": "9R"
         }
@@ -4367,8 +4367,8 @@
       {
         "tag": "sc_Sharpness_gain",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetSharpnessGain (0x40f4) compares s8 at 0x6440844d with s8 at message+0x08 at 0x63bda488. Equality branches to 0x63bda498. With marker 1, mismatch reaches the original logger with format 0x63f823d6, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetSharpnessGain (0x40f4) compares s8 at 0x6440844d with s8 at message+0x08 at 0x63bda488. Equality branches to 0x63bda498. With marker 1, mismatch reaches the original logger with format 0x63f823d6, and old/requested in r2/r3. (E0771) The writer stores the raw sharpness byte. The first comparison sign-extends both sides and renders exact signed decimal. Both-lane mismatch masks establish its priority. (E2091)",
         "auto": {
           "domain": "9R"
         }
@@ -4934,8 +4934,8 @@
       {
         "tag": "toy_camera_shd_level",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x409a CheckSetPictureEffect at 0x63bd8b70 compares s8 [0x64407d3c] with s8 message+0x13 when equal current/request effect selector is 1. Marker 1 enables comparison, equality branches to 0x63bd8c38, inequality passes r0=0x63f80310 and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773)",
+        "state": "SPEC_READY",
+        "notes": "0x409a CheckSetPictureEffect at 0x63bd8b70 compares s8 [0x64407d3c] with s8 message+0x13 when equal current/request effect selector is 1. Marker 1 enables comparison, equality branches to 0x63bd8c38, inequality passes r0=0x63f80310 and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773) For selector 1 the original writer independently stores the raw shade byte. With earlier fields equal, this signed-byte comparison reaches exact formatted text at the first handoff. All selector/option/shade masks establish precedence. (E2091)",
         "auto": {
           "domain": "9R"
         }
