@@ -416,6 +416,7 @@ records = [
   "E2359",
   "E2360",
   "E2361",
+  "E2375",
 ]
 
 [[entity]]
@@ -3221,6 +3222,13 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Original color calibration paths verify level selection and two complete local reciprocal and signed comparison calculations."
 evidence = ["E2361"]
+
+[[claim]]
+id = "C489"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "Two stock Astra routines reuse their own cached geometry validity on a size match. For changed dimensions, quiet paths run the original rectangle preparation, set validity on success, and clear it before the diagnostic call if the rectangle does not fit."
+evidence = ["E2375"]
 
 [[frontier]]
 id = "F01"

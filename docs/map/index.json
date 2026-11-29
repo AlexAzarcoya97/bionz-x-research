@@ -1094,7 +1094,8 @@
         "C449",
         "C460",
         "C463",
-        "C465"
+        "C465",
+        "C489"
       ],
       "inactive_claims": []
     },
@@ -3027,6 +3028,7 @@
         "C591",
         "C592",
         "C593",
+        "C606",
         "C7000",
         "C6000",
         "C7001",
@@ -21593,6 +21595,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2375": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C489",
+        "file": "2375-avcam-astra-image-size-caches.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C606",
+        "file": "2375-avcam-astra-image-size-caches.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -27763,6 +27781,10 @@
       "qemu-a6400"
     ],
     "2362-avcam-batch13-function-accounting.md": [
+      "qemu-a6400"
+    ],
+    "2375-avcam-astra-image-size-caches.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [

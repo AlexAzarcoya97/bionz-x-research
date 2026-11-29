@@ -727,6 +727,7 @@ records = [
   "E2360",
   "E2361",
   "E2362",
+  "E2375",
 ]
 
 [[entity]]
@@ -5102,6 +5103,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A read-only merge audit restores 45 distinct S9R function credits omitted from the batch-13 aggregate after excluding two exact-address duplicates. The fixed inventory and existing evidence are preserved."
 evidence = ["E2362"]
+
+[[claim]]
+id = "C606"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two stock Astra routines reuse their own cached geometry validity on a size match. For changed dimensions, quiet paths run the original rectangle preparation, set validity on success, and clear it before the diagnostic call if the rectangle does not fit."
+evidence = ["E2375"]
 
 [[frontier]]
 id = "F01"
