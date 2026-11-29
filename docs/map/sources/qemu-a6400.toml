@@ -591,6 +591,7 @@ records = [
   "E2267",
   "E2269",
   "E2270",
+  "E2268",
 ]
 
 [[entity]]
@@ -4175,6 +4176,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The panorama calculation rounds coordinates down to a unit, narrows the result to a halfword, and prepares residual extents on two axes."
 evidence = ["E2270"]
+
+[[claim]]
+id = "C499"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three panorama callback tags use the original formatter for nonzero statuses and return quietly on zero. The formatter writes the full 32-bit result in eight lowercase hexadecimal digits."
+evidence = ["E2268"]
 
 [[frontier]]
 id = "F01"
