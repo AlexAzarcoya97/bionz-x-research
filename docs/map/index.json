@@ -2033,7 +2033,8 @@
         "C28",
         "C77",
         "C78",
-        "C216"
+        "C216",
+        "C974"
       ],
       "inactive_claims": []
     },
@@ -2079,7 +2080,8 @@
       "active_claims": [
         "C03",
         "C17",
-        "C23"
+        "C23",
+        "C917"
       ],
       "inactive_claims": []
     },
@@ -2522,7 +2524,8 @@
         "C378",
         "C379",
         "C377",
-        "C380"
+        "C380",
+        "C386"
       ],
       "inactive_claims": [
         "R06",
@@ -2541,16 +2544,27 @@
         "dfe-ddr-ready",
         "pollingWait_Denali_0E8",
         "pollingWait_DdyPhy_F20",
-        "0xFC01D000"
+        "0xFC01D000",
+        "OFF_BY_KEY",
+        "0x034323A4",
+        "0x63770DF0",
+        "rear-controls",
+        "/proc/udm/input"
       ],
       "anchor": "qemu-a6400.md#qemu-a7m3-boot",
       "active_claims": [
         "C913",
         "C914",
         "C915",
-        "C916"
+        "C917",
+        "C919",
+        "C920",
+        "C921"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C916",
+        "C918"
+      ]
     },
     "qemu.a6700-board": {
       "area": "qemu-a6700",
@@ -12975,6 +12989,54 @@
         "kind": "claim",
         "id": "C916",
         "file": "0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md",
+        "status": "retracted"
+      }
+    ],
+    "E0791": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C974",
+        "file": "0791-qemu-peripherals-vmstate-five-devices.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0792": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C917",
+        "file": "0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C918",
+        "file": "0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md",
+        "status": "retracted"
+      }
+    ],
+    "E0793": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C919",
+        "file": "0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C920",
+        "file": "0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C921",
+        "file": "0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md",
         "status": "open"
       }
     ],
@@ -17376,6 +17438,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2155": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C386",
+        "file": "2155-avcam-s9r-accounting-reconciliation.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -20781,6 +20852,15 @@
     "0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md": [
       "qemu-a6400"
     ],
+    "0791-qemu-peripherals-vmstate-five-devices.md": [
+      "qemu-a6400"
+    ],
+    "0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md": [
+      "qemu-a6400"
+    ],
+    "0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md": [
+      "qemu-a6400"
+    ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
     ],
@@ -21774,6 +21854,9 @@
     "2074-avcam-image-look-preference-reports.md": [
       "qemu-a6400"
     ],
+    "2075-avcam-2e-audioip-remaining-writers-and-init-sequence.md": [
+      "qemu-a6400"
+    ],
     "2076-avcam-frame-distortion-fallback-and-geometry-record-copy.md": [
       "imaging-pipeline",
       "qemu-a6400"
@@ -22036,6 +22119,9 @@
     ],
     "2149-avcam-panorama-subtype-gates-and-local-result-selection.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2155-avcam-s9r-accounting-reconciliation.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

@@ -13,8 +13,9 @@ reviewed = "2026-11-28"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791"]
 records = [
+  "E0791",
   "E0789:qemu-f01",
   "E0521",
   "E0522:qemu",
@@ -216,6 +217,7 @@ records = [
   "E1975",
   "E1980",
   "E2030",
+  "E2075",
   "E0761",
   "E0763",
   "E0762",
@@ -361,6 +363,8 @@ records = [
   "E2031",
   "E2032",
   "E2033",
+  "E0792",
+  "E0793",
   "E2034",
   "E2035",
   "E2036",
@@ -475,6 +479,7 @@ records = [
   "E2148",
   "E2146",
   "E2149",
+  "E2155",
 ]
 
 [[entity]]
@@ -2097,7 +2102,7 @@ evidence = ["E1973"]
 id = "C216"
 entities = ["qemu.board", "qemu.display"]
 status = "verified-offline"
-text = "Opt-in Cxd90045RcrawIdtState DDR-B (0x80000000..0xC0000000) cRAW2 compression, synchronous idtsa ch2-ch4 completion, and CAIF 2000 us inter-message spacing with sony_a6400_sm_in_pulse deferral enable offline WBI RAW+JPEG capture+reopen (DSC00001.ARW 6048x4024 + DSC00001.JPG 6000x4000, MAE=6.104 <= 12) while preserving L0105/L0108/L0128b default-machine baselines."
+text = "Opt-in Cxd90045RcrawIdtState DDR-B (0x80000000..0xBF800000, pure physical rcraw_pa_valid()) cRAW2 compression, synchronous idtsa ch2-ch4 completion, and CAIF 2000 us inter-message spacing with sony_a6400_sm_in_pulse deferral enable offline WBI RAW+JPEG capture+reopen (DSC00001.ARW 6048x4024 + DSC00001.JPG 6000x4000, after_shutter settle_s=20.0, MAE=6.104 <= 12; 148 tests, 0 failures, 3 skipped; rebuilt qemu-system-arm 46c4e9f2...) while preserving L0105/L0108/L0128b default-machine baselines."
 evidence = ["E0789:qemu-f01"]
 
 [[claim]]
@@ -2386,6 +2391,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock Picture Effect writer and checker select an option for ten of the 256 raw selectors. With the selector held equal, the other 246 skip the option comparison. The toy camera path separately checks its shade byte."
 evidence = ["E2020"]
+
+[[claim]]
+id = "C974"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "The five peripheral QEMU devices (cxd90045-i2c, cxd90045-tpu — unconditional on default sony-a6400 — plus peripherals=on devices cxd90045-touch, cxd90045-emount-lens, cxd90045-bcm4339-sdio) serialize all mutable register/FSM/latch state, the BCM4339 768 KiB TCM, their timers (VMSTATE_TIMER_PTR preserving restored deadlines in post_load) and their IRQ lines (re-driven in post_load) at version_id=1 with -EINVAL post_load bounds validation on migrated buffer indices. A bare-metal savevm/loadvm roundtrip under -M sony-a6400,peripherals=on restores the pre-save MMIO/I2C registers (including I2C1 and I2C0 +0x28 IRQ pending) in-process and from a fresh -loadvm process (test_qemu_snapshot 7/7, peripherals 17/17, clkrst 12/12; L0105 41/41, L0108 22/22, L0128b 3/3) with sony_a6400.c unchanged and rebuilt qemu-system-arm d581a305...."
+evidence = ["E0791"]
 
 [[claim]]
 id = "C252"
@@ -3269,6 +3281,13 @@ status = "verified-offline"
 text = "Original sweep-entry gates distinguish subtypes 2 and 3 from other bytes. A later sweep-start stage selects one of four record fields. The original formatter also reproduces seven start, end and rotation formats."
 evidence = ["E2149"]
 
+[[claim]]
+id = "C386"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A read-only merge audit reconciles previously verified S9R photographic function grades and restores the E2056 admission summaries on two panorama tags. The fixed inventory and the later E2149 evidence remain intact."
+evidence = ["E2155"]
+
 [[frontier]]
 id = "F01"
 title = "Stock playback, still capture and remaining controls in QEMU"
@@ -3288,7 +3307,7 @@ evidence = ["E0647"]
 id = "qemu.a7m3-boot"
 kind = "process"
 name = "ILCE-7M3 4.04 packaged boot on sony-a7m3"
-aliases = ["sony-a7m3", "pcie-linkup", "fe-dmac-poll", "dfe-ddr-ready", "pollingWait_Denali_0E8", "pollingWait_DdyPhy_F20", "0xFC01D000"]
+aliases = ["sony-a7m3", "pcie-linkup", "fe-dmac-poll", "dfe-ddr-ready", "pollingWait_Denali_0E8", "pollingWait_DdyPhy_F20", "0xFC01D000", "OFF_BY_KEY", "0x034323A4", "0x63770DF0", "rear-controls", "/proc/udm/input"]
 summary = "Packaged ILCE-7M3 4.04 boot on the sony-a7m3 machine: opt-in PCIe link-up/root port/card reader, the av-cam DFE DDR3 polling stall and the opt-in polled FE-DMAC and DDR ready models."
 
 [[claim]]
@@ -3315,6 +3334,45 @@ evidence = ["E0790"]
 [[claim]]
 id = "C916"
 entities = ["qemu.a7m3-boot"]
-status = "open"
+status = "retracted"
 text = "After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body."
 evidence = ["E0790"]
+superseded_by = "C917"
+note = "E0792: the guest is not waiting; without sub-micro frames av-cam logs OFF_BY_KEY and suspends. The suspicion about the sub-micro power state was right."
+
+[[claim]]
+id = "C917"
+entities = ["qemu.a7m3-boot", "qemu.submicro"]
+status = "verified-offline"
+text = "Without sub-micro frames the full-option ILCE-7M3 4.04 boot powers itself off after DMP (ulogio LOGB: ActionReqPowerOff, OFF_BY_KEY, ALL OFF, Suspend; 2/2). The body's own frames are in its packaged nflasha5 WBI at PA 0x034323A4..0x03432524 (A/C/B, 0x11000 below the a6400 block, slot B TLV 0x03 hibernate); replayed powered (qemu_packaged_inputs --body ilce_7m3) the boot no longer powers off and logs media mount and ModeNtfy (2/2). av-cam 0x63770DF0 reads the link lines from Backup as strobe P0.8, request P2.5, release-lock P0.9, CS P5.14, S2REQ P7.15, exposure P1.2, SIO channel 3, the wiring the machine already models."
+evidence = ["E0792"]
+
+[[claim]]
+id = "C918"
+entities = ["qemu.a7m3-boot"]
+status = "retracted"
+text = "With the powered a7 III frames the boot reaches ModeNtfy, logs OFF Err, keeps the YUV layer off and goes quiet; what the application waits for before it turns on the view is not known (first check: whether the CPU sends sub-micro slot A, which on the ILCE-7C needed evsel frame events)."
+evidence = ["E0792"]
+superseded_by = "C919"
+note = "E0793: after ModeNtfy the stock first-boot Language screen is on the OSD and the application waits for a key; the CPU does send slot A."
+
+[[claim]]
+id = "C919"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "With the powered a7 III frames the firmware draws the stock first-boot Language screen on the OSD (VPH channel 53, 640x480 RGBA4444 buffers at PA 0x22A80000 and 0x22B16000) and waits for a key; without frames the same buffers stay transparent. SIO channel 3 carries CPU slot A (0x21), 0x61 and 0x31 frames, all answered by the replay."
+evidence = ["E0793"]
+
+[[claim]]
+id = "C920"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "The ILCE-7M3 4.04 /proc/udm/input lists the arrow ladder on ADC port 0x0F (bands 0x000-0x05B, 0x05C-0x111, 0x112-0x1B7, 0x1B8-0x257, 0x258-0x304) and C2/Fn codes 0x1F8/0x7095 on port 0x0C; the a6400 rear-controls levels fall one per band, and with REAR_CONTROLS=1 down, up and center navigate the Language screen and open the next first-boot screen (only these keys exercised)."
+evidence = ["E0793"]
+
+[[claim]]
+id = "C921"
+entities = ["qemu.a7m3-boot"]
+status = "open"
+text = "The first-boot wizard after the Language screen (privacy notice, area, date and time) has not been completed in QEMU, so the a7 III shooting screen and its live-view (YUV) path are not yet reached."
+evidence = ["E0793"]
