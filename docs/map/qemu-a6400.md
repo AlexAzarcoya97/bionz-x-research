@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 403 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 404 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -429,6 +429,7 @@ Current knowledge:
 - **C290** `OFFLINE` Four native exposure and shutter preference writers preserve separate full words. Each original checker formats its own signed saved value and requested byte at its first report consumer. ([E2059](../evidence/2059-avcam-shutter-and-exposure-preference-reports.md))
 - **C294** `OFFLINE` The native manual flash level and long flash setting writers store separate words. The two original checkers compare their own field and format the saved and requested operands. ([E2063](../evidence/2063-avcam-manual-and-long-flash-preference-reports.md))
 - **C293** `OFFLINE` The original paired panorama routine handles the equal-index case through its contribution accumulator. Unequal-index trials reach the first pair and the start of the subsequent processing. ([E2062](../evidence/2062-avcam-panorama-paired-contribution-coordinates.md))
+- **C295** `OFFLINE` The three original macro, AF to MF switching and manual focus assist checkers read separate saved words. Direct marker-one replay verifies their terminal formatted diagnostics. ([E2064](../evidence/2064-avcam-macro-manual-focus-and-assist-preferences.md))
 
 Do not rely on:
 
@@ -450,7 +451,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (403 files)
+## Record index (404 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -858,4 +859,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2061](../evidence/2061-avcam-lens-preview-and-view-angle-reports.md) |  | Lens and viewing preference diagnostic text |  | The original table row at `0x64578008` for `CheckSetViewAngleType` has marker byte 1 at +8. The rows for `CheckSetConvertLensMode`, `CheckSetOpticalPreview`, `CheckSetNoLensRelease` and `CheckSetETelecon` have marker 0 a / Both stock receipts contain 5,040 trials, with 3,860 first-consumer stops and 1,180 quiet checker returns. Twin SHA-256 is `b85e4a0d1d504f3603e10c15bf05e8c0c1cc3c53126305ba25321e3d6e72a585`. The corrected index has five  |
 | [E2062](../evidence/2062-avcam-panorama-paired-contribution-coordinates.md) |  | Panorama traversal first-pair preparation |  | The reference is the stock ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns exact entry `0x63 / Save both scripts in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Optional trailing revisions add overlap checks. |
 | [E2063](../evidence/2063-avcam-manual-and-long-flash-preference-reports.md) |  | Local photographic flash preference diagnostics |  |  |
+| [E2064](../evidence/2064-avcam-macro-manual-focus-and-assist-preferences.md) |  | Native focus interaction preference diagnostics |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |

@@ -391,6 +391,7 @@ records = [
   "E2059",
   "E2063",
   "E2062",
+  "E2064",
 ]
 
 [[entity]]
@@ -2596,6 +2597,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original paired panorama routine handles the equal-index case through its contribution accumulator. Unequal-index trials reach the first pair and the start of the subsequent processing."
 evidence = ["E2062"]
+
+[[claim]]
+id = "C295"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The three original macro, AF to MF switching and manual focus assist checkers read separate saved words. Direct marker-one replay verifies their terminal formatted diagnostics."
+evidence = ["E2064"]
 
 [[frontier]]
 id = "F01"

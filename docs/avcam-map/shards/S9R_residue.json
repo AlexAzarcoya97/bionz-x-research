@@ -2882,8 +2882,8 @@
       {
         "tag": "change_af_mf_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetChangeAfMfMode (0x408b) compares u32 at 0x64408164 with u8 at message+0x08 at 0x63bd899c. Equality branches to 0x63bd89b0. With marker 1, mismatch reaches the original logger with format 0x63f800b5, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetChangeAfMfMode (0x408b) compares u32 at 0x64408164 with u8 at message+0x08 at 0x63bd899c. Equality branches to 0x63bd89b0. With marker 1, mismatch reaches the original logger with format 0x63f800b5, and old/requested in r2/r3. (E0771) The native quiet writer zero-extends the focus preference byte into independent word 0x64408164. Full marker 1 compares the saved word to the request byte. The original terminal mismatch renders signed current decimal and nonnegative request decimal through the first local handoff. (E2064)",
         "auto": {
           "domain": "9R"
         }
@@ -3566,8 +3566,8 @@
       {
         "tag": "focus_macro",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetFocusMacroMode (0x405a) compares u32 at 0x64408138 with u8 at message+0x08 at 0x63bd7c70. Equality branches to 0x63bd7c84. With marker 1, mismatch reaches the original logger with format 0x63f7ed39, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetFocusMacroMode (0x405a) compares u32 at 0x64408138 with u8 at message+0x08 at 0x63bd7c70. Equality branches to 0x63bd7c84. With marker 1, mismatch reaches the original logger with format 0x63f7ed39, and old/requested in r2/r3. (E0771) The native quiet writer zero-extends the focus preference byte into independent word 0x64408138. Full marker 1 compares the saved word to the request byte. The original terminal mismatch renders signed current decimal and nonnegative request decimal through the first local handoff. (E2064)",
         "auto": {
           "domain": "9R"
         }
@@ -3935,8 +3935,8 @@
       {
         "tag": "mf_assist_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetMfAssistMode (0x40aa) compares u32 at 0x64408370 with u8 at message+0x08 at 0x63bd8ef4. Equality branches to 0x63bd8f08. With marker 1, mismatch reaches the original logger with format 0x63f8082e, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetMfAssistMode (0x40aa) compares u32 at 0x64408370 with u8 at message+0x08 at 0x63bd8ef4. Equality branches to 0x63bd8f08. With marker 1, mismatch reaches the original logger with format 0x63f8082e, and old/requested in r2/r3. (E0771) The native quiet writer zero-extends the focus preference byte into independent word 0x64408370. Full marker 1 compares the saved word to the request byte. The original terminal mismatch renders signed current decimal and nonnegative request decimal through the first local handoff. (E2064)",
         "auto": {
           "domain": "9R"
         }
