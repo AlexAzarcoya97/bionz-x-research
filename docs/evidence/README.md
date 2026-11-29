@@ -383,6 +383,9 @@ snapshot or its recorded test count.
 | [E2138](2138-avcam-preview-report-gates-and-output-state-predicates.md) | 2026-11-29 | Original image parameter and preview report paths |
 | [E2139](2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md) | 2026-11-29 | Signed color coefficient ratios and delta mask |
 | [E2140](2140-avcam-geometry-mode-and-eleven-byte-output-record.md) | 2026-11-29 | Photographic mode-based geometry subrecord |
+| [E2141](2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md) | 2026-11-29 | Color coefficient rescaling, packing and initialization |
+| [E2142](2142-avcam-photographic-geometry-class-and-bitmap-record.md) | 2026-11-29 | Photographic geometry class and bitmap record |
+| [E2145](2145-avcam-color-dot-product-and-two-q12-ratios.md) | 2026-11-29 | Color dot product and two Q12 quotient operations |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

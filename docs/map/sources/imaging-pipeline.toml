@@ -222,6 +222,9 @@ records = [
   "E2139",
   "E2140",
   "E2135",
+  "E2141",
+  "E2142",
+  "E2145",
 ]
 
 [[entity]]
@@ -1676,6 +1679,27 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Thirteen local size-report sites reproduce exact hexadecimal text. A distinct original lookup writes a 4K2K flag. Its producer and the two-bank report are independently verified, with three intervening calls still open."
 evidence = ["E2135"]
+
+[[claim]]
+id = "C254"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Three original functions rescale paired coefficients, interleave color lanes, and initialize a local color record. Both source extractions reproduce their native returns."
+evidence = ["E2141"]
+
+[[claim]]
+id = "C255"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "The stock class selector maps a mode and variant to a geometry class. The bitmap builder initializes sixteen slots and enumerates selected source bits on its ordinary prepared-record paths."
+evidence = ["E2142"]
+
+[[claim]]
+id = "C258"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The original color calculation selects three signed coefficients from a local table, combines three channels and clamps the result. Two separate scalar routines reproduce the capped and rounded Q12 ratios."
+evidence = ["E2145"]
 
 [[frontier]]
 id = "F01"
