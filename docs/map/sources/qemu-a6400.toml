@@ -293,6 +293,7 @@ records = [
   "E1936",
   "E1937",
   "E1938",
+  "E4001",
   "E1939",
   "E1940",
   "E1941",
@@ -1830,6 +1831,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original routines convert signed calibration rows into 15-bit outputs and compute a bounded lens-shading gain. The 279 native returns include zero filling and all five observed gain levels."
 evidence = ["E1875"]
+
+[[claim]]
+id = "C4001"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Unicorn original-code replays in Shard 2A prove five functions to SPEC_READY with 100% instruction coverage and zero synthesized callee returns (Release 0x6377e780, CheckSetRedEyeReductionMode 0x63bd6ea0, and STATECACHE tail-wrappers 0x6368c198, 0x6368cf2c, 0x6368d08c), replay 13 more S2A functions to DECOMPILED (completing 20/20 S2A function coverage: 5 SPEC_READY, 15 DECOMPILED), resolve all 31 SQLite [STATECACHE] strings via PIC, and replay all 7 remaining LOCATED S2A tags (STATECACHE, CDIAG, DBGCMD, PMV, RE, SEQID, seq_panoramaParallelStitch) to DECOMPILED."
+evidence = ["E4001", "E1968", "E2057", "E0782"]
 
 [[claim]]
 id = "C138"
