@@ -2270,8 +2270,8 @@
       {
         "tag": "StrobeControlMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetStrobeControlMode (0x407c) compares u32 at 0x6440809c with u8 at message+0x08 at 0x63bd8788. Equality branches to 0x63bd879c. With marker 1, mismatch reaches the original logger with format 0x63f7fe38, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetStrobeControlMode (0x407c) compares u32 at 0x6440809c with u8 at message+0x08 at 0x63bd8788. Equality branches to 0x63bd879c. With marker 1, mismatch reaches the original logger with format 0x63f7fe38, and old/requested in r2/r3. (E0771) The native writer zero-extends the mode byte into 0x6440809c. Marker 1 compares the whole word with the raw byte. A mismatch takes the native formatted tail with signed current-word decimal and unsigned request-byte decimal. (E2096)",
         "auto": {
           "domain": "9R"
         }
@@ -2279,8 +2279,8 @@
       {
         "tag": "StrobeEvStep",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetStrobeEvShift (0x4024) compares u32 at 0x64408078 with u8 at message+0x09 at 0x63bd6e7a. Equality branches to 0x63bd6e8e. With marker 1, mismatch reaches the original logger with format 0x63f7daec, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetStrobeEvShift (0x4024) compares u32 at 0x64408078 with u8 at message+0x09 at 0x63bd6e7a. Equality branches to 0x63bd6e8e. With marker 1, mismatch reaches the original logger with format 0x63f7daec, and old/requested in r2/r3. (E0771) The native writer zero-extends the step into 0x64408078. With marker 1 and shift equal, a word-versus-byte mismatch reaches the native formatted tail with signed current-word decimal and raw unsigned request byte. (E2096)",
         "auto": {
           "domain": "9R"
         }
@@ -2288,8 +2288,8 @@
       {
         "tag": "StrobeMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetStrobeMode (0x4021) compares u32 at 0x64408064 with u8 at message+0x08 at 0x63bd6d86. Equality branches to 0x63bd6d96. With marker 1, mismatch reaches the original logger with format 0x63f7d988, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetStrobeMode (0x4021) compares u32 at 0x64408064 with u8 at message+0x08 at 0x63bd6d86. Equality branches to 0x63bd6d96. With marker 1, mismatch reaches the original logger with format 0x63f7d988, and old/requested in r2/r3. (E0771) The native writer zero-extends the mode into 0x64408064, writes the adjacent word and increments the byte at 0x6440806c modulo 256. Marker 1 with a word-versus-byte mismatch emits the first complete native diagnostic ahead of the adjacent lane. (E2096)",
         "auto": {
           "domain": "9R"
         }
@@ -2711,8 +2711,8 @@
       {
         "tag": "b_StrobeChargeEnable",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x402c 0x63bd70f2 compares u8 [0x6440807c] and u8 message+0x08 after nonzero Boolean conversion with marker one. Equality branches to 0x63bd7106; mismatch reaches the original logger with format 0x63f7dde1, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x402c 0x63bd70f2 compares u8 [0x6440807c] and u8 message+0x08 after nonzero Boolean conversion with marker one. Equality branches to 0x63bd7106; mismatch reaches the original logger with format 0x63f7dde1, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780) The native writer stores request!=0 as one byte at 0x6440807c. Marker 1 compares the stored byte against the normalized request. A difference emits the original formatted tail with the raw unsigned request byte. (E2096)",
         "auto": {
           "domain": "9R"
         }
@@ -2720,8 +2720,8 @@
       {
         "tag": "b_StrobePopup",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "0x402d 0x63bd712a compares u8 [0x6440807d] and u8 message+0x08 after nonzero Boolean conversion with marker one. Equality branches to 0x63bd713e; mismatch reaches the original logger with format 0x63f7de22, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780)",
+        "state": "SPEC_READY",
+        "notes": "0x402d 0x63bd712a compares u8 [0x6440807d] and u8 message+0x08 after nonzero Boolean conversion with marker one. Equality branches to 0x63bd713e; mismatch reaches the original logger with format 0x63f7de22, with the original zero-extended request still passed in r3. The probe stops before executing the common logger. (E0780) The native writer stores request!=0 as one byte at 0x6440807d. Marker 1 compares the stored byte against the normalized request. A difference emits the original formatted tail with the raw unsigned request byte. (E2096)",
         "auto": {
           "domain": "9R"
         }
@@ -4385,8 +4385,8 @@
       {
         "tag": "sc_StrobeEvShift",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetStrobeEvShift (0x4024) compares s8 at 0x64408074 with s8 at message+0x08 at 0x63bd6e64. Equality branches to 0x63bd6e74. With marker 1, mismatch reaches the original logger with format 0x63f7daaf, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetStrobeEvShift (0x4024) compares s8 at 0x64408074 with s8 at message+0x08 at 0x63bd6e64. Equality branches to 0x63bd6e74. With marker 1, mismatch reaches the original logger with format 0x63f7daaf, and old/requested in r2/r3. (E0771) The native writer stores the raw shift byte at 0x64408074. Marker 1 compares signed bytes and reports signed decimals at the first native formatted handoff, with priority over EV step. (E2096)",
         "auto": {
           "domain": "9R"
         }
