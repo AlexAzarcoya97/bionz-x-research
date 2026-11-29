@@ -603,6 +603,12 @@ records = [
   "E2713",
   "E2715",
   "E2716",
+  "E2721",
+  "E2722",
+  "E2723",
+  "E2724",
+  "E2725",
+  "E2726",
 ]
 
 [[entity]]
@@ -4267,6 +4273,46 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The ENCHANDLER function 0x639b58fc passes four diagnostic records and then tail-branches to 0x639d2fd0 with three zero-extended bytes. The replay executes all 75 instructions as original code, with the logger 0x63d5ad58 run through its suppression branch (SPEC_READY). The two SENSER functions 0x639def54 and 0x639def98 call a runtime service through a table pointer that the file does not resolve and tail-branch to the error format on a nonzero return. Every instruction is replayed, but with a supplied service return and a faked banner-logger return, so the tag moves to DECOMPILED."
 evidence = ["E2716"]
+id = "C1221"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The DECSTATE_I no-transition and state-change reports and the AVC_DEC_TASK channel-unset routine run as original code through the logger's own suppression branch in 6,308 replays. DECSTATE_I is complete; the AVC_DEC_TASK nonzero-channel path stops at a store to address 4."
+evidence = ["E2721"]
+
+[[claim]]
+id = "C1222"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "39 bounded original-code runs grade three shard 9R tags. PK is SPEC_READY: the three payload-keeper Get methods copy 0x14 bytes when the valid byte is set and otherwise print through the original packaged printer, with no synthesized return. MCSENS and MSGIF stay DECOMPILED: the NULL-check record functions run completely, but the callback register/unregister result comes from an OS-dispatch callee and its ok/err selection was replayed only with supplied returns."
+evidence = ["E2722"]
+
+[[claim]]
+id = "C1223"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original ZDL null guards, the ZNR selector and ring routines, and the SET_DIAG_MODE byte and halfword stores replay as native code to their first unreplayed callee; the ZNR selector runs completely. Each tag is graded DECOMPILED."
+evidence = ["E2723"]
+
+[[claim]]
+id = "C1224"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original code of the srotate and stitch SA start callbacks runs from entry in 522 cases, plus 10 continuation cases, to the report helper 0x638bb910 or the registered callback entry. The srotate code map and seven-entry table and the stitch byte forwarding are replayed. Code after a callback return or after a report return is not synthesized, so both tags stay DECOMPILED."
+evidence = ["E2724"]
+
+[[claim]]
+id = "C1225"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original replays of two tagged av-cam diagnostic windows (panorama clipping decode 0x638bd480 and the two RAW decompression dumps in 0x638dd294) identify their gates and the exact report arguments. Native callee results before each report are staged, so seq_panoramaClippingDecode and MemAreaMSDebug_RAW are DECOMPILED, not SPEC_READY."
+evidence = ["E2725"]
+
+[[claim]]
+id = "C1226"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The one BLSeq string (0x63f0132e) is referenced only from the timeout report in the 168-byte av-cam dispatcher 0x63855504, by a whole-image scan of data words, LDR-literal+ADD pc pairs and MOVW encodings. The dispatcher is virtual slot +8 of the BLSequencerState_Focus vtable 0x644fc540 (typeinfo 0x64538ef0). Its first instruction computes the selector r3 = r2 - 6 for TBB 0x63855510: r2 < 6 or r2 > 15 and r2 = 7/11/13 tail-call 0x63d12062, r2 = 15 calls the logger 0x6393ff0c with r1 = 0x3a9, and the other cases test object fields +8, +0xc, +0x47, +0x49, +0x4b, +0x4c and +0x59 before returning or tail-calling 0x63855454, 0x63d1204a, 0x638553d4 or (after storing 1 to +0x5a) 0x63855380. A 6,048-case replay from the true entry runs every path as original code without a synthesized return. Which code calls the vtable slot and the meaning of the fields are not established."
+evidence = ["E2726"]
 
 [[frontier]]
 id = "F01"
