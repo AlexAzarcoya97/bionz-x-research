@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 361 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 362 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -424,6 +424,7 @@ Current knowledge:
 - **C95** `OFFLINE` The original metering selector reads nine ordered points. Two post-provider continuations establish mode-specific positions and extents. A separate complete comparator checks region fields in order and ignores padding. ([E1958](../evidence/1958-avcam-metering-grid-and-region-comparison.md))
 - **C98** `OFFLINE` On bounded positive extents the original FRC leaf accepts a positive intersection when its area strictly exceeds the integer quarter-area of either input rectangle. The replay covers all three native returns. ([E1961](../evidence/1961-avcam-frc-rectangle-overlap.md))
 - **C259** `OFFLINE` Two metering-region reports and one subject-search count reach the stock formatter. Their distinct original gates select the text, and each report completes the source-name lookup before the first handoff. ([E2146](../evidence/2146-avcam-metering-region-and-subject-search-report-outputs.md))
+- **C399** `OFFLINE` Three original FRC routines reset eight history slots or choose the first photo record matching an exact selector or a nonzero status byte. ([E2286](../evidence/2286-avcam-frc-history-reset-and-record-selection.md))
 
 ### <a id="img-panorama-geometry"></a>Panorama geometry records
 
@@ -645,7 +646,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (361 files)
+## Record index (362 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1011,4 +1012,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2281](../evidence/2281-avcam-astra-crop-selector-and-flow-label.md) |  | Original ASTRA crop selector and processing-flow label |  | The stock ILCE-6400 v2.00 ORIL contains two canonical formats for the case-sensitive S2C tag `ASTRA`. Neither generic xref is resolved in the corrected index. The original PC-relative load/add pairs resolve both format a / Extract both Python blocks into `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched 58,144-row SQLite index. Both stock ILCE-6400 v2.00 images a |
 | [E2283](../evidence/2283-avcam-white-balance-weighted-pairs-and-history.md) |  | White-balance sample averages and Q16 history update |  | Two indexed stock ILCE-6400 v2.00 routines compute a packed pair of weighted sample means. Their common caller separates the four resulting lanes and passes each into the same third numerical routine. The corrected S9R i / \| Native entry \| Corrected index size \| Verified operation \| |
 | [E2284](../evidence/2284-avcam-yc-aperture-byte-adjustment.md) |  | YC aperture-byte threshold and offset adjustment |  | Save both scripts under PACKET. Use Python assertions, Capstone, Unicorn and the corrected 58,144-row index. The two original ILCE-6400 v2.00 stock extracts contain 16,674,456 bytes at base `0x635c6000` and have SHA-256  |
+| [E2286](../evidence/2286-avcam-frc-history-reset-and-record-selection.md) |  | FRC geometry history reset and record selection |  | All three exact rows advance from UNMAPPED to SPEC_READY for the verified local records. Membership checks the corrected denominator and S9R attribution, eight incoming BLs, and absence of prior exact credit on `b0716cbf / Save both Python fences in PACKET and run from the repository root with assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-entry SQLite index. Both original ILCE-6400 v2.00 ORIL images are 16,674,456 byte |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

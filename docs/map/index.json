@@ -1142,7 +1142,8 @@
         "C92",
         "C95",
         "C98",
-        "C259"
+        "C259",
+        "C399"
       ],
       "inactive_claims": []
     },
@@ -2828,7 +2829,8 @@
         "C513",
         "C514",
         "C515",
-        "C516"
+        "C516",
+        "C517"
       ],
       "inactive_claims": [
         "R06",
@@ -19770,6 +19772,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2286": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C399",
+        "file": "2286-avcam-frc-history-reset-and-record-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C517",
+        "file": "2286-avcam-frc-history-reset-and-record-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -25109,6 +25127,10 @@
       "qemu-a6400"
     ],
     "2285-avcam-bgm-sample-timing-report.md": [
+      "qemu-a6400"
+    ],
+    "2286-avcam-frc-history-reset-and-record-selection.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2290-avcam-live-msc-oracle-and-mmio-baseline.md": [

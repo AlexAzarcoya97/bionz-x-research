@@ -622,6 +622,7 @@ records = [
   "E2283",
   "E2284",
   "E2285",
+  "E2286",
 ]
 
 [[entity]]
@@ -4423,6 +4424,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original audio output code prepares eight timing operands, including the 64-bit sample position and its difference from a 32-bit base. Separate windows verify the limit test and counter update."
 evidence = ["E2285"]
+
+[[claim]]
+id = "C517"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original FRC routines reset eight history slots or choose the first photo record matching an exact selector or a nonzero status byte."
+evidence = ["E2286"]
 
 [[frontier]]
 id = "F01"
