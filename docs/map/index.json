@@ -767,7 +767,9 @@
         "C252",
         "C254",
         "C258",
-        "C260"
+        "C260",
+        "C279",
+        "C280"
       ],
       "inactive_claims": []
     },
@@ -815,7 +817,8 @@
         "C236",
         "C238",
         "C242",
-        "C246"
+        "C246",
+        "C281"
       ],
       "inactive_claims": []
     },
@@ -2524,7 +2527,10 @@
         "C378",
         "C379",
         "C377",
-        "C380"
+        "C380",
+        "C397",
+        "C398",
+        "C399"
       ],
       "inactive_claims": [
         "R06",
@@ -17437,6 +17443,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2166": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C279",
+        "file": "2166-avcam-packed-color-coefficient-interpolation-and-rounding.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C397",
+        "file": "2166-avcam-packed-color-coefficient-interpolation-and-rounding.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2167": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C280",
+        "file": "2167-avcam-opposed-grid-searches-and-initial-span-reduction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C398",
+        "file": "2167-avcam-opposed-grid-searches-and-initial-span-reduction.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2168": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C281",
+        "file": "2168-avcam-capture-coefficient-scaling-and-ordered-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C399",
+        "file": "2168-avcam-capture-coefficient-scaling-and-ordered-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -22108,6 +22162,18 @@
       "qemu-a6400"
     ],
     "2149-avcam-panorama-subtype-gates-and-local-result-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2166-avcam-packed-color-coefficient-interpolation-and-rounding.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2167-avcam-opposed-grid-searches-and-initial-span-reduction.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2168-avcam-capture-coefficient-scaling-and-ordered-interpolation.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

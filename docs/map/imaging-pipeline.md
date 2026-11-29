@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 244 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 247 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -88,6 +88,8 @@ Current knowledge:
 - **C254** `OFFLINE` Three original functions rescale paired coefficients, interleave color lanes, and initialize a local color record. Both source extractions reproduce their native returns. ([E2141](../evidence/2141-avcam-color-coefficient-rescaling-lane-packing-and-record-initialization.md))
 - **C258** `OFFLINE` The original color calculation selects three signed coefficients from a local table, combines three channels and clamps the result. Two separate scalar routines reproduce the capped and rounded Q12 ratios. ([E2145](../evidence/2145-avcam-color-dot-product-and-two-q12-ratios.md))
 - **C260** `OFFLINE` Two original routines publish coefficient-limit bits while preserving unrelated seed bits. A third initializes the mode-four coefficient record. The original reads, writes and returns are verified. ([E2147](../evidence/2147-avcam-coefficient-limit-flags-and-mode-four-record.md))
+- **C279** `OFFLINE` The original scalar and paired coefficient routines interpolate the packed lanes independently on positive spans. Two rounding modes and the boundary of the alternate provider are verified. ([E2166](../evidence/2166-avcam-packed-color-coefficient-interpolation-and-rounding.md))
+- **C280** `OFFLINE` Two opposing searches in the original color-grid caller compare three channel differences, retain the first crossing strictly above the threshold, and begin reducing the span when both searches succeed. ([E2167](../evidence/2167-avcam-opposed-grid-searches-and-initial-span-reduction.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -129,6 +131,7 @@ Current knowledge:
 - **C238** `OFFLINE` For selection one, the original coefficient reducer checks a signed spread against the row limits, routes a sample through the stock correction and supplies the verified fallback fields. ([E2125](../evidence/2125-avcam-exposure-spread-and-corrected-sample.md))
 - **C242** `OFFLINE` Three routines reached by the same original metering caller implement an unsigned ratio, local reference selection and an adjustment from six numerical bins. The evidence identifies the verified domains of each. ([E2129](../evidence/2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md))
 - **C246** `OFFLINE` An original metering function selects four sources. Both calculated routes use stock logarithm tables, while two fallback routes preserve a full word. ([E2133](../evidence/2133-avcam-metering-source-selection-and-log-bias.md))
+- **C281** `OFFLINE` Four original EC capture routines scale a signed byte, reduce positive-denominator quotients and interpolate signed table keys. The verified domains determine each function grade. ([E2168](../evidence/2168-avcam-capture-coefficient-scaling-and-ordered-interpolation.md))
 
 ### <a id="img-yc-parameters"></a>YC color parameter interpolation
 
@@ -495,7 +498,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (244 files)
+## Record index (247 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -744,4 +747,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2147](../evidence/2147-avcam-coefficient-limit-flags-and-mode-four-record.md) |  | Color coefficient flag updates and record initialization |  | Use Capstone and Unicorn, the corrected first-party SQLite index, and two local original stock extractions. Both inputs are 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a6524 |
 | [E2148](../evidence/2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md) |  | Photographic reference pair publication |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save the two Python fences in `PACKET`. Run from the repository root with two independent ILCE-6400 v2.00 original extractions and the corrected image-matched av-cam SQLite index. Me |
 | [E2149](../evidence/2149-avcam-panorama-subtype-gates-and-local-result-selection.md) |  | Panorama sweep subtype gates and status selection |  | Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function index. Save the two Python fences in `PACKET` and run the following from the repository root. |
+| [E2166](../evidence/2166-avcam-packed-color-coefficient-interpolation-and-rounding.md) |  | Packed color-coefficient interpolation and rounding |  | The E2141 color caller `0x63ac699e` invokes the 112-byte S9R coordinator `0x63aed118` at original BL `0x63ac69e0`. The coordinator invokes the independent 112-byte scalar entry `0x63aecef4` at `0x63aed15c` and `0x63aed16 / Save the two scripts together in `PACKET` and run from the repository root using Python, Capstone, Unicorn and the corrected image-matched SQLite index. Both independent ILCE-6400 v2.00 extractions must contain a 16,674, |
+| [E2167](../evidence/2167-avcam-opposed-grid-searches-and-initial-span-reduction.md) |  | Opposed photographic grid searches and initial span reduction |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save the two Python fences in `PACKET`. Run from the repository root with both independent ILCE-6400 v2.00 stock ORIL extractions and the corrected image-matched SQLite index. Member |
+| [E2168](../evidence/2168-avcam-capture-coefficient-scaling-and-ordered-interpolation.md) |  | EC capture coefficient scaling and ordered interpolation |  | Use Python with Unicorn 2.1.4 and Capstone 5.0.7. The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

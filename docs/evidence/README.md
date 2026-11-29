@@ -400,6 +400,9 @@ snapshot or its recorded test count.
 | [E2147](2147-avcam-coefficient-limit-flags-and-mode-four-record.md) | 2026-11-29 | Color coefficient flag updates and record initialization |
 | [E2148](2148-avcam-coordinate-pair-selection-and-mode-latched-reference.md) | 2026-11-29 | Photographic reference pair publication |
 | [E2149](2149-avcam-panorama-subtype-gates-and-local-result-selection.md) | 2026-11-29 | Panorama sweep subtype gates and status selection |
+| [E2166](2166-avcam-packed-color-coefficient-interpolation-and-rounding.md) | 2026-11-29 | Packed color-coefficient interpolation and rounding |
+| [E2167](2167-avcam-opposed-grid-searches-and-initial-span-reduction.md) | 2026-11-29 | Opposed photographic grid searches and initial span reduction |
+| [E2168](2168-avcam-capture-coefficient-scaling-and-ordered-interpolation.md) | 2026-11-29 | EC capture coefficient scaling and ordered interpolation |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
