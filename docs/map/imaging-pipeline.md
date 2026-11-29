@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 171 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 174 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -77,6 +77,7 @@ Current knowledge:
 - **C119** `OFFLINE` A local constructor reads eight words and fills all 47 words of an imaging descriptor. Its original color caller passes the addresses of the second color snapshot and descriptor. ([E2006](../evidence/2006-avcam-imaging-snapshot-descriptor-constructor.md))
 - **C120** `OFFLINE` The stock formatter renders the saved and requested signed bytes for six color-depth tags. Across two stock extractions the verifier reproduced 3,135 complete first-report buffers and 513 direct returns without a report. ([E2007](../evidence/2007-avcam-signed-color-depth-diagnostic-text.md))
 - **C123** `OFFLINE` Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions. ([E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md))
+- **C244** `OFFLINE` The stock color path publishes seven coefficients and a separate mode byte. Two original calls use a signed 64-bit minimum to bound a coefficient intermediate. ([E2131](../evidence/2131-avcam-color-parameter-publication-and-signed-minimum.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -99,6 +100,18 @@ Aliases: `YDET/EC_YDET.cpp`
 Current knowledge:
 
 - **C35** `OFFLINE` The indexed YDET routine contains a verified 40-word normalization and 32-byte output slice. The byte conversion selects the mode-1 table and total. A separate complete helper rebins 40 counts with two original routing and interpolation schedules. The replay covers 145 staged normalizations and 88 native helper returns. ([E1838](../evidence/1838-avcam-luminance-histogram-normalization-and-rebinning.md))
+
+### <a id="img-exposure-arithmetic"></a>Exposure blending and fixed-point coefficient arithmetic
+
+`img.exposure-arithmetic` | process
+
+Local scalar arithmetic for a capture-exposure blend and a fixed-point coefficient multiplier.
+
+Aliases: `CapRawDSLR`, `exposure smoothing`
+
+Current knowledge:
+
+- **C246** `OFFLINE` An original metering function selects four sources. Both calculated routes use stock logarithm tables, while two fallback routes preserve a full word. ([E2133](../evidence/2133-avcam-metering-source-selection-and-log-bias.md))
 
 ### <a id="img-yc-parameters"></a>YC color parameter interpolation
 
@@ -152,6 +165,7 @@ Current knowledge:
 - **C115** `OFFLINE` Three original image-geometry routines select a pair, rescale signed coordinates to a 640 by 480 reference and clip each axis. The source and destination records are checked across 331 native returns. ([E2002](../evidence/2002-avcam-photo-geometry-selection-scaling-and-clipping.md))
 - **C111** `OFFLINE` A local Astra window stages ten geometry halfwords and a marker before native 4:3 correction and Q10 scaling. A separate prepared window transfers fourteen result fields. The outer return remains open. ([E1998](../evidence/1998-avcam-astra-output-size-and-geometry-transfer.md))
 - **C122** `OFFLINE` A 41-byte bitmap selects halfword pairs. Two signed rectangle routines clip endpoints and compute an intersection. The latter clears the result when either signed low-word span is nonpositive. ([E2009](../evidence/2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md))
+- **C245** `OFFLINE` A rectangle composition caller compares its input records. Three other original functions supply a table-based ratio and two class predicates to the focal and geometry caller. ([E2132](../evidence/2132-avcam-geometry-record-comparison-ratio-and-class-tests.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -411,7 +425,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (171 files)
+## Record index (174 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -587,4 +601,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2008](../evidence/2008-avcam-panorama-row-initializer.md) |  | Panorama row initialization and binary32 steps |  | The input is the original ILCE-6400 v2.00 ORIL image, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-entry index assigns exact entry `0x / Place both scripts together under `PACKET`. From the repository root use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Optional trailing revisions check additional local heads. |
 | [E2009](../evidence/2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md) |  | Geometry pairs and signed rectangle operations |  | The packaged ILCE-6400 v2.00 ORIL comprises 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index assigns these three exact prologues to  / Place both scripts under `PACKET` and run from the repository root with Python, Unicorn 2.1.4 and Capstone 5.0.7. Supply the corrected SQLite index and use two local extractions of the pinned image. Membership checks the |
 | [E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md) |  | Signed color coefficient adjustment and paired Q13 ratios |  | The corrected 58,144-entry index assigns both exact prologues / record and an s16 correction from its input record at +0x1ac. |
+| [E2131](../evidence/2131-avcam-color-parameter-publication-and-signed-minimum.md) |  | Color parameter publication and signed minimum |  | The corrected 58,144-function index for the pinned ILCE-6400 v2.00 image identifies these exact S9R Thumb starts. All three move from UNMAPPED to SPEC_READY for the bounded local data contracts below. / Use Capstone and Unicorn, the corrected SQLite index, and two local original stock extractions at base `0x635c6000`. Each image is 16,674,456 bytes, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba3912 |
+| [E2132](../evidence/2132-avcam-geometry-record-comparison-ratio-and-class-tests.md) |  | Photographic geometry record comparisons and ratio |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET` and run from the repository root with the two independently extracted ILCE-6400 v2.00 files and corrected image-matched av-cam SQLite index. Membe |
+| [E2133](../evidence/2133-avcam-metering-source-selection-and-log-bias.md) |  | EC SRP metering source selection and log bias |  | The corrected index assigns the exact 84-byte Thumb start `0x63bbf7f4` to S9R. Original BL `0x63bbd21c` belongs to the 2,392-byte EC SRP imaging caller `0x63bbd08c` identified by E1938 and E2129. The caller's instruction |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

@@ -157,6 +157,9 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2131",
+  "E2132",
+  "E2133",
 ]
 
 [[entity]]
@@ -178,6 +181,13 @@ kind = "process"
 name = "YDET luminance histogram"
 aliases = ["YDET/EC_YDET.cpp"]
 summary = "Normalization of 40 luminance counts, conversion to 32 byte bins, and table-directed rebinning."
+
+[[entity]]
+id = "img.exposure-arithmetic"
+kind = "process"
+name = "Exposure blending and fixed-point coefficient arithmetic"
+aliases = ["CapRawDSLR", "exposure smoothing"]
+summary = "Local scalar arithmetic for a capture-exposure blend and a fixed-point coefficient multiplier."
 
 [[entity]]
 id = "img.yc-parameters"
@@ -1149,6 +1159,27 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C244"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock color path publishes seven coefficients and a separate mode byte. Two original calls use a signed 64-bit minimum to bound a coefficient intermediate."
+evidence = ["E2131"]
+
+[[claim]]
+id = "C245"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "A rectangle composition caller compares its input records. Three other original functions supply a table-based ratio and two class predicates to the focal and geometry caller."
+evidence = ["E2132"]
+
+[[claim]]
+id = "C246"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "An original metering function selects four sources. Both calculated routes use stock logarithm tables, while two fallback routes preserve a full word."
+evidence = ["E2133"]
 
 [[frontier]]
 id = "F01"

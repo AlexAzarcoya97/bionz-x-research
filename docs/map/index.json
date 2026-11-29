@@ -756,7 +756,8 @@
         "C118",
         "C119",
         "C120",
-        "C123"
+        "C123",
+        "C244"
       ],
       "inactive_claims": []
     },
@@ -783,6 +784,21 @@
       "anchor": "imaging-pipeline.md#img-ydet-histogram",
       "active_claims": [
         "C35"
+      ],
+      "inactive_claims": []
+    },
+    "img.exposure-arithmetic": {
+      "area": "imaging-pipeline",
+      "name": "Exposure blending and fixed-point coefficient arithmetic",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "CapRawDSLR",
+        "exposure smoothing"
+      ],
+      "anchor": "imaging-pipeline.md#img-exposure-arithmetic",
+      "active_claims": [
+        "C246"
       ],
       "inactive_claims": []
     },
@@ -839,7 +855,8 @@
         "C106",
         "C115",
         "C111",
-        "C122"
+        "C122",
+        "C245"
       ],
       "inactive_claims": []
     },
@@ -2299,7 +2316,10 @@
         "C238",
         "C239",
         "C240",
-        "C241"
+        "C241",
+        "C362",
+        "C363",
+        "C364"
       ],
       "inactive_claims": [
         "R06",
@@ -15418,6 +15438,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2131": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C244",
+        "file": "2131-avcam-color-parameter-publication-and-signed-minimum.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C362",
+        "file": "2131-avcam-color-parameter-publication-and-signed-minimum.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2132": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C245",
+        "file": "2132-avcam-geometry-record-comparison-ratio-and-class-tests.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C363",
+        "file": "2132-avcam-geometry-record-comparison-ratio-and-class-tests.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2133": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C246",
+        "file": "2133-avcam-metering-source-selection-and-log-bias.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C364",
+        "file": "2133-avcam-metering-source-selection-and-log-bias.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -19597,6 +19665,18 @@
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "2131-avcam-color-parameter-publication-and-signed-minimum.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2132-avcam-geometry-record-comparison-ratio-and-class-tests.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2133-avcam-metering-source-selection-and-log-bias.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
