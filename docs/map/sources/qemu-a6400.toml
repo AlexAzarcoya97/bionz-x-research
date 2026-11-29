@@ -221,6 +221,7 @@ records = [
   "E2075",
   "E2810",
   "E2815",
+  "E6000",
   "E0761",
   "E0763",
   "E0762",
@@ -4843,3 +4844,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "A third batch adds the complete local contract of 119 more shard-9R av-cam leaf functions to the E1966 ledger as SPEC_READY (--max-contract 10000, excluding raw carry/overflow terms and non-9R rows). Disjoint from E1966, E2113 and setting-functions.jsonl at 38459497, 723 paths and 4,614 instructions were replayed in Unicorn on 15,787 inputs with 349,486 memory accesses compared and no difference; avcam_leaf_specs verify re-proves all 573 ledger rows."
 evidence = ["E7000", "E2113", "E1966"]
+id = "C6000"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounded Unicorn 2.1.4 original-code replays with zero synthesized callee returns execute all 890 instructions of the 39 SA DSP core accessors across pages 0xF34A0000, 0xF34B0000, 0xF34C0000, 0xF35C0000 and 0xF35D0000 plus the 5-core ID verifier 0x63a6fdcc, and execute 100% of the ABB RSW 0xF3428000 spans 0x639e92f8, 0x639e9468 and 0x639e94c8 (reproducing the live ILCE-6400 word +0x000 = 0x00001000 from live-mmio-msc.jsonl) and PNLEVF dispatcher 0x63a9ecdc, promoting 6 MMIO pages and 6 shard-2E functions to SPEC_READY."
+evidence = ["E6000"]
