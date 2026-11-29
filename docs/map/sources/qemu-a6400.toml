@@ -592,6 +592,7 @@ records = [
   "E2269",
   "E2270",
   "E2268",
+  "E2271",
 ]
 
 [[entity]]
@@ -4183,6 +4184,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three panorama callback tags use the original formatter for nonzero statuses and return quietly on zero. The formatter writes the full 32-bit result in eight lowercase hexadecimal digits."
 evidence = ["E2268"]
+
+[[claim]]
+id = "C502"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two EXIF trailer writers traverse populated private face records and emit the verified fields for type zero. Four local helpers preserve the list sentinel and advance the cursor."
+evidence = ["E2271"]
 
 [[frontier]]
 id = "F01"

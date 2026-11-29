@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 349 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 350 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -464,6 +464,7 @@ Aliases: `zero-face EXIF record`
 Current knowledge:
 
 - **C50** `OFFLINE` Each of four FC wrappers produced a complete 390-byte EXIF record in the zero-face mode. Two original trailer writers cleared 296 bytes and wrote the zero count. All 48 calls returned 390. ([E1868](../evidence/1868-avcam-fc-exif-zero-face-trailers.md))
+- **C384** `OFFLINE` Two EXIF trailer writers traverse populated private face records and emit the verified fields for type zero. Four local helpers preserve the list sentinel and advance the cursor. ([E2271](../evidence/2271-avcam-exif-face-record-iteration.md))
 
 ### <a id="img-proxy-geometry-report"></a>Proxy image geometry report
 
@@ -633,7 +634,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (349 files)
+## Record index (350 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -987,4 +988,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2268](../evidence/2268-avcam-panorama-callback-status-formatting.md) |  | Native panorama callback report text |  | All three tags are LOCATED on the two frozen baselines, `92656712` and `7fc25853`. [PR #612](https://github.com/ivica00/bionz-x-research/pull/612) proposes DECOMPILED for the same three tags in E2702 at `c095888f`. E2702 / Save the two Python listings together as `verify.py` and `membership.py`. From the repository root use Python with assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row SQLite index. Both indepen |
 | [E2269](../evidence/2269-avcam-paired-axis-endpoints-and-bounds.md) |  | Paired photographic axis endpoints and bounds |  | Save both Python fences together in `PACKET`. Use assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9) and the corrected 58,144-function SQLite index. Both independent stock ILCE-6400 v2.00 ORIL extract |
 | [E2270](../evidence/2270-avcam-panorama-rectangle-floor-and-residual-alignment.md) |  | Panorama rectangle floor and residual alignment |  | Run from the repository root with assertions enabled, Capstone and Unicorn, and the corrected 58,144-entry SQLite index. Both independent ILCE-6400 v2.00 stock ORIL extractions are 16,674,456 bytes at base 0x635c6000 wit |
+| [E2271](../evidence/2271-avcam-exif-face-record-iteration.md) |  | Populated EXIF face metadata trailers |  | Save both Python fences in `PACKET`. Use Python assertions, Unicorn 2.1.4, Capstone 5.0.7 (distribution 5.0.9), and the corrected 58,144-row SQLite index. Both stock ILCE-6400 v2.00 ORIL extractions are 16,674,456 bytes  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
