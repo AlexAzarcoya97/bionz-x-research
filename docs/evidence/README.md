@@ -55,6 +55,7 @@ snapshot or its recorded test count.
 | [E1899](1899-avcam-still-extent-selector-routes.md) | 2026-11-29 | Still-image extents across seventeen selectors |
 | [E1963](1963-avcam-irq-delivery-contract.md) | 2026-11-29 | IRQ delivery from the GIC through liro.ko into av-cam |
 | [E1964](1964-avcam-oril-entry-main-contract.md) | 2026-11-29 | ORIL entry(main) contract |
+| [E1966](1966-avcam-leaf-function-contracts-pilot.md) | 2026-11-29 | Pilot: complete local contracts of 200 leaf functions by path enumeration and Unicorn replay |
 | [E1888](1888-avcam-yc-reference-and-target-records.md) | 2026-11-29 | YC reference, target and count fields |
 | [E1889](1889-avcam-lens-label-lookup-and-copy.md) | 2026-11-29 | Native lookup and copy of the T4.5 lens label |
 | [E1890](1890-avcam-dual-axis-rectangle-conversion.md) | 2026-11-29 | Dual-axis rectangle alignment |

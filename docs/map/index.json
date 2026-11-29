@@ -2166,6 +2166,7 @@
         "C158",
         "C159",
         "C908",
+        "C909",
         "C160",
         "C161",
         "C162",
@@ -12408,6 +12409,13 @@
         "id": "C44",
         "file": "0779-avcam-setting-function-ledger.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C909",
+        "file": "0779-avcam-setting-function-ledger.md",
+        "status": "verified-offline"
       }
     ],
     "E0780": [
@@ -14225,6 +14233,15 @@
         "kind": "claim",
         "id": "C908",
         "file": "1965-avcam-dma-cache-maintenance-and-memory-types.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1966": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C909",
+        "file": "1966-avcam-leaf-function-contracts-pilot.md",
         "status": "verified-offline"
       }
     ],
@@ -18065,6 +18082,9 @@
       "qemu-a6400"
     ],
     "1965-avcam-dma-cache-maintenance-and-memory-types.md": [
+      "qemu-a6400"
+    ],
+    "1966-avcam-leaf-function-contracts-pilot.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

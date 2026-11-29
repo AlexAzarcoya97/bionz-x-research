@@ -11346,13 +11346,14 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56153,
+    "unmapped": 55954,
     "located": 95,
     "decompiled": 420,
-    "spec_ready": 114,
+    "spec_ready": 313,
     "entry_points": []
   },
   "notes": [
-    "E0778 lists the exact addresses and evidence for six DFE timing/accessor and eleven class-qualified encoder function promotions."
+    "E0778 lists the exact addresses and evidence for six DFE timing/accessor and eleven class-qualified encoder function promotions.",
+    "E1966 and docs/avcam-map/leaf-functions.jsonl list the 199 leaf functions graded SPEC_READY by exhaustive path derivation and Unicorn replay."
   ]
 }
