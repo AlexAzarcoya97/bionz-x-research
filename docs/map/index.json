@@ -3098,7 +3098,8 @@
         "C4006",
         "C1976",
         "C7016",
-        "C7017"
+        "C7017",
+        "C7018"
       ],
       "inactive_claims": [
         "R06",
@@ -22901,6 +22902,22 @@
         "id": "C7017",
         "file": "7017-avcam-linked-function-contracts-batch-1.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7018",
+        "file": "7017-avcam-linked-function-contracts-batch-1.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7018": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7018",
+        "file": "7018-avcam-linked-function-contracts-batch-2.md",
+        "status": "verified-offline"
       }
     ],
     "E9001": [
@@ -28823,6 +28840,9 @@
       "qemu-a6400"
     ],
     "7017-avcam-linked-function-contracts-batch-1.md": [
+      "qemu-a6400"
+    ],
+    "7018-avcam-linked-function-contracts-batch-2.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

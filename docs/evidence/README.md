@@ -40,6 +40,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E7018](7018-avcam-linked-function-contracts-batch-2.md) | 2026-11-29 | 4-binary linked Unicorn Function Scale Engine batch 2: `1,550` more shard-9R `SPEC_READY` contracts in `docs/avcam-map/linked-functions-2.jsonl` (`32,417` instructions across `3,637` clean runs; `3,050` combined linked `SPEC_READY` rows) |
 | [E7017](7017-avcam-linked-function-contracts-batch-1.md) | 2026-11-29 | 4-binary linked Unicorn Function Scale Engine (`tools/research/avcam_linked_specs.py`, `stub_hits == []`, non-executable data/scratch/MMIO, 100% local instruction & conditional-branch coverage): proves 4,585 `9R` functions and ships batch 1 (`1,500` shard-9R `SPEC_READY` contracts in `docs/avcam-map/linked-functions-1.jsonl`, `29,988` instructions, `3,444` clean runs) |
 | [E7016](7016-avcam-9r-mmio-closure-and-linked-tags.md) | 2026-11-29 | Shard 9R 13/13 `SPEC_READY` MMIO closure (`0xf4001000`, `0xf4004000` pollers via 4-binary linked Unicorn VM with `stub_hits == []`), 4 `S9R` tags to `SPEC_READY` (`AFNR`, `id`, `str`, `dda_jpg_close`), 4 `S9R` tags to `DECOMPILED` (`dda_jpg_stream_anlyze`, `MINNA`, `osal_try_valloc_msg`, `osal_snd_msg`), and 14 `9R` functions |
 | [E2744](2744-libmpr-dead-imports-and-xavc-callers.md) | 2026-11-29 | libmpr.so: six dead imports; the XavcMultiplexFilter PLT stubs are called from one unreferenced function |
