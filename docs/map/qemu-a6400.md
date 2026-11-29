@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 67 of 298 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 67 of 299 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -332,7 +332,22 @@ Do not rely on:
 - ~~The suspend CPU copy restores the run region in the same direction as the startup DMA copy.~~ **R06** `RETRACTED` ([E0642](../evidence/0642-a6400-f30a-fill-engine-and-liro-ram-section.md), [E0644](../evidence/0644-a6400-liro-ram-section-is-avcam-data.md)); see C30: Suspend calls ARM 0x63ab8098 with source 0x645acf00, destination 0x644d3380 and size 0xcee64. The original CPU routine copies in the reverse direction to the recorded startup DMA. *Note: The original ARM copy reads r1 and writes r0. A bounded full-length execution verified both buffers.*
 - ~~The ORIL header switches to Thumb at +0x44 and the 79-line forced Thumb decompilation at 0x635c60b4 represents an executable entry.~~ **R05** `RETRACTED` ([E0759](../evidence/0759-avcam-phase0-index-shards-and-research-map.md)); see C29: ILCE-6400 2.00 has eight ARM-callable ORIL header entries. Five wrappers use BLX to reach Thumb implementations and three leaves return via BX LR. Header +0x14 points to a loader descriptor at 0x635c60b4. liro.ko reads four address/size pairs and supplies a 209-word service table at descriptor+0x24. *Note: The original ARM entries and the paired liro.ko descriptor reader establish the header roles.*
 
-## Record index (298 files)
+### <a id="qemu-a7m3-boot"></a>ILCE-7M3 4.04 packaged boot on sony-a7m3
+
+`qemu.a7m3-boot` | process
+
+Packaged ILCE-7M3 4.04 boot on the sony-a7m3 machine: opt-in PCIe link-up/root port/card reader, the av-cam DFE DDR3 polling stall and the opt-in polled FE-DMAC and DDR ready models.
+
+Aliases: `sony-a7m3`, `pcie-linkup`, `fe-dmac-poll`, `dfe-ddr-ready`, `pollingWait_Denali_0E8`, `pollingWait_DdyPhy_F20`, `0xFC01D000`
+
+Current knowledge:
+
+- **C910** `OFFLINE` About half of the packaged ILCE-7M3 4.04 sony-a7m3 boots stalled at about 0.8 s whatever the PCIe options: av-cam's FE-DMAC poll 0x63CE8CCA (channel 5, no timeout) or its 2 s DFE DDR3 polls ran on CPU 0, the eMMC hard handler disabled GIC 227 and its IRQ thread never re-enabled it; boots whose loop ran on CPU 2 reached DMP_2D_Initialize. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
+- **C911** `OFFLINE` av-cam's FE-DMAC dispatcher 0x637AB50C programs 0xFC01D000 + ch*0x10 (+0x10 ctrl start 0xA0800000|(len/4-1), +0x14 cfg with 0x180000 for IRQ mode, +0x18 src, +0x1C dst); channels above 4 only poll, and status (+0x14>>16)&7 == 5 is success. pollingWait_Denali_0E8 reads Denali INT_STATUS 0xFC01C0E8 through channel 5 (id 0 mask 0x8, ids 1-3 mask 0x10000); pollingWait_DdyPhy_F20 waits for 0xFC02CF20 bit 0 to clear. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
+- **C912** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
+- **C913** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
+
+## Record index (299 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -471,6 +486,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0786](../evidence/0786-qemu-f01-packaged-fsys-media-flows.md) | 2026-11-28 | QEMU F01: All 4 Interactive Stock WBI Media Flows on Packaged ILCE-6400 2.00 Inputs | yes | Claim:** All four interactive stock WBI media flows (`2a` playback, `2b` `Setup5 -> Format`, `2c` still capture + fresh-restart reopen, and `2d` `XAVC S` movie recording) pass offline in QEMU `sony-a6400` on reproducible |
 | [E0787](../evidence/0787-avcam-2d-ratecontrol-rc-rch-rcv-located.md) | 2026-11-28 | `av-cam.bin` shard 2D: `RATECONTROL`, `RC`, `RCH` and `RCV` tags located |  |  |
 | [E0788](../evidence/0788-avcam-2d-prc-block-and-sfra-diagnostic-tags-located.md) | 2026-11-28 | `av-cam.bin` shard 2D: PRC register block, `CODEC_DIAG`, `SFR_ERR_NOTREADY` and `SFRa` located; two scanner false-positive pages recorded |  |  |
+| [E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md) | 2026-11-29 | ILCE-7M3 4.04 in QEMU `sony-a7m3`: PCIe link-up, the av-cam DFE DDR3 polling stall, and opt-in FE-DMAC / DDR models |  | was corrected. |
 | [E1777](../evidence/1777-avcam-compound-imaging-and-lens-correction.md) |  | Compound imaging and lens correction |  | Five earlier lens correction prefixes share the original policy helper at / write one word before calling it. Lens Correction Data writes four. |
 | [E1784](../evidence/1784-avcam-rectangle-and-fill-diagnostics.md) |  | Image rectangle and fill diagnostics |  |  |
 | [E1785](../evidence/1785-avcam-manual-restoration-and-recall.md) |  | Manual restoration and memory-recall settings |  |  |

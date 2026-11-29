@@ -2220,6 +2220,29 @@
         "R05"
       ]
     },
+    "qemu.a7m3-boot": {
+      "area": "qemu-a6400",
+      "name": "ILCE-7M3 4.04 packaged boot on sony-a7m3",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "sony-a7m3",
+        "pcie-linkup",
+        "fe-dmac-poll",
+        "dfe-ddr-ready",
+        "pollingWait_Denali_0E8",
+        "pollingWait_DdyPhy_F20",
+        "0xFC01D000"
+      ],
+      "anchor": "qemu-a6400.md#qemu-a7m3-boot",
+      "active_claims": [
+        "C910",
+        "C911",
+        "C912",
+        "C913"
+      ],
+      "inactive_claims": []
+    },
     "qemu.a6700-board": {
       "area": "qemu-a6700",
       "name": "QEMU sony-a6700 board",
@@ -12557,6 +12580,36 @@
         "status": "verified-offline"
       }
     ],
+    "E0790": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C910",
+        "file": "0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C911",
+        "file": "0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C912",
+        "file": "0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C913",
+        "file": "0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md",
+        "status": "open"
+      }
+    ],
     "E1777": [
       {
         "area": "qemu-a6400",
@@ -17845,6 +17898,9 @@
     ],
     "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md": [
       "platform-multidevice"
+    ],
+    "0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md": [
+      "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
