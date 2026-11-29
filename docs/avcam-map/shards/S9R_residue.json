@@ -650,8 +650,8 @@
       {
         "tag": "DetectPowerOffFactor",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f801e4 \"FW: LiroSeq ParamCheckErr@%s[DetectPowerOffFactor] cur:%d req:%d\" is used by function 0x63bd8a78 (size 52), the same shape as the parallax_calibration_mode function 0x63bd86d8. It calls 0x63be0c7c at 0x63bd8a7e; BNE at 0x63bd8a84 skips to the return at 0x63bd8aa0 unless r5 (second argument) == 1 (CMP at 0x63bd8a82). LDR.W r2,[r0,#0x870] at 0x63bd8a86 and LDRB r3,[r4,#8] at 0x63bd8a8a are compared (CMP at 0x63bd8a8c); BEQ at 0x63bd8a8e also skips on equality. On mismatch, LDR/ADD at 0x63bd8a90/0x63bd8a94 (literal 0x63bd8aa4 = 0x3a774c) resolve r0 to the format string, and LDR/ADD at 0x63bd8a92/0x63bd8a96 (literal 0x63bd8aa8 = 0x3ad95e) resolve r1 to 0x63f863f8 \"CheckSetPowerOffDetect\"; r2 and r3 are left in place and the function tail-branches (B.W at 0x63bd8a9c) to 0x6393ff0c. So the tag is a parameter-mismatch error message in a LiroSeq Check-Set function named CheckSetPowerOffDetect. Phase 0 has no direct call edge to 0x63bd8a78. Not established: what the 0x870 field of the object returned by 0x63be0c7c is, how the power-off factor is detected, the callers (likely indirect), and the role of 0x6393ff0c as used here.",
         "auto": {
           "domain": "9R"
         }
@@ -1721,8 +1721,8 @@
       {
         "tag": "PROC",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag PROC covers three strings sharing the [ADF][ADF][PROC]CALC_EE_DLY_V prefix: 0x63e87077 \"[ADF][ADF][PROC]CALC_EE_DLY_V : (V, Sample) = ( %X, %X )\", 0x63e870b0 \"...CALC_EE_DLY_V LIMIT: (V, Sample, vYc, sampleYc) = ( %X, %X, %X, %X)\" and 0x63e8980c \"...CALC_EE_DLY_V MIN_ERR : (MaxV,MinV) = ( %X, %X )\". Only 0x63e8980c has a Phase 0 reference: in function 0x635ff1a4 (size 102), LDR r0,[pc] at 0x635ff1cc (literal 0x635ff200 = 0x88a638) and ADD r0,pc at 0x635ff1d0 resolve r0 to 0x63e8980c, then BL at 0x635ff1d8 calls the stub log helper 0x63c154f4 with r0 = that string, r1 = the byte loaded at 0x635ff1c8 (LDRB.W r1,[sp,#0x18]) and r2 = the byte loaded at 0x635ff1d2 (LDRB.W r2,[sp,#0x19]); the helper discards them. Before that, the function zeroes 0x54 bytes at sp+0x14 (BLX 0x63ab877c at 0x635ff1b0), stores 0x11f at [sp,#0x14] (MOVW/STR at 0x635ff1b6/0x635ff1ba), calls 0x639ed2cc(1) at 0x635ff1bc, makes an indirect call through slot 0x24 of the returned object (0x635ff1c2..0x635ff1c6), and copies result bytes [sp,#0x18] and [sp,#0x19] to [r4,#5] and [r4,#4] (0x635ff1c8..0x635ff1d6). The other two strings have no Phase 0 string_ref or string_pointer entry and no data word equal to their address was found in the image by a 4-byte-aligned word scan; PIC ldr+add and MOVW/MOVT forms were not scanned for them. Not established: where the two other PROC strings are printed, whether the two bytes in r1/r2 are the (MaxV,MinV) of the format, what the 0x11f request is, and the ADF module role.",
         "auto": {
           "domain": "9R"
         }
@@ -2459,8 +2459,8 @@
       {
         "tag": "WRAP",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The three [WRAP] strings are command-name strings in a debug command table at 0x645559e4..0x64555a34 (6-word entries: short name, long name, handler, 0x63ed8aa6 (empty string), help text, zero word; the \"smd\" entry is followed by a 3-word continuation row at 0x64555a14 = {0x63ed8aa6, 0x63f56b9f \" - arg2...:Specify arbitrarily according to the mode\", 0}): entry 0x645559e4 = {\"smc\" 0x63f56a97, \"[WRAP]SetMicConfig\" 0x63f56a9b, handler 0x639ec9a5, help 0x63f56aae \" - arg1:TYPE, arg2:IDX, arg3:LEVEL, arg4:KIND, arg5:LOW_CUT, arg6:UNDER_WATER, arg7:REVERSE_LR]\"}; entry 0x645559fc = {\"smd\" 0x63f56b0e, \"[WRAP]SetMode\" 0x63f56b12, handler 0x639ec83d, help 0x63f56b20 \" - arg1:MODE [0:IDLE, 1:PB, 2:EE, 3:HIGHLIGHT, 4:HIGHLIGHT_REC, 5:DFS, 6:MIC_ADJUST, 7:DOWNCON, 8:CHK_EXT_CODEC, 9:READ_WRITE]\"}; entry 0x64555a20 = {\"swp\" 0x63f56bd4, \"[WRAP]SetLpcmWritePath\" 0x63f56bd8, handler 0x639ec7f9, help 0x63f56bef \" - arg1:path [0: NULL, 1: Audio Frontend, 2: DDR]\"}. Pointer words to the long names are at 0x645559e8, 0x64555a00 and 0x64555a24. Each handler (Thumb, entry 0x639ec9a4, 0x639ec83c, 0x639ec7f8) starts by loading a log string and calling the stub log helper 0x63c154f4 (0x639ec9aa/0x639ec9ae/0x639ec9b2 -> 0x63f564b4 \"WRAP SetMicConfig\"; 0x639ec840/0x639ec846/0x639ec848 -> 0x63f564a6 \"WRAP SetMode\"; 0x639ec7fc/0x639ec802/0x639ec804 -> 0x63f5648d \"RSW Set Lpcm Write Path\"), then calls 0x63ab662c on argument words read at offsets 4 and 8 of the second argument r1 (that these are parsed command arguments is inferred from the help text, not proven) (e.g. 0x639ec9c8, 0x639ec85e, 0x639ec81e). The 0x639ec7f8 handler stores 0x132 at [sp,#4] (MOV.W r3 at 0x639ec814, STR at 0x639ec818) and the 0x639ec9a4 handler stores 0x102 at [sp,#0xc] (MOV.W r3 at 0x639ec9ba, STR at 0x639ec9be), and the 0x639ec7f8 handler then makes an indirect call through vtable slot 0x24 of the object returned by 0x63d63d46 (0x639ec824..0x639ec82e; BL 0x63d63d46, LDR r3,[r0], LDR r3,[r3,#0x24], BLX r3). Domain note: the strings describe audio (microphone, LPCM, audio frontend), not the residue domain label. Not established: how the table is registered or dispatched, the meaning of the 0x63ed8aa6 field, the message ids 0x102/0x132 targets, and whether other [WRAP] strings exist outside these three (only the three tag strings in this slice were examined).",
         "auto": {
           "domain": "9R"
         }
@@ -4133,8 +4133,8 @@
       {
         "tag": "parallax_calibration_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f7fd86 \"FW: LiroSeq ParamCheckErr@%s[parallax_calibration_mode] cur:%d req:%d\" is used by function 0x63bd86d8 (size 52). It calls 0x63be0c7c at 0x63bd86de, then BNE at 0x63bd86e4 skips to the return at 0x63bd8700 unless r5 (the second argument) == 1 (CMP at 0x63bd86e2). LDR.W r2,[r0,#0x754] at 0x63bd86e6 and LDRB r3,[r4,#8] at 0x63bd86ea are compared (CMP at 0x63bd86ec); BEQ at 0x63bd86ee also skips on equality. On mismatch, LDR/ADD at 0x63bd86f0/0x63bd86f4 (literal 0x63bd8704 = 0x3a768e) resolve r0 to the format string, and LDR/ADD at 0x63bd86f2/0x63bd86f6 (literal 0x63bd8708 = 0x3adaa3) resolve r1 to 0x63f8619d \"CheckSetParallaxCalibrationMode\"; r2 (current value) and r3 (requested byte) are left in place and the function tail-branches (B.W at 0x63bd86fc) to 0x6393ff0c. So the tag is a parameter-mismatch error message in a LiroSeq Check-Set function for parallax calibration mode. Phase 0 has no direct call edge to 0x63bd86d8. Not established: what the 0x754 field of the object returned by 0x63be0c7c is, the meaning of parallax calibration mode, the callers (likely indirect), and the role of 0x6393ff0c as used here.",
         "auto": {
           "domain": "9R"
         }
