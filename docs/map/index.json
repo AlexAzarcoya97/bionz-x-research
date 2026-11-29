@@ -1003,7 +1003,8 @@
         "C332",
         "C336",
         "C341",
-        "C342"
+        "C342",
+        "C344"
       ],
       "inactive_claims": []
     },
@@ -2723,7 +2724,8 @@
         "C458",
         "C459",
         "C460",
-        "C461"
+        "C461",
+        "C462"
       ],
       "inactive_claims": [
         "R06",
@@ -18893,6 +18895,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2231": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C344",
+        "file": "2231-avcam-continuous-astra-output-size-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C462",
+        "file": "2231-avcam-continuous-astra-output-size-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -23887,6 +23905,10 @@
       "qemu-a6400"
     ],
     "2230-avcam-calibration-record-slot-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2231-avcam-continuous-astra-output-size-geometry.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
