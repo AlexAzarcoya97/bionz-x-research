@@ -407,6 +407,9 @@ snapshot or its recorded test count.
 | [E2157](2157-avcam-optical-metadata-record-packing.md) | 2026-11-29 | Fixed-width optical metadata record packing |
 | [E2158](2158-avcam-four-lane-color-adjustment-and-bank-publication.md) | 2026-11-29 | Photographic color lane adjustment and reference bank publication |
 | [E2159](2159-avcam-yc-parameter-formats-and-lane-selection.md) | 2026-11-29 | Nine YC parameter formats and their numerical inputs |
+| [E2160](2160-avcam-color-grid-cell-writing-and-stencil-geometry.md) | 2026-11-29 | Photographic color-grid cell and stencil |
+| [E2161](2161-avcam-color-grid-single-cell-and-rectangle-sampling.md) | 2026-11-29 | Original packed photographic grid sampling |
+| [E2162](2162-avcam-color-grid-dimension-and-class-presets.md) | 2026-11-29 | Color-grid size and class presets |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

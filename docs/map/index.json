@@ -769,7 +769,10 @@
         "C258",
         "C260",
         "C263",
-        "C271"
+        "C271",
+        "C273",
+        "C274",
+        "C275"
       ],
       "inactive_claims": []
     },
@@ -2543,7 +2546,10 @@
         "C387",
         "C388",
         "C389",
-        "C390"
+        "C390",
+        "C391",
+        "C392",
+        "C393"
       ],
       "inactive_claims": [
         "R06",
@@ -17609,6 +17615,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2160": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C273",
+        "file": "2160-avcam-color-grid-cell-writing-and-stencil-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C391",
+        "file": "2160-avcam-color-grid-cell-writing-and-stencil-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2161": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C274",
+        "file": "2161-avcam-color-grid-single-cell-and-rectangle-sampling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C392",
+        "file": "2161-avcam-color-grid-single-cell-and-rectangle-sampling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2162": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C275",
+        "file": "2162-avcam-color-grid-dimension-and-class-presets.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C393",
+        "file": "2162-avcam-color-grid-dimension-and-class-presets.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -22319,6 +22373,18 @@
       "qemu-a6400"
     ],
     "2159-avcam-yc-parameter-formats-and-lane-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2160-avcam-color-grid-cell-writing-and-stencil-geometry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2161-avcam-color-grid-single-cell-and-rectangle-sampling.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2162-avcam-color-grid-dimension-and-class-presets.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

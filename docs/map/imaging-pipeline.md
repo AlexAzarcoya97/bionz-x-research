@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 253 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 256 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -90,6 +90,9 @@ Current knowledge:
 - **C260** `OFFLINE` Two original routines publish coefficient-limit bits while preserving unrelated seed bits. A third initializes the mode-four coefficient record. The original reads, writes and returns are verified. ([E2147](../evidence/2147-avcam-coefficient-limit-flags-and-mode-four-record.md))
 - **C263** `OFFLINE` The two-axis calibration routine publishes six halfwords and selects nine combinations of threshold classes. The stock reference calculation, positive-divisor Q18 ratio and Q16 adjustment have independent arithmetic receipts. ([E2150](../evidence/2150-avcam-two-axis-color-calibration-and-fixed-point-conversions.md))
 - **C271** `OFFLINE` A four-lane color builder and its bank wrapper complete their native returns. A mode router publishes selected reference pairs and reaches the original tail boundary. ([E2158](../evidence/2158-avcam-four-lane-color-adjustment-and-bank-publication.md))
+- **C273** `OFFLINE` Two original grid routines select a four-byte cell, publish its four lanes, and trace seven- or nine-center stencils. Ordered private-plane writes and canaries establish the local geometry. ([E2160](../evidence/2160-avcam-color-grid-cell-writing-and-stencil-geometry.md))
+- **C274** `OFFLINE` The packed grid reader samples a single four-byte cell or reduces a fully contained nonempty rectangle. Separate numerical and read-order checks establish the three packed result lanes. ([E2161](../evidence/2161-avcam-color-grid-single-cell-and-rectangle-sampling.md))
+- **C275** `OFFLINE` Two original selectors normalize the shared ordinary preset byte and return packed dimensions or a numerical class. Their local stores, exact table reads and native returns were reproduced. ([E2162](../evidence/2162-avcam-color-grid-dimension-and-class-presets.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -504,7 +507,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (253 files)
+## Record index (256 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -762,4 +765,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2157](../evidence/2157-avcam-optical-metadata-record-packing.md) |  | Fixed-width optical metadata record packing |  | S2F's `LensData0` and `LensData1` each remain UNMAPPED. The original image contains the bare strings `[LensData0]` and `[LensData1]` at `0x63efa513` and `0x63efa51f`. Their corrected index records have no source referenc / Use Capstone, Unicorn and the corrected first-party SQLite index. Both original local extractions must be 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. |
 | [E2158](../evidence/2158-avcam-four-lane-color-adjustment-and-bank-publication.md) |  | Photographic color lane adjustment and reference bank publication |  | Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Save the Python fences in `PACKET`. Supply two independently extracted ILCE-6400 v2.00 stock ORIL images and the corrected, image-matched SQLite index. Membe |
 | [E2159](../evidence/2159-avcam-yc-parameter-formats-and-lane-selection.md) |  | Nine YC parameter formats and their numerical inputs |  | Use Capstone 5.0.7, Unicorn 2.1.4, the corrected first-party SQLite index and two independent stock extractions. Both inputs are 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752 |
+| [E2160](../evidence/2160-avcam-color-grid-cell-writing-and-stencil-geometry.md) |  | Photographic color-grid cell and stencil |  | Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Save the Python fences in `PACKET`. Supply independent stock ILCE-6400 v2.00 ORIL extractions and the corrected image-matched SQLite index. Membership defaul |
+| [E2161](../evidence/2161-avcam-color-grid-single-cell-and-rectangle-sampling.md) |  | Original packed photographic grid sampling |  | Use the scripts together with Python, Unicorn, Capstone and the corrected av-cam SQLite index. Both independent ILCE-6400 2.00 extracts must be 16,674,456 bytes with SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a6 / """Authenticate the corrected S9R index row and its original incoming calls.""" |
+| [E2162](../evidence/2162-avcam-color-grid-dimension-and-class-presets.md) |  | Color-grid size and class presets |  | The native size epilogue loads entry r0–r2 into exit r1–r3. The class epilogue preserves r1 and r3, with normalized byte in r2. Each replay checks those register effects, r0, restored SP, untouched r4–r11, exact jump-tab / Use Python with Unicorn 2.1.4, Capstone 5.0.7, the corrected index and two independent stock extractions. Both ILCE-6400 v2.00 ORIL images have 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816 |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
