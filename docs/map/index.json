@@ -790,6 +790,21 @@
       ],
       "inactive_claims": []
     },
+    "img.exposure-arithmetic": {
+      "area": "imaging-pipeline",
+      "name": "Exposure blending and fixed-point coefficient arithmetic",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "CapRawDSLR",
+        "exposure smoothing"
+      ],
+      "anchor": "imaging-pipeline.md#img-exposure-arithmetic",
+      "active_claims": [
+        "C207"
+      ],
+      "inactive_claims": []
+    },
     "img.yc-parameters": {
       "area": "imaging-pipeline",
       "name": "YC color parameter interpolation",
@@ -2420,7 +2435,8 @@
         "C321",
         "C322",
         "C323",
-        "C324"
+        "C324",
+        "C325"
       ],
       "inactive_claims": [
         "R06",
@@ -16539,6 +16555,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2094": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C207",
+        "file": "2094-avcam-capture-exposure-blend-and-binary-coefficient-multiplication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C325",
+        "file": "2094-avcam-capture-exposure-blend-and-binary-coefficient-multiplication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -21007,6 +21039,10 @@
       "qemu-a6400"
     ],
     "2093-avcam-local-autofocus-and-tracking-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2094-avcam-capture-exposure-blend-and-binary-coefficient-multiplication.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

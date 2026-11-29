@@ -420,6 +420,7 @@ records = [
   "E2091",
   "E2092",
   "E2093",
+  "E2094",
 ]
 
 [[entity]]
@@ -2828,6 +2829,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Seven local focus preferences have verified first-report text and comparison order. The movie autofocus setting retains its grade because the stock policy stops before the tested callbacks."
 evidence = ["E2093"]
+
+[[claim]]
+id = "C325"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock capture-exposure blend returns the historical value within its enabled threshold. A separate coefficient multiplier accumulates individually shifted terms at the observed Q16 caller."
+evidence = ["E2094"]
 
 [[frontier]]
 id = "F01"
