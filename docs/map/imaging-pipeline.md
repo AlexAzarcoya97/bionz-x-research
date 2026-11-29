@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 412 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 413 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -510,6 +510,7 @@ Current knowledge:
 - **C283** `OFFLINE` The original straight-seam method constructs two halfword endpoints from each row coordinate, then subtracts the same coordinate offset from the updated endpoints in its restoration loop. ([E2170](../evidence/2170-avcam-panorama-row-coordinate-restoration.md))
 - **C383** `OFFLINE` The panorama calculation rounds coordinates down to a unit, narrows the result to a halfword, and prepares residual extents on two axes. ([E2270](../evidence/2270-avcam-panorama-rectangle-floor-and-residual-alignment.md))
 - **C381** `OFFLINE` Three panorama callback tags use the original formatter for nonzero statuses and return quietly on zero. The formatter writes the full 32-bit result in eight lowercase hexadecimal digits. ([E2268](../evidence/2268-avcam-panorama-callback-status-formatting.md))
+- **C464** `OFFLINE` Nine panorama stitch errors report the supplied status and two print a fixed code. The success report follows eleven geometry writes. ([E2347](../evidence/2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -716,7 +717,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths)
 
-## Record index (412 files)
+## Record index (413 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1133,4 +1134,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2344](../evidence/2344-avcam-output-video-frame-rate-and-cache-count-arithmetic.md) |  | OUTPUT V frame-rate and cache-count arithmetic |  | The stock 364-byte S9R function at `0x63685386` prepares the original `[OUTPUT V ]frame_rate` and `[OUTPUT V ]cache_num` reports. The former reads the word prepared at SP+0x3c. The latter reads the stored cache word and  / Each extraction verifies 2,592 exact entry windows using all ten distinct selector positions, out-of-range byte controls, zero and nonzero mode bytes, and six weight bytes. Assertions check child arguments, the three ord |
 | [E2345](../evidence/2345-avcam-yc-cnr-zero-knot-calibration-curve.md) |  | YC CNR zero-knot calibration curve |  | 0x63d43ffc`, a 304-byte corrected index row. Its native body / the corrected 58,144-row index from the repository root. |
 | [E2346](../evidence/2346-avcam-still-image-extent-table-and-record-selection.md) |  | Still-image extent table and record selection |  | The corrected stock ILCE-6400 index assigns the exact 318-byte Thumb prologue `0x638df0e6` to S9R. It has no indexed incoming direct BL. Two packaged branch tables distinguish the original four orientation values in r3 a / Save both Python fences in `PACKET`. Run from the repository root with Python assertions enabled, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. The verifier loads the SHA-pinned E1858 Pyth |
+| [E2347](../evidence/2347-avcam-panorama-parallel-stitch-status-and-geometry-reports.md) |  | Panorama parallel stitch status and geometry reports |  | Each stock extraction reproduces 98 formatted buffers (63 forwarded-error, 14 fixed-error and 21 geometry reports) and 95 stops on branches that bypass the tested format. All twelve observed format addresses match the ca |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

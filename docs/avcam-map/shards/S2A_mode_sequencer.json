@@ -238,8 +238,8 @@
       {
         "tag": "seq_panoramaParallelStitch",
         "strings": 12,
-        "state": "LOCATED",
-        "notes": "Original 0x638BDA7C calls 0x638BCB38. The following CBZ skips logging for zero. A nonzero fixture result is forwarded to logger BL 0x638BDA96, with the setStitchImageObjectInfo format 0x63F096EC and line 0x14C. Actual rendering and full stage behavior remain open. (E0782)",
+        "state": "DECOMPILED",
+        "notes": "Original 0x638BDA7C calls 0x638BCB38. The following CBZ skips logging for zero. A nonzero fixture result is forwarded to logger BL 0x638BDA96, with the setStitchImageObjectInfo format 0x63F096EC and line 0x14C. Actual rendering and full stage behavior remain open. (E0782) All twelve canonical formats were reproduced as native text. Nine error branches forward the supplied status, two print fixed hexadecimal 00000020 for nonzero results, and the success report follows eleven ordered geometry writes. The arithmetic narrows the extent difference to 16 bits. The original producers of the supplied status and cache values remain open. (E2347)",
         "auto": {
           "domain": "2A"
         }
