@@ -483,8 +483,8 @@
       {
         "page": "0xf2006000",
         "literal_loads": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Literal 0xf2006000 sits at pool 0x63a5cffc (loaded by LDR at 0x63a5cfe2) and at pool 0x63a5d178 (loaded by LDR at 0x63a5d164). In the code starting at 0x63a5cfc0 (the Phase 0 function entry 0x63a5cfd6 is a mid-body PUSH), the LDR at 0x63a5cfe2 gives r2=0xf2006000; r0 was shifted left 12 at 0x63a5cfce, and the code builds a bitfield word from fields of the r1 structure with BFI and stores it with STR at 0x63a5cfe6 to [0xf2006000+r0]; STR at 0x63a5cff4 writes [r4+4] and STR at 0x63a5cff8 writes [r4+0x10] (r4=r2+r0). The register-dump style routine 0x63a5d160 loads 0xf2006000 into r0 (LDR at 0x63a5d164) with r1=0x28 and calls 0x63a5d0e8 at 0x63a5d166. 0x63a5d0e8 walks r1 bytes in 4-byte steps from the base in r0 (LDR r3,[r6],#4 at 0x63a5d11c) and formats each word through BL 0x63ab9ecc and BL 0x63abaecc. Related: the function at 0x63a5d40c uses pool 0x63a5d4a4 = 0xf2006008 plus (r5<<12), i.e. register blocks spaced 0x1000 apart. Not established: what peripheral this is, field meanings, register names, who calls 0x63a5d160 (no direct call edge in Phase 0), where the 0x63a5d0e8 text output goes, or what 0xf2006020 (referenced from 0x63a5cc8e) is.",
         "auto": {
           "domain": "1A"
         }
@@ -492,8 +492,8 @@
       {
         "page": "0xf2007000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Literal 0xf2007000 sits at pool 0x63a5d17c and is loaded by LDR r0 at 0x63a5d16a in routine 0x63a5d160. Right after loading 0xf2006000 and calling 0x63a5d0e8, it loads 0xf2007000, sets r1=0x28 (MOVS at 0x63a5d16c) and calls BL 0x63a5d0e8 at 0x63a5d16e. 0x63a5d0e8 reads words from the pointer in r0 in 4-byte steps (LDR r3,[r6],#4 at 0x63a5d11c) up to the byte count in r1 and formats them via BL 0x63ab9ecc and BL 0x63abaecc, so 0xf2007000 is the second base dumped, after 0xf2006000 (0x1000 higher, matching the (r5<<12) channel stride used by 0x63a5d40c). Not established: what peripheral this is, field layouts, register names, who calls 0x63a5d160 (no direct call edge in Phase 0), or where the formatted text goes.",
         "auto": {
           "domain": "1A"
         }
