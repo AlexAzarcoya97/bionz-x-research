@@ -245,6 +245,7 @@ records = [
   "E3001",
   "E3002",
   "E3003",
+  "E3004",
   "E1910",
   "E1911",
   "E1912",
@@ -1840,6 +1841,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking av-cam.bin with vmlinux.bin (arch_phys_to_noncache 0x6011f130), osal_uipc.ko, liro.ko, and utimer.ko (utimer_init registering queue 0x910041 utimer_kif_delay) executes all peripheral, 18-port PBL GPIO + systemsel, SLVS-EC ComboPHY, and MIPI D-PHY / DSI-CSI2 Host drivers across 18 S1A MMIO pages (0xf2001000, 0xf2006000, 0xf2007000, 0xf2403000, 0xf2404000, 0xf2406000, 0xf2407000, 0xf2910000..0xf2915000, 0xf292a000, 0xf292b000, 0xf292e000, 0xf2931000, 0xf2932000) with zero unlinked service stubs, proving *0x645a2568 -> 0x6439f850 posted-write readback drains and promoting all 18 pages to SPEC_READY."
 evidence = ["E3003", "E2291", "E1838", "E0526:qemu", "E0417"]
+
+[[claim]]
+id = "C3004"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linking av-cam.bin with vmlinux.bin (arch_phys_to_cache 0x6011f07c), osal_uipc.ko, and liro.ko (malloc_init) and running .init_array plus VEF::WaitQueue::Initialize (0x6374a0b4) proves VEF::SystemCmdNotfound::Execute (0x637421f0, VEF-NOF) takes VEF::MsgIterator/MsgAccessor, completes 0x63743840 -> VEF::WaitQueue::0x6374a228 across all 32 VEF-BUG vtable slots, and replays VEF-DFI, VEF_DEBUGMON, adf, and AdfCmdInputCtrl across 665 direct Unicorn cases (+ 626 .init_array runs) with zero unlinked service stubs, promoting 6 S1B tags and 11 S1B functions to SPEC_READY."
+evidence = ["E3004", "E2704", "E1911", "E0528", "E0529"]
 
 [[claim]]
 id = "C131"
