@@ -903,7 +903,8 @@
         "C330",
         "C352",
         "C389",
-        "C390"
+        "C390",
+        "C391"
       ],
       "inactive_claims": []
     },
@@ -2814,7 +2815,8 @@
         "C506",
         "C504",
         "C507",
-        "C508"
+        "C508",
+        "C509"
       ],
       "inactive_claims": [
         "R06",
@@ -19642,6 +19644,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2278": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C391",
+        "file": "2278-avcam-optical-fit-halfword-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C509",
+        "file": "2278-avcam-optical-fit-halfword-publication.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24950,6 +24968,10 @@
       "qemu-a6400"
     ],
     "2277-avcam-optical-two-pass-quadratic-fit.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2278-avcam-optical-fit-halfword-publication.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
