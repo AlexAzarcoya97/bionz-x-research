@@ -777,7 +777,8 @@
         "C36",
         "C47",
         "C52",
-        "C55"
+        "C55",
+        "C65"
       ],
       "inactive_claims": []
     },
@@ -942,7 +943,9 @@
       ],
       "anchor": "imaging-pipeline.md#img-aligned-rectangles",
       "active_claims": [
-        "C53"
+        "C53",
+        "C66",
+        "C67"
       ],
       "inactive_claims": []
     },
@@ -2107,7 +2110,11 @@
         "C135",
         "C136",
         "C134",
-        "C210"
+        "C210",
+        "C145",
+        "C146",
+        "C147",
+        "C148"
       ],
       "inactive_claims": [
         "R06",
@@ -13460,6 +13467,63 @@
         "status": "verified-offline"
       }
     ],
+    "E1888": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C65",
+        "file": "1888-avcam-yc-reference-and-target-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C145",
+        "file": "1888-avcam-yc-reference-and-target-records.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1889": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C146",
+        "file": "1889-avcam-lens-label-lookup-and-copy.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1890": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C66",
+        "file": "1890-avcam-dual-axis-rectangle-conversion.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C147",
+        "file": "1890-avcam-dual-axis-rectangle-conversion.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1891": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C67",
+        "file": "1891-avcam-split-picture-strip-counts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C148",
+        "file": "1891-avcam-split-picture-strip-counts.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1900": [
       {
         "area": "qemu-a6400",
@@ -17230,6 +17294,21 @@
     ],
     "1883-avcam-reverse-translation-of-camera-build-findings.md": [
       "hardware-live"
+    ],
+    "1888-avcam-yc-reference-and-target-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1889-avcam-lens-label-lookup-and-copy.md": [
+      "qemu-a6400"
+    ],
+    "1890-avcam-dual-axis-rectangle-conversion.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1891-avcam-split-picture-strip-counts.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
     ],
     "1900-avcam-uipc-queue-and-msgpump-ring.md": [
       "qemu-a6400"

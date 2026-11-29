@@ -110,8 +110,8 @@
       {
         "tag": "APL_ESR",
         "strings": 11,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Three original reports expose the bank selector, current index and reference count. Separate image-record windows distinguish offset +8 from +0 at a 12-byte bank stride. (E1888)",
         "auto": {
           "domain": "9R"
         }
@@ -128,8 +128,8 @@
       {
         "tag": "APL_REF",
         "strings": 7,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Four original reports expose the selected bank, index, three validity bytes and table number. The native initializer clears the index and validity fields and obtains the table number from stock bytes or a zero default. (E1888)",
         "auto": {
           "domain": "9R"
         }
@@ -146,8 +146,8 @@
       {
         "tag": "APL_TAR",
         "strings": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Three original reports expose a bank, its two-bit current index and four numbered validity bytes. The native initializer preserves the six upper index-byte bits and clears four flag bytes. (E1888)",
         "auto": {
           "domain": "9R"
         }
@@ -2324,8 +2324,8 @@
       {
         "tag": "T4.5",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "The original lens presentation table resolves key 0x14 to the label at 0x63f0140c. The original lookup at 0x63855e8c selects the pointer from 0x64539340 and calls the native text copy into receiver+0x20, including its NUL terminator. This is stock label data. (E1889)",
         "auto": {
           "domain": "9R"
         }
@@ -11346,10 +11346,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 56196,
-    "located": 89,
+    "unmapped": 56192,
+    "located": 92,
     "decompiled": 433,
-    "spec_ready": 64,
+    "spec_ready": 65,
     "entry_points": []
   },
   "notes": [
