@@ -905,7 +905,8 @@
         "C253",
         "C255",
         "C261",
-        "C264"
+        "C264",
+        "C267"
       ],
       "inactive_claims": []
     },
@@ -1041,7 +1042,8 @@
         "C182",
         "C184",
         "C193",
-        "C262"
+        "C262",
+        "C266"
       ],
       "inactive_claims": []
     },
@@ -2531,7 +2533,9 @@
         "C386",
         "C381",
         "C382",
-        "C383"
+        "C383",
+        "C384",
+        "C385"
       ],
       "inactive_claims": [
         "R06",
@@ -17492,6 +17496,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2153": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C266",
+        "file": "2153-avcam-panorama-canvas-sequence-and-stitch-record-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C384",
+        "file": "2153-avcam-panorama-canvas-sequence-and-stitch-record-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2154": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C267",
+        "file": "2154-avcam-proxy-frame-dimensions-and-local-report-gates.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C385",
+        "file": "2154-avcam-proxy-frame-dimensions-and-local-report-gates.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2155": [
       {
         "area": "qemu-a6400",
@@ -22184,6 +22220,14 @@
       "qemu-a6400"
     ],
     "2152-avcam-subject-candidate-count-arithmetic.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2153-avcam-panorama-canvas-sequence-and-stitch-record-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2154-avcam-proxy-frame-dimensions-and-local-report-gates.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
