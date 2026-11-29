@@ -38,3 +38,7 @@ short function. The `exact` rows match through the return. For
 `0x38`. Following the call in both builds reaches the same GPIO bank
 calculation and the `0xfc029020` register family. The names are static
 annotations and carry no change to function maturity.
+
+[ZV-E10 function workings](zve10-function-workings.md) documents the checked
+register updates, trigger dispatch, and descriptor arithmetic alongside the
+a6400 static matches and the runtime questions they leave open.
