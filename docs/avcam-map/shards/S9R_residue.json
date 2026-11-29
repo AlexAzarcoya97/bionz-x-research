@@ -497,8 +497,8 @@
       {
         "tag": "DATA",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both [FACE]: [DATA] strings are used in function 0x637662fc (size 296), each followed by BL 0x63763eb4 (log helper) with r0=2 and r1=string: 0x63eec790 \"[FACE]: [DATA] TIME OUT %d\": LDR/ADD 0x63766382/0x63766386, BL at 0x63766388, r2=r0 from the BL 0x635dcf68 at 0x6376637a (MOV r2,r0 at 0x6376637e); skipped by CBZ r0 at 0x63766380 when that result is zero. 0x63eec7ab \"[FACE]: [DATA] SA Return Error %08x\": LDR/ADD 0x637663b0/0x637663b6, MOV r2,r4 at 0x637663b4, BL at 0x637663b8; skipped by CBZ r0 at 0x637663ae when BL 0x63cd1f3e (0x637663aa; its argument r4 was set by MOV r4,r0 at 0x63766390 after BL 0x63cd5d60 at 0x6376638c) returns zero. A whole-image halfword scan for LDR/ADD pairs found no other references to these strings. Not established: what DATA denotes, what the callees 0x635dcf68, 0x63cd1f3e and 0x63cd5d60 are, the callers of 0x637662fc.",
         "auto": {
           "domain": "9R"
         }
@@ -614,8 +614,8 @@
       {
         "tag": "DST_NORMAL",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Both [DST_NORMAL] strings are used by function 0x639d7d50 (size 642), which logs through helper 0x63d5ad58. String 0x63f4abc2 (\"[DST_NORMAL]File:%s, Func:%s() ,Line:%d\"): LDR/ADD at 0x639d7d6e/0x639d7d76 resolve r2 to it, stored to [sp,#0x10] at 0x639d7d7c; [sp,#0x14] gets 0x63f4ab9a (\"dec/avcDecAudioModuleStateDecNormal.cpp\", LDR/ADD 0x639d7d6c/0x639d7d70), [sp,#0x18] gets 0x63f54089 (\"virtual __int32_t AvcDecAudioModuleStateDecNormal::ProcVsync()\", LDR/ADD 0x639d7d78/0x639d7d7e), [sp,#0x1c] gets 0xb3 (0x639d7d80); BL to 0x63d5ad58 at 0x639d7d8a, reached when the BL at 0x639d7d56 result tested by CBZ at 0x639d7d5c is non-zero. String 0x63f4abea (\"[DST_NORMAL]StopTimeOutCount = %d, IsStopComp 0x%02X\"): LDR/ADD at 0x639d7e62/0x639d7e64 resolve r3 to it, stored to [sp,#0x10] at 0x639d7e66; [sp,#8] holds the same source path 0x63f4ab9a (0x639d7e54/0x639d7e5a), [sp,#0xc]=0xdf (0x639d7e5e), [sp,#0x14]=r7 and [sp,#0x18]=r0 (0x639d7e58, 0x639d7e6a), BL 0x63d5ad58 at 0x639d7e6e. Domain note: the source path string names an audio decoder module (AvcDecAudioModuleStateDecNormal), so both [DST_NORMAL] messages are emitted from audio-decoder module code. Not established: what r7/r0 (the %d/%02X values) are, the log helper's argument convention, the callers of 0x639d7d50, and any meaning of DST beyond the file name.",
         "auto": {
           "domain": "9R"
         }
@@ -1316,8 +1316,8 @@
       {
         "tag": "OVERINF",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63efc321 (\"LC: Lens: [OVERINF]CamcurveDataError %d %d\") is loaded in function 0x63831254 by LDR/ADD at 0x6383137e/0x63831380 (r0), then BL 0x6393ff0c at 0x63831382. Path: CBNZ r5 at 0x6383133c jumps to 0x63831374; CMP r5,#1 at 0x63831374 / BNE 0x638313b2; CMP r1,r2 at 0x63831378; BEQ at 0x6383137a (to 0x63831402) skips on equal and BHS at 0x6383137c goes to 0x63831388 when r1>=r2, so the message is reached along the fall-through when r5==1 and r1<r2 (unsigned) on this path; r1 and r2 are not reloaded between the CMP and the BL. Domain note: the string text says LC: Lens and camcurve data, which is lens-side rather than an ISP item. Not established: what r1/r2 hold, what OVERINF abbreviates, whether the helper consumes r1/r2 as the two %d values, and other users of this string (only the Phase 0 string_ref and a whole-image halfword scan for LDR/ADD pairs were consulted; no other reference found).",
         "auto": {
           "domain": "9R"
         }
@@ -2810,8 +2810,8 @@
       {
         "tag": "c",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Three strings carrying the tag [c], each loaded by a PIC LDR/ADD pair and passed to stub log helper 0x63c154f4 (stub body decoded at 0x63c154f4: push {r0-r3}; movs r0,#0; add sp,#0x10; bx lr, so the calls produce no output): (1) 0x63ecf5ef \"sign [c] [lt] {osal}\": LDR 0x636d660e, ADD 0x636d6610, BL 0x63c154f4 at 0x636d6612, in function 0x636d658e (size 184), on the path taken by BNE at 0x636d65a4 or B at 0x636d65a0; (2) 0x63ecf6ae \"setSign [lt] [c]\": LDR/ADD 0x636d6824/0x636d6826, BL 0x636d6828, in function 0x636d6806 (size 76), the BNE target at 0x636d680a; (3) 0x63ecf6ca \"disp_set7seg [lt] [area] [c]\": LDR/ADD 0x636d6880/0x636d6882, BL 0x636d6884, in function 0x636d6852 (size 102), the BNE target at 0x636d6856. A whole-image halfword scan for LDR rX,[pc] followed by ADD rX,pc found no other references to these three strings. Not established: what [c] stands for (the names suggest a sign/7-segment style display setter, unverified), the compare feeding each BNE (the flag-setting instruction is not visible in the decode from the function start), and the callers of the three functions.",
         "auto": {
           "domain": "9R"
         }
@@ -4106,8 +4106,8 @@
       {
         "tag": "output_mode",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f80c44 (\"FW: LiroSeq ParamCheckErr@%s[output_mode] cur:%d req:%d\") is used in function 0x63bd9248 (entered with push at 0x63bd9248, BL 0x63be0c7c at 0x63bd924e gives r5). Load: LDR r0 0x63bd9278, LDR r1 0x63bd927a, ADD r0 0x63bd927c, ADD r1 0x63bd927e resolve r0=0x63f80c44 and r1=0x63f85bc2 (\"CheckSetRAWExternalOutput\"), then BL 0x6393ff0c at 0x63bd9280. Guard: LDR.W r2,[r5,#0x87c] at 0x63bd926e, LDRB r3,[r4,#9] at 0x63bd9272, CMP at 0x63bd9274, BEQ at 0x63bd9276 to 0x63bd9284 skips the print; so on mismatch r2=[r5+0x87c] and r3=[r4+9] are the registers following r0/r1 at the call (cur/req in the format order is inferred from register order only). This block is on the path where r6==1 (CMP/BNE at 0x63bd9252/0x63bd9256). A preceding sibling check at 0x63bd9258-0x63bd926a compares [r5+0x878] with [r4+8] and prints a different r0 format string with the same r1 (\"CheckSetRAWExternalOutput\"), via LDR/ADD at 0x63bd9262/0x63bd9266 and 0x63bd9264/0x63bd9268; BEQ at 0x63bd9276 skips the print. No other reference to the string was found by a whole-image halfword scan for LDR/ADD pairs and by a 4-byte data-word search. Not established: meaning of the 0x878/0x87c fields, what r4/r5 are, the callers of 0x63bd9248, and that 0x6393ff0c formats %s/%d from r1-r3.",
         "auto": {
           "domain": "9R"
         }
