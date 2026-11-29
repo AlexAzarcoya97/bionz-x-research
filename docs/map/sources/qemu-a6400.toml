@@ -255,6 +255,7 @@ records = [
   "E7000",
   "E7001",
   "E7002",
+  "E7003",
   "E1888",
   "E1889",
   "E1890",
@@ -4741,3 +4742,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Whole-image PC-relative LDR/MOVT scans and zero-stub Unicorn replays prove complete local contracts for four Shard 9R MMIO pages (0xf3c30000 across all 17 pure-leaf accessors 0x63763164..0x637634fa; 0xf50a0000, 0xf50b0000 and 0xf50c0000 across all 34 selector x post-flag runs and 17 pure-leaf helpers of snapshotter 0x63a77fa0 writing 0x643a1c78..0x643a1cb7) and the PowerStatus (0x410a) quiet writer 0x63bdba14 and vsnprintf checker 0x63bda988 (796 pairs), promoting 4 MMIO pages, 1 tag and 1 function to SPEC_READY."
 evidence = ["E7002", "E1932", "E1947", "E2100"]
+
+[[claim]]
+id = "C7003"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 2 of the Thumb-2 call-DAG contract ledger adds 900 shard-9R functions (0x635e1334..0x63dc90f8, depths 0..5) in docs/avcam-map/dag-functions-2.jsonl as SPEC_READY, replaying 1,635 paths and 21,384 reachable instructions across 65,462 Unicorn inputs with 958,484 memory accesses compared and 0 differences (combined DAG ledgers: 1,200 rows)."
+evidence = ["E7003", "E7001", "E1966"]

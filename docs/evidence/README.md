@@ -35,6 +35,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E7003](7003-avcam-call-dag-function-contracts-batch-2.md) | 2026-11-29 | Call-DAG batch 2: complete local contracts of 900 more shard-9R functions (`dag-functions-2.jsonl`, depths 0..5, 1,635 paths, 65,462 Unicorn inputs, 958,484 accesses compared; combined DAG ledgers now 1,200 `SPEC_READY` rows) |
 | [E7002](7002-avcam-9r-f3c3-f50abc-mmio-and-powerstatus-replays.md) | 2026-11-29 | Shard 9R: whole-image `LDR`/`MOVT` scan and zero-stub Unicorn replay of all 17 `0xf3c30000` leaf accessors (`0x63763164..0x637634fc`), all 34 mode/flag paths of snapshotter `0x63a77fa0` (`0xf50a0000`, `0xf50b0000`, `0xf50c0000`), and `PowerStatus` (`0x410a`) writer+`vsnprintf` checker (796 pairs); 4 MMIO pages, 1 tag and 1 function `SPEC_READY` |
 | [E7001](7001-avcam-call-dag-function-contracts-batch-1.md) | 2026-11-29 | Bottom-up Thumb-2 call-DAG contract verifier (`thumb_dag_contract`, `avcam_dag_specs`): 6,034 direct-call DAG functions proven across `av-cam.bin` with zero-stub Unicorn replay; pilot batch 1 records 300 shard-9R functions (`dag-functions-1.jsonl`, depths 0..4, 590 paths, 22,355 inputs, 315,214 accesses compared) as `SPEC_READY` |
 | [E7000](7000-avcam-leaf-function-contracts-batch-3.md) | 2026-11-29 | Batch 3: complete local contracts of 119 more shard-9R leaf functions (`--max-contract 10000`) with the E1966 tool and rules (ledger now 573 rows; 723 paths, 15,787 replayed inputs, 349,486 accesses compared) |
