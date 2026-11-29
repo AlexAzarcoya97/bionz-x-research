@@ -629,6 +629,7 @@ records = [
   "E2295",
   "E2296",
   "E2297",
+  "E2298",
 ]
 
 [[entity]]
@@ -4479,6 +4480,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three local background-music routines convert a sample count to its byte length, describe up to two spans in an initialized ring and advance the sample cursor."
 evidence = ["E2297"]
+
+[[claim]]
+id = "C529"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both original media label callers pass the full numeric input and stock name pointer into their argument frames. The replay stops before formatting."
+evidence = ["E2298"]
 
 [[frontier]]
 id = "F01"

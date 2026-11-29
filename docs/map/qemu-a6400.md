@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 641 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 642 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -665,6 +665,7 @@ Current knowledge:
 - **C526** `OFFLINE` Four original exposure functions compute thresholded gain, a bounded weight, a reference-relative code and three bias-adjusted output values. ([E2295](../evidence/2295-avcam-high-resolution-exposure-ratios-and-codes.md))
 - **C527** `OFFLINE` The scalar CalcCoring route computes both output triples and applies its ordered clamps. Two other mode families stop at their actual call boundaries. ([E2296](../evidence/2296-avcam-calc-coring-scalar-route-and-bounded-triples.md))
 - **C528** `OFFLINE` Three local background-music routines convert a sample count to its byte length, describe up to two spans in an initialized ring and advance the sample cursor. ([E2297](../evidence/2297-avcam-bgm-sample-byte-spans-and-cursor-advance.md))
+- **C529** `OFFLINE` Both original media label callers pass the full numeric input and stock name pointer into their argument frames. The replay stops before formatting. ([E2298](../evidence/2298-avcam-normal-media-label-and-caller-operands.md))
 
 Do not rely on:
 
@@ -694,7 +695,7 @@ Do not rely on:
 - ~~After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body.~~ **C916** `RETRACTED` ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md)); see C917: Without sub-micro frames the full-option ILCE-7M3 4.04 boot powers itself off after DMP (ulogio LOGB: ActionReqPowerOff, OFF_BY_KEY, ALL OFF, Suspend; 2/2). The body's own frames are in its packaged nflasha5 WBI at PA 0x034323A4..0x03432524 (A/C/B, 0x11000 below the a6400 block, slot B TLV 0x03 hibernate); replayed powered (qemu_packaged_inputs --body ilce_7m3) the boot no longer powers off and logs media mount and ModeNtfy (2/2). av-cam 0x63770DF0 reads the link lines from Backup as strobe P0.8, request P2.5, release-lock P0.9, CS P5.14, S2REQ P7.15, exposure P1.2, SIO channel 3, the wiring the machine already models. *Note: E0792: the guest is not waiting; without sub-micro frames av-cam logs OFF_BY_KEY and suspends. The suspicion about the sub-micro power state was right.*
 - ~~With the powered a7 III frames the boot reaches ModeNtfy, logs OFF Err, keeps the YUV layer off and goes quiet; what the application waits for before it turns on the view is not known (first check: whether the CPU sends sub-micro slot A, which on the ILCE-7C needed evsel frame events).~~ **C918** `RETRACTED` ([E0792](../evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)); see C919: With the powered a7 III frames the firmware draws the stock first-boot Language screen on the OSD (VPH channel 53, 640x480 RGBA4444 buffers at PA 0x22A80000 and 0x22B16000) and waits for a key; without frames the same buffers stay transparent. SIO channel 3 carries CPU slot A (0x21), 0x61 and 0x31 frames, all answered by the replay. *Note: E0793: after ModeNtfy the stock first-boot Language screen is on the OSD and the application waits for a key; the CPU does send slot A.*
 
-## Record index (641 files)
+## Record index (642 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1325,6 +1326,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2295](../evidence/2295-avcam-high-resolution-exposure-ratios-and-codes.md) |  | High-resolution exposure ratios and reference-relative codes |  | Three original numerical callees of `job_SB_HiResMapDvCalc` in `0x63bb94a4` calculate a gain, a unit-interval weight and a bounded reference-relative code. The original `EC_CaptureRaw_DSLRGP.cpp` owner at `0x63b82fac` ca / Save both Python blocks under `PACKET` and run from the repository root with Python assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-function SQLite index. Both original ILCE-6400 v2.00 ORIL extractions |
 | [E2296](../evidence/2296-avcam-calc-coring-scalar-route-and-bounded-triples.md) |  | CalcCoring scalar route and bounded triples |  | Save both scripts in PACKET. Run with Python assertions, Unicorn, Capstone and the corrected 58,144-row SQLite index. Both original ILCE-6400 v2.00 stock ORIL extractions are 16,674,456 bytes at base `0x635c6000`, SHA-25 |
 | [E2297](../evidence/2297-avcam-bgm-sample-byte-spans-and-cursor-advance.md) |  | Recorded-audio sample byte spans and cursor advance |  | Save both Python listings under PACKET and run from the repository root with assertions, Unicorn 2.1.4, Capstone 5.0.7 and the corrected 58,144-row SQLite index. Both independent ILCE-6400 2.00 stock ORIL files are 16,67 / The byte-identical receipt SHA-256 is `0cb783491864f6b61e6ddf1800a689841ee939f8e6791a65b37763e79636237c`. The ordered trace digest is `207b246ed3e0b2b5b1bdb834497ede0450182bfe88eab477cbae339293ce15df`. Optional membershi |
+| [E2298](../evidence/2298-avcam-normal-media-label-and-caller-operands.md) |  | The NORMAL media label in two original callers |  |  |
 | [E2701](../evidence/2701-avcam-sysv-ccnr-cmp-fill-replays.md) | 2026-11-29 | Sysv timing block, CCNR timeout report and cmp_fill result report |  |  |
 | [E2702](../evidence/2702-avcam-panorama-callback-full-replay.md) | 2026-11-29 | Panorama completion callbacks replayed from entry to return |  |  |
 | [E2703](../evidence/2703-avcam-memarea-debug-print-and-codec-diag-wrappers.md) | 2026-11-29 | MemAreaMSDebug YC/MiniRAW print functions and the CODEC_DIAG wrappers |  |  |

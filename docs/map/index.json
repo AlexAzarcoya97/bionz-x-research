@@ -2840,7 +2840,8 @@
         "C520",
         "C526",
         "C527",
-        "C528"
+        "C528",
+        "C529"
       ],
       "inactive_claims": [
         "R06",
@@ -19905,6 +19906,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2298": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C529",
+        "file": "2298-avcam-normal-media-label-and-caller-operands.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -25251,6 +25261,9 @@
       "qemu-a6400"
     ],
     "2297-avcam-bgm-sample-byte-spans-and-cursor-advance.md": [
+      "qemu-a6400"
+    ],
+    "2298-avcam-normal-media-label-and-caller-operands.md": [
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [
