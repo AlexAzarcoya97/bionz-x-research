@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 351 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 354 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -377,6 +377,9 @@ Current knowledge:
 - **C239** `OFFLINE` The original initializer seeds the first panorama row, then accumulates two binary32 step streams into later rows and returns the last row pointer. ([E2008](../evidence/2008-avcam-panorama-row-initializer.md))
 - **C240** `OFFLINE` A 41-byte bitmap selects halfword pairs. Two signed rectangle routines clip endpoints and compute an intersection. The latter clears the result when either signed low-word span is nonpositive. ([E2009](../evidence/2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md))
 - **C241** `OFFLINE` Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions. ([E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md))
+- **C367** `OFFLINE` Three original functions scale and translate photographic centers and reconstruct rectangle edges. The original caps the number of records processed at nineteen. ([E2136](../evidence/2136-avcam-center-table-scaling-translation-and-edges.md))
+- **C370** `OFFLINE` Two original color functions compute byte coefficient ratios. A third routine computes twelve signed coefficient differences and a mask identifying the affected lanes. ([E2139](../evidence/2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md))
+- **C371** `OFFLINE` A geometry caller selects an eleven-byte output record. The original builder fills every byte across its mode branches and preserves the measured integer narrowing and store order. ([E2140](../evidence/2140-avcam-geometry-mode-and-eleven-byte-output-record.md))
 
 Do not rely on:
 
@@ -398,7 +401,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (351 files)
+## Record index (354 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -755,3 +758,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md) |  | Signed color coefficient adjustment and paired Q13 ratios |  | The corrected 58,144-entry index assigns both exact prologues / record and an s16 correction from its input record at +0x1ac. |
 | [E2030](../evidence/2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | `av-cam.bin` shard 2E: the AudioIp `0xF3422000` configuration writer `0x639e4e44` |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
+| [E2136](../evidence/2136-avcam-center-table-scaling-translation-and-edges.md) |  | Photographic center-table scaling, translation and edges |  | Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Save the two Python fences in `PACKET`. Supply two independent stock ILCE-6400 v2.00 ORIL extractions and the corrected image-matched SQLite index. Membershi |
+| [E2139](../evidence/2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md) |  | Signed color coefficient ratios and delta mask |  | Use Python with Capstone and Unicorn, the corrected image-matched av-cam SQLite index, and two independently extracted 16,674,456-byte originals at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a |
+| [E2140](../evidence/2140-avcam-geometry-mode-and-eleven-byte-output-record.md) |  | Photographic mode-based geometry subrecord |  | Use Unicorn 2.1.4 and Capstone 5.0.7. Save both Python fences in `PACKET`, then run from the repository root with two independent ILCE-6400 v2.00 stock extractions and the corrected image-matched SQLite index. Membership |

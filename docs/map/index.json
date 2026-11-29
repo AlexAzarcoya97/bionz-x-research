@@ -756,7 +756,8 @@
         "C118",
         "C119",
         "C120",
-        "C123"
+        "C123",
+        "C252"
       ],
       "inactive_claims": []
     },
@@ -839,7 +840,9 @@
         "C106",
         "C115",
         "C111",
-        "C122"
+        "C122",
+        "C249",
+        "C253"
       ],
       "inactive_claims": []
     },
@@ -2299,7 +2302,10 @@
         "C238",
         "C239",
         "C240",
-        "C241"
+        "C241",
+        "C367",
+        "C370",
+        "C371"
       ],
       "inactive_claims": [
         "R06",
@@ -15418,6 +15424,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2136": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C249",
+        "file": "2136-avcam-center-table-scaling-translation-and-edges.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C367",
+        "file": "2136-avcam-center-table-scaling-translation-and-edges.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2139": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C252",
+        "file": "2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C370",
+        "file": "2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2140": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C253",
+        "file": "2140-avcam-geometry-mode-and-eleven-byte-output-record.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C371",
+        "file": "2140-avcam-geometry-mode-and-eleven-byte-output-record.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -19597,6 +19651,18 @@
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "2136-avcam-center-table-scaling-translation-and-edges.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2139-avcam-color-ratio-and-coefficient-difference-arithmetic.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2140-avcam-geometry-mode-and-eleven-byte-output-record.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
