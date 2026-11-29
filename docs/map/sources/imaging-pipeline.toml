@@ -129,6 +129,10 @@ records = [
   "E1955",
   "E1956",
   "E1957",
+  "E1958",
+  "E1959",
+  "E1960",
+  "E1961",
 ]
 
 [[entity]]
@@ -921,6 +925,32 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The original crop transfer applies two word tables, copies three records, extracts a source bit and follows one of three return paths. The 64 complete returns establish the local contract for the entry previously located in E1950."
 evidence = ["E1957"]
+id = "C95"
+entities = ["img.fc-region-geometry"]
+status = "verified-offline"
+text = "The original metering selector reads nine ordered points. Two post-provider continuations establish mode-specific positions and extents. A separate complete comparator checks region fields in order and ignores padding."
+evidence = ["E1958"]
+
+[[claim]]
+id = "C96"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Two original YC producers stage ten-byte requests for the same coefficient surface. Their separate five-knot and three-knot selectors return normally. Both producer replays stop at the surface call."
+evidence = ["E1959"]
+
+[[claim]]
+id = "C97"
+entities = ["img.frame-geometry"]
+status = "verified-offline"
+text = "A complete stock routine stages eight crop geometry words from two aligned records and a flag. Across 320 native returns the replay verifies all four branches, store order and returned word."
+evidence = ["E1960"]
+
+[[claim]]
+id = "C98"
+entities = ["img.fc-region-geometry"]
+status = "verified-offline"
+text = "On bounded positive extents the original FRC leaf accepts a positive intersection when its area strictly exceeds the integer quarter-area of either input rectangle. The replay covers all three native returns."
+evidence = ["E1961"]
 
 [[frontier]]
 id = "F01"

@@ -72,6 +72,10 @@ snapshot or its recorded test count.
 | [E1955](1955-avcam-original-metering-threshold-initializer.md) | 2026-11-29 | Original initializer for the forty metering thresholds |
 | [E1956](1956-avcam-yc-coefficient-surface-and-capture-fields.md) | 2026-11-29 | YC coefficient surface and capture adapter arguments |
 | [E1957](1957-avcam-paired-crop-record-transfer.md) | 2026-11-29 | Complete paired crop record transfer |
+| [E1958](1958-avcam-metering-grid-and-region-comparison.md) | 2026-11-29 | Metering point selection and region comparison |
+| [E1959](1959-avcam-yc-coefficient-request-producers.md) | 2026-11-29 | Two YC coefficient request producers |
+| [E1960](1960-avcam-crop-dimension-staging.md) | 2026-11-29 | Eight-word crop dimension staging |
+| [E1961](1961-avcam-frc-rectangle-overlap.md) | 2026-11-29 | FRC rectangle overlap threshold |
 | [E1965](1965-avcam-dma-cache-maintenance-and-memory-types.md) | 2026-11-29 | av-cam work-DMA cache maintenance: kernel service chain, memory types and path census |
 | [E1924](1924-avcam-photographic-setting-write-contracts.md) | 2026-11-29 | Six photographic settings write contracts |
 | [E1920](1920-avcam-tracking-color-patch-geometry.md) | 2026-11-29 | Color-patch geometry and feature parameters |
