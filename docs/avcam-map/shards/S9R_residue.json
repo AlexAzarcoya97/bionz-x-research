@@ -10040,7 +10040,7 @@
         "page": "0xf942f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 literal 0xf942f393 (function 0x639bd6f4) is the pool word at 0x639bd9b0 reached from the ldr r7,[pc,#0x15c] at 0x639bd850 (bytes 57 4f). That ldr is itself pool data: words 0x639bd838..0x639bd854 are 0x585045, 0x585059, 0x584ffb, 0x58503e, 0x584fa5, 0x58501a, 0x584f57, 0x584ff6 (PC-relative offsets), after pop at 0x639bd836, and 0x639bd858 starts a new function (0xb087b530). The bytes at 0x639bd9b0 (93 f3 42 f9) decode in function 0x639bd964 (sweep from 0x639bd9a4: bl 0x63d5aeba, bl 0x639d3d68, mov fp,r0, mov r0,r5) as bl 0x63d50c38 at 0x639bd9b0, so the value is Thumb-2 code bytes. Not established: any real MMIO use of this page.",
         "auto": {
           "domain": "9R"
         }
@@ -10184,7 +10184,7 @@
         "page": "0xf996f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 literal 0xf996f77a (function 0x638227e4) is at 0x638232a8, which decodes (from 0x63823290: bl 0x638207a8 at 0x6382329c, movs r0,#3 at 0x638232a0, ldr r1,[pc,#0x40] at 0x638232a2, orr.w r2,r7,r6,lsl #16 at 0x638232a4) as bl 0x6379d5d8 (bytes 7a f7 96 f9), so the value is Thumb-2 code bytes. A second call to the same target is at 0x638232c0. The load Phase 0 counted is ldr r7,[pc,#0x110] at 0x63823194 (bytes 44 4f; target (0x63823194 & ~3)+4+0x110 = 0x638232a8). It sits in a word table after the unconditional b at 0x63823176, not in executed code: the words at 0x63823184, 0x6382318c, 0x63823194 and 0x63823198 are 0x00c64fcb, 0x00c64fb7, 0x00c64f44 and 0x00c64f29, and the same halfwords decode as meaningless instructions (lsls r7,r1,#0x1c at 0x63823178). Not established: any real MMIO use of this page.",
         "auto": {
           "domain": "9R"
         }
@@ -10346,7 +10346,7 @@
         "page": "0xfa12b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 literal 0xfa12b24b (function 0x6382d62c) comes from ldr r7,[pc,#0x2d8] at 0x6382d6a8 (bytes b6 4f), which is pool data: it sits between getter/setter stubs (e.g. ldr r3,[pc,#8]; add r3,pc; str.w r0,[r3,#0xe4]; bx lr at 0x6382d6ac..0x6382d6b4) and the word at 0x6382d6a8 is 0x8a4fb6. Its pc-relative target 0x6382d984 decodes in function 0x6382d970 (sweep from its start) as sxtb r3,r1 (4b b2) followed by lsls.w r3,r2,r3 (12 fa 03 f3), so the value is Thumb-2 code bytes. Not established: any real MMIO use of this page.",
         "auto": {
           "domain": "9R"
         }
@@ -10535,7 +10535,7 @@
         "page": "0xfa6bf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 literal 0xfa6bf32e (function 0x63a48c2a) comes from ldr r2,[pc,#0x3d8] at 0x63a492c4 (bytes f6 4a), which is pool data after pop.w at 0x63a492ac (words 0x63a492b0..0x63a492cc include 0x95454e, 0x955260, 0x954502, 0x954834, 0x95615a, 0x954af6). Its pc-relative target 0x63a496a0 decodes in function 0x63a495ba (from 0x63a49690: bl 0x63d77b76, ldrb.w r0,[sp], ldrb.w r1,[sp,#1], ldrb.w r2,[sp,#2]) as bl 0x63d77b7a (bytes 2e f3 6b fa), so the value is Thumb-2 code bytes. Not established: any real MMIO use of this page.",
         "auto": {
           "domain": "9R"
         }
@@ -10832,7 +10832,7 @@
         "page": "0xfb09f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 literal 0xfb09fb0b (function 0x6381ef8a) comes from ldr r7,[pc,#0xb0] at 0x6381f734 (bytes 2c 4f), which is pool data after pop.w at 0x6381f72c (words 0x6381f730..0x6381f73c are 0x00d8305e, 0x00004f2c, 0x0007a120, 0x00a9217c). Its pc-relative target 0x6381f7e8 decodes in function 0x6381f7a0 (sweep from its start) as mul fp,fp,sb (bytes 0b fb 09 fb), followed by ldr.w r3,[sl,fp] at 0x6381f7ec, so the value is Thumb-2 code bytes. Not established: any real MMIO use of this page.",
         "auto": {
           "domain": "9R"
         }
