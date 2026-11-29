@@ -221,9 +221,11 @@ records = [
   "E2075",
   "E2810",
   "E2815",
+  "E2830",
   "E6000",
   "E6001",
   "E6002",
+  "E6003",
   "E0761",
   "E0763",
   "E0762",
@@ -239,6 +241,7 @@ records = [
   "E1903",
   "E1904",
   "E3001",
+  "E3002",
   "E1910",
   "E1911",
   "E1912",
@@ -260,6 +263,12 @@ records = [
   "E7001",
   "E7002",
   "E7003",
+  "E7004",
+  "E7005",
+  "E7006",
+  "E7007",
+  "E7008",
+  "E7009",
   "E1888",
   "E1889",
   "E1890",
@@ -287,6 +296,8 @@ records = [
   "E1931",
   "E1932",
   "E4000",
+  "E4002",
+  "E4003",
   "E1933",
   "E1934",
   "E1935",
@@ -702,6 +713,21 @@ records = [
   "E2345",
   "E2346",
   "E2347",
+  "E2348",
+  "E2349",
+  "E2350",
+  "E2351",
+  "E2352",
+  "E2353",
+  "E2354",
+  "E2355",
+  "E2356",
+  "E2357",
+  "E2358",
+  "E2359",
+  "E2360",
+  "E2361",
+  "E2362",
 ]
 
 [[entity]]
@@ -1776,6 +1802,13 @@ text = "Linking av-cam.bin with relocated osal_uipc.ko (k_uipc_init) in one Unic
 evidence = ["E3001", "E1909", "E1901", "E1902", "E1903", "E1904"]
 
 [[claim]]
+id = "C3002"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linking av-cam.bin with relocated osal_uipc.ko, liro.ko, and backup.ko (Data_init on CX62600_UC2.bin) and running av-cam's static uITRON loops (0x635dcb22), pure-RAM .init_array constructors (0x63dca700), and singleton/task initializers (0x6388eb70, 0x63be06d4, 0x639220a0, 0x638b24a4, 0x638b6140, 0x638edf6c) executes the final 17 S1B av_command_table rows (0x4000, 0x401b, 0x4036, 0x4067, 0x4068, 0x4074, 0x408d, 0x4097, 0x40ba, 0x40bb, 0x40d2, 0x40d4, 0x40de, 0x40fe, 0x40ff, 0x4122, 0x412c) from 0x63be0cd4 entry to return across 639 cases with zero unlinked service calls, bringing commands to 285/285 (100.00% SPEC_READY)."
+evidence = ["E3002", "E3001", "E1902", "E1903", "E1904"]
+
+[[claim]]
 id = "C131"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -1829,6 +1862,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "avcam_image.py and avcam_indexer.py enforce per-function in-extent literal-pool/jump-table separation and intra/inter-procedural memory-dereference verification for MMIO loads on av-cam.bin (90d515cf...), eliminating all 1,046 non-MMIO false positives (1,021 UNMAPPED constants/bl.w/mov.w/pool artifacts plus 25 mis-marked literal-pool/constant artifacts in 1A and 9R) and reducing denominators.json and the ten shards from 1,220 to the 174 verified hardware MMIO pages (157 LOCATED, 17 DECOMPILED)."
 evidence = ["E4000", "E1830", "E1910", "E1912", "E1932"]
+
+[[claim]]
+id = "C4002"
+entities = ["qemu.avcam-map", "qemu.handover"]
+status = "verified-offline"
+text = "Original-code Unicorn execution on av-cam.bin (90d515cf...) with zero synthesized callee returns proves all four Shard 1C hardware MMIO pages to SPEC_READY: pbl_dmac units 0xF0102000 and 0xF0103000 (channel splitter 0x63d79f0c, status 0x63a5a094, progress 0x63a5a0d0/0x63a5a0f8, clear 0x63a59e70, descriptor builder 0x63a10ae0), fill engine 0xF30A1000 runtime 0x63e2374c rows 41/42 (0x639af9dc..0x639afb20), and AXI bus-monitor unit 5 at 0xF30AD000 (0x63e2e494[5], 0x639efd0c..0x639efe5c + self-check 0x63d66976), plus nine pure S1C leaf functions (spec_ready 1 -> 10)."
+evidence = ["E4002", "E1907", "E1917", "E2291"]
+
+[[claim]]
+id = "C4003"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original-code Unicorn Cortex-A9 execution on av-cam.bin (90d515cf...) with zero synthesized callee returns proves six Shard 2B hardware MMIO pages to SPEC_READY (Leo Clkgen PLL 0xFC021000 via 0x63781eb4..0x63782048, DFE SRAM banks 0xFC040000 and 0xFC060000 via 0x63788cf0, Ofmt_OfSgc 0xFC002000 -> 0xFC0AF004..0xFC0AF64C, and Aif types 3/4 at 0xFC0A9000 and 0xFC0AC000 via 0x637801cc + vtable 0x644fac30), promotes 0xFC00A000 (TrsSgc) and 0xFC0A7000 (Ofmt_OutSgc + Ofmt_Mwrap) to DECOMPILED, and proves 16 pure S2B functions to SPEC_READY."
+evidence = ["E4003", "E0534:leo-pll", "E1841"]
 
 [[claim]]
 id = "C137"
@@ -4952,6 +4999,111 @@ status = "verified-offline"
 text = "Nine panorama stitch errors report the supplied status and two print a fixed code. The success report follows eleven geometry writes."
 evidence = ["E2347"]
 
+[[claim]]
+id = "C579"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original high-resolution geometry computes and formats the local status after constructing its ten-word record."
+evidence = ["E2348"]
+
+[[claim]]
+id = "C580"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock twin-sequence path renders its local timing fields."
+evidence = ["E2349"]
+
+[[claim]]
+id = "C581"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounded original evidence clarifies the judge-start record and keeps its existing tag grade."
+evidence = ["E2350"]
+
+[[claim]]
+id = "C582"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original paired exposure grids use two weight windows and one common divisor."
+evidence = ["E2351"]
+
+[[claim]]
+id = "C583"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original high-resolution exposure routine converts and publishes its calibrated local values."
+evidence = ["E2352"]
+
+[[claim]]
+id = "C584"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock high-resolution calculation derives an exposure code and bounds it with calibrated knot interpolation."
+evidence = ["E2353"]
+
+[[claim]]
+id = "C585"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two native local quotients implement the retained-exposure table scaling and cyclic-distance calculations."
+evidence = ["E2354"]
+
+[[claim]]
+id = "C586"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original high-resolution exposure routine selects a priority code and publishes calibrated halfwords."
+evidence = ["E2355"]
+
+[[claim]]
+id = "C587"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YC routine builds two banks of the local coefficient curve."
+evidence = ["E2356"]
+
+[[claim]]
+id = "C588"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original retained-exposure windows verify the numerical array publication and its independent unsigned quotient."
+evidence = ["E2357"]
+
+[[claim]]
+id = "C589"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original photographic color-calibration curves verify bounded numerical round-trip behavior."
+evidence = ["E2358"]
+
+[[claim]]
+id = "C590"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original high-resolution ZPD fitting routine converts valid private grid cells through three stock tables."
+evidence = ["E2359"]
+
+[[claim]]
+id = "C591"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YC CalcNrLfnr routine selects table-driven coefficients and publishes local numerical results."
+evidence = ["E2360"]
+
+[[claim]]
+id = "C592"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original color calibration paths verify level selection and two complete local reciprocal and signed comparison calculations."
+evidence = ["E2361"]
+
+[[claim]]
+id = "C593"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A read-only merge audit restores 45 distinct S9R function credits omitted from the batch-13 aggregate after excluding two exact-address duplicates. The fixed inventory and existing evidence are preserved."
+evidence = ["E2362"]
+
 [[frontier]]
 id = "F01"
 title = "Stock playback, still capture and remaining controls in QEMU"
@@ -5136,3 +5288,53 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 2 of the Thumb-2 call-DAG contract ledger adds 900 shard-9R functions (0x635e1334..0x63dc90f8, depths 0..5) in docs/avcam-map/dag-functions-2.jsonl as SPEC_READY, replaying 1,635 paths and 21,384 reachable instructions across 65,462 Unicorn inputs with 958,484 memory accesses compared and 0 differences (combined DAG ledgers: 1,200 rows)."
 evidence = ["E7003", "E7001", "E1966"]
+
+[[claim]]
+id = "C7004"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Zero-stub Unicorn replays cover the remaining 9 genuine Shard 9R MMIO pages: 7 pages move to SPEC_READY (0xf3200000 DgimBase binders and 4 setters; 0xf3a50000 and 0xf3a51000 across all 218 APL selector-2 sub-functions; 0xf3e00000 across all 54 pure leaves; 0xf4005000 and 0xf4006000 in pure leaf 0x639d35ec; 0xf500e000 in 0x63a2dd30 and gated caller 0x63a2dd60) along with function 0x639d35ee, and 2 pages move to DECOMPILED (0xf4001000 and 0xf4004000, whose pure-leaf accessors run in Unicorn while status pollers 0x639d36f4, 0x639d37cc and 0x639d382c call liro.ko dly_tsk thunk 0x635dd420)."
+evidence = ["E7004", "E0775", "E7002"]
+
+[[claim]]
+id = "C7005"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 3 of the Thumb-2 call-DAG contract ledger adds 950 shard-9R functions (0x635e184c..0x63dc78d0, depths 0..5) in docs/avcam-map/dag-functions-3.jsonl as SPEC_READY, replaying 1,917 paths and 25,012 reachable instructions across 71,229 Unicorn inputs with 1,102,510 memory accesses compared and 0 differences (combined DAG ledgers: 2,150 rows)."
+evidence = ["E7005", "E7001", "E7003"]
+
+[[claim]]
+id = "C6003"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounded Unicorn 2.1.4 original-code replays (zero synthesized callee returns) close all 10 remaining Shard 2E MMIO pages to SPEC_READY (26/26 = 100%): 0xF3400000 (all 86 inputs of pbl_clkctl TBH switch 0x639f2de8 across 5 PLL blocks and both chip-revision branches, refining case 1 +0x010 = 0x1000), 0xF3402000 (SYSV wrappers 0x63d6705c..0x63d671a0 and sign-magnitude 21-bit +0x02C codec matching live hardware 0x0002BFE6 in E2291), 0xF3440000/0xF3441000/0xF3445000 (all 1,210 VPH leaf accessors 0x63a23678..0x63a288fe plus packed-table helpers), 0xF3442000/0xF3443000 (all 8 pbl_dcd accessors on units 10 and 11), and 0xF3502000/0xF3503000/0xF3506000 (DST_HV/DST_H/DST_V constructors 0x63a10a20/0x63a0fc5c/0x63a0fe2c and 18 inner leaf methods 0x63d6e45a..0x63d6ea18), while promoting 2E function 0x6375704c to DECOMPILED."
+evidence = ["E6003", "E2291", "E1843", "E1807", "E1787", "E0778"]
+
+
+[[claim]]
+id = "C7006"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 4 of the Thumb-2 call-DAG contract ledger adds 1,000 shard-9R functions (0x635e0f60..0x63dc9466, depths 0..5) in docs/avcam-map/dag-functions-4.jsonl as SPEC_READY, replaying 1,798 paths and 28,972 reachable instructions across 72,639 Unicorn inputs with 1,320,059 memory accesses compared and 0 differences (combined DAG ledgers: 3,150 rows)."
+evidence = ["E7006", "E7001", "E7005"]
+
+[[claim]]
+id = "C7007"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 5 of the Thumb-2 call-DAG contract ledger adds 1,000 shard-9R functions (0x635e1898..0x63dc7106, depths 0..6) in docs/avcam-map/dag-functions-5.jsonl as SPEC_READY, replaying 1,280 paths and 30,685 reachable instructions across 68,072 Unicorn inputs with 1,422,389 memory accesses compared and 0 differences (combined DAG ledgers: 4,150 rows)."
+evidence = ["E7007", "E7001", "E7006"]
+
+[[claim]]
+id = "C7008"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 6 of the Thumb-2 call-DAG contract ledger adds 1,000 shard-9R functions (0x635e1878..0x63dc70d4, depths 0..5) in docs/avcam-map/dag-functions-6.jsonl as SPEC_READY, replaying 1,000 paths and 31,256 reachable instructions across 65,927 Unicorn inputs with 1,548,149 memory accesses compared and 0 differences (combined DAG ledgers: 5,150 rows)."
+evidence = ["E7008", "E7001", "E7007"]
+
+[[claim]]
+id = "C7009"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 7 of the Thumb-2 call-DAG contract ledger adds the remaining 801 clean direct-call shard-9R functions (0x635e1314..0x63dbe4e4, depths 0..8) in docs/avcam-map/dag-functions-7.jsonl as SPEC_READY, replaying 2,125 paths and 32,923 reachable instructions across 71,440 Unicorn inputs with 2,025,036 memory accesses compared and 0 differences (combined DAG ledgers: 5,951 rows)."
+evidence = ["E7009", "E7001", "E7008"]

@@ -330,8 +330,8 @@
       {
         "page": "0xf300c000",
         "literal_loads": 4,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Address configuration only. A byte scan finds 0xF300C000 and 0xF300C9D0 as literal words only in the pools of 0x6375d0c4 (0x6375d230, 0x6375d238) and 0x6375e3f8 (0x6375ef58, 0x6375ef60), and no MOVW/MOVT pair in the code builds a 0xF300xxxx value. Both functions pass the value in r1 to 0x63cbe094 (str r1, [r0, #4]). In 0x6375d0c4, LDR r1 at 0x6375d1fc and 0x6375d212 feed the BLs at 0x6375d200 and 0x6375d214, storing 0xF300C000 to this+0x484 and 0xF300C9D0 to this+0x49C, only when the selector word at +0x68 of the second argument (getter 0x63cce700) is at most 0x1B (CMP/BHI at 0x6375d1e6/0x6375d1e8) and its bit is set in 0x0E000400 (selector 10, 25, 26 or 27). In 0x6375e3f8, under the same selector test and a third argument of 2 (CMP at 0x6375ee92), LDR r1 at 0x6375eed0 and 0x6375ef1e feed the BLs at 0x6375eed2 and 0x6375ef20 for this+0x79C and this+0x7B4, each only when 0x63ccf754 accepts the old word (zero, or all 0xF3000000 bits set) and bit 27 or 26 of [this+0x7E0] is clear. The same sequences store 0xF300D1C0 and 0xF3020F38 in the neighbouring words. Not established: the registers at these addresses, the code that accesses them through the stored words, the meaning of selector values 10, 25, 26 and 27, and whether other code reaches the page through a computed base. Genuine MMIO: 0xf300c000, 0xf300c9d0 accessed in 0x6375d0c4, 0x6375e3f8. (E1842)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Address configuration only. A byte scan finds 0xF300C000 and 0xF300C9D0 as literal words only in the pools of 0x6375d0c4 (0x6375d230, 0x6375d238) and 0x6375e3f8 (0x6375ef58, 0x6375ef60), and no MOVW/MOVT pair in the code builds a 0xF300xxxx value. Both functions pass the value in r1 to 0x63cbe094 (str r1, [r0, #4]). In 0x6375d0c4, LDR r1 at 0x6375d1fc and 0x6375d212 feed the BLs at 0x6375d200 and 0x6375d214, storing 0xF300C000 to this+0x484 and 0xF300C9D0 to this+0x49C, only when the selector word at +0x68 of the second argument (getter 0x63cce700) is at most 0x1B (CMP/BHI at 0x6375d1e6/0x6375d1e8) and its bit is set in 0x0E000400 (selector 10, 25, 26 or 27). In 0x6375e3f8, under the same selector test and a third argument of 2 (CMP at 0x6375ee92), LDR r1 at 0x6375eed0 and 0x6375ef1e feed the BLs at 0x6375eed2 and 0x6375ef20 for this+0x79C and this+0x7B4, each only when 0x63ccf754 accepts the old word (zero, or all 0xF3000000 bits set) and bit 27 or 26 of [this+0x7E0] is clear. The same sequences store 0xF300D1C0 and 0xF3020F38 in the neighbouring words. Genuine MMIO: 0xf300c000, 0xf300c9d0 accessed in 0x6375d0c4, 0x6375e3f8. (E1842) E5002 proves by whole-.text offset/getter scan that zero C++ sub-object getters for +0x480/+0x498/+0x798/+0x7b0 and zero #0xc000/#0xc9d0 CamCore offsets exist in ILCE-6400 2.00 av-cam.bin (only constructors 0x6375dd1c/dd5c/dd7c/dc5c and clear/validate paths 0x63ccec10/ccf6fc/ccffae/cd0018), and replays 100% of 0x6375d0c4, 0x6375e3f8 (all 958 reachable instructions), and 0x63ccf754 in Unicorn with zero synthesized returns.",
         "auto": {
           "domain": "2C"
         }
@@ -339,8 +339,8 @@
       {
         "page": "0xf300d000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Address configuration only, in the same two sequences as 0xF300C000. A byte scan finds 0xF300D1C0 as a literal word only at 0x6375d234 (pool of 0x6375d0c4) and 0x6375ef5c (pool of 0x6375e3f8). In 0x6375d0c4, LDR r1 at 0x6375d208 feeds the BL at 0x6375d20a to 0x63cbe094 (str r1, [r0, #4]) with r0 = this+0x48C, storing to this+0x490 when the selector word at +0x68 of the second argument is 10, 25, 26 or 27 (mask 0x0E000400, literal 0x6375d22c). In 0x6375e3f8, LDR r1 at 0x6375eef8 feeds the BL at 0x6375eefa for this+0x7A8 when the third argument is 2, 0x63ccf754 accepts the old word (zero, or all 0xF3000000 bits set) and bit 25 of [this+0x7E0] is clear. Not established: the register at 0xF300D1C0, the code that accesses it through the stored word, its relation to the 0xF300C000 words, and whether other code reaches the page through a computed base. Genuine MMIO: 0xf300d1c0 accessed in 0x6375d0c4, 0x6375e3f8. (E1842)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Address configuration only, in the same two sequences as 0xF300C000. A byte scan finds 0xF300D1C0 as a literal word only at 0x6375d234 (pool of 0x6375d0c4) and 0x6375ef5c (pool of 0x6375e3f8). In 0x6375d0c4, LDR r1 at 0x6375d208 feeds the BL at 0x6375d20a to 0x63cbe094 (str r1, [r0, #4]) with r0 = this+0x48C, storing to this+0x490 when the selector word at +0x68 of the second argument is 10, 25, 26 or 27 (mask 0x0E000400, literal 0x6375d22c). In 0x6375e3f8, LDR r1 at 0x6375eef8 feeds the BL at 0x6375eefa for this+0x7A8 when the third argument is 2, 0x63ccf754 accepts the old word (zero, or all 0xF3000000 bits set) and bit 25 of [this+0x7E0] is clear. Genuine MMIO: 0xf300d1c0 accessed in 0x6375d0c4, 0x6375e3f8. (E1842) E5002 proves by whole-.text scan that zero C++ getters for +0x48c/+0x7a4 and zero #0xd1c0 CamCore offsets exist in ILCE-6400 2.00 av-cam.bin (only constructors 0x6375dd5c/df5c and clear/validate paths 0x63ccec1c/ccf72e/cd0034), and replays 100% of 0x6375d0c4, 0x6375e3f8, and 0x63ccf754 in Unicorn with zero synthesized returns.",
         "auto": {
           "domain": "2C"
         }
@@ -357,8 +357,8 @@
       {
         "page": "0xf3011000",
         "literal_loads": 4,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read only, by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF301118C, 0xF3011190, 0xF3011194, 0xF3011198 print as \"YC: ARC0 CLAMP\" (format 0x63f20be8, read at 0x6395151c..0x63951526) and \"YC: ARC_0 Clamp\" (0x63f20d1e, read at 0x63951634..0x6395163e). Paired with 0xF311118C..0xF3111198 (ARC_1). Not established: field layout, writers, and whether ARC is set elsewhere through a computed base.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF301118C, 0xF3011190, 0xF3011194, 0xF3011198 print as \"YC: ARC0 CLAMP\" (format 0x63f20be8, read at 0x6395151c..0x63951526) and \"YC: ARC_0 Clamp\" (0x63f20d1e, read at 0x63951634..0x6395163e). Paired with 0xF311118C..0xF3111198 (ARC_1). E5002 resolves by whole-.text shifted-immediate scan (#0x11000/#0x11400/#0x11800) the complete computed-base ARC register bank 0x63cc42de..0x63cc46dc (+0x180..+0x1a8 clamp/gain words, +0x214/+0x224..+0x230 pairs, +0x400..+0x40c & +0x900..+0x90c R/W) and replays all 6 composite programmers/getters on CamCore0 base 0xf3000000 plus readback in 0x63951510/0x63951628 at 100% instruction coverage with zero synthesized returns.",
         "auto": {
           "domain": "2C"
         }
@@ -411,8 +411,8 @@
       {
         "page": "0xf3111000",
         "literal_loads": 4,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read only, by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF311118C, 0xF3111190, 0xF3111194, 0xF3111198 print as \"YC: ARC1 CLAMP\" (0x63f20c10, read at 0x6395152c..0x63951540) and \"YC: ARC_1 Clamp\" (0x63f20d58, read at 0x63951644..0x63951658): the second instance of the 0xF3011000 ARC clamp words at the same offsets. Not established: field layout and writers.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Read by two register dump routines that start with ldr r3, =0xF3011198 (0x63951510 and 0x63951628; the indexer's 0x6395103a attribution of that literal is a function-boundary artifact) and print through 0x6393ff0c with format strings in the image. Firmware labels: 0xF311118C, 0xF3111190, 0xF3111194, 0xF3111198 print as \"YC: ARC1 CLAMP\" (0x63f20c10, read at 0x6395152c..0x63951540) and \"YC: ARC_1 Clamp\" (0x63f20d58, read at 0x63951644..0x63951658): the second instance of the 0xF3011000 ARC clamp words at the same offsets. E5002 resolves by whole-.text shifted-immediate scan the complete computed-base ARC register bank 0x63cc42de..0x63cc46dc (+0x180..+0x1a8, +0x214/+0x224..+0x230, +0x400..+0x40c, +0x900..+0x90c) and replays it on CamCore1 base 0xf3100000 at 100% instruction coverage with zero synthesized returns.",
         "auto": {
           "domain": "2C"
         }
@@ -438,8 +438,8 @@
       {
         "page": "0xf3120000",
         "literal_loads": 19,
-        "state": "LOCATED",
-        "notes": "SGC1 status acknowledgment word. Original call at 0x6375B0B0 reaches Thumb 0x6375A9D0 and writes the caller word at +0x48 (PC 0x6375A9D2). E0569 records original firmware acknowledging bit 0 under QEMU IRQ 35. The bounded replay checks width, address, and write value only. (E0775)",
+        "state": "SPEC_READY",
+        "notes": "SGC1 status acknowledgment word. Original call at 0x6375B0B0 reaches Thumb 0x6375A9D0 and writes the caller word at +0x48 (PC 0x6375A9D2). E0569 records original firmware acknowledging bit 0 under QEMU IRQ 35. (E0775) E5002 proves by whole-image literal/MOVT scan (0 MOVW/MOVT #0xf312) the complete IIF0 register interface across 0x63cc2c34..0x63cc2f50 (64 leaf accessors covering +0x000..+0x120 core, +0x200..+0x258 SGC1, +0x300..+0x364 SGC2, +0x400..+0x48c SGC3), 0x6375a9d0/dc (+0x48/+0x4c), 0x6375ba18/28 (+0x38[0]), and vtable 0x644f9a90 methods 0x6375a090, 0x6375a11c, 0x6375a1cc, and 0x6375a2b0, replayed at 100% original-code instruction coverage with zero synthesized returns.",
         "auto": {
           "domain": "2C"
         }
@@ -447,8 +447,8 @@
       {
         "page": "0xf3121000",
         "literal_loads": 7,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. Second IIF instance next to 0xF3120000. 0x63756cb8 prints \"FW: IIF%d SGC1\" from +0x200, \"SGC2\" from +0x300 and \"SGC3\" (with bof) from +0x400 (prints 0x63756d4a, 0x63756d74, 0x63756da2; fields act/start/status/hqvq/hvcyc), selecting between the 0xF3120xxx and 0xF3121xxx literals for the %d instance; the \"FW: TOP%d\" print also reads +0x214, +0x314 and +0x414. 0x6375b6d8 loads the 0xF3121000 base; its accesses were not decoded here. Not established: index-to-base mapping and field layouts. IIF1 SGC1 diagnostic selects 0xF3121200. Original Thumb 0x63756D2E..D3A reads 32-bit +0/+0x10/+0x18/+0x20; the latter pair are logged as hqvq/hvcyc. The paired IIF0 selector reads 0xF3120200. Bounded replay verifies the read addresses and log arguments. The normal secondary timing writer remains open. (E1786)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via REA execute_rizin_command at base 0x635c6000. Labels are the format strings that read-only register dump routines pass to the print helper 0x6393ff0c. Second IIF instance next to 0xF3120000. 0x63756cb8 prints \"FW: IIF%d SGC1\" from +0x200, \"SGC2\" from +0x300 and \"SGC3\" (with bof) from +0x400 (prints 0x63756d4a, 0x63756d74, 0x63756da2; fields act/start/status/hqvq/hvcyc), selecting between the 0xF3120xxx and 0xF3121xxx literals for the %d instance; the \"FW: TOP%d\" print also reads +0x214, +0x314 and +0x414. IIF1 SGC1 diagnostic selects 0xF3121200. Original Thumb 0x63756D2E..D3A reads 32-bit +0/+0x10/+0x18/+0x20; the latter pair are logged as hqvq/hvcyc. (E1786) E5002 resolves 0x6375b6d8 -> 0x63cbe2f8 binding IIF1 base 0xf3121000 (literal 0x6375b9dc; word 0x637a5e04=0xf3121820 is instruction bytes) and replays all 64 IIF register leaves (0x63cc2c34..0x63cc2f50) and methods 0x6375a090, 0x6375a11c, 0x6375a1cc, and 0x6375a2b0 on 0xf3121000 at 100% instruction coverage with zero synthesized returns.",
         "auto": {
           "domain": "2C"
         }
@@ -476,10 +476,10 @@
   },
   "functions": {
     "total": 156,
-    "unmapped": 130,
+    "unmapped": 122,
     "located": 3,
     "decompiled": 1,
-    "spec_ready": 22,
+    "spec_ready": 30,
     "entry_points": [
       "0x6395103a",
       "0x63950b9e",

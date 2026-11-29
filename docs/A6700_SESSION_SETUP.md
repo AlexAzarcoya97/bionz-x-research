@@ -137,16 +137,28 @@ Audited 2026-11-29 (GhidraMCP 7.1.0, Ghidra via Homebrew).
 
 **Second server for the fully analysed appFw.** The bridge keeps one global connection,
 so `connect_instance` on the shared bridge switches **every** agent to the other instance:
-never call it there. Instead start a second server on its own port and register it as a
-separate MCP server (its own bridge process), when memory allows (`a6700_preflight` memory
-row; the project database is ~885 MB):
+never call it there. Start a second headless server on its own port and query it over
+plain HTTP while QEMU is not running (the project database is ~885 MB, so a 5 GiB heap is
+enough; the machine has 16 GiB):
 
 ```sh
-# copy run-headless.sh and lower -Xmx to 3g first if QEMU is running
-PORT=8090 sh artifacts/tools/ghidra-mcp/run-headless.sh \
-  --project ~/ghidra-projects/a6700-appfw-full.gpr --program appFw.so
-GHIDRA_MCP_URL=http://127.0.0.1:8090 GHIDRA_MCP_PROJECT=a6700-appfw-full bridge-mcp-ghidra
+cd artifacts/tools/ghidra-mcp
+sed 's/-Xmx4g/-Xmx5g/' run-headless.sh > run-headless-appfw.sh   # PORT defaults to 8090
+nohup ./run-headless-appfw.sh \
+  --project ~/ghidra-projects/a6700-appfw-full.gpr --program appFw.so \
+  > artifacts/a6700-boot/analysis/ghidra-appfw-full.log 2>&1 &
+curl -s http://127.0.0.1:8090/get_metadata        # function_count 93,477
+curl -s 'http://127.0.0.1:8090/force_decompile?address=0x35c0a18'
+curl -s 'http://127.0.0.1:8090/get_xrefs_to?address=0x35c0b6c'
+curl -s 'http://127.0.0.1:8090/get_functions?function=0x35c0b6c'
 ```
+
+Addresses in that server are appFw ELF VA + `0x100000` (for example the frame-loop setup
+`0x190c144` is `0x1a0c144`, and `0x35c0a18` is the sync helper `0x34c0a18`). The MCP
+`tools.ghidra.*` calls in this session still target the shared project; use `curl` for the
+fully analysed copy. Stop it with `pkill -f GhidraMCPHeadlessServer` only when no other
+agent is using the shared instance on 8089: the pattern also matches the shared server, so
+prefer the pid from `ghidra-appfw-full.log`.
 
 **Other host tools.** There is no repository `venv/`; `python3` (Homebrew) runs
 `knowledge_map` and `symbol_index` but lacks capstone, unicorn and pyelftools.
@@ -218,6 +230,13 @@ repository pins capstone 5.0.9). `vmlinux-to-elf` lives in its own venv under
   `va_emmc_reset` panicked (`run-dmm-bp-3`). Prefer one stop with memory reads over many
   step-over breakpoints. `run-dmm-bp-2` (gdbstub, stop at 2,972 bytes, ~100 % CPU) is a
   separate, unreproduced event.
+- **Do not drive the CP-ready line (GPIO P17.4) before pcie-if registers INTID 92**
+  (about 4.59 s): the guest reboots at ~4.7 s and `-no-reboot` ends QEMU. The
+  `cp-stub=on` handshake windows therefore start at 5.05 s.
+- **Do not sample that early window with the QEMU monitor** (`stop` + `xp` at guest
+  ~4.5 s also ends the run, independent of the stub).
+- A shell client must keep the *connected* socket from a successful `connect()`; keeping a
+  failed `socket()` object and sending on it gives `ENOTCONN`.
 
 ## 4. Where the current state lives
 
