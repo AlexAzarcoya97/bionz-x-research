@@ -396,6 +396,8 @@ records = [
   "E2066",
   "E2067",
   "E2068",
+  "E2069",
+  "E2070",
 ]
 
 [[entity]]
@@ -2636,6 +2638,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Four original zoom preference checkers report their local saved and requested operands. The step-zoom writer also clears an adjacent word before storing the new setting."
 evidence = ["E2068"]
+
+[[claim]]
+id = "C300"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original panorama wrapper and paired traversal complete forward and reverse multi-row fallback runs. Verified results include endpoints, pair scores, mask updates and contribution transfers."
+evidence = ["E2069"]
+
+[[claim]]
+id = "C301"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YDET entry initializes forty count words and passes their address to its provider. Two local zero tests return after the first nonzero word or byte. The provider output and enclosing return remain open."
+evidence = ["E2070"]
 
 [[frontier]]
 id = "F01"

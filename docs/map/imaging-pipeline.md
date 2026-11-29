@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 198 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 200 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -102,6 +102,7 @@ Aliases: `YDET/EC_YDET.cpp`
 Current knowledge:
 
 - **C35** `OFFLINE` The indexed YDET routine contains a verified 40-word normalization and 32-byte output slice. The byte conversion selects the mode-1 table and total. A separate complete helper rebins 40 counts with two original routing and interpolation schedules. The replay covers 145 staged normalizations and 88 native helper returns. ([E1838](../evidence/1838-avcam-luminance-histogram-normalization-and-rebinning.md))
+- **C183** `OFFLINE` The original YDET entry initializes forty count words and passes their address to its provider. Two local zero tests return after the first nonzero word or byte. The provider output and enclosing return remain open. ([E2070](../evidence/2070-avcam-histogram-count-source-and-zero-tests.md))
 
 ### <a id="img-yc-parameters"></a>YC color parameter interpolation
 
@@ -273,6 +274,7 @@ Current knowledge:
 - **C167** `OFFLINE` The native panorama accumulator clears the work row and adds a weighted signed difference over each inclusive segment, with 32-bit wrapping. It passes the completed work array to the original table copier. ([E2054](../evidence/2054-avcam-panorama-contribution-accumulator.md))
 - **C169** `OFFLINE` The original sweep-start and sweep-end guards select five source-line and status combinations for each operation. The later-stage report formats remain open. ([E2056](../evidence/2056-avcam-panorama-sweep-admission-report-operands.md))
 - **C175** `OFFLINE` The original paired panorama routine handles the equal-index case through its contribution accumulator. Unequal-index trials reach the first pair and the start of the subsequent processing. ([E2062](../evidence/2062-avcam-panorama-paired-contribution-coordinates.md))
+- **C182** `OFFLINE` The original panorama wrapper and paired traversal complete forward and reverse multi-row fallback runs. Verified results include endpoints, pair scores, mask updates and contribution transfers. ([E2069](../evidence/2069-avcam-panorama-row-pair-mask-computation.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -438,7 +440,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (198 files)
+## Record index (200 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -641,4 +643,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2055](../evidence/2055-avcam-still-fill-result-and-rejection-text.md) |  | Still-image fill diagnostic text |  |  |
 | [E2056](../evidence/2056-avcam-panorama-sweep-admission-report-operands.md) |  | Panorama sweep admission report arguments |  | Place both scripts under `PACKET` and run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected SQLite index. The membership default is merged baseline `14eada64`. It also passed against `a709aa0c |
 | [E2062](../evidence/2062-avcam-panorama-paired-contribution-coordinates.md) |  | Panorama traversal first-pair preparation |  | The reference is the stock ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-function index assigns exact entry `0x63 / Save both scripts in `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. Optional trailing revisions add overlap checks. |
+| [E2069](../evidence/2069-avcam-panorama-row-pair-mask-computation.md) |  | Panorama mask wrapper and wide-span row fallback |  | The stock ILCE-6400 v2.00 ORIL image is 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index assigns the 144-byte wrapper `0x63d28f96` and / Save both scripts under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. The optional aggregate revision enables the E2062 overlap check. |
+| [E2070](../evidence/2070-avcam-histogram-count-source-and-zero-tests.md) |  | YDET normalization count-source boundary and local zero tests |  | interior slice of the original YDET routine. The corrected index contains |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

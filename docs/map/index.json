@@ -785,7 +785,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-ydet-histogram",
       "active_claims": [
-        "C35"
+        "C35",
+        "C183"
       ],
       "inactive_claims": []
     },
@@ -979,7 +980,8 @@
         "C161",
         "C167",
         "C169",
-        "C175"
+        "C175",
+        "C182"
       ],
       "inactive_claims": []
     },
@@ -2383,7 +2385,9 @@
         "C296",
         "C297",
         "C298",
-        "C299"
+        "C299",
+        "C300",
+        "C301"
       ],
       "inactive_claims": [
         "R06",
@@ -16195,6 +16199,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2069": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C182",
+        "file": "2069-avcam-panorama-row-pair-mask-computation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C300",
+        "file": "2069-avcam-panorama-row-pair-mask-computation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2070": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C183",
+        "file": "2070-avcam-histogram-count-source-and-zero-tests.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C301",
+        "file": "2070-avcam-histogram-count-source-and-zero-tests.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20578,6 +20614,14 @@
       "qemu-a6400"
     ],
     "2068-avcam-zoom-ring-and-speed-preference-reports.md": [
+      "qemu-a6400"
+    ],
+    "2069-avcam-panorama-row-pair-mask-computation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2070-avcam-histogram-count-source-and-zero-tests.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

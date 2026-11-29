@@ -184,6 +184,8 @@ records = [
   "E2055",
   "E2056",
   "E2062",
+  "E2069",
+  "E2070",
 ]
 
 [[entity]]
@@ -1365,6 +1367,20 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "The original paired panorama routine handles the equal-index case through its contribution accumulator. Unequal-index trials reach the first pair and the start of the subsequent processing."
 evidence = ["E2062"]
+
+[[claim]]
+id = "C182"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The original panorama wrapper and paired traversal complete forward and reverse multi-row fallback runs. Verified results include endpoints, pair scores, mask updates and contribution transfers."
+evidence = ["E2069"]
+
+[[claim]]
+id = "C183"
+entities = ["img.ydet-histogram"]
+status = "verified-offline"
+text = "The original YDET entry initializes forty count words and passes their address to its provider. Two local zero tests return after the first nonzero word or byte. The provider output and enclosing return remain open."
+evidence = ["E2070"]
 
 [[frontier]]
 id = "F01"

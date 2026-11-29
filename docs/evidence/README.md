@@ -313,6 +313,8 @@ snapshot or its recorded test count.
 | [E2066](2066-avcam-capture-and-scene-preference-reports.md) | 2026-11-29 | Capture and scene preference diagnostics |
 | [E2067](2067-avcam-iris-and-auto-exposure-preference-reports.md) | 2026-11-29 | Native iris and exposure preference diagnostics |
 | [E2068](2068-avcam-zoom-ring-and-speed-preference-reports.md) | 2026-11-29 | Local zoom ring and drive preference diagnostics |
+| [E2069](2069-avcam-panorama-row-pair-mask-computation.md) | 2026-11-29 | Panorama mask wrapper and wide-span row fallback |
+| [E2070](2070-avcam-histogram-count-source-and-zero-tests.md) | 2026-11-29 | YDET normalization count-source boundary and local zero tests |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
