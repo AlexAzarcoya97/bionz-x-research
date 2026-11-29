@@ -261,6 +261,7 @@ records = [
   "E7002",
   "E7003",
   "E7004",
+  "E7005",
   "E1888",
   "E1889",
   "E1890",
@@ -5134,3 +5135,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Zero-stub Unicorn replays cover the remaining 9 genuine Shard 9R MMIO pages: 7 pages move to SPEC_READY (0xf3200000 DgimBase binders and 4 setters; 0xf3a50000 and 0xf3a51000 across all 218 APL selector-2 sub-functions; 0xf3e00000 across all 54 pure leaves; 0xf4005000 and 0xf4006000 in pure leaf 0x639d35ec; 0xf500e000 in 0x63a2dd30 and gated caller 0x63a2dd60) along with function 0x639d35ee, and 2 pages move to DECOMPILED (0xf4001000 and 0xf4004000, whose pure-leaf accessors run in Unicorn while status pollers 0x639d36f4, 0x639d37cc and 0x639d382c call liro.ko dly_tsk thunk 0x635dd420)."
 evidence = ["E7004", "E0775", "E7002"]
+
+[[claim]]
+id = "C7005"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 3 of the Thumb-2 call-DAG contract ledger adds 950 shard-9R functions (0x635e184c..0x63dc78d0, depths 0..5) in docs/avcam-map/dag-functions-3.jsonl as SPEC_READY, replaying 1,917 paths and 25,012 reachable instructions across 71,229 Unicorn inputs with 1,102,510 memory accesses compared and 0 differences (combined DAG ledgers: 2,150 rows)."
+evidence = ["E7005", "E7001", "E7003"]

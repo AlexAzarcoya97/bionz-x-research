@@ -3000,7 +3000,8 @@
         "C7002",
         "C6002",
         "C7003",
-        "C7004"
+        "C7004",
+        "C7005"
       ],
       "inactive_claims": [
         "R06",
@@ -21437,6 +21438,13 @@
         "id": "C7003",
         "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7005",
+        "file": "7001-avcam-call-dag-function-contracts-batch-1.md",
+        "status": "verified-offline"
       }
     ],
     "E7002": [
@@ -21462,6 +21470,13 @@
         "id": "C7003",
         "file": "7003-avcam-call-dag-function-contracts-batch-2.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7005",
+        "file": "7003-avcam-call-dag-function-contracts-batch-2.md",
+        "status": "verified-offline"
       }
     ],
     "E7004": [
@@ -21470,6 +21485,15 @@
         "kind": "claim",
         "id": "C7004",
         "file": "7004-avcam-9r-remaining-real-mmio-replays.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7005": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7005",
+        "file": "7005-avcam-call-dag-function-contracts-batch-3.md",
         "status": "verified-offline"
       }
     ],
@@ -27007,6 +27031,9 @@
       "qemu-a6400"
     ],
     "7004-avcam-9r-remaining-real-mmio-replays.md": [
+      "qemu-a6400"
+    ],
+    "7005-avcam-call-dag-function-contracts-batch-3.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
