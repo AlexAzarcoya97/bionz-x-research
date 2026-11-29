@@ -150,6 +150,7 @@ records = [
   "E2003",
   "E2004",
   "E1998",
+  "E2001",
 ]
 
 [[entity]]
@@ -1091,6 +1092,11 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "A local Astra window stages ten geometry halfwords and a marker before native 4:3 correction and Q10 scaling. A separate prepared window transfers fourteen result fields. The outer return remains open."
 evidence = ["E1998"]
+id = "C114"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
+evidence = ["E2001"]
 
 [[frontier]]
 id = "F01"
