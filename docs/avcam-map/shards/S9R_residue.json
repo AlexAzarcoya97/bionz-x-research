@@ -7898,7 +7898,7 @@
         "page": "0xf40af000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the page via word 0xf40af618 at 0x63c11fb8, 'loaded' by the decoded ldr r1,[pc,#0x194] at 0x63c11e20 in function 0x63c11de6. That function dispatches with tbb [pc,r2] at 0x63c11e00 (cmp r2,#0x37 at 0x63c11dfc), so 0x63c11e04.. is a jump-offset table, and 0x63c11e20 lies inside it; it is table data decoded as an instruction, not executed code. Not established: what the word at 0x63c11fb8 is used for (no executed load of it was found in this function).",
         "auto": {
           "domain": "9R"
         }
@@ -8591,7 +8591,7 @@
         "page": "0xf5601000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the page via word 0xf56010f4 at 0x63bdf88c, 'loaded' by the decoded ldr r1,[pc,#0x3f0] at 0x63bdf498 in function 0x63bdf45c. That function returns with pop {r3,r4,r5,pc} at 0x63bdf48c, followed by literal-pool data (nop at 0x63bdf48e, then data words); 0x63bdf498 lies in that pool and is not reachable code. Not established: what the word at 0x63bdf88c is used for.",
         "auto": {
           "domain": "9R"
         }
@@ -9095,7 +9095,7 @@
         "page": "0xf6acf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the page via word 0xf6acf318 at 0x63641ffc, 'loaded' by the decoded ldr r2,[pc,#0x1c8] at 0x63641e30 in function 0x63641c6c. That function returns with pop.w {r4-r8,sb,sl,fp,pc} at 0x63641e1c; bytes from 0x63641e20 are literal-pool words (e.g. 0x00864a72 at 0x63641e30), and the next function starts at 0x63641e44 (push {r4-r7,lr} bytes F0 B5). So 0x63641e30 is data decoded as ldr. Not established: what the word at 0x63641ffc is used for.",
         "auto": {
           "domain": "9R"
         }
@@ -9392,7 +9392,7 @@
         "page": "0xf7b12000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the page via word 0xf7b12300 at 0x6362b6d8 (also at 0x6362b6e8 and 0x6362bb60), 'loaded' by the decoded ldr r0,[pc,#0x20] at 0x6362b6b4 in function 0x6362b670. That function returns with pop {r4,r5,r6,pc} at 0x6362b6a2; bytes after it (0x6362b6a4..0x6362b6b8) are literal-pool data (e.g. 0x000058e8 at 0x6362b6b0, 0x00004808 at 0x6362b6b4), and the next function starts at 0x6362b6bc (push {r4,r5,lr}). So 0x6362b6b4 is data decoded as ldr. Not established: how the words at 0x6362b6d8/0x6362b6e8/0x6362bb60 are used (not checked).",
         "auto": {
           "domain": "9R"
         }
@@ -9698,7 +9698,7 @@
         "page": "0xf7f96000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes the page via word 0xf7f96800 at 0x635e3e84, 'loaded' by the decoded ldr r1,[pc,#0x30] at 0x635e3e50 in function 0x635e3ce0. Bytes 0x635e3e44..0x635e3e76 are literal-pool data words (e.g. 0x00b9918e at 0x635e3e44, 0x00b99180 at 0x635e3e4c), and the next function starts at 0x635e3e78 (push {r4,lr}). So 0x635e3e50 is data decoded as ldr. Not established: what the word at 0x635e3e84 is used for.",
         "auto": {
           "domain": "9R"
         }
