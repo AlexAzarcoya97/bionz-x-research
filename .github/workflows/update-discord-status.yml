@@ -15,8 +15,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: discord-avcam-status
-  cancel-in-progress: true
+  group: status-assets
+  cancel-in-progress: false
 
 jobs:
   update-discord:
