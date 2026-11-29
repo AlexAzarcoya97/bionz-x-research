@@ -326,8 +326,8 @@
       {
         "tag": "CTRLIF",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Codec-control IF message path in JpegDiag CdCtrl cluster (E0764 range 0x639ffd68..0x63a01888). Send-msg error/ok traces: strings 0x63f599e8, 0x63f59a40 referenced in 0x63a008ac (108 B) via 0x63a008ec/0x63a008f4 add r0,pc and 0x63a008fa/0x63a00900; builds a 12-byte EXEC CMD message (memcpy at 0x63a008bc, msg copy at 0x63a008c0..0x63a008d2) and posts it through 0x63a00840; called from 0x63a00918 tail 0x63a009c2. Data0/Data1 trace 0x63f59ac5 at 0x63a00998 in 0x63a00918 (472 B), the EXEC CMD dispatcher (cmd values 0x1,0x2,0x3,0x11,0x12,0x21,0x22,0x32,0x33,0x41), called from 0x63d69000 at 0x63d6901a. E1924",
         "auto": {
           "domain": "9R"
         }
@@ -335,8 +335,8 @@
       {
         "tag": "CTRLJPGDEC",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "JPEG decode control in JpegDiag CdCtrl cluster (E0764 range 0x639ffd68..0x63a01888). 5 refs: 0x63f59dbb in 0x63a00cf0 (66 B, mem-alloc count check, caller 0x63a00d32 at 0x63a00d5c), 0x63f59ea5 in 0x63a00dec (46 B, mem free error, called from 0x63a00e1a at 0x63a00e32), 0x63f59ece in 0x63a00e1a (70 B, free index/unit/addr/size trace), 0x63f59f96 in 0x63a00efc (68 B, invalid File ID, caller 0x63a0040c at 0x63a00568), 0x63f59fc9 'Run Codec JPEG DEC' in 0x63a01040 (134 B) at 0x63a01048, which passes codec object +0x180..+0x26c to decoder 0x63a01df4 and logs 'JPEG DEC FAILED !!' (0x63f59fef) on nonzero status; caller 0x639fffe8 at 0x63a00084. E1924",
         "auto": {
           "domain": "9R"
         }
@@ -344,8 +344,8 @@
       {
         "tag": "CTRLJPGENC",
         "strings": 10,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "JPEG encode control in JpegDiag CdCtrl cluster (E0764 range 0x639ffd68..0x63a01888). 6 refs in 5 fns: 0x63f5a074 in 0x63a010e4 (66 B, mem-alloc count check, caller 0x63a01126 at 0x63a01150), 0x63f5a15e in 0x63a011e0 (46 B, mem free error, called from 0x63a0120e at 0x63a01226), 0x63f5a187 in 0x63a0120e (70 B, free index/unit/addr/size trace), 0x63f5a24e in 0x63a012f0 (68 B, invalid File ID, caller 0x63a0040c at 0x63a004a4), 0x63f5a281 'Run Codec JPEG ENC' and 0x63f5a2a7 'JPEG ENC FAILED !!' in 0x63a013e0 (112 B) at 0x63a013e8/0x63a01424, which passes codec object +0x180..+0x25c to encoder 0x63a01fc4 and returns status 0xd on failure; caller 0x639fffe8 at 0x63a00052. E1924",
         "auto": {
           "domain": "9R"
         }
@@ -353,8 +353,8 @@
       {
         "tag": "CUT",
         "strings": 13,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Movie cut-mark handling (per-format marking_type guards) in an image/AV pipeline object family 0x63699ffa..0x6369ea1a (11 fns, 192-280 B each, prologue-scanned). 14 refs: 0x63eb7e9e 'TIMING SEI' in 0x63699ffa at 0x6369a03c and 0x6369a2fe at 0x6369a340, 0x63eb8035 'TIMING SQ' in 0x6369a6ca at 0x6369a70c, 0x63eb85d8 'TIMING120p' in 0x6369b96e at 0x6369b9b0, 0x63eb8765 'TIMING240p' in 0x6369be1e at 0x6369be60, 0x63eb8963 'TIMING 24p' in 0x6369c39e at 0x6369c3e0, 0x63eb8b55 'TIMING 30p' in 0x6369c8b2 at 0x6369c8f4, 0x63eb8e39 'TIMING 60I' in 0x6369d14e at 0x6369d190, 0x63eb9343/0x63eb9371 'AR PROXY' in 0x6369e406 (0x6369e448/0x6369e4e4), 0x6369e712 (0x6369e754/0x6369e7f0), 0x6369ea1a (0x6369ea5c/0x6369eae8). Common guard: cmp r3,#2/#3 with logging through 0x63d5ad58. Unreferenced strings: 0x63eb7c9a, 0x63eb7cc8 (AR NORMAL), 0x63eb8d01 'TIMING 60P', 0x63eb8f56 'TIMING DV'. No call_edge callers recorded for these functions. E1924",
         "auto": {
           "domain": "9R"
         }
@@ -389,8 +389,8 @@
       {
         "tag": "CdDummyAvCtrlMemoryManager",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Dummy AV-control memory manager (decode-area setup). 2 strings 0x63e9f024 (m_areaDecOpenParam.u32Address) and 0x63e9f065 (m_areaDecStartParam.u32Address) both referenced in 0x6362f8bc (500 B) at 0x6362fa10 and 0x6362fa38: allocates 0x60- and 0x40-byte buffers via 0x63c14646, stores address/size pairs at codec-object fields +0x180/+0x184, +0x208/+0x20c, +0x210/+0x214, +0x218/+0x21c, +0x224, then logs each address through 0x6362f700. Caller 0x6362c4d4 at 0x6362c570. E1924",
         "auto": {
           "domain": "9R"
         }
@@ -560,8 +560,8 @@
       {
         "tag": "DISCARDCTRL",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Movie stream discard control. 0x63eb1cfd ('discard by samplingrate and framerate is not supported') referenced at 0x6367924c in 0x636791e0 (318 B): guard selects between a no-yc-pin/discard-unsupported warning path (logging through 0x63d5ad58 after 0x63d3d68/0x63c15e4a) and a sampling-rate/frame-rate branch; 0x63eb1cdd ('there is no yc pin') is not referenced in code. Caller 0x6367a858 at 0x6367a942 (1.6 KB stack frame, YC-pipeline caller). E1924",
         "auto": {
           "domain": "9R"
         }
@@ -929,8 +929,8 @@
       {
         "tag": "IMLCMNSTATE",
         "strings": 8,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "IML (image-processing memory/codec layer) common-state allocation and reset. 3 refs in 2 fns: 0x63f427c6 ('create_getresult_mem_pool fail') at 0x639bd784 and 0x63f42822 ('alloc_dec_bin_buf fail') at 0x639bd828, both in 0x639bd6f4 (356 B) — a guarded one-time initializer that calls create helpers 0x639bb120/0x639bb3e8/0x639bb050/0x639bb0b8 on an IML object (fields at +0xd8xx/+0xdaxx) and logs failures through 0x63d5ad58; caller 0x63d50cd8 at 0x63d50ce6. 0x63f42e6e ('action_reset_command') at 0x639be6c8 in 0x639be6a4 (232 B) — IML reset action that walks a queue at object+0xd9f8 (0x63d5127e/0x63d50efa/0x63d5130e loop) and invokes per-entry vtable methods at +8. Unreferenced strings: 0x63f42797, 0x63f427f8, 0x63f4284c, 0x63f428d6, 0x63f42905. E1924",
         "auto": {
           "domain": "9R"
         }
@@ -938,8 +938,8 @@
       {
         "tag": "IMLDMACAPI",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "IML DMA-channel API (handler registry). 0x63f4573f ('no handler ch:%d') at 0x639c7e54 in 0x639c7e2e (90 B): bounds-checks ch (bls against 3-entry limit), on overflow logs through 0x63d5ad58 and returns 0, else loads the handler from a 3-word table based at 0x64551e68 (literal 0xb8a000 at 0x639c7e84, ldm {r0,r1,r2} at 0x639c7e66). 0x63f4575c ('handler list shortage ch:%d') at 0x639c7ebc in 0x639c7e88 (92 B): ch>2 logs and returns, else stores the handler word into the registry array at 0x64385664 (literal 0x9bd796 at 0x639c7ee0, str.w r6,[r3,r5,lsl #2] at 0x639c7ecc); caller 0x639cd9fc at 0x639cda04. E1924",
         "auto": {
           "domain": "9R"
         }
