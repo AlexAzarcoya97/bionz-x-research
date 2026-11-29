@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2058",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C289"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The two internal writers store one for any nonzero request; the priority and recording writers store one only for request one. The recording checker compares the raw saved byte with that exact-one predicate and forwards the raw request to its formatter."
+evidence = ["E2058"]
 
 [[frontier]]
 id = "F01"
