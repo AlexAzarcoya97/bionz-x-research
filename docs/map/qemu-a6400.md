@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 352 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 353 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -378,6 +378,7 @@ Current knowledge:
 - **C240** `OFFLINE` A 41-byte bitmap selects halfword pairs. Two signed rectangle routines clip endpoints and compute an intersection. The latter clears the result when either signed low-word span is nonpositive. ([E2009](../evidence/2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md))
 - **C241** `OFFLINE` Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions. ([E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md))
 - **C242** `OFFLINE` Seven original picture-profile checks render a complete first diagnostic. Three fields compare an unsigned saved byte with a signed request byte, so identical high-bit encodings can report different values. ([E2011](../evidence/2011-avcam-picture-profile-detail-diagnostic-text.md))
+- **C243** `OFFLINE` The stock ISO setter stores six byte values in separate full words. The original checker and formatter report the first reachable difference, including the multi-shot noise-reduction field. ([E2012](../evidence/2012-avcam-iso-and-multishot-nr-diagnostic-text.md))
 
 Do not rely on:
 
@@ -399,7 +400,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (352 files)
+## Record index (353 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -755,5 +756,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2009](../evidence/2009-avcam-photo-bitmap-geometry-and-rectangle-operations.md) |  | Geometry pairs and signed rectangle operations |  | The packaged ILCE-6400 v2.00 ORIL comprises 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index assigns these three exact prologues to  / Place both scripts under `PACKET` and run from the repository root with Python, Unicorn 2.1.4 and Capstone 5.0.7. Supply the corrected SQLite index and use two local extractions of the pinned image. Membership checks the |
 | [E2010](../evidence/2010-avcam-signed-color-coefficient-and-paired-ratios.md) |  | Signed color coefficient adjustment and paired Q13 ratios |  | The corrected 58,144-entry index assigns both exact prologues / record and an s16 correction from its input record at +0x1ac. |
 | [E2011](../evidence/2011-avcam-picture-profile-detail-diagnostic-text.md) |  | Picture-profile detail diagnostic text |  | 5.0.7 and the corrected image-matched SQLite index. Run membership |
+| [E2012](../evidence/2012-avcam-iso-and-multishot-nr-diagnostic-text.md) |  | ISO and multi-shot noise-reduction diagnostic text |  | Each proposal is SPEC_READY for the local named report record under those conditions. It does not change any function, command, or downstream grading. Membership verifies the unique indexed format, each original PIC form / Place the accompanying scripts together under `PACKET`. Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched index. Run from the repository root. Additional local revisions can be appended to members |
 | [E2030](../evidence/2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | `av-cam.bin` shard 2E: the AudioIp `0xF3422000` configuration writer `0x639e4e44` |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
