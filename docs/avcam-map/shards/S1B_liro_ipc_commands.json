@@ -45,8 +45,8 @@
         "handler": "0x63dc41e7",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Trivial leaf 0x63dc41e7 (movs r0, #1; bx lr), checker 0x63dc41df (bx lr). (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -97,8 +97,8 @@
         "handler": "0x63dc42ad",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Handler 0x63dc42ad builds 12-byte response {1, u16(msg+2), u32(msg+4), 0xf000} and sends via 0x63dc4284(pkt, 0xc, *(msg-4)); checker 0x63dc41df. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -136,8 +136,8 @@
         "handler": "0x63bdfaa1",
         "checker": "0x63dc41df",
         "flag": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_TRACKING_OFF (0x63bdfaa1): calls 0x63dc4272, sets 0x64407c40+0x5c9, logs via 0x6393ff0c; checker 0x63dc41df. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -149,8 +149,8 @@
         "handler": "0x63bdfa71",
         "checker": "0x63dc41df",
         "flag": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_RSGIST_FACE_CLEAR (0x63bdfa71): calls 0x63dc4272, logs via 0x6393ff0c; checker 0x63dc41df. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -487,8 +487,8 @@
         "handler": "0x63dc41eb",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Trivial leaf 0x63dc41eb (movs r0, #0; bx lr), checker 0x63dc41df (bx lr). (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -669,8 +669,8 @@
         "handler": "0x63dc41f7",
         "checker": "0x63dc41df",
         "flag": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Trivial leaf 0x63dc41f7 (movs r0, #1; bx lr), flag 1, checker 0x63dc41df (bx lr). (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -825,8 +825,8 @@
         "handler": "0x63dc41fb",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Trivial leaf 0x63dc41fb (movs r0, #1; bx lr), checker 0x63dc41df (bx lr). (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -851,8 +851,8 @@
         "handler": "0x63dc41f3",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Trivial leaf 0x63dc41f3 (movs r0, #0; bx lr), checker 0x63dc41df (bx lr). (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -903,8 +903,8 @@
         "handler": "0x63dc41ef",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Trivial leaf 0x63dc41ef (movs r0, #0; bx lr), checker 0x63dc41df (bx lr). (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1072,8 +1072,8 @@
         "handler": "0x63bdfa21",
         "checker": "0x63dc41df",
         "flag": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_TRACKING_OFF,[is_delete_registered_face:%d] (0x63bdfa21): sets 0x64407c40+0x5c9, calls 0x63b137fc; checker 0x63dc41df. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1215,8 +1215,8 @@
         "handler": "0x63be11e5",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_SETTING_LOAD[%d] OSAL Org ID[%x] (0x63be11e5): populates 0x64407ac4 (+0/+4/+8), calls 0x638f26a4 + 0x63dc4326. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1228,8 +1228,8 @@
         "handler": "0x63be1161",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_SETTING_SAVE[%d] OSAL Org ID[%x] (0x63be1161): populates 0x64407ad0 (+0/+4/+8), calls 0x638f26a4 + 0x63dc4326. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1371,8 +1371,8 @@
         "handler": "0x63bdf529",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_WB_MODE (0x63bdf529): calls 0x63dc3940, increments 0x64407c40+0x908, logs via 0x6393ff0c. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1384,8 +1384,8 @@
         "handler": "0x63be042d",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_AXIS_CALIBRATION_STBY[%d] (0x63be042d): sets 0x64407c40+0x74c=1, calls 0x63bdfce0. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1397,8 +1397,8 @@
         "handler": "0x63be0499",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_AXIS_CALIBRATION_START[%d] (0x63be0499): sets 0x64407c40+0x74d=1, calls 0x63bdfce0. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1410,8 +1410,8 @@
         "handler": "0x63be0505",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_AXIS_CALIBRATION_CANCEL[%d] (0x63be0505): sets 0x64407c40+0x74e=1, calls 0x63bdfce0. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1423,8 +1423,8 @@
         "handler": "0x63bdcf59",
         "checker": "0x63bd86a5",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_PARALLAX_CALIBRATION_DRIVE[%d:%d] (0x63bdcf59): stores msg+8 at +0x74f, increments +0x750; checker 0x63bd86a5. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1436,8 +1436,8 @@
         "handler": "0x63be0571",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_PARALLAX_CALIBRATION_RESET[%d] (0x63be0571): sets 0x64407c40+0x758=1, calls 0x63bdfce0. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1540,8 +1540,8 @@
         "handler": "0x63bdd221",
         "checker": "0x63bd8845",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_AF_ADJUST (0x63bdd221): stores 10 fields at 0x64407c40+0x514..0x51c+; checker 0x63bd8845. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1631,8 +1631,8 @@
         "handler": "0x63be10ed",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: BRACKET_STATE_CLEAR[] (0x63be10ed): calls 0x638b2498, 0x63cd6afc. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1670,8 +1670,8 @@
         "handler": "0x63be09a5",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_NOTIFY_MODE / SET_NOTIFY_MODE_COMP (0x63be09a5): updates +0x1c, sends completion via 0x63dc4284, calls 0x63bdfce0. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1709,8 +1709,8 @@
         "handler": "0x63bdf90d",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_STROBE_TEST[] (0x63bdf90d): calls 0x63dba3e0. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1735,8 +1735,8 @@
         "handler": "0x63be1521",
         "checker": "0x63bd8a79",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_POWER_OFF_DETECT[%d] (0x63be1521): stores +0x870, calls 0x63cfdb6a. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -1800,8 +1800,8 @@
         "handler": "0x63dc41fb",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Trivial leaf 0x63dc41fb (movs r0, #1; bx lr), checker 0x63dc41df (bx lr). (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2034,8 +2034,8 @@
         "handler": "0x63bdcf1d",
         "checker": "0x63bd86d9",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_PARALLAX_CALIBRATION_MODE[%d] (0x63bdcf1d): stores +0x754; checker 0x63bd86d9. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2073,8 +2073,8 @@
         "handler": "0x63bdca3d",
         "checker": "0x63bd911d",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_FALL_DETECTION_MODE[%d] (0x63bdca3d): stores +0x874; checker 0x63bd911d. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2125,8 +2125,8 @@
         "handler": "0x63bdc985",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: FATAL! Cons/FunctionSetParam.cpp (0x63bdc985): logs fatal guard via 0x6393ff0c. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2151,8 +2151,8 @@
         "handler": "0x63be1335",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_PROFILE_LOAD (0x63be1335): copies profile data to 0x6440859c, calls 0x638f26a4 + 0x63dc4332. (E1839)",
         "auto": {
           "candidate": "1C",
           "handler_domain": "1C",
@@ -2164,8 +2164,8 @@
         "handler": "0x63be129d",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_PROFILE_SAVE (0x63be129d): updates 0x64408634, calls 0x638f26a4 + 0x63dc4332. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2268,8 +2268,8 @@
         "handler": "0x63dc41fb",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Trivial leaf 0x63dc41fb (movs r0, #1; bx lr), checker 0x63dc41df (bx lr). (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2866,8 +2866,8 @@
         "handler": "0x63be0921",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Handler 0x63be0921: stores msg+8/+9 to +0x838/+0x839, calls 0x63cba82c, 0x63dc421c, 0x63dc4284. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2892,8 +2892,8 @@
         "handler": "0x63bdae09",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Pure leaf store 0x63bdae09: u8[0x64407c40+0x767] = msg[8]; returns 1. Checker 0x63dc41df. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2970,8 +2970,8 @@
         "handler": "0x63be1479",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_MR_PROFILE_LOAD (0x63be1479): copies to 0x64407aec, calls 0x638f26a4 + 0x63dc433e. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -2983,8 +2983,8 @@
         "handler": "0x63be13e9",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_MR_PROFILE_SAVE (0x63be13e9): updates 0x6440797c, calls 0x638f26a4 + 0x63dc433e. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3022,8 +3022,8 @@
         "handler": "0x63bdaea5",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Handler 0x63bdaea5: copies 0x41 B from msg+9 to +0x888, stores msg+8 at +0x884 and +0x8cc..+0x8dc. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3126,8 +3126,8 @@
         "handler": "0x63bdba15",
         "checker": "0x63bda989",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_POWER_STATUS[%d] (0x63bdba15): stores +0x844; checker 0x63bda989 compares +0x844. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3334,8 +3334,8 @@
         "handler": "0x63dc41fb",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Trivial leaf 0x63dc41fb (movs r0, #1; bx lr), checker 0x63dc41df (bx lr). (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3347,8 +3347,8 @@
         "handler": "0x63be078d",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "FW: SET_STREAMING_FORMAT (0x63be078d): calls 0x63d403e0, memcpy. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3360,8 +3360,8 @@
         "handler": "0x63dc41fb",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Trivial leaf 0x63dc41fb (movs r0, #1; bx lr), checker 0x63dc41df (bx lr). (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3529,8 +3529,8 @@
         "handler": "0x63bdafa1",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Pure leaf store 0x63bdafa1: u32[0x64407c40+0xd8] = msg[8]; returns 1. Checker 0x63dc41df. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3542,8 +3542,8 @@
         "handler": "0x63be1581",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Handler 0x63be1581: calls 0x638b2498, 0x63cd60cc. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3581,8 +3581,8 @@
         "handler": "0x63bdafb5",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "Pure leaf store 0x63bdafb5: u32[+0xdc]=msg[8], u32[+0xe0]=msg[9], u32[+0xe4]=u32le(msg+10), u32[+0xe8]=u32le(msg+14); returns 1. Checker 0x63dc41df. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3594,8 +3594,8 @@
         "handler": "0x63dc4269",
         "checker": "0x63dc41df",
         "flag": 0,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Handler 0x63dc4269: calls 0x63dba49a, returns 1. (E1839)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3755,8 +3755,8 @@
       {
         "tag": "SDF",
         "strings": 177,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "177 [SDF] strings across 215 functions (e.g. 0x63ec6166 in 0x636a1e0c, 0x636cad70). (E1839)",
         "auto": {
           "domain": "1B"
         }
@@ -3764,8 +3764,8 @@
       {
         "tag": "VDF",
         "strings": 120,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "120 [VDF] strings across 47 functions (e.g. 0x63ed8b33 in 0x636f9a00, 0x63ed8b82 in 0x636f9fe0). (E1839)",
         "auto": {
           "domain": "1B"
         }
@@ -3773,8 +3773,8 @@
       {
         "tag": "VEF",
         "strings": 135,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "135 [VEF] strings across 58 functions (e.g. 0x63ee4f32 in 0x63731bf6, 0x63ee4f60 in 0x6374a340). (E1839)",
         "auto": {
           "domain": "1B"
         }
@@ -3782,8 +3782,8 @@
       {
         "tag": "VEF-ABT",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "3 [VEF-ABT] strings across 15 functions (e.g. 0x63ee5817 in 0x6373b990, 0x6374162e, 0x63745ad0). (E1839)",
         "auto": {
           "domain": "1B"
         }
@@ -3791,8 +3791,8 @@
       {
         "tag": "VEF-BUG",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "1 [VEF-BUG] string 0x63ee6077 in 0x63743548. (E1839)",
         "auto": {
           "domain": "1B"
         }
@@ -3800,8 +3800,8 @@
       {
         "tag": "VEF-DFI",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "1 [VEF-DFI] string 0x63ee642d across 4 functions (0x63747040..0x63747280). (E1839)",
         "auto": {
           "domain": "1B"
         }
@@ -3809,8 +3809,8 @@
       {
         "tag": "VEF-NOF",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "1 [VEF-NOF] string 0x63ee603d in 0x637421f4. (E1839)",
         "auto": {
           "domain": "1B"
         }
@@ -3818,8 +3818,8 @@
       {
         "tag": "VEF_DEBUGMON",
         "strings": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "3 [VEF_DEBUGMON] strings in 0x637332f4 (e.g. 0x63ee50f7, 0x63ee5121). (E1839)",
         "auto": {
           "domain": "1B"
         }
@@ -3827,8 +3827,8 @@
       {
         "tag": "adf",
         "strings": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "2 [ADF][adf] strings (0x63e89981 ProcBuffMgrWrAudioPin::StartNew1Comp in 0x635ffa72). (E1839)",
         "auto": {
           "domain": "1B"
         }

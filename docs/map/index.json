@@ -1825,7 +1825,9 @@
         "C96",
         "C97",
         "C98",
-        "C99"
+        "C99",
+        "C100",
+        "C101"
       ],
       "inactive_claims": [
         "R06",
@@ -12526,6 +12528,24 @@
         "status": "verified-offline"
       }
     ],
+    "E1838": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C100",
+        "file": "1838-avcam-1a-uipc-ring-tag-and-mmio-audit.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1839": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C101",
+        "file": "1839-avcam-1b-commands-and-tags-mapped.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -15917,6 +15937,12 @@
     ],
     "1837-avcam-q8-color-gain-and-coefficient-rounding.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1838-avcam-1a-uipc-ring-tag-and-mmio-audit.md": [
+      "qemu-a6400"
+    ],
+    "1839-avcam-1b-commands-and-tags-mapped.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

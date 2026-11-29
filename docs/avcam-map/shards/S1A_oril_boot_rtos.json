@@ -67,8 +67,8 @@
       {
         "tag": "SYS_SENSER_CA_PUTS",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "String 0x63ee7a8c '[SYS_SENSER_CA_PUTS]' is entry ID 0x011c at 0x645281a0 ({0x63ee7a8c, 0x0300011c, 0}) in the stride-12 trace-tag table starting at 0x64527450, linked from .data descriptor 0x644f9190/0x644f9194 (0x64527430) and logger entries 0x63749f19..0x6374a0b5. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -88,7 +88,7 @@
         "page": "0xf0002000",
         "literal_loads": 8,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -97,7 +97,7 @@
         "page": "0xf0004000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -106,7 +106,7 @@
         "page": "0xf0006000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -115,7 +115,7 @@
         "page": "0xf000a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -124,7 +124,7 @@
         "page": "0xf000e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -133,7 +133,7 @@
         "page": "0xf000f000",
         "literal_loads": 6,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -142,7 +142,7 @@
         "page": "0xf0014000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -151,7 +151,7 @@
         "page": "0xf0016000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -160,7 +160,7 @@
         "page": "0xf0017000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -169,7 +169,7 @@
         "page": "0xf0018000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -178,7 +178,7 @@
         "page": "0xf0019000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -187,7 +187,7 @@
         "page": "0xf001e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -196,7 +196,7 @@
         "page": "0xf0020000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -205,7 +205,7 @@
         "page": "0xf0022000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -214,7 +214,7 @@
         "page": "0xf0026000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -223,7 +223,7 @@
         "page": "0xf0029000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -232,7 +232,7 @@
         "page": "0xf002d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -241,7 +241,7 @@
         "page": "0xf002e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -250,7 +250,7 @@
         "page": "0xf002f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -259,7 +259,7 @@
         "page": "0xf0031000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -268,7 +268,7 @@
         "page": "0xf0033000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -277,7 +277,7 @@
         "page": "0xf0034000",
         "literal_loads": 3,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -286,7 +286,7 @@
         "page": "0xf0036000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -295,7 +295,7 @@
         "page": "0xf0037000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -304,7 +304,7 @@
         "page": "0xf003b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -313,7 +313,7 @@
         "page": "0xf003e000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -322,7 +322,7 @@
         "page": "0xf0040000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -331,7 +331,7 @@
         "page": "0xf0044000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -340,7 +340,7 @@
         "page": "0xf0047000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -349,7 +349,7 @@
         "page": "0xf004f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -358,7 +358,7 @@
         "page": "0xf0054000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -367,7 +367,7 @@
         "page": "0xf0057000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -376,7 +376,7 @@
         "page": "0xf005f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -385,7 +385,7 @@
         "page": "0xf006b000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -394,7 +394,7 @@
         "page": "0xf006e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -403,7 +403,7 @@
         "page": "0xf0080000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -412,7 +412,7 @@
         "page": "0xf0090000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -421,7 +421,7 @@
         "page": "0xf0094000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -430,7 +430,7 @@
         "page": "0xf00a4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -439,7 +439,7 @@
         "page": "0xf00a6000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -448,7 +448,7 @@
         "page": "0xf00bb000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -457,7 +457,7 @@
         "page": "0xf00bf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -465,8 +465,8 @@
       {
         "page": "0xf2001000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: register 0xf2001048 accessed in 0x63a5fc34 (UART/serial controller bank 0xf2000000+(ch<<12)). (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -475,7 +475,7 @@
         "page": "0xf2004000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -483,8 +483,8 @@
       {
         "page": "0xf2006000",
         "literal_loads": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: registers 0xf2006000/0x08/0x20 accessed in 0x63a5cc8e, 0x63a5cfd6, 0x63a5d160 (40-reg dump via 0x63a5d0e8), 0x63a5d40c. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -492,8 +492,8 @@
       {
         "page": "0xf2007000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: base 0xf2007000 (40-reg dump via 0x63a5d0e8) in 0x63a5d160. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -502,7 +502,7 @@
         "page": "0xf200f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -511,7 +511,7 @@
         "page": "0xf204f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -520,7 +520,7 @@
         "page": "0xf20e4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -529,7 +529,7 @@
         "page": "0xf20e9000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -538,7 +538,7 @@
         "page": "0xf2154000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -547,7 +547,7 @@
         "page": "0xf2159000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -556,7 +556,7 @@
         "page": "0xf2169000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -565,7 +565,7 @@
         "page": "0xf216f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -574,7 +574,7 @@
         "page": "0xf2174000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -583,7 +583,7 @@
         "page": "0xf21cf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -592,7 +592,7 @@
         "page": "0xf21ea000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -601,7 +601,7 @@
         "page": "0xf21f4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -610,7 +610,7 @@
         "page": "0xf221a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -619,7 +619,7 @@
         "page": "0xf221f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -628,7 +628,7 @@
         "page": "0xf222f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -637,7 +637,7 @@
         "page": "0xf223f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -646,7 +646,7 @@
         "page": "0xf224f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -655,7 +655,7 @@
         "page": "0xf225f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -664,7 +664,7 @@
         "page": "0xf226f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -673,7 +673,7 @@
         "page": "0xf2274000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -682,7 +682,7 @@
         "page": "0xf2289000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -691,7 +691,7 @@
         "page": "0xf22df000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -700,7 +700,7 @@
         "page": "0xf2344000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -709,7 +709,7 @@
         "page": "0xf23ff000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -763,7 +763,7 @@
         "page": "0xf2408000",
         "literal_loads": 6,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -772,7 +772,7 @@
         "page": "0xf2409000",
         "literal_loads": 5,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -781,7 +781,7 @@
         "page": "0xf240d000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -790,7 +790,7 @@
         "page": "0xf240f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -807,8 +807,8 @@
       {
         "page": "0xf2801000",
         "literal_loads": 16,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 16 offsets (0xf2801000..0xf2801144+) in 0x6393dd24, 0x6393de16, 0x63a117b0 (TC:DDT:Seq caller). (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -816,8 +816,8 @@
       {
         "page": "0xf2802000",
         "literal_loads": 28,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 18 offsets (0xf2802000..0xf2802014+) in 0x636b5ac2, 0x636b5b76, 0x637523b8, 0x638f2dba (YC: [APL Driver] IIB). (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -825,8 +825,8 @@
       {
         "page": "0xf2804000",
         "literal_loads": 5,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 5 offsets (0xf2804000..0xf2804168) in 0x639f05ac, 0x63a1161c. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -834,8 +834,8 @@
       {
         "page": "0xf2805000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: base 0xf2805000 accessed in 0x639f05ac, 0x639f222e. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -843,8 +843,8 @@
       {
         "page": "0xf2806000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: base 0xf2806000 accessed in 0x639f05ac, 0x639f222e. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -853,7 +853,7 @@
         "page": "0xf281a000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -862,7 +862,7 @@
         "page": "0xf288f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -871,7 +871,7 @@
         "page": "0xf28af000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -880,7 +880,7 @@
         "page": "0xf28b4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -889,7 +889,7 @@
         "page": "0xf28f9000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -898,7 +898,7 @@
         "page": "0xf28fa000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -924,8 +924,8 @@
       {
         "page": "0xf2911000",
         "literal_loads": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 0xf2911200..0xf2911240 (18-ch 0x100-strided block 0xf2910000+(ch<<8)) in 0x63a5afb0. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -933,8 +933,8 @@
       {
         "page": "0xf2912000",
         "literal_loads": 23,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 21 offsets (0xf2912000..0xf2912018+) in 0x63a5ae1a, 0x63a5afb0, 0x63a6c62c. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -942,8 +942,8 @@
       {
         "page": "0xf2913000",
         "literal_loads": 4,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 0xf2913200..0xf2913240 in 0x63a5afb0 block. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -951,8 +951,8 @@
       {
         "page": "0xf2914000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 0xf2914000/0xf2914010 in 0x63a5afb0 block. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -969,8 +969,8 @@
       {
         "page": "0xf292a000",
         "literal_loads": 2,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: base 0xf292a000 in 0x63789c7c, 0x63789f38 (IMG:ComboPHY SLVS-EC). (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -978,8 +978,8 @@
       {
         "page": "0xf292b000",
         "literal_loads": 6,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 6 offsets (0xf292b004..0xf292b028) in 0x63a94044, 0x63a948f4 via write helper 0x63d877d6. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -987,8 +987,8 @@
       {
         "page": "0xf292e000",
         "literal_loads": 8,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 7 offsets (0xf292e004..0xf292e030) in 0x63a93f6c, 0x63a948f4 via write helper 0x63d877d6. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -997,7 +997,7 @@
         "page": "0xf292f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -1005,8 +1005,8 @@
       {
         "page": "0xf2931000",
         "literal_loads": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: base 0xf2931000 in 0x6378a1d4, 0x6378a206, 0x6378a2aa (IMG:CSI-2 Rx Link / IMG:Leo Cmd). (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -1014,8 +1014,8 @@
       {
         "page": "0xf2932000",
         "literal_loads": 37,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 33 offsets (0xf2932004..0xf2932034+) in 0x63a93f6c..0x63a948f4 via write helper 0x63d877d6. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -1024,7 +1024,7 @@
         "page": "0xf293f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -1033,7 +1033,7 @@
         "page": "0xf2964000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -1042,7 +1042,7 @@
         "page": "0xf2988000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -1051,7 +1051,7 @@
         "page": "0xf29af000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -1078,7 +1078,7 @@
         "page": "0xf2a04000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: verified in E1838 as non-MMIO constant/sentinel or Phase-0 literal-pool scanner false positive (no real code MMIO dereference).",
         "auto": {
           "domain": "1A"
         }
@@ -1113,8 +1113,8 @@
       {
         "page": "0xf2a20000",
         "literal_loads": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 0xf2a20020 accessed in 0x639f05ac. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -1140,8 +1140,8 @@
       {
         "page": "0xf2a30000",
         "literal_loads": 13,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 8 offsets (0xf2a30010..0xf2a300a0+) in 0x63789c7c, 0x639f05ac..0x639f22c4 (IMG:ComboPHY). (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -1149,8 +1149,8 @@
       {
         "page": "0xf2a31000",
         "literal_loads": 6,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 5 offsets (0xf2a31000..0xf2a31190) in 0x639f05ac, 0x639f2114. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -1158,8 +1158,8 @@
       {
         "page": "0xf2a32000",
         "literal_loads": 3,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "Genuine MMIO: 0xf2a32000, 0xf2a32190 in 0x639f05ac, 0x639f1f7a. (E1838)",
         "auto": {
           "domain": "1A"
         }
@@ -1270,8 +1270,8 @@
         "id": "uipc-ring",
         "kind": "contract",
         "description": "UIPC request/response ring: header, slot size, indices, ownership",
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "SPEC_READY",
+        "notes": "No ORIL/Linux shared-memory UIPC ring exists on ILCE-6400 2.00: paired liro.ko (72cb5700...) .rel.init.data (+0x19c..+0x1e0) populates av-cam.bin's OSAL service table directly with osal_uipc.ko kernel symbols (osal_snd_msg +0x1b0, liro_osal_rcv_msg_tmo +0x1bc wrapping osal_rcv_msg_tmo, osal_valloc_msg_wait +0x1cc, osal_free_msg +0x1d0). av-cam.bin 0x638eded0 calls 0x635dd43c ([r3, #0x1e0], queue=0x30001, timeout=-1) and reads 4-byte header [r4, #-4] + kind [r4]. (E1838)",
         "auto": {
           "source": "avcam_domains.ABI_CONTRACTS"
         }
