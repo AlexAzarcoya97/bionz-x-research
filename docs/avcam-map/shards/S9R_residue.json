@@ -57,7 +57,7 @@
         "tag": "AFMAP",
         "strings": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Kept UNMAPPED: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Both uppercase strings (0x63eebdc8 \"[TRK]: [AFMAP] Get Message Alloc Error\" and 0x63eebdef \"[TRK]: [AFMAP] Free Message Alloc Error\") have zero string_ref rows, zero string_pointer rows, zero raw 4-byte LE pointer matches, zero MOVT #0x63e8..#0x63f8 hits, and zero register-tracked PIC ldr+add pc references across .text. Adjacent surviving code ends at 0x63764020 (0x63eebdab \"[TOP]: MESSAGE RECEIVE ERROR\") and resumes at 0x63764298 with mixed-case \"[TRK]: [AFmap] Unexpected Interruption : %d\" (0x63eebe17), leaving the two uppercase [AFMAP] strings as unreferenced rodata.",
         "auto": {
           "domain": "9R"
         }
@@ -993,7 +993,7 @@
         "tag": "ImagerDrive",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Kept UNMAPPED: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Single string 0x63efa537 (\"[ImagerDrive]\") has zero string_ref rows, zero string_pointer rows, zero raw 4-byte LE pointer matches, zero MOVT #0x63e8..#0x63f8 hits, and zero register-tracked PIC ldr+add pc references across .text (the nearest live rodata string in its translation unit is \"zpd_capture_sequence.cpp\" at 0x63efa5a9, loaded at 0x6380e6a8/0x6380e6ac and 0x6380e882/0x6380e88a).",
         "auto": {
           "domain": "9R"
         }
@@ -1344,7 +1344,7 @@
         "tag": "PBX",
         "strings": 5,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Kept UNMAPPED: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. All 5 strings (0x63f25afc \"YC: [PBX] PbxMode          = 0x%x\", 0x63f25b1e \"YC: [PBX] uc_byhxl_mode    = 0x%x\", 0x63f25b40 \"YC: [PBX] exposure_id      = 0x%x\", 0x63f25b62 \"YC: [PBX] cap_iso_cont     = 0x%x\", and 0x63f25b84 \"YC: [PBX] cap_mode         = 0x%x\") have zero string_ref rows, zero string_pointer rows, zero raw 4-byte LE pointer matches, zero MOVT #0x63e8..#0x63f8 hits, and zero register-tracked PIC ldr+add pc references across .text. Surviving YC code ends at 0x6397f5fe (0x63f25a4c \"YC: NR::job_YC_SetParam (CAP): isRawDevelop = 0x%x\") and resumes at 0x6397ff82 (0x63f25e09 \"YC: PFR PictDat ...\"), leaving 0x63f25afc..0x63f25b84 as unreferenced rodata.",
         "auto": {
           "domain": "9R"
         }
@@ -2397,7 +2397,7 @@
         "tag": "TrsSgcStart",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Kept UNMAPPED: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Single string 0x63ef28ad (\"IMG:[TrsSgcStart]id%d mode%d\") has zero string_ref rows, zero string_pointer rows, zero raw 4-byte LE pointer matches, zero MOVT #0x63e8..#0x63f8 hits, and zero register-tracked PIC ldr+add pc references across .text. Adjacent surviving IMG functions end at 0x6377eb34 (0x63ef2876 \"IMG:[SetZpdPreOutParams]Last frame misfire?:Resource%d\") and resume at 0x6377ef70 (0x63ef28ca \"IMG:acquireId:%x is not available.\"), leaving 0x63ef28ad as unreferenced rodata.",
         "auto": {
           "domain": "9R"
         }
