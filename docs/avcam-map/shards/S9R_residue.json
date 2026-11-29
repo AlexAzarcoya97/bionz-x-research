@@ -10940,7 +10940,7 @@
         "page": "0xfb6ef000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xfb6ef0f9 (mmio_ref function 0x638465fc) is the 4-byte word at 0x6384682c (bytes f9 f0 6e fb), which is a Thumb-2 BL instruction, not a literal. Decoding from the push {r4, lr} at 0x63846814 gives: ADD r0,pc at 0x6384682a, then BL 0x6393ff0c at 0x6384682c (the register-dump print helper), then movs r0,#0 at 0x63846830. The word is code bytes mis-read as a literal-pool word. Not established: whether any real MMIO access exists near this address.",
         "auto": {
           "domain": "9R"
         }
@@ -11057,7 +11057,7 @@
         "page": "0xfbd4f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xfbd4f7ff (mmio_ref function 0x6365e564) is the 4-byte word at 0x6365e8f0 (bytes ff f7 d4 fb), which is a Thumb-2 BL instruction, not a literal. In the instruction stream from 0x6365e8c4 (ldr r5,[r4,#4] at 0x6365e8c6 ... movs r5,#9 at 0x6365e8ee) it decodes as BL 0x6365e09c at 0x6365e8f0. The word is code bytes mis-read as a literal-pool word. Not established: what 0x6365e09c does, or whether any real MMIO access exists near this address.",
         "auto": {
           "domain": "9R"
         }
@@ -11201,7 +11201,7 @@
         "page": "0xfc46f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 value 0xfc46f7b2 (mmio_ref function 0x637eabf0) is the 4-byte word at 0x637ead48 (bytes b2 f7 46 fc), which is a Thumb-2 BL instruction, not a literal. Decoding from the ldr r4,[pc,#0x1e4] at 0x637ead2c gives: BL 0x63ceeb3c at 0x637ead38, BL 0x637fb20c at 0x637ead3e, ldr r1,[pc,#0x1bc] at 0x637ead42, movs r0,#2 at 0x637ead46, then BL 0x6379d5d8 at 0x637ead48. The word is code bytes mis-read as a literal-pool word. Not established: what 0x6379d5d8 does, or whether any real MMIO access exists near this address.",
         "auto": {
           "domain": "9R"
         }
