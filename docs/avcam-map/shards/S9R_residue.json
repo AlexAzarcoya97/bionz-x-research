@@ -7988,7 +7988,7 @@
         "page": "0xf43a7000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf43a73ff to function 0x63b29682, but the word at 0x63b299b0 (bytes ff 73 3a f4) is the second halfword (0x73ff) of the MOVW r3,#0xffff at 0x63b299ae plus the first halfword (0xf43a) of the BL at 0x63b299b2 to 0x6376464c, decoded from the push.w at 0x63b29970. Neighbouring instructions: LDR r2 at 0x63b299ac (literal 0x10000006). The word is code bytes, not a loaded address. Not established: whether any real 0xf43a7xxx register exists.",
         "auto": {
           "domain": "9R"
         }
@@ -8168,7 +8168,7 @@
         "page": "0xf474f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf474f152 to function 0x636c2ba4, but the word at 0x636c2c08 is the 4-byte BL at 0x636c2c08 to 0x63c154f4 (bytes 52 f1 74 f4), in the function that starts at the push at 0x636c2be0 (movw r3,#0x46f at 0x636c2bf4, ADD r0/r2/r3,pc then BL). The bytes before 0x636c2be0 decode as a run of LSLS/PUSH data, so 0x636c2ba4 is not a reliable start. The word is code bytes, not a loaded address. Not established: whether any real 0xf474fxxx register exists.",
         "auto": {
           "domain": "9R"
         }
@@ -8294,7 +8294,7 @@
         "page": "0xf5024000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf502447a to function 0x63874078, but the word at 0x63874418 (bytes 7a 44 02 f5) is the ADD r2,pc at 0x63874418 (halfword 0x447a) plus the first halfword (0xf502) of ADD.W r2,r2,#0x100 at 0x6387441a, decoded from the push at 0x6387440c (BL 0x6387a2c8 at 0x6387440e, LDR/LDR/ADD pc pairs at 0x63874412..0x63874418). The word is code bytes, not a loaded address. Not established: whether any real 0xf5024xxx register exists.",
         "auto": {
           "domain": "9R"
         }
@@ -8474,7 +8474,7 @@
         "page": "0xf50d6000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf50d6803 to function 0x637ad700. The word at 0x637aedde (bytes 03 68 0d f5) is LDR r3,[r0] at 0x637aedde (halfword 0x6803) plus the first halfword (0xf50d) of ADD.W r0,sp,#0x438 at 0x637aede0, in the sequence ADD.W r1,sp,#0x428 / LDR / ADD.W / STR.W / BL 0x63ce3d74 at 0x637aedda..0x637aede8. Further matching 4-byte byte patterns exist at 0x63673546, 0x6367359a, 0x637aee08 and others (found by a raw byte search); only the 0x637aedde one was decoded. Not established: that those other occurrences are code, or that any real 0xf50d6xxx register exists.",
         "auto": {
           "domain": "9R"
         }
@@ -8690,7 +8690,7 @@
         "page": "0xf5806000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes literal 0xf5806819 to function 0x6385d264, but the word at 0x6385d378 (bytes 19 68 80 f5) is LDR r1,[r3] at 0x6385d378 (halfword 0x6819) plus the first halfword (0xf580) of the BL at 0x6385d37a to 0x635dd474, decoded from the push at 0x6385d360 (LDR r3,[r4,r3] at 0x6385d376, literal 0x00150309 at 0x6385d3b4). The same pattern recurs at 0x6385d384, 0x6385d390 and 0x6385d39c (raw byte search in the image found these four occurrences only for this word). The word is code bytes, not a loaded address. Not established: whether any real 0xf5806xxx register exists.",
         "auto": {
           "domain": "9R"
         }
