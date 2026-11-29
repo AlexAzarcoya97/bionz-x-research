@@ -388,6 +388,7 @@ records = [
   "E2332",
   "E2333",
   "E2334",
+  "E2335",
 ]
 
 [[entity]]
@@ -3004,6 +3005,13 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "The original CAP coring routine completes the remaining ordinary source calibration routes and publishes their verified local numerical outputs."
 evidence = ["E2334"]
+
+[[claim]]
+id = "C452"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "Original YDET helpers select the extent shift, align the width and place its origin in ordinary software records before device logic."
+evidence = ["E2335"]
 
 [[frontier]]
 id = "F01"
