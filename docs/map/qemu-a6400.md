@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 379 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 380 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -405,6 +405,7 @@ Current knowledge:
 - **C268** `OFFLINE` The original panorama extent function rounds each row position to the nearest integer with ties away from zero. A separate native loop compacts inclusive ranges of four-word records. ([E2037](../evidence/2037-avcam-panorama-vertical-extent-and-four-word-records.md))
 - **C269** `OFFLINE` The still and movie SteadyShot writers update a mode-specific record and a shared record. Both checkers compare the most recently written shared settings before their own mode settings. ([E2038](../evidence/2038-avcam-still-and-movie-steadyshot-records.md))
 - **C270** `OFFLINE` Four lens correction-data request bytes are saved as scalar words. The original policy tests separate distortion, shading and chromatic-aberration conditions, and the manual branch uses the PFR selector to choose the effective byte. ([E2039](../evidence/2039-avcam-lens-correction-data-selectors.md))
+- **C271** `OFFLINE` The AF-area writer stores its mode and area-number fields and conditionally increments a byte counter. The shared checker compares the saved values at their original widths and reports the first differing field. ([E2040](../evidence/2040-avcam-autofocus-area-field-diagnostics.md))
 
 Do not rely on:
 
@@ -426,7 +427,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (379 files)
+## Record index (380 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -810,4 +811,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2037](../evidence/2037-avcam-panorama-vertical-extent-and-four-word-records.md) |  | Panorama vertical extent and four-word records |  | Copy both scripts under `PACKET`. From the repository root, provide the corrected SQLite index and two stock extractions. Use Unicorn 2.1.4 and Capstone 5.0.7. |
 | [E2038](../evidence/2038-avcam-still-and-movie-steadyshot-records.md) |  | Still and movie SteadyShot settings |  | Place the two scripts in PACKET. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7, the corrected first-party SQLite index, and the two independent extractions of the stock updater. Membership defaults to m |
 | [E2039](../evidence/2039-avcam-lens-correction-data-selectors.md) |  | Lens correction data selectors |  | The stock ILCE-6400 v2.00 ORIL is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. E0771 identifies these four comparisons and E1777 documents the shared local / The original formatter produces `FW: LiroSeq ParamCheckErr@CheckSetLensCorrectionData[<tag>] cur:<old> req:<new>` and a NUL terminator. Its saved word uses signed `%d`. The native writer domain is 0–255. Staged checker-o |
+| [E2040](../evidence/2040-avcam-autofocus-area-field-diagnostics.md) |  | Autofocus area fields and comparison order |  | 5.0.7 and the corrected SQLite index for the pinned stock image. |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
