@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2095",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C326"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original shot-transition writers retain four independent selectors. The execute and check settings share a time word observed by both local checkers."
+evidence = ["E2095"]
 
 [[frontier]]
 id = "F01"
