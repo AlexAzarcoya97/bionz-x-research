@@ -2891,7 +2891,8 @@
         "C538",
         "C539",
         "C540",
-        "C541"
+        "C541",
+        "C6000"
       ],
       "inactive_claims": [
         "R06",
@@ -20440,6 +20441,15 @@
         "status": "verified-offline"
       }
     ],
+    "E6000": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6000",
+        "file": "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -25768,6 +25778,9 @@
       "qemu-a6400"
     ],
     "2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md": [
+      "qemu-a6400"
+    ],
+    "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

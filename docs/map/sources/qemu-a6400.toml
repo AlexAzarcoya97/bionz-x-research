@@ -221,6 +221,7 @@ records = [
   "E2075",
   "E2810",
   "E2815",
+  "E6000",
   "E0761",
   "E0763",
   "E0762",
@@ -4717,3 +4718,10 @@ entities = ["qemu.a7m3-boot"]
 status = "verified-offline"
 text = "The ILCE-7M3 first-boot wizard's settings do not persist across QEMU boots: backup.ko saves only an early /setting/Backup.bak (save count 1) and the wizard's further changes (18 units) stay in RAM, so a reboot on the kept eMMC with that .bak preloaded (BACKUP_PICK_NEWER, backup.ko Data_check rule: valid cookie 0xAAAAAAAA at +0x04, higher count at +0x2C wins, tie to .bak) still shows the Language menu. The saves that would write them are backup_suspend/backup_shutdown; the power lever reaches only ActionSendPowerOffOk, and a declared console 'echo warm > /sys/power/state' stalls at 'UDIF: suspend start: hdmi' (hdmi_task_suspend waits on queue 0x00910040) before backup.ko runs. A QEMU snapshot of the shooting screen resumes it with live view in 8 s once the rule windows' words and idt-reg-readback flags are part of the vmstate (without them the 0x637C6B6E fault returned after loadvm)."
 evidence = ["E0797"]
+
+[[claim]]
+id = "C6000"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounded Unicorn 2.1.4 original-code replays with zero synthesized callee returns execute all 890 instructions of the 39 SA DSP core accessors across pages 0xF34A0000, 0xF34B0000, 0xF34C0000, 0xF35C0000 and 0xF35D0000 plus the 5-core ID verifier 0x63a6fdcc, and execute 100% of the ABB RSW 0xF3428000 spans 0x639e92f8, 0x639e9468 and 0x639e94c8 (reproducing the live ILCE-6400 word +0x000 = 0x00001000 from live-mmio-msc.jsonl) and PNLEVF dispatcher 0x63a9ecdc, promoting 6 MMIO pages and 6 shard-2E functions to SPEC_READY."
+evidence = ["E6000"]
