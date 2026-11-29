@@ -238,6 +238,7 @@ records = [
   "E2156",
   "E2157",
   "E2158",
+  "E2159",
 ]
 
 [[entity]]
@@ -1804,6 +1805,13 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "A four-lane color builder and its bank wrapper complete their native returns. A mode router publishes selected reference pairs and reaches the original tail boundary."
 evidence = ["E2158"]
+
+[[claim]]
+id = "C272"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "Thirteen original report sites supply all nine YC parameter formats. Two index sources select the same four numerical fields, and three distinct flags gate the report groups."
+evidence = ["E2159"]
 
 [[frontier]]
 id = "F01"

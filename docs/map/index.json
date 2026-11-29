@@ -849,7 +849,8 @@
         "C225",
         "C228",
         "C232",
-        "C248"
+        "C248",
+        "C272"
       ],
       "inactive_claims": []
     },
@@ -2541,7 +2542,8 @@
         "C385",
         "C387",
         "C388",
-        "C389"
+        "C389",
+        "C390"
       ],
       "inactive_claims": [
         "R06",
@@ -17591,6 +17593,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2159": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C272",
+        "file": "2159-avcam-yc-parameter-formats-and-lane-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C390",
+        "file": "2159-avcam-yc-parameter-formats-and-lane-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -22297,6 +22315,10 @@
       "qemu-a6400"
     ],
     "2158-avcam-four-lane-color-adjustment-and-bank-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2159-avcam-yc-parameter-formats-and-lane-selection.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

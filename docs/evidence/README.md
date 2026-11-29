@@ -406,6 +406,7 @@ snapshot or its recorded test count.
 | [E2156](2156-avcam-sibling-subject-count-arithmetic.md) | 2026-11-29 | Second subject-candidate count calculation |
 | [E2157](2157-avcam-optical-metadata-record-packing.md) | 2026-11-29 | Fixed-width optical metadata record packing |
 | [E2158](2158-avcam-four-lane-color-adjustment-and-bank-publication.md) | 2026-11-29 | Photographic color lane adjustment and reference bank publication |
+| [E2159](2159-avcam-yc-parameter-formats-and-lane-selection.md) | 2026-11-29 | Nine YC parameter formats and their numerical inputs |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

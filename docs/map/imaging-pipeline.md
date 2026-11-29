@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 252 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 253 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -161,6 +161,7 @@ Current knowledge:
 - **C228** `OFFLINE` On the measured YC shading route the original code computes four gains, optionally remaps interpolated curves and publishes four banks of unity values. The other dispatch branches remain open. ([E2115](../evidence/2115-avcam-yc-shading-gains-and-unity-banks.md))
 - **C232** `OFFLINE` The original active shading bank consumes precomputed or permuted channel values and applies fixed-point scaling and saturation. Three measured routes extend E2115 while preserving the existing grade. ([E2119](../evidence/2119-avcam-active-yc-shading-bank-arithmetic.md))
 - **C248** `OFFLINE` Thirteen local size-report sites reproduce exact hexadecimal text. A distinct original lookup writes a 4K2K flag. Its producer and the two-bank report are independently verified, with three intervening calls still open. ([E2135](../evidence/2135-avcam-yc-size-reports-and-4k2k-flag-selection.md))
+- **C272** `OFFLINE` Thirteen original report sites supply all nine YC parameter formats. Two index sources select the same four numerical fields, and three distinct flags gate the report groups. ([E2159](../evidence/2159-avcam-yc-parameter-formats-and-lane-selection.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -503,7 +504,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (252 files)
+## Record index (253 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -760,4 +761,5 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2156](../evidence/2156-avcam-sibling-subject-count-arithmetic.md) |  | Second subject-candidate count calculation |  | The corrected index places the two inner BL instructions in records beginning at `0x63daf15c` and `0x63daf25c`. Those index records begin two bytes after the actual branch targets. Only the exact numerical entry at `0x63 / Use Python with Unicorn 2.1.4, Capstone 5.0.7 and the corrected SQLite index described by E2152. The ILCE-6400 v2.00 ORIL image is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a65 |
 | [E2157](../evidence/2157-avcam-optical-metadata-record-packing.md) |  | Fixed-width optical metadata record packing |  | S2F's `LensData0` and `LensData1` each remain UNMAPPED. The original image contains the bare strings `[LensData0]` and `[LensData1]` at `0x63efa513` and `0x63efa51f`. Their corrected index records have no source referenc / Use Capstone, Unicorn and the corrected first-party SQLite index. Both original local extractions must be 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. |
 | [E2158](../evidence/2158-avcam-four-lane-color-adjustment-and-bank-publication.md) |  | Photographic color lane adjustment and reference bank publication |  | Use Unicorn 2.1.4 and Capstone 5.0.7 from the repository root. Save the Python fences in `PACKET`. Supply two independently extracted ILCE-6400 v2.00 stock ORIL images and the corrected, image-matched SQLite index. Membe |
+| [E2159](../evidence/2159-avcam-yc-parameter-formats-and-lane-selection.md) |  | Nine YC parameter formats and their numerical inputs |  | Use Capstone 5.0.7, Unicorn 2.1.4, the corrected first-party SQLite index and two independent stock extractions. Both inputs are 16,674,456 bytes at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752 |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
