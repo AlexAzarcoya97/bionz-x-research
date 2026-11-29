@@ -1,4 +1,4 @@
-# E2161 — E2161 | Original packed photographic grid sampling
+# E2161 — Original packed photographic grid sampling
 
 The exact S9R Thumb entry `0x63d8d482` occupies 164 indexed bytes. Stock caller `0x63ac716e` invokes it at 19 indexed sites, including `0x63ac72e6`. That call takes x from an unsigned byte at caller record +0x1c and y from the low halfword of an unsigned value shifted right once. The caller passes its prepared record pointer in r2 and its local r5 value in r3. Membership also authenticates five further direct calls from `0x63d8d788`. No separate credit is taken for callers, the reduction child or any grid writer.
 
