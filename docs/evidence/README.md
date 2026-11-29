@@ -616,6 +616,10 @@ snapshot or its recorded test count.
 | [E2337](2337-avcam-ec-exposure-grid-coefficient-upper-clamp.md) | 2026-11-29 | EC exposure-grid coefficient upper clamp |
 | [E2338](2338-avcam-ydet-aligned-area-and-dual-window-shift-publication.md) | 2026-11-29 | YDET aligned area and dual-window shift publication |
 | [E2339](2339-avcam-yc-gain-scaling-and-narrowed-coefficient-publication.md) | 2026-11-29 | YC gain scaling and narrowed coefficient publication |
+| [E2340](2340-avcam-frame-count-scaling-and-retained-minimum.md) | 2026-11-29 | Frame-count scaling and retained minimum |
+| [E2341](2341-avcam-yc-cnr-square-root-coefficient-scaling.md) | 2026-11-29 | YC CNR square-root coefficient scaling |
+| [E2342](2342-avcam-still-picture-frame-count-publication-after-local-clear.md) | 2026-11-29 | Still-picture frame-count publication after a local clear |
+| [E2343](2343-avcam-still-extent-lookup-output-and-margin-rounding.md) | 2026-11-29 | Still-image extent lookup output and margin rounding |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
