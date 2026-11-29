@@ -282,6 +282,9 @@ records = [
   "E1942",
   "E1943",
   "E1947",
+  "E1952",
+  "E1953",
+  "E1954",
 ]
 
 [[entity]]
@@ -1743,6 +1746,27 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three original diagnostic windows compare a saved word and request byte when the full-width marker equals one. Native replays identify the exact comparison operands, condition and original report arguments."
 evidence = ["E1947"]
+
+[[claim]]
+id = "C182"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original routines select and copy fallback records, initialize a fixed frame and scale a dimension using binary32 arithmetic. The replay checks 830 complete native returns, including the temporary padding byte carried into the appended record."
+evidence = ["E1952"]
+
+[[claim]]
+id = "C183"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original Q14 routine computes a crop interval and signed phase. Two related functions compose 40-byte crop records across one or two bands. The replay checks all output fields, writes and native returns in 800 cases."
+evidence = ["E1953"]
+
+[[claim]]
+id = "C184"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two YC coefficient-transfer intervals permute pairs within two banks of 21 halfwords and move one associated byte. A third function returns a record slot or zero according to the stored word at offset four."
+evidence = ["E1954"]
 
 [[frontier]]
 id = "F01"

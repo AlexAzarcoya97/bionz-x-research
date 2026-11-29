@@ -790,7 +790,8 @@
         "C57",
         "C59",
         "C65",
-        "C85"
+        "C85",
+        "C91"
       ],
       "inactive_claims": []
     },
@@ -813,7 +814,8 @@
         "C71",
         "C74",
         "C83",
-        "C84"
+        "C84",
+        "C90"
       ],
       "inactive_claims": []
     },
@@ -905,7 +907,8 @@
       ],
       "anchor": "imaging-pipeline.md#img-fc-region-geometry",
       "active_claims": [
-        "C48"
+        "C48",
+        "C89"
       ],
       "inactive_claims": []
     },
@@ -2189,7 +2192,10 @@
         "C176",
         "C172",
         "C173",
-        "C177"
+        "C177",
+        "C182",
+        "C183",
+        "C184"
       ],
       "inactive_claims": [
         "R06",
@@ -14389,6 +14395,54 @@
         "status": "verified-offline"
       }
     ],
+    "E1952": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C89",
+        "file": "1952-avcam-metering-fallback-records.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C182",
+        "file": "1952-avcam-metering-fallback-records.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1953": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C90",
+        "file": "1953-avcam-crop-interval-and-record-composition.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C183",
+        "file": "1953-avcam-crop-interval-and-record-composition.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1954": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C91",
+        "file": "1954-avcam-yc-coefficient-bank-exchange.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C184",
+        "file": "1954-avcam-yc-coefficient-bank-exchange.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -18292,6 +18346,18 @@
       "qemu-a6400"
     ],
     "1947-avcam-three-status-field-comparisons.md": [
+      "qemu-a6400"
+    ],
+    "1952-avcam-metering-fallback-records.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1953-avcam-crop-interval-and-record-composition.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1954-avcam-yc-coefficient-bank-exchange.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "1963-avcam-irq-delivery-contract.md": [
