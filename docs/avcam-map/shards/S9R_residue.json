@@ -2648,8 +2648,8 @@
       {
         "tag": "anti_blink_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAntiBlinkMode (0x403f) compares u32 at 0x64407cf0 with u8 at message+0x08 at 0x63bd78f8. Equality branches to 0x63bd790c. With marker 1, mismatch reaches the original logger with format 0x63f7e917, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAntiBlinkMode (0x403f) compares u32 at 0x64407cf0 with u8 at message+0x08 at 0x63bd78f8. Equality branches to 0x63bd790c. With marker 1, mismatch reaches the original logger with format 0x63f7e917, and old/requested in r2/r3. (E0771) The original writer zero-extends a byte into its own word. The raw table marker is 1. The direct checker compares the full saved word at marker one and passes the exact signed decimal diagnostic to the first consumer. The six settings retain independent values in all 720 writer orders. (E2066)",
         "auto": {
           "domain": "9R"
         }
@@ -2702,8 +2702,8 @@
       {
         "tag": "auto_framing_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAutoFramingMode (0x40b5) compares u32 at 0x64408464 with u8 at message+0x08 at 0x63bd9164. Equality branches to 0x63bd9178. With marker 1, mismatch reaches the original logger with format 0x63f80b09, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAutoFramingMode (0x40b5) compares u32 at 0x64408464 with u8 at message+0x08 at 0x63bd9164. Equality branches to 0x63bd9178. With marker 1, mismatch reaches the original logger with format 0x63f80b09, and old/requested in r2/r3. (E0771) The original writer zero-extends a byte into its own word. The raw table marker is 0. The direct checker compares the full saved word at marker one and passes the exact signed decimal diagnostic to the first consumer. The six settings retain independent values in all 720 writer orders. (E2066)",
         "auto": {
           "domain": "9R"
         }
@@ -2729,8 +2729,8 @@
       {
         "tag": "bg_focus_level",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetBackgroundDefocusLevel (0x4056) compares u32 at 0x64408440 with u8 at message+0x08 at 0x63bd7ca4. Equality branches to 0x63bd7cb8. With marker 1, mismatch reaches the original logger with format 0x63f7ed71, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetBackgroundDefocusLevel (0x4056) compares u32 at 0x64408440 with u8 at message+0x08 at 0x63bd7ca4. Equality branches to 0x63bd7cb8. With marker 1, mismatch reaches the original logger with format 0x63f7ed71, and old/requested in r2/r3. (E0771) The original writer zero-extends a byte into its own word. The raw table marker is 1. The direct checker compares the full saved word at marker one and passes the exact signed decimal diagnostic to the first consumer. The six settings retain independent values in all 720 writer orders. (E2066)",
         "auto": {
           "domain": "9R"
         }
@@ -2918,8 +2918,8 @@
       {
         "tag": "cinematone_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetCinematoneMode (0x4060) compares u32 at 0x64408288 with u8 at message+0x08 at 0x63bd7d40. Equality branches to 0x63bd7d54. With marker 1, mismatch reaches the original logger with format 0x63f7ee23, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetCinematoneMode (0x4060) compares u32 at 0x64408288 with u8 at message+0x08 at 0x63bd7d40. Equality branches to 0x63bd7d54. With marker 1, mismatch reaches the original logger with format 0x63f7ee23, and old/requested in r2/r3. (E0771) The original writer zero-extends a byte into its own word. The raw table marker is 0. The direct checker compares the full saved word at marker one and passes the exact signed decimal diagnostic to the first consumer. The six settings retain independent values in all 720 writer orders. (E2066)",
         "auto": {
           "domain": "9R"
         }
@@ -3953,8 +3953,8 @@
       {
         "tag": "motion_shot_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetMotionShotMode (0x40fd) compares u32 at 0x64407d14 with u8 at message+0x08 at 0x63bda674. Equality branches to 0x63bda688. With marker 1, mismatch reaches the original logger with format 0x63f8260f, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetMotionShotMode (0x40fd) compares u32 at 0x64407d14 with u8 at message+0x08 at 0x63bda674. Equality branches to 0x63bda688. With marker 1, mismatch reaches the original logger with format 0x63f8260f, and old/requested in r2/r3. (E0771) The original writer zero-extends a byte into its own word. The raw table marker is 0. The direct checker compares the full saved word at marker one and passes the exact signed decimal diagnostic to the first consumer. The six settings retain independent values in all 720 writer orders. (E2066)",
         "auto": {
           "domain": "9R"
         }
@@ -4871,8 +4871,8 @@
       {
         "tag": "super_resolution",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetSuperResolution (0x40a0) compares u32 at 0x6440839c with u8 at message+0x08 at 0x63bd8d20. Equality branches to 0x63bd8d34. With marker 1, mismatch reaches the original logger with format 0x63f8062d, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetSuperResolution (0x40a0) compares u32 at 0x6440839c with u8 at message+0x08 at 0x63bd8d20. Equality branches to 0x63bd8d34. With marker 1, mismatch reaches the original logger with format 0x63f8062d, and old/requested in r2/r3. (E0771) The original writer zero-extends a byte into its own word. The raw table marker is 0. The direct checker compares the full saved word at marker one and passes the exact signed decimal diagnostic to the first consumer. The six settings retain independent values in all 720 writer orders. (E2066)",
         "auto": {
           "domain": "9R"
         }
