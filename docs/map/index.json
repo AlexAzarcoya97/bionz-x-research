@@ -944,7 +944,8 @@
         "C346",
         "C351",
         "C372",
-        "C375"
+        "C375",
+        "C377"
       ],
       "inactive_claims": []
     },
@@ -2774,7 +2775,8 @@
         "C489",
         "C490",
         "C492",
-        "C493"
+        "C493",
+        "C495"
       ],
       "inactive_claims": [
         "R06",
@@ -19350,6 +19352,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2264": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C377",
+        "file": "2264-avcam-calibration-third-bank-and-callback.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C495",
+        "file": "2264-avcam-calibration-third-bank-and-callback.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24466,6 +24484,10 @@
       "qemu-a6400"
     ],
     "2262-avcam-photographic-iso-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2264-avcam-calibration-third-bank-and-callback.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
