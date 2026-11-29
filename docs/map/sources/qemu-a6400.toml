@@ -589,6 +589,7 @@ records = [
   "E2264",
   "E2265",
   "E2267",
+  "E2269",
 ]
 
 [[entity]]
@@ -4159,6 +4160,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The spatial geometry calculation selects a count and a fixed-point ratio for each axis of an image. Its local ratio helper chooses whole-unit or fractional precision."
 evidence = ["E2267"]
+
+[[claim]]
+id = "C500"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The paired-axis adapter checks the two axes in order. Its finalizer calculates endpoint and exponent fields, and a separate rectangle predicate compares five coordinates with inclusive bounds."
+evidence = ["E2269"]
 
 [[frontier]]
 id = "F01"

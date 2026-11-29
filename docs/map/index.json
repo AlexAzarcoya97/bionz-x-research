@@ -1028,7 +1028,8 @@
         "C370",
         "C371",
         "C378",
-        "C380"
+        "C380",
+        "C382"
       ],
       "inactive_claims": []
     },
@@ -2780,7 +2781,8 @@
         "C493",
         "C495",
         "C496",
-        "C498"
+        "C498",
+        "C500"
       ],
       "inactive_claims": [
         "R06",
@@ -19404,6 +19406,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2269": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C382",
+        "file": "2269-avcam-paired-axis-endpoints-and-bounds.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C500",
+        "file": "2269-avcam-paired-axis-endpoints-and-bounds.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -24532,6 +24550,10 @@
       "qemu-a6400"
     ],
     "2267-avcam-spatial-axis-ratio-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2269-avcam-paired-axis-endpoints-and-bounds.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
