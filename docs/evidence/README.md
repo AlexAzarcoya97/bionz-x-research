@@ -35,6 +35,24 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E2815](2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md) | 2026-11-29 | Shard 2E: the four SA DSP index spans read in full (39-accessor core bank matching the existing page notes, per-core `0xF3400000` writers, `0xF3402000` setters, a message sender); a whole-image literal scan shows they hold every loader of the five SA DSP pages; 5 pages and 4 functions `DECOMPILED` |
+| [E2810](2810-avcam-2e-audioip-9e64-span-and-page-coverage.md) | 2026-11-29 | Shard 2E: the last AudioIp span `0x639e9e64` read in full (`[AIP][SYSND] UPDATE_SP` check and 48 setters/getters); a whole-image literal scan shows every loader of `0xF3420000..0xF3423FFF` is now read; pages `0xF3420000`, `0xF3421000`, `0xF3423000` `DECOMPILED`, 1 function `DECOMPILED` |
+| [E2705](2705-avcam-rel-key-group-and-liroseq-check-tags.md) | 2026-11-29 | GetRelKeyGroup lookup replayed on every path, the return after its diagnostic only through a faked logger return (DECOMPILED); DetectPowerOffFactor and FallDetectionMode checkers run from their true entries as evidence added to E1947 |
+| [E2704](2704-avcam-vef-bug-and-vef-nof-methods.md) | 2026-11-29 | All 25 VEF-BUG load sites in `VEF::MsgAccessor` and `VEF::MsgIterator` methods replayed as original code, one path of `0x63743840` stopping at a `VEF::WaitQueue` call (DECOMPILED); VEF-NOF `VEF::SystemCmdNotfound` method replayed on its single path with fixture argument-object callees (DECOMPILED) |
+| [E2703](2703-avcam-memarea-debug-print-and-codec-diag-wrappers.md) | 2026-11-29 | MemAreaMSDebug YC/MiniRAW print functions and CODEC_DIAG wrappers replayed (DECOMPILED) |
+| [E2702](2702-avcam-panorama-callback-full-replay.md) | 2026-11-29 | Three panorama completion callbacks replayed from entry to return through the sns_ctx and set_flg wrappers, with faked liro service returns, adding to the E2001 caller and consumer replays (DECOMPILED) |
+| [E2701](2701-avcam-sysv-ccnr-cmp-fill-replays.md) | 2026-11-29 | Sysv timing block and CCNR timeout report replays (DECOMPILED); cmp_fill helper replay adds both selector outcomes and the nonzero return to E2055 (grade unchanged) |
+| [E2716](2716-avcam-enchandler-stop-dump-and-senser-service-results.md) | 2026-11-29 | Shard 2D/2B: `ENCHANDLER` 0x639b58fc runs all 75 instructions as original code, the logger 0x63d5ad58 through its suppression branch (constructed byte singleton+0x1908 = 1, E0776 method), `SPEC_READY`; `SENSER` replayed with supplied service returns and a faked banner-logger return, `DECOMPILED` |
+| [E2715](2715-avcam-system-exectime-and-reclevel-console-handlers.md) | 2026-11-29 | Shard 1A/2A: `SYSTEM` `getime`/`cetime` handlers (last two rows of the "adf" console table 0x6450cf0c) run as original code with nothing faked, `SPEC_READY`; `RecLevel` `srl` handler needs a faked table-callee return, `DECOMPILED` |
+| [E2713](2713-avcam-s9r-nof-rsw-gate-and-dfm-avio-functions.md) | 2026-11-29 | Shard 9R: replays execute every instruction of the `SCALAR_INFRA-NOF` (entry 0x63a8c054), `SetRswConfigExecGard` and `SetDfmAVIO` tag functions; all three `DECOMPILED` (faked callback or firmware callee returns) |
+| [E2712](2712-avcam-9r-dmac-encstate-sdf-exec-replays.md) | 2026-11-29 | Shard 9R: `IMLDMACAPI`, `ENCSTATE_I` and `EXEC` replayed on every instruction of their own code with no synthesized callee return (logger 0x63d5ad58 run through its suppression branch, E0776 method) and graded `SPEC_READY` |
+| [E2711](2711-avcam-acquire-drvsgc0start-and-abb-tags.md) | 2026-11-29 | Shard 9R: `Acquire` and `DrvSgc0Start` tag routines replayed on every path (`SPEC_READY`); `ABB` replayed up to callee 0x63d65a0e (`DECOMPILED`) |
+| [E2726](2726-avcam-blseq-dispatch-and-timeout-report.md) | 2026-11-29 | Shard 2F tag `BLSeq`: the only reference to its one string is the timeout report in the 168-byte ten-way dispatcher `0x63855504` (selector r2 - 6), virtual slot +8 of the `BLSequencerState_Focus` vtable `0x644fc540`; a 6,048-case Unicorn replay from the true entry runs every path as original code (gates on seven object fields, one byte store, five tail calls, logger stop with a shared continuation); `LOCATED` -> `SPEC_READY` |
+| [E2725](2725-avcam-panorama-decode-recpin-and-raw-dump-windows.md) | 2026-11-29 | Shards 2A and 1C: `seq_panoramaClippingDecode` (beyond E2001: geometry check, JPEG-callee arguments, staged-result report) and `MemAreaMSDebug_RAW` (both RAW dump windows) replayed with staged callee results, both `LOCATED` -> `DECOMPILED`; 84 `RECPin` window cases are supporting evidence only (RECPin stays `DECOMPILED` by E1989) |
+| [E2724](2724-avcam-sa-start-callback-dispatch.md) | 2026-11-29 | Shard 9R: `ddls_srotate_sa_start_cb` and `ddls_stitch_sa_start_cb` callback shims replayed in 522 full-entry and 10 continuation original-code cases up to the report helper or registered callback; both `LOCATED` -> `DECOMPILED` |
+| [E2723](2723-avcam-zdl-znr-set-diag-mode-replays.md) | 2026-11-29 | Shard 9R: `ZDL`, `ZNR` and `SET_DIAG_MODE` original guard, selector and store paths replayed in 90 cases to their first unreplayed callee; all three `LOCATED` -> `DECOMPILED` |
+| [E2722](2722-avcam-9r-pk-mcsens-msgif-tags.md) | 2026-11-29 | Shard 9R: `PK` payload-keeper Get methods replayed on every path as original code (`LOCATED` -> `SPEC_READY`); `MCSENS` record functions and `MSGIF` register/unregister paths replayed to the OS-dispatch callee (both `LOCATED` -> `DECOMPILED`); 39 cases |
+| [E2721](2721-avcam-decoder-state-and-channel-unset-tags.md) | 2026-11-29 | Shard 9R: `DECSTATE_I` no-transition and state-change reports replayed on every path through the original logger's suppression branch (`LOCATED` -> `SPEC_READY`); `AVC_DEC_TASK` channel-unset routine stops at a store to address 4 on the nonzero-channel path (`LOCATED` -> `DECOMPILED`); 6,308 cases |
 | [E0791](0791-qemu-peripherals-vmstate-five-devices.md) | 2026-11-29 | The five peripheral models (`cxd90045-i2c`, `cxd90045-touch`, `cxd90045-emount-lens`, `cxd90045-bcm4339-sdio`, `cxd90045-tpu`) now serialize all mutable state (`post_load` bounds checks + preserved timer deadlines); a bare-metal `peripherals=on` roundtrip saves/mutates/restores MMIO+I2C registers in the live instance and a fresh `-loadvm` process (7/7 snapshot tests, 17/17 peripherals, 12/12 clkrst; `L0105` 41/41, `L0108` 22/22, `L0128b` 3/3; rebuilt `qemu-system-arm` `d581a305...`). |
 | [E2075](2075-avcam-2e-audioip-remaining-writers-and-init-sequence.md) | 2026-11-29 | Shard 2E: the three remaining AudioIp `0xF3422000` writers read in full (coefficient updates, the `adj` setter, `+0x2400` setup and about 70 small setters on pages `0xF3420000`/`0xF3422000`/`0xF3423000`); the init sequence `0x639e8b78` writes `0xF3420800 = 1`, `0xF3420810 = 1` and `0xF3420C50 = 6`, matching E0529; page `0xF3422000` `DECOMPILED`, 3 functions `DECOMPILED` |
 | [E2030](2030-avcam-2e-audioip-f3422000-configuration-writer.md) | 2026-11-29 | Shard 2E: AudioIp configuration writer `0x639e4e44` read in full: it builds a 9-word record and writes about 150 registers of page `0xF3422000` (two signed coefficient banks, byte-lane groups, `+0x000 = 0x83`); with `0x639e54ce`, 2 functions `DECOMPILED`; page stays `LOCATED` |
@@ -130,6 +148,10 @@ snapshot or its recorded test count.
 | [E1896](1896-avcam-mode-differential-tasks-and-irqs.md) | 2026-11-29 | Live-camera comparison of MSC, live view and recording sorts av-cam's 94 interrupt handlers and 137 tasks by mode. 12 IRQs run only in live view and recording, 8 only while recording, and IRQ 99 quadruples while recording, all with named handlers. |
 | [E1895](1895-avcam-service-thunks-config-roots-live-tasks-and-avlog-state.md) | 2026-11-29 | av-cam's 107 service thunks are named, confirmed by kallsyms. Its kernel_cfg tables (137 tasks, 94 interrupt handlers, 12 alarms) match the camera's live threads and IRQs exactly and raise root reachability from 6,410 to 10,591 functions. avlog is initialized but disabled. |
 | [E0789](0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md) | 2026-11-28 | Offline QEMU `RAW+JPEG` (`DSC00001.ARW` `6048x4024` `cRAW2` + `DSC00001.JPG` `6000x4000`) capture+reopen (`MAE=6.104`), DDR-B (`0x80000000..0xBF800000`) `rcraw_pa_valid()`, `after_shutter` `settle_s=20.0`, and root-caused CAIF/`idtsa ch2` pre-`CamPig1` timing fixes verified (`148 tests, 0 failures, 3 skipped`) while preserving `L0105`/`L0108`/`L0128b` baselines; rebuilt `qemu-system-arm` `46c4e9f2...`. |
+| [E0796](0796-ilce-7m3-live-view-idt-register-readback.md) | 2026-11-29 | ILCE-7M3 4.04 live view in QEMU `sony-a7m3`: the shooting-screen fault of `liro-kliro_80` at `0x637C6B6E` is the RCRAW/IDT word `0xF30317C4` read back as 0 by the a6400-derived page rule; with opt-in `idt-reg-readback` the firmware programs VPH channel 51 (DMM extents `0x14E90000`/`0x14FBC000`) and shows the synthetic bars under the stock OSD in 4/4 boots, also without the assumed DFE DRAM id; the ERR_DMM `0xe0b00` loop was a consequence of the fault. |
+| [E0797](0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md) | 2026-11-29 | ILCE-7M3 4.04 settings across QEMU boots: the wizard's choices stay in RAM (backup.ko saves only an early `Backup.bak`); backup.ko's `Backup.bin`/`.bak` load rule (`BACKUP_PICK_NEWER`); kernel suspend stalls at `UDIF: suspend start: hdmi` before `backup_suspend`; rule-window state now in snapshots, so a shooting-screen snapshot resumes with live view in 8 s; `run.sh` reads the whole `/setting` partition and copies snapshots on macOS |
+| [E0795](0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md) | 2026-11-29 | ILCE-7M3 4.04 live-view prerequisites in QEMU `sony-a7m3`: opt-in `dfe-ddr-lp` (Denali `+0x060` low-power state), `IDT_CAM` for the 4.04 av-cam (its `idt_cam.bin` equals the a6400 file) and `imager-thermistor` (C_Imager NTC on ADC unit 0 ch 1) remove three LOGB errors; the DFE DRAM id check passes only with an assumed MR8 (`dfe-dram-mr8=0x1F`, the firmware's compiled default); the YUV layer still never starts |
+| [E0794](0794-ilce-7m3-first-boot-wizard-to-shooting-screen.md) | 2026-11-29 | ILCE-7M3 4.04 in QEMU `sony-a7m3`: HMP `sendkey` completes the stock first-boot wizard to the P / `NO CARD` shooting screen (6/6); left, right, MENU and PLAY work; 1 s holds auto-repeat; VPH ch51 (YUV) stays off |
 | [E0793](0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md) | 2026-11-29 | ILCE-7M3 4.04 in QEMU `sony-a7m3` with its powered sub-micro frames: the firmware draws the stock first-boot Language screen (OSD `0x22A80000`/`0x22B16000`) and waits for a key; the CPU sends slot A. The a7 III `/proc/udm/input` ADC ladders match the a6400 rear-control levels, and `REAR_CONTROLS=1` down/up/center navigate to the next first-boot screen |
 | [E0792](0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md) | 2026-11-29 | ILCE-7M3 4.04 in QEMU `sony-a7m3`: the post-DMP idle is an `OFF_BY_KEY` power-off (ulogio `LOGB`, 2/2). The body's sub-micro A/C/B frames are in its packaged `nflasha5` at PA `0x034323A4` (0x11000 below the a6400); replayed powered via `qemu_packaged_inputs --body ilce_7m3` the boot no longer powers off and reaches `ModeNtfy` (2/2). av-cam `0x63770DF0` link lines match the modelled wiring |
 | [E0789](0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md) | 2026-11-28 | Offline QEMU `RAW+JPEG` (`DSC00001.ARW` `6048x4024` `cRAW2` + `DSC00001.JPG` `6000x4000`) capture+reopen (`MAE=6.104`), DDR-B `rcraw_pa_valid()`, and root-caused CAIF/`idtsa ch2` pre-`CamPig1` timing fixes verified while preserving `L0105`/`L0108`/`L0128b` baselines. |
@@ -419,6 +441,131 @@ snapshot or its recorded test count.
 | [E2169](2169-avcam-motion-sample-matrices-and-signed-report-operands.md) | 2026-11-29 | Accelerometer and gyroscope sample transforms and signed report operands |
 | [E2170](2170-avcam-panorama-row-coordinate-restoration.md) | 2026-11-29 | Straight-seam row endpoint construction and restoration |
 | [E2171](2171-avcam-yc-four-channel-bank-conversions.md) | 2026-11-29 | YC shading coefficient bank widening and saturation |
+| [E2172](2172-avcam-ec-grid-decoding-and-weighted-exposure-coefficients.md) | 2026-11-29 | EC grid decoding, weighted mean and coefficient blend |
+| [E2173](2173-avcam-color-grid-center-and-dimension-publication.md) | 2026-11-29 | Color-grid coordinate and dimension publication |
+| [E2174](2174-avcam-paired-linear-and-fixed-point-color-coefficients.md) | 2026-11-29 | Packed linear curves and a fixed-point color coefficient |
+| [E2175](2175-avcam-hybrid-two-lane-color-coefficient-selection.md) | 2026-11-29 | Packed slope selection and hybrid coefficient interpolation |
+| [E2176](2176-avcam-exposure-grid-spread-and-retained-state-updates.md) | 2026-11-29 | EC capture spread, retained-state recurrence and two-knot interpolation |
+| [E2177](2177-avcam-packed-color-endpoints-and-reciprocal-gains.md) | 2026-11-29 | Packed color endpoints and reciprocal Q13 coefficients |
+| [E2178](2178-avcam-complete-fc-makernote-field-serialization.md) | 2026-11-29 | Complete FC MakerNote field serialization |
+| [E2179](2179-avcam-capture-coefficient-history-and-retained-state.md) | 2026-11-29 | EC history averaging and cyclic coefficient update |
+| [E2180](2180-avcam-signed-color-endpoints-and-hybrid-reciprocal-gains.md) | 2026-11-29 | Scalar endpoints and packed hybrid reciprocal coefficients |
+| [E2181](2181-avcam-still-jpeg-target-dimension-selection.md) | 2026-11-29 | Still-JPEG target dimension selection |
+| [E2182](2182-avcam-exposure-grid-coefficient-scale-and-status.md) | 2026-11-29 | EC exponential coefficient scaling and exact status |
+| [E2183](2183-avcam-still-image-picture-strip-record-construction.md) | 2026-11-29 | Still-image picture-strip record construction |
+| [E2185](2185-avcam-color-reference-normalization-and-packed-coefficient-selection.md) | 2026-11-29 | Color reference normalization and packed coefficient selection |
+| [E2186](2186-avcam-still-image-split-strip-step-alignment.md) | 2026-11-29 | Still-image split strip step alignment |
+| [E2187](2187-avcam-color-lut-parameter-comparison-and-cache-updates.md) | 2026-11-29 | Color LUT parameter comparison and cache updates |
+| [E2188](2188-avcam-rotated-copy-rectangle-delegate.md) | 2026-11-29 | Original split rotation and rectangle delegate composition |
+| [E2189](2189-avcam-copy-strip-clipping-and-padding.md) | 2026-11-29 | Original Copy strip clipping and padding |
+| [E2190](2190-avcam-resize-strip-accumulation-and-extent-clamp.md) | 2026-11-29 | Resize strip accumulation and extent clamp |
+| [E2191](2191-avcam-rotated-resize-strip-step-and-remainder.md) | 2026-11-29 | Rotated resize strip step and remainder selection |
+| [E2192](2192-avcam-resize-and-rotation-rectangle-coordinates.md) | 2026-11-29 | Original Resize and ResizeRotate axis rectangle fields |
+| [E2193](2193-avcam-rotated-strip-origin-and-first-handoff.md) | 2026-11-29 | ResizeRotate initial origin and first strip geometry |
+| [E2194](2194-avcam-resize-rotation-size-class-selection.md) | 2026-11-29 | Resize-rotate dimension selector and scalar counterpart |
+| [E2195](2195-avcam-resize-rotation-pair-preparation.md) | 2026-11-29 | No-memory resize-rotate rectangle preparation |
+| [E2196](2196-avcam-rotated-picture-pair-geometry-selection.md) | 2026-11-29 | Rotated picture-pair geometry selection |
+| [E2197](2197-avcam-strip-heights-and-fractional-positions.md) | 2026-11-29 | Per-strip heights and fractional positions |
+| [E2198](2198-avcam-packed-color-coefficient-provider-selection.md) | 2026-11-29 | Packed Q8 and Q13 color coefficient selection |
+| [E2199](2199-avcam-signed-color-coefficient-clamp.md) | 2026-11-29 | Signed color coefficient clamp |
+| [E2200](2200-avcam-signed-color-span-and-reference-rounding.md) | 2026-11-29 | Complete local color endpoint and reference arithmetic |
+| [E2201](2201-avcam-luminance-histogram-blend-for-descending-knots.md) | 2026-11-29 | Luminance histogram blend for descending knots |
+| [E2202](2202-avcam-image-coordinate-remainder-and-downward-alignment.md) | 2026-11-29 | Rectangle unit remainder and downward alignment |
+| [E2203](2203-avcam-packed-color-selector-word-arithmetic.md) | 2026-11-29 | Packed color coefficient word arithmetic |
+| [E2204](2204-avcam-cumulative-luminance-percentiles-and-peak-selection.md) | 2026-11-29 | YDET shifted luminance and native window-score publication |
+| [E2205](2205-avcam-exposure-grid-fallbacks-and-word-arithmetic.md) | 2026-11-29 | Exposure grid fallbacks and word arithmetic |
+| [E2206](2206-avcam-complete-packed-interpolation-and-coefficient-selection.md) | 2026-11-29 | Complete packed interpolation and alternate coefficient selection |
+| [E2207](2207-avcam-frame-distortion-point-and-rectangle-lifetime.md) | 2026-11-29 | Distortion point-pair and frame lifetime records |
+| [E2208](2208-avcam-rectangle-extent-comparison-band.md) | 2026-11-29 | Photographic rectangle extent band |
+| [E2209](2209-avcam-contrast-autofocus-noise-estimation.md) | 2026-11-29 | Image-noise estimation in movie contrast autofocus |
+| [E2210](2210-avcam-contrast-autofocus-level-comparators.md) | 2026-11-29 | Original MovieContrastAF comparator flags |
+| [E2211](2211-avcam-eye-region-distance-selection.md) | 2026-11-29 | Display-eye point distance ordering |
+| [E2212](2212-avcam-aed-result-calculator-metering-history.md) | 2026-11-29 | AED result-calculator metering history |
+| [E2213](2213-avcam-complete-local-movie-contrast-af-comparator.md) | 2026-11-29 | Complete local MovieContrastAF comparator |
+| [E2214](2214-avcam-lens-curve-bell-weights.md) | 2026-11-29 | Lens curve-fitting weights |
+| [E2215](2215-avcam-optical-curve-weighted-moments.md) | 2026-11-29 | Bell-weighted fit initialization and moments |
+| [E2216](2216-avcam-optical-curve-peak-and-fit-coefficients.md) | 2026-11-29 | Weighted optical quadratic solve and first vertex handoff |
+| [E2217](2217-avcam-optical-fit-matrix-elimination.md) | 2026-11-29 | In-place elimination for the optical quadratic fit |
+| [E2218](2218-avcam-frame-geometry-row-copy.md) | 2026-11-29 | Local recording-frame geometry row copy |
+| [E2219](2219-avcam-aed-result-converter-square-region-clipping.md) | 2026-11-29 | AED result-converter square region clipping |
+| [E2220](2220-avcam-four-channel-calibration-coefficient-interpolation.md) | 2026-11-29 | Four-channel calibration coefficient interpolation |
+| [E2221](2221-avcam-calibration-grid-selector-table.md) | 2026-11-29 | All normal YC calibration table selectors |
+| [E2222](2222-avcam-movie-contrast-autofocus-threshold-reduction.md) | 2026-11-29 | Movie contrast autofocus threshold reduction |
+| [E2223](2223-avcam-aed-three-point-centroid-and-position-construction.md) | 2026-11-29 | AED three-point centroid and position construction |
+| [E2224](2224-avcam-white-balance-coefficient-publication.md) | 2026-11-29 | White-balance coefficient publication and the two RdcWB reports |
+| [E2226](2226-avcam-complete-calibration-grid-interpolation.md) | 2026-11-29 | Complete normal YC grid interpolation |
+| [E2227](2227-avcam-adjacent-white-balance-calibration-record-transfers.md) | 2026-11-29 | Adjacent white-balance calibration record transfers |
+| [E2228](2228-avcam-astra-four-field-q10-geometry-scaling.md) | 2026-11-29 | Astra independent-axis Q10 rectangle scaling |
+| [E2229](2229-avcam-aed-midpoint-and-squared-distance.md) | 2026-11-29 | AED midpoint and truncated distance score |
+| [E2230](2230-avcam-calibration-record-slot-selection.md) | 2026-11-29 | Selection of the calibration records used by the field transfers |
+| [E2231](2231-avcam-continuous-astra-output-size-geometry.md) | 2026-11-29 | Continuous Astra output-size geometry |
+| [E2232](2232-avcam-aed-orientation-bins-and-typed-region-copy.md) | 2026-11-29 | AED orientation bins and typed region copy |
+| [E2233](2233-avcam-calibration-slot-fallback-and-fixed-slot-selection.md) | 2026-11-29 | Calibration slot fallback and fixed-slot selection |
+| [E2234](2234-avcam-fourth-front-eshutter-report-owner.md) | 2026-11-29 | Fourth front_eshutter report owner |
+| [E2235](2235-avcam-requested-image-size-and-rectangle-alignment.md) | 2026-11-29 | Astra geometry preparation and size selection |
+| [E2237](2237-avcam-stock-image-coordinate-pair-selection.md) | 2026-11-29 | Photographic pair selection and geometry arithmetic |
+| [E2238](2238-avcam-paired-white-balance-record-publication.md) | 2026-11-29 | Paired white-balance record publication |
+| [E2239](2239-avcam-optical-fit-caller-span-and-second-vertex.md) | 2026-11-29 | Optical fit caller span and second vertex |
+| [E2240](2240-avcam-movie-af-direction-thresholds.md) | 2026-11-29 | Movie autofocus direction-mode thresholds |
+| [E2241](2241-avcam-astra-calibration-mode-output-size.md) | 2026-11-29 | Astra paired-input geometry returns |
+| [E2242](2242-avcam-movie-af-direction-choice.md) | 2026-11-29 | Movie autofocus direction measurement results |
+| [E2243](2243-avcam-movie-af-direction-sign-agreement.md) | 2026-11-29 | Movie autofocus direction sign agreement |
+| [E2245](2245-avcam-parallax-calibration-preference-reports.md) | 2026-11-29 | Parallax calibration preference reports |
+| [E2246](2246-avcam-wireless-flash-preference-report.md) | 2026-11-29 | Local StrobeWirelessMode preference report |
+| [E2247](2247-avcam-local-capture-preference-reports.md) | 2026-11-29 | Local capture preference reports |
+| [E2250](2250-avcam-eye-selection-area-geometry.md) | 2026-11-29 | Eye-selection rectangle, containment and distance ranking |
+| [E2251](2251-avcam-movie-af-scaled-direction.md) | 2026-11-29 | MovieContrastAF five-case numerical direction selection |
+| [E2252](2252-avcam-local-fall-detection-preference.md) | 2026-11-29 | Local FallDetectionMode preference text |
+| [E2253](2253-avcam-split-image-size-selection.md) | 2026-11-29 | Still-image divisor selection by minimum dimensions |
+| [E2254](2254-avcam-still-image-size-and-quality-retry.md) | 2026-11-29 | BRC encode local sizing and retry decisions |
+| [E2255](2255-avcam-metering-history-record-projections.md) | 2026-11-29 | AED history append and current-record projections |
+| [E2256](2256-avcam-panorama-clipping-geometry-and-decode-status.md) | 2026-11-29 | Panorama clipping geometry and decode-status selection |
+| [E2257](2257-avcam-metering-state-and-record-initialization.md) | 2026-11-29 | AED result classification and numerical record initialization |
+| [E2258](2258-avcam-still-image-quantizer-and-quality-handoff.md) | 2026-11-29 | BRC quality fallback and local quantization |
+| [E2259](2259-avcam-photographic-calibration-record-transfers.md) | 2026-11-29 | Two adjacent photographic calibration record transfers |
+| [E2260](2260-avcam-jpeg-metadata-packing-and-sampling.md) | 2026-11-29 | JPEG metadata packing and sampling-result publication |
+| [E2261](2261-avcam-still-image-rectangle-rounding.md) | 2026-11-29 | Still-image nested rectangle alignment and fallback |
+| [E2262](2262-avcam-photographic-iso-selection.md) | 2026-11-29 | YC ISO conditions and local result preparation |
+| [E2264](2264-avcam-calibration-third-bank-and-callback.md) | 2026-11-29 | Third photographic calibration bank and complete local callback |
+| [E2265](2265-avcam-still-image-block-count-and-descriptor.md) | 2026-11-29 | Still-image block alignment and indexed preparation records |
+| [E2267](2267-avcam-spatial-axis-ratio-selection.md) | 2026-11-29 | Photographic axis counts and Q10 scaling |
+| [E2268](2268-avcam-panorama-callback-status-formatting.md) | 2026-11-29 | Native panorama callback report text |
+| [E2269](2269-avcam-paired-axis-endpoints-and-bounds.md) | 2026-11-29 | Paired photographic axis endpoints and bounds |
+| [E2270](2270-avcam-panorama-rectangle-floor-and-residual-alignment.md) | 2026-11-29 | Panorama rectangle floor and residual alignment |
+| [E2271](2271-avcam-exif-face-record-iteration.md) | 2026-11-29 | Populated EXIF face metadata trailers |
+| [E2273](2273-avcam-exif-face-box-normalization.md) | 2026-11-29 | EXIF box scaling and FC cursor preincrement |
+| [E2274](2274-avcam-optical-color-coefficient-records.md) | 2026-11-29 | Color calibration record initialization |
+| [E2275](2275-avcam-still-image-block-and-argument-preparation.md) | 2026-11-29 | Still-image block and argument preparation |
+| [E2276](2276-avcam-optical-fit-sample-buffers.md) | 2026-11-29 | Optical sample-buffer initialization and paired appends |
+| [E2277](2277-avcam-optical-two-pass-quadratic-fit.md) | 2026-11-29 | Original two-pass optical quadratic fit on native sample records |
+| [E2278](2278-avcam-optical-fit-halfword-publication.md) | 2026-11-29 | Optical-fit halfword publication |
+| [E2279](2279-avcam-optical-fit-indexed-sample-readers.md) | 2026-11-29 | Optical fit coordinate and response sample readers |
+| [E2280](2280-avcam-complete-packed-color-endpoint-pairs.md) | 2026-11-29 | Complete packed color endpoint pairs |
+| [E2281](2281-avcam-astra-crop-selector-and-flow-label.md) | 2026-11-29 | Original ASTRA crop selector and processing-flow label |
+| [E2282](2282-avcam-still-makernote-format-and-presence.md) | 2026-11-29 | Still-image MakerNote format decision |
+| [E2283](2283-avcam-white-balance-weighted-pairs-and-history.md) | 2026-11-29 | White-balance sample averages and Q16 history update |
+| [E2284](2284-avcam-yc-aperture-byte-adjustment.md) | 2026-11-29 | YC aperture-byte threshold and offset adjustment |
+| [E2285](2285-avcam-bgm-sample-timing-report.md) | 2026-11-29 | Background-music output sample timing |
+| [E2286](2286-avcam-frc-history-reset-and-record-selection.md) | 2026-11-29 | FRC geometry history reset and record selection |
+| [E2287](2287-avcam-signed-color-calibration-history.md) | 2026-11-29 | Signed color calibration history and halfword rounding |
+| [E2288](2288-avcam-cap-coring-halfword-adjustment-and-interpolation.md) | 2026-11-29 | CAP coring halfword adjustment and interpolation |
+| [E2289](2289-avcam-bgm-timestamp-generation-and-conversion.md) | 2026-11-29 | Background-music timestamp construction and conversion |
+| [E2295](2295-avcam-high-resolution-exposure-ratios-and-codes.md) | 2026-11-29 | High-resolution exposure ratios and reference-relative codes |
+| [E2296](2296-avcam-calc-coring-scalar-route-and-bounded-triples.md) | 2026-11-29 | CalcCoring scalar route and bounded triples |
+| [E2297](2297-avcam-bgm-sample-byte-spans-and-cursor-advance.md) | 2026-11-29 | Recorded-audio sample byte spans and cursor advance |
+| [E2298](2298-avcam-normal-media-label-and-caller-operands.md) | 2026-11-29 | The NORMAL media label in two original callers |
+| [E2299](2299-avcam-yc-shading-pair-ratios-and-clamps.md) | 2026-11-29 | Paired YC shading coefficients and rate scaling |
+| [E2300](2300-avcam-yc-shading-center-record-layouts.md) | 2026-11-29 | YC shading-center arithmetic in two record layouts |
+| [E2301](2301-avcam-yc-shading-shape-color-lanes.md) | 2026-11-29 | ShapeQsrfShd color selection and signed output scaling |
+| [E2302](2302-avcam-yc-shading-eight-pair-writer.md) | 2026-11-29 | Eight shading coefficient pairs and the final calibration override |
+| [E2303](2303-avcam-yc-shading-rate-bank-order.md) | 2026-11-29 | YC shading lane order and final calibration override |
+| [E2304](2304-avcam-camhead-and-leo-shading-center-publication.md) | 2026-11-29 | CamHead and Leo shading-center coordinate publication |
+| [E2305](2305-avcam-yc-shading-center-bank-layouts.md) | 2026-11-29 | Four-color CamHead and Leo shading assemblers |
+| [E2306](2306-avcam-yc-shading-center-three-and-four-output-paths.md) | 2026-11-29 | Three- and four-output shading-center calculations |
+| [E2307](2307-avcam-exposure-curve-weight-and-output.md) | 2026-11-29 | Calibrated high-resolution exposure selection |
+| [E2308](2308-avcam-capture-exposure-threshold-ratio.md) | 2026-11-29 | Raw-capture exposure reference and quotient |
+| [E2309](2309-avcam-eight-lane-exposure-coefficient-publication.md) | 2026-11-29 | Eight-lane exposure coefficient publication |
+| [E2310](2310-avcam-color-matrix-reciprocal-gain-preparation.md) | 2026-11-29 | Color-matrix reciprocal gain preparation |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
@@ -476,6 +623,7 @@ snapshot or its recorded test count.
 | [E0709](0709-qemu-f30a0-read-back-window-boot-score.md) | 2026-11-25 | Boot score for a read-back window on two config words at `0xF30A0004`/`0xF30A0008` (oracle v3): distinct unmodelled pairs 72 to 68 at the same final sequencer step (42 of 43); the scored rerun was contended and its two runs disagreed on one request bit, the two quiet promotion runs agreed; coverage, not new behaviour |
 | [E0715](0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md) | 2026-11-26 | QEMU `sony-a6400` prerequisites & Custom OS (`kexec`) safety: pure-C baseline `4:2:2`/`4:2:0` JPEG decode (`op=0x11`) & ECS encode (`op=0x1B`) on `ZMA0`/`ZMA1`, `RC0` `UYVY` resize, `VPH` `UYVY` RGB888 scanout, active `0xF3030000` `ARW 2.3` `cRAW2` codec + Sub-Micro CAIF link, UHS-I 1.8V `CMD11` + `SCR[33]` `CMD23` + `CMD19` `SDR104` tuning + `U3` SSR + `mmc0-vendor` (`mmca10: p1` mounted on 4 GiB SDHC FAT32), `0` unmodelled MMIO lines in live full-peripheral boot, stateful `0x10`-stride `STAT/SET/CLR` clock/reset (`0xF280`/`0xF290`/`0xF2A0`) + `ZMA0`/`RC0`/`SA4` + `PMIC` `SWRESET`/`GPIO P10.5` power-off, natural step-26 -> step-42 (`0x0102`) without force probes, `ILCE-6400A` 1.01 `0x63909ba8` retired with `IDT_CAM` sustained bars live-view, `IMX284` 13-column P2S recognizer, and hardened `G13` outer-L2 (`PL310`) teardown in `handover_guard` |
 | [E0713](0713-qemu-ntsc-notice-press-and-black-centre.md) | 2026-11-26 | Diagnostic (unscored): a declared rear-centre press near 130 s dismisses the stock NTSC notice but the live-view centre stays black because the display channel points at `0xfe16a400`, which the model does not back; a second press passes the frame metric through a warning dialog, not live view |
+| [E0794](0794-custom-os-ui-handshake-console-stall-and-layout-paths.md) | 2026-11-29 | Custom OS UI closed to a green same-build gate and a camera run: the `cam_ready` handshake is display-readiness (early, replay judged separately), blocking `printf` during the replay flood is fixed with non-blocking stdout, the `SIGUSR1` handler is installed before the kicker fork, the `0xFE000000` SRAM window is restored to `0x220000` so the second Y8 plane at `0xFE16A400` is backed, and the post-reorg `emulators/qemu-a6400` paths are restored; build-69 Phase A PASS 8/8 in 61.7 s and Phase B OK on the same initrd `87ec5035…`; on the ILCE-6400 the stock-OS flash self-test logged `kicks=120` and a `deadman=90` handover published `IML cam_ready 1`/`[HYBRID_GUI_READY]` with `ch53 addr=23a80000` until the deadman, then returned cleanly; panel visibility awaits the operator's observation |
 | [E0714](0714-qemu-pal-step32-chain.md) | 2026-11-26 | PAL step-32 chain on the emulator, link by link with corrections: the module-2 report stalls because no `0x32E` status arms the accept flag, downstream of the CamPig unit-1 stop; timing registers equal NTSC's; unproven whether PAL is necessary |
 | [E0708](0708-qemu-write-only-zero-windows-boot-score.md) | 2026-11-25 | Boot score for ZERO-only windows on four write-only pages at `0xF2931000`, `0xF3203000`, `0xF3212000` and `0xF3215000` (camera-captured inputs, not in the repository; oracle v3, `--disable-sdl`): ten per-offset ZERO rules retire 10 of 82 distinct unmodelled pairs (82 to 72, ten writes) with the same final sequencer step (42 of 43) in nine of ten runs, the tenth contended and off-state; the rules return 0 on a read without logging, so the log is quieter but the model is not more correct; coverage, not a modelled device |
 | [E0707](0707-firmware-dump-sets-a6100-a6400.md) | 2026-11-26 | Local ILCE-6100 Ver.1.00 and ILCE-6400 partition sets: the a6100 set passes 19/19 checksums with two agreeing passes per image (1,361,051,648 bytes) and the a6400 set passes all partition images with only the known `manifest-final.json` mismatch (E0524); the two builds carry different `version.txt` values (`38115_03.2021040601` vs `38111_06.2021081003`), share the same 18-partition size map, and only `nflasha16`, `nflasha23` and `nflashaB1` are byte-identical |

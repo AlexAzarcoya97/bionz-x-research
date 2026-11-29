@@ -165,9 +165,11 @@ def load_identity(root: Path = ROOT) -> dict[str, Any]:
 # --------------------------------------------------------------------------- mod log
 
 _LOG = re.compile(r"^(ON|OFF) av=(?:w([0-9a-f]{4}),a([0-9a-f]{4}),x([0-9a-f]{4})|(err)) "
-                  r"vu=(nomap|[a-z]{16}) ok=([0-9a-f]{8})$")
+                  r"vu=(nomap|[a-z]{16})(?: mpr=(?:nomap|[a-z]))? ok=([0-9a-f]{8})$")
 _DIAG = re.compile(r"^DIAG ([xmv]) i=([0-9a-f]{4}) v=([0-9a-f]{4})$")
-_HOOK_LINE = re.compile(r"^HOOK ([ts]) (?:kind|hit)=([0-9a-f]{8}) w=([0-9a-f]{8}) h=([0-9a-f]{8}) r=([0-9a-f]{8})$")
+_HOOK_LINE = re.compile(
+    r"^HOOK ([tse]) (?:kind|hit|codec)=([0-9a-f]{8}) (?:w|res)=([0-9a-f]{8}) (?:h|wh)=([0-9a-f]{8}) r=([0-9a-f]{8})$"
+)
 _DIAG_MEANING = {"x": "neither stock nor patched", "m": "mmap2 of the page failed",
                  "v": "written value did not read back"}
 _VU_MEANING = {"w": "written", "a": "already", "x": "unexpected value", "p": "mprotect failed",
@@ -227,6 +229,8 @@ def describe_hook_line(line: str) -> str | None:
         return None
     tag, first, w, h, r = m.group(1), int(m.group(2), 16), int(m.group(3), 16), int(m.group(4), 16), \
         int(m.group(5), 16)
+    if tag == "e":
+        return f"EncOpen codec={first} res={w} wh={h >> 16}x{h & 0xFFFF} (returned 0x{r:x})"
     h_in, h_out = h >> 16, h & 0xFFFF
     if tag == "t":
         return f"tkhd kind={first} {w}x{h_in} -> {w}x{h_out} (returned 0x{r:x})"

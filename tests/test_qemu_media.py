@@ -18,6 +18,7 @@ from tools.research.qemu_boot_probe import Qmp, digest
 from tools.research.qemu_media import (
     create_sdhc_fat32_image,
     extract_setting_backup,
+    select_setting_backup,
     sd_blockdev,
     sd_event,
     validate_uhs_sdhc_size,
@@ -206,6 +207,26 @@ class MediaInputTests(unittest.TestCase):
             bad_part = simple_fat12({'Backup.bin': b'\x00' * 32})
             with self.assertRaisesRegex(ValueError, 'BK4 header'):
                 extract_setting_backup(bad_part)
+
+            # E0797: backup.ko Data_check load rule for Backup.bin versus Backup.bak.
+            def bk4_with(count, cookie=0xAAAAAAAA, fill=b'\x42'):
+                head = struct.pack('<3I', 0x02E80000, cookie, 0) + b'BK4\x00'
+                body = bytearray(head + fill * 64)
+                struct.pack_into('<i', body, 0x2C, count)
+                return bytes(body)
+
+            old_bin, new_bak = bk4_with(0), bk4_with(1, fill=b'\x43')
+            both = simple_fat12({'Backup.bin': old_bin, 'Backup.bak': new_bak})
+            self.assertEqual(extract_setting_backup(both), old_bin)
+            self.assertEqual(extract_setting_backup(both, pick='newer'), new_bak)
+            self.assertEqual(select_setting_backup(bk4_with(2), bk4_with(1)), 'bin')
+            self.assertEqual(select_setting_backup(bk4_with(1), bk4_with(1)), 'bak')
+            self.assertEqual(select_setting_backup(bk4_with(2), bk4_with(1, cookie=0)), 'bin')
+            self.assertEqual(select_setting_backup(bk4_with(2, cookie=0), bk4_with(1)), 'bak')
+            self.assertEqual(select_setting_backup(bk4_with(0), None), 'bin')
+            self.assertIsNone(select_setting_backup(bk4_with(0, cookie=0), None))
+            only_bin = simple_fat12({'Backup.bin': old_bin})
+            self.assertEqual(extract_setting_backup(only_bin, pick='newer'), old_bin)
 
     def test_verify_arw_accepts_valid_and_rejects_zero_or_mismatch(self):
         from PIL import Image

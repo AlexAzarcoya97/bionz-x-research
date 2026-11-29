@@ -74,6 +74,7 @@ records = [
   "E0710",
   "E0711",
   "E0712",
+  "E0794:custom-os-ui",
   "E0715",
   "E0716:custom-os",
   "E0729",
@@ -218,6 +219,8 @@ records = [
   "E1980",
   "E2030",
   "E2075",
+  "E2810",
+  "E2815",
   "E0761",
   "E0763",
   "E0762",
@@ -501,6 +504,151 @@ records = [
   "E2169",
   "E2170",
   "E2171",
+  "E2172:avcam-ec",
+  "E2173",
+  "E2174",
+  "E2175",
+  "E2176",
+  "E2177",
+  "E2178",
+  "E2179",
+  "E2180",
+  "E2181",
+  "E2182",
+  "E2183",
+  "E2185",
+  "E2186",
+  "E2187",
+  "E2188",
+  "E2189",
+  "E2190",
+  "E2191",
+  "E2192",
+  "E2193",
+  "E2194",
+  "E2195",
+  "E2196",
+  "E2197",
+  "E2198",
+  "E2199",
+  "E2200",
+  "E2201",
+  "E2202",
+  "E2203",
+  "E2204",
+  "E2205",
+  "E2206",
+  "E2207",
+  "E2208",
+  "E2209",
+  "E2210",
+  "E2211",
+  "E2212",
+  "E2213",
+  "E2214",
+  "E2215",
+  "E2216",
+  "E2217",
+  "E2218",
+  "E2219",
+  "E2220",
+  "E2221",
+  "E2222",
+  "E2223",
+  "E2224",
+  "E2226",
+  "E2227",
+  "E2228",
+  "E2229",
+  "E2230",
+  "E2231",
+  "E2232",
+  "E2233",
+  "E2234",
+  "E2235",
+  "E2237",
+  "E2238",
+  "E2239",
+  "E2241",
+  "E2240",
+  "E2242",
+  "E2243",
+  "E2245",
+  "E2246",
+  "E2247",
+  "E2250",
+  "E2252",
+  "E2251",
+  "E2253",
+  "E2254",
+  "E2256",
+  "E2255",
+  "E2260",
+  "E2257",
+  "E2258",
+  "E2259",
+  "E2261",
+  "E2262",
+  "E2264",
+  "E2265",
+  "E2267",
+  "E2269",
+  "E2270",
+  "E2268",
+  "E2271",
+  "E2701",
+  "E2702",
+  "E2703",
+  "E2704",
+  "E2705",
+  "E2711",
+  "E2712",
+  "E2713",
+  "E2715",
+  "E2716",
+  "E2721",
+  "E2722",
+  "E2723",
+  "E2724",
+  "E2725",
+  "E2726",
+  "E2274",
+  "E2275",
+  "E2273",
+  "E2276",
+  "E2277",
+  "E2278",
+  "E2279",
+  "E2280",
+  "E2281",
+  "E2282",
+  "E2283",
+  "E2284",
+  "E2285",
+  "E2286",
+  "E2287",
+  "E2288",
+  "E2289",
+  "E2295",
+  "E2296",
+  "E2297",
+  "E2298",
+  "E2299",
+  "E2300",
+  "E2301",
+  "E2302",
+  "E2303",
+  "E2304",
+  "E2305",
+  "E2306",
+  "E2307",
+  "E2308",
+  "E2309",
+  "E2310",
+  "E0794:ilce-7m3",
+  "E0795:ilce-7m3",
+  "E0796",
+  "E0797",
 ]
 
 [[entity]]
@@ -1612,7 +1760,7 @@ evidence = ["E1872"]
 id = "C210"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
-text = "Offline audit of remaining av-cam.bin (90d515cf...) domain shards (1C, 2A-2F) locates 27 of 39 UNMAPPED tags (documenting 12 unreferenced strings) and separates 398 UNMAPPED MMIO pages into 54 genuine hardware MMIO pages (LOCATED: 2 in 1C, 33 in 2B, 2 in 2C, 4 in 2E, 13 in 2F) and 344 non-MMIO/literal-pool/Thumb-bl.w scanner false positives (kept UNMAPPED)."
+text = "Offline audit of remaining av-cam.bin (90d515cf...) domain shards (1C, 2A-2F) locates 27 of 39 UNMAPPED tags (documenting 12 tags whose references the scan did not resolve) and separates 398 UNMAPPED MMIO pages into 54 genuine hardware MMIO pages (LOCATED: 2 in 1C, 33 in 2B, 2 in 2C, 4 in 2E, 13 in 2F) and 344 non-MMIO/literal-pool/Thumb-bl.w scanner false positives (kept UNMAPPED)."
 evidence = ["E1912", "E1913", "E1914", "E1915"]
 
 [[claim]]
@@ -1721,7 +1869,7 @@ evidence = ["E1964", "E0765"]
 id = "C145"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
-text = "Original YC report windows and initializers distinguish index, validity, table-number and reference-count fields in three record layouts. The replay covers ten formats and 250 bounded cases."
+text = "Original YC report windows and initializers distinguish index, validity, table-number and reference-count fields across ten formats and 250 bounded cases. Reference banks are 64 bytes wide with three validity flags. Target banks are 84 bytes wide with four. Flags are 20 bytes apart within both layouts."
 evidence = ["E1888"]
 
 [[claim]]
@@ -3456,6 +3604,993 @@ status = "verified-offline"
 text = "Two original YC shading routines widen four banks of 32 halfword coefficients. One caps each value at 16383 and the other multiplies it by four and caps it at 65535 before its next call."
 evidence = ["E2171"]
 
+[[claim]]
+id = "C403"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original EC routines decode a seven-row, nine-column coefficient grid into two banks, compute a weighted mean, and blend two values using a widened dividend."
+evidence = ["E2172:avcam-ec"]
+
+[[claim]]
+id = "C404"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original color-grid publisher writes nine center pairs, two lengths, dimensions and a plane value to two records before its first report call."
+evidence = ["E2173"]
+
+[[claim]]
+id = "C405"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original color routines evaluate separate packed curves or adjust a single coefficient using a signed displacement, Q13 gain and saturation to 1 through 65535."
+evidence = ["E2174"]
+
+[[claim]]
+id = "C406"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original packed color operators use opposite strict threshold comparisons for the low and high lanes. These select between Q13 gains or between a gain and endpoint interpolation."
+evidence = ["E2175"]
+
+[[claim]]
+id = "C407"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The EC capture routine reduces nine exposure values to a spread. The original child routines update retained state and interpolate between positive-span endpoints."
+evidence = ["E2176"]
+
+[[claim]]
+id = "C408"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original packed operators evaluate independent color lanes with signed endpoint adjustments or positive Q13 divisors. Native returns verify both lanes and the rounding and saturation rules."
+evidence = ["E2177"]
+
+[[claim]]
+id = "C409"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two FC MakerNote writers select five and thirteen records through the original lookup. Complete returns reproduce all byte stores, source read widths, field order and preserved destination bits."
+evidence = ["E2178"]
+
+[[claim]]
+id = "C410"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original exposure routines average a retained sample history, initialize an eight-halfword adapter window and update a cyclic ten-bit state. Native returns verify the bypass result and both signs of a half-cycle displacement."
+evidence = ["E2179"]
+
+[[claim]]
+id = "C411"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original endpoint operator rounds signed coordinate differences and saturates to a halfword coefficient. A packed coordinator independently selects positive reciprocal-Q13 or endpoint arithmetic for each lane."
+evidence = ["E2180"]
+
+[[claim]]
+id = "C412"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The still-JPEG factor routine uses a supplied height, a preset dimension or a stock aspect ratio. An original quantizer window combines the selected factor and aligned width with the positive compression rate."
+evidence = ["E2181"]
+
+[[claim]]
+id = "C413"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original exposure routine applies a stock exponential factor across all 4,097 admitted coefficient inputs. A second routine returns one for three accepted modes only when the full coefficient word equals one."
+evidence = ["E2182"]
+
+[[claim]]
+id = "C414"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two private constructors from ModuleSplitDecodeCopy prepare strip records with ordered copies and rectangle overlays. Original returns verify each typed metadata store and the final contents of both records."
+evidence = ["E2183"]
+
+[[claim]]
+id = "C416"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original color routines normalize a positive reference or compute two packed coefficients. The coordinator selects endpoint, reciprocal or hybrid arithmetic through an original alternate provider."
+evidence = ["E2185"]
+
+[[claim]]
+id = "C417"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original split-copy helper rounds a nonnegative extent down to a multiple of a positive unit. Its still-image caller supplies 8,188 and 64, producing the 8,128 strip step."
+evidence = ["E2186"]
+
+[[claim]]
+id = "C418"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The color LUT comparator updates a per-stream cache and rewrites all seven adjustment bytes when any differs. Native returns verify the change decision, and three original mode-report formats receive the new and old mode bytes."
+evidence = ["E2187"]
+
+[[claim]]
+id = "C419"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The rotated-copy wrapper executes the original strip preparation and same-class rectangle method. It preserves the first result across the second call."
+evidence = ["E2188"]
+
+[[claim]]
+id = "C420"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original copy method clips each prepared strip to the remaining extent and floors the padded origin before its first rectangle-method handoff."
+evidence = ["E2189"]
+
+[[claim]]
+id = "C421"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The resize method accumulates the binary32 strip position and clips the requested step to the remaining extent. Mode two selects a signed origin adjustment before the rectangle delegate."
+evidence = ["E2190"]
+
+[[claim]]
+id = "C422"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The rotated resize planner scales the usable height, rounds its candidate down to a multiple of 64 or 2 and retries until the remainder exceeds 15. The original alignment helper and planner return on the admitted positive dimensions."
+evidence = ["E2191"]
+
+[[claim]]
+id = "C423"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original rectangle methods produce resize and rotated-resize coordinates for first, intermediate, final and shortened strips. Native returns verify binary32 fractional offsets and the packed output fields."
+evidence = ["E2192"]
+
+[[claim]]
+id = "C424"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The rotated resize method computes its initial origin from orientation and image geometry, clips the first strip and passes the prepared record to the original rectangle method."
+evidence = ["E2193"]
+
+[[claim]]
+id = "C425"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original resize methods compare photographic dimensions against the same eight thresholds and pass their size class to a common provider. The shared method is counted once across three original class tables."
+evidence = ["E2194"]
+
+[[claim]]
+id = "C426"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The resize-and-rotation parent clears two temporary rectangles, executes the original pair geometry and hands off both populated records. The replay distinguishes changed extents, aligned origins and the area threshold."
+evidence = ["E2195"]
+
+[[claim]]
+id = "C427"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A local rotated-picture selector checks six unsigned limits in order. Full original returns verify equality, each short-circuit branch and which later fields are left unread."
+evidence = ["E2196"]
+
+[[claim]]
+id = "C428"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The per-strip updater handles first, intermediate and final heights and fractional positions. The final branch clamps the distance and uses a binary64 bias of 0.999. The enclosing loop reaches its first downstream call with the verified first strip."
+evidence = ["E2197"]
+
+[[claim]]
+id = "C429"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The packed color selector uses either baseline Q8 coefficients or the designated alternate operator. Both lanes and all original child arguments reproduce on the admitted signed-safe inputs."
+evidence = ["E2198"]
+
+[[claim]]
+id = "C430"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original color coefficient clamp compares signed 64-bit pairs and returns the selected value in both output words. Its Q13 caller supplies limits of 1 and 65535."
+evidence = ["E2199"]
+
+[[claim]]
+id = "C431"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The scalar color interpolator defines equal and reversed knots and word-width rounding. The reference ratio takes a local zero path when its denominator is zero."
+evidence = ["E2200"]
+
+[[claim]]
+id = "C432"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock luminance blend treats reversed histogram indices as an empty middle interval. Descending knee coefficients exercise an unsigned slope followed by signed division, and the smoothing accumulator wraps before shifting."
+evidence = ["E2201"]
+
+[[claim]]
+id = "C433"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original rectangle helpers independently return the unsigned remainder and the aligned coordinate below or equal to the input. Exact native returns verify both values across 941 input pairs."
+evidence = ["E2202"]
+
+[[claim]]
+id = "C434"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock color selector separates Q8 multiplication wrap from bias wrap. Direct returns verify both gating bytes, all selector encodings and the alternate and hybrid numerical paths."
+evidence = ["E2203"]
+
+[[claim]]
+id = "C435"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The YDET routine derives three native cumulative-window scores, selects the percentile and the first maximum bin, and publishes both 40-word banks before returning."
+evidence = ["E2204"]
+
+[[claim]]
+id = "C436"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four exposure routines have distinct zero-divisor and zero-weight outcomes. The weighted blend sign-extends the remaining weight before composing the wide dividend."
+evidence = ["E2205"]
+
+[[claim]]
+id = "C437"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original packed coefficient coordinator returns through both selector banks. Equal knots, reversed spans, and wrapped arithmetic are verified for the associated scalar interpolator."
+evidence = ["E2206"]
+
+[[claim]]
+id = "C438"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original frame-distortion parent uses two signed points and an unsigned rectangle in one compound record. Its stock initializer and finalizer preserve the observed field and padding boundaries."
+evidence = ["E2207"]
+
+[[claim]]
+id = "C439"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The measured local rectangle comparison accepts a doubled extent strictly within its percentage band. Equality rejects at either endpoint. Upstream extent selection remains open."
+evidence = ["E2208"]
+
+[[claim]]
+id = "C440"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both original image-noise estimator methods use the same fixed-point numerical core with different input weights. The 16-bit square-root helper was checked for all 65,536 inputs in both rounding modes."
+evidence = ["E2209"]
+
+[[claim]]
+id = "C441"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The typed contrast comparator writes three ordered flags from unsigned measurement comparisons. Complete local return paths and the first unresolved continuation have separate evidence."
+evidence = ["E2210"]
+
+[[claim]]
+id = "C442"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The display-eye calculator measures squared distances from two candidates to a common reference point. A bounded comparison verifies both strict orders and equality."
+evidence = ["E2211"]
+
+[[claim]]
+id = "C443"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The metering-result calculator appends one prepared record to its ten-entry history. Its cursor wraps, its count saturates, and the original append clears the input marker."
+evidence = ["E2212"]
+
+[[claim]]
+id = "C444"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A halfword flag and signed state byte control the final flag of the original contrast autofocus comparator. All local return paths reproduce."
+evidence = ["E2213"]
+
+[[claim]]
+id = "C445"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original lens fit constructs a Bell weight from two endpoint distances. Its sample callback returns a weight determined by distance from center and a slope byte."
+evidence = ["E2214"]
+
+[[claim]]
+id = "C446"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original lens fit initializes its local sample record and updates five coordinate moments and three response moments. A sample with zero weight preserves every field."
+evidence = ["E2215"]
+
+[[claim]]
+id = "C447"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The degree-two fit solves a three-row system for the coefficients. A bounded window in its caller converts the fitted quadratic vertex into the center for the next weighting pass."
+evidence = ["E2216"]
+
+[[claim]]
+id = "C448"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The optical fit eliminates a three-row augmented matrix in place. Each of the 27 ordered binary64 stores per solve matches the original caller's local degree-two contract."
+evidence = ["E2217"]
+
+[[claim]]
+id = "C449"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The recording geometry caller selects a 60-byte row from the original frame bank. Its copy routine writes all 15 words to the destination at offset 0x14."
+evidence = ["E2218"]
+
+[[claim]]
+id = "C450"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A bounded window in the original eye-region result converter calculates four squares from their centers and requested sizes. It reduces the squares at image boundaries."
+evidence = ["E2219"]
+
+[[claim]]
+id = "C451"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original calibration lanes interpolate signed samples, clip the coefficients and pair them with bounded levels. A mode-dependent override copies eight raw calibration bytes."
+evidence = ["E2220"]
+
+[[claim]]
+id = "C452"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original calibration reader selects all 58 normal columns with their own widths, signedness, axis rules, null defaults and optional replacement values."
+evidence = ["E2221"]
+
+[[claim]]
+id = "C453"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The contrast autofocus helper scans three enabled thresholds in order and returns one as soon as an unsigned halfword exceeds the unsigned input limit."
+evidence = ["E2222"]
+
+[[claim]]
+id = "C454"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original eye-region converter constructs a point and averages three coordinate pairs in the stock binary32 operation order."
+evidence = ["E2223"]
+
+[[claim]]
+id = "C455"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The white-balance routine transfers seven halfwords into four coefficient words and three clipping words. Both numeric reports were reproduced in bounded original formatting windows."
+evidence = ["E2224"]
+
+[[claim]]
+id = "C457"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original multidimensional interpolator combines eight or sixteen samples with Q8 fractions. Native returns reproduce both rounding modes over all 58 valid calibration selectors."
+evidence = ["E2226"]
+
+[[claim]]
+id = "C458"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three stock calibration routines transfer five halfwords, eight words and one halfword from separate offsets of the same input record. The five-value transfer fills the gap preserved by E2224."
+evidence = ["E2227"]
+
+[[claim]]
+id = "C459"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The Astra geometry helper uses independent Q10 horizontal and vertical scale ratios to write the four rectangle fields. The replay reproduces exact half ties and zero quantized gains."
+evidence = ["E2228"]
+
+[[claim]]
+id = "C460"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The eye-region score uses a two-point midpoint or three-point centroid. It truncates each squared binary32 offset separately before adding the two integer contributions."
+evidence = ["E2229"]
+
+[[claim]]
+id = "C461"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original mode selects the calibration records consumed by E2227. A paired selector prefers its primary slot, checks the fallback only when needed and returns zero if both are absent."
+evidence = ["E2230"]
+
+[[claim]]
+id = "C462"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "CalcSdevOutSize publishes fourteen output fields and returns success on the tested normal geometry path. The observed thresholds distinguish four width and height outcomes."
+evidence = ["E2231"]
+
+[[claim]]
+id = "C463"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The eye-region converter selects from fifteen orientation labels using two binary32 inputs. A separate original region copy transfers mixed-width fields and preserves padding."
+evidence = ["E2232"]
+
+[[claim]]
+id = "C464"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two calibration selectors prefer the first available slot for the supplied bank. A third uses a fixed slot regardless of the second argument. Both stock extractions reproduced all three native returns."
+evidence = ["E2233"]
+
+[[claim]]
+id = "C465"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The RAW external output checker is the fourth owner of the shared front_eshutter format. Its final comparison uses all four request bytes. The tag retains DECOMPILED because the writer has an unresolved outgoing call."
+evidence = ["E2234"]
+
+[[claim]]
+id = "C466"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original image-size preparation routine aligns the caller's rectangle and derives output size fields from two independent requested dimensions on the verified normal-copy path."
+evidence = ["E2235"]
+
+[[claim]]
+id = "C468"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original photographic geometry helper selects and combines two halfword-derived coordinate pairs and writes both result words on all four supported selectors with the packaged coefficient."
+evidence = ["E2237"]
+
+[[claim]]
+id = "C469"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A white-balance publisher handles two optional private records in order. Direct original returns verify single, paired and aliased destinations, including the scalar stored by each child."
+evidence = ["E2238"]
+
+[[claim]]
+id = "C470"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The optical-fit caller calculates its integer span from an encoded multiplier. A separately entered window converts the second fit coefficients to a signed rounded vertex before its next call."
+evidence = ["E2239"]
+
+[[claim]]
+id = "C472"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The Astra preparation routine completes its paired-input mode using the packaged coefficient. Original execution verifies successful two-record publication and no-fit returns. The enclosing function retains DECOMPILED."
+evidence = ["E2241"]
+
+[[claim]]
+id = "C471"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Thirteen MovieContrastAF class tables share ten threshold methods. The methods compare one or two halfwords with an unsigned limit, select their observation record, and skip the second read when the first comparison succeeds."
+evidence = ["E2240"]
+
+[[claim]]
+id = "C473"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Ten typed MovieContrastAF direction methods use signed measurement words to choose a software result. The replay checks zero fallbacks, signed addition with wrapping, and the distinct unsigned override."
+evidence = ["E2242"]
+
+[[claim]]
+id = "C474"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Thirteen typed direction-mode slots share ten routines that compare the signs of two measurement words. With stable records, zero in either record or matching signs produces one."
+evidence = ["E2243"]
+
+[[claim]]
+id = "C476"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The two parallax preference writers return after storing their local values. Their checkers format the signed drive byte and the full mode word against the request. The drive writer also increments a separate wrapping byte."
+evidence = ["E2245"]
+
+[[claim]]
+id = "C477"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The flash mode writer stores a second numerical preference beside its primary field. With the primary field equal, the second check formats the full saved word and the requested byte. A primary mismatch takes precedence."
+evidence = ["E2246"]
+
+[[claim]]
+id = "C478"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The PantiltAutocapture writer stores its request byte as a word. Its checker compares that full word and prints the original signed-decimal value on a mismatch, including when only the saved high bits differ."
+evidence = ["E2247"]
+
+[[claim]]
+id = "C481"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The eye-selection method expands the rectangle with per-axis padding. Its two callers reach it through the stock class table, then test inclusive containment or compare the low 32 bits of squared distances to a separately stored reference point."
+evidence = ["E2250"]
+
+[[claim]]
+id = "C483"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original writer stores a request byte in the saved word. With marker one the checker compares the full saved word, formats a mismatch and returns quietly on equality. The packaged primary entry has flag zero."
+evidence = ["E2252"]
+
+[[claim]]
+id = "C482"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three movie contrast autofocus methods store a branch result in a halfword and select a direction from signed observation fields. Equality, signed arithmetic and zero fallbacks are verified with the original class tables."
+evidence = ["E2251"]
+
+[[claim]]
+id = "C484"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four split-image copy and resize classes use one size-row selector. It tests decreasing divisors against two minimum dimensions and swaps those bounds for two orientation values."
+evidence = ["E2253"]
+
+[[claim]]
+id = "C485"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original BRC size check returns 12 for an unsigned span up to 1,000. Eight diagnostic formats describe local estimation and retry decisions. The retry path tests the encoded size, status, count and mode before choosing the next quality."
+evidence = ["E2254"]
+
+[[claim]]
+id = "C487"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original panorama clipping coordinator checks two nested rectangles. Stream analysis errors return unchanged. Decode failure selects the verified status format, while success selects a callback whose first argument is the destination word."
+evidence = ["E2256"]
+
+[[claim]]
+id = "C486"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The metering calculator appends a prepared record and reads both history banks through original helpers. Empty records and raw validity markers govern the fields written to the two output records."
+evidence = ["E2255"]
+
+[[claim]]
+id = "C491"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three JPEG wrappers prepare their full input descriptors, translate the supplied status and select the original report. After a successful analysis, the sampling wrapper converts its result word to zero or one."
+evidence = ["E2260"]
+
+[[claim]]
+id = "C488"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three stock routines classify the metering state, test whether either of two words equals two, and initialize the typed metering result. Direct returns and two caller windows verify the decisions and field writes."
+evidence = ["E2257"]
+
+[[claim]]
+id = "C489"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original BRC owner passes the fallback quality through its clamp on the zero-slope path. A separately staged positive-ratio path continues through the original quantizer and clamp up to the next quality handoff."
+evidence = ["E2258"]
+
+[[claim]]
+id = "C490"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original calibration callback selects two independent record banks by mode. One transfer widens 35 halfwords into words and sets the ready byte. The other widens 12 halfwords into a separate destination."
+evidence = ["E2259"]
+
+[[claim]]
+id = "C492"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The still-image caller derives horizontal and vertical units, checks rectangle containment and can retry its per-axis alignment using alternate rounding."
+evidence = ["E2261"]
+
+[[claim]]
+id = "C493"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YC caller selects among five results using its mode gates and unsigned ISO thresholds. The tested profile-three condition runs through its original return. The caller handoff stops before later publication."
+evidence = ["E2262"]
+
+[[claim]]
+id = "C495"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The calibration callback selects each populated bank in order. The third transfer widens twelve halfwords and packs forty-six pairs into the destination."
+evidence = ["E2264"]
+
+[[claim]]
+id = "C496"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The still-image preparation path rounds a size down to a positive block unit and publishes two words in a twelve-byte indexed record."
+evidence = ["E2265"]
+
+[[claim]]
+id = "C498"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The spatial geometry calculation selects a count and a fixed-point ratio for each axis of an image. Its local ratio helper chooses whole-unit or fractional precision."
+evidence = ["E2267"]
+
+[[claim]]
+id = "C500"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The paired-axis adapter checks the two axes in order. Its finalizer calculates endpoint and exponent fields, and a separate rectangle predicate compares five coordinates with inclusive bounds."
+evidence = ["E2269"]
+
+[[claim]]
+id = "C501"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The panorama calculation rounds coordinates down to a unit, narrows the result to a halfword, and prepares residual extents on two axes."
+evidence = ["E2270"]
+
+[[claim]]
+id = "C499"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three panorama callback tags use the original formatter for nonzero statuses and return quietly on zero. The formatter writes the full 32-bit result in eight lowercase hexadecimal digits."
+evidence = ["E2268"]
+
+[[claim]]
+id = "C502"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two EXIF trailer writers traverse populated private face records and emit the verified fields for type zero. Four local helpers preserve the list sentinel and advance the cursor."
+evidence = ["E2271"]
+
+[[claim]]
+id = "C1201"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original-code replays cover the whole tag code of three single-format av-cam tags. Sysv: a gate byte selects start and end u64 samples, and the unsigned 64-bit difference replaces the running maximum at 0x640b9248 only when larger before the format call. CCNR: function 0x636b8b9c calls the format stub first, then makes 16 or 17 calls to 0x636c8f34 (the 17th when object byte +0x28b is nonzero), where three or four calls to 0x636b5b54 supply the r3 of the last three or four, makes four trailing calls, and returns 0. cmp_fill: helper 0x638b9fb0 selects one of two callees on r3 == 5, passes a nonzero result with the format to 0x638bb910, and returns the result unchanged; E2055 already grades cmp_fill DECOMPILED, and this replay adds both selector outcomes, the fifth-argument load at 0x638b9fb6 and the return of a nonzero result after the format call. Non-logger callees are faked returns, so Sysv and CCNR are DECOMPILED."
+evidence = ["E2701"]
+
+[[claim]]
+id = "C1202"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The seqSRotateCallBack, seqStitchCallBack and seqClippingDecCallback callbacks at 0x638bcaa4, 0x638bcad4 and 0x638bcb04 store r0 (and r1 for the last two) as words, call the sns_ctx wrapper and discard its result, then call set_flg(0xe, 0x04000000 / 0x08000000 / 0x02000000). A nonzero set_flg result is passed to the logger 0x638bb910 with the tag's ercd format. The rotate and stitch callbacks return 0; the clipping callback returns 0 on a zero result and tail-branches to the logger otherwise. A 36-case Unicorn replay executes every callback instruction through the original wrapper code, with the liro services and, for rotate and stitch, the logger as faked AAPCS returns. Beyond E2001, which replayed the caller-side pointer setup and the saved-result consumers, this adds one continuous entry-to-return run through the wrapper code and four further PIC sites that build the entry pointers. The branch tests a constructed set_flg result, so the three tags are DECOMPILED."
+evidence = ["E2702", "E1809", "E1916", "E2001"]
+
+[[claim]]
+id = "C1203"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three diagnostic tags now have every path of their own original code replayed. The MemAreaMSDebug_YC and MemAreaMSDebug_MiniRAW print functions and the two CODEC_DIAG wrappers ran every instruction in 36 bounded cases. Their other callees were faked AAPCS returns, so the tags are DECOMPILED, not SPEC_READY."
+evidence = ["E2703"]
+
+[[claim]]
+id = "C1204"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The VEF-BUG format 0x63ee6077 has 25 load sites, one in each of 11 VEF::MsgAccessor and 14 VEF::MsgIterator methods (0x63743480..0x63743d0b), each referenced only by one vtable slot found by whole-image scans. Each method reports the halfwords at record +0x20/+0x22 through the original getters and logger only when the byte at 0x6445da25 is nonzero. Some methods also require a state word (exactly 1, or 1 or 3 for 0x63743548) or a zero pointer at object +8, and each passes its own line and constant. 492 bounded cases run all 25 sites as original code with no synthesized return, but the tag stays DECOMPILED because one path of 0x63743840 calls a VEF::WaitQueue method that is not replayed. The VEF-NOF method 0x637421f0 (slot 4 of VEF::SystemCmdNotfound) calls argument-object slots +0x1c, +0x20 and +0x18, logs the three results, calls slot +0x14 and returns 0; 6 cases with fixture callees for the argument object cover its single path (DECOMPILED)."
+evidence = ["E2704", "E1911"]
+
+[[claim]]
+id = "C1205"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original GetRelKeyGroup helper returns 1 for types 1 and 5 and 0 for types 0, 2, 3 and 4. Larger types reach its diagnostic and then return 1, replayed only through a faked logger return, so the tag is DECOMPILED. The DetectPowerOffFactor and FallDetectionMode checkers, DECOMPILED by E1947, are also run from their true entries through the getter call and the executed tails: they compare a full-width context word with a request byte only when the marker is exactly one, and both packaged rows carry marker zero. 386 bounded runs match."
+evidence = ["E2705", "E1947"]
+
+[[claim]]
+id = "C1211"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three short tag routines run from their entries in 58 bounded replays. The Acquire and DrvSgc0Start print gates, getters, cached-word update and dispatch calls reached on every path run as original code, the code after each call also in cases without a faked return, so both are SPEC_READY. The ABB routine runs up to the unreplayed callee 0x63d65a0e and stays DECOMPILED."
+evidence = ["E2711"]
+
+[[claim]]
+id = "C1212"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three av-cam residue tags have every instruction of their own code replayed as original code with no synthesized callee return: the IMLDMACAPI three-channel handler lookup and setter at 0x639c7e2c/0x639c7e88, the ENCSTATE_I state-change wrapper at 0x639ca99c, and the SDF EXEC logger at 0x636cb64c. The logger 0x63d5ad58 runs through its suppression branch with the byte at singleton+0x1908 set as constructed state (the E0776 method); its printing path remains open."
+evidence = ["E2712", "E1933"]
+
+[[claim]]
+id = "C1213"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original replays of three short av-cam tag functions execute every instruction of each function. SCALAR_INFRA-NOF, entered at 0x63a8c054 through a code-pointer table, calls three slots of its object's own table, passes their results to the stub logger, calls a fourth slot and returns 0. SetRswConfigExecGard (0x639e9150) returns 0 for an unsigned record word up to 2 and otherwise returns 0x1001 after an optional caller callback, two firmware calls and the logger. SetDfmAVIO (0x635ecc3c) compares a u16 field with a full 32-bit value and logs, calls and stores it on mismatch. All three stay DECOMPILED because their callbacks or firmware callees are faked returns."
+evidence = ["E2713"]
+
+[[claim]]
+id = "C1215"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Sixteen bounded original-code runs cover the branch-free [SYSTEM] getime/cetime console handlers (four exec-time field pairs logged, eight field words cleared) and the RecLevel srl handler (signed argc test, low-byte level, message {0x118, level} to an indirect callee, return 0). SYSTEM is SPEC_READY: with the getter guard set, every handler instruction runs as original code with nothing faked; the one faked return is inside the getter's first-call singleton construction. RecLevel is DECOMPILED: its return code runs only after a faked return of the table callee 0x63d65016."
+evidence = ["E2715", "E1830", "E1913"]
+
+[[claim]]
+id = "C1216"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ENCHANDLER function 0x639b58fc passes four diagnostic records and then tail-branches to 0x639d2fd0 with three zero-extended bytes. The replay executes all 75 instructions as original code, with the logger 0x63d5ad58 run through its suppression branch (SPEC_READY). The two SENSER functions 0x639def54 and 0x639def98 call a runtime service through a table pointer that the file does not resolve and tail-branch to the error format on a nonzero return. Every instruction is replayed, but with a supplied service return and a faked banner-logger return, so the tag moves to DECOMPILED."
+evidence = ["E2716"]
+
+[[claim]]
+id = "C1221"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The DECSTATE_I no-transition and state-change reports and the AVC_DEC_TASK channel-unset routine run as original code through the logger's own suppression branch in 6,308 replays. DECSTATE_I is complete; the AVC_DEC_TASK nonzero-channel path stops at a store to address 4."
+evidence = ["E2721"]
+
+[[claim]]
+id = "C1222"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "39 bounded original-code runs grade three shard 9R tags. PK is SPEC_READY: the three payload-keeper Get methods copy 0x14 bytes when the valid byte is set and otherwise print through the original packaged printer, with no synthesized return. MCSENS and MSGIF stay DECOMPILED: the NULL-check record functions run completely, but the callback register/unregister result comes from an OS-dispatch callee and its ok/err selection was replayed only with supplied returns."
+evidence = ["E2722"]
+
+[[claim]]
+id = "C1223"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original ZDL null guards, the ZNR selector and ring routines, and the SET_DIAG_MODE byte and halfword stores replay as native code to their first unreplayed callee; the ZNR selector runs completely. Each tag is graded DECOMPILED."
+evidence = ["E2723"]
+
+[[claim]]
+id = "C1224"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original code of the srotate and stitch SA start callbacks runs from entry in 522 cases, plus 10 continuation cases, to the report helper 0x638bb910 or the registered callback entry. The srotate code map and seven-entry table and the stitch byte forwarding are replayed. Code after a callback return or after a report return is not synthesized, so both tags stay DECOMPILED."
+evidence = ["E2724"]
+
+[[claim]]
+id = "C1225"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original replays of two tagged av-cam diagnostic windows (panorama clipping decode 0x638bd480 and the two RAW decompression dumps in 0x638dd294) identify their gates and the exact report arguments. Native callee results before each report are staged, so seq_panoramaClippingDecode and MemAreaMSDebug_RAW are DECOMPILED, not SPEC_READY."
+evidence = ["E2725"]
+
+[[claim]]
+id = "C1226"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The one BLSeq string (0x63f0132e) is referenced only from the timeout report in the 168-byte av-cam dispatcher 0x63855504, by a whole-image scan of data words, LDR-literal+ADD pc pairs and MOVW encodings. The dispatcher is virtual slot +8 of the BLSequencerState_Focus vtable 0x644fc540 (typeinfo 0x64538ef0). Its first instruction computes the selector r3 = r2 - 6 for TBB 0x63855510: r2 < 6 or r2 > 15 and r2 = 7/11/13 tail-call 0x63d12062, r2 = 15 calls the logger 0x6393ff0c with r1 = 0x3a9, and the other cases test object fields +8, +0xc, +0x47, +0x49, +0x4b, +0x4c and +0x59 before returning or tail-calling 0x63855454, 0x63d1204a, 0x638553d4 or (after storing 1 to +0x5a) 0x63855380. A 6,048-case replay from the true entry runs every path as original code without a synthesized return. Which code calls the vtable slot and the meaning of the fields are not established."
+evidence = ["E2726"]
+
+[[claim]]
+id = "C505"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The color initializer links local calibration records and writes fixed-point unity, scaled coefficient bytes and seven source coefficients."
+evidence = ["E2274"]
+
+[[claim]]
+id = "C506"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original still-image caller computes block sizes and selects the local arguments for its next operation."
+evidence = ["E2275"]
+
+[[claim]]
+id = "C504"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original EXIF writers rescale populated type-two rectangles and serialize their four coordinates in the measured order. The photographic cursor helper advances to the next entry."
+evidence = ["E2273"]
+
+[[claim]]
+id = "C507"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The optical-fit initializer chooses the stock accessor and prepares two matching sample buffers. Each original append stores a signed coordinate and the binary64 reciprocal of a positive measurement."
+evidence = ["E2276"]
+
+[[claim]]
+id = "C508"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original fitted vertex changes the sample weights for a second optical fit. Both native passes run on coordinate and response buffers prepared by original code, and publish three independently checked coefficients."
+evidence = ["E2277"]
+
+[[claim]]
+id = "C509"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The optical result writer checks all five destinations before publishing five halfwords. Caller windows associate the result fields with the early and fitted-vertex paths."
+evidence = ["E2278"]
+
+[[claim]]
+id = "C510"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock fit reads signed coordinates and binary64 responses at strides four and eight through the selector-zero sample headers."
+evidence = ["E2279"]
+
+[[claim]]
+id = "C511"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The packed color interpolator independently resolves each 16-bit lane, including equal and reversed endpoints, extrapolation, round control and wrapped arithmetic."
+evidence = ["E2280"]
+
+[[claim]]
+id = "C512"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The two uppercase ASTRA reports independently select a crop value or the processing-flow label. The stock formatter reproduces both complete strings on the a6400."
+evidence = ["E2281"]
+
+[[claim]]
+id = "C513"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The still-image record checks two file-format values and the MakerNote pointer before selecting preparation, a report operand, or a direct bypass."
+evidence = ["E2282"]
+
+[[claim]]
+id = "C514"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original weighted white-balance averages use distinct stock sample rows. A four-slot history update consumes their packed lanes."
+evidence = ["E2283"]
+
+[[claim]]
+id = "C515"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original YC aperture adjustment selects two calibration banks and adjusts paired image parameters with byte addition or floor-at-zero subtraction."
+evidence = ["E2284"]
+
+[[claim]]
+id = "C516"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original audio output code prepares eight timing operands, including the 64-bit sample position and its difference from a 32-bit base. Separate windows verify the limit test and counter update."
+evidence = ["E2285"]
+
+[[claim]]
+id = "C517"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original FRC routines reset eight history slots or choose the first photo record matching an exact selector or a nonzero status byte."
+evidence = ["E2286"]
+
+[[claim]]
+id = "C518"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two color calibration paths feed signed halfwords into a four-entry Q16 history. Native caller windows reproduce signed rounding and consumption."
+evidence = ["E2287"]
+
+[[claim]]
+id = "C519"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The CAP coring helper adjusts two halfwords with fixed offsets and interpolated curves. The original caller and private fixtures identify its optional final reduction."
+evidence = ["E2288"]
+
+[[claim]]
+id = "C520"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The native background-music path forms a 64-bit timestamp from whole periods and a phase table. The following sample conversion shifts that timestamp and divides by 15."
+evidence = ["E2289"]
+
+[[claim]]
+id = "C526"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original exposure functions compute thresholded gain, a bounded weight, a reference-relative code and three bias-adjusted output values."
+evidence = ["E2295"]
+
+[[claim]]
+id = "C527"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The scalar CalcCoring route computes both output triples and applies its ordered clamps. Two other mode families stop at their actual call boundaries."
+evidence = ["E2296"]
+
+[[claim]]
+id = "C528"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three local background-music routines convert a sample count to its byte length, describe up to two spans in an initialized ring and advance the sample cursor."
+evidence = ["E2297"]
+
+[[claim]]
+id = "C529"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both original media label callers pass the full numeric input and stock name pointer into their argument frames. The replay stops before formatting."
+evidence = ["E2298"]
+
+[[claim]]
+id = "C530"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The two original pair routines select interpolation or default shading values. Their verified routes use different ratio widths and include a direct high-column publication path."
+evidence = ["E2299"]
+
+[[claim]]
+id = "C531"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original shading-center routines read the same dimensions through byte and halfword ratio layouts, apply signed scaling and emit paired coordinates."
+evidence = ["E2300"]
+
+[[claim]]
+id = "C532"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "ShapeQsrfShd selects and scales four signed shading coefficients and writes a fifth unscaled halfword for each of four ordinary color selections."
+evidence = ["E2301"]
+
+[[claim]]
+id = "C533"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original eight-pair writer visits sixteen shading columns in order and conditionally copies sixteen raw calibration halfwords over the results."
+evidence = ["E2302"]
+
+[[claim]]
+id = "C534"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original shading-rate writer selects one of two four-lane orders or publishes high columns directly. Raw calibration replaces both eight-halfword banks in physical order."
+evidence = ["E2303"]
+
+[[claim]]
+id = "C535"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original shading-center callers use distinct coordinate caps and zero-denominator rules. Only the CamHead route mirrors the corrected coordinates on the paired flag path."
+evidence = ["E2304"]
+
+[[claim]]
+id = "C536"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original assemblers lay out four colors of shading-center values. The Leo layouts preserve different auxiliary halfwords when the first two banks are overwritten."
+evidence = ["E2305"]
+
+[[claim]]
+id = "C537"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The three- and four-output variants construct distinct horizontal bases. The fourth Leo output records negative secondary displacement in quarter units through the last admitted excess of 4095."
+evidence = ["E2306"]
+
+[[claim]]
+id = "C538"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original exposure-curve routine combines calibrated gain limits with the requested code. A suppression flag preserves the two output records while the arithmetic still runs."
+evidence = ["E2307"]
+
+[[claim]]
+id = "C539"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A stock raw-capture routine selects one of two reference paths at exposure code 5607 and writes a scale-normalized unsigned quotient."
+evidence = ["E2308"]
+
+[[claim]]
+id = "C540"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Eight documented selector values select a lane of exposure coefficients. The stock weights produce a weighted value and the fixed-selector adapter copies the unweighted result to both output fields."
+evidence = ["E2309"]
+
+[[claim]]
+id = "C541"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The color-matrix preparation copies nine matrix halfwords and computes three capped reciprocal gains. Selector one replaces the computed gains and their three input values with fixed values."
+evidence = ["E2310"]
+
 [[frontier]]
 id = "F01"
 title = "Stock playback, still capture and remaining controls in QEMU"
@@ -3475,7 +4610,7 @@ evidence = ["E0647"]
 id = "qemu.a7m3-boot"
 kind = "process"
 name = "ILCE-7M3 4.04 packaged boot on sony-a7m3"
-aliases = ["sony-a7m3", "pcie-linkup", "fe-dmac-poll", "dfe-ddr-ready", "pollingWait_Denali_0E8", "pollingWait_DdyPhy_F20", "0xFC01D000", "OFF_BY_KEY", "0x034323A4", "0x63770DF0", "rear-controls", "/proc/udm/input"]
+aliases = ["sony-a7m3", "pcie-linkup", "fe-dmac-poll", "dfe-ddr-ready", "pollingWait_Denali_0E8", "pollingWait_DdyPhy_F20", "0xFC01D000", "OFF_BY_KEY", "0x034323A4", "0x63770DF0", "rear-controls", "/proc/udm/input", "first-boot wizard", "dfe-ddr-lp", "pollingWait_Denali_060", "imager-thermistor", "GetImagerTemperature", "IDT_CAM", "0x20152000", "CS0/1 combination not found", "dfe-dram-mr8", "ERR_DMM_RET_CODE", "0x646EE9C4", "idt-reg-readback", "0xF30317C4", "0x637C6B6E", "liro-kliro_80", "VPH channel 51", "Backup.bak", "BACKUP_PICK_NEWER", "Data_check", "backup_suspend", "UDIF: suspend start: hdmi", "cxd90045-f292"]
 summary = "Packaged ILCE-7M3 4.04 boot on the sony-a7m3 machine: opt-in PCIe link-up/root port/card reader, the av-cam DFE DDR3 polling stall and the opt-in polled FE-DMAC and DDR ready models."
 
 [[claim]]
@@ -3541,6 +4676,44 @@ evidence = ["E0793"]
 [[claim]]
 id = "C921"
 entities = ["qemu.a7m3-boot"]
-status = "open"
+status = "retracted"
 text = "The first-boot wizard after the Language screen (privacy notice, area, date and time) has not been completed in QEMU, so the a7 III shooting screen and its live-view (YUV) path are not yet reached."
 evidence = ["E0793"]
+superseded_by = "C922"
+note = "E0794: HMP sendkey completes the stock wizard to the P shooting screen in 6/6 boots."
+
+[[claim]]
+id = "C922"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "With the powered a7 III frames and REAR_CONTROLS=1, HMP sendkey completes the stock first-boot wizard (Language, Privacy Notice, Set Area/Date/Time, Area Setting, Date/Time Setup and editor, a PlayMemories screen, a 'latest software version' notice reading Ver. 0.00) to the shooting screen (P, NO CARD, SteadyShot OFF) in 6/6 boots; left/right, MENU (opens Quality/Image Size1) and PLAY ('No memory card inserted. Slot 1') work, a 1 s hold auto-repeats on value screens, and settings do not persist across boots (fresh overlay). VPH channel 51 (YUV) stays unprogrammed on the shooting screen."
+evidence = ["E0794:ilce-7m3"]
+
+[[claim]]
+id = "C923"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "Three ILCE-7M3 shooting-screen LOGB errors are traced and removed by opt-in contracts: pollingWait_Denali_060 (0x637A68C4) waits for Denali +0x060 bits 21:16 = 0x24 after command 0x066 (or 0x33 after 0x16E), answered by dfe-ddr-lp; IDT Init NG at 0x20152000 is the missing sabin/idt_cam.bin, byte-identical to the a6400 file (d21e2c0b), now admitted by run.sh IDT_CAM for the 4.04 av-cam/kernel; Error : GetImagerTemperature is C_Imager vtable +0x9C (0x635C9F30) dividing by zero when its NTC on ADC unit 0 channel 1 reads full scale (3.1 V, 4.7k, 10k at 25 C, beta 3380), answered by imager-thermistor (696 = 25.0 C, assumed operating point). With these and the a6400 F01 options the YUV layer still never starts (run36-run41, one run each)."
+evidence = ["E0795:ilce-7m3"]
+
+[[claim]]
+id = "C924"
+entities = ["qemu.a7m3-boot"]
+status = "open"
+text = "The ILCE-7M3 DFE DRAM part is not known: av-cam 0x637A73B4 reads LPDDR MR8 (Denali +0x080 = 0x1000800 CS0 / 0x1010800 CS1, data +0x084) and 0x637A7234 MR5 (0x1000500), matches them against a 14-entry table at 0x63E14E04 and otherwise logs 'CS0/1 combination not found'; the rank count is detected by PHY training (2, falling back to 1). The firmware's compiled defaults equal table entry 7 (CS0 = CS1 = 0x1F, 8 Gb LPDDR3, word 0x301); with that MR8 assumed (opt-in dfe-dram-mr8) the check passes and the frame sequence loops on 'AllocNew: ERR_DMM_RET_CODE -1, 0xe0b00' / 'Can't get sds face mem' / FATAL ImageParam_Sync.cpp:203, a loop also seen without it; the YUV layer stays off."
+evidence = ["E0795:ilce-7m3"]
+note = "E0796: the frame loop follows the liro-kliro_80 fault at 0x637C6B6E and is gone with idt-reg-readback; the live view starts with or without the assumed MR8."
+
+[[claim]]
+id = "C925"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "On the ILCE-7M3 shooting screen the av-cam task liro-kliro_80 faults at 0x637C6B6E (NULL read at 0xB0) because 0x637C6B00 converts the RCRAW/IDT word 0xF30317C4 (load at 0x63B3EB4E, liro service +0x304) and the 0xF3030000 page rule from the ILCE-6400 boot answers 0 for this write-only word (7/7 faults, YUV layer never on). With opt-in idt-reg-readback (assumed read/write register file; written ZERO words read back, av-cam writes 0x16796000 as on the a6400) the fault, the ERR_DMM 0xe0b00 / FATAL ImageParam_Sync loop and the VD_Post timeouts are gone and the firmware programs VPH channel 51 with DMM extents 0x38/0x39 (0x14E90000/0x14FBC000, root 0005), scanning out the synthetic liveview-source bars under the stock shooting OSD in 4/4 boots, also without dfe-dram-mr8; the chart does not qualify the sensor."
+evidence = ["E0796"]
+
+[[claim]]
+id = "C926"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "The ILCE-7M3 first-boot wizard's settings do not persist across QEMU boots: backup.ko saves only an early /setting/Backup.bak (save count 1) and the wizard's further changes (18 units) stay in RAM, so a reboot on the kept eMMC with that .bak preloaded (BACKUP_PICK_NEWER, backup.ko Data_check rule: valid cookie 0xAAAAAAAA at +0x04, higher count at +0x2C wins, tie to .bak) still shows the Language menu. The saves that would write them are backup_suspend/backup_shutdown; the power lever reaches only ActionSendPowerOffOk, and a declared console 'echo warm > /sys/power/state' stalls at 'UDIF: suspend start: hdmi' (hdmi_task_suspend waits on queue 0x00910040) before backup.ko runs. A QEMU snapshot of the shooting screen resumes it with live view in 8 s once the rule windows' words and idt-reg-readback flags are part of the vmstate (without them the 0x637C6B6E fault returned after loadvm)."
+evidence = ["E0797"]

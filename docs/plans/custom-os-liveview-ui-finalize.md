@@ -1,6 +1,9 @@
 # Finalized plan — Full Custom OS with LiveView + animated UI on the ILCE-6400
 
 Status: active implementation plan (2026-11-22). Follows E0685 and the last four camera runs.
+2026-11-29: handshake contract, console stall, SIGUSR1 race, SRAM plane window and layout paths are
+fixed; QEMU Phase A is PASS and Phase B OK on one build, and the camera flash/handover ran cleanly
+(E0794). Only the operator's panel-visibility observation remains.
 
 ## Evidence base
 
@@ -47,17 +50,40 @@ Status: active implementation plan (2026-11-22). Follows E0685 and the last four
    Sony's UI is visible, so the plan's "clear the mute bits" assumption is refuted; the gate records
    the value and only rejects the two top bits. The steady-magenta bridge probe (`--magenta`,
    `custom_os.magenta=1`) now decides whether `ch53` is composed at all once av-cam owns the panel.
+8. **Early handshake + console flood stalls the UI [C].** Publishing `cam_ready` before the replay
+   means `hybrid_gui` starts while `imlaunch` writes thousands of replay lines to the same serial
+   console. A blocking `printf("[HYBRID_GUI_READY] …")` then stopped the render loop (measured:
+   VPH line printed, no ready marker, no frame). `stdout` is now non-blocking and the ready marker
+   is written to the non-blocking kmsg pipe first (E0794).
+9. **Layout drift broke the plan's tools [C].** The 2026-11-28 move to `emulators/qemu-a6400` left
+   `build_full_initrd.py` and both QEMU runners pointing at `qemu-a6400/`; they now resolve the new
+   path with a legacy fallback (E0794).
+10. **The 0xFE000000 window regressed to 1 MiB [C].** The guest programs two 0xA0480-byte Y8 planes
+    at `0xFE060000`/`0xFE16A400`, but the repo overlay's `CXD90045_SRAM_SIZE` was back to `1 MiB`
+    (E0712 had set `0x220000`). The second plane's DMA writes went to unassigned memory, so
+    `ch51=fe16a400` composed zeros while `fe060000` showed bars. Restored to `0x220000`; probe
+    receipts show both planes backed (`artifacts/tests/probe-vph-liveview-3` vs `-4`).
+11. **SIGUSR1 handler installed after the kicker fork [C].** The kicker signals the parent on the
+    first ch53 arm edge, which can arrive between `fork()` and `signal(SIGUSR1, …)`; the default
+    action then kills `hybrid_gui` right after its VPH line (no `[HYBRID_GUI_READY]`, zero OSD
+    buffers). Handlers are now installed before any fork.
 
 ## Work items (dependency chain W1 → W2 → W3)
 
 ### W1 — handshake flag (`custom_os/hybrid/ui_bridge_shm.h`, `custom_os/launcher/imlaunch.c`)
 
 - Add `volatile uint32_t cam_ready;` after `cam_seq`; reset it in `ui_attach()`.
-- Make `run_replay()` return its problem count and use `run_vdf_unmute()`'s return value.
-- Publish only when both are clean: write `cam_ready = 1`, create `/tmp_bt/cam_ready` (content `1`),
-  print `IML cam_ready 1`, and write it through kmsg with a `<1>` priority (`/dev/kmsg`, else
-  `mknod /tmp_bt/dev/kmsg c 1 11`). Otherwise log `IML cam_ready 0 (replay=<n> vdf=<rc>)` and leave
-  the flag absent, so both waiters fail closed on a broken replay.
+- Make `run_replay()` return its problem count and keep `run_vdf_unmute()`'s return value; both are
+  reported in `IML replay_status problems=<n> vdf=<rc>`.
+- Publish at the display-ready point, i.e. right after LIRO/act/dmmrule and **before** the replay:
+  write `cam_ready = 1`, create `/tmp_bt/cam_ready` (content `1`), print `IML cam_ready 1 …`, and
+  write it through kmsg with a `<1>` priority (`/dev/kmsg`, else `mknod /tmp_bt/dev/kmsg c 1 11`).
+- Why early (resolves root cause 6 against the first draft of this item): the replay's event waits
+  measured 10 s to >190 s on the camera, so a replay/`vdf` wait starves the UI and a 50 s init wait.
+  The kicker re-asserts `ch53` every millisecond while the replay runs. Replay and VDF correctness
+  remain separate gate items, so a broken replay still fails the gate even though the panel is
+  driven; a launcher that never reaches the display-ready point leaves the flag absent and both
+  waiters fail closed.
 - The flag file is what the init script waits on; the console/kmsg copies keep the marker visible
   in `serial.log` and in the camera klog ring.
 
@@ -68,7 +94,11 @@ Status: active implementation plan (2026-11-22). Follows E0685 and the last four
   (`mem` `c 1 1`, `stream` `c 249 7`, `kmsg` `c 1 11`, `stream2` `c 249 8`, `uipc` `c 251 0`).
   `O_SYNC` is requested on both devices; the device is selected by the `--stream` / `--osd` flag.
 - Single `vph_program(v, osd_pa, yuv_live)` writing `0x028`, `0x404=0`, `0x1320/0x1324/0x132C/0x1348`,
-  `0x140 &= ~0x30000000`, `0x144 = (yuv_live ? 3 : 2)`.
+  `0x144` (OSD enable) and leaving `0x140` bits 28-29 untouched (they are normal panel-stage
+  status, see root cause 7; the code does not clear them, E0685).
+- Non-blocking console: `stdout` is set `O_NONBLOCK` at startup and the ready marker goes through
+  the existing non-blocking kmsg pipe first. Without this the early handshake lets the replay's
+  console flood stall `printf` before `[HYBRID_GUI_READY]` (measured, E0794).
 - `vph_kick(v)`: `if (!(ctrl & 1)) ctrl = (ctrl & ~6u) | 3u`.
 - Kicker child: every 1 ms `vph_kick`; every 500 ms re-assert `vph_program` and log the observed
   `ch53` base, so an `av-cam`/ObjRenderer takeover is both repaired and visible in klog.
@@ -88,8 +118,10 @@ Status: active implementation plan (2026-11-22). Follows E0685 and the last four
   keeps `/tmp_bt/iml.log`.
 - OSD device: `--osd` only when `custom_os.qemu=1` is on the cmdline; `--stream` otherwise. The
   camera therefore never touches DRAM `/dev/mem` for the OSD.
-- Wait (bounded 50 s) for the flag file `/tmp_bt/cam_ready` before `hybrid_gui --bridge …` in both
-  branches; on timeout log `[CUSTOM_OS_SH] cam_ready timeout` and do **not** start the UI.
+- Wait (bounded 180 s in `wait_cam_ready`) for the flag file `/tmp_bt/cam_ready` before
+  `hybrid_gui --bridge …` in both branches; on timeout log `[CUSTOM_OS_SH] cam_ready timeout` and
+  do **not** start the UI. The bound is generous because the handshake is published at the
+  display-ready point; it no longer waits for the replay.
 
 ### W4 — verification
 
@@ -108,50 +140,83 @@ Status: active implementation plan (2026-11-22). Follows E0685 and the last four
    `--bridge --stream --vph-kick` (telemetry live), then the full-OS `deadman=90` handover with the
    same binaries into `artifacts/tests/camera-fullos-ui-2`.
 
-## Results (2026-11-23)
+## Results
 
-- **Build `artifacts/tests/custom-os-build-26`** — Werror clean, GLIBC ≤ 2.11, no VFP/NEON;
-  `hybrid_gui 0dff3fdc…`, `imlaunch 42efcd8a…`, `mwftap.so 43f33830…`, `wifi_up.sh 1b1e5663…`;
-  initrd `custom-full-initrd.ext2.gz` 1,077,183 B, `sha256 186c4c7f…` (newer than `imlaunch`).
-- **Phase A `artifacts/tests/qemu-custom-kernel-verify-16` — PASS** (67.2 s): all eight items
-  true, including `cam_ready`, `vph` and `ui`; `[HYBRID_VPH] … ch53_pa=0x23a80000 …
-  0x144=01000233`; no fault, no `Exception>`.
-- **Phase B `artifacts/tests/qemu-ramboot-custom-full-7/custom_kernel_full` — OK** (441 s,
-  `hybrid_ready=True`, `watchdog_quiet=True`, zero guard failures): all eight items true;
-  the kicker log (`kicks=4928 repairs=9`, `ch53 ctrl=00000003 addr=23a80000`) is direct evidence
-  that something re-pointed the OSD nine times and the descriptor re-assert repaired it.
-- **Camera bundle `artifacts/custom-kernel-fullos-loader-v1`** regenerated from that initrd:
-  `initrd=0x00700000,0x0010707f` (1,077,183 B), manifest FNV `53de192c`, cmdline `8eee34b3`
-  with `custom_os.qemu=1 custom_os.osd=stream`.
-- **Camera run — blocked on enumeration**: `camera_debugger --transport extcmd ping` returns
-  `Expected one existing MSC/MTP camera; found 0`. Nothing was pushed and no mode switch attempted.
-- **Unittests** (`artifacts/tests/unittest-ui-1/log.txt`): 2577 tests, 2 failures, both known local
-  ones; no `_ctypes` import errors (the 152 import errors reported by the external review are not
-  reproducible in this venv). `knowledge_map check` → OK.
+### 2026-11-29 (current)
 
-## Remaining step (manual prerequisite)
+Receipt: [E0794](../evidence/0794-custom-os-ui-handshake-console-stall-and-layout-paths.md).
 
-The only unfinished item is the on-camera confirmation. It requires the ILCE-6400 to be powered on,
-awake, set to MSC and attached to a direct host port; then:
+- **Build `artifacts/tests/custom-os-build-69`** — `build_wsl.sh` Werror clean, GLIBC ≤ 2.11, no
+  VFP/NEON; `hybrid_gui 6d4689d5…`, `imlaunch 2b1b84c0…`, `tcp_debugd a6363194…`,
+  `mwftap.so 43f33830…`, `dwftap.so 849d12cd…`, `wifi_up.sh 1b1e5663…`; initrd
+  `custom-full-initrd.ext2.gz` 1,082,132 B, `sha256 87ec5035…` (newer than `imlaunch`).
+  Full list in `artifacts/tests/custom-os-build-69/sha256.txt`.
+- **Phase A `artifacts/tests/qemu-custom-kernel-verify-20261129-h` — PASS** (61.7 s): all eight
+  items true. `cam_ready` marker present; `vph` `en144=01000233`, `ch51 addr=fe16a400` with both
+  bases seen, `ch53 addr=23a80000`; `ui` `hybrid_gui_ready=true`, three key events, bars
+  `168,168,143,143,105,105,80,80`, contrast 88, accent 1183 px, OSD `alpha_f_words=11410`; HDMI
+  negative control rejected; `f30a_fill` executed with no refusals.
+- **Phase B `artifacts/tests/qemu-ramboot-custom-full-20261129-a/custom_kernel_full` — OK**:
+  `hybrid_ready=true`, guard `NONE`, all gate items true. Its `custom-full-payload.json` records
+  the same kernel `33803be1…` and initrd `87ec5035…` as Phase A, so both gates share one identity.
+- **Two defects the reruns exposed and fixed** (E0794): the SRAM window had regressed to 1 MiB, so
+  the second Y8 plane at `0xFE16A400` was outside it and composed zeros (restored to `0x220000`);
+  and `SIGUSR1` was installed after the kicker fork, so an early ch53 arm killed the UI before
+  `[HYBRID_GUI_READY]` (handlers now installed first). The probe
+  `custom_os/hybrid/probe_vph_liveview.py` records the per-sample `vphreg`/screendump/plane-readback
+  evidence (`artifacts/tests/probe-vph-liveview-3` fails, `-4` passes).
+- **Earlier builds and the stale receipt:** `qemu-custom-kernel-verify-16/result.json` was
+  overwritten by a later `custom-os-build-66` run and now records `FAIL`; the 2026-11-23 PASS is no
+  longer recoverable from that path and is kept only as history. `qemu-ramboot-custom-full-7` was an
+  older initrd identity.
+- **Unittests** (`artifacts/tests/unittest-ui-20261129c/log.txt`): 3,176 tests, 3 failures, 0 errors,
+  182 skipped. Failures: camera-daemon `a6400-lived` pin size/hash; untracked `Sony-PMCA-RE`; and
+  `test_a6400_open_gate` rejecting `av-cam-camera-original.bin` because it starts with an ARM branch
+  while `check_readonly_image` requires `LIRO` (the file still matches the pinned camera build
+  `dd8f8d0c…`, 16,803,048 B). `tests.test_gate_checks` passes 11/11.
+- **Camera run — executed (stock OS over USB, RAM only)**: `ping` PONG; stock `vphreg` captured
+  (`0x140=30000000`, `ch51 addr=1f7c1180`, `ch53 addr=23b16000`); `hybrid_gui --flash-only` logged
+  `[HYBRID_SH] flash-only stream kicks=120`; then `launch_custom_kernel_flow.py --mode deadman=90
+  --skip-liveview-wait --bundle-dir artifacts/custom-kernel-fullos-loader-v1` verified both payload
+  FNVs and jumped. The custom OS logged `IML cam_ready 1`, `[HYBRID_GUI_READY]`,
+  `first_frame_us=462875` and `[HYBRID_VPH] … ch53 addr=23a80000 … yuv_live=1 … repairs=0` until
+  the deadman; the known av-cam `arch_phys_to_cache` oops still appears but no longer stops the UI.
+  WARMBOOT returned to stock: new boot_id, `/tmp_bt` clean, ping answers. Receipts:
+  `artifacts/tests/camera-fullos-ui-10/` (`result.json`, `klog-ring-custom.txt`). Panel visibility
+  is an operator observation and is not claimed from host data.
 
-1. stock-OS RAM-only: `hybrid_gui --flash-only` (expect a ~2 s magenta panel flash and
-   `[HYBRID_SH] flash-only <dev> kicks=<n≥60>` in klog);
-2. `launch_custom_kernel_flow.py --mode deadman=90 --bundle-dir artifacts/custom-kernel-fullos-loader-v1`
-   (expect the animated UI over LiveView; klog ring must contain `IML cam_ready 1` and
-   `[HYBRID_VPH] … ch53 addr=23a80000`; post-reboot health checks).
+### 2026-11-23 (historical)
+
+- Build `custom-os-build-26`, Phase A `verify-16` PASS, Phase B `ramboot-7` OK, camera bundle
+  `custom-kernel-fullos-loader-v1`; camera run blocked on enumeration. See the git history of this
+  page for the original text; the two QEMU receipts above have since been reused by later runs.
+
+## Remaining step (operator observation)
+
+The camera run is done (`artifacts/tests/camera-fullos-ui-10`): the stock-OS magenta self-test
+logged `kicks=120`, the `deadman=90` handover staged both payloads with matching FNVs, the custom OS
+published `IML cam_ready 1` / `[HYBRID_GUI_READY]` and kept `ch53 addr=23a80000` armed, and WARMBOOT
+returned to stock. What host data cannot decide is whether the panel visibly showed:
+1. a ~2 s magenta flash at `~573.9 s`, and
+2. the animated Custom UI over LiveView from `~613 s` until the deadman (`~696 s`).
+Record that observation in `artifacts/tests/camera-fullos-ui-10/panel-observation.txt`; it is an
+observation, not host evidence.
 
 ## Acceptance status
 
 | Check | Status |
 |---|---|
-| Build + hashes | PASS (`custom-os-build-26/sha256.txt`) |
-| QEMU Phase A | PASS (`qemu-custom-kernel-verify-16/result.json`) |
-| QEMU Phase B | OK (`qemu-ramboot-custom-full-7/custom_kernel_full/result.json`) |
-| Camera bundle identity | PASS (manifest/sha256 cross-checked) |
-| Unittests | PASS — `artifacts/tests/unittest-ui-1/log.txt`: 2577 tests, 2 failures, both the known local ones (camera-daemon `a6400-lived` pin size/hash; untracked `Sony-PMCA-RE`); knowledge map `check` OK |
-| Camera self-test + handover | BLOCKED — camera not enumerating |
+| Build + hashes | PASS (`custom-os-build-69/sha256.txt`) |
+| QEMU Phase A | PASS — `qemu-custom-kernel-verify-20261129-h/result.json`, 8/8, 61.7 s |
+| QEMU Phase B | OK — `qemu-ramboot-custom-full-20261129-a/custom_kernel_full/result.json`, same initrd |
+| Camera bundle identity | PASS — `artifacts/custom-kernel-fullos-loader-v1` regenerated from initrd `87ec5035…` (1,082,132 B), cmdline FNV `ffef5e4f` |
+| Unittests | 3,176 tests, 3 failures (two known local, one camera-build magic pin); log `artifacts/tests/unittest-ui-20261129c/log.txt` |
+| Camera self-test + handover | EXECUTED — `camera-fullos-ui-10`: flash-only `kicks=120`, deadman=90 handover, `cam_ready`/`HYBRID_GUI_READY`/frames, clean return; panel visibility awaits operator confirmation |
 
 ## Acceptance (original criteria)
+
+The artifact paths below are the contract as written on 2026-11-22; they are superseded by the
+status table above where a path was later reused by another run (E0794 §4).
 
 | Check | Artifact |
 |---|---|
