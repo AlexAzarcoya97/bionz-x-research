@@ -842,7 +842,8 @@
         "C115",
         "C111",
         "C122",
-        "C138"
+        "C138",
+        "C141"
       ],
       "inactive_claims": []
     },
@@ -2327,7 +2328,8 @@
         "C255",
         "C256",
         "C257",
-        "C258"
+        "C258",
+        "C259"
       ],
       "inactive_claims": [
         "R06",
@@ -15669,6 +15671,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2028": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C141",
+        "file": "2028-avcam-spot-coordinate-storage-and-diagnostics.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C259",
+        "file": "2028-avcam-spot-coordinate-storage-and-diagnostics.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19915,6 +19933,10 @@
       "qemu-a6400"
     ],
     "2027-avcam-standard-exposure-diagnostic-records.md": [
+      "qemu-a6400"
+    ],
+    "2028-avcam-spot-coordinate-storage-and-diagnostics.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2030-avcam-2e-audioip-f3422000-configuration-writer.md": [
