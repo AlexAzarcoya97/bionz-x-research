@@ -320,6 +320,7 @@ records = [
   "E4001",
   "E4005",
   "E4006",
+  "E4007",
   "E1939",
   "E1940",
   "E1941",
@@ -5585,3 +5586,10 @@ status = "verified-offline"
 text = "5-binary linked Unicorn 2.1.4 execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko initialized against CX62600_UC2.bin and kemco.txt memrsv= regions, zero unlinked service stubs) promotes Shard 2F tags SIO and SPI from DECOMPILED to SPEC_READY (including a full mode-1 async SPI worker iteration 0x63a5df40 -> 0x63a5e046 through liro_osal_rcv_msg_tmo -> osal_rcv_msg_tmo), proves 43 additional Shard 2F functions to SPEC_READY across all branches (13 -> 56 / 94), and replays the remaining 38 Shard 2F functions (including legacy MMIO dumpers 0x63a5bd4c..0x63a5c0a4 and 0x639f02d0 triggering vmlinux arch_phys_to_noncache printk error -> 0) and all 9 LOCATED Shard 2F tags (BL, BT, Glee, GleeInput, GleeOutput, GleePower, RcvINF, RcvRMC, glee_drv) to DECOMPILED."
 evidence = ["E6006", "E6004", "E3000", "E3002", "E2736", "E1969", "E1843", "E0784", "E0526:qemu"]
 
+
+[[claim]]
+id = "C4007"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four-binary linked Unicorn Cortex-A9 replays (stub_hits == []) close the final 13 Shard 2B hardware MMIO pages (0xf3020000 and 0xf3021000 OPD AF engine, 0xfc001000 DFE top unit/clock gate, 0xfc01c000 and 0xfc02c000 DFE PHY/calibration banks, 0xfc02a000 MIPI CSI-2 D-PHY TX, 0xfc030000/0xfc033000/0xfc036000/0xfc099000 composite DFE constructors 0x63d48e56/0x63d48ee4 + 0x639ad62c..0x639ad6a8 + 0x63788f0c, 0xfc03b000 DFE DMA ch-5 readback 0x63782944, 0xfc09a000 0x639ad5c4, and 0xfc0a0000 0x63782130/0x63780ed4) to SPEC_READY (51/51 = 100.00% S2B MMIO), promote GENLOCK (all 11 console handlers + 0x636349bc across normal delivery and genuine 455-message osal_uipc.ko vpool exhaustion, resolving E2735) and 16 S2B functions (spec_ready: 32 -> 48) to SPEC_READY, and promote SENS, NSX_OPD, and 20 S2B functions (decompiled: 3 -> 23) to DECOMPILED."
+evidence = ["E4007", "E4006", "E4003", "E2735", "E0563"]
