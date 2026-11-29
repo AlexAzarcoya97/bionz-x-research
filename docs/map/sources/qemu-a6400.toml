@@ -394,6 +394,8 @@ records = [
   "E2064",
   "E2065",
   "E2066",
+  "E2067",
+  "E2068",
 ]
 
 [[entity]]
@@ -2620,6 +2622,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Six original photographic preference writers use separate words. All 720 writer permutations preserve their independent settings, and the stock formatter reproduces each full-word mismatch report."
 evidence = ["E2066"]
+
+[[claim]]
+id = "C298"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three byte fields and the word-backed push-auto iris setting retain their distinct widths. Original marker-one checkers report each mismatch, with the packaged table flags separately verified as zero."
+evidence = ["E2067"]
+
+[[claim]]
+id = "C299"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four original zoom preference checkers report their local saved and requested operands. The step-zoom writer also clears an adjacent word before storing the new setting."
+evidence = ["E2068"]
 
 [[frontier]]
 id = "F01"

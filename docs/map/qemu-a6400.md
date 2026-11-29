@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 68 of 406 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 68 of 408 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -432,6 +432,8 @@ Current knowledge:
 - **C295** `OFFLINE` The three original macro, AF to MF switching and manual focus assist checkers read separate saved words. Direct marker-one replay verifies their terminal formatted diagnostics. ([E2064](../evidence/2064-avcam-macro-manual-focus-and-assist-preferences.md))
 - **C296** `OFFLINE` Three stock routines implement halfword fan-out, rounded gain and conditional component-record stores. Two original callback-table entries lead to the measured routines. The owning imaging subsystem remains unidentified. ([E2065](../evidence/2065-avcam-component-staging-and-gain-arithmetic.md))
 - **C297** `OFFLINE` Six original photographic preference writers use separate words. All 720 writer permutations preserve their independent settings, and the stock formatter reproduces each full-word mismatch report. ([E2066](../evidence/2066-avcam-capture-and-scene-preference-reports.md))
+- **C298** `OFFLINE` Three byte fields and the word-backed push-auto iris setting retain their distinct widths. Original marker-one checkers report each mismatch, with the packaged table flags separately verified as zero. ([E2067](../evidence/2067-avcam-iris-and-auto-exposure-preference-reports.md))
+- **C299** `OFFLINE` Four original zoom preference checkers report their local saved and requested operands. The step-zoom writer also clears an adjacent word before storing the new setting. ([E2068](../evidence/2068-avcam-zoom-ring-and-speed-preference-reports.md))
 
 Do not rely on:
 
@@ -453,7 +455,7 @@ Current knowledge:
 - **C915** `OFFLINE` With opt-in fe-dmac-poll and dfe-ddr-ready (assumed: synchronous copy, status 5 = success, DDR flags constant, DFE DRAM not modelled), 6/6 pcie-linkup boots reach DMP and the known RC-not-found BUG, and 3/3 boots with root port and card reader pass DMP with no BUG or Oops and go idle after mmc_pci_remove_cb(1). ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 - **C916** `OPEN` After DMP the full-option a7 III boot is idle; the wait is suspected to be the sub-micro power state, whose frames were skipped because the a6400 WBI addresses fail the CRC on this body. ([E0790](../evidence/0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md))
 
-## Record index (406 files)
+## Record index (408 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -864,4 +866,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2064](../evidence/2064-avcam-macro-manual-focus-and-assist-preferences.md) |  | Native focus interaction preference diagnostics |  |  |
 | [E2065](../evidence/2065-avcam-component-staging-and-gain-arithmetic.md) |  | Component-record transfers and fixed-point gain |  | Place both scripts under `PACKET` and run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the corrected image-matched SQLite index. |
 | [E2066](../evidence/2066-avcam-capture-and-scene-preference-reports.md) |  | Capture and scene preference diagnostics |  |  |
+| [E2067](../evidence/2067-avcam-iris-and-auto-exposure-preference-reports.md) |  | Native iris and exposure preference diagnostics |  |  |
+| [E2068](../evidence/2068-avcam-zoom-ring-and-speed-preference-reports.md) |  | Local zoom ring and drive preference diagnostics |  |  |
 | [E2113](../evidence/2113-avcam-leaf-function-contracts-batch-2.md) | 2026-11-29 | Complete local contracts of 254 more av-cam leaf functions (batch 2) |  |  |
