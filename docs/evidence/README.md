@@ -35,6 +35,8 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E1932](1932-avcam-9r-mmio-pages.md) | 2026-11-29 | `av-cam.bin` Shard 9R MMIO Pages (`0xf1000000`, `0xf50a/b/c0000`, `0xf7ffxxxx`, `0xf44fxxxx`) |
+| [E1933](1933-avcam-9r-jpeg-ctrl-iml-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R: `CTRLIF` / `CTRLJPGDEC` / `CTRLJPGENC` / `CdDummyAvCtrlMemoryManager` / `DISCARDCTRL` / `CUT` / `IMLCMNSTATE` / `IMLDMACAPI` Tags Located |
 | [E1929](1929-avcam-9r-jpeg-ddl-dda-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R JPEG `ddl`/`dda`/`ddls` Tag Locations |
 | [E1930](1930-avcam-9r-log-error-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R Log/Error/Debug Tag Family Audit |
 | [E1931](1931-avcam-9r-apl-tags.md) | 2026-11-29 | `av-cam.bin` Shard 9R `APL*` Residue Tags (APL, APL_ADDR, APL_ESR, APL_REF, APL_TAR) |

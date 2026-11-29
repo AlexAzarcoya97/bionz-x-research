@@ -18052,6 +18052,12 @@
     "1931-avcam-9r-apl-tags.md": [
       "qemu-a6400"
     ],
+    "1932-avcam-9r-mmio-pages.md": [
+      "qemu-a6400"
+    ],
+    "1933-avcam-9r-jpeg-ctrl-iml-tags.md": [
+      "qemu-a6400"
+    ],
     "1963-avcam-irq-delivery-contract.md": [
       "qemu-a6400"
     ],
