@@ -2482,7 +2482,7 @@
         "page": "0xf8d8e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf8d8e1ce (function 0x63a8fb12) comes from a decode of `ldr` at 0x63a8fd30 that reads pool word 0x63a8fe14. In capstone the word at 0x63a8fe14 decodes as real code: `b #0x63a901b4` (halfword 0xe1ce) then `ldr.w r3,[r8,#0x28]` (0xf8d8 0x3028 at 0x63a8fe16), following `blx r3` at 0x63a8fe12. The site 0x63a8fd30 decodes inside a run of constant-looking halfwords (bytes at 0x63a8fd2a: 0e00 6404 6701 384a 4d00 b6b0), so it is probably a literal-pool data word decoded as `ldr r2,[pc,#0xe0]`, but that is not proven. The pool word is therefore two adjacent Thumb instruction halfwords, not an address. Not established: whether any register near 0xf8d8e000 is accessed by other means (computed addresses, other images).",
         "auto": {
           "domain": "1C"
         }
@@ -2572,7 +2572,7 @@
         "page": "0xf8dec000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf8dec70f (function 0x639022c8, 48 bytes, push {r4,lr} ... b.w 0x638f5760 at 0x639022e8) is not loaded by any instruction of the function body up to its last instruction, `b.w` at 0x639022e8 (ends 0x639022ec); its only pc-relative load there is `ldr r0,[pc,#0x1c]` at 0x639022d6, used with `add r0,pc` at 0x639022da for the string passed to 0x6393ff0c. A whole-image scan of 16-bit `ldr rX,[pc,#imm]` and `ldr.w rX,[pc,#+-imm]` encodings that target pool address 0x639026e4 (the word 0xf8dec70f, halfwords 0xc70f 0xf8de) finds one site, 0x639022f0 (`ldr r1,[pc,#0x3f0]`), which lies after that last instruction (the 48-byte Phase 0 range ends at 0x639022f8, so it includes this site), in a data run (words at 0x639022ec: 0x00c9ff1a, 0x000049fc, 0x00612674), i.e. a literal-pool data word decoded as a load. The word at 0x639026e4 is code: `stm r7!,{r0,r1,r2,r3}` (0xc70f) followed by `ldr.w r3,[lr]` (0xf8de 0x3000 at 0x639026e6), after `ldm.w lr!,{r0-r3}` at 0x639026e0. Not established: whether any register near 0xf8dec000 is accessed by other means (computed addresses, other images).",
         "auto": {
           "domain": "1C"
         }
@@ -2617,7 +2617,7 @@
         "page": "0xf8df6000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf8df601a (function 0x6385dfb4) comes from a decode of `ldr` at 0x6385e04c that reads pool word 0x6385e2f0. The function is 160 bytes (ends 0x6385e054) and the site 0x6385e04c is inside the function range but in a run of pool-like halfwords (words at 0x6385e040: 0xbf00bd3e, 0x00d44224, 0x00006ea4, 0x006a4fa8, 0x006a4fb2) after `pop {r1,r2,r3,r4,r5,pc}` at 0x6385e040. The pool word 0x6385e2f0 is real code: `str r2,[r3]` (0x601a) followed by `ldr.w r8,[pc,#0x140]` (0xf8df 0x8140 at 0x6385e2f2), after `add r3,pc` at 0x6385e2ee. The same halfword pair also occurs at 0x6385e656 (`str r2,[r3]`, then `ldr.w r3,[pc,#0x9b4]` at 0x6385e658), again code; no load of it as an address was found there. The pool word is therefore two adjacent Thumb instruction halfwords, not an address. Not established: whether any register near 0xf8df6000 is accessed by other means (computed addresses, other images).",
         "auto": {
           "domain": "1C"
         }
@@ -2662,7 +2662,7 @@
         "page": "0xf8dfe000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Two Phase 0 literals: 0xf8dfe00a (function 0x6387a90c, 1338 bytes) and 0xf8dfe002 (function 0x63923846, 46 bytes). (1) 0x6387a90c: Phase 0 load site 0x6387ac94 `ldr r0,[pc,#0x3b0]` reads pool 0x6387b048, which is real code: `b #0x6387b060` (halfword 0xe00a) followed by `ldr.w r3,[pc,#0x8ac]` (0xf8df at 0x6387b04a), right after `bl #0x63d18da8` at 0x6387b044. The site sits among small data words (words at 0x6387ac88: 0x3d18, 0x138c, 0x8a0, 0x48ec, 0x3740), so it is probably a pool-data word decoded as a load (halfwords from 0x6387ac80: 4318 0000 0c4c 0000 3d18 0000 138c 0000 08a0 0000 48ec 0000). (2) 0x63923846: the function (ends 0x63923874) does not itself load it; a whole-image scan of 16-bit `ldr rX,[pc,#imm]` finds one site targeting pool 0x63923c60, at 0x6392386c, where the halfwords are pool data (words from 0x63923864: 0xbd70bfc9, 0x00c7e99c, 0x000049fc), after `pop {r4,r5,r6,pc}` at 0x63923866. The word at 0x63923c60 is code: `b #0x63923c68` (0xe002) then `ldr.w r0,[pc,#0x60c]` (0xf8df 0x060c at 0x63923c62) after `add r0,pc` at 0x63923c5e. No load of either word as an address was found by the scans described above. Not established: whether any register near 0xf8dfe000 is accessed by other means (computed addresses, other images).",
         "auto": {
           "domain": "1C"
         }
@@ -2698,7 +2698,7 @@
         "page": "0xf8fcf000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 literal 0xf8fcf027 (function 0x635ed550) comes from a decode of `ldr` at 0x635ed580 that reads pool word 0x635ed784. The function is 56 bytes (0x635ed550..0x635ed588); the site 0x635ed580 is after its final `pop {r1,r2,r3,r4,r5,pc}` at 0x635ed57a, followed by what looks like data (bytes from 0x635ed57a: 3ebd c691 8900 804c fb00 7028 0000). The pool word 0x635ed784 is real code: `bl #0x63614980` (halfwords 0xf027 0xf8fc), preceded by `bl #0x63c154f4` at 0x635ed780. The pool word is therefore two adjacent Thumb instruction halfwords, not an address. Not established: whether any register near 0xf8fcf000 is accessed by other means (computed addresses, other images).",
         "auto": {
           "domain": "1C"
         }
