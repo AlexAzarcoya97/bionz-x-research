@@ -2342,7 +2342,8 @@
         "C265",
         "C266",
         "C267",
-        "C268"
+        "C268",
+        "C269"
       ],
       "inactive_claims": [
         "R06",
@@ -15805,6 +15806,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2038": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C269",
+        "file": "2038-avcam-still-and-movie-steadyshot-records.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -20085,6 +20095,9 @@
     ],
     "2037-avcam-panorama-vertical-extent-and-four-word-records.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2038-avcam-still-and-movie-steadyshot-records.md": [
       "qemu-a6400"
     ],
     "2113-avcam-leaf-function-contracts-batch-2.md": [

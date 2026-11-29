@@ -365,6 +365,7 @@ records = [
   "E2035",
   "E2036",
   "E2037",
+  "E2038",
 ]
 
 [[entity]]
@@ -2388,6 +2389,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original panorama extent function rounds each row position to the nearest integer with ties away from zero. A separate native loop compacts inclusive ranges of four-word records."
 evidence = ["E2037"]
+
+[[claim]]
+id = "C269"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The still and movie SteadyShot writers update a mode-specific record and a shared record. Both checkers compare the most recently written shared settings before their own mode settings."
+evidence = ["E2038"]
 
 [[frontier]]
 id = "F01"
