@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 265 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 267 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -138,6 +138,7 @@ Current knowledge:
 - **C242** `OFFLINE` Three routines reached by the same original metering caller implement an unsigned ratio, local reference selection and an adjustment from six numerical bins. The evidence identifies the verified domains of each. ([E2129](../evidence/2129-avcam-exposure-ratio-reference-and-six-bin-adjustment.md))
 - **C246** `OFFLINE` An original metering function selects four sources. Both calculated routes use stock logarithm tables, while two fallback routes preserve a full word. ([E2133](../evidence/2133-avcam-metering-source-selection-and-log-bias.md))
 - **C281** `OFFLINE` Four original EC capture routines scale a signed byte, reduce positive-denominator quotients and interpolate signed table keys. The verified domains determine each function grade. ([E2168](../evidence/2168-avcam-capture-coefficient-scaling-and-ordered-interpolation.md))
+- **C295** `OFFLINE` The original exposure routine applies a stock exponential factor across all 4,097 admitted coefficient inputs. A second routine returns one for three accepted modes only when the full coefficient word equals one. ([E2182](../evidence/2182-avcam-exposure-grid-coefficient-scale-and-status.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 
@@ -407,6 +408,7 @@ Current knowledge:
 - **C73** `OFFLINE` The existing E1853 Still extent entry now has 320 complete returns across seventeen of its nineteen selectors. Seven additional routes establish geometry rules for rounding, minimum margins and stock width-height pairs. ([E1899](../evidence/1899-avcam-still-extent-selector-routes.md))
 - **C79** `OFFLINE` Two original routines prepare aspect-ratio inputs and publish different rectangle layouts. A third packs two picture-area records. The 144 native returns check the exact output bytes for all three routines. ([E1927](../evidence/1927-avcam-paired-image-area-records.md))
 - **C80** `OFFLINE` Three original routines prepare image-area records and split-rotation extents. Two have complete local contracts. The third has a verified return for one source selector. ([E1935](../evidence/1935-avcam-image-area-and-split-rotation.md))
+- **C296** `OFFLINE` Two private constructors from ModuleSplitDecodeCopy prepare strip records with ordered copies and rectangle overlays. Original returns verify each typed metadata store and the final contents of both records. ([E2183](../evidence/2183-avcam-still-image-picture-strip-record-construction.md))
 
 ### <a id="img-fc-score"></a>FC face-score normalization
 
@@ -527,7 +529,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (265 files)
+## Record index (267 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -797,4 +799,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2169](../evidence/2169-avcam-motion-sample-matrices-and-signed-report-operands.md) |  | Accelerometer and gyroscope sample transforms and signed report operands |  | Use Capstone 5.0.7, Unicorn 2.1.4, the corrected SQLite index and two independently extracted ILCE-6400 2.00 images. Both inputs have 16,674,456 bytes at base `0x635c6000` and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b8 |
 | [E2170](../evidence/2170-avcam-panorama-row-coordinate-restoration.md) |  | Straight-seam row endpoint construction and restoration |  | The packaged first method slot at `0x644fdeb8` contains the Thumb pointer `0x63d29027`. Its table header points to type information naming `MapBasedStraightSeam`. The corrected image-index row starts at `0x63d29026`, spa / Use Python, Unicorn, Capstone and the corrected 58,144-entry SQLite index. Both independent ILCE-6400 v2.00 extractions must contain a 16,674,456-byte ORIL image at base `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69 |
 | [E2171](../evidence/2171-avcam-yc-four-channel-bank-conversions.md) |  | YC shading coefficient bank widening and saturation |  | During traced replay Unicorn can materialize stale Thumb ITSTATE in predicated-store memory callbacks as documented by E0657. The trace corrects only the cached ITSTATE bits. A separate pass without any memory hooks or C / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected SQLite index. The stock ILCE-6400 v2.00 ORIL has 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. T |
+| [E2182](../evidence/2182-avcam-exposure-grid-coefficient-scale-and-status.md) |  | EC exponential coefficient scaling and exact status |  | Use Python with Unicorn 2.1.4, the Capstone 5.0.9 distribution (Python binding reports 5.0.7) and the corrected stock SQLite index. The ILCE-6400 v2.00 ORIL has 16,674,456 bytes, base `0x635c6000`, SHA-256 `90d515cfec8b9 |
+| [E2183](../evidence/2183-avcam-still-image-picture-strip-record-construction.md) |  | Still-image picture-strip record construction |  | The E1874 class `ModuleSplitDecodeCopy` has a packaged table method at slot `0x644ea200` that points to original Thumb code `0x63c6fffc`. This method calls two distinct private record constructors. The corrected SQLite i / Save both scripts under `PACKET` and run from the repository root using Python, Capstone, Unicorn and the corrected 58,144-row av-cam SQLite index. Each local ILCE-6400 2.00 stock extraction contains 16,674,456 bytes at  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |

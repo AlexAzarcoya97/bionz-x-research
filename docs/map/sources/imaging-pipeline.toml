@@ -251,6 +251,8 @@ records = [
   "E2169",
   "E2170",
   "E2171",
+  "E2182",
+  "E2183",
 ]
 
 [[entity]]
@@ -1915,6 +1917,20 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "Two original YC shading routines widen four banks of 32 halfword coefficients. One caps each value at 16383 and the other multiplies it by four and caps it at 65535 before its next call."
 evidence = ["E2171"]
+
+[[claim]]
+id = "C295"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The original exposure routine applies a stock exponential factor across all 4,097 admitted coefficient inputs. A second routine returns one for three accepted modes only when the full coefficient word equals one."
+evidence = ["E2182"]
+
+[[claim]]
+id = "C296"
+entities = ["img.aligned-rectangles"]
+status = "verified-offline"
+text = "Two private constructors from ModuleSplitDecodeCopy prepare strip records with ordered copies and rectangle overlays. Original returns verify each typed metadata store and the final contents of both records."
+evidence = ["E2183"]
 
 [[frontier]]
 id = "F01"
