@@ -348,6 +348,7 @@ records = [
   "E2283",
   "E2284",
   "E2286",
+  "E2287",
 ]
 
 [[entity]]
@@ -2705,6 +2706,13 @@ entities = ["img.fc-region-geometry"]
 status = "verified-offline"
 text = "Three original FRC routines reset eight history slots or choose the first photo record matching an exact selector or a nonzero status byte."
 evidence = ["E2286"]
+
+[[claim]]
+id = "C400"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Two color calibration paths feed signed halfwords into a four-entry Q16 history. Native caller windows reproduce signed rounding and consumption."
+evidence = ["E2287"]
 
 [[frontier]]
 id = "F01"

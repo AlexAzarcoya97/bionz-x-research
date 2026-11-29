@@ -792,7 +792,8 @@
         "C319",
         "C387",
         "C393",
-        "C396"
+        "C396",
+        "C400"
       ],
       "inactive_claims": []
     },
@@ -2830,7 +2831,8 @@
         "C514",
         "C515",
         "C516",
-        "C517"
+        "C517",
+        "C518"
       ],
       "inactive_claims": [
         "R06",
@@ -19788,6 +19790,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2287": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C400",
+        "file": "2287-avcam-signed-color-calibration-history.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C518",
+        "file": "2287-avcam-signed-color-calibration-history.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2290": [
       {
         "area": "hardware-live",
@@ -25130,6 +25148,10 @@
       "qemu-a6400"
     ],
     "2286-avcam-frc-history-reset-and-record-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2287-avcam-signed-color-calibration-history.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
