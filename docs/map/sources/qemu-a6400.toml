@@ -339,6 +339,7 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2011",
 ]
 
 [[entity]]
@@ -2180,6 +2181,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C242"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Seven original picture-profile checks render a complete first diagnostic. Three fields compare an unsigned saved byte with a signed request byte, so identical high-bit encodings can report different values."
+evidence = ["E2011"]
 
 [[frontier]]
 id = "F01"

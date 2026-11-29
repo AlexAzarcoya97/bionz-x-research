@@ -1049,7 +1049,8 @@
         "C14",
         "C29",
         "C30",
-        "C31"
+        "C31",
+        "C124"
       ],
       "inactive_claims": []
     },
@@ -2299,7 +2300,8 @@
         "C238",
         "C239",
         "C240",
-        "C241"
+        "C241",
+        "C242"
       ],
       "inactive_claims": [
         "R06",
@@ -15409,6 +15411,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2011": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C124",
+        "file": "2011-avcam-picture-profile-detail-diagnostic-text.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C242",
+        "file": "2011-avcam-picture-profile-detail-diagnostic-text.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2113": [
       {
         "area": "qemu-a6400",
@@ -19590,6 +19608,10 @@
       "qemu-a6400"
     ],
     "2010-avcam-signed-color-coefficient-and-paired-ratios.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2011-avcam-picture-profile-detail-diagnostic-text.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
