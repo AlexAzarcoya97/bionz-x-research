@@ -2999,8 +2999,8 @@
       {
         "tag": "custom_wb_setting_display",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetCWBSettingDisplay (0x409c) compares u32 at 0x644082c0 with u8 at message+0x08 at 0x63bd8cb0. Equality branches to 0x63bd8cc4. With marker 1, mismatch reaches the original logger with format 0x63f805ac, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetCWBSettingDisplay (0x409c) compares u32 at 0x644082c0 with u8 at message+0x08 at 0x63bd8cb0. Equality branches to 0x63bd8cc4. With marker 1, mismatch reaches the original logger with format 0x63f805ac, and old/requested in r2/r3. (E0771) The native trace-clear writer zero-extends request byte +8 into word 0x644082c0 and returns 1. With exact marker 1, the terminal checker compares the full saved word against the unsigned byte and formats a mismatch as signed current and nonnegative request at the native first handoff. (E2099)",
         "auto": {
           "domain": "9R"
         }
