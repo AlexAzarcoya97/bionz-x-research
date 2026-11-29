@@ -6287,7 +6287,7 @@
         "page": "0xf0f0f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only Phase 0 literal load is 0xF0F0FFFF in function 0x637481ba: ldr r0, [pc, #0x1f0] at 0x637482c6 reads pool word [0x637484b8] = 0xF0F0FFFF (first of the pool run 0xF0F0FFFF, 0xF0F1FFFF, 0xF0F5FFFF, 0xF0F7FFFF) and passes r0 unmodified to bl 0x63cb5582 at 0x637482ce. 0x63cb5582 passes that value in r1 to 0x63cb555e, which stores it at +0x00 (str r1, [r0] at 0x63cb5566) of a 16-byte stack record forwarded to 0x63cb5572 without dereferencing 0xF0F0FFFF. No other PC-relative LDR encoding or MOVT #0xF0F0 targets 0xF0F0F000..0xF0F0FFFF (the other 52 aligned raw matches in the image are Thumb-2 BL instruction halfwords). Not established: the meaning of record code 0xF0F0FFFF and whether code outside av-cam.bin uses page 0xF0F0F000.",
         "auto": {
           "domain": "9R"
         }
@@ -6341,7 +6341,7 @@
         "page": "0xf0f3f000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Both Phase 0 literal loads read the 32-bit constant 0xF0F3FFFF as a record-code argument, never as a pointer: (1) in 0x637263f2, ldr r1, [pc, #0xa0] at 0x63726990 reads pool word [0x63726a34] = 0xF0F3FFFF and passes r1 (with movs r2, #1 at 0x63726998) to bl 0x63c96a96 at 0x6372699c, which stores r1 at +0x00 of a 16-byte stack record (str r1, [r0] at 0x63c96a9e) before 0x63c96aaa dispatches [r8]->vtable[0]; (2) in 0x637481ba, ldr r0, [pc, #0x274] at 0x63748598 reads pool word [0x63748810] = 0xF0F3FFFF and passes r0 (with movs r1, #9 at 0x6374859a) to bl 0x63cb5582 at 0x6374859c, which stores it at +0x00 of the 16-byte stack record via 0x63cb555e (str r1, [r0] at 0x63cb5566). No other PC-relative LDR encoding or MOVT #0xF0F3 targets 0xF0F3F000..0xF0F3FFFF. Not established: the meaning of record code 0xF0F3FFFF and whether code outside av-cam.bin uses page 0xF0F3F000.",
         "auto": {
           "domain": "9R"
         }
@@ -6350,7 +6350,7 @@
         "page": "0xf0f4f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only Phase 0 literal load is 0xF0F4FFFF in function 0x637481ba: ldr r0, [pc, #0x210] at 0x63748600 reads pool word [0x63748814] = 0xF0F4FFFF (immediately following 0xF0F3FFFF at 0x63748810) and passes r0 unmodified (with movs r1, #0xa at 0x6374860c) to bl 0x63cb5582 at 0x6374860e, which stores the value at +0x00 of a 16-byte stack record via 0x63cb555e (str r1, [r0] at 0x63cb5566) without dereferencing it. No other PC-relative LDR encoding or MOVT #0xF0F4 targets 0xF0F4F000..0xF0F4FFFF. Not established: the meaning of record code 0xF0F4FFFF and whether code outside av-cam.bin uses page 0xF0F4F000.",
         "auto": {
           "domain": "9R"
         }
@@ -6377,7 +6377,7 @@
         "page": "0xf0f6f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. Phase 0 records one deduplicated (function_va, address) reference to 0xF0F6FFFF in 0x637481ba, backed by two loads of pool word [0x63748e5c] = 0xF0F6FFFF: ldr r0, [pc, #0x1c8] at 0x63748c92 (movs r1, #0xa at 0x63748c9e; bl 0x63cb5582 at 0x63748ca0) and ldr r0, [pc, #0x160] at 0x63748cfa (movs r1, #0xb at 0x63748d06; bl 0x63cb5582 at 0x63748d08). Both pass 0xF0F6FFFF unmodified to 0x63cb5582, which writes it into +0x00 of a 16-byte stack record via 0x63cb555e (str r1, [r0] at 0x63cb5566) and never dereferences it. No other PC-relative LDR encoding or MOVT #0xF0F6 targets 0xF0F6F000..0xF0F6FFFF. Not established: the meaning of record code 0xF0F6FFFF and whether code outside av-cam.bin uses page 0xF0F6F000.",
         "auto": {
           "domain": "9R"
         }
@@ -6395,7 +6395,7 @@
         "page": "0xf0f7f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only Phase 0 literal load is 0xF0F7FFFF in function 0x637481ba: ldr r0, [pc, #0x2c] at 0x63748496 reads pool word [0x637484c4] = 0xF0F7FFFF (fourth of the pool run 0xF0F0FFFF, 0xF0F1FFFF, 0xF0F5FFFF, 0xF0F7FFFF) and passes r0 unmodified (with movs r1, #0xc at 0x637484a2) to bl 0x63cb5582 at 0x637484a4, which stores the value at +0x00 of a 16-byte stack record via 0x63cb555e (str r1, [r0] at 0x63cb5566) without dereferencing it. No other PC-relative LDR encoding or MOVT #0xF0F7 targets 0xF0F7F000..0xF0F7FFFF. Not established: the meaning of record code 0xF0F7FFFF and whether code outside av-cam.bin uses page 0xF0F7F000.",
         "auto": {
           "domain": "9R"
         }
@@ -7610,7 +7610,7 @@
         "page": "0xf30c0000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The single word 0xF30C000C at literal-pool address 0x639e5d64 (only occurrence in the image; attributed by Phase 0 to candidate 0x639e5982) is a 32-bit data value written into an AudioIp 0xF3422000 register, not a pointer. Leaf 0x639e5d18 (called by BL at 0x639e8bc4 in 0x639e8b78) clears bit 8 of [0xF3422404] ([0x639e5d54]), writes 0x00020001 to [0xF3422408] ([0x639e5d58]), loads r1 = 0x09000002 ([0x639e5d5c]) and r2 = 0xF3422440 ([0x639e5d60]) to store 0x09000002 to [0xF3422440] (0x639e5d36), advances r2 by 4 to 0xF3422444 (adds r2, #4 at 0x639e5d38), loads r1 = 0xF30C000C (ldr r1, [pc, #0x28] at 0x639e5d3a), and stores r1 as data to [0xF3422444] (str r1, [r2] at 0x639e5d3c) before setting bit 0 of [0xF3422400] and bit 8 of [0xF3422404]. No other PC-relative LDR or MOVT #0xF30C exists. Not established: the bitfield meaning of 0xF30C000C in AudioIp register 0xF3422444 and whether code outside av-cam.bin maps 0xF30C0000.",
         "auto": {
           "domain": "9R"
         }
@@ -10661,7 +10661,7 @@
         "page": "0xfad18000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only occurrence of 0xFAD18A80 in the image is literal-pool word 0x639a6084 (signed -86,930,816), attributed by Phase 0 to candidate 0x639a5e9c. Inside piecewise-linear leaf 0x639a5fb8 (called by 8 BL sites across 0x639a60f2, 0x639a6278, and 0x639a65ec), the branch for 0x1c80 <= r1 < 0x2100 (0x639a603e..0x639a6058) executes movw r3, #0x2e8b (0x639a6044), ldr r0, [pc, #0x38] (0x639a6048 -> [0x639a6084] = 0xFAD18A80), smulbb r1, r1, r3 (0x639a604a), adds r0, r1, r0 (0x639a604e), asrs r0, r0, #0xb (0x639a6050), add.w r0, r0, #0xc000 (0x639a6052), and adds r0, #0x1d (0x639a6056) before negating at 0x639a606e (sibling of 0x639a6074..0x639a6088; see 0xfb66f000). No other PC-relative LDR or MOVT #0xFAD1 exists. Not established: the physical quantity mapped by 0x639a5fb8.",
         "auto": {
           "domain": "9R"
         }
@@ -11165,7 +11165,7 @@
         "page": "0xfc2e1000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only occurrence of 0xFC2E1C00 in the image is literal-pool word 0x639a607c (signed -64,087,040), attributed by Phase 0 to candidate 0x639a5e9c. Inside piecewise-linear leaf 0x639a5fb8 (8 BL callers in 0x639a60f2, 0x639a6278, and 0x639a65ec), the branch for 0x1000 <= r1 < 0x1800 (0x639a6006..0x639a6020) executes movw r3, #0x3378 (0x639a600c), ldr r0, [pc, #0x68] (0x639a6010 -> [0x639a607c] = 0xFC2E1C00), smulbb r1, r1, r3 (0x639a6012), adds r0, r1, r0 (0x639a6016), asrs r0, r0, #0xb (0x639a6018), add.w r0, r0, #0x8400 (0x639a601a), and adds r0, #0x5c (0x639a601e) before negating at 0x639a606e (sibling of 0x639a6074..0x639a6088; see 0xfb66f000 and 0xfad18000). No other PC-relative LDR or MOVT #0xFC2E exists. Not established: the physical quantity mapped by 0x639a5fb8.",
         "auto": {
           "domain": "9R"
         }
@@ -11228,7 +11228,7 @@
         "page": "0xfc6c7000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The only occurrence of 0xFC6C7900 in the image is literal-pool word 0x638682b4, which is the signed 32-bit integer -60,000,000 paired with [0x638682b8] = 0x03938700 (+60,000,000) in function 0x63868258 (called by BL at 0x638689d0 in 0x638689b4). When [r4] == 5 and 0x63d1376e() == 4, 0x63868258 loads r2 = [r4+0x1c] (0x63868286) and r3 = 0xFC6C7900 (ldr r3, [pc, #0x28] at 0x63868288), computes subs r3, r3, r2; cmn r3, r5; bmi 0x638682ac (returning 0 if r5 - r2 < 60,000,000), then loads r3 = 0x03938700 (0x63868290) and checks adds r3, r2, r3; cmp r3, r5; beq 0x638682b0 (returning 0 if r5 - r2 == 60,000,000), advancing state via 0x63d13e8a/0x63d13e96 only when r5 - r2 > 60,000,000. Never dereferenced as an address; no MOVT #0xFC6C exists. Not established: the time/counter unit of [r4+0x1c] and r5 (e.g. 60 s in microseconds).",
         "auto": {
           "domain": "9R"
         }
