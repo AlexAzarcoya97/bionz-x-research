@@ -2837,14 +2837,14 @@ text = "The color-matrix preparation copies nine matrix halfwords and computes t
 evidence = ["E2310"]
 
 [[claim]]
-id = "C424"
+id = "C431"
 entities = ["img.contrast-af"]
 status = "verified-offline"
 text = "Two contrast-autofocus routines select a direction from a signed sample and add two observation words from the active measurement record."
 evidence = ["E2311"]
 
 [[claim]]
-id = "C425"
+id = "C432"
 entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The white-balance calculation combines two weighted sample pairs with a four-lane history and reduces the result to output bytes."
