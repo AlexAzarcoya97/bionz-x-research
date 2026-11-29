@@ -339,6 +339,7 @@ records = [
   "E2008",
   "E2009",
   "E2010",
+  "E2124",
 ]
 
 [[entity]]
@@ -2180,6 +2181,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original color helpers adjust one coefficient and pack rounded Q13 ratios. Their stock callers and zero or nonpositive divisor paths were checked on both extractions."
 evidence = ["E2010"]
+
+[[claim]]
+id = "C355"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A separate original consumer copies the authored and computed key-20 labels from the lens cache to a second record, preserves the 64 label bytes and records their NUL-inclusive length."
+evidence = ["E2124"]
 
 [[frontier]]
 id = "F01"
