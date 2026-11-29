@@ -2465,7 +2465,8 @@
         "C342",
         "C343",
         "C345",
-        "C346"
+        "C346",
+        "C347"
       ],
       "inactive_claims": [
         "R06",
@@ -16852,6 +16853,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2116": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C347",
+        "file": "2116-avcam-photographic-indicator-preference-reports.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -21387,6 +21397,9 @@
     ],
     "2115-avcam-yc-shading-gains-and-unity-banks.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2116-avcam-photographic-indicator-preference-reports.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

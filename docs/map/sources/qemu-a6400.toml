@@ -441,6 +441,7 @@ records = [
   "E2112",
   "E2114",
   "E2115",
+  "E2116",
 ]
 
 [[entity]]
@@ -2996,6 +2997,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On the measured YC shading route the original code computes four gains, optionally remaps interpolated curves and publishes four banks of unity values. The other dispatch branches remain open."
 evidence = ["E2115"]
+
+[[claim]]
+id = "C347"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Five photographic accessory indicator settings retain independent numeric words across all 120 write orders. Their local checkers reproduce the exact first report when the requested and stored values differ."
+evidence = ["E2116"]
 
 [[frontier]]
 id = "F01"

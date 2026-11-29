@@ -902,8 +902,8 @@
       {
         "tag": "HotshoeLancStrobe",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetHotshoeLancStrobe (0x402f) compares u32 at 0x64408084 with u8 at message+0x08 at 0x63bd7190. Equality branches to 0x63bd71a4. With marker 1, mismatch reaches the original logger with format 0x63f7de96, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetHotshoeLancStrobe (0x402f) compares u32 at 0x64408084 with u8 at message+0x08 at 0x63bd7190. Equality branches to 0x63bd71a4. With marker 1, mismatch reaches the original logger with format 0x63f7de96, and old/requested in r2/r3. (E0771) The trace-clear writer zero-extends request byte +8 into independent word 0x64408084 and returns one. Exact marker one compares the complete word with the request byte and the original terminal report formats signed current and unsigned-byte request at the first native handoff. (E2116)",
         "auto": {
           "domain": "9R"
         }
@@ -911,8 +911,8 @@
       {
         "tag": "HotshoeStrobe",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetHotshoeStrobe (0x402e) compares u32 at 0x64408080 with u8 at message+0x08 at 0x63bd715c. Equality branches to 0x63bd7170. With marker 1, mismatch reaches the original logger with format 0x63f7de5c, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetHotshoeStrobe (0x402e) compares u32 at 0x64408080 with u8 at message+0x08 at 0x63bd715c. Equality branches to 0x63bd7170. With marker 1, mismatch reaches the original logger with format 0x63f7de5c, and old/requested in r2/r3. (E0771) The trace-clear writer zero-extends request byte +8 into independent word 0x64408080 and returns one. Exact marker one compares the complete word with the request byte and the original terminal report formats signed current and unsigned-byte request at the first native handoff. (E2116)",
         "auto": {
           "domain": "9R"
         }
@@ -3350,8 +3350,8 @@
       {
         "tag": "e_mnt_ext_strobe_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetEMntExtStrobe (0x4089) compares u32 at 0x644080a0 with u8 at message+0x08 at 0x63bd8968. Equality branches to 0x63bd897c. With marker 1, mismatch reaches the original logger with format 0x63f80073, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetEMntExtStrobe (0x4089) compares u32 at 0x644080a0 with u8 at message+0x08 at 0x63bd8968. Equality branches to 0x63bd897c. With marker 1, mismatch reaches the original logger with format 0x63f80073, and old/requested in r2/r3. (E0771) The trace-clear writer zero-extends request byte +8 into independent word 0x644080a0 and returns one. Exact marker one compares the complete word with the request byte and the original terminal report formats signed current and unsigned-byte request at the first native handoff. (E2116)",
         "auto": {
           "domain": "9R"
         }
@@ -3665,8 +3665,8 @@
       {
         "tag": "hotshoe_ir_light",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetHotShoeIrLight (0x4071) compares u32 at 0x64408498 with u8 at message+0x08 at 0x63bd85fc. Equality branches to 0x63bd8610. With marker 1, mismatch reaches the original logger with format 0x63f7fc52, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetHotShoeIrLight (0x4071) compares u32 at 0x64408498 with u8 at message+0x08 at 0x63bd85fc. Equality branches to 0x63bd8610. With marker 1, mismatch reaches the original logger with format 0x63f7fc52, and old/requested in r2/r3. (E0771) The trace-clear writer zero-extends request byte +8 into independent word 0x64408498 and returns one. Exact marker one compares the complete word with the request byte and the original terminal report formats signed current and unsigned-byte request at the first native handoff. (E2116)",
         "auto": {
           "domain": "9R"
         }
@@ -3674,8 +3674,8 @@
       {
         "tag": "hotshoe_video_light",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetHotShoeVideoLight (0x4070) compares u32 at 0x6440848c with u8 at message+0x08 at 0x63bd85c8. Equality branches to 0x63bd85dc. With marker 1, mismatch reaches the original logger with format 0x63f7fc12, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetHotShoeVideoLight (0x4070) compares u32 at 0x6440848c with u8 at message+0x08 at 0x63bd85c8. Equality branches to 0x63bd85dc. With marker 1, mismatch reaches the original logger with format 0x63f7fc12, and old/requested in r2/r3. (E0771) The trace-clear writer zero-extends request byte +8 into independent word 0x6440848c and returns one. Exact marker one compares the complete word with the request byte and the original terminal report formats signed current and unsigned-byte request at the first native handoff. (E2116)",
         "auto": {
           "domain": "9R"
         }
