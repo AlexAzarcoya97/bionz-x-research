@@ -6791,7 +6791,7 @@
         "page": "0xf1644000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes page 0xf1644000 to value 0xf1644628 (fn 0x63756838). That word is not an address: it occurs in the image as the little-endian word at aligned 0x63756c74 (also at non-word-aligned 0x6375677e and 0x63756c7e), which is the two code halfwords 0x4628 `mov r0,r5` at 0x63756c74 and 0xf164, the first halfword of the 32-bit `bl #0x63cbb676` at 0x63756c76; decoding continues sensibly (strd at 0x63756c7a, mov r0,r5 at 0x63756c7e). A scan for 16-bit `ldr rX,[pc,#k]` within 1 KiB before 0x63756c74 found a load of the word at 0x63756c74 only at 0x637568ba, which sits in a literal/data run before the push.w at 0x637568c8. Not established: which instruction Phase 0 treated as the load, and whether any real code uses 0xf1644000 as a base.",
         "auto": {
           "domain": "9R"
         }
@@ -6935,7 +6935,7 @@
         "page": "0xf18d4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes page 0xf18d4000 to value 0xf18d4628 (fn 0x6370f0f2). That word occurs at aligned 0x6370f608, 0x6370fac0 and 0x6370ff34; the one at 0x6370f608 decodes as code: 0x4628 `mov r0,r5` at 0x6370f608 plus 0xf18d, the first halfword of `bl #0x63c9d290` at 0x6370f60a, followed by `ldr r3,[r4]` at 0x6370f60e. The only 16-bit pc-relative load of it found by scan (1 KiB window) is at 0x6370f404, inside bytes that decode as unrelated data-like instructions (`ldr r2,[sp,#0x180]` at 0x6370f408, `adr r6,#0x178` at 0x6370f40c). The value is two code halfwords, not an address. Not established: the Phase 0 load site, and the status of the words at 0x6370fac0 and 0x6370ff34, which were not decoded.",
         "auto": {
           "domain": "9R"
         }
@@ -7124,7 +7124,7 @@
         "page": "0xf1b8e000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes page 0xf1b8e000 to value 0xf1b8e058 (fn 0x637fd53c). That word occurs once in the image by word scan, aligned at 0x637fd9f8, and decodes as code: 0xe058 `b #0x637fdaac` at 0x637fd9f8 plus 0xf1b8, the first halfword of `cmp.w r8,#0` at 0x637fd9fa, followed by `beq #0x637fdaac` at 0x637fd9fe and `ldrb.w r3,[r5,#0x49]` at 0x637fda00. A 16-bit pc-relative load of it was found at 0x637fd7b4 inside non-code-like bytes (`ldr r4,[pc,#0x240]` followed by `lsls r2,r3,#3` and `ldr r0,[r7,#0x54]`). The value is a branch plus a compare opcode, not a memory base. The bare value 0xf1b8e000 occurs at unaligned 0x63b1d4b6 only (word scan); not decoded. Not established: the Phase 0 load site and the unaligned occurrence.",
         "auto": {
           "domain": "9R"
         }
@@ -7268,7 +7268,7 @@
         "page": "0xf1d64000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes page 0xf1d64000 to value 0xf1d64630 (fn 0x6364a8d2). That word occurs at many aligned addresses in the image (for example 0x63641464, 0x6364146c, 0x63643e38, 0x6364aab4). At 0x63641464 it decodes as 0x4630 `mov r0,r6` plus 0xf1d6, the first halfword of `bl #0x63c183cc` at 0x63641466, followed by `ldr r5,[r0]` at 0x6364146a. A scan for 16-bit pc-relative loads within 1 KiB before 0x63641464 found none. A whole-image scan of 16-bit `ldr rX,[pc,#k]` against the 26 word-aligned occurrences of the word found one load: 0x6364a938 (inside fn 0x6364a8d2, after `b.w #0x6364a844` at 0x6364a92e and `nop` at 0x6364a932, bytes that decode as unrelated code) loading the word at 0x6364acc0, which decodes as `mov r0,r6` plus the first halfword of `bl #0x63c20dc6` at 0x6364acc2. The value is two code halfwords, not an address. Not established: whether Phase 0 used the load at 0x6364a938; the other occurrences were not each decoded.",
         "auto": {
           "domain": "9R"
         }
@@ -7403,7 +7403,7 @@
         "page": "0xf2422000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 attributes page 0xf2422000 to value 0xf2422004 (fn 0x63920520). That word occurs at dozens of places by word scan, e.g. aligned 0x63920a98, 0x6389b620, 0x638a8ce0; at 0x63920a98 it decodes as 0x2004 `movs r0,#4` plus 0xf242, the first halfword of `movw r1,#0x2033` at 0x63920a9a, followed by `ldr.w r2,[r2,#0x564]` at 0x63920a9e. It is the byte pattern of a movs followed by a movw prefix, not an address. The bare word 0xf2422000 at aligned 0x63a7c77c decodes the same way (`movs r0,#0` plus a movw first halfword). A whole-image scan of 16-bit `ldr rX,[pc,#k]` against the 26 word-aligned occurrences of 0xf2422004 found one load: 0x639206a4 (inside fn 0x63920520, after `pop.w` at 0x63920694, bytes that decode as unrelated data-like code) loading the word at 0x63920a98. Not established: whether Phase 0 used the load at 0x639206a4, and the remaining occurrences, none individually decoded.",
         "auto": {
           "domain": "9R"
         }
