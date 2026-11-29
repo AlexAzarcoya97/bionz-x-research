@@ -855,6 +855,8 @@ entities = ["img.yc-parameters"]
 status = "verified-offline"
 text = "An original YC shading function interpolates four 32-sample curves and can remap them in place. The measured windows establish call operands and 24,960 ordered byte stores."
 evidence = ["E1946"]
+
+[[claim]]
 id = "C87"
 entities = ["img.frame-geometry"]
 status = "verified-offline"

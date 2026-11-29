@@ -790,7 +790,8 @@
         "C57",
         "C59",
         "C65",
-        "C85"
+        "C85",
+        "C88"
       ],
       "inactive_claims": []
     },
@@ -813,7 +814,8 @@
         "C71",
         "C74",
         "C83",
-        "C84"
+        "C84",
+        "C87"
       ],
       "inactive_claims": []
     },
@@ -2190,6 +2192,7 @@
         "C158",
         "C159",
         "C908",
+        "C909",
         "C160",
         "C161",
         "C162",
@@ -2207,7 +2210,10 @@
         "C176",
         "C172",
         "C173",
-        "C177"
+        "C177",
+        "C179",
+        "C180",
+        "C181"
       ],
       "inactive_claims": [
         "R06",
@@ -12460,6 +12466,13 @@
         "id": "C44",
         "file": "0779-avcam-setting-function-ledger.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C909",
+        "file": "0779-avcam-setting-function-ledger.md",
+        "status": "verified-offline"
       }
     ],
     "E0780": [
@@ -14437,6 +14450,47 @@
         "status": "verified-offline"
       }
     ],
+    "E1949": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C179",
+        "file": "1949-avcam-capture-table-and-record-scaling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1950": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C87",
+        "file": "1950-avcam-crop-arguments-and-record-copies.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C180",
+        "file": "1950-avcam-crop-arguments-and-record-copies.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1951": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C88",
+        "file": "1951-avcam-yc-shading-grid-samples.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C181",
+        "file": "1951-avcam-yc-shading-grid-samples.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1963": [
       {
         "area": "qemu-a6400",
@@ -14461,6 +14515,15 @@
         "kind": "claim",
         "id": "C908",
         "file": "1965-avcam-dma-cache-maintenance-and-memory-types.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1966": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C909",
+        "file": "1966-avcam-leaf-function-contracts-pilot.md",
         "status": "verified-offline"
       }
     ],
@@ -18345,6 +18408,17 @@
     "1947-avcam-three-status-field-comparisons.md": [
       "qemu-a6400"
     ],
+    "1949-avcam-capture-table-and-record-scaling.md": [
+      "qemu-a6400"
+    ],
+    "1950-avcam-crop-arguments-and-record-copies.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "1951-avcam-yc-shading-grid-samples.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
     "1963-avcam-irq-delivery-contract.md": [
       "qemu-a6400"
     ],
@@ -18352,6 +18426,9 @@
       "qemu-a6400"
     ],
     "1965-avcam-dma-cache-maintenance-and-memory-types.md": [
+      "qemu-a6400"
+    ],
+    "1966-avcam-leaf-function-contracts-pilot.md": [
       "qemu-a6400"
     ],
     "1975-avcam-2e-sndrmc-decoder-command-loggers-and-pcm-rp-queue.md": [
