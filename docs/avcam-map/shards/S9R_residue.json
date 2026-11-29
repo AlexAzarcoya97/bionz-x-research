@@ -10400,7 +10400,7 @@
         "page": "0xfa1ff000",
         "literal_loads": 2,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Phase 0 reports two literal loads for this page, and both are decode artifacts. (1) 'ldr r7, [pc, #0x318]' at 0x63994920 (bytes c6 4f; Phase 0 owner function 0x63994270) sits in a run of data words whose neighbouring halfwords at 0x63994902..0x6399491e decode as 'lsls r1, r3, #1' and 'movs r0, r0' filler. Its literal at 0x63994c3c is the word 0xfa1ffa8a, bytes 8a fa 1f fa, which spans the tail of 'uxth.w sl, sl' (0x63994c3a) and the head of 'uxth.w sb, sb' (0x63994c3e), decoded from the start of function 0x63994bb8 (push.w). (2) 'ldr r0, [pc, #0x3c]' at 0x63a08bf8 (bytes 0f 48; Phase 0 owner function 0x63a089bc) sits in a run of data words whose neighbouring halfwords at 0x63a08bfa..0x63a08c12 decode as 'lsls r5, r2, #1' filler, just before the function at 0x63a08c14. Its literal at 0x63a08c38 is the word 0xfa1ff888, bytes 88 f8 1f fa, which spans the tail of 'uxth.w r8, r8' (0x63a08c36) and the head of 'uxth.w lr, r8' (0x63a08c3a), decoded from the start of function 0x63a08c14 (push.w). 0xfa1f is the first halfword of Thumb-2 UXTH.W. Not established: whether any real literal elsewhere in the image is an address in the 0xfa1ff000 page (only these two Phase 0 literal loads were examined).",
         "auto": {
           "domain": "9R"
         }
@@ -10742,7 +10742,7 @@
         "page": "0xfb024000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 hit is 'ldr r4, [pc, #0x110]' at 0x63b407b0 (bytes 44 4c; Phase 0 owner function 0x63b4077a, whose 'pop {r4, pc}' is at 0x63b407aa), which sits in a data run (words at 0x63b407ac..0x63b407ba decode as 'subs', 'lsls', 'ldrh', 'ldr', with 'movs r0, r0' halfwords between them) before the next function at 0x63b407bc. Its literal at 0x63b408c4 is the word 0xfb024478, bytes 78 44 02 fb, which spans the 2-byte 'add r0, pc' at 0x63b408c4 and the first halfword (0xfb02) of the 4-byte 'mla r0, r2, r5, r0' at 0x63b408c6, decoded from the start of function 0x63b408a0 (push {r3, r4, r5, r6, r7, lr}); the preceding instruction is 'ldr r0, [pc, #0x20]' at 0x63b408c2. Not established: other possible users of the 0xfb024000 page.",
         "auto": {
           "domain": "9R"
         }
@@ -11237,7 +11237,7 @@
         "page": "0xfc72f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 hit is 'ldr r7, [pc, #0x160]' at 0x63b40ee8 (bytes 58 4f; Phase 0 owner function 0x63b40e88), which sits in a data run (word at 0x63b40ee4 decodes as 'asrs r4, r3, #0xc' plus 'lsls r6, r4, #2', and 'movs r0, r0' halfwords follow it) after 'bx lr' at 0x63b40ee0. Its literal at 0x63b4104c is the word 0xfc72f424, bytes 24 f4 72 fc, which is the 4-byte instruction 'bl #0x63765934' at 0x63b4104c (preceded by 'cbnz r3, #0x63b41050' at 0x63b4104a), decoded from the start of function 0x63b41024 (push {r4, lr}). Not established: other possible users of the 0xfc72f000 page.",
         "auto": {
           "domain": "9R"
         }
