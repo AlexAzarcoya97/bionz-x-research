@@ -666,6 +666,10 @@ records = [
   "E2318",
   "E2319",
   "E2321",
+  "E2322",
+  "E2323",
+  "E2324",
+  "E2325",
 ]
 
 [[entity]]
@@ -4710,6 +4714,34 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The optical fit combines a base coordinate with a signed halfword from a second sample history. Its sample loop tests the result against strict signed bounds."
 evidence = ["E2321"]
+
+[[claim]]
+id = "C553"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original crop calculation selects a five-bit mask from a full-word control and stores it in the private work record."
+evidence = ["E2322"]
+
+[[claim]]
+id = "C554"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The image geometry routine prepares a 12-byte record from two halfword extents. Its child reads the first two halfwords before its next call."
+evidence = ["E2323"]
+
+[[claim]]
+id = "C555"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The YC SYNC coring routine sums four calibrated interpolations per lane. In both tested modes it stores the low halfword of each sum and returns the full second sum."
+evidence = ["E2324"]
+
+[[claim]]
+id = "C556"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The optical sample histories retain the latest 60 coordinate and reciprocal pairs across rollover. The original paired append attempts both updates and returns the reciprocal writer\u2019s status."
+evidence = ["E2325"]
 
 [[frontier]]
 id = "F01"

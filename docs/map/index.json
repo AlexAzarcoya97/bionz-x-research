@@ -920,7 +920,8 @@
         "C390",
         "C391",
         "C392",
-        "C438"
+        "C438",
+        "C442"
       ],
       "inactive_claims": []
     },
@@ -974,7 +975,8 @@
         "C416",
         "C417",
         "C418",
-        "C419"
+        "C419",
+        "C441"
       ],
       "inactive_claims": []
     },
@@ -1061,7 +1063,9 @@
         "C382",
         "C388",
         "C394",
-        "C437"
+        "C437",
+        "C439",
+        "C440"
       ],
       "inactive_claims": []
     },
@@ -2928,7 +2932,11 @@
         "C548",
         "C549",
         "C550",
-        "C552"
+        "C552",
+        "C553",
+        "C554",
+        "C555",
+        "C556"
       ],
       "inactive_claims": [
         "R06",
@@ -20470,6 +20478,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2322": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C439",
+        "file": "2322-avcam-crop-work-record-mask-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C553",
+        "file": "2322-avcam-crop-work-record-mask-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2323": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C440",
+        "file": "2323-avcam-packed-image-geometry-preparation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C554",
+        "file": "2323-avcam-packed-image-geometry-preparation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2324": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C441",
+        "file": "2324-avcam-yc-sync-coring-calibration-outputs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C555",
+        "file": "2324-avcam-yc-sync-coring-calibration-outputs.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2325": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C442",
+        "file": "2325-avcam-optical-sample-history-rollover.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C556",
+        "file": "2325-avcam-optical-sample-history-rollover.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -25931,6 +26003,22 @@
       "qemu-a6400"
     ],
     "2321-avcam-optical-fit-sample-coordinates-and-signed-bounds.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2322-avcam-crop-work-record-mask-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2323-avcam-packed-image-geometry-preparation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2324-avcam-yc-sync-coring-calibration-outputs.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2325-avcam-optical-sample-history-rollover.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
