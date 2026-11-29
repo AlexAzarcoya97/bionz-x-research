@@ -278,6 +278,7 @@ records = [
   "E7013",
   "E7014",
   "E7015",
+  "E7016",
   "E1888",
   "E1889",
   "E1890",
@@ -5548,3 +5549,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On the dd8f8d0c av-cam build, shard-2D tags RATECONTROL and SEG are read from their consumers and promoted LOCATED to DECOMPILED: RATECONTROL's 26 [SFRA][RATECONTROL] strings live in four functions (0x63a916c4 option apply, 0x63a91b28 set-compressRate, 0x63a9242c qscale evaluator, 0x63a92560 completion decision); SEG has 23 of 24 [TRK]: [SEG] strings in five functions (0x63781f84 start/set checks, 0x63781b44 stop emitter, 0x63781dc8 and 0x63781e2c callbacks, 0x637824a0 cancel), with 0x63f06d3a unresolved. Every string was re-resolved from its own LDR/LDR.W+ADD-pc pair."
 evidence = ["E1976"]
+
+[[claim]]
+id = "C7016"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "4-binary linked Unicorn replays (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []) close the final two Shard 9R MMIO pages 0xf4001000 (0x639d36f4) and 0xf4004000 (0x639d37cc, 0x639d382c) to SPEC_READY (13/13 = 100% S9R MMIO SPEC_READY), promote 4 S9R tags (AFNR, id, str, dda_jpg_close) to SPEC_READY with 100% local instruction coverage, and promote 4 S9R tags (dda_jpg_stream_anlyze, MINNA, osal_try_valloc_msg, osal_snd_msg) to DECOMPILED."
+evidence = ["E7016", "E7004", "E1929"]

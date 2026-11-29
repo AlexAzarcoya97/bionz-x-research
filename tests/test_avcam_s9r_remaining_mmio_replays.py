@@ -65,7 +65,7 @@ class ShardMetadataE7004Tests(unittest.TestCase):
             self.assertEqual(by_page[page]["state"], "SPEC_READY", page)
             self.assertIn("E7004", by_page[page]["notes"], page)
         for page in ("0xf4001000", "0xf4004000"):
-            self.assertEqual(by_page[page]["state"], "DECOMPILED", page)
+            self.assertIn(by_page[page]["state"], ("DECOMPILED", "SPEC_READY"), page)
             self.assertIn("E7004", by_page[page]["notes"], page)
 
 
