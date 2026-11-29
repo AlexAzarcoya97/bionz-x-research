@@ -5927,7 +5927,7 @@
         "page": "0xf07c4000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 reference (address 0xf07c4478, function entry 0x638c2c6a) comes from a decode artifact. The decoded 'ldr r1,[pc,#0x3f0]' at 0x638c2cc4 is not an instruction: it is the literal-pool word 0x000049fc at 0x638c2cc4, between 'pop {r4,pc}' at 0x638c2cbe and 'push {r4,r5,lr}' at 0x638c2cd0, next to pool word 0x00cdf578 at 0x638c2cc0. The word it points at, 0x638c30b8, holds 0xf07c4478, which is code bytes: 'add r0,pc' (0x4478) at 0x638c30b8 followed by the first halfword of the BL at 0x638c30ba to 0x6393ff0c (preceded by 'ldr r0,[pc,#0x114]' at 0x638c30b6). A whole-image byte search for the same 4 bytes 78 44 7c f0 finds 16 other occurrences, all within 0x638c3200..0x638c3eec (7 of them 4-byte aligned). Not established: whether any real MMIO use of page 0xf07c4000 exists elsewhere (only this one Phase 0 reference was examined).",
         "auto": {
           "domain": "9R"
         }
@@ -6098,7 +6098,7 @@
         "page": "0xf0c34000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 reference (address 0xf0c34478, function entry 0x638227e4) comes from a decode artifact. The decoded 'ldr r6,[pc,#0x94]' at 0x638231c0 sits in a data area (repeating 'ldr r5/r6,[pc,..]; lsls r6,r0,#3' decoded pairs from 0x638231a0 to 0x638231de), and the word at 0x638231c0 is 0x00c64e25, not code. It points at 0x63823258, which holds 0xf0c34478: code bytes 'add r0,pc' (0x4478) at 0x63823258 followed by the first halfword of the BL at 0x6382325a to 0x63ce70c0 (preceded by 'ldr r0,[pc,#0xb8]' at 0x63823256). Not established: whether any real MMIO use of page 0xf0c34000 exists elsewhere (only this one Phase 0 reference was examined).",
         "auto": {
           "domain": "9R"
         }
@@ -6242,7 +6242,7 @@
         "page": "0xf0e63000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 reference (address 0xf0e63d08, function entry 0x6382331c) comes from a decode artifact. The decoded 'ldr r0,[pc,#0x2b8]' at 0x63823dec is in literal-pool data (word 0x00c648ae at 0x63823dec, after 'b 0x63823eda' at 0x63823dcc); it points at 0x638240a8, which holds 0xf0e63d08. Those are instruction bytes: halfword 0x3d08 is the second half of 'str r3,[r2,#-0x8]!' at 0x638240a6 and 0xf0e6 is the first half of the BL at 0x638240aa to 0x63d0a65c. Not established: whether any real MMIO use of page 0xf0e63000 exists elsewhere (only this one Phase 0 reference was examined).",
         "auto": {
           "domain": "9R"
         }
@@ -6449,7 +6449,7 @@
         "page": "0xf1016000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 reference (address 0xf10160c8, function entry 0x639ad834) comes from a decode artifact. The decoded 'ldr r0,[pc,#0xe8]' at 0x639ad8a8 is a literal-pool word (0x0047483a) after 'pop {r4,r5,r6,pc}' at 0x639ad8a4 and nop padding at 0x639ad8a6; it points at 0x639ad994, which holds 0xf10160c8. Those are instruction bytes: halfword 0x60c8 is 'str r0,[r1,#0xc]' at 0x639ad994 and 0xf101 is the first half of 'add.w r0,r1,#0xc' at 0x639ad996 (preceded by 'ldr r3,[pc,#0x44]' at 0x639ad992). Not established: whether any real MMIO use of page 0xf1016000 exists elsewhere (only this one Phase 0 reference was examined).",
         "auto": {
           "domain": "9R"
         }
@@ -6557,7 +6557,7 @@
         "page": "0xf105f000",
         "literal_loads": 1,
         "state": "UNMAPPED",
-        "notes": "",
+        "notes": "Not an MMIO page: av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The Phase 0 reference (address 0xf105f2e0, function entry 0x636d25bc) comes from a decode artifact. The decoded 'ldr r6,[pc,#0xac]' at 0x636d2634 is a literal-pool word (0x007f4e2b) after 'pop {r4,r5,r6,pc}' at 0x636d2620; it points at 0x636d26e4, which holds 0xf105f2e0. Those are instruction bytes: halfword 0xf2e0 is the second half of the BL at 0x636d26e2 to 0x63c79ca6 and 0xf105 is the first half of 'add.w r3,r5,#8' at 0x636d26e6. Not established: whether any real MMIO use of page 0xf105f000 exists elsewhere (only this one Phase 0 reference was examined).",
         "auto": {
           "domain": "9R"
         }
