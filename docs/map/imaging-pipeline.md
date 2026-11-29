@@ -5,6 +5,7 @@
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
 - **Deep review:** 0 of 103 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 102 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -94,6 +95,7 @@ Current knowledge:
 - **C36** `OFFLINE` The YC color parameter path brackets a key against monotonic unsigned halfword knots. Exact equality selects different adjacent intervals in ascending and descending tables. The 79 complete original calls check endpoint preservation, both interior modes and ordered stores. ([E1840](../evidence/1840-avcam-yc-color-interpolation-bracket.md))
 - **C47** `OFFLINE` Three routines compose calibrated gains, rescale a four-factor product, and apply selected scalar or curve adjustments. All 600 bounded cases returned through the original code. ([E1865](../evidence/1865-avcam-yc-apgain-composition.md))
 - **C52** `OFFLINE` Two YC routines select table values and write calibrated byte outputs. The 2,016 original returns check table operands and ordered writes, including the branch that preserves its first destination. ([E1870](../evidence/1870-avcam-yc-interpolated-byte-outputs.md))
+- **C55** `OFFLINE` Original imaging callers establish five numeric routines for rounded division, one- and two-stage interpolation, and a histogram recurrence. The comparison includes wrap and negative divisor cases. ([E1873](../evidence/1873-avcam-yc-rounding-and-yknee-recurrence.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -108,6 +110,7 @@ Current knowledge:
 - **C37** `OFFLINE` Three local contracts in the original frame-distortion code establish Q10 axis ratios and signed rounding, inclusive rectangle extents with a minimum, and corner ordering around unsigned image midpoints. The offline checks cover 36 point, 49 extent and 16 corner fixtures. ([E1842](../evidence/1842-avcam-local-distortion-coordinate-arithmetic.md))
 - **C38** `OFFLINE` The subject-box helper uses proportional trimming and even width. A second helper assembles the FACE working record. A separate interior slice rescales centers and extents. Ninety-five native returns and 100 interior stops verify 1,560 ordered stores. ([E1843](../evidence/1843-avcam-subject-box-trim-and-face-working-geometry.md))
 - **C39** `OFFLINE` Twenty-four bounded original EC metering cases verify the four coordinate-cap calls, the resulting rectangle and the accepted strict ordering after clipping. Earlier selection and later metering use remain open. ([E1844](../evidence/1844-avcam-exposure-metering-coordinate-caps.md))
+- **C56** `OFFLINE` The copy, rotated-copy and resize methods update image rectangle records. Across 108 native returns the verifiers check the output fields, alignment arithmetic and binary32 scale calculation. ([E1874](../evidence/1874-avcam-still-split-rectangle-records.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -158,6 +161,7 @@ Aliases: `YKNEE/EC_YCYKnee.cpp`
 Current knowledge:
 
 - **C44** `OFFLINE` The original YKNEE path blends histogram bins, smooths an accumulator, and derives a bounded knee value. Its interpolation and two guarded quotient helpers have separate native return fixtures. ([E1858](../evidence/1858-avcam-yknee-histogram-blend-and-interpolation.md))
+- **C55** `OFFLINE` Original imaging callers establish five numeric routines for rounded division, one- and two-stage interpolation, and a histogram recurrence. The comparison includes wrap and negative divisor cases. ([E1873](../evidence/1873-avcam-yc-rounding-and-yknee-recurrence.md))
 
 ### <a id="img-fc-attributes"></a>FC face-attribute and blink estimates
 
@@ -230,6 +234,17 @@ Aliases: `ModuleMath rectangle alignment`
 Current knowledge:
 
 - **C53** `OFFLINE` Two original image geometry routines align rectangle origins and extents and write the resulting fields to local records. ([E1871](../evidence/1871-avcam-aligned-rectangle-records.md))
+### <a id="img-fc-score"></a>FC face-score normalization
+
+`img.fc-score` | process
+
+Signed score normalization using stock breakpoints and two EXIF byte consumers.
+
+Aliases: `fc_alg_normalize.cpp`
+
+Current knowledge:
+
+- **C54** `OFFLINE` Across every signed 16-bit input, the FC score routine returns the rounded table result through the native masked reporter. Two original EXIF windows store the returned score for type 2 and a sentinel byte for the four other tested types. ([E1872](../evidence/1872-avcam-fc-exif-face-score-returns.md))
 
 ### <a id="img-detail-psf"></a>Debayer, dcv_psf / spica and detail stages
 
@@ -332,6 +347,7 @@ Current knowledge:
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
 ## Record index (103 files)
+## Record index (102 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -439,4 +455,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E1869](../evidence/1869-avcam-proxy-geometry-report.md) |  | Proxy image geometry report operands |  |  |
 | [E1870](../evidence/1870-avcam-yc-interpolated-byte-outputs.md) |  | YC calibrated byte-output routines |  |  |
 | [E1871](../evidence/1871-avcam-aligned-rectangle-records.md) |  | Aligned rectangle origins and extents |  | The input is the packaged ILCE-6400 v2.00 ORIL, 16,674,456 bytes at `0x635c6000` with SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. Both candidates are exact prologue rows in S9R in the 58,1 / Use Python and Unicorn 2.1.4. Membership uses Capstone 5.0.7 and a corrected, hash-matched SQLite index with xrefs. Pass optional ledger paths after the database. |
+| [E1872](../evidence/1872-avcam-fc-exif-face-score-returns.md) |  | Returned FC scores and their EXIF byte fields |  | The ILCE-6400 v2.00 input is 16,674,456 bytes at `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected SQLite index supplies all five incoming edges and the source-string |
+| [E1873](../evidence/1873-avcam-yc-rounding-and-yknee-recurrence.md) |  | YC rounding, interpolation and YKNEE accumulation |  | The corrected 58,144-row index includes six distinct S9R prologues. / 5.0.7 and a corrected first-party index, run from the repository root |
+| [E1874](../evidence/1874-avcam-still-split-rectangle-records.md) |  | Still-image split rectangle records |  | The source is the 16,674,456-byte ILCE-6400 v2.00 ORIL at base `0x635c6000`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected index contains the following unique S9R entries. Each / Run with Python and Unicorn 2.1.4. The independent membership script uses the corrected index with xrefs and accepts optional ledger paths after the database. |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
