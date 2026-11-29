@@ -13,8 +13,9 @@ reviewed = "2026-11-28"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789"]
 records = [
+  "E0789",
   "E0521",
   "E0522:qemu",
   "E0524:reproducible",
@@ -1911,14 +1912,19 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original report calls establish the initialization and no-detected-body formats. The latter follows a full-word equality check. All four indexed formats have original call-site evidence. The upstream state producer remains open."
 evidence = ["E1973"]
+id = "C212"
+entities = ["qemu.board", "qemu.display"]
+status = "verified-offline"
+text = "Opt-in Cxd90045RcrawIdtState DDR-B (0x80000000..0xC0000000) cRAW2 compression, synchronous idtsa ch2-ch4 completion, and CAIF 2000 us inter-message spacing with sony_a6400_sm_in_pulse deferral enable offline WBI RAW+JPEG capture+reopen (DSC00001.ARW 6048x4024 + DSC00001.JPG 6000x4000, MAE=6.104 <= 12) while preserving L0105/L0108/L0128b default-machine baselines."
+evidence = ["E0789"]
 
 [[frontier]]
 id = "F01"
 title = "Stock playback, still capture and remaining controls in QEMU"
 state = "open"
 entities = ["qemu.board", "qemu.display"]
-evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0785", "E0786"]
-next = "All four core stock WBI media flows (2a playback, 2b Setup5->Format, 2c capture+reopen, 2d XAVC S movie) are verified on packaged ILCE-6400 2.00 inputs; remaining F01 work covers additional camera controls/modes and tightening the residual 1/6 pre-CamPig1 still-capture timing edge."
+evidence = ["E0591", "E0650", "E0651", "E0652", "E0715", "E0785", "E0786", "E0789"]
+next = "Stock WBI 2a playback, 2b Format, 2c JPEG and RAW+JPEG capture+reopen, and 2d XAVC S movie are verified offline, and both pre-CamPig1 CAIF/idtsa timing races are fixed; remaining F01 work covers additional modes/controls, upstream 4-core PREEMPT_RT TCG SMP Oopses (osal_uipc/free_cb), and residual multi-run capture stress flakiness."
 
 [[hazard]]
 id = "H01"
