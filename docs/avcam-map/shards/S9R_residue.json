@@ -4286,8 +4286,8 @@
       {
         "tag": "s1af",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetS1Af (0x407a) compares u32 at 0x64408148 with u8 at message+0x08 at 0x63bd8720. Equality branches to 0x63bd8734. With marker 1, mismatch reaches the original logger with format 0x63f7fdcc, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetS1Af (0x407a) compares u32 at 0x64408148 with u8 at message+0x08 at 0x63bd8720. Equality branches to 0x63bd8734. With marker 1, mismatch reaches the original logger with format 0x63f7fdcc, and old/requested in r2/r3. (E0771) The native trace-clear writer zero-extends request byte +8 into word 0x64408148 and returns one. Exact marker one enables a full-word comparison against the unsigned request byte. A mismatch reaches the original terminal formatted report with signed current decimal and nonnegative request decimal. (E2109)",
         "auto": {
           "domain": "9R"
         }
