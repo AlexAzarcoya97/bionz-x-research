@@ -333,6 +333,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E2039",
 ]
 
 [[entity]]
@@ -2132,6 +2133,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Original panorama callers stage the rotation, stitch and clipping callbacks. Four zero-dimension fixtures reach the clipping callback stores from the caller; positive dimensions take the other branch."
 evidence = ["E2001"]
+
+[[claim]]
+id = "C270"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Four lens correction-data request bytes are saved as scalar words. The original policy tests separate distortion, shading and chromatic-aberration conditions, and the manual branch uses the PFR selector to choose the effective byte."
+evidence = ["E2039"]
 
 [[frontier]]
 id = "F01"
