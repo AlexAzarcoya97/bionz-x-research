@@ -942,7 +942,8 @@
         "C340",
         "C343",
         "C346",
-        "C351"
+        "C351",
+        "C372"
       ],
       "inactive_claims": []
     },
@@ -2768,7 +2769,8 @@
         "C486",
         "C491",
         "C488",
-        "C489"
+        "C489",
+        "C490"
       ],
       "inactive_claims": [
         "R06",
@@ -19287,6 +19289,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2259": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C372",
+        "file": "2259-avcam-photographic-calibration-record-transfers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C490",
+        "file": "2259-avcam-photographic-calibration-record-transfers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2260": [
       {
         "area": "qemu-a6400",
@@ -24397,6 +24415,10 @@
       "qemu-a6400"
     ],
     "2258-avcam-still-image-quantizer-and-quality-handoff.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2259-avcam-photographic-calibration-record-transfers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
