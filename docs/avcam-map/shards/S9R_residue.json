@@ -1973,8 +1973,8 @@
       {
         "tag": "SIG_STL",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The string \"FW: Error  : [SIG_STL] next_pos < in_pos\" at 0x63eead4f is printed by function 0x63762348 (size 0x202). LDR r0,[pc] at 0x6376241e loads the PC-relative literal 0x00788929 at 0x63762544; STR r3,[sp,#0xc] at 0x63762420; ADD r0,pc at 0x63762422 resolves r0 to 0x63eead4f; BL at 0x63762424 to 0x6393ff0c (print helper) with no further argument set up in the instructions between them. The only branch to 0x6376241e found among the decoded instructions of 0x63762348..0x63762548 is BLE at 0x63762408 (CMP lr,r1 at 0x63762406; the instruction before the site, B at 0x6376241c, is unconditional), taken only after BGE at 0x637623f6 (CMP.W lr,#0x4000 at 0x637623f0) and CBNZ at 0x63762404 (r3 = 1 when [sp,#0x68]-lr is zero, from RSB/RSBS/ADC at 0x637623fa..0x63762400) were not taken (BGE and CBNZ both target 0x6376242e). lr is loaded from [sp,#0x6c] at 0x63762356 and r1 from [sp,#0x68] at 0x637623f8. After the print, r3 is reloaded from [sp,#0xc] (0x63762428) and execution continues at 0x63762432. A whole-image scan for 32-bit words inside the string, and for LDR-literal + ADD Rd,pc pairs within 59 halfwords, found only this site. Not established: what in_pos and next_pos are, the meaning of the stack arguments, the callers of 0x63762348, the purpose of the \"SIG_STL\" module (a nearby \"hsiz_sig\" string suggests a signal-processing line-size check but that is not shown by code), and the register/immediate relation the comparison tests beyond the instructions cited.",
         "auto": {
           "domain": "9R"
         }
@@ -2549,8 +2549,8 @@
       {
         "tag": "af_adjust_value_user",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The string \"FW: LiroSeq ParamCheckErr@%s[af_adjust_value_user] cur:%d req:%d\" at 0x63f7ff6b is a format passed to the print helper 0x6393ff0c by function 0x63bd8844 (size 0x74). Flow: BL 0x63be0c7c at 0x63bd884a returns r5 (argument r0 is r4); CMP r6,#1 at 0x63bd884e and BNE 0x63bd889e skip all checks when the second argument is not 1. LDRSB.W r2,[r5,#0x518] at 0x63bd886a and LDRSB.W r3,[r4,#9] at 0x63bd886e feed CMP at 0x63bd8872; on BEQ to 0x63bd8882 nothing is printed, otherwise LDR r0/LDR r1 at 0x63bd8876/0x63bd8878 with ADD r0,pc at 0x63bd887a and ADD r1,pc at 0x63bd887c resolve r0 to 0x63f7ff6b (literal 0x003a76ed at 0x63bd88a8) and r1 to 0x63f862c4 (\"CheckSetAfAdjust\", literal 0x003ada44 at 0x63bd88ac), then BL 0x6393ff0c at 0x63bd887e. By register order r2 and r3 are the two %d operands, so cur is the signed byte (LDRSB) at [r5+0x518] and req is the signed byte at [r4+9] if the helper follows printf argument order. Sibling checks in the same function: 0x63bd885e/0x63bd8862 -> 0x63f7ff30 (\"...[af_adjust_mode] cur:%d req:%d\", compares [r5+0x514] with [r4+8]) and 0x63bd888e/0x63bd8892 -> 0x63f7ffac (\"...[af_adjust_value_service] cur:%d req:%d\", compares [r5+0x523] with [r4+0x14]; this one is a tail call B.W at 0x63bd889a). A whole-image scan for 4-byte-aligned 32-bit words inside the string (none found), and for LDR-literal + ADD Rd,pc pairs within 59 halfwords, found only the site at 0x63bd8876. Not established: what 0x63be0c7c returns, the layout of the structures at r4 and r5, the callers of 0x63bd8844, the meaning of the argument r1 == 1, and the printf-style argument order of 0x6393ff0c.",
         "auto": {
           "domain": "9R"
         }
@@ -3161,8 +3161,8 @@
       {
         "tag": "ddl_jpeg_estimation",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The string \"[ddl_jpeg_estimation] Not Support\" at 0x63f587d6 is passed to the stub log helper 0x63c154f4 by function 0x639f6108 (size 0x9c), which switches on a value derived from the word at [r1+4]. Prologue: LDR r0,[r1,#4] at 0x639f610c and BL 0x63ab662c at 0x639f610e, with the return value moved to r6 at 0x639f6112; CMP r6,#0xa at 0x639f6124, BHI 0x639f6190 at 0x639f6126, TBB [pc,r6] at 0x639f6128 with the byte table at 0x639f612c. Decoded table: case 3 -> 0x639f6150. At 0x639f6150 LDR r0,[pc] loads the literal 0x00562680 at 0x639f6194; ADD r0,pc at 0x639f6152 resolves r0 to 0x63f587d6; B at 0x639f6154 to 0x639f6172, where BL 0x63c154f4 (stub log helper) is called, then B 0x639f6190 / MOVS r0,#0 / POP. The same BL at 0x639f6172 serves three further paths that pass \"Not Support\" strings: case 7 via LDR/ADD at 0x639f616e/0x639f6170 -> 0x63f587f8 (\"[ddl_jpeg_encode_syncFirst] Not Support\"), case 8 via 0x639f6178/0x639f617a -> 0x63f58820 (\"[ddl_jpeg_encode_sync] Not Support\"), and LDR/ADD at 0x639f6184/0x639f6186 -> 0x63f58843 (\"[ddl_jpeg_decode_sync] Not Support\") followed by B at 0x639f6188 to 0x639f6172 (that code follows the case 9 entry at 0x639f617e, which calls 0x639f6060 at 0x639f6180 first). Other cases call 0x639f5bd0, 0x639f5c9c, 0x639f5ab4, 0x639f5930, 0x639f5fd0, 0x639f57ec, 0x639f5f28. A whole-image scan for 32-bit words inside the string, and for LDR-literal + ADD Rd,pc pairs within 59 halfwords, found only the site at 0x639f6150. Not established: the callers or registration of 0x639f6108, what value 3 means at the command level, what the real ddl_jpeg_* handlers do, and whether the case-9 and case-10 handlers (0x639f6060, 0x639f5f28) are JPEG operations.",
         "auto": {
           "domain": "9R"
         }
@@ -4160,8 +4160,8 @@
       {
         "tag": "pid",
         "strings": 1,
-        "state": "UNMAPPED",
-        "notes": "",
+        "state": "LOCATED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The string \"icon [pid] [it] [lt] {osal}\" at 0x63ecf551 is a usage-style string passed to the stub log helper by function 0x636d640a (size 0xd0). LDR r0,[pc] at 0x636d6494 loads the PC-relative literal 0x007f90b7 at 0x636d64c8; ADD r0,pc at 0x636d6496 resolves r0 to 0x63ecf551; BL at 0x636d6498 to 0x63c154f4 (stub log helper). Three more LDR/ADD/BL triples follow with the same helper: 0x636d649c/0x636d649e/0x636d64a0 -> 0x63ecf56d (\"pid : 1  -( refer to def_sublcd.h\"), 0x636d64a4/0x636d64a6/0x636d64a8 -> 0x63ecf58f (\"it  : 101-( refer to def_sublcd.h\"), 0x636d64ac/0x636d64ae/0x636d64b0 -> 0x63ecf5b1 (\"lt  : on/off/blink\"); then MOV.W r0,#-1 at 0x636d64b4 and POP at 0x636d64b8. The block is entered by B at 0x636d641c (taken after the BLX at 0x636d6416 returns nonzero for the string \"osal\" at 0x63ecf50d, resolved by LDR/ADD at 0x636d6412/0x636d6414) and by BNE at 0x636d6420 (after CMP r0,#4 at 0x636d641e). The CBZ at 0x636d6448 instead leads to BL 0x636d61fc at 0x636d6486 and BL 0x636d7b80 at 0x636d648c, then B at 0x636d6492 to the POP at 0x636d64b8. Domain note: the text names def_sublcd.h and an icon command, so this looks like a sub-LCD debug command; that is not established by code beyond the strings. A whole-image scan for 32-bit words inside the string, and for LDR-literal + ADD Rd,pc pairs within 59 halfwords (16-bit and LDR.W literal forms), found only the site at 0x636d6494. Not established: the argument parsing, what 0x636d61fc, 0x636d7b80 and 0x63abb2d4 (called at 0x636d642e and 0x636d643a) do, the caller or registration of 0x636d640a, the meaning of pid/it/lt values, and why the first BNE at 0x636d640e has no CMP inside the function.",
         "auto": {
           "domain": "9R"
         }
