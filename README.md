@@ -89,21 +89,7 @@ python -m unittest discover -s tests -q
 
 The last recorded full offline suite had 4616 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=634669ff1b40)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=99200c008f0b)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=fda99e326042)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=ad48367e9076)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=014012f99fe0)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=3c940e52c216)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=432aa6c6ad58)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=74c22c0ef24d)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=9afa2e2c8ef7)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=5e959f13d307)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=aa7c07d6d4fa)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=2fe208c2e326)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=01fddea1d765)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=189b32efaac3)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=238c2fb6aa5c)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=d7af68daa046)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 

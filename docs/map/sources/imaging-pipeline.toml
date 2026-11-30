@@ -3599,8 +3599,11 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Toggling backup.ko CX62600_UC2.bin bank count [0x00680010] (0 vs 0x2b3) with page-tracked 0x00680000..0x0088ffff NVRAM value probing, baking uipc_opt+4 = 0x2000, constructing a 3-level all-byte-nonzero aligned object graph (p0..p3 -> 0x20341104 -> 0x20351104 -> 0x01010101) for byte/halfword handle guards (e.g. 0x63d6a930), and passing 1-hop direct IFD4_VA/IFD2_VA (0x20950000/0x20960000) stream contexts cold-verifies 57 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-4.jsonl (3,112 instructions, 390 conditional-branch edges across 239 runs, up to 30 edges in 0x639566fc and 167 instructions in 0x6391ae64, stub_hits == [])."
 evidence = ["E5017", "E5016", "E5015", "E3005"]
+
+[[claim]]
 id = "C8101"
 entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), 0x637899bc(_, drive) is the DFE drive-mode header lookup (counterpart of ZV-E10 0x637a6e88): replayed for drive IDs 0..255 it returns exactly 13 header records (0x6452c680..0x6452d1c0; 239 IDs fall back to 0x6452c9dc) with no device access and no interception. Original-code replays show Ifmt_LnkSgc slot [3] 0x63783ca4 playing header +0x08 (unit 0) / +0x0c (unit 1), Img_imgSgc slot [3] 0x63784c9c playing +0x18, and Ofmt_Mwrap slot [3] playing +0x38 (id 0 sub 0) through 0x63789740 in table order; the +0x00 and +0x54 slot players are not verified."
 evidence = ["E8101", "E8100", "E4004"]
 

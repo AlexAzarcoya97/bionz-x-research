@@ -6411,14 +6411,22 @@ name = "Test SD card generator (create_sdhc_fat32_image)"
 aliases = ["create_sdhc_fat32_image", "qemu_media"]
 related = ["qemu.board"]
 summary = "Host builder of sparse 4 GiB MBR + FAT32 SDHC images with given files, used for the emulator's SD slot tests and media flows."
+
+[[claim]]
 id = "C2762"
 entities = ["qemu.sd-media"]
+status = "verified-offline"
 text = "create_sdhc_fat32_image gave each directory one cluster, so with 32 KiB clusters a folder kept only its first 1,022 files (1,023 entries in the root) and later entries were silently unreachable (1,100 files: mdir lists 1,022, fsck.fat reclaims 78 clusters). Directories are now cluster chains linked in the FAT: the same card lists 1,100 files and fsck.fat exits 0; cards whose folders fit in one cluster are byte-identical to before; a folder over the FAT32 limit of 65,536 entries is refused."
 evidence = ["E2762"]
+
+[[claim]]
 id = "C2761"
 entities = ["qemu.handover", "qemu.board"]
+status = "verified-offline"
 text = "In the public-updater kernel (vmlinux.bin 12eeec82...) the SoC watchdog at 0xF2402000 is cleared by watchdog_tick only on CPU 0, from the periodic tick (tick_handle_periodic -> tick_periodic -> update_process_times -> run_local_timers -> watchdog_tick); on every CPU the tick also reloads the private watchdog at 0xF8000620 (cpu_wdt_restart). watchdog_touch has 12 direct callers, all in the warm-boot image and suspend paths. The kernel has no tickless or high-resolution tick symbols."
 evidence = ["E2761", "E0636"]
+
+[[claim]]
 id = "C2761-2"
 entities = ["qemu.handover"]
 status = "inference"
@@ -6430,6 +6438,10 @@ title = "Blaming a mod for a single emulated watchdog reset"
 effect = "One of six runs on a 3,000-file card reset the emulated camera through the CXD4115 watchdog model; it was first attributed to the WiFiSync build under test, which then needed five more runs to clear."
 rule = "A user-space mod cannot starve the watchdog kick (E2761). Before attributing a cxd4115-wdt expiry to a mod, repeat the run, add a control without the mod, and look for hwtimer_on 'caught up' lines in the console."
 evidence = ["E2761"]
+
+[[claim]]
 id = "C7947"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v10 (tools/research/avcam_linked_v10_specs.py, docs/avcam-map/linked-v10-{upgrades-1,functions-1,decompiled-functions-1}.jsonl: 0x70000000..0x80000000 uncached MMIO, Dual-Pool 0x644071a8/0x644089e8 + std::locale::_S_initialize_once 0x63aa2cec, breadth-first VT_ITA_NEG1 0x6367439e / VT_ITA_DEREF4 0x63c15e4a & direct callback structs, 64-KiB wide48 extents, all-byte-nonzero 0x20041104 .bss seeding, [first, last) iterator & small-count container modes, 6-deep greedy concolic hill-climber, and LDR/VLDR [PC] + 0x63dc7280 .text boundary guards, stub_hits == []) cold-verifies 474 Slot-5-band (0x63c40000..0x63dc7280) Shard 9R contracts with 0 diffs: 464 DECOMPILED -> SPEC_READY (10,888 / 10,888 insns across 2,172 runs), 3 UNMAPPED -> SPEC_READY (50 / 50 insns across 6 runs), and 7 UNMAPPED -> DECOMPILED (267 insns), advancing S9R spec_ready 39,816 -> 40,283 and overall maturity 95.19819257% -> 95.29766973%."
 evidence = ["E7047", "E7043", "E6019", "E6021"]
