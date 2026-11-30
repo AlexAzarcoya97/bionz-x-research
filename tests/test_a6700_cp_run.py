@@ -22,8 +22,10 @@ class ParserTests(unittest.TestCase):
         self.assertIsNone(cp.parse_stop("a6700-cp: something else\n"))
 
     def test_command_has_no_gdbstub(self) -> None:
-        cmd = cp.build_cmd(Path("/x.bin"), "on")
-        self.assertIn("sony-a6700-cp,cp-image=/x.bin,mmio-stop=on,cp-cores=4", cmd)
+        image = Path("/x.bin")
+        cmd = cp.build_cmd(image, "on")
+        # Host paths are spelled by the host: "/x.bin" is not a Windows path.
+        self.assertIn(f"sony-a6700-cp,cp-image={image},mmio-stop=on,cp-cores=4", cmd)
         self.assertFalse({"-s", "-S", "-gdb"} & set(cmd))
 
     def test_loader_and_preload_options(self) -> None:
@@ -32,7 +34,8 @@ class ParserTests(unittest.TestCase):
         cmd = cp.build_cmd(Path("/x.bin"), "on", loader=True, preload=preload)
         opts = cmd[cmd.index("-M") + 1]
         self.assertIn(",cp-loader=on", opts)
-        self.assertIn(",cp-preload=0xfe040800=/fw/DGU.bin;0xfe080000=/fw/MIS.bin", opts)
+        self.assertIn(f",cp-preload=0xfe040800={preload[0][1]};"
+                      f"0xfe080000={preload[1][1]}", opts)
         self.assertNotIn("cp-loader", cp.build_cmd(Path("/x.bin"), "on")[cmd.index("-M") + 1])
 
     def test_loader_exec_option_keeps_cores_and_adds_loader(self) -> None:
@@ -128,11 +131,12 @@ class DumpTests(unittest.TestCase):
         self.assertEqual(cp.extract_strings(data), ["hello world", "sixsix"])
 
     def test_trace_args_only_when_requested(self) -> None:
+        log = Path("/r/q.log")
         base = cp.build_cmd(Path("/x"), "on")
         self.assertNotIn("-d", base)
-        cmd = cp.build_cmd(Path("/x"), "on", 4, None, None, None, Path("/r/q.log"))
+        cmd = cp.build_cmd(Path("/x"), "on", 4, None, None, None, log)
         self.assertEqual(cmd[cmd.index("-d") + 1], "int,guest_errors,cpu_reset")
-        self.assertEqual(cmd[cmd.index("-D") + 1], "/r/q.log")
+        self.assertEqual(cmd[cmd.index("-D") + 1], str(log))
 
     def test_monitor_only_with_dump(self) -> None:
         self.assertIn("none", cp.build_cmd(Path("/x"), "on")[-1])

@@ -30,6 +30,13 @@ def pack_u32(value):
     return struct.pack("<I", value)
 
 
+# The harness owns UNIX-domain sockets and POSIX child process groups (see its
+# docstring), so the cases that exercise those primitives need the host to
+# provide them; a platform without them cannot run that path at all.
+UNIX_SOCKETS = hasattr(socket, "AF_UNIX")
+PROCESS_GROUPS = hasattr(os, "killpg") and hasattr(os, "getpgid")
+
+
 def _tmp_dir(case):
     d = Path(tempfile.mkdtemp(prefix="a6700-link-harness-test-"))
     case.addCleanup(shutil.rmtree, str(d), ignore_errors=True)
@@ -90,16 +97,19 @@ class PlanTests(unittest.TestCase):
         return h.build_plan(**defaults)
 
     def test_ap_fake_plan_builds_the_documented_commands(self):
-        plan = self._plan(socket_path="/tmp/x.sock")
+        # Host paths are spelled by the host ("/tmp/x.sock" is not a Windows
+        # path); the plan must carry the given path verbatim into both commands.
+        sock = Path("/tmp/x.sock")
+        plan = self._plan(socket_path=sock)
         self.assertEqual(plan.ap.rundir, plan.harness_dir / "ap")
         cmd = plan.ap.runner_command
         self.assertEqual(cmd[:3], [sys.executable, "-m", "tools.research.a6700_run"])
-        self.assertEqual(cmd[cmd.index("--cp-link") + 1], "/tmp/x.sock")
+        self.assertEqual(cmd[cmd.index("--cp-link") + 1], str(sock))
         self.assertIn("--keep-big-logs", cmd)
         self.assertEqual(cmd[cmd.index("--machine-opts") + 1], h.AP_MACHINE_OPTS)
         peer = plan.peer_command
         self.assertEqual(peer[:2], [sys.executable, str(h.PEER_SCRIPT)])
-        self.assertEqual(peer[peer.index("--socket") + 1], "/tmp/x.sock")
+        self.assertEqual(peer[peer.index("--socket") + 1], str(sock))
         self.assertEqual(Path(peer[peer.index("--receipt") + 1]),
                          plan.harness_dir / "peer.json")
 
@@ -174,6 +184,7 @@ class PlanTests(unittest.TestCase):
 
 
 class SocketTests(unittest.TestCase):
+    @unittest.skipUnless(UNIX_SOCKETS, "requires UNIX-domain sockets")
     def test_prepare_removes_a_stale_entry_and_creates_the_parent(self):
         d = _tmp_dir(self)
         sock_path = d / "sub" / "ap.sock"
@@ -192,6 +203,7 @@ class SocketTests(unittest.TestCase):
             h.prepare_socket_path(d / "ap.sock")
         self.assertTrue((d / "ap.sock").is_dir())
 
+    @unittest.skipUnless(UNIX_SOCKETS, "requires UNIX-domain sockets")
     def test_connect_bounded_connects_once_listening(self):
         d = _tmp_dir(self)
         path = d / "s.sock"
@@ -206,6 +218,7 @@ class SocketTests(unittest.TestCase):
         conn.sendall(b"x")
         self.assertEqual(sock.recv(1), b"x")
 
+    @unittest.skipUnless(UNIX_SOCKETS, "requires UNIX-domain sockets")
     def test_connect_bounded_is_bounded_when_nothing_listens(self):
         d = _tmp_dir(self)
         t0 = time.monotonic()
@@ -218,6 +231,7 @@ class ProcessSetTests(unittest.TestCase):
     def _sleeper(self):
         return [sys.executable, "-c", "import time; time.sleep(30)"]
 
+    @unittest.skipUnless(PROCESS_GROUPS, "requires POSIX process groups")
     def test_kill_all_kills_only_its_own_children(self):
         d = _tmp_dir(self)
         procs = h.ProcessSet()
@@ -248,6 +262,7 @@ class ProcessSetTests(unittest.TestCase):
         self.assertEqual(outcomes[0]["killed"], False)
         self.assertEqual(outcomes[0]["returncode"], 0)
 
+    @unittest.skipUnless(PROCESS_GROUPS, "requires POSIX process groups")
     def test_spawn_uses_own_process_groups(self):
         d = _tmp_dir(self)
         procs = h.ProcessSet()
@@ -257,6 +272,7 @@ class ProcessSetTests(unittest.TestCase):
         procs.kill("child")
         self.assertIsNotNone(proc.poll())
 
+    @unittest.skipUnless(PROCESS_GROUPS, "requires POSIX process groups")
     def test_a_targeted_kill_is_reported_by_the_final_pass(self):
         # The mid-run kill("peer") path: the receipt row from the finally
         # kill_all() must still say the harness ended the process.
@@ -387,6 +403,7 @@ def _ap_server(case, path, script):
     return out
 
 
+@unittest.skipUnless(UNIX_SOCKETS, "requires UNIX-domain sockets")
 class SessionTests(unittest.TestCase):
     """The protocol peer against an in-process AP endpoint: no QEMU needed."""
 

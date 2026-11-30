@@ -82,6 +82,7 @@ class StringXrefTest(unittest.TestCase):
         self.root = Path(self.tmp.name) / "root"
         (self.root / "lib").mkdir(parents=True)
         self.out = Path(self.tmp.name) / "out"
+        self.dbs = []
         (self.root / "lib" / "a.so").write_bytes(make_dyn())
         (self.root / "lib" / "stripped.so").write_bytes(make_dyn(symbols=False))
         (self.root / "lib" / "m.ko").write_bytes(make_rel())
@@ -89,10 +90,17 @@ class StringXrefTest(unittest.TestCase):
         (self.root / "lib" / "arm32.so").write_bytes(build_elf(3, 40, [(".text", 1, 6, 0x1000, words(RET), 0, 0, 0)]))
 
     def tearDown(self):
+        # Windows refuses to delete a SQLite file while its handle is open
+        # (WinError 32), so every query connection is closed before cleanup.
+        for db in self.dbs:
+            db.close()
+        self.dbs.clear()
         self.tmp.cleanup()
 
     def db(self, name):
-        return sqlite3.connect(self.out / sx.db_name(name))
+        db = sqlite3.connect(self.out / sx.db_name(name))
+        self.dbs.append(db)
+        return db
 
     def build(self):
         with contextlib.redirect_stdout(io.StringIO()) as buf:
