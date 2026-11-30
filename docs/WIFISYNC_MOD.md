@@ -80,7 +80,9 @@ still-file types, not a path, so the mod does not interpret its layout.
   path and makes `/events` wake on a real queue change without a second thread.
 * Fsys calls are read-only, one file at a time: `open → read chunks → close`.
   Range resume is implemented by reading and discarding the prefix (no
-  `Fsys_Seek`; its argument layout is not qualified).
+  `Fsys_Seek`; its argument layout is not qualified). When the CRC is not
+  known yet, that same read feeds the CRC, and the streamed bytes complete it:
+  a resume reads the file once, and answers `X-CRC32: pending`.
 * `/preview/<seq>` uses the same single open/read/close pass: the first
   64 KiB of the `.ARW` go into the streaming buffer, `ws_preview_find()` walks
   at most 8 IFDs of at most 256 entries with every offset bounded by the
@@ -88,7 +90,9 @@ still-file types, not a path, so the mod does not interpret its layout.
   skipped to and streamed. The choice rule and error codes are in the mod
   README.
 * CRC-32 is slice-by-4 with four runtime-built tables in bss; it is computed
-  once per file (on `/file` if not already done) and cached in the queue record.
+  once per file (during the first `/file` stream that reaches the end of the
+  file, or by an `/ack` carrying a CRC before that) and cached in the queue
+  record.
   The camera timing target (< 80 ms for 24 MB) is **not** measured; only the
   host correctness is proven.
 
