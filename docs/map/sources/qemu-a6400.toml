@@ -321,6 +321,12 @@ records = [
   "E7033",
   "E7034",
   "E7035",
+  "E7036",
+  "E7037",
+  "E7038",
+  "E7039",
+  "E7040",
+  "E7041",
   "E1888",
   "E1889",
   "E1890",
@@ -6132,3 +6138,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Wide 8-KiB genuine-.text vtable/ops arenas (0x20320000..0x20326000 covering virtual and direct C ops-table callbacks up to +0x1ffc), pure writable pImpl/C-struct profiles (vp=None, poly_vt=0 avoiding TU-vtable .rodata write-protection collisions), .bss Thumb callback pointers, priority pairwise immediate sums (e.g. 0x409+0x7e=0x487), 2D multi-index grids, selective single-.bss zeroing, and schedule + guarded _find_first_zero_bit_le upgrades 89 cold-verified PR-#856-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-6.jsonl (decompiled: 17,347 -> 17,258, spec_ready: 35,223 -> 35,312, stub_hits == [])."
 evidence = ["E6017", "E6016", "E6015", "E7034"]
+id = "C7941"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Shard 9R Unified 4-State OSAL + Zero-Struct/CLI/uITRON Tag Engine v3 (tools/research/avcam_s9r_tag_v3_specs.py, docs/avcam-map/s9r-tag-contracts-v3.jsonl, stub_hits == [], unhandled_ext_hits == []) promotes 5 DECOMPILED -> SPEC_READY Shard 9R tags with 0 verification diffs: ABB, SetRswConfigExecGard, and RSW (0x639e9150 21/21 across record <=2 and >2 with NULL vs genuine 0x63cd3033 callback; 0x639ec798 35/35 via 1-level CLI argv atoi(\"1\") == 1 + 0x63d63d46 vtable +0x24; 0x639ecfcc 13/13 table walker), GetRelKeyGroup (0x638a384c 16/16 across r1 in {1,5} -> 1, {0,2,3,4} -> 0, and >5 -> genuine 0x6393ff0c logger + 1, with (0x22 | 0x1d) == 0x3f proving the complement edge unsatisfiable), and ddls_stitch_set_flg (0x638b8878 13/13 across E_OK == 0 and genuine liro.ko del_flg(0x0e) 0x635dcf14 E_NOEXS != 0)."
+evidence = ["E7041", "E7037", "E2705", "E2711", "E2713"]
