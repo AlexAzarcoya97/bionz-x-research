@@ -32,6 +32,9 @@ PROFILE_8257 = PROFILES / "ilce6400-fw200-8257.json"
 PROFILE_8260 = PROFILES / "ilce6400-fw200-8260.json"
 PROFILE_6400A = PROFILES / "ilce6400a-fw101-8276.json"
 PROFILE_7M3 = PROFILES / "ilce7m3-fw404-8276.json"
+# Fsys family B bodies: offline proof only (docs/WIFISYNC_PORTING.md, "Fsys family B").
+PROFILE_7C = PROFILES / "ilce7c-fw200-8260.json"
+PROFILE_ZVE10 = PROFILES / "zve10-fw202-8276.json"
 
 
 def _firmware_dirs() -> list[Path]:
@@ -54,6 +57,8 @@ FW_8257 = firmware_of(PROFILE_8257)
 FW_8260 = firmware_of(PROFILE_8260)
 FW_6400A = firmware_of(PROFILE_6400A)
 FW_7M3 = firmware_of(PROFILE_7M3)
+FW_7C = firmware_of(PROFILE_7C)
+FW_ZVE10 = firmware_of(PROFILE_ZVE10)
 PUBLIC_IM_ELF = FW_8257["im.elf"] if FW_8257 else LEGACY_USR / "bin/im.elf"
 
 UPM = 0x0092014F
@@ -652,6 +657,85 @@ class TestCommittedProfiles(unittest.TestCase):
                 for name, site in p["sites"].items():
                     self.assertTrue({"lib", "value", "found_by"} <= set(site), name)
                     self.assertIsInstance(site["found_by"], list)
+
+
+class TestFsysFamilyBProfiles(unittest.TestCase):
+    """The ILCE-7C and ZV-E10 profiles: Fsys family B, offline proof only. Their Fsys_Open,
+    Fsys_Close and Fsys_FindNext start with other bytes than family A's; the contract check
+    that accepts them is mods/wifisync/test_fsys_family_unicorn.py."""
+
+    B = {"open": (6, "0xff2623dd"), "read": (6, "0x99be8b36"), "close": (8, "0xa0fd0e8c"),
+         "stat": (6, "0x536e3b2c"), "find_first": (6, "0xebef8ecc"), "find_next": (6, "0x44f97f31")}
+
+    def _load(self, path: Path) -> dict:
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def test_identity_and_body_codes(self):
+        for path, ident in ((PROFILE_7C, {"body": "ILCE-7C", "firmware": "2.00", "build": "8.2.6.0",
+                                          "target": "ilce_7c", "system_version": "39119_05.2021111501"}),
+                            (PROFILE_ZVE10, {"body": "ZV-E10", "firmware": "2.02", "build": "8.2.7.6",
+                                             "target": "zv_e10", "system_version": "30110_05.2025031501"})):
+            with self.subTest(profile=path.name):
+                self.assertEqual(self._load(path)["identity"], ident)
+
+    def test_both_bodies_have_the_family_b_entry_identities(self):
+        for path in (PROFILE_7C, PROFILE_ZVE10):
+            p = self._load(path)
+            with self.subTest(profile=path.name):
+                got = {k: (p["sites"][site]["identity"]["len"], p["sites"][site]["identity"]["fnv1a32"])
+                       for k, site in hp.FSYS_SITES.items()}
+                self.assertEqual(got, self.B)
+                self.assertTrue(all(p["sites"][site]["found_by"] == ["name"] for site in hp.FSYS_SITES.values()))
+
+    def test_which_entries_start_like_family_a(self):
+        a = {k: (len(b), hp.hx(hp.fnv1a32(b))) for k, b in hp.FSYS_IDENTITY.items()}
+        same = {k for k in a if a[k] == self.B[k]}
+        self.assertEqual(same, {"read", "stat", "find_first"})
+
+    def test_no_family_a_library_is_taken_for_family_b(self):
+        b_libs = {(self._load(p)["files"]["libInfraFsys.so"]["size"],
+                   self._load(p)["files"]["libInfraFsys.so"]["fnv1a32_first_4096"]) for p in (PROFILE_7C, PROFILE_ZVE10)}
+        for f in sorted(PROFILES.glob("*.json")):
+            if f in (PROFILE_7C, PROFILE_ZVE10):
+                continue
+            lf = self._load(f)["files"]["libInfraFsys.so"]
+            with self.subTest(profile=f.name):
+                self.assertNotIn((lf["size"], lf["fnv1a32_first_4096"]), b_libs)
+
+    def test_marked_offline_proof_only(self):
+        for path in (PROFILE_7C, PROFILE_ZVE10):
+            with self.subTest(profile=path.name):
+                notes = self._load(path)["notes"]
+                self.assertTrue(notes[0].startswith("OFFLINE PROOF ONLY"), notes[0])
+                self.assertTrue(any("Not ready for a camera" in n for n in notes))
+
+
+@unittest.skipUnless(FW_7C or FW_ZVE10, "no ILCE-7C or ZV-E10 firmware folder (WIFISYNC_FIRMWARE_DIRS)")
+class TestFsysFamilyBFromFirmware(unittest.TestCase):
+    """analyze reproduces the family B profiles from their files; its only REVIEW lines are the
+    three Fsys entries whose first bytes differ from family A's; verify passes."""
+
+    def test_analyze_reproduces_and_verify_passes(self):
+        expected_review = {f"REVIEW: libInfraFsys.so {n}: exported, but its first bytes differ from the ones the mod "
+                           "checks: read its code and set the new identity by hand"
+                           for n in ("Fsys_Open", "Fsys_Close", "Fsys_FindNext")}
+        for fw, path in ((FW_7C, PROFILE_7C), (FW_ZVE10, PROFILE_ZVE10)):
+            if fw is None:
+                continue
+            committed = json.loads(path.read_text(encoding="utf-8"))
+            with self.subTest(profile=path.name):
+                ident = committed["identity"]
+                given = {k: ident[k] for k in ("target", "body", "firmware", "build")}
+                given["system_version"] = None if fw.get("version.txt") else ident["system_version"]
+                given["nvram"] = committed["radio"]["nvram"]
+                res = hp.analyze_camera(fw, committed["id"], committed["label"], given)
+                made = json.loads(json.dumps(res.profile))
+                self.assertEqual({k: v for k, v in made.items() if k != "notes"},
+                                 {k: v for k, v in committed.items() if k != "notes"})
+                self.assertEqual({r for r in res.report if r.startswith("REVIEW")}, expected_review)
+                checks = [c for c in hp.verify_camera(committed, fw)
+                          if fw.get("version.txt") or c[0] != "version.txt_present"]
+                self.assertTrue(all(ok for _, ok, _ in checks), [c for c in checks if not c[1]])
 
 
 @unittest.skipUnless(FW_8257 or FW_8260 or FW_6400A or FW_7M3,
