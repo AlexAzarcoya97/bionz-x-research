@@ -587,7 +587,7 @@ Notes for the rows:
 ## 9. Reproduction (exact commands run this round)
 
 ```sh
-cd /Users/simon/Fastdev/bionz-x-research
+cd "$(git rev-parse --show-toplevel)"   # run every command below from the repository root
 
 # 1. Static probe (new, git-ignored): AArch64 disassembly of the AP display chain.
 ~/qemu-a6700-build/venv/bin/python \

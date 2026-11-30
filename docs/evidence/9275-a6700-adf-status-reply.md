@@ -242,7 +242,7 @@ The failed receipt and its binary are preserved.
 ## 6. Exact commands
 
 ```
-cd /Users/simon/Fastdev/bionz-x-research
+cd "$(git rev-parse --show-toplevel)"   # run every command below from the repository root
 
 # build (one shell invocation, serialized on the build lock)
 LOCK=$HOME/qemu-a6700-build/.build-lock; while ! mkdir "$LOCK" 2>/dev/null; do sleep 10; done; \
