@@ -116,14 +116,19 @@ def main():
                 bad_anchors.append((src, label, tgt))
             continue
         # resolve relative to the linking file's directory
-        cand = (ROOT / src).parent / tgt
+        relative_path, _, fragment = tgt.partition("#")
+        cand = (ROOT / src).parent / relative_path
         if args.portable and local_input(cand):
             local_links += 1
             continue
         if not cand.exists():
-            cand = DOCS / tgt          # tolerate root-relative
+            cand = DOCS / relative_path          # tolerate root-relative
         if not cand.exists():
             broken.append((src, tgt))
+        elif fragment and cand.suffix.lower() == ".md":
+            heading_matches = filter(None, map(HEADING.match, cand.read_text(encoding="utf-8", errors="replace").splitlines()))
+            if "#" + fragment not in {slug(match.group(2)) for match in heading_matches}:
+                broken.append((src, tgt))
 
     n_file = sum(1 for l in links if not l[2].startswith(("http", "file:")))
     print("file links: %d, broken targets: %d" % (n_file, len(broken)))
