@@ -795,17 +795,20 @@ def render_test_growth_svg(
         layout.rect(cx - bar_w / 2.0, by, bar_w, bh, _delta_bar_fill(item.delta), rx=3, opacity=0.82)
         # Annotate prominent surge bars where there is ample clearance below the curve
         if item.delta >= 100 and by - 14 > coords[idx][1] + 12:
-            layout.text(
-                cx,
-                by - 5,
-                f"+{item.delta}",
-                size=7.6,
-                weight=700,
-                fill=COLORS["amber_bright"] if item.delta < 300 else COLORS["violet_bright"],
-                family="mono",
-                anchor="middle",
-                max_x=plot_right,
-            )
+            # Cosmetic guard: skip the label when it would overflow the plot edge
+            _, _, label_right, _ = text_box(cx, by - 5, f"+{item.delta}", 7.6, "mono", 700, "middle")
+            if label_right <= plot_right + 0.5:
+                layout.text(
+                    cx,
+                    by - 5,
+                    f"+{item.delta}",
+                    size=7.6,
+                    weight=700,
+                    fill=COLORS["amber_bright"] if item.delta < 300 else COLORS["violet_bright"],
+                    family="mono",
+                    anchor="middle",
+                    max_x=plot_right,
+                )
 
     # Cumulative area fill + smooth glowing curve
     curve_d = _monotone_cubic_path(coords)
@@ -835,7 +838,10 @@ def render_test_growth_svg(
         else:
             layout.circle(cx, cy, 1.8, COLORS["muted"], opacity=0.7)
 
-    # Milestone callout annotations (staggered with zero overlap)
+    # Milestone callout annotations: preferred offset first, then twelve-pixel steps
+    # in both directions. The count scale decides the y-axis height, so a fixed
+    # offset cannot stay collision-free for every suite size; a label with no free
+    # slot is skipped rather than shifted into another label.
     callouts = (
         (0, "204", 0, -25, "middle"),
         (6, "446", 0, -12, "middle"),
@@ -848,19 +854,28 @@ def render_test_growth_svg(
     )
     for idx, label, dx, dy, anchor in callouts:
         nx, ny = coords[idx]
-        if dx < 0:
-            layout.line(nx - 5, ny, nx + dx + 3, ny + dy - 2, COLORS["muted"], stroke_width=0.9, opacity=0.7)
-        layout.text(
-            nx + dx,
-            ny + dy,
-            label,
-            size=8.4,
-            weight=700,
-            fill=COLORS["text"],
-            family="mono",
-            anchor=anchor,
-            max_x=plot_right,
-        )
+        chosen = None
+        for offset in (dy, dy - 6, dy + 6, dy - 12, dy + 12, dy - 18, dy + 18, dy - 24, dy + 24):
+            try:
+                layout.text(
+                    nx + dx,
+                    ny + offset,
+                    label,
+                    size=8.4,
+                    weight=700,
+                    fill=COLORS["text"],
+                    family="mono",
+                    anchor=anchor,
+                    max_x=plot_right,
+                )
+            except ValueError as exc:
+                if "text overlap" not in str(exc):
+                    raise
+                continue
+            chosen = offset
+            break
+        if dx < 0 and chosen is not None:
+            layout.line(nx - 5, ny, nx + dx + 3, ny + chosen - 2, COLORS["muted"], stroke_width=0.9, opacity=0.7)
 
     # Highlighted terminal pill for 1,895
     end_x, end_y = coords[-1]

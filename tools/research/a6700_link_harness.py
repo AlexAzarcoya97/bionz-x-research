@@ -5,8 +5,7 @@ gdbstub and no monitor.  The harness owns one fresh run directory, one UNIX
 socket path and at most two child process groups, and it kills only those
 (never by name or by pattern).
 
-Topology for ``--side ap`` (``--side cp|both`` fails closed until the CP
-endpoint exists; see CP_ENDPOINT_IMPLEMENTED below)::
+Topology for ``--side ap``::
 
     harness process
      |-- spawn (own group)  runner: python -m tools.research.a6700_run <dir>/ap
@@ -17,10 +16,34 @@ endpoint exists; see CP_ENDPOINT_IMPLEMENTED below)::
                         (own group), or --peer protocol drives
                         tools.research.a6700_link.Peer in this process.
 
-QEMU listens on SOCK (``server=on,wait=off``); the peer connects and retries
-until the listening socket appears.  The planned ``--side both`` topology is
-one server socket per machine with the host peer in the middle (two shadows,
-two pages - the single-buffer loopback of E9215 8 stays forbidden).
+Topology for ``--side both`` - one server socket per machine with the host
+bridge in the middle (two shadows, two pages; the single-buffer loopback of
+E9215 8 stays forbidden)::
+
+    harness process
+     |-- spawn (own group)  AP runner: python -m tools.research.a6700_run <dir>/ap
+     |                          `-- QEMU sony-a6700, 4G,  -chardev ...,path=SOCK_AP
+     |-- spawn (own group)  CP runner: python -m tools.research.a6700_cp_run <dir>/cp
+     |                          `-- QEMU sony-a6700-cp, ~2G, -chardev ...,path=SOCK_CP
+     `-- bridge in this process: two a6700_link.Peer endpoints
+            AP QEMU SOCK_AP <-> Peer(role CP) [bridge] Peer(role AP) <-> CP QEMU SOCK_CP
+
+    Routing (the wire space names the receiver's memory):
+      AP  WRITE space CP_RING PA 0x03F80000..0x03FFFFFF -> CP guest ring pages
+      AP  WRITE space AP                              -> refused (AP self-shadow loop)
+      CP  WRITE space AP     PA 0x403F80000..0x403FFFFFF -> AP peer shadow
+      CP  WRITE space CP_RING                          -> refused (CP self-DRAM loop)
+      AP  READ_REQ CP_RING/CP_POOL -> CP transport answers READ_RESP -> AP
+      CP  READ_RESP -> the AP request it answers; no outstanding id is refused
+      BELL -> the opposite machine's bell input
+              (CP: INTID 290 ch 0 / 289 ch 1 edge; AP: P17.4/INTID 92 event)
+
+``--side cp`` runs only the CP machine and drives the reference
+``a6700_link.Peer`` as the AP role in this process (the E9225 ``peer.py`` is a
+CP-role peer for the AP machine and is not used here).
+
+QEMU listens on each SOCK (``server=on,wait=off``); each peer connects and
+retries until the listening socket appears.
 
 The harness validates both ends against the documented contract
 (docs/evidence/9242-a6700-link-protocol.md, docs/evidence/9241-a6700-cp-link-ap.md, E9225) and writes one
@@ -59,6 +82,7 @@ import hashlib
 import json
 import os
 import re
+import select
 import signal
 import socket
 import struct
@@ -71,6 +95,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from project_paths import PROJECT_ROOT
+from tools.research import a6700_cp_run
 from tools.research import a6700_link as link
 from tools.research import a6700_run
 
@@ -79,14 +104,27 @@ __all__ = [
     "HarnessPlan",
     "SidePlan",
     "ProtocolPeerSession",
+    "ProtocolAPSession",
+    "BridgeRouter",
+    "BridgeSession",
+    "RouteDecision",
     "ProcessSet",
     "AP_MACHINE_OPTS",
     "CP_ENDPOINT_IMPLEMENTED",
+    "CP_IMAGE",
+    "CP_BACKUP",
+    "CP_TOMCO",
+    "CP_PRELOADS",
+    "CP_OPTION_FLAGS",
+    "CP_AIF_FAMILY",
+    "CP_CAMTDL_PORTS",
+    "CP_TDLAIF_PORTS",
     "GOLDEN_WRITE",
     "build_plan",
     "connect_bounded",
     "default_socket_dir",
     "parse_ap_model_log",
+    "parse_cp_model_log",
     "prepare_socket_path",
     "run_harness",
     "validate_publish_geometry",
@@ -108,11 +146,47 @@ AP_MACHINE_OPTS = ",".join([
     "pcie-ep=on", "pciedma=on", "crypt-window-wait=on",
 ])
 
-#: The CP machine (sony-a6700-cp) has no cp-link endpoint yet: E9225 section 9
-#: next-boundary 1 and knowledge-map frontier F17.  When it lands, flip this
-#: constant and add a SidePlan for the CP runner (a6700_cp_run has no --cp-link
-#: today either).  Until then --side cp|both is a clean pre-flight refusal.
-CP_ENDPOINT_IMPLEMENTED = False
+#: The CP machine (sony-a6700-cp) now has the typed ``cp-link`` endpoint
+#: (E9254) and ``a6700_cp_run --cp-link``; the constant stays as the explicit
+#: gate so a build without that endpoint still refuses --side cp|both.
+CP_ENDPOINT_IMPLEMENTED = True
+
+#: CP-machine inputs of the E9254 receipt (docs/evidence/9254-... section 8).
+CP_IMAGE = PROJECT_ROOT / "artifacts" / "a6700-boot" / "cp-fw" / "cpapp-b.bin"
+CP_TOMCO = PROJECT_ROOT / "artifacts" / "a6700-boot" / "cp-fw" / "tomco.txt"
+CP_BACKUP = (PROJECT_ROOT / "artifacts" / "a6700-boot" / "analysis"
+             / "cp-preload-smoke" / "Backup-mapB.bin")
+CP_PRELOADS = (
+    (0x09A08E00, PROJECT_ROOT / "artifacts" / "a6700-boot" / "cp-fw" / "DmmCfg.bin"),
+    (0xFE040050, PROJECT_ROOT / "artifacts" / "a6700-boot" / "analysis"
+                  / "cp-loader-exec" / "rec-table.bin"),
+    (0xFE048800, PROJECT_ROOT / "artifacts" / "a6700-boot" / "analysis"
+                  / "cp-loader-exec" / "bksb.bin"),
+    (0xFE049000, PROJECT_ROOT / "artifacts" / "a6700-boot" / "cp-fw" / "loader_spi.bin"),
+    (0xFE080000, PROJECT_ROOT / "artifacts" / "a6700-boot" / "cp-fw" / "MIS.bin"),
+)
+#: CP runner flags of the E9254 command (besides --cp-link/--cp-dmac-model),
+#: extended with the measured AIF window set (E9228/E9245/E9257) and the
+#: measured CamCore windows (E9258 F348, E9261 ZPD, E9263 CamTdl) so the CP
+#: survives past the AIF walk for the live link test; the TdlAif page count
+#: (E9281) is passed separately as ``--cp-tdlaif-ports``.
+CP_OPTION_FLAGS = ("--loader-exec", "--pcie-ep-respond", "--cp-timer-irq",
+                   "--cp-dma-window", "--cp-aif-window", "--cp-aif-window2",
+                   "--cp-f348-window", "--cp-zpd-window", "--cp-camtdl-window")
+#: E9257 AIF family page count passed as ``--cp-aif-family N``.
+CP_AIF_FAMILY = 9
+#: E9269 counted CamTdl port pages passed as ``--cp-camtdl-ports N`` (0..5).
+CP_CAMTDL_PORTS = 1
+#: E9281 counted TdlAif pages passed as ``--cp-tdlaif-ports N`` (0..3); it
+#: replaces the E9265 boolean ``--cp-tdlaif-window``, which the runner refuses.
+CP_TDLAIF_PORTS = 1
+CP_CORES = 4
+
+#: Address ranges of the routing table (inclusive lower, exclusive upper).
+CP_RING_LOW = link.RING_PAGE_BASE[link.Side.CP]              # 0x03F80000
+CP_RING_HIGH = CP_RING_LOW + 4 * link.RING_PAGE_SIZE         # 0x04000000
+AP_RING_LOW = link.RING_PAGE_BASE[link.Side.AP]              # 0x403F80000
+AP_RING_HIGH = AP_RING_LOW + 4 * link.RING_PAGE_SIZE         # 0x404000000
 
 DEFAULT_QEMU_TIMEOUT = 35.0     # the run-cp-link-5 wall timeout
 DEFAULT_CONNECT_TIMEOUT = 40.0  # peer connect window (QEMU listens within seconds)
@@ -125,6 +199,8 @@ RUNNER_MARGIN_S = 30.0
 PEER_EXIT_WAIT_S = 10.0
 #: One bounded receive step for the in-process protocol peer.
 READ_STEP_S = 2.0
+#: One bounded select step of the bridge relay loop (both sockets at once).
+RELAY_STEP_S = 0.25
 #: Bound on the per-frame records kept in a receipt (the ring bounds traffic
 #: anyway; this only caps the receipt size against a flood).
 FRAME_LOG_CAP = 256
@@ -177,16 +253,23 @@ class HarnessPlan:
     harness_dir: Path
     side: str
     peer_mode: str
+    effective_peer: str
     dry_run: bool
     machine_opts: str
     qemu_timeout: float
     connect_timeout: float
     peer_timeout: float
     socket_path: Path
-    ap: SidePlan
+    socket_cp: Optional[Path]
+    ap: Optional[SidePlan]
+    cp: Optional[SidePlan]
     peer_command: Optional[list]
     log_path: Path
     receipt_path: Path
+
+    @property
+    def sides(self) -> list:
+        return [side for side in (self.ap, self.cp) if side is not None]
 
 
 def default_socket_dir() -> Path:
@@ -206,8 +289,61 @@ def _sha256(path: Path) -> Optional[str]:
         return None
 
 
+def _check_socket_path_length(path: Path) -> None:
+    # sockaddr_un.sun_path is 104 bytes on macOS (103 usable + NUL); a longer
+    # path would make QEMU's bind fail with an unrelated-looking error.
+    if len(str(path)) >= 104:
+        raise HarnessError(
+            f"socket path {path} is {len(str(path))} bytes; the macOS "
+            "sun_path limit is 104 - pass a shorter --socket or a shorter harness "
+            "directory name")
+
+
+def _cp_runner_command(rundir: Path, socket_path: Path, qemu_timeout: float) -> list:
+    """The exact ``a6700_cp_run`` command of the E9254 receipt, plus the link."""
+    cmd = [sys.executable, "-m", "tools.research.a6700_cp_run", str(rundir),
+           "--image", str(CP_IMAGE),
+           "--tomco", str(CP_TOMCO),
+           "--backup", str(CP_BACKUP),
+           "--cores", str(CP_CORES),
+           "--timeout", str(qemu_timeout)]
+    cmd += list(CP_OPTION_FLAGS)
+    cmd += ["--cp-aif-family", str(CP_AIF_FAMILY)]
+    cmd += ["--cp-camtdl-ports", str(CP_CAMTDL_PORTS)]
+    cmd += ["--cp-tdlaif-ports", str(CP_TDLAIF_PORTS)]
+    cmd += ["--no-hmp-sample"]
+    for addr, path in CP_PRELOADS:
+        cmd += ["--preload", f"{addr:#x}={path}"]
+    cmd += ["--cp-dmac-model", "--cp-link", str(socket_path)]
+    return cmd
+
+
+def _cp_qemu_command(rundir: Path, socket_path: Path) -> list:
+    """The QEMU command ``a6700_cp_run`` expands for the same options."""
+    return a6700_cp_run.build_cmd(
+        image=CP_IMAGE, mmio_stop="on", cores=CP_CORES, tomco=CP_TOMCO,
+        uart=rundir / "cp-uart.log", backup=CP_BACKUP, preload=CP_PRELOADS,
+        loader_exec=True, pcie_ep_respond=True, timer_irq=True,
+        dma_window=True, aif_window=True, aif_window2=True,
+        aif_family=CP_AIF_FAMILY, f348_window=True, zpd_window=True,
+        camtdl_window=True, camtdl_ports=CP_CAMTDL_PORTS,
+        tdlaif_ports=CP_TDLAIF_PORTS,
+        dmac_model=True, cp_link=str(socket_path))
+
+
+def _check_cp_inputs() -> None:
+    for label, path in (("CP image", CP_IMAGE), ("CP tomco", CP_TOMCO),
+                        ("CP Backup", CP_BACKUP)):
+        if not path.is_file():
+            raise HarnessError(f"{label} not found: {path}")
+    for _, path in CP_PRELOADS:
+        if not path.is_file():
+            raise HarnessError(f"CP preload not found: {path}")
+
+
 def build_plan(harness_dir, side: str = "ap", peer_mode: str = "fake",
                machine_opts: str = AP_MACHINE_OPTS, socket_path=None,
+               socket_cp=None,
                qemu_timeout: float = DEFAULT_QEMU_TIMEOUT,
                connect_timeout: float = DEFAULT_CONNECT_TIMEOUT,
                peer_timeout: float = DEFAULT_PEER_TIMEOUT,
@@ -215,9 +351,10 @@ def build_plan(harness_dir, side: str = "ap", peer_mode: str = "fake",
     """Validate the configuration and build every command, starting nothing.
 
     Raises :class:`HarnessError` (pre-flight refusal, exit 2) for an
-    unsupported side, a cp-link already present in the machine options, an
-    existing harness directory, non-positive timeouts, or - outside dry-run -
-    a missing QEMU binary, eMMC base or fake-peer script.
+    unsupported side, the CP endpoint gate, a cp-link already present in the
+    machine options, an existing harness directory, non-positive timeouts, or -
+    outside dry-run - a missing QEMU binary, eMMC base, fake-peer script or CP
+    input.
     """
     harness_dir = Path(harness_dir)
     if side not in ("ap", "cp", "both"):
@@ -226,9 +363,8 @@ def build_plan(harness_dir, side: str = "ap", peer_mode: str = "fake",
         raise HarnessError(f"--peer must be fake or protocol, got {peer_mode!r}")
     if side in ("cp", "both") and not CP_ENDPOINT_IMPLEMENTED:
         raise HarnessError(
-            "--side cp/both: the sony-a6700-cp machine has no cp-link endpoint yet "
-            "(E9225 section 9 next-boundary 1, knowledge-map frontier F17); "
-            "only --side ap starts a machine")
+            "--side cp/both: the sony-a6700-cp machine has no cp-link endpoint "
+            "(CP_ENDPOINT_IMPLEMENTED is False); only --side ap starts a machine")
     if "cp-link=" in machine_opts:
         raise HarnessError(
             "--machine-opts must not contain cp-link=; the runner adds cp-link=chl "
@@ -239,50 +375,88 @@ def build_plan(harness_dir, side: str = "ap", peer_mode: str = "fake",
                         ("peer-timeout", peer_timeout)):
         if value <= 0:
             raise HarnessError(f"--{name} must be positive, got {value}")
+
+    # Which in-process endpoint drives the link:
+    #   ap + fake       -> the E9225 peer.py script (a CP-role test double)
+    #   ap + protocol   -> ProtocolPeerSession (CP role, reference Peer)
+    #   cp              -> ProtocolAPSession (AP role, reference Peer)
+    #   both            -> BridgeSession (one Peer per machine, the middle)
+    if side == "both":
+        effective_peer = "bridge"
+    elif side == "cp":
+        effective_peer = "protocol-ap"
+    else:
+        effective_peer = peer_mode
+
     if not dry_run:
         if not a6700_run.QBIN.is_file():
             raise HarnessError(f"QEMU binary not found: {a6700_run.QBIN} (set QBIN)")
-        if not a6700_run.EMMC_BASE.is_file():
+        if side in ("ap", "both") and not a6700_run.EMMC_BASE.is_file():
             raise HarnessError(f"eMMC base image not found: {a6700_run.EMMC_BASE} (set A6700_EMMC)")
-        if peer_mode == "fake" and not PEER_SCRIPT.is_file():
+        if side in ("cp", "both"):
+            _check_cp_inputs()
+        if effective_peer == "fake" and not PEER_SCRIPT.is_file():
             raise HarnessError(
                 f"fake peer script not found: {PEER_SCRIPT} (a git-ignored artifact; "
                 "use --peer protocol or restore the a6700-link artifacts)")
-    rundir = harness_dir / "ap"
-    if socket_path is None:
-        socket_path = default_socket_dir() / f"a6700-link-harness-{harness_dir.name}.sock"
-    socket_path = Path(socket_path)
-    # sockaddr_un.sun_path is 104 bytes on macOS (103 usable + NUL); a longer
-    # path would make QEMU's bind fail with an unrelated-looking error.
-    if len(str(socket_path)) >= 104:
-        raise HarnessError(
-            f"socket path {socket_path} is {len(str(socket_path))} bytes; the macOS "
-            "sun_path limit is 104 - pass a shorter --socket or a shorter harness "
-            "directory name")
-    runner_command = [sys.executable, "-m", "tools.research.a6700_run", str(rundir),
-                      "--machine-opts", machine_opts,
-                      "--cp-link", str(socket_path),
-                      "--timeout", str(qemu_timeout),
-                      "--keep-big-logs"]
-    # The exact QEMU command the runner will expand (observer-free: no -gdb,
-    # -monitor none unless a snapshot is requested, which this harness never does).
-    qemu_command = a6700_run.build_qemu_cmd(rundir, rundir / "emmc.qcow2", machine_opts,
-                                            False, False, None, str(socket_path))
+
+    name_stem = f"a6700-link-harness-{harness_dir.name}"
+    if side == "cp":
+        socket_cp_path = (Path(socket_path) if socket_path is not None
+                          else default_socket_dir() / f"{name_stem}-cp.sock")
+        socket_ap_path = None
+    else:
+        socket_ap_path = (Path(socket_path) if socket_path is not None
+                          else default_socket_dir() / f"{name_stem}.sock")
+        socket_cp_path = None
+        if side == "both":
+            socket_cp_path = (Path(socket_cp) if socket_cp is not None
+                              else socket_ap_path.with_name(socket_ap_path.stem + "-cp.sock"))
+    for path in (socket_ap_path, socket_cp_path):
+        if path is not None:
+            _check_socket_path_length(path)
+
+    ap_plan = None
+    if side in ("ap", "both"):
+        rundir = harness_dir / "ap"
+        runner_command = [sys.executable, "-m", "tools.research.a6700_run", str(rundir),
+                          "--machine-opts", machine_opts,
+                          "--cp-link", str(socket_ap_path),
+                          "--timeout", str(qemu_timeout),
+                          "--keep-big-logs"]
+        # The exact QEMU command the runner will expand (observer-free: no -gdb,
+        # -monitor none unless a snapshot is requested, which this harness never does).
+        qemu_command = a6700_run.build_qemu_cmd(
+            rundir, rundir / "emmc.qcow2", machine_opts, False, False, None,
+            str(socket_ap_path))
+        ap_plan = SidePlan(name="ap", rundir=rundir, socket_path=socket_ap_path,
+                           runner_command=runner_command, qemu_command=qemu_command,
+                           expected_hello_role=link.Role.AP)
+
+    cp_plan = None
+    if side in ("cp", "both"):
+        rundir = harness_dir / "cp"
+        cp_plan = SidePlan(name="cp", rundir=rundir, socket_path=socket_cp_path,
+                           runner_command=_cp_runner_command(
+                               rundir, socket_cp_path, qemu_timeout),
+                           qemu_command=_cp_qemu_command(rundir, socket_cp_path),
+                           expected_hello_role=link.Role.CP)
+
     peer_command = None
-    if peer_mode == "fake":
+    if effective_peer == "fake":
         peer_command = [sys.executable, str(PEER_SCRIPT),
-                         "--socket", str(socket_path),
-                         "--timeout", str(peer_timeout),
-                         "--connect-timeout", str(connect_timeout),
-                         "--receipt", str(harness_dir / "peer.json")]
+                        "--socket", str(socket_ap_path),
+                        "--timeout", str(peer_timeout),
+                        "--connect-timeout", str(connect_timeout),
+                        "--receipt", str(harness_dir / "peer.json")]
     return HarnessPlan(
-        harness_dir=harness_dir, side=side, peer_mode=peer_mode, dry_run=dry_run,
+        harness_dir=harness_dir, side=side, peer_mode=peer_mode,
+        effective_peer=effective_peer, dry_run=dry_run,
         machine_opts=machine_opts, qemu_timeout=qemu_timeout,
         connect_timeout=connect_timeout, peer_timeout=peer_timeout,
-        socket_path=socket_path,
-        ap=SidePlan(name="ap", rundir=rundir, socket_path=socket_path,
-                    runner_command=runner_command, qemu_command=qemu_command,
-                    expected_hello_role=link.Role.AP),
+        socket_path=socket_ap_path if socket_ap_path is not None else socket_cp_path,
+        socket_cp=socket_cp_path if side == "both" else None,
+        ap=ap_plan, cp=cp_plan,
         peer_command=peer_command,
         log_path=harness_dir / "harness.log",
         receipt_path=harness_dir / "harness.json")
@@ -473,6 +647,70 @@ def parse_ap_model_log(text: str) -> dict:
             current_publish["parts"].append([int(m.group(2), 16), int(m.group(3))])
             continue
         current_publish = None
+    return out
+
+
+RE_CP_HELLO_SENT = re.compile(
+    r"a6700-cp-link: chardev opened; sending HELLO \(CP role, max payload (\d+)\)")
+RE_CP_HANDSHAKE_OPEN = re.compile(
+    r"a6700-cp-link: handshake open \(AP role, max payload (\d+)\)")
+RE_CP_WRITE = re.compile(
+    r"a6700-cp-link: WRITE #(\d+) space (CP_RING|AP\(shadow\)) parts (\d+):(.*)$")
+RE_CP_PART = re.compile(r"\[PA (0x[0-9a-fA-F]+) len (\d+)\]")
+RE_CP_READ = re.compile(
+    r"a6700-cp-link: READ_REQ id (\d+) space (\d+) PA (0x[0-9a-fA-F]+) "
+    r"len (\d+) -> READ_RESP #(\d+)")
+RE_CP_BELL = re.compile(
+    r"a6700-cp-link: BELL ch (\d+) -> INTID (\d+) \(GIC input line (\d+)\), "
+    r"(edge|level); bell (\d+)")
+RE_CP_ERROR = re.compile(r"a6700-cp-link: ERROR: (.*)$")
+RE_CP_CHARDEV_CLOSED = re.compile(r"a6700-cp-link: chardev closed")
+
+
+def parse_cp_model_log(text: str) -> dict:
+    """One-pass parse of the CP machine's ``stderr.log`` link lines (E9254 3/4).
+
+    The CP endpoint writes its model lines to ``stderr.log`` and appends
+    ``first N bytes`` after the part list, so a write is one logical line.
+    """
+    out = {"hello_sent": None, "handshake_open": None, "writes": [],
+           "reads": [], "bells": [], "errors": [], "chardev_closed": False}
+    for line in text.splitlines():
+        m = RE_CP_HELLO_SENT.search(line)
+        if m:
+            out["hello_sent"] = int(m.group(1))
+            continue
+        m = RE_CP_HANDSHAKE_OPEN.search(line)
+        if m:
+            out["handshake_open"] = int(m.group(1))
+            continue
+        m = RE_CP_WRITE.search(line)
+        if m:
+            out["writes"].append({
+                "seq": int(m.group(1)),
+                "space": m.group(2),
+                "parts": [[int(pa, 16), int(n)]
+                          for pa, n in RE_CP_PART.findall(m.group(4))],
+            })
+            continue
+        m = RE_CP_READ.search(line)
+        if m:
+            out["reads"].append({"id": int(m.group(1)), "space": int(m.group(2)),
+                                 "pa": int(m.group(3), 16), "length": int(m.group(4)),
+                                 "resp": int(m.group(5))})
+            continue
+        m = RE_CP_BELL.search(line)
+        if m:
+            out["bells"].append({"ch": int(m.group(1)), "intid": int(m.group(2)),
+                                 "gic_line": int(m.group(3)), "kind": m.group(4),
+                                 "count": int(m.group(5))})
+            continue
+        m = RE_CP_ERROR.search(line)
+        if m:
+            out["errors"].append(m.group(1).strip())
+            continue
+        if RE_CP_CHARDEV_CLOSED.search(line):
+            out["chardev_closed"] = True
     return out
 
 
@@ -737,6 +975,420 @@ class ProtocolPeerSession:
 
 
 # ---------------------------------------------------------------------------
+# The both-sides bridge: routing and translation
+# ---------------------------------------------------------------------------
+
+
+def _span_ok(pa: int, length: int, low: int, high: int) -> bool:
+    return low <= pa and pa + length <= high
+
+
+def _parts_in(parts, low: int, high: int) -> bool:
+    return all(_span_ok(part.pa, part.length, low, high) for part in parts)
+
+
+@dataclasses.dataclass(frozen=True)
+class RouteDecision:
+    """One routing decision of the middle: forward, refuse or ignore."""
+
+    action: str          # "forward" | "refuse" | "ignore"
+    kind: str            # frame type name (WRITE, READ_REQ, ...)
+    source: str          # "ap" | "cp" machine the frame came from
+    target: Optional[str]
+    reason: str
+    translation: Optional[str] = None
+
+
+def classify_route(source: str, body, pending_reads=()) -> RouteDecision:
+    """Decide where one machine's frame goes.  Pure; never sends anything.
+
+    The wire space names the *receiver's* memory (E9241 3.4, E9254 3):
+    ``CP_RING`` is CP guest DRAM, ``AP`` is the AP peer shadow.  A frame is
+    forwarded only when both its space and every part's PA lie inside the
+    documented range; everything else is refused, never remapped or merged.
+    """
+    kind = getattr(getattr(body, "frame_type", None), "name", type(body).__name__)
+    if source not in ("ap", "cp"):
+        return RouteDecision("refuse", kind, source, None,
+                             f"unknown source {source!r}")
+
+    if isinstance(body, link.Write):
+        if source == "ap":
+            if body.space is link.Space.CP_RING:
+                if _parts_in(body.parts, CP_RING_LOW, CP_RING_HIGH):
+                    return RouteDecision(
+                        "forward", kind, source, "cp",
+                        "AP bank-A publish -> CP guest ring page",
+                        "space CP_RING kept; PA 0x03F80000..0x03FFFFFF")
+                return RouteDecision(
+                    "refuse", kind, source, None,
+                    "AP WRITE space CP_RING is outside 0x03F80000..0x03FFFFFF: "
+                    f"{[(hex(p.pa), p.length) for p in body.parts]}")
+            if body.space is link.Space.AP:
+                return RouteDecision(
+                    "refuse", kind, source, None,
+                    "AP WRITE into space AP is the AP peer-shadow side; refusing "
+                    "to loop it back into the AP's own DRAM")
+            return RouteDecision("refuse", kind, source, None,
+                                 "AP WRITE into CP_POOL has no decoded route")
+        # source == "cp"
+        if body.space is link.Space.AP:
+            if _parts_in(body.parts, AP_RING_LOW, AP_RING_HIGH):
+                return RouteDecision(
+                    "forward", kind, source, "ap",
+                    "CP bank-A publish -> AP peer shadow",
+                    "space AP kept; PA 0x403F80000..0x403FFFFFF")
+            return RouteDecision(
+                "refuse", kind, source, None,
+                "CP WRITE space AP is outside 0x403F80000..0x403FFFFFF: "
+                f"{[(hex(p.pa), p.length) for p in body.parts]}")
+        if body.space is link.Space.CP_RING:
+            return RouteDecision(
+                "refuse", kind, source, None,
+                "CP WRITE into CP_RING would loop back into the CP's own DRAM")
+        return RouteDecision("refuse", kind, source, None,
+                             "CP WRITE into CP_POOL has no decoded route")
+
+    if isinstance(body, link.ReadReq):
+        if source != "ap":
+            return RouteDecision(
+                "refuse", kind, source, None,
+                "the CP endpoint sends no READ_REQ (E9254 section 2)")
+        if body.request_id in pending_reads:
+            return RouteDecision(
+                "refuse", kind, source, None,
+                f"duplicate READ_REQ id {body.request_id} while it is outstanding")
+        if body.space in (link.Space.CP_RING, link.Space.CP_POOL):
+            # The CP transport is the address authority (E9254 3): it answers
+            # from CP DRAM or refuses the PA itself.  The bridge only routes by
+            # space, so an undecoded pool name such as the AP's 0x6_... reaches
+            # the receiver and its refusal is the visible receipt.
+            return RouteDecision(
+                "forward", kind, source, "cp",
+                f"AP bank-B pull -> CP {body.space.name}",
+                f"space {body.space.name}; answered by the CP machine's transport")
+        return RouteDecision(
+            "refuse", kind, source, None,
+            f"AP READ_REQ space {body.space.name} is not a CP memory space")
+
+    if isinstance(body, link.ReadResp):
+        if source != "cp":
+            return RouteDecision(
+                "refuse", kind, source, None,
+                "READ_RESP from the AP machine has no outstanding CP read")
+        if body.request_id not in pending_reads:
+            return RouteDecision(
+                "refuse", kind, source, None,
+                f"READ_RESP id {body.request_id} has no outstanding AP READ_REQ")
+        return RouteDecision(
+            "forward", kind, source, "ap",
+            "CP transport answer -> the AP pull it serves",
+            "request id kept; status and length carried verbatim")
+
+    if isinstance(body, link.Doorbell):
+        if source == "ap":
+            return RouteDecision(
+                "forward", kind, source, "cp",
+                "AP doorbell -> CP bell input",
+                f"ch {body.ch} ({'INTID 290' if body.ch == 0 else 'INTID 289'}), "
+                f"{body.kind.name.lower()}, level {body.level}")
+        return RouteDecision(
+            "forward", kind, source, "ap",
+            "CP doorbell -> AP bell input",
+            f"ch {body.ch}, {body.kind.name.lower()}, level {body.level} "
+            "(P17.4/INTID 92 event)")
+
+    if isinstance(body, link.Ack):
+        return RouteDecision("ignore", kind, source, None,
+                             "ACK of a frame the bridge sent; nothing to relay")
+
+    return RouteDecision("refuse", kind, source, None,
+                         f"{kind} is not a routable frame in the both-sides bridge")
+
+
+class BridgeRouter:
+    """The validating middle: one decision per frame, bounded counters, no synthesis.
+
+    ``ap_endpoint`` and ``cp_endpoint`` are the two ``a6700_link.Peer`` objects
+    (or test doubles with the same ``write``/``read_req``/``read_resp``/
+    ``doorbell`` methods).  A refusal sets :attr:`error` and is terminal; the
+    caller stops the relay and records the receipt.
+    """
+
+    def __init__(self, ap_endpoint, cp_endpoint,
+                 log: Optional[Callable[[str], None]] = None):
+        self.endpoints = {"ap": ap_endpoint, "cp": cp_endpoint}
+        self._log = log or (lambda message: None)
+        self.pending_reads: dict = {}
+        self.decisions: list = []
+        self.refusals: list = []
+        self.error: Optional[str] = None
+        self.counters = {
+            "frames_in": {"ap": 0, "cp": 0},
+            "frames_out": {"ap": 0, "cp": 0},
+            "writes": {"ap->cp": 0, "cp->ap": 0},
+            "reads": {"ap->cp": 0, "cp->ap": 0},
+            "bells": {"ap->cp": 0, "cp->ap": 0},
+            "ignored": 0,
+        }
+
+    def _record(self, decision: RouteDecision) -> None:
+        if len(self.decisions) < FRAME_LOG_CAP:
+            self.decisions.append(dataclasses.asdict(decision))
+
+    def unserved_reads(self) -> list:
+        return [{"request_id": rid, **info}
+                for rid, info in sorted(self.pending_reads.items())]
+
+    def handle(self, source: str, body) -> RouteDecision:
+        self.counters["frames_in"][source] = (
+            self.counters["frames_in"].get(source, 0) + 1)
+        decision = classify_route(source, body, self.pending_reads.keys())
+        if decision.action == "refuse":
+            self.refusals.append(dataclasses.asdict(decision))
+            self.error = f"{decision.kind} from {source}: {decision.reason}"
+            self._record(decision)
+            self._log(f"bridge refused: {self.error}")
+            return decision
+        if decision.action == "ignore":
+            self.counters["ignored"] += 1
+            self._record(decision)
+            return decision
+        target = self.endpoints[decision.target]
+        try:
+            if isinstance(body, link.Write):
+                target.write(body.space, body.parts)
+                self.counters["writes"][f"{source}->{decision.target}"] += 1
+            elif isinstance(body, link.ReadReq):
+                target.read_req(body.request_id, body.space, body.pa, body.length)
+                self.pending_reads[body.request_id] = {
+                    "space": body.space.name, "pa": body.pa, "length": body.length}
+                self.counters["reads"][f"{source}->{decision.target}"] += 1
+            elif isinstance(body, link.ReadResp):
+                target.read_resp(body.request_id, body.data, body.status)
+                self.pending_reads.pop(body.request_id, None)
+                self.counters["reads"][f"{source}->{decision.target}"] += 1
+            elif isinstance(body, link.Doorbell):
+                target.doorbell(body.ch, body.kind, body.level)
+                self.counters["bells"][f"{source}->{decision.target}"] += 1
+        except (link.LinkError, OSError) as exc:
+            self.error = (f"forwarding {decision.kind} {source}->{decision.target} "
+                          f"failed: {type(exc).__name__}: {exc}")
+            self.refusals.append({"action": "refuse", "kind": decision.kind,
+                                  "source": source, "target": decision.target,
+                                  "reason": self.error, "translation": None})
+            self._record(decision)
+            self._log(f"bridge refused: {self.error}")
+            return decision
+        self.counters["frames_out"][decision.target] += 1
+        self._record(decision)
+        self._log(f"bridge {source}->{decision.target}: {decision.kind} "
+                  f"({decision.translation or decision.reason})")
+        return decision
+
+
+class ProtocolAPSession:
+    """The reference ``a6700_link.Peer`` as AP against the CP endpoint (--side cp).
+
+    Mirrors :class:`ProtocolPeerSession` for the other machine: it may receive
+    the CP's bank-A publishes (space AP), READ_RESP answers and BELLs; it
+    answers nothing and synthesises nothing.  A CP READ_REQ would be recorded
+    and not served (the CP endpoint sends none).
+    """
+
+    def __init__(self, sock: socket.socket, deadline: float,
+                 log: Callable[[str], None]):
+        self._sock = sock
+        self.deadline = deadline
+        self._log = log
+        self.peer = link.Peer(sock, link.Role.AP, name="protocol-ap")
+        self.summary = {
+            "mode": "protocol-ap",
+            "connected": True,
+            "remote_hello": None,
+            "frames_rx": 0,
+            "frames_tx": 0,
+            "rx_log": [],
+            "writes_received": 0,
+            "bells_received": 0,
+            "read_resps_received": 0,
+            "read_reqs_received": 0,
+            "first_write": None,
+            "closed_by": None,
+            "error": None,
+        }
+
+    def _remaining(self) -> float:
+        return self.deadline - time.monotonic()
+
+    def _arm_timeout(self) -> None:
+        self._sock.settimeout(max(0.05, min(READ_STEP_S, self._remaining())))
+
+    def _record(self, key: str, frame) -> None:
+        log = self.summary[key]
+        if len(log) < FRAME_LOG_CAP:
+            log.append({"seq": frame.sequence, "type": frame.ftype.name})
+
+    def run(self) -> dict:
+        s = self.summary
+        self._sock.settimeout(max(0.05, self._remaining()))
+        try:
+            self.peer.send_hello()
+            s["frames_tx"] += 1
+            hello = self.peer.recv_hello()
+        except (link.LinkError, OSError) as exc:
+            s["error"] = f"handshake refused: {type(exc).__name__}: {exc}"
+            return s
+        s["remote_hello"] = {"role": hello.role.name, "max_payload": hello.max_payload}
+        s["frames_rx"] += 1
+        self._log(f"CP HELLO role {hello.role.name} max payload {hello.max_payload}; "
+                  "link open (AP-role reference peer)")
+        while True:
+            if self._remaining() <= 0:
+                s["closed_by"] = "deadline"
+                break
+            self._arm_timeout()
+            try:
+                body = self.peer.recv()
+            except (socket.timeout, TimeoutError):
+                continue
+            except link.StreamClosed:
+                s["closed_by"] = "peer closed the stream at a frame boundary (QEMU exit)"
+                break
+            except (link.LinkError, OSError) as exc:
+                s["error"] = f"{type(exc).__name__}: {exc}"
+                break
+            s["frames_rx"] += 1
+            self._record("rx_log", self.peer.last_frame)
+            if isinstance(body, link.Write):
+                s["writes_received"] += 1
+                if s["first_write"] is None:
+                    s["first_write"] = {
+                        "sequence": self.peer.last_frame.sequence,
+                        "space": body.space.name,
+                        "parts": [[p.pa, p.length] for p in body.parts]}
+            elif isinstance(body, link.Doorbell):
+                s["bells_received"] += 1
+            elif isinstance(body, link.ReadResp):
+                s["read_resps_received"] += 1
+            elif isinstance(body, link.ReadReq):
+                s["read_reqs_received"] += 1
+        return s
+
+
+class BridgeSession:
+    """Two peers in the middle: AP machine --(role CP)-- bridge --(role AP)-- CP.
+
+    The relay is ordered per socket (``select`` then one whole frame) and every
+    wait is bounded by ``deadline``.  A refuse, a sequence violation, a
+    duplicate frame or a stream error ends the loop and lands in
+    ``summary["error"]``; nothing is synthesised.
+    """
+
+    def __init__(self, ap_sock: socket.socket, cp_sock: socket.socket,
+                 deadline: float, log: Callable[[str], None]):
+        self.ap_sock = ap_sock
+        self.cp_sock = cp_sock
+        self.deadline = deadline
+        self._log = log
+        self.ap = link.Peer(ap_sock, link.Role.CP, name="bridge->ap")
+        self.cp = link.Peer(cp_sock, link.Role.AP, name="bridge->cp")
+        self.router = BridgeRouter(self.ap, self.cp, log)
+        self.summary = {
+            "mode": "bridge",
+            "connected": True,
+            "handshakes": {},
+            "frames_rx": {"ap": 0, "cp": 0},
+            "frames_tx": {"ap": 0, "cp": 0},
+            "closed_by": {},
+            "decisions": [],
+            "refusals": [],
+            "unserved_reads": [],
+            "counters": {},
+            "error": None,
+        }
+
+    def _remaining(self) -> float:
+        return self.deadline - time.monotonic()
+
+    def _handshake(self) -> bool:
+        for name, peer, sock in (("ap", self.ap, self.ap_sock),
+                                 ("cp", self.cp, self.cp_sock)):
+            sock.settimeout(max(0.05, self._remaining()))
+            try:
+                peer.send_hello()
+                hello = peer.recv_hello()
+            except (link.LinkError, OSError) as exc:
+                self.summary["error"] = (
+                    f"{name} handshake refused: {type(exc).__name__}: {exc}")
+                return False
+            self.summary["handshakes"][name] = {
+                "role": hello.role.name, "max_payload": hello.max_payload}
+            self._log(f"{name} machine HELLO role {hello.role.name} "
+                      f"max payload {hello.max_payload}; link open")
+        return True
+
+    def _relay(self) -> None:
+        socks = {self.ap_sock: ("ap", self.ap), self.cp_sock: ("cp", self.cp)}
+        open_socks = list(socks)
+        while open_socks:
+            remaining = self._remaining()
+            if remaining <= 0:
+                self.summary["closed_by"]["both"] = "deadline"
+                return
+            try:
+                ready, _, _ = select.select(open_socks, [], [],
+                                            min(RELAY_STEP_S, remaining))
+            except (OSError, ValueError) as exc:
+                self.summary["error"] = f"select: {exc}"
+                return
+            for sock in ready:
+                name, peer = socks[sock]
+                sock.settimeout(max(0.05, min(READ_STEP_S, self._remaining())))
+                try:
+                    body = peer.recv()
+                except (socket.timeout, TimeoutError):
+                    self.summary["error"] = (
+                        f"{name}: read timed out inside a frame; the partial "
+                        "frame is not resynchronised")
+                    self.summary["closed_by"][name] = "mid-frame timeout"
+                    return
+                except link.StreamClosed:
+                    self.summary["closed_by"][name] = (
+                        "stream closed by the machine (QEMU exit)")
+                    self._log(f"{name} machine closed the link")
+                    return
+                except (link.LinkError, OSError) as exc:
+                    self.summary["error"] = f"{name}: {type(exc).__name__}: {exc}"
+                    self.summary["closed_by"][name] = "refused a frame"
+                    return
+                self.summary["frames_rx"][name] += 1
+                self.router.handle(name, body)
+                if self.router.error:
+                    self.summary["error"] = self.router.error
+                    self.summary["closed_by"][name] = "refused a frame"
+                    return
+
+    def run(self) -> dict:
+        try:
+            if self._handshake():
+                self._relay()
+        finally:
+            self.ap.close()
+            self.cp.close()
+            s = self.summary
+            s["frames_rx"] = dict(self.router.counters["frames_in"])
+            s["frames_tx"] = dict(self.router.counters["frames_out"])
+            s["counters"] = self.router.counters
+            s["decisions"] = list(self.router.decisions)
+            s["refusals"] = list(self.router.refusals)
+            s["unserved_reads"] = self.router.unserved_reads()
+            if self.router.error and not s["error"]:
+                s["error"] = self.router.error
+        return self.summary
+
+
+# ---------------------------------------------------------------------------
 # Receipt pieces
 # ---------------------------------------------------------------------------
 
@@ -744,20 +1396,32 @@ class ProtocolPeerSession:
 def input_identities(plan: HarnessPlan) -> dict:
     """Tool and input identities for the receipt (AGENTS.md evidence rules)."""
     emmc = a6700_run.EMMC_BASE
-    return {
+    out = {
         "qemu_binary": str(a6700_run.QBIN),
         "qemu_present": a6700_run.QBIN.is_file(),
         "qemu_sha256": _sha256(a6700_run.QBIN),
         "peer_script": str(PEER_SCRIPT),
         "peer_script_present": PEER_SCRIPT.is_file(),
-        "peer_script_sha256": _sha256(PEER_SCRIPT) if plan.peer_mode == "fake" else None,
+        "peer_script_sha256": (_sha256(PEER_SCRIPT)
+                               if plan.effective_peer == "fake" else None),
         "a6700_run_sha256": _sha256(Path(a6700_run.__file__)),
+        "a6700_cp_run_sha256": _sha256(Path(a6700_cp_run.__file__)),
         "a6700_link_sha256": _sha256(Path(link.__file__)),
         "harness_sha256": _sha256(Path(__file__)),
         "emmc_base": str(emmc),
         "emmc_present": emmc.is_file(),
         "emmc_bytes": emmc.stat().st_size if emmc.is_file() else None,
     }
+    if plan.cp is not None:
+        out["cp_inputs"] = {
+            "image": str(CP_IMAGE), "image_sha256": _sha256(CP_IMAGE),
+            "tomco": str(CP_TOMCO), "tomco_sha256": _sha256(CP_TOMCO),
+            "backup": str(CP_BACKUP), "backup_sha256": _sha256(CP_BACKUP),
+            "preloads": [{"addr": f"{addr:#x}", "path": str(path),
+                          "sha256": _sha256(path)}
+                         for addr, path in CP_PRELOADS],
+        }
+    return out
 
 
 def tail_line(path: Path) -> Optional[str]:
@@ -810,6 +1474,27 @@ def collect_ap_side(plan: HarnessPlan) -> dict:
     return out
 
 
+def collect_cp_side(plan: HarnessPlan) -> dict:
+    """Read the CP runner's summary and the CP endpoint's ``stderr.log`` lines."""
+    rundir = plan.cp.rundir
+    out = {"rundir": str(rundir)}
+    summary_path = rundir / "summary.json"
+    if summary_path.is_file():
+        try:
+            out["summary"] = json.loads(summary_path.read_text())
+        except (OSError, ValueError) as exc:
+            out["summary_error"] = f"summary.json unreadable: {exc}"
+    else:
+        out["summary_error"] = "summary.json missing (the runner did not complete)"
+    log_path = rundir / "stderr.log"
+    out["model_log_present"] = log_path.is_file()
+    out["model_log"] = parse_cp_model_log(
+        log_path.read_text(errors="replace") if log_path.is_file() else "")
+    uart_path = rundir / "cp-uart.log"
+    out["cp_uart_present"] = uart_path.is_file()
+    return out
+
+
 def collect_fake_peer(plan: HarnessPlan) -> dict:
     """The fake peer's JSON receipt plus its documented log-tail classification."""
     out = {"mode": "fake"}
@@ -844,7 +1529,7 @@ def validate_run(receipt: dict, plan: HarnessPlan) -> None:
           summary.get("exit_status") or ap.get("summary_error") or "summary.json missing")
     check("handshake", model.get("handshake_open") is not None,
           f"model.log handshake open: {model.get('handshake_open')}")
-    if plan.peer_mode == "fake":
+    if plan.effective_peer == "fake":
         peer_receipt = peer.get("receipt") or {}
         check("hello", peer_receipt.get("hellos") == 1,
               f"peer hellos={peer_receipt.get('hellos')}")
@@ -852,7 +1537,7 @@ def validate_run(receipt: dict, plan: HarnessPlan) -> None:
         hello = peer.get("remote_hello") or {}
         check("hello", hello.get("role") == "AP",
               f"remote HELLO {hello if hello else 'was never received'}")
-    if plan.peer_mode == "fake":
+    if plan.effective_peer == "fake":
         check("sequence", peer.get("log_tail_ok") is True,
               f"the fake peer enforces the sequence; log tail: {peer.get('log_tail')}")
     else:
@@ -866,7 +1551,7 @@ def validate_run(receipt: dict, plan: HarnessPlan) -> None:
                 if first_parts else None)
     check("first-publish", bool(geometry and geometry["ok"]),
           f"first bank-A publish geometry: {describe_geometry(geometry)}")
-    if plan.peer_mode == "protocol":
+    if plan.effective_peer == "protocol":
         first = peer.get("first_write") or {}
         check("peer-frames", bool(first) and bool(first.get("geometry", {}).get("ok")),
               f"session first WRITE: {first if first else 'no WRITE frame was received'}")
@@ -883,7 +1568,7 @@ def validate_run(receipt: dict, plan: HarnessPlan) -> None:
     transfer_fail = ap.get("uart_transfer_fail")
     check("no-dma-fail", transfer_fail == 0,
           f"PCIeDMAC transfer fail lines in uart0.log: {transfer_fail}")
-    if plan.peer_mode == "fake":
+    if plan.effective_peer == "fake":
         peer_receipt = peer.get("receipt") or {}
         ok = (peer_receipt.get("hellos") == 1
               and peer_receipt.get("acked_first_publish") is True
@@ -901,6 +1586,97 @@ def validate_run(receipt: dict, plan: HarnessPlan) -> None:
         check("peer-acks", ok,
               f"acked_first_publish={peer.get('acked_first_publish')} "
               f"bell_sent={peer.get('bell_sent')} error={peer.get('error')}")
+
+
+def validate_cp_run(receipt: dict, plan: HarnessPlan) -> None:
+    """Fill validation for ``--side cp``: the CP endpoint plus the AP-role peer."""
+    checks = receipt["validation"]
+    failures = receipt["failures"]
+    cp = receipt.get("cp") or {}
+    model = cp.get("model_log") or {}
+    peer = receipt.get("peer") or {}
+
+    def check(name: str, ok, detail: str) -> None:
+        checks.append({"check": name, "ok": bool(ok), "detail": str(detail)})
+        if not ok:
+            failures.append(f"{name}: {detail}")
+
+    summary = cp.get("summary") or {}
+    check("runner-summary", "exit_status" in summary,
+          summary.get("exit_status") or cp.get("summary_error") or "summary.json missing")
+    check("cp-hello-sent", model.get("hello_sent") is not None,
+          f"CP endpoint HELLO: {model.get('hello_sent')}")
+    check("handshake", model.get("handshake_open") is not None,
+          f"CP model.log handshake open (AP role): {model.get('handshake_open')}")
+    hello = peer.get("remote_hello") or {}
+    check("hello", hello.get("role") == "CP",
+          f"remote HELLO {hello if hello else 'was never received'}")
+    check("sequence", peer.get("error") is None and peer.get("frames_rx", 0) >= 1,
+          "a6700_link.Peer validates every frame; "
+          + (str(peer.get("error")) if peer.get("error")
+             else f"{peer.get('frames_rx')} frames validated"))
+    check("no-link-error", not model.get("errors"),
+          f"CP link ERROR lines: {model.get('errors')}")
+    check("peer-no-error", peer.get("error") is None,
+          f"AP-role peer error: {peer.get('error')}")
+
+
+def validate_both_run(receipt: dict, plan: HarnessPlan) -> None:
+    """Fill validation for ``--side both``: both machines plus the middle."""
+    checks = receipt["validation"]
+    failures = receipt["failures"]
+    ap = receipt.get("ap") or {}
+    cp = receipt.get("cp") or {}
+    ap_log = ap.get("model_log") or {}
+    cp_log = cp.get("model_log") or {}
+    bridge = receipt.get("bridge") or {}
+    counters = bridge.get("counters") or {}
+
+    def check(name: str, ok, detail: str) -> None:
+        checks.append({"check": name, "ok": bool(ok), "detail": str(detail)})
+        if not ok:
+            failures.append(f"{name}: {detail}")
+
+    ap_summary = ap.get("summary") or {}
+    cp_summary = cp.get("summary") or {}
+    check("ap-runner-summary", "exit_status" in ap_summary,
+          ap_summary.get("exit_status") or ap.get("summary_error")
+          or "AP summary.json missing")
+    check("cp-runner-summary", "exit_status" in cp_summary,
+          cp_summary.get("exit_status") or cp.get("summary_error")
+          or "CP summary.json missing")
+    check("ap-handshake", ap_log.get("handshake_open") is not None,
+          f"AP model.log handshake open (CP role): {ap_log.get('handshake_open')}")
+    check("cp-handshake", cp_log.get("handshake_open") is not None,
+          f"CP model.log handshake open (AP role): {cp_log.get('handshake_open')}")
+    handshakes = bridge.get("handshakes") or {}
+    check("bridge-handshake",
+          (handshakes.get("ap") or {}).get("role") == "AP"
+          and (handshakes.get("cp") or {}).get("role") == "CP",
+          f"bridge machine HELLOs: {handshakes}")
+    check("bridge-no-error", bridge.get("error") is None,
+          f"bridge error: {bridge.get('error')}")
+    refusals = bridge.get("refusals") or []
+    unserved = bridge.get("unserved_reads") or []
+    check("bridge-routes", not refusals and not unserved,
+          f"refusals: {refusals}; unserved reads: {unserved}")
+    publishes = ap_log.get("publishes") or []
+    first_parts = publishes[0]["parts"] if publishes else None
+    geometry = (validate_publish_geometry([(pa, n) for pa, n in first_parts])
+                if first_parts else None)
+    check("ap-first-publish", bool(geometry and geometry["ok"]),
+          f"AP first bank-A publish geometry: {describe_geometry(geometry)}")
+    writes = (counters.get("writes") or {})
+    check("ap-to-cp-publish", writes.get("ap->cp", 0) >= 1,
+          f"AP->CP WRITE frames forwarded: {writes.get('ap->cp', 0)}")
+    cp_applied = [w for w in (cp_log.get("writes") or []) if w.get("space") == "CP_RING"]
+    check("cp-applied", len(cp_applied) >= 1,
+          f"CP applied WRITE lines (space CP_RING): {len(cp_applied)}")
+    check("no-link-error", not ap_log.get("errors") and not cp_log.get("errors"),
+          f"link ERROR lines: AP {ap_log.get('errors')}, CP {cp_log.get('errors')}")
+    transfer_fail = ap.get("uart_transfer_fail")
+    check("no-dma-fail", transfer_fail == 0,
+          f"PCIeDMAC transfer fail lines in AP uart0.log: {transfer_fail}")
 
 
 def write_receipt(path: Path, payload: dict) -> None:
@@ -940,15 +1716,21 @@ def run_harness(plan: HarnessPlan) -> dict:
         "dry_run": plan.dry_run,
         "side": plan.side,
         "peer_mode": plan.peer_mode,
+        "effective_peer": plan.effective_peer,
         "harness_dir": str(plan.harness_dir),
         "socket_path": str(plan.socket_path),
+        "socket_cp": str(plan.socket_cp) if plan.socket_cp else None,
         "machine_opts": plan.machine_opts,
         "timeouts": {"qemu_timeout_s": plan.qemu_timeout,
                      "connect_timeout_s": plan.connect_timeout,
                      "peer_timeout_s": plan.peer_timeout},
-        "commands": {"runner": plan.ap.runner_command,
-                     "peer": plan.peer_command,
-                     "qemu": plan.ap.qemu_command},
+        "commands": {
+            "runner": (plan.ap or plan.cp).runner_command,
+            "qemu": plan.ap.qemu_command if plan.ap else None,
+            "cp_runner": plan.cp.runner_command if plan.cp else None,
+            "cp_qemu": plan.cp.qemu_command if plan.cp else None,
+            "peer": plan.peer_command,
+        },
         "inputs": input_identities(plan),
         "started_epoch": t0_wall,
         "validation": [],
@@ -959,55 +1741,112 @@ def run_harness(plan: HarnessPlan) -> dict:
     def log(message: str) -> None:
         print(f"[{time.time():.3f}] {message}", file=log_fh, flush=True)
 
+    def wait_runner(name: str, proc, label: str) -> None:
+        try:
+            rc = proc.wait(timeout=max(0.1, end_deadline - time.monotonic()))
+            receipt[f"{label}_exit"] = f"exit {rc}"
+        except subprocess.TimeoutExpired:
+            procs.kill(name)
+            receipt[f"{label}_exit"] = "killed by the harness (it did not exit)"
+            receipt["failures"].append(
+                f"the {label} runner did not exit before the harness deadline; its "
+                "group was killed and QEMU may still be running - check the "
+                f"{label} run directory")
+        log(f"{label} runner exit: {receipt[f'{label}_exit']}")
+
     procs = ProcessSet()
     peer_proc = None
     try:
         prepare_socket_path(plan.socket_path)
         log(f"socket path prepared: {plan.socket_path}")
+        if plan.socket_cp is not None:
+            prepare_socket_path(plan.socket_cp)
+            log(f"CP socket path prepared: {plan.socket_cp}")
         if plan.dry_run:
             receipt["verdict"] = "dry-run"
             log("dry-run: no process started")
             return receipt
         connect_deadline = t0 + plan.connect_timeout
         end_deadline = t0 + plan.connect_timeout + plan.qemu_timeout + RUNNER_MARGIN_S
-        # Documented order (E9225 4): the peer first; it retries the connect
-        # until QEMU's listening socket appears.
-        if plan.peer_mode == "fake":
-            peer_proc = procs.spawn("peer", plan.peer_command,
-                                     plan.harness_dir / "peer.out")
-            log("fake peer spawned; it retries the connect until QEMU listens")
-        runner_proc = procs.spawn("runner", plan.ap.runner_command,
-                                  plan.harness_dir / "runner.out")
-        log("runner spawned; QEMU owns the listening socket and its own group")
-        if plan.peer_mode == "protocol":
+
+        if plan.side == "ap":
+            # Documented order (E9225 4): the peer first; it retries the connect
+            # until QEMU's listening socket appears.
+            if plan.effective_peer == "fake":
+                peer_proc = procs.spawn("peer", plan.peer_command,
+                                        plan.harness_dir / "peer.out")
+                log("fake peer spawned; it retries the connect until QEMU listens")
+            runner_proc = procs.spawn("runner", plan.ap.runner_command,
+                                      plan.harness_dir / "runner.out")
+            log("runner spawned; QEMU owns the listening socket and its own group")
+            if plan.effective_peer == "protocol":
+                sock = connect_bounded(plan.socket_path, connect_deadline)
+                session = ProtocolPeerSession(sock, end_deadline, log)
+                log("connected; driving the in-process protocol peer")
+                try:
+                    receipt["peer"] = session.run()
+                finally:
+                    sock.close()
+                log(f"session ended: {receipt['peer'].get('closed_by') or receipt['peer'].get('error')}")
+            wait_runner("runner", runner_proc, "ap")
+            if peer_proc is not None:
+                try:
+                    peer_rc = peer_proc.wait(timeout=PEER_EXIT_WAIT_S)
+                    receipt["peer_exit"] = f"exit {peer_rc}"
+                except subprocess.TimeoutExpired:
+                    procs.kill("peer")
+                    receipt["peer_exit"] = "killed after the runner exit (receipt may be incomplete)"
+                log(f"peer exit: {receipt['peer_exit']}")
+            receipt["ap"] = collect_ap_side(plan)
+            if plan.effective_peer == "fake":
+                receipt["peer"] = collect_fake_peer(plan)
+            validate_run(receipt, plan)
+
+        elif plan.side == "cp":
+            cp_proc = procs.spawn("cp-runner", plan.cp.runner_command,
+                                  plan.harness_dir / "cp-runner.out")
+            log("CP runner spawned; QEMU owns the listening socket and its own group")
             sock = connect_bounded(plan.socket_path, connect_deadline)
-            session = ProtocolPeerSession(sock, end_deadline, log)
-            log("connected; driving the in-process protocol peer")
-            receipt["peer"] = session.run()
-            sock.close()
-            log(f"session ended: {receipt['peer'].get('closed_by') or receipt['peer'].get('error')}")
-        try:
-            runner_rc = runner_proc.wait(timeout=max(0.1, end_deadline - time.monotonic()))
-            receipt["runner_exit"] = f"exit {runner_rc}"
-        except subprocess.TimeoutExpired:
-            procs.kill("runner")
-            receipt["runner_exit"] = "killed by the harness (it did not exit)"
-            receipt["failures"].append(
-                "the runner did not exit before the harness deadline; its group was "
-                "killed and QEMU may still be running - check the ap run directory")
-        log(f"runner exit: {receipt['runner_exit']}")
-        if peer_proc is not None:
+            session = ProtocolAPSession(sock, end_deadline, log)
+            log("connected to the CP machine; driving the AP-role reference peer")
             try:
-                peer_rc = peer_proc.wait(timeout=PEER_EXIT_WAIT_S)
-                receipt["peer_exit"] = f"exit {peer_rc}"
-            except subprocess.TimeoutExpired:
-                procs.kill("peer")
-                receipt["peer_exit"] = "killed after the runner exit (receipt may be incomplete)"
-            log(f"peer exit: {receipt['peer_exit']}")
-        receipt["ap"] = collect_ap_side(plan)
-        if plan.peer_mode == "fake":
-            receipt["peer"] = collect_fake_peer(plan)
-        validate_run(receipt, plan)
+                receipt["peer"] = session.run()
+            finally:
+                sock.close()
+            log(f"session ended: {receipt['peer'].get('closed_by') or receipt['peer'].get('error')}")
+            wait_runner("cp-runner", cp_proc, "cp")
+            receipt["cp"] = collect_cp_side(plan)
+            validate_cp_run(receipt, plan)
+
+        else:  # both
+            ap_proc = procs.spawn("runner", plan.ap.runner_command,
+                                  plan.harness_dir / "runner.out")
+            log("AP runner spawned; QEMU owns the AP listening socket")
+            cp_proc = procs.spawn("cp-runner", plan.cp.runner_command,
+                                  plan.harness_dir / "cp-runner.out")
+            log("CP runner spawned; QEMU owns the CP listening socket")
+            ap_sock = cp_sock = None
+            try:
+                ap_sock = connect_bounded(plan.ap.socket_path, connect_deadline)
+                cp_sock = connect_bounded(plan.cp.socket_path, connect_deadline)
+                bridge = BridgeSession(ap_sock, cp_sock, end_deadline, log)
+                log("both sockets connected; driving the bridge")
+                receipt["bridge"] = bridge.run()
+            finally:
+                for sock in (ap_sock, cp_sock):
+                    if sock is not None:
+                        try:
+                            sock.close()
+                        except OSError:
+                            pass
+            log(f"bridge ended: {receipt['bridge'].get('closed_by')} "
+                f"error={receipt['bridge'].get('error')}")
+            wait_runner("runner", ap_proc, "ap")
+            wait_runner("cp-runner", cp_proc, "cp")
+            receipt["ap"] = collect_ap_side(plan)
+            receipt["cp"] = collect_cp_side(plan)
+            validate_both_run(receipt, plan)
+
         receipt["verdict"] = "pass" if not receipt["failures"] else "fail"
     except HarnessError as exc:
         receipt["failures"].append(f"harness refusal: {exc}")
@@ -1020,10 +1859,13 @@ def run_harness(plan: HarnessPlan) -> dict:
         outcomes = procs.kill_all()
         if outcomes:
             receipt["processes"] = outcomes
-        try:
-            Path(plan.socket_path).unlink(missing_ok=True)   # our own path only
-        except OSError:
-            pass
+        for path in (plan.socket_path, plan.socket_cp):
+            if path is None:
+                continue
+            try:
+                Path(path).unlink(missing_ok=True)   # our own paths only
+            except OSError:
+                pass
         log_fh.close()
         receipt["finished_epoch"] = time.time()
         receipt["wall_seconds"] = round(receipt["finished_epoch"] - t0_wall, 1)
@@ -1037,13 +1879,17 @@ def main(argv=None) -> int:
                     help="fresh run directory the harness owns (refused if it exists)")
     ap.add_argument("--side", choices=("ap", "cp", "both"), default="ap")
     ap.add_argument("--peer", choices=("fake", "protocol"), default="fake",
-                    help="fake: spawn the E9225 peer.py; protocol: drive "
-                         "a6700_link.Peer in this process")
+                    help="ap side only: fake spawns the E9225 peer.py, protocol "
+                         "drives a6700_link.Peer in this process; cp/both always "
+                         "use the in-process reference endpoint(s)")
     ap.add_argument("--machine-opts", default=AP_MACHINE_OPTS,
                     help="sony-a6700 machine options (cp-link is appended by the runner)")
     ap.add_argument("--socket", metavar="PATH", default=None,
-                    help="UNIX link socket path (default: "
-                         "$TMPDIR/opencode/a6700-link-harness-<dir>.sock)")
+                    help="AP link socket path (or the CP socket with --side cp; "
+                         "default: $TMPDIR/opencode/a6700-link-harness-<dir>.sock)")
+    ap.add_argument("--socket-cp", metavar="PATH", default=None,
+                    help="CP link socket path for --side both (default: the AP "
+                         "socket with -cp before .sock)")
     ap.add_argument("--qemu-timeout", type=float, default=DEFAULT_QEMU_TIMEOUT)
     ap.add_argument("--connect-timeout", type=float, default=DEFAULT_CONNECT_TIMEOUT)
     ap.add_argument("--peer-timeout", type=float, default=DEFAULT_PEER_TIMEOUT,
@@ -1054,6 +1900,7 @@ def main(argv=None) -> int:
     try:
         plan = build_plan(Path(args.harness_dir), side=args.side, peer_mode=args.peer,
                           machine_opts=args.machine_opts, socket_path=args.socket,
+                          socket_cp=args.socket_cp,
                           qemu_timeout=args.qemu_timeout,
                           connect_timeout=args.connect_timeout,
                           peer_timeout=args.peer_timeout, dry_run=args.dry_run)

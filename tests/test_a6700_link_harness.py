@@ -134,18 +134,100 @@ class PlanTests(unittest.TestCase):
         self.assertNotIn("-s", cmd)
         self.assertIn("-icount", cmd)
 
-    def test_side_cp_and_both_fail_closed(self):
-        for side in ("cp", "both"):
-            with self.subTest(side=side):
-                with self.assertRaises(h.HarnessError) as ctx:
-                    self._plan(side=side)
-                self.assertIn("no cp-link endpoint", str(ctx.exception))
+    def test_cp_endpoint_gate_is_on_and_can_still_refuse(self):
+        self.assertTrue(h.CP_ENDPOINT_IMPLEMENTED)
+        saved = h.CP_ENDPOINT_IMPLEMENTED
+        try:
+            h.CP_ENDPOINT_IMPLEMENTED = False
+            with self.assertRaises(h.HarnessError) as ctx:
+                self._plan(side="cp")
+        finally:
+            h.CP_ENDPOINT_IMPLEMENTED = saved
+        self.assertIn("CP_ENDPOINT_IMPLEMENTED", str(ctx.exception))
 
-    def test_main_refuses_cp_side_without_starting_anything(self):
-        d = _tmp_dir(self)
-        rc = h.main([str(d / "run"), "--side", "cp"])
-        self.assertEqual(rc, 2)
-        self.assertFalse((d / "run").exists())
+    def test_both_plan_has_two_sides_and_two_sockets(self):
+        plan = self._plan(side="both", socket_path="/tmp/ap.sock")
+        self.assertEqual(plan.effective_peer, "bridge")
+        self.assertEqual(plan.ap.name, "ap")
+        self.assertEqual(plan.cp.name, "cp")
+        self.assertEqual(plan.socket_path, Path("/tmp/ap.sock"))
+        self.assertEqual(plan.socket_cp, Path("/tmp/ap-cp.sock"))
+        self.assertEqual(plan.cp.socket_path, plan.socket_cp)
+        self.assertIsNone(plan.peer_command)
+        ap_cmd = plan.ap.runner_command
+        self.assertEqual(ap_cmd[:3], [sys.executable, "-m", "tools.research.a6700_run"])
+        # The plan carries the host's spelling of the path verbatim (see
+        # test_ap_fake_plan_builds_the_documented_commands).
+        self.assertEqual(ap_cmd[ap_cmd.index("--cp-link") + 1],
+                         str(Path("/tmp/ap.sock")))
+        cp_cmd = plan.cp.runner_command
+        self.assertEqual(cp_cmd[:3], [sys.executable, "-m", "tools.research.a6700_cp_run"])
+        self.assertEqual(cp_cmd[cp_cmd.index("--cp-link") + 1],
+                         str(Path("/tmp/ap-cp.sock")))
+        self.assertIn("--loader-exec", cp_cmd)
+        self.assertIn("--pcie-ep-respond", cp_cmd)
+        self.assertIn("--cp-dmac-model", cp_cmd)
+        self.assertIn("--cp-aif-window2", cp_cmd)
+        self.assertEqual(cp_cmd[cp_cmd.index("--cp-aif-family") + 1],
+                         str(h.CP_AIF_FAMILY))
+        for flag in ("--cp-f348-window", "--cp-zpd-window",
+                     "--cp-camtdl-window"):
+            self.assertIn(flag, cp_cmd)
+        self.assertEqual(cp_cmd[cp_cmd.index("--cp-camtdl-ports") + 1],
+                         str(h.CP_CAMTDL_PORTS))
+        # E9281 replaced the boolean --cp-tdlaif-window with the counted
+        # --cp-tdlaif-ports N (pages 0xF3A2E000/0xF3A2F000/0xF3A58000); the
+        # runner refuses the old flag, so the plan must never carry it.
+        self.assertNotIn("--cp-tdlaif-window", cp_cmd)
+        self.assertEqual(cp_cmd[cp_cmd.index("--cp-tdlaif-ports") + 1],
+                         str(h.CP_TDLAIF_PORTS))
+        self.assertEqual(h.CP_TDLAIF_PORTS, 1)
+        self.assertIn("--no-hmp-sample", cp_cmd)
+        self.assertEqual(cp_cmd[cp_cmd.index("--cores") + 1], "4")
+        self.assertEqual(cp_cmd[cp_cmd.index("--backup") + 1], str(h.CP_BACKUP))
+        preloads = [cp_cmd[i + 1] for i, arg in enumerate(cp_cmd) if arg == "--preload"]
+        self.assertEqual(len(preloads), len(h.CP_PRELOADS))
+        machine = plan.cp.qemu_command[plan.cp.qemu_command.index("-M") + 1]
+        self.assertTrue(machine.startswith("sony-a6700-cp,"))
+        self.assertIn("cp-link=chl_2", machine)
+        self.assertIn("cp-dmac-model=on", machine)
+        self.assertIn("cp-aif-window2=on", machine)
+        self.assertIn("cp-aif-family=9", machine)
+        # E9281: cp-tdlaif-ports=1 replaces the retired cp-tdlaif-window=on.
+        self.assertIn(
+            ",cp-aif-family=9,cp-f348-window=on,cp-zpd-window=on,"
+            "cp-camtdl-window=on,cp-tdlaif-ports=1,cp-camtdl-ports=1,"
+            "cp-dmac-model=on,cp-link=chl_2,", machine)
+        self.assertNotIn("cp-tdlaif-window", machine)
+        chardev = plan.cp.qemu_command[plan.cp.qemu_command.index("-chardev") + 1]
+        self.assertEqual(chardev, "socket,id=chl_2,path=" +
+                         str(Path("/tmp/ap-cp.sock")) +
+                         ",server=on,wait=off,telnet=off")
+
+    def test_cp_plan_uses_the_cp_runner_and_one_socket(self):
+        plan = self._plan(side="cp", socket_path="/tmp/cp.sock")
+        self.assertIsNone(plan.ap)
+        self.assertEqual(plan.effective_peer, "protocol-ap")
+        self.assertEqual(plan.socket_path, Path("/tmp/cp.sock"))
+        self.assertIsNone(plan.socket_cp)
+        self.assertEqual(plan.cp.socket_path, Path("/tmp/cp.sock"))
+        self.assertIsNone(plan.peer_command)
+        self.assertEqual(plan.cp.runner_command[:3],
+                         [sys.executable, "-m", "tools.research.a6700_cp_run"])
+
+    def test_main_writes_the_cp_plan_on_dry_run(self):
+        d = _tmp_dir(self) / "run"
+        rc = h.main([str(d), "--side", "cp", "--dry-run"])
+        self.assertEqual(rc, 0)
+        receipt = json.loads((d / "harness.json").read_text())
+        self.assertEqual(receipt["verdict"], "dry-run")
+        self.assertEqual(receipt["commands"]["runner"][2],
+                         "tools.research.a6700_cp_run")
+        self.assertEqual(receipt["commands"]["cp_runner"][2],
+                         "tools.research.a6700_cp_run")
+        self.assertEqual(receipt["effective_peer"], "protocol-ap")
+        self.assertIsNone(receipt["socket_cp"])
+        self.assertFalse((d / "cp").exists(), "no run directory may be created")
 
     def test_cp_link_in_machine_opts_is_refused(self):
         with self.assertRaises(h.HarnessError):
@@ -156,13 +238,13 @@ class PlanTests(unittest.TestCase):
         with self.assertRaises(h.HarnessError):
             h.build_plan(harness_dir=d)
 
-    def test_bad_timeouts_and_peer_names_are_refused(self):
+    def test_bad_timeouts_sides_and_peer_names_are_refused(self):
         with self.assertRaises(h.HarnessError):
             self._plan(qemu_timeout=0)
         with self.assertRaises(h.HarnessError):
             self._plan(peer_mode="real")
         with self.assertRaises(h.HarnessError):
-            h.build_plan(harness_dir=_tmp_dir(self) / "r", side="both", dry_run=True)
+            self._plan(side="quad")
 
     def test_an_over_long_socket_path_is_refused(self):
         with self.assertRaises(h.HarnessError) as ctx:

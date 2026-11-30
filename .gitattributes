@@ -1,1 +1,4 @@
 *.sh text eol=lf
+# The a6400 DWC3 overlay is hash-pinned by tests/test_a6700_dwc3.py; keep the
+# checkout byte-identical to the index even when core.autocrlf=true.
+emulators/qemu-a6400/qemu-overlay/** -text
