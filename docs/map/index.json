@@ -4368,7 +4368,8 @@
         "C01",
         "C02",
         "C03",
-        "C04"
+        "C04",
+        "C10"
       ],
       "inactive_claims": [
         "R01"
@@ -4389,6 +4390,25 @@
         "C04",
         "C05",
         "C06"
+      ],
+      "inactive_claims": []
+    },
+    "proc.camera-shell": {
+      "area": "wifi-and-remote",
+      "name": "Camera shell and Wi-Fi command-line tools",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "BusyBox",
+        "ash",
+        "wpa_cli",
+        "wl",
+        "tee",
+        "printf"
+      ],
+      "anchor": "wifi-and-remote.md#proc-camera-shell",
+      "active_claims": [
+        "C09"
       ],
       "inactive_claims": []
     }
@@ -9427,6 +9447,13 @@
         "id": "C01",
         "file": "0407-bcm4339-insmod-args-and-zve10-diff.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C10",
+        "file": "0407-bcm4339-insmod-args-and-zve10-diff.md",
+        "status": "verified-offline"
       }
     ],
     "E0408": [
@@ -9467,6 +9494,13 @@
         "id": "C02",
         "file": "0410-wifi-mmcio-mount-root-cause.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C10",
+        "file": "0410-wifi-mmcio-mount-root-cause.md",
+        "status": "verified-offline"
       }
     ],
     "E0411": [
@@ -23454,6 +23488,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2763": [
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C09",
+        "file": "2763-busybox-shell-and-wifi-tools-per-body-and-wl-reg-on.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C10",
+        "file": "2763-busybox-shell-and-wifi-tools-per-body-and-wl-reg-on.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2830": [
       {
         "area": "imaging-pipeline",
@@ -32123,6 +32173,9 @@
     ],
     "2751-libmpr-libobj-linked-internal-row-replay.md": [
       "l3-userspace"
+    ],
+    "2763-busybox-shell-and-wifi-tools-per-body-and-wl-reg-on.md": [
+      "wifi-and-remote"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
       "qemu-a6400"
