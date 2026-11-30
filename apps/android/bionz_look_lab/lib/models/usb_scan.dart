@@ -114,6 +114,13 @@ class CameraScan {
   bool get debuggerActive => detect?['debugger_active'] == true;
   int? get imPid => (detect?['im_pid'] as num?)?.toInt();
 
+  /// The model, product code and firmware were read and are [model] and
+  /// [firmware]: the phone writes nothing otherwise.
+  bool identityConfirmed(String model, String firmware) =>
+      (detect?['model_code'] as String? ?? '').isNotEmpty &&
+      this.model == model &&
+      this.firmware == firmware;
+
   /// File names in /tmp_bt/mods, from the Mac's listing.
   List<String> get stagedMods => [
     for (final s in (detect?['staged_mods'] as List? ?? const []))
@@ -170,7 +177,7 @@ class ModInstallProgress {
       );
 }
 
-/// What installTouchMod() did: the Mac's receipt and logs, or its error.
+/// What installMods() did: the Mac's receipt and logs, or its error.
 class ModInstallResult {
   const ModInstallResult({
     required this.success,
@@ -179,12 +186,25 @@ class ModInstallResult {
     this.receiptPath,
     this.logs = const [],
     this.log = const [],
+    this.wrote = false,
+    this.step,
+    this.reloadPending = const [],
   });
+
+  /// Hot reloads the camera's MENU did not pick up in time: the new file is
+  /// in place, opening MENU loads it.
+  final List<String> reloadPending;
 
   final bool success;
 
   /// "Installed", or the Mac's error text.
   final String message;
+
+  /// A write command was sent to the camera (RAM only), even if it failed.
+  final bool wrote;
+
+  /// The Mac's last step message before it stopped, "[mlv2_sync] ...".
+  final String? step;
 
   /// The receipt, as the Mac writes install-receipt-*.json.
   final Map<String, dynamic>? receipt;
@@ -203,6 +223,9 @@ class ModInstallResult {
     receiptPath: m['receipt_path'] as String?,
     logs: _strings(m['logs']),
     log: _strings(m['log']),
+    wrote: m['wrote'] == true,
+    step: m['step'] as String?,
+    reloadPending: _strings(m['reload_pending']),
   );
 
   factory ModInstallResult.failed(String message) =>

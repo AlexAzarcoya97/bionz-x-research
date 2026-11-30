@@ -30,8 +30,22 @@ class MacSync(
     private val now: () -> LocalDateTime = { LocalDateTime.now() },
     private val progress: (step: String, status: String, message: String) -> Unit = { _, _, _ -> },
     private val chunks: (path: String, done: Int, total: Int) -> Unit = { _, _, _ -> },
+    /** The phone's check before the Mac's mkdir, the first write ([PhoneChecks.requireStageInRam]); throws to stop. */
+    private val beforeStage: () -> Boolean = { false },
+    /** The phone's check before the first file is copied ([PhoneChecks.requireTmpBtInRam]); throws to stop. */
+    private val beforeFirstWrite: () -> Unit = {},
+    /** The phone's check just before the first of these files is removed ([PhoneChecks.requireNoModOnBeforeRemoving]); throws to stop. */
+    private val beforeRemove: (List<String>) -> Unit = {},
 ) {
     val logs = mutableListOf<String>()
+
+    /** A write command was sent (set before it goes out, so a write that failed half-way counts). */
+    @Volatile
+    var wrote = false
+        private set
+
+    /** The last step message, "[step] message": where a failure stopped. */
+    val lastStep: String? get() = logs.lastOrNull()
 
     private fun emit(step: String, status: String, message: String) {
         logs += "[$step] $message"
@@ -56,11 +70,7 @@ class MacSync(
             "logs" to logs,
         )
         emit("verify", "running", "Verifying local mod binaries and checksums...")
-        for (item in items(plan, "mods_to_add") + items(plan, "mods_to_update")) {
-            if (VerifiedArtifacts.sha256(readMod(item)) != item["sha256"]) {
-                throw MacFailure("RuntimeError", "SHA-256 mismatch on ${item["filename"]} before upload.")
-            }
-        }
+        for (item in items(plan, "mods_to_add") + items(plan, "mods_to_update")) verifiedMod(item)
         emit("verify", "done", "All selected mod binaries passed integrity checks.")
         if (plan["needs_debugger_bootstrap"] == true) {
             // The Mac would enter Senser here and write /setting. Never from the phone.
@@ -94,6 +104,7 @@ class MacSync(
         val entries = (verified["entry_ints"] as List<*>).map { it.asLong() }
         val pushed = mutableListOf<Any?>()
         val reloaded = mutableListOf<Any?>()
+        val reloadPending = mutableListOf<Any?>()
         val removed = mutableListOf<Any?>()
         val receipt = linkedMapOf<String, Any?>(
             "mlv2_build" to build.label,
@@ -107,7 +118,7 @@ class MacSync(
         val (dbg, allow) = session()
         receipt["uptime_before"] = exec(dbg, ExecCommand.CatUptime).trim()
         val imPid = MacDetect.findImPid(dbg)
-        val im = MacDetect.readImLayout(dbg, imPid, targetId)
+        val im = MacDetect.readImLayout(dbg, imPid, targetId, allow)
         val viewBias = im["view_bias"]
         val testcmdBias = im["testcmd_bias"]
         if (viewBias == null || testcmdBias == null) {
@@ -119,18 +130,36 @@ class MacSync(
         receipt["testcmd_base"] = pyHex(im.getValue("testcmd_base")!!)
         receipt["view_bias"] = viewBias
         receipt["testcmd_bias"] = testcmdBias
-        receipt["hooks_before"] = MacDetect.readHooks(dbg, allow, imPid, viewBias, targetId)
+        receipt["hooks_before"] = MacDetect.readHooks(dbg, imPid, viewBias, targetId)
 
+        val alreadyRam = beforeStage()
         var writable = exec(dbg, ExecCommand.MakeStage)
-        if ("OK" !in writable) writable = exec(dbg, ExecCommand.MountStage)
+        if ("OK" !in writable) {
+            if (alreadyRam) {
+                // Unlike the Mac: a tmpfs mounted over the one there would hide Sony's files and the staged mods.
+                throw MacFailure(
+                    "PhoneCheck",
+                    "/tmp_bt is a RAM disk already but cannot take Mod Loader's folders (it may be full). " +
+                        "No file was copied. Restart the camera (it empties /tmp_bt) and detect it again.",
+                )
+            }
+            writable = exec(dbg, ExecCommand.MountStage)
+        }
         if ("OK" !in writable) {
             throw MacFailure("RuntimeError", "/tmp_bt is not writable on camera (enable Bluetooth / disable Airplane Mode and retry).")
         }
+        beforeFirstWrite()
 
         emit("mlv2_sync", "running", "Running mlv2_guard check against live firmware hooks...")
-        push(dbg, UploadPath.GUARD, build.guard)
-        push(dbg, UploadPath.REQUEST, build.request)
-        exec(dbg, ExecCommand.ChmodGuard, check = true)
+        try {
+            push(dbg, UploadPath.GUARD, build.guard)
+            push(dbg, UploadPath.REQUEST, build.request)
+            exec(dbg, ExecCommand.ChmodGuard, check = true)
+        } catch (e: Exception) {
+            // Unlike the Mac, which leaves them: a guard cut short would hold most of the camera's 1 MiB /tmp_bt.
+            if (e !is MscTransportException) runCatching { exec(dbg, ExecCommand.RemoveGuard) }
+            throw e
+        }
         val op: String
         try {
             val checkOut = exec(dbg, ExecCommand.Guard(GuardOp.CHECK))
@@ -169,13 +198,15 @@ class MacSync(
         }
         for (item in toPush) {
             val name = modName(item)
-            val bytes = readMod(item)
+            val bytes = verifiedMod(item)
             emit("mlv2_sync", "running", "Pushing ${name.name} with read-back verification...")
             push(dbg, UploadPath.modPart(name), bytes)
             exec(dbg, ExecCommand.MoveMod(name), check = true)
             pushed += linkedMapOf("filename" to name.name, "sha256" to VerifiedArtifacts.sha256(bytes))
         }
-        for (item in items(plan, "mods_to_remove")) {
+        val toRemove = items(plan, "mods_to_remove")
+        if (toRemove.isNotEmpty()) beforeRemove(toRemove.map { it["filename"].toString() })
+        for (item in toRemove) {
             val name = modName(item)
             emit("mlv2_sync", "running", "Removing toggled-OFF mod ${name.name} from /tmp_bt/mods/...")
             exec(dbg, ExecCommand.RemoveMod(name), check = true)
@@ -183,7 +214,7 @@ class MacSync(
         }
         for (item in reloadQueue) {
             val name = modName(item)
-            val bytes = readMod(item)
+            val bytes = verifiedMod(item)
             val smod = try {
                 Smod.parse(bytes, name.name)
             } catch (e: SmodError) {
@@ -203,19 +234,26 @@ class MacSync(
                 if (result != null) break
                 clock.sleepMs(500)
             }
-            if (result == null || result.first != "reload_ok") {
-                throw MacFailure("RuntimeError", "Hot-reload failed or timed out for ${name.name}: ${result?.let { "('${it.first}', ${it.second})" } ?: "None"}")
+            if (result == null) {
+                // Unlike the Mac: the camera's MENU did not open in 30 s, but the new file is in place and the
+                // reload request stays; Mod Loader picks it up when the MENU opens.
+                emit("mlv2_sync", "running", "${name.name}: file updated; open the camera's MENU to load it.")
+                reloadPending += name.name
+                continue
+            }
+            if (result.first != "reload_ok") {
+                throw MacFailure("RuntimeError", "Hot-reload failed or timed out for ${name.name}: ('${result.first}', ${result.second})")
             }
             val base = result.second
             if (base == 0L) throw MacFailure("RuntimeError", "Hot-reload returned invalid base 0x0 for ${name.name}")
-            if (smod["has_reloc"] == true) {
-                allow.allow(imPid, base, 4)
+            // The reloaded code is where MEM may now read too; hook targets are in the libraries.
+            allow.reloaded(base, smod.codeSize)
+            if (smod.hasReloc) {
                 if (dbg.memory(imPid, base, 4).size != 4) {
                     throw MacFailure("RuntimeError", "Hot-reload could not read relocated code at ${pyHex(base)} for ${name.name}")
                 }
             } else {
                 val ok = reloadHooks(bytes).all { (target, size, expected) ->
-                    allow.allow(imPid, target, size)
                     dbg.memory(imPid, target, size).contentEquals(expected(base))
                 }
                 if (!ok) throw MacFailure("RuntimeError", "Hot-reload hook verification mismatch for ${name.name}")
@@ -223,7 +261,10 @@ class MacSync(
             reloaded += linkedMapOf("filename" to name.name, "base" to pyHex(base))
         }
 
-        val after = MacDetect.readHooks(dbg, allow, imPid, viewBias, targetId)
+        // Only when the MENU wait ran out: the Mac has no such key (it fails there).
+        if (reloadPending.isNotEmpty()) receipt["mods_reload_pending"] = reloadPending
+
+        val after = MacDetect.readHooks(dbg, imPid, viewBias, targetId)
         receipt["hooks_after"] = after
         val expect = Mlv2Layouts.expectedBranches(entries, testcmdBias)
         val pointsToV2 = layout.hooks.zip(expect).all { (def, e) -> after.getValue(def.first).unhex().copyOf(8).contentEquals(e) }
@@ -241,6 +282,7 @@ class MacSync(
 
     /** CameraService._exec(): decoded output; with check, status and flags must be 0. */
     private fun exec(dbg: DebuggerClient, command: ExecCommand, check: Boolean = false): String {
+        if (!command.readOnly) wrote = true
         val r = dbg.exec(command)
         if (check && (r.status != 0 || r.flags != 0)) {
             throw MacFailure("RuntimeError", "Camera command failed (status=${r.status}, flags=${r.flags}): ${command.text}: ${r.output.trim()}")
@@ -248,8 +290,23 @@ class MacSync(
         return r.output
     }
 
-    private fun push(dbg: DebuggerClient, path: UploadPath, data: ByteArray) =
+    private fun push(dbg: DebuggerClient, path: UploadPath, data: ByteArray) {
+        wrote = true
         dbg.push(path, data) { done, total -> chunks(path.path, done, total) }
+    }
+
+    /**
+     * The file of a plan item, with the SHA-256 the plan names. The Mac checks
+     * it in its verify step and reads the path again for the upload; the phone
+     * checks every read, so the file copied is the one the owner confirmed.
+     */
+    private fun verifiedMod(item: Map<String, Any?>): ByteArray {
+        val bytes = readMod(item)
+        if (VerifiedArtifacts.sha256(bytes) != item["sha256"]) {
+            throw MacFailure("RuntimeError", "SHA-256 mismatch on ${item["filename"]} before upload.")
+        }
+        return bytes
+    }
 
     private fun modName(item: Map<String, Any?>): ModFileName = try {
         ModFileName(item["filename"].toString())
@@ -287,7 +344,7 @@ class MacSync(
                 val tmpl = data.copyOfRange(off + 24, off + 24 + size)
                 Triple(target, size) { base: Long ->
                     val out = tmpl.copyOf()
-                    if (fixup != Smod.NO_FIXUP) {
+                    if (fixup != Smod.V2_NO_FIXUP) {
                         val bb = java.nio.ByteBuffer.wrap(out).order(java.nio.ByteOrder.LITTLE_ENDIAN)
                         bb.putInt(fixup, ((bb.getInt(fixup).toLong() + base) and 0xFFFFFFFFL).toInt())
                     }

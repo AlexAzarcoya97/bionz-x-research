@@ -255,9 +255,48 @@ class CameraScannerTest {
     @Test
     fun installNeedsAScanFirstAndWritesNothingOtherwise() {
         val host = FakeHost(listOf(a6400))
-        val result = CameraScanner(host, FakeClock()).install(confirmed = true)
+        val result = CameraScanner(host, FakeClock()).install(confirmed = true, selection = CameraScanner.TOUCH_MOD_SELECTION)
         assertEquals(false, result["success"])
         assertEquals("Detect the camera first.", result["message"])
         assertTrue(host.camera.cdbs.isEmpty())
+    }
+
+    /** Only a known camera PID is claimed early; a Sony device that is not a camera goes back to Android. */
+    @Test
+    fun anotherSonyStorageDeviceIsNotKeptFromAndroid() {
+        val stick = a6400.copy(productId = 0x0C10)
+        val host = FakeHost(listOf(stick), FakeSonyCamera(inquiryProduct = "Storage Media"))
+        val scanner = CameraScanner(host, FakeClock())
+        scanner.peek()
+        assertEquals("not claimed by a passive check", 0, host.opened)
+        assertFalse(scanner.isHeld(stick.name))
+        // G: Detect camera keeps to the same PIDs: the device is not even opened.
+        val scan = scanner.scan().toMap()
+        assertEquals("unknown_device", scan["stage"])
+        assertEquals("not opened by Detect camera", 0, host.opened)
+        assertFalse(scanner.isHeld(stick.name))
+        assertTrue(host.camera.cdbs.isEmpty())
+    }
+
+    /** H: the app closes for good while an install runs: the claim goes when the work ends. */
+    @Test
+    fun theClaimIsReleasedWhenTheLastWorkEndsAfterTheAppClosed() {
+        val keeper = ClaimKeeper()
+        keeper.workStarted()
+        assertFalse("not while the install runs", keeper.activityClosed())
+        assertTrue("released when it ends", keeper.workEnded())
+        // Recreated (rotation): nothing to release.
+        val recreated = ClaimKeeper()
+        recreated.workStarted()
+        recreated.activityRecreated()
+        assertFalse(recreated.workEnded())
+        // Closed with nothing running: released at once.
+        assertTrue(ClaimKeeper().activityClosed())
+        // A new activity after the close keeps the claim.
+        val reopened = ClaimKeeper()
+        reopened.workStarted()
+        reopened.activityClosed()
+        reopened.activityAttached()
+        assertFalse(reopened.workEnded())
     }
 }

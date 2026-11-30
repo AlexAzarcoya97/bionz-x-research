@@ -1794,6 +1794,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String modsStage(String stage) {
     String _temp0 = intl.Intl.selectLogic(stage, {
+      'card_mounted': 'Android a monté la carte de l\'appareil, le téléphone n\'y a donc pas touché. Éjectez-la d\'abord : tirez les notifications, touchez la clé USB, puis Éjecter. Ne touchez jamais « configurer » : cela formate la carte.',
+      'unknown_device': 'Cet appareil USB Sony n\'est pas l\'appareil photo en stockage de masse, le téléphone n\'y a donc pas touché.',
       'done': 'Appareil lu.',
       'not_read': 'Appareil sur USB, pas encore lu.',
       'no_camera': 'Aucun appareil trouvé. Vérifiez le câble et que l\'appareil est allumé.',
@@ -1907,23 +1909,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modsFactModFiles => 'Fichiers de mods';
 
   @override
-  String get installTitle => 'Installer Menu Touch Full depuis le téléphone';
-
-  @override
-  String get installWhat =>
-      'Le téléphone copie Mod Loader v2 et Menu Touch Full dans la mémoire de l\'appareil, puis active Mod Loader dans le programme de l\'appareil en marche. Cela prend environ une minute.';
-
-  @override
   String get installWhere =>
       'Ce qui est écrit : des fichiers dans /tmp_bt et quelques modifications dans le programme de l\'appareil en marche, tous deux en mémoire vive. Rien sur la carte mémoire, rien dans la mémoire permanente de l\'appareil.';
-
-  @override
-  String get installUndo =>
-      'Pour revenir en arrière : éteignez l\'appareil. Tout disparaît, rien à restaurer. Le débogueur USB installé une fois depuis l\'ordinateur reste en place.';
-
-  @override
-  String get installChecked =>
-      'Vérifié avant d\'écrire, comme sur l\'ordinateur : les fichiers de la version contre leur build.json et leurs SHA-256, l\'en-tête du fichier de mod, le modèle et le firmware de l\'appareil. L\'installateur sur l\'appareil (mlv2_guard) vérifie ensuite les octets exacts du programme de l\'appareil et s\'arrête si quelque chose diffère.';
 
   @override
   String get installRules =>
@@ -1938,13 +1925,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get installConfirmTitle => 'Écrire sur l\'appareil maintenant ?';
-
-  @override
-  String get installConfirmBody =>
-      'Mod Loader v2 et Menu Touch Full vont dans la mémoire vive de l\'appareil. Éteindre l\'appareil les retire.';
-
-  @override
-  String get installProgressTitle => 'Installation de Menu Touch Full';
 
   @override
   String get installDoNotUnplug =>
@@ -1966,39 +1946,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get installDoneTitle => 'Installé';
 
   @override
-  String get installDoneBody =>
-      'Sur l\'appareil : MENU → Mods → Menu Touch Full → ON. Éteindre l\'appareil le retire.';
-
-  @override
   String get installFailedTitle => 'Installation arrêtée';
 
   @override
   String get installFailedRam =>
       'Rien de permanent n\'a été modifié. Ce qui a été copié est en mémoire vive : éteignez puis rallumez l\'appareil pour l\'effacer.';
-
-  @override
-  String get installNeedsScan =>
-      'Détectez d\'abord l\'appareil dans Mise en route.';
-
-  @override
-  String installBlocked(String reason) {
-    return 'Impossible pour l\'instant : $reason';
-  }
-
-  @override
-  String installPlanAdd(String files) {
-    return 'Mods à ajouter : $files';
-  }
-
-  @override
-  String installPlanUpdate(String files) {
-    return 'Mods à mettre à jour : $files';
-  }
-
-  @override
-  String installPlanRemove(String files) {
-    return 'Mods à retirer : $files';
-  }
 
   @override
   String installUploaded(String path, int done, int total) {
@@ -2028,6 +1980,175 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modsUptime => 'Allumé depuis';
 
   @override
-  String get installReadyNote =>
-      'Prêt : l\'appareil a été lu et correspond à la version.';
+  String get phoneModsTitle => 'Installer depuis le téléphone';
+
+  @override
+  String phoneModsFor(String model, String firmware, String build) {
+    return 'Pour $model · firmware $firmware · build $build';
+  }
+
+  @override
+  String get phoneModsIntro =>
+      'Cochez les mods voulus dans la mémoire de l\'appareil. Une installation copie Mod Loader une fois, puis chaque mod. Un mod décoché qui est dans la mémoire de l\'appareil en est retiré.';
+
+  @override
+  String get phoneModsOnPhone => 'Téléphone ou ordinateur';
+
+  @override
+  String get phoneModsNotForCamera =>
+      'Pas encore disponible pour votre appareil';
+
+  @override
+  String get phoneModsNotInBuild => 'Absent de cette version de l\'app';
+
+  @override
+  String get phoneModsCustomTitle => 'Fichiers .mod personnels';
+
+  @override
+  String get phoneModsCustomNote =>
+      'Vérifiés comme le + Add Custom .mod du Mod Manager. Un fichier .mod ne dit pas pour quel appareil il a été fait : n\'ajoutez que des fichiers faits pour le vôtre.';
+
+  @override
+  String get phoneModsCustomBadge => 'PERSO';
+
+  @override
+  String get phoneModsAddCustom => 'Ajouter un .mod';
+
+  @override
+  String phoneModsRemoveCustom(String name) {
+    return 'Retirer $name';
+  }
+
+  @override
+  String phoneModsAdded(String name) {
+    return 'Ajouté : $name';
+  }
+
+  @override
+  String phoneModsRefused(String reason) {
+    return 'Non ajouté : $reason';
+  }
+
+  @override
+  String phoneModsInstallSelected(int count) {
+    return 'Installer ($count)';
+  }
+
+  @override
+  String get phoneModsNoneSelected => 'Cochez au moins un mod.';
+
+  @override
+  String get phoneModsBlockedTitle => 'Impossible pour l\'instant';
+
+  @override
+  String get phoneModsNothingToDo =>
+      'Rien à changer : l\'appareil a déjà ces mods et Mod Loader tourne.';
+
+  @override
+  String get phoneModsPlanTitle => 'Installer des mods depuis le téléphone';
+
+  @override
+  String get phoneModsCopy => 'Copiés dans la mémoire de l\'appareil';
+
+  @override
+  String get phoneModsKeep =>
+      'Déjà dans la mémoire de l\'appareil, laissés tels quels';
+
+  @override
+  String get phoneModsWhat =>
+      'Le téléphone copie Mod Loader v2 dans la mémoire de l\'appareil et l\'active dans le programme en marche, puis copie et retire les mods listés plus haut. Comptez environ une minute, plus pour les gros mods.';
+
+  @override
+  String get phoneModsUndo =>
+      'Pour annuler : éteignez l\'appareil. Ce qui a été copié disparaît, rien à restaurer, sauf si un avertissement ci-dessous dit autre chose.';
+
+  @override
+  String get phoneModsChecked =>
+      'Vérifié avant d\'écrire : les empreintes (SHA-256) de Mod Loader et de chaque mod du catalogue, chaque fichier personnel à nouveau avec les contrôles du Mod Manager, le modèle de l\'appareil et la disposition de son logiciel. L\'installateur vérifie ensuite les octets exacts du programme de l\'appareil et s\'arrête si quoi que ce soit diffère.';
+
+  @override
+  String get phoneModsWarnings => 'À lire avant de continuer';
+
+  @override
+  String phoneModsConfirmBody(int copy, int remove) {
+    return 'Mod Loader v2 va dans la mémoire vive de l\'appareil, $copy fichiers de mods y sont copiés et $remove retirés. Éteindre l\'appareil les efface.';
+  }
+
+  @override
+  String get phoneModsProgressTitle => 'Installation des mods';
+
+  @override
+  String get phoneModsDoneBody =>
+      'Sur l\'appareil : MENU → Mods, puis activez chaque mod. Éteindre l\'appareil les efface.';
+
+  @override
+  String phoneModsOutcome(String outcome) {
+    String _temp0 = intl.Intl.selectLogic(outcome, {
+      'installed': 'Installé',
+      'alreadyThere': 'Déjà là',
+      'removed': 'Retiré',
+      'keptFromComputer': 'Installé depuis l\'ordinateur, gardé',
+      'openMenu': 'Mis à jour : ouvrez MENU',
+      'other': 'Non fait',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get phoneModsNeedsScan =>
+      'Lisez d\'abord l\'appareil : Mise en route, puis Détecter l\'appareil.';
+
+  @override
+  String phoneModsBlockedNote(String reason) {
+    return 'Bloqué : $reason';
+  }
+
+  @override
+  String get phoneModsReadyNote => 'Prêt à installer les mods cochés.';
+
+  @override
+  String get phoneModsAutoOn => 'S\'active tout seul';
+
+  @override
+  String get phoneModsCustomCheck =>
+      'Ne vient pas de la version publiée : vérifiez qu\'il a été fait pour l\'ILCE-6400, firmware 2.00, build 8.2.5.7.';
+
+  @override
+  String phoneModsRemoveTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ces $count mods sont effacés de la mémoire de l\'appareil',
+      one: 'Effacé de la mémoire de l\'appareil',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get phoneModsRemoveExplain =>
+      'Ils sont dans la mémoire de l\'appareil mais pas cochés ici. Cochez-les pour les garder. Si l\'un est activé dans MENU → Mods, désactivez-le d\'abord : sinon le téléphone s\'arrête avant d\'écrire quoi que ce soit.';
+
+  @override
+  String get phoneModsAcknowledge => 'J\'ai lu les avertissements ci-dessus';
+
+  @override
+  String installStoppedAt(String step) {
+    return 'Arrêté à : $step';
+  }
+
+  @override
+  String get installFailedNothing => 'Rien n\'a été écrit sur l\'appareil.';
+
+  @override
+  String get phoneModsIdentityUnconfirmed =>
+      'Impossible de confirmer le modèle et le firmware de l\'appareil : le téléphone n\'écrit rien tant qu\'il ne lit pas ILCE-6400, firmware 2.00. Débranchez l\'appareil, rebranchez-le, puis détectez-le à nouveau.';
+
+  @override
+  String get phoneModsKeptTitle =>
+      'Installés depuis l\'ordinateur, gardés (le téléphone ne peut pas les installer)';
+
+  @override
+  String phoneModsReloadPending(String name) {
+    return '$name : fichier mis à jour dans la mémoire de l\'appareil. Ouvrez MENU sur l\'appareil pour le charger.';
+  }
 }

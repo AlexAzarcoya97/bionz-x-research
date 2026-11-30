@@ -40,8 +40,16 @@ class FakeDaemon(
     var mountWorks = false
     var guardInstallOutput: String? = null
     var corruptUploadTo: String? = null
+    /** A path `rm -f` reports removed but leaves in place. */
+    var ignoreRemovalOf: String? = null
     var uptime = 4242.17
     val memReads = mutableListOf<Long>()
+
+    /** Runs before each shell command is answered (the camera's own life during an install). */
+    var onExec: (String) -> Unit = {}
+
+    /** The mount fallback, when it works, shows in /proc/mounts as the camera's kernel lists it. */
+    var mountShowsInProcMounts = true
 
     /** The three ILCE-6400 hooks at reference + view bias (-0x61000): stock or v2 bytes. */
     private fun hookBytes(address: Long, size: Int): ByteArray {
@@ -90,6 +98,7 @@ class FakeDaemon(
 
     private fun exec(op: Int, id: Int, text: String): ByteArray {
         execs += text
+        onExec(text)
         fun out(body: String, status: Int = 0) = frame(op, id, body.toByteArray(), status = status)
         val guardState = "STATE hooks=$hooks v1_build=-1 shim=${if (hooks == "v2") "shim" else "zero"}"
         val chunk = Regex("^echo -ne '((?:\\\\x[0-9a-f]{2})*)' (>|>>) (\\S+)$").matchEntire(text)
@@ -113,7 +122,14 @@ class FakeDaemon(
                     ?.joinToString("\n", postfix = "\n") ?: "",
             )
             text == ExecCommand.MakeStage.text -> if (tmpBtWritable) out("OK\n") else out("", 1)
-            text == ExecCommand.MountStage.text -> if (mountWorks) out("OK\n") else out("", 1)
+            text == ExecCommand.MountStage.text -> if (mountWorks) {
+                if (mountShowsInProcMounts) {
+                    files["/proc/mounts"] = (files["/proc/mounts"] ?: ByteArray(0)) + "tmpfs /tmp_bt tmpfs rw,relatime,size=4096k 0 0\n".toByteArray()
+                }
+                out("OK\n")
+            } else {
+                out("", 1)
+            }
             chunk != null -> {
                 val hex = chunk.groupValues[1].split("\\x").filter { it.isNotEmpty() }
                 var bytes = ByteArray(hex.size) { hex[it].toInt(16).toByte() }
@@ -131,6 +147,11 @@ class FakeDaemon(
                 hooks = "v2"
                 out("TARGET pid=1234\n$guardState\nINSTALLED shim=05662800\nMLV2_RESULT=0 changed=1\nGUARD_EXIT=0\n")
             }
+            // Mod Loader answers a reload request only when the camera's MENU opens: never, unless a test says so.
+            text == ExecCommand.PollReload.text -> out(
+                (files[ExecTemplates.RELOAD_RESULT]?.toString(Charsets.UTF_8) ?: "") +
+                    if (ExecTemplates.RELOAD_REQ in files) "PENDING\n" else "",
+            )
             text.startsWith("mv -f ") -> {
                 val (from, to) = text.removePrefix("mv -f ").split(" ")
                 val data = files.remove(from) ?: return out("mv: can't rename\n", 1)
@@ -138,7 +159,7 @@ class FakeDaemon(
                 out("")
             }
             text.startsWith("rm -f ") -> {
-                text.removePrefix("rm -f ").split(" ").forEach { files.remove(it) }
+                text.removePrefix("rm -f ").split(" ").filter { it != ignoreRemovalOf }.forEach { files.remove(it) }
                 out("")
             }
             else -> out("sh: unexpected\n", 127)

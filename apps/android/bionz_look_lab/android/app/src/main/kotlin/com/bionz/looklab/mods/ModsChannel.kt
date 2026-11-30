@@ -11,10 +11,10 @@ import androidx.core.content.FileProvider
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
-import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -24,11 +24,15 @@ import java.util.concurrent.atomic.AtomicBoolean
  *
  * - peekCamera() -> Map: passive, lists USB devices and claims the camera's
  *   interface when Android already allows it. Sends nothing to the camera.
- * - scanCamera() -> Map: the Mac's detect_camera() and plan_install() (see
- *   [CameraScanner]); read-only.
- * - installTouchMod() -> Map: the Mac's execute_install() of that plan (see
- *   [MacSync]); installProgress() gets its events. The receipt goes to
- *   <files>/mod-manager/receipts/, in the Mac's format.
+ * - scanCamera() -> Map: the Mac's detect_camera() (see [CameraScanner]);
+ *   read-only.
+ * - planMods({mods}) -> Map: plan_install() of these ids (catalog and
+ *   custom:<file>) on the last scan, plus "phone_blockers"; no USB.
+ * - installMods({mods, acknowledged}) -> Map: the GUI's start_install() of
+ *   the plan that planMods() showed for the same ids (see [MacSync]);
+ *   acknowledged is the owner's tick for its warnings; installProgress()
+ *   gets its events. The receipt goes to <files>/mod-manager/receipts/, in
+ *   the Mac's format.
  * - exportReceipts() -> Int: shares the receipts and logs.
  * - Calls usbChanged() on the Dart side when a USB device comes or goes.
  *
@@ -36,35 +40,40 @@ import java.util.concurrent.atomic.AtomicBoolean
  * interface is claimed (force), so Android's storage driver lets go of the
  * camera's card. It stays claimed until the camera is unplugged.
  */
+/**
+ * The camera's USB side for the whole process, not per activity: an install
+ * keeps running, and the claim stays, when the activity is recreated
+ * (rotation, folding); the new activity's channel then gets its progress.
+ */
+object ModsUsb {
+    val executor: ExecutorService = Executors.newSingleThreadExecutor()
+    val busy = AtomicBoolean(false)
+
+    /** When the interface goes back to Android (the app closed for good, the last work ended). */
+    val keeper = ClaimKeeper()
+
+    /** The channel of the activity on screen, for progress events. */
+    @Volatile
+    var current: ModsChannel? = null
+
+    @Volatile
+    private var scanner: CameraScanner? = null
+
+    /** Catalog and custom mods, Mod Loader v2, receipts: what the Mac's plan and install get. */
+    fun scanner(context: Context): CameraScanner = scanner ?: synchronized(this) {
+        scanner ?: CameraScanner(AndroidUsbHost(context.applicationContext), bundle = PhoneMods.get(context)).also { scanner = it }
+    }
+}
+
 class ModsChannel(context: Context, messenger: BinaryMessenger) {
 
     private val context = context.applicationContext
 
-    /** Release files packaged by tool/fetch_mlv2_release.py (android/app/src/main/assets/mlv2/). */
-    private val artifacts = ArtifactSource { name ->
-        try {
-            this.context.assets.open("mlv2/$name").use { it.readBytes() }
-        } catch (_: IOException) {
-            null
-        }
-    }
-
     /** The Mac's data_dir layout: <files>/mod-manager/receipts/install-receipt-*.json. */
-    private val dataDir = File(this.context.filesDir, "mod-manager")
-    private val bundle = AssetPhoneBundle(
-        catalogJson = {
-            try {
-                this.context.assets.open("flutter_assets/assets/mods/catalog.json").use { it.readBytes().toString(Charsets.UTF_8) }
-            } catch (_: IOException) {
-                null
-            }
-        },
-        source = artifacts,
-        receipts = File(dataDir, "receipts"),
-    )
-    private val scanner = CameraScanner(AndroidUsbHost(this.context), bundle = bundle)
-    private val executor = Executors.newSingleThreadExecutor()
-    private val busy = AtomicBoolean(false)
+    private val dataDir = File(this.context.filesDir, PhoneMods.DATA_DIR)
+    private val scanner = ModsUsb.scanner(this.context)
+    private val executor = ModsUsb.executor
+    private val busy = ModsUsb.busy
     private val main = Handler(Looper.getMainLooper())
     private val channel = MethodChannel(messenger, CHANNEL)
 
@@ -85,7 +94,16 @@ class ModsChannel(context: Context, messenger: BinaryMessenger) {
             when (call.method) {
                 "peekCamera" -> run(result) { scanner.peek().toMap() }
                 "scanCamera" -> run(result) { scanner.scan().toMap() }
-                "installTouchMod" -> run(result) { install() }
+                "planMods" -> {
+                    val selection = PhoneModSync.selectionOf(call.argument<List<String>>("mods").orEmpty())
+                    run(result) { scanner.plan(selection) }
+                }
+                "installMods" -> {
+                    val selection = PhoneModSync.selectionOf(call.argument<List<String>>("mods").orEmpty())
+                    // The owner's own tick for the plan's warnings: the Mac's confirmed_permanent.
+                    val acknowledged = call.argument<Boolean>("acknowledged") == true
+                    run(result) { install(selection, acknowledged) }
+                }
                 "exportReceipts" -> result.success(exportReceipts())
                 else -> result.notImplemented()
             }
@@ -95,6 +113,8 @@ class ModsChannel(context: Context, messenger: BinaryMessenger) {
             addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
         }
         AndroidUsbHost.registerNotExported(this.context, usbEvents, filter)
+        ModsUsb.current = this
+        ModsUsb.keeper.activityAttached()
     }
 
     /**
@@ -117,23 +137,46 @@ class ModsChannel(context: Context, messenger: BinaryMessenger) {
         }
     }
 
-    /** execute_install() of the last scan's plan; the user confirmed in the app first. */
-    private fun install(): Map<String, Any?> {
-        val outcome = scanner.install(confirmed = true) { event ->
-            main.post { channel.invokeMethod("installProgress", event) }
+    /** start_install() of the plan the owner confirmed in the app. */
+    /**
+     * start_install() of the plan the owner confirmed in the app, in the
+     * foreground ([ModsInstallService]), its raw log written line by line to
+     * <files>/mod-manager/phone-logs/install-log-*.txt as it goes, so a killed
+     * process still leaves one. (The Mac writes no receipt for a failed
+     * install; the receipt of a good one goes to mod-manager/receipts.)
+     */
+    private fun install(selection: Map<String, Any?>, acknowledged: Boolean): Map<String, Any?> {
+        val logFile = logFile()
+        ModsInstallService.start(context)
+        try {
+            logFile?.let { f -> f.bufferedWriter().use { writer -> return runInstall(selection, acknowledged, writer) } }
+            return runInstall(selection, acknowledged, null)
+        } finally {
+            ModsInstallService.stop(context)
         }
-        if (outcome["success"] != true) {
-            // The Mac writes no receipt for a failed install; the phone keeps its raw log beside the receipts.
-            saveText(File(dataDir, "phone-logs"), "install-log", ".txt", (outcome["log"] as? List<*>).orEmpty().joinToString("\n"))
-        }
-        return outcome
     }
 
-    private fun saveText(dir: File, prefix: String, suffix: String, text: String): String? = try {
-        dir.mkdirs()
-        val file = File(dir, "$prefix-${SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())}$suffix")
-        file.writeText(text)
-        file.absolutePath
+    private fun runInstall(selection: Map<String, Any?>, acknowledged: Boolean, writer: java.io.Writer?): Map<String, Any?> =
+        scanner.install(
+            confirmed = acknowledged,
+            selection = selection,
+            log = { line ->
+                writer?.let {
+                    runCatching {
+                        it.write(line)
+                        it.write("\n")
+                        it.flush()
+                    }
+                }
+            },
+        ) { event ->
+            // To the activity on screen now, which may not be the one that started the install.
+            main.post { ModsUsb.current?.channel?.invokeMethod("installProgress", event) }
+        }
+
+    private fun logFile(): File? = try {
+        val dir = File(dataDir, "phone-logs").apply { mkdirs() }
+        File(dir, "install-log-${SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())}.txt")
     } catch (_: Exception) {
         null
     }
@@ -166,27 +209,48 @@ class ModsChannel(context: Context, messenger: BinaryMessenger) {
             result.error("BUSY", "A camera operation is already running", null)
             return
         }
+        ModsUsb.keeper.workStarted()
         executor.execute {
             try {
                 val map = work()
-                main.post { result.success(map) }
+                main.post { reply { result.success(map) } }
             } catch (t: Throwable) {
-                main.post { result.error("SCAN_FAILED", t.message ?: t.javaClass.simpleName, null) }
+                main.post { reply { result.error("SCAN_FAILED", t.message ?: t.javaClass.simpleName, null) } }
             } finally {
                 busy.set(false)
+                // The app closed for good while this ran: the interface goes back to Android now.
+                if (ModsUsb.keeper.workEnded()) scanner.release()
             }
         }
     }
 
-    fun dispose() {
+    /** A reply to a call from an engine that is gone (the activity was recreated) is dropped. */
+    private fun reply(send: () -> Unit) {
+        try {
+            send()
+        } catch (_: IllegalStateException) {
+        }
+    }
+
+    /**
+     * The activity goes away. The shared executor and scanner stay: an
+     * install in progress finishes. When the activity is finishing for good
+     * (not recreated) and nothing runs, the interface goes back to Android.
+     */
+    fun dispose(finishing: Boolean = true) {
         channel.setMethodCallHandler(null)
         try {
             context.unregisterReceiver(usbEvents)
         } catch (_: IllegalArgumentException) {
             // Already unregistered.
         }
-        executor.execute { scanner.release() }
-        executor.shutdown()
+        if (ModsUsb.current === this) ModsUsb.current = null
+        if (!finishing) {
+            ModsUsb.keeper.activityRecreated()
+        } else if (ModsUsb.keeper.activityClosed()) {
+            // Nothing runs: release now. Else the running work releases it when it ends.
+            executor.execute { scanner.release() }
+        }
     }
 
     companion object {
