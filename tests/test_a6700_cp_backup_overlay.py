@@ -1,10 +1,11 @@
-"""Tests for the CAM_INIT Backup overlay helper and the runner's overlay flag (E9300).
+"""Tests for the CAM_INIT Backup overlay helper and the runner's overlay flag (E9300/E9312).
 
 The overlay is a derived input: item 0x00FA006C (module 0xFA, item 0x6C, type 8) changes from
-the all-ones sentinel to 0x5_00000000. Fixtures are synthetic buffers with the measured layout
-(BK4 at file offset 0, directory and record table as in E9297 section 4), written under
-artifacts/tests/. The real Backup and CP image are not read here; the measured identities are
-checked by the static ``check`` command in E9300.
+the all-ones sentinel to 0x5_00000000 (E9297 option A), and item 0x00FA007B changes to
+0x8_09139000 when selected (E9311 map-B payload; window row 1 -> 0x09139000). Fixtures are
+synthetic buffers with the measured layout (BK4 at file offset 0, directory and record table
+as in E9297 section 4), written under artifacts/tests/. The real Backup and CP image are not
+read here; the measured identities are checked by the static ``check`` command in E9300/E9312.
 """
 from __future__ import annotations
 
@@ -26,6 +27,8 @@ from tools.research import a6700_cp_run as cp
 FIXTURES = PROJECT_ROOT / "artifacts" / "tests" / "a6700-cp-backup-overlay"
 PAYLOAD_OFF = 0x6D8D4  # off24 of the measured record (E9297 section 4)
 REC_OFF = 0x1FCDE      # measured record offset of item 0xFA/0x6C
+PAYLOAD_OFF_7B = 0x6D94C  # off24 of item 0xFA/0x7B (E9311 section 3.1)
+REC_OFF_7B = 0x1FD38      # measured record offset of item 0xFA/0x7B
 WINDOWS = [  # (src, dst, len) from E9297 section 4
     (0x5_00000000, 0x80000000, 0x7E000000),
     (0x8_00000000, 0x00000000, 0x80000000),
@@ -34,8 +37,9 @@ WINDOWS = [  # (src, dst, len) from E9297 section 4
 ]
 
 
-def make_backup(payload: bytes = b"\xff" * 8, typ: int = 8, magic_at: int = 0xC) -> bytes:
-    """Synthetic BK4 image: header, module 0xFA directory, one record, one payload."""
+def make_backup(payload: bytes = b"\xff" * 8, typ: int = 8, magic_at: int = 0xC,
+                with_7b: bool = False) -> bytes:
+    """Synthetic BK4 image: header, module 0xFA directory, the measured records and payloads."""
     data = bytearray(0x70000)
     data[magic_at:magic_at + 4] = b"BK4\x00"
     struct.pack_into("<I", data, 0x10, 0x333)          # count
@@ -43,6 +47,9 @@ def make_backup(payload: bytes = b"\xff" * 8, typ: int = 8, magic_at: int = 0xC)
     w = PAYLOAD_OFF | (typ << 24)
     struct.pack_into("<HI", data, REC_OFF, 0, w)       # record: 00 00, then u32 (off24|type<<24)
     data[PAYLOAD_OFF:PAYLOAD_OFF + 8] = payload
+    if with_7b:
+        struct.pack_into("<HI", data, REC_OFF_7B, 0, PAYLOAD_OFF_7B | (typ << 24))
+        data[PAYLOAD_OFF_7B:PAYLOAD_OFF_7B + 8] = payload
     return bytes(data)
 
 
@@ -102,6 +109,13 @@ class OverlayMakeTests(_Fixture):
         self.assertEqual(set(ov.BASE_BACKUPS), {ov.STOCK_SHA256, ov.MAPB_SHA256})
         self.assertEqual(ov.MAPB_SHA256, "dd90714328fc9eccadf10567c4fefef4a472c1de1774d79e5121a4b287de123e")
         self.assertEqual(ov.DEFAULT_OUT.name, "Backup-caminit-overlay-mapB.bin")
+        # E9311 section 3.2 pins the map-B payload that the 0x7B item carries.
+        self.assertEqual(ov.OVERLAY_ITEMS["7b"]["value"], 0x8_09139000)
+        self.assertEqual(ov.OVERLAY_ITEMS["6c"]["value"], 0x5_00000000)
+        self.assertEqual(ov.DEFAULT_OUT_7B.name, "Backup-caminit-overlay-6c7b-mapB.bin")
+        self.assertEqual(ov.DEFAULT_ITEMS, ("6c",))
+        self.assertEqual(ov.parse_items("6c,7b"), ("6c", "7b"))
+        self.assertEqual(ov.parse_items("7b,6c"), ("7b", "6c"))
 
     def test_cli_make_writes_a_new_file_and_never_touches_the_base(self) -> None:
         base_path = self.dir / "Backup.bin"
@@ -133,6 +147,67 @@ class OverlayMakeTests(_Fixture):
             ov.main(["make", "--base", str(base_path), "--out", str(self.dir / "o.bin")])
 
 
+class OverlayTwoItemTests(_Fixture):
+    """E9312: one overlay carrying both derived items (0x6C and 0x7B)."""
+
+    def test_two_items_change_exactly_the_sixteen_payload_bytes(self) -> None:
+        stock = make_backup(with_7b=True)
+        overlay, infos = ov.make_overlay_items(stock, ("6c", "7b"))
+        changed = [i for i in range(len(stock)) if stock[i] != overlay[i]]
+        self.assertEqual(changed, list(range(PAYLOAD_OFF, PAYLOAD_OFF + 8))
+                         + list(range(PAYLOAD_OFF_7B, PAYLOAD_OFF_7B + 8)))
+        self.assertEqual(overlay[PAYLOAD_OFF:PAYLOAD_OFF + 8],
+                         bytes([0, 0, 0, 0, 5, 0, 0, 0]))
+        self.assertEqual(overlay[PAYLOAD_OFF_7B:PAYLOAD_OFF_7B + 8],
+                         bytes([0x00, 0x90, 0x13, 0x09, 0x08, 0x00, 0x00, 0x00]))
+        self.assertEqual([i["item_name"] for i in infos], ["6c", "7b"])
+        self.assertEqual([i["changed_offset"] for i in infos], [PAYLOAD_OFF, PAYLOAD_OFF_7B])
+        self.assertEqual([i["off24"] for i in infos], [PAYLOAD_OFF, PAYLOAD_OFF_7B])
+
+    def test_two_item_order_is_irrelevant(self) -> None:
+        stock = make_backup(with_7b=True)
+        a, _ = ov.make_overlay_items(stock, ("6c", "7b"))
+        b, _ = ov.make_overlay_items(stock, ("7b", "6c"))
+        self.assertEqual(a, b)
+
+    def test_two_items_keep_the_records_unchanged(self) -> None:
+        stock = make_backup(with_7b=True)
+        overlay, _ = ov.make_overlay_items(stock, ("6c", "7b"))
+        self.assertEqual(len(overlay), len(stock))
+        self.assertEqual(overlay[REC_OFF:REC_OFF + 6], stock[REC_OFF:REC_OFF + 6])
+        self.assertEqual(overlay[REC_OFF_7B:REC_OFF_7B + 6], stock[REC_OFF_7B:REC_OFF_7B + 6])
+
+    def test_two_items_refuse_a_non_sentinel_7b(self) -> None:
+        with self.assertRaises(ValueError):
+            ov.make_overlay_items(make_backup(payload=bytes(8), with_7b=True), ("6c", "7b"))
+
+    def test_unknown_or_duplicate_item_is_refused(self) -> None:
+        with self.assertRaises(ValueError):
+            ov.make_overlay_items(make_backup(with_7b=True), ("6c", "17a"))
+        with self.assertRaises(SystemExit):
+            ov.parse_items("6c,6c")
+        with self.assertRaises(SystemExit):
+            ov.parse_items("")
+        with self.assertRaises(SystemExit):
+            ov.parse_items("0x7b")
+
+    def test_cli_make_two_items_prints_both_offsets_and_keeps_the_base(self) -> None:
+        base_path = self.dir / "Backup.bin"
+        base = make_backup(with_7b=True)
+        base_path.write_bytes(base)
+        out = self.dir / "out" / "Backup-overlay-6c7b.bin"
+        with mock.patch.dict(ov.BASE_BACKUPS, {sha(base): "test base"}), \
+                contextlib.redirect_stdout(io.StringIO()) as buf:
+            self.assertEqual(ov.main(["make", "--base", str(base_path), "--out", str(out),
+                                      "--items", "6c,7b"]), 0)
+        self.assertEqual(base_path.read_bytes(), base)
+        printed = buf.getvalue()
+        self.assertIn(f"changed offset 0x{PAYLOAD_OFF:x} length 8", printed)
+        self.assertIn(f"changed offset 0x{PAYLOAD_OFF_7B:x} length 8", printed)
+        self.assertIn(f"base unchanged sha256 {sha(base)}", printed)
+        self.assertEqual(out.read_bytes(), ov.make_overlay_items(base, ("6c", "7b"))[0])
+
+
 class OverlayCheckTests(_Fixture):
     def test_stock_item_has_no_window_hit(self) -> None:
         d = ov.diagnose(make_backup(), make_cp_image())
@@ -159,6 +234,39 @@ class OverlayCheckTests(_Fixture):
                 contextlib.redirect_stdout(io.StringIO()) as buf:
             self.assertEqual(ov.main(["check", str(backup), "--image", str(img)]), 0)
         self.assertIn("window: 0 -> 0x80000000", buf.getvalue())
+
+    def test_7b_stock_item_has_no_window_hit(self) -> None:
+        d = ov.diagnose(make_backup(with_7b=True), make_cp_image(), "7b")
+        self.assertEqual(d["value"], 0xFFFFFFFFFFFFFFFF)
+        self.assertIsNone(d["window"])
+
+    def test_7b_overlay_item_hits_window_row_one_at_0x09139000(self) -> None:
+        overlay, _ = ov.make_overlay_items(make_backup(with_7b=True), ("6c", "7b"))
+        d = ov.diagnose(overlay, make_cp_image(), "7b")
+        self.assertEqual(d["value"], 0x8_09139000)
+        self.assertEqual(d["window"], {"index": 1, "dst": 0x09139000})
+
+    def test_6c_and_7b_resolve_independently(self) -> None:
+        stock = make_backup(with_7b=True)
+        overlay, _ = ov.make_overlay_items(stock, ("6c", "7b"))
+        self.assertEqual(ov.diagnose(overlay, make_cp_image(), "6c")["window"],
+                         {"index": 0, "dst": 0x80000000})
+        self.assertEqual(ov.diagnose(overlay, make_cp_image(), "7b")["window"],
+                         {"index": 1, "dst": 0x09139000})
+
+    def test_cli_check_prints_the_7b_window(self) -> None:
+        img = self.dir / "cp.bin"
+        img.write_bytes(make_cp_image())
+        backup = self.dir / "b.bin"
+        backup.write_bytes(ov.make_overlay_items(make_backup(with_7b=True), ("6c", "7b"))[0])
+        with mock.patch.object(ov, "CP_SHA256", sha(img.read_bytes())), \
+                contextlib.redirect_stdout(io.StringIO()) as buf:
+            self.assertEqual(ov.main(["check", str(backup), "--item", "7b",
+                                      "--image", str(img)]), 0)
+        out = buf.getvalue()
+        self.assertIn("item 0xFA7B", out)
+        self.assertIn("V=0x0000000809139000", out)
+        self.assertIn("window: 1 -> 0x9139000", out)
 
 
 class OverlayPinTests(_Fixture):

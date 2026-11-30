@@ -83,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-30",
-      "evidence_span": "E9201-E9202, E9205-E9311"
+      "evidence_span": "E9201-E9202, E9205-E9313"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -4014,7 +4014,9 @@
         "C119",
         "C120",
         "C126",
-        "C127"
+        "C127",
+        "C128",
+        "C129"
       ],
       "inactive_claims": []
     },
@@ -28469,6 +28471,42 @@
         "file": "9311-a6700-bk4-retail-7b-values.md"
       }
     ],
+    "E9312": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C128",
+        "file": "9312-a6700-caminit-6c7b-overlay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9312-a6700-caminit-6c7b-overlay.md"
+      }
+    ],
+    "E9313": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C129",
+        "file": "9313-a6700-bk4-0x3d-producer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9313-a6700-bk4-0x3d-producer.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H25",
+        "file": "9313-a6700-bk4-0x3d-producer.md"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -34187,6 +34225,12 @@
       "qemu-a6700"
     ],
     "9311-a6700-bk4-retail-7b-values.md": [
+      "qemu-a6700"
+    ],
+    "9312-a6700-caminit-6c7b-overlay.md": [
+      "qemu-a6700"
+    ],
+    "9313-a6700-bk4-0x3d-producer.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
