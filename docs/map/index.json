@@ -70,7 +70,7 @@
     "platform-multidevice": {
       "title": "CXD90045 multi-device platform",
       "doc": "docs/map/platform-multidevice.md",
-      "reviewed": "2026-11-28",
+      "reviewed": "2026-11-30",
       "evidence_span": "see record index"
     },
     "qemu-a6400": {
@@ -2414,6 +2414,22 @@
       "active_claims": [
         "C15",
         "C16"
+      ],
+      "inactive_claims": []
+    },
+    "platform.ilce7rm3a-qemu": {
+      "area": "platform-multidevice",
+      "name": "ILCE-7RM3A QEMU boot profile",
+      "kind": "tool",
+      "address": null,
+      "aliases": [
+        "ILCE-7RM3A",
+        "a7R IIIA",
+        "qemu-a7rm3a"
+      ],
+      "anchor": "platform-multidevice.md#platform-ilce7rm3a-qemu",
+      "active_claims": [
+        "C17"
       ],
       "inactive_claims": []
     },
@@ -27280,6 +27296,15 @@
         "status": "verified-offline"
       }
     ],
+    "ilce-7rm3a-qemu": [
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C17",
+        "file": "notes/ilce-7rm3a-qemu.md",
+        "status": "verified-offline"
+      }
+    ],
     "integration-validation": [
       {
         "area": "mods",
@@ -32734,6 +32759,9 @@
     ],
     "notes/a6400-menu-inventory.md": [
       "menu-touch-ui"
+    ],
+    "notes/ilce-7rm3a-qemu.md": [
+      "platform-multidevice"
     ],
     "notes/ilce6400-fw200-8257-macos-patch-notes.md": [
       "platform-multidevice"
