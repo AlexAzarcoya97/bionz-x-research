@@ -267,6 +267,7 @@ records = [
   "E3107",
   "E3108",
   "E3109",
+  "E3110",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -6345,6 +6346,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "7-binary S1HarnessV15 execution (Linux current_thread_info()->task stack linkage at 0x0021e00c -> 0x00220000 eliminating osal_uipc.ko 0x001037b8 signal_pending aborts, 1.5-MiB CamCore VT/DATA sub-object arenas at 0x20240000 / 0x20440000 covering +0x0847b0..+0x0998b8 offsets, C++ std::vector triple-span arena at 0x205a0000, 640-insn CFG window, and 2-register simultaneous pairs; stub_hits == []) upgrades 62 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635f30a4..0x63730bb8, 3,056 / 3,056 local instructions covered 100% across 162 clean runs and 52 conditional-branch sites including 274-insn 0x636330b4) to SPEC_READY in docs/avcam-map/s1-band-upgrades-3.jsonl (decompiled: 15,135 -> 15,073, spec_ready: 40,052 -> 40,114, overall maturity 95.32580281% -> 95.33859863%)."
 evidence = ["E3109", "E3108", "E3107", "E7043"]
+
+[[claim]]
+id = "C3110"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "10-binary S1HarnessV16 execution (linking vmlinux.bin 0x60108000 __ksymtab + dmac.ko + dma330.ko across the final 6 unlinked ORIL slots tmonitor_write/start/stop/dump + dmac_mem_transfer_async + dma330_mem_transfer_async, .ko spinlock dirty-page rollback eliminating osal_lock 0x00100214 cross-trial deadlocks, 1,024-slot 4-polarity vtables at 0x20600010..0x20606010 for +0x7d0/+0x7d8 VDF virtual calls, AAPCS stack argument pointer seeding, and 64-bit LDRD/VLDR64 lane splitting; stub_hits == []) upgrades 66 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635c852c..0x637560a0, 2,894 / 2,894 local instructions covered 100% across 253 clean runs and 111 conditional-branch sites including 473-insn 0x6365d304) to SPEC_READY in docs/avcam-map/s1-band-upgrades-4.jsonl (decompiled: 15,073 -> 15,007, spec_ready: 40,114 -> 40,180, overall maturity 95.33859863% -> 95.35221998%)."
+evidence = ["E3110", "E3109", "E3108", "E7043"]
 
 [[claim]]
 id = "C4022"
