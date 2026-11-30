@@ -379,6 +379,8 @@ records = [
   "E4014",
   "E4015",
   "E4016",
+  "E4017",
+  "E4018",
   "E1939",
   "E1940",
   "E1941",
@@ -6020,6 +6022,20 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, S2B tag NSX_OPD was re-baselined with no state change (stays DECOMPILED). The earlier E4007/E4009 VAs belong to the 90d515cf build and do not carry this consumer set. The live surface is 59 indexed [NSX_OPD] strings, 58 referenced by 59 LDR/LDR.W + add(,pc) sites in 14 functions with 0 absolute pointer words; 0x63f0818a (FRM start unknown) is an orphan, and 0x63f0496a has two sites, the second statically unreachable. Consumers: 0x63775f64 IDT[0x10][1] fetch wrapper, 0x63776334 AFMAP window-3 set/start, 0x6377648c CC/EC and RCRAW calc, 0x637767e4 LC calc, 0x637769c0 FC calc, 0x63776be0 rcraw SGC size calc, 0x63776c30 FC set, 0x63777138 PBL start/AIF_START for W0..W4/R0, 0x63777454 (pre-prologue entry of 0x63777458) ddl_set_rcraw_params, 0x637775c4 FRM calc, 0x63777694 FRM set, 0x6378735c FOPD AIF status/clear, 0x63787884 FRM set SGC, 0x63787a08 VATR released. Reports reach the real logger 0x637732f8, not the S2A discard stub; callers include S:A_KickFOPD 0x63b45f1e, E:A_KickFOPD 0x63b462a8 and E:S_KickFOPD 0x63b47898. 0x6377648c and 0x637769c0 log a null-pointer report then null-dereference; 0x6378735c clears AIF bits on a -7 status and writes 0xf3020754/64/74=0x33f3ffff. Bounded av-cam-only Unicorn replay reaches 829/914 (calc) and 711/908 (PBL/AIF/FRM) with stubs, so no SPEC_READY claim."
 evidence = ["E4016", "E0563", "E4007", "E4009"]
+
+[[claim]]
+id = "C4017"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S2A tag RECPin was re-baselined with no state change (stays DECOMPILED). The index row 0x6393a7ac (1224 B) is not a function: 0x6393a7ac is word 74 of the 92-word literal pool 0x6393a688..0x6393a7f8, loaded by ldr r1,[pc,#0x340] at 0x6393a468 / add r1,pc at 0x6393a46c to 0x64375a44, and its halfword 0xb5d4 decodes as a false push prologue. The true body is 0x63939b24..0x6393ac7c (4440 B, pop.w {r4-r11,pc} at 0x6393ac00), 1419 instructions, 125 ldr [pc] sites over 122 pool words (3 raw constants), 22 distinct strings, source name SyncYCOut.cpp. The sole RECPin format 0x63f2fff4 sits at ldr 0x6393a900 + add 0x6393a902 and is the r5==1 branch of a 4-slot loop (slot 0 EE, 1 REC, 2 PROXY, 3 4K EE; geometry 0x643761b0 + 0x3c*slot, vx/vy/rx/ry = +0x20/+0x22/+0x14/+0x16), guarded by 0x63d4f3ba(index) in {1,2} and sign bit 7 of [sb+3] with sb = *(0x645c61d0); reports queue through 0x6394ec5c (memset, vsnprintf 0x63ace2fc, levels 1/3 via 0x6394e4e4) and the local chain does not print. Callers are bl 0x63939b24 at 0x63907f7a and an unindexed b.w tail call at 0x63930a5a. A bounded image-only Unicorn replay covers 84/100 conditional branch sites (687 taken / 529 not-taken), 29/67 unconditional branches, with 80 distinct stub targets (70 exercised), so no SPEC_READY claim."
+evidence = ["E4017"]
+
+[[claim]]
+id = "C4018"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, the five Shard 2A zero-site tags seq_bigImageClippingDecode, seq_bigImageEncode, seq_bigImageResizeEncode, seq_makePanoramaMakerNoteData and seq_panoramaResize were re-baselined and stay UNMAPPED. All 17 tagged strings (0x63f2110b/3f/75/b2, 0x63f208eb/092f/095b/0989/09c4/0a00, 0x63f2081e/085d/089e/0a2d, 0x63f210d7, 0x63f20b34/0b69) have no consumer: a whole-image scan at every even halfword offset finds 0 LDR/LDR.W-literal + add(,pc) pairs (143,909 pairs, a strict superset of the index's 109,599 with 0 index-only), 0 ADR/add.w-pc targets, 0 merged MOVW/MOVT constants and 0 base+imm12 hits while probing every interior byte; a byte-offset word pass finds 0 aligned 4-byte pointer words and 6 unaligned 4-byte coincidences that all start mid-instruction and land on interior bytes (3 in seq_bigImageEncode strings, 1 in seq_bigImageResizeEncode, 2 in control-string interiors), none a reference. Ghidra xrefs are empty for every string. The scan reproduces all 12 seq_panoramaParallelStitch control sites (9 LDR.W + 3 LDR16), and the PanoramaResize/PanoramaResizeEncode stage call-site strings also have 0 sites while the PanoramaStitch sibling is live (0x63f1fb41 = 5, 0x63f1fbec = 1 at 0x638c96fc). These are orphan static formats of code not linked into this image; a consumer outside the image remains possible."
+evidence = ["E4018"]
 
 [[claim]]
 id = "C6011"
