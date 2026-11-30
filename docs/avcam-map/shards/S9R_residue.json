@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 4330,
+    "unmapped": 4095,
     "located": 141,
-    "decompiled": 17830,
-    "spec_ready": 34481,
+    "decompiled": 18020,
+    "spec_ready": 34526,
     "entry_points": []
   },
   "notes": [
@@ -5747,6 +5747,7 @@
     "E7034 and docs/avcam-map/linked-v4-{functions-1,upgrades-1}.jsonl promote 639 UNMAPPED -> SPEC_READY and upgrade 1,091 DECOMPILED -> SPEC_READY shard-9R functions (1,730 SPEC_READY contracts, 64,737 local instructions, stub_hits == []) via Linked Scale Engine v4 (TPIDRURO/addr_limit, relocated .data C++ vtables, low pointer/index scratch, and dynamic UC_HOOK_MEM_READ probing).",
     "E6011: Slot-4 VA-band (0x63aa0000..0x63c40000) 5-binary linked Unicorn replay promotes 23 S9R tags (22 CheckSet tags + DepthMap -> 413/618 SPEC_READY) and 387 S9R functions (all 379 Slot-4 band setting-functions.jsonl DECOMPILED rows across 8,511/8,511 instructions & 1,469/1,469 branch edges + 8 non-ledger CheckSet/DepthMap UNMAPPED rows 0x63b2d53a, 0x63bd7570, 0x63bd8a78, 0x63bd9248, 0x63bd9300, 0x63bd9750, 0x63bd99c8, 0x63bd9a64 -> spec_ready: 32,751 -> 33,138) with stub_hits == [].",
     "E7034 and docs/avcam-map/linked-v4-{functions-1,upgrades-1}.jsonl promote 639 UNMAPPED -> SPEC_READY and upgrade 1,091 DECOMPILED -> SPEC_READY shard-9R functions (1,730 SPEC_READY contracts, 64,737 local instructions, stub_hits == []) via Linked Scale Engine v4 (TPIDRURO/addr_limit, relocated .data C++ vtables, low pointer/index scratch, ctl_remove_cache, and dynamic UC_HOOK_MEM_READ probing).",
-    "E7035 and docs/avcam-map/linked-v4-decompiled-functions-{1..4}.jsonl promote 6,809 additional shard-9R functions from UNMAPPED to DECOMPILED (492,671 local instructions decoded with frame/field/callee contracts; 93,131 instructions executed across 9,416 clean 6-binary linked Unicorn runs; 8,539 combined Linked v4 rows verified with 0 diffs)."
+    "E7035 and docs/avcam-map/linked-v4-decompiled-functions-{1..4}.jsonl promote 6,809 additional shard-9R functions from UNMAPPED to DECOMPILED (492,671 local instructions decoded with frame/field/callee contracts; 93,131 instructions executed across 9,416 clean 6-binary linked Unicorn runs; 8,539 combined Linked v4 rows verified with 0 diffs).",
+    "E6012 and docs/avcam-map/s4-band-{functions-1,upgrades-1}.jsonl close all 235 remaining strict full-extent UNMAPPED shard-9R functions in Slot-4 VA band 0x63aa0000..0x63c40000 (9 UNMAPPED -> SPEC_READY + 226 UNMAPPED -> DECOMPILED, unmapped: 4,330 -> 4,095) and upgrade 36 Slot-4 band DECOMPILED functions to SPEC_READY (spec_ready: 34,481 -> 34,526, decompiled: 17,830 -> 18,020) via 6-binary LinkedHarnessV3 with zero-buffer object profiles, 0x63dc8000+ .rodata vtables, and .bss scalar probing (stub_hits == [])."
   ]
 }

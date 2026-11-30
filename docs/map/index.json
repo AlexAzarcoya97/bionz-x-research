@@ -3156,7 +3156,8 @@
         "C6010",
         "C4010",
         "C6011",
-        "C7935"
+        "C7935",
+        "C6012"
       ],
       "inactive_claims": [
         "R06",
@@ -23704,6 +23705,22 @@
         "id": "C6011",
         "file": "6011-avcam-9r-s4-band-setting-and-depthmap-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6012",
+        "file": "6011-avcam-9r-s4-band-setting-and-depthmap-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6012": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6012",
+        "file": "6012-avcam-9r-s4-band-unmapped-sweep-and-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E7000": [
@@ -24376,6 +24393,13 @@
         "id": "C7935",
         "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6012",
+        "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
+        "status": "verified-offline"
       }
     ],
     "E7035": [
@@ -24383,6 +24407,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7935",
+        "file": "7035-avcam-linked-scale-engine-v4-decompiled-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6012",
         "file": "7035-avcam-linked-scale-engine-v4-decompiled-contracts.md",
         "status": "verified-offline"
       }
@@ -30593,6 +30624,9 @@
       "qemu-a6400"
     ],
     "6011-avcam-9r-s4-band-setting-and-depthmap-closure.md": [
+      "qemu-a6400"
+    ],
+    "6012-avcam-9r-s4-band-unmapped-sweep-and-upgrades.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
