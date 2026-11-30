@@ -71,6 +71,24 @@ set_still_color_space_pa = 0x04408284
 movie_cc_dispatch_va = 0x63D8FEC6
 movie_cc_dispatch_orig_bytes = "70b505460c4644f5a4fa2846"
 
-# Still unset on 8.2.5.7: cc_out_pa (the 8.2.6.0 lead 0x043CC384 and the -0x1C8DC candidate both
-# read zero, and cc_out is a runtime pointer that this stills-only boot does not populate — E9246),
-# osd_a_pa/osd_b_pa, write_still_va, encode_still_va.
+# libmpr.so MprIf::WriteStill / MprIf::EncodeStill (BM-4.1, E0802): the retail 8.2.5.7 updater
+# library (SHA-256 40a86215...) carries the same Thumb prologues as the captured 8.2.6.0 library,
+# 0xF480 higher: file offsets 0x89BE9A / 0x89BE1C, i.e. VAs 0x079DFE9A / 0x079DFE1C under the
+# E0261 reference layout base 0x07144000 (the ilce_6400 pair 0x079D0A1A / 0x079D099C + 0xF480).
+# The 12 bytes are the prologues the hooks replace.
+write_still_va = 0x079DFE9A
+write_still_orig_bytes = "b0b582b000af044608463a60"
+encode_still_va = 0x079DFE1C
+encode_still_orig_bytes = "b0b50c46054600af03c9a269"
+
+# OSD A/B framebuffer bases the Live Picker banner searches for in /proc/self/maps. In the
+# packaged 8.2.5.7 media boot the VPH ch53 scanout alternates between these two bases and the
+# DMP ppf-transfer targets 0x23A80000 (artifacts/tests/qemu-cp13/run8/driver.log, E9256; the
+# same pair as E0044/E0074/E0535/E0652 for the 2.00 family). The guest's own /dev/stream map
+# lines were not re-read in the packaged boot, so this is the scanout basis, not a maps read.
+osd_a_pa = 0x23A80000
+osd_b_pa = 0x23B16000
+
+# Still unset on 8.2.5.7: cc_out_pa only (the 8.2.6.0 lead 0x043CC384 and the -0x1C8DC candidate
+# both read zero, and cc_out is a runtime pointer that this stills-only boot does not populate —
+# E9246; the movie emission resolves it from movie_cc_dispatch_va instead).

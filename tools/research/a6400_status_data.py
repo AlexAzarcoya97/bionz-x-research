@@ -221,24 +221,43 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9276",
-        path="docs/evidence/9276-bm74-playback-ids-and-mode-dial-input-limit.md",
+        evidence_id="E9277",
+        path="docs/evidence/9277-qm4-filmpost-2c-and-2d-movie-pass-with-nfc-rfdet-idle.md",
         date="2026-11-30",
-        title="BM-7.4: Playback pushes repeatable 0x150100E2/E1 and 0x150702A2; Mode Dial is emulator-input-blocked",
+        title="QM-4: with the upstream NFC RF-detect idle fix the FilmPost 2c capture re-encodes in QEMU (1 of 3 attempts) and 2d writes a clip",
         demonstrated=(
-            "In the packaged ILCE-6400 2.00 (8.2.5.7) E0785 media boot, the front Playback key pushes "
-            "0x150100E2/0x150100E1 in all 12 windows across 3 boots, produces a 63-id entry intersection (5,680 "
-            "non-black pixels, VPH +0x144=0x01000232), and returns with exit-exclusive 0x150702A2. Mode Dial "
-            "(0x644D1351) has no QMP keycode, machine property, or sub-micro input surface."
+            "On a QEMU rebuilt with upstream 515d7a5b (NFC_RFDET_IDLE=1) and 0c70dea6, the packaged 8.2.5.7 capture "
+            "boot with the auto-on FilmPost mod ran past 62 s of guest time with no nfc_event.c:319 BUG, and one of "
+            "three 2c attempts logged fp_jpg #0001 (620,589 -> 584,455 B in 42.5 s, peak mmap 3,637,248 B, three "
+            "workers); the exported 6000x4000 JPEG differs from the stock control by a mean per-channel difference of "
+            "[3.272, 0.888, 2.916]. The 2d movie flow wrote C0001.MP4 (4,197,977 B) with no guest fault."
         ),
         boundary=(
-            "Single-cycle empty-SD Playback transitions on packaged 8.2.5.7 only; Mode Dial transitions remain "
-            "emulator-input-blocked without a new host input surface. No camera, USB, or physical SD was used."
+            "One success in three attempts (the others: a UTIMER3 free_cb Oops at 20.65 s and a no-dispatch run), no "
+            "fresh-restart reopen, a synthetic-bar source and the default Halation/grain settings, so this is not a "
+            "reliability, colorimetry or Fujifilm-look result. No camera, USB or physical SD card was used."
         ),
-        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin + TCG observer)",
+        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin + MLV2 loader + FilmPost)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
+        EvidenceRef(
+            evidence_id="E9276",
+            path="docs/evidence/9276-bm74-playback-ids-and-mode-dial-input-limit.md",
+            date="2026-11-30",
+            title="BM-7.4: Playback pushes repeatable 0x150100E2/E1 and 0x150702A2; Mode Dial is emulator-input-blocked",
+            demonstrated=(
+                "In the packaged ILCE-6400 2.00 (8.2.5.7) E0785 media boot, the front Playback key pushes "
+                "0x150100E2/0x150100E1 in all 12 windows across 3 boots, produces a 63-id entry intersection (5,680 "
+                "non-black pixels, VPH +0x144=0x01000232), and returns with exit-exclusive 0x150702A2. Mode Dial "
+                "(0x644D1351) has no QMP keycode, machine property, or sub-micro input surface."
+            ),
+            boundary=(
+                "Single-cycle empty-SD Playback transitions on packaged 8.2.5.7 only; Mode Dial transitions remain "
+                "emulator-input-blocked without a new host input surface. No camera, USB, or physical SD was used."
+            ),
+            tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin + TCG observer)",
+        ),
         EvidenceRef(
             evidence_id="E9245",
             path="docs/evidence/9245-bm74-playback-disarm-and-rearm.md",

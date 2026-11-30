@@ -655,8 +655,9 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             event_push_resume_va: 0x0655A5A5,
             oril_b8: 0x644D3380,
             oril_bc: 0x000CEE64,
-            osd_a_pa: 0,
-            osd_b_pa: 0,
+            // VPH ch53 scanout bases in the packaged 8.2.5.7 boot (E9256, E0535).
+            osd_a_pa: 0x23A80000,
+            osd_b_pa: 0x23B16000,
             // BM-3.4 movie addresses recorded in `profiles/a6400_8257.toml` (E0505/E0802).
             record31_ec_pa: 0x03E3C9D8,
             color_b8_pa: 0x0442E8F8,

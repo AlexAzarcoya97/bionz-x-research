@@ -804,6 +804,7 @@ records = [
   "E2376",
   "E1974",
   "E9276",
+  "E9277",
   "E9274",
   "E9273",
   "E9272",
@@ -6090,3 +6091,10 @@ entities = ["qemu.board"]
 status = "verified-offline"
 text = "The auto-on FilmPost build (flags 0x2C, e0b8d481...) enables in the norandmaps packaged boot (mod_on/auto_on, fp_on, RLC1-rebased hook page 0759b000-0759c000 rwxp). A capture-valid shutter then faults with the same class as the loader-only exception (vector 0x0, __bug 0x60111104, nfc_rsrc_event_) and no fp_jpg/JPEG; whether the patched handler executed was unknown at this stage (E9260 later found 0/4 entry for the full build at settle 24 and proved the mechanics with the log-only variant). The stock-clean control is superseded by E9260."
 evidence = ["E9259"]
+
+[[claim]]
+id = "C7936"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "With upstream 515d7a5b (NFC_RFDET_IDLE=1, P0.6 idle high) and 0c70dea6 (continuous PCM write pointer) on a rebuilt qemu-system-arm (e9434e66...), the packaged 8.2.5.7 capture boot with the auto-on FilmPost mod ran to guest uptime >= 62.79 s with no nfc_event.c:319 BUG, and one of three 2c attempts logged fp_jpg #0001 wh=1770x0fa0 sz=0009782d->0008eb07 mm=00378000 nw=3 ms=00a60e (620,589 -> 584,455 B, peak mmap 3,637,248 B); the exported 6000x4000 JPEG (8aabdc43...) differs from the stock control (c8eaf965...) by a per-channel mean abs difference of [3.272, 0.888, 2.916]. The other two attempts were a UTIMER3 free_cb Oops at 20.65 s and a no-dispatch run, so reliability and reopen are not shown; the 2d movie flow wrote C0001.MP4 (4,197,977 B) with no guest fault. [E9277]"
+evidence = ["E9277"]

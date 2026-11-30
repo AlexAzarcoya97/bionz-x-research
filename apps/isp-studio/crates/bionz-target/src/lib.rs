@@ -176,19 +176,18 @@ mod tests {
         // BM-3.5 (E9252/E9256): the CC output record is resolved at runtime from the dispatcher.
         assert_eq!(t.movie_cc_dispatch_va, 0x63D8_FEC6);
         assert_eq!(t.movie_cc_dispatch_orig_bytes.as_deref(), Some("70b505460c4644f5a4fa2846"));
-        for unknown in [
-            t.cc_out_pa,
-            t.osd_a_pa,
-            t.osd_b_pa,
-            t.write_still_va,
-            t.encode_still_va,
-        ] {
-            assert_eq!(unknown, 0, "unknown addresses stay 0, not borrowed from 8.2.6.0");
-        }
+        // BM-4.1 (E0802): the updater libmpr.so prologues, the ilce_6400 pair + 0xF480.
+        assert_eq!(t.write_still_va, 0x079D_FE9A);
+        assert_eq!(t.encode_still_va, 0x079D_FE1C);
+        assert_eq!(t.write_still_orig_bytes.as_deref(), Some("b0b582b000af044608463a60"));
+        assert_eq!(t.encode_still_orig_bytes.as_deref(), Some("b0b50c46054600af03c9a269"));
+        // OSD banner bases: the packaged boot's VPH ch53 scanout bases (E9256, E0535).
+        assert_eq!(t.osd_a_pa, 0x23A8_0000);
+        assert_eq!(t.osd_b_pa, 0x23B1_6000);
+        // The CC output record is a runtime pointer (E9256) and stays 0, not borrowed from 8.2.6.0.
+        assert_eq!(t.cc_out_pa, 0, "unknown addresses stay 0, not borrowed from 8.2.6.0");
         assert_eq!(t.event_push_orig_bytes.as_deref(), Some("2de9f04184b0044602af0846"));
         assert_eq!(t.event_push_resume_va, 0x0655_A5A5);
-        assert_eq!(t.write_still_orig_bytes, None);
-        assert_eq!(t.encode_still_orig_bytes, None);
     }
 
     #[test]
