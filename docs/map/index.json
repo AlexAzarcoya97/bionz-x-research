@@ -3211,7 +3211,8 @@
         "C631",
         "C632",
         "C633",
-        "C634"
+        "C634",
+        "C635"
       ],
       "inactive_claims": [
         "R06",
@@ -23137,6 +23138,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2410": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C635",
+        "file": "2410-avcam-pending-photographic-credit-reconciliation.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30968,6 +30978,9 @@
     ],
     "2409-avcam-makernote-ordering-and-metering-history.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2410-avcam-pending-photographic-credit-reconciliation.md": [
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [

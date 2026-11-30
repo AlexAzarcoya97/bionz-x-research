@@ -1,6 +1,6 @@
 # E2403 — Rounded interpolation in the EC gamma inverse resampler
 
-The original EC gamma inverse resampler in [E1788](1788-avcam-color-lut-and-gamma-inverse.md) calls a rounded segment interpolator at `0x63ba8e34` and uses its return value to compute work-record field +0x6c8. This replay calls the interpolator independently and checks its complete native return. The other EC interpolators studied in [E1887](1887-avcam-gamma-table-interpolation-and-signed-division.md) use different rounding and endpoint rules.
+The original EC gamma inverse resampler in [E1788](1788-avcam-color-lut-and-gamma-inverse.md) calls a rounded segment interpolator at `0x63ba8e34` and uses its return value to compute work-record field +0x6c8. This replay calls the interpolator independently and checks its complete native return. The other EC interpolators studied in [E1887](1887-avcam-gamma-table-interpolation-helpers.md) use different rounding and endpoint rules.
 
 | Corrected S9R index key | True Thumb entry | Indexed bytes | Original caller |
 | --- | --- | ---: | --- |

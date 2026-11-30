@@ -764,6 +764,7 @@ snapshot or its recorded test count.
 | [E2407](2407-avcam-photometric-table-arithmetic.md) | 2026-11-30 | Packaged EC gamma curves and signed threshold interpolation |
 | [E2408](2408-avcam-panorama-composition-initialization.md) | 2026-11-30 | Panorama composition initialization and scratch partition |
 | [E2409](2409-avcam-makernote-ordering-and-metering-history.md) | 2026-11-30 | MakerNote ordering, typed exchange and metering history assignment |
+| [E2410](2410-avcam-pending-photographic-credit-reconciliation.md) | 2026-11-30 | Six prior photographic credits in the pending S9R ledgers |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

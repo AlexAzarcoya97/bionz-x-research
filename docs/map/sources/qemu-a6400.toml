@@ -829,6 +829,7 @@ records = [
   "E2407",
   "E2408",
   "E2409",
+  "E2410",
   "E1974",
 ]
 
@@ -6133,3 +6134,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original MakerNote caller orders up to three prepared records by their unsigned key. Native replay verifies the typed exchange and the separate metering history assignment, which preserves embedded point table pointers."
 evidence = ["E2409"]
+
+[[claim]]
+id = "C635"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The batch 21 merge omitted E6011's function-count changes. Six previously credited photographic keys require source-grade corrections when combining the pending restoration and the linked-function ledgers."
+evidence = ["E2410"]
