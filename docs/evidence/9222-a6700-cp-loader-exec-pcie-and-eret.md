@@ -4,7 +4,7 @@ Date: 2026-11-30. Offline QEMU 10.0.0 (`sony-a6700-cp`) only: no camera, USB, SD
 or host `/dev/mem` access. Follows
 [E9218](9218-a6700-cp-unit-config-stream-and-init1-progress.md),
 [E9219](9219-a6700-cp-device-decode-and-backup-placement.md) and
-[../A6700_CP_LOADER_EXEC.md](../a6700-cp/A6700_CP_LOADER_EXEC.md) §4-§6. Labels: **[O]**
+[9244-a6700-cp-loader-exec.md](9244-a6700-cp-loader-exec.md) §4-§6. Labels: **[O]**
 observed in bytes, disassembly, machine source or a recorded guest measurement;
 **[I]** inference; **[A]** assumption (a chosen value, not derived); **[U]**
 unknown.
@@ -49,8 +49,8 @@ Cortex-A15/AArch32 map and reset path are untouched [O tests]):
    run without `--loader-exec`, and `summary.json` records `pcie_ep_respond`.
 
 The `pbl_adc` channel-1 window stays at `0xF1041000` (the
-[../A6700_CP_STREAM_LINK.md](../a6700-cp/A6700_CP_STREAM_LINK.md) §1/§4.1 correction,
-recorded in [../A6700_CP_LOADER_EXEC.md](../a6700-cp/A6700_CP_LOADER_EXEC.md) §7 and still
+[9234-a6700-cp-stream-link.md](9234-a6700-cp-stream-link.md) §1/§4.1 correction,
+recorded in [9244-a6700-cp-loader-exec.md](9244-a6700-cp-loader-exec.md) §7 and still
 pinned by `test_post_unit_config_device_windows`); no other window moved.
 
 ## 3. The handshake constants [O]

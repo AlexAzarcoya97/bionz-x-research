@@ -5,7 +5,7 @@ Two layers, matching the repository pattern for evidence parsers:
 * constructed fixtures pin the header/record grammar and the fail-closed checks
   without any firmware input;
 * real-file checks are skipped when ``artifacts/a6700-boot/cp-fw`` is absent and
-  otherwise assert the exact numbers recorded in docs/A6700_CP_LOADER_STAGE.md.
+  otherwise assert the exact numbers recorded in docs/evidence/9230-a6700-cp-loader-stage.md.
 
 No QEMU, camera, USB or /dev/mem access.
 """
@@ -159,7 +159,7 @@ class SeqTests(unittest.TestCase):
 
 @unittest.skipUnless(CP_FW.is_dir(), "artifacts/a6700-boot/cp-fw not present")
 class RealContainerTests(unittest.TestCase):
-    """Pins the numbers recorded in docs/A6700_CP_LOADER_STAGE.md."""
+    """Pins the numbers recorded in docs/evidence/9230-a6700-cp-loader-stage.md."""
 
     def test_cpir_database(self) -> None:
         img = parse_cpir((CP_FW / "cpImg.dat").read_bytes())

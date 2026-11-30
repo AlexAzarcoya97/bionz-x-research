@@ -13,7 +13,7 @@ from tools.research import a6700_link as link
 
 HEADER = struct.Struct("<HBBHHII")
 
-# The first AP bank-A publish of run-cp-link-5 (docs/a6700-cp/A6700_CP_LINK_AP.md 5.5):
+# The first AP bank-A publish of run-cp-link-5 (docs/evidence/9241-a6700-cp-link-ap.md 5.5):
 # 112 bytes = header + 96-byte WRITE body with slot 0x3f82020/32, tail
 # 0x3f82004/4 and flag 0x3f83ce8/4.  Decoded here so a C-side drift from the
 # documented bytes fails in this suite too.
@@ -634,10 +634,10 @@ class PeerLoopbackTests(unittest.TestCase):
 
 
 class ExtensionCodecTests(unittest.TestCase):
-    """WRITE / READ_REQ / READ_RESP / BELL: docs/a6700-cp/A6700_CP_LINK_AP.md 3."""
+    """WRITE / READ_REQ / READ_RESP / BELL: docs/evidence/9241-a6700-cp-link-ap.md 3."""
 
     def test_golden_first_ap_write(self):
-        # The first AP WRITE of run-cp-link-5 (docs/a6700-cp/A6700_CP_LINK_AP.md 5.5):
+        # The first AP WRITE of run-cp-link-5 (docs/evidence/9241-a6700-cp-link-ap.md 5.5):
         # slot 0x3f82020 (32 B), tail 0x3f82004 (4 B), flag 0x3f83ce8 (4 B).
         frame = link.FrameIO.from_file(io.BytesIO(GOLDEN_WRITE)).read_frame()
         magic, version, ftype, flags, header_len, sequence, payload_len = HEADER.unpack(

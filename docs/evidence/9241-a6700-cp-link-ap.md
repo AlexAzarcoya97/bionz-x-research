@@ -1,10 +1,10 @@
-# A6700 AP-side typed CP link (`cp-link` chardev): backend, frames, ownership, receipts
+# E9241 - A6700 AP-side typed CP link (`cp-link` chardev): backend, frames, ownership, receipts
 
 Date: 2026-11-30. Offline emulation only (QEMU 10.0.0 `sony-a6700`); **no camera, USB,
 SD or host `/dev/mem` access**. Labels: **[O]** observed in bytes, guest memory or a
 recorded model log; **[I]** inference from [O]; **[A]** a chosen value; **[U]**
 unknown. This document owns the AP side. The CP-side transport contract stays in
-[A6700_CP_AP_LINK.md](A6700_CP_AP_LINK.md) and E9214/E9215/E9216; the AP's ring
+[9240-a6700-cp-ap-link.md](9240-a6700-cp-ap-link.md) and E9214/E9215/E9216; the AP's ring
 geometry is unchanged and cited there. Receipts: §5 = E9225 (the first
 loopback), §6 = E9226 (the bank-B pull end to end and the non-blocking
 backlog).
@@ -319,7 +319,7 @@ refusals and the runner's `-chardev`/`cp-link=chl` construction.
 ## 6. Second receipt: the bank-B pull and the non-blocking backlog (E9226)
 
 Full inputs, commands and logs are in
-[evidence/9226-a6700-cp-link-read-request.md](../evidence/9226-a6700-cp-link-read-request.md);
+[evidence/9226-a6700-cp-link-read-request.md](9226-a6700-cp-link-read-request.md);
 QEMU SHA `a5902a17…` (source `9c3bc005…`). The extended peer publishes one
 synthetic **[A]** CP->AP message (payload PA `0x600000000`, len 8, dst
 `0x90A67001`, src `0x8A670002`, status 0, waiter 0) into the AP page 0 HIGH
@@ -467,7 +467,7 @@ Changed or added by this work (E9225 + E9226):
 - `tests/test_a6700_link_backend.py` — frame codec, golden first `WRITE` and
   the golden HIGH-window message publish, allow-list/route/completion
   mirrors, fail-closed cases, the C-guard source pins and runner plumbing.
-- `docs/a6700-cp/A6700_CP_LINK_AP.md` — this document.
+- `docs/evidence/9241-a6700-cp-link-ap.md` — this document.
 - `docs/evidence/9225-a6700-cp-link-ap-loopback.md` (E9225) and
   `docs/evidence/9226-a6700-cp-link-read-request.md` (E9226).
 - `artifacts/a6700-boot/analysis/a6700-link/peer.py` and the run receipts

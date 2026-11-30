@@ -1,4 +1,4 @@
-# A6700 CP loader stage: containers, load addresses and the unit-config payload
+# E9230 - A6700 CP loader stage: containers, load addresses and the unit-config payload
 
 Date: 2026-11-30. Static analysis; the runtime numbers cited in §5, §7 and §9 are
 read from E9218's observer-free QEMU receipts (`cp-run-036..044`, `cp-run-046`)
@@ -543,7 +543,7 @@ say so and must keep both controls (`cp-run-041`/`cp-run-046` stock map,
 
 New in this change:
 
-* `docs/a6700-cp/A6700_CP_LOADER_STAGE.md` — this report.
+* `docs/evidence/9230-a6700-cp-loader-stage.md` — this report.
 * `tools/research/cp_loader.py` — read-only `CPIR`, `MIS_HEAD`, DMM config
   stream and sequence-table extraction; fail-closed, no disassembler, no QEMU.
 * `tests/test_cp_loader.py` — 16 tests: constructed fixtures for the grammar and

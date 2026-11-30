@@ -1,7 +1,7 @@
-# ILCE-6700 CP AIF/AIC image-data port network (`0xF34x`/`0xF35x`/`0xF38x`/`0xF3Cx`) and the `0xF3480000` sub-block
+# E9237 - ILCE-6700 CP AIF/AIC image-data port network (`0xF34x`/`0xF35x`/`0xF38x`/`0xF3Cx`) and the `0xF3480000` sub-block
 
 Date: 2026-11-30. Offline static analysis of `cpapp-b.bin` plus the `sony-a6700-cp` runs of
-[E9228](../evidence/9228-a6700-cp-f3411008-family.md) and [E9227](../evidence/9227-a6700-cp-pl330-boundary.md).
+[E9228](9228-a6700-cp-f3411008-family.md) and [E9227](9227-a6700-cp-pl330-boundary.md).
 No camera, USB, SD or `/dev/mem` access. Labels: **[O]** observed in bytes, disassembly,
 decompilation or a recorded guest measurement; **[I]** inference; **[A]** assumption (a
 chosen value, not derived); **[U]** unknown.

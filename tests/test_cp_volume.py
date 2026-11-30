@@ -6,7 +6,7 @@ Two layers, matching the repository pattern for evidence parsers:
   arithmetic and the fail-closed checks without any firmware input;
 * real-file checks are skipped when ``artifacts/a6700-boot/run/fat`` is absent and
   otherwise assert the exact bytes and offsets recorded in
-  docs/A6700_CP_BACKUP_GENERATION.md.
+  docs/evidence/9233-a6700-cp-backup-generation.md.
 
 No QEMU, camera, USB, SD or /dev/mem access.
 """

@@ -2,7 +2,7 @@
 
 Date: 2026-11-30. Offline QEMU 10.0.0 (`sony-a6700-cp`) only: no camera, USB, SD
 or host `/dev/mem` access. Follows [E9222](9222-a6700-cp-loader-exec-pcie-and-eret.md)
-and [../A6700_CP_LOADER_EXEC.md](../a6700-cp/A6700_CP_LOADER_EXEC.md). Labels: **[O]**
+and [9244-a6700-cp-loader-exec.md](9244-a6700-cp-loader-exec.md). Labels: **[O]**
 observed in bytes, disassembly, machine source or a recorded guest measurement;
 **[I]** inference; **[A]** assumption (a chosen value, not derived); **[U]**
 unknown.

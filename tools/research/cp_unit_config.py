@@ -15,7 +15,7 @@ the whole record set is a sequential stream.  Three consumers walk it in order:
    ``for ilc8g8g26m-ipsxcp    2025/01/16 15:20:57``.
 
 The offsets below are read straight out of the parser's disassembly (Ghidra listing and an
-independent capstone decode of the same bytes); see `docs/A6700_CP_UNIT_CONFIG.md` for the
+independent capstone decode of the same bytes); see `docs/evidence/9232-a6700-cp-unit-config.md` for the
 instruction-level receipts and the `[O]/[I]/[A]/[U]` grading of every field.
 
 Layout summary (all little-endian, parser stream):

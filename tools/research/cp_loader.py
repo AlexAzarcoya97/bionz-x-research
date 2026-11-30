@@ -20,7 +20,7 @@ addresses printed next to them come from the container headers themselves.
   python -m tools.research.cp_loader dmm   <DmmCfg.bin>
   python -m tools.research.cp_loader seq   <loader_spi.bin> --base 0xFE049000
 
-Evidence: docs/A6700_CP_LOADER_STAGE.md.
+Evidence: docs/evidence/9230-a6700-cp-loader-stage.md.
 """
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ class CpirRecord:
     ``FUN_00563b9c``; ``width``/``height`` are the two ``u16`` fields that function
     forwards to ``FUN_00562d10``.  The three trailing ``u32`` fields
     (``field8``/``field12``/``field16``) are not read there; their meaning is
-    unknown ([U] in docs/A6700_CP_LOADER_STAGE.md).
+    unknown ([U] in docs/evidence/9230-a6700-cp-loader-stage.md).
     """
 
     index: int

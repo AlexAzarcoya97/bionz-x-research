@@ -23,7 +23,7 @@ one server socket per machine with the host peer in the middle (two shadows,
 two pages - the single-buffer loopback of E9215 8 stays forbidden).
 
 The harness validates both ends against the documented contract
-(docs/A6700_LINK_PROTOCOL.md, docs/A6700_CP_LINK_AP.md, E9225) and writes one
+(docs/evidence/9242-a6700-link-protocol.md, docs/evidence/9241-a6700-cp-link-ap.md, E9225) and writes one
 JSON receipt at ``<harness-dir>/harness.json``:
 
   * HELLO: the AP endpoint's role and payload bound, and the peer's HELLO;
@@ -131,14 +131,14 @@ FRAME_LOG_CAP = 256
 RECEIPT_SCHEMA = "a6700-link-harness/1"
 
 #: [O] AP-DRAM mirror of a CP ring page: exactly the ``0x4_0000_0000``
-#: translation of A6700_LINK_PROTOCOL.md 5.1 (page base difference).
+#: translation of 9242-a6700-link-protocol.md 5.1 (page base difference).
 CP_TO_AP_OFF = link.RING_PAGE_BASE[link.Side.AP] - link.RING_PAGE_BASE[link.Side.CP]
 
 #: [O] Descriptor status word an ack overwrites (E9215 3.2; peer.py ack).
 ACK_STATUS_OFFSET = 0x14
 
 #: [O] The first AP bank-A publish captured by the fake peer in run-cp-link-5
-#: (112 bytes: 16-byte header + 96-byte WRITE body; A6700_CP_LINK_AP.md 5.5,
+#: (112 bytes: 16-byte header + 96-byte WRITE body; 9241-a6700-cp-link-ap.md 5.5,
 #: E9225 4.1).  Recorded, not gated: a first WRITE that differs is evidence,
 #: not a harness refusal.
 GOLDEN_WRITE = bytes.fromhex(
@@ -480,7 +480,7 @@ def cp_ring_window(pa: int):
     """The CP ring window holding ``pa``: (RingWindow, window-relative offset).
 
     ``None`` when ``pa`` is outside the four CP ring pages
-    (``0x03F80000 .. +0x80000``, A6700_LINK_PROTOCOL.md 5.1).
+    (``0x03F80000 .. +0x80000``, 9242-a6700-link-protocol.md 5.1).
     """
     base = link.RING_PAGE_BASE[link.Side.CP]
     off = pa - base
@@ -500,7 +500,7 @@ def validate_publish_geometry(parts) -> dict:
     """Fail-closed geometry of one bank-A publish: slot, tail and flag words.
 
     ``parts`` is a list of ``(pa, len)`` pairs.  The contract (E9225 4.1,
-    A6700_CP_LINK_AP.md 3.3) is exactly three parts - a 32-byte descriptor at
+    9241-a6700-cp-link-ap.md 3.3) is exactly three parts - a 32-byte descriptor at
     a real slot offset, the 4-byte tail word ``+0x4`` and the 4-byte flag word
     ``+0x1CE8`` - all inside one window of one CP ring page whose producer is
     the AP (the CP LOW window is scratch, not a descriptor ring).
@@ -633,7 +633,7 @@ class ProtocolPeerSession:
         s["writes_received"] += 1
         if body.space is not link.Space.CP_RING:
             s["error"] = (f"AP WRITE names space {body.space.name}, but the AP "
-                          "outbound policy is CP_RING only (A6700_LINK_PROTOCOL.md 8.4)")
+                          "outbound policy is CP_RING only (9242-a6700-link-protocol.md 8.4)")
             return
         geometry = validate_publish_geometry([(p.pa, p.length) for p in body.parts])
         if not geometry["ok"]:

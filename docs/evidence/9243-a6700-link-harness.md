@@ -1,12 +1,12 @@
-# A6700 AP<->CP link harness: one command, one socket, one receipt
+# E9243 - A6700 AP<->CP link harness: one command, one socket, one receipt
 
 Date: 2026-11-30. Offline host tooling only: **no camera, USB, SD or host
 `/dev/mem` access, no gdbstub, no monitor**. The harness owns
 [tools/research/a6700_link_harness.py](../../tools/research/a6700_link_harness.py)
 and [tests/test_a6700_link_harness.py](../../tests/test_a6700_link_harness.py);
 it changes no emulator C, no runner and no protocol module. The wire contract
-it validates is [A6700_LINK_PROTOCOL.md](A6700_LINK_PROTOCOL.md) and the
-AP-side endpoint is [A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) (E9225). This
+it validates is [9242-a6700-link-protocol.md](9242-a6700-link-protocol.md) and the
+AP-side endpoint is [9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) (E9225). This
 document is the harness's usage, ownership, failure modes and receipts.
 
 ## 1. What it is
@@ -130,7 +130,7 @@ The receipt's `validation` list - the run passes only if every check is ok:
 
 Extra evidence recorded, never gated: the first WRITE's decoded descriptor
 and its byte comparison with the golden 112-byte frame of
-A6700_CP_LINK_AP.md 5.5 (protocol mode), the peer's frame counts, and the
+9241-a6700-cp-link-ap.md 5.5 (protocol mode), the peer's frame counts, and the
 `model.log` parse (publish/applied/bell/error counts).
 
 ## 6. Failure modes
@@ -171,7 +171,7 @@ Identities shared by the runs below:
 | Item | Identity |
 | --- | --- |
 | QEMU binary | `~/qemu-a6700-build/qemu-10.0.0/build/qemu-system-aarch64`, SHA-256 `b0acf69a0567743152d30bc840e5201f09c2f0b84bc369b58d533c0b8a0cca12` (re-signed build; machine source `emulators/qemu-a6700/hw/arm/sony-a6700.c`, SHA-256 `aa21cf3cc016068e5ec3d03acbb14becdbfd75092525abc042d61974ba53ffad`) |
-| Protocol module | `tools/research/a6700_link.py`, SHA-256 `1b7b6deb4f8298e275fcecc9de2e45dcd7ef6be4c66d26624a353ec3b1a7a2d3` (the revision A6700_CP_LINK_AP.md 5.1 calls the current extension) |
+| Protocol module | `tools/research/a6700_link.py`, SHA-256 `1b7b6deb4f8298e275fcecc9de2e45dcd7ef6be4c66d26624a353ec3b1a7a2d3` (the revision 9241-a6700-cp-link-ap.md 5.1 calls the current extension) |
 | Runner | `tools/research/a6700_run.py`, SHA-256 `d6329d5c888472713a3fc5cdd450bdf40c78f6c3b489905885e4b582599bab6c` (unchanged since E9225) |
 | Harness | `tools/research/a6700_link_harness.py`, SHA-256 `1417d6e1c4f08c126ecb287075302c09e4538dd77b97721fc6c10b8d5084f560` |
 | Machine opts | `gpe-execute=on,gpe-draw=on,hwtimer-irq=on,sfifo-complete=on,sysv-clock=on,adc-complete=on,gpio-model=on,cp-stub=on,pcie-ep=on,pciedma=on,crypt-window-wait=on` |
