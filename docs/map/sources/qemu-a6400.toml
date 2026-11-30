@@ -217,6 +217,7 @@ records = [
   "E0784",
   "E1975",
   "E1978",
+  "E2184",
   "E1980",
   "E2030",
   "E2075",
@@ -5310,6 +5311,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, 32 of the 34 SFR-tagged diagnostic strings resolve to a real LDR Rd,[pc,#imm] + ADD Rd,pc pair in 23 consumer functions (driver-call RC/VFX/OSAL mappers, the ScalarInfraAudioSequenceSysv audio-encode state machine, and the SubsystemAccessorIf/CpuSelectComp/SystemCmdDebug paths), all passed as the r0 format to the no-op sink 0x63c26e94; two AudioPin*SendToAsyncTask formats (0x63f7be65, 0x63f7bea2) are unreferenced. The index row 0x63a8d674 -> 0x63f76b85 at site 0x63a8d6bc is a false attribution, and the index splits the vtable-addressed entries 0x63a9d47c and 0x63a9d6dc two bytes late."
 evidence = ["E1978"]
+
+[[claim]]
+id = "C2184"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, the shard-2D tag RC core [RC] Resize/Copy/Fill/Distortion driver log family is read and promoted LOCATED to DECOMPILED: 65 NUL-terminated [RC] format strings live in 0x63f73926..0x63f74442, 63 are referenced by 570 LDR/LDR.W+ADD-pc sites in 142 functions spanning 0x63a1388c..0x63a27f5c (src/api_rc.cpp 40, RcDriver.cpp 31, RcResize.cpp 23, RcCalc.cpp and RcCalcDst.cpp, RcResizeDst/Calc/List/V/H/DstV, RcCopy, RcFill, RcNormalizeDist, RcRequest, RcResourceMgr), and all reach the no-op sink 0x63c26e94 (568 direct BL, one tail B.W at 0x63a19c00, one through the join 0x63a145ec -> b 0x63a14646 -> bl); the detailed format 0x63f73938 passes the function name (r2), source file (r3), error code (r1) and line ([sp]). Two strings (0x63f73a3f, 0x63f73a6c) are unreferenced. The index drops every newline-terminated string, so 59 of the 65 are absent from it and string_tag labels only 6; the 2 [SFR][RC] and 4 [SFRA][RC] index rows belong to the SFR (E1978) and SFRA items."
+evidence = ["E2184"]
 
 [[claim]]
 id = "C917"

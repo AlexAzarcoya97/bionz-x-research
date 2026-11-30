@@ -3075,6 +3075,7 @@
         "C606",
         "C607",
         "C1978",
+        "C2184",
         "C7000",
         "C6000",
         "C7001",
@@ -19354,6 +19355,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2184": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2184",
+        "file": "2184-avcam-s2d-rc-error-consumers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2185": [
       {
         "area": "imaging-pipeline",
@@ -28201,6 +28211,9 @@
     ],
     "2183-avcam-still-image-picture-strip-record-construction.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2184-avcam-s2d-rc-error-consumers.md": [
       "qemu-a6400"
     ],
     "2185-avcam-color-reference-normalization-and-packed-coefficient-selection.md": [
