@@ -58,8 +58,720 @@
       ]
     }
   ],
-  "registers": [],
+  "registers": [
+    {
+      "address": "0xfc0a7000",
+      "offset": "0x000",
+      "reads": 0,
+      "writes": 3,
+      "functions": 3,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7004",
+      "offset": "0x004",
+      "reads": 1,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7008",
+      "offset": "0x008",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a700c",
+      "offset": "0x00c",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7014",
+      "offset": "0x014",
+      "reads": 1,
+      "writes": 12,
+      "functions": 2,
+      "constant_values": [
+        "0x00000003"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7018",
+      "offset": "0x018",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x0003ae00",
+        "0x0004aa98",
+        "0x000678f4",
+        "0x0007e418",
+        "0x000909c8",
+        "0x000ab000",
+        "0x0011ac50",
+        "0x0020cba0",
+        "0x0027f060",
+        "0x002f6f40",
+        "0x005ede80"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a701c",
+      "offset": "0x01c",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x000001fc",
+        "0x00000200",
+        "0x000002f4",
+        "0x000002f8",
+        "0x000005e8",
+        "0x000005f8"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7020",
+      "offset": "0x020",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7024",
+      "offset": "0x024",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a702c",
+      "offset": "0x02c",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7040",
+      "offset": "0x040",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7044",
+      "offset": "0x044",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a704c",
+      "offset": "0x04c",
+      "reads": 3,
+      "writes": 0,
+      "functions": 3,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7050",
+      "offset": "0x050",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7054",
+      "offset": "0x054",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a705c",
+      "offset": "0x05c",
+      "reads": 3,
+      "writes": 0,
+      "functions": 3,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7060",
+      "offset": "0x060",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7064",
+      "offset": "0x064",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x0000002c",
+        "0x0000002d",
+        "0x00000031"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7068",
+      "offset": "0x068",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x000007f0",
+        "0x00000800",
+        "0x000017a0",
+        "0x000017c0",
+        "0x000017e0"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a706c",
+      "offset": "0x06c",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7070",
+      "offset": "0x070",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7074",
+      "offset": "0x074",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a70c0",
+      "offset": "0x0c0",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a70c4",
+      "offset": "0x0c4",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a70c8",
+      "offset": "0x0c8",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a70e0",
+      "offset": "0x0e0",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a70e4",
+      "offset": "0x0e4",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a70e8",
+      "offset": "0x0e8",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a70ec",
+      "offset": "0x0ec",
+      "reads": 0,
+      "writes": 12,
+      "functions": 1,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7400",
+      "offset": "0x400",
+      "reads": 0,
+      "writes": 3,
+      "functions": 3,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7404",
+      "offset": "0x404",
+      "reads": 1,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7414",
+      "offset": "0x414",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7440",
+      "offset": "0x440",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7444",
+      "offset": "0x444",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a744c",
+      "offset": "0x44c",
+      "reads": 3,
+      "writes": 0,
+      "functions": 3,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7450",
+      "offset": "0x450",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7454",
+      "offset": "0x454",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a745c",
+      "offset": "0x45c",
+      "reads": 3,
+      "writes": 0,
+      "functions": 3,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7c00",
+      "offset": "0xc00",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7c10",
+      "offset": "0xc10",
+      "reads": 8,
+      "writes": 2,
+      "functions": 5,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7c14",
+      "offset": "0xc14",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7c18",
+      "offset": "0xc18",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7c1c",
+      "offset": "0xc1c",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7c20",
+      "offset": "0xc20",
+      "reads": 2,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7d00",
+      "offset": "0xd00",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7d10",
+      "offset": "0xd10",
+      "reads": 8,
+      "writes": 2,
+      "functions": 5,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7d14",
+      "offset": "0xd14",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7d18",
+      "offset": "0xd18",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7d1c",
+      "offset": "0xd1c",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a7d20",
+      "offset": "0xd20",
+      "reads": 2,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    }
+  ],
   "functions": [
+    {
+      "va": "0x63780a94",
+      "size": 44,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 4,
+      "writes": 2,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
     {
       "va": "0x63780ac0",
       "size": 64,
@@ -78,6 +790,84 @@
       "state": "DECOMPILED",
       "evidence": [
         "E4003",
+        "E8100"
+      ]
+    },
+    {
+      "va": "0x63780b00",
+      "size": 164,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 10,
+      "writes": 2,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "va": "0x63785bd8",
+      "size": 140,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 14,
+      "writes": 0,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "va": "0x63785c64",
+      "size": 196,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a0000",
+        "0xfc0a7000"
+      ],
+      "reads": 2,
+      "writes": 6,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "va": "0x63785d28",
+      "size": 112,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a0000",
+        "0xfc0a7000"
+      ],
+      "reads": 0,
+      "writes": 6,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
         "E8100"
       ]
     },
@@ -103,6 +893,26 @@
       ]
     },
     {
+      "va": "0x63785ddc",
+      "size": 304,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a0000",
+        "0xfc0a7000"
+      ],
+      "reads": 4,
+      "writes": 4,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
       "va": "0x63787264",
       "size": 82,
       "origins": [
@@ -119,6 +929,139 @@
       "chain_roots": 0,
       "state": "UNMAPPED",
       "evidence": []
+    },
+    {
+      "va": "0x63789740",
+      "size": 0,
+      "origins": [
+        "objbase-script"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 0,
+      "writes": 252,
+      "bases": 0,
+      "direct_callers": 5,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "va": "0x63cd7956",
+      "size": 26,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 0,
+      "writes": 2,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "va": "0x63cd7970",
+      "size": 38,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 2,
+      "writes": 0,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "va": "0x63cd7996",
+      "size": 32,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 2,
+      "writes": 0,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "va": "0x63cd79b6",
+      "size": 30,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 0,
+      "writes": 2,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "va": "0x63cd79d4",
+      "size": 80,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 4,
+      "writes": 6,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "va": "0x63cd9988",
+      "size": 92,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 4,
+      "writes": 0,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
     }
   ],
   "strings": [
