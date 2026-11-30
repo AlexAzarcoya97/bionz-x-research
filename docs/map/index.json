@@ -3187,7 +3187,8 @@
         "C6014",
         "C6015",
         "C6016",
-        "C6017"
+        "C6017",
+        "C6018"
       ],
       "inactive_claims": [
         "R06",
@@ -24246,6 +24247,13 @@
         "id": "C6017",
         "file": "6016-avcam-9r-s4-band-poly-vtables-and-locale-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6018",
+        "file": "6016-avcam-9r-s4-band-poly-vtables-and-locale-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6017": [
@@ -24254,6 +24262,22 @@
         "kind": "claim",
         "id": "C6017",
         "file": "6017-avcam-9r-s4-band-wide-ops-and-pimpl-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6018",
+        "file": "6017-avcam-9r-s4-band-wide-ops-and-pimpl-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6018": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6018",
+        "file": "6018-avcam-9r-s4-band-dual-pool-and-kmod-bss-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -25009,6 +25033,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6017",
+        "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6018",
         "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
         "status": "verified-offline"
       }
@@ -31378,6 +31409,9 @@
       "qemu-a6400"
     ],
     "6017-avcam-9r-s4-band-wide-ops-and-pimpl-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "6018-avcam-9r-s4-band-dual-pool-and-kmod-bss-upgrades.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [

@@ -824,6 +824,7 @@ records = [
   "E6015",
   "E6016",
   "E6017",
+  "E6018",
   "E0804",
   "E0802",
 ]
@@ -6102,3 +6103,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Wide 8-KiB genuine-.text vtable/ops arenas (0x20320000..0x20326000 covering virtual and direct C ops-table callbacks up to +0x1ffc), pure writable pImpl/C-struct profiles (vp=None, poly_vt=0 avoiding TU-vtable .rodata write-protection collisions), .bss Thumb callback pointers, priority pairwise immediate sums (e.g. 0x409+0x7e=0x487), 2D multi-index grids, selective single-.bss zeroing, and schedule + guarded _find_first_zero_bit_le upgrades 89 cold-verified PR-#856-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-6.jsonl (decompiled: 17,347 -> 17,258, spec_ready: 35,223 -> 35,312, stub_hits == [])."
 evidence = ["E6017", "E6016", "E6015", "E7034"]
+
+[[claim]]
+id = "C6018"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Dual-Pool 8-slab ref-counted smart-pointer allocator execution (0x63bcace0 -> 0x644071a8 initialized via 0x63bcacec across 192 KiB @ 0x20800000 vs pre-init OOM), writable ELF .data/.bss and TPIDRURO/preset probing across osal_uipc.ko, utimer.ko, and backup.ko, Itanium C++ ABI negative-offset RTTI vtable prefixes ([-12..0] + __class_type_info), and std::ios_base precision/width templates upgrade 58 cold-verified PR-#856-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-7.jsonl (decompiled: 17,258 -> 17,200, spec_ready: 35,312 -> 35,370, stub_hits == [])."
+evidence = ["E6018", "E6017", "E6016", "E7034"]
