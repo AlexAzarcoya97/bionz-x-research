@@ -38,6 +38,7 @@ records = [
   "E2744",
   "E2749",
   "E2751",
+  "E8503",
 ]
 deep_reviewed = [
   "E0001-E0008",
@@ -748,6 +749,13 @@ entities = ["lib.libobj", "lib.libmpr"]
 status = "verified-offline"
 text = "elf_linked_specs scan-internal runs E2749's two linked tiers, unchanged, over every internal (.ARM.exidx-only) function row that E2745 did not grade: 33,702 libmpr.so rows (M9R) and 55,897 libObj.so rows (O9R), in address order, all examined. Each entry is an exact .ARM.exidx row start, bounded by the next row; functions inside merged unwind rows have no row and are only executed as callees. SPEC_READY needs E2745's direct-BL entry witness from Thumb-known code; DECOMPILED also accepts an R_ARM_RELATIVE word holding the row address with bit 0 set (E2745 takes such a word as level-0 proof of Thumb state; E7023's WitnessBook admits pointer witnesses for DECOMPILED rows); a word inside .text counts only when an LDR rX,[pc,#imm] of its containing row loads it, which holds for all 114 + 12 such witnesses. Rows cited in repository text are excluded: E2745's set at 6935d039 plus every text file at the base commit outside the generated map directories. 6 + 162 rows are SPEC_READY (PLT calls into libc, libpthread, libMWF, libBizFw2, libmprctrl and libObj.so itself). 6,093 + 12,798 are DECOMPILED: complete own-row decode and at least two of four labelled profiles returning cleanly in original-code linked Unicorn runs; 1,319 + 1,387 of them are flagged startup_state (graded on the unconstructed path). The rest stay unmapped: 12,188 + 20,518 have no entry witness, 1,491 + 2,411 witnessed rows are already cited, 13,374 + 18,694 have a complete decode but fewer than two clean runs, and the decode refuses 550 + 1,314 (register or table branch, more than 480 instructions, leaving the row, system instruction or undecodable). The residue shards move unmapped -> decompiled / spec_ready (M9R unmapped 33,702 -> 27,603, O9R 55,897 -> 42,937), and the functions metric goes from 5.71 % to 15.46 % (libmpr.so) and from 5.57 % to 18.60 % (libObj.so). The ledgers are hashed parts with per-row decode, body and receipt SHA-256, profile outcomes and the startup flag; decode-internal recomputes each graded row's exact decode addresses against those digests."
 evidence = ["E2751"]
+
+[[claim]]
+id = "C8503"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "The eleven HighlightManager exports of the FW 2.00 libObj.so (60ffd2b0…, base 0) that were still LOCATED are decoded in full from the bytes: updateTarget 0x004098ae, setDefaultHighlightPos 0x004099e8, isWidgetValid 0x00409a94, clearSelfDrawTarget 0x00409ad2, updateHighlightPos 0x00409b42, getHighlightInfoTable 0x0040a030, setDefaultHighligt 0x0040a1d8, updateHighlightInfo 0x0040a324, setHighlightPos 0x0040a372, notifyCloseLayout 0x0040a3c4, setHighlightLayout 0x0040a466. The object holds a vtable address point 0x0133fca0, an info table at +0x08 (150 records of 0x2c, count +0x0c, current index +0x10), an owner/ModelDisplay at +0x14 whose vtable slots +0xa0/+0xac are called, a layer table at +0x18 (0x20 bytes per layer, current layer +0x1c, count +0x20, group-id array +0x24). A layer is {groupID, layoutID, widgetID, sub-id, mode, self-draw byte, state, disabled byte} with invalid sentinels 0x0d5abf77, 0x35cc4d2e and 0x02e78155; the vtable slot +0x20 is __cxa_pure_virtual, so updateHighlightPos directions 0,2,4,6 dispatch to the pure-virtual trap, directions 8 and 9 use widget slots +0x188 and the direction beep +0x34. 19 original-code Unicorn replays on a constructed object (real vtable, self-bound PLT to libObj definitions) entered all eleven and matched every expected result: getHighlightInfoTable 1977 instructions/300 writes, updateHighlightInfo 4096/606, setHighlightPos 2049/300, setDefaultHighlightPos 2054/303, setDefaultHighligt 2000/303, notifyCloseLayout 89/10, isWidgetValid 0/1/0 for invalid/valid/group-sentinel records, and setHighlightLayout to its 0x0041b7ee blog helper plus two continuations. The position/distance path is not replayed because the available Unicorn rejects the VFP instruction at 0x00409728, and DECOMPILED rests on the complete body reads, not on the replays. The O2D shard function counts move located 19 -> 8 and decompiled 11 -> 22."
+evidence = ["E8503"]
 
 [[frontier]]
 id = "F01"
