@@ -18,11 +18,12 @@ Related: [mod README](../mods/wifisync/README.md),
 
 ```text
 im.elf (ILCE-6400 2.00)
-├── WiFiSync.mod (SMOD v2, 72,452 B, 315,392 B bss, no hook record, 5 camera profiles)
+├── WiFiSync.mod (SMOD v2, 82,280 B, 315,392 B bss, no hook record, 5 camera profiles)
 │   ├── ConPutWriteStill hook ──► capture counter + timestamp (O(1))
 │   ├── HTTP :8765 ◄── worker thread (SYS_clone, 64 KiB mmap stack)
 │   │     ├── /status /events /manifest /file /ack /preview
-│   │     └── Fsys_Open/Read/Close/Stat (read-only, identity-checked)
+│   │     ├── card catalog: /catalog /cpreview /cfile /cinfo (by DCF folder and name)
+│   │     └── Fsys_Open/Read/Close/Stat/FindFirst/FindNext (read-only, identity-checked)
 │   ├── discovery: DSC0<index>.ARW/JPG probe, Smart Single-Best
 │   └── AP control: WL_REG_ON GPIO ioctl + /tmp_bt/wifisync/ap.sh
 └── bcmdhd + wpa_supplicant (AP mode) + dhcpd  → 192.168.122.1/24
@@ -112,6 +113,38 @@ still-file types, not a path, so the mod does not interpret its layout.
   The camera timing target (< 80 ms for 24 MB) is **not** measured; only the
   host correctness is proven.
 
+### Card catalog (`/catalog`, `/cpreview`, `/cfile`, `/cinfo`)
+
+The phone needs to see every photo of the card and fetch one by name, which the
+send queue (1,024 records, forgotten at power-off, filled only by the scan)
+cannot give. The catalog is a second, read-only view beside it; the mod README
+has the routes, their JSON and their limits. Design choices:
+
+* **Directory listings only.** A page is built from `Fsys_FindFirst`/`FindNext`
+  walks: name, size, the FAT write date and time and the attribute byte are in
+  the find information block Sony's Fsys fills (`+0x08`, `+0x14`, `+0x16`,
+  `+0x26`; read in the three `libInfraFsys.so` builds the profiles use: the
+  helper `PrFILE_fsfirst` and `PrFILE_fsnext` share copies them from PrFILE's
+  DTA, which PrFILE fills from the directory entry). No file is opened to make
+  a page.
+* **Nothing kept between requests.** Fsys gives entries in directory order, and
+  a walk's state lives in a stack buffer that must not outlive the call (the
+  loader zeroes the mod's state at ON). So each page walks the folders it needs
+  whole and keeps the `limit` smallest names after the cursor in a heap in the
+  streaming buffer (O(n log limit) for n entries, any directory order). A cut
+  walk is never used in part, as for the folder listings.
+* **Bounded like the listings.** 5 ms of sleep after each 50 ms of walking, 6 s
+  for all the walks of one request (`503 busy` when not even one folder could
+  be walked whole), 12,000 entries a walk; the worker's maintenance runs after
+  each request, so the new-capture scan is never more than one page behind.
+* **By-name routes share the queue routes' code.** `/file/<seq>` and
+  `/cfile/<folder>/<name>` stream through one by-path function (Range, size,
+  CRC computed in the same pass), `/preview/<seq>` and `/cpreview` through
+  another (an `.ARW`'s TIFF from byte 0, a `.JPG`'s EXIF APP1 TIFF). A request's
+  name is checked (DCF folder, DCF name, 21 characters, nothing else) before
+  any Fsys call. CRCs computed by `/cfile` streams are kept in 16 slots for
+  `/cinfo`.
+
 ## 5. Smart Single-Best and dedup
 
 * Per stem: `.ARW` wins if present; otherwise `.JPG`.
@@ -178,10 +211,10 @@ hook".
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 384/384 (376 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 600/600 (the files of the five profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
-| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, progress fields, cfg parsing) | 168/168 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
-| Adapter host shim (`wifisync_mod.c` itself, Linux) | 150/150 | `tests/test_wifisync_adapter_shim.py` |
+| Core assertions (x86-64) | 453/453 (445 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 669/669 (the files of the five profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
+| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, the card catalog, progress fields, cfg parsing) | 197/197 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
+| Adapter host shim (`wifisync_mod.c` itself, Linux) | 160/160 | `tests/test_wifisync_adapter_shim.py` |
 | Phase 0 contracts (not re-run for this revision: needs the extracted firmware) | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard and `ap.sh` behaviour tests | 52/52 | `tests/test_wifisync_scripts.py` |
 | Contract unittest (needs the extracted firmware; not re-run for this revision) | 6/6 | `tests/test_wifisync_contracts.py` |
