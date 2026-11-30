@@ -1425,7 +1425,8 @@
         "C5014",
         "C5015",
         "C5016",
-        "C5017"
+        "C5017",
+        "C5018"
       ],
       "inactive_claims": []
     },
@@ -25264,6 +25265,13 @@
         "id": "C5017",
         "file": "5016-avcam-9r-s3-band-v18-dmm-concolic-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5018",
+        "file": "5016-avcam-9r-s3-band-v18-dmm-concolic-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E5017": [
@@ -25272,6 +25280,22 @@
         "kind": "claim",
         "id": "C5017",
         "file": "5017-avcam-9r-s3-band-v20-bkup-nzgraph-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5018",
+        "file": "5017-avcam-9r-s3-band-v20-bkup-nzgraph-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5018": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5018",
+        "file": "5018-avcam-9r-s3-band-v21-10bin-vpool-fptr-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -34496,6 +34520,9 @@
       "imaging-pipeline"
     ],
     "5017-avcam-9r-s3-band-v20-bkup-nzgraph-upgrades.md": [
+      "imaging-pipeline"
+    ],
+    "5018-avcam-9r-s3-band-v21-10bin-vpool-fptr-upgrades.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [

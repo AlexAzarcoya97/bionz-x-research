@@ -109,6 +109,7 @@ records = [
   "E5015",
   "E5016",
   "E5017",
+  "E5018",
   "E5004",
   "E5000",
   "E5001",
@@ -3602,3 +3603,12 @@ id = "C8101"
 entities = ["img.dfe-sgc0-syncseq"]
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), 0x637899bc(_, drive) is the DFE drive-mode header lookup (counterpart of ZV-E10 0x637a6e88): replayed for drive IDs 0..255 it returns exactly 13 header records (0x6452c680..0x6452d1c0; 239 IDs fall back to 0x6452c9dc) with no device access and no interception. Original-code replays show Ifmt_LnkSgc slot [3] 0x63783ca4 playing header +0x08 (unit 0) / +0x0c (unit 1), Img_imgSgc slot [3] 0x63784c9c playing +0x18, and Ofmt_Mwrap slot [3] playing +0x38 (id 0 sub 0) through 0x63789740 in table order; the +0x00 and +0x54 slot players are not verified."
 evidence = ["E8101", "E8100", "E4004"]
+
+[[claim]]
+id = "C5018"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Completing 10-binary 209/209 ORIL linkage (vmlinux.bin tmonitor_write/start/stop/dump + dmac.ko + dma330.ko) with .ko spinlock dirty-page rollback, separating osal_uipc.ko vpool (0x00300000) and k_osal_init (0x00400000) with inbound osal_snd_msg delivery (0x63b1ce9c -> rv == 1), adding VT_ITA_DEREF4 (0x63c15e4a: ldr r0, [r0, #4]; bx lr), 1,024-slot 4-KiB vtables, Pool #2 (0x644089e8), wide CamCore arenas, and single .rodata/.data Thumb function-pointer witnesses cold-verifies 47 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-5.jsonl (2,776 instructions, 236 conditional-branch edges across 174 runs, up to 484 instructions and 22 edges in 0x6394ca34, stub_hits == [])."
+evidence = ["E5018", "E5017", "E5016"]
+
+
