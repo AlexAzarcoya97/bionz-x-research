@@ -99,14 +99,20 @@ still-file types, not a path, so the mod does not interpret its layout.
   (`ready=0`); `/manifest` and `/file` skip it and `ws_queue_ack` advances the
   watermark past it.
 * A growth in an already queued file updates its size and re-arms the CRC.
-* `/ack` is idempotent; a size/CRC mismatch returns `409` and keeps the
-  watermark. The client acks only after `fsync` + atomic rename.
+* `/ack` is per file and idempotent; a size/CRC mismatch returns `409` and
+  records nothing. The client acks only after `fsync` + atomic rename. The
+  record is marked `done`; the watermark moves over the contiguous run of
+  `done` or superseded records from the bottom, so an out-of-order ack never
+  passes an older pending record, and an in-order client sees the cumulative
+  watermark of before. `/status` reports `ack_mode:"per_file"`,
+  `acked_ahead` and `ring_free`.
 * Each accepted `/ack` also sets the stem's bit in a 1,250-byte delivered
   bitmap (DCF stems 0..9999); so does a duplicate `/ack` of a record the
   watermark passed, when the ring still holds it and the size matches. OFF
   saves it to `/tmp_bt/wifisync/delivered.bin` (magic, FNV-1a key of the
   folder and the effective prefix, bitmap, CRC-32; 1,262 bytes). ON hands the
-  saved watermark, `acked_index` and the record to `ws_restore()`: with
+  saved highest acknowledged seq, the highest acknowledged stem (the legacy
+  `acked_index` floor) and the record to `ws_restore()`: with
   `folder=` a valid record replaces the `acked_index` high-water mark as the
   skip rule, so a photo is skipped only if the phone acknowledged that photo
   (B17); without `folder=` the "new photos only" floor still applies.
@@ -145,9 +151,9 @@ useful once the Phase 2.5 BLE wake exists; the phone currently has to retry, so
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 230/230 | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging | 249/249 (`8.2.5.7`) | `artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json` |
-| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, progress fields, `/preview`, cfg parsing, ack of a file still being written) | 135/135 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
+| Core assertions (x86-64) | 263/263 | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging | 282/282 (`8.2.5.7`) | `artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json` |
+| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, per-file ack, events, burst, OFF/ON, progress fields, `/preview`, cfg parsing, ack of a file still being written) | 147/147 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
 | Phase 0 contracts | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard tests | 8/8 | `tests/test_wifisync_scripts.py` |
 | Contract unittest | 6/6 | `tests/test_wifisync_contracts.py` |

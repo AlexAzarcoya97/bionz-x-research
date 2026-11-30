@@ -175,7 +175,8 @@ class WifiSyncAdapterSeqTest(unittest.TestCase):
         # be the head, or the seqs listed but not acked are handed out again.
         text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
         # (the third argument, worker or menu thread, comes from the atomic state.txt fix)
-        self.assertEqual(text.count("save_state(ws_seq_floor(&WS_STATE->srv), WS_STATE->srv.acked_index, "), 2)
+        # (the second argument became ws_saved_floor() with per-file acks)
+        self.assertEqual(text.count("save_state(ws_seq_floor(&WS_STATE->srv), "), 2)
         self.assertNotIn("save_state(WS_STATE->srv.q.ack,", text)
 
 
