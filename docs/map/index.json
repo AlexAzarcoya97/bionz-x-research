@@ -212,7 +212,8 @@
       "anchor": "a6400a-acquisition.md#body-ilce6400a",
       "active_claims": [
         "C01",
-        "C05"
+        "C05",
+        "C10"
       ],
       "inactive_claims": []
     },
@@ -2040,7 +2041,8 @@
       "active_claims": [
         "C07",
         "C08",
-        "C10"
+        "C10",
+        "C15"
       ],
       "inactive_claims": []
     },
@@ -5813,6 +5815,12 @@
         "id": "C03",
         "file": "0099-camera-menu-model-and-original-selection-execution.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0099-camera-menu-model-and-original-selection-execution.md"
       }
     ],
     "E0100": [
@@ -13337,7 +13345,23 @@
         "file": "0677-unicorn-sio-gpio-oracle.md"
       }
     ],
+    "E0679": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C10",
+        "file": "0679-ilce-6400a-mod-loader-v2-and-mods-port.md",
+        "status": "verified-offline"
+      }
+    ],
     "E0680": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C10",
+        "file": "0680-photonbin-6mp-and-mlv2-nested-submenus.md",
+        "status": "verified-offline"
+      },
       {
         "area": "mods",
         "kind": "claim",
@@ -13724,6 +13748,13 @@
       }
     ],
     "E0741": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C10",
+        "file": "0741-open-gate-32-mode10-smod-v2.md",
+        "status": "verified-offline"
+      },
       {
         "area": "imaging-pipeline",
         "kind": "claim",
@@ -23454,6 +23485,28 @@
         "status": "verified-offline"
       }
     ],
+    "E2764": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C10",
+        "file": "2764-ilce-6400a-e0679-identity-table-and-menu-touch-port-sites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C15",
+        "file": "2764-ilce-6400a-e0679-identity-table-and-menu-touch-port-sites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "2764-ilce-6400a-e0679-identity-table-and-menu-touch-port-sites.md"
+      }
+    ],
     "E2830": [
       {
         "area": "imaging-pipeline",
@@ -32123,6 +32176,10 @@
     ],
     "2751-libmpr-libobj-linked-internal-row-replay.md": [
       "l3-userspace"
+    ],
+    "2764-ilce-6400a-e0679-identity-table-and-menu-touch-port-sites.md": [
+      "a6400a-acquisition",
+      "menu-touch-ui"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
       "qemu-a6400"
