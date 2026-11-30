@@ -1,11 +1,11 @@
-# A6700 CP backup generation: block A can never yield the B-type record
+# E9233 - A6700 CP backup generation: block A can never yield the B-type record
 
 Date: 2026-11-30. Offline static analysis of the captured `Backup.bin` and
 `cpapp-b.bin`; no QEMU run, camera, USB, SD or host `/dev/mem` access was made for
-this record. Follows [E9218](../evidence/9218-a6700-cp-unit-config-stream-and-init1-progress.md),
-[E9219](../evidence/9219-a6700-cp-device-decode-and-backup-placement.md),
-[A6700_CP_RESOURCE_CONTRACT.md](A6700_CP_RESOURCE_CONTRACT.md) and
-[A6700_CP_LOADER_STAGE.md](A6700_CP_LOADER_STAGE.md). Labels: **[O]** observed in
+this record. Follows [E9218](9218-a6700-cp-unit-config-stream-and-init1-progress.md),
+[E9219](9219-a6700-cp-device-decode-and-backup-placement.md),
+[9231-a6700-cp-resource-contract.md](9231-a6700-cp-resource-contract.md) and
+[9230-a6700-cp-loader-stage.md](9230-a6700-cp-loader-stage.md). Labels: **[O]** observed in
 bytes, disassembly or a recorded measurement; **[I]** inference from [O];
 **[A]** assumption (a chosen input, not derived); **[U]** unknown.
 
@@ -279,7 +279,7 @@ movk w10,#0x4253`), then copies LBK record id **`0x510015`** (the first id of th
 `LBK_LIST` string at file `0x94B0`) from an off-volume table into its own BSS at
 `0xFE052A4C`. That is a different container (`BKSB`, not `BK4`), a different
 destination, and the table content is produced by a stage that is not on this
-volume ([U], unchanged from `A6700_CP_LOADER_STAGE.md` §4.1).
+volume ([U], unchanged from `9230-a6700-cp-loader-stage.md` §4.1).
 
 So: who places the `BK4` blocks at PA `0x04000000` on a real camera is still [U].
 The AArch32 mount only ever agrees to use "whatever is at `0x04000000`".
@@ -401,7 +401,7 @@ Acceptance (observer-free, one run per value):
 
 The last row is the check that the placement, not the slot, supplies the bytes;
 the second row is the check that the slot, not the placement, selects the record.
-[E9220](../evidence/9220-a6700-cp-next-device-boundary.md) already shows the
+[E9220](9220-a6700-cp-next-device-boundary.md) already shows the
 constructed init path reaching `tsk_init` entry `0x94` and idling with map B
 populated; the rows above add the block-selection dimension to that result.
 

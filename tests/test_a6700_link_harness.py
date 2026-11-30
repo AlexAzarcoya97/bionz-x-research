@@ -6,7 +6,7 @@ the test; every child process is a short-lived interpreter started and killed
 through the harness's own :class:`ProcessSet`; the dry-run path starts nothing.
 The live AP-only proof run with the fake peer is a preserved receipt under
 ``artifacts/a6700-boot/analysis/a6700-link-harness/``, not a test (see
-docs/a6700-cp/A6700_LINK_HARNESS.md).
+docs/evidence/9243-a6700-link-harness.md).
 """
 
 import dataclasses
@@ -324,7 +324,7 @@ class GeometryTests(unittest.TestCase):
 
     def test_every_recorded_slot_offset_is_accepted(self):
         # run-cp-link-5 publish #8 sits at slot 7 (offset 0x400: the measured
-        # non-linear slot arithmetic of A6700_LINK_PROTOCOL.md 5.2).
+        # non-linear slot arithmetic of 9242-a6700-link-protocol.md 5.2).
         geo = h.validate_publish_geometry([(0x3F82400, 32), (0x3F82004, 4),
                                            (0x3F83CE8, 4)])
         self.assertTrue(geo["ok"], geo["failures"])

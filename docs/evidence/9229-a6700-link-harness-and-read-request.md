@@ -5,10 +5,10 @@ camera, USB, SD or host `/dev/mem` access. Every QEMU run below is
 observer-free (no gdbstub, no monitor, no stepping; E9211 rule). Follows
 [E9225](9225-a6700-cp-link-ap-loopback.md), whose AP-side `cp-link` endpoint
 this harness drives; the wire contract is
-[../A6700_LINK_PROTOCOL.md](../a6700-cp/A6700_LINK_PROTOCOL.md), the endpoint contract
-is [../A6700_CP_LINK_AP.md](../a6700-cp/A6700_CP_LINK_AP.md), and the harness usage
+[9242-a6700-link-protocol.md](9242-a6700-link-protocol.md), the endpoint contract
+is [9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md), and the harness usage
 document (written by the same work) is
-[../A6700_LINK_HARNESS.md](../a6700-cp/A6700_LINK_HARNESS.md). Labels: **[O]**
+[9243-a6700-link-harness.md](9243-a6700-link-harness.md). Labels: **[O]**
 observed in bytes, machine source, guest memory or a recorded model/peer/harness
 log; **[I]** inference from [O] facts; **[A]** a chosen value; **[U]** unknown.
 
@@ -23,7 +23,7 @@ CP side of the link is still absent and this record does not change that.
 | --- | --- |
 | `tools/research/a6700_link_harness.py` (new, the harness) | SHA-256 `1417d6e1c4f08c126ecb287075302c09e4538dd77b97721fc6c10b8d5084f560` |
 | `tests/test_a6700_link_harness.py` (new, 37 offline tests) | SHA-256 `9ef5913cc7afc2dd22abd33cacc4fa2e7087d5f43815d51d93378657742cb7c7` |
-| `docs/a6700-cp/A6700_LINK_HARNESS.md` (new, usage/topology/receipts) | SHA-256 `005883e92d55e22177f067f78c3d67b75e1ddb9d2ad1050ac67e6d10568305b7` |
+| `docs/evidence/9243-a6700-link-harness.md` (new, usage/topology/receipts) | SHA-256 `005883e92d55e22177f067f78c3d67b75e1ddb9d2ad1050ac67e6d10568305b7` |
 | `tools/research/a6700_link.py` (read-only input; the protocol Peer) | SHA-256 `1b7b6deb4f8298e275fcecc9de2e45dcd7ef6be4c66d26624a353ec3b1a7a2d3` (the revision E9225 7.1 calls the current extension; unchanged by this work) |
 | `tools/research/a6700_run.py` (read-only input; AP start path) | SHA-256 `d6329d5c888472713a3fc5cdd450bdf40c78f6c3b489905885e4b582599bab6c` (unchanged since E9225) |
 | Fake peer `artifacts/a6700-boot/analysis/a6700-link/peer.py` (**at run time**) | SHA-256 `aaa55a814d798e39c83cdace85c08ddacbe44f14f11badf63cebc3121d02673f`, pinned per run in each `harness.json` (`inputs.peer_script_sha256`). This is a **later revision than E9225's** (`015ca892…`): its own workstream extended it to publish one CP->AP message and to serve only the matching bank-B pull. By the time this record was written the working tree had moved again (`6f7e86cc…`, the `a6700-link-badread` probes); the harness records the hash per run for exactly this reason. **[O]** |
@@ -34,7 +34,7 @@ CP side of the link is still absent and this record does not change that.
 Run times (local): `run-ap-fail-1` 02:33:20 (10.7 s), `run-ap-fake-1` 02:33:35
 (35.6 s), `run-ap-protocol-1` 02:34:11 (35.6 s). All three used the harness
 SHA `1417d6e1…` above. Reproduction: the exact commands are section 3/4/5
-here and [../A6700_LINK_HARNESS.md](../a6700-cp/A6700_LINK_HARNESS.md) 8; each run
+here and [9243-a6700-link-harness.md](9243-a6700-link-harness.md) 8; each run
 needs a fresh harness directory (existing directories are refused).
 
 ## 2. What the harness is
@@ -131,7 +131,7 @@ Runner: QEMU `timeout after 35.0 s (killed)`, last UART `11.863876`, gate
 | --- | --- |
 | Handshake | AP HELLO role `AP`, max payload 4096 received first (the C endpoint sends on chardev open); CP HELLO sent; link open |
 | Frames | 27 received (1 HELLO + 26 WRITE), **every one sequence-validated by the reference `Peer` state machine** (`expected == received`, terminal on any violation); 3 sent (HELLO, ack WRITE, BELL); no session error; clean close at a frame boundary at the QEMU kill |
-| First WRITE | **byte-identical to the golden 112-byte frame** of E9225 4.1 / A6700_CP_LINK_AP.md 5.5 (`matches_golden: true`; re-encoded with the module's codec and compared): parts `0x3f82020/32, 0x3f82004/4, 0x3f83ce8/4`, descriptor `payload_pa 0x4081FF8C0, len 0x60, dst 0x92A208FC, src 0xA5A5A5A5, status 1, waiter 0`, sequence 1 |
+| First WRITE | **byte-identical to the golden 112-byte frame** of E9225 4.1 / 9241-a6700-cp-link-ap.md 5.5 (`matches_golden: true`; re-encoded with the module's codec and compared): parts `0x3f82020/32, 0x3f82004/4, 0x3f83ce8/4`, descriptor `payload_pa 0x4081FF8C0, len 0x60, dst 0x92A208FC, src 0xA5A5A5A5, status 1, waiter 0`, sequence 1 |
 | Ack + bell | the session's ack (`0x403f80020/32` descriptor echo with `+0x14` zeroed, `0x403f80004/4 = 1`, `0x403f81ce8/4 = 1`) was applied by the AP (`WRITE #1 space AP parts 3: [PA 0x403f80020 len 32] …`), and one `BELL ch 0 … (bell 1)` raised P17.4 |
 | `model.log` | 16 publishes recorded, 1 applied, 1 bell, 0 errors; 0 `PCIeDMAC transfer fail` |
 | READ_REQ | none received (`read_reqs_received 0`); the session never answers one - serving reads needs a CP-side model, and fabricating one would hide the missing endpoint. **[A]** fail-closed choice |
@@ -193,7 +193,7 @@ Closes, with receipts:
 
 1. **E9225 8.1 (limit 1)** - the Python `Peer` is now proven against the C
    endpoint end to end (`run-ap-protocol-1`, section 4).
-2. **E9225 8.2 and A6700_CP_LINK_AP.md 6 item 2** - a bank-B pull is exercised
+2. **E9225 8.2 and 9241-a6700-cp-link-ap.md 6 item 2** - a bank-B pull is exercised
    end to end in QEMU: issue, `READ_REQ`, matching `READ_RESP`, bytes in AP
    DRAM, done bit latched (`run-ap-fake-1`, section 3). The enabling peer.py
    revision is another workstream's; this record proves the exchange, not
@@ -263,7 +263,7 @@ Still open (unchanged from E9225):
 ## 10. Files
 
 Added by this work: `tools/research/a6700_link_harness.py`,
-`tests/test_a6700_link_harness.py`, `docs/a6700-cp/A6700_LINK_HARNESS.md`,
+`tests/test_a6700_link_harness.py`, `docs/evidence/9243-a6700-link-harness.md`,
 `docs/evidence/9229-a6700-link-harness-and-read-request.md` (this record),
 and the git-ignored receipts under
 `artifacts/a6700-boot/analysis/a6700-link-harness/` (`run-ap-fake-1`,

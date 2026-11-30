@@ -1,18 +1,18 @@
-# A6700 AP <-> CP link protocol (stage 1 + AP-backend extension)
+# E9242 - A6700 AP <-> CP link protocol (stage 1 + AP-backend extension)
 
 Date: 2026-11-30. Host-side design document for the ILCE-6700 (`sony-a6700`)
 co-processor link layer. **No QEMU run, no camera, USB, SD or `/dev/mem` access was made
 for this document.** It describes the wire format implemented in
 [tools/research/a6700_link.py](../../tools/research/a6700_link.py) and exercised by
 [tests/test_a6700_link.py](../../tests/test_a6700_link.py), and the ring/doorbell/interrupt
-constants it carries are taken from [A6700_CP_AP_LINK.md](A6700_CP_AP_LINK.md), which cites
-[E9217](../evidence/9217-a6700-cp-standalone-boot-and-unit-config-boundary.md),
-[E9218](../evidence/9218-a6700-cp-unit-config-stream-and-init1-progress.md) and the AP-side
-[E9214](../evidence/9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md),
-[E9215](../evidence/9215-a6700-cp-peer-transport-and-upm-acks.md),
-[E9216](../evidence/9216-a6700-cp-reply-chain-first-draw-and-framebuffer-capture.md).
+constants it carries are taken from [9240-a6700-cp-ap-link.md](9240-a6700-cp-ap-link.md), which cites
+[E9217](9217-a6700-cp-standalone-boot-and-unit-config-boundary.md),
+[E9218](9218-a6700-cp-unit-config-stream-and-init1-progress.md) and the AP-side
+[E9214](9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md),
+[E9215](9215-a6700-cp-peer-transport-and-upm-acks.md),
+[E9216](9216-a6700-cp-reply-chain-first-draw-and-framebuffer-capture.md).
 
-Status against the AP endpoint: [A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) owns the AP
+Status against the AP endpoint: [9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) owns the AP
 side (`cp-link=<chardev>` in `emulators/qemu-a6700/hw/arm/sony-a6700.c`). This document and
 the module now carry its additive extension - `WRITE` (0x30), `READ_REQ` (0x31),
 `READ_RESP` (0x32), and `BELL` as the AP-side name for the v1 `DOORBELL` (0x20) - with
@@ -118,7 +118,7 @@ Rules that make the stream self-checking:
 | `READ_REQ` | 0x31 | 24 | AP -> CP | ask for peer bytes, answer is late |
 | `READ_RESP` | 0x32 | 8+len | CP -> AP | the pull's answer |
 
-The 0x30..0x32 types are the AP endpoint's extension ([A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) 3);
+The 0x30..0x32 types are the AP endpoint's extension ([9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) 3);
 they are additive and share the stage-1 header, sequence and bounds. `BELL` is not a new
 type: it is the C endpoint's name for the v1 doorbell body at 0x20. An unknown type byte
 still closes the link rather than being skipped: skipping would hide a missing capability.
@@ -211,7 +211,7 @@ event.
 
 The AP endpoint calls the same body `BELL` and validates `kind` 1/2, `level` 0/1 and a
 zero reserved byte; the frame is an event, never replayed as a level, because the AP-side
-ring-back is the same toggle ([A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) 3.4).
+ring-back is the same toggle ([9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) 3.4).
 The module exposes both names: `FrameType.BELL is FrameType.DOORBELL` and
 `BELL is Doorbell`.
 
@@ -246,7 +246,7 @@ The frame is **atomic**: every part is validated before any is applied, so a mul
 write is all-or-nothing. The AP's bank-A publish is exactly one `WRITE` with
 `space=CP_RING` and three parts - `slot(index) 32 B`, `tail 4 B`, `flag 4 B` - which is
 why a descriptor can never be visible without its tail and flag ([O], run-cp-link-5;
-[A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) 3.3).
+[9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) 3.3).
 
 ### 3.10 `READ_REQ` (24 bytes)
 
@@ -343,7 +343,7 @@ A `WRITE`/`READ_REQ` names an address space, never a side:
 | 1 | `AP` | AP physical address; writes only into the four AP ring pages | `Side.AP` |
 | 2 | `CP_POOL` | CP payload pool `0x6_0000_0000 + q*0x40_0000` | none |
 
-[A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) 2 owns the values and the AP-side routing;
+[9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) 2 owns the values and the AP-side routing;
 `space_of_side()`/`side_of_space()` map the two ring-page values and refuse `CP_POOL` as a
 page. The CP-local page is what a peer's `space=CP_RING` address resolves to; the AP
 mirror is `pa + 0x4_00000000` and belongs to the DMA model, not to this protocol.
@@ -505,7 +505,7 @@ separate helpers.
 ### 8.4 Direction policy of the implemented AP endpoint
 
 The codec is symmetric; the AP endpoint's policy is not, and a transport that reuses it
-must reuse these rules ([A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) 3.4/4):
+must reuse these rules ([9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) 3.4/4):
 
 - **Inbound `WRITE`** must name `space=AP` and every part must pass the AP-page
   allow-list (a 32-byte descriptor at a real slot offset, or a 4-byte LOW/HIGH tail or
@@ -569,7 +569,7 @@ must reuse these rules ([A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) 3.4/4):
 - The 200-byte printable-ASCII bound on ERROR messages.
 - The `WRITE` (0x30), `READ_REQ` (0x31) and `READ_RESP` (0x32) type numbers and bodies,
   and the name `BELL` for the 0x20 body. They are the AP endpoint's encoding, chosen in
-  [A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) 3 and implemented in `sony-a6700.c`; the
+  [9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) 3 and implemented in `sony-a6700.c`; the
   firmware does not define a serial frame format that these could be read from.
 
 **[U] unknown, and therefore not modelled**
@@ -658,8 +658,8 @@ code as a result of the INTID 290 edge - not by the peer.
 | --- | --- |
 | `tools/research/a6700_link.py` | wire codec, ring geometry, descriptor, maps, `Peer` |
 | `tests/test_a6700_link.py` | codec, malformed frames, sequences, geometry, maps, loopbacks (65 tests) |
-| `docs/a6700-cp/A6700_LINK_PROTOCOL.md` | this document |
-| [A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) | AP-side owner: `cp-link` property, C endpoint, receipts |
+| `docs/evidence/9242-a6700-link-protocol.md` | this document |
+| [9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) | AP-side owner: `cp-link` property, C endpoint, receipts |
 | `tests/test_a6700_link_backend.py` | independent C-side codec + golden-frame check (12 tests) |
 
 ```
@@ -668,13 +668,13 @@ python3 -m unittest tests.test_a6700_link_backend -q    # 12 tests
 ```
 
 The Python suite decodes the captured 112-byte first `WRITE` and re-encodes it byte for
-byte, so a drift between the C encoder, [A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) and
+byte, so a drift between the C encoder, [9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) and
 this codec fails here.
 
 Limits: the link is host-only. A frame that this protocol refuses is not proof that the
 firmware would refuse it, and an accepted frame is not proof that the CP or AP guest code
 acts on it. `READ_REQ`/`READ_RESP` is unit-tested at the frame level and in the Python
 loopback; no QEMU run has yet exercised a bank-B pull end to end
-([A6700_CP_LINK_AP.md](A6700_CP_LINK_AP.md) 6.2). The next boundaries are the payload DMA
+([9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md) 6.2). The next boundaries are the payload DMA
 (bank A/B list contents, E9215 3.4), the DMAC register file beyond the decoded subset, and
 the physical pin/interrupt wiring (section 9).

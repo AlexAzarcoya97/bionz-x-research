@@ -70,6 +70,16 @@ routines and `USER_TSK_INIT2`'s `tsk_init` calls `0x0010..0x0094`. The stock-Bac
 control leaves the registry/cfg zero. The frontier is now the same `pbl_adc`
 entry-0x94 wait (`0xBD8FB8`/`0x571AEC`), and the AP-CP link is still unconnected.
 
+## ILCE-6700 CP technical reports as numbered evidence (E9230-E9244)
+
+The 15 CP technical reports are now numbered evidence records E9230-E9244 under
+[docs/evidence/](evidence/) (loader stage, resource/unit-config, backup generation,
+stream-link/ADC/PL330/AIF, wait map, DMAC, AP link, protocol and harness, loader exec).
+[E9244](evidence/9244-a6700-cp-loader-exec.md) is the loader-exec contract and the current
+latest record; the navigation index remains
+[docs/a6700-cp/README.md](a6700-cp/README.md). The numbered run receipts E9218-E9229 stay
+separate; this move does not change any claim or test result.
+
 ## ILCE-6700 CP pbl_adc wait and PL330 frontier (2026-11-30 / E9224)
 
 [E9224](evidence/9224-a6700-cp-adc-wait.md) resolves the entry-0x94 plateau: the
@@ -103,7 +113,7 @@ the port table `0x00D345D8`. The opt-in `cp-aif-window=on` maps exactly `0xF3411
 plain storage; after the pass `+0x8 = 0x00111100` (ports 16/30/32/6), the boottime ring is
 byte-identical to E9227 (87 records through `tsk_init end`), and the fail-closed stop
 moves to `0xF3511008` at the same PC. `0xF3480000` is a separate 64 KiB line/timing-like
-group; `docs/a6700-cp/A6700_CP_DISPLAY_AUDIO.md` lists the AIF/AIC port network and that group.
+group; `docs/evidence/9237-a6700-cp-display-audio.md` lists the AIF/AIC port network and that group.
 The default no-timer path is not reproducible on this host (cp-run-122 enters the
 exception monitor between `0x0030` and `0x0094` with no UNMAPPED); all timer-IRQ runs are
 stable.

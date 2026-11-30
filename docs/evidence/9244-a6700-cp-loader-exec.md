@@ -1,11 +1,11 @@
-# A6700 CP loader-exec stage: opt-in AArch64 mode, declared fixtures and the observer-free run to the eret
+# E9244 - A6700 CP loader-exec stage: opt-in AArch64 mode, declared fixtures and the observer-free run to the eret
 
 Date: 2026-11-30. Offline QEMU 10.0.0 (`sony-a6700-cp`) only: no camera, USB, SD
 or host `/dev/mem` access. Follows
-[A6700_CP_LOADER_STAGE.md](A6700_CP_LOADER_STAGE.md) §2-§7 (container bases, the
+[9230-a6700-cp-loader-stage.md](9230-a6700-cp-loader-stage.md) §2-§7 (container bases, the
 `0xFE040050` record shapes and the `eret` hand-off) and
-[E9218](../evidence/9218-a6700-cp-unit-config-stream-and-init1-progress.md) /
-[E9219](../evidence/9219-a6700-cp-device-decode-and-backup-placement.md). Labels:
+[E9218](9218-a6700-cp-unit-config-stream-and-init1-progress.md) /
+[E9219](9219-a6700-cp-device-decode-and-backup-placement.md). Labels:
 **[O]** observed in bytes, disassembly, machine source or a recorded guest
 measurement; **[I]** inference; **[A]** assumption (a chosen value, not derived);
 **[U]** unknown.
@@ -111,7 +111,7 @@ EL3 would add an unmeasured contract [A].
 The loader reads a six-entry record table at `0xFE040050` (`FUN_005470(i)` →
 `u32[0xFE040050 + (i-1)*0x40]`, `FUN_0054B4()` → `u32[0xFE040110]`). The stage
 that produces those records is not on the CP volume
-([A6700_CP_LOADER_STAGE.md](A6700_CP_LOADER_STAGE.md) §4.1), so the first run
+([9230-a6700-cp-loader-stage.md](9230-a6700-cp-loader-stage.md) §4.1), so the first run
 declares them:
 
 | PA | bytes | content | grade |
@@ -601,7 +601,7 @@ A separate correction landed in the same file: the `pbl_adc` channel-1 page is
 `0xF1040000 + (ch << 12) + off` (`0xBD8A78: lsls r0,r0,#0xc`), the ch1 helpers
 `0x56E708`/`0x56EB78` use `0xF1041048`/`0xF1041000`, and no `0xF1050xxx`
 reference exists in `cpapp-b.bin`
-([A6700_CP_STREAM_LINK.md](A6700_CP_STREAM_LINK.md) §1/§4.1). The machine now maps
+([9234-a6700-cp-stream-link.md](9234-a6700-cp-stream-link.md) §1/§4.1). The machine now maps
 `cp-adc1` at `0xF1041000`, 4 KiB, contiguous below the PBL timer at `0xF1042000`;
 `cp-adc0` (`0xF1040000`) and `cp-hs` (`0xF4800000`) are unchanged. The test that
 pins the window list asserts the new base and that `0xF1050000` no longer appears.
@@ -685,7 +685,7 @@ still pass, so the default Cortex-A15 path is not regressed.
   `tsk_init call 0x0094` — the `pbl_adc` init that is the AArch32 frontier
   (`cp-run-042`/`cp-run-065`). The frontier is cpapp's ADC wait, not the loader.
   The stream-link/ADC details are unchanged from
-  [A6700_CP_STREAM_LINK.md](A6700_CP_STREAM_LINK.md).
+  [9234-a6700-cp-stream-link.md](9234-a6700-cp-stream-link.md).
 * **Two and three cores are untested.** The barrier has four slots; only 1 and 4
   were run. With one core cpapp parks at step 1 (§7.1); whether cpapp tolerates
   two or three cores is [U].

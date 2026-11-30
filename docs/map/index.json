@@ -83,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-30",
-      "evidence_span": "E9201-E9202, E9205-E9227"
+      "evidence_span": "E9201-E9202, E9205-E9244"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -29805,6 +29805,51 @@
       "qemu-a6700"
     ],
     "9229-a6700-link-harness-and-read-request.md": [
+      "qemu-a6700"
+    ],
+    "9230-a6700-cp-loader-stage.md": [
+      "qemu-a6700"
+    ],
+    "9231-a6700-cp-resource-contract.md": [
+      "qemu-a6700"
+    ],
+    "9232-a6700-cp-unit-config.md": [
+      "qemu-a6700"
+    ],
+    "9233-a6700-cp-backup-generation.md": [
+      "qemu-a6700"
+    ],
+    "9234-a6700-cp-stream-link.md": [
+      "qemu-a6700"
+    ],
+    "9235-a6700-cp-adc.md": [
+      "qemu-a6700"
+    ],
+    "9236-a6700-cp-pl330.md": [
+      "qemu-a6700"
+    ],
+    "9237-a6700-cp-display-audio.md": [
+      "qemu-a6700"
+    ],
+    "9238-a6700-cp-wait-map.md": [
+      "qemu-a6700"
+    ],
+    "9239-a6700-cp-dmac.md": [
+      "qemu-a6700"
+    ],
+    "9240-a6700-cp-ap-link.md": [
+      "qemu-a6700"
+    ],
+    "9241-a6700-cp-link-ap.md": [
+      "qemu-a6700"
+    ],
+    "9242-a6700-link-protocol.md": [
+      "qemu-a6700"
+    ],
+    "9243-a6700-link-harness.md": [
+      "qemu-a6700"
+    ],
+    "9244-a6700-cp-loader-exec.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [

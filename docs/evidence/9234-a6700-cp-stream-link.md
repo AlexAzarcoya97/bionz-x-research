@@ -1,10 +1,10 @@
-# A6700 CP stream-link (`0xF480`/`0xF483`-`0xF485`/`0xF493`) and `pbl_adc` (`0xF1040000`/`0xF1041000`) static contract
+# E9234 - A6700 CP stream-link (`0xF480`/`0xF483`-`0xF485`/`0xF493`) and `pbl_adc` (`0xF1040000`/`0xF1041000`) static contract
 
 Date: 2026-11-30. Offline static analysis of `cpapp-b.bin` and the captured `Backup.bin`
 only. **No QEMU run, no camera, USB, SD or `/dev/mem` access was made for this
 document.** All runtime numbers below are quoted from the preserved receipts of
-[E9218](../evidence/9218-a6700-cp-unit-config-stream-and-init1-progress.md) and
-[E9219](../evidence/9219-a6700-cp-device-decode-and-backup-placement.md); they were re-read
+[E9218](9218-a6700-cp-unit-config-stream-and-init1-progress.md) and
+[E9219](9219-a6700-cp-device-decode-and-backup-placement.md); they were re-read
 from the run directories, not re-run. Labels: **[O]** observed in bytes, disassembly,
 decompilation or a recorded guest measurement; **[I]** inference from [O] facts; **[A]**
 assumption (a chosen value, not derived); **[U]** unknown.

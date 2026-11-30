@@ -3,7 +3,7 @@
 Date: 2026-11-30. Offline QEMU 10.0.0 `sony-a6700-cp` only: no camera, USB, SD or host
 `/dev/mem` access. Follows [E9221](9221-a6700-cp-init2-boot-stage.md) and
 [E9223](9223-a6700-cp-loader-multicore-step-barrier.md). The static decode is also
-written up in [../A6700_CP_ADC.md](../a6700-cp/A6700_CP_ADC.md). Labels: **[O]** observed in
+written up in [9235-a6700-cp-adc.md](9235-a6700-cp-adc.md). Labels: **[O]** observed in
 bytes, disassembly, machine source or a recorded guest measurement; **[I]** inference;
 **[A]** assumption (a chosen value, not derived); **[U]** unknown.
 

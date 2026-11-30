@@ -31,7 +31,7 @@ Commands::
   python -m tools.research.cp_volume mount     <Backup.bin> [--slot a|b]
   python -m tools.research.cp_volume slot      <Backup.bin> {a|b} [--out PATH]
 
-Evidence: docs/A6700_CP_BACKUP_GENERATION.md, E9218, E9219.
+Evidence: docs/evidence/9233-a6700-cp-backup-generation.md, E9218, E9219.
 """
 from __future__ import annotations
 
@@ -190,7 +190,7 @@ class PlacementRecord:
     ``address``/``limit`` are the two 64-bit ``space:offset`` values; for
     ``\\DmmCfg.bin`` that is ``0x00000008_09A08E00``..``0x00000008_09A21DFF``.
     ``field10`` and the trailing byte at +0x17 are per-record values with unknown
-    meaning ([U] in docs/A6700_CP_BACKUP_GENERATION.md).
+    meaning ([U] in docs/evidence/9233-a6700-cp-backup-generation.md).
     """
 
     index: int

@@ -312,7 +312,7 @@ use `-processor AARCH64:LE:64:v8A -loader BinaryLoader`; never import these file
 
 Tracked:
 
-- Evidence records `E9200`-`E9229` in [evidence/](evidence/) and the
+- Evidence records `E9200`-`E9244` in [evidence/](evidence/) and the
   [qemu-a6700 map page](map/qemu-a6700.md).
 - The CP contracts and handoff live in [a6700-cp/README.md](a6700-cp/README.md) and
   [a6700-cp/NEXT_SESSION.md](a6700-cp/NEXT_SESSION.md).

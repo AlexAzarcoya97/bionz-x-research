@@ -1,7 +1,7 @@
 """Tests for the a6700 cp-link chardev frame format and its runner plumbing.
 
 Offline only: no QEMU, camera, USB, SD or /dev/mem.  The codec below is an
-independent implementation of docs/a6700-cp/A6700_CP_LINK_AP.md so a change to the C
+independent implementation of docs/evidence/9241-a6700-cp-link-ap.md so a change to the C
 encoder that keeps the docs but drifts from the documented bytes fails here.
 The first golden frame is the AP bank-A publish captured by the fake peer in
 ``artifacts/a6700-boot/analysis/run-cp-link-5`` (E9225 5.5; byte-identical in

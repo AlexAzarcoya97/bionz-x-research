@@ -221,27 +221,26 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9229",
-        path="docs/evidence/9229-a6700-link-harness-and-read-request.md",
+        evidence_id="E9244",
+        path="docs/evidence/9244-a6700-cp-loader-exec.md",
         date="2026-11-30",
-        title="ILCE-6700 CP: co-sim harness closes the bank-B READ_REQ/READ_RESP path end-to-end",
+        title="ILCE-6700 CP loader-exec: AArch64 EL3 mode, four-core release and the observer-free eret into cpapp",
         demonstrated=(
-            "The co-simulation harness runs the AP machine with cp-link and a fake or protocol peer. The reference "
-            "a6700_link.Peer is sequence-validated against the C endpoint (27 frames, first publish byte-identical "
-            "to the golden 112-byte WRITE, ack applied, BELL raises P17.4), and the bank-B path completes end-to-end "
-            "(READ_REQ id 1 space 2 PA 0x600000000 len 8 -> READ_RESP id 1 status 0 -> AP DRAM 0x4081fd140 len 8; "
-            "bank B done bit 0; reads_served 1). The fail-closed cp-stub=off run is refused by QEMU, kills its peer "
-            "(-9), removes the socket and still writes the receipt and exits 1. 37 harness tests; run-ap-fake-1 "
-            "(10/10) and run-ap-protocol-1 (11/11). This closes E9225 §8.1/§8.2 and A6700_CP_LINK_AP §6 item 2."
+            "The opt-in cp-loader-exec mode starts loader_spi.bin at 0xFE049000 in AArch64 EL3, passes the two "
+            "plain PCIe controller pages and the declared STBY/JUMP handshake cell, and erets to AArch32 EL1 at "
+            "0x108000 (E9222). All four cores use the loader's mailbox release; cpapp's 0x607930 boot-step barrier "
+            "reaches 5,5,5,5 / stage 0x0D, and with the constructed map-B Backup/DmmCfg input the run reaches "
+            "registry 0x025B6A68 and completes tsk_init (E9223). The technical report consolidates the EL3/EL2 "
+            "setup, the loader fixtures and the multi-core contract; the AP-CP link and the AIF/AIC frontier are "
+            "documented separately (E9225-E9229, E9240-E9244)."
         ),
         boundary=(
-            "The CP-side link endpoint is still absent, so --side cp|both fails closed at F17. The model.log lags "
-            "the wire (~0.5 s poll + SIGKILL), peer.py and the AP machine source move between workstreams (each "
-            "receipt pins per-run hashes), guest-side consumption has no pmemsave proof, and the 61-slot/steady-"
-            "state ack and non-blocking chardev backpressure remain open. No camera, USB, SD or /dev/mem access "
-            "was made."
+            "The record is a technical contract around declared [A] fixtures (record table, BKSB, STBY/JUMP, PCIe "
+            "pages) and the constructed map-B Backup/DmmCfg input; the stock volume block 0 still aborts at "
+            "0xC0135E. The CP-side link endpoint, the AIF/AIC/display path and a visible UI frame remain open; "
+            "secure AArch32 EL1 and GIC security are unmodelled. No camera, USB, SD or /dev/mem access was made."
         ),
-        tier="OFFLINE QEMU (AP MACHINE + CO-SIM HARNESS)",
+        tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(

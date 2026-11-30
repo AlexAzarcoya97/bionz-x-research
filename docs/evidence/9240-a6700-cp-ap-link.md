@@ -1,22 +1,22 @@
-# A6700 CP-side AP-link contract (PCIe DMAC, rings, UIPC ids, peer model)
+# E9240 - A6700 CP-side AP-link contract (PCIe DMAC, rings, UIPC ids, peer model)
 
 Date: 2026-11-30. Offline static analysis of `cpapp-b.bin` only. **No QEMU run, no
 camera, USB, SD or host `/dev/mem` access was made for this document.** Every runtime
-number quoted is a preserved receipt of [E9217](../evidence/9217-a6700-cp-standalone-boot-and-unit-config-boundary.md)
-or [E9218](../evidence/9218-a6700-cp-unit-config-stream-and-init1-progress.md) and is
+number quoted is a preserved receipt of [E9217](9217-a6700-cp-standalone-boot-and-unit-config-boundary.md)
+or [E9218](9218-a6700-cp-unit-config-stream-and-init1-progress.md) and is
 marked with its record. Labels: **[O]** read directly in instruction bytes, data words
 or a recorded guest measurement; **[I]** inference from [O] facts; **[A]** assumption (a
 chosen value, not derived); **[U]** unknown.
 
 Purpose: define what a CP-side model of the AP link must contain so that the *stock*
 `cpapp-b.bin` can receive, answer and publish across the link, and so that the AP
-side (`pcie-if.ko`, [E9214](../evidence/9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md),
-[E9215](../evidence/9215-a6700-cp-peer-transport-and-upm-acks.md),
-[E9216](../evidence/9216-a6700-cp-reply-chain-first-draw-and-framebuffer-capture.md))
+side (`pcie-if.ko`, [E9214](9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md),
+[E9215](9215-a6700-cp-peer-transport-and-upm-acks.md),
+[E9216](9216-a6700-cp-reply-chain-first-draw-and-framebuffer-capture.md))
 sees the words it already validates. It replaces no record: the AP-side contract stays
 in E9214/E9215/E9216, the device windows and the loader in E9217/E9218/E9219, the
-stream-link/ADC pages in [A6700_CP_STREAM_LINK.md](A6700_CP_STREAM_LINK.md), and the
-init-task/device wait inventory in [A6700_CP_WAIT_MAP.md](A6700_CP_WAIT_MAP.md)
+stream-link/ADC pages in [9234-a6700-cp-stream-link.md](9234-a6700-cp-stream-link.md), and the
+init-task/device wait inventory in [9238-a6700-cp-wait-map.md](9238-a6700-cp-wait-map.md)
 (that map answers "what is the CP waiting on"; this document answers "what must the
 peer provide for the *link* to work").
 
@@ -145,7 +145,7 @@ words, entry = `{intno, 0, handler|1, attr, prio, pid, affinity}`) holds:
 | `0xE8C26C` | `0x121` = **289** | `0xBD2349` -> `0xBD2348` | `2` = **edge** | `1` / `1` | `pcie_rc_int_hi` (`0x55F3D8`) | `bl 0xBD27D2(1)`, tail `b 0x5606AC(1)` |
 | `0xE8C288` | `0x193` = **403** | `0x560D11` -> `0x560D10` | `0` = **level** | `1` / `1` | (no string) | §1.2 |
 
-(The addresses above are the `intno` word of each record; `[A6700_CP_WAIT_MAP.md](A6700_CP_WAIT_MAP.md)`
+(The addresses above are the `intno` word of each record; `[9238-a6700-cp-wait-map.md](9238-a6700-cp-wait-map.md)`
 §6 quotes `0xE8C244` / `0xE8C260` / `0xE8C288` for the same three records — those are
 0x0C before the `intno` word for the first two, so anchor any cross-check on the `intno`
 word at `0xE8C250` / `0xE8C26C`.)
