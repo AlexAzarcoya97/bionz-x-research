@@ -633,7 +633,8 @@
         "C1249",
         "C1251",
         "C8501",
-        "C8502"
+        "C8502",
+        "C8505"
       ],
       "inactive_claims": [
         "R01",
@@ -27412,6 +27413,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8505": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8505",
+        "file": "8505-libobj-o2c-stillpool.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -35192,6 +35202,9 @@
       "l3-userspace"
     ],
     "8502-libobj-o2e-audio-factories.md": [
+      "l3-userspace"
+    ],
+    "8505-libobj-o2c-stillpool.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
