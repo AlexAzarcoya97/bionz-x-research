@@ -103,16 +103,14 @@ class OfflineS2E5BinaryClosureTests(unittest.TestCase):
         dashboard.validate(shards, dashboard.load_denominators(map_dir))
         s2e = shards["2E"]
         tags = {t["tag"]: t["state"] for t in s2e["items"]["tags"]}
-        for spec_tag in ("AIP", "EVF", "PNL", "PNLEVF", "SYSND", "SndRMC"):
+        for spec_tag in ("AIP", "AVIO", "EVF", "PNL", "PNLEVF", "SYSND", "SYSV", "SndINF", "SndRMC", "Sysv"):
             self.assertEqual(tags[spec_tag], "SPEC_READY", spec_tag)
-        for dec_tag in ("AVIO", "SYSV", "SndINF", "Sysv"):
-            self.assertEqual(tags[dec_tag], "DECOMPILED", dec_tag)
         fn_counts = s2e["functions"]
         self.assertEqual(fn_counts["total"], 50)
         self.assertEqual(fn_counts["unmapped"], 0)
         self.assertEqual(fn_counts["located"], 0)
-        self.assertEqual(fn_counts["spec_ready"], 47)
-        self.assertEqual(fn_counts["decompiled"], 3)
+        self.assertEqual(fn_counts["spec_ready"], 50)
+        self.assertEqual(fn_counts["decompiled"], 0)
 
     @unittest.skipUnless(HAVE_RUNTIME, "Unicorn not installed")
     def test_synthetic_aip_seq_wrap_counter_in_unicorn(self) -> None:

@@ -233,6 +233,7 @@ records = [
   "E6005",
   "E6006",
   "E6007",
+  "E6009",
   "E0761",
   "E0763",
   "E0762",
@@ -5712,3 +5713,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 2 of Linked Scale Engine v2 partial-branch DECOMPILED contracts records 2,250 disjoint shard-9R functions (0x635c6c58..0x63dca43e) in docs/avcam-map/linked-decompiled-functions-2.jsonl with full local CFG/field/callee decode and 76,958 / 141,994 local instructions executed across 25,285 clean runs (combined DECOMPILED ledgers: 4,500 rows)."
 evidence = ["E7024", "E7023", "E7020"]
+
+[[claim]]
+id = "C6009"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "5-binary linked Unicorn 2.1.4 execution ([tasks + 8] = threads, TPIDRURO TCB pointer, SRAM 0xFE000000 aperture, and relocated -fPIC .data C++ vtables) promotes the final 4 Shard 2E tags (AVIO 47/47, SYSV 8/8, SndINF 7/7, Sysv 0x636d8844 -> 10/10 = 100% SPEC_READY) and final 3 Shard 2E functions (0x6360fb9a, 0x636d8844, 0x639dc6a8 -> 50/50 = 100% SPEC_READY) with zero synthesized callee returns, completing 100.00% of S2E_display_audio.json across all 10 tags, 26 MMIO pages, and 50 functions."
+evidence = ["E6009", "E6007", "E6005", "E6003", "E6002", "E6001", "E6000", "E2701"]
