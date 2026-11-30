@@ -269,6 +269,7 @@ records = [
   "E1915",
   "E1908",
   "E1909",
+  "E3100",
   "E1916",
   "E1917",
   "E1918",
@@ -1921,6 +1922,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "For selector 2, the original PROXYPin report forwards four unsigned halfwords in the observed order. The 24 runs also distinguish the adjacent recording report and the bypass paths."
 evidence = ["E1869"]
+
+[[claim]]
+id = "C3100"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary linked Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko init_module/Data_init on CX62600_UC2.bin + utimer.ko, 0 unlinked service stubs) promotes all 4 remaining S1A tags (CTRLCORE 14/14 strings, DBG 18/19 strings via real 442-block osal_uipc pool drain + cross-binary steady-state unreachability proof of 0x63ea3827, SYS 18/18 handlers + all 7 eboot modes after ADF::PinFactory::Initialize 0x636106a8 and ADF/System BootInit 0x63c0cb00/0x63d65548, and SYS_SENSER_CA_PUTS 0x6374c9d8 -> 0x645281a0) to SPEC_READY (S1A tags: 5/5 = 100.00%), plus 53 single-body S1A functions to SPEC_READY (36 -> 89) and 90 S1A functions to DECOMPILED (1 -> 91)."
+evidence = ["E3100", "E3005", "E2735", "E2715", "E1910", "E1838", "E1830", "E0764"]
 
 [[claim]]
 id = "C132"

@@ -2606,6 +2606,7 @@
         "C3005",
         "C3006",
         "C131",
+        "C3100",
         "C132",
         "C133",
         "C135",
@@ -13650,6 +13651,15 @@
         "status": "retracted"
       }
     ],
+    "E0764": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3100",
+        "file": "0764-avcam-2a-statecache-cdiag-seqid-pmv-located.md",
+        "status": "verified-offline"
+      }
+    ],
     "E0765": [
       {
         "area": "qemu-a6400",
@@ -14674,6 +14684,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3100",
+        "file": "1830-avcam-1a-f0000000-not-mmio-and-sys-console.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C4000",
         "file": "1830-avcam-1a-f0000000-not-mmio-and-sys-console.md",
         "status": "verified-offline"
@@ -14789,6 +14806,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3005",
+        "file": "1838-avcam-luminance-histogram-normalization-and-rebinning.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3100",
         "file": "1838-avcam-luminance-histogram-normalization-and-rebinning.md",
         "status": "verified-offline"
       }
@@ -15937,6 +15961,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C208",
+        "file": "1910-avcam-1a-uipc-ring-tag-and-mmio-audit.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3100",
         "file": "1910-avcam-1a-uipc-ring-tag-and-mmio-audit.md",
         "status": "verified-offline"
       },
@@ -22531,6 +22562,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3100",
+        "file": "2715-avcam-system-exectime-and-reclevel-console-handlers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C4005",
         "file": "2715-avcam-system-exectime-and-reclevel-console-handlers.md",
         "status": "verified-offline"
@@ -22657,6 +22695,13 @@
       }
     ],
     "E2735": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3100",
+        "file": "2735-avcam-genlock-console-replay.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -22898,6 +22943,13 @@
         "id": "C3005",
         "file": "3005-avcam-s1a-clock-reset-mmio-complete.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3100",
+        "file": "3005-avcam-s1a-clock-reset-mmio-complete.md",
+        "status": "verified-offline"
       }
     ],
     "E3006": [
@@ -22913,6 +22965,15 @@
         "kind": "claim",
         "id": "C3006",
         "file": "3006-avcam-s1b-vef-abt-and-tag-function-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3100": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3100",
+        "file": "3100-avcam-s1a-tags-and-functions-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -30079,6 +30140,9 @@
       "qemu-a6400"
     ],
     "3006-avcam-s1b-vef-consumers.md": [
+      "qemu-a6400"
+    ],
+    "3100-avcam-s1a-tags-and-functions-closure.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
