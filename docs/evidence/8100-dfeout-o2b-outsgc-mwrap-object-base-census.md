@@ -204,3 +204,21 @@ work is stacked on.
 2. Trace `0x6377f11c` (stop caller) and the slot [3]/[10] callers to settle the
    settings-structure layout and the RdcW0-relative order (`O2E`).
 3. Repeat for `O2C` (`Aif` vtable `0x644fac30`, RdcW0) with the same harness.
+
+## Addendum (2026-11-30): object-base origin in the indexer
+
+§7 and §8.1 above describe the state when this record was written. A follow-up change
+adds [`tools/research/dfeout_objbase.py`](../../tools/research/dfeout_objbase.py), which
+`dfeout_indexer` now runs on every build, so the sites in §3 to §5 are dfeout register
+denominators. The rebuild on this image gives:
+
+- Registers 319 → 371: 50 on `0xFC0A7000` (`O2B`) and `0xFC0A0200`/`0xFC0A0204` (`O1A`).
+  Accessor functions 43 → 56: 12 replayed methods and the player `0x63789740`.
+- The 12 Mwrap scripts give 252 script sites. Another 51 referenced scripts touch
+  other target pages (48 on `0xFC0A1000`, 3 on `0xFC099000`). They are reported as
+  leads only, because which code plays them is not established.
+- The only calls that do not return are OutSgc slot [1] with the all-ones fill (its
+  bit-16 poll has no bound), as in §3.
+
+The new registers and functions are `LOCATED` with this record as evidence. Tests:
+[`tests/test_dfeout_objbase.py`](../../tests/test_dfeout_objbase.py).
