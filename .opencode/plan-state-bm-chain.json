@@ -244,13 +244,30 @@
         "upstream/main:515d7a5b",
         "feat/bm-blockers-phase-a:6ad0dc9c"
       ],
-      "reviews": [],
-      "verdict": null,
+      "reviews": [
+        {
+          "round": "review",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "five findings (on-disk core is the mod output, not log-only; t-arm undisclosed incl. the t2 liro fault; three-pass inferred; s1-s3 are fault controls only; E9246 status)"
+        },
+        {
+          "round": "confirm",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "all five fixes verified; the EOI 720,939 (end offset 720,941) distinction confirms the record's numbers; t1 dispatch count corrected to 1 (the reviewer's 39 was a cumulative-poll double-count)"
+        }
+      ],
+      "verdict": "verdict: pass",
       "child_session": "ses_5a9b0c73bffeR6TNy2qY3bW0lT",
       "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
       "evidence": "docs/evidence/9278-qm4-nfc-rfdet-idle-confirmation-and-q78-overflow.md",
       "summary": "Adopted via the user's merge of origin/main (6ad0dc9c) rather than a cherry-pick; the merge renumbered our records 9214-9245 -> 9245-9276 and phase 1 swept 41 stale path cross-references by unique slug (zero stale refs remain; spot-checks 9226->9258, 9241->9273, 9242->9274, 9243->9275, 9244->9276). Phase 2 rebuilt qemu-system-arm from the merged overlay (33,639,656 B, 3c9bff6e3e96e3c526b5c85398c40760e5ca17f6ff83d2efe669328fa2daa55b), ran the nfc qtest 4/4 and a default P0.6=0 read, then: control without the option faults at 36.219241 s (nfc_event.c:319); three stock runs with NFC_RFDET_IDLE=1 show no fault; the full auto mod logs fp_jpg #0001 wh=1770x0fa0 sz=0009782d->0008eb07 mm=00378000 nw=3 (620,589 -> 584,455 B, three passes, decodable 6000x4000 JPEG, no fault). The q78 single-pass diagnostic still overflows (fp_skip ovfl) and 2 of 5 mod runs no-dispatched, so dispatch reliability remains open. Receipts: artifacts/tests/qemu-cp38/ (c0, s1-s3, m1-m5, t1, u1-u3); map claim C7937; E9277 is an independent confirmation.",
-      "next": "dispatch reliability (menu open/close before the shutter; hook-site read at shutter time); BM-2.2 flush-ordering probe on the now-stable guest"
+      "next": "dispatch reliability (menu open/close before the shutter; hook-site read at shutter time); BM-2.2 flush-ordering probe on the now-stable guest",
+      "review_status": "confirmed",
+      "verdict_note": "confirm round ses_dd7635c4affeUvb5a1YPvXyQ4k: all five fixes verified; EOI 720,939 (end 720,941) confirms the numbers; t1 dispatch count corrected to 1"
     }
   ],
   "archived_milestones": {
