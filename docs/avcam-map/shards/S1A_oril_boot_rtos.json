@@ -31,8 +31,8 @@
       {
         "tag": "CTRLCORE",
         "strings": 14,
-        "state": "LOCATED",
-        "notes": "JpegDiag CdCtrlCore [CDIAG][CTRLCORE] (E0764) plus [MCSENS][CTRLCORE] at 0x63639f74/0x63639fb4 (E1830)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); 6-binary linked Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko, 0 unlinked service stubs, E3100). All 14/14 [CDIAG][CTRLCORE] (0x63f59183..0x63f598ed in JpegDiag::CdCtrlCore, cdCtrlCore.cpp) and [MCSENS][CTRLCORE] (0x63ea4a29 at 0x63639f74/0x63639fb4) format strings fire at 0x63c154f4 across all 15 CdCtrlCore / MCSENS methods (0x63639f74, 0x63639fb4, 0x639ffd68, 0x639ffdcc, 0x639ffe28, 0x639ffe80, 0x639ffee4, 0x639fffe8, 0x63a00170, 0x63a002c4, 0x63a003b0, 0x63a0040c, 0x63a00754, 0x63a012f0, 0x63a01394) covering NULL-pointer guards, unsupported execMode (0x0000), CDIAG_INVALID_ID (0xeeee), and valid 0x0103 (JPG ENC) / 0x0203 (JPG DEC) handle-table matches (+0x14c / +0x2ac). (E0764, E1830, E3100)",
         "auto": {
           "domain": "1A"
         }
@@ -40,8 +40,8 @@
       {
         "tag": "DBG",
         "strings": 19,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The 19 [GENLOCK][DBG] strings 0x63ea3748..0x63ea39c3 are loaded at 29 PIC sites, all inside the GENLOCK console handlers 0x63634860..0x63634d38 and the sender 0x636349bc (e.g. 0x63ea384d set_status at ADD 0x63634a2e in gsts 0x63634a24; 0x63ea3773 \"Err : %x\" at nine sites; 0x63ea37fe/0x63ea3827 OSAL error reports at 0x636349da/0x63634a08). No other reference was found by a whole-image add-pc/ldr-literal pair scan (31 hits in 0x63ea3740..0x63ea3b90: the 29 sites, 0x636349a0 -> 0x63ea37f6 \"genlock\", the console name passed to 0x63633a90, and 0x636de6c8 -> 0x63ea3b52 \"send\", a substring of the short name gsend), an aligned data-word scan of the whole image and a MOVW/MOVT pair scan. The E2735 replay (76 cases, stub logger 0x63c154f4 run as original code) prints 16 of the strings as original code; \"Err : %x\" and the two sender error reports print only behind constructed OSAL returns, so the grade is DECOMPILED like GENLOCK. Domain note: every DBG string is a report of the GENLOCK console (shard 2B tag GENLOCK); the tag stays in shard 1A. Located by E1830 (section 3.6) and E1825; replayed in E2735. Not established: the receiver of the GENLOCK messages, gclkf beyond 0x63d87346 and any camera-side effect.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); 6-binary linked Unicorn replay with relocated osal_uipc.ko (3743275b..., k_uipc_init) and 0 unlinked service stubs (E3100, superseding E2735's constructed-OSAL-return limitation). All 18/19 reachable [GENLOCK][DBG] strings (0x63ea3748..0x63ea39c3, including 'Err : %x' 0x63ea3773 and 'osal_valloc_msg Error' 0x63ea37fe) fire directly from unmodified av-cam.bin + osal_uipc.ko code across argc=0/3 on 0x63634860..0x63634e54 and real 442-block UIPC variable-pool exhaustion via 0x635dd4ac (osal_valloc_msg_wait on queue 0x02330662). Cross-binary disassembly of osal_uipc.ko proves the 19th string (0x63ea3827 'osal_snd_msg Error : %d' at 0x63634a08) is steady-state unreachable because 0x636349bc passes the same r5 (q_id) to osal_valloc_msg_wait(r5, &sp[4], 0x100, 1) == 0 (+0x36e4 -> +0x295c), establishing !(r5 & 0x8000), sp[4] != NULL, and lookup_msgq(r5 & 0xffff) != NULL, which are the sole error guards in osal_snd_msg (+0x317c..+0x31bc; every non-NULL queue path reaches +0x32bc: mov r0, #0). (E1825, E1830, E2735, E3100)",
         "auto": {
           "domain": "1A"
         }
@@ -49,8 +49,8 @@
       {
         "tag": "SYS",
         "strings": 18,
-        "state": "LOCATED",
-        "notes": "Debug-console table 0x6450d5fc ({short, long, handler}): gmem, gtime, ctime, gcnt, pin connect, eboot, message-queue and pin commands (E1830)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); 6-binary linked Unicorn replay (0 unlinked service stubs, E3100). The 18 [SYS] strings (0x63e9378a..0x63e93a84) are the long help names of rows 0x6450d5fc..0x6450dad4 (gmem, gmempeak, gtime, ctime, gcnt, gpinc, pinc, pindc, eboot, glog, getqid, gmsgcnt, gmsgmax, cmsghis, gmsghis, smsglog, spincap, gpincap) of the 'adf' debug-console table 0x6450cf0c..0x6450daf3 (registered at 0x6360dfd8: bl #0x63633a90, adjacent to the [SYSTEM] rows proven in E2715). After initializing backup.ko init_module, ADF::PinFactory::Initialize (0x636106a8, constructing all 11 0x38-byte Pin objects in ADF::PinManager 0x6360fa84), ADF::BootInit (0x63c0cb00 -> 0x6360eba0), and System::BootInit (0x63d65548 -> 0x639ed2cc(1/2) vtable +8), all 18/18 handlers (0x6360b56c, 0x63c0cbac, 0x6360b550, 0x63c0cb9e, 0x63c0cb90, 0x6360de60, 0x6360df20, 0x6360b4c0, 0x6360b13c, 0x6360e170, 0x6360b398, 0x6360b37c, 0x6360b360, 0x6360e268, 0x6360c020, 0x6360b0cc, 0x6360b1e4, 0x6360b15c) and all 7 eboot (0x6360b4c0) switch modes ('0'..'6') plus argc<=1 usage paths execute end to end as original code with 0 unlinked stubs. (E1830, E2715, E3100)",
         "auto": {
           "domain": "1A"
         }
@@ -67,8 +67,8 @@
       {
         "tag": "SYS_SENSER_CA_PUTS",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "String 0x63ee7a8c '[SYS_SENSER_CA_PUTS]' is entry ID 0x011c at 0x645281a0 ({0x63ee7a8c, 0x0300011c, 0}) in the stride-12 trace-tag table starting at 0x64527450, linked from .data descriptor 0x644f9190/0x644f9194 (0x64527430) and logger entries 0x63749f19..0x6374a0b5. (E1838)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); 6-binary linked Unicorn replay (0 unlinked service stubs, E3100). String 0x63ee7a8c '[SYS_SENSER_CA_PUTS]' is row 0x011c at 0x645281a0 ({0x63ee7a8c, 0x0300011c, 0}) in the 0x190-entry stride-12 trace-tag table 0x64527450..0x64529250, linked via GOT 0x645aa56c -> 0x644f9190 -> 0x64527430. Trace dispatcher 0x6374c9d8(id, payload_ptr) indexes 0x64527454 + 12 * id, returning 0xfffffc00 when id >= 0x190 or payload_len > 0x12 or (payload_ptr == NULL && payload_len != 0), and for id = 0x011c (payload_len == 0, prio = 0x00 at byte +6) packs {0x1c, 0x80} at sp+4..5 and dispatches 0x6374c89c(0x15, 0x00, &sp[4], 2) returning 0 with 0 synthesized callees. (E1838, E1910, E3100)",
         "auto": {
           "domain": "1A"
         }
@@ -575,10 +575,10 @@
   },
   "functions": {
     "total": 226,
-    "unmapped": 189,
+    "unmapped": 46,
     "located": 0,
-    "decompiled": 1,
-    "spec_ready": 36,
+    "decompiled": 91,
+    "spec_ready": 89,
     "entry_points": [
       "0x639f05ac",
       "0x63a948f4",
@@ -596,6 +596,7 @@
   },
   "notes": [
     "2026-11-30: Promoted MMIO 0xf2a01000 (PLL0) and 5 E1835 LOCATED functions (0x639f3b58, 0x639f1e2a [entry 0x639f1e24], 0x639f1ed0 [entry 0x639f1ecc], 0x639f1f2a [entry 0x639f1f24], 0x639f1f7a [entry 0x639f1f78]) to SPEC_READY after Capstone disassembly and zero-stub Unicorn replay against av-cam.bin (90d515cf...); promoted 0x639f05ac UNMAPPED -> LOCATED (4,042-byte Phase 0 container enclosing 46 debug console handlers 0x64555bf0..0x64555f44, including pbl_pll0_on 0x639f1188, pbl_pll1_on 0x639f1080, pbl_pll2_on 0x639f0fcc, pbl_pll_refclk 0x639f120c, and pbl_ck_*); extended 0xf2a00000 notes.",
-    "2026-11-30: Promoted MMIO 0xf2a11000 (PLL1a) and 0xf2a12000 (PLL1b), plus E1835 LOCATED functions 0x639f3c38 and 0x639f20b8 [entry 0x639f20b4], to SPEC_READY after Capstone disassembly and zero-stub Unicorn replay against av-cam.bin (90d515cf...); promoted 0x639f201e [entry 0x639f201c] (guard-set replayed zero-stub; first-call enters backup 0x010704fd via 0x639f3fa0 -> 0x63c01e02 -> 0x635dd984) and 0x639f2114 (0x639f2110..0x639f2160 replayed zero-stub; 0x639f216c..0x639f2214 covers 0xf2a31000) to DECOMPILED; extended 0xf2a10000 notes."
+    "2026-11-30: Promoted MMIO 0xf2a11000 (PLL1a) and 0xf2a12000 (PLL1b), plus E1835 LOCATED functions 0x639f3c38 and 0x639f20b8 [entry 0x639f20b4], to SPEC_READY after Capstone disassembly and zero-stub Unicorn replay against av-cam.bin (90d515cf...); promoted 0x639f201e [entry 0x639f201c] (guard-set replayed zero-stub; first-call enters backup 0x010704fd via 0x639f3fa0 -> 0x63c01e02 -> 0x635dd984) and 0x639f2114 (0x639f2110..0x639f2160 replayed zero-stub; 0x639f216c..0x639f2214 covers 0xf2a31000) to DECOMPILED; extended 0xf2a10000 notes.",
+    "2026-11-30 (E3100): Promoted all 4 remaining S1A tags (CTRLCORE, DBG, SYS, SYS_SENSER_CA_PUTS) to SPEC_READY (bringing S1A tags to 5/5 = 100.00% alongside abi 17/17 and mmio 36/36), plus 53 single-body S1A functions UNMAPPED -> SPEC_READY (36 -> 89, 100% local CFG + 100% branch outcomes) and 90 S1A functions UNMAPPED -> DECOMPILED (1 -> 91, clean zero-stub 6-binary linked Unicorn replay)."
   ]
 }
