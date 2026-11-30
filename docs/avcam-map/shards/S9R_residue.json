@@ -5714,8 +5714,8 @@
     "total": 56782,
     "unmapped": 1612,
     "located": 141,
-    "decompiled": 16339,
-    "spec_ready": 38690,
+    "decompiled": 16119,
+    "spec_ready": 38910,
     "entry_points": []
   },
   "notes": [
@@ -5756,6 +5756,7 @@
     "E7039 and docs/avcam-map/linked-v6-{functions-2,decompiled-functions-2}.jsonl promote 209 UNMAPPED -> SPEC_READY and 378 UNMAPPED -> DECOMPILED shard-9R functions (587 contracts; 1,011 combined Linked v6 rows verified with 0 diffs outside [0x63aa0000, 0x63c40000) after excluding cross-shard S1A..S2F.json and interior call-site prose false positives).",
     "E6014: Dual-UIPC (osal_uipc.ko k_uipc_init live vpools vs OOM -1023), TBB/TBH 0..21 switch sweep, and 5-level deep pointer-chain engine closes 24 remaining S4-band UNMAPPED functions in docs/avcam-map/s4-band-functions-2.jsonl (12 SPEC_READY + 12 DECOMPILED; unmapped: 4,095 -> 4,071) and upgrades 112 cold-verified DECOMPILED functions in 0x63aa0000..0x63c40000 (strictly disjoint from PR #843) to SPEC_READY in docs/avcam-map/s4-band-upgrades-3.jsonl (decompiled: 17,783 -> 17,683, spec_ready: 34,763 -> 34,887, stub_hits == []).",
     "E7040 and docs/avcam-map/linked-v7-upgrades-1.jsonl upgrade 1,550 DECOMPILED -> SPEC_READY shard-9R functions (31,268 / 31,268 local instructions covered 100% across 4,798 clean runs with 0 diffs outside [0x63aa0000, 0x63c40000) via Linked Scale Engine v7: polymorphic Sony av-cam.bin base/dummy vtable seeding 0x644e6370 / 0x644f8748 + 4-phase genuine osal_uipc.ko replay, stub_hits == []).",
-    "E6015: 4-State OSAL UIPC engine with non-overlapping k_uipc_init (0x00300000) + k_osal_init (0x00380000) arenas, multi-word _find_first_zero_bit_le, dynamic osal_reg_msg_queue_cb / osal_reg_sync_msg_queue_cb / osal_sig_sem / osal_rcv_msg_tmo registration, unfiltered memcpy source tracking, and halfword-1 templates upgrades 116 cold-verified PR-#853-disjoint DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-4.jsonl (decompiled: 17,683 -> 17,567, spec_ready: 34,887 -> 35,003, stub_hits == [])."
+    "E6015: 4-State OSAL UIPC engine with non-overlapping k_uipc_init (0x00300000) + k_osal_init (0x00380000) arenas, multi-word _find_first_zero_bit_le, dynamic osal_reg_msg_queue_cb / osal_reg_sync_msg_queue_cb / osal_sig_sem / osal_rcv_msg_tmo registration, unfiltered memcpy source tracking, and halfword-1 templates upgrades 116 cold-verified PR-#853-disjoint DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-4.jsonl (decompiled: 17,683 -> 17,567, spec_ready: 34,887 -> 35,003, stub_hits == []).",
+    "E6016: Polymorphic Sony C++ base-vtable (VT_BX_35 0x644e6370 + VT_RET0_10 0x644f8748 across p0..p3, low_lvl1..2, 0x00044000..0x00054000, .bss singletons, and pre-prologue r3), boot-time std::locale::classic() (0x63aa205c) initialization, .rodata/.data pre-push Thumb function-pointer entry resolution, bit-index ctz/msb extraction, and IT/ITE-block frontier concolic search on the 4-State OSAL UIPC VM upgrades 220 cold-verified PR-#856-disjoint DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-5.jsonl (decompiled: 17,567 -> 17,347, spec_ready: 35,003 -> 35,223, stub_hits == [])."
   ]
 }
