@@ -85,6 +85,20 @@ extension CameraPhaseOf on SyncSnapshot {
       ? null
       : syncTroubleOf(lastError);
 
+  /// A "Sync now" the connected camera has not answered yet: the button
+  /// waits (while searching, nothing can answer, so it never waits).
+  bool get syncNowBusy =>
+      syncNowAsked > syncNowAnswered &&
+      (phase == CameraPhase.connected || phase == CameraPhase.receiving);
+
+  /// The camera's Wi-Fi went away while photos were still to come: most
+  /// likely the camera went to sleep (power save drops its Wi-Fi). Home and
+  /// the camera page then say how to wake it, until the link is back.
+  bool get cameraMayBeAsleep =>
+      serviceRunning &&
+      (cameraLink == 'searching' || cameraLink == 'lost') &&
+      (queueLen > 0 || live.active);
+
   /// Photos still to come from the camera while receiving.
   int get photosToReceive => queueLen > 0 ? queueLen : 1;
 }

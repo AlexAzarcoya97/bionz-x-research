@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../l10n/l10n.dart';
 import '../models/look_models.dart';
 import '../models/sync_models.dart';
+import '../onboarding/connect_camera_hint.dart';
+import '../onboarding/setup_store.dart';
 import '../ui/camera_art.dart';
 import '../ui/camera_status.dart';
 import '../ui/lab_icons.dart';
@@ -38,6 +40,7 @@ class HomeTab extends StatelessWidget {
     this.cameraItems = const [],
     this.onCameraItemTap,
     this.onCameraItemLongPress,
+    this.onConnectCamera,
   });
 
   final SyncSnapshot snapshot;
@@ -65,6 +68,9 @@ class HomeTab extends StatelessWidget {
   final VoidCallback onStartService;
   final VoidCallback onSyncNow;
 
+  /// Opens Settings > Camera connection (the "Connect your camera" hint).
+  final VoidCallback? onConnectCamera;
+
   int get _totalCount => totalCount;
 
   @override
@@ -89,6 +95,7 @@ class HomeTab extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _StateHeadline(snapshot: snapshot),
+            ConnectCameraHint(snapshot: snapshot, onTap: onConnectCamera),
             const SizedBox(height: Space.sm),
             ..._autoApply(l, wrap: false),
             const SizedBox(height: Space.md),
@@ -121,6 +128,10 @@ class HomeTab extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _StateHeadline(snapshot: snapshot),
+                  ConnectCameraHint(
+                    snapshot: snapshot,
+                    onTap: onConnectCamera,
+                  ),
                   const SizedBox(height: Space.sm),
                   ..._autoApply(l, wrap: true),
                   const SizedBox(height: Space.md),
@@ -219,6 +230,7 @@ class HomeTab extends StatelessWidget {
         EmptyPhotosState(
           hint: l.emptyHintHome,
           serviceRunning: snapshot.serviceRunning,
+          syncBusy: snapshot.syncNowBusy,
           onStartService: onStartService,
           onSyncNow: onSyncNow,
         )
@@ -248,14 +260,15 @@ class _StateHeadline extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final isConnected = snapshot.connectionState == 'Connected';
+    final camera = SetupScope.cameraOf(context).shortName;
     // "Connected to a6400", "Looking for your a6400", "Sync blocked",
     // "Sync stopped".
     final (lead, strong) = isConnected
-        ? (l.headConnectedLead, 'a6400')
+        ? (l.headConnectedLead, camera)
         : switch (snapshot.phase) {
             CameraPhase.off => (l.headStoppedLead, l.headStoppedStrong),
             CameraPhase.failing => (l.headStoppedLead, l.headBlockedStrong),
-            _ => (l.headWaitingLead, 'a6400'),
+            _ => (l.headWaitingLead, camera),
           };
     return Text.rich(
       TextSpan(
@@ -293,9 +306,15 @@ class _CameraCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final phase = snapshot.phase;
-    final line = phase == CameraPhase.off
-        ? context.l10n.cardTapToStart
-        : context.l10n.cameraState(snapshot);
+    final camera = SetupScope.cameraOf(context);
+    final String line;
+    if (phase != CameraPhase.off) {
+      line = context.l10n.cameraState(snapshot);
+    } else if (camera.supported) {
+      line = context.l10n.cardTapToStart;
+    } else {
+      line = context.l10n.cardNoWifiSync;
+    }
     final transferring = snapshot.activeFile.isNotEmpty;
     final progress = snapshot.progress.clamp(0.0, 1.0);
 
@@ -342,7 +361,11 @@ class _CameraCard extends StatelessWidget {
                   ),
                   LayoutBuilder(
                     builder: (ctx, c) => Center(
-                      child: CameraArt(width: math.min(c.maxWidth * 0.7, 300)),
+                      child: CameraArt(
+                        width: math.min(c.maxWidth * 0.7, 300),
+                        asset: camera.localAsset,
+                        prism: camera.prism,
+                      ),
                     ),
                   ),
                   const SizedBox(height: Space.sm),
@@ -355,7 +378,7 @@ class _CameraCard extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('ILCE-6400', style: LabType.product),
+                              Text(camera.code, style: LabType.product),
                               const SizedBox(height: 6),
                               Row(
                                 children: [

@@ -229,7 +229,7 @@ def check_ghidra() -> list[Check]:
     except OSError:
         lines.append(f"tcp 127.0.0.1:{GHIDRA_TCP_PORT} not listening")
     if not reachable:
-        lines.append("start: artifacts/tools/ghidra-mcp/run-headless.sh (see docs/A6700_SESSION_SETUP.md)")
+        lines.append("start: python -m tools.research.ghidra_mcp start (see docs/A6700_SESSION_SETUP.md)")
     return [Check("Ghidra MCP", "PASS" if reachable else "WARN", "\n".join(lines))]
 
 
@@ -257,11 +257,12 @@ def check_resources() -> list[Check]:
 
 
 def check_python() -> list[Check]:
-    venvs = [p for p in (PROJECT_ROOT / ".venv" / "bin" / "python", PROJECT_ROOT / "venv" / "bin" / "python")
-             if p.exists()]
+    venvs = [p for p in (PROJECT_ROOT / ".venv" / "bin" / "python",
+                         PROJECT_ROOT / "venv" / "bin" / "python",
+                         PROJECT_ROOT / "venv" / "Scripts" / "python.exe") if p.exists()]
     exe = Check("python", "PASS" if venvs else "WARN",
                 f"{sys.executable} ({sys.version.split()[0]})"
-                + ("" if venvs else "; no repo .venv/venv on this host"))
+                + ("" if venvs else "; no repo .venv/venv on this host; run scripts/bootstrap"))
     checks = [exe]
     for mod, label, required in (("capstone", "capstone", True), ("usb", "pyusb (optional)", False)):
         found = importlib.util.find_spec(mod) is not None

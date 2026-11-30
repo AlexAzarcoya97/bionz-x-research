@@ -33,6 +33,7 @@ class CameraHttpClient(
     private val host: String,
     private val port: Int,
     private val requireBoundNetwork: Boolean = true,
+    private val connectTimeoutMs: Int = CONNECT_TIMEOUT_MS,
     private val networkProvider: () -> Network?
 ) {
     private data class HttpResponse(
@@ -41,16 +42,33 @@ class CameraHttpClient(
         val bodyBytes: ByteArray
     )
 
+    /**
+     * True once a TCP connection to [host] went through: the camera and its
+     * listener are there, even if the answer then does not come in time.
+     */
+    @Volatile
+    var connected = false
+        private set
+
     private fun openBoundSocket(readTimeoutMs: Int): Socket {
         val net = networkProvider()
         if (requireBoundNetwork && net == null) {
             throw CameraHttpException("Camera Wi-Fi network not bound")
         }
         val sock = net?.socketFactory?.createSocket() ?: Socket()
-        sock.soTimeout = readTimeoutMs
-        sock.tcpNoDelay = true
-        sock.receiveBufferSize = 1024 * 1024
-        sock.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)
+        try {
+            sock.soTimeout = readTimeoutMs
+            sock.tcpNoDelay = true
+            sock.receiveBufferSize = 1024 * 1024
+            sock.connect(InetSocketAddress(host, port), connectTimeoutMs)
+        } catch (t: Throwable) {
+            try {
+                sock.close()
+            } catch (_: Throwable) {
+            }
+            throw t
+        }
+        connected = true
         return sock
     }
 
@@ -93,7 +111,15 @@ class CameraHttpClient(
         return Pair(code, map)
     }
 
-    private fun readFixedBody(input: InputStream, contentLength: Long?): ByteArray {
+    /**
+     * Reads a body of [contentLength] bytes, or up to the end of the stream
+     * when the length is not given. Refuses more than [maxBytes], before
+     * reading when the length says so: [target] names the answer in the error.
+     */
+    private fun readFixedBody(input: InputStream, contentLength: Long?, maxBytes: Int, target: String): ByteArray {
+        if (contentLength != null && contentLength > maxBytes) {
+            throw CameraHttpException("$target: answer of $contentLength bytes, over the $maxBytes-byte limit")
+        }
         val out = ByteArrayOutputStream(contentLength?.toInt()?.coerceIn(64, 65536) ?: 1024)
         val buf = ByteArray(8192)
         var total = 0L
@@ -101,19 +127,40 @@ class CameraHttpClient(
             val want = if (contentLength == null) buf.size else minOf(buf.size.toLong(), contentLength - total).toInt()
             val n = input.read(buf, 0, want)
             if (n <= 0) break
+            if (total + n > maxBytes) {
+                throw CameraHttpException("$target: answer over the $maxBytes-byte limit")
+            }
             out.write(buf, 0, n)
             total += n
         }
         return out.toByteArray()
     }
 
+    /** The long poll's socket while it waits, so [abortWait] can end it. */
+    @Volatile
+    private var waitSocket: Socket? = null
+
+    /**
+     * Ends a long poll in progress ("Sync now"): its read fails at once and the
+     * camera, which serves one connection at a time, is free again.
+     */
+    fun abortWait() {
+        try {
+            waitSocket?.close()
+        } catch (_: Throwable) {
+        }
+    }
+
     private fun requestText(
         method: String,
         target: String,
         body: ByteArray? = null,
-        readTimeoutMs: Int = DEFAULT_READ_TIMEOUT_MS
+        readTimeoutMs: Int = DEFAULT_READ_TIMEOUT_MS,
+        abortable: Boolean = false,
+        maxBodyBytes: Int = MAX_JSON_BYTES
     ): HttpResponse {
         openBoundSocket(readTimeoutMs).use { sock ->
+            if (abortable) waitSocket = sock
             val req = StringBuilder()
             req.append(method).append(' ').append(target).append(" HTTP/1.1\r\n")
             req.append("Host: ").append(host).append(':').append(port).append("\r\n")
@@ -133,13 +180,14 @@ class CameraHttpClient(
             val input = BufferedInputStream(sock.getInputStream(), 16384)
             val (code, headers) = readHeaderBlock(input)
             val len = headers["content-length"]?.toLongOrNull()
-            val bytes = readFixedBody(input, len)
+            val bytes = readFixedBody(input, len, maxBodyBytes, target.substringBefore('?'))
+            if (abortable) waitSocket = null
             return HttpResponse(code, headers, bytes)
         }
     }
 
-    fun fetchStatus(): CameraStatus {
-        val resp = requestText("GET", "/status")
+    fun fetchStatus(readTimeoutMs: Int = DEFAULT_READ_TIMEOUT_MS): CameraStatus {
+        val resp = requestText("GET", "/status", readTimeoutMs = readTimeoutMs)
         if (resp.statusCode != 200) {
             throw CameraHttpException("/status failed with HTTP ${resp.statusCode}", resp.statusCode)
         }
@@ -159,8 +207,29 @@ class CameraHttpClient(
             bytesPending = if (j.has("bytes_pending")) j.optLong("bytes_pending", -1L) else -1L,
             perFileAcks = j.optString("ack_mode", "") == "per_file",
             ringFree = if (j.has("ring_free")) j.optInt("ring_free", -1) else -1,
-            xferPrecrcMs = if (j.has("xfer_precrc_ms")) j.optLong("xfer_precrc_ms", -1L) else -1L
+            xferPrecrcMs = if (j.has("xfer_precrc_ms")) j.optLong("xfer_precrc_ms", -1L) else -1L,
+            model = j.optString("model", ""),
+            firmware = j.optString("firmware", ""),
+            build = j.optString("build", ""),
+            target = j.optString("target", ""),
+            dcimDir = j.optString("dcim_dir", ""),
+            allFolders = j.optInt("all_folders", 0) != 0,
+            suspendProtection = when {
+                j.has("suspend_protection") -> j.optString("suspend_protection", "")
+                j.has("suspend_hook") -> if (j.optInt("suspend_hook", 0) == 1) "hook" else "none"
+                else -> ""
+            }
         )
+    }
+
+    /** The camera's last log lines (GET /log, text); null when it has no such route. */
+    fun fetchLog(): String? {
+        val resp = requestText("GET", "/log", maxBodyBytes = MAX_LOG_BYTES)
+        if (resp.statusCode == 404) return null
+        if (resp.statusCode != 200) {
+            throw CameraHttpException("/log failed with HTTP ${resp.statusCode}", resp.statusCode)
+        }
+        return String(resp.bodyBytes, StandardCharsets.US_ASCII)
     }
 
     fun fetchManifestAll(since: Int): List<ManifestEntry> {
@@ -187,7 +256,11 @@ class CameraHttpClient(
     }
 
     fun waitEvent(since: Int): Boolean {
-        val resp = requestText("GET", "/events?since=$since", readTimeoutMs = EVENT_READ_TIMEOUT_MS)
+        val resp = try {
+            requestText("GET", "/events?since=$since", readTimeoutMs = EVENT_READ_TIMEOUT_MS, abortable = true)
+        } finally {
+            waitSocket = null
+        }
         if (resp.statusCode == 503) {
             throw CameraHttpException("Camera sync shutting down", 503)
         }
@@ -240,6 +313,14 @@ class CameraHttpClient(
             val servedName = headers["x-file-name"]
             if (!servedName.isNullOrEmpty() && servedName != entry.name) {
                 throw CameraHttpException("/file/${entry.seqId} is now $servedName, not ${entry.name}")
+            }
+            // The same name can sit in two card folders: the folder must match
+            // too, when both the listing and the answer say it.
+            val servedFolder = headers["x-file-folder"]
+            if (!servedFolder.isNullOrEmpty() && entry.folder.isNotEmpty() && servedFolder != entry.folder) {
+                throw CameraHttpException(
+                    "/file/${entry.seqId} is now $servedFolder/${servedName ?: entry.name}, not ${entry.key}"
+                )
             }
             if (code == 200 && offset > 0L) {
                 offset = 0L
@@ -300,10 +381,15 @@ class CameraHttpClient(
     /**
      * Fetches the JPEG embedded in a queued .ARW via GET /preview/<seqId>. An HTTP
      * error is an answer (no preview, busy, or no such route), not an exception;
-     * only network failures throw.
+     * only network failures throw, and an answer over [MAX_PREVIEW_BYTES].
      */
     fun fetchPreview(seqId: Int): PreviewFetch {
-        val resp = requestText("GET", "/preview/$seqId", readTimeoutMs = DEFAULT_READ_TIMEOUT_MS)
+        val resp = requestText(
+            "GET",
+            "/preview/$seqId",
+            readTimeoutMs = DEFAULT_READ_TIMEOUT_MS,
+            maxBodyBytes = MAX_PREVIEW_BYTES
+        )
         return PreviewFetch.classify(
             resp.statusCode,
             resp.bodyBytes,
@@ -331,6 +417,15 @@ class CameraHttpClient(
         private const val STREAM_READ_TIMEOUT_MS = 15000
         private const val EVENT_READ_TIMEOUT_MS = 28000
         private const val MAX_HEADER_BYTES = 8192
+
+        /**
+         * Largest answers kept in memory (only /file goes to disk), far above
+         * what WiFiSync sends: a /manifest page is at most 4 KiB
+         * (send_manifest in mods/wifisync/wifisync_core.c).
+         */
+        internal const val MAX_JSON_BYTES = 256 * 1024
+        internal const val MAX_LOG_BYTES = 1024 * 1024
+        internal const val MAX_PREVIEW_BYTES = 8 * 1024 * 1024
 
         /** One /manifest file; "folder" is absent on cameras before folder=auto. */
         fun manifestEntryOf(item: JSONObject) = ManifestEntry(

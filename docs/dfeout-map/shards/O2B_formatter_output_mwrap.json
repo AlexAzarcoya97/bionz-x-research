@@ -931,25 +931,6 @@
       "evidence": []
     },
     {
-      "va": "0x63789740",
-      "size": 0,
-      "origins": [
-        "objbase-script"
-      ],
-      "pages": [
-        "0xfc0a7000"
-      ],
-      "reads": 0,
-      "writes": 252,
-      "bases": 0,
-      "direct_callers": 5,
-      "chain_roots": 0,
-      "state": "LOCATED",
-      "evidence": [
-        "E8100"
-      ]
-    },
-    {
       "va": "0x63cd7956",
       "size": 26,
       "origins": [
