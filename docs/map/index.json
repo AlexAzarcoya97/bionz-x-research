@@ -1423,7 +1423,8 @@
         "C5012",
         "C5013",
         "C5014",
-        "C5015"
+        "C5015",
+        "C5016"
       ],
       "inactive_claims": []
     },
@@ -25031,6 +25032,22 @@
         "id": "C5015",
         "file": "5015-avcam-9r-s3-band-v15-exif-ifd-and-bss-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5016",
+        "file": "5015-avcam-9r-s3-band-v15-exif-ifd-and-bss-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5016": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5016",
+        "file": "5016-avcam-9r-s3-band-v18-dmm-concolic-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6000": [
@@ -25514,6 +25531,13 @@
     ],
     "E6019": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5016",
+        "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6019",
@@ -25542,6 +25566,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C5015",
+        "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5016",
         "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
         "status": "verified-offline"
       },
@@ -26535,6 +26566,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C5015",
+        "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5016",
         "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
         "status": "verified-offline"
       },
@@ -33772,6 +33810,9 @@
       "imaging-pipeline"
     ],
     "5015-avcam-9r-s3-band-v15-exif-ifd-and-bss-upgrades.md": [
+      "imaging-pipeline"
+    ],
+    "5016-avcam-9r-s3-band-v18-dmm-concolic-upgrades.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
