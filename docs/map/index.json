@@ -3109,7 +3109,8 @@
         "C7017",
         "C6007",
         "C7018",
-        "C7019"
+        "C7019",
+        "C7020"
       ],
       "inactive_claims": [
         "R06",
@@ -22549,6 +22550,13 @@
         "id": "C6007",
         "file": "3000-avcam-dma-coherency-abi-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7020",
+        "file": "3000-avcam-dma-coherency-abi-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E3001": [
@@ -23288,6 +23296,13 @@
         "id": "C7019",
         "file": "7017-avcam-linked-function-contracts-batch-1.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7020",
+        "file": "7017-avcam-linked-function-contracts-batch-1.md",
+        "status": "verified-offline"
       }
     ],
     "E7018": [
@@ -23312,6 +23327,15 @@
         "kind": "claim",
         "id": "C7019",
         "file": "7019-avcam-linked-function-contracts-batch-3.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7020": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7020",
+        "file": "7020-avcam-linked-scale-engine-v2-and-batch-1.md",
         "status": "verified-offline"
       }
     ],
@@ -29271,6 +29295,9 @@
       "qemu-a6400"
     ],
     "7019-avcam-linked-function-contracts-batch-3.md": [
+      "qemu-a6400"
+    ],
+    "7020-avcam-linked-scale-engine-v2-and-batch-1.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

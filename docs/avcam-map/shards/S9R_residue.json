@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 39290,
+    "unmapped": 36990,
     "located": 141,
     "decompiled": 491,
-    "spec_ready": 16860,
+    "spec_ready": 19160,
     "entry_points": []
   },
   "notes": [
@@ -5729,6 +5729,7 @@
     "E1966 and docs/avcam-map/leaf-functions.jsonl list the 199 leaf functions graded SPEC_READY by exhaustive path derivation and Unicorn replay.",
     "E7017 and docs/avcam-map/linked-functions-1.jsonl add 1,500 shard-9R functions graded SPEC_READY via stateless 4-binary linked Unicorn replay (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == [], 100% local instruction and conditional-branch coverage across 29,988 instructions and 3,444 clean runs).",
     "E7018 and docs/avcam-map/linked-functions-2.jsonl add 1,550 shard-9R functions graded SPEC_READY via stateless 4-binary linked Unicorn replay (32,417 instructions across 3,637 clean runs; combined linked ledgers: 3,050 SPEC_READY rows).",
-    "E7019 and docs/avcam-map/linked-functions-3.jsonl add 1,529 shard-9R functions graded SPEC_READY via stateless 4-binary linked Unicorn replay (29,803 instructions across 3,446 clean runs; combined linked ledgers: 4,579 SPEC_READY rows)."
+    "E7019 and docs/avcam-map/linked-functions-3.jsonl add 1,529 shard-9R functions graded SPEC_READY via stateless 4-binary linked Unicorn replay (29,803 instructions across 3,446 clean runs; combined linked ledgers: 4,579 SPEC_READY rows).",
+    "E7020 and docs/avcam-map/linked-v2-functions-1.jsonl add 2,300 shard-9R functions graded SPEC_READY via stateless 6-binary cross-linked Unicorn Scale Engine v2 (av-cam.bin + osal_uipc.ko + osal_utm.ko + liro.ko + backup.ko + dmm.ko, real .rodata C++ vptr dispatch, stub_hits == [], 100% local instruction and branch/switch coverage across 41,976 instructions and 7,219 clean runs)."
   ]
 }
