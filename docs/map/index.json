@@ -3077,6 +3077,8 @@
         "C606",
         "C607",
         "C1978",
+        "C1979",
+        "C7025",
         "C7000",
         "C6000",
         "C7001",
@@ -16695,6 +16697,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C7025",
+        "file": "1976-avcam-s2d-sfra-consumers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C1976",
         "file": "1976-avcam-s2d-ratecontrol-seg-consumers.md",
         "status": "verified-offline"
@@ -16715,6 +16724,15 @@
         "kind": "claim",
         "id": "C1978",
         "file": "1978-avcam-s2d-sfr-consumers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1979": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C1979",
+        "file": "1979-avcam-s2d-sfrs-consumers.md",
         "status": "verified-offline"
       }
     ],
@@ -27709,10 +27727,16 @@
     "1976-avcam-s2d-ratecontrol-seg-consumers.md": [
       "qemu-a6400"
     ],
+    "1976-avcam-s2d-sfra-consumers.md": [
+      "qemu-a6400"
+    ],
     "1977-avcam-s2d-imlencstat-consumers.md": [
       "qemu-a6400"
     ],
     "1978-avcam-s2d-sfr-consumers.md": [
+      "qemu-a6400"
+    ],
+    "1979-avcam-s2d-sfrs-consumers.md": [
       "qemu-a6400"
     ],
     "1980-avcam-2e-audioip-abb-rsw-routing-switch-page.md": [

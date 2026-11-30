@@ -1,4 +1,3 @@
-  [warn] unknown key_field in items.abi: ['id', 'kind', 'address', 'state', 'notes', 'auto']
 {
   "schema_version": 1,
   "domain": "1A",
