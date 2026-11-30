@@ -261,6 +261,7 @@ records = [
   "E3003",
   "E3004",
   "E3005",
+  "E3102",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -1910,6 +1911,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking av-cam.bin with vmlinux.bin, osal_uipc.ko, liro.ko, backup.ko (Data_init on CX62600_UC2.bin for 0x635dd5a8 Backup_read), and utimer.ko (utimer_init queue 0x910041 for 0x639f04fc) and seeding E2291 live MSC clock-unit handshake values (+0x04=0x11, +0x2c=0x0a, +0x30=0) executes all 18 remaining S1A clock/reset and clock-group MMIO pages (0xf2800000..0xf2a32000) and 35 S1A functions (14 LOCATED + 21 UNMAPPED) with zero unlinked service stubs, bringing S1A MMIO to 36/36 (100.00% SPEC_READY)."
 evidence = ["E3005", "E3003", "E2291", "E1835", "E1838", "E0423", "E0715"]
+
+[[claim]]
+id = "C3102"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV3 + dynamic scalar-read probing and decode_local_cfg_v2 verification eliminate all 46 remaining S1A UNMAPPED functions (unmapped: 46 -> 0, located: 0), promoting 16 single-body S1A functions to SPEC_READY (3 UNMAPPED -> SPEC_READY [0x63793d5c, 0x63b0c204, 0x63b18608] + 13 DECOMPILED -> SPEC_READY, 89 -> 105, container_gap <= 46 B) and 43 S1A functions UNMAPPED -> DECOMPILED (91 -> 121), leaving 0 UNMAPPED and 0 LOCATED items across all of S1A."
+evidence = ["E3102", "E3100", "E3005", "E3003", "E7027"]
 
 [[claim]]
 id = "C3006"
