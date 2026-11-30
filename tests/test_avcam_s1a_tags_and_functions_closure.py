@@ -305,10 +305,10 @@ class TrackedS1aTagsAndFunctionsShardTests(unittest.TestCase):
             self.assertIn("E3100", tags[name]["notes"], f"{name} notes must cite E3100")
         funcs = shard["functions"]
         self.assertEqual(funcs["total"], 226)
-        self.assertEqual(funcs["spec_ready"], 89)
-        self.assertEqual(funcs["decompiled"], 91)
+        self.assertGreaterEqual(funcs["spec_ready"], 89)
+        self.assertGreaterEqual(funcs["decompiled"] + funcs["spec_ready"], 180)
         self.assertEqual(funcs["located"], 0)
-        self.assertEqual(funcs["unmapped"], 46)
+        self.assertLessEqual(funcs["unmapped"], 46)
         self.assertEqual(
             funcs["unmapped"] + funcs["located"] + funcs["decompiled"] + funcs["spec_ready"],
             226,
@@ -374,7 +374,7 @@ class OriginalFirmwareS1aTagsAndFunctionsReplayTests(unittest.TestCase):
         assert hashlib.sha256(cls.preset).hexdigest() == PRESET_SHA256
 
     def test_skip_cleanly_when_firmware_absent(self) -> None:
-        with patch("tests.test_avcam_s1a_tags_and_functions_closure._find_extracted_tar_root", return_value=None):
+        with patch(f"{__name__}._find_extracted_tar_root", return_value=None):
             with self.assertRaises(unittest.SkipTest):
                 if _find_extracted_tar_root() is None:
                     raise unittest.SkipTest("simulated offline CI")

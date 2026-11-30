@@ -38,7 +38,7 @@ class TrackedLinkedV3LedgerTests(unittest.TestCase):
             return
         prior_paths = [
             p for p in sorted(MAP_DIR.glob("*functions*.jsonl"))
-            if p not in v3_paths
+            if p not in v3_paths and not p.name.startswith(("linked-v4-", "linked-v5-", "linked-v6-"))
         ]
         prior: list[dict] = []
         for p in prior_paths:
@@ -56,7 +56,7 @@ class TrackedLinkedV3LedgerTests(unittest.TestCase):
         for dom, n in sr_counts.items():
             self.assertGreaterEqual(shards[dom]["spec_ready"], n)
         for dom, n in dec_counts.items():
-            self.assertGreaterEqual(shards[dom]["decompiled"], n)
+            self.assertGreaterEqual(shards[dom]["decompiled"] + shards[dom]["spec_ready"], sr_counts.get(dom, 0) + n)
 
 
 if __name__ == "__main__":

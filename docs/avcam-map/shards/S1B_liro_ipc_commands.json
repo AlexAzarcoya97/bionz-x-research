@@ -3839,10 +3839,10 @@
   },
   "functions": {
     "total": 218,
-    "unmapped": 55,
+    "unmapped": 0,
     "located": 0,
-    "decompiled": 103,
-    "spec_ready": 60,
+    "decompiled": 141,
+    "spec_ready": 77,
     "entry_points": [
       "0x637481ba",
       "0x6378a2aa",
@@ -3858,5 +3858,7 @@
       "0x6372ff20"
     ]
   },
-  "notes": []
+  "notes": [
+    "2026-11-30 (E3101): Eliminated all 55 remaining S1B UNMAPPED functions (unmapped: 55 -> 0, located: 0), promoting 17 S1B functions to SPEC_READY (3 UNMAPPED -> SPEC_READY [0x6373bfc8, 0x6374affc, 0x6392274e] + 14 DECOMPILED -> SPEC_READY, 60 -> 77) and 52 S1B functions UNMAPPED -> DECOMPILED (103 - 14 + 52 = 141, including SDF::TaskMain 0x636ce248 replayed into its dispatch loop and 51 routines verified via decode_local_cfg_v2 and 6-binary LinkedHarnessV3 / SDF_CTX 0x641c3b08 / VEF::Subsystem 0x640b9988 replay with 0 unlinked service stubs)."
+  ]
 }

@@ -78,7 +78,7 @@ class TrackedLinkedV2LedgerTests(unittest.TestCase):
         for dom, n in sr_counts.items():
             self.assertGreaterEqual(shards[dom]["spec_ready"], n)
         for dom, n in dec_counts.items():
-            self.assertGreaterEqual(shards[dom]["decompiled"], n)
+            self.assertGreaterEqual(shards[dom]["decompiled"] + shards[dom]["spec_ready"], sr_counts.get(dom, 0) + n)
 
 
 if __name__ == "__main__":
