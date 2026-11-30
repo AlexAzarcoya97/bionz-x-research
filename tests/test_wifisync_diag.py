@@ -1,0 +1,182 @@
+"""Tests for tools/wifisync_diag.py using a fake debugger (no camera, no USB)."""
+from __future__ import annotations
+
+import contextlib
+import io
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools import camera_debugger as cd
+from tools import wifisync_diag as wd
+
+KLOG = (
+    "[    1.0] WARMBOOT\n"
+    "[    2.0] dhd: request_cmd52 fail\n"
+    "[    3.0] dhd: request_cmd52 fail\n"
+    "[    4.0] Entering exception monitor\n"
+    "[    5.0] mmc: page allocation failure: order:4\n"
+    "[    0.5] WARMBOOT\n"
+    "[    1.5] Oops: 17 mac 00:11:22:AA:bb:CC\n"
+    "[    2.5] Kernel panic - not syncing\n"
+)
+WIFISYNC_LOG = "mod_on 0\nworker_start 0\nreq 1\nreq_end 1\nap_up 0\nfolder_changed 1\nwake_detected 0\nmod_off 0\nlog_full 0\nnoise 5\n"
+DF = "Filesystem 1K-blocks Used Available Use% Mounted on\ntmpfs 10000 2500 7500 25% /tmp_bt\n"
+
+
+class FakeDebugger:
+    """Mimics the camera_debugger.Debugger methods that wifisync_diag may call."""
+
+    def __init__(self, files=None, execs=None, v1=False):
+        self.files = files or {}
+        self.execs = execs or {}
+        self.v1 = v1
+        self.exec_log = []
+        self.writes = []
+
+    def read_all(self, path, limit=0):
+        if path not in self.files:
+            raise cd.DebuggerError(-2, b"No such file")
+        return self.files[path].encode(), False
+
+    def request(self, op, payload=b"", arg0=0, arg1=0):
+        if op != cd.OP_EXEC:
+            self.writes.append(op)
+            raise AssertionError(f"unexpected op {op}")
+        command = payload.decode()
+        self.exec_log.append(command)
+        return {"status": 0, "flags": 0, "payload": self.execs.get(command, "").encode(), "arg0": 0, "arg1": 0}
+
+    def dmesg(self):
+        if self.v1:
+            raise cd.DebuggerError(-38, b"")
+        return b"kernel text", 11, None
+
+    def ring_capture(self):
+        if self.v1:
+            raise cd.DebuggerError(-38, b"")
+        return b"ring", {}, {}, {}
+
+    def push(self, *a, **k):  # must never be called
+        raise AssertionError("push called")
+
+
+def good_debugger(v1=False):
+    return FakeDebugger(
+        files={"/tmp_bt/mods/wifisync.log": WIFISYNC_LOG, "/tmp_bt/wifisync/ap.state": "up 36",
+               "/proc/klog": KLOG},
+        execs={"df /tmp_bt": DF, "cat /proc/uptime": "123.4 100.0\n",
+               wd.DMESG_GREP: "dhd: wlan0 up\n"}, v1=v1)
+
+
+class AllowListTest(unittest.TestCase):
+    def test_refuses_commands_outside_allow_list(self):
+        fake = FakeDebugger()
+        ro = wd.ReadOnlyDebugger(fake)
+        for bad in ("rm -rf /tmp_bt", "cat /proc/uptime; reboot", "ls -l /", "echo x > /tmp_bt/a",
+                    "dmesg | grep -i foo"):
+            with self.assertRaises(wd.RefusedCommand):
+                ro.exec_readonly(bad)
+        self.assertEqual(fake.exec_log, [])
+
+    def test_allowed_commands_pass_through(self):
+        fake = FakeDebugger(execs={"cat /proc/uptime": "1 2"})
+        self.assertEqual(wd.ReadOnlyDebugger(fake).exec_readonly("cat /proc/uptime"), (b"1 2", False))
+
+    def test_collect_only_sends_allow_listed_commands(self):
+        fake = good_debugger()
+        with tempfile.TemporaryDirectory() as tmp:
+            wd.collect(fake, tmp)
+        self.assertEqual(sorted(fake.exec_log), sorted(wd.EXEC_ALLOWLIST))
+        self.assertEqual(fake.writes, [])
+
+
+class SummaryTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.steps, self.summary = wd.collect(good_debugger(), self.tmp.name)
+
+    def test_artifacts_saved(self):
+        out = Path(self.tmp.name)
+        self.assertEqual((out / "klog.txt").read_text(), KLOG)
+        self.assertTrue((out / "summary.txt").is_file())
+
+    def test_klog_split_and_flags(self):
+        boots = wd.analyze_klog(KLOG)
+        self.assertEqual(len(boots), 2)
+        self.assertEqual(boots[0]["cmd52"], 2)
+        self.assertEqual(boots[0]["flags"], {"exception monitor": 1, "page allocation failure": 1})
+        self.assertEqual(boots[1]["flags"], {"Oops": 1, "panic": 1})
+        self.assertIn("2 boot segment(s)", self.summary)
+        self.assertIn("request_cmd52 x2", self.summary)
+
+    def test_older_boot_without_marker(self):
+        boots = wd.analyze_klog("old tail\n[ 1.0] WARMBOOT\nnew\n")
+        self.assertEqual([b["starts_with_warmboot"] for b in boots], [False, True])
+
+    def test_events(self):
+        counts, lines = wd.extract_events(WIFISYNC_LOG)
+        self.assertEqual(counts["req"], 1)
+        self.assertEqual(counts["req_end"], 1)
+        for name in ("mod_on", "mod_off", "ap_up", "wake_detected", "worker_start", "folder_changed", "log_full"):
+            self.assertEqual(counts[name], 1, name)
+        self.assertNotIn("noise", counts)
+        self.assertEqual(len(lines), 9)
+
+    def test_tmp_bt_usage(self):
+        self.assertEqual(wd.parse_df(DF)["use_percent"], 25)
+        self.assertIn("/tmp_bt: 2500 of 10000 KB used (25%)", self.summary)
+
+    def test_missing_file_reported(self):
+        by_name = {s["name"]: s for s in self.steps}
+        self.assertEqual(by_name["ap.log"]["status"], "missing")
+        self.assertIn("ap.log: not available", self.summary)
+
+
+class V1DebuggerTest(unittest.TestCase):
+    def test_minus_38_reported_cleanly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            steps, summary = wd.collect(good_debugger(v1=True), tmp)
+            by_name = {s["name"]: s for s in steps}
+            self.assertEqual(by_name["dmesg-op.txt"]["status"], "unsupported")
+            self.assertEqual(by_name["klog-ring.bin"]["status"], "unsupported")
+            self.assertIn("error -38", summary)
+            self.assertEqual(by_name["klog.txt"]["status"], "ok")
+            self.assertFalse((Path(tmp) / "dmesg-op.txt").exists())
+
+
+class RedactionTest(unittest.TestCase):
+    def test_redact_macs(self):
+        self.assertEqual(wd.redact_macs("a 00:11:22:AA:bb:CC b 00-11-22-33-44-55"),
+                         "a xx:xx:xx:xx:xx:xx b xx:xx:xx:xx:xx:xx")
+
+    def test_summary_redacted_but_artifact_raw(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _steps, summary = wd.collect(good_debugger(), tmp)
+            self.assertNotIn("00:11:22", summary)
+            self.assertIn("00:11:22", (Path(tmp) / "klog.txt").read_text())
+
+
+class MainTest(unittest.TestCase):
+    def test_no_camera_message(self):
+        @contextlib.contextmanager
+        def no_camera(*a, **k):
+            raise RuntimeError("Expected one existing MSC/MTP camera; found 0.")
+            yield
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), tempfile.TemporaryDirectory() as tmp:
+            code = wd.main(["collect", "--out", tmp], connect=no_camera)
+        self.assertEqual(code, 2)
+        self.assertIn("Mass Storage", err.getvalue())
+
+    def test_main_success(self):
+        @contextlib.contextmanager
+        def fake(*a, **k):
+            yield good_debugger()
+        with contextlib.redirect_stdout(io.StringIO()), tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(wd.main(["collect", "--out", tmp], connect=fake), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
