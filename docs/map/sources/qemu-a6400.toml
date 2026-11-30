@@ -264,6 +264,7 @@ records = [
   "E3104",
   "E3105",
   "E3106",
+  "E3107",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -6289,6 +6290,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Whole-image Thumb-2 PIC literal census across av-cam.bin (90d515cf..., out_band == 0 across 207 tag-string entries and 389 unique consumer functions strictly inside Slot 1's VA band 0x635c6000..0x63760000) and 6-binary LinkedHarnessV4 execution using unmodified relocated .data C++ vtables (0x644e6370, 0x644f06e8..0x644f28f0, 0x644f8748, 0x644f8a28; stub_hits == [], unhandled_ext_hits == []) promote all 7 PR-#931-disjoint pure Slot-1 VA-band Shard 9R tags (CANNOT_QUEUE_EVENT, INT_ERROR, RG, TCUB, TIMING120p, d, debug) from DECOMPILED to SPEC_READY (tags: 95.320856% -> 95.695187%, overall maturity 95.19829090% -> 95.25444064%)."
 evidence = ["E3106", "E3103", "E3013", "E3011", "E1846", "E2366"]
+
+[[claim]]
+id = "C3107"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary S1HarnessV13 execution (0x70000000 uncached MMIO aperture, std::locale::_S_initialize_once 0x63aa2cec, dirty-page .data/.bss rollback, stub_hits == []) and byte-exact Thumb LDR/VLDR [PC] literal-pool proof close all 161 strict zero-evidence-overlap UNMAPPED Shard 9R entries in Slot 1's VA band 0x635c6000..0x63760000 (150 literal-pool constants UNMAPPED -> LOCATED, 3 UNMAPPED -> SPEC_READY, and 8 UNMAPPED -> DECOMPILED in docs/avcam-map/s1-band-functions-1.jsonl) and upgrade 8 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s1-band-upgrades-1.jsonl (169 contracts, unmapped: 1,465 -> 1,304, located: 141 -> 291, spec_ready: 39,816 -> 39,827, overall maturity 95.25444064% -> 95.27936638%)."
+evidence = ["E3107", "E3106", "E7043", "E6021"]
 
 [[claim]]
 id = "C4022"
