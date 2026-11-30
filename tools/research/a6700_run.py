@@ -65,10 +65,19 @@ def make_overlay_cmd(base: Path, overlay: Path) -> list[str]:
 
 
 def build_qemu_cmd(rundir: Path, drive: Path, opts: str, unimp: bool, hmp: bool,
-                   load_tag: str | None = None) -> list[str]:
+                   load_tag: str | None = None,
+                   cp_link: str | None = None) -> list[str]:
     if Path(drive).resolve() == EMMC_BASE.resolve() or Path(drive).suffix != ".qcow2":
         raise ValueError(f"refusing to boot the raw base image or a non-overlay drive: {drive}")
-    cmd = [str(QBIN), "-M", f"sony-a6700,{opts}", "-smp", "4", "-m", "4G", "-display", "none",
+    machine = f"sony-a6700,{opts}"
+    chardev: list[str] = []
+    if cp_link:
+        if "cp-link=" in opts:
+            raise ValueError("--cp-link adds cp-link=chl; do not pass cp-link in --machine-opts")
+        machine += ",cp-link=chl"
+        chardev = ["-chardev",
+                   f"socket,id=chl,path={cp_link},server=on,wait=off,telnet=off"]
+    cmd = [str(QBIN), "-M", machine, "-smp", "4", "-m", "4G", "-display", "none",
            "-no-reboot", "-serial", f"file:{rundir}/uart0.log",
            "-monitor", f"unix:{rundir}/hmp.sock,server,nowait" if hmp else "none",
            "-kernel", str(KERNEL), "-dtb", str(DTB),
@@ -76,7 +85,7 @@ def build_qemu_cmd(rundir: Path, drive: Path, opts: str, unimp: bool, hmp: bool,
            "-device", f"loader,file={INITRD},addr=0x408000000,force-raw=on",
            "-drive", f"if=sd,format=qcow2,file={drive}",
            "-device", f"loader,file={BACKUP},addr=0x404000000,force-raw=on",
-           "-device", f"loader,file={AVCAM},addr=0x401000000,force-raw=on"]
+           "-device", f"loader,file={AVCAM},addr=0x401000000,force-raw=on"] + chardev
     # icount forces single-threaded TCG ("No MTTCG when icount is enabled").
     # A6700_MTTCG=1 is an opt-in speed experiment without the deterministic clock.
     if os.environ.get("A6700_MTTCG") == "1":
@@ -292,9 +301,12 @@ def run(args: argparse.Namespace) -> dict:
     for stale in ("uart0.log", "run.out", "unimp.log", "hmp.sock",
                   "gates.json", "gates.json.tmp"):
         (rundir / stale).unlink(missing_ok=True)
+    if args.cp_link:
+        Path(args.cp_link).unlink(missing_ok=True)
     tag = f"t{int(args.snapshot_at)}" if args.snapshot_at is not None else None
     cmd = build_qemu_cmd(rundir, overlay, args.machine_opts, args.unimp,
-                         hmp=tag is not None or bool(args.load_snapshot), load_tag=args.load_snapshot)
+                         hmp=tag is not None or bool(args.load_snapshot),
+                         load_tag=args.load_snapshot, cp_link=args.cp_link)
     qsha = hashlib.sha256(QBIN.read_bytes()).hexdigest()
     t0 = time.time()
     snap: dict = {}
@@ -336,6 +348,10 @@ def main(argv=None) -> int:
     ap.add_argument("--machine-opts", default=DEFAULT_OPTS)
     ap.add_argument("--timeout", type=float, default=200)
     ap.add_argument("--unimp", action="store_true", help="enable -d unimp,guest_errors log")
+    ap.add_argument("--cp-link", metavar="SOCKET",
+                    help="typed CP link peer: adds -chardev socket,id=chl,path=SOCKET "
+                         "(server) and cp-link=chl to --machine-opts; the fake peer "
+                         "is artifacts/a6700-boot/analysis/a6700-link/peer.py")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--snapshot-at", type=float, metavar="GUEST_SECONDS")
     g.add_argument("--load-snapshot", metavar="TAG")
