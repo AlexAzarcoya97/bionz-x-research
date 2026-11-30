@@ -847,6 +847,7 @@ records = [
   "E6020",
   "E6021",
   "E6022",
+  "E6023",
   "E0804",
   "E0802",
   "E4020",
@@ -6267,6 +6268,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "S4HarnessV13 executes genuine std::locale::_S_initialize_once (0x63aa2cec -> [0x643a8da4] = 0x643a908c with 14 RTTI facets), tracks page-level dirty writes across av-cam.bin .data/.bss (0x63dd6000..0x64a00000) and .ko/low-RAM (0x00100000..0x0093ffff), wires task_struct->stack (+0x08 -> 0x0021e000) for osal_valloc_msg_wait (0x001037b8), separates fast UcError faults from step-cap timeouts with osal_lock (0x00100240) spin short-circuiting, and adds 8-KiB zero_structs, 4x 8-KiB Itanium RTTI vtables (BX/RET0/RET1/NEG1 0x6367439f), and 3-level ops tables (0x14000..0x44000 & lvl1..lvl2), closing 13 uncredited UNMAPPED Shard 9R functions (6 SPEC_READY + 7 DECOMPILED; unmapped: 1,465 -> 1,452) and upgrading 156 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s4-band-functions-4.jsonl (decompiled: 15,360 -> 15,211, spec_ready: 39,816 -> 39,978, 6,421 SPEC_READY instructions, stub_hits == [])."
 evidence = ["E6022", "E6021", "E6018", "E7042"]
+
+[[claim]]
+id = "C6023"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV14 unblocks 149 split pre-prologue pointer-table and shrinkwrap-bl entry rows across their true [ent_va, nxt_va + nxt_sz) body extents and combines 6-deep live greedy concolic frontier edge-flipping, 128-arm TBB/TBH switch CFG decoding, vtable signature deduplication, and signed/IEEE-754 boundary seeding to upgrade 203 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-9.jsonl (decompiled: 15,211 -> 15,008, spec_ready: 39,978 -> 40,181, 5,997 SPEC_READY instructions, 397 conditional branches, stub_hits == [])."
+evidence = ["E6023", "E6022", "E7031", "E7042"]
 
 [[claim]]
 id = "C7945"
