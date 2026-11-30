@@ -849,6 +849,7 @@ records = [
   "E6023",
   "E6024",
   "E6025",
+  "E6026",
   "E0804",
   "E0802",
   "E4020",
@@ -6290,6 +6291,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "S4HarnessV16 separates osal_uipc.ko k_uipc_init (0x00300000) and k_osal_init (0x00400000) __get_free_pages arenas to restore live osal_valloc_msg_wait (0x63b1ce9c -> msg_va 0x004fffac), protects Sony's runtime fatal-assert byte at 0x643b66d7 (0x63b1c02c) from callee-read mutation, extracts 1-hop direct-callee constants, exercises 3-state liro.ko eventflags/semaphores, and resolves relocated .data descriptor function-pointer witnesses (0x645035ec, 0x6457744c..0x6457832c), upgrading 38 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-11.jsonl (decompiled: 14,968 -> 14,930, spec_ready: 40,221 -> 40,259, 2,358 SPEC_READY instructions up to 812 insns at 0x63baf62c, 110 conditional branches up to 11 branches at 0x63bbe522, stub_hits == [])."
 evidence = ["E6025", "E6024", "E6022", "E3001"]
+
+[[claim]]
+id = "C6026"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "FullDmmCowHarness + S4HarnessV17 link the 10-input runtime (vmlinux.bin kemco.txt memrsv= + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko dmm_module_InitModule /setting/DmmConfig.bin + av-cam.bin DMM client init 0x63be06d4 + 10 distinct live DMM unit handles 0x403..0x40c + hwtimer_read_clock_cpu) with pre-write 4-KiB Copy-On-Write page rollback, unconditional tail-call B/B.W and CMP-bounded TBB/TBH switch CFG decoding, ARM ELF TLS DTV ([TPIDRURO] -> dtv -> tls_block) for ___tls_get_addr (0x63ab9eb4), whole-image .rodata/.data/BL entry witnesses, and caller stack-argument ([sp_init..+0x38]) + int16_t saturation probing, upgrading 131 forward- and reverse-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-12.jsonl (decompiled: 14,930 -> 14,799, spec_ready: 40,259 -> 40,390, 7,401 SPEC_READY instructions up to 446 insns at 0x63b6069c, 415 conditional branches up to 18 branches at 0x63bb015c, stub_hits == [])."
+evidence = ["E6026", "E6025", "E6019", "E3002"]
 
 [[claim]]
 id = "C7945"
