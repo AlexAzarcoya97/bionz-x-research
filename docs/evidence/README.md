@@ -40,6 +40,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E4008](4008-avcam-s1c-dmm-linked-tags-and-function-contracts.md) | 2026-11-30 | `av-cam.bin` `S1C` 6-binary DMM-linked `100%` tag closure (`MemAreaMSDebug_MiniRAW`, `MemAreaMSDebug_RAW`, `MemAreaMSDebug_YC -> SPEC_READY`) + `93` new `SPEC_READY` (`10 -> 103`) & `76` new `DECOMPILED` (`7 -> 77`) `S1C` functions |
 | [E7024](7024-avcam-linked-decompiled-contracts-batch-2.md) | 2026-11-29 | 6-binary Linked Unicorn partial-branch `DECOMPILED` contracts batch 2: `2,250` shard-9R functions in `docs/avcam-map/linked-decompiled-functions-2.jsonl` (`76,958 / 141,994` decoded instructions executed across `25,285` clean runs; `4,500` combined `DECOMPILED` rows) |
 | [E7023](7023-avcam-linked-decompiled-contracts-batch-1.md) | 2026-11-29 | 6-binary Linked Unicorn partial-branch `DECOMPILED` contracts batch 1: `2,250` shard-9R functions in `docs/avcam-map/linked-decompiled-functions-1.jsonl` (`78,484 / 144,590` decoded instructions executed across `25,477` clean runs with `stub_hits == []`) |
 | [E7022](7022-avcam-linked-scale-engine-v2-batch-3.md) | 2026-11-29 | 6-binary Linked Unicorn Function Scale Engine v2 batch 3: `2,232` remaining proven shard-9R `SPEC_READY` contracts in `docs/avcam-map/linked-v2-functions-3.jsonl` (`36,987` instructions across `6,779` clean runs, incl. `1,207` `pointer-table` C++ virtual methods; `6,832` combined Linked v2 `SPEC_READY` rows) |
