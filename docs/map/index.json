@@ -752,7 +752,8 @@
         "C108",
         "C110",
         "C113",
-        "C117"
+        "C117",
+        "C995"
       ],
       "inactive_claims": []
     },
@@ -1747,6 +1748,7 @@
       ],
       "anchor": "mods.md#mod-film-sims-live-picker",
       "active_claims": [
+        "C997",
         "C24"
       ],
       "inactive_claims": []
@@ -1965,6 +1967,7 @@
         "C992",
         "C993",
         "C994",
+        "C996",
         "C11",
         "C14",
         "C16",
@@ -16311,6 +16314,47 @@
         "status": "verified-offline"
       }
     ],
+    "E9243": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C995",
+        "file": "9243-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9244": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C24",
+        "file": "9244-bm74-playback-ids-and-mode-dial-input-limit.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C996",
+        "file": "9244-bm74-playback-ids-and-mode-dial-input-limit.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9245": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C997",
+        "file": "9245-bm74-playback-disarm-and-rearm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C24",
+        "file": "9245-bm74-playback-disarm-and-rearm.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -19890,6 +19934,15 @@
     ],
     "9242-bm42-image-size-menu-discovery.md": [
       "qemu-a6400"
+    ],
+    "9243-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md": [
+      "imaging-pipeline"
+    ],
+    "9244-bm74-playback-ids-and-mode-dial-input-limit.md": [
+      "qemu-a6400"
+    ],
+    "9245-bm74-playback-disarm-and-rearm.md": [
+      "mods"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"

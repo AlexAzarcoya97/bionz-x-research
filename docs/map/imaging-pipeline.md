@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 169 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 170 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -73,6 +73,7 @@ Current knowledge:
 - **C110** `OFFLINE` The original capture exposure routine follows five paths to split prepared exposure codes into two halfwords and a signed residual. The replay checks both writes in each of 648 native returns. ([E1997](../evidence/1997-avcam-capture-exposure-split-and-residual.md))
 - **C113** `OFFLINE` A nonzero signed capture value is compared with an unsigned reference byte. The original caller uses this decision to retain or clear a halfword candidate. ([E2000](../evidence/2000-avcam-capture-exposure-reference-predicate.md))
 - **C117** `OFFLINE` An original color-correction routine derives three bounded channel gains from signed matrix coefficients. The numerical replay covers the optional normalization and exact output stores in 625 native returns. ([E2004](../evidence/2004-avcam-colour-matrix-derived-gains.md))
+- **C995** `OFFLINE` The movie emission carries no constant CC output address: it records the av-cam.bin CC dispatcher entry 0x63d8fec6 (12 stock bytes 70b505460c4644f5a4fa2846, resume 0x63d8fed2) and resolves cc_out = *(r1 + 0x0c) per call, matching E9224's two alternating pointers. The header is multi-look (LIVE_MAX_LOOKS 20 slots, one stock EC/B8 set plus per-look EC/B8) and a6400_8257's Movie variant is derived from a stored S-Log3 Movie variant (record-31 stock EC, identity A0/A1/B2, 8.2.5.7 digest, baked B8). Host-only; the mod container and the guest dispatch are not verified. ([E9243](../evidence/9243-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -405,7 +406,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (169 files)
+## Record index (170 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -580,3 +581,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9214](../evidence/9214-cp5-8257-live-cc-tuning-and-color-mode-structure.md) | 2026-11-29 | CP-5: the 8.2.5.7 photo CC tuning is a live `0xFFFF` and the color-mode structure is VA `0x6442D768`; the CC output table stays unidentified in the stills-only packaged boot |  |  |
 | [E9217](../evidence/9217-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md) | 2026-11-29 | CP-7: the 8.2.5.7 stills boot never enters the CC dispatcher, so `cc_out_pa` stays unidentified |  |  |
 | [E9220](../evidence/9220-bm3-8257-cc-lutmode-gate-and-movie-pack-gate.md) | 2026-11-29 | BM-3 offline round: the CC: LutMode gate and builder call graph on 8.2.5.7, and a fail-closed `pack --mode movie` |  |  |
+| [E9243](../evidence/9243-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md) | 2026-11-30 | BM-3.5 host emission: multi-look movie header, runtime `cc_out` from the CC dispatcher, and a derived 8.2.5.7 Movie variant |  | 1. **The movie pack no longer requires a `cc_out` address.** `bionz_preset::movie_addresses` now requires `record31_ec_pa`, `color_b8_pa`, `movie_cc_pa`, `movie_cc_dispatch_va` and a verified 12-byte `movie_cc_dispatch_o |

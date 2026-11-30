@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu.
 - **Evidence span:** see record index; last reviewed 2026-11-27.
-- **Deep review:** 0 of 24 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 25 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -136,7 +136,8 @@ Aliases: `FilmSimulations.mod`, `live picker`, `Film Simulations mod`
 
 Current knowledge:
 
-- **C24** `OFFLINE` The Live Picker template handles the power lever: the lever-exclusive push id 0x15010012 (E9224; no release id, the lever latches) clears `armed`, clears the OSD banner, restores the stock EC/FC/A0/A1/B2 tables and the BM-7.3 captured CC word via `apply_preset(0)`, logs `power_off_disarm`, and still forwards the event to `live_original_event_push` without adding a payload field (48-byte bss). The restore is defensive because the power-off -> Unit 0x30001 flush ordering is still open (E9224); Playback and Mode-Dial ids remain unmapped. Verified by 16/16 Unicorn cases over the rebuilt 41,800-byte skeleton (76ea7385…). ([E9225](../evidence/9225-bm74-live-picker-power-off-disarm-and-stock-restore.md), [E9224](../evidence/9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md))
+- **C997** `OFFLINE` The Live Picker records a Playback disarm in bit 1 of its u32 `armed` field instead of a new state byte: LIVE_ARMED (1) is capture-on and LIVE_DISARMED_BY_PLAYBACK (2) is playback-disarmed awaiting the return id, so bit 0 stays the plain capture flag, the unarmed path tests `armed != LIVE_ARMED`, and MENU/the ENTER lock/the power lever keep writing 0 so a return id cannot re-arm there. The encoding keeps `struct live_state` at exactly 48 bytes (magic 4 + status 16 + six u32 = 24 + two u16 = 4, i.e. 4+16+24+4), the loader's `--bss 48` reservation; a `_Static_assert(sizeof(struct live_state) == 48, ...)` enforces it at compile time and a unit case asserts the bss size. The rebuilt skeleton is 41,908 B (code 41,752, SHA-256 3cee83e290f9bc71ede52fc35b7dad0081f779042fe23492c3fdcc6cbfabd9f7, flags 0x14 ACTION|RELOC, one RLC1 word) and the Unicorn suite is 21/21 including the disarm-without-stock-restore, playback-return-rearm, playback-release-forwarded, forward-counter-calibration and MENU-disarm-stays-disarmed cases. ([E9245](../evidence/9245-bm74-playback-disarm-and-rearm.md))
+- **C24** `OFFLINE` The Live Picker template handles the power lever: the lever-exclusive push id 0x15010012 (E9224; no release id, the lever latches) clears `armed`, clears the OSD banner, restores the stock EC/FC/A0/A1/B2 tables and the BM-7.3 captured CC word via `apply_preset(0)`, logs `power_off_disarm`, and still forwards the event to `live_original_event_push` without adding a payload field (48-byte bss). The restore is defensive because the power-off -> Unit 0x30001 flush ordering is still open (E9224). Playback is handled too (E9245): the press 0x150100E2 disarms into a playback-marked `armed` without any stock restore (the look persists in ISP RAM; only the banner is cleared and `playback_disarm` logged), and the shooting return 0x150702A2 re-arms, re-applies the look and redraws the banner, but only after a Playback disarm. The Mode-Dial half stays emulator-input-blocked (E9244). Verified by 21/21 Unicorn cases over the rebuilt 41,908-byte skeleton (3cee83e2…). ([E9225](../evidence/9225-bm74-live-picker-power-off-disarm-and-stock-restore.md), [E9224](../evidence/9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md), [E9244](../evidence/9244-bm74-playback-ids-and-mode-dial-input-limit.md), [E9245](../evidence/9245-bm74-playback-disarm-and-rearm.md))
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
@@ -154,7 +155,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (31 files)
+## Record index (32 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -179,6 +180,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) | 2026-11-26 | Sony ILCE-7C (a7C) QEMU board, hostwin transfers, and Mod Loader v2 port |  |  |
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
 | [E9225](../evidence/9225-bm74-live-picker-power-off-disarm-and-stock-restore.md) | 2026-11-29 | BM-7.4 power-off half: the Live Picker disarms on the measured lever id `0x15010012`, restores Stock, and the handler tail-calls the original push |  |  |
+| [E9245](../evidence/9245-bm74-playback-disarm-and-rearm.md) | 2026-11-30 | BM-7.4: the Live Picker disarms on Playback without a stock restore and re-arms on the shooting return, inside the 48-byte state |  | Forward-vs-swallow is **asserted** by the resume-address counter (the harness stub is `bx lr`, so a call there is the trampoline's tail-call) together with `test_forward_counter_calibrates`; code inspection (the handler  / Review closure (supersedes the "Reviewer pass" item):** two reviewer passes recorded — `ses_dd80199c3ffe9SP1QbUhc6n0z4` (four low findings) and `ses_dd7635c4affeUvb5a1YPvXyQ4k` (fix-confirm), both `verdict: pass`. |
 | [README.md](../evidence/external-open-gate-retail-200/README.md) | 2026-11-28 | External receipt: Open Gate 3:2 on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-zve10-menu/README.md) | 2026-11-21 | External ZV-E10 QEMU adapted-menu receipt |  | \| Input \| UART commands injected native function events. Vertical wire labels required correction; after-draw state was awaited after consumption. This is not physical button/ADC/FRONT emulation. \| / This comparison does not supersede the upstream a6400 results in |
 | [acceptance-receipt.json](../evidence/external-zve10-menu/acceptance-receipt.json) |  | attachment |  |  |

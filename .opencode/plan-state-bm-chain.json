@@ -1,6 +1,6 @@
 {
   "schema": "orchestration-ledger/v1",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "task": "BIONZ X Fujifilm film-simulation on-device port: blocked-workstream checkpoint ledger (BM-1..BM-7, CP-5..CP-13)",
   "branch": "feat/bm-blockers-phase-a",
   "branch_head": "7e9a3a65cbca3d7ad367426ac6410d14c1ea19f2",
@@ -106,6 +106,47 @@
         "Round 1 is superseded by the final pass. cc_out_pa stays open (E9224: runtime double buffer)."
       ],
       "verdict_note": "eight-item confirmation"
+    },
+    {
+      "id": "E9243",
+      "title": "BM-3.5 multi-look movie emission (runtime cc_out hook; derived 8.2.5.7 Movie variant)",
+      "status": "REVIEW PENDING",
+      "reviews": [],
+      "verdict": null,
+      "child_session": "ses_dd7e821c1ffeYkmCRBLpUQztfO",
+      "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9243-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md",
+      "summary": "The runtime cc_out hook design (dispatcher 0x63d8fec6, the 12-byte prologue, resume), the multi-look movie header (20-look cap, per-look Movie variants derived from the verified S-Log3 stock, B8 baked); pack --mode movie writes a 2-look header (7,380 B); workspace cargo 118 passed rc=0. Still open: the MovieFilmSims.mod ARM container and the on-guest proof.",
+      "notes": [
+        "No reviewer round has run on this record."
+      ]
+    },
+    {
+      "id": "E9244",
+      "title": "BM-7.4 playback ids captured and Mode-Dial input limit",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "note": "four findings (README row; the 42-id burst has no 0x15 member; C996 entry/exit mixup; the property-list count)",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "confirmation",
+          "session": "ses_dd7df7dfbffeBfogmqULUp5nWZ",
+          "verdict": "verdict: pass",
+          "note": "all four applied and verified against analysis.json",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "four findings applied and verified against analysis.json",
+      "child_session": "ses_dd7df7dfbffeBfogmqULUp5nWZ",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9244-bm74-playback-ids-and-mode-dial-input-limit.md",
+      "summary": "The rear panel exposes 19 controls including play:p; Playback press 0x150100E2 / release 0x150100E1 captured 3/3 boots; the entry burst is 42 firmware-status ids with NO 0x15 member; six exit-exclusive ids including 0x150702A2 (the re-arm candidate, three single-cycle boots); Mode Dial is emulator-input-blocked (52 machine properties, none a dial; the guest dial bytes are never written)."
     },
     {
       "id": "BM-4.1/4.2-host-wiring",
@@ -574,7 +615,7 @@
       "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
       "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
       "evidence": "docs/evidence/9235-bm42-cave-only-arm.md",
-      "summary": "cave-only 3/6 faults (numerically met the pre-stated rule; the rule withdrawn - the cave is unreachable from the library, the guard's own hooks are the only branchers, and this arm installs none); the fault classes split by position: UTIMER* (pids 84/86/87) early/mid near the capture write (12.83/13.26/13.49/18.90/19.64/19.75/23.94), nfc_rsrc_event_ __bug late ONLY (34.30-36.49, window end/eject), no nfc fault in the early group anywhere in the chain; latent design constraint recorded (the shim's mlv2_slot pointer + entries live in zero-fill past filesz, shared page with live text - fragile by construction)",
+      "summary": "cave-only 3/6 faults (numerically met the pre-stated rule; the rule withdrawn - the cave is unreachable from the library, the guard's own hooks are the only branchers, and this arm installs none); the fault classes split by position: UTIMER* (pids 84/86/87) early/mid near the capture write (12.83/13.26/13.49/18.90/19.64/19.75/23.94), nfc_rsrc_event_ __bug late ONLY (34.30-36.49, window end/eject), no nfc fault in the early group anywhere in the chain; latent design constraint recorded (the shim's mlv2_slot pointer + entries live in zero-fill past filesz, shared page with live text - fragile by construction) Cross-reference: E9236 refuted the nfc-tracks-the-window-end half of this reading (3/3 faults with the eject removed, 1/3 with neither step, all at a fixed ~36 s guest time).",
       "next": "per-signature workflow probe (shutter-skipped tests UTIMER; eject-skipped tests nfc), PC/LR capture per signature; then the MLV2/QEMU fix or the boundary decision"
     },
     {
@@ -714,7 +755,7 @@
     {
       "id": "E9242",
       "title": "BM-4.2 image-size menu discovery (File Format list; 4M-vs-500-rows conflict still open)",
-      "status": "DONE",
+      "status": "CORRECTIONS-APPLIED",
       "reviews": [
         {
           "round": "first pass",
@@ -732,6 +773,33 @@
       "evidence": "docs/evidence/9242-bm42-image-size-menu-discovery.md",
       "summary": "menu discovery: MENU opens the File Format list directly (RAW / RAW & JPEG / JPEG), which explains why the blind MENU-down x2-center navigation failed; the Camera1 page order is File Format, quality, Image Size (reads 4M), Aspect (3:2). The stock discriminator run was INCONCLUSIVE: a boot with no mod and no loader navigated to the size row and returned to liveview, but its shutter produced no capture (found 0; shutter 13.394425; nfc fault 36.621741) - the release-ignored class. The 4M-vs-500-rows conflict (cp32/b3 reports mcus_y=500) stays open and the frame lever is unproven.",
       "next": "settle 4M-vs-mcus_y=500 with a stock capture whose shutter actually fires (release-ignored state first), then set 12M and read fp_pass rows="
+    },
+    {
+      "id": "E9245",
+      "title": "BM-7.4 Playback disarm/re-arm implementation (spare-bit encoding; forward-counter calibration)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd80199c3ffe9SP1QbUhc6n0z4",
+          "verdict": "verdict: pass",
+          "note": "four low findings (the six-u32 arithmetic, the static assert, the release test, the converse risk)",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "fix-confirm",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "note": "all four applied; the calibration case implements the negative control; 21/21",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "four low findings applied and confirmed; 21/21 Unicorn",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9245-bm74-playback-disarm-and-rearm.md",
+      "summary": "KEY_PLAYBACK 0x150100E2 disarms without stock restore (the look persists across playback); KEY_PLAYBACK_RETURN 0x150702A2 re-arms playback-specifically (MENU/lock/lever disarms stay disarmed); the encoding is spare-bit (armed bit 1) with _Static_assert(sizeof==48); forward-vs-swallow asserted by the resume-address counter with a calibration case; 21/21 Unicorn; Mode Dial emulator-input-blocked (E9244)"
     },
     {
       "id": "auditor-gate-3-2026-11-29",

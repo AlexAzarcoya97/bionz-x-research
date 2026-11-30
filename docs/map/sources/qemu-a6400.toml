@@ -15,6 +15,7 @@ deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E05
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
   "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791"]
 records = [
+  "E9244",
   "E9242",
   "E9241",
   "E9240",
@@ -551,6 +552,13 @@ entities = ["qemu.board"]
 status = "verified-offline"
 text = "Menu discovery with screendumps: MENU opens the File Format option list directly (RAW / RAW & JPEG / JPEG selected), so subsequent down presses move inside that list - the reason earlier blind MENU -> down x2 -> center sequences never reached Image Size. The Camera1 page value column reads File Format=JPEG, a quality row, Image Size=4M, Aspect=3:2, but the same boot's batch log reports fp_pass rows=01f4 (mcus_y=500, i.e. a 4000-px 24M height), so the size setting may not govern the WBI capture path. A corrected navigation (down on the page before center) aborted at the driver's wait_ui gate with no capture, so the 12M lever (mcus_y=354, 45 batches ~ 15 s, ~2 s margin at a 19 s shutter) remains a projection. Next: open the Image Size list, set 12M, and read fp_pass rows= to decide whether the lever exists."
 evidence = ["E9242"]
+
+[[claim]]
+id = "C996"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "In the E0785 media boot the front Playback key (QMP qcode p -> QKeyCode P -> CAkey1 bit 1 in sub-micro Slot A byte 28, sony_a6400.c:2947-3050/6626-6667) drives a real Playback transition: 3/3 boots reach the empty playback screen (5,680 non-black = E0786's empty_nonblack) with VPH +0x144 = 0x01000232 at +2 s, pushing the press/release pair 0x150100E2/0x150100E1 in all 12 transition windows. Shooting -> Playback pushes 176/176/174 events (63-id three-boot intersection, 42 entry-exclusive, none in the 0x15xxxxxx family; the key pair and the 0x15070010/0x15070190/0x15070300 UI ids are in the 63-id intersection, present in every window); Playback -> shooting pushes 59/59/59 with six exit-exclusive ids (absent from every enter window), the only app-level one being 0x150702A2, observed over three single-cycle boots. The Mode Dial has no host input surface: unused keycodes fall through sony_a6400_rear_key's default, no machine property exists for a dial, the sub-micro patch writes only CAkey1 bits 0/1/2/8/9 plus SD/HDMI/RTC, and the guest dial inputs are RAM values (av-cam 0x63F7D1BB, seven bytes from 0x644D1351) that nothing in the emulator writes, so mode-transition ids are emulator-input-blocked."
+evidence = ["E9244"]
 
 [[claim]]
 id = "C03"
