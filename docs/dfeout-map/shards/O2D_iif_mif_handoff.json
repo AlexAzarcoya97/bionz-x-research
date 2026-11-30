@@ -476,23 +476,6 @@
       "chain_roots": 0,
       "state": "UNMAPPED",
       "evidence": []
-    },
-    {
-      "va": "0x637a5c48",
-      "size": 396,
-      "origins": [
-        "avcam-mmio-ref"
-      ],
-      "pages": [
-        "0xf3123000"
-      ],
-      "reads": 0,
-      "writes": 0,
-      "bases": 0,
-      "direct_callers": 1,
-      "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
     }
   ],
   "strings": [
