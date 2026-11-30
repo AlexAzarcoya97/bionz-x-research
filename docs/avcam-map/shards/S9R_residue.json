@@ -5712,9 +5712,9 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 4330,
+    "unmapped": 4328,
     "located": 141,
-    "decompiled": 17830,
+    "decompiled": 17832,
     "spec_ready": 34481,
     "entry_points": []
   },
