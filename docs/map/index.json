@@ -627,7 +627,8 @@
         "C1245",
         "C1246",
         "C1248",
-        "C1249"
+        "C1249",
+        "C1251"
       ],
       "inactive_claims": [
         "R01",
@@ -1789,7 +1790,8 @@
         "C1242",
         "C1246",
         "C1247",
-        "C1249"
+        "C1249",
+        "C1251"
       ],
       "inactive_claims": []
     },
@@ -23174,6 +23176,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2751": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1251",
+        "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2830": [
       {
         "area": "imaging-pipeline",
@@ -31115,6 +31126,9 @@
       "l3-userspace"
     ],
     "2749-libmpr-libobj-linked-export-replay.md": [
+      "l3-userspace"
+    ],
+    "2751-libmpr-libobj-linked-internal-row-replay.md": [
       "l3-userspace"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [

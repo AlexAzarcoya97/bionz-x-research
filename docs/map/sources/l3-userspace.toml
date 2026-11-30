@@ -37,6 +37,7 @@ records = [
   "E2741",
   "E2744",
   "E2749",
+  "E2751",
 ]
 deep_reviewed = [
   "E0001-E0008",
@@ -740,6 +741,13 @@ entities = ["lib.libobj", "lib.libmpr"]
 status = "verified-offline"
 text = "tools/research/elf_linked_specs.py maps libmpr.so and libObj.so with every library of their DT_NEEDED closure (17 and 42 SHA-256-pinned files found by DT_SONAME, breadth-first as E2741), applies R_ARM_RELATIVE, ABS32, GLOB_DAT and JUMP_SLOT with eager binding (every import's provider equals import-providers.json) and examines all 2,725 + 1,507 LOCATED exports. The E7001 engine, extended across the A32 PLT stubs into the bound code, proves 14 libObj.so exports SPEC_READY (all call libObj.so's own default-visibility methods through the PLT); 914 + 465 exports are DECOMPILED by a complete own-row decode and at least two of four labelled constructed profiles returning cleanly in original-code linked Unicorn runs (E7020/E7023 convention). SVC, TLS mrc, kernel user helpers, indirect calls and unbound imports stop a run; the symbolic derivation of 1,390 libmpr.so exports stops at osal_valloc_msg_wait, which has no provider in libmpr.so's closure. 516 of the 914 libmpr.so and 92 of the 465 libObj.so DECOMPILED rows are flagged startup_state: every clean run reads a zero word of the library's own writable segment that it never wrote (no constructor ran), so they are graded on the uninitialised-state path, which meets the E7023 partial-branch rule; 362 are MprIfMcmd handlers whose first such read is MprIfMcmd::mp_mprIf or m_msg. Every DECOMPILED and SPEC_READY ledger row carries the exact callee, branch and return addresses of its own-row decode with body and decode SHA-256. 1,405 export items and 1,393 function rows move from LOCATED."
 evidence = ["E2749"]
+
+[[claim]]
+id = "C1251"
+entities = ["lib.libobj", "lib.libmpr"]
+status = "verified-offline"
+text = "elf_linked_specs scan-internal runs E2749's two linked tiers, unchanged, over every internal (.ARM.exidx-only) function row that E2745 did not grade: 33,702 libmpr.so rows (M9R) and 55,897 libObj.so rows (O9R), in address order, all examined. Each entry is an exact .ARM.exidx row start, bounded by the next row; functions inside merged unwind rows have no row and are only executed as callees. SPEC_READY needs E2745's direct-BL entry witness from Thumb-known code; DECOMPILED also accepts an R_ARM_RELATIVE word holding the row address with bit 0 set (E2745 takes such a word as level-0 proof of Thumb state; E7023's WitnessBook admits pointer witnesses for DECOMPILED rows); a word inside .text counts only when an LDR rX,[pc,#imm] of its containing row loads it, which holds for all 114 + 12 such witnesses. Rows cited in repository text are excluded: E2745's set at 6935d039 plus every text file at the base commit outside the generated map directories. 6 + 162 rows are SPEC_READY (PLT calls into libc, libpthread, libMWF, libBizFw2, libmprctrl and libObj.so itself). 6,093 + 12,798 are DECOMPILED: complete own-row decode and at least two of four labelled profiles returning cleanly in original-code linked Unicorn runs; 1,319 + 1,387 of them are flagged startup_state (graded on the unconstructed path). The rest stay unmapped: 12,188 + 20,518 have no entry witness, 1,491 + 2,411 witnessed rows are already cited, 13,374 + 18,694 have a complete decode but fewer than two clean runs, and the decode refuses 550 + 1,314 (register or table branch, more than 480 instructions, leaving the row, system instruction or undecodable). The residue shards move unmapped -> decompiled / spec_ready (M9R unmapped 33,702 -> 27,603, O9R 55,897 -> 42,937), and the functions metric goes from 5.71 % to 15.46 % (libmpr.so) and from 5.57 % to 18.60 % (libObj.so). The ledgers are hashed parts with per-row decode, body and receipt SHA-256, profile outcomes and the startup flag; decode-internal recomputes each graded row's exact decode addresses against those digests."
+evidence = ["E2751"]
 
 [[frontier]]
 id = "F01"

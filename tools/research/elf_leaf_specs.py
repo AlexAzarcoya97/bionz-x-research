@@ -663,6 +663,15 @@ def verify(library: Library, image_path: Path, map_dir: Path, database: Path | N
 INTERNAL_EVIDENCE = "E2745"
 INTERNAL_LEDGER = "internal-leaf-functions.jsonl"
 DAG_LEDGER = "dag-functions.jsonl"
+#: Index of the E2751 linked internal-row ledger (``elf_linked_specs``); its graded rows
+#: are counted out of ``unmapped`` after the E2745 rows.
+LINKED_INTERNAL_INDEX = "linked-internal-index.json"
+#: SHA-256 of each tracked E2751 index, by its ``library`` field. ``apply_internal`` reads
+#: the E2751 row counts only from an index with this hash.
+LINKED_INTERNAL_INDEX_SHA256 = {
+    "libmpr": "3b6ab2c5f513f105ffcd6646d1127c12d66de515aa6da67fcc0eee896842b12b",
+    "libobj": "b1586ba25f0139b490090a76697100fef0493affbae7e215d9b78c2ce0120549",
+}
 #: Short on purpose: it is repeated on every ledger line (tracked files stay under 2 MiB).
 INTERNAL_METHOD = "E1966 leaf method from the row entry, Unicorn replay of the original bytes"
 #: Code addresses written in repository text: ``0x`` and 1-8 hex digits, a bare
@@ -945,13 +954,41 @@ def internal_rows_of(map_dir: Path) -> list[dict]:
     return rows
 
 
-def apply_internal(map_dir: Path, database: Path) -> dict[str, dict]:
+def linked_internal_rows(map_dir: Path, pins: dict[str, str] | None = None) -> Counter:
+    """Rows per shard that E2751 counts out of ``unmapped`` (from ``LINKED_INTERNAL_INDEX``).
+
+    Empty when the map has no E2751 index. The index must hash to the pinned
+    SHA-256 of its library (``LINKED_INTERNAL_INDEX_SHA256``, or ``pins``); any
+    other index is refused before it is used.
+    """
+    later: Counter = Counter()
+    index_path = Path(map_dir) / LINKED_INTERNAL_INDEX
+    if not index_path.is_file():
+        return later
+    raw = index_path.read_bytes()
+    library = json.loads(raw.decode("utf-8")).get("library")
+    expected = (LINKED_INTERNAL_INDEX_SHA256 if pins is None else pins).get(library)
+    # LF-normalised, so a checkout with CRLF line ends (Windows autocrlf) verifies too.
+    digest = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+    if digest != expected:
+        raise SystemExit(f"{index_path}: SHA-256 {digest} is not the pinned E2751 index of "
+                         f"{library!r} ({expected})")
+    for part in json.loads(raw.decode("utf-8"))["parts"]:
+        later[part["shard"]] += part["rows"]
+    return later
+
+
+def apply_internal(map_dir: Path, database: Path,
+                   linked_pins: dict[str, str] | None = None) -> dict[str, dict]:
     """Move the function rows of every E2745 internal row ``unmapped -> spec_ready``.
 
     The unnamed rows of a shard are exactly its ``unmapped`` ones (checked when
     E2745 was written). After this step a shard with ``n`` E2745 internal rows
-    has ``unmapped == unnamed - n``; a shard already there is left alone, and a
-    shard below that value (or above ``unnamed``) is refused. Idempotent.
+    has ``unmapped == unnamed - n``: a shard between that value and ``unnamed``
+    is moved to it, and a shard already there is left alone. Below it, the only
+    accepted value is the one after E2751 (``unnamed - n - E2751 rows``, read
+    from the hash-checked ``LINKED_INTERNAL_INDEX``), also left alone; every
+    other value is refused. Idempotent.
     """
     table = function_rows(database)
     unnamed = Counter(domain for name, domain in table.values() if name is None)
@@ -961,6 +998,7 @@ def apply_internal(map_dir: Path, database: Path) -> dict[str, dict]:
         if name is not None or domain != record["shard"]:
             raise SystemExit(f"{record['va']}: not an unnamed function row of {record['shard']}")
         counts[domain] += 1
+    later = linked_internal_rows(map_dir, linked_pins)
     report: dict[str, dict] = {}
     for path in sorted((Path(map_dir) / "shards").glob("*.json")):
         shard = json.loads(path.read_text(encoding="utf-8"))
@@ -969,10 +1007,16 @@ def apply_internal(map_dir: Path, database: Path) -> dict[str, dict]:
             continue
         block = shard["functions"]
         target = unnamed[domain] - counts[domain]
-        if not target <= block["unmapped"] <= unnamed[domain]:
-            raise SystemExit(f"{domain}: {block['unmapped']} unmapped rows, expected between "
-                             f"{target} and {unnamed[domain]}")
-        moved = block["unmapped"] - target
+        after_e2751 = target - later[domain]
+        if later[domain] and block["unmapped"] == after_e2751:
+            moved = 0
+        elif target <= block["unmapped"] <= unnamed[domain]:
+            moved = block["unmapped"] - target
+        else:
+            accepted = f"between {target} and {unnamed[domain]}"
+            if later[domain]:
+                accepted += f", or {after_e2751} (after E2751)"
+            raise SystemExit(f"{domain}: {block['unmapped']} unmapped rows, expected {accepted}")
         if moved:
             block["unmapped"] -= moved
             block["spec_ready"] += moved
