@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 887 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 888 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -946,7 +946,7 @@ Current knowledge:
 
 Related: [QEMU sony-a6400 board](#qemu-board)
 
-## Record index (887 files)
+## Record index (888 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1762,6 +1762,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E4025](../evidence/4025-avcam-s9r-tcub-site-ledger.md) | 2026-11-30 | S9R `TCUB` site ledger on `dd8f8d0c`: 83 log sites, one discard sink, and the timecode contracts |  | record-media claims. Every row was upheld; the red-teams refuted two dozen prose/field details (a / branch annotations), all corrected before this record. Two band statements were also narrowed: |
 | [E4026](../evidence/4026-avcam-s2a-cdiag-consumer-contracts.md) | 2026-11-30 | S2A `CDIAG` site ledger and codec-control contracts on `dd8f8d0c` |  | §6; the orchestrator applied every correction before committing. / \| ctrlif (7) \| all 7 rows upheld \| Nop is `0x63a0f5fe` (not `0x63a0f5fc`); pool ends `0x63a0f65b`; `0x63a0f37e` is `mov r0,r4`, the `pop` is `0x63a0f380`; the untagged row's "second log" VA corrected to `0x63a0f35a`.  |
 | [E4027](../evidence/4027-avcam-s9r-error-site-ledger.md) | 2026-11-30 | S9R `[ERROR]` severity tag: per-site ledger and consumer contracts on `dd8f8d0c` |  | checked the consumer contracts. Refuted prose was corrected before commit / corrected (`0x168`, `0x110`, `0x3d0`, plus line `0x2fc` in `JobSeqRt`). |
+| [E4029](../evidence/4029-avcam-s9r-small-residue-tags.md) | 2026-11-30 | S9R small residue tags (`HS`, `WARNING`, `TOP`, the two `ddl_jpeg` tags, `AFMAP`) re-baselined on `dd8f8d0c` |  | correction was needed in this slice. / else (addresses, extents, sinks, gate addresses) is corrected above. |
 | [E6000](../evidence/6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of SA DSP, ABB RSW and `PNLEVF` spans |  |  |
 | [E6001](../evidence/6001-avcam-2e-subblocks-actuator-sndrmc-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of `0xF3480000`/`0xF3580000`, `0xF3C04000`, `0xF3C08000`, `[SndRMC]` loggers and `[EVF]` PS setter |  |  |
 | [E6002](../evidence/6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of AudioIp (`0xF3420000..0xF3423000`), `0xF3405000`, `0xF3408000` and `0x63856aa0` |  | Correction 1 (`0x639e4e44` at `0x639e5350..0x639e5358`, refining `E2030` §3.2): / Correction 2 (`0x639e4428` at `0x639e449c`, refining `E2075` §3.3):** `E2075 |
