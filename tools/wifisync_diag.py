@@ -72,6 +72,10 @@ WARMBOOT_RE = re.compile(r"(?m)^\[[ 0-9.]+\] WARMBOOT\b.*$")
 EVENT_RE = re.compile(
     r"^(?:\[wifisync\]\s+)?"
     r"(mod_on|mod_off|ap_\w+|wake_detected|worker_\w+|req_end|req|folder_\w+|log_full)\b")
+# What wifisync_ap.sh writes to ap.log with say(): "[wifisync] <word> ...".
+AP_EVENT_RE = re.compile(
+    r"^\[wifisync\]\s+"
+    r"(down|bands|chanspec|up|busy|bad_channel|wlan0_missing|5g_unavailable|dhcpd_failed)\b")
 FLAGS = (
     ("exception monitor", re.compile(r"Entering exception monitor")),
     ("Oops", re.compile(r"\bOops\b")),
@@ -192,7 +196,7 @@ def extract_events(text):
     counts = {}
     lines = []
     for line in text.splitlines():
-        match = EVENT_RE.match(line.strip())
+        match = EVENT_RE.match(line.strip()) or AP_EVENT_RE.match(line.strip())
         if match:
             counts[match.group(1)] = counts.get(match.group(1), 0) + 1
             lines.append(line.strip())

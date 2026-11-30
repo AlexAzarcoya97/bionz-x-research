@@ -213,6 +213,27 @@ class SsidRedactionTest(unittest.TestCase):
         self.assertEqual(wd.redact_ssid("ssid=tail with spaces"), "ssid=<redacted>")
 
 
+class ApLogTest(unittest.TestCase):
+    """The lines wifisync_ap.sh really writes with say(): "[wifisync] <word> ..."."""
+
+    AP_LOG = ("[wifisync] down\n[wifisync] bands a b\n[wifisync] chanspec 36/80\n"
+              "[wifisync] up ok 36/80\n[wifisync] busy Sony WiFi ON\n[wifisync] dhcpd_failed\n"
+              "insmod: can't insert '/usr/kmod/compat.ko': File exists\n")
+
+    def test_ap_script_lines_are_events(self):
+        counts, lines = wd.extract_events(self.AP_LOG)
+        self.assertEqual(counts, {"down": 1, "bands": 1, "chanspec": 1, "up": 1, "busy": 1, "dhcpd_failed": 1})
+        self.assertEqual(len(lines), 6)
+
+    def test_summary_shows_the_ap_log(self):
+        fake = good_debugger()
+        fake.files["/tmp_bt/wifisync/ap.log"] = self.AP_LOG
+        with tempfile.TemporaryDirectory() as tmp:
+            _steps, summary = wd.collect(fake, tmp)
+        self.assertIn("up ok 36/80", summary)
+        self.assertNotIn("ap.log: no events", summary)
+
+
 class ReadAllowListTest(unittest.TestCase):
     def test_refuses_paths_outside_the_read_allow_list(self):
         fake = FakeDebugger()
