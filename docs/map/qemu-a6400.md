@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 893 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 895 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -950,7 +950,7 @@ Current knowledge:
 
 Related: [QEMU sony-a6400 board](#qemu-board)
 
-## Record index (893 files)
+## Record index (895 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1770,6 +1770,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E4027](../evidence/4027-avcam-s9r-error-site-ledger.md) | 2026-11-30 | S9R `[ERROR]` severity tag: per-site ledger and consumer contracts on `dd8f8d0c` |  | checked the consumer contracts. Refuted prose was corrected before commit / corrected (`0x168`, `0x110`, `0x3d0`, plus line `0x2fc` in `JobSeqRt`). |
 | [E4028](../evidence/4028-avcam-s9r-err-site-ledger.md) | 2026-11-30 | S9R `ERR` tag: per-site ledger and consumer contracts on `dd8f8d0c` |  | disassembly, and checked the consumer contracts. Refuted prose was corrected / Index extents also over-cover cold blocks and pools. Corrected sizes used here: |
 | [E4029](../evidence/4029-avcam-s9r-small-residue-tags.md) | 2026-11-30 | S9R small residue tags (`HS`, `WARNING`, `TOP`, the two `ddl_jpeg` tags, `AFMAP`) re-baselined on `dd8f8d0c` |  | correction was needed in this slice. / else (addresses, extents, sinks, gate addresses) is corrected above. |
+| [E4030](../evidence/4030-avcam-s9r-error-untagged-band.md) | 2026-11-30 | S9R `ERROR`: the untagged `[ERROR]`-severity band below the `[RC]` family on `dd8f8d0c` |  | words, the sink chains and the extent claims. Refuted prose was corrected / Extent correction: index row `0x636d808c` (280 B) covers two routines — |
 | [E6000](../evidence/6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of SA DSP, ABB RSW and `PNLEVF` spans |  |  |
 | [E6001](../evidence/6001-avcam-2e-subblocks-actuator-sndrmc-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of `0xF3480000`/`0xF3580000`, `0xF3C04000`, `0xF3C08000`, `[SndRMC]` loggers and `[EVF]` PS setter |  |  |
 | [E6002](../evidence/6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of AudioIp (`0xF3420000..0xF3423000`), `0xF3405000`, `0xF3408000` and `0x63856aa0` |  | Correction 1 (`0x639e4e44` at `0x639e5350..0x639e5358`, refining `E2030` §3.2): / Correction 2 (`0x639e4428` at `0x639e449c`, refining `E2075` §3.3):** `E2075 |
@@ -1799,6 +1800,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E6026](../evidence/6026-avcam-9r-s4-band-v17-10bin-dmm-cow-tailcall-and-tls-upgrades.md) | 2026-11-30 | Shard 9R Slot-4 VA-Band (`0x63aa0000..0x63c40000`) v17 10-Input `vmlinux.bin` + `DmmConfig.bin` Copy-On-Write VM, Tail-Call / `CMP`-Bounded `TBB`/`TBH` CFG Decoder, ARM ELF TLS `DTV`, and Stack-Argument Probing (`131` `DECOMPILED -> SPEC_READY` Upgrades) |  |  |
 | [E6027](../evidence/6027-avcam-9r-s4-band-v18-subsys-perslotvt-wide64k-and-backup-upgrades.md) | 2026-11-30 | Shard 9R Slot-4 VA-Band (`0x63aa0000..0x63c40000`) v18 8-Subsystem Boot (`CamCore`/`ScalarInfra`/`SSM`/`AudioIp`), Per-Slot Field-Backed `.text` Vtable (`VT_PER_SLOT`), `64-KiB` Wide Extents & `backup.ko` Dual-State Replay (`38` `DECOMPILED -> SPEC_READY` Upgrades) |  |  |
 | [E6028](../evidence/6028-avcam-9r-s4-band-v19-209-oril-exif-ifd-and-nzgraph-upgrades.md) | 2026-11-30 | Shard 9R Slot-4 VA-Band (`0x63aa0000..0x63c40000`) v19 `209 / 209` Complete ORIL Closure, Dynamic EXIF/MakerNote IFD Streams (`0x6442ec6b` Mode Gate), & 3-Level All-Byte-Nonzero Object Graph (`25` `DECOMPILED -> SPEC_READY` Upgrades) |  |  |
+| [E6029](../evidence/6029-avcam-9r-s4-band-v20-depko-kuser-abs32-and-tailcall-upgrades.md) | 2026-11-30 | Shard `9R` Slot-4 Band (`0x63aa0000..0x63c40000`) `v20` Dependency-Ordered `.ko` Linkage, `vmlinux.bin` `__kuser_helper`, Clean `R_ARM_ABS32` Kernel Data Globals, and `.text` Tail-Call CFG Upgrades (`23` `DECOMPILED -> SPEC_READY`) |  |  |
 | [E7000](../evidence/7000-avcam-leaf-function-contracts-batch-3.md) | 2026-11-29 | Complete local contracts of 119 more av-cam leaf functions in shard 9R (batch 3) |  |  |
 | [E7001](../evidence/7001-avcam-call-dag-function-contracts-batch-1.md) | 2026-11-29 | Bottom-up Thumb-2 call-DAG contract verifier and pilot batch of 300 shard-9R functions |  |  |
 | [E7002](../evidence/7002-avcam-9r-f3c3-f50abc-mmio-and-powerstatus-replays.md) | 2026-11-29 | Shard 9R MMIO pages `0xf3c30000` and `0xf50a0000..0xf50c0000` and `PowerStatus` (`0x410a`) Unicorn replays |  |  |

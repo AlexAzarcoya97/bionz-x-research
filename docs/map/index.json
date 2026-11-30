@@ -635,6 +635,7 @@
         "C8503",
         "C8501",
         "C8502",
+        "C8511",
         "C8504",
         "C8505",
         "C8506",
@@ -1439,7 +1440,8 @@
         "C5016",
         "C5017",
         "C5018",
-        "C5019"
+        "C5019",
+        "C5020"
       ],
       "inactive_claims": []
     },
@@ -24988,6 +24990,13 @@
     ],
     "E3112": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5020",
+        "file": "3112-avcam-9r-s1-band-v18-osalsem-outstruct-and-nzgraph-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3112",
@@ -25714,6 +25723,22 @@
         "id": "C5019",
         "file": "5019-avcam-9r-s3-band-v22-dmm-cow-tls-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5020",
+        "file": "5019-avcam-9r-s3-band-v22-dmm-cow-tls-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5020": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5020",
+        "file": "5020-avcam-9r-s3-band-v23-subsys-perslot-outstruct-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6000": [
@@ -26394,6 +26419,13 @@
       }
     ],
     "E6027": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5020",
+        "file": "6027-avcam-9r-s4-band-v18-subsys-perslotvt-wide64k-and-backup-upgrades.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -27664,6 +27696,15 @@
         "kind": "claim",
         "id": "C8509",
         "file": "8509-libobj-o2a-model-camera.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8511": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8511",
+        "file": "8511-libobj-o1b-input-ctrl.md",
         "status": "verified-offline"
       }
     ],
@@ -35164,6 +35205,9 @@
     "4029-avcam-s9r-small-residue-tags.md": [
       "qemu-a6400"
     ],
+    "4030-avcam-s9r-error-untagged-band.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -35222,6 +35266,9 @@
       "imaging-pipeline"
     ],
     "5019-avcam-9r-s3-band-v22-dmm-cow-tls-upgrades.md": [
+      "imaging-pipeline"
+    ],
+    "5020-avcam-9r-s3-band-v23-subsys-perslot-outstruct-upgrades.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
@@ -35309,6 +35356,9 @@
       "qemu-a6400"
     ],
     "6028-avcam-9r-s4-band-v19-209-oril-exif-ifd-and-nzgraph-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "6029-avcam-9r-s4-band-v20-depko-kuser-abs32-and-tailcall-upgrades.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
@@ -35492,6 +35542,9 @@
       "l3-userspace"
     ],
     "8509-libobj-o2a-model-camera.md": [
+      "l3-userspace"
+    ],
+    "8511-libobj-o1b-input-ctrl.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

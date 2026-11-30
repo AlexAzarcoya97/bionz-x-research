@@ -107,6 +107,7 @@ records = [
   "E5017",
   "E5018",
   "E5019",
+  "E5020",
   "E5004",
   "E5000",
   "E5001",
@@ -3621,3 +3622,10 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Booting live dmm_module_InitModule(/setting/DmmConfig.bin), av-cam.bin DMM client init 0x63be06d4, AudioIp 0x639e8480, and 8 open DmmConfig.bin unit handles (0x01010403..0x0101040a via 0x63940be4) with a 65,000-step 2,048-slot scan budget, pre-write 4-KiB Copy-On-Write (COW) full-4-GiB page rollback, ARM ELF TLS DTV ([TPIDRURO] -> 0x01f05000 for ___tls_get_addr 0x63ab9eb4), CMP-bounded TBB/TBH switch CFG decoding, and 2-hop .bss callee flag probing forward- and reverse-order cold-verifies 52 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-6.jsonl (2,178 instructions, 277 conditional-branch edges across 209 runs, stub_hits == [])."
 evidence = ["E5019", "E5018", "E5006"]
+
+[[claim]]
+id = "C5020"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Booting all 8 firmware subsystem singletons (0x6388eb70..0x639e8480) and 3rd C++ Pool (0x64407240) with pre-Data_init backup.ko dual-state COW, cycling VT4K_PER_SLOT (0x2060c010) across 30 genuine .text `ldr r0, [r0, #4*k]; bx lr` getters, adding genuine .text r3 output-struct writer vtables (0x63630059) and OPS_OBJ multi-vptr arenas, and seeding abort-rescue concolic frontiers forward- and reverse-order cold-verifies 28 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-7.jsonl (963 instructions, 84 conditional-branch edges across 83 runs, stub_hits == [])."
+evidence = ["E5020", "E5019", "E3112", "E6027"]

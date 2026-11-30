@@ -1,8 +1,12 @@
-"""WiFiSync suspend-hook profiles: the profile tool, the header generator, the libraries part.
+"""WiFiSync camera profiles: the profile tool (im.elf suspend hook, libraries, full camera
+profiles), the header generator, and the committed profiles.
 
-Offline and read-only. The public ILCE-6400 2.00 (8.2.5.7) im.elf is used when the updater
-tree is unpacked at firmware/extracted_a6400 (skipped otherwise); every other case runs on
-small ARM ELF images built here, so no firmware byte is needed or kept.
+Offline and read-only. Firmware files are used when present: the folders listed in
+WIFISYNC_FIRMWARE_DIRS (os.pathsep-separated: an extracted /usr tree, a flat folder or an
+unpacked Sony updater), and the public ILCE-6400 2.00 (8.2.5.7) updater tree unpacked at
+firmware/extracted_a6400. They are found by the SHA-256 their profile records; the tests that
+need them are skipped otherwise. Every other case runs on small ARM ELF images built here, so
+no firmware byte is needed or kept.
 """
 from __future__ import annotations
 
@@ -19,12 +23,36 @@ import unittest
 from pathlib import Path
 
 from tools import wifisync_hook_profile as hp
-from tools.research import wifisync_hook_header as hh
+from tools.research import wifisync_camera_header as hh
 
 ROOT = Path(__file__).resolve().parents[1]
-USR = ROOT / "firmware/extracted_a6400/firmware.tar_unpacked/0700_part_image/dev/nflasha15_unpacked"
-PUBLIC_IM_ELF = USR / "bin/im.elf"
-PROFILE_8257 = ROOT / "mods/wifisync/hook_profiles/ilce6400-fw200-8257.json"
+LEGACY_USR = ROOT / "firmware/extracted_a6400/firmware.tar_unpacked/0700_part_image/dev/nflasha15_unpacked"
+PROFILES = ROOT / "mods/wifisync/camera_profiles"
+PROFILE_8257 = PROFILES / "ilce6400-fw200-8257.json"
+PROFILE_8260 = PROFILES / "ilce6400-fw200-8260.json"
+PROFILE_6400A = PROFILES / "ilce6400a-fw101-8276.json"
+
+
+def _firmware_dirs() -> list[Path]:
+    dirs = [Path(d) for d in os.environ.get("WIFISYNC_FIRMWARE_DIRS", "").split(os.pathsep) if d]
+    return [d for d in dirs + [LEGACY_USR] if d.is_dir()]
+
+
+def firmware_of(profile: Path) -> dict | None:
+    """The firmware folder files of a committed profile (matched by SHA-256), or None."""
+    prof = json.loads(profile.read_text(encoding="utf-8"))
+    want = prof["files"]["libmpr.so"]["sha256"]
+    for d in _firmware_dirs():
+        files = hp.firmware_files(d)
+        if files["libmpr.so"] and hashlib.sha256(files["libmpr.so"].read_bytes()).hexdigest() == want:
+            return {"dir": d, **files}
+    return None
+
+
+FW_8257 = firmware_of(PROFILE_8257)
+FW_8260 = firmware_of(PROFILE_8260)
+FW_6400A = firmware_of(PROFILE_6400A)
+PUBLIC_IM_ELF = FW_8257["im.elf"] if FW_8257 else LEGACY_USR / "bin/im.elf"
 
 UPM = 0x0092014F
 
@@ -258,7 +286,8 @@ class TestSyntheticImElf(unittest.TestCase):
         data, f = build_im_elf()
         with tempfile.TemporaryDirectory() as tmp:
             prof = analyze_bytes(data, ident="synthetic-1").profile
-            (Path(tmp) / "synthetic-1.json").write_text(json.dumps(prof))
+            camera = {"id": "synthetic-1", "suspend_hook": {k: prof[k] for k in hp.SUSPEND_KEYS}}
+            (Path(tmp) / "synthetic-1.json").write_text(json.dumps(camera))
             res = hp.check_existing(hp.Image(data), Path(tmp))
             self.assertTrue(res[0]["match"] and res[0]["same_file"])
             changed = bytearray(data)
@@ -286,8 +315,8 @@ class TestSyntheticImElf(unittest.TestCase):
                     out = io.StringIO()
                     with contextlib.redirect_stdout(out):
                         self.assertEqual(hp.main(["check", str(im)]), 1)
-                        self.assertEqual(hp.main(["analyze", str(im), "--id", "x", "--label", "x"]), 1)
-                    self.assertEqual(out.getvalue().count("NO PROFILE:"), 2, out.getvalue())
+                    self.assertEqual(out.getvalue().count("NO PROFILE:"), 1, out.getvalue())
+                    self.assertIn(why, out.getvalue())
 
     def test_unreadable_inputs_end_with_a_message(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -331,11 +360,106 @@ class TestSyntheticImElf(unittest.TestCase):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 self.assertEqual(hp.main(["check", str(im), "--profiles", str(prof_dir)]), 1)
+                # A camera profile needs the two libraries as well.
                 self.assertEqual(hp.main(["analyze", str(im), "--id", "synthetic-1", "--label", "test",
-                                          "--out", str(prof_dir / "synthetic-1.json")]), 0)
+                                          "--model", "M", "--firmware", "1", "--build", "1", "--target", "t",
+                                          "--out", str(prof_dir / "synthetic-1.json")]), 1)
+                self.assertFalse((prof_dir / "synthetic-1.json").exists())
+                sec = analyze_bytes(data).profile
+                (prof_dir / "synthetic-1.json").write_text(json.dumps(
+                    {"id": "synthetic-1", "suspend_hook": {k: sec[k] for k in hp.SUSPEND_KEYS}}))
                 self.assertEqual(hp.main(["check", str(im), "--profiles", str(prof_dir)]), 0)
-                self.assertEqual(hp.main(["verify", str(prof_dir / "synthetic-1.json"), str(im)]), 0)
+                self.assertEqual(hp.main(["verify", str(prof_dir / "synthetic-1.json"), str(im)]), 1)
+            self.assertIn("NO PROFILE: libmpr.so not found", out.getvalue())
             self.assertIn("hook_profile", out.getvalue())
+            self.assertIn("PASS suspend_analysis_reproduces_profile", out.getvalue())
+            self.assertIn("FAIL libmpr.so_present", out.getvalue())
+
+    def test_check_names_the_section_the_mod_uses(self):
+        # When several suspend-hook sections fit one im.elf, the mod uses the one of the profile
+        # its libraries matched, else the first that fits in table order (hook_profile_find).
+        # check used to name the first in table order: the 8.2.6.0 files were told the 8.2.5.7
+        # section (hook_profile 2254907883, the mod logs 2877222145), and, once an ILCE-6100
+        # profile sorts first, the 8.2.5.7 files were told the ILCE-6100 one.
+        data, _ = build_im_elf()
+        sec = {k: analyze_bytes(data).profile[k] for k in hp.SUSPEND_KEYS}
+        mpr, fsys = b"\x01" * 5000, b"\x02" * 4500
+        mine = {"libmpr.so": hp.library_print(mpr), "libInfraFsys.so": hp.library_print(fsys)}
+        other = {"libmpr.so": hp.library_print(mpr + b"\x00"), "libInfraFsys.so": hp.library_print(fsys)}
+
+        def profile(ident: str, body: int, files: dict, log_id: int, fits: bool = True) -> dict:
+            s = json.loads(json.dumps(sec))
+            s["log_id"] = log_id
+            if not fits:
+                s["ranges"][0]["fnv1a32"] = "0x00000000"
+            return {"id": ident, "identity": {"system_version": f"{body}_01.2020010101"},
+                    "camera_id": "0xa6400001", "files": files, "suspend_hook": s}
+
+        cases = (   # name, profiles in table order, libraries given, expected profile and log id
+            ("another body sorts first", [profile("a-other-body", 38115, other, 111),
+                                          profile("b-own", 38111, mine, 222)], True, "b-own", 222),
+            ("another build sorts first", [profile("a-other-build", 38111, other, 111),
+                                           profile("b-own", 38111, mine, 222)], True, "b-own", 222),
+            ("same libraries on another body first", [profile("a-twin", 38115, mine, 111),
+                                                      profile("b-own", 38111, mine, 222)], True, "b-own", 222),
+            ("own section does not fit", [profile("a-other", 38111, other, 111),
+                                          profile("b-own", 38111, mine, 222, fits=False)], True, "a-other", 111),
+            ("libraries not given", [profile("a-other", 38111, other, 111),
+                                     profile("b-own", 38111, mine, 222)], False, "a-other", 111),
+        )
+        for name, profiles, with_libs, want, log_id in cases:
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as tmp:
+                fw, prof_dir = Path(tmp) / "fw", Path(tmp) / "profiles"
+                fw.mkdir()
+                prof_dir.mkdir()
+                for p in profiles:
+                    (prof_dir / f"{p['id']}.json").write_text(json.dumps(p), encoding="utf-8")
+                (fw / "im.elf").write_bytes(data)
+                if with_libs:
+                    (fw / "libmpr.so").write_bytes(mpr)
+                    (fw / "libInfraFsys.so").write_bytes(fsys)
+                    (fw / "version.txt").write_text("38111_01.2020010101\n", encoding="ascii")
+                    argv = ["check", "--firmware-dir", str(fw), "--profiles", str(prof_dir)]
+                else:
+                    argv = ["check", str(fw / "im.elf"), "--profiles", str(prof_dir)]
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(hp.main(argv), 0, out.getvalue())
+                self.assertIn(f"use the suspend hook of {want} on this im.elf: expect 'hook_profile {log_id}'",
+                              out.getvalue())
+                self.assertEqual("Several sections fit" in out.getvalue(), not with_libs, out.getvalue())
+
+    def test_check_names_the_section_when_two_bodies_share_the_libraries(self):
+        # Without version.txt the libraries of the ILCE-6400 8.2.6.0 are those of two profiles;
+        # the mod uses the section of the camera's own one, so check answers for each.
+        data, _ = build_im_elf()
+        sec = {k: analyze_bytes(data).profile[k] for k in hp.SUSPEND_KEYS}
+        mpr, fsys = b"\x01" * 5000, b"\x02" * 4500
+        files = {"libmpr.so": hp.library_print(mpr), "libInfraFsys.so": hp.library_print(fsys)}
+        for same_section in (True, False):
+            with self.subTest(same_section=same_section), tempfile.TemporaryDirectory() as tmp:
+                fw, prof_dir = Path(tmp) / "fw", Path(tmp) / "profiles"
+                fw.mkdir()
+                prof_dir.mkdir()
+                for ident, body, log_id in (("a-6100", 38115, 111), ("b-6400", 38111, 111 if same_section else 222)):
+                    (prof_dir / f"{ident}.json").write_text(json.dumps(
+                        {"id": ident, "identity": {"system_version": f"{body}_01.2020010101"},
+                         "camera_id": "0xa6400001", "files": files, "suspend_hook": {**sec, "log_id": log_id}}))
+                (fw / "im.elf").write_bytes(data)
+                (fw / "libmpr.so").write_bytes(mpr)
+                (fw / "libInfraFsys.so").write_bytes(fsys)
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(hp.main(["check", "--firmware-dir", str(fw), "--profiles", str(prof_dir)]), 0)
+                self.assertIn("LIBRARIES MATCH a-6100, b-6400:", out.getvalue())
+                if same_section:
+                    self.assertIn("use the suspend hook of the camera's own profile (a-6100 or b-6400, the same "
+                                  "section) on this im.elf: expect 'hook_profile 111'", out.getvalue())
+                else:
+                    self.assertIn("On the body of a-6100, the mod would use the suspend hook of a-6100: expect "
+                                  "'hook_profile 111'", out.getvalue())
+                    self.assertIn("On the body of b-6400, the mod would use the suspend hook of b-6400: expect "
+                                  "'hook_profile 222'", out.getvalue())
 
 
 @unittest.skipUnless(os.environ.get("WIFISYNC_EXTRA_IM_ELF"), "set WIFISYNC_EXTRA_IM_ELF to an im.elf to try")
@@ -352,14 +476,14 @@ class TestExtraImElf(unittest.TestCase):
         checks = dict((n, ok) for n, ok, _ in hp.verify(prof, img))
         self.assertTrue(all(checks.values()), checks)
         # A committed profile of this very file must be what the tool makes of it.
-        for f in sorted(PROFILE_8257.parent.glob("*.json")):
-            committed = json.loads(f.read_text(encoding="utf-8"))
-            if committed["im_elf"]["sha256"] == prof["im_elf"]["sha256"]:
-                for key in ("im_elf", "log_id", "ranges", "got", "evidence"):
+        for f in sorted(PROFILES.glob("*.json")):
+            committed = json.loads(f.read_text(encoding="utf-8"))["suspend_hook"]
+            if committed and committed["im_elf"]["sha256"] == prof["im_elf"]["sha256"]:
+                for key in hp.SUSPEND_KEYS:
                     self.assertEqual(committed[key], prof[key], f"{f.name}: {key}")
 
 
-@unittest.skipUnless(PUBLIC_IM_ELF.is_file(), f"public 8.2.5.7 im.elf not unpacked at {PUBLIC_IM_ELF}")
+@unittest.skipUnless(PUBLIC_IM_ELF.is_file(), "public 8.2.5.7 im.elf not found (WIFISYNC_FIRMWARE_DIRS)")
 class TestPublicImElf(unittest.TestCase):
     """The ILCE-6400 2.00 (8.2.5.7) im.elf from Sony's public updater."""
 
@@ -388,10 +512,9 @@ class TestPublicImElf(unittest.TestCase):
                 "close_plt": "0xfcd32f4e"}
         self.assertEqual({x["name"]: x["fnv1a32"] for x in self.res.profile["ranges"]}, want)
 
-    def test_committed_profile_is_the_tool_output(self):
-        committed = json.loads(PROFILE_8257.read_text(encoding="utf-8"))
-        committed.pop("also_seen_on", None)       # other builds with the same bytes, added by hand
-        self.assertEqual(committed, json.loads(json.dumps(self.res.profile)))
+    def test_committed_suspend_section_is_the_tool_output(self):
+        committed = json.loads(PROFILE_8257.read_text(encoding="utf-8"))["suspend_hook"]
+        self.assertEqual(committed, {k: json.loads(json.dumps(self.res.profile))[k] for k in hp.SUSPEND_KEYS})
 
     def test_check_finds_the_committed_profile(self):
         res = hp.check_existing(self.img)
@@ -414,23 +537,195 @@ class TestPublicImElf(unittest.TestCase):
                     self.assertIn("pc", cs.op_str, hex(ins.va))
 
 
-@unittest.skipUnless((USR / "lib/libmpr.so").is_file(), "public 8.2.5.7 libraries not unpacked")
+# The values the single-target builds pinned in wifisync_mod.c and wifisync_hook.S (TARGET
+# ilce_6400_8257 and ilce_6400, poc/wifisync-final-6): the committed profiles must hold the
+# same ones, so that each build is checked and hooked exactly as before.
+PINNED_BEFORE = {
+    "ilce6400-fw200-8257": {"mpr": (12740352, "0x7a4ed0d1"), "fsys": (411548, "0x61e41f02"),
+                            "con_put": "0x008791a4", "literal": "0x00b2d17c", "camera_id": "0xa6e41f02",
+                            "target": "ilce_6400_8257", "build": "8.2.5.7"},
+    "ilce6400-fw200-8260": {"mpr": (12665872, "0x409f7b77"), "fsys": (411504, "0xe1c5b626"),
+                            "con_put": "0x00869d24", "literal": "0x00b1b624", "camera_id": "0xa6c5b626",
+                            "target": "ilce_6400", "build": "8.2.6.0"},
+}
+FSYS_BEFORE = {"open": 0x1BF84, "read": 0x18588, "close": 0x18388, "stat": 0x1A544,
+               "find_first": 0x19478, "find_next": 0x19634}
+
+
+class TestCommittedProfiles(unittest.TestCase):
+    def test_the_6400_builds_keep_their_pinned_values(self):
+        for pid, pin in PINNED_BEFORE.items():
+            p = json.loads((PROFILES / f"{pid}.json").read_text(encoding="utf-8"))
+            with self.subTest(pid=pid):
+                lm, lf = p["files"]["libmpr.so"], p["files"]["libInfraFsys.so"]
+                self.assertEqual((lm["size"], lm["fnv1a32_first_4096"]), pin["mpr"])
+                self.assertEqual((lf["size"], lf["fnv1a32_first_4096"]), pin["fsys"])
+                cap = p["sites"][hp.CON_PUT_SITE]
+                self.assertEqual(cap["value"], pin["con_put"])
+                self.assertEqual(cap["literal_word"], pin["literal"])
+                self.assertEqual(p["camera_id"], pin["camera_id"])
+                self.assertEqual((p["identity"]["target"], p["identity"]["build"], p["identity"]["body"],
+                                  p["identity"]["firmware"]), (pin["target"], pin["build"], "ILCE-6400", "2.00"))
+                fsys = {k: p["sites"][site] for k, site in hp.FSYS_SITES.items()}
+                self.assertEqual({k: int(v["value"], 16) for k, v in fsys.items()}, FSYS_BEFORE)
+                # The identity bytes fsys_resolve() compared before profiles, now as length + FNV-1a.
+                self.assertEqual({k: (v["identity"]["len"], v["identity"]["fnv1a32"]) for k, v in fsys.items()},
+                                 {k: (len(b), hp.hx(hp.fnv1a32(b))) for k, b in hp.FSYS_IDENTITY.items()})
+                self.assertEqual(cap["patch"], {"len": 12, "fnv1a32": hp.hx(hp.fnv1a32(hp.CON_PUT_REPLAY))})
+
+    def test_the_6400a_values_of_the_portability_study(self):
+        p = json.loads(PROFILE_6400A.read_text(encoding="utf-8"))
+        lm, lf = p["files"]["libmpr.so"], p["files"]["libInfraFsys.so"]
+        self.assertEqual((lm["size"], lm["fnv1a32_first_4096"]), (12666664, "0xb8343b5e"))
+        self.assertEqual((lf["size"], lf["fnv1a32_first_4096"]), (411536, "0x70bb59f6"))
+        cap = p["sites"][hp.CON_PUT_SITE]
+        self.assertEqual((cap["value"], cap["literal_word"]),
+                         ("0x00869f18", "0x00b1b8cc"))
+        self.assertEqual({k: int(p["sites"][site]["value"], 16) - FSYS_BEFORE[k] for k, site in hp.FSYS_SITES.items()},
+                         {k: 0x60 for k in FSYS_BEFORE})
+        r = {x["name"]: int(x["addr"], 16) for x in p["suspend_hook"]["ranges"]}
+        self.assertEqual((r["suspend_fn"], r["path"], r["open_plt"], r["close_plt"]),
+                         (0x9548, 0xC22E, 0x912C, 0x90E4))
+        self.assertEqual(p["suspend_hook"]["got"], {"open": "0x000151e8", "close": "0x000151d0"})
+        self.assertEqual(p["identity"], {"body": "ILCE-6400A", "firmware": "1.01", "build": "8.2.7.6",
+                                         "target": "ilce_6400a", "system_version": "38117_03.2026041003"})
+        self.assertEqual(p["camera_id"], hp.hx(hp.camera_id_of(0x70BB59F6, 38117)))
+        self.assertEqual(p["camera_id"], "0xa67af9ef")
+        self.assertEqual(p["radio"], {"nvram": "high/bcm4339_H_14.txt"})
+
+    def test_camera_id_tells_bodies_apart(self):
+        # The ILCE-6400 values stay those of the single-build packages; bodies that share its
+        # libInfraFsys.so (the ILCE-6100 and ILCE-7RM3A have the 8.2.6.0 one) get their own.
+        fnv = 0xE1C5B626
+        ids = {b: hp.camera_id_of(fnv, b) for b in (38111, 38115, 37161, 38117)}
+        self.assertEqual(ids[38111], 0xA6C5B626)
+        self.assertEqual(hp.camera_id_of(0x61E41F02), 0xA6E41F02)
+        self.assertEqual(len(set(ids.values())), len(ids), {b: hex(v) for b, v in ids.items()})
+
+    def test_library_match_is_first_match(self):
+        profiles = hp.load_camera_profiles()
+        p = json.loads(PROFILE_8257.read_text(encoding="utf-8"))
+        self.assertEqual(hp.library_match(profiles, p["files"]["libmpr.so"],
+                                          p["files"]["libInfraFsys.so"]), "ilce6400-fw200-8257")
+        other = dict(p["files"]["libmpr.so"], size=1)
+        self.assertIsNone(hp.library_match(profiles, other, p["files"]["libInfraFsys.so"]))
+
+    def test_former_target_values_still_readable(self):
+        # tools/fw_profiles (#1020) read the per-target #defines and prologues of wifisync_mod.c: the
+        # same names now come from the profiles.
+        pins = hp.pinned_targets()
+        self.assertEqual(pins["ilce_6400_8257"]["LIBMPR_LEN"], 12740352)
+        self.assertEqual(pins["ilce_6400"]["LIBMPR_LEN"], 12665872)
+        self.assertEqual(pins["ilce_6400a"]["MPR_CON_PUT_WS_OFF"], 0x869F18)
+        self.assertEqual(pins["ilce_6400"]["FSY_OPEN_OFF"], pins["ilce_6400_8257"]["FSY_OPEN_OFF"])
+        self.assertEqual(set(hp.pinned_prologues()), {"open", "read", "close", "stat", "find_first",
+                                                     "find_next", "con_put"})
+
+    def test_field_names_shared_with_fw_profiles(self):
+        for f in sorted(PROFILES.glob("*.json")):
+            p = json.loads(f.read_text(encoding="utf-8"))
+            with self.subTest(profile=f.name):
+                self.assertTrue({"body", "firmware", "build"} <= set(p["identity"]))
+                self.assertTrue(all({"size", "sha256"} <= set(v) for v in p["files"].values()))
+                self.assertEqual(set(p["sites"]), set(hp.CAMERA_SITES))
+                for name, site in p["sites"].items():
+                    self.assertTrue({"lib", "value", "found_by"} <= set(site), name)
+                    self.assertIsInstance(site["found_by"], list)
+
+
+@unittest.skipUnless(FW_8257 or FW_8260 or FW_6400A,
+                     "no firmware folder of a committed profile (WIFISYNC_FIRMWARE_DIRS)")
+class TestCameraProfilesFromFirmware(unittest.TestCase):
+    """analyze reproduces each committed profile from its firmware files; verify passes."""
+
+    CASES = (
+        (FW_8257, PROFILE_8257, {"target": "ilce_6400_8257", "body": "ILCE-6400", "firmware": "2.00",
+                                 "build": "8.2.5.7"}),
+        (FW_8260, PROFILE_8260, {"target": "ilce_6400", "body": "ILCE-6400", "firmware": "2.00",
+                                 "build": "8.2.6.0"}),
+        (FW_6400A, PROFILE_6400A, {"target": "ilce_6400a", "body": "ILCE-6400A", "firmware": "1.01",
+                                   "build": "8.2.7.6"}),
+    )
+
+    def test_analyze_reproduces_and_verify_passes(self):
+        for fw, path, status in self.CASES:
+            if fw is None:
+                continue
+            committed = json.loads(path.read_text(encoding="utf-8"))
+            with self.subTest(profile=path.name):
+                # A folder without the root file system's version.txt gives it as the option.
+                given = dict(status, system_version=None if fw.get("version.txt") else
+                             committed["identity"]["system_version"])
+                res = hp.analyze_camera(fw, committed["id"], committed["label"], given)
+                made = json.loads(json.dumps(res.profile))
+                self.assertEqual({k: v for k, v in made.items() if k != "notes"},
+                                 {k: v for k, v in committed.items() if k != "notes"})
+                self.assertFalse([r for r in res.report if r.startswith("REVIEW")], res.report)
+                checks = [c for c in hp.verify_camera(committed, fw)
+                          if fw.get("version.txt") or c[0] != "version.txt_present"]
+                self.assertTrue(all(ok for _, ok, _ in checks), [c for c in checks if not c[1]])
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(hp.main(["check", "--firmware-dir", str(fw["dir"])]), 0, out.getvalue())
+                # Without version.txt, libraries two bodies share list every profile that has them.
+                self.assertRegex(out.getvalue(), rf"LIBRARIES MATCH ([a-z0-9-]+, )*{committed['id']}[,:]")
+                self.assertIn(f"MATCH {committed['id']} suspend hook", out.getvalue())
+                # Its own section, as the mod picks it, though another profile's may fit too
+                # (without version.txt, libraries two bodies share name both profiles).
+                line = next(x for x in out.getvalue().splitlines() if "would use the suspend hook of" in x)
+                self.assertIn(committed["id"], line)
+                self.assertIn(f"'hook_profile {committed['suspend_hook']['log_id']}'", line)
+
+    def test_8260_suspend_section_has_the_8257_ranges(self):
+        a = json.loads(PROFILE_8257.read_text(encoding="utf-8"))["suspend_hook"]
+        b = json.loads(PROFILE_8260.read_text(encoding="utf-8"))["suspend_hook"]
+        self.assertEqual((a["ranges"], a["got"]), (b["ranges"], b["got"]))
+        self.assertNotEqual(a["im_elf"]["sha256"], b["im_elf"]["sha256"])
+
+    def test_a_changed_library_fails_verify(self):
+        fw, path, _ = next(c for c in self.CASES if c[0] is not None)
+        committed = json.loads(path.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            data = bytearray(fw["libInfraFsys.so"].read_bytes())
+            off = int(committed["sites"]["WiFiSync.FSYS_STAT"]["value"], 16)
+            data[off + 1] ^= 0x01
+            (Path(tmp) / "libInfraFsys.so").write_bytes(bytes(data))
+            checks = dict((n, ok) for n, ok, _ in hp.verify_camera(
+                committed, {**fw, "libInfraFsys.so": Path(tmp) / "libInfraFsys.so"}))
+        self.assertFalse(checks["fsys"])
+        self.assertFalse(checks["libInfraFsys.so_sha256"])
+        self.assertTrue(checks["capture_hook"])
+
+    def test_libraries_report(self):
+        fw, path, _ = next(c for c in self.CASES if c[0] is not None)
+        rep = hp.fingerprint_libs(fw["dir"], ROOT / "tools/native_camera/mlv2/reference_layout_ilce6400.txt")
+        committed = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(rep["profile_match"], committed["id"])
+        self.assertEqual({**rep["libraries"]["libmpr.so"]["sites"], **rep["libraries"]["libInfraFsys.so"]["sites"]},
+                         committed["sites"])
+        self.assertEqual(rep["layout"]["ConPutWriteStill"],
+                         hp.hx(0x07144000 + int(committed["sites"][hp.CON_PUT_SITE]["value"], 16)))
+        self.assertEqual(rep["review"], [])
+
+
+@unittest.skipUnless(FW_8257 is not None and FW_8257["libmpr.so"].parent.name == "lib",
+                     "public 8.2.5.7 /usr tree not found (WIFISYNC_FIRMWARE_DIRS)")
 class TestLibraries(unittest.TestCase):
-    def test_public_libraries_are_the_8257_target(self):
-        rep = hp.fingerprint_libs(USR, ROOT / "tools/native_camera/mlv2/reference_layout_ilce6400.txt")
-        self.assertEqual(rep["same_as_target"], ["ilce_6400_8257"])
-        self.assertEqual(rep["layout"]["build_wsl.sh HOOK_TARGET"], "0x079bd1a4")
-        self.assertEqual(rep["layout"]["wifisync_hook.S ws_resume"], "0x079bd1b1")
-        con = rep["libraries"]["libmpr.so"]["symbols"][hp.CON_PUT]
-        self.assertTrue(con["hook_bytes_as_build_wsl_expects"] and con["identity_as_pinned"])
-        self.assertEqual(con["found_by"], "exported name")
-        self.assertEqual(con["ws_lit_r1_word_at_plus_0x10c"], "0x00b2d17c")
-        fsys = rep["libraries"]["libInfraFsys.so"]["symbols"]
-        self.assertTrue(all(v["identity_as_pinned"] and v["found_by"] == "exported name" for v in fsys.values()))
+    def test_public_libraries_are_the_8257_profile(self):
+        usr = FW_8257["libmpr.so"].parent.parent
+        rep = hp.fingerprint_libs(usr, ROOT / "tools/native_camera/mlv2/reference_layout_ilce6400.txt")
+        self.assertEqual(rep["profile_match"], "ilce6400-fw200-8257")
+        self.assertEqual(rep["layout"]["ConPutWriteStill"], "0x079bd1a4")
+        self.assertEqual(rep["layout"]["trampoline resume"], "0x079bd1b1")
+        self.assertEqual(rep["layout"]["trampoline literal"], "0x079bd2b0")
+        con = rep["libraries"]["libmpr.so"]["sites"][hp.CON_PUT_SITE]
+        self.assertEqual((con["found_by"], con["literal_word"]), (["name"], "0x00b2d17c"))
+        fsys = rep["libraries"]["libInfraFsys.so"]["sites"]
+        self.assertTrue(all(v["found_by"] == ["name"] for v in fsys.values()))
         self.assertTrue(all(v is not None for v in rep["wifi_files"].values()), rep["wifi_files"])
         self.assertEqual(rep["ap_tools"]["wpa_cli"], "/usr/bin/wpa_cli")
         self.assertEqual(rep["review"], [])
-        self.assertIn("the six Fsys entries are at the ilce_6400_8257 offsets", rep["notes"])
+        self.assertIn("the six Fsys entries are at the ilce6400-fw200-8257 offsets", rep["notes"])
 
 
 class TestResolver(unittest.TestCase):
@@ -483,16 +778,6 @@ class TestResolver(unittest.TestCase):
             self.assertTrue(any(r.startswith("wpa_cli not found") for r in rep["review"]))
 
 
-class TestPinnedValuesParse(unittest.TestCase):
-    def test_both_targets_parsed(self):
-        pins = hp.pinned_targets(hp.MOD_SRC.read_text(encoding="utf-8"))
-        self.assertEqual(pins["ilce_6400_8257"]["LIBMPR_LEN"], 12740352)
-        self.assertEqual(pins["ilce_6400"]["LIBMPR_LEN"], 12665872)
-        self.assertEqual(pins["ilce_6400"]["FSY_OPEN_OFF"], pins["ilce_6400_8257"]["FSY_OPEN_OFF"])
-        self.assertEqual(set(hp.pinned_prologues(hp.MOD_SRC.read_text(encoding="utf-8"))),
-                         {"open", "read", "close", "stat", "find_first", "find_next", "con_put"})
-
-
 class TestHeaderGenerator(unittest.TestCase):
     def run_main(self, *argv) -> int:
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -509,6 +794,36 @@ class TestHeaderGenerator(unittest.TestCase):
             self.assertEqual(self.run_main("--out", str(out)), 0)
             self.assertEqual(self.run_main("--out", str(out), "--check"), 0)
 
+    def test_appledouble_and_non_utf8_files_are_skipped(self):
+        # A copy of the profiles through a FAT, exFAT or network volume on macOS leaves a
+        # ._<name>.json AppleDouble file beside each one; the generator used to stop on it with a
+        # UnicodeDecodeError. Such files, and any file that is not UTF-8, are skipped with a line
+        # on stderr; the table, the tool's profile list and the contracts' list stay the same.
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for f in sorted(PROFILES.glob("*.json")):
+                shutil.copy(f, folder / f.name)
+            (folder / "._ilce6400-fw200-8257.json").write_bytes(
+                b"\x00\x05\x16\x07\x00\x02\x00\x00Mac OS X        \x00\x02\x00\x00\x00\x09\xff\xfe\x80")
+            (folder / "latin1.json").write_bytes('{"id": "café"}'.encode("latin-1"))
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                files = hh.profile_files(folder)
+                table = hh.render(hh.load_profiles(folder))
+                tool = [p["id"] for p in hp.load_camera_profiles(folder)]
+            self.assertEqual([f.name for f, _ in files], sorted(f.name for f in PROFILES.glob("*.json")))
+            self.assertEqual(table, hh.render(hh.load_profiles()))
+            self.assertEqual(tool, [p["id"] for p in hp.load_camera_profiles()])
+            self.assertIn("skipped ._ilce6400-fw200-8257.json: a macOS AppleDouble file", err.getvalue())
+            self.assertIn("skipped latin1.json: not UTF-8 text", err.getvalue())
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(hh.main(["--profiles", str(folder), "--check"]), 0)
+            self.assertIn("header up to date", out.getvalue())
+        # The Phase 0 contracts (which need capstone and the firmware) read them the same way.
+        self.assertIn('profile_files(ROOT / "mods/wifisync/camera_profiles")',
+                      (ROOT / "tools/research/wifisync_contracts.py").read_text(encoding="utf-8"))
+
     def _bad(self, mutate, name="ilce6400-fw200-8257.json") -> str:
         p = json.loads(PROFILE_8257.read_text(encoding="utf-8"))
         mutate(p)
@@ -519,15 +834,29 @@ class TestHeaderGenerator(unittest.TestCase):
         return str(cm.exception)
 
     def test_invalid_profiles_are_refused(self):
+        sus = lambda f: (lambda p: f(p["suspend_hook"]))   # noqa: E731
         self.assertIn("firmware bytes", self._bad(lambda p: p.update(label="b0b541f20101" * 4)))
         self.assertIn("file name", self._bad(lambda p: None, "other.json"))
-        self.assertIn("log_id", self._bad(lambda p: p.update(log_id=1)))
-        self.assertIn("order", self._bad(lambda p: p["ranges"].reverse()))
+        self.assertIn("log_id", self._bad(sus(lambda s: s.update(log_id=1))))
+        self.assertIn("order", self._bad(sus(lambda s: s["ranges"].reverse())))
         self.assertIn("unknown keys", self._bad(lambda p: p.update(bytes="00")))
-        self.assertIn("below", self._bad(lambda p: p["ranges"][0].update(addr="0x07144000")))
-        self.assertIn("GOT", self._bad(lambda p: p["got"].update(close=p["got"]["open"])))
+        self.assertIn("below", self._bad(sus(lambda s: s["ranges"][0].update(addr="0x07144000"))))
+        self.assertIn("GOT", self._bad(sus(lambda s: s["got"].update(close=s["got"]["open"]))))
+        cap = lambda f: (lambda p: f(p["sites"]["WiFiSync.CON_PUT"]))   # noqa: E731
+        self.assertIn("replays", self._bad(cap(lambda c: c["patch"].update(fnv1a32="0x12345678"))))
+        self.assertIn("replays", self._bad(cap(lambda c: c.update(value="0x008791a6"))))
+        self.assertIn("past the end", self._bad(lambda p: p["sites"]["WiFiSync.FSYS_OPEN"].update(value="0x00100000")))
+        # The 12 bytes fit, the word their "ldr r1" reads (+0x10C) does not: 12740352 is 0xC26700.
+        self.assertIn("the literal word", self._bad(cap(lambda c: c.update(value="0x00c26600"))))
+        self.assertIn("outside libmpr.so", self._bad(lambda p: p["sites"]["WiFiSync.CON_PUT"].update(value="0x00f00000")
+                                                     or p["files"]["libmpr.so"].update(size=0x01000000)))
+        self.assertIn("printable", self._bad(lambda p: p["identity"].update(body="ILCE-6400-WITH-A-LONG-NAME")))
+        self.assertIn("Fsys_Open", self._bad(lambda p: p["sites"]["WiFiSync.FSYS_OPEN"].update(symbol="Fsys_Read")))
+        self.assertIn("missing keys", self._bad(lambda p: p["sites"].pop("WiFiSync.FSYS_STAT")))
+        self.assertIn("found_by", self._bad(lambda p: p["sites"]["WiFiSync.FSYS_OPEN"].update(found_by="name")))
+        self.assertIn("missing keys", self._bad(lambda p: p.pop("camera_id")))
 
-    def test_duplicate_profiles_are_refused(self):
+    def test_duplicate_libraries_are_refused(self):
         p = json.loads(PROFILE_8257.read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / f"{p['id']}.json").write_text(json.dumps(p))
@@ -536,12 +865,76 @@ class TestHeaderGenerator(unittest.TestCase):
             with self.assertRaisesRegex(hh.ProfileError, "also_seen_on"):
                 hh.load_profiles(Path(tmp))
 
-    def test_table_words_stay_below_library_addresses(self):
+    def test_same_libraries_on_another_body_are_another_profile(self):
+        # The ILCE-6100 8.2.6.0 has the ILCE-6400 8.2.6.0 library fingerprints: a profile of
+        # its own is allowed, told apart by the body code of version.txt.
+        p = json.loads(PROFILE_8260.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / f"{p['id']}.json").write_text(json.dumps(p))
+            q = json.loads(json.dumps(p))
+            q["id"] = "ilce6100-test"
+            q["identity"].update(body="ILCE-6100", target="ilce_6100", system_version="38115_03.2021040601")
+            q["camera_id"] = hp.hx(hp.camera_id_of(int(p["files"]["libInfraFsys.so"]["fnv1a32_first_4096"], 16), 38115))
+            (Path(tmp) / "ilce6100-test.json").write_text(json.dumps(q))
+            vals = hh.load_profiles(Path(tmp))
+        self.assertEqual([v["body_code"] for v in vals], [38115, 38111])
+        self.assertEqual(hp.library_match([q, p], p["files"]["libmpr.so"], p["files"]["libInfraFsys.so"], 38111),
+                         p["id"])
+        self.assertEqual(hp.library_match([q, p], p["files"]["libmpr.so"], p["files"]["libInfraFsys.so"], 38115),
+                         "ilce6100-test")
+        self.assertIsNone(hp.library_match([p], p["files"]["libmpr.so"], p["files"]["libInfraFsys.so"], 38115))
+
+    def test_camera_id_and_radio_checked(self):
+        p = json.loads(PROFILE_8257.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / f"{p['id']}.json").write_text(json.dumps(p))
+            q = json.loads(json.dumps(p))
+            q["id"] = "other-body"
+            q["identity"]["system_version"] = "38115_03.2021040601"
+            (Path(tmp) / "other-body.json").write_text(json.dumps(q))
+            with self.assertRaisesRegex(hh.ProfileError, "camera_id"):
+                hh.load_profiles(Path(tmp))
+        self.assertIn("radio.nvram", self._bad(lambda p: p.update(radio={"nvram": "../../etc/x"})))
+        self.assertIn("radio.nvram", self._bad(lambda p: p.update(radio={"nvram": "/usr/x"})))
+        self.assertIn("radio.nvram", self._bad(lambda p: p.update(radio={"nvram": "a b"})))
+        q = json.loads(PROFILE_8257.read_text(encoding="utf-8"))
+        q.pop("radio")
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / f"{q['id']}.json").write_text(json.dumps(q))
+            self.assertEqual(hh.load_profiles(Path(tmp))[0]["nvram"], "high/bcm4339_H_14.txt")
+
+    def test_system_version_is_required_and_parsed(self):
+        self.assertIn("system_version", self._bad(lambda p: p["identity"].pop("system_version")))
+        self.assertIn("version.txt", self._bad(lambda p: p["identity"].update(system_version="ILCE-6400")))
+        self.assertEqual(hp.body_code_of("38117_03.2026041003"), 38117)
+        with tempfile.TemporaryDirectory() as tmp:
+            v = Path(tmp) / "version.txt"
+            for text, want in ((b"38111_03.2019052701", "38111_03.2019052701"),
+                               (b"38111_03.2019052701\n", "38111_03.2019052701"), (b"garbage", None)):
+                v.write_bytes(text)
+                self.assertEqual(hp.system_version({"version.txt": v}), want)
+            self.assertEqual(hp.firmware_files(Path(tmp))["version.txt"], v)
+
+    def test_table_words_never_look_like_library_addresses(self):
+        _, _, ranges = hh.mpr_reference()
         for v in hh.load_profiles():
-            words = [v["log_id"] & 0xFFFF, v["log_id"] >> 16, *v["got"]]
-            for addr, n, h in v["ranges"]:
-                words += [addr, n, h & 0xFFFF, h >> 16]
-            self.assertTrue(all(w < 0x04000000 for w in words))
+            raw, words = hh.table_words(v)
+            self.assertEqual(len(raw) + 4 * len(words), hh.PROFILE_BYTES)
+            every = list(struct.unpack(f"<{len(raw) // 4}I", raw)) + words
+            self.assertFalse([w for w in every if any(lo <= w < hi for lo, hi in ranges.values())], v["id"])
+            # The two words of its trampoline are the ones meant to be relocated, by libmpr.so.
+            lo, hi = ranges["libmpr.so"]
+            self.assertEqual(hh.trampoline_words(v, lo), [lo + v["capture"][0] + 0x10C, lo + v["capture"][0] + 0x0D])
+            self.assertTrue(all(lo <= w < hi for w in hh.trampoline_words(v, lo)), v["id"])
+
+    def test_table_order_and_trampolines(self):
+        vals = hh.load_profiles()
+        self.assertEqual([v["id"] for v in vals], sorted(v["id"] for v in vals))
+        text = hh.render(vals)
+        for i, v in enumerate(vals):
+            self.assertIn(f"WS_CAPTURE_TRAMPOLINE {i}, 0x{0x07144000 + v['capture'][0] + 0x10C:08x}, "
+                          f"0x{0x07144000 + v['capture'][0] + 0x0D:08x}", text)
+            self.assertIn(f".word ws_capture_hook_{i} - ws_capture_hooks", text)
 
 
 @unittest.skipUnless(shutil.which("mke2fs") and (shutil.which("debugfs") or any(
@@ -558,8 +951,8 @@ class TestFromDump(unittest.TestCase):
             before = hashlib.sha256(img.read_bytes()).hexdigest()
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
-                rc = hp.main(["analyze", "--from-dump", str(img), "--id", "dump", "--label", "dump test"])
-            self.assertEqual(rc, 0, out.getvalue())
+                rc = hp.main(["check", "--from-dump", str(img)])
+            self.assertEqual(rc, 1, out.getvalue())                      # no profile has this im.elf
             self.assertIn(hashlib.sha256(data).hexdigest(), out.getvalue())
             self.assertEqual(hashlib.sha256(img.read_bytes()).hexdigest(), before)
 
