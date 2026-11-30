@@ -143,9 +143,12 @@ coverage, the tag cannot be promoted to `SPEC_READY`.
 
 ## 9. Reproducibility
 
-Worker scripts and receipts: `loop/scratch/s2b-nsxopd/_tmp/w2_all.py`, `w2_all.json`,
-`replay.py`, `drive.py`, `scen.py`, `scen2.py`, `sites.py` (untracked scratch, kept only for
-this pass). The shard itself is the durable record. Checks run on the committed state:
+The durable records are this evidence file, the shard note and the committed map claim. The
+worker scripts and JSON receipts were untracked scratch for this pass and are not relied on.
+The replay can be re-derived with the inputs in section 1 and the method in section 2: decode
+each indexed function linearly with capstone Thumb, map the image and a scratch stack/heap in
+Unicorn 2.1.4, zero `0xf3000000`/`0xf3020000`/`0xf3030000`, and log local PCs, both-outcome
+branches, faults and any trampoline hit. Checks run on the committed state:
 `python3 loop/tools/avcam.py verify` (0 FAIL) and `python3 loop/tools/avcam.py checks`
 (3/4; the sole failure is the known local `E0219` `AGENTS.md` archive guardrail that also
 fails on `origin/main` without this change).
