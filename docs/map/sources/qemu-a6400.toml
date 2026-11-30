@@ -308,6 +308,7 @@ records = [
   "E7031",
   "E7032",
   "E7033",
+  "E7034",
   "E1888",
   "E1889",
   "E1890",
@@ -5832,3 +5833,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The 6-binary linked Unicorn S9R tag consumer engine (tools/research/avcam_s9r_tag_specs.py, docs/avcam-map/s9r-tag-contracts.jsonl) resolves 1,981 string load sites across 590 consumer functions and promotes 140 Shard 9R tags: 13 LOCATED -> SPEC_READY (CUT, CdDummyAvCtrlMemoryManager, Data, DstId, STATECAC_I, STATE_DUMMY, cb, ddl_jpeg_tanz_encode, ddl_jpeg_tanz_ready, guard, i, icon, usec), 5 DECOMPILED -> SPEC_READY (SET_DIAG_MODE, ZDL, area, fps, sakuhinka), and 122 LOCATED -> DECOMPILED (stub_hits == [])."
 evidence = ["E7033", "E7027"]
+
+[[claim]]
+id = "C7934"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v4 (tools/research/avcam_linked_v4_specs.py: TPIDRURO + addr_limit thread-context parity, relocated .data LMA-to-VMA C++ vtables, low pointer/index scratch, and dynamic UC_HOOK_MEM_READ probing, stub_hits == []) promotes 639 UNMAPPED -> SPEC_READY contracts in docs/avcam-map/linked-v4-functions-1.jsonl and upgrades 1,091 prior DECOMPILED -> SPEC_READY contracts in docs/avcam-map/linked-v4-upgrades-1.jsonl (64,737 local instructions covered 100%)."
+evidence = ["E7034", "E7027", "E6008"]
