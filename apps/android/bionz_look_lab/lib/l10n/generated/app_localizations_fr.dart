@@ -61,12 +61,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get startBackgroundSync => 'Lancer la synchro';
 
   @override
-  String get stopBackgroundSync => 'Arrêter la synchro';
-
-  @override
-  String get unitMbps => 'Mo/s';
-
-  @override
   String speed(String value) {
     return '$value Mo/s';
   }
@@ -118,11 +112,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cardTapToStart => 'Touchez pour lancer la synchro';
 
   @override
-  String cardNetwork(String chanspec) {
-    return '5 GHz · $chanspec';
-  }
-
-  @override
   String get syncedLabel => 'synchronisées';
 
   @override
@@ -148,7 +137,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String syncWaitingWifi(String ssid) {
-    return 'En attente du Wi-Fi de l\'appareil ($ssid)';
+    return 'Recherche de $ssid. Vérifiez que l\'appareil est allumé et que WiFiSync est lancé.';
   }
 
   @override
@@ -167,11 +156,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get galleryTitle => 'Galerie';
-
-  @override
-  String gallerySubtitle(int count) {
-    return '$count synchronisées · DCIM/BionzLookLab · appui long sur une photo pour plus d\'actions';
-  }
 
   @override
   String chipThisCamera(int count) {
@@ -266,25 +250,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportComplete => 'Export terminé.';
 
   @override
-  String get deviceTitle => 'Synchro en direct et journal';
-
-  @override
   String get wifiSettings => 'Réglages Wi-Fi';
 
   @override
-  String get tileBand => 'bande 5 GHz';
-
-  @override
-  String get tilePending => 'en attente sur\nl\'appareil';
-
-  @override
-  String get kvCamera => 'Appareil';
-
-  @override
   String get kvPipeline => 'Traitement';
-
-  @override
-  String get cameraWaiting => 'En attente de l\'appareil…';
 
   @override
   String lastError(String error) {
@@ -313,7 +282,80 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get pendingLabel => 'en attente';
+  String get cameraBrand => 'Sony';
+
+  @override
+  String get cameraModel => 'a6400';
+
+  @override
+  String get cameraSpecLine => 'ILCE-6400 · APS-C 24 Mpx · Wi-Fi 5 GHz';
+
+  @override
+  String get cameraStateOff => 'Non connecté · synchro arrêtée';
+
+  @override
+  String cameraStateReceiving(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Connecté · réception de $count photos',
+      one: 'Connecté · réception de $count photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchingHint =>
+      'Vérifiez que l\'appareil est allumé et que WiFiSync est lancé.';
+
+  @override
+  String get factWaiting => 'En attente sur l\'appareil';
+
+  @override
+  String get factLastPhoto => 'Dernière photo';
+
+  @override
+  String get factSpeed => 'Vitesse de transfert';
+
+  @override
+  String get factNone => 'Aucune pour l\'instant';
+
+  @override
+  String get sinceJustNow => 'à l\'instant';
+
+  @override
+  String sinceMinutes(int minutes) {
+    return 'il y a $minutes min';
+  }
+
+  @override
+  String sinceHours(int hours) {
+    return 'il y a $hours h';
+  }
+
+  @override
+  String get startSyncing => 'Lancer la synchro';
+
+  @override
+  String get stopSyncing => 'Arrêter la synchro';
+
+  @override
+  String get techDetails => 'Détails techniques';
+
+  @override
+  String get kvNetwork => 'Réseau Wi-Fi';
+
+  @override
+  String get kvChannel => 'Canal';
+
+  @override
+  String get kvAddress => 'Adresse';
+
+  @override
+  String get kvCameraId => 'Identifiant';
+
+  @override
+  String get kvPower => 'Alimentation';
 
   @override
   String get settingsTitle => 'Réglages';
@@ -340,21 +382,52 @@ class AppLocalizationsFr extends AppLocalizations {
   String get groupLanguage => 'Langue';
 
   @override
-  String get stateSyncOff => 'Synchro arrêtée';
-
-  @override
   String get stateConnected => 'Connecté';
 
   @override
-  String get stateConnecting => 'Connexion';
+  String get stateWaiting => 'Recherche de votre appareil…';
 
   @override
-  String get stateStopped => 'Arrêtée';
+  String get headBlockedStrong => 'bloquée';
 
   @override
-  String stateWaiting(int seconds) {
-    return 'En attente ($seconds s)';
-  }
+  String get tryAgainNow => 'Réessayer maintenant';
+
+  @override
+  String get troubleStorageFull => 'Le stockage du téléphone est plein';
+
+  @override
+  String get troubleStorageFullHint =>
+      'Libérez de la place : les photos arriveront ensuite d\'elles-mêmes.';
+
+  @override
+  String get troubleSaveRefused =>
+      'Les photos ne peuvent pas être enregistrées sur le téléphone';
+
+  @override
+  String get troubleSaveRefusedHint =>
+      'Vérifiez que le stockage du téléphone est disponible, puis réessayez.';
+
+  @override
+  String get troubleDamaged => 'Une photo est arrivée abîmée';
+
+  @override
+  String get troubleDamagedHint =>
+      'L\'app la redemande à l\'appareil d\'elle-même.';
+
+  @override
+  String get troubleCamera => 'L\'appareil a refusé une photo';
+
+  @override
+  String get troubleCameraHint =>
+      'Si cela se répète, éteignez puis rallumez WiFiSync sur l\'appareil.';
+
+  @override
+  String get troubleOther => 'Les photos ne passent pas';
+
+  @override
+  String get troubleOtherHint =>
+      'La cause est dans Détails techniques, sur la page de l\'appareil.';
 
   @override
   String get powerActive => 'allumé';
@@ -366,10 +439,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get powerOff => 'éteint';
 
   @override
-  String get headConnectingLead => 'Connexion à ';
-
-  @override
-  String get headWaitingLead => 'En attente de l\'';
+  String get headWaitingLead => 'Recherche de votre ';
 
   @override
   String get connectionHelp =>

@@ -200,18 +200,6 @@ abstract class AppLocalizations {
   /// **'Start Background Sync'**
   String get startBackgroundSync;
 
-  /// No description provided for @stopBackgroundSync.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop Background Sync'**
-  String get stopBackgroundSync;
-
-  /// No description provided for @unitMbps.
-  ///
-  /// In en, this message translates to:
-  /// **'MB/s'**
-  String get unitMbps;
-
   /// No description provided for @speed.
   ///
   /// In en, this message translates to:
@@ -284,12 +272,6 @@ abstract class AppLocalizations {
   /// **'Tap to start background sync'**
   String get cardTapToStart;
 
-  /// No description provided for @cardNetwork.
-  ///
-  /// In en, this message translates to:
-  /// **'5 GHz · {chanspec}'**
-  String cardNetwork(String chanspec);
-
   /// No description provided for @syncedLabel.
   ///
   /// In en, this message translates to:
@@ -323,7 +305,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncWaitingWifi.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for the camera Wi-Fi ({ssid})'**
+  /// **'Looking for {ssid}. Check that the camera is on and WiFiSync is running.'**
   String syncWaitingWifi(String ssid);
 
   /// No description provided for @syncRawJpegNote.
@@ -349,12 +331,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gallery'**
   String get galleryTitle;
-
-  /// No description provided for @gallerySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} synced · DCIM/BionzLookLab · long press a frame for actions'**
-  String gallerySubtitle(int count);
 
   /// No description provided for @chipThisCamera.
   ///
@@ -494,47 +470,17 @@ abstract class AppLocalizations {
   /// **'Export complete.'**
   String get exportComplete;
 
-  /// No description provided for @deviceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Live Sync Details & Logs'**
-  String get deviceTitle;
-
   /// No description provided for @wifiSettings.
   ///
   /// In en, this message translates to:
   /// **'Wi-Fi settings'**
   String get wifiSettings;
 
-  /// No description provided for @tileBand.
-  ///
-  /// In en, this message translates to:
-  /// **'5 GHz band'**
-  String get tileBand;
-
-  /// No description provided for @tilePending.
-  ///
-  /// In en, this message translates to:
-  /// **'pending on\nthe camera'**
-  String get tilePending;
-
-  /// No description provided for @kvCamera.
-  ///
-  /// In en, this message translates to:
-  /// **'Camera'**
-  String get kvCamera;
-
   /// No description provided for @kvPipeline.
   ///
   /// In en, this message translates to:
   /// **'Pipeline'**
   String get kvPipeline;
-
-  /// No description provided for @cameraWaiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for camera...'**
-  String get cameraWaiting;
 
   /// No description provided for @lastError.
   ///
@@ -566,11 +512,131 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} photo} other{{count} photos}}'**
   String photoCount(int count);
 
-  /// No description provided for @pendingLabel.
+  /// No description provided for @cameraBrand.
   ///
   /// In en, this message translates to:
-  /// **'pending'**
-  String get pendingLabel;
+  /// **'Sony'**
+  String get cameraBrand;
+
+  /// No description provided for @cameraModel.
+  ///
+  /// In en, this message translates to:
+  /// **'a6400'**
+  String get cameraModel;
+
+  /// No description provided for @cameraSpecLine.
+  ///
+  /// In en, this message translates to:
+  /// **'ILCE-6400 · APS-C 24 MP · Wi-Fi 5 GHz'**
+  String get cameraSpecLine;
+
+  /// No description provided for @cameraStateOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected · sync is off'**
+  String get cameraStateOff;
+
+  /// No description provided for @cameraStateReceiving.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Connected · receiving {count} photo} other{Connected · receiving {count} photos}}'**
+  String cameraStateReceiving(int count);
+
+  /// No description provided for @searchingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the camera is on and WiFiSync is running.'**
+  String get searchingHint;
+
+  /// No description provided for @factWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting on the camera'**
+  String get factWaiting;
+
+  /// No description provided for @factLastPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Last photo'**
+  String get factLastPhoto;
+
+  /// No description provided for @factSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer speed'**
+  String get factSpeed;
+
+  /// No description provided for @factNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get factNone;
+
+  /// No description provided for @sinceJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get sinceJustNow;
+
+  /// No description provided for @sinceMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min ago'**
+  String sinceMinutes(int minutes);
+
+  /// No description provided for @sinceHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h ago'**
+  String sinceHours(int hours);
+
+  /// No description provided for @startSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Start syncing'**
+  String get startSyncing;
+
+  /// No description provided for @stopSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop syncing'**
+  String get stopSyncing;
+
+  /// No description provided for @techDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical details'**
+  String get techDetails;
+
+  /// No description provided for @kvNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi network'**
+  String get kvNetwork;
+
+  /// No description provided for @kvChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel'**
+  String get kvChannel;
+
+  /// No description provided for @kvAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get kvAddress;
+
+  /// No description provided for @kvCameraId.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera ID'**
+  String get kvCameraId;
+
+  /// No description provided for @kvPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get kvPower;
 
   /// No description provided for @settingsTitle.
   ///
@@ -620,35 +686,89 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get groupLanguage;
 
-  /// No description provided for @stateSyncOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Background sync is off'**
-  String get stateSyncOff;
-
   /// No description provided for @stateConnected.
   ///
   /// In en, this message translates to:
   /// **'Connected'**
   String get stateConnected;
 
-  /// No description provided for @stateConnecting.
+  /// Sync is on and the camera is not reached yet (never show retry timings).
   ///
   /// In en, this message translates to:
-  /// **'Connecting'**
-  String get stateConnecting;
+  /// **'Looking for your camera…'**
+  String get stateWaiting;
 
-  /// No description provided for @stateStopped.
+  /// No description provided for @headBlockedStrong.
   ///
   /// In en, this message translates to:
-  /// **'Stopped'**
-  String get stateStopped;
+  /// **'blocked'**
+  String get headBlockedStrong;
 
-  /// The service waits before trying the camera again.
+  /// No description provided for @tryAgainNow.
   ///
   /// In en, this message translates to:
-  /// **'Waiting ({seconds} s)'**
-  String stateWaiting(int seconds);
+  /// **'Try again now'**
+  String get tryAgainNow;
+
+  /// No description provided for @troubleStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone storage is full'**
+  String get troubleStorageFull;
+
+  /// No description provided for @troubleStorageFullHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Free some space; the photos then come in by themselves.'**
+  String get troubleStorageFullHint;
+
+  /// No description provided for @troubleSaveRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos cannot be saved on the phone'**
+  String get troubleSaveRefused;
+
+  /// No description provided for @troubleSaveRefusedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the phone\'s storage is available, then try again.'**
+  String get troubleSaveRefusedHint;
+
+  /// No description provided for @troubleDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo arrived damaged'**
+  String get troubleDamaged;
+
+  /// No description provided for @troubleDamagedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The app asks the camera for it again by itself.'**
+  String get troubleDamagedHint;
+
+  /// No description provided for @troubleCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera refused a photo'**
+  String get troubleCamera;
+
+  /// No description provided for @troubleCameraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If it keeps happening, turn WiFiSync off and on again on the camera.'**
+  String get troubleCameraHint;
+
+  /// No description provided for @troubleOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos are not coming through'**
+  String get troubleOther;
+
+  /// No description provided for @troubleOtherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The cause is under Technical details on the camera page.'**
+  String get troubleOtherHint;
 
   /// No description provided for @powerActive.
   ///
@@ -668,16 +788,10 @@ abstract class AppLocalizations {
   /// **'off'**
   String get powerOff;
 
-  /// No description provided for @headConnectingLead.
-  ///
-  /// In en, this message translates to:
-  /// **'Connecting to '**
-  String get headConnectingLead;
-
   /// No description provided for @headWaitingLead.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for '**
+  /// **'Looking for your '**
   String get headWaitingLead;
 
   /// No description provided for @connectionHelp.

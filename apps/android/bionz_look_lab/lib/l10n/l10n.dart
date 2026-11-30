@@ -107,34 +107,9 @@ abstract final class LabFormat {
           .format(DateTime.fromMillisecondsSinceEpoch(ms));
 }
 
-/// The sync service's states, which it sends as English words. Unknown
-/// states are shown as they come.
+/// The camera's power state, which the sync service sends as an English
+/// word. The connection state is read through CameraPhase instead.
 extension NativeStates on AppLocalizations {
-  static final _waiting = RegExp(r'^Waiting \((\d+) ms\)$');
-
-  String connectionState(String raw) {
-    switch (raw) {
-      case 'Connected':
-        return stateConnected;
-      case 'Connecting':
-        return stateConnecting;
-      case 'Stopped':
-        return stateStopped;
-    }
-    final waiting = _waiting.firstMatch(raw);
-    if (waiting != null) {
-      return stateWaiting((int.parse(waiting.group(1)!) / 1000).ceil());
-    }
-    return raw;
-  }
-
-  /// Start of the Home headline while the service looks for the camera.
-  String headlineLead(String raw) => switch (raw) {
-    'Connecting' => headConnectingLead,
-    _ when _waiting.hasMatch(raw) => headWaitingLead,
-    _ => '${connectionState(raw)} ',
-  };
-
   String powerState(String raw) => switch (raw) {
     'ACTIVE' => powerActive,
     'STANDBY' => powerStandby,

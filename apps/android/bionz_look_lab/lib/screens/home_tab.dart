@@ -6,6 +6,7 @@ import '../l10n/l10n.dart';
 import '../models/look_models.dart';
 import '../models/sync_models.dart';
 import '../ui/camera_art.dart';
+import '../ui/camera_status.dart';
 import '../ui/lab_icons.dart';
 import '../ui/lab_widgets.dart';
 import '../ui/motion.dart';
@@ -224,12 +225,17 @@ class _StateHeadline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final isConnected = snapshot.connectionState == 'Connected';
+    // "Connected to a6400", "Looking for your a6400", "Sync blocked",
+    // "Sync stopped".
     final (lead, strong) = isConnected
-        ? (context.l10n.headConnectedLead, 'a6400')
-        : (snapshot.serviceRunning
-              ? (context.l10n.headlineLead(snapshot.connectionState), 'a6400')
-              : (context.l10n.headStoppedLead, context.l10n.headStoppedStrong));
+        ? (l.headConnectedLead, 'a6400')
+        : switch (snapshot.phase) {
+            CameraPhase.off => (l.headStoppedLead, l.headStoppedStrong),
+            CameraPhase.failing => (l.headStoppedLead, l.headBlockedStrong),
+            _ => (l.headWaitingLead, 'a6400'),
+          };
     return Text.rich(
       TextSpan(
         children: [
@@ -265,15 +271,10 @@ class _CameraCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final connected = snapshot.connectionState == 'Connected';
-    final line = !snapshot.serviceRunning
+    final phase = snapshot.phase;
+    final line = phase == CameraPhase.off
         ? context.l10n.cardTapToStart
-        : (connected && snapshot.chanspec != '-'
-              ? context.l10n.cardNetwork(snapshot.chanspec)
-              : snapshot.ssid);
-    final dot = connected
-        ? LabColors.live
-        : (snapshot.serviceRunning ? LabColors.warning : LabColors.tick);
+        : context.l10n.cameraState(snapshot);
     final transferring = snapshot.activeFile.isNotEmpty;
     final progress = snapshot.progress.clamp(0.0, 1.0);
 
@@ -296,8 +297,11 @@ class _CameraCard extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
+                        // Speed only while a photo is coming in.
                         child: Text(
-                          LabFormat.speed(context, snapshot.speedMbps),
+                          transferring
+                              ? LabFormat.speed(context, snapshot.speedMbps)
+                              : '',
                           maxLines: 1,
                           style: LabType.code.copyWith(
                             fontSize: 11,
@@ -334,7 +338,7 @@ class _CameraCard extends StatelessWidget {
                               const SizedBox(height: 6),
                               Row(
                                 children: [
-                                  StatusDot(color: dot, halo: connected),
+                                  CameraStatusDot(phase: phase),
                                   const SizedBox(width: 6),
                                   Flexible(
                                     child: Text(
