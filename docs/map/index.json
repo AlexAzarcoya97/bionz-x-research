@@ -30054,6 +30054,9 @@
     "2830-avcam-2d-sfryc-record-builder.md": [
       "qemu-a6400"
     ],
+    "2860-avcam-9r-small-tag-consumers.md": [
+      "qemu-a6400"
+    ],
     "3000-avcam-dma-coherency-abi-closure.md": [
       "qemu-a6400"
     ],
