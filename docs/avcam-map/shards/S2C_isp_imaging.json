@@ -193,8 +193,8 @@
       {
         "tag": "TRK",
         "strings": 339,
-        "state": "LOCATED",
-        "notes": "Six formats locate tracking geometry reports. The three width classes test 640, 320 and 192. Three shared color-patch reports preserve the coordinate and dimension operand pairs. E1813.",
+        "state": "DECOMPILED",
+        "notes": "TRK LOCATED -> DECOMPILED on av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (base 0x635c6000). The 339 string_tag rows are 338 distinct strings; 332 of them resolve through 582 LDR/LDR.W + add(,pc) sites in 167 indexed functions (549 ldr + 33 ldr.w, all 582 add; every site attributed inside its function; LDR VAs 0x63772fac..0x63784850). All consumers read the format into r0/r1-style arguments and reach the log/format helper 0x63772bcc (439 bl + 24 b.w direct; the rest through in-function b/b.w tails or the helpers 0x63ce4b44 (3) and 0x6394ec5c (6)). The shared prefix string 0x63f0521d is used at 117 sites; next busiest 0x63f06649 (12), 0x63f066dd (9). Six tagged strings have no static consumer in this image and stay unreferenced negative evidence: 0x63f032d1, 0x63f032f8, 0x63f05b13, 0x63f05b38, 0x63f06d3a, 0x63f0808b. The index keys string_ref.site_va on the ADD; 287 of the 582 add_vas are indexed (all via=base) and the rest are census-only. Index artifacts recorded: duplicate tag row 0x63f0507c; the 0x63f05cf2 row at 0x6377b0e6 is a non-PC desync (real LDR 0x6377b132, ADD 0x6377b138); function-boundary off-by-4 at 0x63779908, 0x63781b80, 0x63782670 and 0x637831c4. Five read-only workers and five independent verifiers re-decoded every site from raw bytes. E3015.",
         "auto": {
           "domain": "2C"
         }

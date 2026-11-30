@@ -2614,6 +2614,7 @@
         "C3006",
         "C3007",
         "C3008",
+        "C3015",
         "C131",
         "C3100",
         "C132",
@@ -14637,6 +14638,13 @@
         "id": "C3008",
         "file": "1813-avcam-tracking-frame-and-color-patch.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3015",
+        "file": "1813-avcam-tracking-frame-and-color-patch.md",
+        "status": "verified-offline"
       }
     ],
     "E1814": [
@@ -15034,6 +15042,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3008",
+        "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3015",
         "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
         "status": "verified-offline"
       }
@@ -23194,6 +23209,15 @@
         "status": "verified-offline"
       }
     ],
+    "E3015": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3015",
+        "file": "3015-avcam-s2c-trk-tag-consumers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3100": [
       {
         "area": "qemu-a6400",
@@ -30497,6 +30521,9 @@
       "qemu-a6400"
     ],
     "3008-avcam-s2c-residual-small-tags.md": [
+      "qemu-a6400"
+    ],
+    "3015-avcam-s2c-trk-tag-consumers.md": [
       "qemu-a6400"
     ],
     "3100-avcam-s1a-tags-and-functions-closure.md": [
