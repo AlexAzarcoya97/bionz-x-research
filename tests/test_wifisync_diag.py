@@ -35,6 +35,7 @@ class FakeDebugger:
         self.ring_error = ring_error
         self.exec_log = []
         self.read_log = []
+        self.ring_calls = 0
         self.writes = []
 
     def read_all(self, path, limit=0):
@@ -57,6 +58,7 @@ class FakeDebugger:
         return b"kernel text", 11, None
 
     def ring_capture(self):
+        self.ring_calls += 1
         if self.v1:
             raise cd.DebuggerError(-38, b"")
         if self.ring_error:
@@ -143,7 +145,7 @@ class SummaryTest(unittest.TestCase):
 class V1DebuggerTest(unittest.TestCase):
     def test_minus_38_reported_cleanly(self):
         with tempfile.TemporaryDirectory() as tmp:
-            steps, summary = wd.collect(good_debugger(v1=True), tmp)
+            steps, summary = wd.collect(good_debugger(v1=True), tmp, with_ring=True)
             by_name = {s["name"]: s for s in steps}
             self.assertEqual(by_name["dmesg-op.txt"]["status"], "unsupported")
             self.assertEqual(by_name["klog-ring.bin"]["status"], "unsupported")
@@ -160,7 +162,7 @@ class RingFailureTest(unittest.TestCase):
         fake = good_debugger()
         fake.ring_error = usb_debug_ring.RingFormatError("klog ring unavailable: klog_magic_mismatch(0x00000000)")
         with tempfile.TemporaryDirectory() as tmp:
-            steps, summary = wd.collect(fake, tmp)
+            steps, summary = wd.collect(fake, tmp, with_ring=True)
             by_name = {s["name"]: s for s in steps}
             self.assertEqual(by_name["klog-ring.bin"]["status"], "error")
             self.assertIn("klog_magic_mismatch", by_name["klog-ring.bin"]["detail"])
@@ -177,8 +179,34 @@ class RingFailureTest(unittest.TestCase):
         err = io.StringIO()
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err), \
                 tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(wd.main(["collect", "--out", tmp], connect=fake), 0)
+            self.assertEqual(wd.main(["collect", "--out", tmp, "--with-ring"], connect=fake), 0)
         self.assertNotIn("No camera found", err.getvalue())
+
+
+class RingOptInTest(unittest.TestCase):
+    """The ring readout makes the camera daemon pread() the whole 128 KiB klog region
+    from /dev/mem on every request; /proc/klog already gives the same text."""
+
+    def test_default_collect_never_asks_for_the_ring(self):
+        fake = good_debugger()
+        with tempfile.TemporaryDirectory() as tmp:
+            steps, summary = wd.collect(fake, tmp)
+            self.assertEqual(fake.ring_calls, 0)
+            self.assertNotIn("klog-ring.bin", [s["name"] for s in steps])
+            self.assertFalse((Path(tmp) / "klog-ring.bin").exists())
+            self.assertEqual({s["name"]: s for s in steps}["klog.txt"]["status"], "ok")
+
+    def test_with_ring_reads_it_once(self):
+        fake = good_debugger()
+        with tempfile.TemporaryDirectory() as tmp:
+            steps, _summary = wd.collect(fake, tmp, with_ring=True)
+            self.assertEqual(fake.ring_calls, 1)
+            self.assertEqual((Path(tmp) / "klog-ring.bin").read_bytes(), b"ring")
+
+    def test_cli_flag(self):
+        args = wd.build_parser().parse_args(["collect", "--out", "x"])
+        self.assertFalse(args.with_ring)
+        self.assertTrue(wd.build_parser().parse_args(["collect", "--out", "x", "--with-ring"]).with_ring)
 
 
 class RedactionTest(unittest.TestCase):

@@ -1,10 +1,11 @@
 """Read-only WiFiSync diagnostic collector for the native USB debugger.
 
-    python -m tools.wifisync_diag collect --out <dir>
+    python -m tools.wifisync_diag collect --out artifacts/wifisync-diag
 
 Collects the WiFiSync logs, the kept kernel ring of the previous boot
-(``/proc/klog``), a few read-only system facts and the debugger's own dmesg and
-klog-ring readouts, saves each as a file and writes ``summary.txt``.
+(``/proc/klog``), a few read-only system facts and the debugger's own dmesg
+readout, saves each as a file and writes ``summary.txt``. ``--with-ring`` adds
+the debugger's raw klog-ring readout, which reads /dev/mem on the camera.
 
 Safety: only debugger reads are used (file read, a fixed allow-list of
 read-only ``exec`` commands, the v2 dmesg and ring readouts). Nothing is ever
@@ -273,8 +274,13 @@ def build_summary(steps):
     return redact_ssid(redact_macs("\n".join(out) + "\n"))
 
 
-def collect(debugger, out_dir):
-    """Run every read-only step against ``debugger``; write artifacts and summary.txt."""
+def collect(debugger, out_dir, with_ring=False):
+    """Run every read-only step against ``debugger``; write artifacts and summary.txt.
+
+    ``with_ring`` adds the debugger's raw klog-ring readout. It is off by default: for
+    every request of that readout the camera daemon reads the whole 128 KiB ring region
+    from /dev/mem, and ``/proc/klog`` already gives the same text.
+    """
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     ro = debugger if isinstance(debugger, ReadOnlyDebugger) else ReadOnlyDebugger(debugger)
@@ -285,7 +291,8 @@ def collect(debugger, out_dir):
     for name, command in EXECS:
         steps.append(_step(name, f"exec {command}", lambda c=command: ro.exec_readonly(c), out))
     steps.append(_step("dmesg-op.txt", "dmesg op", ro.dmesg_op, out))
-    steps.append(_step("klog-ring.bin", "dump-ring op", ro.ring_op, out))
+    if with_ring:
+        steps.append(_step("klog-ring.bin", "dump-ring op", ro.ring_op, out))
     summary = build_summary(steps)
     (out / "summary.txt").write_text(summary, encoding="utf-8")
     return steps, summary
@@ -310,6 +317,10 @@ def build_parser():
     collect_cmd.add_argument("--transport", choices=("auto", "extcmd", "winusb", "tcp"), default="auto")
     collect_cmd.add_argument("--host", default=None, help="camera IP for the TCP transport")
     collect_cmd.add_argument("--port", type=int, default=4640)
+    collect_cmd.add_argument(
+        "--with-ring", action="store_true",
+        help="also save the raw klog ring (klog-ring.bin); the camera daemon reads it from "
+             "/dev/mem in 128 KiB blocks, so it is off by default (/proc/klog has the same text)")
     return parser
 
 
@@ -318,7 +329,7 @@ def main(argv=None, connect=None):
     connect = connect or cd.connect
     try:
         with connect(args.transport, host=args.host, port=args.port) as debugger:
-            steps, _summary = collect(debugger, args.out)
+            steps, _summary = collect(debugger, args.out, with_ring=args.with_ring)
     except (RuntimeError, OSError, ImportError, TimeoutError) as exc:
         if "found 0" not in str(exc):
             print(f"wifisync_diag: could not talk to the camera: {exc}", file=sys.stderr)
