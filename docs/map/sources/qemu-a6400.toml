@@ -323,6 +323,7 @@ records = [
   "E7037",
   "E7038",
   "E7039",
+  "E7040",
   "E1888",
   "E1889",
   "E1890",
@@ -5949,3 +5950,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 2 of Linked Unicorn Function Scale Engine v6 (docs/avcam-map/linked-v6-functions-2.jsonl + linked-v6-decompiled-functions-2.jsonl, excluding cross-shard S1A..S2F.json and interior call-site prose false positives from s9r_credited_addresses) promotes 209 UNMAPPED -> SPEC_READY (7,599 / 7,599 instructions across 567 clean runs) and 378 UNMAPPED -> DECOMPILED (12,614 / 41,131 instructions across 1,997 clean runs), bringing combined Linked v6 ledgers to 1,011 verified rows with 0 diffs and mapping 96.70% of all 56,782 Shard 9R functions."
 evidence = ["E7039", "E7038"]
+
+[[claim]]
+id = "C7940"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v7 (tools/research/avcam_linked_v7_specs.py, docs/avcam-map/linked-v7-upgrades-1.jsonl: genuine av-cam.bin C++ base/dummy vtable seeding 0x644e6370 / 0x644f8748 + 4-phase osal_uipc.ko replay, stub_hits == []) upgrades 1,550 disjoint Shard 9R functions (0x635e3410..0x63dc7046) from DECOMPILED to SPEC_READY with 100% coverage across 31,268 local instructions and 4,798 clean runs (0 verification diffs)."
+evidence = ["E7040", "E7038"]

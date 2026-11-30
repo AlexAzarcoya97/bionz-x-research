@@ -125,7 +125,7 @@ def s9r_credited_addresses(repo_root: Path, revision: str, low: int, high: int) 
             if not flist:
                 return
             if any(
-                ("functions" in Path(f).name or Path(f).name.startswith(("linked-v4-", "linked-v5-", "linked-v6-")))
+                ("functions" in Path(f).name or Path(f).name.startswith(("linked-v4-", "linked-v5-", "linked-v6-", "linked-v7-")))
                 and f.endswith(".jsonl")
                 for f in flist
             ):

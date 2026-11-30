@@ -3160,7 +3160,8 @@
         "C7936",
         "C7937",
         "C7938",
-        "C7939"
+        "C7939",
+        "C7940"
       ],
       "inactive_claims": [
         "R06",
@@ -24467,6 +24468,13 @@
         "id": "C7939",
         "file": "7038-avcam-linked-scale-engine-v6-3state-osal.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7940",
+        "file": "7038-avcam-linked-scale-engine-v6-3state-osal.md",
+        "status": "verified-offline"
       }
     ],
     "E7039": [
@@ -24475,6 +24483,15 @@
         "kind": "claim",
         "id": "C7939",
         "file": "7039-avcam-linked-scale-engine-v6-batch-2.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7040": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7940",
+        "file": "7040-avcam-linked-scale-engine-v7-polymorphic-vtables.md",
         "status": "verified-offline"
       }
     ],
@@ -30804,6 +30821,9 @@
       "qemu-a6400"
     ],
     "7039-avcam-linked-scale-engine-v6-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "7040-avcam-linked-scale-engine-v7-polymorphic-vtables.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
