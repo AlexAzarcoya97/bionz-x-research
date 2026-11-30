@@ -327,6 +327,7 @@ records = [
   "E7039",
   "E7040",
   "E7041",
+  "E7042",
   "E1888",
   "E1889",
   "E1890",
@@ -6148,3 +6149,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Dual-Pool 8-slab ref-counted smart-pointer allocator execution (0x63bcace0 -> 0x644071a8 initialized via 0x63bcacec across 192 KiB @ 0x20800000 vs pre-init OOM), writable ELF .data/.bss and TPIDRURO/preset probing across osal_uipc.ko, utimer.ko, and backup.ko, Itanium C++ ABI negative-offset RTTI vtable prefixes ([-12..0] + __class_type_info), and std::ios_base precision/width templates upgrade 58 cold-verified PR-#856-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-7.jsonl (decompiled: 17,258 -> 17,200, spec_ready: 35,312 -> 35,370, stub_hits == [])."
 evidence = ["E6018", "E6017", "E6016", "E7034"]
+
+[[claim]]
+id = "C7942"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v8 (tools/research/avcam_linked_v8_specs.py, docs/avcam-map/linked-v8-upgrades-1.jsonl: lvl1/lvl2/leaf sub-object 0x20000000..0x2008ffff and full .bss live frontier discovery, post-template 1/2/4-byte lane-exact patching without clobbering adjacent pointers, 256-slot genuine-Thumb polymorphic vtables 0x00060000 / 0x00060400, PC-relative literal CMP + full TBB/TBH switch arms, 1-level CLI argv atoi(\"1\"), and genuine liro.ko del_flg/del_sem E_NOEXS replay, stub_hits == []) upgrades 509 disjoint Shard 9R functions (0x635c6cd8..0x63dca2d8) from DECOMPILED to SPEC_READY with 100% coverage across 18,687 local instructions and 3,887 clean runs (0 verification diffs)."
+evidence = ["E7042", "E7041", "E7040"]
