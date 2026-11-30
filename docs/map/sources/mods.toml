@@ -10,6 +10,7 @@ Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, stand
 evidence_span = "see record index"
 reviewed = "2026-11-27"
 records = [
+  "E9225",
   "E0792",
   "E0575-E0577",
   "E0592",
@@ -77,6 +78,21 @@ name = "OpenGate32 / OpenGateSensor"
 aliases = ["OpenGate32.mod", "OpenGateSensor.mod", "open_gate_32", "open_gate_sensor"]
 related = ["mod.loader-v2"]
 summary = "RAM-only 3-tier SMOD v2 + SMNU nested-submenu mods (5.1K True 4K 5064x3376/4140x2760 default, 6K Reg01 Full 6000x4000 + reg 0x0001=0x40 + S-Ele crash guard, and Full-FOV 2K Mode 10 1996x1332) synchronizing ExlHelper, DMM, VPI, ZIMA DVENC, and libmpr.so EncOpen (.text + .rodata) for 3240x2160, 1620x1080, or Anamorphic recording on ILCE-6400 and ILCE-6400A."
+
+[[entity]]
+id = "mod.film-sims-live-picker"
+kind = "module"
+name = "FilmSimulations Live Picker"
+aliases = ["FilmSimulations.mod", "live picker", "Film Simulations mod"]
+related = ["mod.loader-v2"]
+summary = "SMOD v2 live-view Film Simulation cycler for the ILCE-6400: hooks EventManager::push, rewrites the ISP EC/FC/A0/A1/B2/RefAdr/CC tables in RAM, draws an OSD banner, and restores Stock on disarm."
+
+[[claim]]
+id = "C24"
+entities = ["mod.film-sims-live-picker"]
+status = "verified-offline"
+text = "The Live Picker template handles the power lever: the lever-exclusive push id 0x15010012 (E9224; no release id, the lever latches) clears `armed`, clears the OSD banner, restores the stock EC/FC/A0/A1/B2 tables and the BM-7.3 captured CC word via `apply_preset(0)`, logs `power_off_disarm`, and still forwards the event to `live_original_event_push` without adding a payload field (48-byte bss). The restore is defensive because the power-off -> Unit 0x30001 flush ordering is still open (E9224); Playback and Mode-Dial ids remain unmapped. Verified by 16/16 Unicorn cases over the rebuilt 41,800-byte skeleton (76ea7385…)."
+evidence = ["E9225", "E9224"]
 
 [[claim]]
 id = "C01"

@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 166 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 169 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -405,7 +405,7 @@ Current knowledge:
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
-## Record index (166 files)
+## Record index (169 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -577,3 +577,6 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2003](../evidence/2003-avcam-panorama-row-overlap-and-allowance.md) |  | Panorama row overlap and allowance |  | The corrected index assigns both exact prologues to S9R. The membership audit checked merged main `dbc5b7e5`, #412, #419 and #421, including the merged exact leaf ledger. E1996 references `0x63d2a1a2` only as the exclusi / Place the two scripts together under `PACKET`. Run from the repository root with Unicorn 2.1.4, Capstone 5.0.7 and the image-matched corrected index. Optional revisions after the index add local overlap checks. |
 | [E2004](../evidence/2004-avcam-colour-matrix-derived-gains.md) |  | Three gains derived from a color matrix |  | owned by `0x63ae8b02`. The corrected index lists one 310-byte S9R / Use Python, Unicorn 2.1.4, Capstone 5.0.7 and the corrected stock |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
+| [E9214](../evidence/9214-cp5-8257-live-cc-tuning-and-color-mode-structure.md) | 2026-11-29 | CP-5: the 8.2.5.7 photo CC tuning is a live `0xFFFF` and the color-mode structure is VA `0x6442D768`; the CC output table stays unidentified in the stills-only packaged boot |  |  |
+| [E9217](../evidence/9217-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md) | 2026-11-29 | CP-7: the 8.2.5.7 stills boot never enters the CC dispatcher, so `cc_out_pa` stays unidentified |  |  |
+| [E9220](../evidence/9220-bm3-8257-cc-lutmode-gate-and-movie-pack-gate.md) | 2026-11-29 | BM-3 offline round: the CC: LutMode gate and builder call graph on 8.2.5.7, and a fail-closed `pack --mode movie` |  |  |

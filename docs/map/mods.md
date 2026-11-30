@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu.
 - **Evidence span:** see record index; last reviewed 2026-11-27.
-- **Deep review:** 0 of 23 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 24 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -126,6 +126,20 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
+### <a id="mod-film-sims-live-picker"></a>FilmSimulations Live Picker
+
+`mod.film-sims-live-picker` | module
+
+SMOD v2 live-view Film Simulation cycler for the ILCE-6400: hooks EventManager::push, rewrites the ISP EC/FC/A0/A1/B2/RefAdr/CC tables in RAM, draws an OSD banner, and restores Stock on disarm.
+
+Aliases: `FilmSimulations.mod`, `live picker`, `Film Simulations mod`
+
+Current knowledge:
+
+- **C24** `OFFLINE` The Live Picker template handles the power lever: the lever-exclusive push id 0x15010012 (E9224; no release id, the lever latches) clears `armed`, clears the OSD banner, restores the stock EC/FC/A0/A1/B2 tables and the BM-7.3 captured CC word via `apply_preset(0)`, logs `power_off_disarm`, and still forwards the event to `live_original_event_push` without adding a payload field (48-byte bss). The restore is defensive because the power-off -> Unit 0x30001 flush ordering is still open (E9224); Playback and Mode-Dial ids remain unmapped. Verified by 16/16 Unicorn cases over the rebuilt 41,800-byte skeleton (76ea7385…). ([E9225](../evidence/9225-bm74-live-picker-power-off-disarm-and-stock-restore.md), [E9224](../evidence/9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md))
+
+Related: [Mod Loader v2](#mod-loader-v2)
+
 ### <a id="mod-focus-bracket-a7c"></a>FocusBracket.mod (ILCE-7C)
 
 `mod.focus-bracket-a7c` | module
@@ -140,7 +154,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (30 files)
+## Record index (31 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -164,6 +178,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9104](../evidence/9104-a6100-photonbin-6mp-port.md) | 2026-11-24 | Porting `PhotonBin 6MP` to `ILCE-6100` (FW `1.00`) and Hardware Verification |  |  |
 | [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) | 2026-11-26 | Sony ILCE-7C (a7C) QEMU board, hostwin transfers, and Mod Loader v2 port |  |  |
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
+| [E9225](../evidence/9225-bm74-live-picker-power-off-disarm-and-stock-restore.md) | 2026-11-29 | BM-7.4 power-off half: the Live Picker disarms on the measured lever id `0x15010012`, restores Stock, and the handler tail-calls the original push |  |  |
 | [README.md](../evidence/external-open-gate-retail-200/README.md) | 2026-11-28 | External receipt: Open Gate 3:2 on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-zve10-menu/README.md) | 2026-11-21 | External ZV-E10 QEMU adapted-menu receipt |  | \| Input \| UART commands injected native function events. Vertical wire labels required correction; after-draw state was awaited after consumption. This is not physical button/ADC/FRONT emulation. \| / This comparison does not supersede the upstream a6400 results in |
 | [acceptance-receipt.json](../evidence/external-zve10-menu/acceptance-receipt.json) |  | attachment |  |  |

@@ -10,6 +10,9 @@ av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail 
 evidence_span = "see record index"
 reviewed = "2026-11-28"
 records = [
+  "E9220",
+  "E9217",
+  "E9214",
   "E0792",
   "E0505",
   "E1788",

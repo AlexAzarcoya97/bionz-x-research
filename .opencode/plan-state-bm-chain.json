@@ -1,0 +1,759 @@
+{
+  "schema": "orchestration-ledger/v1",
+  "updated": "2026-11-29",
+  "task": "BIONZ X Fujifilm film-simulation on-device port: blocked-workstream checkpoint ledger (BM-1..BM-7, CP-5..CP-13)",
+  "branch": "feat/bm-blockers-phase-a",
+  "branch_head": "7e9a3a65cbca3d7ad367426ac6410d14c1ea19f2",
+  "provenance": {
+    "implementer": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+    "implementer_session": "ses_dd991ba9fffepyr4hrzQeNb95V",
+    "reviewer": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+    "auditor": "session only; the auditor's provenance line was not supplied"
+  },
+  "note": "Every checkpoint records the exact reviewer verdict token (or a null verdict when no formal pass exists), the reviewer child session id, and the provenance line; `verdict_note` and per-review `note` fields carry the quoted context. Superseded rounds are retained. A `verdict: changes-required` or `verdict: FAIL` is never restated as a pass. The sibling plan (.opencode/plan-state.json) owns the CP-0 re-review of BM-1 Phase A. `python -m tools.research.plan_state_check --strict-blockers --repo .` currently exits 1 on the sibling plan's (.opencode/plan-state.json) declared-file drift (22 changed paths under README.md, apps/isp-studio, docs/ and mods/); that exit is a sibling-plan bookkeeping result, not a BM-chain verdict.",
+  "checkpoints": [
+    {
+      "id": "BM-1.PhaseA/E0792",
+      "title": "BM-1 Phase A: ILCE-6400 8.2.5.7 dual-firmware split (profile, schema, smod_v2, arrivederci)",
+      "status": "OPEN",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd9bcdd3effeCBukBgyZb4Z9EH",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "25-step cap exhausted, no confirmed code defect, 4 low findings, pass withheld for unread items."
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "child_session": "ses_dd9bcdd3effeCBukBgyZb4Z9EH",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/0792-bm-blockers-phase-a-8257-profile-live-picker-hardening.md",
+      "notes": [
+        "Remediation (findings 1-3 fixed, finding 4 open) is unreviewed at 7e9a3a65; no passing verdict for Phase A is recorded. The sibling plan's CP-0 covers the re-review.",
+        "Workspace cargo receipt was re-run in this remediation: 115 passed / 0 failed (E9220 addendum, 2026-11-29); the earlier figure was 108 passed."
+      ],
+      "verdict_note": "25-step cap exhausted, no confirmed code defect, 4 low findings, pass withheld for unread items."
+    },
+    {
+      "id": "BM-7.1/7.3/7.5-partial",
+      "title": "PA bounds/ORIL/n_presets guards; CC stock save/restore with capture-once semantics and straddle/re-arm fail-closed tests",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd917025cffefPWwDFw7dB26RP",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "\u201cRan 14 tests ... OK\u201d"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd917025cffefPWwDFw7dB26RP",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/0792-bm-blockers-phase-a-8257-profile-live-picker-hardening.md",
+      "notes": [
+        "CP-3/CP-8/CP-9 chain confirmations; the suite was re-run 2026-11-29 (14 tests, OK) in the E9220 addendum."
+      ],
+      "verdict_note": "\u201cRan 14 tests ... OK\u201d"
+    },
+    {
+      "id": "BM-1.2-1.6",
+      "title": "Profile schema extension, a6400_8257 profile + stock constants, cross-build PA fix, arrivederci split, pack hash check",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "workspace cargo 9+25 passed"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/0792-bm-blockers-phase-a-8257-profile-live-picker-hardening.md",
+      "notes": [
+        "CP-10 final confirmation; the profile addresses for osd_a_pa/osd_b_pa/write_still_va/encode_still_va stay unset on 8.2.5.7 (see BM_BLOCKERS_TODO.md BM-1.2)."
+      ],
+      "verdict_note": "workspace cargo 9+25 passed"
+    },
+    {
+      "id": "BM-3.1/3.4/3.5+E9220",
+      "title": "Movie S-Log3 LutMode gate, movie pack fail-closed, camera B8 bakes (E9220 / CP-10)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "eight-item confirmation"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9220-bm3-8257-cc-lutmode-gate-and-movie-pack-gate.md",
+      "notes": [
+        "Round 1 is superseded by the final pass. cc_out_pa stays open (E9224: runtime double buffer)."
+      ],
+      "verdict_note": "eight-item confirmation"
+    },
+    {
+      "id": "BM-4.1/4.2-host-wiring",
+      "title": "E0756/E0757 prologue locations, film_post target table, trampoline resume words (host wiring)",
+      "status": "PARTIAL",
+      "reviews": [],
+      "verdict": null,
+      "child_session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/0756-opengate-a1-libmpr-hook-sites-and-guarded-test-kit.md; docs/evidence/0757-opengate-a1-captured-libmpr-hooks-and-fast-loop-kit.md",
+      "pending_review": "artifacts/tests/qemu-cp12/filmpost-macos/FilmPost_ilce6400_8257.mod is built (37,268 B, SHA-256 cca86ce5495198210c12db83218d16e4a5dabfbc8ac78ebc89ad5d5ee0034483) and Unicorn-passed for --target ilce_6400_8257; reviewer verification pending. The QEMU 2c receipt is open.",
+      "host_confirmation": "ses_dd8beee01ffe9XFGkhMcSnI6up confirmed the offline prologue tests; no formal verdict line."
+    },
+    {
+      "id": "E9214/CP-5",
+      "title": "Live CC tuning and color_mode_va mapping (CP-5)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd978a77bffe08BuVHb9tGQX80",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd978a77bffe08BuVHb9tGQX80",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9214-cp5-8257-live-cc-tuning-and-color-mode-structure.md"
+    },
+    {
+      "id": "E9215-E9217/CP-6-7",
+      "title": "Power-off event dead end (E9215), libObj mapping/ASLR anchor (E9216), CC dispatcher in the stills boot (E9217)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd94ddea7ffeAHMvZqAjRIFyHK",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "confirmation",
+          "session": "ses_dd917025cffefPWwDFw7dB26RP",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd94ddea7ffeAHMvZqAjRIFyHK",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9215-cp6-8257-power-off-event-and-backup-ordering-dead-end.md; docs/evidence/9216-cp8-8257-libobj-mapping-and-aslr-anchor.md; docs/evidence/9217-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md"
+    },
+    {
+      "id": "E9218-E9219/CP-9",
+      "title": "gdbstub breakpoints and norandmaps fixed base (CP-9)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd92ff433fferlxIw49tQ5EixX",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": 2,
+          "session": "ses_dd8eec752ffe1414K4Yey8FfpD",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9218-cp9-gdbstub-breakpoints-and-bm22-retry-negative.md; docs/evidence/9219-cp9-norandmaps-fixed-base-and-push-never-runs.md",
+      "notes": [
+        "Rounds 1 and 2 are superseded by the final pass."
+      ]
+    },
+    {
+      "id": "E9221/CP-11",
+      "title": "App UI gated on the ulogio input (CP-11)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "chain",
+          "session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "E9219/E9224 chain"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9221-cp11-app-ui-gated-on-ulogio-input.md",
+      "notes": [
+        "The record's input conclusion was corrected by E9223 (native artifact, not a ZV-E10 file)."
+      ],
+      "verdict_note": "E9219/E9224 chain"
+    },
+    {
+      "id": "E9222/CP-12 (superseded)",
+      "title": "CP-12: ulogio input believed absent from the repository",
+      "status": "SUPERSEDED",
+      "reviews": [],
+      "verdict": null,
+      "child_session": null,
+      "provenance": null,
+      "evidence": "docs/evidence/9222-cp12-ulogio-input-absent-from-repo.md",
+      "notes": [
+        "Withdrawn by E9223: the native artifacts/tests/ulogio-a6400-wbi.bin (3,772 B, a7b1aa19\u20260a44) loads osal_ulogio.ko and boots live view; map claim C975 now links it. The ZV-E10 v2.03 download is unnecessary and kept only as a receipted fetch."
+      ]
+    },
+    {
+      "id": "E9223/CP-12-resumed",
+      "title": "Native ulogio gate and macOS FilmPost build (CP-12 resumed)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "chain",
+          "session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "E9219/E9224 chain"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9223-cp12-resumed-ui-gate-native-ulogio-and-macos-filmpost-build.md",
+      "verdict_note": "E9219/E9224 chain"
+    },
+    {
+      "id": "E9224/CP-13",
+      "title": "Verified media-boot push VA, key/lever ids, flush absence, cc_out runtime pointer (CP-13)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "five-fix",
+          "session": "ses_dd822f562ffeDViqN41QY6cHX0",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "five-fix confirmation"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd822f562ffeDViqN41QY6cHX0",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+      "verdict_note": "five-fix confirmation"
+    },
+    {
+      "id": "auditor-gate-2026-11-29",
+      "title": "Phase-gate audit of the BM chain",
+      "status": "FAIL",
+      "reviews": [
+        {
+          "round": "gate",
+          "session": "ses_dd81b3407ffepy9Cc8QGHqZ8ay",
+          "verdict": "verdict: FAIL",
+          "provenance": "session only; the auditor's provenance line was not supplied"
+        }
+      ],
+      "verdict": "verdict: FAIL",
+      "child_session": "ses_dd81b3407ffepy9Cc8QGHqZ8ay",
+      "provenance": "session only; the auditor's provenance line was not supplied",
+      "evidence": "this ledger and the remediation recorded in BM_BLOCKERS_TODO.md (2026-11-29)",
+      "notes": [
+        "Remediation applied 2026-11-29: this ledger, BM_BLOCKERS_TODO.md corrections (BM-1.2 schema-only, ulogio withdrawn, fixed-base scope, E0757 collision, staged-mod status, commit separation), the E9220 verification addendum, and plan_state_check --strict-blockers --repo .",
+        "Re-audit pending; the FAIL verdict stands until a new auditor pass."
+      ]
+    },
+    {
+      "id": "BM-7.4/E9225",
+      "title": "Live-picker power-off disarm and Stock restore (BM-7.4 power-off half)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "text-only close-out",
+          "session": "ses_dd80199c3ffe9SP1QbUhc6n0z4",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd80199c3ffe9SP1QbUhc6n0z4",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9225-bm74-live-picker-power-off-disarm-and-stock-restore.md",
+      "notes": [
+        "Text-only close-out; the Playback/Mode-Dial half of BM-7.4 remains open."
+      ]
+    },
+    {
+      "id": "filmpost-diagnostics/cp15-cp20",
+      "title": "FilmPost diagnostic/variant builds (E9223 build, cp15 diagnostic mod, cp16 auto mod, cp17-cp20 diagnostic builds)",
+      "status": "DIAGNOSTIC",
+      "reviews": [],
+      "verdict": null,
+      "child_session": null,
+      "provenance": null,
+      "evidence": "artifacts/tests/qemu-cp12/filmpost-macos/, artifacts/tests/qemu-cp15/, artifacts/tests/qemu-cp16/, artifacts/tests/qemu-cp17/..qemu-cp20/",
+      "notes": [
+        "Diagnostic artifacts only; no formal review; covered by the capture-fault chain E9226-E9232.",
+        "Placed in its chronological slot: the cp15-cp20 diagnostic artifacts predate the capture-fault record chain (E9226 onward)."
+      ]
+    },
+    {
+      "id": "E9226",
+      "title": "QM-4 attempt: native ulogio, macOS FilmPost build, loader enable negative",
+      "status": "OPEN",
+      "reviews": [
+        {
+          "round": "review",
+          "session": "ses_dd7e821c1ffeYkmCRBLpUQztfO",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "nine-fix round"
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "corrections folded; no separate confirm pass; supersession covered by the E9227-E9232 chain",
+      "child_session": "ses_dd7e821c1ffeYkmCRBLpUQztfO",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9226-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md"
+    },
+    {
+      "id": "E9227",
+      "title": "QM-4 auto-on enable and capture-fault round",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd6fc19b0ffec5zdF0wxnmqIkD",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "six-item confirm; non-blocking nit: the '22-28 s window' attribution to E0785/E0789 is loose \u2014 the records report a ~25 s step-42/boot point; fix on next touch"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd6fc19b0ffec5zdF0wxnmqIkD",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9227-qm4-filmpost-auto-on-enable-and-capture-fault.md",
+      "notes": [
+        "Reviewer `ses_dd6fc19b0ffec5zdF0wxnmqIkD` confirmed the six findings; verdict: pass (six-item confirm). Non-blocking nit carried: the '22-28 s window' attribution to E0785/E0789 is loose (those records report a ~25 s step-42/boot point)."
+      ],
+      "verdict_note": "six-item confirm; non-blocking nit: the '22-28 s window' attribution to E0785/E0789 is loose \u2014 the records report a ~25 s step-42/boot point; fix on next touch"
+    },
+    {
+      "id": "E9228",
+      "title": "QM-4 fault isolation: hook executes; full build entry log absent",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd7a47c52ffeHKGAsU2evv2f9U",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "record + matrix"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "corrected record + matrix addendum"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "corrected by the implementer session ses_dd991ba9fffepyr4hrzQeNb95V; reviewer pass on the corrected record + addendum",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9228-qm4-fault-isolation-hook-executes-environment-race.md"
+    },
+    {
+      "id": "E9229",
+      "title": "QM-4 pipeline bisect and corrections",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "eight-item confirm"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "eight-item confirm",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9229-qm4-pipeline-bisect-worker-batch-then-fault.md"
+    },
+    {
+      "id": "E9230",
+      "title": "QM-4 inline encode experiment: worker pool exonerated",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd6fc19afffed9icqkmieCROc2",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "six-item confirm"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd6fc19afffed9icqkmieCROc2",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9230-qm4-inline-encode-experiment-pool-exonerated.md",
+      "notes": [
+        "Reviewer `ses_dd6fc19afffed9icqkmieCROc2` confirmed the six findings; verdict: pass (six-item confirm)."
+      ],
+      "verdict_note": "six-item confirm"
+    },
+    {
+      "id": "E9231",
+      "title": "QM-4 stock sustained-capture control",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "eight-item confirm"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "eight-item confirm",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9231-qm4-stock-sustained-capture-control.md"
+    },
+    {
+      "id": "E9232",
+      "title": "BM-4.2 loader-arm matrix",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd70a017fffeDFozxF9jJC73pF",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd70a017fffeDFozxF9jJC73pF",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "one-line todo fix"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "one-line todo fix",
+      "child_session": "ses_dd70a017fffeDFozxF9jJC73pF",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9232-bm42-loader-arm-matrix.md"
+    },
+    {
+      "id": "auditor-reaudit-2026-11-29",
+      "title": "Re-audit of the BM chain",
+      "status": "FAIL",
+      "reviews": [
+        {
+          "round": "re-audit",
+          "session": "ses_dd7050d83ffeaZtP2d3BqxKIic",
+          "verdict": "verdict: FAIL",
+          "provenance": "session only; the auditor's provenance line was not supplied"
+        }
+      ],
+      "verdict": "verdict: FAIL",
+      "child_session": "ses_dd7050d83ffeaZtP2d3BqxKIic",
+      "provenance": "session only; the auditor's provenance line was not supplied",
+      "evidence": "BM_BLOCKERS_TODO.md and this ledger (remediation 2026-11-29)",
+      "notes": [
+        "Re-audit FAIL; this remediation round applied; re-audit pending.",
+        "Placed in its chronological slot: this re-audit ran before the E9233/E9234 checkpoints were recorded."
+      ]
+    },
+    {
+      "id": "E9233",
+      "title": "BM-4.2 guard-only arm (guard/shim patch installed, no core, no mod)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "five fixes applied in the E9234 round and confirmed there"
+        },
+        {
+          "round": "confirmation",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "the four-item confirm covered the five fixes on this record"
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "the reviewer's E9233 verdict was changes-required; its five fixes (thread counts 172/173, monitor:false console-flush race, Fisher-softened sufficiency, capture-load-window wording, two rectangle slots + per-run view_bias) were applied in the E9234 round, whose four-item confirm covered them; the `confirmation` review round records that pass, so DONE does not rest on the changes-required verdict alone",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9233-bm42-guard-only-arm.md",
+      "summary": "guard-only 2/3 faults (UTIMER0 at 12.83 / nfc __bug at 36.40; same UTIMER/nfc class as E9232 arms); the core's residency is not required; fixes applied + confirmed in the E9234 round",
+      "confirmation": {
+        "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+        "verdict": "verdict: pass",
+        "note": "the four-item confirm covered the five fixes on this record; the changes-required verdict above stays on the record"
+      }
+    },
+    {
+      "id": "E9234",
+      "title": "BM-4.2 arms R and F (restore / zero-write transient)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "four-item confirm"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "four-item confirm",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9234-bm42-restore-and-zero-write-arms.md",
+      "summary": "restore/freeze arms ran, no arm separates at n=3, ranked suspicion (shim-cave write), sequential rule stated (cave-only x3 -> n>=6 before exoneration)"
+    },
+    {
+      "id": "E9235",
+      "title": "BM-4.2 cave-only arm (CAVE_ONLY guard variant; the cave write is the only persistent write)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "five-fix cycle then confirm; the pre-registered rule was WITHDRAWN - its premise was refuted by geometry checkable before the runs"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "five-fix cycle then confirm; the pre-registered rule was WITHDRAWN - its premise was refuted by geometry checkable before the runs",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9235-bm42-cave-only-arm.md",
+      "summary": "cave-only 3/6 faults (numerically met the pre-stated rule; the rule withdrawn - the cave is unreachable from the library, the guard's own hooks are the only branchers, and this arm installs none); the fault classes split by position: UTIMER* (pids 84/86/87) early/mid near the capture write (12.83/13.26/13.49/18.90/19.64/19.75/23.94), nfc_rsrc_event_ __bug late ONLY (34.30-36.49, window end/eject), no nfc fault in the early group anywhere in the chain; latent design constraint recorded (the shim's mlv2_slot pointer + entries live in zero-fill past filesz, shared page with live text - fragile by construction)",
+      "next": "per-signature workflow probe (shutter-skipped tests UTIMER; eject-skipped tests nfc), PC/LR capture per signature; then the MLV2/QEMU fix or the boundary decision"
+    },
+    {
+      "id": "auditor-gate-2-2026-11-29",
+      "title": "Second re-audit of the BM chain (third auditor run)",
+      "status": "PASS",
+      "reviews": [
+        {
+          "round": "gate-2",
+          "session": "ses_dd6ff924bffeD8iaVVFdazUKgT",
+          "verdict": "verdict: PASS",
+          "provenance": "provenance: agent=auditor model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "confidence 0.74"
+        }
+      ],
+      "verdict": "verdict: PASS",
+      "verdict_note": "confidence 0.74",
+      "child_session": "ses_dd6ff924bffeD8iaVVFdazUKgT",
+      "provenance": "provenance: agent=auditor model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "BM_BLOCKERS_TODO.md and this ledger (third auditor run, 2026-11-29)",
+      "notes": [
+        "All five second-audit remediations verified; 14 reviewer-passed checkpoints confirmed; the OPEN/REVIEW PENDING/SUPERSEDED marks were preserved; five WARNING-level optional follow-ups."
+      ]
+    },
+    {
+      "id": "E9236",
+      "title": "BM-4.2 per-signature workflow probe (4 arms x 3)",
+      "status": "CORRECTIONS-APPLIED",
+      "reviews": [
+        {
+          "round": "first pass",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "3 findings: the encode workload was understated ~3x (32 batches/pass, not ten); the 2x2 mixed 20- vs 25-poll exposure; the shutter-ts wording."
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "fixes applied; the fixes landed in the E9237 round and confirmation is folded into later rounds.",
+      "review_status": "pending",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9236-bm42-per-signature-workflow-probe.md",
+      "summary": "A 1/3 nfc, B (no shutter) 0/3, C (no eject, 50 s) 3/3, D (neither) 1/3; UTIMER* 0/12 so that half is untested. All five nfc faults are one site (nfc_event.c:319, PC 0x60111104, LR 0x6012bfe8) in a 0.27 s band at ~36.1-36.4 s guest, i.e. a guest-time check rather than a workflow step; the capture and eject paths are exonerated for that class."
+    },
+    {
+      "id": "E9237",
+      "title": "BM-4.2 timed QM-4 attempt (9 runs, null)",
+      "status": "CORRECTIONS-APPLIED",
+      "reviews": [
+        {
+          "round": "first pass",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "4 findings: the variable is the EncodeStill patch rather than mod_on; only the u-runs are informative; the window-end guest-time figures; the log-noise wording."
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "fixes applied; the fixes were applied and confirmation is folded into later rounds.",
+      "review_status": "pending",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9237-bm42-timed-qm4-attempt-deadline-blocked.md",
+      "summary": "Nine timed captures with the both-hooks auto mod produced no capture (found 0; the log stops at fp_on) at shutters of 8.3-14.6 s guest; the u-runs hit the nfc deadline at 34.45/36.17/36.26. The record's 'blocked before the encode' reading was later corrected by E9238 (the shutters were too early)."
+    },
+    {
+      "id": "E9238",
+      "title": "BM-4.2 hook-dispatch discriminator (enconly vs wsonly vs wsfull)",
+      "status": "CORRECTIONS-APPLIED",
+      "reviews": [
+        {
+          "round": "first pass",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "4 findings: the E2 counter-example inside the claimed window; the APFS-collision overwrites; the marker-absence argument wrongly extended to E9228's tramplog; the dead ~14-16 s shutter lever."
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "fixes applied; the fixes were applied, the m1 follow-up refuted the dispatch break, and confirmation is folded.",
+      "review_status": "pending",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9238-bm42-hook-dispatch-discriminator.md",
+      "summary": "The EncodeStill-only build captured a JPEG at a 19.02 s shutter with fp_es_enter never firing, so that patch does not block the stock capture; the capture-valid shutter in mod-enabled boots is ~19-21 s (misses at 21.97/22.21), not the stock/loader 11.16-12.7 s. The marker-bearing both-hooks tramplog run then DISPATCHED at 21.257089 s (fp_ws_enter, no after_process, fault 35.037016), so the earlier dispatch-break reading was shutter timing, not a two-hook interaction."
+    },
+    {
+      "id": "E9239",
+      "title": "BM-4.2 single-pass endgame (FP_SINGLE_PASS)",
+      "status": "REVIEW PENDING",
+      "reviews": [],
+      "verdict": null,
+      "child_session": null,
+      "provenance": null,
+      "evidence": "docs/evidence/9239-bm42-single-pass-endgame.md",
+      "summary": "The quality ladder was capped at one try (#ifdef FP_SINGLE_PASS) and built as e0084e71 (flags 0x2C, 2 hooks). Four timed captures: p3 dispatched at 20.45 s but logged fp_skip ovfl 0009782d:00378000 and faulted at 35.43 - the single try at quality 92 exceeds the destination budget and the fitting retries are compiled out. QM-4 not satisfied.",
+      "notes": [
+        "no reviewer round ran on this record."
+      ]
+    },
+    {
+      "id": "E9240",
+      "title": "BM-4.2 quality-78 first try (FP_BASE_Q=78)",
+      "status": "REVIEW PENDING",
+      "reviews": [],
+      "verdict": null,
+      "child_session": null,
+      "provenance": null,
+      "evidence": "docs/evidence/9240-bm42-quality-78-first-try.md",
+      "summary": "FP_BASE_Q=78 removed the overflow skip (no fp_skip ovfl in any run) and the handler dispatched 3/3 at 19.04/19.34/21.38 s, but fp_ws_after_process never appeared and no fp_jpg/JPEG exists (r3 fault 34.898436, r4 faulted at its shutter, r1/r2 cut short by the window). Unicorn passed the five pipeline checks. QM-4 not satisfied.",
+      "notes": [
+        "no reviewer round ran on this record."
+      ]
+    },
+    {
+      "id": "E9241",
+      "title": "BM-4.2 batch-rate measurement (FP_BATCH_LOG)",
+      "status": "CORRECTIONS-APPLIED",
+      "reviews": [
+        {
+          "round": "first pass",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "4 findings: 63 batches rather than 47; 12M = 45 batches/15 s rather than 22/7; 6/12 = 50 %; the 30-poll window wording."
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "fixes applied; the fixes were applied and confirmation is folded into the E9242 round.",
+      "review_status": "pending",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9241-bm42-batch-rate-measurement.md",
+      "summary": "b3 logged fp_pass rows=01f4 (mcus_y=500, 4:2:2 8-px rows) and 41 batches before faulting at 35.11: ~3.0 batches/s over a 63-batch / ~20.8 s pass against 14.4 s of budget, i.e. ~6.4 s short. A 12M frame gives 354 rows / 45 batches / ~15 s with a ~2 s margin at a 19 s shutter. The chain's no-entry rate is 6/12 = 50 %, a dispatch loss that masks any budget measurement."
+    },
+    {
+      "id": "E9242",
+      "title": "BM-4.2 image-size menu discovery (File Format list; 4M-vs-500-rows conflict still open)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "first pass",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "four findings (stale E9241 numbers, cross-boot rows=01f4 attribution, d1 boot configuration, named discriminator); fixes applied and the discriminator run executed"
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "the fixes for the four findings are applied (E9241 title/conclusion de-staled; rows=01f4 attributed to cp32/b3; d1 recorded as an auto-mod boot without a guard; the stock discriminator named and run) but no confirmation review has run on them",
+      "review_status": "pending",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9242-bm42-image-size-menu-discovery.md",
+      "summary": "menu discovery: MENU opens the File Format list directly (RAW / RAW & JPEG / JPEG), which explains why the blind MENU-down x2-center navigation failed; the Camera1 page order is File Format, quality, Image Size (reads 4M), Aspect (3:2). The stock discriminator run was INCONCLUSIVE: a boot with no mod and no loader navigated to the size row and returned to liveview, but its shutter produced no capture (found 0; shutter 13.394425; nfc fault 36.621741) - the release-ignored class. The 4M-vs-500-rows conflict (cp32/b3 reports mcus_y=500) stays open and the frame lever is unproven.",
+      "next": "settle 4M-vs-mcus_y=500 with a stock capture whose shutter actually fires (release-ignored state first), then set 12M and read fp_pass rows="
+    },
+    {
+      "id": "auditor-gate-3-2026-11-29",
+      "title": "Third re-audit of the BM chain (fifth auditor run)",
+      "status": "PASS",
+      "reviews": [
+        {
+          "round": "gate-3",
+          "session": "ses_dd6ba9dafffeyEHDL0Rxa1CVW7",
+          "verdict": "verdict: PASS",
+          "provenance": "agent=auditor model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "no blocking remediation; six WARNING-level documentation items"
+        }
+      ],
+      "verdict": "verdict: PASS",
+      "verdict_note": "no blocking remediation",
+      "child_session": "ses_dd6ba9dafffeyEHDL0Rxa1CVW7",
+      "provenance": "agent=auditor model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "BM_BLOCKERS_TODO.md and this ledger (fifth auditor run, 2026-11-29)",
+      "notes": [
+        "Six WARNING-level documentation items landed in the commit round."
+      ]
+    }
+  ]
+}

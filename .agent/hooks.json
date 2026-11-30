@@ -1,0 +1,16 @@
+{
+  "ppm-read-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file|view_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/ppm_guard.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

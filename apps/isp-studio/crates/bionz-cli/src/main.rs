@@ -17,7 +17,8 @@ enum Command {
     Pack {
         #[arg(long, default_value = "a6400")]
         target: String,
-        /// high-level mode; only Photo tables can be packed for Film Sims today.
+        /// `photo` (Still JPEG header) or `movie` (Movie EC + B8 header; fails closed until every
+        /// movie address is recorded in the target profile).
         #[arg(long, default_value = "photo")]
         mode: String,
         #[arg(short, long)]
@@ -284,13 +285,76 @@ fn check_pack_avcam(target: &str, source: &Path, table: &bionz_preset::CompiledT
     Ok(())
 }
 
+/// Refuse a movie table whose stock curves are synthetic (the mod restores them on the camera).
+fn check_movie_stock(path: &Path, table: &bionz_preset::CompiledTables, allow_synthetic_stock: bool) -> anyhow::Result<()> {
+    if table.has_synthetic_stock() && !allow_synthetic_stock {
+        anyhow::bail!(
+            "{}: the {} movie stock tables are synthetic; use the real av-cam.bin capture or pass \
+             --allow-synthetic-stock for host-only tests.",
+            path.display(),
+            table.target
+        );
+    }
+    Ok(())
+}
+
+/// Validate `--mode`; returns true for movie.
+fn movie_mode(mode: &str) -> anyhow::Result<bool> {
+    match mode {
+        "photo" => Ok(false),
+        "movie" => Ok(true),
+        other => anyhow::bail!("pack --mode {other}: expected `photo` or `movie`"),
+    }
+}
+
+/// `pack --mode movie`: one look, its Movie variant, and a profile that records every movie
+/// address. Anything missing is refused instead of written (BM-3.5).
+fn pack_movie(target: &str, output: &Path, allow_synthetic_stock: bool, presets: &[PathBuf]) -> anyhow::Result<()> {
+    if presets.len() != 1 {
+        anyhow::bail!(
+            "pack --mode movie writes one look per header; the multi-look movie live header (which submenu \
+             items it carries, and how the mod selects them) is an open BM-3.5 design decision."
+        );
+    }
+    let path = &presets[0];
+    let look = load_bzlook(path)?;
+    if !look.spatial.is_empty() {
+        anyhow::bail!("{} carries /usr/sabin tables; a movie header does not own spatial tables", path.display());
+    }
+    let table = look
+        .compiled_movie
+        .iter()
+        .find(|(k, _)| k == target)
+        .ok_or_else(|| {
+            anyhow::anyhow!(
+                "{} has no {target} Movie variant (compiled/{target}_movie.bin); a Photo table cannot stand in \
+                 for the Movie EC record 31 and B8 matrix",
+                path.display()
+            )
+        })?
+        .1
+        .clone();
+    check_movie_stock(path, &table, allow_synthetic_stock)?;
+    let prof = bionz_preset::known_target(target)
+        .ok_or_else(|| anyhow::anyhow!("unknown target {target}"))?;
+    bionz_preset::movie_addresses(&prof)?;
+    let mut table = table;
+    bionz_preset::bake_camera_b8(target, &mut table)?;
+    check_pack_avcam(target, path, &table)?;
+    let text = bionz_preset::emit_movie_header(target, &look.meta.name, &table)?;
+    if let Some(parent) = output.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    std::fs::write(output, text)?;
+    println!("wrote {} (mode movie)", output.display());
+    Ok(())
+}
+
 fn main() -> anyhow::Result<()> {
     match Cli::parse().command {
         Command::Pack { target, mode, output, allow_synthetic_stock, presets } => {
-            if mode != "photo" {
-                anyhow::bail!(
-                    "pack --mode {mode}: only Photo tables can be packed for Film Sims. Movie variants write EC record 31 and the B8 base matrix; build those with mods/arri_isp/arrivederci."
-                );
+            if movie_mode(&mode)? {
+                return pack_movie(&target, &output, allow_synthetic_stock, &presets);
             }
             let mut looks = Vec::new();
             for path in &presets {
@@ -1219,6 +1283,112 @@ mod tests {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../mods/film_sims/presets");
         let look = load_bzlook(&root.join(format!("{name}.bzlook"))).unwrap();
         look.compiled.iter().find(|(k, _)| k == target).unwrap().1.clone()
+    }
+
+    fn movie_table(name: &str, target: &str) -> bionz_preset::CompiledTables {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../mods/film_sims/presets");
+        let look = load_bzlook(&root.join(format!("{name}.bzlook"))).unwrap();
+        look.compiled_movie.iter().find(|(k, _)| k == target).unwrap().1.clone()
+    }
+
+    #[test]
+    fn movie_header_names_every_movie_address() {
+        // The shipped Movie variants carry no B8 matrix yet (E0686/E0687); add the verified camera
+        // B8 here so the success shape can be exercised without inventing a table.
+        let mut table = movie_table("classic-chrome", "a6400");
+        table.base_matrix = Some(vec![1181, -188, 31, 51, 1024, -51, 118, -356, 1263]);
+        table.stock_base_matrix = Some(vec![1181, -188, 31, 51, 1024, -51, 118, -356, 1263]);
+        let addrs = bionz_preset::MovieAddresses {
+            record31_ec_pa: 0x03E5_363C,
+            color_b8_pa: 0x0444_B1D4,
+            movie_cc_pa: 0x0444_A194,
+            cc_out_pa: 0x043C_C384,
+        };
+        let text = bionz_preset::movie_header_text("Classic Chrome", "ILCE-6400 Ver.2.00", &addrs, &table).unwrap();
+        for needle in [
+            "#define MOVIE_EC_PA 0x03e5363cu",
+            "#define MOVIE_CC_PA 0x0444a194u",
+            "#define COLOR_B8_PA 0x0444b1d4u",
+            "#define CC_OUT_PA 0x043cc384u",
+            "COLOR_B8_SIM",
+            "MOVIE_EC_SIM",
+        ] {
+            assert!(text.contains(needle), "missing {needle} in\n{text}");
+        }
+    }
+
+    #[test]
+    fn movie_header_refuses_a_table_without_the_b8_matrix() {
+        let mut table = movie_table("classic-chrome", "a6400");
+        table.base_matrix = None;
+        let addrs = bionz_preset::MovieAddresses {
+            record31_ec_pa: 1,
+            color_b8_pa: 2,
+            movie_cc_pa: 3,
+            cc_out_pa: 4,
+        };
+        let message = bionz_preset::movie_header_text("x", "y", &addrs, &table).unwrap_err().to_string();
+        assert!(message.contains("B8"), "{message}");
+    }
+
+    #[test]
+    fn movie_profile_without_movie_addresses_is_refused() {
+        let prof = bionz_preset::known_target("a6400_8257").unwrap();
+        let message = bionz_preset::movie_addresses(&prof).unwrap_err().to_string();
+        assert!(message.contains("cc_out_pa"), "{message}");
+        assert!(message.contains("page 0"), "{message}");
+        let prof = bionz_preset::known_target("a6400").unwrap();
+        let message = bionz_preset::movie_addresses(&prof).unwrap_err().to_string();
+        assert!(message.contains("record31_ec_pa"), "{message}");
+    }
+
+    #[test]
+    fn pack_movie_refuses_synthetic_stock_unless_allowed() {
+        let mut table = movie_table("classic-chrome", "a6400");
+        table.avcam_sha256 = [0u8; 32];  // has_synthetic_stock(): no identified av-cam.bin
+        let path = Path::new("classic-chrome.bzlook");
+        let message = check_movie_stock(path, &table, false).unwrap_err().to_string();
+        assert!(message.contains("synthetic"), "{message}");
+        check_movie_stock(path, &table, true).unwrap();
+    }
+
+    #[test]
+    fn pack_mode_rejects_anything_but_photo_or_movie() {
+        assert!(!movie_mode("photo").unwrap());
+        assert!(movie_mode("movie").unwrap());
+        let message = movie_mode("bogus").unwrap_err().to_string();
+        assert_eq!(message, "pack --mode bogus: expected `photo` or `movie`");
+    }
+
+    #[test]
+    fn bake_camera_b8_fills_the_verified_matrix_and_refuses_others() {
+        let mut table = movie_table("classic-chrome", "a6400");
+        assert!(table.base_matrix.is_none(), "the shipped Movie variant carries no B8 yet");
+        bionz_preset::bake_camera_b8("a6400_8257", &mut table).unwrap();
+        assert_eq!(
+            table.base_matrix.as_deref(),
+            Some(&[1181, -188, 31, 51, 1024, -51, 118, -356, 1263][..])
+        );
+        assert_eq!(table.base_matrix, table.stock_base_matrix);
+
+        let message = bionz_preset::bake_camera_b8("a6100", &mut table).unwrap_err().to_string();
+        assert!(message.contains("no verified movie B8"), "{message}");
+    }
+
+    #[test]
+    fn pack_movie_refuses_missing_variant_and_multi_look_headers() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../mods/film_sims/presets");
+        let one = root.join("classic-chrome.bzlook");
+        let out = PathBuf::from("/tmp/does-not-matter.h");
+
+        let message = pack_movie("a6400_8257", &out, false, &[one.clone()]).unwrap_err().to_string();
+        assert!(message.contains("Movie variant"), "{message}");
+
+        let message = pack_movie("a6400", &out, false, &[one.clone(), one]).unwrap_err().to_string();
+        assert!(message.contains("design decision"), "{message}");
+
+        let message = pack_movie("a6400", &out, false, &[root.join("classic-chrome.bzlook")]).unwrap_err().to_string();
+        assert!(message.contains("record31_ec_pa"), "{message}");
     }
 
     #[test]

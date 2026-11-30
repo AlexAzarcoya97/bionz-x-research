@@ -525,6 +525,13 @@ pub struct TargetAddrs {
     /// Framebuffer mapping bases the Live Picker banner searches for, 0 when unknown.
     pub osd_a_pa: u32,
     pub osd_b_pa: u32,
+    /// Movie addresses (BM-3.5): record-31 EC table, Color Mode B8 matrix, Movie CC tuning and
+    /// the CC output table. All zero when the profile does not record them; the movie emitter
+    /// then refuses the target instead of writing page 0.
+    pub record31_ec_pa: u32,
+    pub color_b8_pa: u32,
+    pub movie_cc_pa: u32,
+    pub cc_out_pa: u32,
 }
 
 impl TargetAddrs {
@@ -586,6 +593,11 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             oril_bc: 0,
             osd_a_pa: 0x23A80000,
             osd_b_pa: 0x23B16000,
+            // Movie addresses are not recorded in the bundled a6400 profile yet.
+            record31_ec_pa: 0,
+            color_b8_pa: 0,
+            movie_cc_pa: 0,
+            cc_out_pa: 0,
         }),
         "a6100" => Some(TargetAddrs {
             key: "a6100",
@@ -606,6 +618,10 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             oril_bc: 0,
             osd_a_pa: 0x23A80000,
             osd_b_pa: 0x23B16000,
+            record31_ec_pa: 0,
+            color_b8_pa: 0,
+            movie_cc_pa: 0,
+            cc_out_pa: 0,
         }),
         // The packaged QEMU body: Sony's public retail updater `8.2.5.7` (`av-cam.bin` 90d515cf...).
         // Only the addresses verified against that image are populated (BM-1.1/BM-1.2); every
@@ -632,6 +648,13 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             oril_bc: 0x000CEE64,
             osd_a_pa: 0,
             osd_b_pa: 0,
+            // BM-3.4 movie addresses recorded in `profiles/a6400_8257.toml` (E0505/E0792).
+            record31_ec_pa: 0x03E3C9D8,
+            color_b8_pa: 0x0442E8F8,
+            movie_cc_pa: 0x0442D8B8,
+            // The CC output table is a runtime pointer (E9214/E9217); until BM-3.3/3.4 locate it,
+            // this stays zero and the movie emitter refuses the target.
+            cc_out_pa: 0,
         }),
         _ => None,
     }
@@ -691,6 +714,112 @@ pub fn emit_film_sim_data(name: &str, target: &str, table: &CompiledTables) -> R
         refpa = prof.refadr0_pa,
         refadr = fmt_bytes(&table.refadr),
     ))
+}
+
+/// Bake the verified camera movie B8 matrix into a table that does not carry one (E0686/E0687
+/// left the Movie variants with `base_matrix = None`). Only targets with a bundled, verified B8
+/// constant are accepted; anything else is refused rather than filled with a guess.
+pub fn bake_camera_b8(target: &str, table: &mut CompiledTables) -> Result<()> {
+    let stock: Option<[i16; 9]> = match target {
+        "a6400_8257" => Some(crate::stock_a6400_8257::STOCK_B8),
+        _ => None,
+    };
+    let Some(stock) = stock else {
+        return Err(err(format!(
+            "{target}: no verified movie B8 matrix is bundled for this target; refusing to bake an \
+             unverified base matrix"
+        )));
+    };
+    if table.base_matrix.is_none() {
+        table.base_matrix = Some(stock.to_vec());
+    }
+    if table.stock_base_matrix.is_none() {
+        table.stock_base_matrix = Some(stock.to_vec());
+    }
+    Ok(())
+}
+
+/// The four movie addresses BM-3.5 needs before a movie header can be written.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MovieAddresses {
+    pub record31_ec_pa: u32,
+    pub color_b8_pa: u32,
+    pub movie_cc_pa: u32,
+    pub cc_out_pa: u32,
+}
+
+/// Collect the movie addresses of a profile, refusing (never zero-filling) any that are unset.
+pub fn movie_addresses(addrs: &TargetAddrs) -> Result<MovieAddresses> {
+    if !addrs.addresses_known {
+        return Err(err(format!("{}: the packing addresses are not verified yet", addrs.label)));
+    }
+    let mut missing = Vec::new();
+    if addrs.record31_ec_pa == 0 {
+        missing.push("record31_ec_pa");
+    }
+    if addrs.color_b8_pa == 0 {
+        missing.push("color_b8_pa");
+    }
+    if addrs.movie_cc_pa == 0 {
+        missing.push("movie_cc_pa");
+    }
+    if addrs.cc_out_pa == 0 {
+        missing.push("cc_out_pa");
+    }
+    if !missing.is_empty() {
+        return Err(err(format!(
+            "{}: the movie pack needs {missing:?} but the profile leaves them unset; a movie header \
+             written without them would point at physical page 0 (E0647).",
+            addrs.label,
+            missing = missing
+        )));
+    }
+    Ok(MovieAddresses {
+        record31_ec_pa: addrs.record31_ec_pa,
+        color_b8_pa: addrs.color_b8_pa,
+        movie_cc_pa: addrs.movie_cc_pa,
+        cc_out_pa: addrs.cc_out_pa,
+    })
+}
+
+/// Format a movie header from explicit addresses. `table` must carry the Movie variant: a Movie
+/// EC curve and both B8 base matrices (the stock one and the look's).
+pub fn movie_header_text(name: &str, label: &str, addrs: &MovieAddresses, table: &CompiledTables) -> Result<String> {
+    let base = table.base_matrix.as_deref().ok_or_else(|| {
+        err(format!("{name}: the movie table carries no Color Mode B8 base matrix; rebuild the look with \
+                     the Movie variant before packing it"))
+    })?;
+    let stock_base = table.stock_base_matrix.as_deref().ok_or_else(|| {
+        err(format!("{name}: the movie table carries no stock B8 matrix; the mod could not restore it"))
+    })?;
+    let tag = slug(name);
+    Ok(format!(
+        "/* Auto-generated by bionz-cli pack --mode movie for {name} ({label}); MovieFilmSims.mod \n \
+         consumer is not part of this repository yet (BM-3.4/BM-3.5). */\n#include <stdint.h>\n\n\
+         #define MOVIE_EC_PA 0x{ec:08x}u\n#define MOVIE_CC_PA 0x{cc:08x}u\n#define COLOR_B8_PA 0x{b8:08x}u\n\
+         #define CC_OUT_PA 0x{out:08x}u\n#define MOD_TAG \"{tag}\"\n\n\
+         static const uint32_t MOVIE_EC_STOCK[96] = {{{stock_ec}}};\n\
+         static const uint32_t MOVIE_EC_SIM[96] = {{{ecsim}}};\n\
+         static const int16_t COLOR_B8_STOCK[9] = {{{stock_base}}};\n\
+         static const int16_t COLOR_B8_SIM[9] = {{{base}}};\n",
+        ec = addrs.record31_ec_pa,
+        cc = addrs.movie_cc_pa,
+        b8 = addrs.color_b8_pa,
+        out = addrs.cc_out_pa,
+        tag = tag,
+        stock_ec = fmt_hex_u32(&table.stock_ec),
+        ecsim = fmt_hex_u32(&table.ec),
+        stock_base = fmt_dec(stock_base),
+        base = fmt_dec(base),
+    ))
+}
+
+/// Emit the movie header for one target and look, refusing when the profile does not record the
+/// movie addresses or the table lacks the Movie variant.
+pub fn emit_movie_header(target: &str, name: &str, table: &CompiledTables) -> Result<String> {
+    let prof = known_target(target).ok_or_else(|| err(format!("unknown target {target}")))?;
+    let addrs = movie_addresses(&prof)?;
+    movie_header_text(name, prof.label, &addrs, table)
 }
 
 pub fn emit_live_header(target: &str, looks: &[(String, CompiledTables)]) -> Result<String> {

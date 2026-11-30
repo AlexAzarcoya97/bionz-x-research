@@ -1735,6 +1735,22 @@
       ],
       "inactive_claims": []
     },
+    "mod.film-sims-live-picker": {
+      "area": "mods",
+      "name": "FilmSimulations Live Picker",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "FilmSimulations.mod",
+        "live picker",
+        "Film Simulations mod"
+      ],
+      "anchor": "mods.md#mod-film-sims-live-picker",
+      "active_claims": [
+        "C24"
+      ],
+      "inactive_claims": []
+    },
     "mod.focus-bracket-a7c": {
       "area": "mods",
       "name": "FocusBracket.mod (ILCE-7C)",
@@ -1930,6 +1946,25 @@
       "active_claims": [
         "C01",
         "C02",
+        "C975",
+        "C976",
+        "C977",
+        "C978",
+        "C979",
+        "C980",
+        "C981",
+        "C982",
+        "C983",
+        "C985",
+        "C986",
+        "C987",
+        "C988",
+        "C989",
+        "C990",
+        "C991",
+        "C992",
+        "C993",
+        "C994",
         "C11",
         "C14",
         "C16",
@@ -1941,7 +1976,8 @@
         "C77",
         "C78",
         "C216",
-        "C974"
+        "C974",
+        "C984"
       ],
       "inactive_claims": []
     },
@@ -12659,6 +12695,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C975",
+        "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C77",
         "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md",
         "status": "verified-offline"
@@ -12671,6 +12714,13 @@
       }
     ],
     "E0786": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C975",
+        "file": "0786-qemu-f01-packaged-fsys-media-flows.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -12698,6 +12748,13 @@
         "kind": "claim",
         "id": "C16",
         "file": "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C975",
+        "file": "0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md",
         "status": "verified-offline"
       },
       {
@@ -16067,6 +16124,191 @@
         "kind": "hazard",
         "id": "H09",
         "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md"
+      }
+    ],
+    "E9224": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C24",
+        "file": "9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C976",
+        "file": "9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9225": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C24",
+        "file": "9225-bm74-live-picker-power-off-disarm-and-stock-restore.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9226": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C977",
+        "file": "9226-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C978",
+        "file": "9226-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9227": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C984",
+        "file": "9227-qm4-filmpost-auto-on-enable-and-capture-fault.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9228": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C979",
+        "file": "9228-qm4-fault-isolation-hook-executes-environment-race.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9229": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C980",
+        "file": "9229-qm4-pipeline-bisect-worker-batch-then-fault.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9230": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C981",
+        "file": "9230-qm4-inline-encode-experiment-pool-exonerated.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9231": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C982",
+        "file": "9231-qm4-stock-sustained-capture-control.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9232": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C983",
+        "file": "9232-bm42-loader-arm-matrix.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9233": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C985",
+        "file": "9233-bm42-guard-only-arm.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9234": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C986",
+        "file": "9234-bm42-restore-and-zero-write-arms.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9235": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C987",
+        "file": "9235-bm42-cave-only-arm.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9236": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C988",
+        "file": "9236-bm42-per-signature-workflow-probe.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9237": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C989",
+        "file": "9237-bm42-timed-qm4-attempt-deadline-blocked.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9238": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C990",
+        "file": "9238-bm42-hook-dispatch-discriminator.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9239": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C991",
+        "file": "9239-bm42-single-pass-endgame.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9240": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C992",
+        "file": "9240-bm42-quality-78-first-try.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9241": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C993",
+        "file": "9241-bm42-batch-rate-measurement.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9242": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C994",
+        "file": "9242-bm42-image-size-menu-discovery.md",
+        "status": "verified-offline"
       }
     ],
     "README": [
@@ -19561,6 +19803,93 @@
     ],
     "9213-a6700-appconfig-ufp-exit-cp-wait.md": [
       "qemu-a6700"
+    ],
+    "9214-cp5-8257-live-cc-tuning-and-color-mode-structure.md": [
+      "imaging-pipeline"
+    ],
+    "9215-cp6-8257-power-off-event-and-backup-ordering-dead-end.md": [
+      "qemu-a6400"
+    ],
+    "9216-cp8-8257-libobj-mapping-and-aslr-anchor.md": [
+      "qemu-a6400"
+    ],
+    "9217-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md": [
+      "imaging-pipeline"
+    ],
+    "9218-cp9-gdbstub-breakpoints-and-bm22-retry-negative.md": [
+      "qemu-a6400"
+    ],
+    "9219-cp9-norandmaps-fixed-base-and-push-never-runs.md": [
+      "qemu-a6400"
+    ],
+    "9220-bm3-8257-cc-lutmode-gate-and-movie-pack-gate.md": [
+      "imaging-pipeline"
+    ],
+    "9221-cp11-app-ui-gated-on-ulogio-input.md": [
+      "qemu-a6400"
+    ],
+    "9222-cp12-ulogio-input-absent-from-repo.md": [
+      "qemu-a6400"
+    ],
+    "9223-cp12-resumed-ui-gate-native-ulogio-and-macos-filmpost-build.md": [
+      "qemu-a6400"
+    ],
+    "9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md": [
+      "qemu-a6400"
+    ],
+    "9225-bm74-live-picker-power-off-disarm-and-stock-restore.md": [
+      "mods"
+    ],
+    "9226-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md": [
+      "qemu-a6400"
+    ],
+    "9227-qm4-filmpost-auto-on-enable-and-capture-fault.md": [
+      "qemu-a6400"
+    ],
+    "9228-qm4-fault-isolation-hook-executes-environment-race.md": [
+      "qemu-a6400"
+    ],
+    "9229-qm4-pipeline-bisect-worker-batch-then-fault.md": [
+      "qemu-a6400"
+    ],
+    "9230-qm4-inline-encode-experiment-pool-exonerated.md": [
+      "qemu-a6400"
+    ],
+    "9231-qm4-stock-sustained-capture-control.md": [
+      "qemu-a6400"
+    ],
+    "9232-bm42-loader-arm-matrix.md": [
+      "qemu-a6400"
+    ],
+    "9233-bm42-guard-only-arm.md": [
+      "qemu-a6400"
+    ],
+    "9234-bm42-restore-and-zero-write-arms.md": [
+      "qemu-a6400"
+    ],
+    "9235-bm42-cave-only-arm.md": [
+      "qemu-a6400"
+    ],
+    "9236-bm42-per-signature-workflow-probe.md": [
+      "qemu-a6400"
+    ],
+    "9237-bm42-timed-qm4-attempt-deadline-blocked.md": [
+      "qemu-a6400"
+    ],
+    "9238-bm42-hook-dispatch-discriminator.md": [
+      "qemu-a6400"
+    ],
+    "9239-bm42-single-pass-endgame.md": [
+      "qemu-a6400"
+    ],
+    "9240-bm42-quality-78-first-try.md": [
+      "qemu-a6400"
+    ],
+    "9241-bm42-batch-rate-measurement.md": [
+      "qemu-a6400"
+    ],
+    "9242-bm42-image-size-menu-discovery.md": [
+      "qemu-a6400"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"

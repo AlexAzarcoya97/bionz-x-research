@@ -164,13 +164,14 @@ mod tests {
         assert_eq!(t.set_color_mode_pa, Some(0x0440_8274));
         assert_eq!(t.set_movie_color_space_pa, Some(0x0440_8280));
         assert_eq!(t.set_still_color_space_pa, Some(0x0440_8284));
+        // CP-5 (E9214): the 8.2.5.7 structure that owns the matrices and both CC tuning words.
+        assert_eq!(t.color_mode_va, 0x6442_D768);
         for unknown in [
             t.cc_out_pa,
             t.osd_a_pa,
             t.osd_b_pa,
             t.write_still_va,
             t.encode_still_va,
-            t.color_mode_va,
         ] {
             assert_eq!(unknown, 0, "unknown addresses stay 0, not borrowed from 8.2.6.0");
         }
