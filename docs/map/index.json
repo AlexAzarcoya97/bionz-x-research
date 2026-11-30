@@ -3310,6 +3310,7 @@
         "C6023",
         "C6024",
         "C6025",
+        "C6026",
         "C7945",
         "C3106",
         "C3107",
@@ -24147,6 +24148,13 @@
         "id": "C6007",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6026",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E3003": [
@@ -25774,6 +25782,13 @@
         "id": "C6024",
         "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6026",
+        "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6020": [
@@ -25890,6 +25905,22 @@
         "kind": "claim",
         "id": "C6025",
         "file": "6025-avcam-9r-s4-band-v16-uipc-vpool-and-callee-constants-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6026",
+        "file": "6025-avcam-9r-s4-band-v16-uipc-vpool-and-callee-constants-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6026": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6026",
+        "file": "6026-avcam-9r-s4-band-v17-10bin-dmm-cow-tailcall-and-tls-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -34543,6 +34574,9 @@
       "qemu-a6400"
     ],
     "6025-avcam-9r-s4-band-v16-uipc-vpool-and-callee-constants-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "6026-avcam-9r-s4-band-v17-10bin-dmm-cow-tailcall-and-tls-upgrades.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
