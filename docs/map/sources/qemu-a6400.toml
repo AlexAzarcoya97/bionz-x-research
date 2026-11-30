@@ -270,6 +270,7 @@ records = [
   "E3110",
   "E3111",
   "E3112",
+  "E3113",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -6410,6 +6411,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "10-binary S1HarnessV18 execution (genuine av-cam.bin .text r3-based [r1/r2+off] nonzero writer vtables at 0x20608010..0x2061e010 immune to memset r2 zeroing, 4-KiB OPS_OBJ_RET0/RET1/NEG1 multi-embedded-vptr blocks at 0x20660010..0x20664010 with an abort-rescue concolic frontier, 3-level 0x01-byte aligned object graphs at 0x20620104..0x20650104, and whole-image BL pre-prologue step-back witnesses; stub_hits == []) upgrades 50 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635df3a4..0x6375ca40, 2,017 / 2,017 local instructions covered 100% across 191 clean runs and 95 conditional-branch sites including 115-insn 0x6367ddc8, 105-insn 0x636de1f2, 0x635df3a4/0x635df3c4, 0x635e50b8, and 0x635e82d0) to SPEC_READY in docs/avcam-map/s1-band-upgrades-6.jsonl (decompiled: 14,040 -> 13,990, spec_ready: 41,073 -> 41,123, overall maturity 95.52573746% -> 95.53605666%)."
 evidence = ["E3112", "E3111", "E3110", "E3109"]
+
+[[claim]]
+id = "C3113"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "10-binary S1HarnessV19 execution (re-linking all 5 base .ko modules across s0/s1 snapshots via R_ARM_ABS32 data relocations to genuine vmlinux.bin cpu_online_mask/hwtimer/wbi_drop globals and a 0x001e0000 ARM veneer island into genuine vmlinux.bin/dmac.ko/dma330.ko functions, completing single-threaded schedule_timeout waits with 0 remaining jiffies to unlock genuine osal_uipc.ko OSAL_E_TMOUT -1021 returns, promoting .text callback pointers to the top of vals_mem with branch-entering abort-rescue seeds, sweeping 0..32 TBB/TBH switch indices, and probing 2-field relational gradient pairs; stub_hits == []) upgrades 271 forward- and reverse-order cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635c73a0..0x63759fe0, 13,802 / 13,802 local instructions covered 100% across 1,397 clean runs and 896 conditional-branch sites including 559-insn 0x6365c7c4, 535-insn / 18-branch 0x63696ea4, 49 switch-or-vfp-caller-bl functions, and liro.ko hwtimer wrappers 0x635dd0bc/0x635dd0d8/0x635dd164) to SPEC_READY in docs/avcam-map/s1-band-upgrades-7.jsonl (decompiled: 13,317 -> 13,046, spec_ready: 41,806 -> 42,077, overall maturity 95.80845505% -> 95.86438515%)."
+evidence = ["E3113", "E3112", "E3111", "E3110"]
 
 [[claim]]
 id = "C4022"
