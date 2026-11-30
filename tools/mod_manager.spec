@@ -148,9 +148,10 @@ a = Analysis(
     noarchive=False,
 )
 
-# Native files the app never loads: WebView2Loader for other CPU architectures and
 # IntelliSense XML docs shipped inside the pywebview/pythonnet wheels.
-_DROP_PARTS = ("/runtimes/win-arm64/", "/runtimes/win-x86/")
+# Keep webview/lib/runtimes/* (win-x64, win-x86, win-arm64) because pywebview
+# enumerates/copies the runtime folders at startup.
+_DROP_PARTS: tuple[str, ...] = ()
 
 
 def _keep(dest: str) -> bool:
