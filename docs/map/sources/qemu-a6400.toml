@@ -15,6 +15,7 @@ deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E05
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
   "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791"]
 records = [
+  "E0802",
   "E0791",
   "E0789:qemu-f01",
   "E0521",
@@ -5917,3 +5918,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v4 DECOMPILED ledgers (docs/avcam-map/linked-v4-decompiled-functions-1..4.jsonl) promote 6,809 disjoint shard-9R functions (0x635c8480..0x63dca648) from UNMAPPED to DECOMPILED with complete local CFG, stack-frame, register/field, and direct-callee decode plus 93,131 / 492,671 instructions executed across 9,416 clean 6-binary linked Unicorn runs (8,539 combined Linked v4 rows verified with 0 diffs)."
 evidence = ["E7035", "E7034"]
+
+[[claim]]
+id = "C931"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "The opt-in cxd90045-imola codec-limits=on layer (CODEC_LIMITS=1, default off) decodes the IMOLA ENC_START parameters (w1 +0x0C/+0x10 width/height; w2 = the av-cam AVC start message from +0x88: M, N, Nd, slices, profile, level, target/peak/CPB rate words, NumUnitsInTick +0x36, TimeScale +0x38), sizes every access unit to target/fps with filler-data NAL units, writes the requested size/profile/level/frame rate in the SPS with an IDR every N pictures, and reports the load against class B (H.264 Annex A Table A-1/A-2, SD UHS-3/V30 30 MB/s) and class C references without refusing or altering a recording. Stock HD 59.94p 50M gives a 49.997 Mbit/s video track (clip 12,586,585 B instead of 4,197,977 B); BitrateBoost 97/100/104M level 5.1 gives 96.996 Mbit/s with level_idc 51 and IDRs every 15 pictures under GOP Short. The encoder is fed 29.6-29.8 pictures per virtual second for 59.94p streams; without the XDMAC descriptor-chain fix (E0804) only the IDR samples of a muxed clip carry the model bytes."
+evidence = ["E0802"]

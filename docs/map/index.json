@@ -2354,7 +2354,8 @@
         "C77",
         "C78",
         "C216",
-        "C974"
+        "C974",
+        "C931"
       ],
       "inactive_claims": []
     },
@@ -14275,6 +14276,15 @@
         "kind": "claim",
         "id": "C930",
         "file": "0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0802": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C931",
+        "file": "0802-qemu-imola-codec-limits-measurement-layer.md",
         "status": "verified-offline"
       }
     ],
@@ -28244,6 +28254,9 @@
       "qemu-a6400"
     ],
     "0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md": [
+      "qemu-a6400"
+    ],
+    "0802-qemu-imola-codec-limits-measurement-layer.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
