@@ -267,6 +267,7 @@ records = [
   "E3102",
   "E3008",
   "E3010",
+  "E3011",
   "E3006:vef-abt",
   "E3006:vef-consumers",
   "E3007",
@@ -1957,6 +1958,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, S2C tag GOLFSHOT (64 indexed [GOLFSHOT] strings, 0x63f23873 and 0x63f2b0cb..0x63f304d4) was promoted LOCATED -> DECOMPILED: all 64 strings resolve to 77 LDR/LDR.W+ADD-pc sites in 13 consumer functions (0 missing, 0 absolute words), grouped as FREE_ERR SSP_IMAGE 0x638de82c/0x6391c678; SA_LPF/SA_BGEST/SA_SSP and vfc2indx 0x63906168/0x63906348; ALOCK_ERR/timing 0x63918018; ADF_START 0x63919674; ADF_STOP/ANALYZE 0x63919b90/0x6391a6ac; HSPre/HSEnd 0x6391c678/0x6391ce38; GolfBgest 0x6391d408; GolfSsp 0x6391ff90/0x639208c0; GS_Apl_Wrapper 0x6393b784. All reach the print helper 0x6394ec5c. Index corrections: 0x639208c0 begins in a literal pool (real code at 0x639208cc, sharing the 0x5b4 frame and epilogue 0x63921e82 with 0x6391ff90), and the string_ref row for 0x63f2d644 at 0x6391a8ac is false (its real consumer is 0x639211a4). Four workers and four independent read-only verifiers re-decoded every site; no site reverted."
 evidence = ["E3010"]
+id = "C3011"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S9R tag `d` was promoted LOCATED -> DECOMPILED: a raw Thumb decode of every indexed function finds 65 LDR+ADD(PC) sites over 59 of the 64 indexed [d] strings in 24 functions (index string_ref records only 34 sites/32 strings; 31 sites are 2-mod-4 ADDs); every site's pool word plus the same-register ADD rd,pc reproduces the string VA and the following branch is BL 0x63d6c784 (variadic logger wrapper to 0x639e2b60, r1=0x57). Consumers: start_param dump 0x6364BB7C; set_pcm_buffer 0x636509D4/0x6366A746; audio_start_param 0x63650CA4/0x6366A4C4; SET_LPCM 0x636510FC; pause 0x6365134C/0x6366B52C; pcm_rptr 0x63651AB4; release/RESUME_DECODE 0x63651B80; BUFF_INFO 0x63654204 and output_audio::add_audio_frame 0x6366A8DE; a_latency 0x63658778/0x6367B434; AudioInfo 0x6365B894; yc 0x6365C580; decoder params 0x6365FDE4; stop 0x6366AA88; set_video_pts_info 0x6366AF90; discard 0x6366BE04; release 0x6366C06C; history 0x6366C58C; get_front_picture_pts 0x636731AC; pts/yc_create_start_time 0x636741AC. Five BGM-discard strings 0x63EBE446/0x63EBE47F/0x63EBE490/0x63EBE4C5/0x63EBE504 have zero static references (0 aligned words, 0 text-scan targets) and stay documented, not counted. Four workers and four independent verifiers re-derived every site from raw bytes."
+evidence = ["E3011", "E7033"]
 
 [[claim]]
 id = "C131"
