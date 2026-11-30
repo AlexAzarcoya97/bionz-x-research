@@ -10,20 +10,26 @@
     {
       "id": "mwrap-counter-semantics",
       "description": "Mwrap status/counter registers: what advances them and what 'active' means",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
     },
     {
       "id": "mwrap-enable-sequence",
       "description": "Stock Ofmt_Mwrap enable: ordered register writes and values, relative to RdcW0 arming",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
     },
     {
       "id": "outsgc-routing",
       "description": "Ofmt_OutSgc output routing selector: Mwrap vs RdcW0 vs AIF destinations",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
     }
   ],
   "pages": [
@@ -44,8 +50,12 @@
         "E4003",
         "E4006"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E4003",
+        "E4006",
+        "E8100"
+      ]
     }
   ],
   "registers": [],
@@ -65,8 +75,11 @@
       "bases": 2,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E4003",
+        "E8100"
+      ]
     },
     {
       "va": "0x63785d98",
@@ -83,8 +96,11 @@
       "bases": 2,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E4003",
+        "E8100"
+      ]
     },
     {
       "va": "0x63787264",
@@ -133,8 +149,10 @@
       "referencing_functions": [
         "0x63785bd8"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
     },
     {
       "va": "0x63ef40bf",
@@ -142,15 +160,19 @@
       "referencing_functions": [
         "0x63785ddc"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
     },
     {
       "va": "0x63ef40f3",
       "keyword": "mwrap",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
     },
     {
       "va": "0x63ef42bd",

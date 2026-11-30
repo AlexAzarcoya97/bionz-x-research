@@ -1511,7 +1511,8 @@
       "active_claims": [
         "C23",
         "C24",
-        "C495"
+        "C495",
+        "C8100"
       ],
       "inactive_claims": []
     },
@@ -24506,6 +24507,13 @@
     ],
     "E4003": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8100",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4003",
@@ -24567,6 +24575,13 @@
       }
     ],
     "E4006": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8100",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -26606,6 +26621,15 @@
         "kind": "claim",
         "id": "C7945",
         "file": "7045-avcam-s9r-7bin-tags-batch2.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8100": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8100",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
         "status": "verified-offline"
       }
     ],
@@ -34021,6 +34045,9 @@
     ],
     "7045-avcam-s9r-7bin-tags-batch2.md": [
       "qemu-a6400"
+    ],
+    "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md": [
+      "imaging-pipeline"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"

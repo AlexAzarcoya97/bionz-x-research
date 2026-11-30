@@ -123,6 +123,15 @@ separate from this register-accessor census and is not changed here.
    re-run the scan with `this->field` seeded. Expected result: the Mwrap/OutSgc/RdcW0
    register sites, which become the denominators for `mwrap-enable-sequence`,
    `outsgc-routing` and `rdcw0-arm-sequence`.
+   - **O2B done for `Ofmt_OutSgc` and `Ofmt_Mwrap` ([E8100](evidence/8100-dfeout-o2b-outsgc-mwrap-object-base-census.md)).**
+     Both keep the base at `this+4`. Replays of every vtable method give the register
+     contract. Mwrap start writes DfeTop `0xFC0A0200 = 1 << (4 + id)` and then `+0x00`
+     (sub 0) or `+0x04` (sub 1). Stop `0x63785ddc` writes `+0x00 = 0`, polls the status
+     bit and clears `0xFC0A0204` only when the per-instance start count reaches 0.
+     Per-mode configuration comes from twelve 25-write register scripts played by
+     `0x63789740` (five match ZV-E10 movie scripts). The sites are not yet in the
+     denominators: the indexer still needs an object-base origin. `TrsSgc` (`0x63787264`)
+     and O2C are still open.
 2. **Status bits (`formatter-bof-semantics`, `dfetop-isr-source-map`).** Decode the
    17-code DFE top ISR `0x6377dc08` and the dumpers `0x63951742`/`0x63951bf6`. For each
    bit, record where it is read and which source it clears, and which strings name it
