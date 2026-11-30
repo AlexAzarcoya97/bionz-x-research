@@ -83,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-30",
-      "evidence_span": "E9201-E9202, E9205-E9297"
+      "evidence_span": "E9201-E9202, E9205-E9315"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -212,7 +212,9 @@
       "anchor": "a6400a-acquisition.md#body-ilce6400a",
       "active_claims": [
         "C01",
-        "C05"
+        "C05",
+        "C10",
+        "C11"
       ],
       "inactive_claims": []
     },
@@ -251,7 +253,8 @@
         "C04",
         "C07",
         "C08",
-        "C09"
+        "C09",
+        "C11"
       ],
       "inactive_claims": []
     },
@@ -628,7 +631,9 @@
         "C1246",
         "C1248",
         "C1249",
-        "C1251"
+        "C1251",
+        "C8501",
+        "C8502"
       ],
       "inactive_claims": [
         "R01",
@@ -1425,7 +1430,8 @@
         "C5014",
         "C5015",
         "C5016",
-        "C5017"
+        "C5017",
+        "C5018"
       ],
       "inactive_claims": []
     },
@@ -1513,7 +1519,8 @@
         "C23",
         "C24",
         "C495",
-        "C8100"
+        "C8100",
+        "C8101"
       ],
       "inactive_claims": []
     },
@@ -2044,7 +2051,8 @@
       "active_claims": [
         "C07",
         "C08",
-        "C10"
+        "C10",
+        "C15"
       ],
       "inactive_claims": []
     },
@@ -2072,7 +2080,8 @@
         "C18",
         "C19",
         "C20",
-        "C22"
+        "C22",
+        "C31"
       ],
       "inactive_claims": []
     },
@@ -2410,6 +2419,7 @@
       "address": null,
       "aliases": [
         "054C:0C02",
+        "054C:0C01",
         "a7 III",
         "ilce_7m3",
         "PMHOME"
@@ -2417,7 +2427,8 @@
       "anchor": "platform-multidevice.md#platform-ilce7m3",
       "active_claims": [
         "C15",
-        "C16"
+        "C16",
+        "C18"
       ],
       "inactive_claims": []
     },
@@ -2464,7 +2475,8 @@
         "C216",
         "C974",
         "C932",
-        "C931"
+        "C931",
+        "C2761"
       ],
       "inactive_claims": []
     },
@@ -2565,7 +2577,9 @@
         "C203",
         "C4002",
         "C215",
-        "C908"
+        "C908",
+        "C2761",
+        "C2761-2"
       ],
       "inactive_claims": [
         "R01"
@@ -3309,6 +3323,8 @@
         "C6023",
         "C6024",
         "C6025",
+        "C6026",
+        "C6027",
         "C7945",
         "C3106",
         "C3107",
@@ -3316,8 +3332,12 @@
         "C3109",
         "C3110",
         "C3111",
+        "C3112",
         "C4022",
-        "C4023"
+        "C4023",
+        "C7946",
+        "C7948",
+        "C7947"
       ],
       "inactive_claims": [
         "R06",
@@ -3409,6 +3429,21 @@
         "C928"
       ]
     },
+    "qemu.sd-media": {
+      "area": "qemu-a6400",
+      "name": "Test SD card generator (create_sdhc_fat32_image)",
+      "kind": "tool",
+      "address": null,
+      "aliases": [
+        "create_sdhc_fat32_image",
+        "qemu_media"
+      ],
+      "anchor": "qemu-a6400.md#qemu-sd-media",
+      "active_claims": [
+        "C2762"
+      ],
+      "inactive_claims": []
+    },
     "qemu.a6700-board": {
       "area": "qemu-a6700",
       "name": "QEMU sony-a6700 board",
@@ -3483,7 +3518,9 @@
         "C74",
         "C76",
         "C77",
-        "C78"
+        "C78",
+        "C119",
+        "C121"
       ],
       "inactive_claims": [
         "C49",
@@ -3939,7 +3976,20 @@
         "0x40b8",
         "0x402a",
         "0x40af",
-        "cp-img-set-ack"
+        "0x401c",
+        "0x404e",
+        "0x4043",
+        "0x4070",
+        "0x4028",
+        "0x409c",
+        "0x4037",
+        "cp-img-set-ack",
+        "cp-adf-img401c",
+        "cp-adf-img404e",
+        "cp-adf-img4043",
+        "cp-adf-img4070",
+        "cp-adf-img4028",
+        "cp-adf-img409c"
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-imaging",
       "active_claims": [
@@ -3947,7 +3997,9 @@
         "C87",
         "C88",
         "C89",
-        "C102"
+        "C102",
+        "C125",
+        "C130"
       ],
       "inactive_claims": []
     },
@@ -3987,7 +4039,8 @@
       "anchor": "qemu-a6700.md#qemu-a6700-cp-rdcl0",
       "active_claims": [
         "C106",
-        "C107"
+        "C107",
+        "C118"
       ],
       "inactive_claims": []
     },
@@ -4021,12 +4074,23 @@
         "FUN_0044C4D0",
         "0x0044C536",
         "0x00FA006C",
-        "DFSR 0x807"
+        "DFSR 0x807",
+        "0x00FA007B",
+        "0x002F9550",
+        "0x002F95A6",
+        "idt_top_check_sa_version"
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-cp-caminit",
       "active_claims": [
         "C115",
-        "C116"
+        "C116",
+        "C119",
+        "C120",
+        "C126",
+        "C127",
+        "C128",
+        "C129",
+        "C131"
       ],
       "inactive_claims": []
     },
@@ -4052,7 +4116,8 @@
         "C95",
         "C96",
         "C101",
-        "C106"
+        "C106",
+        "C118"
       ],
       "inactive_claims": []
     },
@@ -4088,7 +4153,13 @@
         "0x0118",
         "0x1118",
         "cp-adf-async",
-        "sequence_get_panelevf_device_info"
+        "sequence_get_panelevf_device_info",
+        "0x909C015B",
+        "0x909A015A",
+        "cp-adf-svc909c",
+        "cp-adf-svc909a",
+        "cp-adf-svc9284",
+        "cp-adf-st5"
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-adf",
       "active_claims": [
@@ -4102,7 +4173,11 @@
         "C87",
         "C102",
         "C108",
-        "C109"
+        "C109",
+        "C117",
+        "C122",
+        "C123",
+        "C124"
       ],
       "inactive_claims": [
         "C69"
@@ -4743,7 +4818,8 @@
         "C01",
         "C02",
         "C03",
-        "C04"
+        "C04",
+        "C10"
       ],
       "inactive_claims": [
         "R01"
@@ -4764,6 +4840,25 @@
         "C04",
         "C05",
         "C06"
+      ],
+      "inactive_claims": []
+    },
+    "proc.camera-shell": {
+      "area": "wifi-and-remote",
+      "name": "Camera shell and Wi-Fi command-line tools",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "BusyBox",
+        "ash",
+        "wpa_cli",
+        "wl",
+        "tee",
+        "printf"
+      ],
+      "anchor": "wifi-and-remote.md#proc-camera-shell",
+      "active_claims": [
+        "C09"
       ],
       "inactive_claims": []
     }
@@ -6195,6 +6290,12 @@
         "id": "C03",
         "file": "0099-camera-menu-model-and-original-selection-execution.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "0099-camera-menu-model-and-original-selection-execution.md"
       }
     ],
     "E0100": [
@@ -9809,6 +9910,13 @@
         "id": "C01",
         "file": "0407-bcm4339-insmod-args-and-zve10-diff.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C10",
+        "file": "0407-bcm4339-insmod-args-and-zve10-diff.md",
+        "status": "verified-offline"
       }
     ],
     "E0408": [
@@ -9849,6 +9957,13 @@
         "id": "C02",
         "file": "0410-wifi-mmcio-mount-root-cause.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C10",
+        "file": "0410-wifi-mmcio-mount-root-cause.md",
+        "status": "verified-offline"
       }
     ],
     "E0411": [
@@ -13098,6 +13213,13 @@
         "id": "C12",
         "file": "0636-qemu-cxd4115-hardware-watchdog-opt-in.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2761",
+        "file": "0636-qemu-cxd4115-hardware-watchdog-opt-in.md",
+        "status": "verified-offline"
       }
     ],
     "E0637": [
@@ -13696,6 +13818,13 @@
         "status": "verified-physical"
       },
       {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C11",
+        "file": "0674-a6400a-readonly-msc-lun-capture-and-flash-boundary.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "platform-multidevice",
         "kind": "claim",
         "id": "C15",
@@ -13754,7 +13883,32 @@
         "file": "0677-unicorn-sio-gpio-oracle.md"
       }
     ],
+    "E0678": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C11",
+        "file": "0678-qemu-ilce-6400a-captured-firmware-boot.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0679": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C10",
+        "file": "0679-ilce-6400a-mod-loader-v2-and-mods-port.md",
+        "status": "verified-offline"
+      }
+    ],
     "E0680": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C10",
+        "file": "0680-photonbin-6mp-and-mlv2-nested-submenus.md",
+        "status": "verified-offline"
+      },
       {
         "area": "mods",
         "kind": "claim",
@@ -14162,6 +14316,13 @@
       }
     ],
     "E0741": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C10",
+        "file": "0741-open-gate-32-mode10-smod-v2.md",
+        "status": "verified-offline"
+      },
       {
         "area": "imaging-pipeline",
         "kind": "claim",
@@ -14612,6 +14773,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C18",
+        "file": "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C216",
@@ -15045,6 +15213,21 @@
         "id": "C936",
         "file": "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0809": [
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C18",
+        "file": "0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md"
       }
     ],
     "E1777": [
@@ -23945,6 +24128,93 @@
         "status": "verified-offline"
       }
     ],
+    "E2761": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2761",
+        "file": "2761-watchdog-kick-from-the-cpu0-tick-and-a-qemu-expiry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2761-2",
+        "file": "2761-watchdog-kick-from-the-cpu0-tick-and-a-qemu-expiry.md",
+        "status": "inference"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "hazard",
+        "id": "H03",
+        "file": "2761-watchdog-kick-from-the-cpu0-tick-and-a-qemu-expiry.md"
+      }
+    ],
+    "E2762": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C2762",
+        "file": "2762-qemu-sd-card-generator-directory-cluster-chains.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2763": [
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C09",
+        "file": "2763-busybox-shell-and-wifi-tools-per-body-and-wl-reg-on.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C10",
+        "file": "2763-busybox-shell-and-wifi-tools-per-body-and-wl-reg-on.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2764": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C10",
+        "file": "2764-ilce-6400a-e0679-identity-table-and-menu-touch-port-sites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C15",
+        "file": "2764-ilce-6400a-e0679-identity-table-and-menu-touch-port-sites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "frontier",
+        "id": "F01",
+        "file": "2764-ilce-6400a-e0679-identity-table-and-menu-touch-port-sites.md"
+      }
+    ],
+    "E2765": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C11",
+        "file": "2765-ilce-6400a-emulator-from-a-raw-dump-and-mlv2-build-prerequisite.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2766": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C31",
+        "file": "2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2830": [
       {
         "area": "imaging-pipeline",
@@ -24104,6 +24374,20 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6007",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6026",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6027",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
         "status": "verified-offline"
       }
@@ -24554,6 +24838,13 @@
         "id": "C3111",
         "file": "3109-avcam-9r-s1-band-v15-camcore-and-thread-info-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3112",
+        "file": "3109-avcam-9r-s1-band-v15-camcore-and-thread-info-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E3110": [
@@ -24570,6 +24861,13 @@
         "id": "C3111",
         "file": "3110-avcam-9r-s1-band-v16-10bin-vmlinux-dmac-and-wide-vtables.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3112",
+        "file": "3110-avcam-9r-s1-band-v16-10bin-vmlinux-dmac-and-wide-vtables.md",
+        "status": "verified-offline"
       }
     ],
     "E3111": [
@@ -24578,6 +24876,22 @@
         "kind": "claim",
         "id": "C3111",
         "file": "3111-avcam-9r-s1-band-v17-uipc-vpool-and-utimer-sync-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3112",
+        "file": "3111-avcam-9r-s1-band-v17-uipc-vpool-and-utimer-sync-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3112": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3112",
+        "file": "3112-avcam-9r-s1-band-v18-osalsem-outstruct-and-nzgraph-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -24674,6 +24988,13 @@
       }
     ],
     "E4004": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8101",
+        "file": "4004-avcam-s2b-noncyc-tables-and-setter-bank-replay.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -25116,6 +25437,13 @@
         "id": "C5012",
         "file": "5012-avcam-s2c-golfshot-trk-complete-live-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7948",
+        "file": "5012-avcam-s2c-golfshot-trk-complete-live-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E5013": [
@@ -25208,6 +25536,13 @@
         "id": "C5017",
         "file": "5016-avcam-9r-s3-band-v18-dmm-concolic-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5018",
+        "file": "5016-avcam-9r-s3-band-v18-dmm-concolic-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E5017": [
@@ -25216,6 +25551,22 @@
         "kind": "claim",
         "id": "C5017",
         "file": "5017-avcam-9r-s3-band-v20-bkup-nzgraph-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5018",
+        "file": "5017-avcam-9r-s3-band-v20-bkup-nzgraph-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5018": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5018",
+        "file": "5018-avcam-9r-s3-band-v21-10bin-vpool-fptr-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -25726,6 +26077,20 @@
         "id": "C6024",
         "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6026",
+        "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7947",
+        "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6020": [
@@ -25777,6 +26142,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3108",
+        "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7947",
         "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
         "status": "verified-offline"
       }
@@ -25842,6 +26214,38 @@
         "kind": "claim",
         "id": "C6025",
         "file": "6025-avcam-9r-s4-band-v16-uipc-vpool-and-callee-constants-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6026",
+        "file": "6025-avcam-9r-s4-band-v16-uipc-vpool-and-callee-constants-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6026": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6026",
+        "file": "6026-avcam-9r-s4-band-v17-10bin-dmm-cow-tailcall-and-tls-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6027",
+        "file": "6026-avcam-9r-s4-band-v17-10bin-dmm-cow-tailcall-and-tls-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6027": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6027",
+        "file": "6027-avcam-9r-s4-band-v18-subsys-perslotvt-wide64k-and-backup-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -26869,6 +27273,13 @@
         "id": "C3110",
         "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7947",
+        "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
+        "status": "verified-offline"
       }
     ],
     "E7044": [
@@ -26885,14 +27296,76 @@
         "id": "C7945",
         "file": "7044-avcam-s9r-7bin-tags-batch1.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7946",
+        "file": "7044-avcam-s9r-7bin-tags-batch1.md",
+        "status": "verified-offline"
       }
     ],
     "E7045": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C6027",
+        "file": "7045-avcam-s9r-7bin-tags-batch2.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C7945",
         "file": "7045-avcam-s9r-7bin-tags-batch2.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7946",
+        "file": "7045-avcam-s9r-7bin-tags-batch2.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7948",
+        "file": "7045-avcam-s9r-7bin-tags-batch2.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7046": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7946",
+        "file": "7046-avcam-s9r-7bin-tags-batch3.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7948",
+        "file": "7046-avcam-s9r-7bin-tags-batch3.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7047": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7947",
+        "file": "7047-avcam-linked-scale-engine-v10-s5-band.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7048": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7948",
+        "file": "7048-avcam-s9r-7bin-tags-batch4.md",
         "status": "verified-offline"
       }
     ],
@@ -26902,6 +27375,40 @@
         "kind": "claim",
         "id": "C8100",
         "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8101",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8101": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8101",
+        "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8501": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8501",
+        "file": "8501-libobj-o1b-viewbase-model-bridge.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8502": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8502",
+        "file": "8502-libobj-o2e-audio-factories.md",
         "status": "verified-offline"
       }
     ],
@@ -27164,6 +27671,13 @@
         "area": "mods",
         "kind": "claim",
         "id": "C19",
+        "file": "9203-ilce-7c-qemu-and-mlv2-port.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C31",
         "file": "9203-ilce-7c-qemu-and-mlv2-port.md",
         "status": "verified-offline"
       },
@@ -28913,6 +29427,277 @@
         "kind": "hazard",
         "id": "H19",
         "file": "9297-a6700-caminit-fault.md"
+      }
+    ],
+    "E9298": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C117",
+        "file": "9298-a6700-adf-st567.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F24",
+        "file": "9298-a6700-adf-st567.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9298-a6700-adf-st567.md"
+      }
+    ],
+    "E9299": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C118",
+        "file": "9299-a6700-cp-rdcl0-groups.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9300": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C119",
+        "file": "9300-a6700-caminit-overlay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9300-a6700-caminit-overlay.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H23",
+        "file": "9300-a6700-caminit-overlay.md"
+      }
+    ],
+    "E9301": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C120",
+        "file": "9301-a6700-bk4-item-7b-consumer.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C121",
+        "file": "9301-a6700-bk4-item-7b-consumer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9301-a6700-bk4-item-7b-consumer.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H22",
+        "file": "9301-a6700-bk4-item-7b-consumer.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H23",
+        "file": "9301-a6700-bk4-item-7b-consumer.md"
+      }
+    ],
+    "E9302": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C122",
+        "file": "9302-a6700-adf-svc-909c015b.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9302-a6700-adf-svc-909c015b.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H21",
+        "file": "9302-a6700-adf-svc-909c015b.md"
+      }
+    ],
+    "E9303": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C123",
+        "file": "9303-a6700-adf-svc-909a015a.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9303-a6700-adf-svc-909a015a.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H21",
+        "file": "9303-a6700-adf-svc-909a015a.md"
+      }
+    ],
+    "E9304": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C124",
+        "file": "9304-a6700-adf-svc-92840747.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9304-a6700-adf-svc-92840747.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H21",
+        "file": "9304-a6700-adf-svc-92840747.md"
+      }
+    ],
+    "E9309": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C126",
+        "file": "9309-a6700-bk4-idt-top-statemachine.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9309-a6700-bk4-idt-top-statemachine.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H24",
+        "file": "9309-a6700-bk4-idt-top-statemachine.md"
+      }
+    ],
+    "E9310": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C125",
+        "file": "9310-a6700-adf-img-queue.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9310-a6700-adf-img-queue.md"
+      }
+    ],
+    "E9311": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C127",
+        "file": "9311-a6700-bk4-retail-7b-values.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9311-a6700-bk4-retail-7b-values.md"
+      }
+    ],
+    "E9312": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C128",
+        "file": "9312-a6700-caminit-6c7b-overlay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9312-a6700-caminit-6c7b-overlay.md"
+      }
+    ],
+    "E9313": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C129",
+        "file": "9313-a6700-bk4-0x3d-producer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9313-a6700-bk4-0x3d-producer.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H25",
+        "file": "9313-a6700-bk4-0x3d-producer.md"
+      }
+    ],
+    "E9314": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C130",
+        "file": "9314-a6700-adf-img-4037.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9314-a6700-adf-img-4037.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H26",
+        "file": "9314-a6700-adf-img-4037.md"
+      }
+    ],
+    "E9315": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C131",
+        "file": "9315-a6700-bk4-idt-cam-preload.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9315-a6700-bk4-idt-cam-preload.md"
       }
     ],
     "README": [
@@ -31690,6 +32475,9 @@
     "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md": [
       "qemu-a6400"
     ],
+    "0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md": [
+      "platform-multidevice"
+    ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
     ],
@@ -33895,6 +34683,25 @@
     "2751-libmpr-libobj-linked-internal-row-replay.md": [
       "l3-userspace"
     ],
+    "2761-watchdog-kick-from-the-cpu0-tick-and-a-qemu-expiry.md": [
+      "qemu-a6400"
+    ],
+    "2762-qemu-sd-card-generator-directory-cluster-chains.md": [
+      "qemu-a6400"
+    ],
+    "2763-busybox-shell-and-wifi-tools-per-body-and-wl-reg-on.md": [
+      "wifi-and-remote"
+    ],
+    "2764-ilce-6400a-e0679-identity-table-and-menu-touch-port-sites.md": [
+      "a6400a-acquisition",
+      "menu-touch-ui"
+    ],
+    "2765-ilce-6400a-emulator-from-a-raw-dump-and-mlv2-build-prerequisite.md": [
+      "a6400a-acquisition"
+    ],
+    "2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md": [
+      "mods"
+    ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
       "qemu-a6400"
     ],
@@ -34000,6 +34807,9 @@
     "3111-avcam-9r-s1-band-v17-uipc-vpool-and-utimer-sync-upgrades.md": [
       "qemu-a6400"
     ],
+    "3112-avcam-9r-s1-band-v18-osalsem-outstruct-and-nzgraph-upgrades.md": [
+      "qemu-a6400"
+    ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
       "qemu-a6400"
     ],
@@ -34078,6 +34888,12 @@
     "4025-avcam-s9r-tcub-site-ledger.md": [
       "qemu-a6400"
     ],
+    "4026-avcam-s2a-cdiag-consumer-contracts.md": [
+      "qemu-a6400"
+    ],
+    "4027-avcam-s9r-error-site-ledger.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -34130,6 +34946,9 @@
       "imaging-pipeline"
     ],
     "5017-avcam-9r-s3-band-v20-bkup-nzgraph-upgrades.md": [
+      "imaging-pipeline"
+    ],
+    "5018-avcam-9r-s3-band-v21-10bin-vpool-fptr-upgrades.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
@@ -34208,6 +35027,12 @@
       "qemu-a6400"
     ],
     "6025-avcam-9r-s4-band-v16-uipc-vpool-and-callee-constants-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "6026-avcam-9r-s4-band-v17-10bin-dmm-cow-tailcall-and-tls-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "6027-avcam-9r-s4-band-v18-subsys-perslotvt-wide64k-and-backup-upgrades.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
@@ -34348,8 +35173,26 @@
     "7045-avcam-s9r-7bin-tags-batch2.md": [
       "qemu-a6400"
     ],
+    "7046-avcam-s9r-7bin-tags-batch3.md": [
+      "qemu-a6400"
+    ],
+    "7047-avcam-linked-scale-engine-v10-s5-band.md": [
+      "qemu-a6400"
+    ],
+    "7048-avcam-s9r-7bin-tags-batch4.md": [
+      "qemu-a6400"
+    ],
     "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md": [
       "imaging-pipeline"
+    ],
+    "8101-dfeout-drive-mode-header-lookup-and-script-players.md": [
+      "imaging-pipeline"
+    ],
+    "8501-libobj-o1b-viewbase-model-bridge.md": [
+      "l3-userspace"
+    ],
+    "8502-libobj-o2e-audio-factories.md": [
+      "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
       "l3-userspace"
@@ -34679,6 +35522,60 @@
       "qemu-a6700"
     ],
     "9297-a6700-caminit-fault.md": [
+      "qemu-a6700"
+    ],
+    "9298-a6700-adf-st567.md": [
+      "qemu-a6700"
+    ],
+    "9299-a6700-cp-rdcl0-groups.md": [
+      "qemu-a6700"
+    ],
+    "9300-a6700-caminit-overlay.md": [
+      "qemu-a6700"
+    ],
+    "9301-a6700-bk4-item-7b-consumer.md": [
+      "qemu-a6700"
+    ],
+    "9302-a6700-adf-svc-909c015b.md": [
+      "qemu-a6700"
+    ],
+    "9303-a6700-adf-svc-909a015a.md": [
+      "qemu-a6700"
+    ],
+    "9304-a6700-adf-svc-92840747.md": [
+      "qemu-a6700"
+    ],
+    "9305-a6700-adf-svc-90040193.md": [
+      "qemu-a6700"
+    ],
+    "9306-a6700-bk4-idt-block-discriminate.md": [
+      "qemu-a6700"
+    ],
+    "9307-a6700-adf-img-401c.md": [
+      "qemu-a6700"
+    ],
+    "9308-a6700-bk4-idt-sa-init.md": [
+      "qemu-a6700"
+    ],
+    "9309-a6700-bk4-idt-top-statemachine.md": [
+      "qemu-a6700"
+    ],
+    "9310-a6700-adf-img-queue.md": [
+      "qemu-a6700"
+    ],
+    "9311-a6700-bk4-retail-7b-values.md": [
+      "qemu-a6700"
+    ],
+    "9312-a6700-caminit-6c7b-overlay.md": [
+      "qemu-a6700"
+    ],
+    "9313-a6700-bk4-0x3d-producer.md": [
+      "qemu-a6700"
+    ],
+    "9314-a6700-adf-img-4037.md": [
+      "qemu-a6700"
+    ],
+    "9315-a6700-bk4-idt-cam-preload.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [

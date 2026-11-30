@@ -65,6 +65,58 @@ def create_image(path, size, offset, data):
         stream.write(data)
 
 
+def read_fat32_card(path):
+    """Read every file of an MBR + FAT32 image by following the FAT chains: {path: bytes}."""
+    with path.open('rb') as card:
+        def read(offset, size):
+            card.seek(offset)
+            return card.read(size)
+
+        part = struct.unpack_from('<I', read(0x1C6, 4))[0] * 512
+        vbr = read(part, 512)
+        sector, spc, reserved, fats = struct.unpack_from('<HBHB', vbr, 0x0B)
+        fat_sectors, root = struct.unpack_from('<I', vbr, 0x24)[0], struct.unpack_from('<I', vbr, 0x2C)[0]
+        fat = read(part + reserved * sector, fat_sectors * sector)
+        data = part + (reserved + fats * fat_sectors) * sector
+        cluster = spc * sector
+
+        def chain(first):
+            out, c = [], first
+            while 2 <= c < 0x0FFFFFF8:
+                if c in out:
+                    raise AssertionError(f'FAT chain loops at cluster {c}')
+                out.append(c)
+                c = struct.unpack_from('<I', fat, c * 4)[0] & 0x0FFFFFFF
+            return out
+
+        def content(first):
+            return b''.join(read(data + (c - 2) * cluster, cluster) for c in chain(first))
+
+        found, chains = {}, {}
+
+        def walk(first, prefix):
+            raw = content(first)
+            chains[prefix] = len(chain(first))
+            for pos in range(0, len(raw), 32):
+                entry = raw[pos:pos + 32]
+                if entry[0] == 0:
+                    break
+                attr = entry[11]
+                if entry[0] == 0xE5 or attr & 0x08 or entry[:1] == b'.':
+                    continue
+                name = entry[:8].decode('ascii').rstrip()
+                ext = entry[8:11].decode('ascii').rstrip()
+                path_name = prefix + name + ('.' + ext if ext else '')
+                start = struct.unpack_from('<H', entry, 20)[0] << 16 | struct.unpack_from('<H', entry, 26)[0]
+                if attr & 0x10:
+                    walk(start, path_name + '/')
+                else:
+                    found[path_name] = content(start)[:struct.unpack_from('<I', entry, 28)[0]]
+
+        walk(root, '')
+        return found, chains
+
+
 class MediaInputTests(unittest.TestCase):
     def test_sd_only_accepts_a_separate_hash_checked_file(self):
         with temporary_media() as root:
@@ -227,6 +279,25 @@ class MediaInputTests(unittest.TestCase):
             self.assertIsNone(select_setting_backup(bk4_with(0, cookie=0), None))
             only_bin = simple_fat12({'Backup.bin': old_bin})
             self.assertEqual(extract_setting_backup(only_bin, pick='newer'), old_bin)
+
+    def test_sdhc_fat32_directories_chain_past_one_cluster(self):
+        # A 16 KiB cluster holds 512 entries. 100MSDCF needs 2 + 1,200 entries (3 clusters);
+        # the root needs the volume label, DCIM and 600 files (2 clusters). Before the
+        # directories were chained, only the first 510 and 511 entries were readable.
+        files = {f'DCIM/100MSDCF/DSC{i:05d}.JPG': i.to_bytes(4, 'little') for i in range(1, 1201)}
+        files.update({f'R{i:07d}.BIN': b'R' + i.to_bytes(2, 'little') for i in range(600)})
+        with temporary_media() as root:
+            card = root / 'many_files.img'
+            create_sdhc_fat32_image(card, size_gib=4, cluster_kib=16, files=files)
+            found, chains = read_fat32_card(card)
+            self.assertEqual(found, files)
+            self.assertEqual(chains, {'': 2, 'DCIM/': 1, 'DCIM/100MSDCF/': 3})
+
+            too_many = root / 'too_many.img'
+            with self.assertRaisesRegex(ValueError, 'FAT32 limit of 65536'):
+                create_sdhc_fat32_image(too_many, size_gib=4,
+                                        files={f'D/F{i:06d}.BIN': b'' for i in range(65535)})
+            self.assertFalse(too_many.exists())
 
     def test_verify_arw_accepts_valid_and_rejects_zero_or_mismatch(self):
         from PIL import Image

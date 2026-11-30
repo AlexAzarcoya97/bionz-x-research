@@ -36,12 +36,32 @@ from collections import Counter
 from pathlib import Path
 from typing import Iterable, Iterator
 
-from project_paths import PROJECT_ROOT
+from project_paths import PROJECT_ROOT, host_config
 from tools.research.a6700_gates import GateWatch
 
 BOOT = PROJECT_ROOT / "artifacts" / "a6700-boot"
-QBIN = Path(os.environ.get(
-    "QBIN", os.path.expanduser("~/qemu-a6700-build/qemu-10.0.0/build/qemu-system-aarch64")))
+
+
+def _qemu_binary() -> Path:
+    """QBIN override, else the pinned host build root, else the historical default.
+
+    The host config (``artifacts/.host-state/<platform>/hostconfig.json``) lets a Windows/WSL
+    checkout point at its own patched build without editing this file; the literal
+    default keeps an unconfigured clone working exactly as before.
+    """
+    override = os.environ.get("QBIN")
+    if override:
+        return Path(override)
+    literal = Path(os.path.expanduser("~/qemu-a6700-build/qemu-10.0.0/build/qemu-system-aarch64"))
+    build = host_config().get("qemu_build")
+    if build:
+        candidate = Path(build) / "qemu-10.0.0" / "build" / "qemu-system-aarch64"
+        if candidate.is_file():
+            return candidate
+    return literal
+
+
+QBIN = _qemu_binary()
 EMMC_BASE = Path(os.environ.get(
     "A6700_EMMC", str(BOOT / "emmc-full.img")))
 KERNEL = BOOT / "vmlinux.bin"

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../models/sync_models.dart';
+import '../ui/camera_status.dart';
 import '../ui/lab_widgets.dart';
 import '../ui/photo_widgets.dart';
 import '../ui/sync_widgets.dart';
@@ -73,10 +74,10 @@ class GalleryTab extends StatelessWidget {
           sliver: SliverToBoxAdapter(child: DividerLabel(text)),
         );
         // A photo that landed before older ones takes its tile's place.
-        final byName = {for (final f in files) f.dcfName: f};
         final inPlace = photosInPlace(cameraItems, files);
+        final placed = inPlace.values.toSet();
         final listed = files
-            .where((f) => !inPlace.contains(f.dcfName))
+            .where((f) => !placed.contains(f))
             .toList(growable: false);
         Widget photo(SyncedFile f) => PhotoTile(
           key: ValueKey(f.dcfName),
@@ -160,13 +161,11 @@ class GalleryTab extends StatelessWidget {
                     childCount: cameraItems.length,
                     (ctx, idx) {
                       final item = cameraItems[idx];
-                      if (inPlace.contains(item.dcfName)) {
-                        return photo(byName[item.dcfName]!);
-                      }
+                      if (inPlace[item.key] case final f?) return photo(f);
                       return CameraTile(
-                        key: ValueKey('camera:${item.dcfName}'),
+                        key: ValueKey('camera:${item.key}'),
                         item: item,
-                        bytes: item.hasPreview ? thumbFor(item.dcfName) : null,
+                        bytes: item.hasPreview ? thumbFor(item.thumbKey) : null,
                         aspectRatio: 1,
                         caption: fileStem(item.dcfName),
                         onTap: () => onCameraItemTap?.call(item),
@@ -186,6 +185,7 @@ class GalleryTab extends StatelessWidget {
                     child: EmptyPhotosState(
                       hint: l.emptyHintGallery,
                       serviceRunning: snapshot.serviceRunning,
+                      syncBusy: snapshot.syncNowBusy,
                       onStartService: onStartService,
                       onSyncNow: onSyncNow,
                     ),

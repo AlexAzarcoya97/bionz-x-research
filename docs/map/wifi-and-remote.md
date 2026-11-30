@@ -4,7 +4,7 @@
 
 - **Scope:** BCM4339 Wi-Fi/Bluetooth, SDIO and the WLAN baseline, ScalarWebAPI over Wi-Fi, Imaging Edge Mobile behavior and the Wi-Fi shutter.
 - **Evidence span:** see record index; last reviewed 2026-11-24.
-- **Deep review:** 0 of 15 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 16 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -39,6 +39,7 @@ Current knowledge:
 - **C02** `PHYSICAL` On one unit, enabling Wi-Fi from the camera menu rebooted the camera every time (WLAN-loader error-path null write after an mmcio_mount failure); preload interference was ruled out and an SDIO fault confirmed for that unit. ([E0409](../evidence/0409-wlan-live-baseline.md), [E0410](../evidence/0410-wifi-mmcio-mount-root-cause.md), [E0411](../evidence/0411-p4-preload-isolation-result.md))
 - **C03** `PHYSICAL` A live Wi-Fi baseline and the SDIO detection contract were recorded; the saved crash does not show whether CMD5 was sent or answered. ([E0412](../evidence/0412-wifi-cmd5-and-live-v1-baseline.md))
 - **C04** `PHYSICAL` Camera Wi-Fi works and exposes ScalarWebAPI, which has no Creative Style; the camera ships 221 camera methods and advertises 47, the shutter among the missing. ([E0658](../evidence/0658-wifi-scalarwebapi-and-its-missing-settings.md), [E0659](../evidence/0659-camera-advertises-47-of-221-methods.md), [a6400-scalarwebapi-session](../evidence/cross_model/a6400-scalarwebapi-session.json))
+- **C10** `OFFLINE` WL_REG_ON is port group 9, bit 18 on both the ILCE-6400 2.00 (Backup units 0x00F905ED = 9 and 0x00F905EE = 18 in all 11 factory presets) and the ILCE-6400A 1.01 (same values in an owner's Backup.bin and Backup.bak); Sony's initializePort_bcm4339 issues the same /dev/gpio ioctl 0xC0104702 with the same request layout and mode 17 on both, as mods/wifisync does. ([E2763](../evidence/2763-busybox-shell-and-wifi-tools-per-body-and-wl-reg-on.md), [E0407](../evidence/0407-bcm4339-insmod-args-and-zve10-diff.md), [E0410](../evidence/0410-wifi-mmcio-mount-root-cause.md))
 
 Do not rely on:
 
@@ -58,7 +59,21 @@ Current knowledge:
 - **C05** `PHYSICAL` Sony's own app drives the camera with a sequence a naive client misses; file access is a different camera mode, not a different method; the portable part of Imaging Edge Mobile is decided by the camera's answers. ([E0660](../evidence/0660-imaging-edge-mobile-control-sequence.md), [E0661](../evidence/0661-what-could-be-ported-from-imaging-edge-mobile.md), [E0662](../evidence/0662-file-access-is-a-camera-mode.md))
 - **C06** `PHYSICAL` The a6400 shutter works over Wi-Fi; the drive mode decides which shutter is offered: at Single the list includes actTakePicture, at Continuous it offers startContShooting/stopContShooting instead. ([E0664](../evidence/0664-shutter-works-drive-mode-decides.md))
 
-## Record index (19 files)
+### <a id="proc-camera-shell"></a>Camera shell and Wi-Fi command-line tools
+
+`proc.camera-shell` | process
+
+What a script running on the camera can call: BusyBox applets and ash built-ins, and Sony's Wi-Fi tools in /usr/bin and /usr/sbin, per body and build.
+
+Aliases: `BusyBox`, `ash`, `wpa_cli`, `wl`, `tee`, `printf`
+
+Current knowledge:
+
+- **C09** `OFFLINE` ILCE-6400 2.00 (8.2.5.7) has BusyBox v1.13.4 (90 applets) and ILCE-6400A 1.01 BusyBox v1.34.1 (200 applets). Neither has tee, head, awk, seq or stat; printf exists only as an ILCE-6400A ash built-in; neither ash has command (both have type); only the ILCE-6400 ash has source. wpa_cli and iw are in /usr/bin on the ILCE-6400 and absent on the ILCE-6400A; wl, wpa_supplicant and dhcpd are on both. So mods/wifisync/wifisync_ap.sh's printf | tee buffer settings never apply, and its wpa_cli status check cannot succeed on an ILCE-6400A. ([E2763](../evidence/2763-busybox-shell-and-wifi-tools-per-body-and-wl-reg-on.md))
+
+Related: [BCM4339 Wi-Fi/Bluetooth and SDIO](#dev-bcm4339)
+
+## Record index (20 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -79,6 +94,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0664](../evidence/0664-shutter-works-drive-mode-decides.md) | 2026-11-21 | The a6400 shutter works over Wi-Fi; the drive mode decides whether it is offered |  | Supersedes E0659 §0 items 3 and 5, §3 and §4's storage bullet; see §8 for the full list. |
 | [E0688](../evidence/0688-android-gpu-spektrafilm-film-roll-architecture.md) | 2026-11-24 | Candidate SpektraFilm Mobile GPU & 36-Exposure Film Roll Architecture for CinemaHUD Android |  |  |
 | [E0689](../evidence/0689-fotufilm-engine-mobile-gpu-film-roll-architecture.md) | 2026-11-24 | Candidate `fotufilm-engine` Mobile GPU & 36-Exposure Film Roll Architecture |  | Iterative chemical reaction-diffusion PDEs or Metal compute shaders inside LayeredMetalTransport.swift were hypothesized prior to source inspection and refuted by reading Sources/FotufilmCore/, Sources/FotufilmHalide/, a |
+| [E2763](../evidence/2763-busybox-shell-and-wifi-tools-per-body-and-wl-reg-on.md) | 2026-11-30 | Shell and Wi-Fi tools on ILCE-6400 2.00 and ILCE-6400A 1.01 for script authors, and WL_REG_ON on both bodies |  |  |
 | [a6400-scalarwebapi-2026-11-20-transcript.jsonl](../evidence/cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl) |  | attachment |  |  |
 | [a6400-scalarwebapi-session.json](../evidence/cross_model/a6400-scalarwebapi-session.json) |  | attachment |  |  |
 | [imaging-edge-mobile-control.json](../evidence/cross_model/imaging-edge-mobile-control.json) |  | attachment |  |  |
