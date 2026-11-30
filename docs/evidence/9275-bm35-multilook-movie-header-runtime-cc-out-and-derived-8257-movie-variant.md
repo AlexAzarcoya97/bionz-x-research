@@ -63,7 +63,10 @@
   4. Run the preset, target, CLI and app suites and the whole workspace; no QEMU run.
 - **Observation:**
   - `cargo test --workspace` (workspace `apps/isp-studio`, `--quiet`): 118 tests pass across 9 suites
-    (31 CLI, 28 preset, 23 fit, 11 app + core, 9 + 9 aux, 2 + 2 + 3); no failures.
+    (31 app, 28 preset, 23 core, 11 gpu, 9 CLI, 9 fit, 2 + 2 + 3 aux); no failures.
+    Correction (2026-11-30, review): the counts above are as measured; only the labels were permuted
+    in the first version of this line (it read "31 CLI, 23 fit, 11 app + core, 9 + 9 aux"). CLI is 9,
+    fit is 9 and gpu is 11, which the per-suite `test result` lines in the run confirm.
   - `cargo run -p bionz-cli -- pack --target a6400_8257 --mode movie --output /tmp/bm35-movie.h
     classic-chrome.bzlook velvia.bzlook`: `wrote ... (mode movie, 2 look(s))`, 7,380 B,
     `#define MOVIE_N_LOOKS 2u`, `MOVIE_N_SLOTS 3u`, names `Stock (Off)/Classic Chrome/Velvia`,

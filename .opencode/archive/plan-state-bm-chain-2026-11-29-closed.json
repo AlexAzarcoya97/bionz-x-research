@@ -1,0 +1,623 @@
+{
+  "schema": "orchestration-ledger/v1",
+  "archived_at": "2026-11-30T06:25:31Z",
+  "source": ".opencode/plan-state-bm-chain.json",
+  "count": 26,
+  "checkpoint_ids": [
+    "BM-7.1/7.3/7.5-partial",
+    "BM-1.2-1.6",
+    "BM-3.1/3.4/3.5+E9220",
+    "E9244",
+    "E9214/CP-5",
+    "E9215-E9217/CP-6-7",
+    "E9218-E9219/CP-9",
+    "E9221/CP-11",
+    "E9222/CP-12 (superseded)",
+    "E9223/CP-12-resumed",
+    "E9224/CP-13",
+    "auditor-gate-2026-11-29",
+    "BM-7.4/E9225",
+    "filmpost-diagnostics/cp15-cp20",
+    "E9227",
+    "E9228",
+    "E9229",
+    "E9230",
+    "E9231",
+    "E9232",
+    "auditor-reaudit-2026-11-29",
+    "E9233",
+    "E9234",
+    "E9235",
+    "auditor-gate-2-2026-11-29",
+    "E9245"
+  ],
+  "checkpoints": [
+    {
+      "id": "BM-7.1/7.3/7.5-partial",
+      "title": "PA bounds/ORIL/n_presets guards; CC stock save/restore with capture-once semantics and straddle/re-arm fail-closed tests",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd917025cffefPWwDFw7dB26RP",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "\u201cRan 14 tests ... OK\u201d"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd917025cffefPWwDFw7dB26RP",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/0792-bm-blockers-phase-a-8257-profile-live-picker-hardening.md",
+      "notes": [
+        "CP-3/CP-8/CP-9 chain confirmations; the suite was re-run 2026-11-29 (14 tests, OK) in the E9220 addendum."
+      ],
+      "verdict_note": "\u201cRan 14 tests ... OK\u201d"
+    },
+    {
+      "id": "BM-1.2-1.6",
+      "title": "Profile schema extension, a6400_8257 profile + stock constants, cross-build PA fix, arrivederci split, pack hash check",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "workspace cargo 9+25 passed"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/0792-bm-blockers-phase-a-8257-profile-live-picker-hardening.md",
+      "notes": [
+        "CP-10 final confirmation; the profile addresses for osd_a_pa/osd_b_pa/write_still_va/encode_still_va stay unset on 8.2.5.7 (see BM_BLOCKERS_TODO.md BM-1.2)."
+      ],
+      "verdict_note": "workspace cargo 9+25 passed"
+    },
+    {
+      "id": "BM-3.1/3.4/3.5+E9220",
+      "title": "Movie S-Log3 LutMode gate, movie pack fail-closed, camera B8 bakes (E9220 / CP-10)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "eight-item confirmation"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9220-bm3-8257-cc-lutmode-gate-and-movie-pack-gate.md",
+      "notes": [
+        "Round 1 is superseded by the final pass. cc_out_pa stays open (E9224: runtime double buffer)."
+      ],
+      "verdict_note": "eight-item confirmation"
+    },
+    {
+      "id": "E9244",
+      "title": "BM-7.4 playback ids captured and Mode-Dial input limit",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "note": "four findings (README row; the 42-id burst has no 0x15 member; C996 entry/exit mixup; the property-list count)",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "confirmation",
+          "session": "ses_dd7df7dfbffeBfogmqULUp5nWZ",
+          "verdict": "verdict: pass",
+          "note": "all four applied and verified against analysis.json",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "four findings applied and verified against analysis.json",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9244-bm74-playback-ids-and-mode-dial-input-limit.md",
+      "summary": "The rear panel exposes 19 controls including play:p; Playback press 0x150100E2 / release 0x150100E1 captured 3/3 boots; the entry burst is 42 firmware-status ids with NO 0x15 member; six exit-exclusive ids including 0x150702A2 (the re-arm candidate, three single-cycle boots); Mode Dial is emulator-input-blocked (52 machine properties, none a dial; the guest dial bytes are never written)."
+    },
+    {
+      "id": "E9214/CP-5",
+      "title": "Live CC tuning and color_mode_va mapping (CP-5)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd978a77bffe08BuVHb9tGQX80",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd978a77bffe08BuVHb9tGQX80",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9214-cp5-8257-live-cc-tuning-and-color-mode-structure.md"
+    },
+    {
+      "id": "E9215-E9217/CP-6-7",
+      "title": "Power-off event dead end (E9215), libObj mapping/ASLR anchor (E9216), CC dispatcher in the stills boot (E9217)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd94ddea7ffeAHMvZqAjRIFyHK",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "confirmation",
+          "session": "ses_dd917025cffefPWwDFw7dB26RP",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd94ddea7ffeAHMvZqAjRIFyHK",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9215-cp6-8257-power-off-event-and-backup-ordering-dead-end.md; docs/evidence/9216-cp8-8257-libobj-mapping-and-aslr-anchor.md; docs/evidence/9217-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md"
+    },
+    {
+      "id": "E9218-E9219/CP-9",
+      "title": "gdbstub breakpoints and norandmaps fixed base (CP-9)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd92ff433fferlxIw49tQ5EixX",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": 2,
+          "session": "ses_dd8eec752ffe1414K4Yey8FfpD",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9218-cp9-gdbstub-breakpoints-and-bm22-retry-negative.md; docs/evidence/9219-cp9-norandmaps-fixed-base-and-push-never-runs.md",
+      "notes": [
+        "Rounds 1 and 2 are superseded by the final pass."
+      ]
+    },
+    {
+      "id": "E9221/CP-11",
+      "title": "App UI gated on the ulogio input (CP-11)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "chain",
+          "session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "E9219/E9224 chain"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9221-cp11-app-ui-gated-on-ulogio-input.md",
+      "notes": [
+        "The record's input conclusion was corrected by E9223 (native artifact, not a ZV-E10 file)."
+      ],
+      "verdict_note": "E9219/E9224 chain"
+    },
+    {
+      "id": "E9222/CP-12 (superseded)",
+      "title": "CP-12: ulogio input believed absent from the repository",
+      "status": "SUPERSEDED",
+      "reviews": [],
+      "verdict": null,
+      "child_session": null,
+      "provenance": null,
+      "evidence": "docs/evidence/9222-cp12-ulogio-input-absent-from-repo.md",
+      "notes": [
+        "Withdrawn by E9223: the native artifacts/tests/ulogio-a6400-wbi.bin (3,772 B, a7b1aa19\u20260a44) loads osal_ulogio.ko and boots live view; map claim C975 now links it. The ZV-E10 v2.03 download is unnecessary and kept only as a receipted fetch."
+      ]
+    },
+    {
+      "id": "E9223/CP-12-resumed",
+      "title": "Native ulogio gate and macOS FilmPost build (CP-12 resumed)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "chain",
+          "session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "E9219/E9224 chain"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd8d89a0affe4gJhF4XvfHpAQC",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9223-cp12-resumed-ui-gate-native-ulogio-and-macos-filmpost-build.md",
+      "verdict_note": "E9219/E9224 chain"
+    },
+    {
+      "id": "E9224/CP-13",
+      "title": "Verified media-boot push VA, key/lever ids, flush absence, cc_out runtime pointer (CP-13)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "five-fix",
+          "session": "ses_dd822f562ffeDViqN41QY6cHX0",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "five-fix confirmation"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd822f562ffeDViqN41QY6cHX0",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+      "verdict_note": "five-fix confirmation"
+    },
+    {
+      "id": "auditor-gate-2026-11-29",
+      "title": "Phase-gate audit of the BM chain",
+      "status": "FAIL",
+      "reviews": [
+        {
+          "round": "gate",
+          "session": "ses_dd81b3407ffepy9Cc8QGHqZ8ay",
+          "verdict": "verdict: FAIL",
+          "provenance": "session only; the auditor's provenance line was not supplied"
+        }
+      ],
+      "verdict": "verdict: FAIL",
+      "child_session": "ses_dd81b3407ffepy9Cc8QGHqZ8ay",
+      "provenance": "session only; the auditor's provenance line was not supplied",
+      "evidence": "this ledger and the remediation recorded in BM_BLOCKERS_TODO.md (2026-11-29)",
+      "notes": [
+        "Remediation applied 2026-11-29: this ledger, BM_BLOCKERS_TODO.md corrections (BM-1.2 schema-only, ulogio withdrawn, fixed-base scope, E0757 collision, staged-mod status, commit separation), the E9220 verification addendum, and plan_state_check --strict-blockers --repo .",
+        "Re-audit pending; the FAIL verdict stands until a new auditor pass."
+      ]
+    },
+    {
+      "id": "BM-7.4/E9225",
+      "title": "Live-picker power-off disarm and Stock restore (BM-7.4 power-off half)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "text-only close-out",
+          "session": "ses_dd80199c3ffe9SP1QbUhc6n0z4",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd80199c3ffe9SP1QbUhc6n0z4",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9225-bm74-live-picker-power-off-disarm-and-stock-restore.md",
+      "notes": [
+        "Text-only close-out; the Playback/Mode-Dial half of BM-7.4 remains open."
+      ]
+    },
+    {
+      "id": "filmpost-diagnostics/cp15-cp20",
+      "title": "FilmPost diagnostic/variant builds (E9223 build, cp15 diagnostic mod, cp16 auto mod, cp17-cp20 diagnostic builds)",
+      "status": "DIAGNOSTIC",
+      "reviews": [],
+      "verdict": null,
+      "child_session": null,
+      "provenance": null,
+      "evidence": "artifacts/tests/qemu-cp12/filmpost-macos/, artifacts/tests/qemu-cp15/, artifacts/tests/qemu-cp16/, artifacts/tests/qemu-cp17/..qemu-cp20/",
+      "notes": [
+        "Diagnostic artifacts only; no formal review; covered by the capture-fault chain E9226-E9232.",
+        "Placed in its chronological slot: the cp15-cp20 diagnostic artifacts predate the capture-fault record chain (E9226 onward)."
+      ]
+    },
+    {
+      "id": "E9227",
+      "title": "QM-4 auto-on enable and capture-fault round",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd6fc19b0ffec5zdF0wxnmqIkD",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "six-item confirm; non-blocking nit: the '22-28 s window' attribution to E0785/E0789 is loose \u2014 the records report a ~25 s step-42/boot point; fix on next touch"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd6fc19b0ffec5zdF0wxnmqIkD",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9227-qm4-filmpost-auto-on-enable-and-capture-fault.md",
+      "notes": [
+        "Reviewer `ses_dd6fc19b0ffec5zdF0wxnmqIkD` confirmed the six findings; verdict: pass (six-item confirm). Non-blocking nit carried: the '22-28 s window' attribution to E0785/E0789 is loose (those records report a ~25 s step-42/boot point)."
+      ],
+      "verdict_note": "six-item confirm; non-blocking nit: the '22-28 s window' attribution to E0785/E0789 is loose \u2014 the records report a ~25 s step-42/boot point; fix on next touch"
+    },
+    {
+      "id": "E9228",
+      "title": "QM-4 fault isolation: hook executes; full build entry log absent",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd7a47c52ffeHKGAsU2evv2f9U",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "record + matrix"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "corrected record + matrix addendum"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "corrected by the implementer session ses_dd991ba9fffepyr4hrzQeNb95V; reviewer pass on the corrected record + addendum",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9228-qm4-fault-isolation-hook-executes-environment-race.md"
+    },
+    {
+      "id": "E9229",
+      "title": "QM-4 pipeline bisect and corrections",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "eight-item confirm"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "eight-item confirm",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9229-qm4-pipeline-bisect-worker-batch-then-fault.md"
+    },
+    {
+      "id": "E9230",
+      "title": "QM-4 inline encode experiment: worker pool exonerated",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd6fc19afffed9icqkmieCROc2",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "six-item confirm"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd6fc19afffed9icqkmieCROc2",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9230-qm4-inline-encode-experiment-pool-exonerated.md",
+      "notes": [
+        "Reviewer `ses_dd6fc19afffed9icqkmieCROc2` confirmed the six findings; verdict: pass (six-item confirm)."
+      ],
+      "verdict_note": "six-item confirm"
+    },
+    {
+      "id": "E9231",
+      "title": "QM-4 stock sustained-capture control",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "eight-item confirm"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "eight-item confirm",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9231-qm4-stock-sustained-capture-control.md"
+    },
+    {
+      "id": "E9232",
+      "title": "BM-4.2 loader-arm matrix",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd70a017fffeDFozxF9jJC73pF",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "final",
+          "session": "ses_dd70a017fffeDFozxF9jJC73pF",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "one-line todo fix"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "one-line todo fix",
+      "child_session": "ses_dd70a017fffeDFozxF9jJC73pF",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9232-bm42-loader-arm-matrix.md"
+    },
+    {
+      "id": "auditor-reaudit-2026-11-29",
+      "title": "Re-audit of the BM chain",
+      "status": "FAIL",
+      "reviews": [
+        {
+          "round": "re-audit",
+          "session": "ses_dd7050d83ffeaZtP2d3BqxKIic",
+          "verdict": "verdict: FAIL",
+          "provenance": "session only; the auditor's provenance line was not supplied"
+        }
+      ],
+      "verdict": "verdict: FAIL",
+      "child_session": "ses_dd7050d83ffeaZtP2d3BqxKIic",
+      "provenance": "session only; the auditor's provenance line was not supplied",
+      "evidence": "BM_BLOCKERS_TODO.md and this ledger (remediation 2026-11-29)",
+      "notes": [
+        "Re-audit FAIL; this remediation round applied; re-audit pending.",
+        "Placed in its chronological slot: this re-audit ran before the E9233/E9234 checkpoints were recorded."
+      ]
+    },
+    {
+      "id": "E9233",
+      "title": "BM-4.2 guard-only arm (guard/shim patch installed, no core, no mod)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "five fixes applied in the E9234 round and confirmed there"
+        },
+        {
+          "round": "confirmation",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "the four-item confirm covered the five fixes on this record"
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "the reviewer's E9233 verdict was changes-required; its five fixes (thread counts 172/173, monitor:false console-flush race, Fisher-softened sufficiency, capture-load-window wording, two rectangle slots + per-run view_bias) were applied in the E9234 round, whose four-item confirm covered them; the `confirmation` review round records that pass, so DONE does not rest on the changes-required verdict alone",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9233-bm42-guard-only-arm.md",
+      "summary": "guard-only 2/3 faults (UTIMER0 at 12.83 / nfc __bug at 36.40; same UTIMER/nfc class as E9232 arms); the core's residency is not required; fixes applied + confirmed in the E9234 round",
+      "confirmation": {
+        "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+        "verdict": "verdict: pass",
+        "note": "the four-item confirm covered the five fixes on this record; the changes-required verdict above stays on the record"
+      }
+    },
+    {
+      "id": "E9234",
+      "title": "BM-4.2 arms R and F (restore / zero-write transient)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "four-item confirm"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "four-item confirm",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9234-bm42-restore-and-zero-write-arms.md",
+      "summary": "restore/freeze arms ran, no arm separates at n=3, ranked suspicion (shim-cave write), sequential rule stated (cave-only x3 -> n>=6 before exoneration)"
+    },
+    {
+      "id": "E9235",
+      "title": "BM-4.2 cave-only arm (CAVE_ONLY guard variant; the cave write is the only persistent write)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "five-fix cycle then confirm; the pre-registered rule was WITHDRAWN - its premise was refuted by geometry checkable before the runs"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "five-fix cycle then confirm; the pre-registered rule was WITHDRAWN - its premise was refuted by geometry checkable before the runs",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9235-bm42-cave-only-arm.md",
+      "summary": "cave-only 3/6 faults (numerically met the pre-stated rule; the rule withdrawn - the cave is unreachable from the library, the guard's own hooks are the only branchers, and this arm installs none); the fault classes split by position: UTIMER* (pids 84/86/87) early/mid near the capture write (12.83/13.26/13.49/18.90/19.64/19.75/23.94), nfc_rsrc_event_ __bug late ONLY (34.30-36.49, window end/eject), no nfc fault in the early group anywhere in the chain; latent design constraint recorded (the shim's mlv2_slot pointer + entries live in zero-fill past filesz, shared page with live text - fragile by construction) Cross-reference: E9236 refuted the nfc-tracks-the-window-end half of this reading (3/3 faults with the eject removed, 1/3 with neither step, all at a fixed ~36 s guest time).",
+      "next": "per-signature workflow probe (shutter-skipped tests UTIMER; eject-skipped tests nfc), PC/LR capture per signature; then the MLV2/QEMU fix or the boundary decision"
+    },
+    {
+      "id": "auditor-gate-2-2026-11-29",
+      "title": "Second re-audit of the BM chain (third auditor run)",
+      "status": "PASS",
+      "reviews": [
+        {
+          "round": "gate-2",
+          "session": "ses_dd6ff924bffeD8iaVVFdazUKgT",
+          "verdict": "verdict: PASS",
+          "provenance": "provenance: agent=auditor model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "confidence 0.74"
+        }
+      ],
+      "verdict": "verdict: PASS",
+      "verdict_note": "confidence 0.74",
+      "child_session": "ses_dd6ff924bffeD8iaVVFdazUKgT",
+      "provenance": "provenance: agent=auditor model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "BM_BLOCKERS_TODO.md and this ledger (third auditor run, 2026-11-29)",
+      "notes": [
+        "All five second-audit remediations verified; 14 reviewer-passed checkpoints confirmed; the OPEN/REVIEW PENDING/SUPERSEDED marks were preserved; five WARNING-level optional follow-ups."
+      ]
+    },
+    {
+      "id": "E9245",
+      "title": "BM-7.4 Playback disarm/re-arm implementation (spare-bit encoding; forward-counter calibration)",
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "final",
+          "session": "ses_dd80199c3ffe9SP1QbUhc6n0z4",
+          "verdict": "verdict: pass",
+          "note": "four low findings (the six-u32 arithmetic, the static assert, the release test, the converse risk)",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        },
+        {
+          "round": "fix-confirm",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "note": "all four applied; the calibration case implements the negative control; 21/21",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default"
+        }
+      ],
+      "verdict": "verdict: pass",
+      "verdict_note": "four low findings applied and confirmed; 21/21 Unicorn",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9245-bm74-playback-disarm-and-rearm.md",
+      "summary": "KEY_PLAYBACK 0x150100E2 disarms without stock restore (the look persists across playback); KEY_PLAYBACK_RETURN 0x150702A2 re-arms playback-specifically (MENU/lock/lever disarms stay disarmed); the encoding is spare-bit (armed bit 1) with _Static_assert(sizeof==48); forward-vs-swallow asserted by the resume-address counter with a calibration case; 21/21 Unicorn; Mode Dial emulator-input-blocked (E9244)"
+    }
+  ]
+}
