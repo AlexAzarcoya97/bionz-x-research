@@ -53,7 +53,8 @@ class FakeDebugger:
         command = payload.decode()
         self.exec_log.append(command)
         flags = 1 if command in getattr(self, "truncated_execs", ()) else 0   # daemon TRUNCATED bit
-        return {"status": 0, "flags": flags, "payload": self.execs.get(command, "").encode(), "arg0": 0, "arg1": 0}
+        status = getattr(self, "exit_codes", {}).get(command, 0)
+        return {"status": status, "flags": flags, "payload": self.execs.get(command, "").encode(), "arg0": 0, "arg1": 0}
 
     def dmesg(self):
         if self.v1:
@@ -92,7 +93,7 @@ class AllowListTest(unittest.TestCase):
 
     def test_allowed_commands_pass_through(self):
         fake = FakeDebugger(execs={"cat /proc/uptime": "1 2"})
-        self.assertEqual(wd.ReadOnlyDebugger(fake).exec_readonly("cat /proc/uptime"), (b"1 2", False))
+        self.assertEqual(wd.ReadOnlyDebugger(fake).exec_readonly("cat /proc/uptime"), (b"1 2", False, 0))
 
     def test_collect_only_sends_allow_listed_commands(self):
         fake = good_debugger()
@@ -546,3 +547,50 @@ class ExecTruncationTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExecExitStatusTest(unittest.TestCase):
+    """A command that ran but exited non-zero must not look like a clean read."""
+
+    def _collect(self, codes, execs=None):
+        fake = good_debugger()
+        fake.exit_codes = codes
+        if execs:
+            fake.execs.update(execs)
+        with tempfile.TemporaryDirectory() as tmp:
+            steps, summary = wd.collect(fake, tmp)
+        return {s["name"]: s for s in steps}, summary
+
+    def test_nonzero_exit_is_recorded_in_the_step(self):
+        steps, _ = self._collect({"cat /proc/modules": 1}, {"cat /proc/modules": "cat: no such file"})
+        step = steps["modules.txt"]
+        self.assertEqual(step["status"], "failed")
+        self.assertEqual(step["exit_status"], 1)
+        self.assertIn("exit status 1", step["detail"])
+        self.assertEqual(step["data"], b"cat: no such file")  # the output is still kept
+
+    def test_nonzero_exit_is_in_the_summary(self):
+        _, summary = self._collect({"cat /proc/modules": 127})
+        line = [l for l in summary.splitlines() if l.strip().startswith("modules.txt")][0]
+        self.assertIn("failed", line)
+        self.assertIn("exit status 127", line)
+
+    def test_failed_output_is_not_counted_as_data(self):
+        _, summary = self._collect({"cat /proc/modules": 1}, {"cat /proc/modules": "cat: error\nline2"})
+        self.assertIn("loaded modules: not available", summary)
+
+    def test_zero_exit_has_no_exit_note(self):
+        steps, summary = self._collect({})
+        self.assertEqual(steps["uptime.txt"]["exit_status"], 0)
+        self.assertNotIn("exit status", summary)
+
+    def test_grep_without_a_match_is_not_a_failure(self):
+        steps, summary = self._collect({wd.DMESG_GREP: 1}, {wd.DMESG_GREP: ""})
+        step = steps["dmesg-grep.txt"]
+        self.assertEqual(step["status"], "ok")
+        self.assertEqual(step["exit_status"], 1)
+        self.assertIn("no line matched", step["detail"])
+
+    def test_file_reads_have_no_exit_status(self):
+        steps, _ = self._collect({})
+        self.assertIsNone(steps["klog.txt"]["exit_status"])

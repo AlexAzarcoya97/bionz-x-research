@@ -170,7 +170,7 @@ class ReadOnlyDebugger:
         if command not in EXEC_ALLOWLIST:
             raise RefusedCommand(f"exec command not in the read-only allow-list: {command!r}")
         result = self._d.request(cd.OP_EXEC, command.encode())
-        return result["payload"], bool(result["flags"] & 1)
+        return result["payload"], bool(result["flags"] & 1), result["status"]
 
     def dmesg_op(self):
         data, _total, _ = self._d.dmesg()
@@ -191,9 +191,10 @@ def redact_ssid(text):
 
 def _step(name, how, fetch, out):
     """Run one read, save the artifact, return a receipt dict. Never raises on camera errors."""
-    entry = {"name": name, "how": how, "status": "ok", "bytes": 0, "detail": "", "data": b""}
+    entry = {"name": name, "how": how, "status": "ok", "bytes": 0, "detail": "", "data": b"",
+             "exit_status": None}
     try:
-        data, truncated = fetch()
+        data, truncated, *rest = fetch()   # exec reads add the command's exit status
     except cd.DebuggerError as exc:
         entry["data"] = b""
         if exc.status == ERR_UNSUPPORTED:
@@ -215,6 +216,15 @@ def _step(name, how, fetch, out):
         entry["status"] = "truncated"
         # An exec reply is one frame: the daemon keeps the first 4064 bytes and drops the rest.
         entry["detail"] = (EXEC_CUT if how.startswith("exec ") else "output hit the size cap")
+    if rest:
+        entry["exit_status"] = rest[0]
+        if rest[0] and not data and how == "exec " + DMESG_GREP and rest[0] == 1:
+            # grep exits 1 when nothing matched: an empty answer, not a failure
+            entry["detail"] = "no line matched (grep exit status 1)"
+        elif rest[0]:
+            entry["status"] = "failed"
+            note = f"command exited with exit status {rest[0]}"
+            entry["detail"] = f"{note}; {entry['detail']}" if entry["detail"] else note
     (out / name).write_bytes(data)
     return entry
 
@@ -280,7 +290,9 @@ def parse_df(text):
 
 def build_summary(steps):
     by_name = {step["name"]: step for step in steps}
-    text_of = lambda name: by_name.get(name, {}).get("data", b"").decode("utf-8", "replace")
+    # A failed command's output is an error message, not data: the facts below ignore it.
+    text_of = lambda name: ("" if by_name.get(name, {}).get("status") == "failed"
+                            else by_name.get(name, {}).get("data", b"").decode("utf-8", "replace"))
     out = ["WiFiSync diagnostic summary",
            "MAC addresses and the SSID are redacted here; raw artifacts keep them.", ""]
     out.append("Artifacts")
