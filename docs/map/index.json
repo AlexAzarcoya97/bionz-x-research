@@ -2068,7 +2068,8 @@
         "C18",
         "C19",
         "C20",
-        "C22"
+        "C22",
+        "C31"
       ],
       "inactive_claims": []
     },
@@ -23454,6 +23455,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2766": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C31",
+        "file": "2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2830": [
       {
         "area": "imaging-pipeline",
@@ -26246,6 +26256,13 @@
         "area": "mods",
         "kind": "claim",
         "id": "C19",
+        "file": "9203-ilce-7c-qemu-and-mlv2-port.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C31",
         "file": "9203-ilce-7c-qemu-and-mlv2-port.md",
         "status": "verified-offline"
       }
@@ -32123,6 +32140,9 @@
     ],
     "2751-libmpr-libobj-linked-internal-row-replay.md": [
       "l3-userspace"
+    ],
+    "2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md": [
+      "mods"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
       "qemu-a6400"

@@ -30,6 +30,7 @@ records = [
   "external-dcv-soft-retail-200/*",
   "external-slog3-ext-retail-200/*",
   "external-wifisync-retail-200/*",
+  "E2766",
 ]
 
 [[entity]]
@@ -341,3 +342,10 @@ entities = ["mod.slog3-ext"]
 status = "verified-offline"
 text = "In the E0786 emulator with Picture Profile PP8 the EC work record selects curve slot 63 = record 31 (VA 0x63E3C9D8): codes 84 ... 799 then 803 for knots 87..95 (inputs 4096 ... 8191) and five runtime copies of the curve, none in Backup RAM. Sony's knots 40..87 fit the published S-Log3 formula with rms 0.27 code; the stock clip at input 4096 is 4.94 stops over 18% grey. SLog3Ext.mod (1,456 B, dcb3656d...) writes knots 88..95 = 816 828 839 849 858 867 874 882 after checking the build, slot 63 and an FNV-1a of the other 97 words; in Unicorn only those 32 bytes change and Sony's three-stage EC evaluator (0x63BA88B8) returns the same result for all 1,024 inputs with the live wide flag 0; through Mod Loader v2 all five curve copies carried the new codes and a fail-closed control run with the same keys showed no extra persistent write. Assuming round(v/4) to 8 bit, the top input stop gets 21 codes instead of 1. Whether a real sensor/ISP delivers EC input above 4096 is unknown; no physical camera."
 evidence = ["doc:external-slog3-ext-retail-200/README.md"]
+
+[[claim]]
+id = "C31"
+entities = ["mod.loader-v2"]
+status = "verified-offline"
+text = "The mlv2 a7c target called setTextDirect and setMode at viewUnified2.so +0x181c44 and +0x188b3c, 0x40 below their PLT entries (+0x181c84, +0x188b7c) in the pinned ILCE-7C 2.00 file: the old offsets are 8 bytes inside the entries of WidgetBase::setAnimate and ACT_LabelCaptureTime::cast, and the repository's own a7c_layout.verify() rejects them on that file. mlv2.h and a7c_layout.py now use the PLT entries, and verify() also checks the imported symbol. Corrects E9203 section 2; not run on an ILCE-7C or in qemu-a7c."
+evidence = ["E2766", "E9203"]
