@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 4322,
+    "unmapped": 4321,
     "located": 141,
-    "decompiled": 17832,
-    "spec_ready": 34487,
+    "decompiled": 17830,
+    "spec_ready": 34490,
     "entry_points": []
   },
   "notes": [
@@ -5753,6 +5753,7 @@
     "E2381: S9R exposure-factor helper 0x63b9bd88 advances from DECOMPILED to SPEC_READY for its local two-row coefficient calculation, with 94,074 complete returns per stock extraction.",
     "E2382: The S9R ExtInfo lookup at 0x63b9bd48 advances from DECOMPILED to SPEC_READY. Stock replay verifies 41 inclusive thresholds and the mode-two override across 744 complete returns on each extraction.",
     "E2383: Two S9R entries advance from UNMAPPED to SPEC_READY. Color-grid publisher 0x63d91ffc completes 2,048 returns and matrix copy 0x63d9209a (entry 0x63d92094) completes 608 returns per stock extraction.",
-    "E2385: S9R keys 0x63d920d2 (signed matrix widening) and 0x63d922cc (coefficient staging) advance from UNMAPPED to SPEC_READY. Each stock extraction verifies 265 and 262 whole returns respectively."
+    "E2385: S9R keys 0x63d920d2 (signed matrix widening) and 0x63d922cc (coefficient staging) advance from UNMAPPED to SPEC_READY. Each stock extraction verifies 265 and 262 whole returns respectively.",
+    "E2386: Calibration line builder 0x63d91538 advances from UNMAPPED to SPEC_READY. Predicate 0x63ae28e4 (native entry 0x63ae28e0) and selector 0x63d9158a advance from DECOMPILED to SPEC_READY. Stock replay covers 768 line returns, 6,984 predicate returns and 873 selector returns per extraction."
   ]
 }

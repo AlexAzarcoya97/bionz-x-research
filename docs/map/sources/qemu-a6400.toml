@@ -810,6 +810,7 @@ records = [
   "E2383",
   "E2384",
   "E2385",
+  "E2386",
   "E1974",
 ]
 
@@ -5981,3 +5982,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Stock color helpers sign-extend nine matrix halfwords and stage six unsigned calibration coefficients plus one zero. Replay verifies the ordered stores and original returns in 527 cases per extraction."
 evidence = ["E2385"]
+
+[[claim]]
+id = "C616"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three original color-calibration routines derive fixed-point lines, test points inside half-open rectangles with strict line boundaries, and choose among eight presets. Stock replay covers all 256 preset admission masks and both signs of wrapped division operands."
+evidence = ["E2386"]
