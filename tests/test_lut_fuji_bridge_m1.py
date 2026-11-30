@@ -81,6 +81,12 @@ class TestFujiDetection(unittest.TestCase):
         cube = parse_cube(text.replace("LUT_3D_SIZE 2", "LUT_3D_INPUT_RANGE 0.1 0.9\nLUT_3D_SIZE 2"))
         with self.assertRaises(af.FujiSpaceError):
             af.detect_fuji_space(cube, text)
+        # The override settles the space, never the structural domain.
+        with self.assertRaises(af.FujiSpaceError):
+            af.detect_fuji_space(cube, text, override="flog2-rec2020")
+        # Same guard when bridge_cube receives an explicit source.
+        with self.assertRaises(af.FujiSpaceError):
+            af.bridge_cube(cube, source=af.FUJI_SPACES["flog2-rec2020"])
         with self.assertRaises(af.FujiSpaceError):
             af.detect_fuji_space(parse_cube(text), text, override="slog3")
 
@@ -88,15 +94,61 @@ class TestFujiDetection(unittest.TestCase):
 @unittest.skipIf(np is None, "numpy required for the Fujifilm bridge")
 class TestGamutAndBridge(unittest.TestCase):
     def test_documented_composed_matrix_is_used_for_f_gamut_c(self):
+        # Independent known answers: the dossier-02 S-Gamut3.Cine -> F-Gamut C
+        # composition and its hand-inverted reverse.  These numerals are typed
+        # here instead of being derived from the constant under test.
+        inverse = np.array([
+            [1.344213, -0.40637648, 0.06216313],
+            [-0.05715153, 1.14308884, -0.08593625],
+            [-0.02640644, -0.08436676, 1.11077423],
+        ])
         np.testing.assert_allclose(
-            af.gamut_matrix("F-Gamut C", "S-Gamut3.Cine"), af.SGAMUT3CINE_TO_FGAMUTC,
+            af.gamut_matrix("S-Gamut3.Cine", "F-Gamut C"), af.SGAMUT3CINE_TO_FGAMUTC,
             atol=1e-9)
         np.testing.assert_allclose(
-            af.gamut_matrix("S-Gamut3.Cine", "F-Gamut C"),
-            np.linalg.inv(af.SGAMUT3CINE_TO_FGAMUTC), atol=1e-9)
+            af.gamut_matrix("F-Gamut C", "S-Gamut3.Cine"), inverse, atol=5e-7)
+        # PP9 = S-Gamut3.Cine -> S-Gamut3 (primaries) composed with inv(C).
+        np.testing.assert_allclose(
+            af.gamut_matrix("F-Gamut C", "S-Gamut3"),
+            np.array([[1.14142776, -0.16055991, 0.01913201],
+                      [-0.09065934, 1.23290128, -0.14224085],
+                      [-0.05519815, -0.11217026, 1.16736947]]),
+            atol=5e-7)
         np.testing.assert_allclose(
             af.aces_matrix("F-Gamut C") @ np.linalg.inv(af.AP0_TO_FGAMUTC),
             np.eye(3), atol=1e-12)
+
+    def test_chromatic_known_answers_after_direction_fix(self):
+        # Hand trace for F-Log2 C pure red (reviewer-decided direction):
+        # code (0.56821937, 0.092864, 0.092864) decodes to (1, 0, 0).
+        # red @ inv(C).T, with C = SGAMUT3CINE_TO_FGAMUTC, is
+        #   (1.344213, -0.05715153, -0.02640644).
+        # S-Log3-encode each channel (negative stays below the code-0 cut)
+        # then clip the code to 0..1: (0.62858463, 0, 0).
+        # The inverted use of C.T would give (0.56516196, 0.26081882,
+        # 0.20903612), a desaturated red, which is exactly the bug fixed here.
+        space = af.FUJI_SPACES["flog2c-fgamutc"]
+        red = space.encode(np.array([1.0, 0.0, 0.0]))
+        np.testing.assert_allclose(red, [0.56821937, 0.092864, 0.092864], atol=1e-7)
+        pp8 = af.FujiBridge(space, "S-Gamut3.Cine").fuji_to_slog3(red)
+        np.testing.assert_allclose(pp8, [0.62858463, 0.0, 0.0], atol=5e-7)
+        self.assertLess(float(pp8[1:].max()), 1e-9)
+
+        # Hand trace for F-Log2 C pure blue:
+        # code (0.092864, 0.092864, 0.56821937) -> (0, 0, 1).
+        # blue @ inv(C).T = (0.06216313, -0.08593625, 1.11077423);
+        # S-Log3 codes = (0.30308446, 0, 0.60758057).
+        blue = space.encode(np.array([0.0, 0.0, 1.0]))
+        np.testing.assert_allclose(
+            af.FujiBridge(space, "S-Gamut3.Cine").fuji_to_slog3(blue),
+            [0.30308446, 0.0, 0.60758057], atol=5e-7)
+
+        # PP9 (S-Gamut3) uses the same inverse composed with S-Cine -> S-Gamut3.
+        # red @ (S-Cine->S3 @ inv(C)).T = (1.14142776, -0.09065934, -0.05519815)
+        # -> S-Log3 (0.61057608, 0, 0).
+        np.testing.assert_allclose(
+            af.FujiBridge(space, "S-Gamut3").fuji_to_slog3(red),
+            [0.61057608, 0.0, 0.0], atol=5e-7)
 
     def test_primaries_route_for_rec2020_and_identity_pairs(self):
         expected = np.linalg.inv(rgb_to_xyz_matrix("S-Gamut3.Cine")) @ rgb_to_xyz_matrix("Rec.2020")
@@ -179,12 +231,48 @@ class TestPairedStockSolver(unittest.TestCase):
         neutral = np.stack([np.linspace(0.05, 0.95, 11)] * 3, -1)
         np.testing.assert_allclose(solve.render(neutral), neutral, atol=2e-4)
 
-    def test_solver_is_scene_referred_and_never_applies_cam_to_srgb(self):
+    def test_white_black_and_mixed_corners_are_pinned(self):
+        rng = np.random.default_rng(11)
+        src = np.vstack([
+            rng.random((800, 3)),
+            [[0.0, 0.0, 0.0], [1.0, 1.0, 1.0], [0.3, 0.3, 0.3], [0.7, 0.7, 0.7]],
+        ])
+        truth = np.array([[1.05, -0.03, -0.02], [-0.02, 1.02, 0.0], [0.01, -0.05, 1.04]])
+        truth /= truth.sum(axis=1)[:, None]
+        # A red-only high-luma residual would tint the unpinned white corner.
+        dst = src @ truth.T + np.array([0.05, 0.0, 0.0]) * src[:, :1] ** 2
+        solve = lb.solve_paired_stock_to_fuji(src, dst)
+        neutral = np.array([[0.0] * 3, [0.3] * 3, [0.7] * 3, [1.0] * 3])
+        np.testing.assert_allclose(solve.render(neutral), neutral, atol=1e-9)
+        held_out = np.array([[0.3, 0.7, 0.7]])
+        expected = held_out @ truth.T + np.array([0.05, 0.0, 0.0]) * held_out[:, :1] ** 2
+        np.testing.assert_allclose(solve.render(held_out), expected, atol=0.02)
+
+    def test_q10_matrix_validation_rejects_bad_shapes_finite_and_range(self):
+        with self.assertRaises(ValueError):
+            lb._row_sum_q10(np.eye(2))
+        bad = np.eye(3)
+        bad[0, 0] = np.nan
+        with self.assertRaises(ValueError):
+            lb._row_sum_q10(bad)
+        with self.assertRaises(ValueError):
+            lb._row_sum_q10(np.array([[1.0, 40.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]))
+        with self.assertRaises(ValueError):
+            lb._row_sum_q10(np.array([[1.0, -40.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]))
+        q10 = lb._row_sum_q10(np.array([[1.05, -0.03, -0.02],
+                                        [-0.02, 1.02, 0.0],
+                                        [0.01, -0.05, 1.04]]))
+        self.assertTrue(any(v < 0 for v in q10))
+
+    def test_solver_is_scene_referred_and_relative_matrix_is_an_interface(self):
         for fn in (lb.solve_paired_stock_to_fuji, lb._fit_forward_matrix, lb._pin_neutral_axis):
             self.assertNotIn("cam_to_srgb(", inspect.getsource(fn))
         wrapped = lb.RelativeStillMatrix(tuple([1024, 0, 0, 0, 1024, 0, 0, 0, 1024]))
         self.assertIn("E0682", wrapped.provenance)
         self.assertEqual(len(wrapped.q10), 9)
+        self.assertIn("interface", lb.RelativeStillMatrix.__doc__.lower())
+        self.assertIn("no production caller", lb.RelativeStillMatrix.__doc__.lower())
+        self.assertIn("no production still-chain caller", lb.PAIRED_E0682_RULE)
 
     def test_end_to_end_fuji_cube_fit_reports_the_bridge(self):
         text = _fuji_text("F-Log2 C to CLASSIC CHROME", "F-GamutC to ITU-R BT.709")

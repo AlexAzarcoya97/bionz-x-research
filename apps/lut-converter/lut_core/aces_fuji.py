@@ -202,18 +202,25 @@ def _primary_matrix(src: str, dst: str) -> np.ndarray:
 def gamut_matrix(src: str, dst: str) -> np.ndarray:
     """Row-vector linear RGB matrix (``dst = src @ m.T``).
 
-    F-Gamut C pairs use the documented V-Log-Alchemy/AP0 composition; all
-    Rec.2020 pairs use SMPTE RP 177 primaries at D65 (dossier 02).
+    The F-Gamut C <-> S-Gamut3.Cine pair is the dossier-02 AP0 composition
+    (official Sony S-Gamut3.Cine -> AP0 composed with V-Log-Alchemy's
+    AP0 -> F-Gamut C).  ``SGAMUT3CINE_TO_FGAMUTC`` is that composition in the
+    S-Gamut3.Cine -> F-Gamut C direction, so the reverse direction is its
+    inverse.  Do not use the competing direct D65 primary route as a check:
+    it differs from the inverse by max |delta| = 0.2176, i.e. the two are not
+    cross-validating.  Dossier 02 is authoritative for this pair and routes
+    Rec.2020 through SMPTE RP 177 primaries, which is the only place
+    ``_primary_matrix`` applies here.
     """
     if src == dst:
         return np.eye(3)
-    if (src, dst) == ("F-Gamut C", "S-Gamut3.Cine"):
-        return SGAMUT3CINE_TO_FGAMUTC.copy()
     if (src, dst) == ("S-Gamut3.Cine", "F-Gamut C"):
+        return SGAMUT3CINE_TO_FGAMUTC.copy()
+    if (src, dst) == ("F-Gamut C", "S-Gamut3.Cine"):
         return np.linalg.inv(SGAMUT3CINE_TO_FGAMUTC)
     if (src, dst) == ("F-Gamut C", "S-Gamut3"):
         cine_to_std = _primary_matrix("S-Gamut3.Cine", "S-Gamut3")
-        return cine_to_std @ SGAMUT3CINE_TO_FGAMUTC
+        return cine_to_std @ np.linalg.inv(SGAMUT3CINE_TO_FGAMUTC)
     if (src, dst) == ("S-Gamut3", "F-Gamut C"):
         return np.linalg.inv(gamut_matrix("F-Gamut C", "S-Gamut3"))
     for name in (src, dst):
@@ -310,6 +317,14 @@ def _space_from_tokens(gamma: str, gamut: str) -> str:
     return "flog2c-fgamutc" if primaries == "F-Gamut C" else "flog2-rec2020"
 
 
+def validate_cube_domain(cube: Cube) -> None:
+    """Structural 0..1 domain check; independent of space detection."""
+    if not (np.allclose(cube.domain_min, 0.0) and np.allclose(cube.domain_max, 1.0)):
+        raise FujiSpaceError(
+            "Fujifilm log LUTs use a 0..1 code domain; "
+            f"got {cube.domain_min.tolist()}..{cube.domain_max.tolist()}")
+
+
 def _is_identity(cube: Cube, atol: float = 1e-6) -> bool:
     ax = np.linspace(0.0, 1.0, cube.size)
     u = np.stack(np.meshgrid(ax, ax, ax, indexing="ij"), -1).reshape(-1, 3)
@@ -322,18 +337,18 @@ def detect_fuji_space(cube: Cube, text: str | None = None,
 
     Evidence order: an explicit override, then ``#Gamma:`` + ``#Gamut:`` header
     comments, then a TITLE that names both.  Ambiguity is an error.
+
+    The structural 0..1 domain guard runs before the override: an override may
+    settle which Fujifilm space a file is, but it cannot make a non-unit domain
+    valid.
     """
+    validate_cube_domain(cube)
     if override:
         key = override.lower()
         if key not in FUJI_SPACES:
             raise FujiSpaceError(
                 f"unknown Fujifilm space {override!r}; choose from {sorted(FUJI_SPACES)}")
         return FUJI_SPACES[key]
-
-    if not (np.allclose(cube.domain_min, 0.0) and np.allclose(cube.domain_max, 1.0)):
-        raise FujiSpaceError(
-            "Fujifilm log LUTs use a 0..1 code domain; "
-            f"got {cube.domain_min.tolist()}..{cube.domain_max.tolist()}")
 
     maker = False
     gamma = None
@@ -503,7 +518,12 @@ class BridgedCube:
 def bridge_cube(cube: Cube, target: str = "S-Gamut3.Cine", ev: float = 0.0,
                 source: FujiLogSpace | None = None, kelvin_body: str | None = None,
                 text: str | None = None) -> BridgedCube:
-    """Re-base a Fujifilm-input ``.cube`` onto a Sony S-Log3 input domain."""
+    """Re-base a Fujifilm-input ``.cube`` onto a Sony S-Log3 input domain.
+
+    An explicit ``source`` bypasses metadata detection by design, but never the
+    structural 0..1 domain guard.
+    """
+    validate_cube_domain(cube)
     space = source or detect_fuji_space(cube, text)
     bridge = FujiBridge(space, target, ev, kelvin_body)
     ax = np.linspace(0.0, 1.0, cube.size)

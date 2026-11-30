@@ -41,6 +41,14 @@ evidenced in this repository. The matrices come from
 and the Apache-2.0 `V-Log-Alchemy` DCTL; a matrix the repository does not
 evidence (AP0 <-> Rec.2020) raises instead of being invented.
 
+The S-Gamut3.Cine <-> F-Gamut C pair uses the dossier-02 AP0 composition in the
+documented S-Gamut3.Cine -> F-Gamut C direction and its inverse for F-Gamut C ->
+S-Gamut3.Cine (PP8); PP9 = S-Gamut3 applies the same inverse after the
+S-Gamut3.Cine -> S-Gamut3 primaries. This AP0 composition is authoritative: the
+competing direct D65 primary route differs by up to 0.2176, so the two are not
+cross-validating. Rec.2020 sources use the SMPTE RP 177 primary route exactly
+where dossier 02 calls for it.
+
 The GUI buttons **ARRI Wide Gamut** and **ARRI Rec.709** use the built-in models. No external LUT
 is required. `--classic-cube` still accepts the official 33-point Classic file when you want that
 file, instead of the built-in Rec.709 model, as the fitting target. Its SHA-256 is
