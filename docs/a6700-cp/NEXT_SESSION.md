@@ -9,7 +9,7 @@ technical contracts are indexed in [`README.md`](README.md).
 | Item | Value |
 | --- | --- |
 | Branch | `feat/a6700-cp-sim-e9229` |
-| Commit | `77984a37` (PR [#798](https://github.com/ivica00/bionz-x-research/pull/798)) |
+| Commit | work `77984a37` + this handoff commit (PR [#798](https://github.com/ivica00/bionz-x-research/pull/798) head) |
 | Base | `origin/main` `f7ca7607` (rebased; the E9217 commit is included) |
 | Full suite | **3547 tests OK, 411 skipped** (`~/qemu-a6700-build/venv/bin/python -m unittest discover -s tests -q`) |
 | QEMU snapshots | `artifacts/a6700-boot/qemu-snapshots/` (`f435bee3…` E9227, `6193ca73…` E9228, `a5902a17…` E9226, `b0acf69a…` E9229) |
