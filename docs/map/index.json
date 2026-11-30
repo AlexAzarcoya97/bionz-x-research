@@ -1409,7 +1409,8 @@
         "C481",
         "C482",
         "C486",
-        "C5003"
+        "C5003",
+        "C5006"
       ],
       "inactive_claims": []
     },
@@ -1430,7 +1431,8 @@
         "C09",
         "C10",
         "C17",
-        "C5003"
+        "C5003",
+        "C5006"
       ],
       "inactive_claims": []
     },
@@ -3138,7 +3140,8 @@
         "C6009",
         "C7531",
         "C7932",
-        "C7933"
+        "C7933",
+        "C4009"
       ],
       "inactive_claims": [
         "R06",
@@ -13450,6 +13453,13 @@
       },
       {
         "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4009",
+        "file": "0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
         "kind": "frontier",
         "id": "F01",
         "file": "0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md"
@@ -14605,6 +14615,15 @@
         "kind": "claim",
         "id": "C89",
         "file": "1824-avcam-region-scale-halfwords.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E1825": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4009",
+        "file": "1825-avcam-genlock-console-and-senser-packet.md",
         "status": "verified-offline"
       }
     ],
@@ -22741,6 +22760,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2830": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5006",
+        "file": "2830-avcam-2d-sfryc-record-builder.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -22998,6 +23026,13 @@
         "id": "C4007",
         "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4009",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E4007": [
@@ -23005,6 +23040,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4007",
+        "file": "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4009",
         "file": "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md",
         "status": "verified-offline"
       }
@@ -23015,6 +23057,15 @@
         "kind": "claim",
         "id": "C4008",
         "file": "4008-avcam-s1c-dmm-linked-tags-and-function-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4009": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4009",
+        "file": "4009-avcam-s2b-sens-spec-ready-idt-and-linked-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -23052,6 +23103,13 @@
         "id": "C5003",
         "file": "5003-avcam-s2d-craw2-rcraw-prc-mmio-and-codec-tags.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5006",
+        "file": "5003-avcam-s2d-craw2-rcraw-prc-mmio-and-codec-tags.md",
+        "status": "verified-offline"
       }
     ],
     "E5004": [
@@ -23069,6 +23127,15 @@
         "kind": "claim",
         "id": "C5005",
         "file": "5005-avcam-s2c-seven-binary-adj-ccnr-cmp-fill-and-minna-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5006": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5006",
+        "file": "5006-avcam-s2d-seven-binary-ratecontrol-rcvmpr-seg-and-sfryc-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -30038,6 +30105,9 @@
     "4008-avcam-s1c-dmm-linked-tags-and-function-contracts.md": [
       "qemu-a6400"
     ],
+    "4009-avcam-s2b-sens-spec-ready-idt-and-linked-contracts.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -30054,6 +30124,9 @@
       "imaging-pipeline"
     ],
     "5005-avcam-s2c-seven-binary-adj-ccnr-cmp-fill-and-minna-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "5006-avcam-s2d-seven-binary-ratecontrol-rcvmpr-seg-and-sfryc-contracts.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [

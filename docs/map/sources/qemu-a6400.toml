@@ -5833,6 +5833,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The 6-binary linked Unicorn S9R tag consumer engine (tools/research/avcam_s9r_tag_specs.py, docs/avcam-map/s9r-tag-contracts.jsonl) resolves 1,981 string load sites across 590 consumer functions and promotes 140 Shard 9R tags: 13 LOCATED -> SPEC_READY (CUT, CdDummyAvCtrlMemoryManager, Data, DstId, STATECAC_I, STATE_DUMMY, cb, ddl_jpeg_tanz_encode, ddl_jpeg_tanz_ready, guard, i, icon, usec), 5 DECOMPILED -> SPEC_READY (SET_DIAG_MODE, ZDL, area, fps, sakuhinka), and 122 LOCATED -> DECOMPILED (stub_hits == [])."
 evidence = ["E7033", "E7027"]
+
+[[claim]]
 id = "C4009"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"

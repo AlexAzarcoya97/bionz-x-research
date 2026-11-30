@@ -35,7 +35,7 @@ More mods, formats and per-build notes: [mods/README.md](mods/README.md).
 | `ZV-E10` | Touch menu by direct RAM injection verified on camera; Mod Loader untested |
 | `ILCE-7C` | Experimental `sony-a7c` QEMU machine and `mlv2 --target a7c` port ([E9203](docs/evidence/9203-ilce-7c-qemu-and-mlv2-port.md), [E9204](docs/evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md)) |
 | `ILCE-6600` · `ILCE-7M3` · `ILCE-7RM4A` | Reference profiles: symbols and USB IDs mapped offline, waiting for testers |
-| `ILCE-6700` (BIONZ XR) | Research only: the AP machine boots the camera-derived kernel through userspace and the first GPE draw; the standalone CP scaffold now runs the real AArch64 EL3 loader, all four cores, the unit-config/registry path and the full `tsk_init` sequence, and the AP-CP link publishes, acks and completes a bank-B pull. Details: [CP reports](docs/a6700-cp/README.md), [qemu-a6700 map](docs/map/qemu-a6700.md), [E9229](docs/evidence/9229-a6700-link-harness-and-read-request.md). |
+| `ILCE-6700` (BIONZ XR) | Research only: the AP machine boots the camera-derived kernel through userspace and the first GPE draw; the standalone CP scaffold now runs the real AArch64 EL3 loader, all four cores, the unit-config/registry path and the full `tsk_init` sequence, and the AP-CP link publishes, acks and completes a bank-B pull. Details: [CP reports](docs/a6700-cp/README.md), [qemu-a6700 map](docs/map/qemu-a6700.md); the technical reports are numbered evidence E9230-E9244 ([E9244](docs/evidence/9244-a6700-cp-loader-exec.md)). |
 
 Another Sony body? See [Adding a BIONZ X camera](docs/ADDING_A_BIONZX_CAMERA.md).
 
@@ -89,7 +89,7 @@ python -m unittest discover -s tests -q
 
 The last recorded full offline suite had 3547 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=3f66c962d4af)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=3f299f72bec7)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 
