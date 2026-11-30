@@ -234,7 +234,7 @@ python3 loop/tools/avdis.py refs 0x63ea7a5b                                     
 ```
 
 Receipts: `extractor_gap.json`, `dbgcmd_ledger.json`, `g1..g4/facts.json`,
-`merge_ledger.py`.
+`g1..g4/verify.json`, `merge_ledger.py`.
 
 ## 10. Conclusion
 
