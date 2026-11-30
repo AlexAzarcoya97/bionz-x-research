@@ -7,9 +7,10 @@ reference carries a class:
 
 - A: proven in the firmware or on the camera (e.g. the ES ring av-cam allocates).
 - B: external standard, not a hardware capacity (H.264 Annex A levels, SD speed classes).
-- C: estimate (e.g. the largest load a stock row requests, read as a capacity).
+- C: estimate (e.g. 978,222 macroblocks/s, the stock 1080p119.88 request, as a reference point).
+- operator: a reference value set on the command line (CODEC_REF_*), not a standard.
 
-Classes B and C are report-only: an ``exceeds`` flag is a measurement, never a verdict
+Classes B, C and operator are report-only: an ``exceeds`` flag is a measurement, never a verdict
 that the camera would fail.
 
   python -m tools.research.qemu_codec_report REPORT.jsonl [--clip C0001.MP4] [--json]
