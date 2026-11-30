@@ -1,8 +1,9 @@
 """CAM_INIT Backup overlay: a derived CP config-blob input (E9297 option A, E9300).
 
-The stock ``Backup.bin`` is never written. ``make`` copies it and changes exactly the eight
-payload bytes of BK4 map-A item ``0x00FA006C`` (module ``0xFA``, item ``0x6C``, type 8) from
-the all-ones sentinel to ``0x5_00000000``. Window 0 of the CP window table at ``0x00CD0960``
+No measured Backup is ever written. ``make`` copies a measured base (mapB by default, the
+E9218 patched file every CP run uses; or the stock file) and changes exactly the eight payload
+bytes of BK4 map-A item ``0x00FA006C`` (module ``0xFA``, item ``0x6C``, type 8) from the
+all-ones sentinel to ``0x5_00000000``. Window 0 of the CP window table at ``0x00CD0960``
 translates that value to ``0x80000000``, which the QEMU model maps as RAM (``cp.memcfg3``).
 
 ``check`` is the static half of the acceptance: it reports whether the item's payload falls
@@ -24,12 +25,20 @@ from pathlib import Path
 from project_paths import PROJECT_ROOT
 
 STOCK_BACKUP = PROJECT_ROOT / "artifacts" / "a6700-boot" / "run" / "fat" / "Backup.bin"
+MAPB_BACKUP = (PROJECT_ROOT / "artifacts" / "a6700-boot" / "analysis" / "cp-preload-smoke"
+               / "Backup-mapB.bin")
 CP_IMAGE = PROJECT_ROOT / "artifacts" / "a6700-boot" / "cp-fw" / "cpapp-b.bin"
 DEFAULT_OUT = (PROJECT_ROOT / "artifacts" / "a6700-boot" / "analysis" / "caminit-overlay"
-               / "Backup-caminit-overlay.bin")
+               / "Backup-caminit-overlay-mapB.bin")
 
 # [O] E9297 section 1: identities of the inputs the static check was measured on.
 STOCK_SHA256 = "63a1f044ff435c8cf8401233ec93828c19fd846676ec833b1a4c3215f8a25823"
+# [O] E9218 section 1: mapB = stock with 8 bytes at file 0x70364 changed from {0x110C4000, 4}
+# to {0x09A08E00, 8}. Every CP run since E9218 uses mapB, and CAM_INIT is reached only with it
+# (E9300 section 3): the stock base aborts earlier in INIT1.
+MAPB_SHA256 = "dd90714328fc9eccadf10567c4fefef4a472c1de1774d79e5121a4b287de123e"
+# Measured bases accepted by `make`; the label is recorded in the output.
+BASE_BACKUPS = {STOCK_SHA256: "stock", MAPB_SHA256: "mapB (E9218)"}
 CP_SHA256 = "61b7fe5c0ce227ea865d799b81fe77ae359b7c5dcd39d13c9c2241d9cad23559"
 STOCK_SIZE = 2351065
 
@@ -143,8 +152,8 @@ def verify_overlay_pin(path: Path | str | None, sha: str | None,
     p = Path(path).resolve()
     if "," in str(p) or ";" in str(p):
         raise SystemExit(f"--cp-backup-overlay path must not contain ',' or ';': {p}")
-    if p == stock.resolve():
-        raise SystemExit("--cp-backup-overlay must not be the stock Backup.bin")
+    if p in (stock.resolve(), MAPB_BACKUP.resolve()):
+        raise SystemExit("--cp-backup-overlay must not be a measured Backup (stock or mapB)")
     if not p.is_file():
         raise SystemExit(f"--cp-backup-overlay not found: {p}")
     actual = sha256(p.read_bytes())
@@ -154,19 +163,21 @@ def verify_overlay_pin(path: Path | str | None, sha: str | None,
 
 
 def _cmd_make(args: argparse.Namespace) -> int:
-    stock_path, out = Path(args.stock).resolve(), Path(args.out).resolve()
-    if out == stock_path:
-        raise SystemExit("refusing to write the overlay over the stock Backup")
+    base_path, out = Path(args.base).resolve(), Path(args.out).resolve()
+    if out == base_path or out in (STOCK_BACKUP.resolve(), MAPB_BACKUP.resolve()):
+        raise SystemExit("refusing to write the overlay over a measured Backup")
     if out.exists():
         raise SystemExit(f"{out} exists; refusing to overwrite")
-    stock = stock_path.read_bytes()
-    if sha256(stock) != STOCK_SHA256:
-        raise SystemExit(f"stock sha256 is not the measured {STOCK_SHA256}; refusing")
-    overlay, info = make_overlay(stock)
+    base = base_path.read_bytes()
+    label = BASE_BACKUPS.get(sha256(base))
+    if label is None:
+        raise SystemExit(f"base sha256 {sha256(base)} is not a measured Backup "
+                         f"({', '.join(BASE_BACKUPS)}); refusing")
+    overlay, info = make_overlay(base)
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "xb") as f:  # exclusive create
         f.write(overlay)
-    print(f"stock   sha256 {sha256(stock)}  {stock_path}")
+    print(f"base    sha256 {sha256(base)}  {label}  {base_path}")
     print(f"overlay sha256 {sha256(overlay)}  {out}")
     print(f"changed offset 0x{info['changed_offset']:x} length {info['changed_length']} "
           f"(record {info['record_bytes']} type {info['type']}): "
@@ -193,8 +204,9 @@ def _cmd_check(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    m = sub.add_parser("make", help="write the overlay (new file, never the stock)")
-    m.add_argument("--stock", default=str(STOCK_BACKUP))
+    m = sub.add_parser("make", help="write the overlay (new file, never a measured Backup)")
+    m.add_argument("--base", default=str(MAPB_BACKUP),
+                   help="measured Backup to derive from (stock or mapB; default mapB)")
     m.add_argument("--out", default=str(DEFAULT_OUT))
     m.set_defaults(func=_cmd_make)
     c = sub.add_parser("check", help="static window check of item 0xFA/0x6C")
