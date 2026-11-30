@@ -268,6 +268,7 @@ records = [
   "E3008",
   "E3010",
   "E3011",
+  "E3012",
   "E3006:vef-abt",
   "E3006:vef-consumers",
   "E3007",
@@ -1964,6 +1965,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, S9R tag `d` was promoted LOCATED -> DECOMPILED: a raw Thumb decode of every indexed function finds 65 LDR+ADD(PC) sites over 59 of the 64 indexed [d] strings in 24 functions (index string_ref records only 34 sites/32 strings; 31 sites are 2-mod-4 ADDs); every site's pool word plus the same-register ADD rd,pc reproduces the string VA and the following branch is BL 0x63d6c784 (variadic logger wrapper to 0x639e2b60, r1=0x57). Consumers: start_param dump 0x6364BB7C; set_pcm_buffer 0x636509D4/0x6366A746; audio_start_param 0x63650CA4/0x6366A4C4; SET_LPCM 0x636510FC; pause 0x6365134C/0x6366B52C; pcm_rptr 0x63651AB4; release/RESUME_DECODE 0x63651B80; BUFF_INFO 0x63654204 and output_audio::add_audio_frame 0x6366A8DE; a_latency 0x63658778/0x6367B434; AudioInfo 0x6365B894; yc 0x6365C580; decoder params 0x6365FDE4; stop 0x6366AA88; set_video_pts_info 0x6366AF90; discard 0x6366BE04; release 0x6366C06C; history 0x6366C58C; get_front_picture_pts 0x636731AC; pts/yc_create_start_time 0x636741AC. Five BGM-discard strings 0x63EBE446/0x63EBE47F/0x63EBE490/0x63EBE4C5/0x63EBE504 have zero static references (0 aligned words, 0 text-scan targets) and stay documented, not counted. Four workers and four independent verifiers re-derived every site from raw bytes."
 evidence = ["E3011", "E7033"]
+id = "C3012"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S9R tag ERR was promoted LOCATED -> DECOMPILED: a raw even-halfword Thumb census over [0x635c6000,0x63de6000) finds 202 LDR/LDR.W + ADD(PC) sites over 190 of the 191 indexed [ERR] strings in 135 functions (0x635e7800..0x63a9fa70); the index string_ref records only 96 base sites over 93 strings. Every accepted site's pool word plus the same-register ADD rd,pc reproduces the string VA (0 rejects; index row 0x635ea870 is a literal-pool false positive). Next direct branch after the string ADD: 178 to the no-op sink 0x63c26e94, 18 to 0x6363e408, 3 to 0x63a93b68, 2 via the [d] variadic wrapper 0x63d6c784 (0x63682e3a), 1 to 0x63a0f888. Prefix families: [ADF] 71, [SFRS] 71, [CDiag CdCtrlCore] 11, [ERR] 9, [SFR] 9, [TCUB] 4, [SFRA] 4, other CDiag/CODEC/SYSV/VEF/ABB 9. Heaviest consumers: ADF error paths 0x6363b058/0x6363b3a0/0x6363b3e8 (10 sites in 0x6363b3e8) and SFRS SuperStableMovie/EffectMovieRec/MotionShotVideo helpers 0x63a99812/0x63a9aac6 (7 each), 0x63a8edf2/0x63a8f26e/0x63a93b4c/0x63a97bbc/0x63a98d5e/0x63a99ed6 (4 each). One string 0x63efc720 [VEF][ERR] VefVfxEffectDrvAccessor::Exec err %d has zero static references (0 aligned/unaligned words, 0 PIC sites, 0 index rows) and stays documented, not counted. Four workers and four independent verifiers re-derived every site from raw bytes."
+evidence = ["E3012", "E1921", "E3007", "E3008"]
 
 [[claim]]
 id = "C131"
