@@ -3156,7 +3156,8 @@
         "C6010",
         "C4010",
         "C6011",
-        "C7935"
+        "C7935",
+        "C7936"
       ],
       "inactive_claims": [
         "R06",
@@ -23704,6 +23705,13 @@
         "id": "C6011",
         "file": "6011-avcam-9r-s4-band-setting-and-depthmap-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7936",
+        "file": "6011-avcam-9r-s4-band-setting-and-depthmap-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E7000": [
@@ -24384,6 +24392,22 @@
         "kind": "claim",
         "id": "C7935",
         "file": "7035-avcam-linked-scale-engine-v4-decompiled-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7936",
+        "file": "7035-avcam-linked-scale-engine-v4-decompiled-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7036": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7936",
+        "file": "7036-avcam-linked-scale-engine-v5-and-s9r-sync.md",
         "status": "verified-offline"
       }
     ],
@@ -30701,6 +30725,9 @@
       "qemu-a6400"
     ],
     "7035-avcam-linked-scale-engine-v4-decompiled-contracts.md": [
+      "qemu-a6400"
+    ],
+    "7036-avcam-linked-scale-engine-v5-and-s9r-sync.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

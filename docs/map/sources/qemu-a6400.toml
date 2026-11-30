@@ -319,6 +319,7 @@ records = [
   "E7033",
   "E7034",
   "E7035",
+  "E7036",
   "E1888",
   "E1889",
   "E1890",
@@ -5917,3 +5918,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v4 DECOMPILED ledgers (docs/avcam-map/linked-v4-decompiled-functions-1..4.jsonl) promote 6,809 disjoint shard-9R functions (0x635c8480..0x63dca648) from UNMAPPED to DECOMPILED with complete local CFG, stack-frame, register/field, and direct-callee decode plus 93,131 / 492,671 instructions executed across 9,416 clean 6-binary linked Unicorn runs (8,539 combined Linked v4 rows verified with 0 diffs)."
 evidence = ["E7035", "E7034"]
+
+[[claim]]
+id = "C7936"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v5 (tools/research/avcam_linked_v5_specs.py: S9R-scoped manual-citation filtering, 128 KiB multi-frame thread_info stack, 4-level scratch + 3-pass iterative .bss singleton discovery, register-equality + LiroSeq trace-flag + 2-variable frontier seed mutations, stub_hits == []) promotes 655 UNMAPPED -> SPEC_READY (linked-v5-functions-1.jsonl), upgrades 730 DECOMPILED -> SPEC_READY (linked-v5-upgrades-1.jsonl), and promotes 938 UNMAPPED -> DECOMPILED (linked-v5-decompiled-functions-1.jsonl) with 0 verification diffs across 2,323 rows and 0 overlap with #840, while reconciling the disjoint E6011 batch-21 merge delta (+387 SPEC_READY)."
+evidence = ["E7036", "E7035", "E6011"]
