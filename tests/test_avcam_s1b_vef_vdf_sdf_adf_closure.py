@@ -341,7 +341,7 @@ class OriginalFirmwareS1bVefVdfSdfAdfReplayTests(unittest.TestCase):
         assert hashlib.sha256(cls.preset).hexdigest() == DEFAULT_PRESET_SHA256
 
     def test_skip_cleanly_when_firmware_absent(self) -> None:
-        with patch("tests.test_avcam_s1b_vef_vdf_sdf_adf_closure._find_extracted_tar_root", return_value=None):
+        with patch(f"{__name__}._find_extracted_tar_root", return_value=None):
             with self.assertRaises(unittest.SkipTest):
                 if _find_extracted_tar_root() is None:
                     raise unittest.SkipTest("simulated offline CI")

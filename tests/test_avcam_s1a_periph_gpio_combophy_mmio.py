@@ -149,7 +149,7 @@ class OriginalFirmwareS1aMmioBatch1ReplayTests(unittest.TestCase):
         assert hashlib.sha256(cls.utimer).hexdigest() == UTIMER_KO_SHA256
 
     def test_skip_cleanly_when_firmware_absent(self) -> None:
-        with patch("tests.test_avcam_s1a_periph_gpio_combophy_mmio._find_extracted_tar_root", return_value=None):
+        with patch(f"{__name__}._find_extracted_tar_root", return_value=None):
             with self.assertRaises(unittest.SkipTest):
                 if _find_extracted_tar_root() is None:
                     raise unittest.SkipTest("simulated offline CI")

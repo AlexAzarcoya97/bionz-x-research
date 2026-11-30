@@ -235,7 +235,7 @@ class OriginalFirmwareS1bZeroUnmappedReplayTests(unittest.TestCase):
         cls.tar_root = tar_root
 
     def test_skip_cleanly_when_firmware_absent(self) -> None:
-        with patch("tests.test_avcam_s1b_zero_unmapped_closure._find_extracted_tar_root", return_value=None):
+        with patch(f"{__name__}._find_extracted_tar_root", return_value=None):
             with self.assertRaises(unittest.SkipTest):
                 if _find_extracted_tar_root() is None:
                     raise unittest.SkipTest("simulated offline CI")
