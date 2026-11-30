@@ -8,6 +8,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -93,6 +94,58 @@ class CardLedgerTest {
     }
 
     @Test
+    fun downloadAllIsNotUrgentAPhotoAskedOnItsOwnIsAndCancelDropsBoth() {
+        readCard(e(1), e(2), e(3))
+        ledger.request(cam, listOf("100MSDCF/DSC00001.ARW", "100MSDCF/DSC00002.ARW"), 10L, urgent = false)
+        ledger.request(cam, listOf("100MSDCF/DSC00002.ARW"), 20L, urgent = true)
+        val rows = ledger.rows(cam).associateBy { it.name }
+        assertFalse(rows.getValue("DSC00001.ARW").urgent)
+        assertTrue(rows.getValue("DSC00002.ARW").urgent)
+        // Asked again within "Download all files": still urgent.
+        ledger.request(cam, listOf("100MSDCF/DSC00002.ARW"), 30L, urgent = false)
+        assertTrue(ledger.rows(cam).first { it.name == "DSC00002.ARW" }.urgent)
+
+        ledger.setDownloaded(cam, rows.getValue("DSC00001.ARW"))
+        assertEquals(1, ledger.cancelRequests(cam))
+        val after = ledger.rows(cam).associateBy { it.name }
+        assertTrue("what came stays", after.getValue("DSC00001.ARW").downloaded)
+        assertEquals(0L, after.getValue("DSC00002.ARW").requestedMs)
+        assertFalse(after.getValue("DSC00002.ARW").urgent)
+    }
+
+    @Test
+    fun aLedgerOfTheFirstVersionGetsTheUrgentColumn() {
+        ledger.close()
+        context.deleteDatabase("bionz_card_ledger.db")
+        val path = context.getDatabasePath("bionz_card_ledger.db")
+        path.parentFile?.mkdirs()
+        android.database.sqlite.SQLiteDatabase.openOrCreateDatabase(path, null).use { db ->
+            db.execSQL(
+                "CREATE TABLE card_files (camera_id TEXT NOT NULL, folder TEXT NOT NULL, name TEXT NOT NULL, " +
+                    "size_bytes INTEGER NOT NULL, ext TEXT NOT NULL DEFAULT '', date INTEGER NOT NULL DEFAULT 0, " +
+                    "protected INTEGER NOT NULL DEFAULT -1, first_seen_ms INTEGER NOT NULL, " +
+                    "baseline INTEGER NOT NULL DEFAULT 0, on_card INTEGER NOT NULL DEFAULT 1, " +
+                    "preview INTEGER NOT NULL DEFAULT 0, downloaded INTEGER NOT NULL DEFAULT 0, " +
+                    "acked INTEGER NOT NULL DEFAULT 0, requested_ms INTEGER NOT NULL DEFAULT 0, " +
+                    "PRIMARY KEY (camera_id, folder, name, size_bytes))"
+            )
+            db.execSQL(
+                "CREATE TABLE card_cameras (camera_id TEXT PRIMARY KEY, first_contact_ms INTEGER NOT NULL, " +
+                    "baseline_done INTEGER NOT NULL DEFAULT 0)"
+            )
+            db.execSQL(
+                "INSERT INTO card_files (camera_id, folder, name, size_bytes, first_seen_ms, requested_ms) " +
+                    "VALUES ('$cam', '100MSDCF', 'DSC00001.ARW', 1000, 1, 5)"
+            )
+            db.version = 1
+        }
+        ledger = CardLedger(context)
+        val row = ledger.rows(cam).single()
+        assertEquals(5L, row.requestedMs)
+        assertFalse(row.urgent)
+    }
+
+    @Test
     fun requestsAreKeptUntilTheFileIsOnThePhone() {
         readCard(e(1), e(1, "JPG"), e(2))
         assertEquals(2, ledger.request(cam, listOf("100MSDCF/DSC00001.ARW", "100MSDCF/DSC00001.JPG"), 50L))
@@ -141,41 +194,41 @@ class CardPreviewCacheTest {
     private fun dir(): File = Files.createTempDirectory("previews").toFile()
 
     @Test
-    fun pastItsCapTheOldestPreviewsGoFirst() {
+    fun previewsAreKeptWithoutACapAndFoundByTheirKey() {
         val root = dir()
-        var cap = 2500L
-        val cache = CardPreviewCache(root) { cap }
-        cache.put("cam", "100MSDCF", "DSC00001.ARW", ByteArray(1000))
-        Thread.sleep(5)
-        cache.put("cam", "100MSDCF", "DSC00002.ARW", ByteArray(1000))
-        Thread.sleep(5)
-        val evicted = cache.put("cam", "100MSDCF", "DSC00003.ARW", ByteArray(1000))
-
-        assertEquals(listOf("DSC00001.ARW.jpg"), evicted.map { it.name })
-        assertFalse(cache.has("cam", "100MSDCF", "DSC00001.ARW"))
-        assertTrue(cache.has("cam", "100MSDCF", "DSC00003.ARW"))
-        assertEquals(2000L, cache.totalBytes())
-
-        // A smaller cap (Settings): trimmed at once, the newest always kept.
-        cap = 10L
-        cache.trim(cap)
-        assertTrue(cache.has("cam", "100MSDCF", "DSC00003.ARW"))
-        assertEquals(1000L, cache.totalBytes())
+        val cache = CardPreviewCache(root)
+        for (n in 1..5) cache.put("cam", "100MSDCF", "DSC0000$n.ARW", ByteArray(1_000_000))
+        assertTrue((1..5).all { cache.has("cam", "100MSDCF", "DSC0000$it.ARW") })
+        // The editor opens a card photo by "folder/name".
+        assertEquals(
+            cache.fileFor("cam", "100MSDCF", "DSC00003.ARW"),
+            cache.find("100MSDCF/DSC00003.ARW")
+        )
+        assertNull(cache.find("100MSDCF/DSC00009.ARW"))
+        assertNull(cache.find("DSC00003.ARW"))
     }
 
     @Test
-    fun theCacheIsKeptAcrossRestartsAndSizedFromDisk() {
+    fun aPreviewThatCannotBeWrittenIsAnErrorTheSyncSays() {
         val root = dir()
-        CardPreviewCache(root) { Long.MAX_VALUE }.put("cam", "100MSDCF", "DSC00001.ARW", ByteArray(700))
-        val again = CardPreviewCache(root) { Long.MAX_VALUE }
-        assertTrue(again.has("cam", "100MSDCF", "DSC00001.ARW"))
-        assertEquals(700L, again.totalBytes())
+        val cache = CardPreviewCache(root)
+        // A folder where the file should be: the write fails like a full phone.
+        cache.fileFor("cam", "100MSDCF", "DSC00001.ARW").let {
+            it.parentFile!!.mkdirs()
+            File(it.parentFile, ".${it.name}.partial").mkdirs()
+        }
+        try {
+            cache.put("cam", "100MSDCF", "DSC00001.ARW", ByteArray(10))
+            fail("the write failed: the error reaches the sync, which says the phone is full")
+        } catch (_: java.io.IOException) {
+        }
+        assertFalse(cache.has("cam", "100MSDCF", "DSC00001.ARW"))
     }
 
     @Test
     fun namesFromTheCameraCannotLeaveTheCache() {
         val root = dir()
-        val cache = CardPreviewCache(root) { Long.MAX_VALUE }
+        val cache = CardPreviewCache(root)
         val f = cache.fileFor("../x", "..", "../../y")
         assertTrue(f.canonicalPath.startsWith(root.canonicalPath))
     }

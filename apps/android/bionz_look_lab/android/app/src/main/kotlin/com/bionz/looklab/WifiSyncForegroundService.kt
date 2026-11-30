@@ -110,8 +110,8 @@ class WifiSyncForegroundService : Service() {
     // Partial and verified files on their way in (keyed by folder, size and date).
     private val incoming by lazy { IncomingFiles(filesDir) }
 
-    // Sync modes over the camera's card (CardSync.kt): the ledger of the card's
-    // files, their capped preview cache, and the measured download speed.
+    // The camera's card through its catalog (CardSync.kt): the ledger of the
+    // card's files, their previews, and the measured download speed.
     private lateinit var ledger: CardLedger
     private val cardPreviews by lazy { LookLabImageIO.cardPreviews(this) }
     private val throughput by lazy { SyncConfig.throughput(this) }
@@ -133,7 +133,7 @@ class WifiSyncForegroundService : Service() {
     @Volatile
     private var catalogRead = false
 
-    /** The camera says "catalog":1 but its catalog failed: the modes wait for the next session. Worker only. */
+    /** The camera says "catalog":1 but its card routes are off (see [catalogBlock]) or missing. Worker only. */
     private var catalogBroken = false
 
     /** The catalog read in progress, kept across busy answers and new photos. Worker thread only. */
@@ -999,7 +999,7 @@ class WifiSyncForegroundService : Service() {
                 }
                 val entries = client.fetchManifestAll(watermark)
                 val rows = if (catalogMode) QueueRows(status.cameraId) else null
-                val policy = queuePolicy(cfg, rows)
+                val policy = queuePolicy(rows)
                 answerSyncNow(entries, status.cameraId, policy)
                 var outcome = LiveSyncPass.Outcome.DONE
                 if (entries.isNotEmpty()) {
@@ -1308,7 +1308,7 @@ class WifiSyncForegroundService : Service() {
         }
     }
 
-    /** Answers the latest "Sync now" with the number of files the camera will send (and the modes download). */
+    /** Answers the latest "Sync now" with the number of full files that will come (previews are not counted). */
     private fun answerSyncNow(entries: List<ManifestEntry>, cameraId: String, policy: QueuePolicy) {
         val asked = manualSyncs.get()
         if (asked <= manualAnswered) return
@@ -1385,7 +1385,7 @@ class WifiSyncForegroundService : Service() {
         policy: QueuePolicy
     ): LiveSyncPass.Outcome {
         val catalogMode = rows != null
-        // With a catalog the sync modes decide each file's preview (any file);
+        // With a catalog every file gets its preview (any file, /cpreview);
         // before, the instant preview setting asks the RAWs' only.
         previewPolicy.enabled = catalogMode || cfg.arwInstantPreview
         previewPolicy.anyFile = catalogMode
@@ -1418,25 +1418,20 @@ class WifiSyncForegroundService : Service() {
     }
 
     /**
-     * How the live pass treats the queue: with a catalog, the sync modes
-     * ([rows] is the card); before catalogs every file comes, and Pause
-     * holds the backlog.
+     * How the live pass treats the queue: with a catalog ([rows] is the
+     * card), previews, and a full file only when asked for; before catalogs,
+     * every file comes, as it always did.
      */
-    private fun queuePolicy(cfg: SyncConfig, rows: QueueRows?): QueuePolicy =
+    private fun queuePolicy(rows: QueueRows?): QueuePolicy =
         if (rows != null) {
             CatalogQueuePolicy(
-                modes = cfg.modes,
                 rowOf = rows::rowOf,
                 photoHasPreview = rows::photoHasPreview,
-                // Until the card is read, the queue's backlog waits: the read
-                // comes right after the new photos, and the backlog follows it.
-                paused = { pausedNow || !catalogRead },
+                paused = { pausedNow },
                 askedWaiting = { askedForQueue.get() }
             )
         } else {
-            object : QueuePolicy {
-                override fun backlogPaused() = pausedNow
-            }
+            QueuePolicy.DEFAULT
         }
 
     /**
@@ -1711,7 +1706,7 @@ class WifiSyncForegroundService : Service() {
     ): CatalogPass.Outcome {
         askedForQueue.set(false)
         askedForCatalog.set(false)
-        val planner = CatalogPlanner(cfg.modes, { pausedNow }) {
+        val planner = CatalogPlanner({ pausedNow }) {
             cardUnreadable.isWaiting(it.key, System.nanoTime())
         }
         val pass = CatalogPass(

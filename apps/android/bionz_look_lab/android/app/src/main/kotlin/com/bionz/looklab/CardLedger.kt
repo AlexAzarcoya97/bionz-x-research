@@ -42,6 +42,7 @@ class CardLedger(context: Context) :
                 downloaded INTEGER NOT NULL DEFAULT 0,
                 acked INTEGER NOT NULL DEFAULT 0,
                 requested_ms INTEGER NOT NULL DEFAULT 0,
+                urgent INTEGER NOT NULL DEFAULT 0,
                 PRIMARY KEY (camera_id, folder, name, size_bytes)
             )
             """.trimIndent()
@@ -58,7 +59,11 @@ class CardLedger(context: Context) :
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // Version 1 is the first.
+        if (oldVersion < 2) {
+            // Version 2: a photo asked for on its own (urgent) apart from
+            // "Download all files", which Pause holds.
+            db.execSQL("ALTER TABLE card_files ADD COLUMN urgent INTEGER NOT NULL DEFAULT 0")
+        }
     }
 
     /** First contact with [cameraId]: noted once, its baseline still to read. */
@@ -213,18 +218,20 @@ class CardLedger(context: Context) :
         val cv = ContentValues().apply {
             put("downloaded", 1)
             put("requested_ms", 0)
+            put("urgent", 0)
         }
         writableDatabase.update("card_files", cv, ROW_WHERE, argsOf(cameraId, row))
         bump()
     }
 
     /**
-     * The user asks for these files ("folder/name" keys) of [cameraId]'s card:
-     * they come before anything else, even while the sync is paused. Returns
-     * how many files are now asked for.
+     * The user asks for these files ("folder/name" keys) of [cameraId]'s card.
+     * [urgent]: one photo (its sheet, an export), first and never held by
+     * Pause; otherwise "Download all files". A file asked for one by one
+     * stays urgent. Returns how many files are now asked for.
      */
     @Synchronized
-    fun request(cameraId: String, keys: Collection<String>, nowMs: Long): Int {
+    fun request(cameraId: String, keys: Collection<String>, nowMs: Long, urgent: Boolean = true): Int {
         var n = 0
         val db = writableDatabase
         db.beginTransaction()
@@ -233,7 +240,10 @@ class CardLedger(context: Context) :
                 val slash = key.lastIndexOf('/')
                 val folder = if (slash < 0) "" else key.substring(0, slash)
                 val name = key.substring(slash + 1)
-                val cv = ContentValues().apply { put("requested_ms", nowMs) }
+                val cv = ContentValues().apply {
+                    put("requested_ms", nowMs)
+                    if (urgent) put("urgent", 1)
+                }
                 n += db.update(
                     "card_files",
                     cv,
@@ -249,10 +259,13 @@ class CardLedger(context: Context) :
         return n
     }
 
-    /** Every request of [cameraId] dropped (the user changed their mind). */
+    /** Cancel: every file still asked for on [cameraId]'s card is dropped; what came stays. */
     @Synchronized
     fun cancelRequests(cameraId: String): Int {
-        val cv = ContentValues().apply { put("requested_ms", 0) }
+        val cv = ContentValues().apply {
+            put("requested_ms", 0)
+            put("urgent", 0)
+        }
         val n = writableDatabase.update("card_files", cv, "camera_id = ? AND requested_ms > 0", arrayOf(cameraId))
         bump()
         return n
@@ -284,16 +297,17 @@ class CardLedger(context: Context) :
         preview = c.getInt(9),
         downloaded = c.getInt(10) != 0,
         acked = c.getInt(11) != 0,
-        requestedMs = c.getLong(12)
+        requestedMs = c.getLong(12),
+        urgent = c.getInt(13) != 0
     )
 
     companion object {
         private const val DB_NAME = "bionz_card_ledger.db"
-        private const val DB_VERSION = 1
+        private const val DB_VERSION = 2
         private const val ROW_WHERE = "camera_id = ? AND folder = ? AND name = ? AND size_bytes = ?"
         private const val COLUMNS =
             "folder, name, size_bytes, ext, date, protected, first_seen_ms, baseline, on_card, " +
-                "preview, downloaded, acked, requested_ms"
+                "preview, downloaded, acked, requested_ms, urgent"
 
         /** Bumped by every write, in any process-wide instance: the app re-reads the card when it moves. */
         private val version = AtomicLong(0L)

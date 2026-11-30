@@ -46,12 +46,26 @@ private class MemoryCatalogIo(rows: List<CardRow>) : CatalogIo {
 
     fun row(key: String) = rows.values.first { it.key == key }
 
-    fun ask(vararg keys: String, at: Long = 1L) {
+    /** A photo asked for on its own ([urgent]), or "Download all files". */
+    fun ask(vararg keys: String, at: Long = 1L, urgent: Boolean = true) {
         for (k in keys) {
             val r = row(k)
-            rows[r.rowKey] = r.copy(requestedMs = at)
+            rows[r.rowKey] = r.copy(requestedMs = at, urgent = urgent)
         }
         asked = true
+    }
+
+    /** "Download all files": every file not on the phone, held by Pause. */
+    fun downloadAll() = ask(*rows.values.filter { !it.downloaded }.map { it.key }.toTypedArray(), urgent = false)
+
+    /** Cancel: what is still asked for is dropped. */
+    fun cancel() {
+        for ((k, r) in rows.toList()) rows[k] = r.copy(requestedMs = 0L, urgent = false)
+        asked = true
+    }
+
+    fun previewsFetched() {
+        for ((k, r) in rows.toList()) rows[k] = r.copy(preview = CardRow.PREVIEW_FETCHED)
     }
 
     override fun loadRows() = rows.values.toList()
@@ -89,7 +103,7 @@ private class MemoryCatalogIo(rows: List<CardRow>) : CatalogIo {
         }
         parts.remove(row.key)
         saved[row.key] = (saved[row.key] ?: 0) + 1
-        rows[row.rowKey] = rows.getValue(row.rowKey).copy(downloaded = true, requestedMs = 0L)
+        rows[row.rowKey] = rows.getValue(row.rowKey).copy(downloaded = true, requestedMs = 0L, urgent = false)
         return TransferEnd.Done(DownloadResult(row.sizeBytes, "00000000", from))
     }
 
@@ -120,24 +134,18 @@ class CatalogPassTest {
 
     private fun pass(
         io: MemoryCatalogIo,
-        modes: SyncModes,
         queueDrained: Boolean = true,
         pollEveryStep: Boolean = false,
         unreadable: UnreadableFiles = UnreadableFiles()
     ) = CatalogPass(
         io = io,
-        planner = CatalogPlanner(modes, { paused }) { unreadable.isWaiting(it.key, now) },
+        planner = CatalogPlanner({ paused }) { unreadable.isWaiting(it.key, now) },
         queueDrained = queueDrained,
         paused = { paused },
         nanoTime = clock,
         pollIntervalNanos = if (pollEveryStep) 0L else Long.MAX_VALUE,
         unreadable = unreadable
     )
-
-    private val full = SyncModes(FetchMode.FULL, CardScope.WHOLE_CARD)
-    private val fullNew = SyncModes(FetchMode.FULL, CardScope.NEW_ONLY)
-    private val previewsAll = SyncModes(FetchMode.PREVIEWS, CardScope.WHOLE_CARD)
-    private val previewsNew = SyncModes() // the defaults
 
     /** A RAW+JPG pair and a JPG on the card at first contact, one RAW shot since. */
     private fun card() = listOf(
@@ -146,129 +154,137 @@ class CatalogPassTest {
     )
 
     @Test
-    fun profile1WholeCardOnceThenTheSyncIsDoneByItself() {
+    fun theWholeCardsPreviewsComeByThemselvesAndNoFullFile() {
         val io = MemoryCatalogIo(card())
 
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, full).run())
+        assertEquals(CatalogPass.Outcome.DONE, pass(io).run())
 
+        // Newest photo first, one per photo (the RAW's for a pair), old or new.
+        assertEquals(listOf("preview ${key(3)}", "preview ${key(2, "JPG")}", "preview ${key(1)}"), io.steps())
+        assertTrue("never a full file nobody asked for", io.saved.isEmpty())
+        // A preview fetched once is not fetched again.
+        io.calls.clear()
+        pass(io).run()
+        assertTrue(io.steps().isEmpty())
+    }
+
+    @Test
+    fun aRawWithoutAPreviewGivesWayToItsJpg() {
+        val io = MemoryCatalogIo(card()).apply { previewAnswers[key(1)] = PreviewFetch.NotAvailable }
+        pass(io).run()
+        assertEquals(
+            listOf("preview ${key(3)}", "preview ${key(2, "JPG")}", "preview ${key(1)}", "preview ${key(1, "JPG")}"),
+            io.steps()
+        )
+        assertEquals(CardRow.PREVIEW_UNAVAILABLE, io.row(key(1)).preview)
+    }
+
+    @Test
+    fun aPhotoAskedForOnItsOwnComesFirstThenThePreviews() {
+        val io = MemoryCatalogIo(card())
+        io.ask(key(1), key(1, "JPG"))
+        pass(io).run()
+        assertEquals(
+            listOf("full ${key(1)}", "full ${key(1, "JPG")}", "preview ${key(3)}", "preview ${key(2, "JPG")}"),
+            io.steps()
+        )
+    }
+
+    @Test
+    fun downloadAllFilesBringsEveryFileAfterThePreviewsAndThenStops() {
+        val io = MemoryCatalogIo(card())
+        io.downloadAll()
+        assertEquals(CatalogPass.Outcome.DONE, pass(io).run())
         assertEquals(
             listOf(
-                // Previews first, newest photo first, one per photo (the RAW's for a pair)...
                 "preview ${key(3)}", "preview ${key(2, "JPG")}", "preview ${key(1)}",
-                // ...then every full file, oldest first.
                 "full ${key(1)}", "full ${key(1, "JPG")}", "full ${key(2, "JPG")}", "full ${key(3)}"
             ),
             io.steps()
         )
         assertTrue(io.saved.values.all { it == 1 })
-        val last = io.views.last()
-        assertEquals(0, last.filesLeft)
-        assertEquals(4, last.filesDone)
-        // Nothing left: a later pass has nothing to do.
-        io.calls.clear()
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, full).run())
-        assertTrue(io.steps().isEmpty())
+        assertEquals(0, io.views.last().filesLeft)
+        assertEquals(4, io.views.last().filesDone)
     }
 
     @Test
-    fun profile2NewPhotosOnlyAndTheQueueGoesFirst() {
-        val rows = card() + cardRow(4, baseline = false)
-        val io = MemoryCatalogIo(rows).apply {
-            arrivals.addAll(listOf(false, false, true))
-        }
-
-        val outcome = pass(io, fullNew.copy(instantPreview = false), pollEveryStep = true).run()
-
-        // New photos come (oldest first); a new shot in the queue ends the pass
-        // so it goes before the rest; the card's older photos are never fetched.
-        assertEquals(CatalogPass.Outcome.NEW_ARRIVALS, outcome)
-        assertEquals(listOf("status", "full ${key(3)}", "status", "full ${key(4)}", "status"), io.calls)
-        assertFalse(io.row(key(1)).downloaded)
-        assertFalse(io.row(key(2, "JPG")).downloaded)
-    }
-
-    @Test
-    fun profile2WaitsWhileTheQueueStillHasNewPhotos() {
-        val io = MemoryCatalogIo(card())
-        // The live pass gave way to files asked for: only those may come now.
-        io.ask(key(2, "JPG"))
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, fullNew, queueDrained = false).run())
-        assertEquals(listOf("full ${key(2, "JPG")}"), io.steps())
-    }
-
-    @Test
-    fun profile3PauseStopsTheBacklogAfterTheFileInFlight() {
+    fun pauseHoldsDownloadAllAfterTheFileInFlightWhilePhotosAskedOnTheirOwnStillCome() {
         val io = MemoryCatalogIo(card()).apply {
+            previewsFetched()
+            downloadAll()
             // Pause pressed while the first file arrives.
             afterChunk = { k, _ -> if (k == key(1)) paused = true }
         }
 
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, full.copy(instantPreview = false)).run())
-
+        assertEquals(CatalogPass.Outcome.DONE, pass(io).run())
         assertEquals("the file in flight ends, nothing after it", listOf("full ${key(1)}"), io.steps())
         assertEquals(1, io.saved[key(1)])
         assertTrue(io.views.last().paused)
         assertEquals("what waits is still counted", 3, io.views.last().filesLeft)
 
-        // Paused, a photo asked for still comes; the backlog does not.
+        // Paused: a photo asked for on its own (to edit it) still comes.
         io.calls.clear()
-        io.ask(key(3))
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, full.copy(instantPreview = false)).run())
+        io.ask(key(3), at = 9L)
+        pass(io).run()
         assertEquals(listOf("full ${key(3)}"), io.steps())
 
-        // Resume: the backlog goes on where it was.
+        // Resume: the rest goes on where it was.
         paused = false
         io.calls.clear()
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, full.copy(instantPreview = false)).run())
+        pass(io).run()
         assertEquals(listOf("full ${key(1, "JPG")}", "full ${key(2, "JPG")}"), io.steps())
         assertTrue(io.saved.values.all { it == 1 })
     }
 
     @Test
-    fun profile4PreviewsOfTheWholeCardAndAFileOnlyWhenAsked() {
+    fun pauseLeavesThePreviewsComing() {
+        paused = true
+        val io = MemoryCatalogIo(card()).apply { downloadAll() }
+        pass(io).run()
+        assertEquals(listOf("preview ${key(3)}", "preview ${key(2, "JPG")}", "preview ${key(1)}"), io.steps())
+    }
+
+    @Test
+    fun cancelStopsWhatIsLeftAndKeepsWhatCame() {
         val io = MemoryCatalogIo(card()).apply {
-            // This RAW has no preview: its JPG's is asked instead.
-            previewAnswers[key(1)] = PreviewFetch.NotAvailable
+            previewsFetched()
+            downloadAll()
+            afterChunk = { k, at -> if (k == key(1) && at == 24 * MB) cancel() }
         }
-
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, previewsAll).run())
-
-        assertEquals(
-            listOf("preview ${key(3)}", "preview ${key(2, "JPG")}", "preview ${key(1)}", "preview ${key(1, "JPG")}"),
-            io.steps()
-        )
-        assertTrue("no full file by itself", io.saved.isEmpty())
-        assertEquals(CardRow.PREVIEW_UNAVAILABLE, io.row(key(1)).preview)
-
-        // Tap the pair, "both": the two files come, nothing else.
-        io.calls.clear()
-        io.ask(key(1), key(1, "JPG"))
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, previewsAll).run())
-        assertEquals(listOf("full ${key(1)}", "full ${key(1, "JPG")}"), io.steps())
-        assertFalse(io.row(key(3)).downloaded)
+        assertEquals(CatalogPass.Outcome.DONE, pass(io).run())
+        assertEquals(listOf("full ${key(1)}"), io.steps())
+        assertTrue("kept", io.row(key(1)).downloaded)
+        assertFalse(io.row(key(1, "JPG")).downloaded)
+        assertEquals(0, io.views.last().filesLeft)
     }
 
     @Test
-    fun byDefaultOnlyTheNewPhotosGetAPreview() {
-        val io = MemoryCatalogIo(card())
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, previewsNew).run())
-        assertEquals(listOf("preview ${key(3)}"), io.steps())
+    fun theQueuesNewPhotosGoFirst() {
+        val io = MemoryCatalogIo(card()).apply {
+            arrivals.addAll(listOf(false, true))
+        }
+        val outcome = pass(io, pollEveryStep = true).run()
+        assertEquals(CatalogPass.Outcome.NEW_ARRIVALS, outcome)
+        assertEquals(listOf("status", "preview ${key(3)}", "status"), io.calls)
     }
 
     @Test
-    fun aPreviewEvictedFromTheCacheIsNotFetchedAgainByItself() {
-        // Fetched once, since dropped from the capped cache: shown again only when asked.
-        val io = MemoryCatalogIo(listOf(cardRow(3, baseline = false).copy(preview = CardRow.PREVIEW_FETCHED)))
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, previewsAll).run())
-        assertTrue(io.steps().isEmpty())
+    fun whileTheQueueStillHasNewPhotosOnlyPhotosAskedOnTheirOwnGo() {
+        val io = MemoryCatalogIo(card()).apply { downloadAll() }
+        io.ask(key(2, "JPG"))
+        assertEquals(CatalogPass.Outcome.DONE, pass(io, queueDrained = false).run())
+        assertEquals(listOf("full ${key(2, "JPG")}"), io.steps())
     }
 
     @Test
     fun aDroppedLinkResumesTheFileWithoutADuplicate() {
-        val io = MemoryCatalogIo(card()).apply { dropOnce.add(key(3)) }
-        val modes = fullNew.copy(instantPreview = false)
+        val io = MemoryCatalogIo(card()).apply {
+            previewsFetched()
+            dropOnce.add(key(3))
+            ask(key(3))
+        }
         try {
-            pass(io, modes).run()
+            pass(io).run()
             fail("the link dropped")
         } catch (_: IOException) {
         }
@@ -276,7 +292,7 @@ class CatalogPassTest {
 
         // The sync loop connects again; a new pass resumes the file.
         io.calls.clear()
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, modes).run())
+        assertEquals(CatalogPass.Outcome.DONE, pass(io).run())
         assertEquals(listOf("full ${key(3)} from ${12 * MB}"), io.steps())
         assertEquals(1, io.saved[key(3)])
         assertTrue(io.row(key(3)).downloaded)
@@ -284,29 +300,41 @@ class CatalogPassTest {
 
     @Test
     fun aRestartPicksUpTheFilesAskedFor() {
-        // The phone restarted: the request was kept in the ledger, and comes first.
-        val rows = card().map { if (it.key == key(2, "JPG")) it.copy(requestedMs = 5L) else it }
-        val io = MemoryCatalogIo(rows)
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, previewsNew).run())
-        assertEquals(listOf("full ${key(2, "JPG")}", "preview ${key(3)}"), io.steps())
+        // The phone restarted: the requests were kept in the ledger.
+        val rows = card().map {
+            when (it.key) {
+                key(2, "JPG") -> it.copy(requestedMs = 5L, urgent = true)
+                key(1) -> it.copy(requestedMs = 4L)
+                else -> it
+            }
+        }
+        val io = MemoryCatalogIo(rows).apply { previewsFetched() }
+        pass(io).run()
+        assertEquals(listOf("full ${key(2, "JPG")}", "full ${key(1)}"), io.steps())
     }
 
     @Test
     fun filesAskedForDuringThePassComeNext() {
         val io = MemoryCatalogIo(card()).apply {
-            afterChunk = { k, at -> if (k == key(1) && at == 24 * MB) ask(key(2, "JPG"), at = 9L) }
+            previewsFetched()
+            downloadAll()
+            afterChunk = { k, at -> if (k == key(1) && at == 24 * MB) ask(key(3), at = 9L) }
         }
-        pass(io, full.copy(instantPreview = false)).run()
+        pass(io).run()
         assertEquals(
-            listOf("full ${key(1)}", "full ${key(2, "JPG")}", "full ${key(1, "JPG")}", "full ${key(3)}"),
+            listOf("full ${key(1)}", "full ${key(3)}", "full ${key(1, "JPG")}", "full ${key(2, "JPG")}"),
             io.steps()
         )
     }
 
     @Test
     fun aFileTheCameraRefusesIsSetAsideWhileTheOthersCome() {
-        val io = MemoryCatalogIo(card()).apply { refused[key(1)] = 503 }
-        assertEquals(CatalogPass.Outcome.DONE, pass(io, full.copy(instantPreview = false)).run())
+        val io = MemoryCatalogIo(card()).apply {
+            previewsFetched()
+            refused[key(1)] = 503
+            downloadAll()
+        }
+        assertEquals(CatalogPass.Outcome.DONE, pass(io).run())
         assertEquals(
             listOf("refused ${key(1)}", "full ${key(1, "JPG")}", "full ${key(2, "JPG")}", "full ${key(3)}"),
             io.steps()
@@ -317,30 +345,32 @@ class CatalogPassTest {
     @Test
     fun aNewCameraSessionEndsThePass() {
         val io = MemoryCatalogIo(card()).apply { arrivals.add(null) }
-        assertEquals(CatalogPass.Outcome.CAMERA_RESTARTED, pass(io, full, pollEveryStep = true).run())
+        assertEquals(CatalogPass.Outcome.CAMERA_RESTARTED, pass(io, pollEveryStep = true).run())
         assertTrue(io.steps().isEmpty())
     }
 
     @Test
     fun stopEndsThePassBetweenFiles() {
         val io = MemoryCatalogIo(card()).apply {
+            previewsFetched()
+            downloadAll()
             afterChunk = { k, _ -> if (k == key(1)) running = false }
         }
-        assertEquals(CatalogPass.Outcome.STOPPED, pass(io, full.copy(instantPreview = false)).run())
+        assertEquals(CatalogPass.Outcome.STOPPED, pass(io).run())
         assertEquals(listOf("full ${key(1)}"), io.steps())
         assertEquals(1, io.saved[key(1)])
     }
 
     @Test
-    fun theViewCountsTheBytesAndFilesLeft() {
+    fun theViewCountsThePreviewsAndTheFilesAskedFor() {
         val io = MemoryCatalogIo(card())
         io.ask(key(2, "JPG"))
-        val p = pass(io, full.copy(instantPreview = false))
+        val p = pass(io)
         io.running = false
         p.run()
         val v = io.views.last()
-        assertEquals(4, v.filesLeft)
-        assertEquals(1, v.askedLeft)
-        assertEquals((24 + 9 + 9 + 24) * MB, v.bytesLeft)
+        assertEquals(1, v.filesLeft)
+        assertEquals(9 * MB, v.bytesLeft)
+        assertEquals(3, v.previewsLeft)
     }
 }

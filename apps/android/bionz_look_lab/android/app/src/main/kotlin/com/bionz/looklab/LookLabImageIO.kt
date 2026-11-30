@@ -394,8 +394,10 @@ object LookLabImageIO {
             decodeUriOrArw(context, uri, dcfName, maxDim)?.let { return it }
         }
         if (!allowLivePreview) return null
-        // Still on the camera: its embedded preview, until the full file arrives.
-        return livePreviews(context).get(dcfName)?.let { decodeFileOrArw(it, maxDim) }
+        // Still on the camera: its embedded preview, until the full file arrives
+        // (the queue's, or the card's for a photo opened from the gallery).
+        val preview = livePreviews(context).get(dcfName) ?: cardPreviews(context).find(dcfName)
+        return preview?.let { decodeFileOrArw(it, maxDim) }
     }
 
     /** Previews of photos still on the camera (app cache only, never the gallery). */
@@ -405,19 +407,13 @@ object LookLabImageIO {
     @Volatile
     private var cardCache: CardPreviewCache? = null
 
-    /**
-     * Previews of the cameras' cards (sync modes): kept in the app's files,
-     * shown with the camera off, capped by Settings (previewCacheMb). One
-     * instance per process, so its size count stays right.
-     */
+    /** Previews of the cameras' cards: kept in the app's files, shown with the camera off. */
     fun cardPreviews(context: Context): CardPreviewCache {
         cardCache?.let { return it }
         synchronized(this) {
             cardCache?.let { return it }
-            val app = context.applicationContext
-            return CardPreviewCache(File(app.filesDir, "card_previews")) {
-                SyncConfig.load(app).previewCacheMb * 1024L * 1024L
-            }.also { cardCache = it }
+            return CardPreviewCache(File(context.applicationContext.filesDir, "card_previews"))
+                .also { cardCache = it }
         }
     }
 

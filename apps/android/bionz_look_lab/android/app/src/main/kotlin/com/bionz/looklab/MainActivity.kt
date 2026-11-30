@@ -155,14 +155,16 @@ class MainActivity : FlutterActivity() {
                 }
             }
             "requestCardFiles" -> {
-                // "Download": these card files come first, even while paused.
+                // A photo's full file ("urgent": first, never paused), or
+                // "Download all files" (Pause holds it, Cancel drops it).
                 val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
                 val cameraId = (args["cameraId"] as? String).orEmpty()
                 val keys = (args["keys"] as? List<*>)?.filterIsInstance<String>().orEmpty()
+                val urgent = (args["urgent"] as? Boolean) ?: true
                 val asked = if (cameraId.isEmpty() || keys.isEmpty()) {
                     0
                 } else {
-                    CardLedger.open(this) { it.request(cameraId, keys, System.currentTimeMillis()) }
+                    CardLedger.open(this) { it.request(cameraId, keys, System.currentTimeMillis(), urgent) }
                 }
                 if (asked > 0) {
                     WifiSyncForegroundService.refreshCard(this)
@@ -174,12 +176,14 @@ class MainActivity : FlutterActivity() {
                 val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
                 val cameraId = (args["cameraId"] as? String).orEmpty()
                 val n = if (cameraId.isEmpty()) 0 else CardLedger.open(this) { it.cancelRequests(cameraId) }
+                // Cancel ends the downloads: the next "Download all files" is not paused.
+                SyncConfig.setPaused(this, false)
                 WifiSyncForegroundService.refreshCard(this)
                 startService(cardChanged(asked = true, start = false))
                 result.success(n)
             }
             "setSyncPaused" -> {
-                // Pause: the backlog waits after the file in flight; new photos still come.
+                // Pause: "Download all files" stops after the file in flight; previews still come.
                 val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
                 SyncConfig.setPaused(this, (args["paused"] as? Boolean) ?: false)
                 WifiSyncForegroundService.refreshCard(this)
@@ -234,24 +238,10 @@ class MainActivity : FlutterActivity() {
                     host = (args["host"] as? String) ?: current.host,
                     port = (args["port"] as? Number)?.toInt() ?: current.port,
                     autoSuggestWifi = (args["autoSuggestWifi"] as? Boolean) ?: current.autoSuggestWifi,
-                    arwInstantPreview = (args["arwInstantPreview"] as? Boolean) ?: current.arwInstantPreview,
-                    fetchMode = (args["fetchMode"] as? String) ?: current.fetchMode,
-                    cardScope = (args["cardScope"] as? String) ?: current.cardScope,
-                    previewCacheMb = (args["previewCacheMb"] as? Number)?.toInt() ?: current.previewCacheMb
+                    arwInstantPreview = (args["arwInstantPreview"] as? Boolean) ?: current.arwInstantPreview
                 )
                 SyncConfig.save(this, updated)
-                val saved = SyncConfig.load(this)
-                if (saved.modes != current.modes) {
-                    // The running sync plans with the new modes from its next step.
-                    startService(cardChanged(asked = false, start = false))
-                }
-                if (saved.previewCacheMb < current.previewCacheMb) {
-                    val appContext = applicationContext
-                    thumbExecutor.execute {
-                        LookLabImageIO.cardPreviews(appContext).trim(saved.previewCacheMb * 1024L * 1024L)
-                    }
-                }
-                result.success(saved.toMap())
+                result.success(updated.toMap())
             }
             "getSnapshot" -> {
                 result.success(WifiSyncForegroundService.getSnapshot(this))

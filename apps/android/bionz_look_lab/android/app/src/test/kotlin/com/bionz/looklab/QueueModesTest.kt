@@ -11,9 +11,10 @@ private fun entry(seq: Int, n: Int, ext: String = "ARW", size: Long = 24 * MB) =
     ManifestEntry(seq, "DSC%05d.$ext".format(n), ext, size, 0L, "", "100MSDCF")
 
 /**
- * The camera's queue under the sync modes (LiveSyncPass with a QueuePolicy):
- * new photos first, a file not wanted acked without a download, Pause for
- * the backlog. A camera without a catalog keeps the sync it had.
+ * The camera's queue with a camera that has a catalog (LiveSyncPass with
+ * CatalogQueuePolicy): every photo gets its preview, new photos first, and a
+ * full file only when asked for. A camera without a catalog keeps the sync
+ * it had.
  */
 private class QueueIo(private val onPreviewed: (ManifestEntry) -> Unit = {}) : LiveSyncIo {
     val calls = ArrayList<String>()
@@ -74,11 +75,14 @@ class QueueModesTest {
         CardRow(e.folder, e.name, e.sizeBytes, ext = e.ext, baseline = n < 5)
     }
 
+    private fun ask(e: ManifestEntry, urgent: Boolean) {
+        rows[e.key] = rowOf(e).copy(requestedMs = 3L, urgent = urgent)
+    }
+
     /** As the service: a preview fetched counts for its whole photo (RAW+JPG pair). */
     private fun io() = QueueIo { withPreview.add(rowOf(it).photoKey) }
 
-    private fun policy(modes: SyncModes) = CatalogQueuePolicy(
-        modes = modes,
+    private fun policy() = CatalogQueuePolicy(
         rowOf = ::rowOf,
         photoHasPreview = { it.photoKey in withPreview },
         paused = { paused },
@@ -90,12 +94,11 @@ class QueueModesTest {
         entries: List<ManifestEntry>,
         policy: QueuePolicy,
         perFileAcks: Boolean = true,
-        freshAfterSeq: Int = Int.MAX_VALUE,
         pollEveryStep: Boolean = false
     ) = LiveSyncPass(
         io, entries, LiveSyncSession(),
         PreviewPolicy().apply { anyFile = policy is CatalogQueuePolicy },
-        freshAfterSeq, clock,
+        Int.MAX_VALUE, clock,
         pollIntervalNanos = if (pollEveryStep) 0L else Long.MAX_VALUE,
         perFileAcks = perFileAcks,
         policy = policy
@@ -105,16 +108,19 @@ class QueueModesTest {
     private fun queue() = listOf(entry(1, 1), entry(2, 1, "JPG", 9 * MB), entry(3, 5), entry(4, 5, "JPG", 9 * MB))
 
     @Test
-    fun previewsOnlyNewPhotosGetAPreviewAndNothingIsDownloaded() {
-        // The defaults: previews, new photos only.
-        val io = io()
-        val outcome = pass(io, queue(), policy(SyncModes())).run()
+    fun aNewShotGetsItsPreviewAndIsNeverDownloadedUnasked() {
+        val io = io().apply { polls.add(listOf(entry(5, 6))) }
+        val outcome = pass(io, queue(), policy(), pollEveryStep = true).run()
 
         assertEquals(LiveSyncPass.Outcome.DONE, outcome)
-        // One preview for the new pair (its newest file first), then every
-        // entry acked without a download, new photos first, so the queue
-        // frees its slots for new shots.
-        assertEquals(listOf("preview 4", "skip 3", "skip 4", "skip 1", "skip 2"), io.calls)
+        assertFalse("no full file nobody asked for", io.calls.any { it.startsWith("full") })
+        // One preview per photo, new photos first (the one shot during the
+        // pass too), then the card's older ones; each entry then acked
+        // without a download so the queue frees its slot.
+        assertEquals(
+            listOf("preview 5", "preview 4", "skip 3", "skip 4", "skip 5", "preview 2", "skip 1", "skip 2"),
+            io.calls
+        )
         val v = io.views.last()
         assertEquals("nothing counts as coming", 0, v.filesTotal)
         assertTrue("no tile: the card's photos show from the ledger", v.items.isEmpty())
@@ -123,90 +129,67 @@ class QueueModesTest {
     @Test
     fun aPairWithAPreviewAlreadyIsNotAskedAgain() {
         withPreview.add("100MSDCF/DSC00005")
+        withPreview.add("100MSDCF/DSC00001")
         val io = io()
-        pass(io, queue(), policy(SyncModes())).run()
+        pass(io, queue(), policy()).run()
         assertFalse(io.calls.any { it.startsWith("preview") })
     }
 
     @Test
-    fun fullFilesNewOnlyDownloadsNewPhotosFirstAndSkipsTheBaseline() {
+    fun aPhotoAskedForComesThroughTheQueueWhenItIsThere() {
+        ask(entry(1, 1), urgent = true)
         val io = io()
-        pass(io, queue(), policy(SyncModes(FetchMode.FULL, CardScope.NEW_ONLY, instantPreview = false))).run()
-
-        // New photos jump the backlog (per-file acks); the card's older ones are only acked.
-        assertEquals(listOf("full 3", "ack 3", "full 4", "ack 4", "skip 1", "skip 2"), io.calls)
+        pass(io, queue(), policy()).run()
+        assertTrue(io.calls.containsAll(listOf("full 1", "ack 1")))
+        assertFalse(io.calls.contains("skip 1"))
+        assertFalse("only that one", io.calls.contains("full 3"))
     }
 
     @Test
-    fun fullFilesWholeCardDownloadsEverythingNewFirst() {
-        val io = io()
-        pass(io, queue(), policy(SyncModes(FetchMode.FULL, CardScope.WHOLE_CARD, instantPreview = false))).run()
-        assertEquals(listOf("full 3", "ack 3", "full 4", "ack 4", "full 1", "ack 1", "full 2", "ack 2"), io.calls)
-    }
-
-    @Test
-    fun pauseHoldsTheBacklogWhileNewPhotosStillCome() {
-        paused = true
-        val io = io().apply { polls.add(listOf(entry(5, 6))) }
-        pass(
-            io, queue(), policy(SyncModes(FetchMode.FULL, CardScope.WHOLE_CARD, instantPreview = false)),
-            pollEveryStep = true
-        ).run()
-
-        // New photos, the one shot during the pass too; the older pair waits.
-        assertEquals(listOf("full 3", "ack 3", "full 4", "ack 4", "full 5", "ack 5"), io.calls)
-        assertFalse(io.calls.contains("full 1"))
-        assertEquals("the older pair still waits", 2, io.views.last().filesTotal - io.views.last().filesDone)
-    }
-
-    @Test
-    fun pauseStillFreesQueueSlotsOfFilesNotWanted() {
+    fun downloadAllWhilePausedLeavesTheQueuedFileForLater() {
+        ask(entry(3, 5), urgent = false)
         paused = true
         val io = io()
-        pass(io, queue(), policy(SyncModes(FetchMode.FULL, CardScope.NEW_ONLY, instantPreview = false))).run()
-        assertEquals(listOf("full 3", "ack 3", "full 4", "ack 4", "skip 1", "skip 2"), io.calls)
+        pass(io, queue(), policy()).run()
+        // Acked without a download: the card serves it by name once resumed.
+        assertTrue(io.calls.contains("skip 3"))
+        assertFalse(io.calls.contains("full 3"))
+
+        paused = false
+        rows.clear()
+        withPreview.clear()
+        ask(entry(3, 5), urgent = false)
+        val io2 = io()
+        pass(io2, queue(), policy()).run()
+        assertTrue(io2.calls.contains("full 3"))
+    }
+
+    @Test
+    fun aPhotoAskedOnItsOwnIsNotHeldByPause() {
+        ask(entry(3, 5), urgent = true)
+        paused = true
+        val io = io()
+        pass(io, queue(), policy()).run()
+        assertTrue(io.calls.contains("full 3"))
     }
 
     @Test
     fun filesAskedForOnTheCardEndTheQueuePassBetweenSteps() {
         asked = true
         val io = io()
-        assertEquals(LiveSyncPass.Outcome.YIELDED, pass(io, queue(), policy(SyncModes())).run())
+        assertEquals(LiveSyncPass.Outcome.YIELDED, pass(io, queue(), policy()).run())
         assertTrue(io.calls.isEmpty())
     }
 
     @Test
-    fun aFileAskedForOnTheCardComesThroughTheQueueWhenItIsThere() {
-        rows["100MSDCF/DSC00001.ARW"] = CardRow("100MSDCF", "DSC00001.ARW", 24 * MB, baseline = true, requestedMs = 3L)
-        val io = io()
-        pass(io, queue(), policy(SyncModes())).run()
-        assertTrue(io.calls.containsAll(listOf("full 1", "ack 1")))
-        assertFalse(io.calls.contains("skip 1"))
-    }
-
-    @Test
     fun withoutACatalogEveryFileComesAsBefore() {
-        // An older WiFiSync: the default policy, the sync it had.
+        // An older WiFiSync: the default policy, the sync it had (Pause has no say).
+        paused = true
         val io = io()
         pass(io, queue(), QueuePolicy.DEFAULT, perFileAcks = false).run()
         assertEquals(
             listOf("preview 3", "preview 1", "full 1", "ack 1", "full 2", "ack 2", "full 3", "ack 3", "full 4", "ack 4"),
             io.calls
         )
-    }
-
-    @Test
-    fun withoutACatalogPauseHoldsTheBacklogUntilResume() {
-        val pausable = object : QueuePolicy {
-            override fun backlogPaused() = paused
-        }
-        paused = true
-        val io = io()
-        assertEquals(LiveSyncPass.Outcome.DONE, pass(io, queue(), pausable, perFileAcks = false).run())
-        assertTrue("nothing of the backlog moves", io.calls.isEmpty())
-
-        paused = false
-        pass(io, queue(), pausable, perFileAcks = false).run()
-        assertEquals(listOf("full 1", "ack 1", "full 2", "ack 2", "full 3", "ack 3", "full 4", "ack 4"), io.calls.filter { !it.startsWith("preview") })
     }
 }

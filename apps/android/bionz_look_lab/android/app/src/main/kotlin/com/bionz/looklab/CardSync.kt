@@ -7,46 +7,11 @@ import java.time.format.DateTimeParseException
 import java.util.Locale
 import org.json.JSONObject
 
-// Sync modes over the camera's card catalog (WiFiSync "catalog":1): what the
-// phone fetches (previews, the full file on request; or full files) and which
-// photos (new ones only, or the whole card), a pause for the backlog, and the
-// pass that works through the card between the camera queue's new photos.
-// Plain Kotlin, no Android types, so the rules are unit tested on the JVM
-// (CatalogPassTest); the ledger behind it is CardLedger.
-
-/** What the phone fetches of each photo. */
-enum class FetchMode(val wire: String) {
-    /** The camera's embedded preview; the full file only when asked for. */
-    PREVIEWS("previews"),
-
-    /** The full file (its preview first, with the instant preview setting). */
-    FULL("full");
-
-    companion object {
-        fun of(wire: String?) = values().firstOrNull { it.wire == wire } ?: PREVIEWS
-    }
-}
-
-/** Which photos of the card the sync works through by itself. */
-enum class CardScope(val wire: String) {
-    /** Only photos taken after the first contact with the camera (its baseline). */
-    NEW_ONLY("new"),
-
-    /** Every photo on the card. */
-    WHOLE_CARD("card");
-
-    companion object {
-        fun of(wire: String?) = values().firstOrNull { it.wire == wire } ?: NEW_ONLY
-    }
-}
-
-/** The two settings together; previews and new photos only by default. */
-data class SyncModes(
-    val fetch: FetchMode = FetchMode.PREVIEWS,
-    val scope: CardScope = CardScope.NEW_ONLY,
-    /** In FULL mode: previews of the files to come first (Settings, instant preview). */
-    val instantPreview: Boolean = true
-)
+// The camera's card through its catalog (WiFiSync "catalog":1): the
+// previews of the whole card come to the phone by themselves, and a full file
+// only when the user asks for it (one photo, or "Download all files", which
+// Pause holds and Cancel drops). Plain Kotlin, no Android types, so the rules
+// are unit tested on the JVM (CatalogPassTest); the ledger is CardLedger.
 
 /** One file of the camera's card, as GET /catalog lists it. */
 data class CardEntry(
@@ -137,9 +102,8 @@ fun readCatalogPages(
 
 /**
  * The phone's record of one file of a camera's card (see CardLedger). [preview]
- * is [PREVIEW_NONE] before it was asked for, [PREVIEW_FETCHED] once fetched
- * (it may since have left the capped cache: not fetched again by itself), or
- * [PREVIEW_UNAVAILABLE] when the camera has none for it.
+ * is [PREVIEW_NONE] before it was asked for, [PREVIEW_FETCHED] once fetched,
+ * or [PREVIEW_UNAVAILABLE] when the camera has none for it.
  */
 data class CardRow(
     val folder: String,
@@ -156,8 +120,14 @@ data class CardRow(
     val downloaded: Boolean = false,
     /** Its entry in the camera's queue was acknowledged. */
     val acked: Boolean = false,
-    /** When the user asked for it; 0 when not asked. */
-    val requestedMs: Long = 0L
+    /** When the user asked for its full file; 0 when not asked. */
+    val requestedMs: Long = 0L,
+    /**
+     * Asked for one photo (a download from its sheet, or for an export):
+     * it comes first and Pause does not hold it. false: part of "Download
+     * all files", which Pause holds.
+     */
+    val urgent: Boolean = false
 ) {
     val key: String get() = cameraFileKey(folder, name)
 
@@ -184,6 +154,7 @@ data class CardRow(
         put("previewState", preview)
         put("downloaded", downloaded)
         put("requested", requestedMs > 0L)
+        put("urgent", urgent)
     }
 
     companion object {
@@ -258,14 +229,11 @@ object CatalogFormat {
 
 /**
  * Embedded previews of a camera's card, kept by camera, folder and name, so
- * the gallery shows them with the camera off. Capped ([capBytes], 500 MB by
- * default): past it, the previews cached first go first. Thread-safe.
+ * the gallery shows them with the camera off. No size cap: the phone keeps
+ * them; when it runs out of space, the write fails (ENOSPC) and the app says
+ * the phone is full.
  */
-class CardPreviewCache(private val root: File, private val capBytes: () -> Long) {
-
-    /** path -> size, in the order the files were cached (oldest first). */
-    private var index: LinkedHashMap<String, Long>? = null
-    private var total = 0L
+class CardPreviewCache(private val root: File) {
 
     fun fileFor(cameraId: String, folder: String, name: String): File {
         val dir = File(File(root, safe(cameraId)), if (folder.isEmpty()) "_" else safe(folder).replace('.', '_'))
@@ -274,73 +242,40 @@ class CardPreviewCache(private val root: File, private val capBytes: () -> Long)
 
     fun has(cameraId: String, folder: String, name: String) = fileFor(cameraId, folder, name).isFile
 
-    /** Keeps [jpeg] and trims the cache to its cap; returns the files evicted. */
-    @Synchronized
-    fun put(cameraId: String, folder: String, name: String, jpeg: ByteArray): List<File> {
-        val idx = loaded()
+    /** Keeps [jpeg]; throws when it cannot be written (a full phone: the sync says so). */
+    fun put(cameraId: String, folder: String, name: String, jpeg: ByteArray) {
         val target = fileFor(cameraId, folder, name)
         target.parentFile?.mkdirs()
         val tmp = File(target.parentFile, "." + target.name + ".partial")
-        tmp.writeBytes(jpeg)
-        idx.remove(target.path)?.let { total -= it }
-        if (!tmp.renameTo(target)) {
+        try {
+            tmp.writeBytes(jpeg)
+        } catch (e: java.io.IOException) {
             tmp.delete()
-            return emptyList()
+            throw e
         }
-        idx[target.path] = jpeg.size.toLong()
-        total += jpeg.size
-        return trim(capBytes())
+        if (!tmp.renameTo(target)) tmp.delete()
     }
 
-    @Synchronized
     fun remove(cameraId: String, folder: String, name: String) {
-        val f = fileFor(cameraId, folder, name)
-        loaded().remove(f.path)?.let { total -= it }
-        f.delete()
+        fileFor(cameraId, folder, name).delete()
     }
 
-    @Synchronized
-    fun totalBytes(): Long {
-        loaded()
-        return total
-    }
-
-    /** Deletes the oldest previews until the cache holds at most [cap] bytes; the newest always stays. */
-    @Synchronized
-    fun trim(cap: Long): List<File> {
-        val idx = loaded()
-        val evicted = ArrayList<File>()
-        val it = idx.entries.iterator()
-        while (total > cap && idx.size > 1 && it.hasNext()) {
-            val (path, size) = it.next()
-            it.remove()
-            total -= size
-            val f = File(path)
-            f.delete()
-            f.parentFile?.delete() // only when empty
-            evicted.add(f)
-        }
-        return evicted
-    }
-
-    private fun loaded(): LinkedHashMap<String, Long> {
-        index?.let { return it }
-        val files = root.walkTopDown().filter { it.isFile && it.name.endsWith(".jpg") && !it.name.startsWith(".") }
-            .sortedBy { it.lastModified() }
-            .toList()
-        val idx = LinkedHashMap<String, Long>()
-        total = 0L
-        for (f in files) {
-            idx[f.path] = f.length()
-            total += f.length()
-        }
-        index = idx
-        return idx
+    /**
+     * The preview of "folder/name" ([key]) of any camera, the newest when
+     * two cameras have one (the editor opens a card photo by its key).
+     */
+    fun find(key: String): File? {
+        val slash = key.lastIndexOf('/')
+        if (slash <= 0) return null
+        val folder = safe(key.substring(0, slash)).replace('.', '_')
+        val name = safe(key.substring(slash + 1)) + ".jpg"
+        return root.listFiles()
+            ?.map { File(File(it, folder), name) }
+            ?.filter { it.isFile }
+            ?.maxByOrNull { it.lastModified() }
     }
 
     companion object {
-        const val DEFAULT_CAP_MB = 500
-
         /** Names come from the camera: nothing can leave its folder. */
         private fun safe(name: String) = IncomingFiles.safe(name)
     }
@@ -372,7 +307,10 @@ class ThroughputMeter(private val load: () -> Double, private val save: (Double)
     }
 }
 
-/** What the catalog pass shows: its counts for the card's photos. */
+/**
+ * What the catalog pass shows: the card's previews still to come, and the
+ * full files asked for (done, left, their bytes), paused or not.
+ */
 data class CardSyncView(
     val previewsDone: Int = 0,
     val previewsLeft: Int = 0,
@@ -380,10 +318,8 @@ data class CardSyncView(
     val filesLeft: Int = 0,
     val bytesDone: Long = 0L,
     val bytesLeft: Long = 0L,
-    /** Files the user asked for, still to come. */
-    val askedLeft: Int = 0,
     val rateBytesPerSec: Double = 0.0,
-    /** The backlog waits (paused); asked-for files still come. */
+    /** The full-file downloads are paused (photos asked for one by one still come). */
     val paused: Boolean = false,
     /** Card name of the file arriving now; "" when none. */
     val current: String = ""
@@ -395,7 +331,6 @@ data class CardSyncView(
         "filesLeft" to filesLeft,
         "bytesDone" to bytesDone,
         "bytesLeft" to bytesLeft,
-        "askedLeft" to askedLeft,
         "rateBytesPerSec" to rateBytesPerSec,
         "paused" to paused,
         "current" to current
@@ -407,14 +342,13 @@ data class CardSyncView(
 }
 
 /**
- * What the catalog pass works on: the next step for the card's rows under the
- * user's settings. Order: files the user asked for (newest request first, a
- * batch oldest file first), then, unless paused, previews (newest photo first,
- * one per photo, the RAW's for a RAW+JPG pair) and, with full files, the
- * backlog oldest first. "New only" leaves the baseline alone.
+ * What the catalog pass works on next. Order: a photo asked for on its own
+ * (newest request first); then, once the queue's new photos are in, the
+ * previews of the whole card (newest photo first, one per photo, the RAW's
+ * for a RAW+JPG pair); then the files of "Download all files", oldest first,
+ * unless paused. Never a full file nobody asked for.
  */
 class CatalogPlanner(
-    private val modes: SyncModes,
     private val paused: () -> Boolean,
     /** A file the camera refused lately waits its turn (UnreadableFiles). */
     private val waiting: (CardRow) -> Boolean = { false }
@@ -424,34 +358,25 @@ class CatalogPlanner(
         class Full(row: CardRow) : Step(row)
     }
 
-    fun inScope(r: CardRow) = r.onCard && (modes.scope == CardScope.WHOLE_CARD || !r.baseline)
-
-    /** Asked for and not on the phone yet. */
+    /** Asked for and not on the phone yet: one by one first (newest first), then the rest by name. */
     fun asked(rows: Collection<CardRow>) =
         rows.filter { it.onCard && it.requestedMs > 0L && !it.downloaded }
-            .sortedWith(compareByDescending<CardRow> { it.requestedMs }.thenBy { it.key })
-
-    /** Full files the backlog will bring by itself (FULL mode). */
-    fun backlogFulls(rows: Collection<CardRow>) =
-        if (modes.fetch != FetchMode.FULL) {
-            emptyList()
-        } else {
-            rows.filter { inScope(it) && !it.downloaded && it.requestedMs == 0L }.sortedBy { it.key }
-        }
+            .sortedWith(
+                compareByDescending<CardRow> { it.urgent }
+                    .thenByDescending { if (it.urgent) it.requestedMs else 0L }
+                    .thenBy { it.key }
+            )
 
     /**
      * Photos still to get a preview, newest first, each with the file to ask:
-     * the RAW's preview first, then the JPG's when the RAW has none.
+     * the RAW's preview first, then the JPG's when the RAW has none. A photo
+     * whose files are all on the phone needs none.
      */
     fun previewsDue(rows: Collection<CardRow>): List<CardRow> {
-        val wanted = modes.fetch == FetchMode.PREVIEWS || modes.instantPreview
-        if (!wanted) return emptyList()
         val out = ArrayList<CardRow>()
         for ((_, photo) in rows.filter { it.onCard }.groupBy { it.photoKey }.toSortedMap(reverseOrder())) {
             if (photo.any { it.preview == CardRow.PREVIEW_FETCHED }) continue
-            if (photo.none { inScope(it) }) continue
-            // With full files, a preview only for a photo still to come.
-            if (modes.fetch == FetchMode.FULL && photo.all { it.downloaded }) continue
+            if (photo.all { it.downloaded }) continue
             val ask = photo.filter { it.preview == CardRow.PREVIEW_NONE }
                 .sortedByDescending { it.isRaw }
                 .firstOrNull() ?: continue
@@ -461,11 +386,13 @@ class CatalogPlanner(
     }
 
     fun next(rows: Collection<CardRow>, queueDrained: Boolean): Step? {
-        asked(rows).firstOrNull { !waiting(it) }?.let { return Step.Full(it) }
-        // New photos in the camera's queue come before the backlog.
-        if (!queueDrained || paused()) return null
+        val asked = asked(rows).filter { !waiting(it) }
+        asked.firstOrNull { it.urgent }?.let { return Step.Full(it) }
+        // New photos in the camera's queue come before the card's work.
+        if (!queueDrained) return null
         previewsDue(rows).firstOrNull()?.let { return Step.Preview(it) }
-        return backlogFulls(rows).firstOrNull { !waiting(it) }?.let { Step.Full(it) }
+        if (paused()) return null
+        return asked.firstOrNull()?.let { Step.Full(it) }
     }
 }
 
@@ -523,7 +450,7 @@ interface CatalogIo {
 class CatalogPass(
     private val io: CatalogIo,
     private val planner: CatalogPlanner,
-    /** The camera's queue had nothing left: the backlog may go (else only asked-for files). */
+    /** The camera's queue had nothing left: the card's work may go (else only photos asked for one by one). */
     private val queueDrained: Boolean,
     private val paused: () -> Boolean,
     private val nanoTime: () -> Long = System::nanoTime,
@@ -657,7 +584,6 @@ class CatalogPass(
     }
 
     // Counts of the rows, taken between steps (not on every progress report).
-    private var askedLeft = 0
     private var filesLeft = 0
     private var bytesLeft = 0L
     private var previewsLeft = 0
@@ -666,10 +592,8 @@ class CatalogPass(
     private fun recount() {
         val all = rows.values
         val asked = planner.asked(all)
-        val left = asked + planner.backlogFulls(all)
-        askedLeft = asked.size
-        filesLeft = left.size
-        bytesLeft = left.sumOf { it.sizeBytes }
+        filesLeft = asked.size
+        bytesLeft = asked.sumOf { it.sizeBytes }
         previewsLeft = planner.previewsDue(all).size
     }
 
@@ -684,7 +608,6 @@ class CatalogPass(
             filesLeft = filesLeft,
             bytesDone = session.bytesDone + inflight,
             bytesLeft = maxOf(0L, bytesLeft - inflight),
-            askedLeft = askedLeft,
             rateBytesPerSec = session.rateBytesPerSec(
                 if (measured) currentRx - baseRx else 0L,
                 if (measured) nanoTime() - baseNanos else 0L
@@ -727,17 +650,17 @@ interface QueuePolicy {
 }
 
 /**
- * The queue under the sync modes, with a camera that has a catalog: a new
- * photo (not in the baseline) is downloaded with full files, or only has its
- * preview fetched; a backlog photo is downloaded only with full files and the
- * whole card. Anything else is acknowledged without a download, so it frees
- * its queue slot for new shots: the catalog still serves it by name.
+ * The camera's queue with a camera that has a catalog: every new photo gets
+ * its preview, and its full file comes only when the user asked for it (one
+ * photo, or "Download all files" while not paused). Anything else is
+ * acknowledged without a download once its preview is in, so it frees its
+ * queue slot for new shots: the catalog still serves it by name.
  */
 class CatalogQueuePolicy(
-    private val modes: SyncModes,
     private val rowOf: (ManifestEntry) -> CardRow,
     /** The photo (RAW+JPG pair) already has a preview on the phone. */
     private val photoHasPreview: (CardRow) -> Boolean,
+    /** "Download all files" is paused. */
     private val paused: () -> Boolean,
     private val askedWaiting: () -> Boolean
 ) : QueuePolicy {
@@ -745,22 +668,13 @@ class CatalogQueuePolicy(
 
     override fun wantsFull(entry: ManifestEntry): Boolean {
         val r = rowOf(entry)
-        if (r.downloaded) return false
-        if (r.requestedMs > 0L) return true
-        return modes.fetch == FetchMode.FULL && (modes.scope == CardScope.WHOLE_CARD || !r.baseline)
+        return !r.downloaded && r.requestedMs > 0L && (r.urgent || !paused())
     }
 
     override fun wantsPreview(entry: ManifestEntry): Boolean {
         val r = rowOf(entry)
-        if (r.preview != CardRow.PREVIEW_NONE || photoHasPreview(r)) return false
-        val inScope = modes.scope == CardScope.WHOLE_CARD || !r.baseline
-        return when (modes.fetch) {
-            FetchMode.PREVIEWS -> inScope
-            FetchMode.FULL -> modes.instantPreview && wantsFull(entry)
-        }
+        return r.preview == CardRow.PREVIEW_NONE && !photoHasPreview(r)
     }
-
-    override fun backlogPaused() = paused()
 
     override fun shouldYield() = askedWaiting()
 }
