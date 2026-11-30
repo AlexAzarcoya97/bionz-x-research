@@ -4,7 +4,7 @@
 
 - **Scope:** Thirteen official updaters, nine kernels, command tables, IPC and call graphs, update-chain integrity, firmware signatures, additional bodies (ILCE-7RM4A, ILCE-7M3) and the project checkpoint inventory.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 25 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 26 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -101,7 +101,7 @@ Current knowledge:
 - **C15** `PHYSICAL` On owner-reported firmware 4.04 the ILCE-7M3 enumerates in Mass Storage as 054C:0C02 (bcdDevice 0x0100, USB 3.1, SCSI Sony/DSC/1.00) with three LUNs; LUN 2 is a read-only 2 MiB FAT12 volume whose 38 files are byte-identical to the 4.04 package's 0650_prfile/PMBP and whose unused clusters are all 0xFF. Backing by /dev/nflasha23 is not attested. ([E0789](../evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md), [E0674](../evidence/0674-a6400a-readonly-msc-lun-capture-and-flash-boundary.md))
 - **C16** `OFFLINE` The macOS 4.04 package yields the E0482 vmlinux.bin (175df4fc...), whose banner dates the build 2026-02-09, correcting E0482's 2026-05-02; libusbcmd.so equals the ZV-E10's, but the metadata-normalized usb_extcmd.ko matches no verified debugger target. ([E0789](../evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md), [E0482](../evidence/0482-three-stubs-gain-sourced-values.md))
 
-## Record index (36 files)
+## Record index (37 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -142,6 +142,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [0110-local-evidence-inventory.json](../evidence/manifests/0110-local-evidence-inventory.json) |  | attachment |  |  |
 | [README.md](../evidence/notes/README.md) | 2026-11-06 | Unnumbered notes |  | that area's record index. A numbered record supersedes a note on the same subject. |
 | [a6100-picture-profiles.md](../evidence/notes/a6100-picture-profiles.md) |  | a6100 Picture Profiles — status |  |  |
+| [bm74-playback-capture-receipts.md](../evidence/notes/bm74-playback-capture-receipts.md) |  | BM-7.4 playback capture receipts (E9244/E9245) |  |  |
 | [ilce6400-fw200-8257-macos-patch-notes.md](../evidence/notes/ilce6400-fw200-8257-macos-patch-notes.md) | 2026-11-19 | Sony ILCE-6400 FW 2.00 (`8.2.5.7`) on macOS — Setup Post-Mortem & Patch Notes |  |  |
 
 ## Documentation drift

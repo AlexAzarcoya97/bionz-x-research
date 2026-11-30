@@ -531,7 +531,12 @@ pub struct TargetAddrs {
     pub record31_ec_pa: u32,
     pub color_b8_pa: u32,
     pub movie_cc_pa: u32,
+    /// Superseded: the CC output record is a runtime pointer (E9224), never a profile constant.
     pub cc_out_pa: u32,
+    /// `av-cam.bin` CC dispatcher entry; at its entry `r1 + 0x0c` is the active CC output record.
+    pub movie_cc_dispatch_va: u32,
+    /// The dispatcher's 12-byte prologue, lowercase hex; empty when not captured.
+    pub movie_cc_dispatch_orig_bytes: &'static str,
 }
 
 impl TargetAddrs {
@@ -598,6 +603,8 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             color_b8_pa: 0,
             movie_cc_pa: 0,
             cc_out_pa: 0,
+            movie_cc_dispatch_va: 0,
+            movie_cc_dispatch_orig_bytes: "",
         }),
         "a6100" => Some(TargetAddrs {
             key: "a6100",
@@ -622,6 +629,8 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             color_b8_pa: 0,
             movie_cc_pa: 0,
             cc_out_pa: 0,
+            movie_cc_dispatch_va: 0,
+            movie_cc_dispatch_orig_bytes: "",
         }),
         // The packaged QEMU body: Sony's public retail updater `8.2.5.7` (`av-cam.bin` 90d515cf...).
         // Only the addresses verified against that image are populated (BM-1.1/BM-1.2); every
@@ -652,9 +661,12 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             record31_ec_pa: 0x03E3C9D8,
             color_b8_pa: 0x0442E8F8,
             movie_cc_pa: 0x0442D8B8,
-            // The CC output table is a runtime pointer (E9214/E9217); until BM-3.3/3.4 locate it,
-            // this stays zero and the movie emitter refuses the target.
+            // The CC output table is a runtime pointer (E9224); the movie emission resolves it
+            // from the dispatcher entry instead of carrying a constant PA.
             cc_out_pa: 0,
+            // `av-cam.bin` 0x63D8FEC6 (ORIL offset 0x7C9EC6); `[r1+0xc]` is the active cc_out.
+            movie_cc_dispatch_va: 0x63D8FEC6,
+            movie_cc_dispatch_orig_bytes: "70b505460c4644f5a4fa2846",
         }),
         _ => None,
     }
@@ -739,16 +751,41 @@ pub fn bake_camera_b8(target: &str, table: &mut CompiledTables) -> Result<()> {
     Ok(())
 }
 
-/// The four movie addresses BM-3.5 needs before a movie header can be written.
+/// Offset inside the CC dispatcher's `r1` that holds the active `cc_out` pointer at its entry
+/// (`ldr.w r9,[r1,#0xc]` in `FUN_63AD0FC8`, E9220). The movie code resolves the pointer per call.
+pub const MOVIE_CC_CTX_OFF: u32 = 0x0c;
+/// Bytes the movie hook replaces at the dispatcher entry. Twelve bytes end at an instruction
+/// boundary (`push`, `mov`, `mov`, `bl`, `mov` at +10), so the trampoline can resume at +12.
+pub const MOVIE_CC_HOOK_PATCH: u32 = 12;
+
+/// The movie addresses BM-3.5 needs before a movie header can be written. The CC output record is
+/// not one of them: it is resolved at runtime from the dispatcher entry (E9224).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct MovieAddresses {
     pub record31_ec_pa: u32,
     pub color_b8_pa: u32,
     pub movie_cc_pa: u32,
-    pub cc_out_pa: u32,
+    /// `av-cam.bin` CC dispatcher entry (`r1 + 0x0c` = active `cc_out`).
+    pub dispatch_va: u32,
+    /// The dispatcher's 12 prologue bytes; the emitted hook record replaces them.
+    pub dispatch_orig: [u8; 12],
+}
+
+/// Decode a profile's 12-byte prologue field. `None` means "not captured".
+fn hook_prologue(text: &str) -> Option<[u8; 12]> {
+    if text.len() != 24 {
+        return None;
+    }
+    let mut out = [0u8; 12];
+    for (index, byte) in out.iter_mut().enumerate() {
+        *byte = u8::from_str_radix(&text[index * 2..index * 2 + 2], 16).ok()?;
+    }
+    Some(out)
 }
 
 /// Collect the movie addresses of a profile, refusing (never zero-filling) any that are unset.
+/// `cc_out_pa` is intentionally not required: E9224 proved the CC output record is a two-buffer
+/// runtime pointer, so the emission carries the dispatcher and resolves it per call instead.
 pub fn movie_addresses(addrs: &TargetAddrs) -> Result<MovieAddresses> {
     if !addrs.addresses_known {
         return Err(err(format!("{}: the packing addresses are not verified yet", addrs.label)));
@@ -763,13 +800,18 @@ pub fn movie_addresses(addrs: &TargetAddrs) -> Result<MovieAddresses> {
     if addrs.movie_cc_pa == 0 {
         missing.push("movie_cc_pa");
     }
-    if addrs.cc_out_pa == 0 {
-        missing.push("cc_out_pa");
+    if addrs.movie_cc_dispatch_va == 0 {
+        missing.push("movie_cc_dispatch_va");
+    }
+    let dispatch_orig = hook_prologue(addrs.movie_cc_dispatch_orig_bytes);
+    if dispatch_orig.is_none() {
+        missing.push("movie_cc_dispatch_orig_bytes");
     }
     if !missing.is_empty() {
         return Err(err(format!(
             "{}: the movie pack needs {missing:?} but the profile leaves them unset; a movie header \
-             written without them would point at physical page 0 (E0647).",
+             written without them would point at physical page 0 (E0647) or patch an unverified \
+             prologue.",
             addrs.label,
             missing = missing
         )));
@@ -778,48 +820,168 @@ pub fn movie_addresses(addrs: &TargetAddrs) -> Result<MovieAddresses> {
         record31_ec_pa: addrs.record31_ec_pa,
         color_b8_pa: addrs.color_b8_pa,
         movie_cc_pa: addrs.movie_cc_pa,
-        cc_out_pa: addrs.cc_out_pa,
+        dispatch_va: addrs.movie_cc_dispatch_va,
+        dispatch_orig: dispatch_orig.expect("checked above"),
     })
 }
 
-/// Format a movie header from explicit addresses. `table` must carry the Movie variant: a Movie
-/// EC curve and both B8 base matrices (the stock one and the look's).
-pub fn movie_header_text(name: &str, label: &str, addrs: &MovieAddresses, table: &CompiledTables) -> Result<String> {
-    let base = table.base_matrix.as_deref().ok_or_else(|| {
-        err(format!("{name}: the movie table carries no Color Mode B8 base matrix; rebuild the look with \
-                     the Movie variant before packing it"))
-    })?;
-    let stock_base = table.stock_base_matrix.as_deref().ok_or_else(|| {
-        err(format!("{name}: the movie table carries no stock B8 matrix; the mod could not restore it"))
-    })?;
-    let tag = slug(name);
+/// The Movie variant of `look` for `target`.
+///
+/// Stored variants (`compiled/<target>_movie.bin`) win. `a6400_8257` has none shipped, so it is
+/// derived from a stored Movie variant: the Movie chain is S-Log3-based (`STOCK_EC` is the
+/// record-31 S-Log3 curve, the stock matrices are the identity), so the look's fitted EC/FC/A0/A1/
+/// B2/RefAdr tables and the S-Log3 stock set are target-portable; only the `av-cam.bin` identity
+/// changes. The derivation is verified against the bundled 8.2.5.7 S-Log3 EC table and refuses
+/// any donor whose stock set is not that S-Log3 one.
+pub fn movie_variant_for(target: &str, look: &Bzlook) -> Result<CompiledTables> {
+    if let Some(table) = look.table_for(target, true) {
+        return Ok(table.clone());
+    }
+    if target != "a6400_8257" {
+        return Err(err(format!(
+            "{} has no {target} Movie variant (compiled/{target}_movie.bin); a Photo table cannot \
+             stand in for the Movie EC record 31 and B8 matrix",
+            look.meta.name
+        )));
+    }
+    let slog3_ec: Vec<u32> = crate::stock_a6400_8257::RECORD31_EC_SLOG3.to_vec();
+    let mut reason = "no Movie variant to derive from".to_string();
+    for (donor_target, donor) in &look.compiled_movie {
+        if donor.ec_exponents != Some(bionz_core::EC_RECORD31_EXPONENTS) {
+            reason = format!("{donor_target}'s Movie variant does not carry the record-31 EC knots");
+            continue;
+        }
+        if donor.stock_ec != slog3_ec {
+            reason = format!("{donor_target}'s Movie stock EC is not the S-Log3 record-31 curve");
+            continue;
+        }
+        let identity = [1024i16, 0, 0, 0, 1024, 0, 0, 0, 1024];
+        if donor.stock_a0 != identity[..].to_vec()
+            || donor.stock_a1 != identity[..].to_vec()
+            || donor.stock_b2 != identity[..].to_vec()
+        {
+            reason = format!("{donor_target}'s Movie stock matrices are not the identity");
+            continue;
+        }
+        let mut derived = donor.clone();
+        derived.target = target.to_string();
+        derived.avcam_sha256 = known_target(target)
+            .and_then(|profile| profile.avcam_sha256_bytes())
+            .ok_or_else(|| err(format!("{target}: the profile has no av-cam.bin digest")))?;
+        return Ok(derived);
+    }
+    Err(err(format!(
+        "{} has no {target} Movie variant and none can be derived: {reason}",
+        look.meta.name
+    )))
+}
+
+/// Format the multi-look movie header. Every table must carry the Movie variant (a record-31 EC
+/// curve plus both B8 base matrices). One stock set is emitted for slot 0; `LIVE_MAX_LOOKS` slots
+/// are reserved, matching the photo Live Picker payload (D3).
+pub fn movie_header_text(label: &str, addrs: &MovieAddresses, looks: &[(String, CompiledTables)]) -> Result<String> {
+    let cap = smod_v2::LIVE_MAX_LOOKS;
+    if looks.is_empty() {
+        return Err(err("the movie header needs at least one look"));
+    }
+    if looks.len() > cap {
+        return Err(err(format!("the movie header carries at most {cap} looks, got {}", looks.len())));
+    }
+    for (name, table) in looks {
+        if table.base_matrix.is_none() {
+            return Err(err(format!(
+                "{name}: the movie table carries no Color Mode B8 base matrix; rebuild the look with \
+                 the Movie variant before packing it"
+            )));
+        }
+        if table.stock_base_matrix.is_none() {
+            return Err(err(format!(
+                "{name}: the movie table carries no stock B8 matrix; the mod could not restore it"
+            )));
+        }
+    }
+    let stock = &looks[0].1;
+    for (name, table) in looks.iter().skip(1) {
+        if table.stock_ec != stock.stock_ec
+            || table.stock_fc != stock.stock_fc
+            || table.stock_a0 != stock.stock_a0
+            || table.stock_a1 != stock.stock_a1
+            || table.stock_b2 != stock.stock_b2
+            || table.stock_base_matrix != stock.stock_base_matrix
+        {
+            return Err(err(format!(
+                "{name}: its movie stock tables differ from {}'s. The header stores one stock set; \
+                 export looks compiled against the same camera tables.",
+                looks[0].0
+            )));
+        }
+    }
+    let n_slots = looks.len() + 1;
+    let mut names = vec!["\"Stock (Off)\"".to_string()];
+    let mut idxs = vec!["-1".to_string()];
+    for (slot, (name, _)) in looks.iter().enumerate() {
+        names.push(format!("\"{}\"", name.chars().take(15).collect::<String>()));
+        idxs.push(slot.to_string());
+    }
+    for _ in n_slots..=cap {
+        names.push("\"\"".to_string());
+        idxs.push("-1".to_string());
+    }
+    let mut ec_rows = Vec::new();
+    let mut b8_rows = Vec::new();
+    for (_slot, (_, table)) in looks.iter().enumerate() {
+        ec_rows.push(format!("{{{}}}", fmt_hex_u32(&table.ec)));
+        b8_rows.push(format!("{{{}}}", fmt_dec(table.base_matrix.as_deref().unwrap_or(&[]))));
+    }
+    for _ in looks.len()..cap {
+        ec_rows.push(format!("{{{}}}", vec!["0"; 96].join(",")));
+        b8_rows.push("{0,0,0,0,0,0,0,0,0}".to_string());
+    }
+    let orig = addrs.dispatch_orig.iter().map(|b| format!("0x{b:02x}")).collect::<Vec<_>>().join(",");
     Ok(format!(
-        "/* Auto-generated by bionz-cli pack --mode movie for {name} ({label}); MovieFilmSims.mod \n \
-         consumer is not part of this repository yet (BM-3.4/BM-3.5). */\n#include <stdint.h>\n\n\
+        "/* Auto-generated by bionz-cli pack --mode movie ({label}, {n} look(s)); MovieFilmSims.mod\n \
+         consumer is gated on the shared Live Picker movie build (BM-3.5). */\n#include <stdint.h>\n\n\
          #define MOVIE_EC_PA 0x{ec:08x}u\n#define MOVIE_CC_PA 0x{cc:08x}u\n#define COLOR_B8_PA 0x{b8:08x}u\n\
-         #define CC_OUT_PA 0x{out:08x}u\n#define MOD_TAG \"{tag}\"\n\n\
+         #define MOVIE_CC_DISPATCH_VA 0x{dv:08x}u\n#define MOVIE_CC_CTX_OFF 0x{off:08x}u\n\
+         #define MOVIE_CC_HOOK_PATCH {patch}u\n#define MOVIE_CC_HOOK_RESUME 0x{resume:08x}u\n\
+         #define MOVIE_LOOK_CAP {cap}u\n#define MOVIE_N_LOOKS {n}u\n#define MOVIE_N_SLOTS {slots}u\n\
+         #define MOD_TAG \"movie-film-sims\"\n\n\
+         /* SMOD v2 hook record: 12 stock bytes at MOVIE_CC_DISPATCH_VA, resume at +12. The movie\n \
+          trampoline must reproduce the prologue and call the PC-relative bl at +6 by absolute\n \
+          address before resuming; cc_out = *(r1 + MOVIE_CC_CTX_OFF) at every call. */\n\
+         static const uint8_t MOVIE_CC_HOOK_ORIG[MOVIE_CC_HOOK_PATCH] = {{{orig}}};\n\n\
+         const char MOVIE_NAMES[MOVIE_LOOK_CAP + 1][16] = {{{names}}};\n\
+         const int8_t MOVIE_LUT_IDX[MOVIE_LOOK_CAP + 1] = {{{idxs}}};\n\n\
          static const uint32_t MOVIE_EC_STOCK[96] = {{{stock_ec}}};\n\
-         static const uint32_t MOVIE_EC_SIM[96] = {{{ecsim}}};\n\
-         static const int16_t COLOR_B8_STOCK[9] = {{{stock_base}}};\n\
-         static const int16_t COLOR_B8_SIM[9] = {{{base}}};\n",
+         static const int16_t COLOR_B8_STOCK[9] = {{{stock_base}}};\n\n\
+         static const uint32_t MOVIE_EC[MOVIE_LOOK_CAP][96] = {{{ec_rows}}};\n\
+         static const int16_t COLOR_B8[MOVIE_LOOK_CAP][9] = {{{b8_rows}}};\n",
         ec = addrs.record31_ec_pa,
         cc = addrs.movie_cc_pa,
         b8 = addrs.color_b8_pa,
-        out = addrs.cc_out_pa,
-        tag = tag,
-        stock_ec = fmt_hex_u32(&table.stock_ec),
-        ecsim = fmt_hex_u32(&table.ec),
-        stock_base = fmt_dec(stock_base),
-        base = fmt_dec(base),
+        dv = addrs.dispatch_va,
+        off = MOVIE_CC_CTX_OFF,
+        patch = MOVIE_CC_HOOK_PATCH,
+        resume = addrs.dispatch_va + MOVIE_CC_HOOK_PATCH,
+        cap = cap,
+        n = looks.len(),
+        slots = n_slots,
+        orig = orig,
+        names = names.join(","),
+        idxs = idxs.join(","),
+        stock_ec = fmt_hex_u32(&stock.stock_ec),
+        stock_base = fmt_dec(stock.stock_base_matrix.as_deref().unwrap_or(&[])),
+        ec_rows = ec_rows.join(","),
+        b8_rows = b8_rows.join(","),
     ))
 }
 
-/// Emit the movie header for one target and look, refusing when the profile does not record the
-/// movie addresses or the table lacks the Movie variant.
-pub fn emit_movie_header(target: &str, name: &str, table: &CompiledTables) -> Result<String> {
+/// Emit the multi-look movie header for one target, refusing when the profile does not record the
+/// movie addresses or a look cannot supply a Movie variant.
+pub fn emit_movie_header(target: &str, looks: &[(String, CompiledTables)]) -> Result<String> {
     let prof = known_target(target).ok_or_else(|| err(format!("unknown target {target}")))?;
     let addrs = movie_addresses(&prof)?;
-    movie_header_text(name, prof.label, &addrs, table)
+    movie_header_text(prof.label, &addrs, looks)
 }
 
 pub fn emit_live_header(target: &str, looks: &[(String, CompiledTables)]) -> Result<String> {
@@ -1514,6 +1676,70 @@ mod tests {
         assert_eq!(back.compiled_movie[0].1.ec, look.compiled_movie[0].1.ec);
         assert_eq!(back.compiled_movie[0].1.refadr, look.compiled_movie[0].1.refadr);
         assert_eq!(back.compiled[0].1.fc, look.compiled[0].1.fc);
+    }
+
+    #[test]
+    fn a6400_8257_movie_variant_derives_from_the_slog3_stock() {
+        let look = load_bzlook(&root().join("mods/film_sims/presets/classic-chrome.bzlook")).unwrap();
+        let donor = look.table_for("a6400", true).unwrap().clone();
+        let derived = movie_variant_for("a6400_8257", &look).unwrap();
+        assert_eq!(derived.target, "a6400_8257");
+        assert_eq!(derived.avcam_sha256, stock_a6400_8257::avcam_sha256_bytes());
+        assert_eq!(derived.stock_ec, stock_a6400_8257::RECORD31_EC_SLOG3.to_vec());
+        assert_eq!(derived.ec_exponents, Some(bionz_core::EC_RECORD31_EXPONENTS));
+        // The look's fit is the movie-domain fit and is target-portable (S-Log3 stock).
+        assert_eq!(derived.ec, donor.ec);
+        assert_eq!(derived.fc, donor.fc);
+        assert_eq!(derived.refadr, donor.refadr);
+        assert_eq!(derived.stock_a0, donor.stock_a0);
+        // The 8.2.5.7 B8 matrix is baked on top of the derived variant.
+        let mut baked = derived;
+        bake_camera_b8("a6400_8257", &mut baked).unwrap();
+        assert_eq!(baked.base_matrix.as_deref(), Some(&stock_a6400_8257::STOCK_B8[..]));
+
+        // No Movie variant at all: refuse instead of deriving from the Photo table.
+        let mut no_movie = look.clone();
+        no_movie.compiled_movie.clear();
+        let message = movie_variant_for("a6400_8257", &no_movie).unwrap_err().to_string();
+        assert!(message.contains("Movie variant"), "{message}");
+    }
+
+    #[test]
+    fn movie_variant_derivation_refuses_a_non_slog3_donor() {
+        let look = load_bzlook(&root().join("mods/film_sims/presets/classic-chrome.bzlook")).unwrap();
+        let mut wrong_stock = look.clone();
+        for (_, donor) in &mut wrong_stock.compiled_movie {
+            donor.stock_ec[0] += 1;
+        }
+        let message = movie_variant_for("a6400_8257", &wrong_stock).unwrap_err().to_string();
+        assert!(message.contains("S-Log3"), "{message}");
+        let mut wrong_knots = look;
+        for (_, donor) in &mut wrong_knots.compiled_movie {
+            donor.ec_exponents = None;
+        }
+        let message = movie_variant_for("a6400_8257", &wrong_knots).unwrap_err().to_string();
+        assert!(message.contains("record-31"), "{message}");
+    }
+
+    #[test]
+    fn movie_header_refuses_mixed_stock_and_too_many_looks() {
+        let look = load_bzlook(&root().join("mods/film_sims/presets/classic-chrome.bzlook")).unwrap();
+        let mut table = movie_variant_for("a6400_8257", &look).unwrap();
+        bake_camera_b8("a6400_8257", &mut table).unwrap();
+        let addrs = movie_addresses(&known_target("a6400_8257").unwrap()).unwrap();
+        let one = ("Classic Chrome".to_string(), table.clone());
+        assert!(movie_header_text("x", &addrs, std::slice::from_ref(&one)).is_ok());
+        let message = movie_header_text("x", &addrs, &[]).unwrap_err().to_string();
+        assert!(message.contains("at least one"), "{message}");
+        let many: Vec<(String, CompiledTables)> = (0..smod_v2::LIVE_MAX_LOOKS + 1).map(|_| one.clone()).collect();
+        let message = movie_header_text("x", &addrs, &many).unwrap_err().to_string();
+        assert!(message.contains("at most 20"), "{message}");
+        let mut other = table;
+        other.stock_ec[0] += 1;
+        let message = movie_header_text("x", &addrs, &[one, ("Other".to_string(), other)])
+            .unwrap_err()
+            .to_string();
+        assert!(message.contains("stock tables differ"), "{message}");
     }
 
     #[test]

@@ -61,8 +61,15 @@ pub struct TargetFile {
     pub color_b8_pa: u32,
     #[serde(default)]
     pub movie_cc_pa: u32,
+    /// Kept for older profiles: the CC output record is a runtime pointer (E9224), never a constant.
     #[serde(default)]
     pub cc_out_pa: u32,
+    /// `av-cam.bin` CC dispatcher entry whose `r1 + 0x0c` is the active CC output record (E9220/E9224).
+    #[serde(default)]
+    pub movie_cc_dispatch_va: u32,
+    /// The dispatcher's 12-byte prologue (lowercase hex); the movie hook replaces it.
+    #[serde(default)]
+    pub movie_cc_dispatch_orig_bytes: Option<String>,
     /// Live shooting-mode / Picture Profile words (BM-5.1): `PP_Mode`, `PP_ColorMode`,
     /// `PP_GammaType` (u8) and the `SET_COLOR_MODE` / `SET_MOVIE_COLOR_SPACE` /
     /// `SET_STILL_COLOR_SPACE` words.
@@ -166,6 +173,9 @@ mod tests {
         assert_eq!(t.set_still_color_space_pa, Some(0x0440_8284));
         // CP-5 (E9214): the 8.2.5.7 structure that owns the matrices and both CC tuning words.
         assert_eq!(t.color_mode_va, 0x6442_D768);
+        // BM-3.5 (E9220/E9224): the CC output record is resolved at runtime from the dispatcher.
+        assert_eq!(t.movie_cc_dispatch_va, 0x63D8_FEC6);
+        assert_eq!(t.movie_cc_dispatch_orig_bytes.as_deref(), Some("70b505460c4644f5a4fa2846"));
         for unknown in [
             t.cc_out_pa,
             t.osd_a_pa,

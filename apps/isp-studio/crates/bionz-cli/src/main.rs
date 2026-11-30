@@ -307,46 +307,39 @@ fn movie_mode(mode: &str) -> anyhow::Result<bool> {
     }
 }
 
-/// `pack --mode movie`: one look, its Movie variant, and a profile that records every movie
-/// address. Anything missing is refused instead of written (BM-3.5).
+/// `pack --mode movie`: the multi-look movie header (one stock slot + up to `LIVE_MAX_LOOKS`
+/// looks, D3) with the runtime `cc_out` hook record. Anything missing is refused instead of
+/// written (BM-3.5).
 fn pack_movie(target: &str, output: &Path, allow_synthetic_stock: bool, presets: &[PathBuf]) -> anyhow::Result<()> {
-    if presets.len() != 1 {
-        anyhow::bail!(
-            "pack --mode movie writes one look per header; the multi-look movie live header (which submenu \
-             items it carries, and how the mod selects them) is an open BM-3.5 design decision."
-        );
+    let cap = bionz_preset::smod_v2::LIVE_MAX_LOOKS;
+    if presets.is_empty() {
+        anyhow::bail!("pack --mode movie needs at least one .bzlook preset");
     }
-    let path = &presets[0];
-    let look = load_bzlook(path)?;
-    if !look.spatial.is_empty() {
-        anyhow::bail!("{} carries /usr/sabin tables; a movie header does not own spatial tables", path.display());
+    if presets.len() > cap {
+        anyhow::bail!("pack --mode movie carries at most {cap} looks, got {}", presets.len());
     }
-    let table = look
-        .compiled_movie
-        .iter()
-        .find(|(k, _)| k == target)
-        .ok_or_else(|| {
-            anyhow::anyhow!(
-                "{} has no {target} Movie variant (compiled/{target}_movie.bin); a Photo table cannot stand in \
-                 for the Movie EC record 31 and B8 matrix",
-                path.display()
-            )
-        })?
-        .1
-        .clone();
-    check_movie_stock(path, &table, allow_synthetic_stock)?;
     let prof = bionz_preset::known_target(target)
         .ok_or_else(|| anyhow::anyhow!("unknown target {target}"))?;
     bionz_preset::movie_addresses(&prof)?;
-    let mut table = table;
-    bionz_preset::bake_camera_b8(target, &mut table)?;
-    check_pack_avcam(target, path, &table)?;
-    let text = bionz_preset::emit_movie_header(target, &look.meta.name, &table)?;
+    let mut looks = Vec::new();
+    for path in presets {
+        let look = load_bzlook(path)?;
+        if !look.spatial.is_empty() {
+            anyhow::bail!("{} carries /usr/sabin tables; a movie header does not own spatial tables", path.display());
+        }
+        let mut table = bionz_preset::movie_variant_for(target, &look)
+            .map_err(|e| anyhow::anyhow!("{}: {e}", path.display()))?;
+        check_movie_stock(path, &table, allow_synthetic_stock)?;
+        bionz_preset::bake_camera_b8(target, &mut table)?;
+        check_pack_avcam(target, path, &table)?;
+        looks.push((look.meta.name.clone(), table));
+    }
+    let text = bionz_preset::emit_movie_header(target, &looks)?;
     if let Some(parent) = output.parent() {
         std::fs::create_dir_all(parent)?;
     }
     std::fs::write(output, text)?;
-    println!("wrote {} (mode movie)", output.display());
+    println!("wrote {} (mode movie, {} look(s))", output.display(), looks.len());
     Ok(())
 }
 
@@ -1292,7 +1285,7 @@ mod tests {
     }
 
     #[test]
-    fn movie_header_names_every_movie_address() {
+    fn movie_header_carries_the_multi_look_shape_and_runtime_cc_out_hook() {
         // The shipped Movie variants carry no B8 matrix yet (E0686/E0687); add the verified camera
         // B8 here so the success shape can be exercised without inventing a table.
         let mut table = movie_table("classic-chrome", "a6400");
@@ -1302,19 +1295,29 @@ mod tests {
             record31_ec_pa: 0x03E5_363C,
             color_b8_pa: 0x0444_B1D4,
             movie_cc_pa: 0x0444_A194,
-            cc_out_pa: 0x043C_C384,
+            dispatch_va: 0x63D8_FEC6,
+            dispatch_orig: [0x70, 0xb5, 0x05, 0x46, 0x0c, 0x46, 0x44, 0xf5, 0xa4, 0xfa, 0x28, 0x46],
         };
-        let text = bionz_preset::movie_header_text("Classic Chrome", "ILCE-6400 Ver.2.00", &addrs, &table).unwrap();
+        let looks = vec![("Classic Chrome".to_string(), table)];
+        let text = bionz_preset::movie_header_text("ILCE-6400 Ver.2.00", &addrs, &looks).unwrap();
         for needle in [
             "#define MOVIE_EC_PA 0x03e5363cu",
             "#define MOVIE_CC_PA 0x0444a194u",
             "#define COLOR_B8_PA 0x0444b1d4u",
-            "#define CC_OUT_PA 0x043cc384u",
-            "COLOR_B8_SIM",
-            "MOVIE_EC_SIM",
+            "#define MOVIE_CC_DISPATCH_VA 0x63d8fec6u",
+            "#define MOVIE_CC_CTX_OFF 0x0000000cu",
+            "#define MOVIE_CC_HOOK_PATCH 12u",
+            "#define MOVIE_CC_HOOK_RESUME 0x63d8fed2u",
+            "#define MOVIE_LOOK_CAP 20u",
+            "MOVIE_CC_HOOK_ORIG[MOVIE_CC_HOOK_PATCH] = {0x70,0xb5,0x05,0x46,0x0c,0x46,0x44,0xf5,0xa4,0xfa,0x28,0x46}",
+            "MOVIE_EC[MOVIE_LOOK_CAP][96]",
+            "COLOR_B8[MOVIE_LOOK_CAP][9]",
+            "MOVIE_NAMES[MOVIE_LOOK_CAP + 1][16]",
+            "\"Classic Chrome\"",
         ] {
             assert!(text.contains(needle), "missing {needle} in\n{text}");
         }
+        assert!(!text.contains("CC_OUT_PA"), "the header carries no constant cc_out address");
     }
 
     #[test]
@@ -1325,21 +1328,28 @@ mod tests {
             record31_ec_pa: 1,
             color_b8_pa: 2,
             movie_cc_pa: 3,
-            cc_out_pa: 4,
+            dispatch_va: 4,
+            dispatch_orig: [0; 12],
         };
-        let message = bionz_preset::movie_header_text("x", "y", &addrs, &table).unwrap_err().to_string();
+        let message = bionz_preset::movie_header_text("x", &addrs, &[("Look".to_string(), table)])
+            .unwrap_err()
+            .to_string();
         assert!(message.contains("B8"), "{message}");
     }
 
     #[test]
-    fn movie_profile_without_movie_addresses_is_refused() {
+    fn movie_addresses_drop_cc_out_and_require_the_dispatcher() {
+        // BM-3.5: the CC output record is runtime-resolved. a6400_8257 now passes, and the
+        // dispatcher VA/prologue join the requirement set; cc_out_pa is not required.
         let prof = bionz_preset::known_target("a6400_8257").unwrap();
-        let message = bionz_preset::movie_addresses(&prof).unwrap_err().to_string();
-        assert!(message.contains("cc_out_pa"), "{message}");
-        assert!(message.contains("page 0"), "{message}");
+        let addrs = bionz_preset::movie_addresses(&prof).unwrap();
+        assert_eq!(addrs.dispatch_va, 0x63D8_FEC6);
+        assert_eq!(addrs.dispatch_orig[..2], [0x70, 0xb5]);
         let prof = bionz_preset::known_target("a6400").unwrap();
         let message = bionz_preset::movie_addresses(&prof).unwrap_err().to_string();
         assert!(message.contains("record31_ec_pa"), "{message}");
+        assert!(message.contains("movie_cc_dispatch_va"), "{message}");
+        assert!(!message.contains("cc_out_pa"), "cc_out_pa is no longer a requirement: {message}");
     }
 
     #[test]
@@ -1376,19 +1386,32 @@ mod tests {
     }
 
     #[test]
-    fn pack_movie_refuses_missing_variant_and_multi_look_headers() {
+    fn pack_movie_emits_the_multi_look_header_and_refuses_the_rest() {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../mods/film_sims/presets");
         let one = root.join("classic-chrome.bzlook");
-        let out = PathBuf::from("/tmp/does-not-matter.h");
+        let two = root.join("velvia.bzlook");
+        let out = std::env::temp_dir().join(format!("bm35-movie-{}.h", std::process::id()));
+        let _ = std::fs::remove_file(&out);
 
-        let message = pack_movie("a6400_8257", &out, false, &[one.clone()]).unwrap_err().to_string();
-        assert!(message.contains("Movie variant"), "{message}");
+        pack_movie("a6400_8257", &out, false, &[one.clone(), two]).unwrap();
+        let text = std::fs::read_to_string(&out).unwrap();
+        let _ = std::fs::remove_file(&out);
+        assert!(text.contains("#define MOVIE_CC_DISPATCH_VA 0x63d8fec6u"), "{text}");
+        assert!(text.contains("#define MOVIE_N_LOOKS 2u"), "{text}");
+        assert!(text.contains("\"Classic Chrome\""), "{text}");
+        assert!(text.contains("\"Velvia\""), "{text}");
+        assert!(text.contains("MOVIE_CC_HOOK_ORIG[MOVIE_CC_HOOK_PATCH]"), "{text}");
 
-        let message = pack_movie("a6400", &out, false, &[one.clone(), one]).unwrap_err().to_string();
-        assert!(message.contains("design decision"), "{message}");
+        let message = pack_movie("a6400_8257", &out, false, &[]).unwrap_err().to_string();
+        assert!(message.contains("at least one"), "{message}");
 
-        let message = pack_movie("a6400", &out, false, &[root.join("classic-chrome.bzlook")]).unwrap_err().to_string();
+        let many: Vec<PathBuf> = (0..bionz_preset::smod_v2::LIVE_MAX_LOOKS + 1).map(|_| one.clone()).collect();
+        let message = pack_movie("a6400_8257", &out, false, &many).unwrap_err().to_string();
+        assert!(message.contains("at most 20"), "{message}");
+
+        let message = pack_movie("a6400", &out, false, &[one]).unwrap_err().to_string();
         assert!(message.contains("record31_ec_pa"), "{message}");
+        assert!(!out.exists(), "a refused pack writes nothing");
     }
 
     #[test]
