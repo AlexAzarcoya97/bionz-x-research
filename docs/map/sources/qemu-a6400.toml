@@ -816,6 +816,10 @@ records = [
   "E2390",
   "E2391",
   "E2392",
+  "E2394",
+  "E2395",
+  "E2397",
+  "E2398",
   "E1974",
 ]
 
@@ -6029,3 +6033,31 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The panorama projector snapshots each row count, processes the original index range in order and clips each projected rectangle to the local bounds. A full positive-capacity row reuses its last slot. Stock replay checks direct and wrapper returns."
 evidence = ["E2392"]
+
+[[claim]]
+id = "C622"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock rectangle and signed and unsigned position constructors store low-halfword coordinates and original class vtable pointers. Native replay checks 960 complete returns per extraction across the three fixed index keys."
+evidence = ["E2394"]
+
+[[claim]]
+id = "C623"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock lens routine performs unsigned fixed-point interpolation over rectangular calibration grids in mode 1 and returns the first sample in mode 2. Normal-table replay checks 9,504 complete returns per extraction, with the guard paths outside the tested contract."
+evidence = ["E2395"]
+
+[[claim]]
+id = "C624"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock EC gamma bank publishes four halfword coefficients from verified nonnull packaged slots. The native logarithm helper normalizes the low 12 bits and interpolates an original table, with 77,824 complete log returns per extraction."
+evidence = ["E2397"]
+
+[[claim]]
+id = "C625"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original caller executes both native 56-byte gamma copies and publishes three row-selector outputs by the observed boundary at 0x63ba83ea. Replay reaches that boundary in 300 cases per extraction across normal and alternate rows and the override gate."
+evidence = ["E2398"]

@@ -811,7 +811,9 @@
         "C2383",
         "C2385",
         "C2386",
-        "C2388"
+        "C2388",
+        "C2397",
+        "C2398"
       ],
       "inactive_claims": []
     },
@@ -952,7 +954,8 @@
         "C446",
         "C450",
         "C485",
-        "C2390"
+        "C2390",
+        "C2395"
       ],
       "inactive_claims": []
     },
@@ -1119,7 +1122,8 @@
         "C465",
         "C479",
         "C489",
-        "C490"
+        "C490",
+        "C2394"
       ],
       "inactive_claims": []
     },
@@ -3183,7 +3187,11 @@
         "C618",
         "C619",
         "C620",
-        "C621"
+        "C621",
+        "C622",
+        "C623",
+        "C624",
+        "C625"
       ],
       "inactive_claims": [
         "R06",
@@ -22901,6 +22909,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2394": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2394",
+        "file": "2394-avcam-frame-position-constructors.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C622",
+        "file": "2394-avcam-frame-position-constructors.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2395": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2395",
+        "file": "2395-avcam-lens-grid-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C623",
+        "file": "2395-avcam-lens-grid-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2397": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2397",
+        "file": "2397-avcam-gamma-bank-log-lookups.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C624",
+        "file": "2397-avcam-gamma-bank-log-lookups.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2398": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2398",
+        "file": "2398-avcam-gamma-work-record-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C625",
+        "file": "2398-avcam-gamma-work-record-selection.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30679,6 +30751,22 @@
       "qemu-a6400"
     ],
     "2392-avcam-panorama-multiple-row-clipping.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2394-avcam-frame-position-constructors.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2395-avcam-lens-grid-interpolation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2397-avcam-gamma-bank-log-lookups.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2398-avcam-gamma-work-record-selection.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

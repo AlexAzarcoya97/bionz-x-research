@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 4318,
-    "located": 141,
-    "decompiled": 17829,
-    "spec_ready": 34494,
+    "unmapped": 4313,
+    "located": 140,
+    "decompiled": 17830,
+    "spec_ready": 34499,
     "entry_points": []
   },
   "notes": [
@@ -5759,6 +5759,10 @@
     "E2389: Panorama wrapper 0x63d27d0e advances from UNMAPPED to DECOMPILED. Each extraction completed 182 native returns on empty, clipped, rejected and unclipped row fixtures.",
     "E2390: Lens calibration bracket search 0x63d0e3b2 advances from DECOMPILED to SPEC_READY. Replays verify all 23 instructions and 101,426 ordered key reads per extraction.",
     "E2391: The YKNEE owner 0x63bc8098 advances from UNMAPPED to DECOMPILED. Each extraction verifies 870 complete returns for three styles and three result-publication routes.",
-    "E2392: The panorama projector 0x63d27946 advances from UNMAPPED to SPEC_READY for bounded multi-row geometry, and its wrapper 0x63d27d0e advances from the E2389 DECOMPILED grade to SPEC_READY. All destination writes stay within the allocated row records."
+    "E2392: The panorama projector 0x63d27946 advances from UNMAPPED to SPEC_READY for bounded multi-row geometry, and its wrapper 0x63d27d0e advances from the E2389 DECOMPILED grade to SPEC_READY. All destination writes stay within the allocated row records.",
+    "E2394: Rectangle and position constructor keys 0x63763b98, 0x63763c6e and 0x63763caa advance from UNMAPPED to SPEC_READY. Native replay verifies 960 complete returns per extraction and counts each pre-prologue alias with its indexed key.",
+    "E2395: Lens interpolation owner 0x63d0e454 retains the existing DECOMPILED grade after 9,504 native returns per extraction on normal lens calibration tables. Guard paths remain outside the replay.",
+    "E2397: The original gamma bank and logarithm lookup keys 0x63ba812a and 0x63ba80da advance from UNMAPPED to SPEC_READY. Each extraction completes 32 packaged bank returns, 96 typed bank returns and 77,824 log returns.",
+    "E2398: Gamma work-record preparation at 0x63dba69e advances from LOCATED to DECOMPILED. The original caller executes two native 56-byte copies and verifies three selector outputs at the 0x63ba83ea boundary in 300 cases per extraction."
   ]
 }
