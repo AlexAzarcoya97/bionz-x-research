@@ -245,7 +245,7 @@ A scanner that finds 12/12 control sites - 9 of them through the 32-bit `LDR.W`
 | `loop/scratch/s2a-ship/e4018/taint_sens.py` | taint-pass sensitivity run (`4,176` accesses / `715` indexed strings) |
 | `loop/scratch/s2a-ship/e4018/w_coincidences.py` | classifies every exact 4-byte word hit as aligned pointer word or unaligned instruction-byte coincidence, with the covering instruction |
 | `loop/scratch/s2a-ship/e4018/w-coincidences.json` | the six coincidence rows of 4.7 |
-| `loop/scratch/s2a-ship/e4018/frag-S2A-zero.json` | copy of the shard frag outside `_tmp/` (the live copy is `_tmp/frag-S2A-zero.json`) |
+| `loop/scratch/s2a-ship/e4018/frag-S2A-zero.json` | copy of the shard fragment kept outside `_tmp/` |
 
 ## 8. Effect on the map
 

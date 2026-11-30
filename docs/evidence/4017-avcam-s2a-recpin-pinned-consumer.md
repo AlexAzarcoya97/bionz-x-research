@@ -217,13 +217,13 @@ stays `DECOMPILED`.
 
 ## 6. Reproduction
 
-Scratch (gitignored, `loop/scratch/s2a-ship/_tmp/`): `replay_recpin.py` (Unicorn
+Scratch (gitignored, `loop/scratch/s2a-ship/`): `replay_recpin.py` (Unicorn
 harness, 9 scenarios), `literals_recpin.py` (125-load / 119-pair literal ledger),
 `replay_recpin.json`, `literals.json`, `replay_recpin.log`.
 
 ```bash
-python3 loop/scratch/s2a-ship/_tmp/literals_recpin.py
-python3 loop/scratch/s2a-ship/_tmp/replay_recpin.py
+python3 loop/scratch/s2a-ship/literals_recpin.py
+python3 loop/scratch/s2a-ship/replay_recpin.py
 python3 loop/tools/avdis.py range 0x63939b24 0x63939be0 --limit 0
 python3 loop/tools/avdis.py range 0x6393a8d4 0x6393a950 --limit 0
 ```
