@@ -507,13 +507,15 @@ class WifiSyncForegroundService : Service() {
                 postProcessExecutor.execute {
                     // Still owned by a post-process or grade task: leave it.
                     if (!stagedInUse.add(vf.path)) return@execute
+                    var keep = false
                     try {
                         // Acked already: saved again unless a row holds these very
                         // bytes (the name alone may be another folder's photo).
                         val crcHex = CameraHttpClient.computeFileCrc32Hex(vf)
                         if (!store.hasSameFile(camId, vf.name, vf.length(), crcHex)) {
                             val t0 = System.nanoTime()
-                            val savedPath = CameraHttpClient.publishToMediaStore(this, vf, vf.name)
+                            val savedPath = SaveFolder.saverFor(this, ::log)?.save(vf, vf.name)?.location
+                                ?: CameraHttpClient.publishToMediaStore(this, vf, vf.name)
                             val pubMs = (System.nanoTime() - t0) / 1_000_000L
                             val record = SyncedFileRecord(
                                 cameraId = camId,
@@ -535,9 +537,12 @@ class WifiSyncForegroundService : Service() {
                             log("Recovered ${vf.name} (pub=${pubMs}ms) -> $savedPath")
                         }
                     } catch (t: Throwable) {
+                        // Acked already: kept for the next start rather than lost
+                        // (once recorded, that start just deletes it).
+                        keep = true
                         log("Recovery failed (${vf.name}): ${t.message}")
                     } finally {
-                        releaseStaged(vf)
+                        if (keep) keepStaged(vf) else releaseStaged(vf)
                     }
                 }
             }
@@ -640,6 +645,8 @@ class WifiSyncForegroundService : Service() {
         val autoPreset = LookPresetStore(this).getAutoApplyPreset()
         // Another folder's photo of the same name gets its folder number.
         val shownName = store.publishName(cameraId, entry)
+        // A folder chosen in Settings (null: the gallery, as before). See SaveFolder.kt.
+        val folderSaver = SaveFolder.saverFor(this, ::log)
         val startedNs = System.nanoTime()
         var lastProgressNs = 0L
         log("Downloading ${entry.name} (${entry.sizeBytes} B, seq=${entry.seqId})")
@@ -655,7 +662,7 @@ class WifiSyncForegroundService : Service() {
             }
         }
 
-        if (autoPreset == null && !partFile.isFile) {
+        if (autoPreset == null && !partFile.isFile && folderSaver == null) {
             val (dl, savedPath) = client.downloadToMediaStoreDirect(this, entry, shownName, progressCb)
             val dlMs = (System.nanoTime() - startedNs) / 1_000_000L
             val elapsedSec = maxOf(dlMs / 1000.0, 0.01)
@@ -702,16 +709,36 @@ class WifiSyncForegroundService : Service() {
             throw IOException("Failed to stage verified file ${entry.name}")
         }
 
-        val nextAck = client.postAck(entry.seqId, dl.sizeBytes, dl.crc32Hex)
-        store.updateWatermark(cameraId, nextAck)
+        val ack = {
+            val nextAck = client.postAck(entry.seqId, dl.sizeBytes, dl.crc32Hex)
+            store.updateWatermark(cameraId, nextAck)
+        }
+        // With a chosen folder the photo is in its final place (the folder, or
+        // the gallery if the folder fails) before the ack; one saved nowhere is
+        // not acked, so the camera offers it again.
+        val savedFirst = if (folderSaver == null) {
+            ack()
+            null
+        } else {
+            try {
+                saveThenAck(folderSaver, verifiedFile, shownName, ack)
+            } catch (t: Throwable) {
+                // Not acked, so the camera offers it again: nothing to recover here.
+                verifiedFile.delete()
+                throw t
+            }
+        }
 
         val receivedNs = System.nanoTime()
         stagedInUse.add(verifiedFile.path)
         postProcessExecutor.execute {
             var handedToGrader = false
+            var saved = savedFirst != null
             try {
                 val pubT0 = System.nanoTime()
-                val savedPath = CameraHttpClient.publishToMediaStore(this, verifiedFile, shownName)
+                val savedPath = savedFirst?.location
+                    ?: CameraHttpClient.publishToMediaStore(this, verifiedFile, shownName)
+                saved = true
                 val pubMs = (System.nanoTime() - pubT0) / 1_000_000L
                 val record = SyncedFileRecord(
                     cameraId = cameraId,
@@ -764,7 +791,8 @@ class WifiSyncForegroundService : Service() {
             } catch (t: Throwable) {
                 log("Post-process failed (${entry.name}): ${t.message}")
             } finally {
-                if (!handedToGrader) releaseStaged(verifiedFile)
+                // Acked but not saved: kept for drainVerifiedStaging at the next start.
+                if (!saved) keepStaged(verifiedFile) else if (!handedToGrader) releaseStaged(verifiedFile)
             }
         }
         return dl
@@ -923,6 +951,12 @@ class WifiSyncForegroundService : Service() {
     private fun releaseStaged(file: File) {
         file.delete()
         stagedInUse.remove(file.path)
+    }
+
+    /** A staged photo whose save failed after its ack: the next start saves it again. */
+    private fun keepStaged(file: File) {
+        stagedInUse.remove(file.path)
+        log("Kept ${file.name} in app storage; it will be saved at the next start")
     }
 
     private fun log(message: String) {
