@@ -149,6 +149,7 @@ reads it through the FE-DMAC.
   bit 31 is cleared and status 5 is set in `+0x14`. Every other start (IRQ mode, other
   addresses) is logged as `LOG_UNIMP` and left busy. It is refused together with
   `still-capture` / `movie-codec-hle`.
+  **Superseded detail ([E0801](0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md)):** the refusal is gone; with `still-capture`/`movie-codec-hle` `fe-dmac-poll` is mapped over DMAC channel 5 only.
 - **`dfe-ddr-ready=on`** (`DFE_DDR_READY=1`) maps `cxd90045.dfe-denali` at `0xFC01C000` (4 KiB)
   and `cxd90045.dfe-ddyphy` at `0xFC02CF00` (256 B), both plain storage at priority −400.
   `+0x0E8` reads with bits 16 and 3 set, and `+0x20` reads with bit 0 clear.
