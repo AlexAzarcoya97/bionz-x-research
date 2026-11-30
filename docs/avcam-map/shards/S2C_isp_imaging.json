@@ -476,10 +476,10 @@
   },
   "functions": {
     "total": 156,
-    "unmapped": 53,
-    "located": 3,
-    "decompiled": 3,
-    "spec_ready": 97,
+    "unmapped": 13,
+    "located": 2,
+    "decompiled": 0,
+    "spec_ready": 141,
     "entry_points": [
       "0x6395103a",
       "0x63950b9e",
