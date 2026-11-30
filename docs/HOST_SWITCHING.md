@@ -169,8 +169,21 @@ On the other machine, wait for **Up to Date**, then read the current state in
 
 ## 7. Troubleshooting
 
-- **`*.sync-conflict-*` files appear** — two devices edited the same file at once.
-  Resolve by hand; the rule is one writer at a time.
+- **`*.sync-conflict-*` files appear** — two devices changed the same file between
+  syncs. The most common cause on a fresh pair is **CRLF vs LF**: a Windows checkout
+  created with `core.autocrlf=true` holds CRLF text, Syncthing sees every such file as
+  different and copies both versions. Fix it once, on both devices:
+
+  ```bash
+  git config core.autocrlf false
+  git config core.fileMode false
+  git checkout --force -- .      # rewrite the working tree to the index bytes
+  ```
+
+  Then delete the `.sync-conflict-*` duplicates (compare with
+  `git diff --ignore-cr-at-eol` first: line-ending-only conflicts show no content
+  difference) and let Syncthing settle. Do this **before** the first large sync: an
+  unnormalised Windows tree turns a 20 GB hand-off into a conflict storm.
 - **Git says "index.lock exists"** — a device was mid-`git` during a hand-off. Remove
   `.git/index.lock` only after confirming no `git` process is running.
 - **`a6700_env` reports a missing boot input** — that input is proprietary and not in
