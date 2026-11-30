@@ -51,7 +51,7 @@ class TrackedLinkedV5LedgerTests(unittest.TestCase):
             return
         prior_paths = [
             p for p in sorted(MAP_DIR.glob("*functions*.jsonl"))
-            if p not in v5_paths
+            if p not in v5_paths and not p.name.startswith("linked-v6-")
         ]
         prior_unmapped: list[dict] = []
         prior_dec_vas: set[int] = set()

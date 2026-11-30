@@ -330,6 +330,7 @@ records = [
   "E7035",
   "E7036",
   "E7037",
+  "E7038",
   "E1888",
   "E1889",
   "E1890",
@@ -5998,3 +5999,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "LinkedHarnessV4, DFE hardware-timer/DMA-channel-5/calibration MMIO contracts (0x6376319c, 0xfc01d064, 0xfc02cf20, 0xfc03b000, and 14-row phase table 0x63e06b14), and 6-binary DMM-linked Unicorn replays (booting all 6 IDT DMM allocators 0x63b28eb4, 0x63b2ab66, 0x63b3aa14, pre-push 0x63b3aa8c, 0x63b3ab10, 0x63b3ab90 plus sensor geometry/divisor globals 0x643d0e74/0x643d0e4c/0x643d0e70/0x643d0db8, stub_hits == []) eliminate all remaining Shard 2B UNMAPPED (33 -> 0) and LOCATED (1 -> 0) functions so 167/167 (100.00%) of Shard 2B functions are replayed in Unicorn, promoting 15 functions to SPEC_READY (64 -> 79: 0x63780910, 0x63780ed4, 0x637829cc, 0x63782a10, 0x63782a50, 0x63782a9a, 0x6378332c, 0x63783540, 0x63b2b678, 0x63b34c1c, 0x63b39b78, 0x63b39cbc, 0x63b3d43c, 0x63b3df8e, 0x63b3f340) and 29 functions to DECOMPILED (69 -> 88)."
 evidence = ["E4011", "E4009", "E4007", "E7034"]
+
+[[claim]]
+id = "C7938"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v6 (tools/research/avcam_linked_v6_specs.py: 4-phase genuine osal_uipc.ko replay across pre-init, initialized-unregistered, and dynamically registered ret0/ret1 peer callbacks + 4,096-insn wide CFG, indirect-switch, and prologue-CFG decode, stub_hits == []) promotes 3 UNMAPPED -> SPEC_READY (linked-v6-functions-1.jsonl), upgrades 153 DECOMPILED -> SPEC_READY (linked-v6-upgrades-1.jsonl), and promotes 268 UNMAPPED -> DECOMPILED (linked-v6-decompiled-functions-1.jsonl) with 0 verification diffs across 424 Shard 9R rows."
+evidence = ["E7038", "E7037", "E2850"]
