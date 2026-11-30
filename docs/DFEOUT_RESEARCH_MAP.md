@@ -59,11 +59,14 @@ cover registers the literal scan cannot see:
   if both runs agree. The logger, the `liro.ko` lock/unlock stubs and the Mwrap
   pre-check are intercepted; the build report lists every interception and every call
   that did not return.
-- `objbase-script`: terminated `(address, value)` scripts that a `.data` word points at
-  and that touch a page owned by a declared class become `write` sites of the player
-  `0x63789740`. Referenced scripts on other target pages are only counted
-  (`objbase.script_leads` in `dfeout_index_report.json`). Today these are 48 on
-  `0xFC0A1000` (DrvSGC) and 3 on `0xFC099000`; nothing yet shows which code plays them.
+- `objbase-script`: the per-drive-mode header records come from replaying the
+  original lookup `0x637899bc` for drive IDs 0..255 (13 headers,
+  [E8101](evidence/8101-dfeout-drive-mode-header-lookup-and-script-players.md)). Scripts
+  in the replay-verified header slots (`+0x08`/`+0x0c` `Ifmt_LnkSgc`, `+0x18`/`+0x1c`
+  `Img_imgSgc`, `+0x38`/`+0x3c`/`+0x44` `Ofmt_Mwrap`) become `write` sites of the player
+  `0x63789740`. Other pointer-referenced scripts on target pages are only counted
+  (`objbase.script_leads` in `dfeout_index_report.json`). Today these are 30 on
+  `0xFC0A1000` (mostly the unverified `+0x00` slot) and 3 on `0xFC099000` (`+0x54`).
 
 ## 3. Measured Phase 0 profile
 
@@ -71,17 +74,17 @@ cover registers the literal scan cannot see:
 | --- | ---: | ---: | --- |
 | Research contracts | 20% | **21** | The questions the project must answer (`dfeout_domains.CONTRACTS`) |
 | Target MMIO pages | 10% | **29** | DfeTop, VIC, mailbox, SRAM, DrvSGC, SyncSeq, P2S, SLVS-EC, Ifmt, DFE setters, Ofmt, Mwrap, TrsSgc, RdcW0/AIF, IIF/MIF |
-| Register sites | 30% | **371** | Distinct addresses read or written: 319 literal-resolved (357 reads, 127 writes) plus 52 object-base (50 `O2B`, 2 `O1A`) |
+| Register sites | 30% | **515** | Distinct addresses read or written: 319 literal-resolved (357 reads, 127 writes) plus 196 object-base (144 `O1B`, 50 `O2B`, 2 `O1A`) |
 | Accessor functions | 25% | **56** | Scan derefs + base holders, unioned with avcam E4000 MMIO refs (43), plus 13 object-base methods and the script player |
 | DFE-path strings | 15% | **477** | Keyword-matched strings (address + keyword only in shards) |
 
 | Domain | Contracts | Pages | Registers | Functions | Strings |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `O1A` DfeTop IRQ router, mailbox & status bits | 3 | 5 | 44 | 6 | 157 |
-| `O1B` Sensor timing: DrvSGC, SyncSeq & P2S | 3 | 5 | 24 | 4 | 39 |
+| `O1B` Sensor timing: DrvSGC, SyncSeq & P2S | 3 | 5 | 168 | 5 | 39 |
 | `O1C` Receiver: SLVS-EC & Ifmt framing | 2 | 2 | 73 | 4 | 78 |
 | `O2A` Formatter core & Ofmt_OfSgc | 2 | 6 | 168 | 5 | 23 |
-| `O2B` Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 3 | 2 | 50 | 16 | 13 |
+| `O2B` Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 3 | 2 | 50 | 15 | 13 |
 | `O2C` RdcW0 & AIF RAW DMA writers | 3 | 5 | **0** | 5 | 97 |
 | `O2D` IIF/MIF handoff into the ISP | 2 | 4 | 12 | 16 | 10 |
 | `O2E` Stock preview arming sequence | 3 | 0 | 0 | 0 | 60 |
@@ -148,8 +151,12 @@ separate from this register-accessor census and is not changed here.
      Per-mode configuration comes from twelve 25-write register scripts played by
      `0x63789740` (five match ZV-E10 movie scripts). The indexer now emits these sites
      (object-base origins in §2): `O2B` has 50 registers and 16 functions, `O1A` gains
-     `0xFC0A0200`/`0xFC0A0204`. `TrsSgc` (`0x63787264`) and O2C are still open. The 51
-     referenced DrvSGC/sync scripts are an `O1B` lead (`drvsgc-window-per-mode`).
+     `0xFC0A0200`/`0xFC0A0204`. `TrsSgc` (`0x63787264`) and O2C are still open.
+   - **Header lookup ([E8101](evidence/8101-dfeout-drive-mode-header-lookup-and-script-players.md)).**
+     `0x637899bc(_, drive)` returns the 13 per-mode header records. The `Ifmt_LnkSgc`
+     (`+0x08`) and `Img_imgSgc` (`+0x18`) header scripts add 144 registers on
+     `0xFC0A1000` (`O1B` by page). The Mwrap script is at `+0x38` (sub 0). The `+0x00`
+     and `+0x54` (sync) slot players are not verified yet.
 2. **Status bits (`formatter-bof-semantics`, `dfetop-isr-source-map`).** Decode the
    17-code DFE top ISR `0x6377dc08` and the dumpers `0x63951742`/`0x63951bf6`. For each
    bit, record where it is read and which source it clears, and which strings name it

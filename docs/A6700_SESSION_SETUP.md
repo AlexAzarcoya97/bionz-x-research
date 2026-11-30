@@ -37,9 +37,11 @@ suite with the QEMU build venv instead (3,030 tests OK, 366 skipped on 2026-11-2
 ## 2. Ghidra MCP
 
 One shared headless GhidraMCP 7.1.0 server serves the project
-`~/ghidra-projects/a6700-headless.gpr`. It is started by
-`artifacts/tools/ghidra-mcp/run-headless.sh` (Homebrew Ghidra, `-Xmx4g`, TCP
-`127.0.0.1:8089`) and also listens on a unix socket
+`~/ghidra-projects/a6700-headless.gpr`. Start it with
+`python -m tools.research.ghidra_mcp start --project ~/ghidra-projects/a6700-headless.gpr`
+(Homebrew Ghidra, `-Xmx4g`, TCP `127.0.0.1:8089`); its pid and log live in
+`artifacts/.host-state/<platform>/`, which is never synced, so a machine hand-off
+never carries a stale pid. It also listens on a unix socket
 `$TMPDIR/ghidra-mcp-$USER/ghidra-<pid>.sock`. Do not start a second server against the same
 project; it is locked by the running one.
 
@@ -145,10 +147,9 @@ enough; the machine has 16 GiB):
 
 ```sh
 cd artifacts/tools/ghidra-mcp
-sed 's/-Xmx4g/-Xmx5g/' run-headless.sh > run-headless-appfw.sh   # PORT defaults to 8090
-nohup ./run-headless-appfw.sh \
-  --project ~/ghidra-projects/a6700-appfw-full.gpr --program appFw.so \
-  > artifacts/a6700-boot/analysis/ghidra-appfw-full.log 2>&1 &
+python -m tools.research.ghidra_mcp start --port 8090 --heap 5g \
+  --project ~/ghidra-projects/a6700-appfw-full.gpr --program appFw.so
+# log/pid: artifacts/.host-state/<platform>/ghidra-mcp-8090.{log,pid}
 curl -s http://127.0.0.1:8090/get_metadata        # function_count 93,477
 curl -s 'http://127.0.0.1:8090/force_decompile?address=0x35c0a18'
 curl -s 'http://127.0.0.1:8090/get_xrefs_to?address=0x35c0b6c'
@@ -162,10 +163,13 @@ fully analysed copy. Stop it with `pkill -f GhidraMCPHeadlessServer` only when n
 agent is using the shared instance on 8089: the pattern also matches the shared server, so
 prefer the pid from `ghidra-appfw-full.log`.
 
-**Other host tools.** There is no repository `venv/`; `python3` (Homebrew) runs
-`knowledge_map` and `symbol_index` but lacks capstone, unicorn and pyelftools.
-The QEMU build venv (`~/qemu-a6700-build/venv` on the reference host) has capstone 5.0.7, unicorn 2.1.4 and pyelftools (the
-repository pins capstone 5.0.9). `vmlinux-to-elf` lives in its own venv under
+**Other host tools.** Run `bash scripts/bootstrap.sh` (macOS/Linux) or
+`scripts/bootstrap.ps1` (Windows) once per device: it creates the repository `venv/`,
+installs `requirements-tools.txt` and pins the host paths (see
+[HOST_SWITCHING.md](HOST_SWITCHING.md)). `python -m tools.research.host_check` prints the
+resolved interpreter and tool roots. The QEMU build venv
+(`~/qemu-a6700-build/venv` on the reference host) has capstone 5.0.7, unicorn 2.1.4 and
+pyelftools (the repository pins capstone 5.0.9). `vmlinux-to-elf` lives in its own venv under
 `artifacts/tools/vmlinux-to-elf-venv`. `llvm-objdump`/`llvm-nm`/`llvm-readelf` are in
 `/opt/homebrew/opt/llvm/bin` (not on `PATH`); `dtc` and `lldb` are available; there is no
 `aarch64-linux-gnu-objdump` and no gdb, so use `tools/research/gdb_rsp.py` for the gdbstub.
@@ -232,7 +236,7 @@ language):
 | `~/ghidra-projects/a6700-cp-loader.gpr` | `/DGU.bin_` | `0x0` (file offset; runtime base `0xFE040800`) | 33 |
 
 It is served on `http://127.0.0.1:8092` by
-`PORT=8092 artifacts/tools/ghidra-mcp/run-headless-cp.sh --project
+`python -m tools.research.ghidra_mcp start --port 8092 --project
 ~/ghidra-projects/a6700-cp-loader.gpr --program loader_spi.bin`; pass
 `program=/mini_ldr.bin` or `program=/DGU.bin_` on a call to switch. `MIS.bin` is a data
 container (`MIS_HEAD`), not code, and is not imported. If you create another raw import,

@@ -44,6 +44,7 @@ ALLOWED_ROOT_FILES = (
     ".gitattributes",
     ".gitignore",
     ".mcp.json.example",
+    ".stignore",
     "AGENTS.MD",
     "CONTRIBUTING.MD",
     "LICENSE",

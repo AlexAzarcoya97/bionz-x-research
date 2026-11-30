@@ -1,7 +1,7 @@
 # ILCE-6700 CP simulator reports
 
 These technical contracts and working guides for the standalone `sony-a6700-cp`
-machine and the AP-CP link are numbered evidence records **E9230–E9297** under
+machine and the AP-CP link are numbered evidence records **E9230–E9304** under
 [`../evidence/`](../evidence/); the run receipts are E9218–E9229 and the boot
 lines cited inside E9245–E9297. This page is only the navigation index.
 
@@ -75,6 +75,13 @@ lines cited inside E9245–E9297. This page is only the navigation index.
 | [9295-a6700-cp-dmac-link-wiring.md](../evidence/9295-a6700-cp-dmac-link-wiring.md) | DMAC-to-link wiring fix; first CP bank-A publish (10 WRITE frames) |
 | [9296-a6700-dwc3-m0-m1.md](../evidence/9296-a6700-dwc3-m0-m1.md) | DWC3 port M0 (opt-in) and M1 probe: identity passes, `setup_cxd_uphy` -110 |
 | [9297-a6700-caminit-fault.md](../evidence/9297-a6700-caminit-fault.md) | CAM_INIT NULL store: BK4 sentinel `0x00FA006C`; config-blob fix class |
+| [9298-a6700-adf-st567.md](../evidence/9298-a6700-adf-st567.md) | ST5 `0x0429`, ST6 `0x0500`, ST7 `0x0147` answered; head 22 → 25, stop `0x909C015B` `0x0101` |
+| [9299-a6700-cp-rdcl0-groups.md](../evidence/9299-a6700-cp-rdcl0-groups.md) | counted `cp-rdcl0-groups=N`; measured stop `0xF3820158` @ PC `0x0076C0EC` |
+| [9300-a6700-caminit-overlay.md](../evidence/9300-a6700-caminit-overlay.md) | item `0x6C` overlay passes both gates; abort moves to sentinel `0x00FA007B` |
+| [9301-a6700-bk4-item-7b-consumer.md](../evidence/9301-a6700-bk4-item-7b-consumer.md) | `0x7B` consumer `idt_top_check_sa_version`; five store-trace producers; Ghidra loss/restore |
+| [9302-a6700-adf-svc-909c015b.md](../evidence/9302-a6700-adf-svc-909c015b.md) | `0x909C015B` `0x0101` status reply; head 25 → 26, stop `0x909A015A` `0x0109` |
+| [9303-a6700-adf-svc-909a015a.md](../evidence/9303-a6700-adf-svc-909a015a.md) | `0x909A015A` `0x0109` status reply; head 26 → 29, stop `0x92840747` `0x0161` |
+| [9304-a6700-adf-svc-92840747.md](../evidence/9304-a6700-adf-svc-92840747.md) | `0x92840747` `0x0161` status reply; head 29 → 30, blocked on `0x90040193` |
 | [NEXT_SESSION.md](NEXT_SESSION.md) | current branch/state, frontiers, next tasks, audit notes |
 
 Build and probe commands live in the reports; the session workflow, Ghidra
