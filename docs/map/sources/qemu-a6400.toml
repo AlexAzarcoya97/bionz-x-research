@@ -15,6 +15,7 @@ deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E05
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
   "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791"]
 records = [
+  "E0804",
   "E0791",
   "E0789:qemu-f01",
   "E0521",
@@ -6054,3 +6055,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v7 (tools/research/avcam_linked_v7_specs.py, docs/avcam-map/linked-v7-upgrades-1.jsonl: genuine av-cam.bin C++ base/dummy vtable seeding 0x644e6370 / 0x644f8748 + 4-phase osal_uipc.ko replay, stub_hits == []) upgrades 1,550 disjoint Shard 9R functions (0x635e3410..0x63dc7046) from DECOMPILED to SPEC_READY with 100% coverage across 31,268 local instructions and 4,798 clean runs (0 verification diffs)."
 evidence = ["E7040", "E7038"]
+id = "C932"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "The CXD90045 XDMAC model executes the descriptor chain linked from channel +0x14 (link = 32-byte descriptor address | 1; descriptor = TBC, SSA, DSA, SAC, DAC, next link; link 0 ends). av-cam's movie writer copies the stream from its staging buffer (0x87000000, filled by the PL330 from the IMOLA ES ring) to the 4 MiB card-write buffer with XDMAC0 channel 1, one job per 256 KiB unit, the later segments chained; the model used to copy only the register segment, so every P sample and audio chunk starting inside a unit was zero in QEMU clips. With the chain, stock (layer off and codec-limits) and BitrateBoost 97M level 5.1 clips decode every packet with zero FFmpeg errors (90/90, 75/75; one picture is cut from presentation by the muxer's one-frame edit list because the model writes no B pictures) and the audio track carries its PCM (mean -3.9 dB instead of -21 to -29 dB)."
+evidence = ["E0804"]
