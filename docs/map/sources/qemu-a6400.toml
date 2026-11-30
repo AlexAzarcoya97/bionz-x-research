@@ -804,6 +804,7 @@ records = [
   "E2376",
   "E1974",
   "E9276",
+  "E9278",
   "E9277",
   "E9274",
   "E9273",
@@ -6098,3 +6099,10 @@ entities = ["qemu.board"]
 status = "verified-offline"
 text = "With upstream 515d7a5b (NFC_RFDET_IDLE=1, P0.6 idle high) and 0c70dea6 (continuous PCM write pointer) on a rebuilt qemu-system-arm (e9434e66...), the packaged 8.2.5.7 capture boot with the auto-on FilmPost mod ran to guest uptime >= 62.79 s with no nfc_event.c:319 BUG, and one of three 2c attempts logged fp_jpg #0001 wh=1770x0fa0 sz=0009782d->0008eb07 mm=00378000 nw=3 ms=00a60e (620,589 -> 584,455 B, peak mmap 3,637,248 B); the exported 6000x4000 JPEG (8aabdc43...) differs from the stock control (c8eaf965...) by a per-channel mean abs difference of [3.272, 0.888, 2.916]. The other two attempts were a UTIMER3 free_cb Oops at 20.65 s and a no-dispatch run, so reliability and reopen are not shown; the 2d movie flow wrote C0001.MP4 (4,197,977 B) with no guest fault. [E9277]"
 evidence = ["E9277"]
+
+[[claim]]
+id = "C7937"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "Confirmation with a same-build control on the merged overlay (qemu-system-arm 33,639,656 B, 3c9bff6e...): a stock boot WITHOUT NFC_RFDET_IDLE faults with the nfc_event.c:319 __bug at 36.219241 s guest and captures nothing, while three stock runs WITH the option show no fault at all. The full auto-on FilmPost mod (e0b8d481..., flags 0x2C, two hooks) at a 21.337583 s shutter logs fp_jpg #0001 wh=1770x0fa0 sz=0009782d->0008eb07 mm=00378000 cfg=0000 nw=3 sl=1 ms=00a611 (6000x4000, 620,589 -> 584,455 B after three passes, peak mmap 3,637,248 B) with no fault, and the exported JPEG decodes at 6000x4000 (c289e7df...). The q78 single-pass diagnostic still overflows (fp_skip ovfl 0009782d:00378000) and two of five mod runs no-dispatched, so reliability rather than the deadline is the remaining gap. E9277 reached the same conclusion independently."
+evidence = ["E9278"]

@@ -2394,7 +2394,8 @@
         "C994",
         "C996",
         "C984",
-        "C7936"
+        "C7936",
+        "C7937"
       ],
       "inactive_claims": []
     },
@@ -25840,6 +25841,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9278": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7937",
+        "file": "9278-qm4-nfc-rfdet-idle-confirmation-and-q78-overflow.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -31271,6 +31281,9 @@
       "qemu-a6400"
     ],
     "9277-qm4-filmpost-2c-and-2d-movie-pass-with-nfc-rfdet-idle.md": [
+      "qemu-a6400"
+    ],
+    "9278-qm4-nfc-rfdet-idle-confirmation-and-q78-overflow.md": [
       "qemu-a6400"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
