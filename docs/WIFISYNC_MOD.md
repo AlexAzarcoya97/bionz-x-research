@@ -85,7 +85,7 @@ still-file types, not a path, so the mod does not interpret its layout.
   a resume reads the file once, and answers `X-CRC32: pending`.
 * The worker keeps the real-time class of the menu thread it is cloned from.
   Every long loop on it (a stream, a Range skip, a CRC pass, a sweep of
-  probes) pauses with a 2 ms sleep at least every 100 ms of work or 4 MiB
+  probes) pauses with a 2 ms sleep at least every 50 ms of work or 1 MiB
   read (`WS_YIELD_MS`, `WS_YIELD_BYTES`), so lower-priority threads run.
 * `/preview/<seq>` uses the same single open/read/close pass: the first
   64 KiB of the `.ARW` go into the streaming buffer, `ws_preview_find()` walks
