@@ -3116,7 +3116,8 @@
         "C7021",
         "C7022",
         "C7023",
-        "C7024"
+        "C7024",
+        "C7525"
       ],
       "inactive_claims": [
         "R06",
@@ -23387,6 +23388,13 @@
         "id": "C7024",
         "file": "7020-avcam-linked-scale-engine-v2-and-batch-1.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7525",
+        "file": "7020-avcam-linked-scale-engine-v2-and-batch-1.md",
+        "status": "verified-offline"
       }
     ],
     "E7021": [
@@ -23436,6 +23444,22 @@
         "kind": "claim",
         "id": "C7024",
         "file": "7024-avcam-linked-decompiled-contracts-batch-2.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7525",
+        "file": "7024-avcam-linked-decompiled-contracts-batch-2.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7025": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7525",
+        "file": "7025-avcam-linked-decompiled-contracts-batch-3.md",
         "status": "verified-offline"
       }
     ],
@@ -29416,6 +29440,9 @@
       "qemu-a6400"
     ],
     "7024-avcam-linked-decompiled-contracts-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "7025-avcam-linked-decompiled-contracts-batch-3.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
