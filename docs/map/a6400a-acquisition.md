@@ -4,7 +4,7 @@
 
 - **Scope:** The ILCE-6400A 1.01 reference target: native debugger boundary, kernel/partition map, Jiritsu/Senser service packets, DMM fixtures, MISCREG/eFuse and the read-only partition captures.
 - **Evidence span:** see record index; last reviewed 2026-11-22.
-- **Deep review:** 0 of 20 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 21 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -44,6 +44,7 @@ Current knowledge:
 
 - **C01** `PHYSICAL` ILCE-6400A 1.01 was qualified as a reference target with its kernel, partition, MMIO and emulator-hook map; the native read-only transport hit an unresolved model-info BUSY before MSC reply lifetime fixes verified the native identity. ([E0506](../evidence/0506-a6400a-offline-qualification-and-debugger-boundary.md), [E0507](../evidence/0507-a6400a-kernel-partition-mmio-and-hook-map.md), [E0508](../evidence/0508-a6400a-native-readonly-transport-and-model-info-busy.md), [E0509](../evidence/0509-a6400a-msc-reply-lifetime-and-verified-native-identity.md))
 - **C05** `PHYSICAL` Bounded debugger ioctl fixtures pass, but feature 0x23 returns 05/20/00 with no data; repeated live Senser authentication works and the bounded file request returns 0xFF01 / status 0x80 with zero payload. ([E0667](../evidence/0667-a6400a-debugger-abi-and-live-channel-boundary.md), [E0668](../evidence/0668-a6400a-live-senser-entry-and-recovery.md))
+- **C11** `OFFLINE` A raw ILCE-6400A 1.01 dump (nflasha1..18, B0, B1; no manifest) becomes QEMU inputs with tools/research/qemu_boot_inputs_17part.py and an SDM header built from the public ILCE-6400 2.00 partinf.conf (fc23dc2e..., the same file as the 1.01 package's); with rear_panel.py --camera-model ilce_6400a, the dump's idt_cam.bin and E0678's powered sub-micro frames, three runs installed Mod Loader v2 (MLV2_RESULT=0 changed=1) without Oops. Building Mod Loader v2 for any target needs libc6-dev-armel-cross (mlv2_guard_arm is static glibc); without it the build stops on dirent.h. ([E2765](../evidence/2765-ilce-6400a-emulator-from-a-raw-dump-and-mlv2-build-prerequisite.md), [E0678](../evidence/0678-qemu-ilce-6400a-captured-firmware-boot.md), [E0674](../evidence/0674-a6400a-readonly-msc-lun-capture-and-flash-boundary.md))
 
 ### <a id="proc-jiritsu-senser"></a>Jiritsu / Senser service packets
 
@@ -74,6 +75,7 @@ Current knowledge:
 - **C07** `PHYSICAL` The first real ILCE-6400A nflasha5 partition was captured (62,914,560 bytes, SHA-256 d131b73f...) with independent host readback agreement; STOP remained unacknowledged. ([E0673](../evidence/0673-a6400a-first-actual-nflasha5-capture.md))
 - **C08** `PHYSICAL` 2,097,152 genuine MSC LUN 1 bytes were saved through unchanged USBSTOR (SHA-256 824fb214...); the matching-size nflasha23 backing is unattested. An expanded review obtained no further bytes. ([E0674](../evidence/0674-a6400a-readonly-msc-lun-capture-and-flash-boundary.md), [E0675](../evidence/0675-a6400a-expanded-bootstrap-review-and-full-dump-boundary.md))
 - **C09** `PHYSICAL` A native reader captured and SHA-256 verified all 17 allowed nonzero nflasha partitions (1,354,694,656 bytes) without lowering the 8-MiB memory guard; nflasha5 matches E0673 bit for bit. nflasha23 and the whole device stay unacquired, and mounted partitions are live snapshots. ([E0643](../evidence/0643-cxd90045-miscreg-efuse-and-a6400a-jiritsu-chunk-planner.md))
+- **C11** `OFFLINE` A raw ILCE-6400A 1.01 dump (nflasha1..18, B0, B1; no manifest) becomes QEMU inputs with tools/research/qemu_boot_inputs_17part.py and an SDM header built from the public ILCE-6400 2.00 partinf.conf (fc23dc2e..., the same file as the 1.01 package's); with rear_panel.py --camera-model ilce_6400a, the dump's idt_cam.bin and E0678's powered sub-micro frames, three runs installed Mod Loader v2 (MLV2_RESULT=0 changed=1) without Oops. Building Mod Loader v2 for any target needs libc6-dev-armel-cross (mlv2_guard_arm is static glibc); without it the build stops on dirent.h. ([E2765](../evidence/2765-ilce-6400a-emulator-from-a-raw-dump-and-mlv2-build-prerequisite.md), [E0678](../evidence/0678-qemu-ilce-6400a-captured-firmware-boot.md), [E0674](../evidence/0674-a6400a-readonly-msc-lun-capture-and-flash-boundary.md))
 
 ### <a id="soc-miscreg-efuse"></a>MISCREG / eFuse MMIO
 
@@ -85,7 +87,7 @@ Current knowledge:
 
 - **C04** `PHYSICAL` Neither DGU5 nor the ILCE-6400 / ILCE-6400A kernels verify kernel signatures; live MISCREG/eFuse values were read with a bounded single-page /dev/mem probe; a single-slot <= 512 KiB chunk planner was added. ([E0643](../evidence/0643-cxd90045-miscreg-efuse-and-a6400a-jiritsu-chunk-planner.md))
 
-## Record index (20 files)
+## Record index (21 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -111,3 +113,4 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0675](../evidence/0675-a6400a-expanded-bootstrap-review-and-full-dump-boundary.md) | 2026-11-16 | a6400A expanded bootstrap review and full-dump boundary |  |  |
 | [E0678](../evidence/0678-qemu-ilce-6400a-captured-firmware-boot.md) | 2026-11-21 | QEMU boots captured ILCE-6400A 1.01 firmware to the stock rear-LCD UI and interactive menu |  |  |
 | [E0679](../evidence/0679-ilce-6400a-mod-loader-v2-and-mods-port.md) | 2026-11-22 | Mod Loader v2 and Full 9-Mod `SMOD v2` Port to `ILCE-6400A` 1.01 |  |  |
+| [E2765](../evidence/2765-ilce-6400a-emulator-from-a-raw-dump-and-mlv2-build-prerequisite.md) | 2026-11-30 | ILCE-6400A 1.01 in QEMU from a raw partition dump, and the toolchain package Mod Loader v2 needs |  |  |

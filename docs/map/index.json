@@ -212,7 +212,8 @@
       "anchor": "a6400a-acquisition.md#body-ilce6400a",
       "active_claims": [
         "C01",
-        "C05"
+        "C05",
+        "C11"
       ],
       "inactive_claims": []
     },
@@ -251,7 +252,8 @@
         "C04",
         "C07",
         "C08",
-        "C09"
+        "C09",
+        "C11"
       ],
       "inactive_claims": []
     },
@@ -13279,6 +13281,13 @@
         "status": "verified-physical"
       },
       {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C11",
+        "file": "0674-a6400a-readonly-msc-lun-capture-and-flash-boundary.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "platform-multidevice",
         "kind": "claim",
         "id": "C15",
@@ -13335,6 +13344,15 @@
         "kind": "frontier",
         "id": "F01",
         "file": "0677-unicorn-sio-gpio-oracle.md"
+      }
+    ],
+    "E0678": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C11",
+        "file": "0678-qemu-ilce-6400a-captured-firmware-boot.md",
+        "status": "verified-offline"
       }
     ],
     "E0680": [
@@ -23454,6 +23472,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2765": [
+      {
+        "area": "a6400a-acquisition",
+        "kind": "claim",
+        "id": "C11",
+        "file": "2765-ilce-6400a-emulator-from-a-raw-dump-and-mlv2-build-prerequisite.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2830": [
       {
         "area": "imaging-pipeline",
@@ -32123,6 +32150,9 @@
     ],
     "2751-libmpr-libobj-linked-internal-row-replay.md": [
       "l3-userspace"
+    ],
+    "2765-ilce-6400a-emulator-from-a-raw-dump-and-mlv2-build-prerequisite.md": [
+      "a6400a-acquisition"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
       "qemu-a6400"
