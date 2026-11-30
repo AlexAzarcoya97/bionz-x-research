@@ -1535,6 +1535,7 @@
       ],
       "anchor": "imaging-pipeline.md#img-s2c-mif-and-pqd-overlay",
       "active_claims": [
+        "C5005",
         "C5004",
         "C5000",
         "C5001",
@@ -22834,6 +22835,15 @@
         "status": "verified-offline"
       }
     ],
+    "E5005": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5005",
+        "file": "5005-avcam-s2c-seven-binary-adj-ccnr-cmp-fill-and-minna-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
     "E6000": [
       {
         "area": "qemu-a6400",
@@ -29317,6 +29327,9 @@
       "imaging-pipeline"
     ],
     "5004-avcam-s2c-camcore-pages-astra-cc-and-uipc-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "5005-avcam-s2c-seven-binary-adj-ccnr-cmp-fill-and-minna-contracts.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
