@@ -6,7 +6,7 @@
   "milestone": "M1",
   "summary": "Entry path from the nine vector words through the ARM stub into Thumb code, the RTOS primitives (tasks, semaphores, event flags, timers, IRQ table) and the allocator over .bss and the LIRO RW copy.",
   "owner": "unassigned",
-  "status": "LOCATED",
+  "status": "DECOMPILED",
   "image": {
     "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
     "base": "0x635c6000"
@@ -575,10 +575,10 @@
   },
   "functions": {
     "total": 226,
-    "unmapped": 46,
+    "unmapped": 0,
     "located": 0,
-    "decompiled": 91,
-    "spec_ready": 89,
+    "decompiled": 121,
+    "spec_ready": 105,
     "entry_points": [
       "0x639f05ac",
       "0x63a948f4",
@@ -597,6 +597,7 @@
   "notes": [
     "2026-11-30: Promoted MMIO 0xf2a01000 (PLL0) and 5 E1835 LOCATED functions (0x639f3b58, 0x639f1e2a [entry 0x639f1e24], 0x639f1ed0 [entry 0x639f1ecc], 0x639f1f2a [entry 0x639f1f24], 0x639f1f7a [entry 0x639f1f78]) to SPEC_READY after Capstone disassembly and zero-stub Unicorn replay against av-cam.bin (90d515cf...); promoted 0x639f05ac UNMAPPED -> LOCATED (4,042-byte Phase 0 container enclosing 46 debug console handlers 0x64555bf0..0x64555f44, including pbl_pll0_on 0x639f1188, pbl_pll1_on 0x639f1080, pbl_pll2_on 0x639f0fcc, pbl_pll_refclk 0x639f120c, and pbl_ck_*); extended 0xf2a00000 notes.",
     "2026-11-30: Promoted MMIO 0xf2a11000 (PLL1a) and 0xf2a12000 (PLL1b), plus E1835 LOCATED functions 0x639f3c38 and 0x639f20b8 [entry 0x639f20b4], to SPEC_READY after Capstone disassembly and zero-stub Unicorn replay against av-cam.bin (90d515cf...); promoted 0x639f201e [entry 0x639f201c] (guard-set replayed zero-stub; first-call enters backup 0x010704fd via 0x639f3fa0 -> 0x63c01e02 -> 0x635dd984) and 0x639f2114 (0x639f2110..0x639f2160 replayed zero-stub; 0x639f216c..0x639f2214 covers 0xf2a31000) to DECOMPILED; extended 0xf2a10000 notes.",
-    "2026-11-30 (E3100): Promoted all 4 remaining S1A tags (CTRLCORE, DBG, SYS, SYS_SENSER_CA_PUTS) to SPEC_READY (bringing S1A tags to 5/5 = 100.00% alongside abi 17/17 and mmio 36/36), plus 53 single-body S1A functions UNMAPPED -> SPEC_READY (36 -> 89, 100% local CFG + 100% branch outcomes) and 90 S1A functions UNMAPPED -> DECOMPILED (1 -> 91, clean zero-stub 6-binary linked Unicorn replay)."
+    "2026-11-30 (E3100): Promoted all 4 remaining S1A tags (CTRLCORE, DBG, SYS, SYS_SENSER_CA_PUTS) to SPEC_READY (bringing S1A tags to 5/5 = 100.00% alongside abi 17/17 and mmio 36/36), plus 53 single-body S1A functions UNMAPPED -> SPEC_READY (36 -> 89, 100% local CFG + 100% branch outcomes) and 90 S1A functions UNMAPPED -> DECOMPILED (1 -> 91, clean zero-stub 6-binary linked Unicorn replay).",
+    "2026-11-30 (E3102): Eliminated all 46 remaining S1A UNMAPPED functions (unmapped: 46 -> 0, located: 0), promoting 16 single-body S1A functions to SPEC_READY (3 UNMAPPED -> SPEC_READY [0x63793d5c, 0x63b0c204, 0x63b18608] + 13 DECOMPILED -> SPEC_READY via LinkedHarnessV3, 89 -> 105) and 43 S1A functions UNMAPPED -> DECOMPILED (91 - 13 + 43 = 121), leaving 0 UNMAPPED and 0 LOCATED items across S1A."
   ]
 }
