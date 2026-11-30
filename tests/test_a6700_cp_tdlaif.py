@@ -9,11 +9,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cp_qemu_stub import write_qemu_stub
 from tools.research import a6700_cp_run as cp
 
 MACHINE = Path(__file__).resolve().parents[1] / "emulators/qemu-a6700/hw/arm/sony-a6700-cp.c"
 
-# E9281: the counted cp-tdlaif-ports=N order (E9264 §4.1 page 0, E9277 §6 pages
+# E9281: the counted cp-tdlaif-ports=N order (E9264 Â§4.1 page 0, E9277 Â§6 pages
 # 1 and 2). The boolean single-page window of E9264 is gone.
 EXPECTED = (
     0xF3A2E000,
@@ -74,9 +75,7 @@ class TdlaifOptionTests(unittest.TestCase):
 class TdlaifSummaryTests(unittest.TestCase):
     def _run(self, extra: list[str]) -> dict:
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             run = Path(d) / "run"

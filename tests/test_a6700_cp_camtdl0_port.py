@@ -9,11 +9,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cp_qemu_stub import write_qemu_stub
 from tools.research import a6700_cp_run as cp
 
 MACHINE = Path(__file__).resolve().parents[1] / "emulators/qemu-a6700/hw/arm/sony-a6700-cp.c"
 
-# The measured first-touch order of E9268 §2/§3.1 (E9266 for the first page).
+# The measured first-touch order of E9268 Â§2/Â§3.1 (E9266 for the first page).
 EXPECTED = (
     0xF382E000,
     0xF382F000,
@@ -91,9 +92,7 @@ class CamtdlPortsOptionTests(unittest.TestCase):
 class CamtdlPortsSummaryTests(unittest.TestCase):
     def _run(self, extra: list[str]) -> dict:
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             run = Path(d) / "run"
@@ -216,7 +215,7 @@ class CamtdlPortsMachineSourceTests(unittest.TestCase):
         self.assertIn("no exception word", self.src)
         # E9281: the 0xF3A2F804 citation was dropped from the machine comments
         # with the old paragraph; the live census cites the same port write
-        # at 0xF3A2E804 (E9264 §4.1 group 0).
+        # at 0xF3A2E804 (E9264 Â§4.1 group 0).
         self.assertIn("0xF3A2E804", self.src)
         self.assertIn("0x10000-wide", self.src)
 

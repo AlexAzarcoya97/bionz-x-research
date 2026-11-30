@@ -9,11 +9,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cp_qemu_stub import write_qemu_stub
 from tools.research import a6700_cp_run as cp
 
 MACHINE = Path(__file__).resolve().parents[1] / "emulators/qemu-a6700/hw/arm/sony-a6700-cp.c"
 
-# The four measured 4 KiB sub-pages of the E9247 §4 boot-path census.
+# The four measured 4 KiB sub-pages of the E9247 Â§4 boot-path census.
 EXPECTED = [0xF3480000, 0xF3481000, 0xF3483000, 0xF3485000]
 
 
@@ -64,9 +65,7 @@ class F348SummaryTests(unittest.TestCase):
         # run() records the effective flag in summary.json; a stub QEMU is
         # enough because the field is written by run() itself.
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             run = Path(d) / "run"
@@ -87,9 +86,7 @@ class F348SummaryTests(unittest.TestCase):
 
     def test_summary_field_defaults_off(self) -> None:
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             run = Path(d) / "run"

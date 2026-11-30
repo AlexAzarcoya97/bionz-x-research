@@ -18,6 +18,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cp_qemu_stub import write_qemu_stub
 from tools.research import a6700_cp_run as cp
 from tools.research import a6700_link as link
 
@@ -315,9 +316,7 @@ class RunnerPlumbingTests(unittest.TestCase):
 
     def test_summary_field_and_command(self) -> None:
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             run = Path(d) / "run"
@@ -341,9 +340,7 @@ class RunnerPlumbingTests(unittest.TestCase):
 
     def test_stale_non_socket_path_is_refused(self) -> None:
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             stale = Path(d) / "stale.sock"
@@ -360,11 +357,11 @@ class RunnerPlumbingTests(unittest.TestCase):
             self.assertIn("refuses to remove a non-socket", str(e.exception))
             self.assertTrue(stale.is_file())
 
+    @unittest.skipUnless(hasattr(socket, "AF_UNIX"),
+                         "AF_UNIX sockets are unavailable")
     def test_stale_socket_is_removed_before_the_run(self) -> None:
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             sock_path = Path(d) / "link.sock"

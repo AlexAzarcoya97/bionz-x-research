@@ -156,10 +156,14 @@ class PlanTests(unittest.TestCase):
         self.assertIsNone(plan.peer_command)
         ap_cmd = plan.ap.runner_command
         self.assertEqual(ap_cmd[:3], [sys.executable, "-m", "tools.research.a6700_run"])
-        self.assertEqual(ap_cmd[ap_cmd.index("--cp-link") + 1], "/tmp/ap.sock")
+        # The plan carries the host's spelling of the path verbatim (see
+        # test_ap_fake_plan_builds_the_documented_commands).
+        self.assertEqual(ap_cmd[ap_cmd.index("--cp-link") + 1],
+                         str(Path("/tmp/ap.sock")))
         cp_cmd = plan.cp.runner_command
         self.assertEqual(cp_cmd[:3], [sys.executable, "-m", "tools.research.a6700_cp_run"])
-        self.assertEqual(cp_cmd[cp_cmd.index("--cp-link") + 1], "/tmp/ap-cp.sock")
+        self.assertEqual(cp_cmd[cp_cmd.index("--cp-link") + 1],
+                         str(Path("/tmp/ap-cp.sock")))
         self.assertIn("--loader-exec", cp_cmd)
         self.assertIn("--pcie-ep-respond", cp_cmd)
         self.assertIn("--cp-dmac-model", cp_cmd)
@@ -196,8 +200,9 @@ class PlanTests(unittest.TestCase):
             "cp-dmac-model=on,cp-link=chl_2,", machine)
         self.assertNotIn("cp-tdlaif-window", machine)
         chardev = plan.cp.qemu_command[plan.cp.qemu_command.index("-chardev") + 1]
-        self.assertEqual(chardev, "socket,id=chl_2,path=/tmp/ap-cp.sock,"
-                                  "server=on,wait=off,telnet=off")
+        self.assertEqual(chardev, "socket,id=chl_2,path=" +
+                         str(Path("/tmp/ap-cp.sock")) +
+                         ",server=on,wait=off,telnet=off")
 
     def test_cp_plan_uses_the_cp_runner_and_one_socket(self):
         plan = self._plan(side="cp", socket_path="/tmp/cp.sock")

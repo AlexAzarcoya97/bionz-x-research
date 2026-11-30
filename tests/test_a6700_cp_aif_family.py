@@ -9,11 +9,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cp_qemu_stub import write_qemu_stub
 from tools.research import a6700_cp_run as cp
 
 MACHINE = Path(__file__).resolve().parents[1] / "emulators/qemu-a6700/hw/arm/sony-a6700-cp.c"
 
-# The measured remaining order of E9237 §8.2 / E9245 §4.
+# The measured remaining order of E9237 Â§8.2 / E9245 Â§4.
 EXPECTED = [
     0xF3C11000, 0xF3822000, 0xF3922000, 0xF3C22000, 0xF3832000,
     0xF3932000, 0xF3C32000, 0xF3580000, 0xF3582000,
@@ -59,9 +60,7 @@ class FamilySummaryTests(unittest.TestCase):
         # run() records the effective family count in summary.json; a stub QEMU
         # is enough because the field is written by run() itself.
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             run = Path(d) / "run"
@@ -116,7 +115,7 @@ class MachineSourceTests(unittest.TestCase):
         self.assertIn("CP_AIF_PAGE, false);", self.src)
 
     def test_default_off_and_comment_cite_the_contract(self) -> None:
-        self.assertIn("E9237 §8.2", self.src)
+        self.assertIn("E9237 Â§8.2", self.src)
         self.assertIn("E9245", self.src)
         self.assertIn("wide AIF window is created", self.src)
 

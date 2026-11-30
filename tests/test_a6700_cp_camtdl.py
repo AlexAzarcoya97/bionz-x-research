@@ -9,11 +9,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cp_qemu_stub import write_qemu_stub
 from tools.research import a6700_cp_run as cp
 
 MACHINE = Path(__file__).resolve().parents[1] / "emulators/qemu-a6700/hw/arm/sony-a6700-cp.c"
 
-# The single measured 4 KiB page of the E9262 §4.1 census.
+# The single measured 4 KiB page of the E9262 Â§4.1 census.
 EXPECTED = 0xF3400000
 
 
@@ -69,9 +70,7 @@ class CamtdlSummaryTests(unittest.TestCase):
         # run() records the effective flag in summary.json; a stub QEMU is
         # enough because the field is written by run() itself.
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             run = Path(d) / "run"
@@ -92,9 +91,7 @@ class CamtdlSummaryTests(unittest.TestCase):
 
     def test_summary_field_defaults_off(self) -> None:
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             run = Path(d) / "run"
