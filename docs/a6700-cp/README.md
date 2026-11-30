@@ -22,6 +22,7 @@ records; the dated, hash-pinned evidence is in
 | [A6700_LINK_PROTOCOL.md](A6700_LINK_PROTOCOL.md) | typed frame codec and Peer state machine |
 | [A6700_LINK_HARNESS.md](A6700_LINK_HARNESS.md) | co-sim harness, validation gates, receipts |
 | [A6700_CP_LOADER_EXEC.md](A6700_CP_LOADER_EXEC.md) | AArch64 EL3 loader mode, multi-core release, eret |
+| [NEXT_SESSION.md](NEXT_SESSION.md) | current branch/PR, frontiers, reproduce command, first five tasks |
 
 Build and probe commands live in the reports; the session workflow, Ghidra
 address conventions and fail-closed rules are in
