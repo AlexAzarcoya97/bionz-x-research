@@ -31,7 +31,8 @@
      USR, PC in the loader core) and the guest enters Sony's exception monitor. No byte is written:
      the stock prologue `70b505460c4644f5a4fa2846` is still in place at PA `0x03D8FEC6` afterwards.
      The **payload-only** container (same code, no hook) auto-ONs cleanly and logs `movie_on`.
-- **Status:** **PARTIAL** (review changes-required applied; confirmation owed). The movie payload
+- **Status:** **PARTIAL** (confirmation recorded: `ses_dd7635c4affeUvb5a1YPvXyQ4k`, verdict: pass;
+  on-guest hook install bounded at the kernel-LIRO boundary). The movie payload
   branch, the ARM container and its offline verification are done. The on-guest CC hook is **not
   installable by the SMOD v2 user-space loader**; a kernel-space mechanism is required. No camera,
   USB or SD access; nothing written inside `emulators/qemu-a6400/data/`.
@@ -114,7 +115,10 @@
 - **Next experiment:**
   1. Choose a kernel-space installation route for the CC hook (a LIRO-side patch stage using the
      debugger's `/dev/mem` write under an explicit per-address go-ahead, or a module/notifier
-     mechanism) and re-scope BM-3.5 accordingly; the user-space container cannot own this address.
+     mechanism — explicitly, `MOD_LOADER_V2_DESIGN.md`'s `module_alloc` kernel-module route
+     [`module_alloc` at `0x60111e38`, the owned executable module-text candidate documented with
+     the Arrivederci placement constraints]) and re-scope BM-3.5 accordingly; the user-space
+     container cannot own this address.
   2. If a kernel hook is authorized, reuse `movie_cc_hook`'s absolute-call/resume logic and the
      E9256 runtime `cc_out` resolution; only the installation path changes.
   3. Then canary the per-look CC tuning word (BM-3.2) and the live `Level`/`ConvSD` check (BM-3.3).

@@ -3,14 +3,14 @@
   "updated": "2026-11-30",
   "task": "BIONZ X Fujifilm film-simulation on-device port: blocked-workstream checkpoint ledger (BM-1..BM-7, CP-5..CP-13)",
   "branch": "feat/bm-blockers-phase-a",
-  "branch_head": "823fb3bc",
+  "branch_head": "b8a44f6881fc0593c453ef5fcb3ab97b40b9dbcf",
   "provenance": {
     "implementer": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
     "implementer_session": "ses_dd991ba9fffepyr4hrzQeNb95V",
     "reviewer": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
     "auditor": "session only; the auditor's provenance line was not supplied"
   },
-  "note": "Every checkpoint records the exact reviewer verdict token (or a null verdict when no formal pass exists), the reviewer child session id, and the provenance line; `verdict_note` and per-review `note` fields carry the quoted context. Superseded rounds are retained. A `verdict: changes-required` or `verdict: FAIL` is never restated as a pass. The sibling plan (.opencode/plan-state.json) owns the CP-0 re-review of BM-1 Phase A. `python -m tools.research.plan_state_check --strict-blockers --repo .` currently exits 1 on the sibling plan's (.opencode/plan-state.json) declared-file drift (14 changed paths under README.md, apps/isp-studio, docs/ and mods/); that exit is a sibling-plan bookkeeping result, not a BM-chain verdict. Id-collision debt: main's a6700 records 9240-9244 collide with ledger checkpoint ids E9240-E9243, and ledger E9246 collides with our own renumbered record 9246-cp5-8257-live-cc-tuning; citation rule: ledger E-id != evidence record number (ledger E9241 = record 9273).",
+  "note": "Every checkpoint records the exact reviewer verdict token (or a null verdict when no formal pass exists), the reviewer child session id, and the provenance line; `verdict_note` and per-review `note` fields carry the quoted context. Superseded rounds are retained. A `verdict: changes-required` or `verdict: FAIL` is never restated as a pass. The sibling plan (.opencode/plan-state.json) owns the CP-0 re-review of BM-1 Phase A. `python -m tools.research.plan_state_check --strict-blockers --repo .` currently exits 1 on the sibling plan's (.opencode/plan-state.json) declared-file drift (14 changed paths under README.md, apps/isp-studio, docs/ and mods/); that exit is a sibling-plan bookkeeping result, not a BM-chain verdict. Id-collision debt: main's a6700 records 9240-9244 collide with ledger checkpoint ids E9240-E9243, and ledger E9246 collides with our own renumbered record 9246-cp5-8257-live-cc-tuning; citation rule: ledger E-id != evidence record number (ledger E9241 = record 9273).\n\nbranch_head is updated to the latest landed commit at each bookkeeping round; an amend makes the recorded hash dangle by one \u2014 the pre-amend hash is intentional and superseded by the amended commit",
   "checkpoints": [
     {
       "id": "BM-1.PhaseA/E0792",
@@ -336,7 +336,7 @@
     },
     {
       "id": "E9280",
-      "title": "BM-3.5 movie container: mods movie branch + ARM build + on-guest movie CC proof",
+      "title": "BM-3.5 movie container: mods movie branch + ARM build + on-guest movie CC boundary",
       "status": "DONE",
       "depends_on": [
         "E9243",
