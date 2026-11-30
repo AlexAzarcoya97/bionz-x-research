@@ -1432,7 +1432,8 @@
         "C5016",
         "C5017",
         "C5018",
-        "C5019"
+        "C5019",
+        "C5020"
       ],
       "inactive_claims": []
     },
@@ -24889,6 +24890,13 @@
     ],
     "E3112": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5020",
+        "file": "3112-avcam-9r-s1-band-v18-osalsem-outstruct-and-nzgraph-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3112",
@@ -25592,6 +25600,22 @@
         "id": "C5019",
         "file": "5019-avcam-9r-s3-band-v22-dmm-cow-tls-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5020",
+        "file": "5019-avcam-9r-s3-band-v22-dmm-cow-tls-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5020": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5020",
+        "file": "5020-avcam-9r-s3-band-v23-subsys-perslot-outstruct-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6000": [
@@ -26265,6 +26289,13 @@
       }
     ],
     "E6027": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5020",
+        "file": "6027-avcam-9r-s4-band-v18-subsys-perslotvt-wide64k-and-backup-upgrades.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -34976,6 +35007,9 @@
       "imaging-pipeline"
     ],
     "5019-avcam-9r-s3-band-v22-dmm-cow-tls-upgrades.md": [
+      "imaging-pipeline"
+    ],
+    "5020-avcam-9r-s3-band-v23-subsys-perslot-outstruct-upgrades.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
