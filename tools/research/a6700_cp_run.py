@@ -112,6 +112,14 @@ dual-role pages are mapped once (no alias region), and the AIF pages
 0xF3A2E000/0xF3A2F000/0xF3A58000 stay unmapped and fail-closed. Default 0 maps
 nothing and keeps the command byte-identical.
 
+--cp-rdcl0-groups N passes cp-rdcl0-groups=N for N in 0..2: the first N RdcL0 groups
+(E9291 §8), CAM0 at 0xF3410000 and CAM1 at 0xF3510000. Each group maps exactly two 4 KiB
+plain-storage pages, B and B+0x2000 (the measured pages 0 and 2 of the 11-entry census,
+cp-run-251), reset 0, writes read back, no side effect. B+0x1000, the AIF port page of
+cp-aif-window / cp-aif-window2, is never mapped by this family. Default 0 maps nothing and
+keeps the command byte-identical. Note: the class of this block is RdcL0 (E9291 §2.1);
+the older "AIF control block" label (E9237 §6, E9262 §2) is superseded.
+
 --cp-dmac-model passes cp-dmac-model=on: the CP-side PCIe DMAC contract at 0xF6780000
 (E9239 C1-C16) replaces the plain-storage window: measured register set 0x1200 bytes,
 W1C never stored, synchronous list executor (kinds 1/9 copy, 6 stops), peer operands
@@ -296,7 +304,8 @@ def build_cmd(image: Path, mmio_stop: str, cores: int = 4,
               zpd_window: bool = False,
               camtdl_window: bool = False,
               tdlaif_ports: int = 0,
-              camtdl_ports: int = 0) -> list[str]:
+              camtdl_ports: int = 0,
+              rdcl0_groups: int = 0) -> list[str]:
     uart = uart or Path("/dev/null")
     if not 0 <= aif_family <= 9:
         raise SystemExit(f"--cp-aif-family must be 0..9, not {aif_family}")
@@ -304,6 +313,8 @@ def build_cmd(image: Path, mmio_stop: str, cores: int = 4,
         raise SystemExit(f"--cp-tdlaif-ports must be 0..3, not {tdlaif_ports}")
     if not 0 <= camtdl_ports <= 5:
         raise SystemExit(f"--cp-camtdl-ports must be 0..5, not {camtdl_ports}")
+    if not 0 <= rdcl0_groups <= 2:
+        raise SystemExit(f"--cp-rdcl0-groups must be 0..2, not {rdcl0_groups}")
     if loader_exec:
         # The loader stage needs its windows; every core resets at 0xFE049000 and
         # the loader releases cores 2..4 itself (cp-run-073+), so --cores is kept.
@@ -324,6 +335,7 @@ def build_cmd(image: Path, mmio_stop: str, cores: int = 4,
             + (",cp-camtdl-window=on" if camtdl_window else "")
             + (f",cp-tdlaif-ports={tdlaif_ports}" if tdlaif_ports else "")
             + (f",cp-camtdl-ports={camtdl_ports}" if camtdl_ports else "")
+            + (f",cp-rdcl0-groups={rdcl0_groups}" if rdcl0_groups else "")
             + (",cp-dmac-model=on" if dmac_model else ""))
     if cp_link:
         opts = append_cp_link(opts, cp_link)
@@ -371,6 +383,7 @@ def run(args: argparse.Namespace) -> dict:
     camtdl_window = getattr(args, "cp_camtdl_window", False)
     tdlaif_ports = getattr(args, "cp_tdlaif_ports", 0)
     camtdl_ports = getattr(args, "cp_camtdl_ports", 0)
+    rdcl0_groups = getattr(args, "cp_rdcl0_groups", 0)
     cores = args.cores
     if loader_exec:
         loader = True
@@ -390,7 +403,7 @@ def run(args: argparse.Namespace) -> dict:
                     loader, preload, loader_exec, pcie_ep_respond, timer_irq,
                     dma_window, aif_window, aif_window2, aif_family, dmac_model,
                     cp_link, f348_window, zpd_window, camtdl_window,
-                    tdlaif_ports, camtdl_ports)
+                    tdlaif_ports, camtdl_ports, rdcl0_groups)
     pcs: list = []
     lrs: list = []
     verdict = "exited"
@@ -457,6 +470,7 @@ def run(args: argparse.Namespace) -> dict:
                "cp_camtdl_window": camtdl_window,
                "cp_tdlaif_ports": tdlaif_ports,
                "cp_camtdl_ports": camtdl_ports,
+               "cp_rdcl0_groups": rdcl0_groups,
                "cp_dmac_model": dmac_model,
                "cp_link": cp_link,
                "cp_link_chardev": "chl_2" if cp_link else None,
@@ -558,6 +572,11 @@ def main(argv=None) -> int:
                          "a page whose AIF group is also covered by "
                          "--cp-tdlaif-ports is that one storage's alias "
                          "(E9272 [I], E9277 section 5) (default 0)")
+    ap.add_argument("--cp-rdcl0-groups", type=int, default=0, metavar="N",
+                    help="pass cp-rdcl0-groups=N for N in 0..2: map the first N "
+                         "RdcL0 groups 0xF3410000 (CAM0) and 0xF3510000 (CAM1) "
+                         "as two 4 KiB plain-storage pages each, B and B+0x2000 "
+                         "(E9291); B+0x1000 is never mapped here (default 0)")
     ap.add_argument("--cp-dmac-model", action="store_true",
                     help="pass cp-dmac-model=on: replace the plain-storage "
                          "0xF6780000 window with the E9239 CP-side PCIe DMAC "
