@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 2223,
+    "unmapped": 1636,
     "located": 141,
-    "decompiled": 17727,
-    "spec_ready": 36691,
+    "decompiled": 18105,
+    "spec_ready": 36900,
     "entry_points": []
   },
   "notes": [
@@ -5752,6 +5752,7 @@
     "E7036 and docs/avcam-map/linked-v5-{functions-1,upgrades-1,decompiled-functions-1}.jsonl promote 655 UNMAPPED -> SPEC_READY, upgrade 730 DECOMPILED -> SPEC_READY, and promote 938 UNMAPPED -> DECOMPILED shard-9R functions (2,323 contracts verified with 0 diffs and 0 overlap with #840 via Linked Scale Engine v5: S9R-scoped citation filtering, 128 KiB thread_info stack, 4-level scratch, 3-pass .bss singleton discovery, eq/LiroSeq trace profiles, and frontier seed mutations), plus reconcile the disjoint E6011 batch-21 merge delta (-8 unmapped, -379 decompiled, +387 spec_ready) from 88b1b7ad.",
     "E6013: promotes 6 pure Slot-4 VA-band (0x63aa0000..0x63c40000) tags (APL, CompFace, DRT, KickPrc, KickFOPD, job_SB_ConvZpdHiResFrame) DECOMPILED -> SPEC_READY and upgrades 237 cold-verified DECOMPILED functions in 0x63aa0000..0x63c40000 (strictly disjoint from PR #843) to SPEC_READY in docs/avcam-map/s4-band-upgrades-2.jsonl (decompiled: 18,020 -> 17,783, spec_ready: 34,526 -> 34,763, stub_hits == []).",
     "E7037 and docs/avcam-map/s9r-tag-contracts-v2.jsonl promote 15 shard-9R tags via 3-state osal_uipc.ko linked Unicorn replay and .data descriptor/command-table walker resolution: 2 LOCATED -> SPEC_READY (PRC across 30 consumers, ms), 1 LOCATED -> DECOMPILED (BR), and 12 DECOMPILED -> SPEC_READY (ENC, MAGIC, MINNA, NO_TRANS, SetDfmAVIO, TIMING240p, ZNR, app, get_sa_info, tgt, vd, volume; stub_hits == [], functions untouched).",
-    "E7038 and docs/avcam-map/linked-v6-{functions-1,upgrades-1,decompiled-functions-1}.jsonl promote 3 UNMAPPED -> SPEC_READY, upgrade 153 DECOMPILED -> SPEC_READY, and promote 268 UNMAPPED -> DECOMPILED shard-9R functions (424 contracts verified with 0 diffs outside [0x63aa0000, 0x63c40000) via Linked Scale Engine v6: 4-phase genuine osal_uipc.ko replay + 4,096-insn wide CFG, indirect-switch, and prologue-CFG decode)."
+    "E7038 and docs/avcam-map/linked-v6-{functions-1,upgrades-1,decompiled-functions-1}.jsonl promote 3 UNMAPPED -> SPEC_READY, upgrade 153 DECOMPILED -> SPEC_READY, and promote 268 UNMAPPED -> DECOMPILED shard-9R functions (424 contracts verified with 0 diffs outside [0x63aa0000, 0x63c40000) via Linked Scale Engine v6: 4-phase genuine osal_uipc.ko replay + 4,096-insn wide CFG, indirect-switch, and prologue-CFG decode).",
+    "E7039 and docs/avcam-map/linked-v6-{functions-2,decompiled-functions-2}.jsonl promote 209 UNMAPPED -> SPEC_READY and 378 UNMAPPED -> DECOMPILED shard-9R functions (587 contracts; 1,011 combined Linked v6 rows verified with 0 diffs outside [0x63aa0000, 0x63c40000) after excluding cross-shard S1A..S2F.json and interior call-site prose false positives)."
   ]
 }

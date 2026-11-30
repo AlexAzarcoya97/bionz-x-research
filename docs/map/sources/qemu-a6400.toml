@@ -332,6 +332,7 @@ records = [
   "E7036",
   "E7037",
   "E7038",
+  "E7039",
   "E1888",
   "E1889",
   "E1890",
@@ -6012,3 +6013,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v6 (tools/research/avcam_linked_v6_specs.py: 4-phase genuine osal_uipc.ko replay across pre-init, initialized-unregistered, and dynamically registered ret0/ret1 peer callbacks + 4,096-insn wide CFG, indirect-switch, and prologue-CFG decode, stub_hits == []) promotes 3 UNMAPPED -> SPEC_READY (linked-v6-functions-1.jsonl), upgrades 153 DECOMPILED -> SPEC_READY (linked-v6-upgrades-1.jsonl), and promotes 268 UNMAPPED -> DECOMPILED (linked-v6-decompiled-functions-1.jsonl) with 0 verification diffs across 424 Shard 9R rows."
 evidence = ["E7038", "E7037", "E2850"]
+
+[[claim]]
+id = "C7939"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 2 of Linked Unicorn Function Scale Engine v6 (docs/avcam-map/linked-v6-functions-2.jsonl + linked-v6-decompiled-functions-2.jsonl, excluding cross-shard S1A..S2F.json and interior call-site prose false positives from s9r_credited_addresses) promotes 209 UNMAPPED -> SPEC_READY (7,599 / 7,599 instructions across 567 clean runs) and 378 UNMAPPED -> DECOMPILED (12,614 / 41,131 instructions across 1,997 clean runs), bringing combined Linked v6 ledgers to 1,011 verified rows with 0 diffs and mapping 96.70% of all 56,782 Shard 9R functions."
+evidence = ["E7039", "E7038"]
