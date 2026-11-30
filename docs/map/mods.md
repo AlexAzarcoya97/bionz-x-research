@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu.
 - **Evidence span:** see record index; last reviewed 2026-11-27.
-- **Deep review:** 0 of 23 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 24 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -127,6 +127,20 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
+### <a id="mod-slog3-ext"></a>S-Log3 Ext
+
+`mod.slog3-ext` | module
+
+RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that continues Sony's S-Log3 tone record (EC record 31, VA 0x63E3C9D8) above input 4096 with the published S-Log3 formula (knots 88..95: 816 ... 882 instead of 803); every knot at or below 4096 is unchanged; OFF restores the stock words.
+
+Aliases: `SLog3Ext.mod`, `slog3_ext`, `EC record 31`
+
+Current knowledge:
+
+- **C30** `OFFLINE` In the E0786 emulator with Picture Profile PP8 the EC work record selects curve slot 63 = record 31 (VA 0x63E3C9D8): codes 84 ... 799 then 803 for knots 87..95 (inputs 4096 ... 8191) and five runtime copies of the curve, none in Backup RAM. Sony's knots 40..87 fit the published S-Log3 formula with rms 0.27 code; the stock clip at input 4096 is 4.94 stops over 18% grey. SLog3Ext.mod (1,456 B, dcb3656d...) writes knots 88..95 = 816 828 839 849 858 867 874 882 after checking the build, slot 63 and an FNV-1a of the other 97 words; in Unicorn only those 32 bytes change and Sony's three-stage EC evaluator (0x63BA88B8) returns the same result for all 1,024 inputs with the live wide flag 0; through Mod Loader v2 all five curve copies carried the new codes and a fail-closed control run with the same keys showed no extra persistent write. Assuming round(v/4) to 8 bit, the top input stop gets 21 codes instead of 1. Whether a real sensor/ISP delivers EC input above 4096 is unknown; no physical camera. ([README](../evidence/external-slog3-ext-retail-200/README.md))
+
+Related: [Mod Loader v2](#mod-loader-v2)
+
 ### <a id="mod-focus-bracket-a7c"></a>FocusBracket.mod (ILCE-7C)
 
 `mod.focus-bracket-a7c` | module
@@ -141,7 +155,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (30 files)
+## Record index (31 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -165,6 +179,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) | 2026-11-26 | Sony ILCE-7C (a7C) QEMU board, hostwin transfers, and Mod Loader v2 port |  |  |
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
 | [README.md](../evidence/external-open-gate-retail-200/README.md) | 2026-11-28 | External receipt: Open Gate 3:2 on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
+| [README.md](../evidence/external-slog3-ext-retail-200/README.md) | 2026-11-30 | External receipt: S-Log3 Ext (`SLog3Ext.mod`) on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-wifisync-retail-200/README.md) | 2026-11-29 | External receipt: WiFiSync build-specific values on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-zve10-menu/README.md) | 2026-11-21 | External ZV-E10 QEMU adapted-menu receipt |  | \| Input \| UART commands injected native function events. Vertical wire labels required correction; after-draw state was awaited after consumption. This is not physical button/ADC/FRONT emulation. \| / This comparison does not supersede the upstream a6400 results in |
 | [acceptance-receipt.json](../evidence/external-zve10-menu/acceptance-receipt.json) |  | attachment |  |  |

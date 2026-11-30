@@ -2148,6 +2148,22 @@
       ],
       "inactive_claims": []
     },
+    "mod.slog3-ext": {
+      "area": "mods",
+      "name": "S-Log3 Ext",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "SLog3Ext.mod",
+        "slog3_ext",
+        "EC record 31"
+      ],
+      "anchor": "mods.md#mod-slog3-ext",
+      "active_claims": [
+        "C30"
+      ],
+      "inactive_claims": []
+    },
     "mod.focus-bracket-a7c": {
       "area": "mods",
       "name": "FocusBracket.mod (ILCE-7C)",
@@ -25670,6 +25686,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C30",
+        "file": "external-slog3-ext-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C25",
@@ -30923,6 +30946,9 @@
       "platform-multidevice"
     ],
     "external-open-gate-retail-200/README.md": [
+      "mods"
+    ],
+    "external-slog3-ext-retail-200/README.md": [
       "mods"
     ],
     "external-wifisync-retail-200/README.md": [
