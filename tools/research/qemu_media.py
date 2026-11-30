@@ -55,6 +55,22 @@ def sd_event(qmp: 'Qmp', action: str) -> None:
         qmp.request('blockdev-remove-medium', {'id': device})
 
 
+def sd_attach(qmp: 'Qmp', image: Path, sha256: str, inputs: Path, run_dir: Path) -> dict:
+    """Create the checked card node after start-up, then insert it into the empty slot.
+
+    A run started with only ``-drive if=none,id=a6400-sd`` has the removable slot but no
+    raw block node, so ``savevm``/``loadvm`` keep working (a writable raw node cannot be
+    snapshotted). This adds the same validated node ``sd_blockdev`` would have declared.
+    """
+    node = sd_blockdev(image, sha256, inputs, run_dir)
+    known = {entry.get('node-name') for entry in qmp.request('query-named-block-nodes')}
+    if SD_NODE in known:
+        raise ValueError('The SD image node already exists; use sd-event instead')
+    qmp.request('blockdev-add', node)
+    sd_event(qmp, 'insert')
+    return {'node-name': SD_NODE, 'image': node['file']['filename'], 'sha256': sha256}
+
+
 def verify_photo(before: Path, after: Path, *, reopened: Path | None = None) -> dict:
     """Require one new, independently decodable JPEG in an exported DCIM tree."""
     from PIL import Image
@@ -634,7 +650,14 @@ def main() -> None:
     media = commands.add_parser('sd-event', help='Insert or eject the predeclared card')
     media.add_argument('action', choices=('insert', 'eject'))
     media.add_argument('--qmp', type=Path, required=True)
-    playback = commands.add_parser('verify-playback', help='Compare empty and inserted QEMU PPMs')
+    attach = commands.add_parser(
+        'sd-attach', help='Validate a raw card, add its node over QMP and insert it into the empty slot')
+    attach.add_argument('--qmp', type=Path, required=True)
+    attach.add_argument('--image', type=Path, required=True)
+    attach.add_argument('--sha256', required=True)
+    attach.add_argument('--inputs', type=Path, required=True)
+    attach.add_argument('--run-dir', type=Path, required=True)
+    playback =commands.add_parser('verify-playback', help='Compare empty and inserted QEMU PPMs')
     playback.add_argument('--fixture', type=Path, required=True)
     playback.add_argument('--empty', type=Path, required=True)
     playback.add_argument('--inserted', type=Path, required=True)
@@ -661,6 +684,14 @@ def main() -> None:
             qmp = Qmp(args.qmp, time.monotonic() + 10)
             try:
                 sd_event(qmp, args.action)
+            finally:
+                qmp.close()
+        elif args.command == 'sd-attach':
+            from tools.research.qemu_boot_probe import Qmp
+
+            qmp = Qmp(args.qmp, time.monotonic() + 60)
+            try:
+                print(json.dumps(sd_attach(qmp, args.image, args.sha256, args.inputs, args.run_dir)))
             finally:
                 qmp.close()
         elif args.command == 'verify-playback':
