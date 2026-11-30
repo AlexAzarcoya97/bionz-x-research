@@ -126,7 +126,9 @@ still-file types, not a path, so the mod does not interpret its layout.
   (B17); without `folder=` the "new photos only" floor still applies.
 * Photos the full queue refused during the first sweep are walked by a
   separate backfill cursor behind the watch window, after the window has been
-  offered each free slot.
+  offered each free slot. The walk ignores the `acked_index` floor (the
+  delivered bitmap still applies): an ack of a newer photo raises that floor
+  above the refused stems, which passed it when they were refused.
 
 ## 6. Power state machine
 
