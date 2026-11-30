@@ -1,6 +1,6 @@
 # ILCE-6700 CP simulator — next-session handoff
 
-Status at the end of the E9229 work. This is a handoff, not a new result.
+Status at the end of the E9244 work. This is a handoff, not a new result.
 The run receipts are E9218–E9229; the technical contracts are numbered evidence
 E9230–E9244. [`README.md`](README.md) is the navigation index.
 
