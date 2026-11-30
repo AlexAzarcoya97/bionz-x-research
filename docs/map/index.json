@@ -1411,7 +1411,8 @@
         "C482",
         "C486",
         "C5003",
-        "C5006"
+        "C5006",
+        "C5010"
       ],
       "inactive_claims": []
     },
@@ -1546,7 +1547,8 @@
         "C5000",
         "C5001",
         "C5002",
-        "C5007"
+        "C5007",
+        "C5010"
       ],
       "inactive_claims": []
     },
@@ -15024,6 +15026,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5010",
+        "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C104",
@@ -23187,6 +23196,13 @@
     ],
     "E3008": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5010",
+        "file": "3008-avcam-s2c-residual-small-tags.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3008",
@@ -23462,6 +23478,22 @@
         "kind": "claim",
         "id": "C5007",
         "file": "5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5010",
+        "file": "5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5010": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5010",
+        "file": "5010-avcam-s2c-cmp-and-154-real-functions-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -30557,6 +30589,9 @@
       "imaging-pipeline"
     ],
     "5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "5010-avcam-s2c-cmp-and-154-real-functions-closure.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
