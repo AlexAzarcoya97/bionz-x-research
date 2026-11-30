@@ -77,6 +77,7 @@ class TestIlce7m3Wiring(unittest.TestCase):
             self.assertIsNotNone(m, name)
             self.assertEqual(int(m.group(1), 16), value, name)
         self.assertIn(f'0x{layout.V1_ANCHOR["offset"]:x}u', block)
+        self.assertIn(f'#define MLV2_MENU_REFRESH_OFF 0x{layout.MENU_REFRESH:x}u', block)
 
     def test_guard_constants_and_original_bytes_match_the_layout(self):
         text = (MLV2 / 'mlv2_guard.c').read_text(encoding='utf-8')
@@ -125,6 +126,24 @@ class TestIlce7m3Wiring(unittest.TestCase):
         self.assertIn('ilce_7m3', (MLV2 / 'package.py').read_text(encoding='utf-8'))
         build = (MLV2 / 'build_wsl.sh').read_text(encoding='utf-8')
         self.assertIn('-DMLV2_TARGET_ILCE7M3=1', build)
+
+    def test_gcc_build_is_neon_free_and_runs_in_ci(self):
+        build = (MLV2 / 'build_wsl.sh').read_text(encoding='utf-8')
+        self.assertIn('target_defs=(-DMLV2_TARGET_ILCE7M3=1 -mfpu=vfpv3-d16)', build)
+        self.assertIn('NEON instruction in', build)
+        for mod in ('HelloA7M3.mod', 'HelloAction.mod', 'HelloOptions.mod'):
+            self.assertIn(mod, build)
+        ci = (ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8')
+        self.assertIn('MLV2_TARGET=ilce_7m3 bash tools/native_camera/mlv2/build_wsl.sh', ci)
+
+    def test_diagnostic_mods_have_no_firmware_hooks(self):
+        src = (MLV2 / 'hello_mod.c').read_text(encoding='utf-8')
+        self.assertNotRegex(src, r'0x[0-9a-fA-F]{6,}')        # no firmware address anywhere
+        for entry in ('hello_life', 'hello_action', 'hello_opts', 'hello_opts_cfg'):
+            self.assertIn(f'void {entry}(int', src)
+        build = (MLV2 / 'build_wsl.sh').read_text(encoding='utf-8')
+        block = build[build.index('# ILCE-7M3: hookless'):]
+        self.assertNotIn('--hook', block)
 
     def test_ilce6400_offsets_are_not_reused(self):
         for row in layout.HOOKS.values():

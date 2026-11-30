@@ -5685,6 +5685,13 @@
         "id": "C01",
         "file": "0090-native-usb-debugger-contract-and-prepared-upgrade.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
+        "file": "0090-native-usb-debugger-contract-and-prepared-upgrade.md",
+        "status": "verified-offline"
       }
     ],
     "E0091": [
@@ -13365,6 +13372,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C934",
+        "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
         "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
         "status": "verified-offline"
       }
