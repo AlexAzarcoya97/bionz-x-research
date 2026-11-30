@@ -76,8 +76,8 @@
       {
         "tag": "CMP",
         "strings": 25,
-        "state": "LOCATED",
-        "notes": "One of 25 indexed formats. The original SuperStableMovie initialization completion report reads u8 at r4+0x68 and forwards it as SaAcquiredId in r1. Original BL 0x63A8AE6A uses format 0x63F63A91. Replay ends before logger. The upstream producer and other formats remain open. E1823.",
+        "state": "DECOMPILED",
+        "notes": "CMP LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: all 25 indexed [SFRA/SFRS][CMP] formats have a verified static consumer (28 LDR+ADD sites in 13 functions). Consumers: SET_PATH_CMP helper 0x63A902F8; ScalarInfraAsyncMain pump 0x63A90C38 (10 formats: 0x63F7798C@0x63A90D80, 0x63F779FB@0x63A90E4E, 0x63F77A40@0x63A90EC6, 0x63F77A84@0x63A90EEA, 0x63F77AC9@0x63A90F12, 0x63F77B09@0x63A90F3A, 0x63F77B43@0x63A90F86, 0x63F77B81@0x63A90FAA, 0x63F77BC8@0x63A90FD6); close helpers 0x63A912B0/0x63A91CA8/0x63A92BFC (shared 0x63F77C24@0x63A912C6/0x63A91CE2/0x63A92C82) and 0x63A921C0 (0x63F783F0@0x63A92200); SA close 0x63A93E88/0x63A94098 (0x63F78B44@0x63A93EC6/0x63A940D8); EffectMovieRec init/teardown 0x63A97BBC/0x63A97EFC (0x63F7A2B7@0x63A97EC2, 0x63F7A2EE@0x63A97F50, 0x63F7A370@0x63A97F8A, 0x63F7A3F2@0x63A98062); MotionShotVideo finaliser 0x63A986E6 (0x63F7A5D0@0x63A98742, 0x63F7A601@0x63A98754, 0x63F7A67F@0x63A9879E, 0x63F7A714@0x63A987EC, 0x63F7A746@0x63A98802, 0x63F7A778@0x63A98856); SuperStableMovie init/finaliser 0x63A99812/0x63A99ED6 (0x63F7AF5C@0x63A99DE6, 0x63F7B170@0x63A9A1F0); plus 0x63F7780C@0x63A90312. Each site was re-decoded from raw bytes; the pool word and ADD-PC sum reproduce the string VA. E3008.",
         "auto": {
           "domain": "2C"
         }
@@ -85,8 +85,8 @@
       {
         "tag": "CMR",
         "strings": 22,
-        "state": "LOCATED",
-        "notes": "Three of 22 indexed formats. Original PI1, PI2 and RTG reporting slices compare independent sampled and saved words, update the saved word on change and forward the original sample-minus-current difference shifted right one. Exact formats and operands verified offline, without timing-source or motor behavior. E1819.",
+        "state": "DECOMPILED",
+        "notes": "CMR LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: all 22 indexed [CMR] formats have a verified static consumer (27 sites). Consumers: message/state dispatcher 0x6373C58C; ExtInt disable 0x6385557C (0x63F18286@0x6385558E, also 0x638561C4); sequence-state mapper 0x6385574E (0x63F182DE@0x638557C6); timer init 0x638559BA (0x63F18310@0x63855A70) and teardown 0x63855C62 (0x63F18353@0x63855CB4, 0x63F18380@0x63855D88); CMR interrupt/timer handler 0x63855DD4 (PI1/PI2/RTG latency 0x63F183AB/CE/F1@0x63856122/4C/76, timer start 0x63F18414/47/89@0x6385618A/96/A4, over-36 ms brake 0x63F184B5@0x6385624E, unknown instruction 0x63F184F2@0x638562B6); CMRBonobo supervisor 0x6385A23C (0x63F18671@0x6385A678, 0x63F186A0@0x6385A6AA, 0x63F186C9@0x6385A6DC, 0x63F186F1@0x6385A712, 0x63F18720@0x6385A74E); 0x63946398. The index entry 0x63856610 is a spurious split: it is the continuation of 0x63855DD4 at 0x63856618 reached by bne.w 0x63856488, and carries 0x63F18527/5E/8A/B5 at 0x63856812/34/AC/0x6385690C. Three census sites (0x6373C900, 0x63946474, 0x63A9D960) target 0x63F18585 (%02x inside 0x63F1855E) and are rejected as full-message consumers. An unindexed 23rd string 0x63F1833B (EC: [CMR] Timer Get NG) is consumed at 0x63855A7A. E3008.",
         "auto": {
           "domain": "2C"
         }
@@ -175,8 +175,8 @@
       {
         "tag": "STAPLE",
         "strings": 9,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Staple tracking-unit MMU and SA setup errors (\"[TRK]: [STAPLE] ...\"), printed through the [TRK] log helper 0x63763eb4 (r0 level 3, r1 format); all 9 formats located (Phase 0: 4). In comp_cbfunc 0x637749d0, when 0x637748c8 returns 0, LDR/ADD at 0x637749dc/0x637749e0 resolve r1 to 0x63ef01e8 (\"<comp_cbfunc> osal_handle == NULL\") for the tail B.W 0x63763eb4 at 0x637749e6 (after POP.W {r4,r5,r6,lr} at 0x637749e2; r0 = 3 from ADDS r0,#3 at 0x637749de with r0 = 0). In 0x63774bbe: \"CAM_MODE_CLOSE\" (0x63ef02f6) LDR/ADD 0x63774bfc/0x63774c02, BL at 0x63774c04 with r0 = 3, when BL 0x6376a10c at 0x63774bf6 returns 0; \"STATE ERROR : %d\" (0x63ef0315) LDR/ADD 0x63774c18/0x63774c1e, BL at 0x63774c20, with r2 = the nonzero result of BL 0x6376a3cc (r0 = 0x20) at 0x63774c10; \"GetHundleMMU Input error\" LDR/ADD 0x637758a4/0x637758a8, BL 0x637758aa, when the halfword loaded at 0x63775a88 is zero; \"mmu make param error %x\" 0x63775900/0x63775906, BL 0x63775908, with r2 = the nonzero word [sp+0x114] after BL 0x63d7eadc at 0x637758f4; \"SetMmu - MMU_HANDLE CloseError\" 0x63775a06/0x63775a0a when BL 0x63940ad0 at 0x637759fe returns nonzero, and \"OpenError\" 0x63775a0e/0x63775a12, both printed by the BL at 0x63775a14; \"ddl_saCalcStart(): %d\" 0x63775a42/0x63775a48, BL 0x63775a4a, when BL 0x63d7d880 at 0x63775a1a returns nonzero, followed by \"SA activation error:%d\" 0x63775a66/0x63775a6c, BL 0x63775a6e, with the result of BL 0x63940720 (r1 2, r2 6) at 0x63775a54. Not established: the MMU and SA call contracts, and the relation to the Staple tag. Static Thumb-2 xref in av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. Function 0x637749d0: LDR at 0x637749dc reads literal 0x0077b804 from 0x63774a0c; ADD PC at 0x637749e0 forms 0x63ef01e8 in r1 for the TRK/STAPLE comp_cbfunc NULL OSAL handle format on the zero-return path after BL 0x637749d4. B.W at 0x637749e6 forwards the format to #0x63763eb4. One format located. 9 [TRK]: [STAPLE] strings across 0x637749d0, 0x63774bbe. (E1842)",
+        "state": "DECOMPILED",
+        "notes": "STAPLE LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: all 9 indexed [TRK]:[STAPLE] strings have a verified consumer. 0x63F076F1@0x637836F4 in 0x637836E8; 0x63F077FF@0x63783914 and 0x63F0781E@0x63783930 in 0x637838D6 (both 32-bit LDR.W+ADD, missed by the first 16-bit-only census); 0x63F07F39@0x637845BC, 0x63F07F62@0x63784618, 0x63F07FB1@0x6378471E, 0x63F07FE6@0x63784726, 0x63F0801A@0x6378475A, 0x63F08040@0x6378477E all in 0x637838D6. 0x637838D6 is the main Staple validator/config builder. No orphan strings. E3008.",
         "auto": {
           "domain": "2C"
         }
@@ -184,8 +184,8 @@
       {
         "tag": "Staple",
         "strings": 49,
-        "state": "LOCATED",
-        "notes": "Three color-patch reports locate the ordered horizontal, vertical and dimension checks. On the tested nonnegative domain the local size check continues for even widths and heights between 2 and 60 inclusive. E1813.",
+        "state": "DECOMPILED",
+        "notes": "Staple LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: all 49 indexed [TRK]:[Staple] strings have a verified consumer in the panorama-staple family 0x637830A0, 0x63783110, 0x6378314C, 0x63783188, 0x637836E8, 0x6378374C, 0x637838D6, 0x637847F4 (69 sites total for both tags; 55 16-bit LDR+ADD plus 5 32-bit LDR.W+ADD for Staple). Message alloc/send 0x637830A0 (0x63F07599@0x637830B8) and stop subtypes 0x63783110/4C/88 (0x63F075BD@0x6378311C/58/94); comp_cbfunc 0x637836E8 (0x63F07723@0x6378372E, 0x63F0774C@0x63783738); abort/cleanup 0x6378374C (0x63F07777/96/B5/D6@0x6378377A/A4/C4/0x637838A8); main validator 0x637838D6 (work-memory NULL/alignment 0x63F0783F@0x63783966, 0x63F07868@0x63783F76, 0x63F078D7@0x63783FE2, 0x63F07938@0x63784014, 0x63F0795B@0x63784048/80/BA, plus colorPatch/basePatch/band/af_area/response/alignment formats through 0x63784644); cancel sender 0x637847F4 (0x63F08067@0x63784850). The four census no-site strings are not orphans: each resolves to an LDR.W+ADD site inside 0x637838D6. E3008.",
         "auto": {
           "domain": "2C"
         }
