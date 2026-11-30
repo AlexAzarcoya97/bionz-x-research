@@ -5712,9 +5712,9 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 4313,
+    "unmapped": 4312,
     "located": 140,
-    "decompiled": 17830,
+    "decompiled": 17831,
     "spec_ready": 34499,
     "entry_points": []
   },
@@ -5763,6 +5763,7 @@
     "E2394: Rectangle and position constructor keys 0x63763b98, 0x63763c6e and 0x63763caa advance from UNMAPPED to SPEC_READY. Native replay verifies 960 complete returns per extraction and counts each pre-prologue alias with its indexed key.",
     "E2395: Lens interpolation owner 0x63d0e454 retains the existing DECOMPILED grade after 9,504 native returns per extraction on normal lens calibration tables. Guard paths remain outside the replay.",
     "E2397: The original gamma bank and logarithm lookup keys 0x63ba812a and 0x63ba80da advance from UNMAPPED to SPEC_READY. Each extraction completes 32 packaged bank returns, 96 typed bank returns and 77,824 log returns.",
-    "E2398: Gamma work-record preparation at 0x63dba69e advances from LOCATED to DECOMPILED. The original caller executes two native 56-byte copies and verifies three selector outputs at the 0x63ba83ea boundary in 300 cases per extraction."
+    "E2398: Gamma work-record preparation at 0x63dba69e advances from LOCATED to DECOMPILED. The original caller executes two native 56-byte copies and verifies three selector outputs at the 0x63ba83ea boundary in 300 cases per extraction.",
+    "E2401: Panorama sweep-end input producer 0x63d3453c advances from UNMAPPED to DECOMPILED. The original caller suffix builds an 84-byte record and conditionally passes two image planes. Each extraction verifies 216 cases across early reports, end reports, geometry handoffs and skips. E1937 and E2149 qualify the separate consumer at 0x638bae10. The PanoramaSweepEnd tag retains DECOMPILED."
   ]
 }

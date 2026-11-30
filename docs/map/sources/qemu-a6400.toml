@@ -820,6 +820,7 @@ records = [
   "E2395",
   "E2397",
   "E2398",
+  "E2401",
   "E1974",
 ]
 
@@ -6061,3 +6062,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original caller executes both native 56-byte gamma copies and publishes three row-selector outputs by the observed boundary at 0x63ba83ea. Replay reaches that boundary in 300 cases per extraction across normal and alternate rows and the override gate."
 evidence = ["E2398"]
+
+[[claim]]
+id = "C626"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock caller suffix builds an 84-byte panorama sweep-end input in mode zero and conditionally supplies two image planes. Each stock extraction verifies 36 early reports, 54 end reports, 54 geometry handoffs and 72 skips across 216 cases."
+evidence = ["E2401"]

@@ -1275,7 +1275,8 @@
         "C381",
         "C464",
         "C2389",
-        "C2392"
+        "C2392",
+        "C2401"
       ],
       "inactive_claims": []
     },
@@ -3191,7 +3192,8 @@
         "C622",
         "C623",
         "C624",
-        "C625"
+        "C625",
+        "C626"
       ],
       "inactive_claims": [
         "R06",
@@ -22973,6 +22975,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2401": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2401",
+        "file": "2401-avcam-panorama-sweep-end-record-producer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C626",
+        "file": "2401-avcam-panorama-sweep-end-record-producer.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30767,6 +30785,10 @@
       "qemu-a6400"
     ],
     "2398-avcam-gamma-work-record-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2401-avcam-panorama-sweep-end-record-producer.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
