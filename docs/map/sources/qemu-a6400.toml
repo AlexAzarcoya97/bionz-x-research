@@ -350,6 +350,7 @@ records = [
   "E4007",
   "E4008",
   "E4009",
+  "E4010",
   "E1939",
   "E1940",
   "E1941",
@@ -5840,3 +5841,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Six-binary DMM-linked Unicorn replay (dmm.ko + DmmConfig.bin + utimer.ko + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []) allocates all 3 real DMM unit-0x3a1 hardware-log buffers (handles 0x0403..0x0405, 512 KiB each at PA 0x16c8c480..0x16d8c480) and executes 514/514 (100.00%) instructions across all 7 [MC][SENS] functions (0x639def54..0x639df414, including GET_HW_LOG stage-1 and stage-2 UIPC roundtrips and genuine vpool exhaustion), promoting SENS to SPEC_READY; PIC + SQLite resolution of 385/391 [IDT] strings and LinkedHarnessV2 replays promote IDT to DECOMPILED, complete 10/10 NSX_OPD function executions, and promote 16 S2B functions to SPEC_READY (48 -> 64) and 48 S2B functions to DECOMPILED (23 -> 69)."
 evidence = ["E4009", "E4007", "E4006", "E1825", "E0715"]
+
+[[claim]]
+id = "C4010"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six-binary DMM-linked Unicorn replay (dmm.ko + DmmConfig.bin + utimer.ko + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []) boots CdCtrl_StartupInit (0x639f4eac, UIPC queues 0x00640100 and 0x00000101, job table 0x6403dbe0), executes 305/305 (100.00%) algebraically feasible instructions of seq_brcEncode (0x638bc6e8, proving 0x638bc8a8..0x638bc8b4 infeasible by unsigned fp > 0x3e8 => fp - (fp >> 4) >= 0x3aa != 0 and sole 0 return in 0x635cccf0) to close 20/20 (100.00%) S2A functions to SPEC_READY, replays 64/64 (100.00%) instructions of seq_panoramaClippingDecode (0x638bd480) on a Sony-generated JPEG header to SPEC_READY, and replays 535/535 (100.00%) instructions across all 4 [TRK]: [PMV] functions (0x6376975c, 0x637697a4, 0x637697e0, 0x63769904) with real dmm.ko PA 0xfe3d0000 and genuine osal_uipc.ko 0x000b047e slab exhaustion to SPEC_READY."
+evidence = ["E4010", "E4005", "E4001", "E2725", "E2256", "E2254", "E1784", "E0764"]

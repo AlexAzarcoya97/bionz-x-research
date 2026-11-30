@@ -3141,7 +3141,8 @@
         "C7531",
         "C7932",
         "C7933",
-        "C4009"
+        "C4009",
+        "C4010"
       ],
       "inactive_claims": [
         "R06",
@@ -13650,6 +13651,15 @@
         "status": "retracted"
       }
     ],
+    "E0764": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4010",
+        "file": "0764-avcam-2a-statecache-cdiag-seqid-pmv-located.md",
+        "status": "verified-offline"
+      }
+    ],
     "E0765": [
       {
         "area": "qemu-a6400",
@@ -14195,6 +14205,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C49",
+        "file": "1784-avcam-rectangle-and-fill-diagnostics.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4010",
         "file": "1784-avcam-rectangle-and-fill-diagnostics.md",
         "status": "verified-offline"
       }
@@ -20633,6 +20650,13 @@
         "id": "C485",
         "file": "2254-avcam-still-image-size-and-quality-retry.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4010",
+        "file": "2254-avcam-still-image-size-and-quality-retry.md",
+        "status": "verified-offline"
       }
     ],
     "E2255": [
@@ -20663,6 +20687,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C487",
+        "file": "2256-avcam-panorama-clipping-geometry-and-decode-status.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4010",
         "file": "2256-avcam-panorama-clipping-geometry-and-decode-status.md",
         "status": "verified-offline"
       }
@@ -22609,6 +22640,13 @@
         "id": "C4008",
         "file": "2725-avcam-panorama-decode-recpin-and-raw-dump-windows.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4010",
+        "file": "2725-avcam-panorama-decode-recpin-and-raw-dump-windows.md",
+        "status": "verified-offline"
       }
     ],
     "E2726": [
@@ -22939,6 +22977,13 @@
         "id": "C4005",
         "file": "4001-avcam-s2a-statecache-and-located-tags-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4010",
+        "file": "4001-avcam-s2a-statecache-and-located-tags-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E4002": [
@@ -23010,6 +23055,13 @@
         "id": "C4005",
         "file": "4005-avcam-s2a-liro-linked-tags-and-statecache-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4010",
+        "file": "4005-avcam-s2a-liro-linked-tags-and-statecache-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E4006": [
@@ -23066,6 +23118,15 @@
         "kind": "claim",
         "id": "C4009",
         "file": "4009-avcam-s2b-sens-spec-ready-idt-and-linked-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4010": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4010",
+        "file": "4010-avcam-s2a-brc-clipping-pmv-and-20of20-functions.md",
         "status": "verified-offline"
       }
     ],
@@ -30106,6 +30167,9 @@
       "qemu-a6400"
     ],
     "4009-avcam-s2b-sens-spec-ready-idt-and-linked-contracts.md": [
+      "qemu-a6400"
+    ],
+    "4010-avcam-s2a-brc-clipping-pmv-and-20of20-functions.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
