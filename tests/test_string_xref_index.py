@@ -92,7 +92,9 @@ class StringXrefTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def db(self, name):
-        return sqlite3.connect(self.out / sx.db_name(name))
+        conn = sqlite3.connect(self.out / sx.db_name(name))
+        self.addCleanup(conn.close)
+        return conn
 
     def build(self):
         with contextlib.redirect_stdout(io.StringIO()) as buf:

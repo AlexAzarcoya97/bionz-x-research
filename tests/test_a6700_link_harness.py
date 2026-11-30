@@ -94,12 +94,12 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(plan.ap.rundir, plan.harness_dir / "ap")
         cmd = plan.ap.runner_command
         self.assertEqual(cmd[:3], [sys.executable, "-m", "tools.research.a6700_run"])
-        self.assertEqual(cmd[cmd.index("--cp-link") + 1], "/tmp/x.sock")
+        self.assertEqual(cmd[cmd.index("--cp-link") + 1], str(Path("/tmp/x.sock")))
         self.assertIn("--keep-big-logs", cmd)
         self.assertEqual(cmd[cmd.index("--machine-opts") + 1], h.AP_MACHINE_OPTS)
         peer = plan.peer_command
         self.assertEqual(peer[:2], [sys.executable, str(h.PEER_SCRIPT)])
-        self.assertEqual(peer[peer.index("--socket") + 1], "/tmp/x.sock")
+        self.assertEqual(peer[peer.index("--socket") + 1], str(Path("/tmp/x.sock")))
         self.assertEqual(Path(peer[peer.index("--receipt") + 1]),
                          plan.harness_dir / "peer.json")
 
@@ -173,6 +173,7 @@ class PlanTests(unittest.TestCase):
         self.assertTrue((d / "harness.log").exists())
 
 
+@unittest.skipUnless(hasattr(socket, "AF_UNIX"), "AF_UNIX unavailable on Windows")
 class SocketTests(unittest.TestCase):
     def test_prepare_removes_a_stale_entry_and_creates_the_parent(self):
         d = _tmp_dir(self)
@@ -214,6 +215,7 @@ class SocketTests(unittest.TestCase):
         self.assertLess(time.monotonic() - t0, 5.0)
 
 
+@unittest.skipUnless(hasattr(os, "killpg"), "POSIX process groups unavailable on Windows")
 class ProcessSetTests(unittest.TestCase):
     def _sleeper(self):
         return [sys.executable, "-c", "import time; time.sleep(30)"]
@@ -387,6 +389,7 @@ def _ap_server(case, path, script):
     return out
 
 
+@unittest.skipUnless(hasattr(socket, "AF_UNIX"), "AF_UNIX unavailable on Windows")
 class SessionTests(unittest.TestCase):
     """The protocol peer against an in-process AP endpoint: no QEMU needed."""
 

@@ -23,7 +23,7 @@ class ParserTests(unittest.TestCase):
 
     def test_command_has_no_gdbstub(self) -> None:
         cmd = cp.build_cmd(Path("/x.bin"), "on")
-        self.assertIn("sony-a6700-cp,cp-image=/x.bin,mmio-stop=on,cp-cores=4", cmd)
+        self.assertIn(f"sony-a6700-cp,cp-image={Path('/x.bin')},mmio-stop=on,cp-cores=4", cmd)
         self.assertFalse({"-s", "-S", "-gdb"} & set(cmd))
 
     def test_loader_and_preload_options(self) -> None:
@@ -32,7 +32,7 @@ class ParserTests(unittest.TestCase):
         cmd = cp.build_cmd(Path("/x.bin"), "on", loader=True, preload=preload)
         opts = cmd[cmd.index("-M") + 1]
         self.assertIn(",cp-loader=on", opts)
-        self.assertIn(",cp-preload=0xfe040800=/fw/DGU.bin;0xfe080000=/fw/MIS.bin", opts)
+        self.assertIn(f",cp-preload=0xfe040800={Path('/fw/DGU.bin')};0xfe080000={Path('/fw/MIS.bin')}", opts)
         self.assertNotIn("cp-loader", cp.build_cmd(Path("/x.bin"), "on")[cmd.index("-M") + 1])
 
     def test_loader_exec_option_keeps_cores_and_adds_loader(self) -> None:
@@ -132,7 +132,7 @@ class DumpTests(unittest.TestCase):
         self.assertNotIn("-d", base)
         cmd = cp.build_cmd(Path("/x"), "on", 4, None, None, None, Path("/r/q.log"))
         self.assertEqual(cmd[cmd.index("-d") + 1], "int,guest_errors,cpu_reset")
-        self.assertEqual(cmd[cmd.index("-D") + 1], "/r/q.log")
+        self.assertEqual(cmd[cmd.index("-D") + 1], str(Path("/r/q.log")))
 
     def test_monitor_only_with_dump(self) -> None:
         self.assertIn("none", cp.build_cmd(Path("/x"), "on")[-1])
