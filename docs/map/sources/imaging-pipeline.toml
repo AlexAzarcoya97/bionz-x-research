@@ -101,6 +101,7 @@ records = [
   "E0757:dfe",
   "E5005",
   "E5007",
+  "E5010",
   "E5004",
   "E5000",
   "E5001",
@@ -3481,6 +3482,12 @@ entities = ["img.rcraw", "img.recording-paths"]
 status = "verified-offline"
 text = "Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []) closes S2D tags SFRA (all 107 strings across all 50 functions 0x63a7d724..0x63a88758 on 90d515cf..., including ScalarInfraAsyncMain 0x63a81cb4 task initialization of all five ScalarInfra* .bss singletons + full msg_type == 2 CMD and msg_type != 2 CMP/unknown loop iterations on UIPC queue 0x0167046a) and SFR (all 32 live strings across 24 routines 0x63a7dbec..0x63a8e804 including split-vtable entries 0x63a8e4f8 and 0x63a8e758 and SDS async server loop 0x63a8e000 on 0x01670464, plus whole-image proof that 0x63f649d8 and 0x63f64a15 have zero references), and promotes all 35 remaining S2D functions (including split-prologue RCRAW entries 0x63b2c4fc, 0x63b31f44, 0x63b332d0, 0x63b3bd1c and ImolaEnc removech 0x639ce0e4 via grandparent ctor 0x639e0ce8) so S2D functions reach 95/95 = 100.00% SPEC_READY."
 evidence = ["E5008", "E5006", "E1976:sfra", "E1978"]
+id = "C5010"
+entities = ["img.s2c-mif-and-pqd-overlay", "img.recording-paths"]
+status = "verified-offline"
+text = "Seven-binary linked Unicorn execution (stub_hits == []) closes S2C tag CMP (all 25/25 [SFRA]/[SFRS][CMP] strings across all 13 functions 0x63a81374..0x63a8af52 on 90d515cf... -> SPEC_READY, plus zero-ref proof for cmp_fill_validArea 0x63f085f9 and cmp_resizeMirror 0x63f08622) and promotes all 13 remaining UNMAPPED real S2C functions (0x636b5c5a..0x63b11ae4, including 0x6375ba4e CamCore +0x214/+0x218 V-line sync with liro.ko TPIDRURO TCB and 0x63756bc8 RTTI __dynamic_cast) so all 154/154 real S2C functions reach SPEC_READY (unmapped: 0, located: 2 for literal-pool pseudo-entries 0x6390a43c and 0x63bb52ec)."
+evidence = ["E5010", "E5007", "E3008", "E1842"]
+
 
 [[claim]]
 id = "C5009"

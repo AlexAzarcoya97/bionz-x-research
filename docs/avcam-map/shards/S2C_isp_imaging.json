@@ -76,8 +76,8 @@
       {
         "tag": "CMP",
         "strings": 25,
-        "state": "DECOMPILED",
-        "notes": "CMP LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: all 25 indexed [SFRA/SFRS][CMP] formats have a verified static consumer (28 LDR+ADD sites in 13 functions). Consumers: SET_PATH_CMP helper 0x63A902F8; ScalarInfraAsyncMain pump 0x63A90C38 (10 formats: 0x63F7798C@0x63A90D80, 0x63F779FB@0x63A90E4E, 0x63F77A40@0x63A90EC6, 0x63F77A84@0x63A90EEA, 0x63F77AC9@0x63A90F12, 0x63F77B09@0x63A90F3A, 0x63F77B43@0x63A90F86, 0x63F77B81@0x63A90FAA, 0x63F77BC8@0x63A90FD6); close helpers 0x63A912B0/0x63A91CA8/0x63A92BFC (shared 0x63F77C24@0x63A912C6/0x63A91CE2/0x63A92C82) and 0x63A921C0 (0x63F783F0@0x63A92200); SA close 0x63A93E88/0x63A94098 (0x63F78B44@0x63A93EC6/0x63A940D8); EffectMovieRec init/teardown 0x63A97BBC/0x63A97EFC (0x63F7A2B7@0x63A97EC2, 0x63F7A2EE@0x63A97F50, 0x63F7A370@0x63A97F8A, 0x63F7A3F2@0x63A98062); MotionShotVideo finaliser 0x63A986E6 (0x63F7A5D0@0x63A98742, 0x63F7A601@0x63A98754, 0x63F7A67F@0x63A9879E, 0x63F7A714@0x63A987EC, 0x63F7A746@0x63A98802, 0x63F7A778@0x63A98856); SuperStableMovie init/finaliser 0x63A99812/0x63A99ED6 (0x63F7AF5C@0x63A99DE6, 0x63F7B170@0x63A9A1F0); plus 0x63F7780C@0x63A90312. Each site was re-decoded from raw bytes; the pool word and ADD-PC sum reproduce the string VA. E3008.",
+        "state": "SPEC_READY",
+        "notes": "CMP LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: all 25 indexed [SFRA/SFRS][CMP] formats have a verified static consumer (28 LDR+ADD sites in 13 functions). Consumers: SET_PATH_CMP helper 0x63A902F8; ScalarInfraAsyncMain pump 0x63A90C38 (10 formats: 0x63F7798C@0x63A90D80, 0x63F779FB@0x63A90E4E, 0x63F77A40@0x63A90EC6, 0x63F77A84@0x63A90EEA, 0x63F77AC9@0x63A90F12, 0x63F77B09@0x63A90F3A, 0x63F77B43@0x63A90F86, 0x63F77B81@0x63A90FAA, 0x63F77BC8@0x63A90FD6); close helpers 0x63A912B0/0x63A91CA8/0x63A92BFC (shared 0x63F77C24@0x63A912C6/0x63A91CE2/0x63A92C82) and 0x63A921C0 (0x63F783F0@0x63A92200); SA close 0x63A93E88/0x63A94098 (0x63F78B44@0x63A93EC6/0x63A940D8); EffectMovieRec init/teardown 0x63A97BBC/0x63A97EFC (0x63F7A2B7@0x63A97EC2, 0x63F7A2EE@0x63A97F50, 0x63F7A370@0x63A97F8A, 0x63F7A3F2@0x63A98062); MotionShotVideo finaliser 0x63A986E6 (0x63F7A5D0@0x63A98742, 0x63F7A601@0x63A98754, 0x63F7A67F@0x63A9879E, 0x63F7A714@0x63A987EC, 0x63F7A746@0x63A98802, 0x63F7A778@0x63A98856); SuperStableMovie init/finaliser 0x63A99812/0x63A99ED6 (0x63F7AF5C@0x63A99DE6, 0x63F7B170@0x63A9A1F0); plus 0x63F7780C@0x63A90312. Each site was re-decoded from raw bytes; the pool word and ADD-PC sum reproduce the string VA. E3008. E5010 re-censuses all 25/25 [SFRA]/[SFRS][CMP] strings (0x63f60322..0x63f63e86) directly on updater image 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e across all 13 functions (0x63a81374..0x63a8af52, including pre-push virtual entries 0x63a81370, 0x63a89760, 0x63a8a88c, 0x63a8af50 and ScalarInfraAsyncMain 0x63a81cb4..0x63a820c4) and replays all 13/13 functions end-to-end in the 7-binary linked Unicorn VM (stub_hits == []) against live UIPC queue 0x0167046a, live DMM block 0x272 (0x10994400 -> 0x30994400), live SDS handle 0xe0b00 (0x63a7d558), and RcResourceMgr 0x63a18e98.",
         "auto": {
           "domain": "2C"
         }
@@ -212,7 +212,7 @@
         "tag": "cmp_fill_validArea",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1842)",
+        "notes": "Zero SQLite, raw-word, or 16/32-bit Thumb PIC references to 0x63f085f9 found in av-cam.bin 90d515cf... (E1842, E5010)",
         "auto": {
           "domain": "2C"
         }
@@ -221,7 +221,7 @@
         "tag": "cmp_resizeMirror",
         "strings": 1,
         "state": "UNMAPPED",
-        "notes": "Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1842)",
+        "notes": "Zero SQLite, raw-word, or 16/32-bit Thumb PIC references to 0x63f08622 found in av-cam.bin 90d515cf... (E1842, E5010)",
         "auto": {
           "domain": "2C"
         }
@@ -476,10 +476,10 @@
   },
   "functions": {
     "total": 156,
-    "unmapped": 13,
+    "unmapped": 0,
     "located": 2,
     "decompiled": 0,
-    "spec_ready": 141,
+    "spec_ready": 154,
     "entry_points": [
       "0x6395103a",
       "0x63950b9e",
