@@ -350,12 +350,16 @@ class EmptyPhotosState extends StatelessWidget {
     required this.serviceRunning,
     required this.onStartService,
     required this.onSyncNow,
+    this.syncBusy = false,
   });
 
   final String hint;
   final bool serviceRunning;
   final VoidCallback onStartService;
   final VoidCallback onSyncNow;
+
+  /// A "Sync now" is being answered: the button waits.
+  final bool syncBusy;
 
   @override
   Widget build(BuildContext context) {
@@ -379,7 +383,9 @@ class EmptyPhotosState extends StatelessWidget {
           Text(hint, textAlign: TextAlign.center, style: LabType.body),
           const SizedBox(height: Space.lg),
           FilledButton(
-            onPressed: serviceRunning ? onSyncNow : onStartService,
+            onPressed: serviceRunning
+                ? (syncBusy ? null : onSyncNow)
+                : onStartService,
             child: Text(
               serviceRunning
                   ? context.l10n.syncNow
@@ -442,22 +448,22 @@ class MasonryGallery extends StatelessWidget {
           onLongPress: () => onLongPress(f),
         );
         // A photo that landed before older ones takes its tile's place.
-        final byName = {for (final f in files) f.dcfName: f};
         final inPlace = photosInPlace(cameraItems, files);
+        final placed = inPlace.values.toSet();
         final tiles = <Widget>[
           for (final item in cameraItems)
-            if (inPlace.contains(item.dcfName))
-              photo(byName[item.dcfName]!)
+            if (inPlace[item.key] case final f?)
+              photo(f)
             else
               CameraTile(
-                key: ValueKey('camera:${item.dcfName}'),
+                key: ValueKey('camera:${item.key}'),
                 item: item,
-                bytes: item.hasPreview ? thumbFor(item.dcfName) : null,
+                bytes: item.hasPreview ? thumbFor(item.thumbKey) : null,
                 onTap: () => onCameraItemTap?.call(item),
                 onLongPress: () => onCameraItemLongPress?.call(item),
               ),
           for (final f in files)
-            if (!inPlace.contains(f.dcfName)) photo(f),
+            if (!placed.contains(f)) photo(f),
         ];
         for (var i = 0; i < tiles.length; i++) {
           final (col, rows) = _pattern[i % _pattern.length];

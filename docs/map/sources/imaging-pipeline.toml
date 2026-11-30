@@ -55,13 +55,9 @@ records = [
   "E1862",
   "E1861",
   "E1864",
-  "E1857",
-  "E1856",
   "E1871",
   "E1870",
   "E1869",
-  "E1840",
-  "E1838",
   "E1837",
   "E1834",
   "E1810",
@@ -109,6 +105,7 @@ records = [
   "E5015",
   "E5016",
   "E5017",
+  "E5018",
   "E5004",
   "E5000",
   "E5001",
@@ -443,6 +440,7 @@ records = [
   "E5009",
   "E0803",
   "E8100",
+  "E8101",
 ]
 
 [[entity]]
@@ -3498,7 +3496,6 @@ status = "verified-offline"
 text = "Seven-binary linked Unicorn execution (stub_hits == []) closes S2C tag CMP (all 25/25 [SFRA]/[SFRS][CMP] strings across all 13 functions 0x63a81374..0x63a8af52 on 90d515cf... -> SPEC_READY, plus zero-ref proof for cmp_fill_validArea 0x63f085f9 and cmp_resizeMirror 0x63f08622) and promotes all 13 remaining UNMAPPED real S2C functions (0x636b5c5a..0x63b11ae4, including 0x6375ba4e CamCore +0x214/+0x218 V-line sync with liro.ko TPIDRURO TCB and 0x63756bc8 RTTI __dynamic_cast) so all 154/154 real S2C functions reach SPEC_READY (unmapped: 0, located: 2 for literal-pool pseudo-entries 0x6390a43c and 0x63bb52ec)."
 evidence = ["E5010", "E5007", "E3008", "E1842"]
 
-
 [[claim]]
 id = "C5009"
 entities = ["img.rcraw", "img.recording-paths"]
@@ -3583,7 +3580,6 @@ status = "verified-offline"
 text = "Initializing k_osal_init on non-overlapping 0x00380000, registering dmm.ko sync queue 0x00910042 with ring buffer 0x0090ef38 -> 0x009e1000, seeding 5-level pointer chains (0x00044000 -> 0x00054000) and C++ std::vector/std::list containers, separating fast UcError faults from real step-cap timeouts, and running a 6-deep missing-edge-source prioritized live greedy concolic chainer cold-verifies 162 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-3.jsonl (8,563 instructions, 1,269 conditional-branch edges across 764 runs, up to 48 branches in 0x63a5714e, stub_hits == [])."
 evidence = ["E5016", "E5015", "E6019", "E6021", "E7043"]
 
-
 [[claim]]
 id = "C8100"
 entities = ["img.dfe-sgc0-syncseq"]
@@ -3597,3 +3593,19 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Toggling backup.ko CX62600_UC2.bin bank count [0x00680010] (0 vs 0x2b3) with page-tracked 0x00680000..0x0088ffff NVRAM value probing, baking uipc_opt+4 = 0x2000, constructing a 3-level all-byte-nonzero aligned object graph (p0..p3 -> 0x20341104 -> 0x20351104 -> 0x01010101) for byte/halfword handle guards (e.g. 0x63d6a930), and passing 1-hop direct IFD4_VA/IFD2_VA (0x20950000/0x20960000) stream contexts cold-verifies 57 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-4.jsonl (3,112 instructions, 390 conditional-branch edges across 239 runs, up to 30 edges in 0x639566fc and 167 instructions in 0x6391ae64, stub_hits == [])."
 evidence = ["E5017", "E5016", "E5015", "E3005"]
+
+[[claim]]
+id = "C8101"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), 0x637899bc(_, drive) is the DFE drive-mode header lookup (counterpart of ZV-E10 0x637a6e88): replayed for drive IDs 0..255 it returns exactly 13 header records (0x6452c680..0x6452d1c0; 239 IDs fall back to 0x6452c9dc) with no device access and no interception. Original-code replays show Ifmt_LnkSgc slot [3] 0x63783ca4 playing header +0x08 (unit 0) / +0x0c (unit 1), Img_imgSgc slot [3] 0x63784c9c playing +0x18, and Ofmt_Mwrap slot [3] playing +0x38 (id 0 sub 0) through 0x63789740 in table order; the +0x00 and +0x54 slot players are not verified."
+evidence = ["E8101", "E8100", "E4004"]
+
+[[claim]]
+id = "C5018"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Completing 10-binary 209/209 ORIL linkage (vmlinux.bin tmonitor_write/start/stop/dump + dmac.ko + dma330.ko) with .ko spinlock dirty-page rollback, separating osal_uipc.ko vpool (0x00300000) and k_osal_init (0x00400000) with inbound osal_snd_msg delivery (0x63b1ce9c -> rv == 1), adding VT_ITA_DEREF4 (0x63c15e4a: ldr r0, [r0, #4]; bx lr), 1,024-slot 4-KiB vtables, Pool #2 (0x644089e8), wide CamCore arenas, and single .rodata/.data Thumb function-pointer witnesses cold-verifies 47 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-5.jsonl (2,776 instructions, 236 conditional-branch edges across 174 runs, up to 484 instructions and 22 edges in 0x6394ca34, stub_hits == [])."
+evidence = ["E5018", "E5017", "E5016"]
+
+

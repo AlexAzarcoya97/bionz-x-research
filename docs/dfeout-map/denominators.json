@@ -5,7 +5,7 @@
   "oril_base": "0x635c6000",
   "contracts_count": 21,
   "pages_count": 29,
-  "registers_count": 371,
+  "registers_count": 515,
   "functions_count": 56,
   "strings_count": 477,
   "domains": {
@@ -21,8 +21,8 @@
       "filename": "O1B_sensor_timing.json",
       "contracts": 3,
       "pages": 5,
-      "registers": 24,
-      "functions": 4,
+      "registers": 168,
+      "functions": 5,
       "strings": 39
     },
     "O1C": {
@@ -46,7 +46,7 @@
       "contracts": 3,
       "pages": 2,
       "registers": 50,
-      "functions": 16,
+      "functions": 15,
       "strings": 13
     },
     "O2C": {

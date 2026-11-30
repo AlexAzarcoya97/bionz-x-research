@@ -4,7 +4,7 @@
 
 - **Scope:** Thirteen official updaters, nine kernels, command tables, IPC and call graphs, update-chain integrity, firmware signatures, additional bodies (ILCE-7RM4A, ILCE-7M3, ILCE-7RM3A QEMU profile) and the project checkpoint inventory.
 - **Evidence span:** see record index; last reviewed 2026-11-30.
-- **Deep review:** 0 of 26 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 27 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -16,6 +16,12 @@ The evidence records are authoritative; follow the links before acting on a clai
 - **State:** `open`
 - **Next:** Wire TargetProfile directly into UnicornMachine and InterpreterProbe so the same tools select any registered body.
 - **Evidence:** [E0477](../evidence/0477-bionz-x-platform-map-13-updaters.md), [E0509](../evidence/0509-a6400a-msc-reply-lifetime-and-verified-native-identity.md), [E0646](../evidence/0646-ilce-7rm4a-physical-usb-identity-and-getmodelinfo.md)
+
+## Hazards (read before any camera run)
+
+| ID | Hazard | Effect | Rule | Evidence |
+| --- | --- | --- | --- | --- |
+| <a id="h01"></a>H01 | macOS automounts a camera's SD LUNs read-write | On connection in Mass Storage or Auto, macOS mounted both ILCE-7M3 exFAT SD LUNs read-write before any command ran; only the read-only PMBP LUN was mounted read-only. | For host-side read-only sessions remove the SD cards before connecting, or unmount their partitions first, and check partitions (diskN s1), not only whole disks. | [E0809](../evidence/0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md) |
 
 ## Entities
 
@@ -92,14 +98,15 @@ Current knowledge:
 
 `platform.ilce7m3` | usb-identity
 
-Reference body with a host-observed identity on firmware 4.04: Mass Storage 054C:0C02 with three LUNs, LUN 2 a read-only 2 MiB FAT12 PMBP volume.
+Reference body with a host-observed identity on firmware 4.04: Mass Storage 054C:0C02 and USB Connection Auto 054C:0C01, both with three LUNs, LUN 2 a read-only 2 MiB FAT12 PMBP volume.
 
-Aliases: `054C:0C02`, `a7 III`, `ilce_7m3`, `PMHOME`
+Aliases: `054C:0C02`, `054C:0C01`, `a7 III`, `ilce_7m3`, `PMHOME`
 
 Current knowledge:
 
 - **C15** `PHYSICAL` On owner-reported firmware 4.04 the ILCE-7M3 enumerates in Mass Storage as 054C:0C02 (bcdDevice 0x0100, USB 3.1, SCSI Sony/DSC/1.00) with three LUNs; LUN 2 is a read-only 2 MiB FAT12 volume whose 38 files are byte-identical to the 4.04 package's 0650_prfile/PMBP and whose unused clusters are all 0xFF. Backing by /dev/nflasha23 is not attested. ([E0789](../evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md), [E0674](../evidence/0674-a6400a-readonly-msc-lun-capture-and-flash-boundary.md))
 - **C16** `OFFLINE` The macOS 4.04 package yields the E0482 vmlinux.bin (175df4fc...), whose banner dates the build 2026-02-09, correcting E0482's 2026-05-02; libusbcmd.so equals the ZV-E10's, but the metadata-normalized usb_extcmd.ko matches no verified debugger target. ([E0789](../evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md), [E0482](../evidence/0482-three-stubs-gain-sourced-values.md))
+- **C18** `PHYSICAL` On firmware 4.04 the ILCE-7M3's host-visible PID follows Setup > USB Connection: Auto enumerates as 054C:0C01 and Mass Storage as 054C:0C02, each with and without SD cards inserted, both with bcdDevice 0x0100, USB 3.1 and the same three LUNs answering Sony/DSC/1.00. Observed on one macOS host; the Mass Storage run with cards is E0789's. ([E0809](../evidence/0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md), [E0789](../evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md))
 
 ### <a id="platform-ilce7rm3a-qemu"></a>ILCE-7RM3A QEMU boot profile
 
@@ -113,7 +120,7 @@ Current knowledge:
 
 - **C17** `OFFLINE` The ILCE-7RM3A 2021 firmware capture boots on the related sony-a7c QEMU machine through Linux root mount, eMMC partition enumeration, raw filesystem fallbacks and AV-CAM startup; CRC-valid power-micro frames extracted from nflasha5.bin pass the liro-kliro_66 fault and the guest logs AIF-LV live-view DMA, while full camera UI behavior remains unverified. ([ilce-7rm3a-qemu](../evidence/notes/ilce-7rm3a-qemu.md))
 
-## Record index (37 files)
+## Record index (38 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -140,6 +147,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0666](../evidence/0666-a6400-updater-signature-verification.md) | 2026-11-21 | Updater firmware signature: how the camera checks it and whether custom firmware can be pushed (ILCE-6400) |  | CRAMFS writing pitfall (corrected) |
 | [E0678](../evidence/0678-ilce-7rm4a-usb-pids-are-bk4-preset-units.md) | 2026-11-22 | ILCE-7RM4A per-mode USB product ids are BK4 preset units, not compiled descriptors |  | 6. Superseded / boundary are superseded: `0x0D9F` is the BK4 preset unit `0x00E70035` that DID `0x3B` of the stock USB |
 | [E0789](../evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md) | 2026-11-28 | ILCE-7M3 4.04: macOS package qualification, host USB identity and the 2 MiB PMBP LUN |  | decoded, which corrects E0482's recorded build date: the banner reads **2026-02-09**, not 2026-05-02. / 2.3 Correction to E0482: build date |
+| [E0809](../evidence/0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md) | 2026-11-30 | ILCE-7M3 4.04: USB Connection "Auto" enumerates as `054C:0C01`, "Mass Storage" as `054C:0C02` |  | menu and corrected it to Mass Storage; it is a repeat of run B and is kept as such. Run D is the |
 | [aes-key-blocks.tsv](../evidence/cross_model/aes-key-blocks.tsv) |  | attachment |  |  |
 | [command-delta.tsv](../evidence/cross_model/command-delta.tsv) |  | attachment |  |  |
 | [ipc-callgraph-bodies-e0663.tsv](../evidence/cross_model/ipc-callgraph-bodies-e0663.tsv) |  | attachment |  |  |
