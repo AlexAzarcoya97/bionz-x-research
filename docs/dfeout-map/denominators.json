@@ -6,7 +6,7 @@
   "contracts_count": 21,
   "pages_count": 29,
   "registers_count": 319,
-  "functions_count": 44,
+  "functions_count": 43,
   "strings_count": 477,
   "domains": {
     "O1A": {
@@ -62,7 +62,7 @@
       "contracts": 2,
       "pages": 4,
       "registers": 12,
-      "functions": 17,
+      "functions": 16,
       "strings": 10
     },
     "O2E": {
