@@ -264,6 +264,7 @@ records = [
   "E3004",
   "E3005",
   "E3008",
+  "E3010",
   "E3006:vef-abt",
   "E3006:vef-consumers",
   "E3007",
@@ -1940,6 +1941,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, S2C residual small tags were promoted to DECOMPILED: CMP (all 25 indexed [SFRA/SFRS][CMP] formats, 28 LDR+ADD sites, 13 functions: 0x63A902F8 SET_PATH_CMP helper, 0x63A90C38 ScalarInfraAsyncMain pump with 10 formats, close helpers 0x63A912B0/0x63A91CA8/0x63A92BFC/0x63A921C0, SA close 0x63A93E88/0x63A94098, EffectMovieRec 0x63A97BBC/0x63A97EFC, MotionShotVideo finaliser 0x63A986E6, SuperStableMovie 0x63A99812/0x63A99ED6; shared 0x63F77C24 at 0x63A912C6/0x63A91CE2/0x63A92C82 and 0x63F78B44 at 0x63A93EC6/0x63A940D8); CMR (all 22 indexed [CMR] formats, 24 accepted sites; ExtInt disable 0x6385557C, sequence mapper 0x6385574E, timer init/teardown 0x638559BA/0x63855C62, interrupt/timer handler 0x63855DD4 with PI1/PI2/RTG latency and over-36 ms brake, CMRBonobo supervisor 0x6385A23C; index entry 0x63856610 is a spurious split of 0x63855DD4 continuation at 0x63856618 reached by bne.w 0x63856488; three census sites 0x6373C900/0x63946474/0x63A9D960 target 0x63F18585 (%02x) and are rejected, and unindexed 0x63F1833B is consumed at 0x63855A7A); STAPLE (9/9 strings, 0x637836E8 and 0x637838D6) and Staple (49/49 strings, panorama-staple family 0x637830A0/0x63783110/0x6378314C/0x63783188/0x637836E8/0x6378374C/0x637838D6/0x637847F4), with 7 Thumb-2 LDR.W+ADD sites (0x63783914/0x63783930/0x63783966/0x63783F76/0x63783FE2/0x63784014/0x63784048) that a 16-bit-only census missed. Four workers and four independent verifiers re-decoded every site from raw bytes; no site was reverted."
 evidence = ["E3008", "E1823", "E1819", "E1813", "E1842"]
+
+[[claim]]
+id = "C3010"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S2C tag GOLFSHOT (64 indexed [GOLFSHOT] strings, 0x63f23873 and 0x63f2b0cb..0x63f304d4) was promoted LOCATED -> DECOMPILED: all 64 strings resolve to 77 LDR/LDR.W+ADD-pc sites in 13 consumer functions (0 missing, 0 absolute words), grouped as FREE_ERR SSP_IMAGE 0x638de82c/0x6391c678; SA_LPF/SA_BGEST/SA_SSP and vfc2indx 0x63906168/0x63906348; ALOCK_ERR/timing 0x63918018; ADF_START 0x63919674; ADF_STOP/ANALYZE 0x63919b90/0x6391a6ac; HSPre/HSEnd 0x6391c678/0x6391ce38; GolfBgest 0x6391d408; GolfSsp 0x6391ff90/0x639208c0; GS_Apl_Wrapper 0x6393b784. All reach the print helper 0x6394ec5c. Index corrections: 0x639208c0 begins in a literal pool (real code at 0x639208cc, sharing the 0x5b4 frame and epilogue 0x63921e82 with 0x6391ff90), and the string_ref row for 0x63f2d644 at 0x6391a8ac is false (its real consumer is 0x639211a4). Four workers and four independent read-only verifiers re-decoded every site; no site reverted."
+evidence = ["E3010"]
 
 [[claim]]
 id = "C131"
