@@ -4822,7 +4822,9 @@
         "C02",
         "C03",
         "C04",
-        "C10"
+        "C10",
+        "C07",
+        "C08"
       ],
       "inactive_claims": [
         "R01"
@@ -15065,6 +15067,13 @@
         "id": "C929",
         "file": "0799-ilce-7m3-avcam-suspend-ter-tsk-stall-and-power-lever-chain.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C08",
+        "file": "0799-ilce-7m3-avcam-suspend-ter-tsk-stall-and-power-lever-chain.md",
+        "status": "verified-offline"
       }
     ],
     "E0800": [
@@ -24129,6 +24138,34 @@
         "id": "C1251",
         "file": "2751-libmpr-libobj-linked-internal-row-replay.md",
         "status": "verified-offline"
+      }
+    ],
+    "E2760": [
+      {
+        "area": "mods",
+        "kind": "frontier",
+        "id": "F02",
+        "file": "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C07",
+        "file": "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C08",
+        "file": "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "hazard",
+        "id": "H02",
+        "file": "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md"
       }
     ],
     "E2761": [
@@ -34747,6 +34784,9 @@
     ],
     "2751-libmpr-libobj-linked-internal-row-replay.md": [
       "l3-userspace"
+    ],
+    "2760-wifisync-power-save-suspend-dead-wifi-chip-and-pre-suspend-teardown.md": [
+      "wifi-and-remote"
     ],
     "2761-watchdog-kick-from-the-cpu0-tick-and-a-qemu-expiry.md": [
       "qemu-a6400"
