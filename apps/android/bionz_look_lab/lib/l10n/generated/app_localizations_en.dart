@@ -1580,9 +1580,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modsInstall => 'Install';
 
   @override
-  String get modsComingNext => 'Coming next';
-
-  @override
   String get modsComputerOnly => 'Computer only for now';
 
   @override
@@ -1819,40 +1816,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get modsOffsets => 'Library offsets';
-
-  @override
-  String get modsRamFolder => '/tmp_bt folder';
-
-  @override
-  String get modsRamYes => 'In RAM, erased at power off';
-
-  @override
-  String get modsRamNo => 'Not in RAM: install nothing';
-
-  @override
-  String get modsLoader => 'Mod Loader';
-
-  @override
-  String get modsPresent => 'Present in camera memory';
-
-  @override
   String get modsAbsent => 'Not present';
-
-  @override
-  String get modsPocMatches => 'Present, same file as the release';
-
-  @override
-  String get modsPocDiffers => 'Present, different file';
 
   @override
   String get modsHooks => 'Menu hooks';
 
   @override
   String get modsFirmware => 'Firmware';
-
-  @override
-  String get modsNotRead => 'Not read in this step';
 
   @override
   String get modsUnknown => 'Unknown';
@@ -1917,23 +1887,128 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modsValuePlugged => 'Plugged in';
 
   @override
-  String get modsValueAnswers => 'Answers';
-
-  @override
-  String get modsValueNoAnswer => 'No answer';
-
-  @override
-  String get modsValueInMemory => 'In memory, not checked';
-
-  @override
-  String get modsValueLoaderSeen => 'Running (seen in its log)';
-
-  @override
-  String get modsValueNoTrace => 'Unknown: no trace found';
-
-  @override
-  String get modsFactModsOn => 'Mods switched on';
-
-  @override
   String get modsFactModFiles => 'Mod files';
+
+  @override
+  String get installTitle => 'Install Menu Touch Full from the phone';
+
+  @override
+  String get installWhat =>
+      'The phone copies Mod Loader v2 and Menu Touch Full into the camera\'s memory, then switches Mod Loader on in the running camera program. It takes about a minute.';
+
+  @override
+  String get installWhere =>
+      'What is written: files in /tmp_bt and a few patches in the running camera program, both in the camera\'s RAM. Nothing goes on the memory card or into the camera\'s permanent memory.';
+
+  @override
+  String get installUndo =>
+      'To undo: turn the camera off. Everything goes away and nothing needs restoring. The one-time USB debugger installed from the computer stays.';
+
+  @override
+  String get installChecked =>
+      'Checked before writing, as on the computer: the release files against their build.json and SHA-256, the mod file\'s header, the camera model and firmware. The installer on the camera (mlv2_guard) then checks the camera program\'s exact bytes and stops if anything differs.';
+
+  @override
+  String get installRules =>
+      'Battery above half. Do not unplug the camera and keep this screen open until it says Done.';
+
+  @override
+  String get installBatteryOk => 'The camera battery is above half';
+
+  @override
+  String get installContinue => 'Continue';
+
+  @override
+  String get installConfirmTitle => 'Write to the camera now?';
+
+  @override
+  String get installConfirmBody =>
+      'Mod Loader v2 and Menu Touch Full go into the camera\'s RAM. Turning the camera off removes them.';
+
+  @override
+  String get installProgressTitle => 'Installing Menu Touch Full';
+
+  @override
+  String get installDoNotUnplug =>
+      'Do not unplug the camera. Keep this screen open.';
+
+  @override
+  String installStep(String step) {
+    String _temp0 = intl.Intl.selectLogic(step, {
+      'scan': 'Reading the camera',
+      'verify': 'Checking the files',
+      'mlv2_sync': 'Writing to the camera\'s RAM',
+      'receipt': 'Saving the receipt',
+      'other': 'Working',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get installDoneTitle => 'Installed';
+
+  @override
+  String get installDoneBody =>
+      'On the camera: MENU → Mods → Menu Touch Full → ON. Turning the camera off removes it.';
+
+  @override
+  String get installFailedTitle => 'Install stopped';
+
+  @override
+  String get installFailedRam =>
+      'Nothing permanent was changed. Whatever was copied is in the camera\'s RAM: turn the camera off and on to clear it.';
+
+  @override
+  String get installNeedsScan => 'Detect the camera in Setup first.';
+
+  @override
+  String installBlocked(String reason) {
+    return 'Not possible now: $reason';
+  }
+
+  @override
+  String installPlanAdd(String files) {
+    return 'Mods to add: $files';
+  }
+
+  @override
+  String installPlanUpdate(String files) {
+    return 'Mods to update: $files';
+  }
+
+  @override
+  String installPlanRemove(String files) {
+    return 'Mods to remove: $files';
+  }
+
+  @override
+  String installUploaded(String path, int done, int total) {
+    return '$path: block $done of $total';
+  }
+
+  @override
+  String get installReceiptSaved =>
+      'The receipt is saved on the phone, as the computer saves it. Setup → Export receipts sends it to the computer.';
+
+  @override
+  String get modsExportReceipts => 'Export receipts';
+
+  @override
+  String modsExportedReceipts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files ready to share.',
+      one: '1 file ready to share.',
+      zero: 'No receipts or logs to export yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modsUptime => 'Uptime';
+
+  @override
+  String get installReadyNote =>
+      'Ready: the camera was read and matches the release.';
 }

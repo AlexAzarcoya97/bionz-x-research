@@ -1596,9 +1596,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modsInstall => 'Installer';
 
   @override
-  String get modsComingNext => 'Bientôt';
-
-  @override
   String get modsComputerOnly => 'Sur ordinateur pour l\'instant';
 
   @override
@@ -1836,40 +1833,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get modsOffsets => 'Décalages des bibliothèques';
-
-  @override
-  String get modsRamFolder => 'Dossier /tmp_bt';
-
-  @override
-  String get modsRamYes => 'En mémoire vive, effacé à l\'extinction';
-
-  @override
-  String get modsRamNo => 'Pas en mémoire vive : ne rien installer';
-
-  @override
-  String get modsLoader => 'Chargeur de mods';
-
-  @override
-  String get modsPresent => 'Présent dans la mémoire de l\'appareil';
-
-  @override
   String get modsAbsent => 'Absent';
-
-  @override
-  String get modsPocMatches => 'Présent, même fichier que la version publiée';
-
-  @override
-  String get modsPocDiffers => 'Présent, fichier différent';
 
   @override
   String get modsHooks => 'Accroches du menu';
 
   @override
   String get modsFirmware => 'Micrologiciel';
-
-  @override
-  String get modsNotRead => 'Non lu à cette étape';
 
   @override
   String get modsUnknown => 'Inconnu';
@@ -1934,23 +1904,130 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modsValuePlugged => 'Branché';
 
   @override
-  String get modsValueAnswers => 'Répond';
-
-  @override
-  String get modsValueNoAnswer => 'Ne répond pas';
-
-  @override
-  String get modsValueInMemory => 'En mémoire, non vérifié';
-
-  @override
-  String get modsValueLoaderSeen => 'En marche (vu dans son journal)';
-
-  @override
-  String get modsValueNoTrace => 'Inconnu : aucune trace';
-
-  @override
-  String get modsFactModsOn => 'Mods activés';
-
-  @override
   String get modsFactModFiles => 'Fichiers de mods';
+
+  @override
+  String get installTitle => 'Installer Menu Touch Full depuis le téléphone';
+
+  @override
+  String get installWhat =>
+      'Le téléphone copie Mod Loader v2 et Menu Touch Full dans la mémoire de l\'appareil, puis active Mod Loader dans le programme de l\'appareil en marche. Cela prend environ une minute.';
+
+  @override
+  String get installWhere =>
+      'Ce qui est écrit : des fichiers dans /tmp_bt et quelques modifications dans le programme de l\'appareil en marche, tous deux en mémoire vive. Rien sur la carte mémoire, rien dans la mémoire permanente de l\'appareil.';
+
+  @override
+  String get installUndo =>
+      'Pour revenir en arrière : éteignez l\'appareil. Tout disparaît, rien à restaurer. Le débogueur USB installé une fois depuis l\'ordinateur reste en place.';
+
+  @override
+  String get installChecked =>
+      'Vérifié avant d\'écrire, comme sur l\'ordinateur : les fichiers de la version contre leur build.json et leurs SHA-256, l\'en-tête du fichier de mod, le modèle et le firmware de l\'appareil. L\'installateur sur l\'appareil (mlv2_guard) vérifie ensuite les octets exacts du programme de l\'appareil et s\'arrête si quelque chose diffère.';
+
+  @override
+  String get installRules =>
+      'Batterie au-dessus de la moitié. Ne débranchez pas l\'appareil et gardez cet écran ouvert jusqu\'à Terminé.';
+
+  @override
+  String get installBatteryOk =>
+      'La batterie de l\'appareil est au-dessus de la moitié';
+
+  @override
+  String get installContinue => 'Continuer';
+
+  @override
+  String get installConfirmTitle => 'Écrire sur l\'appareil maintenant ?';
+
+  @override
+  String get installConfirmBody =>
+      'Mod Loader v2 et Menu Touch Full vont dans la mémoire vive de l\'appareil. Éteindre l\'appareil les retire.';
+
+  @override
+  String get installProgressTitle => 'Installation de Menu Touch Full';
+
+  @override
+  String get installDoNotUnplug =>
+      'Ne débranchez pas l\'appareil. Gardez cet écran ouvert.';
+
+  @override
+  String installStep(String step) {
+    String _temp0 = intl.Intl.selectLogic(step, {
+      'scan': 'Lecture de l\'appareil',
+      'verify': 'Vérification des fichiers',
+      'mlv2_sync': 'Écriture dans la mémoire vive de l\'appareil',
+      'receipt': 'Enregistrement du reçu',
+      'other': 'En cours',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get installDoneTitle => 'Installé';
+
+  @override
+  String get installDoneBody =>
+      'Sur l\'appareil : MENU → Mods → Menu Touch Full → ON. Éteindre l\'appareil le retire.';
+
+  @override
+  String get installFailedTitle => 'Installation arrêtée';
+
+  @override
+  String get installFailedRam =>
+      'Rien de permanent n\'a été modifié. Ce qui a été copié est en mémoire vive : éteignez puis rallumez l\'appareil pour l\'effacer.';
+
+  @override
+  String get installNeedsScan =>
+      'Détectez d\'abord l\'appareil dans Mise en route.';
+
+  @override
+  String installBlocked(String reason) {
+    return 'Impossible pour l\'instant : $reason';
+  }
+
+  @override
+  String installPlanAdd(String files) {
+    return 'Mods à ajouter : $files';
+  }
+
+  @override
+  String installPlanUpdate(String files) {
+    return 'Mods à mettre à jour : $files';
+  }
+
+  @override
+  String installPlanRemove(String files) {
+    return 'Mods à retirer : $files';
+  }
+
+  @override
+  String installUploaded(String path, int done, int total) {
+    return '$path : bloc $done sur $total';
+  }
+
+  @override
+  String get installReceiptSaved =>
+      'Le reçu est enregistré sur le téléphone, comme l\'ordinateur l\'enregistre. Mise en route → Exporter les reçus l\'envoie vers l\'ordinateur.';
+
+  @override
+  String get modsExportReceipts => 'Exporter les reçus';
+
+  @override
+  String modsExportedReceipts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichiers prêts à partager.',
+      one: '1 fichier prêt à partager.',
+      zero: 'Aucun reçu ni journal à exporter pour l\'instant.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modsUptime => 'Allumé depuis';
+
+  @override
+  String get installReadyNote =>
+      'Prêt : l\'appareil a été lu et correspond à la version.';
 }
