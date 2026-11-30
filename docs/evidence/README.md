@@ -756,10 +756,14 @@ snapshot or its recorded test count.
 | [E2397](2397-avcam-gamma-bank-log-lookups.md) | 2026-11-30 | Native EC gamma bank and logarithm lookups |
 | [E2398](2398-avcam-gamma-work-record-selection.md) | 2026-11-30 | Gamma work-record preparation and row selection |
 | [E2401](2401-avcam-panorama-sweep-end-record-producer.md) | 2026-11-30 | Native panorama sweep-end record preparation and image-plane handoff |
-| [E2402](2402-panorama-composition-geometry.md) | 2026-11-30 | Packed panorama configuration and composition geometry |
-| [E2403](2403-gamma-inverse-interpolation-scalar.md) | 2026-11-30 | Rounded inverse gamma segment interpolation |
-| [E2404](2404-lens-calibration-descriptor-builder.md) | 2026-11-30 | Packaged lens descriptor builder and Q7 grid consumer |
-| [E2405](2405-metering-state-and-binary32-position.md) | 2026-11-30 | Metering-state predicates and binary32 position publication |
+| [E2402](2402-avcam-panorama-composition-geometry.md) | 2026-11-30 | Packed panorama configuration and composition geometry |
+| [E2403](2403-avcam-gamma-inverse-interpolation-scalar.md) | 2026-11-30 | Rounded inverse gamma segment interpolation |
+| [E2404](2404-avcam-lens-calibration-descriptor-builder.md) | 2026-11-30 | Packaged lens descriptor builder and Q7 grid consumer |
+| [E2405](2405-avcam-metering-state-and-binary32-position.md) | 2026-11-30 | Metering-state predicates and binary32 position publication |
+| [E2406](2406-avcam-lens-calibration-numerics.md) | 2026-11-30 | Lens calibration curve scaling and reciprocal normalization |
+| [E2407](2407-avcam-photometric-table-arithmetic.md) | 2026-11-30 | Packaged EC gamma curves and signed threshold interpolation |
+| [E2408](2408-avcam-panorama-composition-initialization.md) | 2026-11-30 | Panorama composition initialization and scratch partition |
+| [E2409](2409-avcam-makernote-ordering-and-metering-history.md) | 2026-11-30 | MakerNote ordering, typed exchange and metering history assignment |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

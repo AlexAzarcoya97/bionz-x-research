@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 4308,
+    "unmapped": 4305,
     "located": 139,
-    "decompiled": 17831,
-    "spec_ready": 34504,
+    "decompiled": 17829,
+    "spec_ready": 34509,
     "entry_points": []
   },
   "notes": [
@@ -5768,6 +5768,10 @@
     "E2402: Panorama geometry bridge 0x638ba094 advances from LOCATED to DECOMPILED for the native packed configuration conversion, geometry handoff and first composition initializer argument.",
     "E2403: Inverse gamma scalar key 0x63db8340 (native entry 0x63db833e) advances from UNMAPPED to SPEC_READY, with 77,568 complete native returns per extraction.",
     "E2404: Lens descriptor builder 0x63d0e010 advances from DECOMPILED to SPEC_READY. Native replay covers all 31 builder instructions and verifies the downstream pointer handoff in 270 consumer returns per extraction.",
-    "E2405: Binary32 position key 0x63763ce6 and metering predicate keys 0x63d98528 and 0x63d9853e advance from UNMAPPED to SPEC_READY for their local native contracts."
+    "E2405: Binary32 position key 0x63763ce6 and metering predicate keys 0x63d98528 and 0x63d9853e advance from UNMAPPED to SPEC_READY for their local native contracts.",
+    "E2406: Lens calibration consumers 0x63d0e5e4 and 0x63d0e6de advance from DECOMPILED to SPEC_READY. The stock replay checks the auxiliary curve reads and the two-stage reciprocal arithmetic.",
+    "E2407: Inverse gamma routine 0x63ba8d24 advances from DECOMPILED to SPEC_READY for the documented packaged-table domain. The signed threshold operator at 0x63db8372 receives no function credit.",
+    "E2408: Panorama composition entry 0x638bbf00 advances from UNMAPPED to DECOMPILED for its bounded initialization, scratch partition and handoff to the first row-setup consumer.",
+    "E2409: MakerNote record exchange 0x63d982e0 and metering history assignment key 0x63d98260 (native entry 0x63d9825e) advance from UNMAPPED to SPEC_READY. Ordering key 0x63b00342 retains DECOMPILED."
   ]
 }

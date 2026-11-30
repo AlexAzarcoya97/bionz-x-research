@@ -814,7 +814,8 @@
         "C2388",
         "C2397",
         "C2398",
-        "C2403"
+        "C2403",
+        "C2407"
       ],
       "inactive_claims": []
     },
@@ -958,7 +959,8 @@
         "C485",
         "C2390",
         "C2395",
-        "C2404"
+        "C2404",
+        "C2406"
       ],
       "inactive_claims": []
     },
@@ -1127,7 +1129,8 @@
         "C489",
         "C490",
         "C2394",
-        "C2405"
+        "C2405",
+        "C2409"
       ],
       "inactive_claims": []
     },
@@ -1142,7 +1145,8 @@
       "anchor": "imaging-pipeline.md#img-fc-makernote",
       "active_claims": [
         "C40",
-        "C291"
+        "C291",
+        "C2409"
       ],
       "inactive_claims": []
     },
@@ -1281,7 +1285,8 @@
         "C2389",
         "C2392",
         "C2401",
-        "C2402"
+        "C2402",
+        "C2408"
       ],
       "inactive_claims": []
     },
@@ -3202,7 +3207,11 @@
         "C627",
         "C628",
         "C629",
-        "C630"
+        "C630",
+        "C631",
+        "C632",
+        "C633",
+        "C634"
       ],
       "inactive_claims": [
         "R06",
@@ -23064,6 +23073,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2406": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2406",
+        "file": "2406-avcam-lens-calibration-numerics.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C631",
+        "file": "2406-avcam-lens-calibration-numerics.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2407": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2407",
+        "file": "2407-avcam-photometric-table-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C632",
+        "file": "2407-avcam-photometric-table-arithmetic.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2408": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2408",
+        "file": "2408-avcam-panorama-composition-initialization.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C633",
+        "file": "2408-avcam-panorama-composition-initialization.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2409": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2409",
+        "file": "2409-avcam-makernote-ordering-and-metering-history.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C634",
+        "file": "2409-avcam-makernote-ordering-and-metering-history.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30878,6 +30951,22 @@
       "qemu-a6400"
     ],
     "2405-avcam-metering-state-and-binary32-position.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2406-avcam-lens-calibration-numerics.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2407-avcam-photometric-table-arithmetic.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2408-avcam-panorama-composition-initialization.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2409-avcam-makernote-ordering-and-metering-history.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

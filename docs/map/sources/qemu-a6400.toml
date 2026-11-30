@@ -825,6 +825,10 @@ records = [
   "E2403",
   "E2404",
   "E2405",
+  "E2406",
+  "E2407",
+  "E2408",
+  "E2409",
   "E1974",
 ]
 
@@ -6101,3 +6105,31 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two stock metering predicates test singleton words against 2 and 4 respectively. The binary32 position constructor copies the coordinate bit patterns into a typed record, and native publication stores the coordinate words at singleton offsets +0x6c and +0x70."
 evidence = ["E2405"]
+
+[[claim]]
+id = "C631"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two original lens consumers use the calibration grid result for auxiliary curve scaling and reciprocal normalization. Each extraction verifies 7,322 complete returns per consumer using all 45 packaged lens records and constructed boundary controls."
+evidence = ["E2406"]
+
+[[claim]]
+id = "C632"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original EC inverse gamma caller publishes the interpolated result from a prepared work record. Replay verifies 12,572 stock queries across all 36 nonnull packaged rows and separately tests the signed threshold operator."
+evidence = ["E2407"]
+
+[[claim]]
+id = "C633"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original composition initializes shared panorama state and partitions a prepared scratch span into three contiguous segments. Each extraction verifies 128 cold and warm paths through five segment registrations to the first row-setup consumer."
+evidence = ["E2408"]
+
+[[claim]]
+id = "C634"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original MakerNote caller orders up to three prepared records by their unsigned key. Native replay verifies the typed exchange and the separate metering history assignment, which preserves embedded point table pointers."
+evidence = ["E2409"]

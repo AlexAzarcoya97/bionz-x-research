@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 467 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 471 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -126,6 +126,7 @@ Current knowledge:
 - **C2397** `OFFLINE` The stock EC gamma bank publishes four halfword coefficients from verified nonnull packaged slots. The native logarithm helper normalizes the low 12 bits and interpolates an original table, with 77,824 complete log returns per extraction. ([E2397](../evidence/2397-avcam-gamma-bank-log-lookups.md))
 - **C2398** `OFFLINE` The original caller executes both native 56-byte gamma copies and publishes three row-selector outputs by the observed boundary at 0x63ba83ea. Replay reaches that boundary in 300 cases per extraction across normal and alternate rows and the override gate. ([E2398](../evidence/2398-avcam-gamma-work-record-selection.md))
 - **C2403** `OFFLINE` The stock inverse gamma scalar applies unsigned endpoint precedence and rounded interior interpolation using a low-halfword span and a signed divider. Replay checks 77,568 complete returns per extraction and both outcomes of all three conditional branches. ([E2403](../evidence/2403-avcam-gamma-inverse-interpolation-scalar.md))
+- **C2407** `OFFLINE` The original EC inverse gamma caller publishes the interpolated result from a prepared work record. Replay verifies 12,572 stock queries across all 36 nonnull packaged rows and separately tests the signed threshold operator. ([E2407](../evidence/2407-avcam-photometric-table-arithmetic.md))
 
 ### <a id="mod-arrivederci"></a>Arrivederci color mod
 
@@ -254,6 +255,7 @@ Current knowledge:
 - **C2390** `OFFLINE` The lens bracket search returns a matching midpoint immediately and tests the upper endpoint when two candidates remain. Stock replay verifies every local edge, including duplicate keys, in 22,126 complete returns per extraction. ([E2390](../evidence/2390-avcam-lens-calibration-bracket-search.md))
 - **C2395** `OFFLINE` The stock lens routine performs unsigned fixed-point interpolation over rectangular calibration grids in mode 1 and returns the first sample in mode 2. Normal-table replay checks 9,504 complete returns per extraction, with the guard paths outside the tested contract. ([E2395](../evidence/2395-avcam-lens-grid-interpolation.md))
 - **C2404** `OFFLINE` The stock lens lookup selects among 45 packaged records. The builder copies descriptor and sample pointers into the lens object, and the native Q7 consumer uses those pointers. Replay verifies 1,620 builder returns and 270 consumer returns per extraction. ([E2404](../evidence/2404-avcam-lens-calibration-descriptor-builder.md))
+- **C2406** `OFFLINE` Two original lens consumers use the calibration grid result for auxiliary curve scaling and reciprocal normalization. Each extraction verifies 7,322 complete returns per consumer using all 45 packaged lens records and constructed boundary controls. ([E2406](../evidence/2406-avcam-lens-calibration-numerics.md))
 
 ### <a id="img-yc-parameters"></a>YC color parameter interpolation
 
@@ -419,6 +421,7 @@ Current knowledge:
 - **C490** `OFFLINE` Two stock Astra callers resolve image-size presets, initialize their local result records and return the cache validity byte through both quiet geometry paths. The diagnostic branches were observed up to their original calls. ([E2376](../evidence/2376-avcam-astra-image-size-presets-and-geometry-calls.md))
 - **C2394** `OFFLINE` The stock rectangle and signed and unsigned position constructors store low-halfword coordinates and original class vtable pointers. Native replay checks 960 complete returns per extraction across the three fixed index keys. ([E2394](../evidence/2394-avcam-frame-position-constructors.md))
 - **C2405** `OFFLINE` Two stock metering predicates test singleton words against 2 and 4 respectively. The binary32 position constructor copies the coordinate bit patterns into a typed record, and native publication stores the coordinate words at singleton offsets +0x6c and +0x70. ([E2405](../evidence/2405-avcam-metering-state-and-binary32-position.md))
+- **C2409** `OFFLINE` The original MakerNote caller orders up to three prepared records by their unsigned key. Native replay verifies the typed exchange and the separate metering history assignment, which preserves embedded point table pointers. ([E2409](../evidence/2409-avcam-makernote-ordering-and-metering-history.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -432,6 +435,7 @@ Current knowledge:
 
 - **C40** `OFFLINE` Two complete FC MakerNote helpers read a word from different source layouts and write its low halfword as two bytes. Other verified windows copy paired fields, gather seven flag bits and export three halfword arrays. The destination bit 7 is preserved in the flag update. ([E1847](../evidence/1847-avcam-fc-makernote-byte-packing.md))
 - **C291** `OFFLINE` Two FC MakerNote writers select five and thirteen records through the original lookup. Complete returns reproduce all byte stores, source read widths, field order and preserved destination bits. ([E2178](../evidence/2178-avcam-complete-fc-makernote-field-serialization.md))
+- **C2409** `OFFLINE` The original MakerNote caller orders up to three prepared records by their unsigned key. Native replay verifies the typed exchange and the separate metering history assignment, which preserves embedded point table pointers. ([E2409](../evidence/2409-avcam-makernote-ordering-and-metering-history.md))
 
 ### <a id="img-yc-coring"></a>YC coring output parameters
 
@@ -554,6 +558,7 @@ Current knowledge:
 - **C2392** `OFFLINE` The panorama projector snapshots each row count, processes the original index range in order and clips each projected rectangle to the local bounds. A full positive-capacity row reuses its last slot. Stock replay checks direct and wrapper returns. ([E2392](../evidence/2392-avcam-panorama-multiple-row-clipping.md))
 - **C2401** `OFFLINE` The stock caller suffix builds an 84-byte panorama sweep-end input in mode zero and conditionally supplies two image planes. Each stock extraction verifies 36 early reports, 54 end reports, 54 geometry handoffs and 72 skips across 216 cases. ([E2401](../evidence/2401-avcam-panorama-sweep-end-record-producer.md))
 - **C2402** `OFFLINE` The stock panorama bridge converts a packed 21-byte configuration, passes aligned geometry and optional image planes to the composition entry, and selects 100 or 150 for its first initializer. Replay verifies 432 handoffs and 12 direct rejection returns per extraction. ([E2402](../evidence/2402-avcam-panorama-composition-geometry.md))
+- **C2408** `OFFLINE` The original composition initializes shared panorama state and partitions a prepared scratch span into three contiguous segments. Each extraction verifies 128 cold and warm paths through five segment registrations to the first row-setup consumer. ([E2408](../evidence/2408-avcam-panorama-composition-initialization.md))
 
 ### <a id="img-fc-exif-trailer"></a>FC EXIF face-record trailer
 
@@ -788,7 +793,7 @@ Current knowledge:
 - **C5002** `OFFLINE` Whole-image literal, MOVW/MOVT, and Thumb-2 shifted-immediate scans plus 100% original-code Unicorn replay verify the complete IIF0/IIF1 (0xF3120000, 0xF3121000) 64-leaf register bank (0x63cc2c34..0x63cc2f50 and vtable 0x644f9a90 methods 0x6375a090, 0x6375a11c, 0x6375a1cc, 0x6375a2b0), the computed-base ARC0/ARC1 (0xF3011000, 0xF3111000) register bank (0x63cc42de..0x63cc46dc), the selector-gated 0xF300C000/0xF300D000 configurators (0x6375d0c4, 0x6375e3f8, with zero C++ sub-object getters in ILCE-6400 2.00 .text), [TRK] pyramid generator 0x63766538, and Imola state dispatcher 0x6364149c. ([E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md))
 - **C5007** `OFFLINE` Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []) closes five S2C tags (195 strings) to SPEC_READY: STAPLE (9 strings across 0x637749d0 and 0x63774bbe, including the 6-message DDL 0x009306cc MMU handle allocation/query/commit sequence 0x63d7eadc -> 0x63a737a0 using DmmConfig.bin unit 0x017b at PA 0x09916000), Staple (49 strings across all 8 functions 0x63774388..0x63775adc), CMR (22 strings across all 6 functions 0x63846814..0x6384b4d4), FACE (72 strings across all 26 functions 0x635ed550..0x637670a8), and Astra (43 strings across all 25 functions 0x638d21f0..0x63b1f678 including all 6 tbb cases 0..5 of 0x638d3fec -> 0x63b371bc -> 0x63db22f0), while promoting 44 S2C functions (all 3 DECOMPILED 0x63b1dc36/0x63b1e840/0x63b1e9c8, LOCATED 0x63b087d8, and 40 UNMAPPED including the final 9 Camera::Minna functions 0x6376de40..0x637725cc; 141/156 S2C functions SPEC_READY). ([E5007](../evidence/5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md), [E5005](../evidence/5005-avcam-s2c-seven-binary-adj-ccnr-cmp-fill-and-minna-contracts.md), [E2078](../evidence/2078-avcam-astra-distortion-entry-and-selector.md))
 
-## Record index (467 files)
+## Record index (471 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1252,6 +1257,10 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2403](../evidence/2403-avcam-gamma-inverse-interpolation-scalar.md) |  | Rounded interpolation in the EC gamma inverse resampler |  | \| Corrected S9R index key \| True Thumb entry \| Indexed bytes \| Original caller \| / Use Capstone 5.0.7 and Unicorn 2.1.4 with Python assertions enabled. Set `IMAGE_A` and `IMAGE_B` to two independently extracted stock ILCE-6400 2.00 ORIL images, and `INDEX` to the corrected SQLite index. Each image is 1 |
 | [E2404](../evidence/2404-avcam-lens-calibration-descriptor-builder.md) |  | Packaged lens calibration descriptor producer and Q7 consumer |  | The corrected index gives it one S9R prologue row and no overlapping / callee entries are within other corrected-index spans, so none earns |
 | [E2405](../evidence/2405-avcam-metering-state-and-binary32-position.md) |  | Metering state predicates and binary32 point publication |  | The corrected index starts its constructor row at the PUSH, two bytes after the first PC-relative load. All nine indexed BLs target the preceding native entry. The image resolves the slot at `0x645a4ab0` to the original  / Save the Python fence as `verify.py`. Set `IMAGE_A` and `IMAGE_B` to two stock ILCE-6400 2.00 extractions and `INDEX` to the corrected SQLite index. Run with assertions enabled, Capstone 5.0.7 and Unicorn 2.1.4. |
+| [E2406](../evidence/2406-avcam-lens-calibration-numerics.md) |  | Lens calibration curve scaling and reciprocal normalization |  | \| Operation \| Corrected S9R key and true entry \| Indexed bytes \| Native tail caller \| Grid call \| / instructions. The corrected index has one exact row per true entry and |
+| [E2407](../evidence/2407-avcam-photometric-table-arithmetic.md) |  | Packaged EC gamma curves and signed threshold interpolation |  | Use Python with assertions enabled, Capstone 5.0.7 and Unicorn 2.1.4. Set `IMAGE_A` and `IMAGE_B` to the two independent packaged ILCE-6400 2.00 extracts. Each stock image is 16,674,456 bytes at base `0x635c6000` and has |
+| [E2408](../evidence/2408-avcam-panorama-composition-initialization.md) |  | Panorama composition initialization and scratch partition |  | Save the Python fence as `verify.py`. Use Python with assertions enabled and Unicorn 2.1.4. Set `IMAGE_A` and `IMAGE_B` to independent stock ILCE-6400 2.00 extractions and `INDEX` to the corrected 58,144-row SQLite index |
+| [E2409](../evidence/2409-avcam-makernote-ordering-and-metering-history.md) |  | MakerNote record ordering and metering-history assignment |  | Save the Python fence below as `verify.py`. Set `IMAGE_A` and `IMAGE_B` to independent stock ILCE-6400 2.00 extractions and `INDEX` to the corrected SQLite index. Run with Python assertions enabled, Capstone 5.0.7 and Un |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |
