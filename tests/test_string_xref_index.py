@@ -78,6 +78,7 @@ def make_rel():
 
 class StringXrefTest(unittest.TestCase):
     def setUp(self):
+        self.conns = []
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name) / "root"
         (self.root / "lib").mkdir(parents=True)
@@ -89,11 +90,13 @@ class StringXrefTest(unittest.TestCase):
         (self.root / "lib" / "arm32.so").write_bytes(build_elf(3, 40, [(".text", 1, 6, 0x1000, words(RET), 0, 0, 0)]))
 
     def tearDown(self):
+        for conn in self.conns:
+            conn.close()
         self.tmp.cleanup()
 
     def db(self, name):
         conn = sqlite3.connect(self.out / sx.db_name(name))
-        self.addCleanup(conn.close)
+        self.conns.append(conn)
         return conn
 
     def build(self):
