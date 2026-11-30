@@ -83,7 +83,7 @@
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
       "reviewed": "2026-11-30",
-      "evidence_span": "E9201-E9202, E9205-E9297"
+      "evidence_span": "E9201-E9202, E9205-E9315"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -3484,7 +3484,9 @@
         "C74",
         "C76",
         "C77",
-        "C78"
+        "C78",
+        "C119",
+        "C121"
       ],
       "inactive_claims": [
         "C49",
@@ -3940,7 +3942,20 @@
         "0x40b8",
         "0x402a",
         "0x40af",
-        "cp-img-set-ack"
+        "0x401c",
+        "0x404e",
+        "0x4043",
+        "0x4070",
+        "0x4028",
+        "0x409c",
+        "0x4037",
+        "cp-img-set-ack",
+        "cp-adf-img401c",
+        "cp-adf-img404e",
+        "cp-adf-img4043",
+        "cp-adf-img4070",
+        "cp-adf-img4028",
+        "cp-adf-img409c"
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-imaging",
       "active_claims": [
@@ -3948,7 +3963,9 @@
         "C87",
         "C88",
         "C89",
-        "C102"
+        "C102",
+        "C125",
+        "C130"
       ],
       "inactive_claims": []
     },
@@ -3988,7 +4005,8 @@
       "anchor": "qemu-a6700.md#qemu-a6700-cp-rdcl0",
       "active_claims": [
         "C106",
-        "C107"
+        "C107",
+        "C118"
       ],
       "inactive_claims": []
     },
@@ -4022,12 +4040,23 @@
         "FUN_0044C4D0",
         "0x0044C536",
         "0x00FA006C",
-        "DFSR 0x807"
+        "DFSR 0x807",
+        "0x00FA007B",
+        "0x002F9550",
+        "0x002F95A6",
+        "idt_top_check_sa_version"
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-cp-caminit",
       "active_claims": [
         "C115",
-        "C116"
+        "C116",
+        "C119",
+        "C120",
+        "C126",
+        "C127",
+        "C128",
+        "C129",
+        "C131"
       ],
       "inactive_claims": []
     },
@@ -4053,7 +4082,8 @@
         "C95",
         "C96",
         "C101",
-        "C106"
+        "C106",
+        "C118"
       ],
       "inactive_claims": []
     },
@@ -4089,7 +4119,13 @@
         "0x0118",
         "0x1118",
         "cp-adf-async",
-        "sequence_get_panelevf_device_info"
+        "sequence_get_panelevf_device_info",
+        "0x909C015B",
+        "0x909A015A",
+        "cp-adf-svc909c",
+        "cp-adf-svc909a",
+        "cp-adf-svc9284",
+        "cp-adf-st5"
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-adf",
       "active_claims": [
@@ -4103,7 +4139,11 @@
         "C87",
         "C102",
         "C108",
-        "C109"
+        "C109",
+        "C117",
+        "C122",
+        "C123",
+        "C124"
       ],
       "inactive_claims": [
         "C69"
@@ -28939,6 +28979,277 @@
         "file": "9297-a6700-caminit-fault.md"
       }
     ],
+    "E9298": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C117",
+        "file": "9298-a6700-adf-st567.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F24",
+        "file": "9298-a6700-adf-st567.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9298-a6700-adf-st567.md"
+      }
+    ],
+    "E9299": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C118",
+        "file": "9299-a6700-cp-rdcl0-groups.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9300": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C119",
+        "file": "9300-a6700-caminit-overlay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9300-a6700-caminit-overlay.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H23",
+        "file": "9300-a6700-caminit-overlay.md"
+      }
+    ],
+    "E9301": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C120",
+        "file": "9301-a6700-bk4-item-7b-consumer.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C121",
+        "file": "9301-a6700-bk4-item-7b-consumer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9301-a6700-bk4-item-7b-consumer.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H22",
+        "file": "9301-a6700-bk4-item-7b-consumer.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H23",
+        "file": "9301-a6700-bk4-item-7b-consumer.md"
+      }
+    ],
+    "E9302": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C122",
+        "file": "9302-a6700-adf-svc-909c015b.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9302-a6700-adf-svc-909c015b.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H21",
+        "file": "9302-a6700-adf-svc-909c015b.md"
+      }
+    ],
+    "E9303": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C123",
+        "file": "9303-a6700-adf-svc-909a015a.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9303-a6700-adf-svc-909a015a.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H21",
+        "file": "9303-a6700-adf-svc-909a015a.md"
+      }
+    ],
+    "E9304": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C124",
+        "file": "9304-a6700-adf-svc-92840747.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9304-a6700-adf-svc-92840747.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H21",
+        "file": "9304-a6700-adf-svc-92840747.md"
+      }
+    ],
+    "E9309": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C126",
+        "file": "9309-a6700-bk4-idt-top-statemachine.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9309-a6700-bk4-idt-top-statemachine.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H24",
+        "file": "9309-a6700-bk4-idt-top-statemachine.md"
+      }
+    ],
+    "E9310": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C125",
+        "file": "9310-a6700-adf-img-queue.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9310-a6700-adf-img-queue.md"
+      }
+    ],
+    "E9311": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C127",
+        "file": "9311-a6700-bk4-retail-7b-values.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9311-a6700-bk4-retail-7b-values.md"
+      }
+    ],
+    "E9312": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C128",
+        "file": "9312-a6700-caminit-6c7b-overlay.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9312-a6700-caminit-6c7b-overlay.md"
+      }
+    ],
+    "E9313": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C129",
+        "file": "9313-a6700-bk4-0x3d-producer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9313-a6700-bk4-0x3d-producer.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H25",
+        "file": "9313-a6700-bk4-0x3d-producer.md"
+      }
+    ],
+    "E9314": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C130",
+        "file": "9314-a6700-adf-img-4037.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F12",
+        "file": "9314-a6700-adf-img-4037.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H26",
+        "file": "9314-a6700-adf-img-4037.md"
+      }
+    ],
+    "E9315": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C131",
+        "file": "9315-a6700-bk4-idt-cam-preload.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9315-a6700-bk4-idt-cam-preload.md"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -34706,6 +35017,60 @@
       "qemu-a6700"
     ],
     "9297-a6700-caminit-fault.md": [
+      "qemu-a6700"
+    ],
+    "9298-a6700-adf-st567.md": [
+      "qemu-a6700"
+    ],
+    "9299-a6700-cp-rdcl0-groups.md": [
+      "qemu-a6700"
+    ],
+    "9300-a6700-caminit-overlay.md": [
+      "qemu-a6700"
+    ],
+    "9301-a6700-bk4-item-7b-consumer.md": [
+      "qemu-a6700"
+    ],
+    "9302-a6700-adf-svc-909c015b.md": [
+      "qemu-a6700"
+    ],
+    "9303-a6700-adf-svc-909a015a.md": [
+      "qemu-a6700"
+    ],
+    "9304-a6700-adf-svc-92840747.md": [
+      "qemu-a6700"
+    ],
+    "9305-a6700-adf-svc-90040193.md": [
+      "qemu-a6700"
+    ],
+    "9306-a6700-bk4-idt-block-discriminate.md": [
+      "qemu-a6700"
+    ],
+    "9307-a6700-adf-img-401c.md": [
+      "qemu-a6700"
+    ],
+    "9308-a6700-bk4-idt-sa-init.md": [
+      "qemu-a6700"
+    ],
+    "9309-a6700-bk4-idt-top-statemachine.md": [
+      "qemu-a6700"
+    ],
+    "9310-a6700-adf-img-queue.md": [
+      "qemu-a6700"
+    ],
+    "9311-a6700-bk4-retail-7b-values.md": [
+      "qemu-a6700"
+    ],
+    "9312-a6700-caminit-6c7b-overlay.md": [
+      "qemu-a6700"
+    ],
+    "9313-a6700-bk4-0x3d-producer.md": [
+      "qemu-a6700"
+    ],
+    "9314-a6700-adf-img-4037.md": [
+      "qemu-a6700"
+    ],
+    "9315-a6700-bk4-idt-cam-preload.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [

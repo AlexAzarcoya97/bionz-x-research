@@ -46,6 +46,7 @@ tools/*.exe
 Thumbs.db
 
 # Temporary mod deployment, sysroot, and simulation tools
+/artifacts/.host-state/
 dist/
 devcrashday_a6400/
 src/mods/

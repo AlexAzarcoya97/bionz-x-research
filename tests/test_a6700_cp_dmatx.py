@@ -333,10 +333,12 @@ class CpDmatxLoggingTests(unittest.TestCase):
                       '                     " dmatx trips %u"', tick)
         guard = tick.index("if (s->dmatx) {")
         self.assertLess(tick.index("if (s->adf016a_reply) {"), guard)
-        # Flag off leaves the heartbeat line exactly as it was.  E9267, E9274
-        # and E9275/E9288 appended the adf-async, img-set and adf-status
-        # suffixes before dmatx, so dmatx is the last format argument.
-        self.assertIn("imgset, adfstatus, dmatx);", tick)
+        # Flag off leaves the heartbeat line exactly as it was.  E9267, E9274,
+        # E9275/E9288 and E9307/E9310 appended the adf-async, img-set, img-401c,
+        # adf-status and img-queue suffixes around dmatx, so imgq is the last
+        # format argument.
+        self.assertIn("imgset, img401c, adfstatus,\n"
+                      "                     dmatx, imgq);", tick)
 
     def test_refusal_logs_one_line_per_class_and_counts(self) -> None:
         refuse = _body(self.src, "static bool a6700_pciedma_dmatx_refuse(")

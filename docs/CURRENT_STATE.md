@@ -70,17 +70,20 @@ routines and `USER_TSK_INIT2`'s `tsk_init` calls `0x0010..0x0094`. The stock-Bac
 control leaves the registry/cfg zero. The frontier is now the same `pbl_adc`
 entry-0x94 wait (`0xBD8FB8`/`0x571AEC`), and the AP-CP link is still unconnected.
 
-## ILCE-6700 CP technical reports as numbered evidence (E9230-E9297)
+## ILCE-6700 CP technical reports as numbered evidence (E9230-E9304)
 
-The CP technical reports are numbered evidence records E9230-E9297 under
+The CP technical reports are numbered evidence records E9230-E9304 under
 [docs/evidence/](evidence/): the loader stage, resource/unit-config, backup generation,
 stream-link/ADC/PL330/AIF, wait map, DMAC, AP link, protocol and harness, loader exec
 (E9230-E9244), then the AIF/CamCore/CamTdl/TdlAif/ZPD page chain, the CP link harness,
 the AP ADF status rows, the imaging PID sets, the display scanout tap and the PCIe L0
 decode, the VFX completion source, the RdcL0 group, the ADF rows ST5-ST7, the ASPM offset
-fix, the rm2 binding mechanism, the first CP bank-A publish, the DWC3 M0/M1 probe and the
-CAM_INIT NULL-store diagnosis (E9245-E9297). The newest registered record is
-[E9297](evidence/9297-a6700-caminit-fault.md). The navigation index remains
+fix, the rm2 binding mechanism, the first CP bank-A publish, the DWC3 M0/M1 probe, the
+CAM_INIT NULL-store diagnosis (E9245-E9297), the counted `cp-rdcl0-groups` measurement at
+`0xF3820158`, the `0x6C` overlay and the `0x7B` consumer contract, and the ADF service rows
+`0x909C015B` `0x0101`, `0x909A015A` `0x0109` and `0x92840747` `0x0161` that carry the AP
+display head to idx 30 (E9298-E9304). The newest registered record is
+[E9304](evidence/9304-a6700-adf-svc-92840747.md). The navigation index remains
 [docs/a6700-cp/README.md](a6700-cp/README.md); the AP and CP addresses are converted with
 [docs/A6700_ADDRESS_MAP.md](A6700_ADDRESS_MAP.md). The numbered run receipts E9218-E9229 stay
 separate; this move does not change any claim or test result.
