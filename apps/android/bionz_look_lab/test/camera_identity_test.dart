@@ -1,6 +1,7 @@
 // What the app tells from what a camera reports: WiFiSync's camera_id (and
 // its own model/firmware/build/target fields when the mod sends them), and
 // the USB scan's model, firmware and libInfraFsys.so fingerprint.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:bionz_look_lab/l10n/l10n.dart';
@@ -36,6 +37,28 @@ void main() {
           (0xA6400000 | (fnv & 0x00FFFFFF)).toRadixString(16).padLeft(8, '0'),
         );
       }
+    });
+
+    test('agrees with the Mods tab\'s own fingerprint table', () {
+      // assets/mods/phone_mods.json build_probe (tool/fetch_mods.py) and
+      // this table both come from wifisync_mod.c's LIBFSYS_FNV4096: one
+      // fingerprint, one build, in both.
+      final manifest = jsonDecode(
+        File('assets/mods/phone_mods.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      var checked = 0;
+      for (final t in (manifest['targets'] as List).cast<Map>()) {
+        final probe = t['build_probe'];
+        if (probe is! Map) continue;
+        final table = (probe['fnv1a32'] as Map).cast<String, String>();
+        final ours = {
+          for (final p in CameraIdentities.packages)
+            if (p.modelCode == t['model']) p.libFsysFnv4096: p.build,
+        };
+        expect(table, ours, reason: '${t['model']}');
+        checked++;
+      }
+      expect(checked, greaterThan(0));
     });
 
     test('matches every LIBFSYS_FNV4096 the mod in this tree pins', () {

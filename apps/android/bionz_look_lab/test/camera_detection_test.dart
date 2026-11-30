@@ -135,13 +135,25 @@ void main() {
     final store = MemorySetupStore(
       const SetupState(completed: true, cameraModel: 'ilce_6400a'),
     );
+    // ScanReport.toMap(): the Mac's detect dict, and the phone's own
+    // CameraFacts ("camera": identity, target, build and fingerprint).
     final usb = CameraScan.fromMap({
       'stage': 'done',
       'detect': {
         'model_name': 'ILCE-6400',
-        'model_code': 'ILCE-6400',
+        'model_code': '0032858730',
         'firmware_version': '2.00',
-        'libfsys_fnv4096': '61e41f02',
+      },
+      'camera': {
+        'identity_read': true,
+        'model': 'ILCE-6400',
+        'model_code': '0032858730',
+        'firmware': '2.00',
+        'target': 'ilce_6400',
+        'catalog': true,
+        'build': '8.2.5.7',
+        'build_status': 'known',
+        'fingerprint': '61e41f02',
       },
     });
     await _pump(
@@ -172,8 +184,14 @@ void main() {
     final usb = CameraScan.fromMap({
       'stage': 'done',
       // The debugger answered, the mass storage side did not: the Mac's
-      // detect_camera() then names its default model, a guess.
+      // detect_camera() then names its default model, a guess, and the
+      // phone's facts say the identity was not read.
       'detect': {'model_name': 'ILCE-6400', 'model_code': ''},
+      'camera': {
+        'identity_read': false,
+        'build_status': 'not_read',
+        'fingerprint': '61e41f02',
+      },
     });
     await _pump(
       tester,

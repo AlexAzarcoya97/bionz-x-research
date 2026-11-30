@@ -132,22 +132,25 @@ class _HomeScreenState extends State<HomeScreen> {
 
   /// The Mods tab read the camera over USB (read only): its model, from
   /// GetModelInfo, its firmware, from the updater's QUERY_VERSION, and its
-  /// build, from the libInfraFsys.so fingerprint, are the camera's (see
-  /// CameraIdentities.fromUsb). Only a read that got the model code counts,
-  /// as for the phone's install (identityConfirmed).
+  /// build, from the libInfraFsys.so fingerprint, are the camera's: the
+  /// scan's CameraFacts (ScanReport "camera"), the one contract both the
+  /// Mods tab and the camera page read (see CameraIdentities.fromUsb). Only
+  /// an identity read positively (model and product code) counts, as for
+  /// the phone's install (identityConfirmed); a build counts only when the
+  /// fingerprint table names it.
   void _noteUsbRead() {
     final s = _mods.status;
     if (s == null || identical(s, _usbNoted) || !s.readOverUsb) return;
     _usbNoted = s;
-    final code = s.usb?.detect?['model_code'];
-    if (code is! String || code.isEmpty) return;
+    final facts = s.usb?.camera;
+    if (facts == null || !facts.identityRead) return;
     noteCameraReading(
       context,
       CameraIdentities.fromUsb(
-        model: s.usb?.model ?? s.model,
-        firmware: s.usb?.firmware ?? s.firmware,
-        fingerprint: s.usb?.libFsysFnv4096,
-        build: s.usb?.build,
+        model: facts.model,
+        firmware: facts.firmware,
+        fingerprint: facts.fingerprint,
+        build: facts.buildStatus == BuildStatus.known ? facts.build : null,
         seenAtMs: DateTime.now().millisecondsSinceEpoch,
       ),
     );

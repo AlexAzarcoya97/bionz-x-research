@@ -17,6 +17,13 @@ drift from them. The model, firmware and build of each target are the facts the
 mod's README states; the script checks that the README and build_wsl.sh still
 name each target and build, and that the camera_id formula is unchanged.
 
+The Mods tab reads the same fingerprint over USB to choose a mod file per build:
+``assets/mods/phone_mods.json`` carries its own copy (``build_probe``, written
+by ``tool/fetch_mods.py`` from the same ``LIBFSYS_FNV4096`` constants). Both are
+derived from ``wifisync_mod.c``; this script fails, when it writes and with
+``--check``, if they name a fingerprint's build differently or if one lacks a
+fingerprint the other has, so the two tables cannot drift apart.
+
 The sources come from the working tree, or from a git ref (``--ref``): this
 app branch may carry an older mods/ folder than the mod's own branch. The ref
 is written in the generated file, and ``--check`` reads it from there.
@@ -37,6 +44,7 @@ APP_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = APP_DIR.parents[2]
 MOD_DIR = "mods/wifisync"
 OUTPUT = APP_DIR / "lib" / "onboarding" / "wifisync_packages.g.dart"
+PHONE_MODS = APP_DIR / "assets" / "mods" / "phone_mods.json"
 
 # target (build_wsl.sh --target), its -D define (None: the default package),
 # model, firmware shown in the menu, Sony CE Linux build (mods/wifisync/README.md).
@@ -123,10 +131,32 @@ def packages(ref: str | None) -> list[dict[str, object]]:
     return out
 
 
+def check_build_probe(pkgs: list[dict[str, object]]) -> None:
+    """The Mods tab's fingerprint table (phone_mods.json build_probe) must
+    name every package's fingerprint with the same build, and nothing more."""
+    import json
+
+    manifest = json.loads(PHONE_MODS.read_text(encoding="utf-8"))
+    for target in manifest.get("targets", []):
+        probe = target.get("build_probe")
+        if not isinstance(probe, dict):
+            continue
+        model = target.get("model")
+        table = {k.lower(): v for k, v in probe.get("fnv1a32", {}).items()}
+        ours = {f"{p['fnv']:08x}": p["build"] for p in pkgs if p["model"] == model}
+        if table != ours:
+            raise Stale(
+                f"{PHONE_MODS.relative_to(REPO_ROOT)} build_probe for {model} {table} "
+                f"differs from the WiFiSync packages {ours}: run tool/fetch_mods.py"
+            )
+
+
 def render(ref: str | None) -> str:
     source = ref or "working-tree"
     rows = []
-    for p in packages(ref):
+    pkgs = packages(ref)
+    check_build_probe(pkgs)
+    for p in pkgs:
         rows.append(
             "  WifiSyncPackage(\n"
             f"    cameraId: '{p['camera_id']:08x}',\n"
