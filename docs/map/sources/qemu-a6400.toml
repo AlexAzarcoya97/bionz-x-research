@@ -257,6 +257,7 @@ records = [
   "E3005",
   "E3006:vef-abt",
   "E3006:vef-consumers",
+  "E3007",
   "E1910",
   "E1911",
   "E1912",
@@ -1905,6 +1906,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking av-cam.bin with vmlinux.bin, osal_uipc.ko, liro.ko, backup.ko (Backup_read_4Byte on CX62600_UC2.bin), and utimer.ko and executing VEF::CmdFactory::Initialize (0x63742230) plus VEF::SubsystemMain::Initialize (0x63746070) proves all 22 VEF-ABT functions and 3/3 [VEF-ABT] strings to SPEC_READY with zero unlinked stubs, resolves whole-image PIC sites and replays ADF, SDF (0x636a2164), VDF (0x63714db4), and VEF to DECOMPILED, and promotes 49 S1B functions to SPEC_READY (11 -> 60) and 102 S1B functions to DECOMPILED (1 -> 103)."
 evidence = ["E3006:vef-abt", "E3004", "E2712", "E1967", "E1911", "E1839", "E0528", "E0529"]
+id = "C3007"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S1A residual tags were promoted: CTRLCORE (18 [CTRLCORE] strings = 14 indexed + 4 unindexed at 0x63f706df/0x63f7084d/0x63f70c05/0x63f70d16; 30 LDR r0,[pc]+add r0,pc sites in 12 functions, all passed to the no-op sink 0x63c26e94; MCSENS 0x63648cdc/0x63648d1c and CDIAG JpegDiag::CdCtrlCore packet builders 0x63a0ecec/0x63a0ed50/0x63a0edac/0x63a0ee04, EXEC dispatchers 0x63a0ee68/0x63a0ef6c/0x63a0f0f4/0x63a0f248/0x63a0f390 with selector 0x103=ENC/0x203=DEC, and SET_DIAG_MODE 0x63a0f334) and SYS (18 long names are the +4 words of 12-byte rows in the debug-console table 0x6452aecc..0x6452bab4, stride 0xc {short,long,handler}, 254 records = 105 command + 149 help; all 18 handlers read, e.g. gmem 0x6360b5f4, eboot 0x6360b548 via TBB 0x6360b56a, sapinv 0x6360e2f0 argc 0x17, sypin 0x6360c0a8 argc 8, lpcmbuf 0x6360b26c, cframe 0x6360b1e4; no row shared with SYSTEM 0x6360b0d9/0x6360b0b5) are DECOMPILED. SYS_SENSER_CA_PUTS stays LOCATED: 0x63efef95 is the name pointer of 0-based record 283 at 0x64547278 in the 400-record stride-12 trace-tag table 0x64546534..0x645477f4 ({id 0x0300011b, field 1}), walked by 0x6375b6f0 but never loaded; no PIC/literal/MOVW-MOVT consumer. E1838's 0x63ee7a8c is byte +3 of the mangled symbol at 0x63ee7a89, not a string or pointer."
+evidence = ["E3007", "E1838", "E1830"]
 
 [[claim]]
 id = "C131"

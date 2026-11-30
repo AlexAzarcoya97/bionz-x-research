@@ -31,8 +31,8 @@
       {
         "tag": "CTRLCORE",
         "strings": 14,
-        "state": "LOCATED",
-        "notes": "JpegDiag CdCtrlCore [CDIAG][CTRLCORE] (E0764) plus [MCSENS][CTRLCORE] at 0x63639f74/0x63639fb4 (E1830)",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. 18 [CTRLCORE] strings (the 14 indexed plus 4 unindexed [CDIAG][CTRLCORE] at 0x63f706df/0x63f7084d/0x63f70c05/0x63f70d16) load at 30 verified LDR r0,[pc,#imm]+add r0,pc sites in 12 functions, 0 missing. Every site passes r0 to the no-op sink 0x63c26e94 (push {r0-r3}; movs r0,#0; add sp,#0x10; bx lr). MCSENS: SetCompNormal 0x63648cdc and SetCompRamRead 0x63648d1c load 0x63ebbfae. CDIAG JpegDiag::CdCtrlCore: packet builders 0x63a0ecec (SetCompNormal), 0x63a0ed50 (SetCompSetData), 0x63a0edac (SetCompGetData), 0x63a0ee04 (SetCompDeleteData); EXEC dispatchers 0x63a0ee68 (CmpData), 0x63a0ef6c (RunCodec), 0x63a0f0f4 (RelMemArea), 0x63a0f248 (SetMemArea), 0x63a0f390 (SetData); SET_DIAG_MODE report 0x63a0f334. Selector 0x103=JPEG ENC, 0x203=JPEG DEC, else [CDIAG][CTRLCORE]No Support EXEC MODE!!; selector source 0x63d7a8a2, exit 0x63d7a8b8 stores [this+0x2d8]. Index PC-alignment limit: avcam_xrefs uses (ADD+4)&~3, so 8 ADD at addr%4==2 are dropped; 0x63f706fc/0x63f708e2/0x63f70a33/0x63f70b18 load only at those misaligned sites and look orphan. Red-team folded 8 sites (0x63a0ee86/88, 0x63a0ef8e/92, 0x63a0f11c/1e, 0x63a0f26e/70, 0x63a0f344/46, 0x63a0f3ec/ee, 0x63a0f474/7c, 0x63a0f546/4e). Not established: unread codec workers (0x63a10220, 0x63a0fe2c, 0x63a101d8, 0x63a0fde4, 0x63a1011c, 0x63a0fd28, 0x63a10274, 0x63a0fe80), 0x63d7a8a2, and the no-op sink receiver. (E3007)",
         "auto": {
           "domain": "1A"
         }
@@ -49,8 +49,8 @@
       {
         "tag": "SYS",
         "strings": 18,
-        "state": "LOCATED",
-        "notes": "Debug-console table 0x6450d5fc ({short, long, handler}): gmem, gtime, ctime, gcnt, pin connect, eboot, message-queue and pin commands (E1830)",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. The 18 [SYS] long names are the +4 words of 12-byte command rows in the debug-console table 0x6452aecc..0x6452bab4 (stride 0xc, {short_ptr, long_ptr, handler(Thumb)}; 254 records = 105 command + 149 help); rows 0x6452b5bc (gmem) .. 0x6452b8a4 (cframe). 18/18 rows have real Thumb handlers, each read from handler&~1 to return: gmem 0x6360b5f4, gtime 0x63c1c484, ctime 0x6360b5d8, gcnt 0x63c1c476, gpinfo 0x63c1c468, rpinc 0x6360dee8, rpindc 0x6360dfa8, eboot 0x6360b548 (TBB 0x6360b56a: 0 Adf, 1 AudioIp, 2 both, 3/4 0x63613a6c + 0x63c1e612/e60e), getqv 0x6360b1c4, getq 0x6360e1f8, countq 0x6360b420, clearq 0x6360b404, clearCompq 0x6360b3e8, sapinv 0x6360e2f0 (argc 0x17, 0x58-byte request), sypin 0x6360c0a8 (argc 8, 0x74-byte YC request), gapinv 0x6360b154 (vfc counter 0x641a5dbc), lpcmbuf 0x6360b26c, cframe 0x6360b1e4; request senders use category/reply id 0x0058003f and several clear two words at 0x6406a128. No SYS row shares a handler with SYSTEM getime/cetime (rows 0x6452ba9c/0x6452baa8, handlers 0x6360b0d9/0x6360b0b5). The old note's table 0x6450d5fc / 0x6450cf0c..0x6450daf3 and handlers 0x6360b051/0x6360b02d are from the older 90d515cf image and do not decode as this table on dd8f8d0c. Index-defined SYS has 0 PIC sites (table-only); the image has 5 unindexed [SYS] component strings: SetMsg 0x63ea9dcf and SetMsgV 0x63ea9e5f (rows 0x6452b628/0x6452b670, handlers 0x6360b43c/0x6360e0c8) and 3 [ADF][SYS][ERR]PIN TRANS lines with PIC sites in 0x636109dc (0x63610a46/4a, 0x63610ae2/e8, 0x63610afe/04). Not established: helper/callee bodies, operands 0x6360e26d/0x6360e415/0x641a5e2c/0x641a5e5c, and the console dispatcher. (E3007)",
         "auto": {
           "domain": "1A"
         }
@@ -68,7 +68,7 @@
         "tag": "SYS_SENSER_CA_PUTS",
         "strings": 1,
         "state": "LOCATED",
-        "notes": "String 0x63ee7a8c '[SYS_SENSER_CA_PUTS]' is entry ID 0x011c at 0x645281a0 ({0x63ee7a8c, 0x0300011c, 0}) in the stride-12 trace-tag table starting at 0x64527450, linked from .data descriptor 0x644f9190/0x644f9194 (0x64527430) and logger entries 0x63749f19..0x6374a0b5. (E1838)",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. [SYS_SENSER_CA_PUTS] occurs once, at 0x63efef95. It is the name pointer (the u32 at 0x64547280 is record+8) of 0-based record 283 at 0x64547278 in the trace-tag table 0x64546534..0x645477f4 (400 records, stride 0xc, {u32 id; u32 field; u32 name_ptr}): id 0x0300011b, field 0x1. The table is walked by 0x6375b6f0 (cmp r0,#0x190=400; mla #12; reads id byte +2 and field byte +4) but never loads the name pointer. No PIC LDR+ADD pc, literal, MOVW/MOVT or immediate references 0x63efef95; the u32 occurs only at 0x64547280. Table-only, no consumer body: stays LOCATED, not DECOMPILED. E1838 errata: 0x63ee7a8c is byte +3 of the mangled symbol at 0x63ee7a89 (N4tcub4util20AttachableLoggerBaseINS_19FrameCountConverterEEE), not a string or pointer (no u32 0x63ee7a8c exists); 0x645281a0/0x64527450/0x644f9190 do not describe this table, and 0x63749f19..0x6374a0b5 is mid-instruction. (E3007)",
         "auto": {
           "domain": "1A"
         }
