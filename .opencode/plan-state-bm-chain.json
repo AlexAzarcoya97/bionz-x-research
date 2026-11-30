@@ -330,7 +330,7 @@
     {
       "id": "E9280",
       "title": "BM-3.5 movie container: mods movie branch + ARM build + on-guest movie CC proof",
-      "status": "CORRECTIONS-APPLIED",
+      "status": "PARTIAL",
       "depends_on": [
         "E9243",
         "merged nfc-rfdet-idle"
@@ -340,7 +340,9 @@
       "child_session": "ses_dd4066b8affeuO4IZjDviDQE4v",
       "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
       "evidence": "docs/evidence/9280-bm35-movie-mod-container-and-kernel-space-cc-hook-boundary.md",
-      "summary": "BM-3.5 movie container: the shared Live Picker source compiles a LIVE_MOVIE branch that consumes the E9275 header, validates MOVIE_N_LOOKS, embeds the EC/B8/name tables and exposes movie_life/movie_cc_hook; the hook replays the prologue, calls the PC-relative bl at +6 at absolute 0x63AD4418 and resumes at 0x63D8FED2, logging ctx and cc_out=*(r1+0x0c). build_movie_macos.sh emits MovieFilmSims.mod 9,336 B ef469701...ced (payload-only control 9,296 B 2b53e03b...64b; 2-look header 7,380 B 77ddd982...1283) and Unicorn is 27/27 (21 photo unchanged + 6 movie). On-guest: the dispatcher is kernel LIRO code (TCG 232 hits, all cpsr SVC; cc_out 0x643AFB84/0x643AE994 116/116), the user-space loader's hook faults in ml_memcmp on the supervisor-only page (section permission fault at 0x63D8FEC6, USR) before any write and the guest enters the exception monitor; loader-only and payload-only controls are clean and the payload-only mod auto-ONs with movie_on. Boundary: a kernel-space hook-installation route is required; look tables are carried but not applied (BM-3.2)."
+      "summary": "BM-3.5 movie container: the shared Live Picker source compiles a LIVE_MOVIE branch that consumes the E9275 header, validates MOVIE_N_LOOKS, embeds the EC/B8/name tables and exposes movie_life/movie_cc_hook; the hook replays the prologue, calls the PC-relative bl at +6 at absolute 0x63AD4418 and resumes at 0x63D8FED2, logging ctx and cc_out=*(r1+0x0c). build_movie_macos.sh emits MovieFilmSims.mod 9,336 B ef469701...ced (payload-only control 9,296 B 2b53e03b...64b; 2-look header 7,380 B 77ddd982...1283) and Unicorn is 27/27 (21 photo unchanged + 6 movie). On-guest: the dispatcher is kernel LIRO code (TCG 232 hits, all cpsr SVC; cc_out 0x643AFB84/0x643AE994 116/116), the user-space loader's hook faults in ml_memcmp on the supervisor-only page (section permission fault at 0x63D8FEC6, USR) before any write and the guest enters the exception monitor; loader-only and payload-only controls are clean and the payload-only mod auto-ONs with movie_on. Boundary: a kernel-space hook-installation route is required; look tables are carried but not applied (BM-3.2).",
+      "review_status": "pending",
+      "verdict_note": "review changes-required (four findings, all documentation/status) this round; confirm owed"
     }
   ],
   "archived_milestones": {

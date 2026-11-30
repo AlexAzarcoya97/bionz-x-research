@@ -31,10 +31,10 @@
      USR, PC in the loader core) and the guest enters Sony's exception monitor. No byte is written:
      the stock prologue `70b505460c4644f5a4fa2846` is still in place at PA `0x03D8FEC6` afterwards.
      The **payload-only** container (same code, no hook) auto-ONs cleanly and logs `movie_on`.
-- **Status:** **partial / corrections-applied** (review pending). The movie payload branch, the ARM
-  container and its offline verification are done. The on-guest CC hook is **not installable by the
-  SMOD v2 user-space loader**; a kernel-space mechanism is required. No camera, USB or SD access;
-  nothing written inside `emulators/qemu-a6400/data/`.
+- **Status:** **PARTIAL** (review changes-required applied; confirmation owed). The movie payload
+  branch, the ARM container and its offline verification are done. The on-guest CC hook is **not
+  installable by the SMOD v2 user-space loader**; a kernel-space mechanism is required. No camera,
+  USB or SD access; nothing written inside `emulators/qemu-a6400/data/`.
 - **Firmware hash / configuration:**
   - `emulators/qemu-a6400/data/av-cam.bin`, `16,674,456 B`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`.
   - `qemu-system-arm` SHA-256 `3c9bff6e3e96e3c526b5c85398c40760e5ca17f6ff83d2efe669328fa2daa55b`
@@ -55,9 +55,19 @@
     and `artifacts/tests/qemu-cp40/build-payload/`.
   - Guest receipts: `artifacts/tests/qemu-cp40/run{1..4}/analysis.json`, `run*/run1/serial.log`,
     `run4/trace.jsonl` (101,044 B), and `artifacts/tests/qemu-cp40/logs/`.
-  - Workspace suite log: `artifacts/tests/qemu-cp40/logs/workspace-tests.log`
-    (3,322 tests, 6 failures / 78 errors / 215 skipped — environment paths unrelated to this change;
-    no `film_sim`/`live_picker`/movie test appears in the failures).
+  - Workspace suite logs: `artifacts/tests/qemu-cp40/logs/workspace-tests-final39.log` (system
+    `/usr/bin/python3` 3.9: 3,322 tests, 6 failures / 78 errors / 215 skipped) and
+    `workspace-tests-final.log` (`/tmp/qm4-venv` Python 3.15: 2,660 tests, 21 failures / 201
+    errors / 266 skipped). The two Live Picker modules `test_look_lab_smod_v2` and
+    `test_look_lab_live_smod_v2` **are among the 78 Python-3.9 errors**: both fail at import with
+    `ImportError: Failed to import test module` raised by `tools/camera_debugger.py:91`
+    (`transport_name: str | None` — the PEP 604 union is a `TypeError` on 3.9). "No
+    film/live_picker/movie failure" therefore holds only for the **6 FAILs**, not for the errors.
+    No pre-round full-suite baseline receipt exists in this checkout (the only earlier run on
+    record is `ci_check`'s 104-test guardrail set), so "pre-existing/environment" is **not
+    verified against a baseline**; what is verified is that no test of the changed code (the C/ARM
+    template, trampoline or shell build script) runs and fails — those files are not discovered by
+    `tests/` at all, and the changed suite was run directly (27/27).
 - **Method:**
   1. Emit the 2-look movie header with the existing CLI (E9275 contract), decode `MOVIE_CC_HOOK_ORIG`
      at +6 to the absolute callee, and refuse anything that is not a Thumb-2 BL or whose resume is
@@ -68,6 +78,11 @@
   4. Run four observer-free QEMU boots: hook build, loader-only control, payload-only control, and
      payload-only + TCG dispatcher probe. QMP physical reads sampled the dispatcher bytes and both
      `cc_out` records.
+  5. Verification venues: the Unicorn 27/27 ran under system `/usr/bin/python3` **3.9** (the only
+     interpreter here with `unicorn` 2.1.4 and `capstone`); `cargo test --workspace` ran under
+     `~/.cargo/bin/cargo` **1.100.1** (a Rust toolchain, not Python); the four QEMU driver runs
+     used `/tmp/qm4-venv` **Python 3.15** (the repo driver modules use 3.10+ syntax); the
+     `knowledge_map` and `ci_check` runs also used `/tmp/qm4-venv` Python 3.15 (`tomllib`).
 - **Observation:**
   - Offline: 27/27 (`OK`); `MovieFilmSims.mod` 9,336 B `ef469701…ced`; payload-only 9,296 B
     `2b53e03b…64b`; header 7,380 B `77ddd982…1283`; decoded callee `0x63AD4418`, resume `0x63D8FED2`.
