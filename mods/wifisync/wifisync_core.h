@@ -200,6 +200,12 @@ typedef struct ws_server {
     uint8_t     pad2[2];
     uint32_t    boot_id;
     char        fw[24];              /* firmware/kernel identity string */
+    /* The camera this package was built for, set by the adapter (empty on
+     * the host): build target, Sony CE Linux build, model, menu firmware. */
+    char        target[16];
+    char        build[8];
+    char        model[12];
+    char        firmware[8];
     uint32_t    watch_index;         /* during the first sweep: next stem above the listed
                                       * range, probed every tick for new captures (0 = off) */
     uint32_t    present_hi;          /* highest stem the folder listing found (0 = no listing) */
@@ -225,7 +231,7 @@ typedef struct ws_server {
     uint32_t    last_recover_rc;     /* ap_rc of the last recovery's ap.sh up */
     /* Suspend awareness (ws_dead_restart_step, ws_on_wake). */
     uint32_t    chip_dead;           /* the chip may be gone: no wl, no ifconfig, no rmmod */
-    uint32_t    chip_dead_why;       /* WS_DEAD_KMSG, WS_DEAD_WAKE or WS_DEAD_MARKER */
+    uint32_t    chip_dead_why;       /* WS_DEAD_KMSG, WS_DEAD_WAKE, WS_DEAD_MARKER or WS_DEAD_UNSEEN */
     uint32_t    daemons_killed;      /* wpa_supplicant and dhcpd got SIGKILL for this loss */
     uint32_t    restart_needed;      /* 1: the chip is dead with our modules loaded; Wi-Fi
                                       * stays off until the camera restarts */
@@ -233,6 +239,8 @@ typedef struct ws_server {
     uint32_t    wakes;               /* wakes from a camera suspend seen since ON */
     uint32_t    suspending;          /* the camera is suspending: only "ap.sh suspend" may run */
     uint32_t    suspend_hook;        /* 1: im.elf's /sys/power/state open is interposed */
+    uint32_t    suspend_unavail;     /* 1: this im.elf is not the one the hook was made for:
+                                      * running without it (a wake is a dead chip) */
     uint32_t    presuspend_done;     /* our modules were unloaded before the last suspend */
     uint32_t    presuspends;         /* pre-suspend teardowns since ON */
     uint32_t    last_presuspend_rc;  /* "ap.sh suspend" code, 122 dead chip, 0 nothing loaded */
@@ -533,6 +541,8 @@ uint32_t ws_ap_backoff_ms(uint32_t attempts_done);
 #define WS_DEAD_KMSG        1u       /* the kernel logged SDIO register accesses failing */
 #define WS_DEAD_WAKE        2u       /* the driver stayed loaded across a camera suspend */
 #define WS_DEAD_MARKER      3u       /* found dead before an OFF, the modules still loaded */
+#define WS_DEAD_UNSEEN      4u       /* no suspend hook, and the worker had not looked for
+                                      * longer than a sleep needs: a sleep may have gone unseen */
 typedef struct ws_wlan_ops {
     void *ctx;
     int  (*modules_loaded)(void *ctx);         /* bcmdhd or mmcioWrapper in /proc/modules */

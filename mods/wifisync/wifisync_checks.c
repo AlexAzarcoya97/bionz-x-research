@@ -407,7 +407,8 @@ static void run_protocol_checks(void) {
         chk("http_status_no_overflow", c.overflow == 0);
         chk("http_status_ap_recovery", contains(c.resp, "\"ap_recoveries\":0,\"last_recover_rc\":0,"));
         chk("http_status_dead_chip", contains(c.resp, "\"chip_dead\":0,\"restart_needed\":0,\"wakes\":0,"));
-        chk("http_status_suspend", contains(c.resp, "\"suspend_hook\":0,\"presuspends\":0,"
+        chk("http_status_suspend", contains(c.resp, "\"suspend_hook\":0,\"suspend_protection\":\"none\","
+                                                   "\"presuspends\":0,"
                                                    "\"last_presuspend_rc\":0}"));
     }
 
@@ -1582,12 +1583,22 @@ static void run_status_widest_checks(void) {
     g_srv.cfg.dcim_dir[i] = 0;
     for (i = 0; i + 1u < sizeof(g_srv.fw); i++) g_srv.fw[i] = 'F';
     g_srv.fw[i] = 0;
+    for (i = 0; i + 1u < sizeof(g_srv.target); i++) g_srv.target[i] = 'T';
+    for (i = 0; i + 1u < sizeof(g_srv.build); i++) g_srv.build[i] = 'B';
+    for (i = 0; i + 1u < sizeof(g_srv.model); i++) g_srv.model[i] = 'M';
+    for (i = 0; i + 1u < sizeof(g_srv.firmware); i++) g_srv.firmware[i] = 'V';
+    g_srv.suspend_hook = 0;                              /* the longest suspend_protection */
+    g_srv.suspend_unavail = 1;
     conn_init(&g_conn, &g_srv, "GET /status HTTP/1.1\r\n\r\n");
     k = conn_ops(&g_conn);
     body = (ws_http_serve(&g_srv, &k) == 0) ? resp_content_length(g_conn.resp) : 0xFFFFFFFFu;
     chk("status_widest_served", body != 0xFFFFFFFFu && contains(g_conn.resp, "\"bytes_pending\":4398046510080,") &&
                                 contains(g_conn.resp, "\"last_presuspend_rc\":4294967295}"));
     chk("status_widest_has_margin", body != 0xFFFFFFFFu && body + WS_STATUS_MARGIN <= WS_STATUS_MAX);
+    chk("status_widest_has_identity", contains(g_conn.resp, "\"target\":\"TTTTTTTTTTTTTTT\",") &&
+                                      contains(g_conn.resp, "\"firmware\":\"VVVVVVV\",") &&
+                                      contains(g_conn.resp, "\"suspend_protection\":\"unavailable for this firmware build\""));
+    WS_DBG("status_widest_body=%u\n", (unsigned)body);
 }
 
 /* RAM log ring and GET /log. */

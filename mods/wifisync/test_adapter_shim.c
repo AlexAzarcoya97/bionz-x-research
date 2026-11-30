@@ -21,18 +21,19 @@
 #include "test_adapter_shim.h"
 
 /* im.elf's suspend function, PLT stubs, path and GOT words: the shim's own
- * copies (same bytes as on the camera), so suspend_hook_install() can run. */
+ * copies (same bytes as on the camera), so suspend_hook_install() can run.
+ * The mod reads them through a profile table of the shim's (WS_HOOK_PROFILES):
+ * [0] a decoy whose function hash is wrong, [1] the 8.2.5.7 profile of the
+ * generated header with its addresses moved onto these copies. */
+#include "wifisync_hook_profiles.h"
 static uint8_t  shim_im_fn[0x5C];
 static uint8_t  shim_open_plt[12], shim_close_plt[12];
 static char     shim_power_path[17];
 static uint32_t shim_got[2] __attribute__((aligned(4)));
+static ws_hook_profile shim_profiles[2];
 #define WS_AP_LOG_MAX   4096u
-#define IM_SUSPEND_FN   ((uint32_t)(uintptr_t)shim_im_fn)
-#define IM_SUSPEND_PATH ((uint32_t)(uintptr_t)shim_power_path)
-#define IM_OPEN_PLT     ((uint32_t)(uintptr_t)shim_open_plt)
-#define IM_CLOSE_PLT    ((uint32_t)(uintptr_t)shim_close_plt)
-#define IM_OPEN_GOT     ((uint32_t)(uintptr_t)&shim_got[0])
-#define IM_CLOSE_GOT    ((uint32_t)(uintptr_t)&shim_got[1])
+#define WS_HOOK_PROFILES shim_profiles
+#define SHIM_8257_LOG_ID 0x866729EBu   /* hook_profiles/ilce6400-fw200-8257.json */
 
 #include "wifisync_mod.c"
 
@@ -113,6 +114,45 @@ static int ff_next(void *fi) {
     return 0;
 }
 
+/* The 8.2.5.7 profile of the generated header, moved onto the shim's copies. */
+static int g_profile_8257_found;
+static void shim_profiles_set(void) {
+    uint32_t i;
+    const uint32_t at[WS_HOOK_RANGES] = {
+        (uint32_t)(uintptr_t)shim_im_fn, (uint32_t)(uintptr_t)shim_power_path,
+        (uint32_t)(uintptr_t)shim_open_plt, (uint32_t)(uintptr_t)shim_close_plt };
+    memset(shim_profiles, 0, sizeof(shim_profiles));
+    g_profile_8257_found = 0;
+    for (i = 0; i < sizeof(ws_hook_profiles) / sizeof(ws_hook_profiles[0]); i++)
+        if ((ws_hook_profiles[i].id_lo | ws_hook_profiles[i].id_hi << 16) == SHIM_8257_LOG_ID) {
+            shim_profiles[1] = ws_hook_profiles[i];
+            g_profile_8257_found = 1;
+        }
+    for (i = 0; i < WS_HOOK_RANGES; i++) shim_profiles[1].range[i].addr = at[i];
+    shim_profiles[1].open_got = (uint32_t)(uintptr_t)&shim_got[0];
+    shim_profiles[1].close_got = (uint32_t)(uintptr_t)&shim_got[1];
+    shim_profiles[0] = shim_profiles[1];
+    shim_profiles[0].range[WS_HOOK_FN].fnv_lo ^= 1u;      /* another build's function */
+}
+
+/* /proc/self/maps: one read-write line over the shim's im.elf copies, then `extra`. */
+static void shim_maps_put(const char *extra) {
+    char maps[256];
+    uintptr_t lo = (uintptr_t)shim_im_fn, hi = (uintptr_t)shim_im_fn + sizeof(shim_im_fn);
+    const uintptr_t a[4] = { (uintptr_t)shim_open_plt, (uintptr_t)shim_close_plt,
+                             (uintptr_t)shim_power_path, (uintptr_t)shim_got };
+    const size_t n[4] = { sizeof(shim_open_plt), sizeof(shim_close_plt), sizeof(shim_power_path),
+                          sizeof(shim_got) };
+    int i;
+    for (i = 0; i < 4; i++) {
+        if (a[i] < lo) lo = a[i];
+        if (a[i] + n[i] > hi) hi = a[i] + n[i];
+    }
+    snprintf(maps, sizeof(maps), "%08x-%08x rw-p 00000000 00:00 0\n%s",
+             (unsigned)(lo & ~(uintptr_t)0xFFF), (unsigned)((hi + 0xFFF) & ~(uintptr_t)0xFFF), extra);
+    shim_file_put("/proc/self/maps", maps);
+}
+
 /* A loaded mod: zeroed state, the magic, Fsys resolved, im.elf as on the camera. */
 static void fresh(void) {
     shim_reset();
@@ -137,6 +177,8 @@ static void fresh(void) {
     memcpy(shim_close_plt, "\x00\xc6\x8f\xe2\x0b\xca\x8c\xe2\x80\xfc\xbc\xe5", 12);
     memcpy(shim_power_path, "/sys/power/state", 17);
     shim_got[0] = shim_got[1] = GOT_PLT0;
+    shim_profiles_set();
+    shim_maps_put("");
 }
 
 /* ws_server set up as ON does, for the paths that need it (worker loop). */
@@ -411,6 +453,24 @@ static void t_got_readback(void) {
     chk("got_hook_installed", shim_got[0] == (uint32_t)(uintptr_t)im_open_hook &&
                               shim_got[1] == (uint32_t)(uintptr_t)im_close_hook &&
                               WS_STATE->srv.suspend_hook == 1u && shim_log_has("got_open"));
+    chk("hook_profile_8257_in_generated_table", g_profile_8257_found);
+    chk("hook_profile_first_match_wins", WS_STATE->hook_profile == 2u && shim_log_has("hook_profile"));
+    {
+        /* The suspend open is recognised by the profile's path address (the
+         * same text elsewhere is another open). Not ready: no teardown here. */
+        static char other[17] = "/sys/power/state";
+        int fd;
+        WS_STATE->ready = 0;
+        shim_file_put("/sys/power/state", "");
+        fd = im_open_hook(other, 0, 0);
+        chk("hook_open_other_path_untouched", fd >= 0 && WS_STATE->susp_fd == 0u);
+        (void)im_close_hook(fd);
+        fd = im_open_hook(shim_power_path, 0, 0);
+        chk("hook_open_profile_path_tracked", fd >= 0 && WS_STATE->susp_fd == (uint32_t)fd + 1u);
+        (void)im_close_hook(fd);
+        chk("hook_close_marks_resume", WS_STATE->susp_fd == 0u);
+        WS_STATE->ready = 1;
+    }
     suspend_hook_remove();
     chk("got_hook_removed", shim_got[0] == GOT_PLT0 && shim_got[1] == GOT_PLT0);
     fresh();
@@ -672,6 +732,76 @@ static void t_listings(void) {
         discover_dcim_dir(&cfg, &max_idx, g_sh.now_ms + 3000u) == 1 && g_ff_nexts <= 3001u);
 }
 
+/* ---- without the hook: OFF after a possible sleep, no deep standby ------ */
+static void degraded_on(void) {
+    fresh();
+    shim_im_fn[4] ^= 0xFFu;                      /* not the im.elf the hook was made for */
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
+    g_sh.next_child.polls_to_exit = 1;
+    ws_on(1);
+    shim_file_put("/tmp_bt/wifisync/owned", "");
+    shim_file_put("/proc/modules", "cfg80211 1 0 - Live 0x0\nbcmdhd 1 0 - Live 0x0\n");
+    shim_file_put("/tmp_bt/wifisync/wpa.pid", "321\n");
+    shim_file_put("/proc/321/comm", "wpa_supplicant\n");
+    WS_STATE->worker_running = 0;                /* the worker has ended */
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "down");
+    g_sh.next_child.polls_to_exit = 1;
+}
+static void t_off_without_hook(void) {
+    uint32_t children;
+    degraded_on();
+    ws_on(0);
+    chk("off_without_hook_no_sleep_runs_down", shim_log_has("ap_call_down") &&
+                                               !shim_log_has("off_no_chip_commands"));
+    degraded_on();
+    children = g_sh.nchildren;
+    g_sh.boot_extra_ms += 60000u;                /* the camera slept a minute */
+    ws_on(0);
+    chk("off_without_hook_after_sleep_kills_only",
+        shim_log_has("off_no_chip_commands") && WS_STATE->srv.chip_dead_why == WS_DEAD_WAKE &&
+        !shim_log_has("ap_call_down") && killed9(321) && g_sh.nchildren == children &&
+        shim_file_get(AP_CHIP_DEAD_MARK) != 0);
+    degraded_on();
+    g_sh.now_ms += WS_SLEEP_MIN_MS + 1000u;      /* the worker has not looked for 11 s */
+    ws_on(0);
+    chk("off_without_hook_unseen_kills_only", WS_STATE->srv.chip_dead_why == WS_DEAD_UNSEEN &&
+                                              !shim_log_has("ap_call_down") && killed9(321));
+    /* standby=deep (the submenu) is never used without the hook. */
+    fresh();
+    shim_im_fn[4] ^= 0xFFu;
+    WS_STATE->cfg[0] = 1;
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
+    g_sh.next_child.polls_to_exit = 1;
+    ws_on(1);
+    chk("no_deep_standby_without_hook", WS_STATE->standby_deep == 0u &&
+                                        shim_log_has("standby_deep_refused_no_hook"));
+    fresh();
+    WS_STATE->cfg[0] = 1;
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
+    g_sh.next_child.polls_to_exit = 1;
+    ws_on(1);
+    chk("deep_standby_with_hook", WS_STATE->standby_deep == 1u);
+    /* With the hook none of the OFF rule applies (the hook tears the AP down
+     * before a sleep): after a minute's sleep on the clocks and an hour
+     * without a look of the worker, OFF still runs ap.sh down, which unloads
+     * the modules. Nothing is marked dead and no restart is asked. */
+    fresh();
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
+    g_sh.next_child.polls_to_exit = 1;
+    ws_on(1);
+    shim_file_put("/tmp_bt/wifisync/owned", "");
+    WS_STATE->worker_running = 0;                /* the worker has ended */
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "down");
+    g_sh.next_child.polls_to_exit = 1;
+    g_sh.boot_extra_ms += 60000u;
+    g_sh.now_ms += 3600000u;
+    ws_on(0);
+    chk("off_with_hook_runs_down_whatever_the_clocks",
+        WS_STATE->hook_unavail == 0u && shim_log_has("suspend_hook") && shim_log_has("ap_call_down") &&
+        !shim_log_has("off_no_chip_commands") && WS_STATE->srv.chip_dead == 0u &&
+        shim_file_get(AP_CHIP_DEAD_MARK) == 0);
+}
+
 /* ---- one worker stack for the session, found again after the loader's memset */
 static void loader_reload_keep_files(void) {
     memset(__smod_bss, 0, sizeof(struct ws_mod_state));     /* load_code() at the next ON */
@@ -687,7 +817,7 @@ static void t_stack_reused(void) {
     fresh();
     snprintf(maps, sizeof(maps), "%08x-%08x rw-p 00000000 00:00 0\n",
              (unsigned)(uintptr_t)g_sh.mmap_area, (unsigned)(uintptr_t)g_sh.mmap_area + 0x10000u);
-    shim_file_put("/proc/self/maps", maps);
+    shim_maps_put(maps);
     snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
     g_sh.next_child.polls_to_exit = 1;
     ws_on(1);
@@ -708,6 +838,88 @@ static void t_stack_reused(void) {
     *(volatile uint32_t *)g_sh.mmap_area = 0;
     ws_on(1);
     chk("stack_not_reused_without_cookie", shim_called(192) == mmaps_first + 1);
+}
+
+/* ---- another im.elf: ON runs without the suspend hook ------------------ */
+static void camera_sleeps_at_first_poll(void) {
+    if (g_sh.polls == 1u) g_sh.boot_extra_ms += 60000u;   /* a minute asleep */
+    stop_after_polls();
+}
+static void t_hook_unavailable(void) {
+    uint32_t children;
+    fresh();
+    shim_im_fn[4] ^= 0xFFu;                      /* not the im.elf the hook was made for */
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
+    g_sh.next_child.polls_to_exit = 1;
+    ws_on(1);
+    chk("on_without_hook_when_im_elf_differs",
+        shim_log_has("suspend_hook_unavailable") && shim_log_has("mod_active") && !shim_log_has("on_refused_hook") &&
+        WS_STATE->ready == 1u && WS_STATE->srv.suspend_hook == 0u && WS_STATE->srv.suspend_unavail == 1u &&
+        shim_got[0] == GOT_PLT0 && shim_got[1] == GOT_PLT0);
+    chk("status_identity_set_at_on", !strcmp(WS_STATE->srv.model, "ILCE-6400") &&
+                                     !strcmp(WS_STATE->srv.firmware, "2.00") && WS_STATE->srv.build[0] == '8' &&
+                                     !strncmp(WS_STATE->srv.target, "ilce_6400", 9));
+    /* The AP is up with our driver; the camera sleeps a minute: at wake the
+     * chip is dead, our daemon gets SIGKILL, nothing is spawned, no ioctl. */
+    shim_file_put("/tmp_bt/wifisync/owned", "");
+    shim_file_put("/proc/modules", "cfg80211 1 0 - Live 0x0\nbcmdhd 1 0 - Live 0x0\n");
+    shim_file_put("/tmp_bt/wifisync/wpa.pid", "321\n");
+    shim_file_put("/proc/321/comm", "wpa_supplicant\n");
+    children = g_sh.nchildren;
+    g_sh.ncalls = 0;
+    WS_STATE->listen_fd = 50;
+    g_sh.poll_default = SHIM_POLL_TIMEOUT;
+    g_stop_after_polls = 3;
+    g_sh.on_poll = camera_sleeps_at_first_poll;
+    ws_worker();
+    chk("wake_without_hook_kills_daemons_spawns_nothing",
+        shim_log_has("wake_detected") && WS_STATE->srv.chip_dead == 1u &&
+        WS_STATE->srv.chip_dead_why == WS_DEAD_WAKE && killed9(321) && WS_STATE->srv.restart_needed == 1u &&
+        g_sh.nchildren == children && shim_called(54) == 0 && shim_called(2) == 0);
+}
+
+/* ---- without the hook a sleep may go unseen: no `wl pm` on that chip ---- */
+static uint32_t pm_children(int hook) {
+    uint32_t before;
+    fresh();
+    if (!hook) shim_im_fn[4] ^= 0xFFu;           /* another im.elf */
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
+    g_sh.next_child.polls_to_exit = 1;
+    ws_on(1);
+    before = g_sh.nchildren;
+    /* Idle, then a capture: on a body without the hook the camera may have
+     * slept in between with neither the clocks nor the kernel log saying so. */
+    (void)platform_set_power(0, WS_POWER_STANDBY);
+    (void)platform_set_power(0, WS_POWER_ACTIVE);
+    return WS_STATE->ap_up == 1u ? g_sh.nchildren - before : 99u;
+}
+static void t_no_pm_without_hook(void) {
+    chk("standby_and_active_spawn_nothing_without_hook", pm_children(0) == 0u &&
+                                                         !shim_log_has("ap_call_standby") &&
+                                                         !shim_log_has("ap_call_active"));
+    chk("standby_and_active_run_with_hook", pm_children(1) == 2u && shim_log_has("ap_call_standby") &&
+                                            shim_log_has("ap_call_active"));
+}
+
+/* ---- the suspend hook lost at install: ON undone ----------------------- */
+static void linker_takes_open_once(void) {
+    if (shim_got[0] == (uint32_t)(uintptr_t)im_open_hook) {
+        shim_got[0] = 0x40123457u;               /* im.elf's lazy binding, at that instant */
+        g_sh.on_dmb = 0;
+    }
+}
+static void t_hook_lost(void) {
+    fresh();
+    shim_file_put("/proc/self/maps", "00001000-00002000 r-xp 00000000 00:00 0\n");   /* copies unmapped */
+    chk("hook_refused_when_ranges_unmapped", suspend_hook_check() == 1u && WS_STATE->hook_profile == 0u);
+    fresh();
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
+    g_sh.next_child.polls_to_exit = 1;
+    g_sh.on_dmb = linker_takes_open_once;
+    ws_on(1);
+    chk("on_hook_lost_at_install_undone", shim_log_has("on_refused_hook") && !shim_log_has("mod_active") &&
+                                          shim_log_has("ap_call_down") && shim_log_has("mod_off") &&
+                                          WS_STATE->ready == 0u && WS_STATE->srv.suspend_hook == 0u);
 }
 
 /* ---- the AP's logs on the 1 MiB tmpfs are emptied past their cap ------- */
@@ -738,6 +950,17 @@ static void t_cfg_written_whole(void) {
                                      shim_file_get("/tmp_bt/wifisync/wifisync.cfg.m") == 0);
 }
 
+/* ---- the libraries are identified before im.elf's text is read -------- */
+static void t_hook_check_after_libraries(void) {
+    fresh();
+    WS_STATE->fsys.ready = 0;                    /* another build: fsys_resolve() refuses */
+    shim_im_fn[4] ^= 0xFFu;
+    ws_on(1);
+    chk("on_refused_fsys_before_reading_im_elf", shim_log_has("on_refused_fsys") &&
+                                                 !shim_log_has("on_refused_hook") &&
+                                                 !shim_log_has("suspend_hook_unavailable"));
+}
+
 int shim_run_all(void) {
     t_run_ap();
     t_sock_send();
@@ -762,9 +985,14 @@ int shim_run_all(void) {
     t_cfg_keeps_folder_mode();
     t_zeroed_without_restore();
     t_listings();
+    t_off_without_hook();
     t_stack_reused();
+    t_hook_unavailable();
+    t_no_pm_without_hook();
+    t_hook_lost();
     t_ap_logs_capped();
     t_cfg_written_whole();
+    t_hook_check_after_libraries();
     printf("checks=%d failures=%d\n", g_checks, g_fail);
     return g_fail;
 }

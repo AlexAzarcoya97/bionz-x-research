@@ -1009,6 +1009,14 @@ static int send_status(ws_server *s, ws_conn *c) {
     buf_puthex8(w, s->cfg.camera_id);
     buf_puts(w, "\",\"fw\":\"");
     buf_puts(w, s->fw);
+    buf_puts(w, "\",\"target\":\"");     /* additive: the package's build target */
+    buf_puts(w, s->target);
+    buf_puts(w, "\",\"build\":\"");
+    buf_puts(w, s->build);
+    buf_puts(w, "\",\"model\":\"");
+    buf_puts(w, s->model);
+    buf_puts(w, "\",\"firmware\":\"");
+    buf_puts(w, s->firmware);
     buf_puts(w, "\",\"queue_len\":");
     buf_putu(w, ws_queue_pending(s));
     buf_puts(w, ",\"queue_head\":");
@@ -1113,7 +1121,10 @@ static int send_status(ws_server *s, ws_conn *c) {
     buf_putu(w, s->wakes);
     buf_puts(w, ",\"suspend_hook\":");
     buf_putu(w, s->suspend_hook);
-    buf_puts(w, ",\"presuspends\":");
+    buf_puts(w, ",\"suspend_protection\":\"");
+    buf_puts(w, s->suspend_hook ? "hook" :
+                s->suspend_unavail ? "unavailable for this firmware build" : "none");
+    buf_puts(w, "\",\"presuspends\":");
     buf_putu(w, s->presuspends);
     buf_puts(w, ",\"last_presuspend_rc\":");
     buf_putu(w, s->last_presuspend_rc);
