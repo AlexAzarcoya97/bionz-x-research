@@ -1,9 +1,9 @@
 # ILCE-6700 CP simulator reports
 
-These are technical contracts and working guides for the standalone
-`sony-a6700-cp` machine and the AP-CP link. They are **not** numbered evidence
-records; the dated, hash-pinned evidence is in
-[`../evidence/`](../evidence/) as E9218–E9229 and is linked from each report.
+These technical contracts and working guides for the standalone `sony-a6700-cp`
+machine and the AP-CP link are numbered evidence records **E9230–E9244** under
+[`../evidence/`](../evidence/); the run receipts are E9218–E9229. This page is
+only the navigation index.
 
 | Report | Subject |
 | --- | --- |

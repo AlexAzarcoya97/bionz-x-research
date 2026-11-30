@@ -1,15 +1,15 @@
 # ILCE-6700 CP simulator — next-session handoff
 
 Status at the end of the E9229 work. This is a handoff, not a new result.
-The numbered evidence is E9218–E9229 in [`../evidence/`](../evidence/); the
-technical contracts are indexed in [`README.md`](README.md).
+The run receipts are E9218–E9229; the technical contracts are numbered evidence
+E9230–E9244. [`README.md`](README.md) is the navigation index.
 
 ## Repository state
 
 | Item | Value |
 | --- | --- |
 | Branch | `feat/a6700-cp-sim-e9229` |
-| Commit | work `77984a37` + this handoff commit (PR [#798](https://github.com/ivica00/bionz-x-research/pull/798) head) |
+| Commit | PR [#798](https://github.com/ivica00/bionz-x-research/pull/798) head (work `77984a37` plus the handoff/evidence-layout commits) |
 | Base | `origin/main` `f7ca7607` (rebased; the E9217 commit is included) |
 | Full suite | **3547 tests OK, 411 skipped** (`~/qemu-a6700-build/venv/bin/python -m unittest discover -s tests -q`) |
 | QEMU snapshots | `artifacts/a6700-boot/qemu-snapshots/` (`f435bee3…` E9227, `6193ca73…` E9228, `a5902a17…` E9226, `b0acf69a…` E9229) |
