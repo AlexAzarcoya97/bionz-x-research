@@ -923,6 +923,7 @@ class WifiSyncForegroundService : Service() {
     ) : LiveSyncIo {
         private val cameraId = status.cameraId
         private var bytesPending = status.bytesPending
+        private var ringFree = status.ringFree
 
         override fun isSynced(entry: ManifestEntry) = store.isSynced(cameraId, entry)
 
@@ -975,6 +976,7 @@ class WifiSyncForegroundService : Service() {
             val st = client.fetchStatus()
             if (noteCameraSession(st)) return null
             bytesPending = st.bytesPending
+            ringFree = st.ringFree
             updateState {
                 if (live.isCurrent(liveGen)) {
                     queueLen = st.waitingCount
@@ -986,6 +988,8 @@ class WifiSyncForegroundService : Service() {
         }
 
         override fun cameraBytesPending() = bytesPending
+
+        override fun cameraRingFree() = ringFree
 
         override fun hasLanded(entry: ManifestEntry) =
             landed.contains(landedKey(entry.name, entry.sizeBytes))
