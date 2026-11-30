@@ -30118,6 +30118,9 @@
     "2840-avcam-1a-static-object-accessors.md": [
       "qemu-a6400"
     ],
+    "2850-avcam-1c-paired-static-accessors.md": [
+      "qemu-a6400"
+    ],
     "3000-avcam-dma-coherency-abi-closure.md": [
       "qemu-a6400"
     ],
