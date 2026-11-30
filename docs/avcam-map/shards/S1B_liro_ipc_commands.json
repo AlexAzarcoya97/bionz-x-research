@@ -1,4 +1,3 @@
-  [warn] unknown key_field in items.commands: ['id', 'handler', 'checker', 'flag', 'state', 'notes', 'auto']
 {
   "schema_version": 1,
   "domain": "1B",
