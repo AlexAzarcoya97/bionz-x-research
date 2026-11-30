@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 11778,
+    "unmapped": 11139,
     "located": 141,
-    "decompiled": 12112,
-    "spec_ready": 32751,
+    "decompiled": 11021,
+    "spec_ready": 34481,
     "entry_points": []
   },
   "notes": [
@@ -5743,6 +5743,7 @@
     "E7030 and docs/avcam-map/linked-v3-decompiled-functions-1.jsonl add 1,265 shard-9R functions graded DECOMPILED via Linked Scale Engine v3 (39,412 / 81,120 local instructions executed across 14,536 clean runs, stub_hits == []).",
     "E7031 and docs/avcam-map/linked-v3-functions-4.jsonl add 1,472 shard-9R functions graded SPEC_READY via Linked Scale Engine v3 exact body-extent and caller/annotation unblocking (37,209 instructions across 4,675 clean runs; combined Linked v3 SPEC_READY ledgers: 9,059 rows).",
     "E7032 and docs/avcam-map/linked-v3-decompiled-functions-2.jsonl add 1,396 shard-9R functions graded DECOMPILED via Linked Scale Engine v3 (53,254 / 103,444 local instructions executed across 15,855 clean runs; combined Linked v3 DECOMPILED ledgers: 2,661 rows).",
-    "E7033 and docs/avcam-map/s9r-tag-contracts.jsonl promote 140 shard-9R tags via 6-binary linked Unicorn consumer replay and local Thumb-2 CFG/PIC-site decode: 13 LOCATED -> SPEC_READY, 5 DECOMPILED -> SPEC_READY, and 122 LOCATED -> DECOMPILED across 1,981 string load sites and 590 consumer functions (functions untouched)."
+    "E7033 and docs/avcam-map/s9r-tag-contracts.jsonl promote 140 shard-9R tags via 6-binary linked Unicorn consumer replay and local Thumb-2 CFG/PIC-site decode: 13 LOCATED -> SPEC_READY, 5 DECOMPILED -> SPEC_READY, and 122 LOCATED -> DECOMPILED across 1,981 string load sites and 590 consumer functions (functions untouched).",
+    "E7034 and docs/avcam-map/linked-v4-{functions-1,upgrades-1}.jsonl promote 639 UNMAPPED -> SPEC_READY and upgrade 1,091 DECOMPILED -> SPEC_READY shard-9R functions (1,730 SPEC_READY contracts, 64,737 local instructions, stub_hits == []) via Linked Scale Engine v4 (TPIDRURO/addr_limit, relocated .data C++ vtables, low pointer/index scratch, ctl_remove_cache, and dynamic UC_HOOK_MEM_READ probing)."
   ]
 }

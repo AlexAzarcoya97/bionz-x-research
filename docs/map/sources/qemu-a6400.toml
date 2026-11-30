@@ -308,6 +308,7 @@ records = [
   "E7031",
   "E7032",
   "E7033",
+  "E7034",
   "E1888",
   "E1889",
   "E1890",
@@ -5840,3 +5841,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Six-binary DMM-linked Unicorn replay (dmm.ko + DmmConfig.bin + utimer.ko + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []) allocates all 3 real DMM unit-0x3a1 hardware-log buffers (handles 0x0403..0x0405, 512 KiB each at PA 0x16c8c480..0x16d8c480) and executes 514/514 (100.00%) instructions across all 7 [MC][SENS] functions (0x639def54..0x639df414, including GET_HW_LOG stage-1 and stage-2 UIPC roundtrips and genuine vpool exhaustion), promoting SENS to SPEC_READY; PIC + SQLite resolution of 385/391 [IDT] strings and LinkedHarnessV2 replays promote IDT to DECOMPILED, complete 10/10 NSX_OPD function executions, and promote 16 S2B functions to SPEC_READY (48 -> 64) and 48 S2B functions to DECOMPILED (23 -> 69)."
 evidence = ["E4009", "E4007", "E4006", "E1825", "E0715"]
+
+[[claim]]
+id = "C7934"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v4 (tools/research/avcam_linked_v4_specs.py: TPIDRURO + addr_limit thread-context parity, relocated .data LMA-to-VMA C++ vtables, low pointer/index scratch, dirty-exec .ko ctl_remove_cache, and dynamic UC_HOOK_MEM_READ probing, stub_hits == []) promotes 639 UNMAPPED -> SPEC_READY contracts in docs/avcam-map/linked-v4-functions-1.jsonl and upgrades 1,091 prior DECOMPILED -> SPEC_READY contracts in docs/avcam-map/linked-v4-upgrades-1.jsonl (64,737 local instructions covered 100%)."
+evidence = ["E7034", "E7027", "E6008"]
