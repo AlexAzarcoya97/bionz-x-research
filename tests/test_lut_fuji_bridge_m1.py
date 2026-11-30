@@ -259,6 +259,33 @@ class TestPairedStockSolver(unittest.TestCase):
             lb._row_sum_q10(np.array([[1.0, 40.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]))
         with self.assertRaises(ValueError):
             lb._row_sum_q10(np.array([[1.0, -40.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]))
+        # Signed-Q10 boundaries at the diagonal of row 1: each row sums to 1.0
+        # in float units (1024 in Q10), so the diagonal is the extreme value.
+        # decompose.py:26 accepts -32768 but rejects anything below it.
+        def _with_middle_row(first, diag, last):
+            matrix = np.eye(3)
+            matrix[1] = (first, diag, last)
+            return matrix
+
+        accepted = {
+            "accept int16 minimum -32768": (
+                (16.0, -32.0, 17.0), [16384, -32768, 17408]),
+            "accept int16 maximum +32767": (
+                (1.0, -32767 / 1024, 32767 / 1024), [1024, -32767, 32767]),
+        }
+        for label, (row, expected) in accepted.items():
+            with self.subTest(label=label):
+                q10 = lb._row_sum_q10(_with_middle_row(*row))
+                self.assertEqual(q10[3:6], expected)
+                self.assertEqual([sum(q10[r * 3:r * 3 + 3]) for r in range(3)],
+                                 [1024, 1024, 1024])
+        for label, row in {
+            "reject int16 minimum -32769": (16.0, -32769 / 1024, 17 + 1 / 1024),
+            "reject int16 maximum +32768": (0.0, -31.0, 32.0),
+        }.items():
+            with self.subTest(label=label):
+                with self.assertRaises(ValueError):
+                    lb._row_sum_q10(_with_middle_row(*row))
         q10 = lb._row_sum_q10(np.array([[1.05, -0.03, -0.02],
                                         [-0.02, 1.02, 0.0],
                                         [0.01, -0.05, 1.04]]))
