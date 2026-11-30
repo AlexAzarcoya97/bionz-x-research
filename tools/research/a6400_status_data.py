@@ -221,23 +221,26 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9279",
-        path="docs/evidence/9279-bm22-flush-ordering-probe-on-stable-guest.md",
+        evidence_id="E9280",
+        path="docs/evidence/9280-bm35-movie-mod-container-and-kernel-space-cc-hook-boundary.md",
         date="2026-11-30",
-        title="QM-4: with the upstream NFC RF-detect idle fix the FilmPost 2c capture re-encodes in QEMU (1 of 3 attempts) and 2d writes a clip",
+        title="BM-3.5: an offline MovieFilmSims channel container (27/27 Unicorn) and the kernel-space CC-dispatcher hook boundary",
         demonstrated=(
-            "On a QEMU rebuilt with upstream 515d7a5b (NFC_RFDET_IDLE=1) and 0c70dea6, the packaged 8.2.5.7 capture "
-            "boot with the auto-on FilmPost mod ran past 62 s of guest time with no nfc_event.c:319 BUG, and one of "
-            "three 2c attempts logged fp_jpg #0001 (620,589 -> 584,455 B in 42.5 s, peak mmap 3,637,248 B, three "
-            "workers); the exported 6000x4000 JPEG differs from the stock control by a mean per-channel difference of "
-            "[3.272, 0.888, 2.916]. The 2d movie flow wrote C0001.MP4 (4,197,977 B) with no guest fault."
+            "The shared Live Picker source now compiles a LIVE_MOVIE branch that consumes the E9275 multi-look movie "
+            "header, validates the look count, embeds the EC/B8 tables and installs a movie_cc_hook which calls the "
+            "dispatcher's PC-relative bl at +6 at its decoded absolute target 0x63ad4418 and resumes at 0x63d8fed2. "
+            "The 2-look container is 9,336 B (ef469701...) and the 21 photo + 6 movie Unicorn cases pass. In the "
+            "stable QEMU guest a TCG probe records 232 dispatcher hits, all cpsr mode SVC, dereferencing the E9256 "
+            "cc_out pointers 0x643afb84/0x643ae994 (116/116)."
         ),
         boundary=(
-            "One success in three attempts (the others: a UTIMER3 free_cb Oops at 20.65 s and a no-dispatch run), no "
-            "fresh-restart reopen, a synthetic-bar source and the default Halation/grain settings, so this is not a "
-            "reliability, colorimetry or Fujifilm-look result. No camera, USB or physical SD card was used."
+            "The CC dispatcher is kernel LIRO code, so the user-space SMOD v2 loader cannot install the hook: its "
+            "ml_memcmp faults on the supervisor-only page before any write and the guest enters the exception "
+            "monitor, while loader-only and payload-only controls are clean and the payload-only mod auto-ONs. A "
+            "kernel-space installation route is required; the look tables are carried but not applied (BM-3.2). No "
+            "camera, USB or physical SD card was used."
         ),
-        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin + MLV2 loader + FilmPost)",
+        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin + MLV2 loader + TCG observer)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(

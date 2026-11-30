@@ -808,7 +808,8 @@
         "C435",
         "C436",
         "C5004",
-        "C995"
+        "C995",
+        "C7939"
       ],
       "inactive_claims": []
     },
@@ -25860,6 +25861,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9280": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C7939",
+        "file": "9280-bm35-movie-mod-container-and-kernel-space-cc-hook-boundary.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -31298,6 +31308,9 @@
     ],
     "9279-bm22-flush-ordering-probe-on-stable-guest.md": [
       "qemu-a6400"
+    ],
+    "9280-bm35-movie-mod-container-and-kernel-space-cc-hook-boundary.md": [
+      "imaging-pipeline"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
