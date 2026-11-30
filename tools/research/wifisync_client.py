@@ -4,7 +4,8 @@
 It is the PC-side counterpart of the camera mod: it discovers unacknowledged
 photos, resumes interrupted transfers with `Range`, verifies size and CRC-32,
 renames `.part` files atomically, POSTs the acknowledgement only after the
-bytes are on disk, and records a local dedup database.
+bytes are on disk, and records a local dedup database keyed by DCF folder
+and name (the folder when the server names it in the manifest).
 
 The same code backs the offline host-server test matrix
 (`mods/wifisync/test_wifisync_host.py`) and a real camera session.
@@ -68,6 +69,29 @@ class WifiSyncClient:
     def _camera_state(self, camera_id: str) -> dict:
         cams = self.state.setdefault("cameras", {})
         return cams.setdefault(camera_id, {"ack": 0, "files": {}})
+
+    @staticmethod
+    def file_key(item: dict) -> str:
+        """A photo's identity on the card: its DCF folder and its name. Two
+        folders can hold the same name (100MSDCF/DSC00001.JPG and
+        101MSDCF/DSC00001.JPG). A server that does not name the folder gives
+        the bare name, as records written before folders did."""
+        folder = str(item.get("folder") or "")
+        return f"{folder}/{item['name']}" if folder else str(item["name"])
+
+    @staticmethod
+    def local_name(cam: dict, key: str, item: dict) -> str:
+        """File name under the output folder: the DCF name, or "DSC00001
+        (101).JPG" when a photo of another folder was already saved under it,
+        so it is never overwritten."""
+        name = str(item["name"])
+        taken = {str(rec.get("saved") or k.rsplit("/", 1)[-1])
+                 for k, rec in cam["files"].items() if k != key}
+        if name not in taken:
+            return name
+        stem, _, ext = name.rpartition(".")
+        tag = str(item.get("folder") or "")[:3] or f"seq {item['seq_id']}"
+        return f"{stem} ({tag}).{ext}"
     
     # ----------------------------------------------------------------- http
     def _conn(self) -> http.client.HTTPConnection:
@@ -239,14 +263,16 @@ class WifiSyncClient:
         done = []
         for item in manifest.get("files", []):
             seq = int(item["seq_id"])
-            name = item["name"]
-            if name in cam["files"]:
+            key = self.file_key(item)
+            if key in cam["files"]:
                 continue
+            name = self.local_name(cam, key, item)
             dest = self.out_dir / name
             if verbose:
-                print(f"[wifisync] {seq}: {name} ({item['size']} bytes)")
+                print(f"[wifisync] {seq}: {key} ({item['size']} bytes)")
             info = self.download(seq, dest)
-            cam["files"][name] = {
+            cam["files"][key] = {
+                "saved": name,
                 "size": info["size"],
                 "crc32": info["crc32"],
                 "sha256": info["sha256"],
