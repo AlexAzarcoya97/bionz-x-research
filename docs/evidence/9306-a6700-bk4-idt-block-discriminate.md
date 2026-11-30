@@ -487,7 +487,9 @@ either region.
 
 ### 12.5 Persistence of the four counter candidates [O]
 
-At the dump (7.9 s, ~1.5 s after the stores at the same stop):
+At the dump (7.9 s after the watch began; the dump follows the report by at most
+`--poll + 0.3 s` = 0.8 s, because other vCPUs keep running while the CAM_INIT core is in the
+exception monitor):
 
 | Candidate | Address | Stored at E9301 | At this dump |
 | --- | --- | --- | --- |
