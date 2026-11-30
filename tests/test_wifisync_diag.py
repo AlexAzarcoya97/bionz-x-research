@@ -193,6 +193,26 @@ class RedactionTest(unittest.TestCase):
             self.assertIn("00:11:22", (Path(tmp) / "klog.txt").read_text())
 
 
+class SsidRedactionTest(unittest.TestCase):
+    """wifisync_ap.sh writes "state=ACTIVE chanspec=<spec> ssid=<ssid> ip=<ip>" to ap.state."""
+
+    def test_ssid_from_ap_state_is_not_in_the_summary(self):
+        fake = good_debugger()
+        fake.files["/tmp_bt/wifisync/ap.state"] = "state=ACTIVE chanspec=36/80 ssid=Maison Dupont 5G ip=192.168.122.1\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            _steps, summary = wd.collect(fake, tmp)
+            self.assertNotIn("Dupont", summary)
+            self.assertNotIn("Maison", summary)
+            self.assertIn("state=ACTIVE chanspec=36/80 ssid=<redacted>", summary)
+            self.assertIn("Maison Dupont 5G", (Path(tmp) / "ap.state").read_text())
+
+    def test_redact_ssid(self):
+        self.assertEqual(wd.redact_ssid("state=ACTIVE chanspec=36/80 ssid=a b ip=192.168.122.1"),
+                         "state=ACTIVE chanspec=36/80 ssid=<redacted> ip=192.168.122.1")
+        self.assertEqual(wd.redact_ssid("state=OFF"), "state=OFF")
+        self.assertEqual(wd.redact_ssid("ssid=tail with spaces"), "ssid=<redacted>")
+
+
 class ReadAllowListTest(unittest.TestCase):
     def test_refuses_paths_outside_the_read_allow_list(self):
         fake = FakeDebugger()

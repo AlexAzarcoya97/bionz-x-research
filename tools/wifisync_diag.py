@@ -14,8 +14,8 @@ process-memory access, no mode switch.
 Read ``/proc/klog`` BEFORE any mod push, or ON after an unexpected reboot: a
 push or a new boot can overwrite the previous boot's kernel messages.
 
-The raw artifacts keep MAC addresses; only ``summary.txt`` is redacted. Review
-the artifacts before sharing them.
+The raw artifacts keep MAC addresses and the access point's SSID (``ap.state``);
+only ``summary.txt`` is redacted. Review the artifacts before sharing them.
 
 Run it with the repo venv interpreter by absolute path (also under ``sudo``);
 PMCA is located relative to the repo, no environment variable is needed.
@@ -66,6 +66,8 @@ EXECS = (
 )
 
 MAC_RE = re.compile(r"\b[0-9A-Fa-f]{2}(?:[:-][0-9A-Fa-f]{2}){5}\b")
+# wifisync_ap.sh writes "state=ACTIVE chanspec=<spec> ssid=<ssid> ip=<ip>" to ap.state.
+SSID_RE = re.compile(r"(?m)\bssid=.*?(?=(?: ip=\S*)?$)")
 WARMBOOT_RE = re.compile(r"(?m)^\[[ 0-9.]+\] WARMBOOT\b.*$")
 EVENT_RE = re.compile(
     r"^(?:\[wifisync\]\s+)?"
@@ -112,6 +114,10 @@ class ReadOnlyDebugger:
 
 def redact_macs(text):
     return MAC_RE.sub("xx:xx:xx:xx:xx:xx", text)
+
+
+def redact_ssid(text):
+    return SSID_RE.sub("ssid=<redacted>", text)
 
 
 def _step(name, how, fetch, out):
@@ -205,7 +211,8 @@ def parse_df(text):
 def build_summary(steps):
     by_name = {step["name"]: step for step in steps}
     text_of = lambda name: by_name.get(name, {}).get("data", b"").decode("utf-8", "replace")
-    out = ["WiFiSync diagnostic summary", "MAC addresses are redacted here; raw artifacts keep them.", ""]
+    out = ["WiFiSync diagnostic summary",
+           "MAC addresses and the SSID are redacted here; raw artifacts keep them.", ""]
     out.append("Artifacts")
     for step in steps:
         detail = f"  {step['detail']}" if step["detail"] else ""
@@ -241,7 +248,7 @@ def build_summary(steps):
             out.append(f"    ... {len(lines) - 15} earlier event line(s) in the artifact")
     state = by_name.get("ap.state")
     if state and state["status"] in ("ok", "truncated"):
-        out.append(f"  ap.state: {text_of('ap.state').strip()[:200]!r}")
+        out.append(f"  ap.state: {redact_ssid(text_of('ap.state').strip())[:200]!r}")
 
     out += ["", "System"]
     uptime = text_of("uptime.txt").strip()
@@ -259,7 +266,7 @@ def build_summary(steps):
     unsupported = [s["name"] for s in steps if s["status"] == "unsupported"]
     if unsupported:
         out += ["", "Not supported by this debugger (error -38, likely protocol v1): " + ", ".join(unsupported)]
-    return redact_macs("\n".join(out) + "\n")
+    return redact_ssid(redact_macs("\n".join(out) + "\n"))
 
 
 def collect(debugger, out_dir):
@@ -314,7 +321,8 @@ def main(argv=None, connect=None):
         print(NO_CAMERA_MESSAGE, file=sys.stderr)
         return 2
     print(f"Wrote {len(steps)} artifacts and summary.txt to {args.out}")
-    print(f"Review before sharing: raw artifacts keep MAC addresses. Start with {args.out / 'summary.txt'}")
+    print(f"Review before sharing: raw artifacts keep MAC addresses and the SSID. "
+          f"Start with {args.out / 'summary.txt'}")
     return 0 if any(s["status"] in ("ok", "truncated") for s in steps) else 1
 
 
