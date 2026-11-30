@@ -411,6 +411,16 @@ def build_parser():
 def main(argv=None, connect=None):
     args = build_parser().parse_args(argv)
     connect = connect or cd.connect
+    # Our own PMCA search only serves the real transport: a caller that brings its own
+    # connect (the tests) gets nothing added to sys.path, unless it names a folder.
+    # A wrong --pmca is refused before the output folder is created.
+    pmca_dir = None
+    if connect is cd.connect or args.pmca:
+        try:
+            pmca_dir = find_pmca(explicit=args.pmca)
+        except PmcaNotFound as exc:
+            print(f"wifisync_diag: {exc}", file=sys.stderr)
+            return 2
     try:
         check_out_dir(args.out)      # before any camera request
         Path(args.out).mkdir(parents=True, exist_ok=True)
@@ -420,14 +430,8 @@ def main(argv=None, connect=None):
     except OSError as exc:
         print(f"wifisync_diag: cannot write to {args.out}: {exc}", file=sys.stderr)
         return 2
-    # Our own PMCA search only serves the real transport: a caller that brings its own
-    # connect (the tests) gets nothing added to sys.path, unless it names a folder.
-    if connect is cd.connect or args.pmca:
-        try:
-            ensure_pmca(explicit=args.pmca)
-        except PmcaNotFound as exc:
-            print(f"wifisync_diag: {exc}", file=sys.stderr)
-            return 2
+    if pmca_dir:
+        cd.pin_pmca(pmca_dir)
     try:
         with connect(args.transport, host=args.host, port=args.port) as debugger:
             steps, _summary = collect(debugger, args.out, with_ring=args.with_ring)

@@ -489,6 +489,15 @@ class PmcaOptionTest(unittest.TestCase):
         self.assertIn("nope", err.getvalue())
         self.assertEqual(sys.path, before)
 
+    def test_a_wrong_pmca_leaves_no_output_folder_behind(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "d"
+            with contextlib.redirect_stderr(io.StringIO()):
+                code = wd.main(["collect", "--out", str(out), "--pmca", str(Path(tmp) / "nope")],
+                               connect=lambda *a, **k: None)
+            self.assertEqual(code, 2)
+            self.assertFalse(out.exists())
+
     def test_an_injected_connect_does_not_put_a_checkout_on_sys_path(self):
         """Tests (and other callers with their own transport) must not get whatever
         ref/sony-pmca-re sits above the repository added to the import path."""
