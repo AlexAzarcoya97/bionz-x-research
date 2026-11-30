@@ -998,17 +998,83 @@ abstract class AppLocalizations {
   /// **'Android may pause transfers to save battery. Tap Configure and allow unrestricted battery use.'**
   String get batteryOff;
 
-  /// No description provided for @storageTitle.
+  /// No description provided for @storageNow.
   ///
   /// In en, this message translates to:
-  /// **'In your phone\'s gallery, BionzLookLab album'**
-  String get storageTitle;
+  /// **'Photos are saved in'**
+  String get storageNow;
 
-  /// No description provided for @storageDetail.
+  /// No description provided for @storageGalleryDetail.
   ///
   /// In en, this message translates to:
-  /// **'Folder DCIM/BionzLookLab. RAW files are kept exactly as the camera made them; photos you give a look are saved as extra JPEGs next to them.'**
-  String get storageDetail;
+  /// **'Your phone\'s gallery, as the BionzLookLab album. RAW files are kept exactly as the camera made them; photos you give a look are saved as extra JPEGs next to them.'**
+  String get storageGalleryDetail;
+
+  /// No description provided for @storageFolderDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The folder you chose, also visible in Files. RAW files are kept exactly as the camera made them; photos you give a look are saved as JPEGs in {gallery}.'**
+  String storageFolderDetail(String gallery);
+
+  /// The chosen folder was removed, its permission revoked, or a save failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder not available, photos go to {gallery}. Choose it again, or another folder.'**
+  String storageUnavailable(String gallery);
+
+  /// No description provided for @storageChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a folder'**
+  String get storageChoose;
+
+  /// No description provided for @storageOpenInFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Files'**
+  String get storageOpenInFiles;
+
+  /// No description provided for @storageUseGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the gallery again'**
+  String get storageUseGallery;
+
+  /// No description provided for @storageSavedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos will be saved in {place}.'**
+  String storageSavedIn(String place);
+
+  /// No description provided for @storageRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder cannot be used. Choose another one.'**
+  String get storageRefused;
+
+  /// No description provided for @storageOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No app can open this folder.'**
+  String get storageOpenFailed;
+
+  /// No description provided for @storageSdCard.
+  ///
+  /// In en, this message translates to:
+  /// **'SD card'**
+  String get storageSdCard;
+
+  /// No description provided for @storagePhoneRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone storage'**
+  String get storagePhoneRoot;
+
+  /// No description provided for @storageChosenFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen folder'**
+  String get storageChosenFolder;
 
   /// No description provided for @editorCancel.
   ///
@@ -1345,6 +1411,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved preset \"{name}\".'**
   String presetSaved(String name);
+
+  /// No description provided for @liveSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing from the camera'**
+  String get liveSyncing;
+
+  /// No description provided for @livePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: waiting for the camera Wi-Fi'**
+  String get livePaused;
+
+  /// No description provided for @liveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String liveCount(int done, int total);
+
+  /// No description provided for @liveRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} left'**
+  String liveRemaining(String size);
+
+  /// No description provided for @liveRemainingEta.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} left · {eta}'**
+  String liveRemainingEta(String size, String eta);
+
+  /// No description provided for @livePreviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading previews · {done} of {total}'**
+  String livePreviews(int done, int total);
+
+  /// No description provided for @liveOnCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'On the camera · {count}'**
+  String liveOnCamera(int count);
+
+  /// No description provided for @liveOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On the phone · {count}'**
+  String liveOnPhone(int count);
+
+  /// No description provided for @liveTileOnCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, on the camera'**
+  String liveTileOnCamera(String name);
+
+  /// No description provided for @liveTileArriving.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, arriving'**
+  String liveTileArriving(String name);
+
+  /// No description provided for @liveLaneNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New photos: {count} arriving'**
+  String liveLaneNew(int count);
+
+  /// No description provided for @liveLaneAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for: {count} arriving'**
+  String liveLaneAsked(int count);
+
+  /// No description provided for @liveLaneOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Older photos: {done} of {total} · {size} left'**
+  String liveLaneOlder(int done, int total, String size);
+
+  /// No description provided for @liveTileNext.
+  ///
+  /// In en, this message translates to:
+  /// **'UP NEXT'**
+  String get liveTileNext;
+
+  /// No description provided for @liveTileDone.
+  ///
+  /// In en, this message translates to:
+  /// **'DONE'**
+  String get liveTileDone;
+
+  /// No description provided for @liveTileUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, up next'**
+  String liveTileUpNext(String name);
+
+  /// No description provided for @liveGetItNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Get it now'**
+  String get liveGetItNow;
+
+  /// No description provided for @liveGetItNowQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} comes next.'**
+  String liveGetItNowQueued(String name);
+
+  /// No description provided for @liveInOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} arrives in its turn: this camera sends photos in order.'**
+  String liveInOrder(String name);
+
+  /// No description provided for @liveStillOnCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is still on the camera. You can open it as soon as it arrives.'**
+  String liveStillOnCamera(String name);
+
+  /// No description provided for @etaUnderMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'less than a minute'**
+  String get etaUnderMinute;
+
+  /// No description provided for @etaMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'about {minutes} min'**
+  String etaMinutes(int minutes);
+
+  /// No description provided for @etaHours.
+  ///
+  /// In en, this message translates to:
+  /// **'about {hours} h {minutes} min'**
+  String etaHours(int hours, int minutes);
+
+  /// No description provided for @sizeKb.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} KB'**
+  String sizeKb(String value);
+
+  /// No description provided for @sizeMb.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} MB'**
+  String sizeMb(String value);
+
+  /// No description provided for @sizeGb.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} GB'**
+  String sizeGb(String value);
+
+  /// No description provided for @etaHoursOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'about {hours} h'**
+  String etaHoursOnly(int hours);
+
+  /// No description provided for @livePhotosHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos ({camera} on the camera, {synced} synced)'**
+  String livePhotosHeader(int camera, int synced);
+
+  /// No description provided for @exportNeedsFullPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Full photo not received yet. You can export it as soon as it arrives.'**
+  String get exportNeedsFullPhoto;
 }
 
 class _AppLocalizationsDelegate

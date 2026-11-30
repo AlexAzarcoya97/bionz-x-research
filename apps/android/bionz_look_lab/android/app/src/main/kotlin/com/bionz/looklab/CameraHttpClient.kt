@@ -153,7 +153,13 @@ class CameraHttpClient(
             powerState = j.optInt("power_state", 0),
             apChanspec = j.optInt("ap_chanspec", 0),
             apWidth = j.optInt("ap_width", 0),
-            uptimeMs = j.optLong("uptime_ms", 0L)
+            uptimeMs = j.optLong("uptime_ms", 0L),
+            // Newer cameras only; -1 when absent.
+            queueReady = if (j.has("queue_ready")) j.optInt("queue_ready", -1) else -1,
+            bytesPending = if (j.has("bytes_pending")) j.optLong("bytes_pending", -1L) else -1L,
+            perFileAcks = j.optString("ack_mode", "") == "per_file",
+            ringFree = if (j.has("ring_free")) j.optInt("ring_free", -1) else -1,
+            xferPrecrcMs = if (j.has("xfer_precrc_ms")) j.optLong("xfer_precrc_ms", -1L) else -1L
         )
     }
 
@@ -170,19 +176,9 @@ class CameraHttpClient(
             if (files.length() == 0) break
             var lastSeq = cur
             for (i in 0 until files.length()) {
-                val item = files.getJSONObject(i)
-                val seq = item.getInt("seq_id")
-                entries.add(
-                    ManifestEntry(
-                        seqId = seq,
-                        name = item.getString("name"),
-                        ext = item.optString("ext", ""),
-                        sizeBytes = item.optLong("size", 0L),
-                        mtime = item.optLong("mtime", 0L),
-                        crc32Hex = item.optString("crc32", "").lowercase(Locale.US)
-                    )
-                )
-                lastSeq = seq
+                val entry = manifestEntryOf(files.getJSONObject(i))
+                entries.add(entry)
+                lastSeq = entry.seqId
             }
             if (lastSeq <= cur) break
             cur = lastSeq
@@ -202,11 +198,19 @@ class CameraHttpClient(
         return j.optBoolean("woke", false)
     }
 
+    /**
+     * Downloads [entry] into [partFile], resuming with a Range request from what
+     * the file already holds (a paused download, or one cut by a lost link).
+     * [shouldPause] is asked after every chunk written but the last: true stops
+     * at that chunk boundary with the partial file flushed to disk, and the call
+     * returns null; a later call resumes it.
+     */
     fun downloadWithResume(
         entry: ManifestEntry,
         partFile: File,
-        onProgress: (bytesReceived: Long, totalBytes: Long) -> Unit
-    ): DownloadResult {
+        onProgress: (bytesReceived: Long, totalBytes: Long) -> Unit,
+        shouldPause: () -> Boolean = { false }
+    ): DownloadResult? {
         partFile.parentFile?.mkdirs()
         var offset = if (partFile.isFile) partFile.length() else 0L
         openBoundSocket(STREAM_READ_TIMEOUT_MS).use { sock ->
@@ -230,6 +234,13 @@ class CameraHttpClient(
             if (code != 200 && code != 206) {
                 throw CameraHttpException("/file/${entry.seqId} HTTP $code", code)
             }
+            // The seq must still mean the listed photo: the camera numbers its
+            // queue again from 1 after an OFF/ON, and says which file it sends.
+            // Checked before a byte is written; a partial file is kept as it is.
+            val servedName = headers["x-file-name"]
+            if (!servedName.isNullOrEmpty() && servedName != entry.name) {
+                throw CameraHttpException("/file/${entry.seqId} is now $servedName, not ${entry.name}")
+            }
             if (code == 200 && offset > 0L) {
                 offset = 0L
             }
@@ -239,6 +250,7 @@ class CameraHttpClient(
                 ?: throw CameraHttpException("Missing Content-Length on /file/${entry.seqId}")
 
             var written = 0L
+            var paused = false
             val buf = ByteArray(IO_CHUNK)
             val inlineCrc = if (offset == 0L) CRC32() else null
             FileOutputStream(partFile, offset > 0L).use { fos ->
@@ -251,10 +263,15 @@ class CameraHttpClient(
                     bos.write(buf, 0, n)
                     written += n
                     onProgress(offset + written, if (serverSize > 0L) serverSize else offset + contentLength)
+                    if (written < contentLength && shouldPause()) {
+                        paused = true
+                        break
+                    }
                 }
                 bos.flush()
                 fos.fd.sync()
             }
+            if (paused) return null
 
             if (written != contentLength) {
                 throw CameraHttpException("Short transfer: got $written of $contentLength bytes")
@@ -281,104 +298,17 @@ class CameraHttpClient(
     }
 
     /**
-     * Fetches the embedded JPEG preview from a Sony .ARW file via GET /preview/<seqId>.
-     * Returns null when the camera reports 404 (no preview available, e.g. for .JPG).
+     * Fetches the JPEG embedded in a queued .ARW via GET /preview/<seqId>. An HTTP
+     * error is an answer (no preview, busy, or no such route), not an exception;
+     * only network failures throw.
      */
-    fun downloadPreview(seqId: Int): ByteArray? {
+    fun fetchPreview(seqId: Int): PreviewFetch {
         val resp = requestText("GET", "/preview/$seqId", readTimeoutMs = DEFAULT_READ_TIMEOUT_MS)
-        if (resp.statusCode == 404) return null
-        if (resp.statusCode != 200) {
-            throw CameraHttpException("/preview/$seqId failed with HTTP ${resp.statusCode}", resp.statusCode)
-        }
-        val bytes = resp.bodyBytes
-        if (bytes.size < 2 || bytes[0] != 0xFF.toByte() || bytes[1] != 0xD8.toByte()) {
-            return null
-        }
-        return bytes
-    }
-
-    /**
-     * Streams a fresh full file directly into an IS_PENDING MediaStore entry while
-     * hashing CRC-32 inline, avoiding the extra 25 MB temp-to-MediaStore copy.
-     */
-    fun downloadToMediaStoreDirect(
-        context: Context,
-        entry: ManifestEntry,
-        onProgress: (bytesReceived: Long, totalBytes: Long) -> Unit
-    ): Pair<DownloadResult, String> {
-        openBoundSocket(STREAM_READ_TIMEOUT_MS).use { sock ->
-            val req = StringBuilder()
-            req.append("GET /file/").append(entry.seqId).append(" HTTP/1.1\r\n")
-            req.append("Host: ").append(host).append(':').append(port).append("\r\n")
-            req.append("Connection: close\r\n\r\n")
-            val os = sock.getOutputStream()
-            os.write(req.toString().toByteArray(StandardCharsets.US_ASCII))
-            os.flush()
-
-            val input = BufferedInputStream(sock.getInputStream(), IO_CHUNK)
-            val (code, headers) = readHeaderBlock(input)
-            if (code != 200) {
-                throw CameraHttpException("/file/${entry.seqId} HTTP $code", code)
-            }
-            val serverSize = headers["x-file-size"]?.toLongOrNull() ?: entry.sizeBytes
-            val serverCrc = (headers["x-crc32"] ?: entry.crc32Hex).lowercase(Locale.US)
-            val contentLength = headers["content-length"]?.toLongOrNull()
-                ?: throw CameraHttpException("Missing Content-Length on /file/${entry.seqId}")
-            if (serverSize > 0L && contentLength != serverSize) {
-                throw CameraHttpException("Content-Length mismatch: header=$contentLength server=$serverSize")
-            }
-
-            val resolver = context.contentResolver
-            val (uri, relPath) = insertPendingMediaStoreEntry(context, entry.name)
-            var ok = false
-            try {
-                var written = 0L
-                val buf = ByteArray(IO_CHUNK)
-                val inlineCrc = CRC32()
-                resolver.openOutputStream(uri, "w")?.use { rawOut ->
-                    val bos = BufferedOutputStream(rawOut, IO_CHUNK)
-                    while (written < contentLength) {
-                        val want = minOf(buf.size.toLong(), contentLength - written).toInt()
-                        val n = input.read(buf, 0, want)
-                        if (n <= 0) break
-                        inlineCrc.update(buf, 0, n)
-                        bos.write(buf, 0, n)
-                        written += n
-                        onProgress(written, if (serverSize > 0L) serverSize else contentLength)
-                    }
-                    bos.flush()
-                } ?: throw IOException("Failed to open MediaStore OutputStream for ${entry.name}")
-
-                if (written != contentLength) {
-                    throw CameraHttpException("Short transfer: got $written of $contentLength bytes")
-                }
-                if (serverSize > 0L && written != serverSize) {
-                    throw CameraHttpException("Size mismatch: local=$written server=$serverSize")
-                }
-                val localCrc = String.format(Locale.US, "%08x", inlineCrc.value and 0xFFFFFFFFL)
-                if (serverCrc.isNotEmpty() && serverCrc != "pending" && localCrc != serverCrc) {
-                    throw CameraHttpException("CRC-32 mismatch: local=$localCrc server=$serverCrc")
-                }
-
-                val publishValues = ContentValues().apply {
-                    put(MediaStore.MediaColumns.IS_PENDING, 0)
-                }
-                resolver.update(uri, publishValues, null, null)
-                ok = true
-                return Pair(
-                    DownloadResult(
-                        sizeBytes = written,
-                        crc32Hex = localCrc,
-                        resumedFromBytes = 0L
-                    ),
-                    "$relPath/${entry.name}"
-                )
-            } finally {
-                if (!ok) {
-                    resolver.delete(uri, null, null)
-                }
-            }
-        }
+        return PreviewFetch.classify(
+            resp.statusCode,
+            resp.bodyBytes,
+            resp.headers["content-length"]?.toLongOrNull()
+        )
     }
 
     fun postAck(seqId: Int, sizeBytes: Long, crc32Hex: String): Int {
@@ -401,6 +331,18 @@ class CameraHttpClient(
         private const val STREAM_READ_TIMEOUT_MS = 15000
         private const val EVENT_READ_TIMEOUT_MS = 28000
         private const val MAX_HEADER_BYTES = 8192
+
+        /** One /manifest file; "folder" is absent on cameras before folder=auto. */
+        fun manifestEntryOf(item: JSONObject) = ManifestEntry(
+            seqId = item.getInt("seq_id"),
+            name = item.getString("name"),
+            ext = item.optString("ext", ""),
+            sizeBytes = item.optLong("size", 0L),
+            mtime = item.optLong("mtime", 0L),
+            // null until the camera has read the file; optString would give "null".
+            crc32Hex = if (item.isNull("crc32")) "" else item.getString("crc32").lowercase(Locale.US),
+            folder = if (item.isNull("folder")) "" else item.getString("folder")
+        )
 
         fun computeFileCrc32Hex(file: File): String {
             val crc = CRC32()
@@ -476,11 +418,40 @@ class CameraHttpClient(
                 }
                 resolver.update(uri, publishValues, null, null)
                 ok = true
-                return "$relPath/$fileName"
+                // MediaStore never replaces a file: a name already taken in the
+                // folder is saved as "DSC00001 (1).JPG". The location is the one
+                // recorded, and the one deleted if the camera refuses this copy.
+                return "$relPath/${savedNameOf(context, uri) ?: fileName}"
             } finally {
                 if (!ok) {
                     resolver.delete(uri, null, null)
                 }
+            }
+        }
+
+        /** The name MediaStore gave the item at [uri]; null when it does not say. */
+        private fun savedNameOf(context: Context, uri: Uri): String? = try {
+            context.contentResolver
+                .query(uri, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), null, null, null)
+                ?.use { c -> if (c.moveToFirst()) c.getString(0)?.takeIf { it.isNotEmpty() } else null }
+        } catch (_: Exception) {
+            null
+        }
+
+        /** Deletes the gallery item saved at [location] ("DCIM/BionzLookLab/DSC00001.ARW"). */
+        fun deleteFromMediaStore(context: Context, location: String) {
+            val slash = location.lastIndexOf('/')
+            if (slash <= 0) return
+            val args = arrayOf(location.substring(0, slash + 1), location.substring(slash + 1))
+            for (col in listOf(
+                MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
+                MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+            )) {
+                context.contentResolver.delete(
+                    col,
+                    "${MediaStore.MediaColumns.RELATIVE_PATH} = ? AND ${MediaStore.MediaColumns.DISPLAY_NAME} = ?",
+                    args
+                )
             }
         }
 
@@ -494,17 +465,6 @@ class CameraHttpClient(
                         out.write(buf, 0, n)
                     }
                 }
-            }
-        }
-
-        fun publishBytesToMediaStore(
-            context: Context,
-            bytes: ByteArray,
-            fileName: String,
-            dcimSubdir: String = "BionzLookLab"
-        ): String {
-            return publishStreamToMediaStore(context, fileName, dcimSubdir) { out ->
-                out.write(bytes)
             }
         }
     }

@@ -80,6 +80,8 @@ class _FakeSyncBridge implements SyncBridge {
 
   @override
   Future<void> syncNow() async {}
+  @override
+  Future<void> getItNow(String dcfName) async {}
 
   @override
   Future<LookCatalog> getLookCatalog() async => _catalog;
@@ -382,11 +384,13 @@ void main() {
 
   test('SyncConfig serializes arwInstantPreview and copies cleanly', () {
     const def = SyncConfig();
-    expect(def.arwInstantPreview, isFalse);
-    final updated = def.copyWith(arwInstantPreview: true);
-    expect(updated.arwInstantPreview, isTrue);
+    // On by default (the live gallery), like the native side.
+    expect(def.arwInstantPreview, isTrue);
+    expect(SyncConfig.fromMap(const {}).arwInstantPreview, isTrue);
+    final updated = def.copyWith(arwInstantPreview: false);
+    expect(updated.arwInstantPreview, isFalse);
     final roundTrip = SyncConfig.fromMap(updated.toMap());
-    expect(roundTrip.arwInstantPreview, isTrue);
+    expect(roundTrip.arwInstantPreview, isFalse);
     expect(roundTrip.ssid, def.ssid);
   });
 
@@ -430,7 +434,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Instant preview for RAW files'));
     await tester.pumpAndSettle();
-    expect((await bridge.getConfig()).arwInstantPreview, isTrue);
+    expect((await bridge.getConfig()).arwInstantPreview, isFalse);
     // Settings is a tab now (it was a sheet with a Close button).
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();

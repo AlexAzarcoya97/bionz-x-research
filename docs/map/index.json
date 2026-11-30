@@ -1421,7 +1421,8 @@
         "C494",
         "C5011",
         "C5012",
-        "C5013"
+        "C5013",
+        "C5014"
       ],
       "inactive_claims": []
     },
@@ -3251,6 +3252,9 @@
         "C4013",
         "C4014",
         "C4015",
+        "C4016",
+        "C4017",
+        "C4018",
         "C6011",
         "C7935",
         "C3010",
@@ -3276,7 +3280,12 @@
         "C6018",
         "C7942",
         "C6019",
-        "C6020"
+        "C6020",
+        "C7943",
+        "C6021",
+        "C7944",
+        "C3105",
+        "C7945"
       ],
       "inactive_claims": [
         "R06",
@@ -11908,6 +11917,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4007",
+        "file": "0563-qemu-ydet-adapter-and-opd-comparison.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4016",
         "file": "0563-qemu-ydet-adapter-and-opd-comparison.md",
         "status": "verified-offline"
       }
@@ -23273,6 +23289,13 @@
         "id": "C1224",
         "file": "2724-avcam-sa-start-callback-dispatch.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7945",
+        "file": "2724-avcam-sa-start-callback-dispatch.md",
+        "status": "verified-offline"
       }
     ],
     "E2725": [
@@ -23890,6 +23913,13 @@
         "id": "C3103",
         "file": "3101-avcam-s1b-zero-unmapped-and-spec-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3105",
+        "file": "3101-avcam-s1b-zero-unmapped-and-spec-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E3102": [
@@ -23915,6 +23945,13 @@
         "id": "C3103",
         "file": "3103-avcam-s1b-all-tags-100pct-spec-ready.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3105",
+        "file": "3103-avcam-s1b-all-tags-100pct-spec-ready.md",
+        "status": "verified-offline"
       }
     ],
     "E3104": [
@@ -23923,6 +23960,22 @@
         "kind": "claim",
         "id": "C3104",
         "file": "3104-avcam-s1a-100pct-complete-shard-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3105",
+        "file": "3104-avcam-s1a-100pct-complete-shard-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3105": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3105",
+        "file": "3105-avcam-s1b-100pct-complete-shard-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -24084,6 +24137,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C4016",
+        "file": "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C4011",
         "file": "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md",
         "status": "verified-offline"
@@ -24110,6 +24170,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4009",
+        "file": "4009-avcam-s2b-sens-spec-ready-idt-and-linked-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4016",
         "file": "4009-avcam-s2b-sens-spec-ready-idt-and-linked-contracts.md",
         "status": "verified-offline"
       },
@@ -24179,6 +24246,33 @@
         "kind": "claim",
         "id": "C4015",
         "file": "4015-avcam-s2a-dbgcmd-string-ledger-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4016": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4016",
+        "file": "4016-avcam-s2b-nsx-opd-pinned-rebaseline.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4017": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4017",
+        "file": "4017-avcam-s2a-recpin-pinned-consumer.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4018": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4018",
+        "file": "4018-avcam-s2a-zero-site-seq-tags.md",
         "status": "verified-offline"
       }
     ],
@@ -24344,6 +24438,13 @@
         "id": "C5013",
         "file": "5011-avcam-9r-s3-band-tags-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7944",
+        "file": "5011-avcam-9r-s3-band-tags-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E5012": [
@@ -24361,6 +24462,36 @@
         "kind": "claim",
         "id": "C5013",
         "file": "5013-avcam-9r-s3-band-polymorphic-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5014",
+        "file": "5013-avcam-9r-s3-band-polymorphic-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7944",
+        "file": "5013-avcam-9r-s3-band-polymorphic-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7945",
+        "file": "5013-avcam-9r-s3-band-polymorphic-tags-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5014": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5014",
+        "file": "5014-avcam-9r-s3-band-unmapped-sweep-and-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -24649,6 +24780,13 @@
     ],
     "E6012": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5014",
+        "file": "6012-avcam-9r-s4-band-unmapped-sweep-and-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6012",
@@ -24760,9 +24898,23 @@
         "id": "C6018",
         "file": "6016-avcam-9r-s4-band-poly-vtables-and-locale-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7943",
+        "file": "6016-avcam-9r-s4-band-poly-vtables-and-locale-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6017": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5014",
+        "file": "6017-avcam-9r-s4-band-wide-ops-and-pimpl-upgrades.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -24783,6 +24935,13 @@
         "id": "C6019",
         "file": "6017-avcam-9r-s4-band-wide-ops-and-pimpl-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7943",
+        "file": "6017-avcam-9r-s4-band-wide-ops-and-pimpl-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6018": [
@@ -24799,6 +24958,13 @@
         "id": "C6019",
         "file": "6018-avcam-9r-s4-band-dual-pool-and-kmod-bss-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7943",
+        "file": "6018-avcam-9r-s4-band-dual-pool-and-kmod-bss-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6019": [
@@ -24806,6 +24972,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6019",
+        "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6021",
         "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
         "status": "verified-offline"
       }
@@ -24816,6 +24989,15 @@
         "kind": "claim",
         "id": "C6020",
         "file": "6020-avcam-2f-complete-94-functions-mmio-dumper-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6021": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6021",
+        "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -25686,6 +25868,13 @@
         "id": "C7940",
         "file": "7038-avcam-linked-scale-engine-v6-3state-osal.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6021",
+        "file": "7038-avcam-linked-scale-engine-v6-3state-osal.md",
+        "status": "verified-offline"
       }
     ],
     "E7039": [
@@ -25727,14 +25916,76 @@
         "id": "C7942",
         "file": "7041-avcam-s9r-cmp-guided-tag-contracts-v3.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6021",
+        "file": "7041-avcam-s9r-cmp-guided-tag-contracts-v3.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7944",
+        "file": "7041-avcam-s9r-cmp-guided-tag-contracts-v3.md",
+        "status": "verified-offline"
       }
     ],
     "E7042": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5014",
+        "file": "7042-avcam-linked-scale-engine-v8-subobject-lanes.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7942",
         "file": "7042-avcam-linked-scale-engine-v8-subobject-lanes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7943",
+        "file": "7042-avcam-linked-scale-engine-v8-subobject-lanes.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7043": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7943",
+        "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7044": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7944",
+        "file": "7044-avcam-s9r-7bin-tags-batch1.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7945",
+        "file": "7044-avcam-s9r-7bin-tags-batch1.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7045": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7945",
+        "file": "7045-avcam-s9r-7bin-tags-batch2.md",
         "status": "verified-offline"
       }
     ],
@@ -31961,6 +32212,9 @@
     "3104-avcam-s1a-100pct-complete-shard-closure.md": [
       "qemu-a6400"
     ],
+    "3105-avcam-s1b-100pct-complete-shard-closure.md": [
+      "qemu-a6400"
+    ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
       "qemu-a6400"
     ],
@@ -32009,6 +32263,18 @@
     "4015-avcam-s2a-dbgcmd-string-ledger-closure.md": [
       "qemu-a6400"
     ],
+    "4016-avcam-s2b-nsx-opd-pinned-rebaseline.md": [
+      "qemu-a6400"
+    ],
+    "4017-avcam-s2a-recpin-pinned-consumer.md": [
+      "qemu-a6400"
+    ],
+    "4018-avcam-s2a-zero-site-seq-tags.md": [
+      "qemu-a6400"
+    ],
+    "4019-avcam-s2b-idt-string-ledger-rebaseline.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -32049,6 +32315,9 @@
       "imaging-pipeline"
     ],
     "5013-avcam-9r-s3-band-polymorphic-tags-closure.md": [
+      "imaging-pipeline"
+    ],
+    "5014-avcam-9r-s3-band-unmapped-sweep-and-upgrades.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
@@ -32112,6 +32381,9 @@
       "qemu-a6400"
     ],
     "6020-avcam-2f-complete-94-functions-mmio-dumper-closure.md": [
+      "qemu-a6400"
+    ],
+    "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
@@ -32241,6 +32513,15 @@
       "qemu-a6400"
     ],
     "7042-avcam-linked-scale-engine-v8-subobject-lanes.md": [
+      "qemu-a6400"
+    ],
+    "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md": [
+      "qemu-a6400"
+    ],
+    "7044-avcam-s9r-7bin-tags-batch1.md": [
+      "qemu-a6400"
+    ],
+    "7045-avcam-s9r-7bin-tags-batch2.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

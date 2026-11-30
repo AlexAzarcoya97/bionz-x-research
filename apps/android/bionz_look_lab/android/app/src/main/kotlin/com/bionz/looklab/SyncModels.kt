@@ -10,7 +10,7 @@ data class SyncConfig(
     val host: String = DEFAULT_HOST,
     val port: Int = DEFAULT_PORT,
     val autoSuggestWifi: Boolean = true,
-    val arwInstantPreview: Boolean = false
+    val arwInstantPreview: Boolean = DEFAULT_ARW_INSTANT_PREVIEW
 ) {
     fun toMap(): Map<String, Any> = mapOf(
         "ssid" to ssid,
@@ -26,6 +26,10 @@ data class SyncConfig(
         const val DEFAULT_PSK = "a6400-wifisync"
         const val DEFAULT_HOST = "192.168.122.1"
         const val DEFAULT_PORT = 8765
+
+        // On by default: the live gallery shows the camera's photos as previews
+        // before their RAW files (GET /preview/<seq>). A saved choice is kept.
+        const val DEFAULT_ARW_INSTANT_PREVIEW = true
         private const val PREFS_NAME = "bionz_wifisync_prefs"
 
         fun preferences(context: Context): SharedPreferences =
@@ -39,7 +43,7 @@ data class SyncConfig(
                 host = prefs.getString("host", DEFAULT_HOST) ?: DEFAULT_HOST,
                 port = prefs.getInt("port", DEFAULT_PORT).coerceIn(1, 65535),
                 autoSuggestWifi = prefs.getBoolean("autoSuggestWifi", true),
-                arwInstantPreview = prefs.getBoolean("arwInstantPreview", false)
+                arwInstantPreview = prefs.getBoolean("arwInstantPreview", DEFAULT_ARW_INSTANT_PREVIEW)
             )
         }
 
@@ -65,8 +69,27 @@ data class CameraStatus(
     val powerState: Int,
     val apChanspec: Int,
     val apWidth: Int,
-    val uptimeMs: Long
+    val uptimeMs: Long,
+    /** Files still to fetch (a JPG superseded by its ARW not counted); -1 when absent. */
+    val queueReady: Int = -1,
+    /** Total size of those files; -1 when absent. */
+    val bytesPending: Long = -1L,
+    /**
+     * "ack_mode":"per_file": the camera acks each file on its own, in any order;
+     * otherwise an ack also passes every lower seq.
+     */
+    val perFileAcks: Boolean = false,
+    /**
+     * Queue slots the camera has left for new shots ("ring_free", per-file
+     * acks); -1 when absent. Records above the oldest pending one hold slots.
+     */
+    val ringFree: Int = -1,
+    /** What the last Range resume cost the camera in CRC pre-read ("xfer_precrc_ms"); -1 when absent. */
+    val xferPrecrcMs: Long = -1L
 ) {
+    /** What the app shows as waiting on the camera. */
+    val waitingCount: Int get() = if (queueReady >= 0) queueReady else queueLen
+
     fun powerStateLabel(): String = when (powerState) {
         0 -> "OFF"
         1 -> "STANDBY"
@@ -75,14 +98,47 @@ data class CameraStatus(
     }
 }
 
+/**
+ * Seq to read the camera's manifest from. Within one camera session the stored
+ * watermark is an ack the camera returned, so it never passes the camera's ack;
+ * above it means another camera session (WiFiSync restarts seq at 1 after an
+ * OFF/ON while camera_id stays the same), and reading from it would skip the
+ * first seqs of the new session.
+ */
+fun manifestStart(storedWatermark: Int, status: CameraStatus): Int =
+    if (storedWatermark > status.ack) status.ack else storedWatermark
+
 data class ManifestEntry(
     val seqId: Int,
     val name: String,
     val ext: String,
     val sizeBytes: Long,
     val mtime: Long,
-    val crc32Hex: String
+    val crc32Hex: String,
+    /** DCF folder ("102MSDCF"); "" when the camera does not say (before folder=auto). */
+    val folder: String = ""
 )
+
+/**
+ * [name] with the number of its DCF [folder] before the extension:
+ * "DSC00001 (102).JPG" for "102MSDCF". The whole folder name when it does not
+ * start with a 3-digit number.
+ */
+fun folderTaggedName(name: String, folder: String): String {
+    val tag = folder.take(3).takeIf { it.length == 3 && it.all { c -> c in '0'..'9' } } ?: folder
+    val dot = name.lastIndexOf('.')
+    return if (dot <= 0) "$name ($tag)" else "${name.substring(0, dot)} ($tag)${name.substring(dot)}"
+}
+
+/**
+ * The date to record for a saved photo of [savedBytes] bytes: the manifest's,
+ * unless the file's size changed between its listing and its download. The
+ * camera lists a file that may still be written and corrects its size and date
+ * later (ws_queue_push), so a date listed with another size is not the file's.
+ * 0 means unknown.
+ */
+fun recordedMtime(entry: ManifestEntry, savedBytes: Long): Long =
+    if (entry.sizeBytes == savedBytes) entry.mtime else 0L
 
 data class SyncedFileRecord(
     val cameraId: String,
@@ -91,11 +147,22 @@ data class SyncedFileRecord(
     val sizeBytes: Long,
     val crc32Hex: String,
     val localPath: String,
-    val syncedAtMs: Long
+    val syncedAtMs: Long,
+    /** DCF folder; "" when unknown (rows saved before folders, older cameras). */
+    val folder: String = "",
+    /**
+     * The name the photo was saved under on the phone: [dcfName], or
+     * "DSC00001 (102).JPG" when another folder's photo has that name. The app
+     * lists, opens, grades and exports the photo by this name.
+     */
+    val shownName: String = dcfName,
+    /** The file's date on the card as the manifest gives it; 0 when unknown. */
+    val mtime: Long = 0L
 ) {
+    /** For the app: its name there is the saved one. */
     fun toMap(): Map<String, Any> = mapOf(
         "cameraId" to cameraId,
-        "dcfName" to dcfName,
+        "dcfName" to shownName,
         "seqId" to seqId,
         "sizeBytes" to sizeBytes,
         "crc32" to crc32Hex,
