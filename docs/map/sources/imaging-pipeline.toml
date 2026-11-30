@@ -55,13 +55,9 @@ records = [
   "E1862",
   "E1861",
   "E1864",
-  "E1857",
-  "E1856",
   "E1871",
   "E1870",
   "E1869",
-  "E1840",
-  "E1838",
   "E1837",
   "E1834",
   "E1810",
@@ -3500,7 +3496,6 @@ status = "verified-offline"
 text = "Seven-binary linked Unicorn execution (stub_hits == []) closes S2C tag CMP (all 25/25 [SFRA]/[SFRS][CMP] strings across all 13 functions 0x63a81374..0x63a8af52 on 90d515cf... -> SPEC_READY, plus zero-ref proof for cmp_fill_validArea 0x63f085f9 and cmp_resizeMirror 0x63f08622) and promotes all 13 remaining UNMAPPED real S2C functions (0x636b5c5a..0x63b11ae4, including 0x6375ba4e CamCore +0x214/+0x218 V-line sync with liro.ko TPIDRURO TCB and 0x63756bc8 RTTI __dynamic_cast) so all 154/154 real S2C functions reach SPEC_READY (unmapped: 0, located: 2 for literal-pool pseudo-entries 0x6390a43c and 0x63bb52ec)."
 evidence = ["E5010", "E5007", "E3008", "E1842"]
 
-
 [[claim]]
 id = "C5009"
 entities = ["img.rcraw", "img.recording-paths"]
@@ -3584,7 +3579,6 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Initializing k_osal_init on non-overlapping 0x00380000, registering dmm.ko sync queue 0x00910042 with ring buffer 0x0090ef38 -> 0x009e1000, seeding 5-level pointer chains (0x00044000 -> 0x00054000) and C++ std::vector/std::list containers, separating fast UcError faults from real step-cap timeouts, and running a 6-deep missing-edge-source prioritized live greedy concolic chainer cold-verifies 162 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-3.jsonl (8,563 instructions, 1,269 conditional-branch edges across 764 runs, up to 48 branches in 0x63a5714e, stub_hits == [])."
 evidence = ["E5016", "E5015", "E6019", "E6021", "E7043"]
-
 
 [[claim]]
 id = "C8100"
