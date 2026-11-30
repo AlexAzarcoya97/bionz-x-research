@@ -1,6 +1,9 @@
 """Read-only WiFiSync diagnostic collector for the native USB debugger.
 
-    python -m tools.wifisync_diag collect --out artifacts/wifisync-diag
+    python -m tools.wifisync_diag collect --out artifacts/wifisync-diag/<date-time>
+
+Each run needs its own folder: a folder that already holds a diagnostic is refused,
+so an earlier ``klog.txt`` is never replaced.
 
 Collects the WiFiSync logs, the kept kernel ring of the previous boot
 (``/proc/klog``), a few read-only system facts and the debugger's own dmesg
@@ -107,6 +110,24 @@ FLAGS = (
     ("page allocation failure", re.compile(r"page allocation failure")),
 )
 DF_RE = re.compile(r"(\d+)\s+(\d+)\s+(\d+)\s+(\d+)%\s+\S+\s*$")
+
+
+# Every file collect() may write. A folder that already holds one of them holds an
+# earlier diagnostic: the tool never replaces it and never mixes two runs.
+ARTIFACT_NAMES = tuple(name for name, _ in FILES + EXECS) + ("dmesg-op.txt", "klog-ring.bin", "summary.txt")
+
+
+class OutputDirNotEmpty(ValueError):
+    """The output folder already holds a diagnostic."""
+
+
+def check_out_dir(out_dir):
+    """Raise OutputDirNotEmpty when ``out_dir`` holds files of an earlier diagnostic."""
+    out = Path(out_dir)
+    found = sorted(name for name in ARTIFACT_NAMES if (out / name).exists())
+    if found:
+        raise OutputDirNotEmpty(
+            f"{out} already holds a diagnostic ({', '.join(found)}); choose a new --out folder")
 
 
 class RefusedCommand(ValueError):
@@ -305,6 +326,7 @@ def collect(debugger, out_dir, with_ring=False):
     from /dev/mem, and ``/proc/klog`` already gives the same text.
     """
     out = Path(out_dir)
+    check_out_dir(out)
     out.mkdir(parents=True, exist_ok=True)
     ro = debugger if isinstance(debugger, ReadOnlyDebugger) else ReadOnlyDebugger(debugger)
     steps = []
@@ -351,6 +373,11 @@ def build_parser():
 def main(argv=None, connect=None):
     args = build_parser().parse_args(argv)
     connect = connect or cd.connect
+    try:
+        check_out_dir(args.out)      # before any camera request
+    except OutputDirNotEmpty as exc:
+        print(f"wifisync_diag: {exc}", file=sys.stderr)
+        return 2
     ensure_pmca(explicit=getattr(args, "pmca", None))
     try:
         with connect(args.transport, host=args.host, port=args.port) as debugger:

@@ -300,10 +300,6 @@ class MainTest(unittest.TestCase):
             self.assertEqual(wd.main(["collect", "--out", tmp], connect=fake), 0)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class FindPmcaTest(unittest.TestCase):
     def _make(self, base):
         pm = base / "ref" / "sony-pmca-re" / "pmca" / "usb"
@@ -324,3 +320,45 @@ class FindPmcaTest(unittest.TestCase):
             want = self._make(Path(tmp) / "other")
             self.assertEqual(wd.find_pmca(Path(tmp) / "x", explicit=want), want)
             self.assertIsNone(wd.find_pmca(Path(tmp) / "x"))
+
+
+class OutputDirTest(unittest.TestCase):
+    """A second run into the same folder must not replace the first klog.txt (the kept
+    ring of a crash is overwritten on the camera by the next boot), nor leave the first
+    run's files next to a new summary when a step fails the second time."""
+
+    def test_collect_refuses_a_folder_that_holds_a_diagnostic(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            wd.collect(good_debugger(), tmp)
+            first = (Path(tmp) / "klog.txt").read_text()
+            second = good_debugger()
+            second.files["/proc/klog"] = "[    1.0] WARMBOOT\nnothing left of the crash\n"
+            with self.assertRaises(wd.OutputDirNotEmpty):
+                wd.collect(second, tmp)
+            self.assertEqual((Path(tmp) / "klog.txt").read_text(), first)
+            self.assertEqual(second.read_log, [])
+            self.assertEqual(second.exec_log, [])
+
+    def test_other_files_in_the_folder_do_not_matter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / ".DS_Store").write_bytes(b"x")
+            (Path(tmp) / "notes.txt").write_text("mine")
+            steps, _summary = wd.collect(good_debugger(), tmp)
+            self.assertTrue((Path(tmp) / "summary.txt").is_file())
+
+    def test_main_refuses_before_it_talks_to_the_camera(self):
+        def never(*a, **k):
+            raise AssertionError("connect called")
+        err = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "summary.txt").write_text("earlier run")
+            with contextlib.redirect_stderr(err):
+                code = wd.main(["collect", "--out", tmp], connect=never)
+            self.assertEqual(code, 2)
+            self.assertIn(tmp, err.getvalue())
+            self.assertNotIn("No camera found", err.getvalue())
+            self.assertEqual((Path(tmp) / "summary.txt").read_text(), "earlier run")
+
+
+if __name__ == "__main__":
+    unittest.main()

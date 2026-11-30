@@ -202,8 +202,12 @@ Plug the camera in over USB, set USB Connection to Mass Storage, then run (use
 the repo venv interpreter by absolute path; with `sudo` this is mandatory):
 
 ```
-sudo /path/to/bionz-x-research/.venv-gui/bin/python -m tools.wifisync_diag collect --out artifacts/wifisync-diag
+sudo /path/to/bionz-x-research/.venv-gui/bin/python -m tools.wifisync_diag collect --out artifacts/wifisync-diag/$(date +%Y%m%d-%H%M%S)
 ```
+
+Use a new folder for each run. A folder that already holds a diagnostic is
+refused before anything is asked of the camera, so the `klog.txt` of an earlier
+run is never replaced and two runs never mix.
 
 Keep the output under `artifacts/` (ignored by Git): the raw files hold MAC
 addresses and the access point's SSID, and a directory such as `./diag` in the
