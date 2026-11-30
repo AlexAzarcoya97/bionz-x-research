@@ -14,7 +14,7 @@ from tools.research import a6700_cp_run as cp
 
 MACHINE = Path(__file__).resolve().parents[1] / "emulators/qemu-a6700/hw/arm/sony-a6700-cp.c"
 
-# The single measured 4 KiB page of the E9260 Â§5.2 census.
+# The single measured 4 KiB page of the E9260 §5.2 census.
 EXPECTED = 0xF5800000
 
 

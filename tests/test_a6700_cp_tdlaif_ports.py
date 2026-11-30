@@ -279,7 +279,7 @@ class AliasPairingSourceTests(unittest.TestCase):
         self.assertNotIn("cp_camtdl_ports_bases[i], 0x200000", self.code)
 
     def test_comment_labels_the_alias_as_inference(self) -> None:
-        for text in ("E9272 Â§2.3", "E9277 Â§5", "one storage, two views"):
+        for text in ("E9272 §2.3", "E9277 §5", "one storage, two views"):
             self.assertIn(text, self.src)
         self.assertNotIn("hardware-proven", self.src)
 

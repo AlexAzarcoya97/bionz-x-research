@@ -278,7 +278,7 @@ class MachineSourceTests(unittest.TestCase):
                            ("cp-dev-f493", "0xF4930000"),
                            ("cp-hs", "0xF4800000")):
             self.assertIn(f'"{name}", {base}', self.src)
-        # 0xF1050000 is not a pbl_adc page (docs/evidence/9234-a6700-cp-stream-link.md Â§1).
+        # 0xF1050000 is not a pbl_adc page (docs/evidence/9234-a6700-cp-stream-link.md §1).
         self.assertNotIn("0xF1050000", self.src)
 
     def test_catchall_is_lowest_priority_and_ram_is_memcfg(self) -> None:
