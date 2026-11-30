@@ -109,6 +109,7 @@ records = [
   "E5015",
   "E5016",
   "E5017",
+  "E5018",
   "E5004",
   "E5000",
   "E5001",
@@ -3588,5 +3589,12 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Toggling backup.ko CX62600_UC2.bin bank count [0x00680010] (0 vs 0x2b3) with page-tracked 0x00680000..0x0088ffff NVRAM value probing, baking uipc_opt+4 = 0x2000, constructing a 3-level all-byte-nonzero aligned object graph (p0..p3 -> 0x20341104 -> 0x20351104 -> 0x01010101) for byte/halfword handle guards (e.g. 0x63d6a930), and passing 1-hop direct IFD4_VA/IFD2_VA (0x20950000/0x20960000) stream contexts cold-verifies 57 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-4.jsonl (3,112 instructions, 390 conditional-branch edges across 239 runs, up to 30 edges in 0x639566fc and 167 instructions in 0x6391ae64, stub_hits == [])."
 evidence = ["E5017", "E5016", "E5015", "E3005"]
+
+[[claim]]
+id = "C5018"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Completing 10-binary 209/209 ORIL linkage (vmlinux.bin tmonitor_write/start/stop/dump + dmac.ko + dma330.ko) with .ko spinlock dirty-page rollback, separating osal_uipc.ko vpool (0x00300000) and k_osal_init (0x00400000) with inbound osal_snd_msg delivery (0x63b1ce9c -> rv == 1), adding VT_ITA_DEREF4 (0x63c15e4a: ldr r0, [r0, #4]; bx lr), 1,024-slot 4-KiB vtables, Pool #2 (0x644089e8), wide CamCore arenas, and single .rodata/.data Thumb function-pointer witnesses cold-verifies 47 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-5.jsonl (2,776 instructions, 236 conditional-branch edges across 174 runs, up to 484 instructions and 22 edges in 0x6394ca34, stub_hits == [])."
+evidence = ["E5018", "E5017", "E5016"]
 
 
