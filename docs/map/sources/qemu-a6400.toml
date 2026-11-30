@@ -263,6 +263,7 @@ records = [
   "E3003",
   "E3004",
   "E3005",
+  "E3104",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -327,6 +328,7 @@ records = [
   "E7039",
   "E7040",
   "E7041",
+  "E7042",
   "E1888",
   "E1889",
   "E1890",
@@ -372,6 +374,7 @@ records = [
   "E4010",
   "E4013",
   "E4014",
+  "E4015",
   "E1939",
   "E1940",
   "E1941",
@@ -835,6 +838,8 @@ records = [
   "E6016",
   "E6017",
   "E6018",
+  "E6019",
+  "E6020",
   "E0804",
   "E0802",
 ]
@@ -1978,6 +1983,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking av-cam.bin with vmlinux.bin, osal_uipc.ko, liro.ko, backup.ko (Data_init on CX62600_UC2.bin for 0x635dd5a8 Backup_read), and utimer.ko (utimer_init queue 0x910041 for 0x639f04fc) and seeding E2291 live MSC clock-unit handshake values (+0x04=0x11, +0x2c=0x0a, +0x30=0) executes all 18 remaining S1A clock/reset and clock-group MMIO pages (0xf2800000..0xf2a32000) and 35 S1A functions (14 LOCATED + 21 UNMAPPED) with zero unlinked service stubs, bringing S1A MMIO to 36/36 (100.00% SPEC_READY)."
 evidence = ["E3005", "E3003", "E2291", "E1835", "E1838", "E0423", "E0715"]
+
+[[claim]]
+id = "C3104"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV4 execution (stub_hits == [], unhandled_ext_hits == []) promotes all 121 remaining DECOMPILED S1A functions to SPEC_READY (105 -> 226/226 = 100.00%, decompiled: 121 -> 0), proving AccyUm worker 0x635dee00 (0x005d0046 0x02/0x40 + liro.ko tsk_wrapper setjmp/longjmp unwind at +0x1e6c), 0x01b3060d worker 0x63a958ec (-1 shutdown), slot +0x328 tmonitor_dump wrapper 0x635dd968, 0x63a5e14c, 0x637fe888, 0x639a6b50, 0x639d1aac, 0x6366288c, and 0x63a1bb24, completing 100.00% of S1A_oril_boot_rtos.json across all 17/17 ABI items, 36/36 MMIO pages, 5/5 tags, and 226/226 functions."
+evidence = ["E3104", "E3102", "E3100", "E3005", "E2840", "E7034"]
 
 [[claim]]
 id = "C3006"
@@ -5975,6 +5987,13 @@ text = "On av-cam.bin dd8f8d0c, S2A tags CDIAG and DBGCMD were re-baselined with
 evidence = ["E4014"]
 
 [[claim]]
+id = "C4015"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c the Shard 2A DBGCMD string ledger is closed to the image surface: 122 distinct [ADF][DBGCMD] strings at 136 LDR+add(,pc) sites (every target an exact string start, zero absolute pointer words) in 101 true handler entries, all 136 sites loading r0 with the format pointer and BL 0x63c26e94 (the 8-byte discard stub), so no downstream log sink is reachable in-image; 97 handlers have a direct row in the adf console table 0x6452aecc and the only four without one are the same helpers/wrappers as E4014 (0x6360c71c, 0x6360cda8, 0x6360e26c, 0x6360e414). The 33 strings / 45 sites E4014 left untagged resolve to 28 handlers: 27 console commands (countq, ctime, eboot, ghsid, gmem, gmix, gzoom, rpinc, rpindc, sagclink, santi, secho, sfade, shon, shson, sint, slimit, smanlink, smix, source, spath, speak, srlmode, sshoe, ssreqp, strim, stype) plus the 0x6360e414 wrapper. Root cause: tools/research/avcam_image.extract_strings rejects any NUL-terminated run with a byte outside 0x20..0x7e, so all 33 (ending in a newline) are absent from string, string_ref and string_tag; the same measurement over data/rodata counts 21,112 accepted runs (exactly the index count), 4,022 lost runs, 2,988 of them tagged, 3,689 tag occurrences over 148 tags, and 83 tag tokens absent from the index denominator (not rebuilt here; E4015 section 5). A second gap: string_ref has only 29 (function,string) rows for the 89 already-tagged DBGCMD strings (91 sites / 79 handlers). DBGCMD stays DECOMPILED (discard stub, linked-VM binaries absent); the full 136-site ledger is docs/avcam-map/dbgcmd-site-ledger.jsonl."
+evidence = ["E4015", "E4014"]
+
+[[claim]]
 id = "C6011"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -6148,3 +6167,24 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Dual-Pool 8-slab ref-counted smart-pointer allocator execution (0x63bcace0 -> 0x644071a8 initialized via 0x63bcacec across 192 KiB @ 0x20800000 vs pre-init OOM), writable ELF .data/.bss and TPIDRURO/preset probing across osal_uipc.ko, utimer.ko, and backup.ko, Itanium C++ ABI negative-offset RTTI vtable prefixes ([-12..0] + __class_type_info), and std::ios_base precision/width templates upgrade 58 cold-verified PR-#856-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-7.jsonl (decompiled: 17,258 -> 17,200, spec_ready: 35,312 -> 35,370, stub_hits == [])."
 evidence = ["E6018", "E6017", "E6016", "E7034"]
+
+[[claim]]
+id = "C7942"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v8 (tools/research/avcam_linked_v8_specs.py, docs/avcam-map/linked-v8-upgrades-1.jsonl: lvl1/lvl2/leaf sub-object 0x20000000..0x2008ffff and full .bss live frontier discovery, post-template 1/2/4-byte lane-exact patching without clobbering adjacent pointers, 256-slot genuine-Thumb polymorphic vtables 0x00060000 / 0x00060400, PC-relative literal CMP + full TBB/TBH switch arms, 1-level CLI argv atoi(\"1\"), and genuine liro.ko del_flg/del_sem E_NOEXS replay, stub_hits == []) upgrades 509 disjoint Shard 9R functions (0x635c6cd8..0x63dca2d8) from DECOMPILED to SPEC_READY with 100% coverage across 18,687 local instructions and 3,887 clean runs (0 verification diffs)."
+evidence = ["E7042", "E7041", "E7040"]
+
+[[claim]]
+id = "C6019"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary dmm.ko linkage (ORIL slot +704 0x635c60d8+704 = dmm_direct_call + dmm_log_lkm_CreateArea + OSAL sync queue 0x00910042), 64-KiB non-overlapping object partitions [-16 KiB .. +48 KiB) around p0..p3 covering >16 KiB C++ controller sub-objects (+0x4288), two-hop .bss flag discovery, two-hop lvl1 byte/word-1 and small-count (ptr, 1)/(1, ptr) container layouts, TPIDRURO thread-local state, and OSAL -1021 timeout state upgrade 42 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-8.jsonl (decompiled: 15,972 -> 15,930, spec_ready: 39,057 -> 39,099, stub_hits == [])."
+evidence = ["E6019", "E6018", "E6017", "E6010", "E7034"]
+
+[[claim]]
+id = "C6020"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "LinkedHarnessV4 execution with the 0x70000000..0x80000000 uncached MMIO aperture mapped (arch_phys_to_noncache(0xFxxxxxxx) -> 0x7xxxxxxx) promotes all 7 remaining Shard 2F SIO DMAC (0xF2405000..0xF2405840: 0x63a5bd4c, 0x63a5bdac, 0x63a5bf90, 0x63a5bfc4/entry 0x63a5bfc0, 0x63a5c02c, 0x63a5c0a4) and SDIO/MS (0xF3802000: 0x639f02d0) diagnostic register-dump functions from DECOMPILED to SPEC_READY across 250/250 instructions and 14/14 conditional-branch edges (94/94 = 100.00% of Shard 2F functions SPEC_READY, stub_hits == [], unhandled_ext_hits == [])."
+evidence = ["E6020", "E6010", "E6006"]

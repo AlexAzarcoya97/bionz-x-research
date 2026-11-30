@@ -102,6 +102,9 @@ records = [
   "E5005",
   "E5007",
   "E5010",
+  "E5011",
+  "E5012",
+  "E5013",
   "E5004",
   "E5000",
   "E5001",
@@ -3532,3 +3535,24 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "At REC in QEMU the ILCE-6400 2.00 firmware programs the DrvSGC0 frame register 0xFC0A1120 (V-1 in bits 0-13, H-1 in bits 16-29) with 840 x 1430 at 59.94p and 546 x 1100 at 119.88p (59.940 and 119.880 frames/s at the 72 MHz of the static timing table, the Mode 11 and Mode 13 NTSC rows); in live view before REC it holds 129 x 129. In a stock 60p recording the only stores to it are 0x63CD7258 (V-1) and 0x63CD726A (H-1), helpers of DrvSgc::SetTiming 0x63CD7510. These are programmed values, not a measured readout. Emulator limits on the same path: the IMOLA HLE encoder writes a fixed 1920x1080 SPS and 90 video samples per clip, and a 119.88p recording never reaches libmpr."
 evidence = ["E0803"]
+
+[[claim]]
+id = "C5011"
+entities = ["img.proxy-geometry-report", "img.recording-paths"]
+status = "verified-offline"
+text = "Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, zero synthetic vtables, stub_hits == []) promotes 38 additional Slot-3-band (0x63900000..0x63aa0000) S9R tags (40 verified across 232 strings and all 83 unique consumer functions, including PROXYPin 0x6392add4, SetRswConfigExecGard/ABB 0x639e9150 -> real 0x639ed280 + 0x63d65a0e, AVC_DEC_TASK 0x639dffac channel 0 vs nonzero abort at 0x63d62088, IMLCMNSTATE, LIB_VFC, MC, DEC, GET_HW_LOG, CTRLJPGDEC, CTRLJPGENC, ddl_jpeg_open/close/sort_open/sort_close/decode_sync, osal_snd_msg, osal_try_valloc_msg, TSKCORE 0x63a01888 on 0x006406a6, VFX, ACTSENS_R_I, BUF, OPTION, and NOTIFY) to SPEC_READY, while proving that ddl_jpeg_analyze_stream_info and ddl_jpeg_decode (0x639f5ab4) hardcode dev-board PA 0xB6000000 above vmlinux.bin Bank-1 ceiling 0x8FFFFFFF."
+evidence = ["E5011", "E2713", "E2721", "E1869"]
+
+[[claim]]
+id = "C5012"
+entities = ["img.s2c-mif-and-pqd-overlay", "img.recording-paths"]
+status = "verified-offline"
+text = "Order-independent 7-binary linked Unicorn execution on ILCE-6400 2.00 av-cam.bin (90d515cf..., Sony .data base vtables 0x644f8748/0x644e6370, real AedDrv constructor 0x6376a67c, SA PA 0x14080000 -> 0x74080000, stub_hits == []) closes the final two live S2C tags to SPEC_READY: GOLFSHOT (all 64/64 strings across all 12 real functions 0x638cfac4..0x6392ca34 via singletons 0x638f740c, 0x63921cc0, 0x638fa358, and 0x63921ccc) and TRK (all 332/338 live distinct strings across all 167 functions 0x6376428a..0x63775adc, plus whole-image zero-reference proof for 0x63eebdc8, 0x63eebdef, 0x63eee60a, 0x63eee62f, 0x63eef831, and 0x63ef0b82), bringing 100% of live S2C items (19/19 MMIO, 15/15 live tags, 154/154 real functions) to SPEC_READY."
+evidence = ["E5012", "E3010", "E3015", "E5010"]
+
+[[claim]]
+id = "C5013"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Order-independent 7-binary linked Unicorn execution using exclusively unmodified Itanium C++ vtables in relocated ILCE-6400 2.00 av-cam.bin .data (0x644e6370, 0x64500528, 0x64500970, 0x64500988, 0x64500c50, 0x64500d60, 0x64501050, 0x645011d8, 0x64501270, 0x64501538, and 0x64501f48, with zero scratch vtables and stub_hits == []) promotes all 16 remaining feasible pure Slot-3-band (0x63900000..0x63aa0000) S9R tags (CMD, DFS, DRV_CALL_UPM, END, FUNC, GETPIN, INFO, PIN, PINSEND, SCALAR_INFRA-ABT, SCALAR_INFRA-BUG, SCALAR_INFRA-DFI, SCALAR_INFRA-NOF, SETPIN, end, and start: 62/62 strings across all 78 unique consumer functions 0x63a7ee90..0x63a91caa, including SCALAR_INFRA-NOF 0x63a8c054 four-slot dispatch through concrete .data vtable 0x64501050) to SPEC_READY."
+evidence = ["E5013", "E5011", "E2713", "E2865", "E1979"]
