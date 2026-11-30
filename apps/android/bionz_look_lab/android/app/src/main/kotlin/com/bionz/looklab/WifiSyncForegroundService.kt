@@ -508,11 +508,13 @@ class WifiSyncForegroundService : Service() {
                     // Still owned by a post-process or grade task: leave it.
                     if (!stagedInUse.add(vf.path)) return@execute
                     try {
-                        if (!store.isSynced(camId, vf.name)) {
+                        // Acked already: saved again unless a row holds these very
+                        // bytes (the name alone may be another folder's photo).
+                        val crcHex = CameraHttpClient.computeFileCrc32Hex(vf)
+                        if (!store.hasSameFile(camId, vf.name, vf.length(), crcHex)) {
                             val t0 = System.nanoTime()
                             val savedPath = CameraHttpClient.publishToMediaStore(this, vf, vf.name)
                             val pubMs = (System.nanoTime() - t0) / 1_000_000L
-                            val crcHex = CameraHttpClient.computeFileCrc32Hex(vf)
                             val record = SyncedFileRecord(
                                 cameraId = camId,
                                 dcfName = vf.name,
@@ -636,6 +638,8 @@ class WifiSyncForegroundService : Service() {
         val partDir = File(filesDir, "parts/$cameraId")
         val partFile = File(partDir, "${entry.name}.part")
         val autoPreset = LookPresetStore(this).getAutoApplyPreset()
+        // Another folder's photo of the same name gets its folder number.
+        val shownName = store.publishName(cameraId, entry)
         val startedNs = System.nanoTime()
         var lastProgressNs = 0L
         log("Downloading ${entry.name} (${entry.sizeBytes} B, seq=${entry.seqId})")
@@ -652,7 +656,7 @@ class WifiSyncForegroundService : Service() {
         }
 
         if (autoPreset == null && !partFile.isFile) {
-            val (dl, savedPath) = client.downloadToMediaStoreDirect(this, entry, progressCb)
+            val (dl, savedPath) = client.downloadToMediaStoreDirect(this, entry, shownName, progressCb)
             val dlMs = (System.nanoTime() - startedNs) / 1_000_000L
             val elapsedSec = maxOf(dlMs / 1000.0, 0.01)
             val finalMbs = dl.sizeBytes / (1024.0 * 1024.0) / elapsedSec
@@ -667,7 +671,8 @@ class WifiSyncForegroundService : Service() {
                 sizeBytes = dl.sizeBytes,
                 crc32Hex = dl.crc32Hex,
                 localPath = savedPath,
-                syncedAtMs = System.currentTimeMillis()
+                syncedAtMs = System.currentTimeMillis(),
+                folder = entry.folder
             )
             postProcessExecutor.execute {
                 LookLabImageIO.invalidateCache(entry.name)
@@ -706,7 +711,7 @@ class WifiSyncForegroundService : Service() {
             var handedToGrader = false
             try {
                 val pubT0 = System.nanoTime()
-                val savedPath = CameraHttpClient.publishToMediaStore(this, verifiedFile, entry.name)
+                val savedPath = CameraHttpClient.publishToMediaStore(this, verifiedFile, shownName)
                 val pubMs = (System.nanoTime() - pubT0) / 1_000_000L
                 val record = SyncedFileRecord(
                     cameraId = cameraId,
@@ -715,7 +720,8 @@ class WifiSyncForegroundService : Service() {
                     sizeBytes = dl.sizeBytes,
                     crc32Hex = dl.crc32Hex,
                     localPath = savedPath,
-                    syncedAtMs = System.currentTimeMillis()
+                    syncedAtMs = System.currentTimeMillis(),
+                    folder = entry.folder
                 )
                 LookLabImageIO.invalidateCache(entry.name)
                 store.recordSynced(record)
@@ -845,7 +851,7 @@ class WifiSyncForegroundService : Service() {
         private val cameraId = status.cameraId
         private var bytesPending = status.bytesPending
 
-        override fun isSynced(entry: ManifestEntry) = store.isSynced(cameraId, entry.name)
+        override fun isSynced(entry: ManifestEntry) = store.isSynced(cameraId, entry)
 
         override fun hasCachedPreview(entry: ManifestEntry) = livePreviews.has(entry.name)
 
