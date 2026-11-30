@@ -1407,7 +1407,8 @@
         "C481",
         "C482",
         "C486",
-        "C5003"
+        "C5003",
+        "C5006"
       ],
       "inactive_claims": []
     },
@@ -1428,7 +1429,8 @@
         "C09",
         "C10",
         "C17",
-        "C5003"
+        "C5003",
+        "C5006"
       ],
       "inactive_claims": []
     },
@@ -22551,6 +22553,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2830": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5006",
+        "file": "2830-avcam-2d-sfryc-record-builder.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -22823,6 +22834,13 @@
         "id": "C5003",
         "file": "5003-avcam-s2d-craw2-rcraw-prc-mmio-and-codec-tags.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5006",
+        "file": "5003-avcam-s2d-craw2-rcraw-prc-mmio-and-codec-tags.md",
+        "status": "verified-offline"
       }
     ],
     "E5004": [
@@ -22831,6 +22849,15 @@
         "kind": "claim",
         "id": "C5004",
         "file": "5004-avcam-s2c-camcore-pages-astra-cc-and-uipc-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5006": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5006",
+        "file": "5006-avcam-s2d-seven-binary-ratecontrol-rcvmpr-seg-and-sfryc-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -29317,6 +29344,9 @@
       "imaging-pipeline"
     ],
     "5004-avcam-s2c-camcore-pages-astra-cc-and-uipc-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "5006-avcam-s2d-seven-binary-ratecontrol-rcvmpr-seg-and-sfryc-contracts.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
