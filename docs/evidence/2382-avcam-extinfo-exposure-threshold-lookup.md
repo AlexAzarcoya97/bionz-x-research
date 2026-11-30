@@ -169,3 +169,86 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+## Lookup selection in the original caller
+
+At `0x63b9cb60`, with the owning record's word at +0x6e8 equal to two, the original caller compares the unsigned key to the halfword at +0xd6e. A nonzero halfword caps the key at that value. Zero disables the cap. With the first stacked argument equal to two, the caller searches a separate 28-row stock table at `0x63e745da`. Stacked values one and three take the E2382 41-row lookup in this replay. The 28-row table selects 180 from key 4432 through 4559. The 41-row table first selects 180 at 4496. Both change 180 to 170 when the mode helper reads two.
+
+Each stock extraction reached the common instruction at `0x63b9cbce` in 2,916 cases. The fixture stages owner fields, stacked arguments and the mode word. It checks the capped key in r6, the selected output in r7, the owner and mode reads, and the actual path into or around the 41-row lookup. The caller's later calculation and return remain open. This observation adds zero credits to E2382 or the previously DECOMPILED caller.
+
+Save the following fence separately and run it once per extracted image with `python -B "$CALLER_VERIFIER" "$IMAGE"`. The case digest is `6e6dbf0c9fef551e674797d4b7b0ae49e894ef6be3657b5c229eff8dd61716c9`.
+
+```python
+"""Replay the two threshold tables from their original shared exposure caller."""
+from bisect import bisect_right
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+from struct import pack, unpack_from
+import sys
+import unicorn as u
+from unicorn import arm_const as arm
+
+BASE, OWNER, HANDOFF = 0x635c6000, 0x63b9cb60, 0x63b9cbce
+HELPER, MODE_HELPER, MODE = 0x63b9bd48, 0x638604f8, 0x6453964c
+TABLES = ((0x63e74918, 41), (0x63e745da, 28))
+OBJECT, STACK = 0x20000000, 0x20100800
+R = [getattr(arm, f'UC_ARM_REG_R{i}') for i in range(13)]
+stock = Path(sys.argv[1]).read_bytes()
+assert sha256(stock).hexdigest() == '90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e'
+tables = []
+for address, count in TABLES:
+    rows = [unpack_from('<HH', stock, address - BASE + 4*i) for i in range(count)]
+    assert rows[0][0] == 0 and rows[-1] == (65535, 65535)
+    assert all(previous[0] < following[0] for previous, following in zip(rows,rows[1:]))
+    tables.append(rows)
+vm=u.Uc(u.UC_ARCH_ARM,u.UC_MODE_THUMB)
+ranges=((OWNER,HANDOFF), (HELPER,0x63b9bd7e), (MODE_HELPER,0x63860500))
+pages={p & ~4095 for p in (OWNER, HELPER, MODE_HELPER, MODE, *[v for v,n in TABLES])}
+for page in pages:
+    vm.mem_map(page,4096,u.UC_PROT_READ | u.UC_PROT_EXEC)
+    vm.mem_write(page,stock[page-BASE:page-BASE+4096])
+vm.mem_map(OBJECT,4096,u.UC_PROT_READ)
+vm.mem_map(STACK & ~4095,4096,u.UC_PROT_READ|u.UC_PROT_WRITE)
+def code(_vm, pc, width, _):
+    assert any(lo<=pc<pc+width<=hi for lo,hi in ranges), hex(pc)
+    trace.add(pc)
+def write(_vm, access, address, size, value, _):
+    assert STACK-56 <= address < address+size <= STACK
+def read(_vm,access,address,size,value,_):
+    if OBJECT <= address < OBJECT+4096: seen_fields.append((address-OBJECT,size))
+    if address==MODE: mode_reads.append(size)
+vm.hook_add(u.UC_HOOK_CODE,code)
+vm.hook_add(u.UC_HOOK_MEM_WRITE,write)
+vm.hook_add(u.UC_HOOK_MEM_READ,read)
+snapshot=vm.context_save()
+limits={0,1,65536,0xffffffff}
+for tbl in tables:
+    for threshold, _ in tbl:
+        limits.update(i for i in (threshold-1,threshold,threshold+1) if 0 <= i <= 0xffffffff)
+digest=sha256()
+cases=0
+for key, cap, form, mode in product(sorted(limits), (0,4496,65535), (1,2,3), (2,3)):
+    vm.context_restore(snapshot)
+    vm.mem_write(OBJECT+0x6e8,pack('<I',2))
+    vm.mem_write(OBJECT+0xd6e,pack('<H',cap))
+    vm.mem_write(MODE,pack('<I',mode))
+    vm.mem_write(STACK,pack('<II',form,0))
+    for reg, value in zip(R,[OBJECT,key,0,0]): vm.reg_write(reg,value)
+    vm.reg_write(arm.UC_ARM_REG_SP,STACK)
+    trace,seen_fields,mode_reads=set(),[],[]
+    vm.emu_start(OWNER|1,HANDOFF,count=800)
+    assert vm.reg_read(arm.UC_ARM_REG_PC)==HANDOFF and vm.reg_read(arm.UC_ARM_REG_SP)==STACK-48
+    clamped=min(key,cap) if cap else key
+    tbl=tables[int(form==2)]
+    row=bisect_right([x for x,y in tbl],clamped)-1
+    result=tbl[row][1]
+    expected=170 if result==180 and mode==2 else result
+    assert (HELPER in trace)==(form!=2) and MODE_HELPER in trace
+    assert seen_fields==[(0x6e8,4),(0xd6e,2)] and mode_reads==[4]
+    assert vm.reg_read(R[6])==clamped and vm.reg_read(R[7])==expected
+    digest.update(pack('<6I',key,cap,form,mode,clamped,expected))
+    cases+=1
+print(json.dumps({'stock':sha256(stock).hexdigest(),'cases':cases,'at':hex(HANDOFF),'case_sha256':digest.hexdigest(),'grades':0},indent=2))
+```

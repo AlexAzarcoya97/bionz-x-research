@@ -186,7 +186,7 @@ Current knowledge:
 - **C474** `OFFLINE` Original retained-exposure windows verify the numerical array publication and its independent unsigned quotient. ([E2357](../evidence/2357-avcam-retained-exposure-coefficient-array-and-unsigned-quotient.md))
 - **C476** `OFFLINE` The original high-resolution ZPD fitting routine converts valid private grid cells through three stock tables. ([E2359](../evidence/2359-avcam-high-resolution-fitting-grid-table-conversion.md))
 - **C2381** `OFFLINE` The ExtInfo exposure helper selects one of eight lanes, multiplies a stock coefficient by the sample and writes the unsigned maximum of the low product word and the previous value. Each stock extract reproduced 94,074 returns. ([E2381](../evidence/2381-avcam-extinfo-exposure-factor.md))
-- **C2382** `OFFLINE` The ExtInfo lookup selects among 41 inclusive threshold rows and changes the result from 180 to 170 for keys 4496 through 4559 when the mode word equals two. Each stock extraction reproduced 744 returns. ([E2382](../evidence/2382-avcam-extinfo-exposure-threshold-lookup.md))
+- **C2382** `OFFLINE` The ExtInfo lookup selects among 41 inclusive threshold rows and changes the result from 180 to 170 for keys 4496 through 4559 when the mode word equals two. Each stock extraction reproduced 744 returns. A further 2,916 caller-prefix cases verify the optional key cap and a separate 28-row table. ([E2382](../evidence/2382-avcam-extinfo-exposure-threshold-lookup.md))
 
 ### <a id="img-motion-sample-transform"></a>Motion sample coordinate transforms
 

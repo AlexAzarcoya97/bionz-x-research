@@ -5958,7 +5958,7 @@ evidence = ["E2381"]
 id = "C612"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
-text = "The ExtInfo lookup selects among 41 inclusive threshold rows and changes the result from 180 to 170 for keys 4496 through 4559 when the mode word equals two. Each stock extraction reproduced 744 returns."
+text = "The ExtInfo lookup selects among 41 inclusive threshold rows and changes the result from 180 to 170 for keys 4496 through 4559 when the mode word equals two. Each stock extraction reproduced 744 returns. A further 2,916 caller-prefix cases verify the optional key cap and a separate 28-row table."
 evidence = ["E2382"]
 
 [[claim]]
