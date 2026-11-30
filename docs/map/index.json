@@ -3147,7 +3147,8 @@
         "C7531",
         "C7932",
         "C7933",
-        "C4009"
+        "C4009",
+        "C6011"
       ],
       "inactive_claims": [
         "R06",
@@ -13821,6 +13822,13 @@
         "id": "C41",
         "file": "0776-avcam-display-sample-and-raw-geometry.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6011",
+        "file": "0776-avcam-display-sample-and-raw-geometry.md",
+        "status": "verified-offline"
       }
     ],
     "E0778": [
@@ -13851,6 +13859,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C909",
+        "file": "0779-avcam-setting-function-ledger.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6011",
         "file": "0779-avcam-setting-function-ledger.md",
         "status": "verified-offline"
       }
@@ -14323,6 +14338,13 @@
         "id": "C54",
         "file": "1789-avcam-apsc-and-frame-size-crop.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6011",
+        "file": "1789-avcam-apsc-and-frame-size-crop.md",
+        "status": "verified-offline"
       }
     ],
     "E1790": [
@@ -14407,6 +14429,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C62",
+        "file": "1797-avcam-movie-rate-and-frame-lock-reports.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6011",
         "file": "1797-avcam-movie-rate-and-frame-lock-reports.md",
         "status": "verified-offline"
       }
@@ -16513,6 +16542,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7002",
+        "file": "1947-avcam-three-status-field-comparisons.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6011",
         "file": "1947-avcam-three-status-field-comparisons.md",
         "status": "verified-offline"
       }
@@ -20493,6 +20529,13 @@
         "id": "C465",
         "file": "2234-avcam-fourth-front-eshutter-report-owner.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6011",
+        "file": "2234-avcam-fourth-front-eshutter-report-owner.md",
+        "status": "verified-offline"
       }
     ],
     "E2235": [
@@ -23465,6 +23508,15 @@
         "kind": "claim",
         "id": "C6009",
         "file": "6009-avcam-2e-100pct-complete-shard-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6011": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6011",
+        "file": "6011-avcam-9r-s4-band-setting-and-depthmap-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -30299,6 +30351,9 @@
       "qemu-a6400"
     ],
     "6009-avcam-2e-100pct-complete-shard-closure.md": [
+      "qemu-a6400"
+    ],
+    "6011-avcam-9r-s4-band-setting-and-depthmap-closure.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
