@@ -21,6 +21,7 @@ from pathlib import Path
 from unittest import mock
 
 from project_paths import PROJECT_ROOT
+from cp_qemu_stub import write_qemu_stub
 from tools.research import a6700_cp_backup_overlay as ov
 from tools.research import a6700_cp_run as cp
 
@@ -315,9 +316,7 @@ class RunnerOverlayTests(_Fixture):
 
     def setUp(self) -> None:
         super().setUp()
-        stub = self.dir / "qemu-stub"
-        stub.write_text("#!/bin/sh\nexit 0\n")
-        stub.chmod(0o755)
+        stub = write_qemu_stub(self.dir)
         self.img = self.dir / "img.bin"
         self.img.write_bytes(b"\x00" * 16)
         self.overlay = self.dir / "overlay.bin"

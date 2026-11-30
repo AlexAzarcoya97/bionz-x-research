@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cp_qemu_stub import write_qemu_stub
 from tools.research import a6700_cp_run as cp
 
 MACHINE = Path(__file__).resolve().parents[1] / "emulators/qemu-a6700/hw/arm/sony-a6700-cp.c"
@@ -225,9 +226,7 @@ class SummaryFieldTests(unittest.TestCase):
         import contextlib
         import io
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             run = Path(d) / "run"

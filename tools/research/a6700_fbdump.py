@@ -376,10 +376,14 @@ def pmemsave_command(pa: int, size: int, raw_path: Path) -> str:
     if " " in str(raw_path):
         raise ValueError(f"HMP splits on whitespace; path must not contain "
                          f"spaces: {raw_path}")
-    if "/" in str(raw_path):
+    # Check the separator in both spellings: ``str()`` uses backslashes on
+    # Windows, where ``Path("/Users/x/osd.raw")`` is also not absolute (it has
+    # no drive).  ``as_posix()`` keeps the leading ``/`` on both platforms.
+    posix = raw_path.as_posix()
+    if "/" in str(raw_path) or "/" in posix or posix != raw_path.name:
         raise ValueError(f"HMP reads a '/' in the pmemsave file argument as "
                          f"division; pass a bare file name, not {raw_path}")
-    return f"pmemsave {RAM_BASE + pa:#x} {size} {raw_path.as_posix()}"
+    return f"pmemsave {RAM_BASE + pa:#x} {size} {raw_path.name}"
 
 
 # Region names become file names (<name>.raw) and HMP file arguments.

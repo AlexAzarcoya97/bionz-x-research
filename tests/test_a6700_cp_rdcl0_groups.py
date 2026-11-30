@@ -20,6 +20,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cp_qemu_stub import write_qemu_stub
+
 from tools.research import a6700_cp_run as cp
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,9 +86,7 @@ class RdcL0SummaryTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         d = Path(tmp.name)
-        stub = d / "qemu-stub"
-        stub.write_text("#!/bin/sh\nexit 0\n")
-        stub.chmod(0o755)
+        stub = write_qemu_stub(d)
         img = d / "img.bin"
         img.write_bytes(b"\x00" * 16)
         run = d / "run"

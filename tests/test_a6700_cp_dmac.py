@@ -15,6 +15,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cp_qemu_stub import write_qemu_stub
 from tools.research import a6700_cp_dmac as dmac
 from tools.research import a6700_cp_run as cp
 
@@ -508,9 +509,7 @@ class RunnerOptionTests(unittest.TestCase):
         # run() records the switch in summary.json; a stub QEMU binary is
         # enough because the field is written by run() itself.
         with tempfile.TemporaryDirectory() as d:
-            stub = Path(d) / "qemu-stub"
-            stub.write_text("#!/bin/sh\nexit 0\n")
-            stub.chmod(0o755)
+            stub = write_qemu_stub(Path(d))
             img = Path(d) / "img.bin"
             img.write_bytes(b"\x00" * 16)
             run = Path(d) / "run"
