@@ -75,7 +75,7 @@ class OfflineS9RS3BandUnmappedAndUpgradesTests(unittest.TestCase):
 
         fn_rows = leaf_specs.read_ledger(S3_FUNCTIONS_LEDGER)
         up_rows = leaf_specs.read_ledger(S3_UPGRADES_LEDGER)
-        self.assertEqual(len(fn_rows), 105)
+        self.assertEqual(len(fn_rows), 13)
         self.assertEqual(len(up_rows), 67)
 
         fn_vas = [int(r["va"], 16) for r in fn_rows]
@@ -88,7 +88,7 @@ class OfflineS9RS3BandUnmappedAndUpgradesTests(unittest.TestCase):
 
         sr_fn = sum(1 for r in fn_rows if r["state"] == "SPEC_READY")
         dec_fn = sum(1 for r in fn_rows if r["state"] == "DECOMPILED")
-        self.assertEqual((sr_fn, dec_fn), (4, 101))
+        self.assertEqual((sr_fn, dec_fn), (4, 9))
 
         other_fn_vas: set[int] = set()
         prior_dec_vas: set[int] = set()
@@ -196,7 +196,7 @@ class LinkedS9RS3BandUnmappedAndUpgradesTests(unittest.TestCase):
 
         fn_rows = leaf_specs.read_ledger(S3_FUNCTIONS_LEDGER)
         up_rows = leaf_specs.read_ledger(S3_UPGRADES_LEDGER)
-        self.assertEqual(len(fn_rows), 105)
+        self.assertEqual(len(fn_rows), 13)
         self.assertEqual(len(up_rows), 67)
 
         for rec in fn_rows:

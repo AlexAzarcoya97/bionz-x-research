@@ -182,6 +182,7 @@ class TestDfeoutTrackedMap(unittest.TestCase):
             target = td_path / "shards" / "O2B_formatter_output_mwrap.json"
             data = json.loads(target.read_text(encoding="utf-8"))
             data["contracts"][0]["state"] = "SPEC_READY"
+            data["contracts"][0]["evidence"] = []
             target.write_text(json.dumps(data), encoding="utf-8")
             with self.assertRaises(dashboard.DashboardError):
                 dashboard.compute_summary(td_path)

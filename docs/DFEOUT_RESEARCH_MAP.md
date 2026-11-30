@@ -48,23 +48,40 @@ the 29 target pages, with width, direction and the stored constant. It also reco
 target-page constant that only reaches a callee argument or an object field (`base`).
 These sites are **static candidates (LOCATED leads)**, not runtime proof.
 
+**Object-base origins (Phase 1, `tools/research/dfeout_objbase.py`).** Two more origins
+cover registers the literal scan cannot see:
+
+- `objbase-replay`: each class declared in `dfeout_objbase.CLASSES` (now `Ofmt_OutSgc`
+  and `Ofmt_Mwrap`, see [E8100](evidence/8100-dfeout-o2b-outsgc-mwrap-object-base-census.md))
+  is constructed with its original constructor, and its declared methods run on the
+  original bytes in Unicorn. Accesses to target pages are recorded per method. Each
+  method runs with MMIO reading all zeros and all ones, and a written value is kept only
+  if both runs agree. The logger, the `liro.ko` lock/unlock stubs and the Mwrap
+  pre-check are intercepted; the build report lists every interception and every call
+  that did not return.
+- `objbase-script`: terminated `(address, value)` scripts that a `.data` word points at
+  and that touch a page owned by a declared class become `write` sites of the player
+  `0x63789740`. Referenced scripts on other target pages are only counted
+  (`objbase.script_leads` in `dfeout_index_report.json`). Today these are 48 on
+  `0xFC0A1000` (DrvSGC) and 3 on `0xFC099000`; nothing yet shows which code plays them.
+
 ## 3. Measured Phase 0 profile
 
 | Metric | Weight | Denominator | Notes |
 | --- | ---: | ---: | --- |
 | Research contracts | 20% | **21** | The questions the project must answer (`dfeout_domains.CONTRACTS`) |
 | Target MMIO pages | 10% | **29** | DfeTop, VIC, mailbox, SRAM, DrvSGC, SyncSeq, P2S, SLVS-EC, Ifmt, DFE setters, Ofmt, Mwrap, TrsSgc, RdcW0/AIF, IIF/MIF |
-| Register sites | 30% | **319** | Distinct addresses with a literal-resolved read/write (357 reads, 127 writes) |
-| Accessor functions | 25% | **43** | Scan derefs + base holders, unioned with avcam E4000 MMIO refs |
+| Register sites | 30% | **371** | Distinct addresses read or written: 319 literal-resolved (357 reads, 127 writes) plus 52 object-base (50 `O2B`, 2 `O1A`) |
+| Accessor functions | 25% | **56** | Scan derefs + base holders, unioned with avcam E4000 MMIO refs (43), plus 13 object-base methods and the script player |
 | DFE-path strings | 15% | **477** | Keyword-matched strings (address + keyword only in shards) |
 
 | Domain | Contracts | Pages | Registers | Functions | Strings |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `O1A` DfeTop IRQ router, mailbox & status bits | 3 | 5 | 42 | 6 | 157 |
+| `O1A` DfeTop IRQ router, mailbox & status bits | 3 | 5 | 44 | 6 | 157 |
 | `O1B` Sensor timing: DrvSGC, SyncSeq & P2S | 3 | 5 | 24 | 4 | 39 |
 | `O1C` Receiver: SLVS-EC & Ifmt framing | 2 | 2 | 73 | 4 | 78 |
 | `O2A` Formatter core & Ofmt_OfSgc | 2 | 6 | 168 | 5 | 23 |
-| `O2B` Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 3 | 2 | **0** | 3 | 13 |
+| `O2B` Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 3 | 2 | 50 | 16 | 13 |
 | `O2C` RdcW0 & AIF RAW DMA writers | 3 | 5 | **0** | 5 | 97 |
 | `O2D` IIF/MIF handoff into the ISP | 2 | 4 | 12 | 16 | 10 |
 | `O2E` Stock preview arming sequence | 3 | 0 | 0 | 0 | 60 |
@@ -123,6 +140,16 @@ separate from this register-accessor census and is not changed here.
    re-run the scan with `this->field` seeded. Expected result: the Mwrap/OutSgc/RdcW0
    register sites, which become the denominators for `mwrap-enable-sequence`,
    `outsgc-routing` and `rdcw0-arm-sequence`.
+   - **O2B done for `Ofmt_OutSgc` and `Ofmt_Mwrap` ([E8100](evidence/8100-dfeout-o2b-outsgc-mwrap-object-base-census.md)).**
+     Both keep the base at `this+4`. Replays of every vtable method give the register
+     contract. Mwrap start writes DfeTop `0xFC0A0200 = 1 << (4 + id)` and then `+0x00`
+     (sub 0) or `+0x04` (sub 1). Stop `0x63785ddc` writes `+0x00 = 0`, polls the status
+     bit and clears `0xFC0A0204` only when the per-instance start count reaches 0.
+     Per-mode configuration comes from twelve 25-write register scripts played by
+     `0x63789740` (five match ZV-E10 movie scripts). The indexer now emits these sites
+     (object-base origins in §2): `O2B` has 50 registers and 16 functions, `O1A` gains
+     `0xFC0A0200`/`0xFC0A0204`. `TrsSgc` (`0x63787264`) and O2C are still open. The 51
+     referenced DrvSGC/sync scripts are an `O1B` lead (`drvsgc-window-per-mode`).
 2. **Status bits (`formatter-bof-semantics`, `dfetop-isr-source-map`).** Decode the
    17-code DFE top ISR `0x6377dc08` and the dumpers `0x63951742`/`0x63951bf6`. For each
    bit, record where it is read and which source it clears, and which strings name it

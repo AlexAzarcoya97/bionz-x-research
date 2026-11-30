@@ -7,6 +7,10 @@ addresses, counts, matched keywords and evidence lists only. They contain no fir
 bytes and no string text.
 
 - **Plan and per-area work:** [docs/DFEOUT_RESEARCH_MAP.md](../DFEOUT_RESEARCH_MAP.md)
+- **Register origins:** the literal scan (`dfeout_scan`) plus object-base replays and
+  register scripts (`dfeout_objbase`, see the research map §2). Each accessor function
+  lists its origins (`scan-deref`, `scan-base`, `avcam-mmio-ref`, `objbase-replay`,
+  `objbase-script`).
 - **Rebuild (keeps existing states/evidence):**
   `python -m tools.research.dfeout_indexer build <av-cam.bin> --avcam-db artifacts/analysis/avcam-map/avcam_map.sqlite --out artifacts/analysis/dfeout-map --map-out docs/dfeout-map`
 - **Validate locally:** `python -m tools.research.dfeout_dashboard --check --out docs/dfeout-map`
