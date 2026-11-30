@@ -1255,6 +1255,34 @@ void main() {
     expect(mods.scans, 2);
   });
 
+  testWidgets('A camera picked in the Mods tab becomes the app\'s camera',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      BionzLookLabApp(
+        bridge: _FakeSyncBridge(),
+        modsBridge: FakeModsBridge.noCamera(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Mods'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('modsCameraChip')));
+    await tester.pumpAndSettle();
+    final pick = find.byKey(const ValueKey('modsChoice-ILCE-6400A'));
+    await tester.ensureVisible(pick);
+    await tester.pumpAndSettle();
+    await tester.tap(pick);
+    await tester.pumpAndSettle();
+    expect(find.text('Not yet for your A6400A'), findsOneWidget);
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('ILCE-6400A'), findsOneWidget);
+    // Back on Mods: still the camera picked.
+    await tester.tap(find.byTooltip('Mods'));
+    await tester.pumpAndSettle();
+    expect(find.text('Not yet for your A6400A'), findsOneWidget);
+  });
+
   testWidgets('The read-only USB scan lives in the Mods tab, not in Settings',
       (WidgetTester tester) async {
     const channel = MethodChannel('com.bionz.looklab/mods');
