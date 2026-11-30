@@ -501,7 +501,7 @@ Predicted receipt lines through ST4 (for the next run, observer-free, `-monitor 
 ## 13. Exact commands
 
 ```
-cd /Users/simon/Fastdev/bionz-x-research
+cd "$(git rev-parse --show-toplevel)"   # run every command below from the repository root
 PY=$HOME/qemu-a6700-build/venv/bin/python
 OBJ=/opt/homebrew/opt/llvm/bin/llvm-objdump
 A=artifacts/a6700-boot/analysis

@@ -34,7 +34,7 @@ value); **[U]** unknown.
    clear, and the frame loop still stops at the RPC freeze E9216/E9249 describe.
 6. **[O] `a6700_fbdump capture` cannot take an absolute path:** HMP parses
    `pmemsave`'s size as a C expression, so a `/` in the file argument is read as
-   division (`invalid char 'U' in expression` for `/Users/...`). The cross-check run
+   division (`invalid char 'U' in expression` for an absolute path). The cross-check run
    therefore exists and was started with the run's `fb/` directory as QEMU's cwd so
    the file argument is `tapcross.raw` (no `/`). Reproduced without a boot
    (section 6.2). `screendump` is unaffected (its file argument is a plain string).
@@ -177,7 +177,8 @@ E9253 recorded.
 ## 3. Commands
 
 ```sh
-cd /Users/simon/Fastdev/bionz-x-research
+cd "$(git rev-parse --show-toplevel)"   # run every command below from the repository root
+REPO=$PWD
 
 # build (one shell invocation, serialized on the build lock)
 LOCK=$HOME/qemu-a6700-build/.build-lock; while ! mkdir "$LOCK" 2>/dev/null; do sleep 10; done; \
@@ -219,16 +220,16 @@ $HOME/qemu-a6700-build/venv/bin/python -m tools.research.a6700_run "$RUN" --mach
 # run 1-fb (cross-check twin): the same boot started with QEMU's cwd = $RUN/fb so the
 # HMP pmemsave file argument has no '/' (see section 6.2)
 cd artifacts/a6700-boot/analysis/run-cp-scanout1-fb/fb && \
-PYTHONPATH=/Users/simon/Fastdev/bionz-x-research \
-A6700_EMMC=/Users/simon/Fastdev/bionz-x-research/artifacts/a6700-boot/emmc-full-live2.img \
-QBIN=/Users/simon/Fastdev/bionz-x-research/artifacts/a6700-boot/qemu-snapshots/qemu-system-aarch64-917466c8 \
+PYTHONPATH=$REPO \
+A6700_EMMC=$REPO/artifacts/a6700-boot/emmc-full-live2.img \
+QBIN=$REPO/artifacts/a6700-boot/qemu-snapshots/qemu-system-aarch64-917466c8 \
 $HOME/qemu-a6700-build/venv/bin/python -m tools.research.a6700_run \
-  /Users/simon/Fastdev/bionz-x-research/artifacts/a6700-boot/analysis/run-cp-scanout1-fb \
+  $REPO/artifacts/a6700-boot/analysis/run-cp-scanout1-fb \
   --machine-opts "<same options>" --timeout 100 --snapshot-at 22 --keep-big-logs
 
 # same-run stage-0 cross-check (read-only pmemsave over the live HMP socket)
 cd artifacts/a6700-boot/analysis/run-cp-scanout1-fb/fb
-PYTHONPATH=/Users/simon/Fastdev/bionz-x-research $HOME/qemu-a6700-build/venv/bin/python \
+PYTHONPATH=$REPO $HOME/qemu-a6700-build/venv/bin/python \
   -m tools.research.a6700_fbdump capture ../hmp.sock --out-dir . --pa 0x38fb4100 \
   --format rgba4444 --width 640 --height 480 --name tapcross --uart-log ../uart0.log
 

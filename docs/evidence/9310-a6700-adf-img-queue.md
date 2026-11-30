@@ -462,7 +462,7 @@ observations of these boots, not contracts.
 * **Ghidra.** Read-only direct per-port HTTP on `:8090` and `:8089`, with an
   explicit `program=` on every query; no write, rename, analysis, save or MCP
   bridge call. The `:8090` project was opened with
-  `POST /open_project {"path": "/Users/simon/ghidra-projects/a6700-appfw-full.gpr"}`
+  `POST /open_project {"path": "$HOME/ghidra-projects/a6700-appfw-full.gpr"}`
   and `/appFw.so` opened with `POST /open_program` early in the round.
 * **No `stop.json`.** The runner does not write one when an external watcher
   ends QEMU (it saw `exit 0`); `watch.log` plus `summary.txt` are the stop
