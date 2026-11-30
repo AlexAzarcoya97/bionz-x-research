@@ -244,6 +244,7 @@ records = [
   "E6010",
   "E6011",
   "E6012",
+  "E6013",
   "E0761",
   "E0763",
   "E0762",
@@ -5975,3 +5976,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, S9R tag INT_ERROR was promoted LOCATED -> DECOMPILED: a raw even-halfword Thumb census over [0x635c6000,0x63de2000) finds 653 LDR/LDR.W + ADD(PC) sites over all 3 indexed INT_ERROR strings in 283 functions (0x635c7c70..0x636e4b70; sites 0x635c7caa..0x636e4bce). Per string: 0x63ede9ec '[SDF][INT_ERROR] ' 651 sites, 0x63ee16dd '[SDF][INT_ERROR] [CCNR TimeOut] SetPblAifIibNum' 1 site (0x636c77e4/0x636c77e6 -> pool 0x636c78e0=0x00819ef3, function 0x636c774c, b 0x636c78c0), 0x63ee1731 '[SDF][INT_ERROR] [CCNR TimeOut] twai_flg' 1 site (0x636c78bc/0x636c78be -> pool 0x636c7900=0x00819e6f, function 0x636c774c, bl 0x63c26e94). Every accepted site's pool word plus the same-register ADD.addr+4 reproduces the string VA (0 rejected). Next direct branch after the ADD: 584 to the variadic no-op sink 0x63c26e94 (582 bl + 2 b.w) and 69 in-function B to a shared tail that reaches 0x63c26e94 one hop later; none leaves its function. The index string_ref records only 189 rows, all on 0x63ede9ec (464 census-only sites) and 0 rows for the two CCNR strings, which the census proves are referenced. Heaviest consumers: 0x636c8c98 (21), 0x636d4c14 (20), 0x636cf748/0x636d4178 (18 each), 0x636cef34 (15). This corrects the earlier 90d515cf note that placed the tag string at 0x63ec7486, reported 189 sites, called the CCNR strings unreferenced, and cited the old stub 0x63c154f4. Four workers and four independent verifiers re-derived all 653 sites with 0 invented, 0 omitted and 0 mismatches."
 evidence = ["E3013", "E1921", "E3007", "E3008"]
+[[claim]]
+id = "C6013"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary and 7-binary DmmConfig.bin-linked Unicorn execution (stub_hits == []) promotes all 6 pure Slot-4 VA-band (0x63aa0000..0x63c40000) Shard 9R tags (APL across all 5 consumers 0x63afb240..0x63afb858 with 7 live DmmConfig.bin handles 0x0403..0x040b, CompFace constructed via 0x63b053b8/0x63b05264/0x63b04e84 across steps 1..4 expiry & reset, DRT constructed via 0x63b14d1c across 0x63b14e5c/0x63b14f14/0x63b14ea0/0x63da9092, KickPrc 0x63b1dd80 across all 3 bit-3/p_dist_data branches, KickFOPD across 0x63b37fc0 and pre-push 0x63b384ec, and job_SB_ConvZpdHiResFrame 0x63bb94a4 across ERR_SETINFO and valid ZPD continuation) from DECOMPILED to SPEC_READY, while two-pass .bss-singleton discovery, width-exact 1/2/4-byte mutations, and frontier-guided concolic branch flipping upgrade 237 cold-verified DECOMPILED functions in 0x63aa0000..0x63c40000 (strictly disjoint from PR #843) to SPEC_READY in docs/avcam-map/s4-band-upgrades-2.jsonl (decompiled: 18,020 -> 17,783, spec_ready: 34,526 -> 34,763)."
+evidence = ["E6013", "E6012", "E6010", "E5007", "E7034"]
+
+
