@@ -1,0 +1,704 @@
+{
+  "schema": "dfeout-shard-v1",
+  "domain": "O1B",
+  "phase": 1,
+  "milestone": "O1",
+  "title": "Sensor timing: DrvSGC, SyncSeq & P2S",
+  "description": "DrvSGC0/1 timing generator and NLR LUT, SYSV-qualified SyncSeq frame sequencer, P2S sensor serial channels; frame boundaries and link-window timing.",
+  "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+  "contracts": [
+    {
+      "id": "drvsgc-window-per-mode",
+      "description": "DrvSGC0 H/V window, NLR LUT and trig_mode per drive mode (movie, still, HFR) from .rodata tables",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "id": "p2s-sensor-mode-commands",
+      "description": "P2S channel command bursts that put the sensor into each readout mode before the formatter starts",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "id": "syncseq-frame-boundary",
+      "description": "SyncSeq interval/ext-trig values that define a frame boundary for the formatter, per drive mode",
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ],
+  "pages": [
+    {
+      "page": "0xfc080000",
+      "block": "SyncSeq SYSV-qualified frame sequencer",
+      "prior_evidence": [
+        "E0757:dfe",
+        "E4006"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "page": "0xfc088000",
+      "block": "P2S unit 0",
+      "prior_evidence": [
+        "doc:external-a6000-emulator/README.md"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "page": "0xfc089000",
+      "block": "P2S unit 1",
+      "prior_evidence": [
+        "doc:external-a6000-emulator/README.md"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "page": "0xfc099000",
+      "block": "Secondary sync generator (+0x100 start bit)",
+      "prior_evidence": [
+        "doc:external-a6000-emulator/README.md"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "page": "0xfc0a1000",
+      "block": "DrvSGC0/1 timing generator + NLR LUT",
+      "prior_evidence": [
+        "E0757:dfe"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ],
+  "registers": [
+    {
+      "address": "0xfc080014",
+      "offset": "0x014",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080024",
+      "offset": "0x024",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080028",
+      "offset": "0x028",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080040",
+      "offset": "0x040",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080058",
+      "offset": "0x058",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc08006c",
+      "offset": "0x06c",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080070",
+      "offset": "0x070",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080084",
+      "offset": "0x084",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080088",
+      "offset": "0x088",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc08009c",
+      "offset": "0x09c",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc0800b8",
+      "offset": "0x0b8",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc0800c8",
+      "offset": "0x0c8",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc0800d8",
+      "offset": "0x0d8",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc0800e8",
+      "offset": "0x0e8",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc0800f4",
+      "offset": "0x0f4",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc0800f8",
+      "offset": "0x0f8",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc0800fc",
+      "offset": "0x0fc",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080100",
+      "offset": "0x100",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080104",
+      "offset": "0x104",
+      "reads": 1,
+      "writes": 1,
+      "functions": 2,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080108",
+      "offset": "0x108",
+      "reads": 2,
+      "writes": 1,
+      "functions": 2,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc08010c",
+      "offset": "0x10c",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080110",
+      "offset": "0x110",
+      "reads": 1,
+      "writes": 1,
+      "functions": 2,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc080114",
+      "offset": "0x114",
+      "reads": 2,
+      "writes": 1,
+      "functions": 2,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "address": "0xfc099a14",
+      "offset": "0xa14",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ],
+  "functions": [
+    {
+      "va": "0x63786fd0",
+      "size": 312,
+      "origins": [
+        "scan-deref",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc080000"
+      ],
+      "reads": 2,
+      "writes": 21,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63788f0c",
+      "size": 2040,
+      "origins": [
+        "scan-deref",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc099000"
+      ],
+      "reads": 0,
+      "writes": 1,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x639a79c8",
+      "size": 444,
+      "origins": [
+        "scan-deref",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc080000"
+      ],
+      "reads": 6,
+      "writes": 0,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x639ad6a8",
+      "size": 32,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc099000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ],
+  "strings": [
+    {
+      "va": "0x63ee9135",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x63756cb8"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ee9a3c",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x6375bcc8"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ee9a6e",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x6375c0a8"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63eeb303",
+      "keyword": "sgc1",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef1bea",
+      "keyword": "drvsgc",
+      "referencing_functions": [
+        "0x6377d918"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef2814",
+      "keyword": "drvsgc",
+      "referencing_functions": [
+        "0x6377ea0a"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef2cb7",
+      "keyword": "drvsgc",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef2dd2",
+      "keyword": "frame is not started",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef3414",
+      "keyword": "frame is not started",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef353e",
+      "keyword": "frame is not started",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef368d",
+      "keyword": "frame is not started",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef3fa1",
+      "keyword": "frame is not started",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef44a3",
+      "keyword": "drvsgc",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef59ef",
+      "keyword": "p2s",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef5a98",
+      "keyword": "p2s",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef5aff",
+      "keyword": "p2s_",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef5b35",
+      "keyword": "p2s_",
+      "referencing_functions": [
+        "0x6378b378"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef5be8",
+      "keyword": "p2s",
+      "referencing_functions": [
+        "0x6378b3f4"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef7662",
+      "keyword": "p2s",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f060fa",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x638a746e"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f0612b",
+      "keyword": "drvsgc",
+      "referencing_functions": [
+        "0x638a77b0"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f0614b",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x638a77b0"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f061c1",
+      "keyword": "drvsgc",
+      "referencing_functions": [
+        "0x638a7908"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f061e0",
+      "keyword": "sgc1",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f06292",
+      "keyword": "drvsgc",
+      "referencing_functions": [
+        "0x638a8340"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f06974",
+      "keyword": "syncseq",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f0b991",
+      "keyword": "sgc1",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f0b9e8",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x638ca008"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f0bd9c",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x638cae38"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f0bfdd",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x638cc828"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f0e1a6",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x638d9964"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f0eb10",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x638dbfa0"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f0eb76",
+      "keyword": "sgc1",
+      "referencing_functions": [
+        "0x638dbfa0"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f11a9d",
+      "keyword": "sgc1",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f16ea3",
+      "keyword": "sgc1",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f3d5a3",
+      "keyword": "syncseq",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f3d763",
+      "keyword": "syncseq",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f65700",
+      "keyword": "syncseq",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63f657b3",
+      "keyword": "syncseq",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ]
+}

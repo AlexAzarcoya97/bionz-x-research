@@ -1,0 +1,211 @@
+{
+  "schema": "dfeout-shard-v1",
+  "domain": "O2B",
+  "phase": 2,
+  "milestone": "O2",
+  "title": "Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc",
+  "description": "Ofmt_OutSgc and Ofmt_Mwrap (0xFC0A7000) output routing, TrsSgc (0xFC00A000); the stock Mwrap enable order and its counters.",
+  "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
+  "contracts": [
+    {
+      "id": "mwrap-counter-semantics",
+      "description": "Mwrap status/counter registers: what advances them and what 'active' means",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "id": "mwrap-enable-sequence",
+      "description": "Stock Ofmt_Mwrap enable: ordered register writes and values, relative to RdcW0 arming",
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "id": "outsgc-routing",
+      "description": "Ofmt_OutSgc output routing selector: Mwrap vs RdcW0 vs AIF destinations",
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ],
+  "pages": [
+    {
+      "page": "0xfc00a000",
+      "block": "TrsSgc",
+      "prior_evidence": [
+        "E4003",
+        "E4006"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "page": "0xfc0a7000",
+      "block": "Ofmt_OutSgc + Ofmt_Mwrap",
+      "prior_evidence": [
+        "E4003",
+        "E4006"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ],
+  "registers": [],
+  "functions": [
+    {
+      "va": "0x63780ac0",
+      "size": 64,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 2,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63785d98",
+      "size": 68,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc0a7000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 2,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63787264",
+      "size": 82,
+      "origins": [
+        "scan-base",
+        "avcam-mmio-ref"
+      ],
+      "pages": [
+        "0xfc00a000"
+      ],
+      "reads": 0,
+      "writes": 0,
+      "bases": 1,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ],
+  "strings": [
+    {
+      "va": "0x63ef28ad",
+      "keyword": "trssgc",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef2ad1",
+      "keyword": "trssgc",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef2d55",
+      "keyword": "outsgc",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef4061",
+      "keyword": "mwrap",
+      "referencing_functions": [
+        "0x63785bd8"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef40bf",
+      "keyword": "mwrap",
+      "referencing_functions": [
+        "0x63785ddc"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef40f3",
+      "keyword": "mwrap",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef42bd",
+      "keyword": "trssgc",
+      "referencing_functions": [
+        "0x637871da"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef42e5",
+      "keyword": "trssgc",
+      "referencing_functions": [
+        "0x637872b6"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef430a",
+      "keyword": "trssgc",
+      "referencing_functions": [
+        "0x637872b6"
+      ],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef4325",
+      "keyword": "trssgc",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef44bc",
+      "keyword": "outsgc",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef4be3",
+      "keyword": "mwrap",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    },
+    {
+      "va": "0x63ef4cca",
+      "keyword": "trssgc",
+      "referencing_functions": [],
+      "state": "UNMAPPED",
+      "evidence": []
+    }
+  ]
+}
