@@ -83,8 +83,8 @@
 #define SYS_poll        168
 #define SYS_mmap2       192
 #define SYS_clock_gettime 263
-#define SYS_syslog      103
 #define SYS_prctl       172
+#define SYS_syslog      103
 #define SYS_socket      281
 #define SYS_bind        282
 #define SYS_listen      284
@@ -133,6 +133,18 @@ struct timespec_ {
     int32_t tv_nsec;
 };
 
+#ifdef WS_ADAPTER_SHIM
+/* Host shim build (mods/wifisync/test_adapter_shim*.c): every raw syscall,
+ * the clone and the barriers go to the shim's emulator instead. */
+int  ws_shim_svc(int n, int a, int b, int c, int d, int e, int f);
+int  ws_shim_clone(void (*fn)(void), uint32_t stack_top);
+void ws_shim_dmb(void);
+static int sc3(int n, int a, int b, int c) { return ws_shim_svc(n, a, b, c, 0, 0, 0); }
+static int sc4(int n, int a, int b, int c, int d) { return ws_shim_svc(n, a, b, c, d, 0, 0); }
+static int sc6(int n, int a, int b, int c, int d, int e, int f) { return ws_shim_svc(n, a, b, c, d, e, f); }
+#define WS_DMB() ws_shim_dmb()
+#else
+#define WS_DMB() __asm__ volatile("dmb" ::: "memory")
 static inline int sc3(int n, int a, int b, int c) {
     register int r0 __asm__("r0") = a, r1 __asm__("r1") = b, r2 __asm__("r2") = c;
     register int r7 __asm__("r7") = n;
@@ -155,6 +167,7 @@ static inline int sc6(int n, int a, int b, int c, int d, int e, int f) {
                      : "memory");
     return r0;
 }
+#endif
 
 static int ml_open(const char *path, int flags) { return sc3(SYS_open, (int)path, flags, 0); }
 static int ml_read(int fd, void *buf, uint32_t n) { return sc3(SYS_read, fd, (int)buf, (int)n); }
@@ -215,13 +228,13 @@ static uint32_t file_len(const char *path) {
 }
 
 /* /tmp_bt is a 1 MiB tmpfs shared with Sony: the logs the AP writes there
- * (ap.sh's ap.log, wpa_supplicant's wpa.log) are emptied once past 64 KiB.
+ * (ap.sh's ap.log, wpa_supplicant's wpa.log) are emptied once past 32 KiB.
  * Their writers append (O_APPEND), so they go on at the new end. No fork. */
 #ifndef WS_AP_LOG_MAX                      /* the host shim's files are small */
-#define WS_AP_LOG_MAX 65536u
+#define WS_AP_LOG_MAX 32768u
 #endif
 static void ap_log_cap(const char *path) {
-    static const char note[] = "[wifisync] log emptied at 64 KiB\n";
+    static const char note[] = "[wifisync] log emptied at 32 KiB\n";
     if (file_len(path) > WS_AP_LOG_MAX) {
         int fd = ml_open(path, O_WR_TRUNC);
         if (fd >= 0) {
@@ -239,6 +252,9 @@ static void ap_logs_cap(void) {
 /* ---- thread creation ---------------------------------------------------- */
 
 static int ml_clone(void (*fn)(void), uint32_t stack_top) {
+#ifdef WS_ADAPTER_SHIM
+    return ws_shim_clone(fn, stack_top);
+#else
     register int r0 __asm__("r0") = CLONE_FLAGS;
     register int r1 __asm__("r1") = (int)stack_top;
     register int r2 __asm__("r2") = 0;
@@ -259,16 +275,21 @@ static int ml_clone(void (*fn)(void), uint32_t stack_top) {
         : "r"(r1), "r"(r2), "r"(r3), "r"(r4), "r"(r7)
         : "memory", "lr", "cc");
     return r0;
+#endif
 }
 
 /* ---- clock/log ---------------------------------------------------------- */
 
 static uint32_t clock_ms(int id, int *err) {
     struct timespec_ ts;
+#ifdef WS_ADAPTER_SHIM
+    int r0 = ws_shim_svc(SYS_clock_gettime, id, (int)&ts, 0, 0, 0, 0);
+#else
     register int r0 __asm__("r0") = id;
     register int r1 __asm__("r1") = (int)&ts;
     register int r7 __asm__("r7") = SYS_clock_gettime;
     __asm__ volatile("svc #0" : "+r"(r0) : "r"(r1), "r"(r7) : "memory");
+#endif
     if (err) *err = r0;
     if (r0 != 0) return 0;
     return (uint32_t)((uint32_t)ts.tv_sec * 1000u + (uint32_t)(ts.tv_nsec / 1000000));
@@ -365,10 +386,6 @@ struct ws_mod_state {
     uint32_t   stop_flag;
     uint32_t   worker_running;
     uint32_t   ready;
-    /* Set by ON once it may start. Mod Loader v2 zeroes this whole state at
-     * every ON (load_code), also under a worker that outlived the last OFF:
-     * that worker sees session 0 and ends at its next stop check. */
-    volatile uint32_t session;
     uint32_t   saved_ack;
     uint32_t   log_full_said;       /* "log_full" written to wifisync.log */
     uint32_t   saved_acks;          /* srv.acks when state was last saved */
@@ -388,6 +405,10 @@ struct ws_mod_state {
     volatile uint32_t susp_fd;      /* fd + 1 of im.elf's open /sys/power/state, 0 none */
     uint32_t   got_open_orig;       /* im.elf GOT words before our interposition */
     uint32_t   got_close_orig;
+    /* Set by ON once it may start. Mod Loader v2 zeroes this whole state at
+     * every ON (load_code), also under a worker that outlived the last OFF:
+     * that worker sees session 0 and ends at its next stop check. */
+    volatile uint32_t session;
 };
 
 #define WS_STATE ((struct ws_mod_state *)__smod_bss)
@@ -520,7 +541,10 @@ static int maps_rw_covers(uint32_t a, uint32_t len) {
     return found;
 }
 
-static uint32_t worker_stack_get(void) {
+/* Not inlined (as kmsg_sdio_fail_ms): ws_on() calls Sony's Fsys from its own
+ * frame on the camera's menu thread, and the 640 bytes of maps_rw_covers()'s
+ * buffers would sit under every one of those calls. */
+static __attribute__((noinline)) uint32_t worker_stack_get(void) {
     char b[16];
     uint32_t n = 0, a = 0, adv = 0;
     if (read_file(STACK_FILE, b, sizeof(b), &n) == 0) {
@@ -1017,6 +1041,20 @@ static void chip_check_kmsg(void) {
     chip_mark_dead(WS_DEAD_KMSG);
 }
 
+/* The AP was asked down and our driver is still loaded ("down" refused, cut
+ * or timed out, or an rmmod that failed), and from here nothing watches it:
+ * no suspend hook, no worker. A camera sleep then cuts the chip's power under
+ * the driver, and a daemon or a later "ap.sh up" that issues an ioctl to it
+ * blocks in D state, which makes the following suspend reboot the camera.
+ * Leave no daemon (SIGKILL by pidfile, no fork) and mark the chip: ON starts
+ * again only once the modules are gone. */
+static void guard_modules_left(void) {
+    if (!ap_owns_modules()) return;
+    kill_daemons_cb(0);
+    (void)write_file(AP_CHIP_DEAD_MARK, "1\n", 2u, 0);
+    platform_log("modules_left_loaded", WS_STATE->srv.ap_rc);
+}
+
 /* One dead-chip pass: SIGKILL the daemons; then the cold start if our
  * modules are already gone, else nothing until the camera restarts (rmmod
  * would block on the dead driver's lock). Returns 1 for the cold start. */
@@ -1093,7 +1131,7 @@ static int platform_set_power(void *ctx, uint32_t state) {
  * instead of sitting out a 20 s /events poll on a link that is gone. */
 static int platform_should_stop(void *ctx) {
     (void)ctx;
-    return (WS_STATE->stop_flag || !WS_STATE->session || WS_STATE->srv.suspending) ? 1 : 0;
+    return (WS_STATE->stop_flag || WS_STATE->srv.suspending || !WS_STATE->session) ? 1 : 0;
 }
 
 static int is_ascii_digit(char c) { return c >= '0' && c <= '9'; }
@@ -1144,8 +1182,6 @@ static int parse_dcf_media(const char *name, uint32_t *idx_out) {
     }
     return 1;
 }
-
-#define WS_ONCE(x) (*(__typeof__(x) volatile *)&(x))
 
 /* ---- card listings (Fsys_FindFirst/FindNext) -------------------------------
  * One walk at a time per thread, on that thread's stack: Fsys_FindFirst
@@ -1249,18 +1285,16 @@ static int discover_dcim_dir(ws_config *c, uint32_t *max_idx_out, uint32_t deadl
     return WS_WALK_DONE;
 }
 
-/* ---- folder mode: Fsys listing for ws_folder_plan() ---------------------- */
+/* ---- folder mode: Fsys listing for ws_folder_plan() ----------------------
+ * ctx: the deadline (uint32_t, absolute platform ms) of this ON's listing. */
 
 static int fsys_list_dir(void *ctx, const char *dir, void (*each)(void *arg, const char *name), void *arg) {
     char pat[WS_PATH_MAX + 4];
     int rc;
-    /* The walk of the card-listing fix: find buffer on this thread's stack,
-     * stops at OFF or at the deadline of this ON's listing (ctx); a cut walk
-     * is no listing. */
     dir_pattern(pat, sizeof(pat), dir);
     rc = fsys_walk(pat, WS_LIST_STEPS, *(const uint32_t *)ctx, each, arg);
     platform_log("folder_find_rc", (uint32_t)rc);
-    return (rc == WS_WALK_DONE) ? 0 : -1;
+    return rc;                  /* 0 listed, -1 not readable, 1 abandoned (nothing used) */
 }
 
 static int fsys_newest_folder(void *ctx, char *out, uint32_t cap) {
@@ -1268,8 +1302,7 @@ static int fsys_newest_folder(void *ctx, char *out, uint32_t cap) {
     const char *pre = "A:/DCIM/";
     uint32_t i = 0, j = 0;
     best[0] = 0;
-    if (fsys_walk("A:/DCIM/*", 256u, *(const uint32_t *)ctx, newest_each, best) != WS_WALK_DONE)
-        return -1;
+    if (fsys_walk("A:/DCIM/*", 256u, *(const uint32_t *)ctx, newest_each, best) != WS_WALK_DONE) return -1;
     if (!best[0]) return -1;
     while (pre[i] && i + 1u < cap) { out[i] = pre[i]; i++; }
     while (best[j] && i + 1u < cap) out[i++] = best[j++];
@@ -1294,9 +1327,8 @@ static void plan_folder(void) {
     uint32_t files = 0;
     char configured[WS_PATH_MAX], msg[48];
     int plan;
-    uint32_t deadline;
+    uint32_t deadline = platform_now() + WS_LIST_BUDGET_MS;
     ws_memcpy(configured, WS_STATE->srv.cfg.dcim_dir, sizeof(configured));
-    deadline = platform_now() + WS_LIST_BUDGET_MS;   /* all the listing of this ON */
     dops.ctx = &deadline;
     dops.list = fsys_list_dir;
     dops.newest_folder = fsys_newest_folder;
@@ -1316,8 +1348,13 @@ static void plan_folder(void) {
     platform_log("folder_hi", WS_STATE->srv.present_hi);
 }
 
-
 static void maintenance(void) {
+    /* Once a stop is asked (OFF, a camera suspend until its wake is handled,
+     * a state the loader zeroed under this worker): no card scan, no folder
+     * lookup, no power tick. The scan's short windows (watch, resync,
+     * backfill) do not look at should_stop, and Fsys is left alone while the
+     * camera goes to sleep. */
+    if (platform_should_stop(0)) return;
     uint32_t now = platform_now();
     if (WS_STATE->srv.capture_count != WS_STATE->last_cap_seen) {
         WS_STATE->last_cap_seen = WS_STATE->srv.capture_count;
@@ -1424,9 +1461,7 @@ static int sock_wait(void *ctx, uint32_t timeout_ms) {
 
 static void sock_idle(void *ctx) { (void)ctx; maintenance(); }
 
-/* from_worker: the worker writes state.txt.w, the menu thread state.txt.m;
- * each is renamed over state.txt, so the file is whole or not written. */
-static void save_state(uint32_t ack, uint32_t acked_index, int from_worker) {
+static void save_state(uint32_t ack, uint32_t acked_index) {
     char line[64];
     uint32_t i = 0;
     char d[12];
@@ -1446,25 +1481,29 @@ static void save_state(uint32_t ack, uint32_t acked_index, int from_worker) {
     while (v) { d[n++] = (char)('0' + (v % 10u)); v /= 10u; }
     while (n) line[i++] = d[--n];
     line[i++] = '\n';
+    /* Each file is written whole or not at all: into a temporary of this
+     * thread's own (the worker and the menu thread can both save, after an
+     * OFF that gave up waiting for the worker), then renamed over it. */
     {
-        /* After an OFF that gave up waiting for the worker, both threads
-         * can save: each writes its own temporary and renames it. */
-        const char *tmp = from_worker ? "/tmp_bt/wifisync/state.txt.w" : "/tmp_bt/wifisync/state.txt.m";
-        if (write_file(tmp, line, i, 0) == 0)
-            (void)sc3(SYS_rename, (int)tmp, (int)"/tmp_bt/wifisync/state.txt", 0);
-    }
-    /* Delivered-stem record: header, the bitmap straight from the server, CRC. */
-    {
-        uint8_t hdr[8];
-        int fd = ml_open("/tmp_bt/wifisync/delivered.bin", O_WR_TRUNC);
-        if (fd >= 0) {
-            uint8_t crc[4];
-            ws_delivered_header(&WS_STATE->srv, hdr);
-            ws_delivered_trailer(&WS_STATE->srv, crc);
-            if (ml_write_all(fd, hdr, sizeof(hdr)) == 0 &&
-                ml_write_all(fd, WS_STATE->srv.delivered, WS_DELIVERED_BYTES) == 0)
-                (void)ml_write_all(fd, crc, sizeof(crc));
-            ml_close(fd);
+        int worker = sc3(224 /*SYS_gettid*/, 0, 0, 0) == (int)WS_STATE->worker_tid;
+        const char *st_tmp = worker ? "/tmp_bt/wifisync/state.txt.w" : "/tmp_bt/wifisync/state.txt.m";
+        const char *dl_tmp = worker ? "/tmp_bt/wifisync/delivered.bin.w" : "/tmp_bt/wifisync/delivered.bin.m";
+        if (write_file(st_tmp, line, i, 0) == 0)
+            (void)sc3(SYS_rename, (int)st_tmp, (int)"/tmp_bt/wifisync/state.txt", 0);
+        /* Delivered-stem record: header, the bitmap straight from the server, CRC. */
+        {
+            uint8_t hdr[8];
+            int fd = ml_open(dl_tmp, O_WR_TRUNC), ok = 0;
+            if (fd >= 0) {
+                uint8_t crc[4];
+                ws_delivered_header(&WS_STATE->srv, hdr);
+                ws_delivered_trailer(&WS_STATE->srv, crc);
+                ok = ml_write_all(fd, hdr, sizeof(hdr)) == 0 &&
+                     ml_write_all(fd, WS_STATE->srv.delivered, WS_DELIVERED_BYTES) == 0 &&
+                     ml_write_all(fd, crc, sizeof(crc)) == 0;
+                ml_close(fd);
+                if (ok) (void)sc3(SYS_rename, (int)dl_tmp, (int)"/tmp_bt/wifisync/delivered.bin", 0);
+            }
         }
     }
 }
@@ -1620,9 +1659,9 @@ static void suspend_hook_install(void) {
     WS_STATE->susp_fd = 0;
     WS_STATE->resumed = 0;
     *gc = hc;                               /* close first: it only acts once open has */
-    __asm__ volatile("dmb" ::: "memory");
+    WS_DMB();
     *go = ho;
-    __asm__ volatile("dmb" ::: "memory");
+    WS_DMB();
     {
         /* Read both words back. If another im.elf thread resolved `open` or
          * `close` for the first time in between, the dynamic linker wrote
@@ -1633,9 +1672,9 @@ static void suspend_hook_install(void) {
         platform_log("got_close", rc);
         if (ro != ho || rc != hc) {
             if (*go == ho) *go = WS_STATE->got_open_orig;
-            __asm__ volatile("dmb" ::: "memory");
+            WS_DMB();
             if (*gc == hc) *gc = WS_STATE->got_close_orig;
-            __asm__ volatile("dmb" ::: "memory");
+            WS_DMB();
             platform_log("suspend_hook_refused", 3);
             return;
         }
@@ -1648,9 +1687,9 @@ static void suspend_hook_remove(void) {
     volatile uint32_t *go = (volatile uint32_t *)IM_OPEN_GOT;
     volatile uint32_t *gc = (volatile uint32_t *)IM_CLOSE_GOT;
     if (*go == (uint32_t)im_open_hook && WS_STATE->got_open_orig) *go = WS_STATE->got_open_orig;
-    __asm__ volatile("dmb" ::: "memory");
+    WS_DMB();
     if (*gc == (uint32_t)im_close_hook && WS_STATE->got_close_orig) *gc = WS_STATE->got_close_orig;
-    __asm__ volatile("dmb" ::: "memory");
+    WS_DMB();
     WS_STATE->srv.suspend_hook = 0;
 }
 
@@ -1663,7 +1702,7 @@ static void presuspend(void) {
     int rc = 0;
     if (!WS_STATE->ready) return;
     WS_STATE->susp_gen++;                   /* first: the worker compares it after its wake pass */
-    __asm__ volatile("dmb" ::: "memory");
+    WS_DMB();
     WS_STATE->srv.suspending = 1;           /* the worker stops and starts nothing */
     WS_STATE->resumed = 0;                  /* a wake not handled yet is superseded by this suspend */
     platform_log("presuspend", WS_STATE->srv.presuspends + 1u);
@@ -1746,16 +1785,37 @@ static uint32_t worker_alive(void) {
     return 0;
 }
 
+/* Mod Loader v2 zeroes the whole state before ws_on(1) runs, also under a
+ * worker that outlived OFF: ON can refuse to start, not undo that. The old
+ * thread still calls through ws_server, and a zeroed fs or io pointer there
+ * is a jump to address 0 inside im.elf. Give back what it calls through. The
+ * session stays 0, so should_stop() is true and each of its loops ends at
+ * its next check. */
+static void old_worker_callbacks(void) {
+    ws_server *s = &WS_STATE->srv;
+    s->plat.should_stop = platform_should_stop;     /* first: its loops end */
+    s->plat.now_ms = platform_now_cb;
+    s->plat.log = platform_log_cb;
+    s->plat.yield = platform_yield;
+    s->io = WS_STATE->io;
+    s->io_cap = sizeof(WS_STATE->io);
+    s->fs.stat = wfs_stat;
+    s->fs.open = wfs_open;
+    s->fs.read = wfs_read;
+    s->fs.close = wfs_close;
+    (void)fsys_resolve();       /* wfs_* answer -1 until the Fsys entry points are back */
+}
+
 static void ws_worker(void) {
     /* The listener this thread was started with: it polls, accepts on and
      * closes this one, whatever WS_STATE->listen_fd holds later. */
     int lfd = WS_STATE->listen_fd;
-    uint32_t session = WS_STATE->session;
     uint32_t last_health_ms = 0, last_mono = platform_now(), last_wall = platform_sleep_clock_ms();
+    uint32_t session = WS_STATE->session;
     WS_STATE->worker_tid = (uint32_t)sc3(224 /*SYS_gettid*/, 0, 0, 0);
     WS_STATE->worker_running = 1;
     (void)sc3(SYS_prctl, 15 /*PR_SET_NAME*/, (int)"wifisync", 0);   /* this thread only */
-    worker_mark((uint32_t)sc3(224 /*SYS_gettid*/, 0, 0, 0));
+    worker_mark(WS_STATE->worker_tid);
     platform_log("worker_start", 0);
     {
         /* The worker is cloned from the camera's menu thread and inherits its
@@ -1795,7 +1855,7 @@ static void ws_worker(void) {
             uint32_t plan;
             if (WS_STATE->resumed == wake_gen) WS_STATE->resumed = 0;
             plan = ws_on_wake(&WS_STATE->srv, ap_owns_modules());
-            __asm__ volatile("dmb" ::: "memory");
+            WS_DMB();
             if (wake_gen && WS_STATE->susp_gen != wake_gen) {
                 /* im.elf began the next suspend before this wake was handled:
                  * its teardown owns the AP again (ws_on_wake cleared the flag). */
@@ -1876,9 +1936,9 @@ static void ws_worker(void) {
         maintenance();
         /* Per-file acks can record a photo without moving the watermark:
          * save on either change, here on the worker, never on the menu thread. */
-        if (!WS_STATE->stop_flag &&
+        if (!platform_should_stop(0) &&
             (WS_STATE->srv.q.ack != WS_STATE->saved_ack || WS_STATE->srv.acks != WS_STATE->saved_acks)) {
-            save_state(ws_seq_floor(&WS_STATE->srv), ws_saved_floor(&WS_STATE->srv), 1);
+            save_state(ws_saved_ack(&WS_STATE->srv), ws_saved_floor(&WS_STATE->srv));
             WS_STATE->saved_ack = WS_STATE->srv.q.ack;
             WS_STATE->saved_acks = WS_STATE->srv.acks;
         }
@@ -1886,8 +1946,11 @@ static void ws_worker(void) {
     platform_log("worker_stop", 0);
     if (lfd >= 0) ml_close(lfd);
     if (WS_STATE->listen_fd == lfd) WS_STATE->listen_fd = -1;
-    worker_mark(0);
     WS_STATE->worker_running = 0;
+    /* Last: ON is refused while this file names a live "wifisync" thread, so
+     * once it is gone this thread must not write to the state any more (a
+     * new ON may already have set it up again). */
+    worker_mark(0);
 }
 
 /* -------------------------------------------------------------- config */
@@ -1985,9 +2048,10 @@ static void write_effective_cfg(const ws_config *c) {
     cfg_append(out, &o, sizeof(out), "\nstandby=");
     cfg_append(out, &o, sizeof(out), c->standby_mode ? "deep" : "low");
     cfg_append(out, &o, sizeof(out), "\n");
-    /* Whole or not at all: ap.sh `up` (also run by the worker) may read it
-     * at any time, and a file caught empty makes it fall back to the
-     * published default passphrase. Written on the menu thread only. */
+    /* Whole or not at all: ap.sh `up` (run by the worker on a wake or a
+     * recovery) may read it at any time, and a file caught empty makes it
+     * fall back to the published default passphrase. Written on the menu
+     * thread only (ON, ws_cfg). */
     if (write_file("/tmp_bt/wifisync/wifisync.cfg.m", out, o, 0) == 0)
         (void)sc3(SYS_rename, (int)"/tmp_bt/wifisync/wifisync.cfg.m", (int)"/tmp_bt/wifisync/wifisync.cfg", 0);
 }
@@ -2047,6 +2111,17 @@ static int load_state(uint32_t *acked_index) {
     return (int)ack;
 }
 
+/* ON cannot go on after it bound the port: free it and leave no AP behind.
+ * Without a worker and the suspend hook nothing would watch an AP left up,
+ * and port 8765 left bound would refuse every later ON. */
+static void on_abort(void) {
+    ws_power_off(&WS_STATE->srv);          /* nothing to do when the AP never came up */
+    guard_modules_left();
+    WS_STATE->ready = 0;
+    ml_close(WS_STATE->listen_fd);
+    WS_STATE->listen_fd = -1;
+}
+
 __attribute__((used)) void ws_on(int on) {
     ws_config cfg;
     uint32_t standby_cfg;
@@ -2082,7 +2157,8 @@ __attribute__((used)) void ws_on(int on) {
                 if (left) platform_log("off_busy", left);
             }
             ws_power_off(&WS_STATE->srv);      /* AP down + WL_REG_ON low */
-            save_state(ws_seq_floor(&WS_STATE->srv), ws_saved_floor(&WS_STATE->srv), 0);
+            guard_modules_left();
+            save_state(ws_saved_ack(&WS_STATE->srv), ws_saved_floor(&WS_STATE->srv));
             {
                 ws_wlan_ops wo;
                 wlan_ops(&wo);
@@ -2105,10 +2181,19 @@ __attribute__((used)) void ws_on(int on) {
          * in a socket call or an Fsys read. It uses srv, the listener and the
          * worker stack: setting them up again under it crashes im.elf. Leave
          * everything as it is; the next ON press works once it has ended. */
-        platform_log("on_refused_worker", 0);
+        platform_log("on_refused_worker", WS_STATE->worker_tid);
         return;
     default:
         break;
+    }
+    {
+        /* The loader zeroed worker_running above: ask the file. */
+        uint32_t tid = worker_alive();
+        if (tid) {
+            old_worker_callbacks();
+            platform_log("on_refused_worker", tid);
+            return;
+        }
     }
     {
         /* A call of ours that outlived the last OFF (its group saved by
@@ -2142,15 +2227,10 @@ __attribute__((used)) void ws_on(int on) {
         }
         WS_STATE->kmsg_seen = kmsg_sdio_fail_ms();     /* older failures are not this ON's */
     }
-    {
-        /* On the camera the loader zeroed worker_running above: ask the file. */
-        uint32_t tid = worker_alive();
-        if (tid) {
-            platform_log("on_refused_worker", tid);
-            return;
-        }
-    }
-    WS_STATE->session = 1;                    /* no older worker: this ON may run */
+    /* No older worker: this ON may run. Its session is a number of its own,
+     * never 0: a worker of an earlier ON that the checks above could not see
+     * (its file unwritten or unreadable) must not take this state for its own. */
+    WS_STATE->session = platform_now() | 1u;
     if (fsys_resolve() != 0) {
         platform_log("on_refused_fsys", 0);
         return;
@@ -2261,16 +2341,14 @@ __attribute__((used)) void ws_on(int on) {
          * Sony's Wi-Fi holds the chip: `down` would stop its daemons. */
         if (ws_on_refused_needs_down(WS_STATE->srv.ap_rc)) (void)run_ap("down");
         (void)gpio_power_off_safe();
-        WS_STATE->ready = 0;
-        ml_close(WS_STATE->listen_fd);
-        WS_STATE->listen_fd = -1;
+        on_abort();
         return;
     }
     if (!WS_STATE->worker_stack) {
         WS_STATE->worker_stack = worker_stack_get();
         if (!WS_STATE->worker_stack) {
             platform_log("stack_mmap_failed", 0);
-            WS_STATE->ready = 0;
+            on_abort();
             return;
         }
     }
@@ -2280,7 +2358,7 @@ __attribute__((used)) void ws_on(int on) {
     if (ml_clone(ws_worker, WS_STATE->worker_stack + WS_STACK_SIZE - 8u) < 0) {
         platform_log("clone_failed", 0);
         WS_STATE->worker_running = 0;
-        WS_STATE->ready = 0;
+        on_abort();
         return;
     }
     suspend_hook_install();

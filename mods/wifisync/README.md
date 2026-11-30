@@ -41,6 +41,7 @@ separate workstream.
 | `test_wifisync_host.py` | Protocol matrix over TCP (discovery, Smart rule, resume, ack, events, burst). |
 | `test_wifisync_unicorn.py` | Runs the core on Cortex-A5 Thumb in Unicorn + strict `.mod` packaging checks. |
 | `test_checks_host.c`, `wifisync_checks.c` | 352 portable assertions shared by both runners; `test_checks_host.c` adds 8 host-only checks with real processes. |
+| `test_adapter_shim.c`, `test_adapter_shim_sys.c` | Host shim that executes `wifisync_mod.c` (built with `-DWS_ADAPTER_SHIM`: syscalls, clone and barriers go to an emulator): `run_ap` and its wrapper, the worker loop, `sock_send`, OFF, ON, `ap_health_bits`. Linux only. |
 | `fuzz_preview.c` | Fuzz harness for the `/preview` TIFF walker under AddressSanitizer; a tool, not run by the suite (build line in its header). |
 
 ## Build
@@ -100,6 +101,13 @@ unloads `bcmdhd` and drives WL_REG_ON low.
 | `/file/<seq>` | GET | Stream with `X-File-Size`, whole-file `X-CRC32`, `Accept-Ranges: bytes`; `Range: bytes=<start>[-<end>]` returns `206` (an end past the file means the rest of it, an end below the start makes the Range ignored, a start at or past the end gives `416`) |
 | `/ack/<seq>` | POST | Body `{"size":N,"crc32":"hex"}`; verifies and acknowledges that one file; the watermark `ack` in the answer moves over the run of acknowledged files from the bottom; idempotent. The size on the card is read again first: a file that changed since it was served (still being written) answers `409` `file_changed`, and the next `/file` sends the whole photo |
 | `/preview/<seq>` | GET | Embedded JPEG of a queued `.ARW` (`image/jpeg`, exact `Content-Length`, `X-Preview-Offset`); `404` for a `.JPG`, an unknown seq or no preview; `422` with an error code for a malformed file; read-only, the queue is not touched |
+
+Seq numbers keep increasing across OFF/ON: OFF saves the highest seq ever
+assigned (`ack=` in `/tmp_bt/wifisync/state.txt`) and the next ON numbers
+from there, so a seq a client saw in a manifest never names another photo
+(before, the photos listed but not acked got their seqs again, possibly on
+other files). A saved seq above 2^31 - 1 is taken as corrupt and numbering
+restarts (the queue loops would never end at 4294967295).
 
 ### Transfer timing
 
@@ -417,6 +425,11 @@ wsl.exe --exec bash -lc "cd '/mnt/c/.../a6400 project' && \
 
 # end-to-end protocol matrix (160 checks) -> artifacts/tests/wifisync-host-matrix/receipt.json
 wsl.exe --exec bash -lc "cd '/mnt/c/.../a6400 project' && python3 mods/wifisync/test_wifisync_host.py"
+
+# the adapter itself (wifisync_mod.c) under a host shim, Linux only: its raw
+# syscalls go to an emulator (mods/wifisync/test_adapter_shim*.c); also run by
+# test_wifisync_host.py on Linux and by `python -m unittest discover -s tests`
+python3 -m unittest tests.test_wifisync_adapter_shim
 
 # Cortex-A5 Thumb + packaging (376 checks for 8.2.5.7; 374 + 2 skips without the live libmpr.so) -> artifacts/tests/wifisync-unicorn/receipt.json
 .\venv\Scripts\python.exe mods\wifisync\test_wifisync_unicorn.py artifacts\tests\wifisync-build --no-build
