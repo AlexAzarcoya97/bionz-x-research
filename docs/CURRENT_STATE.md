@@ -461,5 +461,6 @@ The approved normal Mass Storage observer verifies ILCE-6400A but feature `0x23`
 returns `05/20/00` with no data. The camera remains a reference target with no
 qualified root debugger or physical dump access. Next: review a body-specific
 nonpersistent entry and payload/live-module/cleanup contracts, not the original
-installer. The current-host full suite is not green; no missing input or guard
-was weakened. REA 6.9.0 is connected for portable inspection; Ghidra is unconfigured.
+installer. The current-host full suite is green on HEAD `a478ed92` (PR #935):
+4399 tests, OK, skipped=500 (log `artifacts/a6700-boot/analysis/full-suite-pr935-head.log`);
+no missing input or guard was weakened. REA 6.9.0 is connected for portable inspection; Ghidra is unconfigured.
