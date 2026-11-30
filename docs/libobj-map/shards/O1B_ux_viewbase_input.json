@@ -702,24 +702,30 @@
       "vaddr": "0x003ec4e6",
       "size": 58,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
     },
     {
       "symbol": "_ZN8ViewBase12getModelInfoEPKciP9ParamListPKS2_",
       "vaddr": "0x003ec520",
       "size": 66,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
     },
     {
       "symbol": "_ZN8ViewBase12requestModelEPKc",
       "vaddr": "0x003ec564",
       "size": 96,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
     },
     {
       "symbol": "_ZN8ViewBase12clearLayoutsEPj",
@@ -794,16 +800,20 @@
       "vaddr": "0x003ed69e",
       "size": 78,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
     },
     {
       "symbol": "_ZN8ViewBase14IsModelPrepareEi",
       "vaddr": "0x003ed6ec",
       "size": 26,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
     },
     {
       "symbol": "_ZN8ViewBase19IsEventNameExcludedEP5Event",
@@ -868,8 +878,10 @@
       "vaddr": "0x003ee1e4",
       "size": 98,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
     },
     {
       "symbol": "_ZN8ViewBase9CompletedEv",
@@ -886,24 +898,30 @@
       "vaddr": "0x003ee5c8",
       "size": 36,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
     },
     {
       "symbol": "_ZN8ViewBase29AttachModelPrepareAndTreeCompEPKci",
       "vaddr": "0x003ee622",
       "size": 74,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
     },
     {
       "symbol": "_ZN8ViewBase18AttachModelPrepareEPKci",
       "vaddr": "0x003ee66c",
       "size": 74,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8501"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase19registerOwnListItemEv",
