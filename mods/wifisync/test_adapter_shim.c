@@ -80,7 +80,31 @@ static int ff_read(int h, void *buf, int32_t len) {
 }
 static int ff_close(int h) { (void)h; return 0; }
 static uint32_t g_ff_stats;   /* Fsys_Stat calls: the card scan at work */
-static int ff_stat(const char *path, void *st) { (void)path; (void)st; g_ff_stats++; return -1; }
+static uint32_t g_ff_stat_ms;  /* clock each Fsys_Stat of a missing name costs */
+/* Optional: stems 1..g_ff_photos have a 200,000-byte .JPG (a found name costs
+ * g_ff_hit_ms); every other name is missing. */
+static uint32_t g_ff_photos, g_ff_hit_ms;
+static int ff_stat_hit(const char *path, void *st) {
+    const char *b = strrchr(path, '/');
+    uint32_t n = 0, i;
+    b = b ? b + 1 : path;
+    if (!g_ff_photos || strlen(b) != 12u || strcmp(b + 8, ".JPG")) return 0;
+    for (i = 4; i < 8u; i++) n = n * 10u + (uint32_t)(b[i] - '0');
+    if (n < 1u || n > g_ff_photos) return 0;
+    memset(st, 0, 32);
+    ((uint8_t *)st)[0] = 0x40; ((uint8_t *)st)[1] = 0x0D; ((uint8_t *)st)[2] = 0x03;   /* 200,000 */
+    ((uint8_t *)st)[0x18] = 1;
+    return 1;
+}
+static int ff_stat(const char *path, void *st) {
+    g_ff_stats++;
+    if (ff_stat_hit(path, st)) {
+        g_sh.now_ms += g_ff_hit_ms;
+        return 0;
+    }
+    g_sh.now_ms += g_ff_stat_ms;
+    return -1;
+}
 /* A fake card listing: g_ff_entries entries named DSC0nnnn.JPG (from stem 1),
  * each FindNext costing g_ff_next_ms of clock; g_ff_on_next runs once at the
  * g_ff_next_hook-th FindNext. The find buffer used is recorded. */
@@ -88,13 +112,25 @@ static uint32_t g_ff_entries, g_ff_pos, g_ff_nexts, g_ff_next_ms, g_ff_next_hook
 static void (*g_ff_on_next)(void);
 static void *g_ff_buf;
 static char g_ff_name[16];
+/* Optional: a pattern containing g_ff_empty lists only "." and ".." (a
+ * folder with no photo), and with g_ff_dcim set the A:/DCIM walk lists g_ff_dcim
+ * DCF folders, 100MSDCF then 102MSDCF (the rest repeat 100MSDCF). */
+static const char *g_ff_empty;
+static uint32_t g_ff_dcim, g_ff_in_dcim, g_ff_in_empty;
 static void ff_set(void *fi) {
-    snprintf(g_ff_name, sizeof(g_ff_name), "DSC%05u.JPG", (unsigned)(g_ff_pos % 10000u));
+    if (g_ff_in_empty)
+        snprintf(g_ff_name, sizeof(g_ff_name), "%s", g_ff_pos == 1u ? "." : "..");
+    else if (g_ff_in_dcim)
+        snprintf(g_ff_name, sizeof(g_ff_name), "%s", g_ff_pos == 2u ? "102MSDCF" : "100MSDCF");
+    else
+        snprintf(g_ff_name, sizeof(g_ff_name), "DSC%05u.JPG", (unsigned)(g_ff_pos % 10000u));
     *(const char **)fi = g_ff_name;
 }
 static int ff_first(const char *pat, uint32_t attr, void *fi) {
-    (void)pat; (void)attr;
+    (void)attr;
     if (!g_ff_entries) return -1;
+    g_ff_in_empty = g_ff_empty && strstr(pat, g_ff_empty);
+    g_ff_in_dcim = g_ff_dcim && !strcmp(pat, "A:/DCIM/*");
     g_ff_buf = fi;
     g_ff_pos = 1;
     memset(fi, 0, 2088);                         /* as Sony's Fsys_FindFirst */
@@ -109,7 +145,7 @@ static int ff_next(void *fi) {
         g_ff_on_next = 0;
         f();
     }
-    if (fi != g_ff_buf || ++g_ff_pos > g_ff_entries) return -1;
+    if (fi != g_ff_buf || ++g_ff_pos > (g_ff_in_empty ? 2u : g_ff_in_dcim ? g_ff_dcim : g_ff_entries)) return -1;
     ff_set(fi);
     return 0;
 }
@@ -158,7 +194,10 @@ static void fresh(void) {
     shim_reset();
     g_ff_file = 0;
     g_ff_on_read = 0;
-    g_ff_entries = g_ff_pos = g_ff_nexts = g_ff_next_ms = g_ff_next_hook = 0;
+    g_ff_entries = g_ff_pos = g_ff_nexts = g_ff_next_ms = g_ff_next_hook = g_ff_stat_ms = 0;
+    g_ff_photos = g_ff_hit_ms = 0;
+    g_ff_empty = 0;
+    g_ff_dcim = g_ff_in_dcim = g_ff_in_empty = 0;
     g_ff_on_next = 0;
     g_ff_buf = 0;
     memset(__smod_bss, 0, sizeof(struct ws_mod_state));
@@ -732,6 +771,343 @@ static void t_listings(void) {
         discover_dcim_dir(&cfg, &max_idx, g_sh.now_ms + 3000u) == 1 && g_ff_nexts <= 3001u);
 }
 
+/* ---- a cut listing is counted, said in GET /log, and tried again ------- */
+static int ring_has(const char *msg) {
+    uint32_t i;
+    for (i = 0; i < WS_LOG_LINES; i++)
+        if (!strcmp(WS_STATE->srv.log_ring[i].msg, msg)) return 1;
+    return 0;
+}
+static void t_listing_retries(void) {
+    ws_config cfg;
+    uint32_t max_idx = 77u;
+    /* A listing that reaches its step cap is not a whole one. */
+    fresh();
+    cfg_defaults(&cfg);
+    g_ff_entries = 13000;
+    chk("listing_capped_is_abandoned", discover_dcim_dir(&cfg, &max_idx, g_sh.now_ms + 3000u) == 1 &&
+                                       max_idx == 0u);
+    /* Default mode: ON's listing cut by its 3 s bound; ws_init then resets
+     * the log ring, so the line is pushed after it. */
+    fresh();
+    g_ff_entries = 12000;
+    g_ff_next_ms = 1;
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
+    g_sh.next_child.polls_to_exit = 1;
+    ws_on(1);
+    chk("on_listing_cut_in_log_and_status", ring_has("dcim_listing_abandoned") &&
+                                            WS_STATE->srv.listing_abandoned == 1u && shim_log_has("mod_active"));
+    /* Folder mode: ON's listing cut (5 s for 100 entries); the worker lists
+     * again with its own budget and sweeps what it found. */
+    fresh();
+    server_up();
+    g_ff_entries = 100;
+    g_ff_next_ms = 50;
+    plan_folder();
+    chk("folder_listing_cut_at_on", WS_STATE->srv.listing_abandoned == 1u && WS_STATE->srv.present_hi == 0u &&
+                                    WS_STATE->relist_left == 3u);
+    WS_STATE->srv.next_index = 1234u;            /* the blind sweep went on meanwhile */
+    WS_STATE->srv.last_scan_ms = g_sh.now_ms;    /* no card scan in this pass */
+    maintenance();
+    chk("worker_lists_the_folder_again", WS_STATE->relist_left == 0u && WS_STATE->srv.present_hi == 100u &&
+                                         WS_STATE->srv.next_index == 0u && WS_STATE->srv.cfg.first_index == 1u &&
+                                         WS_STATE->srv.listing_abandoned == 1u && shim_log_has("folder_files"));
+}
+
+/* ---- background discovery: CPU duty bounded, nothing while the ring is full */
+static void t_scan_duty(void) {
+    uint32_t files = 0, deadline, t0, waited0, i;
+    ws_dir_ops dops;
+    /* Folder mode, 3,000 listed stems, 30 ms per Fsys_Stat (what a lookup
+     * in a 3,000-entry FAT folder can cost under emulation), 120 s of the
+     * worker's loop with no phone. */
+    fresh();
+    server_up();
+    WS_STATE->srv.cfg.scan_budget = 32u;
+    g_ff_entries = 3000;
+    deadline = g_sh.now_ms + 60000u;
+    dops.ctx = &deadline;
+    dops.list = fsys_list_dir;
+    dops.newest_folder = 0;
+    (void)ws_folder_plan(&WS_STATE->srv, &dops, &files);
+    g_ff_stat_ms = 30;
+    g_ff_stats = 0;
+    WS_STATE->listen_fd = 50;
+    g_sh.poll_default = SHIM_POLL_TIMEOUT;
+    g_stop_after_polls = 600;
+    g_sh.on_poll = stop_after_polls;
+    t0 = g_sh.now_ms;
+    waited0 = g_sh.slept_ms + g_sh.polled_ms;
+    ws_worker();
+    {
+        uint32_t total = g_sh.now_ms - t0, waited = g_sh.slept_ms + g_sh.polled_ms - waited0;
+        printf("sweep duty %u ms busy of %u ms, %u stats\n", total - waited, total, g_ff_stats);
+        chk("sweep_duty_under_20_percent", g_ff_stats > 100u && (total - waited) * 5u <= total);
+        /* At 30 ms a lookup the new-capture window (stems 3001 and up, none
+         * there) used the whole slice of every scan: the sweep stayed on
+         * stem 1 for the 120 s. It now has its share: a stem a scan at least. */
+        printf("sweep at stem %u after %u ms\n", (unsigned)WS_STATE->srv.next_index, total);
+        chk("sweep_advances_with_slow_lookups", WS_STATE->srv.discovering == 1u &&
+                                                WS_STATE->srv.next_index >= 100u);
+    }
+    /* The same past the first sweep, with room in the ring: the backfill
+     * behind the forward window advances too. */
+    fresh();
+    server_up();
+    WS_STATE->srv.cfg.scan_budget = 32u;
+    WS_STATE->srv.next_index = 3001u;
+    WS_STATE->srv.scan_end = 3001u;
+    WS_STATE->srv.discovering = 0;
+    WS_STATE->srv.refused_index = 1u;
+    g_ff_stat_ms = 30;
+    WS_STATE->listen_fd = 50;
+    g_sh.poll_default = SHIM_POLL_TIMEOUT;
+    g_stop_after_polls = 100;
+    g_sh.on_poll = stop_after_polls;
+    ws_worker();
+    chk("backfill_advances_with_slow_lookups", WS_STATE->srv.refused_index >= 10u &&
+                                               WS_STATE->srv.next_index == 3001u);
+    /* Past the first sweep, the ring full and nobody downloading: no Fsys
+     * call at all (the window and the backfill each probed a stem a tick,
+     * and the backfill walked on over stems it found missing). */
+    fresh();
+    server_up();
+    WS_STATE->srv.cfg.scan_budget = 32u;
+    WS_STATE->srv.next_index = 3001u;
+    WS_STATE->srv.scan_end = 3001u;
+    WS_STATE->srv.discovering = 0;
+    WS_STATE->srv.refused_index = 1u;
+    for (i = 1; i <= WS_QUEUE_CAP; i++) {
+        char name[WS_NAME_MAX];
+        (void)ws_build_name(i, WS_EXT_JPG, name);
+        (void)ws_queue_push(&WS_STATE->srv, i, WS_EXT_JPG, name, 100000u, 1u);
+    }
+    g_ff_stat_ms = 30;
+    g_ff_stats = 0;
+    WS_STATE->listen_fd = 50;
+    g_sh.poll_default = SHIM_POLL_TIMEOUT;
+    g_stop_after_polls = 100;
+    g_sh.on_poll = stop_after_polls;
+    ws_worker();
+    chk("full_ring_no_card_work", WS_STATE->srv.q.head - WS_STATE->srv.q.ack == WS_QUEUE_CAP && g_ff_stats == 0u);
+}
+
+/* ---- a 3,000-photo folder at realistic lookup costs: progress and CPU --- */
+static uint32_t g_head_at_poll25, g_next_at_poll25;
+static void note_progress_then_stop(void) {
+    if (g_sh.polls == 25u) {
+        g_head_at_poll25 = WS_STATE->srv.q.head;
+        g_next_at_poll25 = WS_STATE->srv.next_index;
+    }
+    stop_after_polls();
+}
+/* One worker run: the whole folder listed (3,000 .JPG), a missing name `miss`
+ * ms and a found one miss/2 to look up, no phone, 600 polls (about 2 min). */
+static void big_folder_run(uint32_t miss, uint32_t *head5, uint32_t *next5, uint32_t *head,
+                           uint32_t *busy_pct) {
+    uint32_t files = 0, deadline, t0, waited0, total;
+    ws_dir_ops dops;
+    fresh();
+    server_up();
+    WS_STATE->custom_folder = 1;
+    WS_STATE->srv.cfg.scan_budget = 32u;
+    WS_STATE->srv.cfg.probe_forward = 8u;
+    g_ff_entries = 3000;
+    deadline = g_sh.now_ms + 60000u;
+    dops.ctx = &deadline;
+    dops.list = fsys_list_dir;
+    dops.newest_folder = 0;
+    (void)ws_folder_plan(&WS_STATE->srv, &dops, &files);
+    g_ff_file = 1;
+    g_ff_photos = 3000;
+    g_ff_stat_ms = miss;
+    g_ff_hit_ms = miss / 2u;
+    WS_STATE->listen_fd = 50;
+    g_sh.poll_default = SHIM_POLL_TIMEOUT;
+    g_head_at_poll25 = g_next_at_poll25 = 0;
+    g_stop_after_polls = 600;
+    g_sh.on_poll = note_progress_then_stop;
+    t0 = g_sh.now_ms;
+    waited0 = g_sh.slept_ms + g_sh.polled_ms;
+    ws_worker();
+    total = g_sh.now_ms - t0;
+    *head5 = g_head_at_poll25;
+    *next5 = g_next_at_poll25;
+    *head = WS_STATE->srv.q.head;
+    *busy_pct = (total - (g_sh.slept_ms + g_sh.polled_ms - waited0)) * 100u / total;
+    g_ff_file = 0;
+    printf("big folder %u ms a lookup: %u queued (next %u) after 25 polls, %u after %u ms, busy %u%%\n",
+           miss, *head5, *next5, *head, total, *busy_pct);
+}
+static void t_big_folder_costs(void) {
+    /* Expected: queued within the first 25 polls (about 5 s) and after the
+     * 600 (about 2 min); the CPU share stays at 20% or less. */
+    static const uint32_t cost[3] = { 2u, 10u, 30u }, at5[3] = { 100u, 50u, 15u },
+                          at120[3] = { 1024u, 1024u, 450u };
+    uint32_t k, head5, next5, head, busy, t0, stats;
+    char name[64];
+    for (k = 0; k < 3u; k++) {
+        big_folder_run(cost[k], &head5, &next5, &head, &busy);
+        snprintf(name, sizeof(name), "big_folder_%ums_queued_within_seconds", cost[k]);
+        chk(name, head5 >= at5[k] && next5 > at5[k]);
+        snprintf(name, sizeof(name), "big_folder_%ums_ring_fills", cost[k]);
+        chk(name, head >= at120[k]);
+        snprintf(name, sizeof(name), "big_folder_%ums_cpu_under_20_percent", cost[k]);
+        chk(name, busy <= 20u);
+    }
+    /* Steady state, nothing new on the card: the new-capture window looks up
+     * its first stem each second and its whole width every 5 s (it looked up
+     * all 8 stems, 16 lookups, every second). */
+    fresh();
+    server_up();
+    WS_STATE->srv.cfg.probe_forward = 8u;
+    WS_STATE->srv.next_index = 3001u;
+    WS_STATE->srv.scan_end = 3001u;
+    WS_STATE->srv.discovering = 0;
+    g_ff_stat_ms = 1;
+    g_ff_stats = 0;
+    WS_STATE->listen_fd = 50;
+    g_sh.poll_default = SHIM_POLL_TIMEOUT;
+    g_stop_after_polls = 150;
+    g_sh.on_poll = stop_after_polls;
+    t0 = g_sh.now_ms;
+    ws_worker();
+    stats = g_ff_stats * 1000u / (g_sh.now_ms - t0);
+    printf("steady state: %u lookups a second\n", stats);
+    chk("steady_window_few_lookups", stats <= 6u);
+}
+
+/* ---- the worker's listing falls back like ON's; a cut A:/DCIM walk counts */
+static void t_relist_fallback(void) {
+    uint8_t rec[WS_DELIVERED_REC];
+    uint32_t files = 0, deadline;
+    ws_dir_ops dops;
+    shim_file *f;
+    fresh();
+    server_up();
+    /* The record of the newest folder, stem 7 delivered. */
+    snprintf(WS_STATE->srv.cfg.dcim_dir, sizeof(WS_STATE->srv.cfg.dcim_dir), "A:/DCIM/102MSDCF");
+    WS_STATE->srv.delivered[0] = 0x80u;
+    f = shim_file_put("/tmp_bt/wifisync/delivered.bin", "");
+    f->len = ws_delivered_save(&WS_STATE->srv, rec, sizeof(rec));
+    memcpy(f->data, rec, f->len);
+    ws_delivered_clear(&WS_STATE->srv);
+    snprintf(WS_STATE->srv.cfg.dcim_dir, sizeof(WS_STATE->srv.cfg.dcim_dir), "A:/DCIM/100MSDCF");
+    /* folder=100MSDCF holds no photo; ON's listing was cut. */
+    g_ff_entries = 50;
+    g_ff_empty = "100MSDCF";
+    g_ff_dcim = 2;
+    WS_STATE->relist_left = 1;
+    WS_STATE->relist_at = g_sh.now_ms;
+    WS_STATE->srv.last_scan_ms = g_sh.now_ms;
+    maintenance();
+    chk("worker_listing_falls_back_to_newest_folder",
+        !strcmp(WS_STATE->srv.cfg.dcim_dir, "A:/DCIM/102MSDCF") && WS_STATE->srv.present_hi == 50u &&
+        WS_STATE->srv.next_index == 0u && ws_delivered_test(&WS_STATE->srv, 7u) &&
+        !ws_delivered_test(&WS_STATE->srv, 8u) && shim_log_has("folder_fallback"));
+    /* The same, but the listing of the newest folder is cut in its turn
+     * (9,000 entries at 1 ms, the worker's 8 s): the folder is switched all
+     * the same, so its record is read and its sweep starts from the first
+     * stem; the worker lists again later. */
+    fresh();
+    server_up();
+    snprintf(WS_STATE->srv.cfg.dcim_dir, sizeof(WS_STATE->srv.cfg.dcim_dir), "A:/DCIM/102MSDCF");
+    WS_STATE->srv.delivered[0] = 0x80u;
+    f = shim_file_put("/tmp_bt/wifisync/delivered.bin", "");
+    f->len = ws_delivered_save(&WS_STATE->srv, rec, sizeof(rec));
+    memcpy(f->data, rec, f->len);
+    ws_delivered_clear(&WS_STATE->srv);
+    WS_STATE->srv.delivered[1] = 0x01u;          /* stem 8, of the configured folder's record */
+    snprintf(WS_STATE->srv.cfg.dcim_dir, sizeof(WS_STATE->srv.cfg.dcim_dir), "A:/DCIM/100MSDCF");
+    g_ff_entries = 9000;
+    g_ff_next_ms = 1;
+    g_ff_empty = "100MSDCF";
+    g_ff_dcim = 2;
+    WS_STATE->relist_left = 2;
+    WS_STATE->relist_at = g_sh.now_ms;
+    WS_STATE->srv.next_index = 300u;             /* the blind sweep of the configured folder */
+    WS_STATE->srv.last_scan_ms = g_sh.now_ms;
+    maintenance();
+    chk("worker_listing_cut_after_the_switch_reads_that_record",
+        !strcmp(WS_STATE->srv.cfg.dcim_dir, "A:/DCIM/102MSDCF") && WS_STATE->srv.present_hi == 0u &&
+        WS_STATE->relist_left == 1u && WS_STATE->srv.listing_abandoned == 1u &&
+        WS_STATE->srv.next_index == 0u && ws_delivered_test(&WS_STATE->srv, 7u) &&
+        !ws_delivered_test(&WS_STATE->srv, 8u));
+    /* A photo of the configured folder is queued (the blind sweep found
+     * it) and a later listing of that folder names none: no fallback, the
+     * queued record still names a file of 100MSDCF. */
+    fresh();
+    server_up();
+    snprintf(WS_STATE->srv.cfg.dcim_dir, sizeof(WS_STATE->srv.cfg.dcim_dir), "A:/DCIM/100MSDCF");
+    (void)ws_queue_push(&WS_STATE->srv, 12u, WS_EXT_JPG, "DSC00012.JPG", 100000u, 1u);
+    g_ff_entries = 50;
+    g_ff_empty = "100MSDCF";
+    g_ff_dcim = 2;
+    WS_STATE->relist_left = 1;
+    WS_STATE->relist_at = g_sh.now_ms;
+    WS_STATE->srv.last_scan_ms = g_sh.now_ms;
+    maintenance();
+    chk("worker_listing_keeps_the_folder_of_queued_photos",
+        !strcmp(WS_STATE->srv.cfg.dcim_dir, "A:/DCIM/100MSDCF") && !shim_log_has("folder_fallback") &&
+        ws_queue_pending(&WS_STATE->srv) == 1u);
+    /* The configured folder is empty and the A:/DCIM walk is cut (cap). */
+    fresh();
+    server_up();
+    snprintf(WS_STATE->srv.cfg.dcim_dir, sizeof(WS_STATE->srv.cfg.dcim_dir), "A:/DCIM/100MSDCF");
+    g_ff_entries = 50;
+    g_ff_empty = "100MSDCF";
+    g_ff_dcim = 13000;
+    deadline = g_sh.now_ms + 60000u;
+    dops.ctx = &deadline;
+    dops.list = fsys_list_dir;
+    dops.newest_folder = fsys_newest_folder;
+    chk("dcim_walk_cut_is_a_cut_listing", ws_folder_plan(&WS_STATE->srv, &dops, &files) == WS_PLAN_NO_LISTING);
+}
+
+/* ---- no busy stretch of ours outlasts WS_YIELD_MS by much --------------- */
+static uint32_t busy_end(void) {
+    uint32_t tail = g_sh.now_ms - g_sh.busy_from;
+    return tail > g_sh.max_busy_ms ? tail : g_sh.max_busy_ms;
+}
+static void t_busy_bounded(void) {
+    ws_config cfg;
+    uint32_t max_idx = 0, files = 0, deadline;
+    ws_dir_ops dops;
+    /* A 3,000-photo folder at 1 ms per FindNext, as at ON on the menu thread:
+     * 3 s of walking without a sleep before this change. */
+    fresh();
+    cfg_defaults(&cfg);
+    g_ff_entries = 3000;
+    g_ff_next_ms = 1;
+    g_sh.busy_from = g_sh.now_ms;
+    g_sh.max_busy_ms = 0;
+    {
+        int rc = discover_dcim_dir(&cfg, &max_idx, g_sh.now_ms + 60000u);
+        chk("listing_sleeps_every_50ms", rc == 0 && max_idx == 3000u && busy_end() <= WS_YIELD_MS + 1u);
+    }
+    /* The worker's folder listing (15 s budget) the same. */
+    fresh();
+    server_up();
+    g_ff_entries = 3000;
+    g_ff_next_ms = 1;
+    deadline = g_sh.now_ms + WS_LIST_WORKER_MS;
+    dops.ctx = &deadline;
+    dops.list = fsys_list_dir;
+    dops.newest_folder = 0;
+    g_sh.busy_from = g_sh.now_ms;
+    g_sh.max_busy_ms = 0;
+    chk("worker_listing_sleeps_every_50ms", ws_folder_plan(&WS_STATE->srv, &dops, &files) == WS_PLAN_FOLDER &&
+                                            files == 3000u && busy_end() <= WS_YIELD_MS + 1u);
+    /* The first sweep of that folder, 5 ms per Fsys_Stat: the core's pace. */
+    WS_STATE->srv.cfg.scan_budget = 32u;
+    g_ff_stat_ms = 5;
+    g_ff_stats = 0;
+    g_sh.busy_from = g_sh.now_ms;
+    g_sh.max_busy_ms = 0;
+    (void)ws_scan(&WS_STATE->srv);
+    chk("sweep_sleeps_every_50ms", g_ff_stats >= 20u && busy_end() <= WS_YIELD_MS + 10u);
+}
+
 /* ---- without the hook: OFF after a possible sleep, no deep standby ------ */
 static void degraded_on(void) {
     fresh();
@@ -766,6 +1142,43 @@ static void t_off_without_hook(void) {
     ws_on(0);
     chk("off_without_hook_unseen_kills_only", WS_STATE->srv.chip_dead_why == WS_DEAD_UNSEEN &&
                                               !shim_log_has("ap_call_down") && killed9(321));
+    /* 12 s inside one long send, pausing every second as the file loops do:
+     * the worker still looked, OFF runs ap.sh down. */
+    degraded_on();
+    {
+        uint32_t k;
+        for (k = 0; k < 12u; k++) {
+            g_sh.now_ms += 1000u;
+            platform_yield(0);
+        }
+    }
+    ws_on(0);
+    chk("off_without_hook_after_long_send_runs_down", shim_log_has("ap_call_down") &&
+                                                      !shim_log_has("off_no_chip_commands"));
+    /* The date set back an hour: not a sleep, not a stale look. */
+    degraded_on();
+    g_sh.real_extra_ms -= 3600000u;
+    ws_on(0);
+    chk("off_without_hook_date_set_back_runs_down", shim_log_has("ap_call_down") &&
+                                                    !shim_log_has("off_no_chip_commands"));
+    g_sh.real_extra_ms = 0;
+    /* 12 s of ap.sh waits on the worker (a recovery): the worker looked. */
+    degraded_on();
+    WS_STATE->worker_tid = (uint32_t)g_sh.tid;
+    {
+        uint32_t k;
+        for (k = 0; k < 12u; k++) child_sleep_ms(0, 1000u);
+    }
+    ws_on(0);
+    chk("off_without_hook_after_recovery_runs_down", shim_log_has("ap_call_down") &&
+                                                     !shim_log_has("off_no_chip_commands"));
+    /* A sleep only the real-time clock shows: OFF still kills only. */
+    degraded_on();
+    g_sh.real_extra_ms += 60000u;
+    ws_on(0);
+    chk("off_without_hook_realtime_sleep_kills_only", shim_log_has("off_no_chip_commands") &&
+                                                      !shim_log_has("ap_call_down"));
+    g_sh.real_extra_ms = 0;
     /* standby=deep (the submenu) is never used without the hook. */
     fresh();
     shim_im_fn[4] ^= 0xFFu;
@@ -845,6 +1258,10 @@ static void camera_sleeps_at_first_poll(void) {
     if (g_sh.polls == 1u) g_sh.boot_extra_ms += 60000u;   /* a minute asleep */
     stop_after_polls();
 }
+static void realtime_jumps_at_first_poll(void) {
+    if (g_sh.polls == 1u) g_sh.real_extra_ms += 60000u;   /* only the real-time clock shows it */
+    stop_after_polls();
+}
 static void t_hook_unavailable(void) {
     uint32_t children;
     fresh();
@@ -876,6 +1293,57 @@ static void t_hook_unavailable(void) {
         shim_log_has("wake_detected") && WS_STATE->srv.chip_dead == 1u &&
         WS_STATE->srv.chip_dead_why == WS_DEAD_WAKE && killed9(321) && WS_STATE->srv.restart_needed == 1u &&
         g_sh.nchildren == children && shim_called(54) == 0 && shim_called(2) == 0);
+    /* The same sleep seen only by the real-time clock (on the one sleep
+     * logged with a mod the sleep clock showed nothing). */
+    fresh();
+    shim_im_fn[4] ^= 0xFFu;
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
+    g_sh.next_child.polls_to_exit = 1;
+    ws_on(1);
+    shim_file_put("/tmp_bt/wifisync/owned", "");
+    shim_file_put("/proc/modules", "cfg80211 1 0 - Live 0x0\nbcmdhd 1 0 - Live 0x0\n");
+    shim_file_put("/tmp_bt/wifisync/wpa.pid", "321\n");
+    shim_file_put("/proc/321/comm", "wpa_supplicant\n");
+    g_sh.ncalls = 0;
+    WS_STATE->listen_fd = 50;
+    g_sh.poll_default = SHIM_POLL_TIMEOUT;
+    g_stop_after_polls = 3;
+    g_sh.on_poll = realtime_jumps_at_first_poll;
+    ws_worker();
+    chk("wake_without_hook_seen_by_realtime_clock", shim_log_has("wake_detected") &&
+                                                    WS_STATE->srv.chip_dead_why == WS_DEAD_WAKE && killed9(321));
+}
+
+/* ---- with the hook the real-time clock is no sleep sign ------------------
+ * 0369194e made it one without the hook. With the hook (the 8.2.5.7 body)
+ * the date set forward a minute while the worker runs is no wake: nothing is
+ * killed, the chip is not marked dead, and OFF runs ap.sh down. */
+static void t_hook_ignores_realtime(void) {
+    fresh();
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "up");
+    g_sh.next_child.polls_to_exit = 1;
+    ws_on(1);
+    shim_file_put("/tmp_bt/wifisync/owned", "");
+    shim_file_put("/proc/modules", "cfg80211 1 0 - Live 0x0\nbcmdhd 1 0 - Live 0x0\n");
+    shim_file_put("/tmp_bt/wifisync/wpa.pid", "321\n");
+    shim_file_put("/proc/321/comm", "wpa_supplicant\n");
+    WS_STATE->listen_fd = 50;
+    g_sh.poll_default = SHIM_POLL_TIMEOUT;
+    g_stop_after_polls = 3;
+    g_sh.on_poll = realtime_jumps_at_first_poll;
+    g_sh.tid = 2000;                             /* the worker */
+    ws_worker();
+    g_sh.tid = 1000;                             /* the menu thread (OFF) */
+    chk("hook_realtime_jump_is_no_wake", WS_STATE->hook_unavail == 0u && WS_STATE->srv.suspend_hook == 1u &&
+                                         !shim_log_has("wake_detected") && WS_STATE->srv.chip_dead == 0u &&
+                                         !killed9(321));
+    snprintf(g_sh.last_action, sizeof(g_sh.last_action), "down");
+    g_sh.next_child.polls_to_exit = 1;
+    shim_file_put("/proc/modules", "cfg80211 1 0 - Live 0x0\n");   /* what ap.sh down leaves */
+    ws_on(0);
+    chk("hook_realtime_jump_off_runs_down", shim_log_has("ap_call_down") && !shim_log_has("off_no_chip_commands") &&
+                                            WS_STATE->srv.chip_dead == 0u && shim_file_get(AP_CHIP_DEAD_MARK) == 0);
+    g_sh.real_extra_ms = 0;
 }
 
 /* ---- without the hook a sleep may go unseen: no `wl pm` on that chip ---- */
@@ -985,9 +1453,15 @@ int shim_run_all(void) {
     t_cfg_keeps_folder_mode();
     t_zeroed_without_restore();
     t_listings();
+    t_listing_retries();
+    t_busy_bounded();
+    t_scan_duty();
+    t_big_folder_costs();
+    t_relist_fallback();
     t_off_without_hook();
     t_stack_reused();
     t_hook_unavailable();
+    t_hook_ignores_realtime();
     t_no_pm_without_hook();
     t_hook_lost();
     t_ap_logs_capped();

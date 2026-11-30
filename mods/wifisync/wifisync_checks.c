@@ -1589,6 +1589,7 @@ static void run_status_widest_checks(void) {
     for (i = 0; i + 1u < sizeof(g_srv.firmware); i++) g_srv.firmware[i] = 'V';
     g_srv.suspend_hook = 0;                              /* the longest suspend_protection */
     g_srv.suspend_unavail = 1;
+    g_srv.listing_abandoned = 0xFFFFFFFFu;
     conn_init(&g_conn, &g_srv, "GET /status HTTP/1.1\r\n\r\n");
     k = conn_ops(&g_conn);
     body = (ws_http_serve(&g_srv, &k) == 0) ? resp_content_length(g_conn.resp) : 0xFFFFFFFFu;
@@ -1727,6 +1728,262 @@ static void run_folder_plan_checks(void) {
     g_range_lo = g_range_hi = 0;
 }
 
+/* Slow lookups: at 10 ms a stat the 8-stem new-capture window alone is 160 ms,
+ * more than the 150 ms slice of one scan. It must leave the walk behind it
+ * its share (WS_SCAN_WALK_MS), at every scan. */
+static void run_scan_share_checks(void) {
+    ws_dir_ops ops;
+    uint32_t files, t0, seq, found = 0, before;
+    ops.ctx = 0; ops.list = fd_list; ops.newest_folder = fd_newest;
+
+    /* First sweep of a listed folder (JPG only: 2 stats, 20 ms a stem). */
+    reset_all();
+    g_srv.cfg.scan_budget = 32;              /* the camera's folder-mode values */
+    g_srv.cfg.probe_forward = 8;
+    ws_memset(&g_dcim, 0, sizeof(g_dcim));
+    g_dcim.folder = "A:/DCIM/100MSDCF"; g_dcim.lo = 1; g_dcim.hi = 300;
+    g_range_lo = 1; g_range_hi = 300;
+    (void)ws_folder_plan(&g_srv, &ops, &files);
+    g_fs.pace_stat_ms = 10;
+    g_srv.next_index = 0;
+    t0 = g_fs.now;
+    ws_scan(&g_srv);
+    chk("share_sweep_advances_behind_slow_window", g_srv.discovering == 1u && g_srv.next_index > 1u &&
+                                                   g_srv.q.head > 0u && g_srv.q.slot[0].index == 1u &&
+                                                   g_fs.now - t0 <= WS_SCAN_SLICE_MS + 20u);
+    /* A capture is still offered first, and the sweep goes on in the same scan. */
+    before = g_srv.next_index;
+    g_range_hi = 301;
+    g_fs.now += 1000u;
+    ws_scan(&g_srv);
+    for (seq = 1; seq <= g_srv.q.head; seq++)
+        if (g_srv.q.slot[seq - 1u].index == 301u) found = 1;
+    chk("share_capture_first_and_sweep_goes_on", found && g_srv.watch_index == 302u && g_srv.next_index > before);
+
+    /* Steady state: the backfill behind the forward window. */
+    reset_all();
+    g_srv.cfg.scan_budget = 32;
+    g_srv.cfg.probe_forward = 8;
+    g_range_lo = 1; g_range_hi = 300;
+    g_srv.next_index = 301;
+    g_srv.scan_end = 301;
+    g_srv.discovering = 0;
+    g_srv.refused_index = 1;
+    g_fs.pace_stat_ms = 10;
+    t0 = g_fs.now;
+    ws_scan(&g_srv);
+    chk("share_backfill_advances_behind_slow_window", g_srv.refused_index > 1u && g_srv.q.head > 0u &&
+                                                      g_srv.next_index == 301u &&
+                                                      g_fs.now - t0 <= WS_SCAN_SLICE_MS + 20u);
+    /* Nothing behind the window: it keeps the whole slice (its 8 stems, 16
+     * stats; 5 stems if it stopped 50 ms early). */
+    reset_all();
+    g_srv.cfg.scan_budget = 32;
+    g_srv.cfg.probe_forward = 8;
+    g_srv.next_index = 301;
+    g_srv.scan_end = 301;
+    g_srv.discovering = 0;
+    g_fs.pace_stat_ms = 10;
+    before = g_fs.stats;
+    ws_scan(&g_srv);
+    chk("share_window_whole_slice_when_nothing_waits", g_fs.stats - before == 16u);
+    g_fs.pace_stat_ms = 0;
+    g_range_lo = g_range_hi = 0;
+}
+
+/* A listing that names only part of the folder (it ended early, or its
+ * entries are not in stem order): DSC0<stem>.ARW for the stems of g_part
+ * (.JPG for a stem with PART_JPG), then junk names up to WS_LIST_VERIFY_MIN
+ * entries, so the listing is one that gets checked. */
+#define PART_JPG 0x8000u
+static const uint16_t *g_part;
+static uint32_t g_part_n;
+static int part_list(void *ctx, const char *dir, void (*each)(void *arg, const char *name), void *arg) {
+    uint32_t i;
+    char name[WS_NAME_MAX];
+    (void)ctx; (void)dir;
+    for (i = 0; i < g_part_n; i++)
+        if (ws_build_name(g_part[i] & 0x7FFFu, (g_part[i] & PART_JPG) ? WS_EXT_JPG : WS_EXT_ARW, name) == 0)
+            each(arg, name);
+    for (i = g_part_n; i < WS_LIST_VERIFY_MIN; i++) each(arg, "NOTADCF.TXT");
+    return 0;
+}
+
+static const ws_entry *queued_entry(uint32_t stem) {
+    uint32_t seq;
+    for (seq = g_srv.q.ack + 1u; seq <= g_srv.q.head; seq++) {
+        const ws_entry *e = &g_srv.q.slot[(seq - 1u) % WS_QUEUE_CAP];
+        if (e->seq == seq && e->ready && e->index == stem) return e;
+    }
+    return 0;
+}
+
+/* What the listing did not name is still looked up under both extensions. */
+static void run_listed_lookup_checks(void) {
+    static const uint16_t named[3] = { 1u, 2u, 20u };
+    static const uint16_t named_jpg[3] = { 1u | PART_JPG, 2u | PART_JPG, 20u | PART_JPG };
+    static const uint16_t named_split[3] = { 1u, 2u | PART_JPG, 20u };
+    ws_dir_ops ops;
+    uint32_t files = 0, k, stats0;
+    const ws_entry *e;
+
+    /* RAW photos 1, 2, 10, 11 (with its .JPG) and 20; the listing names 1, 2
+     * and 20 only. The check of the listing must offer 10 and 11 as .ARW. */
+    reset_all();
+    g_srv.cfg.scan_budget = 32;
+    g_srv.cfg.probe_forward = 8;
+    g_srv.cfg.discover_miss_limit = 512;
+    fake_put(1, WS_EXT_ARW, 200000);
+    fake_put(2, WS_EXT_ARW, 200000);
+    fake_put(10, WS_EXT_ARW, 200000);
+    fake_put(11, WS_EXT_ARW, 200000);
+    fake_put(11, WS_EXT_JPG, 3000);
+    fake_put(20, WS_EXT_ARW, 200000);
+    g_part = named; g_part_n = 3;
+    ops.ctx = 0; ops.list = part_list; ops.newest_folder = 0;
+    chk("listed_part_plan", ws_folder_plan(&g_srv, &ops, &files) == WS_PLAN_FOLDER && files == 3u &&
+                            g_srv.present_hi == 20u && g_srv.verify_index == 1u);
+    g_srv.next_index = 0;
+    for (k = 0; k < 40u && (k == 0u || g_srv.discovering || g_srv.verify_index); k++) {
+        g_fs.now += 1000u;
+        ws_scan(&g_srv);
+    }
+    e = queued_entry(10);
+    chk("listing_check_finds_unnamed_arw", g_srv.verify_index == 0u && e && e->ext == WS_EXT_ARW);
+    e = queued_entry(11);
+    chk("listing_check_prefers_unnamed_arw", e && e->ext == WS_EXT_ARW && g_srv.q.head == 5u);
+
+    /* A named stem still costs one lookup (its .ARW), a delivered one none. */
+    reset_all();
+    g_srv.cfg.scan_budget = 32;
+    g_srv.cfg.probe_forward = 8;
+    fake_put(1, WS_EXT_ARW, 200000);
+    fake_put(2, WS_EXT_ARW, 200000);
+    fake_put(20, WS_EXT_ARW, 200000);
+    g_part = named; g_part_n = 3;
+    (void)ws_folder_plan(&g_srv, &ops, &files);
+    g_srv.verify_index = 0;                  /* the sweep alone */
+    mark_delivered(2, 2);
+    g_srv.window_ms = g_fs.now;              /* no whole window pass in this scan */
+    g_srv.next_index = 0;
+    stats0 = g_fs.stats;
+    ws_scan(&g_srv);
+    /* stem 1: one stat; stem 2: none; stem 20 (the highest): two; the
+     * window's first stem (21): two. */
+    chk("listed_named_stem_one_lookup", g_srv.q.head == 2u && g_fs.stats - stats0 == 5u);
+
+    /* A folder of .JPG only: one lookup a stem too (no .ARW was named, none
+     * is looked for below the highest stem). */
+    reset_all();
+    g_srv.cfg.scan_budget = 32;
+    g_srv.cfg.probe_forward = 8;
+    fake_put(1, WS_EXT_JPG, 3000);
+    fake_put(2, WS_EXT_JPG, 3000);
+    fake_put(20, WS_EXT_JPG, 3000);
+    g_part = named_jpg; g_part_n = 3;
+    (void)ws_folder_plan(&g_srv, &ops, &files);
+    g_srv.verify_index = 0;
+    g_srv.window_ms = g_fs.now;
+    g_srv.next_index = 0;
+    stats0 = g_fs.stats;
+    ws_scan(&g_srv);
+    chk("listed_jpg_folder_one_lookup", g_srv.listed_arw == 0u && g_srv.q.head == 3u && g_fs.stats - stats0 == 6u);
+
+    /* A folder with RAW files where the listing named the .JPG of a pair and
+     * not its .ARW (a listing that ended early, entries not in stem order):
+     * the .ARW is still the file sent. */
+    reset_all();
+    g_srv.cfg.scan_budget = 32;
+    g_srv.cfg.probe_forward = 8;
+    fake_put(1, WS_EXT_ARW, 200000);
+    fake_put(2, WS_EXT_ARW, 200000);
+    fake_put(2, WS_EXT_JPG, 3000);
+    fake_put(20, WS_EXT_ARW, 200000);
+    g_part = named_split; g_part_n = 3;
+    (void)ws_folder_plan(&g_srv, &ops, &files);
+    g_srv.verify_index = 0;
+    sweep();
+    e = queued_entry(2);
+    chk("listed_jpg_alone_in_raw_folder_sends_arw", g_srv.listed_arw == 1u && e && e->ext == WS_EXT_ARW &&
+                                                    g_srv.q.head == 3u);
+
+    /* A shot that lands on a number the listing did not name, behind the
+     * mark (numbers used again after a deletion): the resync behind the mark
+     * finds it as .ARW. */
+    reset_all();
+    g_srv.cfg.scan_budget = 32;
+    g_srv.cfg.probe_forward = 8;
+    g_srv.cfg.probe_back = 8;
+    fake_put(1, WS_EXT_ARW, 200000);
+    fake_put(2, WS_EXT_ARW, 200000);
+    fake_put(20, WS_EXT_ARW, 200000);
+    g_part = named; g_part_n = 3;
+    (void)ws_folder_plan(&g_srv, &ops, &files);
+    g_srv.verify_index = 0;
+    sweep();
+    fake_put(15, WS_EXT_ARW, 200000);
+    ws_note_capture(&g_srv);
+    for (k = 0; k < 4u; k++) {
+        g_fs.now += 1000u;
+        ws_scan(&g_srv);
+    }
+    e = queued_entry(15);
+    chk("resync_finds_unnamed_arw_behind_mark", e && e->ext == WS_EXT_ARW);
+}
+
+
+/* The new-capture window: a whole pass that takes more than one scan. */
+static void run_window_pass_checks(void) {
+    uint32_t k;
+
+    /* 16 ms a lookup: five stems fit in the slice, the pass of eight goes on
+     * at the next scan. Numbers 301 and 302 were never used; shots 303 and
+     * 306 land between the two scans. The second scan goes on from 306 and
+     * finds it: the mark must not pass 303, looked up one scan earlier. No
+     * capture was notified (the net started the pass), so nothing else would
+     * find 303 again. */
+    reset_all();
+    g_srv.cfg.scan_budget = 32;
+    g_srv.cfg.probe_forward = 8;
+    g_srv.next_index = 301;
+    g_srv.scan_end = 301;
+    g_srv.discovering = 0;
+    g_fs.pace_stat_ms = 16;
+    ws_scan(&g_srv);
+    chk("window_pass_cut_by_slice", g_srv.window_pending == 1u && g_srv.window_pos == 5u && g_srv.q.head == 0u);
+    fake_put(303, WS_EXT_JPG, 3000);
+    fake_put(306, WS_EXT_JPG, 3000);
+    for (k = 0; k < 6u; k++) {
+        g_fs.now += 1000u;
+        ws_scan(&g_srv);
+    }
+    chk("window_resumed_pass_skips_no_photo", queued_entry(303) != 0 && queued_entry(306) != 0 &&
+                                              g_srv.next_index == 307u);
+
+    /* The same when the phone acknowledges the later photo at once (the
+     * floor then hides the earlier one from the resync behind the mark). */
+    reset_all();
+    g_srv.cfg.scan_budget = 32;
+    g_srv.cfg.probe_forward = 8;
+    g_srv.cfg.probe_back = 8;
+    g_srv.next_index = 301;
+    g_srv.scan_end = 301;
+    g_srv.discovering = 0;
+    g_fs.pace_stat_ms = 16;
+    ws_note_capture(&g_srv);
+    g_fs.now += 400u;
+    ws_scan(&g_srv);
+    fake_put(303, WS_EXT_JPG, 3000);
+    fake_put(306, WS_EXT_JPG, 3000);
+    for (k = 0; k < 6u; k++) {
+        g_fs.now += 1000u;
+        ws_scan(&g_srv);
+        ack_in_order(g_srv.q.head);
+    }
+    chk("window_resumed_pass_skips_no_photo_acked", ws_delivered_test(&g_srv, 303) && ws_delivered_test(&g_srv, 306));
+
+    g_fs.pace_stat_ms = 0;
+}
 
 /* ---- per-file acknowledgements ---------------------------------------- */
 
@@ -2158,15 +2415,16 @@ static void run_pace_checks(void) {
     ack_with_crc(2, 40000, 0x12345678u);
     chk("pace_ack_crc", contains(g_conn.resp, "409") && g_fs.yields - y0 == 5u);
     g_fs.pace_read_ms = 0;
-    /* A sweep: 2 stats per stem at 1 ms each, 128 stems per call: about
-     * 256 ms, so about 5 pauses. */
+    /* A sweep: 2 stats per stem at 1 ms each, 128 stems per call, but one
+     * call works WS_SCAN_SLICE_MS (150 ms) at most: 2 or 3 pauses. */
     reset_all();
     g_range_lo = 1; g_range_hi = 400;
     g_fs.pace_stat_ms = 1;
     y0 = g_fs.yields;
     g_srv.next_index = 0;
     ws_scan(&g_srv);
-    chk("pace_sweep", g_srv.q.head > 0u && g_fs.yields - y0 >= 4u && g_fs.yields - y0 <= 6u);
+    chk("pace_sweep", g_srv.q.head > 0u && g_fs.yields - y0 >= 2u && g_fs.yields - y0 <= 3u &&
+                      g_srv.next_index < 1u + 128u);
     g_fs.pace_stat_ms = 0;
     g_range_lo = g_range_hi = 0;
     /* No clock movement, nothing long: no pause. */
@@ -2458,6 +2716,33 @@ int ws_run_checks(void) {
     chk("power_capture_active", ws_power_state(&g_srv) == WS_POWER_ACTIVE);
     ws_power_off(&g_srv);
     chk("power_off", ws_power_state(&g_srv) == WS_POWER_OFF);
+    /* The idle rule waits while photos are still looked for on the card:
+     * an empty queue during the first sweep is not an idle camera. */
+    reset_all();
+    ws_power_on(&g_srv);
+    g_srv.discovering = 1;
+    g_fs.now += 46000u;
+    ws_power_tick(&g_srv, g_fs.now);
+    chk("power_no_standby_while_discovering", ws_power_state(&g_srv) == WS_POWER_ACTIVE);
+    g_srv.discovering = 0;
+    g_srv.refused_index = 7u;
+    g_fs.now += 46000u;
+    ws_power_tick(&g_srv, g_fs.now);
+    chk("power_no_standby_while_backfilling", ws_power_state(&g_srv) == WS_POWER_ACTIVE);
+    g_srv.refused_index = 0;
+    g_fs.now += 46000u;
+    ws_power_tick(&g_srv, g_fs.now);
+    chk("power_standby_once_discovery_done", ws_power_state(&g_srv) == WS_POWER_STANDBY);
+    /* The check of a big listing (a net, up to an hour of lookups in a
+     * folder with many unused numbers) does not hold the AP at full power. */
+    g_srv.discovering = 1;
+    ws_power_tick(&g_srv, g_fs.now);
+    g_srv.discovering = 0;
+    g_srv.verify_index = 9u;
+    g_fs.now += 46000u;
+    ws_power_tick(&g_srv, g_fs.now);
+    chk("power_standby_while_listing_is_checked", ws_power_state(&g_srv) == WS_POWER_STANDBY);
+    g_srv.verify_index = 0;
 
     /* ---- cursor/discovery ---- */
     reset_all();
@@ -2514,6 +2799,9 @@ int ws_run_checks(void) {
     run_pace_checks();
     run_ring_skip_checks();
     run_folder_plan_checks();
+    run_scan_share_checks();
+    run_listed_lookup_checks();
+    run_window_pass_checks();
     run_cfg_checks();
     run_status_progress_checks();
     run_wait_checks();

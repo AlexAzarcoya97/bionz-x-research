@@ -453,7 +453,7 @@ static int dcf_name(const char *name, uint32_t *index, char prefix[5]) {
 
 typedef struct plan_acc {
     ws_server *s;
-    uint32_t n, lo, hi;
+    uint32_t n, lo, hi, seen, arw;
     char prefix[5];
 } plan_acc;
 
@@ -461,8 +461,13 @@ static void plan_each(void *arg, const char *name) {
     plan_acc *a = (plan_acc *)arg;
     uint32_t idx;
     char pfx[5];
+    a->seen++;
     if (!dcf_name(name, &idx, pfx)) return;
     a->s->present[idx >> 3] = (uint8_t)(a->s->present[idx >> 3] | (1u << (idx & 7u)));
+    if ((name[9] & ~0x20) == 'A') {
+        a->s->present_arw[idx >> 3] = (uint8_t)(a->s->present_arw[idx >> 3] | (1u << (idx & 7u)));
+        a->arw++;
+    }
     a->n++;
     if (!a->lo || idx < a->lo) a->lo = idx;
     if (idx >= a->hi) {
@@ -475,6 +480,7 @@ static int plan_list(ws_server *s, const ws_dir_ops *ops, plan_acc *a) {
     ws_memset(a, 0, sizeof(*a));
     a->s = s;
     ws_memset(s->present, 0, WS_DELIVERED_BYTES);
+    ws_memset(s->present_arw, 0, WS_DELIVERED_BYTES);
     return ops->list(ops->ctx, s->cfg.dcim_dir, plan_each, a);
 }
 
@@ -487,8 +493,9 @@ int ws_folder_plan(ws_server *s, const ws_dir_ops *ops, uint32_t *files) {
     if (rc > 0) goto abandoned;
     if (!a.n) {
         /* Empty or missing: the camera writes elsewhere (e.g. 102MSDCF after 100). */
-        if (!ops->newest_folder || ops->newest_folder(ops->ctx, dir, sizeof(dir)) != 0)
-            return (rc < 0) ? WS_PLAN_NO_LISTING : WS_PLAN_NO_PHOTO;
+        int nf = ops->newest_folder ? ops->newest_folder(ops->ctx, dir, sizeof(dir)) : -1;
+        if (nf > 0) goto abandoned;          /* the A:/DCIM walk was cut */
+        if (nf != 0) return (rc < 0) ? WS_PLAN_NO_LISTING : WS_PLAN_NO_PHOTO;
         if (ws_streq(dir, s->cfg.dcim_dir)) return WS_PLAN_NO_PHOTO;
         ws_memcpy(s->cfg.dcim_dir, dir, sizeof(s->cfg.dcim_dir));
         s->cfg.dcim_dir[sizeof(s->cfg.dcim_dir) - 1u] = 0;
@@ -502,13 +509,16 @@ int ws_folder_plan(ws_server *s, const ws_dir_ops *ops, uint32_t *files) {
     s->cfg.first_index = a.lo;
     s->cfg.discover_span = a.hi - a.lo + 1u;
     s->present_hi = a.hi;
+    s->listed_arw = a.arw ? 1u : 0u;
     s->watch_index = (a.hi < 9999u) ? a.hi + 1u : 0u;
+    s->verify_index = (a.seen >= WS_LIST_VERIFY_MIN) ? 1u : 0u;
     *files = a.n;
     return plan;
 abandoned:
     /* A listing cut part way says nothing about the stems it did not reach:
      * keep none of it (the blind, capped sweep then applies). */
     ws_memset(s->present, 0, WS_DELIVERED_BYTES);
+    ws_memset(s->present_arw, 0, WS_DELIVERED_BYTES);
     return WS_PLAN_NO_LISTING;
 }
 
@@ -592,17 +602,46 @@ static int probe_file(ws_server *s, uint32_t index, uint8_t ext,
 
 /* Smart Single-Best: for one stem, .ARW wins whenever both exist; a lone .JPG
  * is sent as .JPG; a lone .ARW is sent as .ARW. Returns PICK_* or -1.
- * use_floor 0 skips the acked_index floor (the delivered bitmap still
- * applies): for the backfill walk, see ws_scan. */
-static int smart_pick_in(ws_server *s, uint32_t index, int use_floor) {
+ * Stems up to `floor` count as known (0: no floor; the delivered bitmap
+ * applies in every case): see ws_scan for which floor each walk uses. */
+static int smart_pick_in(ws_server *s, uint32_t index, uint32_t floor) {
     uint32_t arw_size = 0, arw_mtime = 0, jpg_size = 0, jpg_mtime = 0;
     int has_arw, has_jpg;
+    /* Below the highest listed stem: what the listing says applies. */
+    int below = s->present_hi && index < s->present_hi && index < WS_DELIVERED_BYTES * 8u;
     char name[WS_NAME_MAX];
     uint32_t size, mtime;
     uint8_t ext;
     pace(s, 0);                     /* a sweep is many Fsys calls: pause like a file loop */
-    has_arw = probe_file(s, index, WS_EXT_ARW, &arw_size, &arw_mtime);
-    has_jpg = probe_file(s, index, WS_EXT_JPG, &jpg_size, &jpg_mtime);
+    if (below && (index <= floor || ws_delivered_test(s, index))) {
+        /* Below the highest listed stem (the highest may still be being
+         * written) a photo the floor or the delivered bitmap already covers
+         * costs no lookup. */
+        return PICK_KNOWN;
+    }
+    if (below && !listed_absent(s, index)) {
+        /* The listing named this stem: only the extension it saw is looked
+         * up (.ARW when one was listed, as the Smart rule sends it, else
+         * .JPG). A lookup of a missing name searches the whole directory.
+         * Two limits, so the listing never hides a RAW file:
+         * - a stem the listing did not name gets both lookups: the check of
+         *   a big listing and the resync behind the mark exist for photos
+         *   the listing does not know, whatever their extension;
+         * - in a folder where the listing named a .ARW (the camera writes
+         *   RAW there), a stem seen with its .JPG alone is looked up as
+         *   .ARW too: a listing that ended early, or whose entries are not
+         *   in stem order, can name one file of a pair and not the other. */
+        has_arw = (s->listed_arw || ((s->present_arw[index >> 3] >> (index & 7u)) & 1u))
+                  ? probe_file(s, index, WS_EXT_ARW, &arw_size, &arw_mtime) : 0;
+        has_jpg = has_arw ? 0 : probe_file(s, index, WS_EXT_JPG, &jpg_size, &jpg_mtime);
+    } else {
+        has_arw = probe_file(s, index, WS_EXT_ARW, &arw_size, &arw_mtime);
+        has_jpg = probe_file(s, index, WS_EXT_JPG, &jpg_size, &jpg_mtime);
+    }
+    /* One scan works WS_SCAN_SLICE_MS at most, then waits for the next
+     * (once a second on the camera): Fsys lookups in a big folder cost CPU.
+     * Each part of a scan has its own bound: see scan_walk_part(). */
+    if ((int32_t)(cb_now(s) - s->scan_until) >= 0) s->scan_left = 0;
     if (has_arw < 0 || has_jpg < 0) return -1;
     if (!has_arw && !has_jpg) return PICK_MISSING;
     if (has_arw) {
@@ -610,7 +649,7 @@ static int smart_pick_in(ws_server *s, uint32_t index, int use_floor) {
     } else {
         ext = WS_EXT_JPG; size = jpg_size; mtime = jpg_mtime;
     }
-    if ((use_floor && s->acked_index && index <= s->acked_index) || ws_delivered_test(s, index))
+    if (index <= floor || ws_delivered_test(s, index))
         return PICK_KNOWN;
     if (build_name_with_prefix(s->cfg.prefix, index, ext, name) != 0) return -1;
     if (ws_queue_push(s, index, ext, name, size, mtime) != 0u) {
@@ -622,13 +661,107 @@ static int smart_pick_in(ws_server *s, uint32_t index, int use_floor) {
 }
 
 static int smart_pick(ws_server *s, uint32_t index) {
-    return smart_pick_in(s, index, 1);
+    return smart_pick_in(s, index, s->acked_index);
+}
+
+/* The new-capture window ahead of *mark (watch_index above the listed range
+ * in the first sweep, next_index after it): probe_forward stems, so a shot
+ * behind a short run of missing numbers is still found. A stem that does
+ * not exist costs a search of the whole directory, and the window used to
+ * look up its probe_forward stems at every scan (16 missing-file lookups a
+ * second in steady state, all of the slice with slow lookups). Now it looks
+ * up its first stem at every scan (where the next shot lands), and its whole
+ * width only after a capture the hook reported or every WS_WINDOW_NET_MS as
+ * a net. A whole pass cut by the scan's bound goes on from where it stopped
+ * at the next scan (after the first stem), so its reach does not shrink
+ * with slow lookups. A found
+ * photo (queued or known) moves the mark and the window with it; a full
+ * ring stops at that stem, the mark never passes it. Returns the probes.
+ *
+ * The mark only passes a stem that was looked up in the same scan. When the
+ * part of a pass that goes on from an earlier scan finds a photo, the stems
+ * between the mark and that part were looked up a scan or more ago, and
+ * photos land in stem order: one may be there now. They are looked up again
+ * at once, whatever the slice says (probe_forward - 2 stems at most), before
+ * the mark passes them. Not at a later scan: the phone may have fetched and
+ * acknowledged the photo found first by then, and the acked_index floor
+ * would hide the ones below it for the session. */
+static uint32_t window_scan(ws_server *s, uint32_t *mark, uint32_t floor, uint32_t *added) {
+    uint32_t fwd = s->cfg.probe_forward ? s->cfg.probe_forward : 64u;
+    uint32_t now = cb_now(s), used = 0, p, len, q;
+    uint32_t resumed = 0;           /* where this scan went on with an older pass (0: it did not) */
+    int r;
+    if (!s->window_pending &&
+        (s->capture_count != s->window_cap || (uint32_t)(now - s->window_ms) >= WS_WINDOW_NET_MS)) {
+        s->window_pending = 1;
+        s->window_pos = 0;
+        s->window_cap = s->capture_count;
+    }
+    len = s->window_pending ? fwd : 1u;
+    p = *mark;                      /* the first stem at every scan, then the pass's next */
+    while (p < *mark + len && p < 10000u && s->scan_left) {
+        s->scan_left--;
+        used++;
+        if (cb_stop(s)) return used;
+        r = smart_pick_in(s, p, floor);
+        if (r == PICK_NO_ROOM) return used;
+        if (r == PICK_QUEUED || r == PICK_KNOWN) {
+            if (r == PICK_QUEUED) (*added)++;
+            for (q = *mark + 1u; resumed && q < resumed; q++) {
+                if (cb_stop(s)) return used;        /* the pass goes on from here again */
+                r = smart_pick_in(s, q, floor);
+                if (r == PICK_QUEUED) (*added)++;
+                if (r == PICK_NO_ROOM) {
+                    /* The ring took the photo found first and has no room
+                     * for this one: the mark waits on it, as on any stem a
+                     * full ring refuses. */
+                    *mark = q;
+                    s->window_pos = 0;
+                    return used;
+                }
+            }
+            resumed = 0;
+            *mark = p + 1u;
+            p = *mark;
+            if (s->window_pending) s->window_pos = 0;
+            continue;
+        }
+        if (p == *mark && s->window_pending && s->window_pos > 1u) {
+            p = *mark + s->window_pos;
+            resumed = p;
+        } else {
+            p++;
+        }
+        if (s->window_pending) s->window_pos = p - *mark;
+    }
+    if (s->window_pending && (p >= *mark + len || p >= 10000u)) {
+        s->window_pending = 0;
+        s->window_ms = now;
+    }
+    return used;
+}
+
+/* One scan is two parts: the new-capture window first, then the walk behind
+ * it (the first sweep; in steady state the backfill and the listing check).
+ * The window looks up stems that do not exist yet, the dearest lookup in a
+ * big folder. With the whole slice to itself it used all of it at 10 ms a
+ * lookup (8 stems, 2 lookups each), at every scan, and the walk never made a
+ * probe: no photo of the folder was offered, the backfill never moved. So
+ * when a walk waits, the window stops WS_SCAN_WALK_MS before the end of the
+ * slice (ws_scan sets that bound), and the walk, started here, gets what is
+ * left of the slice that began at t0, WS_SCAN_WALK_MS at least. `probes`:
+ * the stem budget the window left. */
+static void scan_walk_part(ws_server *s, uint32_t t0, uint32_t probes) {
+    uint32_t end = t0 + WS_SCAN_SLICE_MS, least = cb_now(s) + WS_SCAN_WALK_MS;
+    if ((int32_t)(least - end) > 0) end = least;
+    s->scan_until = end;
+    s->scan_left = probes;
 }
 
 int ws_scan(ws_server *s) {
     uint32_t now = cb_now(s);
-    uint32_t budget, added = 0;
-    uint32_t i, p, stop;
+    uint32_t added = 0, budget, used = 0;
+    uint32_t i;
     int r;
 
     if (s->next_index == 0u) {
@@ -640,6 +773,10 @@ int ws_scan(ws_server *s) {
         s->miss_run = 0;
         s->refused_index = 0;
         s->last_scan_ms = 0;
+        if (!s->floor_set) {
+            s->sweep_floor = s->acked_index;
+            s->floor_set = 1;
+        }
     }
     /* Burst quiet window: while the camera is writing, the SD card keeps its
      * full bandwidth and a half-written file is never enqueued. Nothing is
@@ -649,7 +786,18 @@ int ws_scan(ws_server *s) {
         s->last_scan_ms = now;
         return 0;
     }
+    /* A full ring takes nothing: past the first sweep (which still has to
+     * find where the card's run ends), no card work until acks free room. */
+    if (!s->discovering && ws_queue_pending(s) >= WS_QUEUE_CAP) {
+        s->last_scan_ms = now;
+        return 0;
+    }
     budget = s->cfg.scan_budget ? s->cfg.scan_budget : 128u;
+    /* The window's part: the whole slice, less the walk's share when a walk
+     * waits behind it. */
+    s->scan_left = budget;
+    s->scan_until = now + WS_SCAN_SLICE_MS;
+    if (s->discovering || s->refused_index || s->verify_index) s->scan_until -= WS_SCAN_WALK_MS;
     pace_start(s);
 
     if (s->discovering) {
@@ -658,33 +806,35 @@ int ws_scan(ws_server *s) {
          * a nearly empty card early instead of walking all 9999 stems. A photo
          * already delivered, or refused for lack of queue room, belongs to the
          * run like one that is queued now. */
-        if (s->watch_index) {
-            /* New captures land above the listed range: probe it every tick,
-             * so a new shot never waits for the backfill sweep. */
-            uint32_t fwd = s->cfg.probe_forward ? s->cfg.probe_forward : 64u;
-            uint32_t wstop = s->watch_index + fwd;
-            if (wstop > 10000u) wstop = 10000u;
-            for (p = s->watch_index; p < wstop && budget; p++) {
-                budget--;
-                r = smart_pick(s, p);
-                if (r == PICK_NO_ROOM) break;
-                if (r == PICK_QUEUED || r == PICK_KNOWN) {
-                    if (r == PICK_QUEUED) added++;
-                    s->watch_index = p + 1u;
-                    wstop = s->watch_index + fwd;
-                    if (wstop > 10000u) wstop = 10000u;
-                }
-            }
-        }
-        while (s->next_index < s->scan_end && budget) {
+        /* New captures land above the listed range: watched at every
+         * tick, so a new shot never waits for the sweep. */
+        if (s->watch_index) used = window_scan(s, &s->watch_index, s->sweep_floor, &added);
+        scan_walk_part(s, now, budget - used);
+        while (s->next_index < s->scan_end && s->scan_left) {
             i = s->next_index;
             if (listed_absent(s, i)) {          /* the listing says no photo: no Fsys call */
                 s->next_index++;
                 continue;
             }
-            budget--;
+            s->scan_left--;
             if (cb_stop(s)) break;
-            r = smart_pick(s, i);
+            /* The floor of this ON, not the live one: the phone acks the
+             * window's photos above the sweep while it runs, and a floor
+             * raised past stems not reached yet would skip them for the
+             * session (the delivered bitmap names what was acked). */
+            r = smart_pick_in(s, i, s->sweep_floor);
+            if (r == PICK_NO_ROOM && s->present_hi) {
+                /* The ring is full and a listing says where the photos
+                 * are: the rest of the range is the backfill's (from here,
+                 * as acks free room; the window watches above it), with no
+                 * probe now. Without a listing the sweep goes on probing
+                 * (time-sliced) to find where the run ends. */
+                if (!s->refused_index) s->refused_index = i;
+                s->next_index = s->scan_end;
+                s->window_added = 1;
+                s->miss_run = 0;
+                break;
+            }
             if (r == PICK_QUEUED || r == PICK_KNOWN || r == PICK_NO_ROOM) {
                 if (r == PICK_QUEUED) added++;
                 if (r == PICK_NO_ROOM && !s->refused_index) s->refused_index = i;
@@ -722,23 +872,7 @@ int ws_scan(ws_server *s) {
          * Misses do not move the high-water mark, so the window does not run
          * away while the camera is idle; a delivered photo moves it like a
          * queued one, so the window never stalls on photos already sent. */
-        uint32_t fwd = s->cfg.probe_forward ? s->cfg.probe_forward : 64u;
-        p = s->next_index;
-        stop = p + fwd;
-        if (stop > 10000u) stop = 10000u;
-        while (p < stop && budget) {
-            budget--;
-            if (cb_stop(s)) break;
-            r = smart_pick(s, p);
-            if (r == PICK_NO_ROOM) break;       /* the mark must not pass it */
-            if (r == PICK_QUEUED || r == PICK_KNOWN) {
-                if (r == PICK_QUEUED) added++;
-                s->next_index = p + 1u;
-                stop = s->next_index + fwd;
-                if (stop > 10000u) stop = 10000u;
-            }
-            p++;
-        }
+        used = window_scan(s, &s->next_index, s->acked_index, &added);
         /* Resync behind the high-water mark around a fresh capture, so a
          * numbering reset or a re-inserted card is still caught. */
         if (added == 0u && s->cfg.probe_back && s->next_index > 1u &&
@@ -754,12 +888,17 @@ int ws_scan(ws_server *s) {
          * appears, after the window has offered any new capture the free
          * slot; a missing stem (a deleted shot) only advances the walk, so no
          * gap can stall it. */
-        while (s->refused_index && budget) {
+        scan_walk_part(s, now, budget - used);
+        while (s->refused_index && s->scan_left) {
             if (s->refused_index >= s->next_index) {
                 s->refused_index = 0;
                 break;
             }
-            budget--;
+            if (listed_absent(s, s->refused_index)) {   /* no photo there: no Fsys call */
+                s->refused_index++;
+                continue;
+            }
+            s->scan_left--;
             /* A refused stem passed the acked_index floor when the sweep
              * refused it. Acks since then raise that floor (an in-order
              * client that acks a newer capture passes it), and the floor
@@ -769,6 +908,24 @@ int ws_scan(ws_server *s) {
             if (r == PICK_NO_ROOM) break;
             if (r == PICK_QUEUED) added++;
             s->refused_index++;
+        }
+        /* A big listing is checked once it has served: each stem up to its
+         * highest that it did not name is probed, last, so a listing that
+         * ended early never hides a photo for good. */
+        while (s->verify_index && !s->refused_index && s->scan_left) {
+            i = s->verify_index;
+            if (i > s->present_hi) {
+                s->verify_index = 0;
+                cb_log(s, "listing_verified", i - 1u);
+                break;
+            }
+            if (listed_absent(s, i)) {
+                s->scan_left--;
+                r = smart_pick_in(s, i, s->sweep_floor);
+                if (r == PICK_NO_ROOM) break;
+                if (r == PICK_QUEUED) added++;
+            }
+            s->verify_index = i + 1u;
         }
     }
     s->last_scan_ms = now;
@@ -886,8 +1043,13 @@ void ws_power_tick(ws_server *s, uint32_t now_ms) {
     uint32_t idle_ms = (uint32_t)(s->cfg.idle_sec ? s->cfg.idle_sec : 45u) * 1000u;
     if (s->power == WS_POWER_OFF) return;
     /* A capture or any queued file keeps the AP ACTIVE at full TX rate. */
+    /* Nor while photos are still being looked for on the card (the first
+     * sweep, the refused backfill). Not the check of a big listing: it is a
+     * net behind everything else, it can take an hour over a folder with
+     * many unused numbers (two lookups for each), and a photo it finds is
+     * queued, which brings the AP back like any other. */
     if ((s->last_capture_ms && (uint32_t)(now_ms - s->last_capture_ms) < 5000u) ||
-        count_ready(s) > 0u) {
+        count_ready(s) > 0u || s->discovering || s->refused_index) {
         power_apply(s, WS_POWER_ACTIVE);
         s->last_activity_ms = now_ms;
         return;
@@ -1043,6 +1205,8 @@ static int send_status(ws_server *s, ws_conn *c) {
     buf_putu(w, s->scan_end);
     buf_puts(w, ",\"listed_hi\":");
     buf_putu(w, s->present_hi);
+    buf_puts(w, ",\"listing_abandoned\":");    /* additive: listings cut short this ON */
+    buf_putu(w, s->listing_abandoned);
     buf_puts(w, ",\"files_served\":");
     buf_putu(w, s->files_served);
     buf_puts(w, ",\"errors\":");

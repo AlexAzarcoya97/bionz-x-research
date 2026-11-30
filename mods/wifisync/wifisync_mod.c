@@ -408,6 +408,9 @@ struct ws_mod_state {
     uint32_t   standby_deep;
     uint32_t   custom_folder;
     uint32_t   hook_unavail;        /* this ON runs without the suspend hook (another im.elf) */
+    uint32_t   relist_left;         /* folder mode: worker listings still to try (ON's was cut) */
+    uint32_t   relist_at;           /* platform ms of the next one */
+    uint32_t   walk_run_ms;         /* platform ms of the last card-walk pause (any thread) */
     uint32_t   alive_mono, alive_boot, alive_real;   /* the clocks at the worker's last look
                                     * that saw no sleep (without the hook; see off_sleep_why) */
     uint32_t   disc_max_idx;
@@ -746,10 +749,17 @@ static void delay_ms(uint32_t ms) {
     (void)sc3(SYS_nanosleep, (int)&ts, 0, 0);
 }
 
-/* ws_platform.yield: the worker runs in the menu thread's real-time class;
- * a real sleep (one tick at HZ=100) lets every lower-priority thread run. */
+/* ws_platform.yield: a real sleep (2 ms asked, up to one tick at HZ=100)
+ * between chunks of the worker's file and card work, so its Fsys calls come
+ * in bursts of at most WS_YIELD_MS. */
+static void alive_stamp(void);
+static int clocks_jumped(void);
 static void platform_yield(void *ctx) {
     (void)ctx;
+    /* Without the hook a long request or sweep still counts as a look by
+     * the worker (see off_sleep_why): OFF in the middle of a long send is
+     * not a stalled worker. */
+    if (WS_STATE->hook_unavail && !clocks_jumped()) alive_stamp();
     delay_ms(2);
 }
 
@@ -772,7 +782,15 @@ static void child_kill_group(void *ctx, int pid) {
     (void)sc3(SYS_kill, pid, 9, 0);
 }
 
-static void child_sleep_ms(void *ctx, uint32_t ms) { (void)ctx; delay_ms(ms); }
+static void child_sleep_ms(void *ctx, uint32_t ms) {
+    (void)ctx;
+    /* An ap.sh call on the worker (a recovery: up to 40 s) is the worker
+     * looking too, without the hook (see off_sleep_why); not OFF's own waits
+     * on the menu thread. */
+    if (WS_STATE->hook_unavail && (uint32_t)sc3(224 /*SYS_gettid*/, 0, 0, 0) == WS_STATE->worker_tid &&
+        !clocks_jumped()) alive_stamp();
+    delay_ms(ms);
+}
 
 /* One result file per action (/tmp_bt/wifisync/ap.<action>.rc), so a call
  * from the menu thread and one from the worker never share it. */
@@ -1213,14 +1231,23 @@ static int parse_dcf_media(const char *name, uint32_t *idx_out) {
  * clears 2,088 bytes of its find buffer and FindNext keeps its cursor there,
  * so the buffer must not be in this state, which Mod Loader v2 zeroes at
  * every ON (also under a worker inside a listing). A walk stops at its
- * deadline (absolute platform ms) and when a stop is asked; a walk that
- * stopped part way is abandoned, never used in part. */
+ * deadline (absolute platform ms), when a stop is asked and after
+ * WS_LIST_STEPS entries; a walk that stopped before FindNext said the end is
+ * abandoned, never used in part. */
 #define WS_LIST_STEPS     12000u     /* entries looked at, at most (a DCF folder holds 9,999) */
-#define WS_LIST_BUDGET_MS 3000u      /* all the listing work of one ON, or of one rediscovery */
+#define WS_LIST_BUDGET_MS 3000u      /* all the listing work of one ON, on the menu thread */
+#define WS_LIST_WORKER_MS 8000u      /* one listing on the worker, which serves nothing meanwhile:
+                                      * under the app's 10 s read timeout */
 #define WS_WALK_DONE      0
 #define WS_WALK_FAILED    (-1)       /* FindFirst refused: no such folder, no entry point */
-#define WS_WALK_ABANDONED 1          /* stopped part way: OFF, a suspend, the deadline */
+#define WS_WALK_ABANDONED 1          /* stopped part way: OFF, a suspend, the deadline, the cap */
+#define WS_WALK_PAUSE_MS  5u         /* a walk sleeps this long after each WS_YIELD_MS of work */
 
+/* A walk sleeps WS_WALK_PAUSE_MS after every WS_YIELD_MS (50 ms) of
+ * FindNext work, counted across the walks of one listing, on the menu
+ * thread (real-time class) as on the worker: no stretch of ours keeps
+ * Sony's other threads (and the Fsys lock) waiting for longer than that,
+ * whatever the folder's size. */
 static int fsys_walk(const char *pat, uint32_t max_steps, uint32_t deadline,
                      void (*each)(void *arg, const char *name), void *arg) {
     uint8_t fb[2112] __attribute__((aligned(8)));
@@ -1231,12 +1258,18 @@ static int fsys_walk(const char *pat, uint32_t max_steps, uint32_t deadline,
     if (first(pat, 0x80u, fb) != 0) return WS_WALK_FAILED;
     for (step = 0; step < max_steps; step++) {
         const char *entry = *(const char * const *)fb;
+        uint32_t now;
         if (entry) each(arg, entry);
-        if (platform_should_stop(0) || (int32_t)(platform_now() - deadline) >= 0)
+        now = platform_now();
+        if (platform_should_stop(0) || (int32_t)(now - deadline) >= 0)
             return WS_WALK_ABANDONED;
-        if (next(fb) != 0) break;
+        if ((uint32_t)(now - WS_STATE->walk_run_ms) >= WS_YIELD_MS) {
+            delay_ms(WS_WALK_PAUSE_MS);
+            WS_STATE->walk_run_ms = platform_now();
+        }
+        if (next(fb) != 0) return WS_WALK_DONE;
     }
-    return WS_WALK_DONE;
+    return WS_WALK_ABANDONED;       /* the cap: entries may be left unseen */
 }
 
 static void dir_pattern(char *pat, uint32_t cap, const char *dir) {
@@ -1281,7 +1314,7 @@ static int discover_dcim_dir(ws_config *c, uint32_t *max_idx_out, uint32_t deadl
     acc.max_idx = 0;
     acc.pfx[0] = 0;
     if (max_idx_out) *max_idx_out = 0;
-    rc = fsys_walk("A:/DCIM/*", 256u, deadline, newest_each, best);
+    rc = fsys_walk("A:/DCIM/*", WS_LIST_STEPS, deadline, newest_each, best);
     platform_log("dcim_find_rc", (uint32_t)rc);
     if (rc == WS_WALK_ABANDONED) return rc;
     ws_memcpy(dir, c->dcim_dir, sizeof(dir));
@@ -1326,9 +1359,11 @@ static int fsys_newest_folder(void *ctx, char *out, uint32_t cap) {
     char best[24];
     const char *pre = "A:/DCIM/";
     uint32_t i = 0, j = 0;
+    int rc;
     best[0] = 0;
-    if (fsys_walk("A:/DCIM/*", 256u, *(const uint32_t *)ctx, newest_each, best) != WS_WALK_DONE) return -1;
-    if (!best[0]) return -1;
+    rc = fsys_walk("A:/DCIM/*", WS_LIST_STEPS, *(const uint32_t *)ctx, newest_each, best);
+    if (rc == WS_WALK_ABANDONED) return 1;   /* cut: counted and tried again like a folder walk */
+    if (rc != WS_WALK_DONE || !best[0]) return -1;
     while (pre[i] && i + 1u < cap) { out[i] = pre[i]; i++; }
     while (best[j] && i + 1u < cap) out[i++] = best[j++];
     out[i] = 0;
@@ -1366,11 +1401,61 @@ static void plan_folder(void) {
         folder_msg(msg, sizeof(msg), "folder_fallback", WS_STATE->srv.cfg.dcim_dir);
         platform_log(msg, files);
     }
-    if (plan == WS_PLAN_NO_LISTING) WS_STATE->srv.cfg.discover_span = 512u;  /* cap a blind sweep */
+    if (plan == WS_PLAN_NO_LISTING) {
+        WS_STATE->srv.cfg.discover_span = 512u;   /* cap a blind sweep */
+        WS_STATE->srv.listing_abandoned++;
+        WS_STATE->relist_left = 3u;               /* the worker lists again, with more time */
+        WS_STATE->relist_at = platform_now();
+    }
     if (plan == WS_PLAN_NO_PHOTO) WS_STATE->srv.cfg.discover_span = 64u;
     platform_log("folder_files", files);
     platform_log("folder_lo", WS_STATE->srv.cfg.first_index);
     platform_log("folder_hi", WS_STATE->srv.present_hi);
+}
+
+/* Folder mode, on the worker: ON's listing was cut (its 3 s bound, a busy
+ * card). List again with the worker's budget, falling back to the newest
+ * DCF folder like ON when the configured one holds no photo; once listed,
+ * the first sweep starts again over what the listing found (photos already
+ * queued or delivered are only passed over). Three tries, 30 s apart. */
+static void relist_folder(void) {
+    ws_dir_ops dops;
+    uint32_t files = 0, n = 0, deadline = platform_now() + WS_LIST_WORKER_MS;
+    uint32_t key = ws_delivered_key(&WS_STATE->srv);
+    int plan;
+    dops.ctx = &deadline;
+    dops.list = fsys_list_dir;
+    /* The fallback only while nothing is queued: a queued record names a
+     * file of the folder in use (its path is built from that folder when
+     * the file is served), and photos queued from the folder prove it holds
+     * some, so a listing that found none was a failed one. */
+    dops.newest_folder = ws_queue_pending(&WS_STATE->srv) ? 0 : fsys_newest_folder;
+    WS_STATE->relist_left--;
+    plan = ws_folder_plan(&WS_STATE->srv, &dops, &files);
+    if (ws_delivered_key(&WS_STATE->srv) != key) {
+        /* The delivered record is keyed by folder and filename prefix: ON's
+         * restore took it for what it knew then. The plan changed one of
+         * them: the fallback folder (also when the listing of that folder
+         * was then cut: the switch is already made), or the prefix a cut
+         * listing could not give. Read the record again for the new key
+         * (between two requests: the streaming buffer is free), and sweep
+         * the folder now in use from its start. */
+        ws_delivered_clear(&WS_STATE->srv);
+        if (read_file("/tmp_bt/wifisync/delivered.bin", (char *)WS_STATE->io,
+                      WS_DELIVERED_REC + 2u, &n) == 0)
+            (void)ws_delivered_load(&WS_STATE->srv, WS_STATE->io, n);
+        WS_STATE->srv.next_index = 0;
+    }
+    if (plan == WS_PLAN_NO_LISTING) {
+        WS_STATE->srv.listing_abandoned++;
+        WS_STATE->relist_at = platform_now() + 30000u;
+        platform_log("dcim_listing_abandoned", 2);
+        return;
+    }
+    WS_STATE->relist_left = 0;
+    if (plan == WS_PLAN_FALLBACK) platform_log("folder_fallback", files);   /* the folder: dcim_dir in /status */
+    if (plan <= WS_PLAN_FALLBACK) WS_STATE->srv.next_index = 0;   /* a first sweep again */
+    platform_log("folder_files", files);
 }
 
 /* Without the suspend hook nothing tears the AP down before a sleep, and the
@@ -1401,8 +1486,9 @@ static uint32_t off_sleep_why(void) {
     uint32_t k = kmsg_sdio_fail_ms();
     if (clocks_jumped()) return WS_DEAD_WAKE;
     if (k && k != WS_STATE->kmsg_seen) return WS_DEAD_KMSG;
-    if ((uint32_t)(platform_now() - WS_STATE->alive_mono) > WS_SLEEP_MIN_MS ||
-        (uint32_t)(clock_ms(0, 0) - WS_STATE->alive_real) > WS_SLEEP_MIN_MS) return WS_DEAD_UNSEEN;
+    /* The age of the last look on the monotonic clock only: the real-time
+     * clock moves when the date is set (a sleep it shows is clocks_jumped). */
+    if ((uint32_t)(platform_now() - WS_STATE->alive_mono) > WS_SLEEP_MIN_MS) return WS_DEAD_UNSEEN;
     return 0;
 }
 
@@ -1417,6 +1503,7 @@ static void maintenance(void) {
      * sleep keeps the old stamp, so OFF still sees it. */
     if (WS_STATE->hook_unavail && !clocks_jumped()) alive_stamp();
     uint32_t now = platform_now();
+    if (WS_STATE->relist_left && (int32_t)(now - WS_STATE->relist_at) >= 0) relist_folder();
     if (WS_STATE->srv.capture_count != WS_STATE->last_cap_seen) {
         WS_STATE->last_cap_seen = WS_STATE->srv.capture_count;
         WS_STATE->last_cap_event_ms = now;
@@ -1432,7 +1519,8 @@ static void maintenance(void) {
             uint32_t new_max = 0;
             WS_STATE->rediscover_pending = 0;
             ws_memcpy(&tmp, &WS_STATE->srv.cfg, sizeof(tmp));
-            if (discover_dcim_dir(&tmp, &new_max, platform_now() + WS_LIST_BUDGET_MS) != WS_WALK_DONE) {
+            if (discover_dcim_dir(&tmp, &new_max, platform_now() + WS_LIST_WORKER_MS) != WS_WALK_DONE) {
+                WS_STATE->srv.listing_abandoned++;
                 platform_log("dcim_listing_abandoned", 1);   /* nothing switched; the next capture retries */
             } else if (!ws_streq(tmp.dcim_dir, WS_STATE->srv.cfg.dcim_dir) ||
                 !ws_streq(tmp.prefix, WS_STATE->srv.cfg.prefix)) {
@@ -1934,6 +2022,7 @@ static void ws_worker(void) {
      * closes this one, whatever WS_STATE->listen_fd holds later. */
     int lfd = WS_STATE->listen_fd;
     uint32_t last_health_ms = 0, last_mono = platform_now(), last_wall = platform_sleep_clock_ms();
+    uint32_t last_real = clock_ms(0 /*CLOCK_REALTIME*/, 0);
     uint32_t session = WS_STATE->session;
     WS_STATE->worker_tid = (uint32_t)sc3(224 /*SYS_gettid*/, 0, 0, 0);
     WS_STATE->worker_running = 1;
@@ -1961,12 +2050,20 @@ static void ws_worker(void) {
     }
     while (!WS_STATE->stop_flag && session && WS_STATE->session == session) {
         uint32_t beat = platform_now(), wall = platform_sleep_clock_ms(), wake_gen;
+        uint32_t real = clock_ms(0, 0);
+        int32_t gap = (int32_t)((wall - last_wall) - (beat - last_mono));
         int woke = 0;
         WS_STATE->srv.worker_beat_ms = beat - WS_STATE->srv.start_ms;
+        /* Without the hook the real-time clock counts too: on the one sleep
+         * logged with a mod the sleep clock showed no gap. A date set
+         * forward then reads as a sleep (Wi-Fi off until a restart). */
+        if (WS_STATE->hook_unavail && (int32_t)((real - last_real) - (beat - last_mono)) > gap)
+            gap = (int32_t)((real - last_real) - (beat - last_mono));
+        last_real = real;
         /* The sleep clock ran ahead of the monotonic one: the camera slept. */
-        if (last_wall && wall && (int32_t)((wall - last_wall) - (beat - last_mono)) > 5000) {
+        if (last_wall && wall && gap > 5000) {
             woke = 1;
-            platform_log("wake_detected", (wall - last_wall) - (beat - last_mono));
+            platform_log("wake_detected", (uint32_t)gap);
         }
         last_mono = beat;
         last_wall = wall;
@@ -2253,7 +2350,7 @@ static void on_abort(void) {
 
 __attribute__((used)) void ws_on(int on) {
     ws_config cfg;
-    uint32_t standby_cfg;
+    uint32_t standby_cfg, listing_cut = 0;
     ws_fs_ops fs;
     ws_platform plat;
     int saved_ack;
@@ -2396,6 +2493,7 @@ __attribute__((used)) void ws_on(int on) {
         WS_STATE->hook_unavail = why;
     }
     WS_STATE->custom_folder = (uint32_t)load_config(&cfg);
+    WS_STATE->relist_left = 0;
     standby_cfg = cfg.standby_mode;           /* standby= from wifisync.cfg */
     apply_submenu(&cfg);                      /* the submenu value overrides it */
     if (!WS_STATE->custom_folder) {
@@ -2403,7 +2501,7 @@ __attribute__((used)) void ws_on(int on) {
         /* On the menu thread: bounded, and nothing of a listing cut part way
          * is used (the defaults stay, as when the card cannot be listed). */
         if (discover_dcim_dir(&cfg, &max_idx, platform_now() + WS_LIST_BUDGET_MS) != WS_WALK_DONE)
-            platform_log("dcim_listing_abandoned", 0);
+            listing_cut = 1u;                     /* logged once ws_init has set up the log */
         cfg.first_index = (max_idx > 0u && max_idx < 9999u) ? (max_idx + 1u) : 1u;
         cfg.discover_span = 32u;
         WS_STATE->disc_max_idx = max_idx;
@@ -2452,6 +2550,8 @@ __attribute__((used)) void ws_on(int on) {
     copy_val(WS_STATE->srv.model, sizeof(WS_STATE->srv.model), WS_MODEL_NAME, sizeof(WS_MODEL_NAME) - 1u);
     copy_val(WS_STATE->srv.firmware, sizeof(WS_STATE->srv.firmware), WS_MENU_FIRMWARE, sizeof(WS_MENU_FIRMWARE) - 1u);
     WS_STATE->srv.suspend_unavail = WS_STATE->hook_unavail;
+    WS_STATE->srv.listing_abandoned = listing_cut;
+    if (listing_cut) platform_log("dcim_listing_abandoned", 0);
     if (WS_STATE->hook_unavail) platform_log("suspend_hook_unavailable", 0);
     platform_log("standby_cfg", standby_cfg);
     platform_log("standby_deep", WS_STATE->standby_deep);

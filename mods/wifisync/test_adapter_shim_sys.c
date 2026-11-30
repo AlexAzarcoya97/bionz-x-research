@@ -280,7 +280,9 @@ int ws_shim_svc(int n, int a, int b, int c, int d, int e, int f) {
     case 162: { /* nanosleep */
         const int32_t *ts = (const int32_t *)P(a);
         uint32_t ms = (uint32_t)ts[0] * 1000u + (uint32_t)ts[1] / 1000000u;
+        if (g_sh.now_ms - g_sh.busy_from > g_sh.max_busy_ms) g_sh.max_busy_ms = g_sh.now_ms - g_sh.busy_from;
         g_sh.now_ms += ms ? ms : 1u;
+        g_sh.busy_from = g_sh.now_ms;
         g_sh.slept_ms += ms;
         g_sh.sleeps++;
         if (ms == 100u) g_sh.sleeps_100ms++;
@@ -292,7 +294,14 @@ int ws_shim_svc(int n, int a, int b, int c, int d, int e, int f) {
         int r = g_sh.poll_script_n > g_sh.poll_i ? g_sh.poll_script[g_sh.poll_i++] : g_sh.poll_default;
         g_sh.polls++;
         if (g_sh.on_poll) g_sh.on_poll();
-        if (r == SHIM_POLL_TIMEOUT) { g_sh.now_ms += (uint32_t)c; p->revents = 0; return 0; }
+        if (r == SHIM_POLL_TIMEOUT) {
+            if (g_sh.now_ms - g_sh.busy_from > g_sh.max_busy_ms) g_sh.max_busy_ms = g_sh.now_ms - g_sh.busy_from;
+            g_sh.now_ms += (uint32_t)c;
+            g_sh.polled_ms += (uint32_t)c;
+            g_sh.busy_from = g_sh.now_ms;
+            p->revents = 0;
+            return 0;
+        }
         if (r == SHIM_POLL_ERR) { p->revents = 0x0008; return 1; }
         p->revents = p->events;
         return 1;
@@ -305,7 +314,8 @@ int ws_shim_svc(int n, int a, int b, int c, int d, int e, int f) {
         return g_sh.tid;
     case 263: { /* clock_gettime */
         int32_t *ts = (int32_t *)P(b);
-        uint32_t t = g_sh.now_ms + (a == 7 /*CLOCK_BOOTTIME*/ ? g_sh.boot_extra_ms : 0u);
+        uint32_t t = g_sh.now_ms + (a == 7 /*CLOCK_BOOTTIME*/ ? g_sh.boot_extra_ms :
+                                    a == 0 /*CLOCK_REALTIME*/ ? g_sh.real_extra_ms : 0u);
         ts[0] = (int32_t)(t / 1000u);
         ts[1] = (int32_t)((t % 1000u) * 1000000u);
         return 0;

@@ -35,6 +35,12 @@
  * pauses (ws_platform.yield) at least this often while it keeps working. */
 #define WS_YIELD_MS         50u
 #define WS_YIELD_BYTES      (1024u * 1024u)
+#define WS_WINDOW_NET_MS    5000u        /* a whole new-capture window pass at least this often */
+#define WS_SCAN_SLICE_MS    150u         /* card work of one ws_scan at most: at one scan a second,
+                                          * background discovery keeps the CPU under ~20% */
+#define WS_SCAN_WALK_MS     50u          /* of that slice, what a walk waiting behind the
+                                          * new-capture window always gets (the first sweep, the
+                                          * backfill, the listing check): see scan_walk_part() */
 
 /* GET /preview/<seq>: the embedded JPEG of a queued .ARW. Every bound below is
  * a hard limit; a file outside them gets a 4xx and is not parsed further. */
@@ -197,7 +203,9 @@ typedef struct ws_server {
     uint8_t     discovering;         /* 1 while the bounded first sweep is running */
     uint8_t     window_added;        /* 1 when the current window saw an existing photo
                                       * (queued, or already delivered) */
-    uint8_t     pad2[2];
+    uint8_t     floor_set;           /* 1 once sweep_floor holds this ON's floor */
+    uint8_t     listed_arw;          /* 1 when the folder listing named a .ARW: a stem it
+                                      * saw with a .JPG alone is then looked up as .ARW too */
     uint32_t    boot_id;
     char        fw[24];              /* firmware/kernel identity string */
     /* The camera this package was built for, set by the adapter (empty on
@@ -210,8 +218,22 @@ typedef struct ws_server {
                                       * range, probed every tick for new captures (0 = off) */
     uint32_t    present_hi;          /* highest stem the folder listing found (0 = no listing) */
     uint8_t     present[WS_DELIVERED_BYTES];  /* stems the listing found, up to present_hi */
+    uint8_t     present_arw[WS_DELIVERED_BYTES];  /* of those, the stems with a .ARW */
+    uint32_t    window_cap;          /* capture_count when the last whole window pass began */
+    uint32_t    window_ms;           /* when the last whole window pass ended */
+    uint32_t    window_pos;          /* next stem of a whole pass, from the window's mark */
+    uint32_t    window_pending;      /* 1: a whole pass is under way */
     uint32_t    refused_index;       /* backfill cursor: next stem the full queue refused,
                                       * walked behind next_index as room appears (0 = none) */
+    uint32_t    verify_index;        /* after a listing of WS_LIST_VERIFY_MIN entries or more:
+                                      * next stem up to present_hi it did not name, probed once,
+                                      * after everything else (0 = none) */
+    uint32_t    scan_left, scan_until;   /* probes the running part of ws_scan may still make;
+                                          * its time bound (ms) */
+    uint32_t    sweep_floor;         /* acked_index when this ON's first sweep began: acks
+                                      * during the sweep do not raise it (the delivered
+                                      * bitmap already names what they acknowledged) */
+    uint32_t    listing_abandoned;   /* card listings abandoned or cut short this ON */
     uint32_t    previews_served;
     uint8_t     delivered[WS_DELIVERED_BYTES];  /* stems acknowledged this camera session */
     uint32_t    pace_ms;             /* clock at the last pause of a long file loop */
@@ -325,13 +347,20 @@ typedef struct ws_dir_ops {
      * 1 when the listing was abandoned part way (OFF, or its time bound):
      * then nothing of it is used. */
     int (*list)(void *ctx, const char *dir, void (*each)(void *arg, const char *name), void *arg);
-    /* "A:/DCIM/<highest-named DCF folder>" into out; 0, or < 0 when none. May be NULL. */
+    /* "A:/DCIM/<highest-named DCF folder>" into out; 0, < 0 when none, 1 when
+     * its walk was cut (the plan is then a cut listing). May be NULL. */
     int (*newest_folder)(void *ctx, char *out, uint32_t cap);
 } ws_dir_ops;
 #define WS_PLAN_FOLDER     0   /* the configured folder holds photos */
 #define WS_PLAN_FALLBACK   1   /* it held none: the newest DCF folder (with photos) is used */
 #define WS_PLAN_NO_PHOTO   2   /* listing worked, no photo anywhere: tiny first sweep */
 #define WS_PLAN_NO_LISTING (-1)  /* nothing could be listed: the caller caps the blind sweep */
+/* A listing that looked at this many entries or more is checked afterwards:
+ * every stem up to its highest that it did not name is probed once, behind
+ * all other work. An emulated Fsys was seen to end a listing after 1,024
+ * entries (one 32 KiB FAT directory cluster) and the camera's own limit, if
+ * any, is not known; below this size the listing is trusted. */
+#define WS_LIST_VERIFY_MIN 1000u
 /* Folder mode at ON (after ws_init): list cfg.dcim_dir and mark the stems
  * that have a .JPG or .ARW. When it holds none (empty or missing), switch
  * cfg.dcim_dir to the newest DCF folder and list that. The first sweep then
