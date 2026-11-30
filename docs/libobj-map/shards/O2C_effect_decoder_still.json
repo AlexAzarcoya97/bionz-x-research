@@ -309,9 +309,10 @@
       "tag": "GetStillRemain",
       "occurrences": 13,
       "sample_vaddr": "0x0101bc47",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8504"
       ]
     },
     {
