@@ -49,8 +49,8 @@ class CardFile {
   final String ext;
   final int sizeBytes;
 
-  /// The file's date as the camera gives it (seconds, or milliseconds when
-  /// that large); 0 when it does not say.
+  /// The file's date: the camera's clock time (it has no zone) counted as
+  /// UTC, in seconds (milliseconds when that large); 0 when it does not say.
   final int date;
 
   /// null when the camera does not say.
@@ -84,11 +84,13 @@ class CardFile {
     return n.endsWith('.JPG') || n.endsWith('.JPEG');
   }
 
-  /// [date] as a time on the phone; null when unknown.
+  /// [date] as the camera's clock showed it (its day is the camera's day,
+  /// wherever the phone is); null when unknown.
   DateTime? get time {
     if (date <= 0) return null;
     final ms = date > 100000000000 ? date : date * 1000;
-    return DateTime.fromMillisecondsSinceEpoch(ms);
+    final t = DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true);
+    return DateTime(t.year, t.month, t.day, t.hour, t.minute, t.second);
   }
 
   factory CardFile.fromMap(Map<dynamic, dynamic> map) => CardFile(
@@ -162,6 +164,10 @@ class CardPhoto {
 
   /// The file whose preview the phone keeps (the RAW's first); null when none.
   CardFile? get previewFile => _first((f) => f.preview);
+
+  /// Its only preview is a JPG's: the camera has just the EXIF thumbnail
+  /// of a JPG (about 160x120), shown as small, never blown up.
+  bool get smallPreview => previewFile?.isJpeg ?? false;
 
   /// The camera says it is protected; null when the camera does not say.
   bool? get protected {
@@ -302,7 +308,8 @@ class TransferEstimate {
     );
   }
 
-  Duration? get duration => seconds == null ? null : Duration(seconds: seconds!);
+  Duration? get duration =>
+      seconds == null ? null : Duration(seconds: seconds!);
 }
 
 /// What the camera's catalog pass is doing (snapshot "cardSync").

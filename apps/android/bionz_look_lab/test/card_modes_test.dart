@@ -117,15 +117,11 @@ void main() {
     });
 
     test('a file already on the phone is never asked for again', () {
-      final pair = _photos([
-        _file(1, 'ARW', downloaded: true),
-        _file(1, 'JPG'),
-      ]).single;
+      final pair = _photos([_file(1, 'ARW', downloaded: true), _file(1, 'JPG')])
+          .single;
       expect(pair.onPhone, isTrue);
       expect(pair.allOnPhone, isFalse);
-      expect(pair.filesFor(CardPick.both).map((f) => f.name), [
-        'DSC00001.JPG',
-      ]);
+      expect(pair.filesFor(CardPick.both).map((f) => f.name), ['DSC00001.JPG']);
     });
   });
 
@@ -180,8 +176,11 @@ void main() {
   });
 
   group('filters', () {
-    final day1 = DateTime(2026, 11, 28, 15).millisecondsSinceEpoch ~/ 1000;
-    final day2 = DateTime(2026, 11, 30, 9).millisecondsSinceEpoch ~/ 1000;
+    // The camera's clock time, counted as UTC (CardEntry.date).
+    final day1 =
+        DateTime.utc(2026, 11, 28, 23, 30).millisecondsSinceEpoch ~/ 1000;
+    final day2 =
+        DateTime.utc(2026, 11, 30, 0, 15).millisecondsSinceEpoch ~/ 1000;
     final photos = _photos([
       _file(1, 'ARW', date: day1, protected: true),
       _file(1, 'JPG', date: day1, protected: false),
@@ -203,10 +202,9 @@ void main() {
     test('by day, newest day first', () {
       final days = CardFilter.daysOf(photos);
       expect(days, [DateTime(2026, 11, 30), DateTime(2026, 11, 28)]);
-      expect(
-        CardFilter(day: days.last).apply(photos).map((p) => p.stem),
-        ['DSC00001'],
-      );
+      expect(CardFilter(day: days.last).apply(photos).map((p) => p.stem), [
+        'DSC00001',
+      ]);
     });
 
     test('protected, only when the camera says', () {
@@ -243,10 +241,34 @@ void main() {
     });
   });
 
+  test('a camera date is the camera clock, whatever the phone zone', () {
+    final late =
+        DateTime.utc(2026, 11, 28, 23, 30).millisecondsSinceEpoch ~/ 1000;
+    final t = CardFile.listFrom([_file(1, 'ARW', date: late)]).single.time!;
+    expect([t.year, t.month, t.day, t.hour, t.minute], [2026, 11, 28, 23, 30]);
+    expect(t.isUtc, isFalse);
+  });
+
+  test('a JPG preview is small, a RAW one is not', () {
+    expect(
+      _photos([_file(1, 'JPG', preview: true)]).single.smallPreview,
+      isTrue,
+    );
+    expect(
+      _photos([_file(1, 'ARW', preview: true), _file(1, 'JPG', preview: true)])
+          .single
+          .smallPreview,
+      isFalse,
+    );
+    expect(_photos([_file(1, 'ARW')]).single.smallPreview, isFalse);
+  });
+
   test('a date in milliseconds or seconds is the same day', () {
     final ms = DateTime(2026, 11, 30, 10).millisecondsSinceEpoch;
     final a = CardFile.listFrom([_file(1, 'ARW', date: ms)]).single.time!;
-    final b = CardFile.listFrom([_file(1, 'ARW', date: ms ~/ 1000)]).single.time!;
+    final b = CardFile.listFrom([_file(1, 'ARW', date: ms ~/ 1000)])
+        .single
+        .time!;
     expect(a, b);
     expect(CardFile.listFrom([_file(1, 'ARW')]).single.time, isNull);
   });
