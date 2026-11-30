@@ -325,6 +325,7 @@ records = [
   "E7033",
   "E7034",
   "E7035",
+  "E7036",
   "E1888",
   "E1889",
   "E1890",
@@ -5957,3 +5958,8 @@ status = "verified-offline"
 text = "6-binary LinkedHarnessV3 execution with zero-buffer C++ object profiles, 0x63dc8000..0x63dea000 .rodata vtable discovery, and .bss scalar probing closes all 235 remaining strict full-extent UNMAPPED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 (9 UNMAPPED -> SPEC_READY + 226 UNMAPPED -> DECOMPILED in docs/avcam-map/s4-band-functions-1.jsonl; unmapped: 4,330 -> 4,095) and upgrades 36 prior DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-1.jsonl (spec_ready: 34,481 -> 34,526, decompiled: 17,830 -> 18,020, stub_hits == [])."
 evidence = ["E6012", "E6011", "E7034", "E7035"]
 
+id = "C7936"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v5 (tools/research/avcam_linked_v5_specs.py: S9R-scoped manual-citation filtering, 128 KiB multi-frame thread_info stack, 4-level scratch + 3-pass iterative .bss singleton discovery, register-equality + LiroSeq trace-flag + 2-variable frontier seed mutations, stub_hits == []) promotes 655 UNMAPPED -> SPEC_READY (linked-v5-functions-1.jsonl), upgrades 730 DECOMPILED -> SPEC_READY (linked-v5-upgrades-1.jsonl), and promotes 938 UNMAPPED -> DECOMPILED (linked-v5-decompiled-functions-1.jsonl) with 0 verification diffs across 2,323 rows and 0 overlap with #840, while reconciling the disjoint E6011 batch-21 merge delta (+387 SPEC_READY)."
+evidence = ["E7036", "E7035", "E6011"]
