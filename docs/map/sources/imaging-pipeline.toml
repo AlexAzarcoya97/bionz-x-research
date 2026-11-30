@@ -99,6 +99,7 @@ records = [
   "E0739",
   "E0741",
   "E0757:dfe",
+  "E5005",
   "E5004",
   "E5000",
   "E5001",
@@ -3398,6 +3399,13 @@ title = "Shared prologue across RecStartXavcContent and RecStartAvcHdContent"
 effect = "In libmpr.so the XAVC S and AVCHD record-start routines begin with the identical 12 bytes f0b597b00e4605460aaf0620 (updater +0x2BCDD0 and +0x2B4F6C, captured +0x2BB9A4 and +0x2B3B24), so any 12-byte unique-pattern hook would install into both routines."
 rule = "Anchor AviSeqRec hooks on at least 16 bytes including the first bl displacement, or verify the resolved call site by the literal-pool operand before installing."
 evidence = ["E0795:a6400-libmpr"]
+
+[[claim]]
+id = "C5005"
+entities = ["img.s2c-mif-and-pqd-overlay"]
+status = "verified-offline"
+text = "Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko initialized against CX62600_UC2.bin, DmmConfig.bin, and kemco.txt with ORIL +0x1bc osal_rcv_msg_tmo, +0x2c0 dmm_direct_call, and +0x2e0..+0x30c kernel address-conversion entries, stub_hits == []) closes S2C tags CCNR (0x636b8b9c -> vmlinux.bin:arch_phys_to_noncache 0x6011f130), cmp_fill (0x638b9fb0 r3==5 and r3!=5), and ADJ (all 17 SetParam* setters 0x6361124c..0x636117d4 and 3 Senser* methods 0x63612144..0x636123c0 on UIPC queue 0x00580253), plus 45 Camera::Minna [TRK] S2C functions (0x63769ff8 writing DmmConfig.bin SRAM 0xfe3d0000/0x9c4 to RCRAW 0xf3031170..174, plus AedDrv, DrtDrv, RotateDrvImpl, TimerManager, and WorkbufferManager methods in 0x6376a546..0x63772c30)."
+evidence = ["E5005"]
 
 [[claim]]
 id = "C5004"

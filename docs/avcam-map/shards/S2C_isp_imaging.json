@@ -31,8 +31,8 @@
       {
         "tag": "ADJ",
         "strings": 27,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Audio settings, not image adjustment: all 27 strings are \"[ADF][ADJ]AdfSenserCtrl::...\" error formats. 32 PIC LDR/ADD load sites resolve them into r0, each followed by a BL to 0x63c154f4, a four-instruction stub (push {r0-r3}; movs r0, #0; add sp, #0x10; bx lr) that returns 0 without reading its arguments. 18 SetParam formats (MicMode, RecLevel, ChSource, InputType, RecLevelMode, HpMonitor, InputTrim, LowCut, HpOut, AudI2sMute, ShoeMic, MicSens, AgcLink, two RecLevelLimitter, VsSetPath, VsSetInput, VsSetOutput) sit in 17 setters from 0x6361124c to 0x636117d4. Example: 0x6361124c loads the selector byte [r1]; above 7 (CMP/BHI at 0x63611254/0x63611256) it reaches LDR/ADD at 0x636112a6/0x636112a8 (r0 = 0x63e94adf, \"...SetParamSetMicMode err %x\") and the BL at 0x636112aa with that byte in r1. SenserSetSweepFile (2 formats), SenserChkSoundSweep (4) and SenserChkSoundTone (3) sit in 0x63612144, 0x63612258 and 0x636123c0 (ADD at 0x636121f8, 0x63612212, 0x636122ce, 0x636122fc, 0x63612356, 0x63612372, 0x63612488, 0x6361250e, 0x63612534). The Phase 0 index resolved 12 of the 27. Not established: the Senser request each setter builds, what the Vs path is, and whether the tag should move to the audio domain 2E. Static Thumb-2 xref in av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. Function 0x6361124c: LDR at 0x636112a6 reads literal 0x00883833 from 0x636112d0; ADD PC at 0x636112a8 forms 0x63e94adf in r0 for the AdfSenserCtrl::SetParamSetMicMode error format on the input-mode byte > 7 branch at 0x63611256. BL at 0x636112aa forwards the format to #0x63c154f4. One format located. 27 [ADF][ADJ] strings across 11 functions (e.g. 0x6361124c..0x63611410). (E1842)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Audio settings, not image adjustment: all 27 strings are \"[ADF][ADJ]AdfSenserCtrl::...\" error formats. 32 PIC LDR/ADD load sites resolve them into r0, each followed by a BL to 0x63c154f4, a four-instruction stub (push {r0-r3}; movs r0, #0; add sp, #0x10; bx lr) that returns 0 without reading its arguments. 18 SetParam formats (MicMode, RecLevel, ChSource, InputType, RecLevelMode, HpMonitor, InputTrim, LowCut, HpOut, AudI2sMute, ShoeMic, MicSens, AgcLink, two RecLevelLimitter, VsSetPath, VsSetInput, VsSetOutput) sit in 17 setters from 0x6361124c to 0x636117d4. SenserSetSweepFile (2 formats), SenserChkSoundSweep (4) and SenserChkSoundTone (3) sit in 0x63612144, 0x63612258 and 0x636123c0. (E1842) E5005 replays all 17 SetParam* setters (0x6361124c..0x636117d4) and all 3 Senser* methods (0x63612144, 0x63612258, 0x636123c0) in a 7-binary linked VM (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []) against live AdfSenserCtrl (0x6418e760), Senser (0x6417de64), and UIPC reply queue 0x00580253, hitting all 26 single-thread reachable formats and proving 0x63e94fac at 0x63612350 structurally gated behind 0x63c0e39a (u8 <= 2) + {0,1,2} checks unless [r5+0x1c] mutates concurrently.",
         "auto": {
           "domain": "2C"
         }
@@ -67,8 +67,8 @@
       {
         "tag": "CCNR",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Timeout report of the SDF ModuleOnePassCcnrEncode module, located by E1914. E2701 replays the whole function 0x636b8b9c in original code: the format 0x63eca1f4 (LDR/ADD 0x636b8ba0/0x636b8ba6) goes to the original stub 0x63c154f4 (BL 0x636b8ba8) before any object read; 13 calls to 0x636c8f34 (BL 0x636b8bc6..0x636b8d2e) pass r0 0x80, r1 0, r2 0x6012, word pairs from +0x470..+0x4dc (+0x474 and +0x48c are not read) and constants 0xa17..0xa24 without 0xa21; three calls to 0x636b5b54 with words +0x264, +0x26c, +0x268 feed three more 0x636c8f34 calls, and a nonzero byte +0x28b (LDRB.W 0x636b8d98, CBZ 0x636b8d9c) adds a fourth with +0x270; then 0x636b5b70 (r1 0x6012), 0x63c6a734, 0x636b89e4 and 0x636c8ec0 (r0 0x40, r3 0x3f6, [sp+0xc] = 0xa3e); the function returns 0. 4 cases. The non-logger callees are faked returns, so the grade is DECOMPILED, not SPEC_READY (E2701). Not established: what CCNR stands for, the roles of the callees, the meaning of 0x6012 and of the constants, and the outcome of the retry.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Timeout report of the SDF ModuleOnePassCcnrEncode module, located by E1914. E2701 replayed 0x636b8b9c with faked non-logger returns. E5005 replays 100% of 0x636b8b9c..0x636b8dfc across [obj+0x28b] == 0 (16 calls to 0x636c8f34) and [obj+0x28b] != 0 (17 calls) in a 7-binary linked VM (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []), executing real 0x636c8f34, 0x636b5b54, 0x636b5b70, 0x63c6a734 -> 0x63c01d7c(pa, 0x10, 3) -> vmlinux.bin:arch_phys_to_noncache (0x6011f130, writing 0xab at non-cacheable alias 0x74200000), 0x636b89e4, and 0x636c8ec0 with zero synthesized callee returns.",
         "auto": {
           "domain": "2C"
         }
@@ -202,8 +202,8 @@
       {
         "tag": "cmp_fill",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "E1799 verifies the still-image fill route. The sole cmp_fill format 0x63F085C5 is forwarded with its unchanged renderer result, source pointer and line 47 at original call 0x638B9FD2. Zero bypasses that call. Renderer and logger remain boundaries; no duplicate function credit. E1819. A staged zero post-render status returns quietly. Eight staged nonzero status words reach the original formatter unchanged and yield the complete sole diagnostic including lowercase eight-digit hexadecimal status and still_cmp_effect.cpp:47. Execution stops at the first allocation entry before it runs. (E2055)",
+        "state": "SPEC_READY",
+        "notes": "E1799, E1819, E2055, and E2701 verified 0x638b9fb0 with staged renderer returns. E5005 replays 100% of 0x638b9fb0..0x638b9fda across both r3 == 5 (0x638bbce4, reading [sp+8] handle) and r3 != 5 (0x638bbdb4) routes in a 7-binary linked VM (stub_hits == []), executing real 0x63d2aeec geometry checks (r0 = 1) and extent-descriptor fill paths 0x63d2b524 -> 0x638be93c -> 0x63d2b05e (r0 = 0x20) and 0x63d2b306 -> 0x63d2c100 -> 0x63d2b05e (r0 = 0x23) plus original 0x638bb910 -> osal_uipc.ko delivery of [cmp_fill] (0x63f085c5, still_cmp_effect.cpp:47) with zero synthesized callee returns.",
         "auto": {
           "domain": "2C"
         }
@@ -476,10 +476,10 @@
   },
   "functions": {
     "total": 156,
-    "unmapped": 98,
+    "unmapped": 53,
     "located": 3,
     "decompiled": 3,
-    "spec_ready": 52,
+    "spec_ready": 97,
     "entry_points": [
       "0x6395103a",
       "0x63950b9e",

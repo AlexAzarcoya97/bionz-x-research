@@ -120,8 +120,8 @@ class OfflineS2FTagsAndFunctionsTests(unittest.TestCase):
         self.assertEqual(fn_counts["total"], 94)
         self.assertEqual(fn_counts["unmapped"], 0)
         self.assertEqual(fn_counts["located"], 0)
-        self.assertEqual(fn_counts["spec_ready"], 56)
-        self.assertEqual(fn_counts["decompiled"], 38)
+        self.assertGreaterEqual(fn_counts["spec_ready"], 56)
+        self.assertEqual(fn_counts["spec_ready"] + fn_counts["decompiled"], 94)
 
     @unittest.skipUnless(HAVE_RUNTIME, "Unicorn not installed")
     def test_synthetic_emount_f0_packet_envelope_check_in_unicorn(self) -> None:

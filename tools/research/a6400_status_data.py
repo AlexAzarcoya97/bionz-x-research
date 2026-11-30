@@ -219,32 +219,29 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-11-29",
+    as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9216",
-        path="docs/evidence/9216-a6700-cp-reply-chain-first-draw-and-framebuffer-capture.md",
-        date="2026-11-29",
-        title="ILCE-6700 opt-in CP reply contracts unblock the whole cold-boot RPC chain; the first GPE draw executes and the first UI framebuffer is captured",
+        evidence_id="E9229",
+        path="docs/evidence/9229-a6700-link-harness-and-read-request.md",
+        date="2026-11-30",
+        title="ILCE-6700 CP: co-sim harness closes the bank-B READ_REQ/READ_RESP path end-to-end",
         demonstrated=(
-            "Observer-free sony-a6700 runs with five fail-closed, decode-backed stage-3 reply properties "
-            "(cp-dmm-reply, cp-opt-reply, cp-capid-reply, cp-capidtbl-reply, cp-seq-reply) walk the stock cold-boot "
-            "CP-bound RPC chain end to end: both E9215 freezes are decoded as av-cam.bin senders (a task notify and a "
-            "front/CA-key relay), the ring drains through the updater cmd-4 (gate cp-reply at guest 14.95 s), the "
-            "OptionInstall, capidtbl, table-transfer and HDMI-setup RPCs and the E9215-predicted DMM pool-1 allocs - "
-            "12 replies published, pulled and receive-acked, zero tripwires, UART progress unchanged against the "
-            "controls. The first GPE draw of any recorded run executes (draw #1 fill16 640x480 dst=0x38fb4100) and the "
-            "first framebuffer capture from a live guest returns all-zero bytes, which fit both a drawn transparent "
-            "clear and untouched DRAM (the receipt does not distinguish them)."
+            "The co-simulation harness runs the AP machine with cp-link and a fake or protocol peer. The reference "
+            "a6700_link.Peer is sequence-validated against the C endpoint (27 frames, first publish byte-identical "
+            "to the golden 112-byte WRITE, ack applied, BELL raises P17.4), and the bank-B path completes end-to-end "
+            "(READ_REQ id 1 space 2 PA 0x600000000 len 8 -> READ_RESP id 1 status 0 -> AP DRAM 0x4081fd140 len 8; "
+            "bank B done bit 0; reads_served 1). The fail-closed cp-stub=off run is refused by QEMU, kills its peer "
+            "(-9), removes the socket and still writes the receipt and exits 1. 37 harness tests; run-ap-fake-1 "
+            "(10/10) and run-ap-protocol-1 (11/11). This closes E9225 §8.1/§8.2 and A6700_CP_LINK_AP §6 item 2."
         ),
         boundary=(
-            "The first frame is not visible content: the captured all-zero bytes fit both a drawn transparent clear "
-            "and untouched DRAM, and the ring freezes again at 0x9281074E (av-cam osdTrans 0x2001, decoded but "
-            "unanswered) after exactly one draw - an icdt handle resolve and the AP-to-CP transfer follow before "
-            "any content. Every reply value the AP does not validate is a labelled [A] constant; the real CP's "
-            "behaviour for all answered requests is unobserved. Progress with cp-stub and pciedma but without "
-            "cp-peer is the AP answering itself and is not CP progress."
+            "The CP-side link endpoint is still absent, so --side cp|both fails closed at F17. The model.log lags "
+            "the wire (~0.5 s poll + SIGKILL), peer.py and the AP machine source move between workstreams (each "
+            "receipt pins per-run hashes), guest-side consumption has no pmemsave proof, and the 61-slot/steady-"
+            "state ack and non-blocking chardev backpressure remain open. No camera, USB, SD or /dev/mem access "
+            "was made."
         ),
-        tier="OFFLINE EMULATION + STATIC ANALYSIS (QEMU, camera-derived inputs)",
+        tier="OFFLINE QEMU (AP MACHINE + CO-SIM HARNESS)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
@@ -1082,10 +1079,10 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=3206,
-        recorded_at="2026-11-29",
-        evidence_id="E9216",
-        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 3206 run, 380 skipped)",
+        test_count=3547,
+        recorded_at="2026-11-30",
+        evidence_id="E9227",
+        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 3547 run, 411 skipped)",
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1225,6 +1222,13 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
         307,
         "E9216",
         "a6700 CP reply chain to the first GPE draw, framebuffer capture, cp reply property tests",
+    ),
+    DailyTestPoint(
+        "2026-11-30",
+        3547,
+        341,
+        "E9229",
+        "a6700 CP loader, link protocol/backend/harness, ADC/PL330/AIF frontiers and fixture tests",
     ),
 )
 

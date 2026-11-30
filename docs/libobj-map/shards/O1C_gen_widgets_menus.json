@@ -9,9 +9,11 @@
   "abi_items": [
     {
       "id": "gen-menu-data-abi",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "description": "GEN_* widget hierarchy and CmnViewMenuData menu binding",
-      "evidence": []
+      "evidence": [
+        "E2748:O1C:menu-gen"
+      ]
     }
   ],
   "exports": [

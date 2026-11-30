@@ -90,3 +90,12 @@ instance) and exits `0`; `--mode strict` stops at the first boundary and exits `
 optional checks: a boundary exit is not a regression and neither proves camera fidelity.
 
 USB diagnostics and service-mode backup tools are never executed by repository validation.
+
+## Keeping `artifacts/` clean
+
+`artifacts/` is git-ignored and grows with every emulator run. Use
+`python -m tools.research.artifacts_gc` (dry run) and `--apply` to delete derived
+bulk (qcow2 overlays, `unimp.log`/`run.out` above 20 MB) and unpinned `run-*`
+directories older than 14 days. A run is pinned if an evidence record or map source
+cites its name, or if it contains a `.keep` file. Firmware, dumps, images,
+`emmc-full*.img`, `av-cam.bin` and Ghidra data are never touched.

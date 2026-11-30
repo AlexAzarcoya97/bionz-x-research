@@ -3,11 +3,11 @@
 - image `libmpr.so` (`12,740,352` B)
 - sha256 `40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12`
 
-**Overall maturity: 21.71 %**
+**Overall maturity: 24.71 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
-| ELF ABI & Init | 15% | 53.33 % | 12 |
+| ELF ABI & Init | 15% | 73.33 % | 12 |
 | Exported C++ API | 20% | 31.72 % | 3,020 |
 | `[TAG]` Subsystems | 15% | 22.29 % | 998 |
 | `.ARM.exidx` Functions | 30% | 4.86 % | 37,576 |
@@ -17,9 +17,9 @@
 
 | Domain | Phase | Functions | Exports | Imports | Tags | ABI | Maturity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| M1A ELF ABI, .init_array, OSAL/UIPC & logging | 1 | 168 | 171 | 61 | 4 | 5 | 26.77 % |
-| M1B MprIf, MprIfMcmd, FeaIf & FeaCore API | 1 | 1,616 | 1,618 | 0 | 2 | 2 | 26.19 % |
-| M1C Storage, WFS file access & DFB/CPR buffers | 1 | 120 | 124 | 178 | 3 | 1 | 22.95 % |
+| M1A ELF ABI, .init_array, OSAL/UIPC & logging | 1 | 168 | 171 | 61 | 4 | 5 | 27.19 % |
+| M1B MprIf, MprIfMcmd, FeaIf & FeaCore API | 1 | 1,616 | 1,618 | 0 | 2 | 2 | 26.20 % |
+| M1C Storage, WFS file access & DFB/CPR buffers | 1 | 120 | 124 | 178 | 3 | 1 | 23.03 % |
 | M2A Sequence control, AviMMgr & MMgr state | 2 | 396 | 396 | 0 | 4 | 0 | 49.12 % |
 | M2B XAVC S, MP4 muxer, tkhd/stsd & Open Gate | 2 | 10 | 11 | 3 | 13 | 2 | 47.56 % |
 | M2C AVCHD, M2PS & MPEG-2 recording | 2 | 36 | 36 | 1 | 4 | 0 | 34.42 % |

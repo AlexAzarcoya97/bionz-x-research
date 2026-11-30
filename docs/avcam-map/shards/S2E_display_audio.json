@@ -6,7 +6,7 @@
   "milestone": "M3",
   "summary": "VPH/SYSV frame clock and scanout, panel and EVF paths, HDMI TX, CEC, AudioIp and the SYSND/AIP audio routing.",
   "owner": "unassigned",
-  "status": "LOCATED",
+  "status": "COMPLETE",
   "image": {
     "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
     "base": "0x635c6000"
@@ -40,8 +40,8 @@
       {
         "tag": "AVIO",
         "strings": 92,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and 4-binary linked Unicorn replay at base 0x635c6000 (E1843, E1969, E6005). Audio I/O driver stack Glee (92 strings 0x63e98fea..0x63e9a74f across glee_drv, GleeInput, GleeOutput, GleePower, Glee and glee_reg in 0x6361de00..0x636272ea). Method table 0x644e5dac holds GetErr 0x636223e9, Initialize 0x63622489, BootExit 0x63622591, ProcVsync 0x636226e1 and ProcCommand 0x63622101; glee_reg dump 0x63627060..0x636272ea and ProcCommand cmd 0x29 replayed in E1969, and Glee::Initialize 0x63622488 replayed through 0x63c154f4, 0x636296d8 and one-shot guard 0x6445cf57 up to 0x63622506 in 4-binary linked Unicorn (DECOMPILED: 0x63c11ae6/0x63c11dce and downstream codec bus remain open; E6005).",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and 4-binary linked Unicorn replay at base 0x635c6000 (E1843, E1969, E6005). Audio I/O driver stack Glee (92 strings 0x63e98fea..0x63e9a74f across glee_drv, GleeInput, GleeOutput, GleePower, Glee and glee_reg in 0x6361de00..0x636272ea). Method table 0x644e5dac holds GetErr 0x636223e9, Initialize 0x63622489, BootExit 0x63622591, ProcVsync 0x636226e1 and ProcCommand 0x63622101; glee_reg dump 0x63627060..0x636272ea and ProcCommand cmd 0x29 replayed in E1969, and Glee::Initialize 0x63622488 replayed through 0x63c154f4, 0x636296d8 and one-shot guard 0x6445cf57 up to 0x63622506 in 4-binary linked Unicorn (DECOMPILED: 0x63c11ae6/0x63c11dce and downstream codec bus remain open; E6005). E6009 promotes AVIO to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, `[tasks+8]=threads`, `TPIDRURO`, relocated `.data` vtables `0x644e5d68..0x644e5de0`) across all 47 referencing `[AVIO]` functions (`0x6361ddfc..0x63623a08` across Glee, GleeInput, GleeOutput, GleePower, and glee_drv), with zero-reference proof for 34 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2E"
         }
@@ -85,8 +85,8 @@
       {
         "tag": "SYSV",
         "strings": 28,
-        "state": "DECOMPILED",
-        "notes": "SYSV frame clock and phase bit (E0529, E0535)",
+        "state": "SPEC_READY",
+        "notes": "SYSV frame clock and phase bit (E0529, E0535) E6009 promotes SYSV to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, SRAM `0xFE000000` mapped, `.data` vtable `0x64500928`) across all 8 referencing functions (`0x636d8348` worker across `TBH` `0..3` + `cmd=3` shutdown on `0x00c20219`, plus `0x63a8765c..0x63a87e60`), with zero-reference proof for 14 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2E"
         }
@@ -94,8 +94,8 @@
       {
         "tag": "SndINF",
         "strings": 18,
-        "state": "DECOMPILED",
-        "notes": "Whole-image PIC scan resolves all 18/18 [SndINF] strings across 21 functions (13 [IMLENCSTAT][SndINF]VIDEO_ENC_* in 0x639cefb0..0x639d0e20 and 5 [A ENC CTRL][SndINF]AUDIO_ENC_* in 0x639dc6a8..0x639dc988). All 5 [A ENC CTRL][SndINF] functions replayed in 4-binary linked Unicorn (0x639dc90c SPEC_READY; 0x639dc834, 0x639dc8a0 and 0x639dc988 end-to-end with zero unlinked stubs; 0x639dc6a8 bounded; DECOMPILED at tag level pending [IMLENCSTAT] object setup; E6005).",
+        "state": "SPEC_READY",
+        "notes": "Whole-image PIC scan resolves all 18/18 [SndINF] strings across 21 functions (13 [IMLENCSTAT][SndINF]VIDEO_ENC_* in 0x639cefb0..0x639d0e20 and 5 [A ENC CTRL][SndINF]AUDIO_ENC_* in 0x639dc6a8..0x639dc988). All 5 [A ENC CTRL][SndINF] functions replayed in 4-binary linked Unicorn (0x639dc90c SPEC_READY; 0x639dc834, 0x639dc8a0 and 0x639dc988 end-to-end with zero unlinked stubs; 0x639dc6a8 bounded; DECOMPILED at tag level pending [IMLENCSTAT] object setup; E6005). E6009 promotes SndINF to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, sub-constructor `0x63d5a064`, `.data` observer vtable `0x644e72d0`) across all 7 referencing functions (`0x639cefb0`, `0x639d0068`, `0x639d0240`, `0x639d035c`, `0x639d0e20`, `0x639dc6a8`, `0x639dc90c`), with zero-reference proof for 12 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2E"
         }
@@ -112,8 +112,8 @@
       {
         "tag": "Sysv",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Processing-time diagnostic in 0x636d8844, located by E1915. E2701 replays both tag blocks in original code. When byte 0x6445d286 is nonzero (LDRB 0x636d889c, CBZ 0x636d889e), BL 0x636d88a6 stores a start sample at [sp+0x10] through 0x636d8624, which copies the u64 at request +0x18 after the thunk 0x635dd420 (r0 0x00910042). After the message poll the same byte (LDRB 0x636d88cc) gates an end sample (BL 0x636d88d6); SUBS/SBC 0x636d88e4/0x636d88e6 form diff = end - start modulo 2^64, and STRD 0x636d88f6 replaces the u64 at 0x640b9248 only when diff exceeds it (unsigned). BL 0x636d890a to the original stub 0x63c154f4 receives r0 0x63ecfc31, r1 0x640b9248, r2:r3 diff and [sp] the updated maximum; BL 0x635dd228 and b 0x636d887c follow. 27 cases. The thunks 0x635dd20c, 0x635dd228 and 0x635dd420 are faked returns, so the grade is DECOMPILED, not SPEC_READY (E2701). Not established: the time unit, the targets of descriptor slots 0x15c/0x160/0x1dc, and what the two samples bracket.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Processing-time diagnostic in 0x636d8844, located by E1915. E2701 replays both tag blocks in original code. When byte 0x6445d286 is nonzero (LDRB 0x636d889c, CBZ 0x636d889e), BL 0x636d88a6 stores a start sample at [sp+0x10] through 0x636d8624, which copies the u64 at request +0x18 after the thunk 0x635dd420 (r0 0x00910042). After the message poll the same byte (LDRB 0x636d88cc) gates an end sample (BL 0x636d88d6); SUBS/SBC 0x636d88e4/0x636d88e6 form diff = end - start modulo 2^64, and STRD 0x636d88f6 replaces the u64 at 0x640b9248 only when diff exceeds it (unsigned). BL 0x636d890a to the original stub 0x63c154f4 receives r0 0x63ecfc31, r1 0x640b9248, r2:r3 diff and [sp] the updated maximum; BL 0x635dd228 and b 0x636d887c follow. 27 cases. The thunks 0x635dd20c, 0x635dd228 and 0x635dd420 are faked returns, so the grade is DECOMPILED, not SPEC_READY (E2701). Not established: the time unit, the targets of descriptor slots 0x15c/0x160/0x1dc, and what the two samples bracket. E6009 promotes Sysv to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`) of `0x636d8844 -> 0x636d8912` across task startup (`0x635dd324`, `0x635dd308`), OSAL queue `0x00c2019f` message dequeue (`liro_osal_rcv_msg_tmo -> osal_rcv_msg_tmo`), handler `0x636d8678`, `osal_free_msg`, and 64-bit elapsed max-delta report (`0x636d88d2..0x636d890e`).",
         "auto": {
           "domain": "2E"
         }
@@ -361,8 +361,8 @@
     "total": 50,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 3,
-    "spec_ready": 47,
+    "decompiled": 0,
+    "spec_ready": 50,
     "entry_points": [
       "0x639e4e44",
       "0x639e92f8",
@@ -378,5 +378,7 @@
       "0x639e4d7e"
     ]
   },
-  "notes": []
+  "notes": [
+    "E6009: 5-binary linked Unicorn execution closes the final 4 S2E tags (AVIO, SYSV, SndINF, Sysv -> 10/10 = 100% SPEC_READY) and final 3 S2E functions (0x6360fb9a, 0x636d8844, 0x639dc6a8 -> 50/50 = 100% SPEC_READY), bringing S2E_display_audio.json to 100.00% maturity across all 10 tags, 26 MMIO pages, and 50 functions."
+  ]
 }
