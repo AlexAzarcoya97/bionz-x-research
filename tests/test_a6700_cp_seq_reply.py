@@ -169,7 +169,14 @@ class CpSeqReplyClassifyTests(unittest.TestCase):
         self.assertIn("a6700_cp_adf_async_is_request(r)", before)
         self.assertIn("if (s->adf_status_reply && s->stage >= 3 &&", before)
         self.assertIn("a6700_cp_adf_status_row(r)", before)
-        self.assertEqual(before.count("return"), 4)
+        # E9304: cp-adf-svc9284 (exact 10-byte 0x0161, dst 0x92840747 only)
+        # is one more flag-gated return in the prefix, ahead of the 016a gate.
+        self.assertIn("if (r->dst == A6700_CP_ADF_QID && s->adf_svc9284 &&",
+                      before)
+        self.assertLess(before.index("if (r->dst == A6700_CP_ADF_QID && "
+                                     "s->adf_svc9284"),
+                        before.index("if (s->adf016a_reply"))
+        self.assertEqual(before.count("return"), 5)
 
     def test_table_has_exactly_two_rows(self) -> None:
         self.assertEqual(self.table.count(".name ="), 2)
