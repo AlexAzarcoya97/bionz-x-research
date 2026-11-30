@@ -13,19 +13,31 @@ clock, the GPIO/FUSB polling alias, the UIPC 0x86F transport boundary, the stock
 wait for the CP-bound updater queue 0x912503D0, the socket-console harness wedge, the opt-in cp-peer
 CP-side ring shadow with its fire-and-forget upm acks, the decoded cold-boot CP reply contracts
 (opt/capid/capidtbl/seq/dmm) that reach the first GPE draw and the first captured framebuffer,
-and the standalone sony-a6700-cp scaffold that runs the stock CP firmware up to its unit-config
-boundary."""
-evidence_span = "E9201-E9202, E9205-E9217"
-reviewed = "2026-11-29"
-# E9205-E9217 were read in full for this page; E9201/E9202 are summarised from their
-# lead paragraphs and the E9205-E9217 references.
-deep_reviewed = ["E9205-E9217"]
+and the standalone sony-a6700-cp scaffold that runs the stock CP firmware through the
+unit-config stream and past the INIT1 abort under a constructed loader input."""
+evidence_span = "E9201-E9202, E9205-E9227"
+reviewed = "2026-11-30"
+# E9205-E9229 were read in full for this page; E9201/E9202 are summarised from their
+# lead paragraphs and the E9205-E9229 references.
+deep_reviewed = ["E9205-E9229"]
 records = [
   "E9201",
   "E9202",
   "E9205-E9215",
   "E9216",
   "E9217",
+  "E9218",
+  "E9219",
+  "E9220",
+  "E9221",
+  "E9222",
+  "E9223",
+  "E9224",
+  "E9225",
+  "E9226",
+  "E9227",
+  "E9228",
+  "E9229",
 ]
 
 [[entity]]
@@ -486,9 +498,96 @@ evidence = ["E9216"]
 [[claim]]
 id = "C49"
 entities = ["qemu.a6700-cp-machine"]
-status = "verified-offline"
+status = "retracted"
+superseded_by = "C50"
 text = "The standalone sony-a6700-cp machine runs the stock cpapp-b.bin through all 14 user init routines with tomco.txt and Backup.bin after three scaffold contracts: the SCU PLL request/lock pair on 0xF1388100..0xF138811F (bit 27 set -> bit 24 reported, words kept as plain read-modify-write storage because the guest RMWs +0x4), a plain 0xF5400000 64 KiB clock/reset window and a plain 0xF5410000 8 KiB pipeline window. Task INIT1 (tid 0x10D) then takes a data abort DFSR 0x7 / DFAR 0x0 at PC 0xC0135E: the device-registry pointer 0x019D8070 is 0 because FUN_00BFFA2E(mode 0, base 0x022A32E0) returns -1 after FUN_00C00FA8 cannot resolve the module unit-config blob (dmm_module_GetConfigData 0x591F04 for image address 0xFA0182, record type 8, through the runtime map 0x019CA35C and the windows at 0xCD0960 incl. 0xFE000000 and 0xFE800000 identity 0x500000), so FUN_00C02BEE never installs the {group_id, members} table. Measured on the crashed guest with HMP pmemsave: [0x019D8070]=0, [0x019D7E04]=0, [0x019D7E08]=0x023A3D00, records at 0x023A3D00 all zero; the local 0x8F013A request in the same path succeeds, so the missing input is data, not an AP message. [I] The blob belongs to the skipped loader stage (EXBL/nor_ldr.img loads DGU to 0xFE040800, MIS to 0xFE080000, LdrBkup to 0xFE048800 and pcie_phy to 0xFE0A0000). The machine is a scaffold, not a verified CP SoC model: the windows are plain, the WDT (wdt_on=1, wdt_tmo=7) has no expiry, the PCIe DMAC/PHY/doorbells are plain or unwired, and no AP request is exchanged. Dead ends recorded: FUN_00BFF948 is inert (FUN_00C0134E is movs r0,#0; bx lr), and FUN_00C0283C is reached only after the faulting call."
-evidence = ["E9217"]
+evidence = ["E9217", "E9218"]
+
+[[claim]]
+id = "C50"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "The CP resource maps are populated from the two BK4 blocks of Backup.bin at PA 0x04000000: map A at 0x019CA35C/360/364 = 0x04000000/0x04000100/0x04001432 and map B at 0x019CA368/36C/370 = 0x040E4000/0x040E4100/0x040E5432, written by FUN_00551F48 and FUN_00551FBC during BACKUP_INIT. For id 0xFA0182 map A's type-8 payload at 0x04070364 is the 64-bit value 0x4_110C4000 and map B's payload at 0x0414FC34 is 0x8_09A08E00; the shipped window table at 0xCD0960 has segments 0x5, 0x8, 0xFE000000 and 0xFE800000 only, so map A's value matches no window and FUN_00591F04 returns -1. E9217's statement that the map and blob are unfilled loader data is refuted; the missing software object is a 0x4-segment window or the B-type map selection. Measured with HMP pmemsave in run 036/037/038."
+evidence = ["E9218"]
+
+[[claim]]
+id = "C51"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "Under a constructed loader input (a copy of Backup.bin with its map-A payload at file 0x70364 changed to the map-B value {0x09A08E00, 8}, DmmCfg.bin of 0xABC4 bytes preloaded at 0x09A08E00, and the new plain windows 0xF1040000/0xF4830000/0xF4840000/0xF4850000/0xF4930000), the stock cpapp-b.bin unit-config chain (FUN_00C00FA8, FUN_00C02BEE and the 0x2C trailer, all through FUN_00591F04) consumes the whole DmmCfg stream ([0x019D8074]=0x09A08E00, [0x019D8078]=0x0000ABC4), writes [0x023A3C60]=0x0257B7A4 and [0x023A3D00]={0x0257BCA4,0x1F,1}, and FUN_00C02BEE installs [0x019D8070]=0x025B6A68. Runs 042/043 have no UNMAPPED line; core 0 was sampled at 0x005E94F8, 0x00602360 and 0x00602F68, not the 0x001521FC exception monitor. Controls: stock Backup plus the same preload leaves the registry 0; the patched Backup without the preload reads zeros (cursor 0x550) and leaves it 0; a stock-Backup run on the new machine (cp-run-046) still records the PC 0xC0135E exception with registry 0. The patch and preload are a constructed stand-in for the skipped loader stage, not a stock-loader observation."
+evidence = ["E9218", "E9219"]
+
+[[claim]]
+id = "C52"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "The device pages reached after E9218's unit-config success are static-decoded: 0xF1040000 is pbl_adc channel 0 and 0xF1041000 channel 1 (16-bit registers +0x00..+0x50, completion in the RAM byte 0x01A68C22[ch], start +0x04 bit 0), not a DSP UART; 0xF4830000/0xF4840000/0xF4850000 are one 3-instance, 8-channel stream-link block and 0xF4930000 its write-only global control page, while 0xF4800000 is a separate 64 KiB lane/control page reached from Init_MVS. The 'boot_init_dsp_drv_uart : BACKUP READ ERROR' line is a BK4 group-0x76 lookup whose used_len is 0 in the captured Backup.bin, independent of the E9218 patch and of 0xF104; it is log-only on the observed path. The captured Backup.bin declares \\DmmCfg.bin at 0x09A08E00 in its own placement table (file 0x14D3F8: {0x09A08E00,8,0x09A21DFF,8,8,0x05}), which matches map B's record; map A's 0x4_110C4000 is inconsistent with that table, the AArch64 loaders never touch Backup.bin, and cpapp installs both maps unconditionally, so the stock failure is a volume-data/generation mismatch rather than a skipped loader step. Runs 047/048 reproduce E9218 with the corrected cp-adc0 name."
+evidence = ["E9219", "E9220", "E9221"]
+
+[[claim]]
+id = "C53"
+entities = ["qemu.a6700-cp-machine"]
+status = "retracted"
+superseded_by = "C57"
+text = "The constructed E9218 path reaches USER_TSK_INIT2 entry 0x94 and stops deterministically inside its handler 0xBD8FB8: the boottime ring's newest record is 'tsk_init call 0x0094' at 10, 25 and 45 s with no 0x0095 and no 'tsk_init end'; the ADC in-use byte 0x01A68C20 = 1 (channel 0's 0x571AEC returned) while channel 1 (0xF1041000) is never entered and its cells 0x019CC654=0/0x019CC65C=1; snd_init_done=0. The plateau is inside pbl_adc_open(0)'s retry/lock path (per-channel exclusive sems at 0xE7ECE0 or osal_snd_sync_direct 0x00910041), not a queue. The sampled PCs 0x005E94F8 (idle wfe), 0x00602360 (GICC_IAR) and 0x006252D8 (CNTPCT) are local IRQ/idle work; 0x00602F8C is the mask getter, the swap is 0x602F68."
+evidence = ["E9221"]
+
+[[claim]]
+id = "C54"
+entities = ["qemu.a6700-cp-machine"]
+status = "retracted"
+superseded_by = "C55"
+text = "The opt-in cp-loader-exec mode starts loader_spi.bin at 0xFE049000 in AArch64 EL3 with one core and the declared [A] record-table/BKSB fixtures. Plain PCIe controller pages 0xF6400000/0xF6500000 remove the first UNMAPPED; the opt-in STBY/JUMP cell at 0x00107F00 (read 0x504D554A, not 0x554A504D) lets the loader log 'LDR:PCIe matched', 'LD3:CM:wait com fin done' and 'LDR:ldr_jump_to_kernel addr=0x108000'; the mailbox becomes 0xFE0494F8, QEMU records 'Exception return from AArch64 EL3 to AArch32 EL1 PC 0x108000', and cpapp runs at PC 0x00607978 (AArch32 wfe/lock path). Without the cell the control stays at 'LDR:PCIe unmatched'. cpapp is entered, not progressed: its klog/boottime stay zero. The PCIe pages and handshake cell are [A], one core only, and secure AArch32 EL1/GIC security are unmodelled."
+evidence = ["E9222"]
+
+[[claim]]
+id = "C55"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "The cp-loader-exec mode now runs all four cores from 0xFE049000; the loader's mailbox release (core 0 writes 0xFE005010/14/18=0xFE0494F8 and 0xFE00501C=0xFF; cores 1..3 park in 0xFE0494C0) releases the secondaries to 0x108000. cpapp's four-core boot-step barrier at 0x607930 is satisfied (steps 5,5,5,5; stage 0x0D; all mutexes 0xFF; no UNMAPPED) and core 0 passes the 0x607978 wfe. With the constructed Backup-mapB/DmmCfg@0x09A08E00 input the run reaches registry 0x019D8070=0x025B6A68 and cfg 0x09A08E00/0x0000ABC4, runs all 14 UIN init routines and USER_TSK_INIT2's tsk_init calls 0x0010..0x0094; the stock-Backup control leaves registry/cfg zero. The STBY/JUMP handshake and PCIe pages are [A], the input is constructed. The subsequent pbl_adc frontier is C57/F16."
+evidence = ["E9223"]
+
+[[claim]]
+id = "C57"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "The USER_TSK_INIT2 entry-0x94 plateau is the OSAL 1-tick relative delay issued to queue 0x00910041 by pbl_adc_open(0)'s retry loop (0x571C38, 0x558F38), not a lock or an ADC-completion poll: each iteration waits for the CP PBL-timer compare-match interrupt. The opt-in cp-timer-irq=on supplies the image's own INTIDs 413..416; the loop then takes its documented 999-unit timeout at 0x571C4C, clears channel 0, returns -6, and the boottime ring records 0x0095, 0x0096 and tsk_init end. The default-off control remains at 0x0094. The new first UNMAPPED access is 0xF1056000 (PL330/DMA330) at PC 0x00BD9C8A, reached only after 0x0094 and 0x0095 returned (entry 0x0096 = 0x572E18). The accepted runs are cp-run-097/103/105; the failed INTID-445 attempt cp-run-095 stays as a superseded boundary. The PL330 follow-up is C58."
+evidence = ["E9224"]
+
+[[claim]]
+id = "C58"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "The tsk_init entry-0x96 handler 0x572E18 calls 0xBD9C38, which initialises two PL330/DMA330 controllers at 0xF1056000/0xF1057000: it resets SCU modules 8+ctrl, requires the +0x0 idle nibble 0, and registers channel INTIDs 0x138..0x13F/0x159..0x160 and manager INTIDs 0x158/0x179 (all in the image's own INTNO table). The reached path performs no MMIO except the +0x0 read. The opt-in cp-dma-window=on maps exactly the two 4 KiB pages as plain storage (reset 0 = idle, writes read back, no command execution/IRQ/status invention; 0xF1058000 stays fail-closed). With cp-timer-irq + cp-dma-window the whole tsk_init sequence runs to tsk_init end (87 records, 0x0096..0x00f0); the next first UNMAPPED is 0xF3411008 at PC 0x00B44894 from another task/ISR. Controls: window alone stays at 0x0094; no flags stays at 0x0094; timer only stops at 0xF1056000 (E9224). QEMU f435bee3…; cp-run-110/112/113/114."
+evidence = ["E9227"]
+
+[[claim]]
+id = "C56"
+entities = ["qemu.a6700-cp-machine", "qemu.a6700-cp-link"]
+status = "verified-offline"
+text = "The AP machine's opt-in cp-link=<chardev> backend routes pciedma peer traffic through the typed link instead of the local cp-peer stub: atomic three-part bank-A WRITE (slot/tail/flag), READ_REQ/READ_RESP, BELL and fail-closed inbound validation. Run run-cp-link-5 sends 27 AP WRITEs (slots 0..26); the first is the 112-byte frame (slot 0x3f82020/32, tail 0x3f82004/4, flag 0x3f83ce8/4) with descriptor PA 0x4081FF8C0, len 0x60, dst 0x92A208FC, status 1; the peer acks, the AP applies the LOW ack, and BELL raises P17.4/INTID 92. bad_writes=0, PCIeDMAC transfer fail=0, the cp-peer control is identical with zero cp-link lines, and an out-of-range AP write returns ERROR 1 and writes nothing. READ_REQ/READ_RESP is frame-level only in this receipt (reads_served=0); the CP-side endpoint is not implemented, and a stalled peer blocks the VM. E9229/C59 closes the READ_REQ/READ_RESP and protocol-peer gaps."
+evidence = ["E9225"]
+
+[[claim]]
+id = "C59"
+entities = ["qemu.a6700-cp-machine", "qemu.a6700-cp-link"]
+status = "verified-offline"
+text = "The co-simulation harness a6700_link_harness.py runs the AP machine with cp-link and a fake or protocol peer: a6700_link.Peer is sequence-validated against the C endpoint (27 frames, first publish byte-identical to the golden 112-byte WRITE, ack applied, BELL raises P17.4), and the bank-B path completes end-to-end (READ_REQ id 1 space 2 PA 0x600000000 len 8 -> READ_RESP id 1 status 0 -> AP DRAM 0x4081fd140 len 8; bank B done bit 0; reads_served 1). The fail-closed run with cp-stub=off is refused by QEMU, kills its peer (-9), removes the socket, writes the receipt and exits 1. 37 harness tests; run-ap-fake-1 (10/10) and run-ap-protocol-1 (11/11). This closes E9225 §8.1/§8.2 and a6700-cp/A6700_CP_LINK_AP §6 item 2; the CP-side endpoint and guest-side consumption remain open."
+evidence = ["E9229"]
+
+[[claim]]
+id = "C61"
+entities = ["qemu.a6700-cp-machine", "qemu.a6700-cp-link"]
+status = "verified-offline"
+text = "The AP cp-link endpoint now completes the bank-B pull correctly and fails closed on mismatch: run-cp-link-read-2 applies the CP publish (WRITE #2 + BELL), the guest issues bank B, the link sends READ_REQ id 1 space 2 PA 0x600000000 len 8, waits for READ_RESP (no early free), receives READ_RESP id 1 -> AP DRAM 0x4081fd140 len 8, sets bank B done bit 0 and the guest consumes the message (HIGH head 0->1, receive-ack). Wrong id (65537) or len (12 vs 8) is refused with error bit 16 and no done bit; the guest's own receive path still consumes the failed message (documented guest policy; the body is never written by the model). The outbound path is non-blocking: an 800-bell stalled peer fills an 8 KiB backlog, the next ACK frame is visibly refused and the link closes, while the VM keeps running for the full 30 s; the pre-change binary froze the VM at guest 0.002557 s. QEMU a5902a17…; run-cp-link-read-2, -badread-2, -badlen-1, -stall-3, -stall-old-2."
+evidence = ["E9226"]
+
+[[claim]]
+id = "C60"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "The first post-tsk_init stop 0xF3411008 is AIF/AIC port 16's +0x8 field register, not a status word or DMA doorbell. The setter 0x00B4486E(port,value) indexes 0x010E391C + 12*port, shifts entry[+9]*4, and does a bit-preserving RMW of base+0x8 (shadow 0x019BFD8C); the read at 0x00B44894 only feeds the RMW and nothing branches on it. The chain is FUN_00760B70 (AIF module init) -> 0x00760C98 -> FUN_0076F654 -> port table 0x00D345D8 -> the setter, on cpu 2. The opt-in cp-aif-window=on maps exactly 0xF3411000 (4 KiB) as plain storage; after the pass +0x8 = 0x00111100 (ports 16/30/32/6 fields 2/3/4/5), every other word 0. The fail-closed stop moves to 0xF3511008 at the same PC; the boottime ring stays byte-identical (87 records through tsk_init end), registry 0x025B6A68, cfg 0x09A08E00/0xABC4. The family is the AIF/AIC image-data port network; 0xF3480000 is a separate 64 KiB group. QEMU 6193ca73…; cp-run-115/116/117/119/120/124."
+evidence = ["E9228"]
 
 [[frontier]]
 id = "F10"
@@ -508,11 +607,59 @@ next = "The head freezes at idx 59 on dst=0x9281074E len=8 src=0x828061cd w0=0x0
 
 [[frontier]]
 id = "F13"
-title = "CP standalone boot stops at the unit-config blob (INIT1 NULL read at 0xC0135E)"
+title = "CP unit-config stream and the INIT1 0xC0135E abort (closed under a constructed loader input)"
+state = "done"
+entities = ["qemu.a6700-cp-machine"]
+evidence = ["E9217", "E9218"]
+next = "Closed by E9218: the maps are populated from Backup.bin, and with the map-A payload set to the map-B value {0x09A08E00,8} and DmmCfg.bin at 0x09A08E00 the parser consumes 0xABC4 bytes, installs 0x019D8070=0x025B6A68, and runs with no UNMAPPED line. The stock loader selection and the device boundary that follows are F14."
+
+[[frontier]]
+id = "F14"
+title = "CP Backup generation: block 0 live/inconsistent, block 1 self-consistent, no stock select"
 state = "open"
 entities = ["qemu.a6700-cp-machine"]
-evidence = ["E9217"]
-next = "All 14 user init routines run; INIT1 aborts because 0x019D8070 is 0 (FUN_00BFFA2E returns -1: FUN_00C00FA8 cannot resolve the module config blob at image address 0xFA0182 through 0x019CA35C/0xCD0960). Next receipts: (1) model the skipped loader stage (EXBL/nor_ldr.img records into 0xFE000000/0xFE800000 plus the SPI-NOR source) or supply the blob directly, and show INIT1 past 0xC0135E with 0x019D8070 != 0; (2) the CP-side device stubs the later tasks need - PL330 0xF1058000, ADC 0xF1041000, SIO 0xF1005000, SPI 0xF1017000, TPU 0xF100B000, GPIO ports 19/20 at 0xF1030000/0xF1031000, and the GPIO INTIDs 311/378..393; (3) the AP-CP link (edge INTIDs 290/289 or P17.2 for snd_init_done, DMAC 0xF6780000 with INTID 403, ring pages 0x03F80000 + ((ch*2+mode)<<17), CP doorbell P18.2/18.3, consumption of 0x8F013A). Keep every unimplemented access fail-closed."
+evidence = ["E9218", "E9219", "E9220", "E9221"]
+next = "E9218 passes the unit-config parse with a constructed map-B input. E9219/E9221 show the loader/BACKUP selection is not a loader step: the AArch64 images never touch Backup.bin, cpapp installs map A from block 0 and map B from block 1 unconditionally, and the captured block-0 record {0x110C4000,4} disagrees with the volume's own placement table (\\DmmCfg.bin -> 0x09A08E00 at file 0x14D3F8). a6700-cp/A6700_CP_BACKUP_GENERATION.md and cp_volume.py show block 0 is a live write cycle (group 0x76 empty, 0x4_110C4000) and block 1 is self-consistent (group 0x76 populated, 0xFA0191/0xFA0183 match the manifest). Next receipt: implement the spec'd opt-in cp-backup-slot=a|b|ring (and cp-placement) in the machine/runner and run the five acceptance rows observer-free; the stock path without a slot model still aborts at 0xC0135E. The captured volume is not a stale copy; which block the real loader places at 0x04000000 remains [U]."
+
+[[frontier]]
+id = "F15"
+title = "CP loader-exec enters cpapp and passes the four-core 0x607978 step barrier (E9223)"
+state = "done"
+entities = ["qemu.a6700-cp-machine"]
+evidence = ["E9222", "E9223"]
+next = "Closed by E9223: the four-core loader-exec releases the secondaries, publishes steps 5,5,5,5 (stage 0x0D), passes 0x607978 and reaches the unit-config registry with the constructed input. The pbl_adc frontier is F16; the [A] STBY/JUMP cell and the AP-CP link are F17."
+
+[[frontier]]
+id = "F16"
+title = "CP after pbl_adc: PL330/DMA330 0xF1056000 under cp-timer-irq (closed by E9227)"
+state = "done"
+entities = ["qemu.a6700-cp-machine"]
+evidence = ["E9224", "E9227"]
+next = "Closed by E9227: cp-dma-window maps 0xF1056000/0xF1057000 as plain idle pages, 0x0096 returns, and the whole tsk_init sequence reaches tsk_init end. The next first UNMAPPED is 0xF3411008 at PC 0x00B44894, tracked as F18."
+
+[[frontier]]
+id = "F18"
+title = "CP after tsk_init: the AIF/AIC port pages 0xF341/0xF351/0xF3C1/0xF382/0xF358"
+state = "open"
+entities = ["qemu.a6700-cp-machine"]
+evidence = ["E9227", "E9228"]
+next = "E9228 decodes 0xF3411008 as AIF/AIC port 16's +0x8 field (setter 0x00B4486E, RMW, no status/DMA) and maps 0xF3411000 with cp-aif-window=on; the fail-closed stop moves to 0xF3511008 at the same PC. Next receipts: (1) decode/model port 17 (0xF3511000), then 0xF3C11008/0xF3822008/0xF3580000 one measured page at a time; (2) keep every page fail-closed until measured; (3) explain the default no-timer non-reproducibility (cp-run-122 enters the exception monitor between 0x30 and 0x94 with no UNMAPPED; all timer-IRQ runs are stable); (4) then the 0xF3480000 group (F19) and the CP-side AP-link endpoint (F17)."
+
+[[frontier]]
+id = "F19"
+title = "CP 0xF3480000 64 KiB line/timing register group"
+state = "open"
+entities = ["qemu.a6700-cp-machine"]
+evidence = ["E9228"]
+next = "E9228 decodes 0x7744BC as a separate 64 KiB line/timing-like block on 0xF3480000: FUN_007743D0 writes +0x10|=1, +0x00|=1, +0x38=0x10, +0x70=0, +0x1004=1, +0x1060=0x80000, the +0x1040/44/48 line fields, +0x1050/54=0x3FFE3FFE and clears +0x1038/3C/8C; this is not an AIC port page. Next receipt: a measured 64 KiB register-group contract (not one 4 KiB page), with every sub-page fail-closed until decoded; then run the same loader-exec/cp-timer-irq/cp-dma-window/cp-aif-window configuration and record the next stop. The field meanings are [U]."
+
+[[frontier]]
+id = "F17"
+title = "AP-CP link: AP cp-link loopback works; the CP-side endpoint and READ_REQ/RESP end-to-end are missing"
+state = "open"
+entities = ["qemu.a6700-cp-machine", "qemu.a6700-cp-link"]
+evidence = ["E9225"]
+next = "E9225/E9229 prove the AP side: cp-link chardev, atomic bank-A WRITE, ack, BELL(P17.4/INTID 92), 27 frames, fail-closed out-of-range probe, and the bank-B READ_REQ/READ_RESP end-to-end (reads_served 1, AP DRAM 0x4081fd140 len 8). Next receipts: (1) implement the CP-side link endpoint (ring pages 0x03F80000+((ch*2+mode)<<17), doorbells P18.3/P18.2, INTID 289/290/403, DMAC 0xF6780000 per a6700-cp/A6700_CP_DMAC.md) against the same protocol; (2) guest-side consumption pmemsave proofs and steady-state ack/61-slot bound (E9226 has one pull per run; the non-blocking backlog and stall control are done); (3) retire the [A] STBY/JUMP cell with the real producer. The AP-side cp-peer remains the default backend and its E9214-E9216 receipts are unchanged."
 
 [[frontier]]
 id = "F09"

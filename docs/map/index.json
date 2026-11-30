@@ -82,8 +82,8 @@
     "qemu-a6700": {
       "title": "QEMU sony-a6700 machine",
       "doc": "docs/map/qemu-a6700.md",
-      "reviewed": "2026-11-29",
-      "evidence_span": "E9201-E9202, E9205-E9217"
+      "reviewed": "2026-11-30",
+      "evidence_span": "E9201-E9202, E9205-E9227"
     },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
@@ -3250,9 +3250,22 @@
       ],
       "anchor": "qemu-a6700.md#qemu-a6700-cp-machine",
       "active_claims": [
-        "C49"
+        "C50",
+        "C51",
+        "C52",
+        "C55",
+        "C57",
+        "C58",
+        "C56",
+        "C59",
+        "C61",
+        "C60"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C49",
+        "C53",
+        "C54"
+      ]
     },
     "qemu.a6700-gpe": {
       "area": "qemu-a6700",
@@ -3482,7 +3495,10 @@
         "C41",
         "C42",
         "C43",
-        "C47"
+        "C47",
+        "C56",
+        "C59",
+        "C61"
       ],
       "inactive_claims": [
         "C44",
@@ -24391,13 +24407,227 @@
         "kind": "claim",
         "id": "C49",
         "file": "9217-a6700-cp-standalone-boot-and-unit-config-boundary.md",
-        "status": "verified-offline"
+        "status": "retracted"
       },
       {
         "area": "qemu-a6700",
         "kind": "frontier",
         "id": "F13",
         "file": "9217-a6700-cp-standalone-boot-and-unit-config-boundary.md"
+      }
+    ],
+    "E9218": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C49",
+        "file": "9218-a6700-cp-unit-config-stream-and-init1-progress.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C50",
+        "file": "9218-a6700-cp-unit-config-stream-and-init1-progress.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C51",
+        "file": "9218-a6700-cp-unit-config-stream-and-init1-progress.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F13",
+        "file": "9218-a6700-cp-unit-config-stream-and-init1-progress.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F14",
+        "file": "9218-a6700-cp-unit-config-stream-and-init1-progress.md"
+      }
+    ],
+    "E9219": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C51",
+        "file": "9219-a6700-cp-device-decode-and-backup-placement.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C52",
+        "file": "9219-a6700-cp-device-decode-and-backup-placement.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F14",
+        "file": "9219-a6700-cp-device-decode-and-backup-placement.md"
+      }
+    ],
+    "E9220": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C52",
+        "file": "9220-a6700-cp-next-device-boundary.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F14",
+        "file": "9220-a6700-cp-next-device-boundary.md"
+      }
+    ],
+    "E9221": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C52",
+        "file": "9221-a6700-cp-init2-boot-stage.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C53",
+        "file": "9221-a6700-cp-init2-boot-stage.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F14",
+        "file": "9221-a6700-cp-init2-boot-stage.md"
+      }
+    ],
+    "E9222": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C54",
+        "file": "9222-a6700-cp-loader-exec-pcie-and-eret.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F15",
+        "file": "9222-a6700-cp-loader-exec-pcie-and-eret.md"
+      }
+    ],
+    "E9223": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C55",
+        "file": "9223-a6700-cp-loader-multicore-step-barrier.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F15",
+        "file": "9223-a6700-cp-loader-multicore-step-barrier.md"
+      }
+    ],
+    "E9224": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C57",
+        "file": "9224-a6700-cp-adc-wait.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F16",
+        "file": "9224-a6700-cp-adc-wait.md"
+      }
+    ],
+    "E9225": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C56",
+        "file": "9225-a6700-cp-link-ap-loopback.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F17",
+        "file": "9225-a6700-cp-link-ap-loopback.md"
+      }
+    ],
+    "E9226": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C61",
+        "file": "9226-a6700-cp-link-read-request.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E9227": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C58",
+        "file": "9227-a6700-cp-pl330-boundary.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F16",
+        "file": "9227-a6700-cp-pl330-boundary.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F18",
+        "file": "9227-a6700-cp-pl330-boundary.md"
+      }
+    ],
+    "E9228": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C60",
+        "file": "9228-a6700-cp-f3411008-family.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F18",
+        "file": "9228-a6700-cp-f3411008-family.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F19",
+        "file": "9228-a6700-cp-f3411008-family.md"
+      }
+    ],
+    "E9229": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C59",
+        "file": "9229-a6700-link-harness-and-read-request.md",
+        "status": "verified-offline"
       }
     ],
     "README": [
@@ -29539,6 +29769,42 @@
       "qemu-a6700"
     ],
     "9217-a6700-cp-standalone-boot-and-unit-config-boundary.md": [
+      "qemu-a6700"
+    ],
+    "9218-a6700-cp-unit-config-stream-and-init1-progress.md": [
+      "qemu-a6700"
+    ],
+    "9219-a6700-cp-device-decode-and-backup-placement.md": [
+      "qemu-a6700"
+    ],
+    "9220-a6700-cp-next-device-boundary.md": [
+      "qemu-a6700"
+    ],
+    "9221-a6700-cp-init2-boot-stage.md": [
+      "qemu-a6700"
+    ],
+    "9222-a6700-cp-loader-exec-pcie-and-eret.md": [
+      "qemu-a6700"
+    ],
+    "9223-a6700-cp-loader-multicore-step-barrier.md": [
+      "qemu-a6700"
+    ],
+    "9224-a6700-cp-adc-wait.md": [
+      "qemu-a6700"
+    ],
+    "9225-a6700-cp-link-ap-loopback.md": [
+      "qemu-a6700"
+    ],
+    "9226-a6700-cp-link-read-request.md": [
+      "qemu-a6700"
+    ],
+    "9227-a6700-cp-pl330-boundary.md": [
+      "qemu-a6700"
+    ],
+    "9228-a6700-cp-f3411008-family.md": [
+      "qemu-a6700"
+    ],
+    "9229-a6700-link-harness-and-read-request.md": [
       "qemu-a6700"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
