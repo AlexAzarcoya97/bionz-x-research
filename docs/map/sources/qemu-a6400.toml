@@ -834,6 +834,7 @@ records = [
   "E6015",
   "E6016",
   "E6017",
+  "E6018",
   "E0804",
   "E0802",
 ]
@@ -6143,3 +6144,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Shard 9R Unified 4-State OSAL + Zero-Struct/CLI/uITRON Tag Engine v3 (tools/research/avcam_s9r_tag_v3_specs.py, docs/avcam-map/s9r-tag-contracts-v3.jsonl, stub_hits == [], unhandled_ext_hits == []) promotes 5 DECOMPILED -> SPEC_READY Shard 9R tags with 0 verification diffs: ABB, SetRswConfigExecGard, and RSW (0x639e9150 21/21 across record <=2 and >2 with NULL vs genuine 0x63cd3033 callback; 0x639ec798 35/35 via 1-level CLI argv atoi(\"1\") == 1 + 0x63d63d46 vtable +0x24; 0x639ecfcc 13/13 table walker), GetRelKeyGroup (0x638a384c 16/16 across r1 in {1,5} -> 1, {0,2,3,4} -> 0, and >5 -> genuine 0x6393ff0c logger + 1, with (0x22 | 0x1d) == 0x3f proving the complement edge unsatisfiable), and ddls_stitch_set_flg (0x638b8878 13/13 across E_OK == 0 and genuine liro.ko del_flg(0x0e) 0x635dcf14 E_NOEXS != 0)."
 evidence = ["E7041", "E7037", "E2705", "E2711", "E2713"]
+
+[[claim]]
+id = "C6018"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Dual-Pool 8-slab ref-counted smart-pointer allocator execution (0x63bcace0 -> 0x644071a8 initialized via 0x63bcacec across 192 KiB @ 0x20800000 vs pre-init OOM), writable ELF .data/.bss and TPIDRURO/preset probing across osal_uipc.ko, utimer.ko, and backup.ko, Itanium C++ ABI negative-offset RTTI vtable prefixes ([-12..0] + __class_type_info), and std::ios_base precision/width templates upgrade 58 cold-verified PR-#856-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-7.jsonl (decompiled: 17,258 -> 17,200, spec_ready: 35,312 -> 35,370, stub_hits == [])."
+evidence = ["E6018", "E6017", "E6016", "E7034"]
