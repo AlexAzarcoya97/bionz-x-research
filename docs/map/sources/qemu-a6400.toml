@@ -304,6 +304,7 @@ records = [
   "E7028",
   "E7029",
   "E7030",
+  "E7031",
   "E1888",
   "E1889",
   "E1890",
@@ -5799,3 +5800,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "5-binary linked Unicorn 2.1.4 execution ([tasks + 8] = threads, TPIDRURO TCB pointer, SRAM 0xFE000000 aperture, and relocated -fPIC .data C++ vtables) promotes the final 4 Shard 2E tags (AVIO 47/47, SYSV 8/8, SndINF 7/7, Sysv 0x636d8844 -> 10/10 = 100% SPEC_READY) and final 3 Shard 2E functions (0x6360fb9a, 0x636d8844, 0x639dc6a8 -> 50/50 = 100% SPEC_READY) with zero synthesized callee returns, completing 100.00% of S2E_display_audio.json across all 10 tags, 26 MMIO pages, and 50 functions."
 evidence = ["E6009", "E6007", "E6005", "E6003", "E6002", "E6001", "E6000", "E2701"]
+
+[[claim]]
+id = "C7531"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounding citation checks to exact reachable body extents [entry_va, last_pc + last_sz) and excluding ledger caller metadata and non-maturity annotation tables unlocks 1,472 additional disjoint shard-9R SPEC_READY contracts (0x635ccc58..0x63dca6dc, 37,209 instructions across 4,675 clean runs, stub_hits == []) in docs/avcam-map/linked-v3-functions-4.jsonl (combined Linked v3 SPEC_READY ledgers: 9,059 rows)."
+evidence = ["E7031", "E7027"]
