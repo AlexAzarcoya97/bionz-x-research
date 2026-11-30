@@ -1198,7 +1198,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get obInstallBody =>
-      'Cela se fait une fois, depuis un ordinateur. L\'onglet Mods du téléphone ne sait pas encore installer WiFiSync.';
+      'Depuis le téléphone : dans l\'onglet Mods, ajoutez WiFiSync dans « Vos fichiers .mod ». Il s\'efface quand vous éteignez l\'appareil (un redémarrage le retire) : ajoutez-le à nouveau la fois suivante. Ou installez-le depuis un ordinateur.';
 
   @override
   String get obInstall1Title => 'Installer le Mod Loader';
@@ -1394,6 +1394,10 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get syncSuspendUnprotected =>
+      'La protection de WiFiSync contre la mise en veille n\'est pas disponible pour la version interne de cet appareil : si l\'appareil se met en veille, WiFiSync peut s\'arrêter. Réglez l\'économie d\'énergie de l\'appareil sur la durée la plus longue, ou éteignez puis rallumez l\'appareil après une mise en veille.';
 
   @override
   String get obGroupModsOnly => 'Mods seulement, depuis un ordinateur';

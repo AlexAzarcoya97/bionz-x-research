@@ -1985,7 +1985,7 @@ abstract class AppLocalizations {
   /// No description provided for @obInstallBody.
   ///
   /// In en, this message translates to:
-  /// **'You do this once, on a computer. The phone\'s Mods tab can\'t install WiFiSync yet.'**
+  /// **'From the phone: in the Mods tab, add WiFiSync under “Your own .mod files”. It goes away when you turn the camera off (a restart removes it), so add it again next time. Or install it from a computer.'**
   String get obInstallBody;
 
   /// No description provided for @obInstall1Title.
@@ -2311,6 +2311,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 photo could not be read from the camera: the others keep coming, and it is asked for again later.} other{{count} photos could not be read from the camera: the others keep coming, and they are asked for again later.}}'**
   String liveUnreadable(int count);
+
+  /// No description provided for @syncSuspendUnprotected.
+  ///
+  /// In en, this message translates to:
+  /// **'WiFiSync\'s sleep protection isn\'t available for this camera\'s internal build: if the camera goes to sleep, WiFiSync may stop. Set the camera\'s power save to the longest time, or turn the camera off and on after it sleeps.'**
+  String get syncSuspendUnprotected;
 
   /// No description provided for @obGroupModsOnly.
   ///

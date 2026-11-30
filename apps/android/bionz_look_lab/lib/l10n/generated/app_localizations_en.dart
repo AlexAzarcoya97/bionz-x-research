@@ -1185,7 +1185,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get obInstallBody =>
-      'You do this once, on a computer. The phone\'s Mods tab can\'t install WiFiSync yet.';
+      'From the phone: in the Mods tab, add WiFiSync under “Your own .mod files”. It goes away when you turn the camera off (a restart removes it), so add it again next time. Or install it from a computer.';
 
   @override
   String get obInstall1Title => 'Install the Mod Loader';
@@ -1381,6 +1381,10 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get syncSuspendUnprotected =>
+      'WiFiSync\'s sleep protection isn\'t available for this camera\'s internal build: if the camera goes to sleep, WiFiSync may stop. Set the camera\'s power save to the longest time, or turn the camera off and on after it sleeps.';
 
   @override
   String get obGroupModsOnly => 'Mods only, from a computer';
