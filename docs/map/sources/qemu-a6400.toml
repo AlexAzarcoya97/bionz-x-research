@@ -268,6 +268,7 @@ records = [
   "E3106",
   "E3107",
   "E3108",
+  "E3109",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -6294,3 +6295,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "7-binary S1HarnessV14 execution (5-deep cumulative greedy concolic frontier walk across own_reads + callee_reads, backup.ko CX62600_UC2.bin bank-count dual-state at 0x00680010 and 0x00680000..0x0088ffff payload lane probing, cached osal_uipc.ko 0x2000 static-semaphore ceiling, std::locale::_S_initialize_once 0x63aa2cec, dirty-page .data/.bss rollback, stub_hits == []) upgrades 225 cold-verified DECOMPILED Shard 9R functions across Slot 1's VA band 0x635c6000..0x63760000 (0x635c74e8..0x6375cd08, 10,281 / 10,281 local instructions covered 100% across 958 clean runs and 457 conditional-branch sites) to SPEC_READY in docs/avcam-map/s1-band-upgrades-2.jsonl (decompiled: 15,360 -> 15,135, spec_ready: 39,827 -> 40,052, overall maturity 95.27936638% -> 95.32580281%)."
 evidence = ["E3108", "E3107", "E7043", "E6021"]
+
+[[claim]]
+id = "C3109"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary S1HarnessV15 execution (Linux current_thread_info()->task stack linkage at 0x0021e00c -> 0x00220000 eliminating osal_uipc.ko 0x001037b8 signal_pending aborts, 1.5-MiB CamCore VT/DATA sub-object arenas at 0x20240000 / 0x20440000 covering +0x0847b0..+0x0998b8 offsets, C++ std::vector triple-span arena at 0x205a0000, 640-insn CFG window, and 2-register simultaneous pairs; stub_hits == []) upgrades 62 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635f30a4..0x63730bb8, 3,056 / 3,056 local instructions covered 100% across 162 clean runs and 52 conditional-branch sites including 274-insn 0x636330b4) to SPEC_READY in docs/avcam-map/s1-band-upgrades-3.jsonl (decompiled: 15,135 -> 15,073, spec_ready: 40,052 -> 40,114, overall maturity 95.32580281% -> 95.33859863%)."
+evidence = ["E3109", "E3108", "E3107", "E7043"]
