@@ -27,6 +27,7 @@ records = [
   "external-open-gate-retail-200/*",
   "external-bitrate-boost-retail-200/*",
   "external-movie-nr-retail-200/*",
+  "external-dcv-soft-retail-200/*",
   "external-wifisync-retail-200/*",
 ]
 
@@ -93,6 +94,12 @@ name = "Movie NR"
 aliases = ["MovieNR.mod", "movie_nr", "NR::CalcOnOff", "Movie NR Off", "CAMNRSTL"]
 related = ["mod.loader-v2"]
 summary = "RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) with two options: Movie NR Off (default) and 2nd NR block Off (the CAMNRSTL block in Sony's own all-off state). Block 1 clears the six YC movie-NR stage switches NR::CalcOnOff (0x6397CA18) reads from the NR tuning working copy (VA 0x64338B70, filled from Backup property 0x3002E) and restores the saved bytes on OFF; while ON it points CamShadow's slot for that copy (0x64542568) at the property's live copy in Backup RAM, so a CamShadow save cannot store the cleared switches."
+id = "mod.dcv-soft"
+kind = "module"
+name = "DCV Soft 50%"
+aliases = ["DcvSoft.mod", "dcv_soft", "dcv_psf_table_movie_4k.bin", "dcv_psf_table_movie_bayer.bin"]
+related = ["mod.loader-v2"]
+summary = "RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that rebuilds the three movie dcv_psf deconvolution tables at half strength with the corrected E0678 layout (data at byte 144, 63 symmetric zones; Bayer 3x63x48) and bind-mounts them from tmpfs over /usr/sabin; OFF detaches the mounts."
 
 [[claim]]
 id = "C01"
@@ -305,3 +312,8 @@ entities = ["mod.movie-nr"]
 status = "verified-offline"
 text = "MovieNR.mod (3,880 B, c559e9be...) adds a '2nd NR block' option for the CAMNRSTL block (0x63977E7C, ApiIdx 2, every frame before CAMNRMOV): Off writes 0 to working copy +0xA60..+0xA65 and to the two q<t gate tables (+0x1B00, +0x1B10) and 0xFFFF to the four q>=t tables (+0x1B20, +0x1B30, +0x1B40, +0x2FA0), the inputs of Sony's on/off routine 0x63975820, so its twelve outputs are 0 as in Sony's own CamNrOnOff==1 path. In Unicorn on the retail image Sony's routine gives the stock outputs before ON (banks 0..7, 15 queries), all zero with Off, stock after OFF, and SetNrOnOff (0x63975A4C) publishes 00 00 00 00 01 00. In the E0786 emulator the hardware set sequence (0x639A2514 -> 0x63975B98) copied the CAMNRSTL output into a hardware parameter buffer (0x6440A550) in live view and around a recording; with the mod ON through Mod Loader v2 that buffer held 00 00 00 00 01 00 and zero switches, CamShadow's slot pointed at the Backup live copy, and against a fail-closed control with the same keys no Backup RAM byte changed that a stock recording did not also change. Which stage each switch controls (luma or chroma) is not decoded; the emulator ISP applies no NR; no physical camera."
 evidence = ["doc:external-movie-nr-retail-200/README.md"]
+id = "C29"
+entities = ["mod.dcv-soft"]
+status = "verified-offline"
+text = "DcvSoft.mod (1,968 B, ac736c04...) for the ILCE-6400 2.00 public-updater build (8.2.5.7) reads the retail /usr/sabin dcv_psf_table_movie.bin, _movie_4k.bin and _movie_bayer.bin (exact size and FNV-1a), scales every zone record by 1/2 with the corrected layout (rounding folded into the centre tap), checks the result against the host generator tools/research/dcv_psf_table.py and bind-mounts it from /tmp_bt; OFF detaches. In Unicorn the mod code writes tables byte-identical to the generator and restores the stock view; a 3/5-gain mutant mounts nothing. The retail loader 0x6395C414 picks movie_4k only for class 1 with flag bit 0x02 and movie_bayer only for class 2 with bit 0x04; in the E0786 emulator every call chose dcv_psf_table_movie.bin with the load flag clear, so the emulator never read any table. Host model at Q14 (assumed): half strength lowers white-noise gain 1.49 to 1.24 and MTF50 0.272 to 0.254 cy/px. No physical camera."
+evidence = ["doc:external-dcv-soft-retail-200/README.md"]

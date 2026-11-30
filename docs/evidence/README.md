@@ -36,6 +36,11 @@ snapshot or its recorded test count.
   `CAMNRSTL`) traced to Sony's on/off code and hardware parameter buffers; CamShadow saving the
   cleared switches into Backup found and blocked; Mod Loader v2 in QEMU with persistence checks
   against fail-closed controls. No physical camera, no measured image.
+- [ILCE-6400 retail FW 2.00 DCV Soft receipt, 2026-11-30](external-dcv-soft-retail-200/README.md):
+  movie `dcv_psf` table selection on the public-updater build (`8.2.5.7`), `mods/dcv_soft/` (half-strength
+  tables, corrected layout, tmpfs bind mounts) through Mod Loader v2 in QEMU with a persistence check
+  against a fail-closed control; CalcCnr, E1836 OPTION fields and S-Log3 record 31 read.
+  No physical camera, no measured image.
 - [ILCE-6400 retail FW 2.00 WiFiSync receipt, 2026-11-29](external-wifisync-retail-200/README.md):
   `ilce_6400_8257` target for `mods/wifisync/` on the public-updater build (`8.2.5.7`);
   library identities, hook site and Fsys entry points re-read from the updater, default
