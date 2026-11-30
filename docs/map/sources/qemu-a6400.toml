@@ -329,6 +329,7 @@ records = [
   "E7034",
   "E7035",
   "E7036",
+  "E7037",
   "E1888",
   "E1889",
   "E1890",
@@ -5984,3 +5985,10 @@ text = "6-binary and 7-binary DmmConfig.bin-linked Unicorn execution (stub_hits 
 evidence = ["E6013", "E6012", "E6010", "E5007", "E7034"]
 
 
+
+[[claim]]
+id = "C7937"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three-state osal_uipc.ko linked Unicorn tag engine (tools/research/avcam_s9r_tag_v2_specs.py, docs/avcam-map/s9r-tag-contracts-v2.jsonl: pre-k_uipc_init, initialized-unregistered, and dynamically registered queues/signaled semaphores with full multi-word _find_first_zero_bit_le + .data descriptor/command-table walker resolution, stub_hits == []) promotes 15 Shard 9R tags: 2 LOCATED -> SPEC_READY (PRC across 30 consumers, ms), 1 LOCATED -> DECOMPILED (BR), and 12 DECOMPILED -> SPEC_READY (ENC, MAGIC, MINNA, NO_TRANS, SetDfmAVIO, TIMING240p, ZNR, app, get_sa_info, tgt, vd, volume)."
+evidence = ["E7037", "E7036", "E7033"]
