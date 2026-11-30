@@ -23,8 +23,9 @@ A profile carries no firmware code bytes, so it can be published; the files it c
 must not be. mods/wifisync/wifisync_camera_profiles.h is generated from the profiles by
 tools/research/wifisync_camera_header.py.
 
-Read-only. Standard library only (plus ``tools/research/elf32_lite.py``). The files are
-parsed as data and never executed.
+Read-only. Standard library only (plus ``tools/research/elf32_lite.py``, and the profile file
+listing of ``tools/research/wifisync_camera_header.py``). The files are parsed as data and never
+executed.
 
 Usage (from the repository root):
 
@@ -958,8 +959,10 @@ PROFILE_DIR = CAMERA_DIR      # the directory check_existing() reads by default
 
 
 def load_camera_profiles(directory: Path = CAMERA_DIR) -> list[dict]:
-    """The camera profiles in the order the mod tries them (file name order)."""
-    return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(directory.glob("*.json"))]
+    """The camera profiles in the order the mod tries them (file name order). AppleDouble
+    (``._*.json``) and non-UTF-8 files are skipped with a message, as the generator does."""
+    from tools.research.wifisync_camera_header import profile_files
+    return [json.loads(text) for _, text in profile_files(directory)]
 
 
 def check_existing(img: Image, directory: Path = PROFILE_DIR) -> list[dict]:

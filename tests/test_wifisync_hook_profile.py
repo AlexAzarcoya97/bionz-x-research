@@ -759,6 +759,36 @@ class TestHeaderGenerator(unittest.TestCase):
             self.assertEqual(self.run_main("--out", str(out)), 0)
             self.assertEqual(self.run_main("--out", str(out), "--check"), 0)
 
+    def test_appledouble_and_non_utf8_files_are_skipped(self):
+        # A copy of the profiles through a FAT, exFAT or network volume on macOS leaves a
+        # ._<name>.json AppleDouble file beside each one; the generator used to stop on it with a
+        # UnicodeDecodeError. Such files, and any file that is not UTF-8, are skipped with a line
+        # on stderr; the table, the tool's profile list and the contracts' list stay the same.
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for f in sorted(PROFILES.glob("*.json")):
+                shutil.copy(f, folder / f.name)
+            (folder / "._ilce6400-fw200-8257.json").write_bytes(
+                b"\x00\x05\x16\x07\x00\x02\x00\x00Mac OS X        \x00\x02\x00\x00\x00\x09\xff\xfe\x80")
+            (folder / "latin1.json").write_bytes('{"id": "café"}'.encode("latin-1"))
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                files = hh.profile_files(folder)
+                table = hh.render(hh.load_profiles(folder))
+                tool = [p["id"] for p in hp.load_camera_profiles(folder)]
+            self.assertEqual([f.name for f, _ in files], sorted(f.name for f in PROFILES.glob("*.json")))
+            self.assertEqual(table, hh.render(hh.load_profiles()))
+            self.assertEqual(tool, [p["id"] for p in hp.load_camera_profiles()])
+            self.assertIn("skipped ._ilce6400-fw200-8257.json: a macOS AppleDouble file", err.getvalue())
+            self.assertIn("skipped latin1.json: not UTF-8 text", err.getvalue())
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(hh.main(["--profiles", str(folder), "--check"]), 0)
+            self.assertIn("header up to date", out.getvalue())
+        # The Phase 0 contracts (which need capstone and the firmware) read them the same way.
+        self.assertIn('profile_files(ROOT / "mods/wifisync/camera_profiles")',
+                      (ROOT / "tools/research/wifisync_contracts.py").read_text(encoding="utf-8"))
+
     def _bad(self, mutate, name="ilce6400-fw200-8257.json") -> str:
         p = json.loads(PROFILE_8257.read_text(encoding="utf-8"))
         mutate(p)

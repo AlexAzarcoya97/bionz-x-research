@@ -305,15 +305,38 @@ def table_bytes(profiles: list[dict]) -> bytes:
     return out
 
 
+def profile_files(directory: Path = PROFILES) -> list[tuple[Path, str]]:
+    """The camera profile files of a folder with their text, in file name order (the order
+    of the mod's table). Two kinds of *.json file are not profiles and are skipped, each with
+    one line on stderr, so that they never change the table: a macOS AppleDouble file
+    (``._<name>.json``, which macOS writes next to a file copied to a FAT, exFAT or network
+    volume) and a file that is not UTF-8 text. The profile tool, the generator and the Phase 0
+    contracts read the profiles through this function."""
+    out = []
+    for f in sorted(directory.glob("*.json")):
+        if f.name.startswith("._"):
+            print(f"camera profiles: skipped {f.name}: a macOS AppleDouble file, not a profile",
+                  file=sys.stderr)
+            continue
+        try:
+            text = f.read_bytes().decode("utf-8")
+        except UnicodeDecodeError as exc:
+            print(f"camera profiles: skipped {f.name}: not UTF-8 text ({exc.reason} at byte {exc.start}), "
+                  "not a profile", file=sys.stderr)
+            continue
+        out.append((f, text))
+    return out
+
+
 def load_profiles(directory: Path = PROFILES, layout: Path = LAYOUT) -> list[dict]:
-    files = sorted(directory.glob("*.json"))
+    files = profile_files(directory)
     if not files:
         raise ProfileError(f"no profile in {directory}")
     ref_lo, ref_hi, ranges = mpr_reference(layout)
     out, seen, ids = [], {}, {}
-    for f in files:
+    for f, text in files:
         try:
-            p = json.loads(f.read_text(encoding="utf-8"))
+            p = json.loads(text)
         except json.JSONDecodeError as exc:
             raise ProfileError(f"{f.name}: {exc}") from exc
         v = validate(p, f.name)

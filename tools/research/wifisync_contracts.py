@@ -289,8 +289,8 @@ def build_manifest(fw_root: Path = FW) -> dict:
     # profiles (mods/wifisync/camera_profiles/*.json) and, for the 12 replaced bytes, in
     # wifisync_mod.c's ws_con_put_orig.
     mod_src = (ROOT / "mods/wifisync/wifisync_mod.c").read_text(encoding="utf-8")
-    profiles = [json.loads(f.read_text(encoding="utf-8"))
-                for f in sorted((ROOT / "mods/wifisync/camera_profiles").glob("*.json"))]
+    from tools.research.wifisync_camera_header import profile_files
+    profiles = [json.loads(text) for _, text in profile_files(ROOT / "mods/wifisync/camera_profiles")]
     replay = ", ".join(f"0x{b:02x}" for b in HOOK_PROLOGUE)
     checks["mod_pins_mpr_prologue"] = replay in mod_src and all(
         p["sites"]["WiFiSync.CON_PUT"]["patch"]["fnv1a32"] == f"0x{fnv1a(HOOK_PROLOGUE):08x}" for p in profiles)
