@@ -3156,7 +3156,8 @@
         "C6010",
         "C4010",
         "C6011",
-        "C7935"
+        "C7935",
+        "C3013"
       ],
       "inactive_claims": [
         "R06",
@@ -16308,6 +16309,13 @@
         "id": "C156",
         "file": "1921-avcam-masked-exposure-word-average.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3013",
+        "file": "1921-avcam-masked-exposure-word-average.md",
+        "status": "verified-offline"
       }
     ],
     "E1922": [
@@ -23183,6 +23191,13 @@
         "id": "C3007",
         "file": "3007-avcam-s1a-residual-tags.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3013",
+        "file": "3007-avcam-s1a-residual-tags.md",
+        "status": "verified-offline"
       }
     ],
     "E3008": [
@@ -23191,6 +23206,22 @@
         "kind": "claim",
         "id": "C3008",
         "file": "3008-avcam-s2c-residual-small-tags.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3013",
+        "file": "3008-avcam-s2c-residual-small-tags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3013": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3013",
+        "file": "3013-avcam-s9r-int-error-tag-consumers.md",
         "status": "verified-offline"
       }
     ],
@@ -30497,6 +30528,9 @@
       "qemu-a6400"
     ],
     "3008-avcam-s2c-residual-small-tags.md": [
+      "qemu-a6400"
+    ],
+    "3013-avcam-s9r-int-error-tag-consumers.md": [
       "qemu-a6400"
     ],
     "3100-avcam-s1a-tags-and-functions-closure.md": [
