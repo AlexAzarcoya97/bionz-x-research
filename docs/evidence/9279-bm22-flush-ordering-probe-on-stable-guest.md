@@ -12,7 +12,7 @@
 - **Firmware hash / configuration:**
   - `emulators/qemu-a6400/data/av-cam.bin`, `16,674,456 B`, `90d515cf…`; native `ulogio` `artifacts/tests/ulogio-a6400-wbi.bin`; `EXTRA=norandmaps`; `NFC_RFDET_IDLE=1`; `PMIC_RESET=1`; power-off via `qom-set /machine power-off true`, 120 s hold.
   - Stock arms `QM4_STOCK=1` (no loader, no mod); loader arms arm A; c-arm `FilmPost_ilce6400_8257_auto.mod` `e0b8d481…` (flags `0x2C`), `mod_on`/`auto_on` confirmed in c1.
-- **Source / receipts (git-ignored `artifacts/tests/qemu-cp39/`):** `matrix.py`, `matrix.log`, `prep.py`; runs `a1/ a2/ b1/ b2/ c1/` with `receipt.json`, `run1/trace.jsonl`, `run1/serial.log`, `film_post_poll_*.log`, `export_after/`.
+- **Source / receipts (git-ignored `artifacts/tests/qemu-cp39/`):** `matrix.py`, `matrix.log`, `prep.py`; runs `a1/ a2/ b1/ b2/ c1/ c2/` with `receipt.json`, `run1/trace.jsonl`, `run1/serial.log`, `film_post_poll_*.log`, `export_after/`.
 - **Method:** driver `artifacts/tests/qemu-cp29/filmpost_size_2c.py` with `QM4_POWEROFF=1`/`QM4_OFF_HOLD=120` and `QM4_EXTRA_PROBES` carrying the three flush probes; stock settle 24, loader arms settle 30-34; 20-30 polls at 2 s; eject/export after the OFF window.
 - **Observation:**
   - Trace files: `a1`, `a2`, `b1`, `b2`, `c1`, `c2` each `0` lines; the positive control `ctrl1` wrote 4,825 lines at `probe=push:0x0601e598`.

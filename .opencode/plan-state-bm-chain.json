@@ -3,7 +3,7 @@
   "updated": "2026-11-30",
   "task": "BIONZ X Fujifilm film-simulation on-device port: blocked-workstream checkpoint ledger (BM-1..BM-7, CP-5..CP-13)",
   "branch": "feat/bm-blockers-phase-a",
-  "branch_head": "8f206cecdfc951b9b60171c723538fd1f6f23907",
+  "branch_head": "86ca18beec74b52c206195be1ed719e85b9ac59c",
   "provenance": {
     "implementer": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
     "implementer_session": "ses_dd991ba9fffepyr4hrzQeNb95V",
@@ -49,13 +49,10 @@
         }
       ],
       "verdict": "verdict: pass",
-      "child_session": "ses_dd7e821c1ffeYkmCRBLpUQztfO",
-      "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
       "evidence": "docs/evidence/9275-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md",
       "summary": "The runtime cc_out hook design (dispatcher 0x63d8fec6, the 12-byte prologue, resume), the multi-look movie header (20-look cap, per-look Movie variants derived from the verified S-Log3 stock, B8 baked); pack --mode movie writes a 2-look header (7,380 B); workspace cargo 118 passed rc=0. Still open: the MovieFilmSims.mod ARM container and the on-guest proof.",
-      "notes": [
-        "No reviewer round has run on this record."
-      ],
       "review_status": "confirmed"
     },
     {
@@ -166,8 +163,8 @@
         }
       ],
       "verdict": "verdict: pass",
-      "child_session": null,
-      "provenance": null,
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
       "evidence": "docs/evidence/9271-bm42-single-pass-endgame.md",
       "summary": "The quality ladder was capped at one try (#ifdef FP_SINGLE_PASS) and built as e0084e71 (flags 0x2C, 2 hooks). Four timed captures: p3 dispatched at 20.45 s but logged fp_skip ovfl 0009782d:00378000 and faulted at 35.43 - the single try at quality 92 exceeds the destination budget and the fitting retries are compiled out. QM-4 not satisfied.",
       "notes": [
@@ -193,9 +190,6 @@
       "provenance": null,
       "evidence": "docs/evidence/9272-bm42-quality-78-first-try.md",
       "summary": "FP_BASE_Q=78 removed the overflow skip (no fp_skip ovfl in any run) and the handler dispatched 3/3 at 19.04/19.34/21.38 s, but fp_ws_after_process never appeared and no fp_jpg/JPEG exists (r3 fault 34.898436, r4 faulted at its shutter, r1/r2 cut short by the window). Unicorn passed the five pipeline checks. QM-4 not satisfied.",
-      "notes": [
-        "no reviewer round ran on this record."
-      ],
       "review_status": "pending",
       "verdict_note": "corrections applied (record + title + README); confirm owed"
     },
@@ -300,7 +294,7 @@
     {
       "id": "E9279",
       "title": "BM-2.2 flush-ordering probe on the clean guest",
-      "status": "CORRECTIONS-APPLIED",
+      "status": "DONE",
       "depends_on": [
         "E9246",
         "merged nfc-rfdet-idle"
@@ -312,15 +306,29 @@
           "verdict": "verdict: changes-required",
           "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
           "note": "five findings: uncited cp6 positive control (same dylib 2246eedb...), b2 capture mis-stated, c2 receipt exists (six zero-hit runs), map staleness, id/status"
+        },
+        {
+          "round": "confirm",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "residuals: ledger summary still said five runs / c2 did not complete; C7938 stale and map check failing; record :18 list missing c2"
+        },
+        {
+          "round": "re-confirm",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "all three residuals fixed (six-run accounting with both controls, :18 list, C7938 dated correction + map OK); non-blocking nit: C7938's opening 'five completed runs' precedes the dated correction, fold on a future edit"
         }
       ],
-      "verdict": "verdict: changes-required",
-      "child_session": null,
-      "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+      "verdict": "verdict: pass",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
       "evidence": "docs/evidence/9279-bm22-flush-ordering-probe-on-stable-guest.md",
       "summary": "Flush-site watch (probes flush1 0x638FFBFC, flush2 0x639004F4, flush3 0x638FF564 via libtcg_trace.dylib) on the stable guest (nfc-rfdet-idle=1, QEMU 3c9bff6e...): six completed runs - stock + power-off (a1, a2), loader-only + power-off (b1, b2) and loader + FilmPost auto-on + capture + power-off (c1, c2) - all recorded ZERO hits at all three flush sites and no 0x30001 traffic. c2 has a receipt (off_at == shutter_ts 18.335438, empty capture window, full 120 s OFF window, no fault). Observer liveness is established twice: the cp6 positive control (same dylib, SHA-256 2246eedb..., byte-identical) and the in-harness ctrl1 run (probe=push:0x0601e598, 4,825 probe_hit lines, no fault). b2 (UTIMER2, 18.760073, and it captured 6ad2dbab...) and c1 (UTIMER1, 23.796761) faulted at the OFF instant - the known UTIMER class. Judgment: the flush does not execute in any reachable configuration here, so BM-2.2 is bounded as an environment boundary, not an instrumentation gap; no ordering is claimed. Receipts: artifacts/tests/qemu-cp39/ (including ctrl1/).",
-      "review_status": "pending",
-      "verdict_note": "fixes this round; confirm owed"
+      "review_status": "confirmed",
+      "verdict_note": "re-confirm ses_dd7635c4affeUvb5a1YPvXyQ4k: all three residuals fixed; pass on 0f342b61; nit \u2014 C7938's opening 'five completed runs' precedes the dated correction, fold on a future edit"
     }
   ],
   "archived_milestones": {
