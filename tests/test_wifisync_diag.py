@@ -193,6 +193,24 @@ class RedactionTest(unittest.TestCase):
             self.assertIn("00:11:22", (Path(tmp) / "klog.txt").read_text())
 
 
+class ReadAllowListTest(unittest.TestCase):
+    def test_refuses_paths_outside_the_read_allow_list(self):
+        fake = FakeDebugger()
+        ro = wd.ReadOnlyDebugger(fake)
+        for bad in ("/dev/stream", "/dev/mem", "/dev/kmem", "/setting/Backup.bin", "/proc/kcore",
+                    "/tmp_bt/wifisync/wpa.conf", "/tmp_bt/wifisync/../../dev/mem"):
+            with self.assertRaises(wd.RefusedCommand):
+                ro.read_file(bad)
+        self.assertEqual(fake.read_log, [])
+
+    def test_collect_reads_exactly_the_documented_files(self):
+        fake = good_debugger()
+        with tempfile.TemporaryDirectory() as tmp:
+            wd.collect(fake, tmp)
+        self.assertEqual(sorted(fake.read_log), sorted([
+            "/proc/klog", "/tmp_bt/mods/wifisync.log", "/tmp_bt/wifisync/ap.log", "/tmp_bt/wifisync/ap.state"]))
+
+
 class MainTest(unittest.TestCase):
     def test_no_camera_message(self):
         @contextlib.contextmanager

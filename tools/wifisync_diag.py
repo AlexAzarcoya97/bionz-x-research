@@ -53,6 +53,9 @@ FILES = (
     ("ap.state", "/tmp_bt/wifisync/ap.state"),
     ("klog.txt", "/proc/klog"),
 )
+# The only paths read_file() will read. /dev/stream, /dev/mem and the settings
+# partition are never read, whatever a later edit adds to a caller.
+READ_ALLOWLIST = tuple(path for _name, path in FILES)
 EXECS = (
     ("dmesg-grep.txt", DMESG_GREP),
     ("uptime.txt", "cat /proc/uptime"),
@@ -77,7 +80,7 @@ DF_RE = re.compile(r"(\d+)\s+(\d+)\s+(\d+)\s+(\d+)%\s+\S+\s*$")
 
 
 class RefusedCommand(ValueError):
-    """An exec command outside the read-only allow-list."""
+    """An exec command or a file path outside the read-only allow-lists."""
 
 
 class ReadOnlyDebugger:
@@ -87,6 +90,8 @@ class ReadOnlyDebugger:
         self._d = debugger
 
     def read_file(self, path, limit=cd.RING_LIMIT):
+        if path not in READ_ALLOWLIST:
+            raise RefusedCommand(f"path not in the read allow-list: {path!r}")
         data, truncated = self._d.read_all(path, limit)
         return data, truncated
 
