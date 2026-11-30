@@ -100,16 +100,20 @@ libmpr.so: 12740352 bytes, FNV-1a 4096 0x7a4ed0d1
 libInfraFsys.so: 411548 bytes, FNV-1a 4096 0x61e41f02
 LIBRARIES MATCH ilce6400-fw200-8257: the mod would pick this profile at ON (expect 'camera_profile 2799968002' in its log). Check its offsets with: verify camera_profiles/ilce6400-fw200-8257.json
 im.elf: ... (21868 bytes, SHA-256 866729eb0bc1e6f5...)
+MATCH ilce6100-fwunk-8260 suspend hook
 MATCH ilce6400-fw200-8257 suspend hook (the same file)
 MATCH ilce6400-fw200-8260 suspend hook
 no    ilce6400a-fw101-8276 suspend hook: differs at ...
+MATCH ilce7rm3a-fwunk-8260 suspend hook
 The analysis of this file agrees: one function writes /sys/power/state, through these PLT stubs and GOT words.
 The mod would use the suspend hook of ilce6400-fw200-8257 on this im.elf: expect 'hook_profile 2254907883' then 'suspend_hook 1' in its log at ON.
 ```
 
 - `LIBRARIES MATCH <id>`: the mod would choose that profile on your body. `No camera
   profile has these libraries` means ON is refused on this build: make a profile (steps 2
-  to 4).
+  to 4). Without the root `version.txt`, libraries two bodies share (the ILCE-6100 and the
+  ILCE-6400 `8.2.6.0`) print `LIBRARIES MATCH <id>, <id>`: the camera's `/version.txt`
+  decides between them.
 - `MATCH <id> suspend hook`: that section fits your `im.elf`, even when it belongs to
   another profile (the mod tries the others after its own). `No camera profile's suspend
   hook fits this im.elf.` is followed either by where the analysis finds the suspend writer
@@ -118,7 +122,10 @@ The mod would use the suspend hook of ilce6400-fw200-8257 on this im.elf: expect
 - `The mod would use the suspend hook of <id>`: the section the mod takes, picked as the mod
   picks it: the section of the profile your libraries match when it fits, else the first
   that fits in file name order. Without the libraries the tool cannot know that profile:
-  when several sections fit it says `Several sections fit` and names the first.
+  when several sections fit it says `Several sections fit` and names the first. When the
+  libraries are those of two bodies and `version.txt` is missing, it names both profiles
+  (`the camera's own profile (<id> or <id>, the same section)`), or gives one line per body
+  when their sections differ.
 - Exit code 0: the libraries match (or were not given) and a section fits (or no `im.elf`
   was given). 1: no profile has the libraries, or no section fits. 2: the `im.elf` is not
   an ARM ELF32 executable.
@@ -128,8 +135,8 @@ On `8.2.6.0`: the committed `ilce6400-fw200-8260` profile was made from a read-o
 package pinned, so `LIBRARIES MATCH ilce6400-fw200-8260` (`camera_profile 2797975078`)
 means your libraries are those. That dump's `im.elf` (21,820 bytes) differs from the
 `8.2.5.7` one but has the same suspend writer, path, PLT stubs and GOT words, so on such an
-`im.elf` both the `8.2.5.7` and the `8.2.6.0` sections print `MATCH`; the mod uses its own
-profile's first, and `check` names it: `The mod would use the suspend hook of
+`im.elf` every section but the ILCE-6400A's prints `MATCH` (the ILCE-6100 and ILCE-7RM3A
+profiles carry this very `im.elf`); the mod uses its own profile's first, and `check` names it: `The mod would use the suspend hook of
 ilce6400-fw200-8260 on this im.elf: expect 'hook_profile 2877222145'`.
 
 Exit code 0 means nothing to port: build the package (step 5), run the checks (step 6) and
@@ -692,7 +699,9 @@ holds this profile. Still unverified on a real ILCE-6400A:
 
 Four more bodies were read offline from owners' dumps: their `/usr` and root partitions,
 in a container without network, never executed; from the settings partition, only the two
-Wi-Fi power-pin units. Nothing below has run on one of these cameras or in an emulator.
+Wi-Fi power-pin units. Nothing below has run on one of these cameras or in an emulator. The
+[README](../mods/wifisync/README.md#camera-profiles) has a table of what backs each body and
+whether Mod Loader v2 can load WiFiSync there.
 
 | | ILCE-6100 | ILCE-7RM3A | ILCE-7C 2.00 | ZV-E10 2.02 |
 | --- | --- | --- | --- | --- |
@@ -790,5 +799,11 @@ and on the ZV-E10 the 6400A's; all read Backup `0x00F905ED`/`0x00F905EE` and cal
 **Emulators.** None was tried. `emulators/qemu-a6400` defines a `sony-a6100` machine, never
 booted with real ILCE-6100 firmware; booting this dump there and building Mod Loader v2 for
 it is a task of its own. There is no ILCE-7RM3A machine, and Mod Loader v2 has no ILCE-7RM3A
-target yet, so WiFiSync cannot be loaded on that body today. `emulators/qemu-a7c` needs the settings partition, which the
-ILCE-7C dump does not have, and no 7C profile is in the package.
+target yet, so WiFiSync cannot be loaded on that body today. Mod Loader v2 has an `a6100`
+target, whose SD start ran on a physical ILCE-6100 1.00
+([E9104](evidence/9104-a6100-photonbin-6mp-port.md); whether that loader build fits the
+firmware of this dump, whose menu version is unknown, was not checked). So on an ILCE-6100
+the package can start: its first ON drives WL_REG_ON, loads `bcmdhd` and writes the capture
+jump into `libmpr.so`, on a body WiFiSync has never run on, not even emulated. Make that
+first ON a supervised session (Part 1, step 7). `emulators/qemu-a7c` needs the settings
+partition, which the ILCE-7C dump does not have, and no 7C profile is in the package.

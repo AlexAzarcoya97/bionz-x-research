@@ -1,9 +1,12 @@
 # WiFiSync: camera-side design and verified contracts
 
-Status: camera-side implementation complete for Phases 0–2 **offline**. The
-5 GHz AP and the on-camera WFS reads have **not** been run on a physical camera
-in this work; the Phase 1/2 gates below remain open and are the next supervised
-session. The Android application is a separate workstream.
+Status: camera-side implementation complete for Phases 0–2 **offline**. On
+hardware there are owner's observations only, on one ILCE-6400 `8.2.5.7`: test
+builds brought the AP up on 36/80, and this revision's package synced photos (a
+RAW+JPG burst in full) and resumed after a power-save sleep, without `/status`
+or log lines ([mod README](../mods/wifisync/README.md)). The measured Phase 1/2
+gates below remain open and are the next supervised session. The Android
+application is a separate workstream.
 
 Related: [mod README](../mods/wifisync/README.md),
 [evidence E0698](evidence/0698-wifisync-camera-side-mod.md),
