@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 20948,
+    "unmapped": 18398,
     "located": 141,
     "decompiled": 9451,
-    "spec_ready": 26242,
+    "spec_ready": 28792,
     "entry_points": []
   },
   "notes": [
@@ -5737,6 +5737,7 @@
     "E7024 and docs/avcam-map/linked-decompiled-functions-2.jsonl add 2,250 shard-9R functions graded DECOMPILED via Linked Scale Engine v2 (76,958 / 141,994 local instructions executed across 25,285 clean runs; combined DECOMPILED ledgers: 4,500 rows).",
     "E7025 and docs/avcam-map/linked-decompiled-functions-3.jsonl add 2,249 shard-9R functions graded DECOMPILED via Linked Scale Engine v2 (76,143 / 146,637 local instructions executed across 25,093 clean runs; combined DECOMPILED ledgers: 6,749 rows).",
     "E7026 and docs/avcam-map/linked-decompiled-functions-4.jsonl add the remaining 2,211 deterministic shard-9R functions graded DECOMPILED via Linked Scale Engine v2 (77,750 / 143,685 local instructions executed across 24,841 clean runs; combined DECOMPILED ledgers: 8,960 rows).",
-    "E7027 and docs/avcam-map/linked-v3-functions-1.jsonl add 2,550 shard-9R functions graded SPEC_READY via Linked Scale Engine v3 (WitnessBookV3 external B/B.W alias thunks, indirect_edge, service-roots, and shrink-wrapped pre-prologues + VFP d0..d15 reset; 23,080 instructions across 5,626 clean runs, stub_hits == [])."
+    "E7027 and docs/avcam-map/linked-v3-functions-1.jsonl add 2,550 shard-9R functions graded SPEC_READY via Linked Scale Engine v3 (WitnessBookV3 external B/B.W alias thunks, indirect_edge, service-roots, and shrink-wrapped pre-prologues + VFP d0..d15 reset; 23,080 instructions across 5,626 clean runs, stub_hits == []).",
+    "E7028 and docs/avcam-map/linked-v3-functions-2.jsonl add 2,550 shard-9R functions graded SPEC_READY via Linked Scale Engine v3 (24,031 instructions across 5,655 clean runs; combined Linked v3 SPEC_READY ledgers: 5,100 rows)."
   ]
 }
