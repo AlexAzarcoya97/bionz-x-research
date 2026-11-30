@@ -2594,6 +2594,7 @@
         "C3003",
         "C3004",
         "C3005",
+        "C3007",
         "C131",
         "C132",
         "C133",
@@ -14571,6 +14572,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3007",
+        "file": "1830-avcam-1a-f0000000-not-mmio-and-sys-console.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C4000",
         "file": "1830-avcam-1a-f0000000-not-mmio-and-sys-console.md",
         "status": "verified-offline"
@@ -14686,6 +14694,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3005",
+        "file": "1838-avcam-luminance-histogram-normalization-and-rebinning.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3007",
         "file": "1838-avcam-luminance-histogram-normalization-and-rebinning.md",
         "status": "verified-offline"
       }
@@ -22675,6 +22690,15 @@
         "status": "verified-offline"
       }
     ],
+    "E3007": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3007",
+        "file": "3007-avcam-s1a-residual-tags.md",
+        "status": "verified-offline"
+      }
+    ],
     "E4000": [
       {
         "area": "qemu-a6400",
@@ -29278,6 +29302,9 @@
       "qemu-a6400"
     ],
     "3005-avcam-s1a-clock-reset-mmio-complete.md": [
+      "qemu-a6400"
+    ],
+    "3007-avcam-s1a-residual-tags.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
