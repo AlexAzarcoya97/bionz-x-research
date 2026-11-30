@@ -402,6 +402,37 @@ object LookLabImageIO {
     fun livePreviews(context: Context) =
         LivePreviewCache(File(context.applicationContext.cacheDir, "live_previews"))
 
+    @Volatile
+    private var cardCache: CardPreviewCache? = null
+
+    /**
+     * Previews of the cameras' cards (sync modes): kept in the app's files,
+     * shown with the camera off, capped by Settings (previewCacheMb). One
+     * instance per process, so its size count stays right.
+     */
+    fun cardPreviews(context: Context): CardPreviewCache {
+        cardCache?.let { return it }
+        synchronized(this) {
+            cardCache?.let { return it }
+            val app = context.applicationContext
+            return CardPreviewCache(File(app.filesDir, "card_previews")) {
+                SyncConfig.load(app).previewCacheMb * 1024L * 1024L
+            }.also { cardCache = it }
+        }
+    }
+
+    /** A card file's cached preview, at most [maxDim] on its long side; null when not cached. */
+    fun loadCardPreviewJpeg(context: Context, cameraId: String, folder: String, name: String, maxDim: Int): ByteArray? {
+        val file = cardPreviews(context).fileFor(cameraId, folder, name)
+        if (!file.isFile) return null
+        val bmp = decodeFileOrArw(file, maxDim) ?: return null
+        try {
+            return compressJpeg(bmp, 86)
+        } finally {
+            bmp.recycle()
+        }
+    }
+
     private fun findMediaUriByName(context: Context, dcfName: String): Uri? {
         val collections = listOf(
             MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),

@@ -10,7 +10,13 @@ data class SyncConfig(
     val host: String = DEFAULT_HOST,
     val port: Int = DEFAULT_PORT,
     val autoSuggestWifi: Boolean = true,
-    val arwInstantPreview: Boolean = DEFAULT_ARW_INSTANT_PREVIEW
+    val arwInstantPreview: Boolean = DEFAULT_ARW_INSTANT_PREVIEW,
+    /** What the phone fetches of each photo (FetchMode.wire): previews by default. */
+    val fetchMode: String = FetchMode.PREVIEWS.wire,
+    /** Which photos (CardScope.wire): new ones only by default. */
+    val cardScope: String = CardScope.NEW_ONLY.wire,
+    /** Most the card previews may take on the phone, in MB. */
+    val previewCacheMb: Int = CardPreviewCache.DEFAULT_CAP_MB
 ) {
     fun toMap(): Map<String, Any> = mapOf(
         "ssid" to ssid,
@@ -18,8 +24,15 @@ data class SyncConfig(
         "host" to host,
         "port" to port,
         "autoSuggestWifi" to autoSuggestWifi,
-        "arwInstantPreview" to arwInstantPreview
+        "arwInstantPreview" to arwInstantPreview,
+        "fetchMode" to fetchMode,
+        "cardScope" to cardScope,
+        "previewCacheMb" to previewCacheMb
     )
+
+    /** The sync modes these settings call for (only with a camera that has a catalog). */
+    val modes: SyncModes
+        get() = SyncModes(FetchMode.of(fetchMode), CardScope.of(cardScope), arwInstantPreview)
 
     companion object {
         const val DEFAULT_SSID = "A6400-5G-SYNC"
@@ -43,7 +56,11 @@ data class SyncConfig(
                 host = prefs.getString("host", DEFAULT_HOST) ?: DEFAULT_HOST,
                 port = prefs.getInt("port", DEFAULT_PORT).coerceIn(1, 65535),
                 autoSuggestWifi = prefs.getBoolean("autoSuggestWifi", true),
-                arwInstantPreview = prefs.getBoolean("arwInstantPreview", DEFAULT_ARW_INSTANT_PREVIEW)
+                arwInstantPreview = prefs.getBoolean("arwInstantPreview", DEFAULT_ARW_INSTANT_PREVIEW),
+                fetchMode = FetchMode.of(prefs.getString("fetchMode", null)).wire,
+                cardScope = CardScope.of(prefs.getString("cardScope", null)).wire,
+                previewCacheMb = prefs.getInt("previewCacheMb", CardPreviewCache.DEFAULT_CAP_MB)
+                    .coerceIn(MIN_CACHE_MB, MAX_CACHE_MB)
             )
         }
 
@@ -55,8 +72,33 @@ data class SyncConfig(
                 .putInt("port", cfg.port.coerceIn(1, 65535))
                 .putBoolean("autoSuggestWifi", cfg.autoSuggestWifi)
                 .putBoolean("arwInstantPreview", cfg.arwInstantPreview)
+                .putString("fetchMode", FetchMode.of(cfg.fetchMode).wire)
+                .putString("cardScope", CardScope.of(cfg.cardScope).wire)
+                .putInt("previewCacheMb", cfg.previewCacheMb.coerceIn(MIN_CACHE_MB, MAX_CACHE_MB))
                 .apply()
         }
+
+        const val MIN_CACHE_MB = 50
+        const val MAX_CACHE_MB = 8192
+
+        /** The backlog is paused (Pause): kept across restarts until Resume. */
+        fun isPaused(context: Context) = preferences(context).getBoolean(KEY_PAUSED, false)
+
+        fun setPaused(context: Context, paused: Boolean) {
+            preferences(context).edit().putBoolean(KEY_PAUSED, paused).apply()
+        }
+
+        /** The phone's measured download speed, kept between syncs (ThroughputMeter). */
+        fun throughput(context: Context): ThroughputMeter {
+            val prefs = preferences(context)
+            return ThroughputMeter(
+                load = { prefs.getFloat(KEY_RATE, 0f).toDouble() },
+                save = { prefs.edit().putFloat(KEY_RATE, it.toFloat()).apply() }
+            )
+        }
+
+        const val KEY_PAUSED = "backlogPaused"
+        private const val KEY_RATE = "measuredBytesPerSec"
     }
 }
 
@@ -105,7 +147,13 @@ data class CameraStatus(
      * mod), otherwise what it says ("unavailable for this firmware build",
      * "none"); "" when the mod does not say.
      */
-    val suspendProtection: String = ""
+    val suspendProtection: String = "",
+    /**
+     * The camera serves its card's catalog ("catalog":1): GET /catalog,
+     * /cpreview/<folder>/<name>, /cfile/<folder>/<name>. Without it the
+     * sync modes do not apply: every queued photo is downloaded, as before.
+     */
+    val catalog: Boolean = false
 ) {
     /** What the app shows of the camera besides its id, by its snapshot keys. */
     fun factsMap(): Map<String, Any> = mapOf(

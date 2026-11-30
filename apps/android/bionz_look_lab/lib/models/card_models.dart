@@ -1,0 +1,356 @@
+import 'sync_models.dart';
+
+/// What the phone fetches of each photo (Settings): the camera's preview,
+/// the full file only on request; or the full files.
+enum FetchMode {
+  previews('previews'),
+  full('full');
+
+  const FetchMode(this.wire);
+  final String wire;
+
+  static FetchMode of(String? wire) =>
+      values.firstWhere((m) => m.wire == wire, orElse: () => previews);
+}
+
+/// Which photos the sync works through by itself (Settings): those taken
+/// after the phone first met the camera, or the whole card.
+enum CardScope {
+  newOnly('new'),
+  wholeCard('card');
+
+  const CardScope(this.wire);
+  final String wire;
+
+  static CardScope of(String? wire) =>
+      values.firstWhere((s) => s.wire == wire, orElse: () => newOnly);
+}
+
+/// One file of the camera's card, as the phone's ledger knows it
+/// (CardLedger.kt): seen in the camera's catalog, its preview kept on the
+/// phone or not, its full file on the phone or not.
+class CardFile {
+  const CardFile({
+    required this.folder,
+    required this.name,
+    required this.sizeBytes,
+    String? ext,
+    this.date = 0,
+    this.protected,
+    this.baseline = false,
+    this.onCard = true,
+    this.preview = false,
+    this.downloaded = false,
+    this.requested = false,
+  }) : ext = ext ?? '';
+
+  final String folder;
+  final String name;
+  final String ext;
+  final int sizeBytes;
+
+  /// The file's date as the camera gives it (seconds, or milliseconds when
+  /// that large); 0 when it does not say.
+  final int date;
+
+  /// null when the camera does not say.
+  final bool? protected;
+
+  /// On the card when the phone first met the camera: not a new photo.
+  final bool baseline;
+
+  /// Still on the card at the last look.
+  final bool onCard;
+
+  /// Its preview is on the phone (shown with the camera off).
+  final bool preview;
+
+  /// The full file is on the phone.
+  final bool downloaded;
+
+  /// Asked for, not on the phone yet.
+  final bool requested;
+
+  /// The camera file it is (see [cameraFileKey]).
+  String get key => cameraFileKey(folder, name);
+
+  /// The photo it belongs to: a RAW+JPG pair shares one.
+  String get photoKey => cameraFileKey(folder, _stem(name));
+
+  bool get isRaw => name.toUpperCase().endsWith('.ARW');
+
+  bool get isJpeg {
+    final n = name.toUpperCase();
+    return n.endsWith('.JPG') || n.endsWith('.JPEG');
+  }
+
+  /// [date] as a time on the phone; null when unknown.
+  DateTime? get time {
+    if (date <= 0) return null;
+    final ms = date > 100000000000 ? date : date * 1000;
+    return DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  factory CardFile.fromMap(Map<dynamic, dynamic> map) => CardFile(
+    folder: (map['folder'] as String?) ?? '',
+    name: (map['name'] as String?) ?? '',
+    ext: map['ext'] as String?,
+    sizeBytes: (map['sizeBytes'] as num?)?.toInt() ?? 0,
+    date: (map['date'] as num?)?.toInt() ?? 0,
+    protected: map['protected'] as bool?,
+    baseline: (map['baseline'] as bool?) ?? false,
+    onCard: (map['onCard'] as bool?) ?? true,
+    preview: (map['preview'] as bool?) ?? false,
+    downloaded: (map['downloaded'] as bool?) ?? false,
+    requested: (map['requested'] as bool?) ?? false,
+  );
+
+  static List<CardFile> listFrom(dynamic raw) {
+    if (raw is! List) return const [];
+    return raw
+        .whereType<Map<dynamic, dynamic>>()
+        .map(CardFile.fromMap)
+        .where((f) => f.name.isNotEmpty)
+        .toList(growable: false);
+  }
+
+  static String _stem(String name) {
+    final dot = name.lastIndexOf('.');
+    return dot <= 0 ? name : name.substring(0, dot);
+  }
+}
+
+/// Which files of a photo to download: the JPG, the RAW, or both of a pair.
+enum CardPick { jpeg, raw, both }
+
+/// One photo of the card: a single file, or a RAW+JPG pair shown once.
+class CardPhoto {
+  CardPhoto(this.key, List<CardFile> files)
+    : files = List.unmodifiable(
+        [...files]..sort((a, b) => (b.isRaw ? 1 : 0) - (a.isRaw ? 1 : 0)),
+      );
+
+  /// "100MSDCF/DSC00001": the folder and the name without its extension.
+  final String key;
+
+  /// The RAW first.
+  final List<CardFile> files;
+
+  CardFile? get raw => _first((f) => f.isRaw);
+  CardFile? get jpeg => _first((f) => f.isJpeg);
+
+  CardFile? _first(bool Function(CardFile) test) {
+    for (final f in files) {
+      if (test(f)) return f;
+    }
+    return null;
+  }
+
+  bool get isPair => raw != null && jpeg != null;
+
+  /// A file of it is on the phone.
+  bool get onPhone => files.any((f) => f.downloaded);
+
+  /// Every file of it is on the phone.
+  bool get allOnPhone => files.every((f) => f.downloaded);
+
+  /// Still on the card.
+  bool get onCamera => files.any((f) => f.onCard);
+
+  /// A file of it is asked for and still to come.
+  bool get requested => files.any((f) => f.requested && !f.downloaded);
+
+  /// The file whose preview the phone keeps (the RAW's first); null when none.
+  CardFile? get previewFile => _first((f) => f.preview);
+
+  /// The camera says it is protected; null when the camera does not say.
+  bool? get protected {
+    if (files.any((f) => f.protected == true)) return true;
+    if (files.every((f) => f.protected == null)) return null;
+    return false;
+  }
+
+  /// The newest date of its files; null when unknown.
+  DateTime? get time {
+    DateTime? best;
+    for (final f in files) {
+      final t = f.time;
+      if (t != null && (best == null || t.isAfter(best))) best = t;
+    }
+    return best;
+  }
+
+  /// Its name to show: "DSC00001".
+  String get stem => key.substring(key.lastIndexOf('/') + 1);
+
+  /// The files [pick] stands for, those not on the phone yet. A photo with
+  /// one file gives it whatever the pick.
+  List<CardFile> filesFor(CardPick pick) {
+    final List<CardFile> chosen;
+    if (!isPair) {
+      chosen = files;
+    } else {
+      chosen = switch (pick) {
+        CardPick.jpeg => [jpeg!],
+        CardPick.raw => [raw!],
+        CardPick.both => files,
+      };
+    }
+    return chosen.where((f) => !f.downloaded && f.onCard).toList();
+  }
+
+  int bytesFor(CardPick pick) =>
+      filesFor(pick).fold(0, (n, f) => n + f.sizeBytes);
+
+  /// The card's photos, newest first (by folder and number).
+  static List<CardPhoto> group(Iterable<CardFile> files) {
+    final byKey = <String, List<CardFile>>{};
+    for (final f in files) {
+      byKey.putIfAbsent(f.photoKey, () => []).add(f);
+    }
+    final keys = byKey.keys.toList()..sort((a, b) => b.compareTo(a));
+    return [for (final k in keys) CardPhoto(k, byKey[k]!)];
+  }
+}
+
+/// RAW or JPG in the gallery's filter.
+enum CardKind { all, raw, jpeg }
+
+/// The gallery's filters for the card's photos: "not on the phone yet",
+/// RAW or JPG, one day, protected (only when the camera says).
+class CardFilter {
+  const CardFilter({
+    this.notOnPhone = false,
+    this.kind = CardKind.all,
+    this.day,
+    this.protectedOnly = false,
+  });
+
+  final bool notOnPhone;
+  final CardKind kind;
+
+  /// A day (its date at midnight); null for every day.
+  final DateTime? day;
+  final bool protectedOnly;
+
+  bool get isEmpty =>
+      !notOnPhone && kind == CardKind.all && day == null && !protectedOnly;
+
+  CardFilter copyWith({
+    bool? notOnPhone,
+    CardKind? kind,
+    DateTime? day,
+    bool clearDay = false,
+    bool? protectedOnly,
+  }) => CardFilter(
+    notOnPhone: notOnPhone ?? this.notOnPhone,
+    kind: kind ?? this.kind,
+    day: clearDay ? null : (day ?? this.day),
+    protectedOnly: protectedOnly ?? this.protectedOnly,
+  );
+
+  bool accepts(CardPhoto p) {
+    if (notOnPhone && p.onPhone) return false;
+    if (kind == CardKind.raw && p.raw == null) return false;
+    if (kind == CardKind.jpeg && p.jpeg == null) return false;
+    if (protectedOnly && p.protected != true) return false;
+    final d = day;
+    if (d != null) {
+      final t = p.time;
+      if (t == null || !_sameDay(t, d)) return false;
+    }
+    return true;
+  }
+
+  List<CardPhoto> apply(Iterable<CardPhoto> photos) =>
+      photos.where(accepts).toList(growable: false);
+
+  static bool _sameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  /// The days the photos were taken on, newest first.
+  static List<DateTime> daysOf(Iterable<CardPhoto> photos) {
+    final days = <DateTime>{};
+    for (final p in photos) {
+      final t = p.time;
+      if (t != null) days.add(DateTime(t.year, t.month, t.day));
+    }
+    return days.toList()..sort((a, b) => b.compareTo(a));
+  }
+
+  /// The camera says which photos are protected.
+  static bool protectionKnown(Iterable<CardPhoto> photos) =>
+      photos.any((p) => p.protected != null);
+}
+
+/// Size and time of a download before it starts. [seconds] is null while
+/// the phone has not measured its speed yet.
+class TransferEstimate {
+  const TransferEstimate(this.files, this.bytes, this.seconds);
+
+  final int files;
+  final int bytes;
+  final int? seconds;
+
+  /// [files] at the phone's measured speed ([bytesPerSec], 0 when unknown).
+  factory TransferEstimate.of(List<CardFile> files, double bytesPerSec) {
+    final bytes = files.fold<int>(0, (n, f) => n + f.sizeBytes);
+    return TransferEstimate(
+      files.length,
+      bytes,
+      bytesPerSec > 0 ? (bytes / bytesPerSec).ceil() : null,
+    );
+  }
+
+  Duration? get duration => seconds == null ? null : Duration(seconds: seconds!);
+}
+
+/// What the camera's catalog pass is doing (snapshot "cardSync").
+class CardSyncProgress {
+  const CardSyncProgress({
+    this.previewsDone = 0,
+    this.previewsLeft = 0,
+    this.filesDone = 0,
+    this.filesLeft = 0,
+    this.bytesDone = 0,
+    this.bytesLeft = 0,
+    this.askedLeft = 0,
+    this.rateBytesPerSec = 0,
+    this.paused = false,
+    this.current = '',
+  });
+
+  final int previewsDone;
+  final int previewsLeft;
+  final int filesDone;
+  final int filesLeft;
+  final int bytesDone;
+  final int bytesLeft;
+
+  /// Files asked for in the app, still to come.
+  final int askedLeft;
+  final double rateBytesPerSec;
+  final bool paused;
+
+  /// The card file arriving now; "" when none.
+  final String current;
+
+  /// Something of the card is on its way, or waits (paused).
+  bool get active => filesLeft > 0 || previewsLeft > 0;
+
+  factory CardSyncProgress.fromMap(Map<dynamic, dynamic> map) {
+    int i(String k) => (map[k] as num?)?.toInt() ?? 0;
+    return CardSyncProgress(
+      previewsDone: i('previewsDone'),
+      previewsLeft: i('previewsLeft'),
+      filesDone: i('filesDone'),
+      filesLeft: i('filesLeft'),
+      bytesDone: i('bytesDone'),
+      bytesLeft: i('bytesLeft'),
+      askedLeft: i('askedLeft'),
+      rateBytesPerSec: (map['rateBytesPerSec'] as num?)?.toDouble() ?? 0,
+      paused: (map['paused'] as bool?) ?? false,
+      current: (map['current'] as String?) ?? '',
+    );
+  }
+}

@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 
+import '../models/card_models.dart';
 import '../models/look_models.dart';
 import '../models/sync_models.dart';
 import 'camera_wifi.dart';
@@ -52,8 +53,36 @@ abstract class SyncBridge {
   Future<List<CameraHistory>> clearSyncHistory();
 }
 
+/// The camera's card through its catalog (sync modes): the phone's record
+/// of its files, downloads asked for, Pause, and the kept previews. A
+/// bridge without it (tests, older hosts) shows the sync before catalogs.
+abstract class CardSyncing {
+  /// Every file the phone knows of [cameraId]'s card; null when the
+  /// platform cannot answer.
+  Future<List<CardFile>?> getCardFiles(String cameraId);
+
+  /// Asks for these card files ([CardFile.key]): they come before anything
+  /// else, even while paused, and the sync starts if it is off. Returns how
+  /// many files are now asked for.
+  Future<int> requestCardFiles(String cameraId, List<String> keys);
+
+  /// Drops every file asked for and not yet on the phone.
+  Future<int> cancelCardRequests(String cameraId);
+
+  /// Pause (true) or Resume (false) the older photos; returns the state.
+  Future<bool> setSyncPaused(bool paused);
+
+  /// A card file's kept preview, at most [maxDim] on its long side; null
+  /// when the phone does not keep one.
+  Future<Uint8List?> loadCardPreview(
+    String cameraId,
+    CardFile file, {
+    int maxDim = 360,
+  });
+}
+
 class PlatformSyncBridge
-    implements SyncBridge, CameraWifiJoining, ConnectionTesting {
+    implements SyncBridge, CameraWifiJoining, ConnectionTesting, CardSyncing {
   static const MethodChannel _method = MethodChannel('com.bionz.looklab/sync');
   static const EventChannel _event = EventChannel('com.bionz.looklab/events');
 
@@ -363,6 +392,74 @@ class PlatformSyncBridge
       );
     } on MissingPluginException {
       return const [];
+    }
+  }
+
+  @override
+  Future<List<CardFile>?> getCardFiles(String cameraId) async {
+    try {
+      return CardFile.listFrom(
+        await _method.invokeMethod<dynamic>('getCardFiles', {
+          'cameraId': cameraId,
+        }),
+      );
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  @override
+  Future<int> requestCardFiles(String cameraId, List<String> keys) async {
+    try {
+      return await _method.invokeMethod<int>('requestCardFiles', {
+            'cameraId': cameraId,
+            'keys': keys,
+          }) ??
+          0;
+    } on MissingPluginException {
+      return 0;
+    }
+  }
+
+  @override
+  Future<int> cancelCardRequests(String cameraId) async {
+    try {
+      return await _method.invokeMethod<int>('cancelCardRequests', {
+            'cameraId': cameraId,
+          }) ??
+          0;
+    } on MissingPluginException {
+      return 0;
+    }
+  }
+
+  @override
+  Future<bool> setSyncPaused(bool paused) async {
+    try {
+      return await _method.invokeMethod<bool>('setSyncPaused', {
+            'paused': paused,
+          }) ??
+          paused;
+    } on MissingPluginException {
+      return paused;
+    }
+  }
+
+  @override
+  Future<Uint8List?> loadCardPreview(
+    String cameraId,
+    CardFile file, {
+    int maxDim = 360,
+  }) async {
+    try {
+      return await _method.invokeMethod<Uint8List>('loadCardPreview', {
+        'cameraId': cameraId,
+        'folder': file.folder,
+        'name': file.name,
+        'maxDim': maxDim,
+      });
+    } on MissingPluginException {
+      return null;
     }
   }
 

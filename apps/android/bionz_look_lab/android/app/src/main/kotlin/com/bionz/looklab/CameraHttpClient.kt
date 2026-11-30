@@ -218,8 +218,66 @@ class CameraHttpClient(
                 j.has("suspend_protection") -> j.optString("suspend_protection", "")
                 j.has("suspend_hook") -> if (j.optInt("suspend_hook", 0) == 1) "hook" else "none"
                 else -> ""
-            }
+            },
+            catalog = catalogFlag(j)
         )
+    }
+
+    /**
+     * One page of the card's catalog (GET /catalog?after=<key>&limit=<n>):
+     * the files after [after] ("folder/name"; the first page when null).
+     * Only on a camera whose /status says "catalog":1.
+     */
+    fun fetchCatalogPage(after: String?, limit: Int = CATALOG_PAGE): CatalogPage {
+        val query = StringBuilder("/catalog?limit=").append(limit)
+        if (!after.isNullOrEmpty()) {
+            require(CATALOG_KEY.matches(after)) { "Not a card file key: $after" }
+            query.append("&after=").append(after)
+        }
+        val resp = requestText("GET", query.toString())
+        if (resp.statusCode != 200) {
+            throw CameraHttpException("/catalog failed with HTTP ${resp.statusCode}", resp.statusCode)
+        }
+        return CatalogFormat.page(String(resp.bodyBytes, StandardCharsets.UTF_8))
+    }
+
+    /**
+     * Every file of the card, page after page, handed to [onPage] as each
+     * page arrives. At most [maxPages] pages; a page that does not move past
+     * the last key ends the read.
+     */
+    fun fetchCatalogAll(onPage: (List<CardEntry>) -> Unit, maxPages: Int = 400) {
+        var after: String? = null
+        for (i in 0 until maxPages) {
+            val page = fetchCatalogPage(after)
+            if (page.entries.isNotEmpty()) onPage(page.entries)
+            val next = page.next ?: return
+            if (next == after) return
+            after = next
+        }
+    }
+
+    /**
+     * The JPEG embedded in a card file (GET /cpreview/<folder>/<name>). An
+     * HTTP error is an answer (none for this file, or busy), not an exception;
+     * only network failures throw, and an answer over [MAX_PREVIEW_BYTES].
+     */
+    fun fetchCardPreview(folder: String, name: String): PreviewFetch {
+        val resp = requestText(
+            "GET",
+            "/cpreview/${cardPath(folder, name)}",
+            readTimeoutMs = DEFAULT_READ_TIMEOUT_MS,
+            maxBodyBytes = MAX_PREVIEW_BYTES
+        )
+        return when (resp.statusCode) {
+            // The route exists (catalog): a 404 is "no preview in this file".
+            404, 422 -> PreviewFetch.NotAvailable
+            else -> PreviewFetch.classify(
+                resp.statusCode,
+                resp.bodyBytes,
+                resp.headers["content-length"]?.toLongOrNull()
+            )
+        }
     }
 
     /** The camera's last log lines (GET /log, text); null when it has no such route. */
@@ -283,12 +341,33 @@ class CameraHttpClient(
         partFile: File,
         onProgress: (bytesReceived: Long, totalBytes: Long) -> Unit,
         shouldPause: () -> Boolean = { false }
+    ): DownloadResult? = download("/file/${entry.seqId}", entry, partFile, onProgress, shouldPause)
+
+    /**
+     * Downloads a card file by name (GET /cfile/<folder>/<name>, a camera
+     * with a catalog) into [partFile], resuming with a Range request from
+     * what it holds; the same checks as [downloadWithResume]. [entry] carries
+     * its folder, name and listed size (seq 0).
+     */
+    fun downloadCardFile(
+        entry: ManifestEntry,
+        partFile: File,
+        onProgress: (bytesReceived: Long, totalBytes: Long) -> Unit,
+        shouldPause: () -> Boolean = { false }
+    ): DownloadResult? = download("/cfile/${cardPath(entry.folder, entry.name)}", entry, partFile, onProgress, shouldPause)
+
+    private fun download(
+        path: String,
+        entry: ManifestEntry,
+        partFile: File,
+        onProgress: (bytesReceived: Long, totalBytes: Long) -> Unit,
+        shouldPause: () -> Boolean
     ): DownloadResult? {
         partFile.parentFile?.mkdirs()
         var offset = if (partFile.isFile) partFile.length() else 0L
         openBoundSocket(STREAM_READ_TIMEOUT_MS).use { sock ->
             val req = StringBuilder()
-            req.append("GET /file/").append(entry.seqId).append(" HTTP/1.1\r\n")
+            req.append("GET ").append(path).append(" HTTP/1.1\r\n")
             req.append("Host: ").append(host).append(':').append(port).append("\r\n")
             if (offset > 0L) {
                 req.append("Range: bytes=").append(offset).append("-\r\n")
@@ -305,21 +384,21 @@ class CameraHttpClient(
                 throw CameraHttpException("Range not satisfiable; cleared .part", 416)
             }
             if (code != 200 && code != 206) {
-                throw CameraHttpException("/file/${entry.seqId} HTTP $code", code)
+                throw CameraHttpException("$path HTTP $code", code)
             }
             // The seq must still mean the listed photo: the camera numbers its
             // queue again from 1 after an OFF/ON, and says which file it sends.
             // Checked before a byte is written; a partial file is kept as it is.
             val servedName = headers["x-file-name"]
             if (!servedName.isNullOrEmpty() && servedName != entry.name) {
-                throw CameraHttpException("/file/${entry.seqId} is now $servedName, not ${entry.name}")
+                throw CameraHttpException("$path is now $servedName, not ${entry.name}")
             }
             // The same name can sit in two card folders: the folder must match
             // too, when both the listing and the answer say it.
             val servedFolder = headers["x-file-folder"]
             if (!servedFolder.isNullOrEmpty() && entry.folder.isNotEmpty() && servedFolder != entry.folder) {
                 throw CameraHttpException(
-                    "/file/${entry.seqId} is now $servedFolder/${servedName ?: entry.name}, not ${entry.key}"
+                    "$path is now $servedFolder/${servedName ?: entry.name}, not ${entry.key}"
                 )
             }
             if (code == 200 && offset > 0L) {
@@ -328,7 +407,7 @@ class CameraHttpClient(
             val serverSize = headers["x-file-size"]?.toLongOrNull() ?: entry.sizeBytes
             val serverCrc = (headers["x-crc32"] ?: entry.crc32Hex).lowercase(Locale.US)
             val contentLength = headers["content-length"]?.toLongOrNull()
-                ?: throw CameraHttpException("Missing Content-Length on /file/${entry.seqId}")
+                ?: throw CameraHttpException("Missing Content-Length on $path")
 
             var written = 0L
             var paused = false
@@ -411,6 +490,27 @@ class CameraHttpClient(
     }
 
     companion object {
+        /** Files per /catalog page asked for (the camera may send fewer). */
+        const val CATALOG_PAGE = 200
+
+        /** "folder/name" of a card file: the only paths sent to /catalog, /cpreview and /cfile. */
+        private val CATALOG_KEY = Regex("([0-9]{3}[A-Za-z0-9_]{0,5}/)?[A-Za-z0-9_]{1,8}\\.[A-Za-z0-9]{1,4}")
+
+        /** "folder/name" for a card route, refused unless both are DCF names (no "..", no other root). */
+        internal fun cardPath(folder: String, name: String): String {
+            require(CatalogFormat.isDcfFolder(folder)) { "Not a DCF folder: $folder" }
+            require(CatalogFormat.isDcfName(name)) { "Not a DCF file name: $name" }
+            return "$folder/$name"
+        }
+
+        /** /status "catalog": 1 (or true) when the camera serves its card by name. */
+        internal fun catalogFlag(j: JSONObject): Boolean = when (val v = j.opt("catalog")) {
+            is Boolean -> v
+            is Number -> v.toInt() != 0
+            is String -> v == "1" || v.equals("true", ignoreCase = true)
+            else -> false
+        }
+
         private const val IO_CHUNK = 256 * 1024
         private const val CONNECT_TIMEOUT_MS = 4000
         private const val DEFAULT_READ_TIMEOUT_MS = 10000

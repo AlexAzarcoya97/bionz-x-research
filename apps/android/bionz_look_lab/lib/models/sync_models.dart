@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'card_models.dart';
+
 /// Which file of the card a camera file is: its DCF folder and its name
 /// ("102MSDCF/DSC00001.JPG"), or the name alone when the camera does not
 /// say the folder (WiFiSync before the "folder" field). Two folders can
@@ -17,6 +19,9 @@ class SyncConfig {
     this.port = 8765,
     this.autoSuggestWifi = true,
     this.arwInstantPreview = true,
+    this.fetchMode = FetchMode.previews,
+    this.cardScope = CardScope.newOnly,
+    this.previewCacheMb = defaultPreviewCacheMb,
   });
 
   final String ssid;
@@ -26,6 +31,18 @@ class SyncConfig {
   final bool autoSuggestWifi;
   final bool arwInstantPreview;
 
+  /// What the phone fetches of each photo, with a camera that has a
+  /// catalog: previews by default.
+  final FetchMode fetchMode;
+
+  /// Which photos, with a camera that has a catalog: new ones by default.
+  final CardScope cardScope;
+
+  /// Most the card's previews may take on the phone, in MB.
+  final int previewCacheMb;
+
+  static const defaultPreviewCacheMb = 500;
+
   factory SyncConfig.fromMap(Map<dynamic, dynamic> map) {
     return SyncConfig(
       ssid: (map['ssid'] as String?) ?? 'A6400-5G-SYNC',
@@ -34,6 +51,10 @@ class SyncConfig {
       port: (map['port'] as num?)?.toInt() ?? 8765,
       autoSuggestWifi: (map['autoSuggestWifi'] as bool?) ?? true,
       arwInstantPreview: (map['arwInstantPreview'] as bool?) ?? true,
+      fetchMode: FetchMode.of(map['fetchMode'] as String?),
+      cardScope: CardScope.of(map['cardScope'] as String?),
+      previewCacheMb:
+          (map['previewCacheMb'] as num?)?.toInt() ?? defaultPreviewCacheMb,
     );
   }
 
@@ -44,6 +65,9 @@ class SyncConfig {
     int? port,
     bool? autoSuggestWifi,
     bool? arwInstantPreview,
+    FetchMode? fetchMode,
+    CardScope? cardScope,
+    int? previewCacheMb,
   }) {
     return SyncConfig(
       ssid: ssid ?? this.ssid,
@@ -52,6 +76,9 @@ class SyncConfig {
       port: port ?? this.port,
       autoSuggestWifi: autoSuggestWifi ?? this.autoSuggestWifi,
       arwInstantPreview: arwInstantPreview ?? this.arwInstantPreview,
+      fetchMode: fetchMode ?? this.fetchMode,
+      cardScope: cardScope ?? this.cardScope,
+      previewCacheMb: previewCacheMb ?? this.previewCacheMb,
     );
   }
 
@@ -62,6 +89,9 @@ class SyncConfig {
         'port': port,
         'autoSuggestWifi': autoSuggestWifi,
         'arwInstantPreview': arwInstantPreview,
+        'fetchMode': fetchMode.wire,
+        'cardScope': cardScope.wire,
+        'previewCacheMb': previewCacheMb,
       };
 
   /// The camera connection as typed in Settings or in the setup: an empty
@@ -183,6 +213,11 @@ class SyncSnapshot {
     this.recentFiles = const [],
     this.cameraQueue = const [],
     this.live = const LiveSession(),
+    this.catalog,
+    this.syncPaused = false,
+    this.cardVersion = 0,
+    this.cardSync = const CardSyncProgress(),
+    this.measuredRate = 0,
     this.logs = const [],
   });
 
@@ -255,6 +290,24 @@ class SyncSnapshot {
 
   /// Progress of the current sync session.
   final LiveSession live;
+
+  /// The camera serves its card's catalog (WiFiSync "catalog":1): the sync
+  /// modes apply. false: an older WiFiSync, every photo comes as before;
+  /// null: not known yet (no camera seen in this sync).
+  final bool? catalog;
+
+  /// Pause: older photos wait; new photos and files asked for still come.
+  final bool syncPaused;
+
+  /// Moves whenever the phone's record of the card changes: read it again.
+  final int cardVersion;
+
+  /// What the catalog pass is doing.
+  final CardSyncProgress cardSync;
+
+  /// The phone's measured download speed in bytes per second, kept between
+  /// syncs; 0 while unknown.
+  final double measuredRate;
   final List<String> logs;
 
   /// Camera tiles to show next to [files]: those of the connected camera that
@@ -318,6 +371,17 @@ class SyncSnapshot {
           .where((c) => c.dcfName.isNotEmpty)
           .toList(growable: false),
       live: rawLive is Map ? LiveSession.fromMap(rawLive) : const LiveSession(),
+      catalog: switch ((map['cameraCatalog'] as num?)?.toInt()) {
+        1 => true,
+        0 => false,
+        _ => null,
+      },
+      syncPaused: (map['syncPaused'] as bool?) ?? false,
+      cardVersion: (map['cardVersion'] as num?)?.toInt() ?? 0,
+      cardSync: map['cardSync'] is Map
+          ? CardSyncProgress.fromMap(map['cardSync'] as Map)
+          : const CardSyncProgress(),
+      measuredRate: (map['measuredRate'] as num?)?.toDouble() ?? 0,
       logs: rawLogs.map((e) => e.toString()).toList(growable: false),
     );
   }

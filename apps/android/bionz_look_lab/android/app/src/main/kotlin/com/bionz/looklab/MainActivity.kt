@@ -137,6 +137,70 @@ class MainActivity : FlutterActivity() {
                 }
                 result.success(true)
             }
+            "getCardFiles" -> {
+                // The connected (or last) camera's card, as the ledger knows it.
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cameraId = (args["cameraId"] as? String).orEmpty()
+                val appContext = applicationContext
+                thumbExecutor.execute {
+                    val files = try {
+                        val previews = LookLabImageIO.cardPreviews(appContext)
+                        CardLedger.open(appContext) { it.rows(cameraId) }.map {
+                            it.toMap(previewCached = previews.has(cameraId, it.folder, it.name))
+                        }
+                    } catch (_: Throwable) {
+                        emptyList()
+                    }
+                    mainHandler.post { result.success(files) }
+                }
+            }
+            "requestCardFiles" -> {
+                // "Download": these card files come first, even while paused.
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cameraId = (args["cameraId"] as? String).orEmpty()
+                val keys = (args["keys"] as? List<*>)?.filterIsInstance<String>().orEmpty()
+                val asked = if (cameraId.isEmpty() || keys.isEmpty()) {
+                    0
+                } else {
+                    CardLedger.open(this) { it.request(cameraId, keys, System.currentTimeMillis()) }
+                }
+                if (asked > 0) {
+                    WifiSyncForegroundService.refreshCard(this)
+                    startForegroundService(cardChanged(asked = true, start = true))
+                }
+                result.success(asked)
+            }
+            "cancelCardRequests" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cameraId = (args["cameraId"] as? String).orEmpty()
+                val n = if (cameraId.isEmpty()) 0 else CardLedger.open(this) { it.cancelRequests(cameraId) }
+                WifiSyncForegroundService.refreshCard(this)
+                startService(cardChanged(asked = true, start = false))
+                result.success(n)
+            }
+            "setSyncPaused" -> {
+                // Pause: the backlog waits after the file in flight; new photos still come.
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                SyncConfig.setPaused(this, (args["paused"] as? Boolean) ?: false)
+                WifiSyncForegroundService.refreshCard(this)
+                startService(cardChanged(asked = false, start = false))
+                result.success(SyncConfig.isPaused(this))
+            }
+            "loadCardPreview" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cameraId = (args["cameraId"] as? String).orEmpty()
+                val folder = (args["folder"] as? String).orEmpty()
+                val name = (args["name"] as? String).orEmpty()
+                val maxDim = (args["maxDim"] as? Number)?.toInt() ?: 360
+                thumbExecutor.execute {
+                    val bytes = try {
+                        LookLabImageIO.loadCardPreviewJpeg(this@MainActivity, cameraId, folder, name, maxDim)
+                    } catch (_: Throwable) {
+                        null
+                    }
+                    mainHandler.post { result.success(bytes) }
+                }
+            }
             "getCameraLog" -> {
                 val lines = call.argument<Int>("lines") ?: 50
                 val file = File(WifiSyncForegroundService.cameraLogDir(this), CameraLogBook.FILE_NAME)
@@ -170,10 +234,24 @@ class MainActivity : FlutterActivity() {
                     host = (args["host"] as? String) ?: current.host,
                     port = (args["port"] as? Number)?.toInt() ?: current.port,
                     autoSuggestWifi = (args["autoSuggestWifi"] as? Boolean) ?: current.autoSuggestWifi,
-                    arwInstantPreview = (args["arwInstantPreview"] as? Boolean) ?: current.arwInstantPreview
+                    arwInstantPreview = (args["arwInstantPreview"] as? Boolean) ?: current.arwInstantPreview,
+                    fetchMode = (args["fetchMode"] as? String) ?: current.fetchMode,
+                    cardScope = (args["cardScope"] as? String) ?: current.cardScope,
+                    previewCacheMb = (args["previewCacheMb"] as? Number)?.toInt() ?: current.previewCacheMb
                 )
                 SyncConfig.save(this, updated)
-                result.success(updated.toMap())
+                val saved = SyncConfig.load(this)
+                if (saved.modes != current.modes) {
+                    // The running sync plans with the new modes from its next step.
+                    startService(cardChanged(asked = false, start = false))
+                }
+                if (saved.previewCacheMb < current.previewCacheMb) {
+                    val appContext = applicationContext
+                    thumbExecutor.execute {
+                        LookLabImageIO.cardPreviews(appContext).trim(saved.previewCacheMb * 1024L * 1024L)
+                    }
+                }
+                result.success(saved.toMap())
             }
             "getSnapshot" -> {
                 result.success(WifiSyncForegroundService.getSnapshot(this))
@@ -432,6 +510,14 @@ class MainActivity : FlutterActivity() {
             super.onActivityResult(requestCode, resultCode, data)
         }
     }
+
+    /** Tells the sync the card's work changed (see WifiSyncForegroundService.ACTION_CARD_CHANGED). */
+    private fun cardChanged(asked: Boolean, start: Boolean) =
+        Intent(this, WifiSyncForegroundService::class.java).apply {
+            action = WifiSyncForegroundService.ACTION_CARD_CHANGED
+            putExtra(WifiSyncForegroundService.EXTRA_ASKED, asked)
+            putExtra(WifiSyncForegroundService.EXTRA_START, start)
+        }
 
     /** The sync's notification needs this from Android 13; asked on start. */
     private fun requestNotificationPermissionIfNeeded() {
