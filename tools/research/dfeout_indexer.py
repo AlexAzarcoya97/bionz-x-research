@@ -35,11 +35,13 @@ import sqlite3
 try:
     from tools.research import dfeout_dashboard as dashboard
     from tools.research import dfeout_domains as domains
+    from tools.research import dfeout_objbase as objbase
     from tools.research import dfeout_scan as scan
     from tools.research import dfeout_shards as shards
 except ImportError:  # pragma: no cover
     import dfeout_dashboard as dashboard  # type: ignore
     import dfeout_domains as domains  # type: ignore
+    import dfeout_objbase as objbase  # type: ignore
     import dfeout_scan as scan  # type: ignore
     import dfeout_shards as shards  # type: ignore
 
@@ -101,6 +103,15 @@ def build_index(image_path: Path, avcam_db: Path, out_dir: Path) -> Path:
 
     sites, stats = scan.scan_functions(data, func_rows, base)
 
+    # Phase 1 object-base origins (dfeout_objbase): vtable-method replays of declared
+    # object-held classes and the register scripts those classes play. Kept apart
+    # from the literal scan so every accessor's origin stays visible.
+    replay_sites, script_sites, ob_stats = objbase.object_base_sites(data, base)
+    replay_fns = {s.function_va for s in replay_sites}
+    script_fns = {s.function_va for s in script_sites}
+    sites = sites + replay_sites + script_sites
+    ob_site_set = set(replay_sites) | set(script_sites)
+
     # avcam_indexer's E4000-gated MMIO references on the target pages are kept as
     # a second origin for accessor functions (object-held bases the scan misses).
     avcam_refs: dict[int, set[int]] = defaultdict(set)
@@ -122,10 +133,15 @@ def build_index(image_path: Path, avcam_db: Path, out_dir: Path) -> Path:
         fs = by_fn.get(fva, [])
         addrs = [s.address for s in fs] + sorted(avcam_refs.get(fva, ()))
         origins = []
-        if any(s.kind != "base" for s in fs):
+        scanned = [s for s in fs if s not in ob_site_set]
+        if any(s.kind != "base" for s in scanned):
             origins.append("scan-deref")
-        if any(s.kind == "base" for s in fs):
+        if any(s.kind == "base" for s in scanned):
             origins.append("scan-base")
+        if fva in replay_fns:
+            origins.append("objbase-replay")
+        if fva in script_fns:
+            origins.append("objbase-script")
         if fva in avcam_refs:
             origins.append("avcam-mmio-ref")
         pages = sorted({domains.page_of(a) for a in addrs})
@@ -247,6 +263,16 @@ def build_index(image_path: Path, avcam_db: Path, out_dir: Path) -> Path:
         "pool_words_skipped": stats.pool_words_skipped,
         "access_sites": len(sites),
         "sites_by_kind": {k: sum(1 for s in sites if s.kind == k) for k in ("read", "write", "base")},
+        "objbase": {
+            "classes": ob_stats.classes,
+            "replayed_calls": ob_stats.replayed_calls,
+            "incomplete_calls": ob_stats.incomplete_calls,
+            "stub_hits": dict(sorted(ob_stats.stub_hits.items())),
+            "replay_sites": len(replay_sites),
+            "scripts": ob_stats.scripts,
+            "script_sites": len(script_sites),
+            "script_leads": dict(sorted(ob_stats.script_leads.items())),
+        },
         "pages": len(domains.PAGES),
         "pages_without_sites": [_hx(p.page) for p in domains.PAGES
                                 if not any(domains.page_of(s.address) == p.page for s in sites)],

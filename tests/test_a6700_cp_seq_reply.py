@@ -148,10 +148,22 @@ class CpSeqReplyClassifyTests(unittest.TestCase):
         self.assertIn('r->why = "ADF 0x92840747 (voice guidance playback not '
                       'modelled)";', after)
         self.assertIn("r->tripwire = true;", after)
-        # Nothing before the seq gate (the gate is first) touches the verdict.
+        # The only things before the seq gate are the three separate opt-in
+        # gates: cp-adf-016a-reply (exact 8-byte 0x016a), cp-adf-async
+        # (exact 22-byte 0x0118) and cp-adf-status-reply (the exact 0x0159 /
+        # 0x013d / 0x014c status rows).  All are flag-gated and match only
+        # their own exact shapes, so with cp-seq-reply only (or every property
+        # off) the verdicts above are untouched.
         before = self.case[:gate]
-        self.assertNotIn("return", before)
-        self.assertNotIn("r->why", before)
+        self.assertIn("if (s->adf016a_reply && s->stage >= 3 &&", before)
+        self.assertIn("a6700_cp_adf016a_is_request(r)", before)
+        self.assertLess(before.index("if (s->adf016a_reply"),
+                        before.index("r->why"))
+        self.assertIn("if (s->adf_async && s->stage >= 3 &&", before)
+        self.assertIn("a6700_cp_adf_async_is_request(r)", before)
+        self.assertIn("if (s->adf_status_reply && s->stage >= 3 &&", before)
+        self.assertIn("a6700_cp_adf_status_row(r)", before)
+        self.assertEqual(before.count("return"), 3)
 
     def test_table_has_exactly_two_rows(self) -> None:
         self.assertEqual(self.table.count(".name ="), 2)
