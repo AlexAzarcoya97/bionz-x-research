@@ -2594,6 +2594,7 @@
         "C3003",
         "C3004",
         "C3005",
+        "C3006",
         "C131",
         "C132",
         "C133",
@@ -11216,6 +11217,13 @@
         "id": "C3004",
         "file": "0528-qemu-a6400-objmic-stall-is-unanswered-adf-micsense.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3006",
+        "file": "0528-qemu-a6400-objmic-stall-is-unanswered-adf-micsense.md",
+        "status": "verified-offline"
       }
     ],
     "E0529": [
@@ -11230,6 +11238,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3004",
+        "file": "0529-qemu-a6400-adf-decode-sysv-frame-clock-unblocks-objmic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3006",
         "file": "0529-qemu-a6400-adf-decode-sysv-frame-clock-unblocks-objmic.md",
         "status": "verified-offline"
       }
@@ -14697,6 +14712,13 @@
         "id": "C101",
         "file": "1839-avcam-scene-aspect-ratios-and-rectangle-formatting.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3006",
+        "file": "1839-avcam-scene-aspect-ratios-and-rectangle-formatting.md",
+        "status": "verified-offline"
       }
     ],
     "E1840": [
@@ -15842,6 +15864,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3006",
+        "file": "1911-avcam-1b-commands-and-tags-mapped.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C1204",
         "file": "1911-avcam-1b-commands-and-tags-mapped.md",
         "status": "verified-offline"
@@ -16580,6 +16609,13 @@
       }
     ],
     "E1967": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3006",
+        "file": "1967-avcam-sfr-rc-sdf-diagnostic-contracts.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -22338,6 +22374,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3006",
+        "file": "2712-avcam-9r-dmac-encstate-sdf-exec-replays.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C1212",
         "file": "2712-avcam-9r-dmac-encstate-sdf-exec-replays.md",
         "status": "verified-offline"
@@ -22664,6 +22707,13 @@
         "id": "C3004",
         "file": "3004-avcam-s1b-vef-adf-tag-and-function-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3006",
+        "file": "3004-avcam-s1b-vef-adf-tag-and-function-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E3005": [
@@ -22672,6 +22722,15 @@
         "kind": "claim",
         "id": "C3005",
         "file": "3005-avcam-s1a-clock-reset-mmio-complete.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3006": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3006",
+        "file": "3006-avcam-s1b-vef-abt-and-tag-function-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -29278,6 +29337,9 @@
       "qemu-a6400"
     ],
     "3005-avcam-s1a-clock-reset-mmio-complete.md": [
+      "qemu-a6400"
+    ],
+    "3006-avcam-s1b-vef-abt-and-tag-function-closure.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
