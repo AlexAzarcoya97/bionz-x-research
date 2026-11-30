@@ -69,8 +69,10 @@ still-file types, not a path, so the mod does not interpret its layout.
 ## 4. Transfer thread and I/O
 
 * One `SYS_clone` thread (`CLONE_VM|FS|FILES|SIGHAND|THREAD|SYSVSEM`) with a
-  64 KiB `mmap2` stack. It is the only long-running thread; no `fork` inside it
-  (AP transitions fork only brief `/bin/sh` helpers from the UI thread).
+  64 KiB `mmap2` stack. It is the only long-running thread. `ap.sh` is forked
+  as a brief `/bin/sh` helper from the UI thread at ON (`up`) and OFF (`down`),
+  and from this worker for STANDBY and ACTIVE (`standby`, `active`, or `down`
+  with deep standby); every call is capped (see the mod README).
 * The HTTP accept loop uses `poll(200 ms)`. Between requests, and between
   `/events` long-poll slices, the same thread runs `ws_scan` (1 s cadence),
   `ws_crc_step` and `ws_power_tick`. This keeps a single Fsys user on the hot
