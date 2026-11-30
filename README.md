@@ -35,7 +35,7 @@ More mods, formats and per-build notes: [mods/README.md](mods/README.md).
 | `ZV-E10` | Touch menu by direct RAM injection verified on camera; Mod Loader untested |
 | `ILCE-7C` | Experimental `sony-a7c` QEMU machine and `mlv2 --target a7c` port ([E9203](docs/evidence/9203-ilce-7c-qemu-and-mlv2-port.md), [E9204](docs/evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md)) |
 | `ILCE-6600` · `ILCE-7M3` · `ILCE-7RM4A` | Reference profiles: symbols and USB IDs mapped offline, waiting for testers |
-| `ILCE-6700` (BIONZ XR) | Research only: the AP machine boots the camera-derived kernel through userspace, reaches the first GPE draw and answers the CP-bound reply chain through the icdt `0x2a` resolve; the standalone CP machine runs the real AArch64 EL3 loader, the unit-config/registry path, the full `tsk_init` sequence, a fail-closed PCIe DMAC model, the mapped AIF/AIC and CamCore register windows and the CP side of the typed link, and the co-simulation harness bridges both machines' link endpoints, and the CP's first bank-A publish now reaches the link as WRITE frames (E9295). The CAM_INIT task still takes a NULL-store abort from a sentinel config input (E9297). Details: [CP reports](docs/a6700-cp/README.md), [qemu-a6700 map](docs/map/qemu-a6700.md); the technical reports are numbered evidence E9230-E9297 ([E9297](docs/evidence/9297-a6700-caminit-fault.md)). |
+| `ILCE-6700` (BIONZ XR) | Research only: the AP machine boots the camera-derived kernel through userspace, reaches the first GPE draw and answers the CP-bound reply chain through the icdt `0x2a` resolve; the standalone CP machine runs the real AArch64 EL3 loader, the unit-config/registry path, the full `tsk_init` sequence, a fail-closed PCIe DMAC model, the mapped AIF/AIC and CamCore register windows and the CP side of the typed link, and the co-simulation harness bridges both machines' link endpoints, and the CP's first bank-A publish now reaches the link as WRITE frames (E9295). The AP display head now walks to idx 30 through the ADF service rows `0x909C015B`, `0x909A015A` and `0x92840747` `0x0161` (E9302-E9304), the counted RdcL0 groups move the CP stop to `0xF3820158` (E9299), and the CAM_INIT `0x6C` overlay passes both gates while `0x00FA007B` still aborts without a derivable value (E9300, E9301). Details: [CP reports](docs/a6700-cp/README.md), [qemu-a6700 map](docs/map/qemu-a6700.md); the technical reports are numbered evidence E9230-E9304 ([E9304](docs/evidence/9304-a6700-adf-svc-92840747.md)). |
 
 Another Sony body? See [Adding a BIONZ X camera](docs/ADDING_A_BIONZX_CAMERA.md).
 
@@ -87,9 +87,9 @@ pip install -r requirements.txt
 python -m unittest discover -s tests -q
 ```
 
-The last recorded full offline suite had 4399 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
+The last recorded full offline suite had 4537 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=53ae30e09b39)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=48c1551b7eed)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 

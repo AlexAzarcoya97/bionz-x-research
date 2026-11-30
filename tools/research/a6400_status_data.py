@@ -221,23 +221,26 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9297",
-        path="docs/evidence/9297-a6700-caminit-fault.md",
+        evidence_id="E9304",
+        path="docs/evidence/9304-a6700-adf-svc-92840747.md",
         date="2026-11-30",
-        title="ILCE-6700 CP CAM_INIT NULL store: the abort is a store of a sentinel config input (BK4 0x00FA006C), not a window or ordering fault",
+        title="ILCE-6700 CP: ADF service rows carry the AP display head to idx 30; the CAM_INIT 0x6C overlay passes both gates and 0x7B needs a measured block",
         demonstrated=(
-            "The CP's first bank-A publish reaches the link as ten WRITE frames after the DMAC-to-link wiring fix (E9295). "
-            "The CAM_INIT abort is decoded as a store of 0x400 to address 0 from a BK4 resource that resolves to the "
-            "all-ones sentinel, which no window matches (E9297). The AP PCIe L0 gate passes with the corrected ASPM offset "
-            "(E9293), the AP ADF rows ST5-ST7 are decoded (E9292), the rm2 mechanism is closed (E9294), and the VFX completion "
-            "source is traced (E9290). The CP RdcL0 group at 0xF3410000 is identified by its own class (E9291)."
+            "The AP display head walks 22 -> 25 on ST5/ST6/ST7 (E9298), 25 -> 26 on 0x909C015B cmd 0x0101 (E9302), "
+            "26 -> 29 on 0x909A015A cmd 0x0109 plus two generic acks (E9303) and 29 -> 30 on 0x92840747 cmd 0x0161 "
+            "(E9304), each row behind its own opt-in and checked against a peer-off control. The counted cp-rdcl0-groups=N "
+            "family moves the CP fail-closed stop to write 0xF3820158 at PC 0x0076C0EC, the E9291 section 9 prediction "
+            "(E9299). The CAM_INIT item 0x6C overlay passes both gates for that item (pointer 0x80000000 stored, word 0x400 "
+            "in RAM) and the abort moves to item 0x00FA007B (E9300), whose consumer idt_top_check_sa_version needs a u16 "
+            "0x003D at the translated address on a FUN_005F278C-gated window row; no value is invented and a TCG store-trace "
+            "names five runtime producer candidates (E9301)."
         ),
         boundary=(
-            "Offline QEMU contracts, static analysis and host tooling, not firmware compatibility or a camera frame. The "
-            "CAM_INIT fix is an input overlay that is not yet built or run, and the second gate of the store is "
-            "unverified. The CP link publish shows WRITE frames only, not AP acceptance. The DWC3 probe fails at its PHY "
-            "poll (-110) and the gadget bind waits on a go-ahead. The AP draw count is still 1 with no visible frame. "
-            "No camera, USB, SD or /dev/mem access was made."
+            "Offline QEMU contracts and static analysis, not firmware compatibility or a camera frame. The AP stop is a "
+            "CP-side ring refusal of an undecoded 0x90040193 row, not a guest PC and not a pixel. CAM_INIT still aborts: the "
+            "0x7B block is unidentified, its store-trace candidates are not persistence-checked, and the retail BK4 values "
+            "are unknown. One opt-in boot ended by an unexplained SIGKILL rather than an end condition. The AP draw count "
+            "stays 1 with no visible frame. No camera, USB, SD or /dev/mem access was made."
         ),
         tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
     ),
@@ -1077,11 +1080,11 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=4399,
+        test_count=4537,
         recorded_at="2026-11-30",
-        evidence_id="E9255",
+        evidence_id="E9304",
         command=(
-            "python -m unittest discover -s tests -q (Python 3.15, macOS; 4399 run, 500 skipped)"
+            "python -m unittest discover -s tests -q (Python 3.15, macOS; 4537 run, 500 skipped)"
         ),
     ),
     footer=(
@@ -1225,10 +1228,10 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     ),
     DailyTestPoint(
         "2026-11-30",
-        4399,
-        1193,
-        "E9260",
-        "a6700 CP DMAC model, AIF/CamCore pages, ZPD decode, icdt/ADF reply chain, CP link both sides and the scanout tap design",
+        4537,
+        1331,
+        "E9304",
+        "a6700 CP ADF service rows to head idx 30, counted RdcL0 groups, CAM_INIT 0x6C overlay and the 0x7B consumer contract",
     ),
 )
 
