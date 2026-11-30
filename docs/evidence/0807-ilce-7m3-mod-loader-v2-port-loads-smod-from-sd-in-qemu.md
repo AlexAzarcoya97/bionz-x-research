@@ -41,7 +41,8 @@ Labels: [C] confirmed by disassembly of the 4.04 files, an emulation receipt or 
   (flat images for shim and core, static executable for the guard with a local freestanding libc
   subset); `package.py --target ilce_7m3` records 23 shim relocations. No VFP/NEON instruction in
   any binary (the first core build had NEON struct copies; the camera's Cortex-A5 is VFPv3-D16
-  without NEON, E0517, so `-mfloat-abi=soft` is required). Unicorn: the guard passes 13/13 checks
+  without NEON: the kernel requires `HWCAP_VFPv3D16` (E0656) and the run140 guest reports `vfp edsp vfpv3
+  vfpv3d16 tls`, so `-mfloat-abi=soft` is required). Unicorn: the guard passes 15/15 checks
   against a model `im.elf` mapping the real 4.04 libraries at other bases; shim + core pass 35/35
   checks executing the real patched 4.04 hook sites.
 - [C] **QEMU, cold boots on one overlay.** The worker reads the pinned `MLV2.TAR`, `guard check`
@@ -118,13 +119,14 @@ have to use binaries whose hashes were themselves run through this procedure.
 Guard changes for this target: 4.04 original bytes; the `set_root` patch is
 `00bf dff800f0 <entry> 00bf00bf00bf` (a 2-byte `nop` keeps the `ldr.w pc` literal word-aligned; an
 unaligned load to PC is UNPREDICTABLE on ARMv7); the `open_item` patch keeps the original bytes after
-the replayed eight. Trampoline: 4.04 replays. Core: `MLV2_TARGET_ILCE7M3` joins the
-a6100/a7C branches (no ModsTabLook hook, direct `g_pEvtMgr`, redraw instead of the ILCE-6400 refresh
-call).
+the replayed eight. Trampoline: 4.04 replays. Core: `MLV2_TARGET_ILCE7M3` shares the a6100/a7C branches for the libObj
+event path (no ModsTabLook hook, direct `g_pEvtMgr`), but not their redraw-only submenu switch: it
+defines `MLV2_MENU_REFRESH_OFF` and calls the native `PAS_MenuListTab` refresh `0x58308C` when a
+submenu opens or closes, as the ILCE-6400 build calls `0x5AC110`.
 
 ## 3. Unicorn
 
-- `tools/native_camera/mlv2/test_mlv2_ilce7m3_guard_unicorn.py BUILD LIB` (13 checks): `check` on a
+- `tools/native_camera/mlv2/test_mlv2_ilce7m3_guard_unicorn.py BUILD LIB` (15 checks): `check` on a
   stock process (biases from `/proc/<pid>/maps`), `install` (three sites, both rectangle slots,
   relocated shim, all threads detached), `check` after install (`v2`/`shim`), second install is a
   no-op, a library with one changed byte at `open_item` is refused with nothing written, a request
@@ -164,6 +166,12 @@ call).
 | run142 | run130 | three-mod installer | submenu (redraw-only core), helpers in their own session | `HELLO_OPTS on 0,1`, `cfg 1,1`, `cfg 1,2`, `off 1,2`, Back to the list; highlight one row off on entry |
 | run143 | run130 | rel3 installer | console re-install over the preloaded hook (`*.new` + rename) | 3 × `.new: OK`, no fault |
 | run144 | run130 | rel3 installer | all three kinds in one boot | switch ON/OFF; action run/close/"Active"/stop; submenu entry highlights `Mod Status` with all rows, ON, Greeting, Repeat (cfg), OFF, Back focuses the submenu row; live view after exit |
+
+Repository checks on the branch after merging `origin/main` `75bd1751`: `python -m unittest discover -s
+tests -q` ran 4002 tests, 414 skipped, with 18 failures and 1 error, all in tests that need locally built
+QEMU binaries (a6000 machine, SDIO, DWC3 composite, TCG trace) and identical to the local baseline before
+these changes; `python -m tools.research.ci_check --summary` passed 6/6. (The README and status panel keep
+the project's recorded snapshot, 3547 tests from E9229; this record does not replace it.)
 
 Note on runs 136 and 141: the console feed, key script, quit timer and log pipe of the host launcher died
 together about two minutes after the wizard while QEMU kept running until its own timeout; the guest
