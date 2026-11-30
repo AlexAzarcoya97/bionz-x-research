@@ -5712,9 +5712,9 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 11139,
+    "unmapped": 4330,
     "located": 141,
-    "decompiled": 11021,
+    "decompiled": 17830,
     "spec_ready": 34481,
     "entry_points": []
   },
@@ -5744,6 +5744,7 @@
     "E7031 and docs/avcam-map/linked-v3-functions-4.jsonl add 1,472 shard-9R functions graded SPEC_READY via Linked Scale Engine v3 exact body-extent and caller/annotation unblocking (37,209 instructions across 4,675 clean runs; combined Linked v3 SPEC_READY ledgers: 9,059 rows).",
     "E7032 and docs/avcam-map/linked-v3-decompiled-functions-2.jsonl add 1,396 shard-9R functions graded DECOMPILED via Linked Scale Engine v3 (53,254 / 103,444 local instructions executed across 15,855 clean runs; combined Linked v3 DECOMPILED ledgers: 2,661 rows).",
     "E7033 and docs/avcam-map/s9r-tag-contracts.jsonl promote 140 shard-9R tags via 6-binary linked Unicorn consumer replay and local Thumb-2 CFG/PIC-site decode: 13 LOCATED -> SPEC_READY, 5 DECOMPILED -> SPEC_READY, and 122 LOCATED -> DECOMPILED across 1,981 string load sites and 590 consumer functions (functions untouched).",
-    "E7034 and docs/avcam-map/linked-v4-{functions-1,upgrades-1}.jsonl promote 639 UNMAPPED -> SPEC_READY and upgrade 1,091 DECOMPILED -> SPEC_READY shard-9R functions (1,730 SPEC_READY contracts, 64,737 local instructions, stub_hits == []) via Linked Scale Engine v4 (TPIDRURO/addr_limit, relocated .data C++ vtables, low pointer/index scratch, ctl_remove_cache, and dynamic UC_HOOK_MEM_READ probing)."
+    "E7034 and docs/avcam-map/linked-v4-{functions-1,upgrades-1}.jsonl promote 639 UNMAPPED -> SPEC_READY and upgrade 1,091 DECOMPILED -> SPEC_READY shard-9R functions (1,730 SPEC_READY contracts, 64,737 local instructions, stub_hits == []) via Linked Scale Engine v4 (TPIDRURO/addr_limit, relocated .data C++ vtables, low pointer/index scratch, ctl_remove_cache, and dynamic UC_HOOK_MEM_READ probing).",
+    "E7035 and docs/avcam-map/linked-v4-decompiled-functions-{1..4}.jsonl promote 6,809 additional shard-9R functions from UNMAPPED to DECOMPILED (492,671 local instructions decoded with frame/field/callee contracts; 93,131 instructions executed across 9,416 clean 6-binary linked Unicorn runs; 8,539 combined Linked v4 rows verified with 0 diffs)."
   ]
 }

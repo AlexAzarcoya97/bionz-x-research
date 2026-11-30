@@ -309,6 +309,7 @@ records = [
   "E7032",
   "E7033",
   "E7034",
+  "E7035",
   "E1888",
   "E1889",
   "E1890",
@@ -5848,3 +5849,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v4 (tools/research/avcam_linked_v4_specs.py: TPIDRURO + addr_limit thread-context parity, relocated .data LMA-to-VMA C++ vtables, low pointer/index scratch, dirty-exec .ko ctl_remove_cache, and dynamic UC_HOOK_MEM_READ probing, stub_hits == []) promotes 639 UNMAPPED -> SPEC_READY contracts in docs/avcam-map/linked-v4-functions-1.jsonl and upgrades 1,091 prior DECOMPILED -> SPEC_READY contracts in docs/avcam-map/linked-v4-upgrades-1.jsonl (64,737 local instructions covered 100%)."
 evidence = ["E7034", "E7027", "E6008"]
+
+[[claim]]
+id = "C7935"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v4 DECOMPILED ledgers (docs/avcam-map/linked-v4-decompiled-functions-1..4.jsonl) promote 6,809 disjoint shard-9R functions (0x635c8480..0x63dca648) from UNMAPPED to DECOMPILED with complete local CFG, stack-frame, register/field, and direct-callee decode plus 93,131 / 492,671 instructions executed across 9,416 clean 6-binary linked Unicorn runs (8,539 combined Linked v4 rows verified with 0 diffs)."
+evidence = ["E7035", "E7034"]
