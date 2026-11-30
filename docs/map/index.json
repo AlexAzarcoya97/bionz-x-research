@@ -1013,7 +1013,8 @@
         "C478",
         "C480",
         "C484",
-        "C487"
+        "C487",
+        "C2378"
       ],
       "inactive_claims": []
     },
@@ -3157,7 +3158,8 @@
         "C4010",
         "C6011",
         "C7935",
-        "C608"
+        "C608",
+        "C609"
       ],
       "inactive_claims": [
         "R06",
@@ -22653,6 +22655,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2378": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2378",
+        "file": "2378-avcam-yc-iso-control-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C609",
+        "file": "2378-avcam-yc-iso-control-return.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30380,6 +30398,10 @@
       "qemu-a6400"
     ],
     "2377-avcam-audio-status-tag-consumers.md": [
+      "qemu-a6400"
+    ],
+    "2378-avcam-yc-iso-control-return.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [

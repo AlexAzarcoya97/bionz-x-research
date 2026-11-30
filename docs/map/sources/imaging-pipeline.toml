@@ -431,6 +431,7 @@ records = [
   "E2373",
   "E2375",
   "E2376",
+  "E2378",
 ]
 
 [[entity]]
@@ -3465,6 +3466,9 @@ status = "verified-offline"
 text = "Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []) closes five S2C tags (195 strings) to SPEC_READY: STAPLE (9 strings across 0x637749d0 and 0x63774bbe, including the 6-message DDL 0x009306cc MMU handle allocation/query/commit sequence 0x63d7eadc -> 0x63a737a0 using DmmConfig.bin unit 0x017b at PA 0x09916000), Staple (49 strings across all 8 functions 0x63774388..0x63775adc), CMR (22 strings across all 6 functions 0x63846814..0x6384b4d4), FACE (72 strings across all 26 functions 0x635ed550..0x637670a8), and Astra (43 strings across all 25 functions 0x638d21f0..0x63b1f678 including all 6 tbb cases 0..5 of 0x638d3fec -> 0x63b371bc -> 0x63db22f0), while promoting 44 S2C functions (all 3 DECOMPILED 0x63b1dc36/0x63b1e840/0x63b1e9c8, LOCATED 0x63b087d8, and 40 UNMAPPED including the final 9 Camera::Minna functions 0x6376de40..0x637725cc; 141/156 S2C functions SPEC_READY)."
 evidence = ["E5007", "E5005", "E2078"]
 
-
-
-
+[[claim]]
+id = "C2378"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC ISO-control predicate selects its Boolean from the override, mode and unsigned threshold, then optionally reports the result. Two stock extractions each reproduced 150 returns with all 55 local instructions and 26 required edges."
+evidence = ["E2378"]

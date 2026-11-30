@@ -738,6 +738,7 @@ snapshot or its recorded test count.
 | [E2375](2375-avcam-astra-image-size-caches.md) | 2026-11-30 | Astra image dimensions, geometry and retained size state |
 | [E2376](2376-avcam-astra-image-size-presets-and-geometry-calls.md) | 2026-11-30 | Astra image-size presets and local geometry calls |
 | [E2377](2377-avcam-audio-status-tag-consumers.md) | 2026-11-30 | Audio status labels in the av-cam getter and setter |
+| [E2378](2378-avcam-yc-iso-control-return.md) | 2026-11-30 | YC ISO-control predicate and report return |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

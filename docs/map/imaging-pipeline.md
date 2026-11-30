@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 445 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 446 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -307,6 +307,7 @@ Current knowledge:
 - **C480** `OFFLINE` The stock signed interpolator returns the expected wrapped result. The stock wrapper passes a zero-extended halfword to the converter boundary. ([E2364](../evidence/2364-avcam-signed-color-interpolation-and-scalar-packing.md))
 - **C484** `OFFLINE` The original color converter computes signed fixed-point lanes. When both round to zero, the converter and its packing wrapper return 0x00010001. Nonzero lanes remain bounded at the floating-point dependency. ([E2369](../evidence/2369-avcam-color-scalar-conversion.md))
 - **C487** `OFFLINE` The original color calibration helper adds a half-divisor bias before signed division and returns the low halfword. The caller conditionally uses it to quantize a sample in increments of 100. ([E2373](../evidence/2373-avcam-rounded-color-quotient.md))
+- **C2378** `OFFLINE` The original YC ISO-control predicate selects its Boolean from the override, mode and unsigned threshold, then optionally reports the result. Two stock extractions each reproduced 150 returns with all 55 local instructions and 26 required edges. ([E2378](../evidence/2378-avcam-yc-iso-control-return.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -765,7 +766,7 @@ Current knowledge:
 - **C5002** `OFFLINE` Whole-image literal, MOVW/MOVT, and Thumb-2 shifted-immediate scans plus 100% original-code Unicorn replay verify the complete IIF0/IIF1 (0xF3120000, 0xF3121000) 64-leaf register bank (0x63cc2c34..0x63cc2f50 and vtable 0x644f9a90 methods 0x6375a090, 0x6375a11c, 0x6375a1cc, 0x6375a2b0), the computed-base ARC0/ARC1 (0xF3011000, 0xF3111000) register bank (0x63cc42de..0x63cc46dc), the selector-gated 0xF300C000/0xF300D000 configurators (0x6375d0c4, 0x6375e3f8, with zero C++ sub-object getters in ILCE-6400 2.00 .text), [TRK] pyramid generator 0x63766538, and Imola state dispatcher 0x6364149c. ([E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md))
 - **C5007** `OFFLINE` Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []) closes five S2C tags (195 strings) to SPEC_READY: STAPLE (9 strings across 0x637749d0 and 0x63774bbe, including the 6-message DDL 0x009306cc MMU handle allocation/query/commit sequence 0x63d7eadc -> 0x63a737a0 using DmmConfig.bin unit 0x017b at PA 0x09916000), Staple (49 strings across all 8 functions 0x63774388..0x63775adc), CMR (22 strings across all 6 functions 0x63846814..0x6384b4d4), FACE (72 strings across all 26 functions 0x635ed550..0x637670a8), and Astra (43 strings across all 25 functions 0x638d21f0..0x63b1f678 including all 6 tbb cases 0..5 of 0x638d3fec -> 0x63b371bc -> 0x63db22f0), while promoting 44 S2C functions (all 3 DECOMPILED 0x63b1dc36/0x63b1e840/0x63b1e9c8, LOCATED 0x63b087d8, and 40 UNMAPPED including the final 9 Camera::Minna functions 0x6376de40..0x637725cc; 141/156 S2C functions SPEC_READY). ([E5007](../evidence/5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md), [E5005](../evidence/5005-avcam-s2c-seven-binary-adj-ccnr-cmp-fill-and-minna-contracts.md), [E2078](../evidence/2078-avcam-astra-distortion-entry-and-selector.md))
 
-## Record index (445 files)
+## Record index (446 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1207,6 +1208,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2373](../evidence/2373-avcam-rounded-color-quotient.md) | 2026-11-30 | Rounded halfword quotient in color calibration |  | The caller's direct BL, a 16-byte corrected S9R index entry, and comparison against the leaf, setting and seven DAG ledgers on `fa7efbe8` and `5af7c019` establish a new local function grade of UNMAPPED → SPEC_READY. The  |
 | [E2375](../evidence/2375-avcam-astra-image-size-caches.md) | 2026-11-30 | Astra image dimensions, geometry and retained size state |  |  |
 | [E2376](../evidence/2376-avcam-astra-image-size-presets-and-geometry-calls.md) | 2026-11-30 | Astra image-size presets and local geometry calls |  |  |
+| [E2378](../evidence/2378-avcam-yc-iso-control-return.md) |  | YC ISO-control predicate and report return |  | Use the project Python environment with Capstone 5.0.7 and Unicorn 2.1.4. `TAR_A` and `TAR_B` are the two ILCE-6400 2.00 `firmware.tar_unpacked` trees. The image is 16,674,456 bytes, base `0x635c6000`, SHA-256 `90d515cfe |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |
