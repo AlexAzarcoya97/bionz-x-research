@@ -103,6 +103,13 @@ class WifiSyncScriptTest(unittest.TestCase):
 
 
 
+class WifiSyncApCfgTest(unittest.TestCase):
+    def test_ap_cfg_replaced_whole(self) -> None:
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        self.assertNotIn('write_file("/tmp_bt/wifisync/wifisync.cfg", out', text)
+        self.assertIn('(int)"/tmp_bt/wifisync/wifisync.cfg.m", (int)"/tmp_bt/wifisync/wifisync.cfg"', text)
+
+
 class WifiSyncLogCapTest(unittest.TestCase):
     def test_up_rotates_its_logs(self) -> None:
         text = SCRIPT.read_text(encoding="utf-8")
