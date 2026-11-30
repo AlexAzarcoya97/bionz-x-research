@@ -217,6 +217,7 @@ records = [
   "E0784",
   "E1975",
   "E1978",
+  "E1979",
   "E1980",
   "E2030",
   "E2075",
@@ -5319,6 +5320,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, 32 of the 34 SFR-tagged diagnostic strings resolve to a real LDR Rd,[pc,#imm] + ADD Rd,pc pair in 23 consumer functions (driver-call RC/VFX/OSAL mappers, the ScalarInfraAudioSequenceSysv audio-encode state machine, and the SubsystemAccessorIf/CpuSelectComp/SystemCmdDebug paths), all passed as the r0 format to the no-op sink 0x63c26e94; two AudioPin*SendToAsyncTask formats (0x63f7be65, 0x63f7bea2) are unreferenced. The index row 0x63a8d674 -> 0x63f76b85 at site 0x63a8d6bc is a false attribution, and the index splits the vtable-addressed entries 0x63a9d47c and 0x63a9d6dc two bytes late."
 evidence = ["E1978"]
+id = "C1979"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, all 209 SFRS-tagged strings (0x63f76bc3..0x63f7bf96) resolve to real LDR Rd,[pc,#imm] + ADD Rd,pc loads: 225 sites in 98 functions (222 sites in 95 indexed extents plus 3 at the true entries 0x63a8eacc/0x63a8f024/0x63a95fdc), all passed as the r0 format to the no-op sink 0x63c26e94. The strings cover the UPM/DFS state machine, ScalarInfraFuncCmdJpeg/LiveView, PathCmd/SET_PATH, ScalarInfraAudioManager and AudioSequence, EFFECTMOVIEREC, MOTIONSHOTVIDEO, SUPERSTABLEMOVIE, PIN/Async and SA_CALC. The index has 106 SFRS string_ref rows in 62 functions covering 102 strings: 104 via=base rows are genuine, while the two via=direct rows 0x63aa1424/0x63aa14a4 -> 0x63f76e12 are interior-pointer 'ETRY' data references to 0x63ac7970/0x63aca81c, not format consumers; the index misses 107 strings and 36 consumer functions."
+evidence = ["E1979"]
 
 [[claim]]
 id = "C917"
