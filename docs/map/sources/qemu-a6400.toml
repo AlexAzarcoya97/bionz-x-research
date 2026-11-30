@@ -299,6 +299,7 @@ records = [
   "E7024",
   "E7025",
   "E7026",
+  "E7027",
   "E1888",
   "E1889",
   "E1890",
@@ -5748,3 +5749,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Adding the Linux task_struct->stack backpointer ([tasks + 8] = threads), ARM TPIDRURO TCB pointer, and relocated -fPIC .data C++ vtables/transition tables (0x644e5d68..0x644e5de0, 0x644e72e8, 0x644e9bd0, 0x644fc6a8, 0x64515900, 0x64550ed8) to the 5-binary linked Unicorn VM promotes 8 Shard 2F tags (BL across all 36/36 referencing functions, Glee 5/5, GleeInput 8/8, GleeOutput 8/8, GleePower 10/10, RcvINF 13/13, RcvRMC 2/2, glee_drv 16/16 -> 19/23 SPEC_READY) and 26 Shard 2F functions (56 -> 82 / 94 SPEC_READY, 12 DECOMPILED) with zero synthesized callee returns."
 evidence = ["E6008", "E6006", "E6004", "E1793", "E1969"]
+
+[[claim]]
+id = "C7527"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v3 (tools/research/avcam_linked_v3_specs.py: WitnessBookV3 external B/B.W C++ constructor/destructor alias thunks outside literal pools, indirect_edge, service-roots.tsv, shrink-wrapped pre-prologues <= 160B, and per-profile r12/d0..d15 VFP reset) proves 7,587 additional SPEC_READY and 1,272 DECOMPILED shard-9R functions, recording batch 1 of 2,550 SPEC_READY contracts (0x635c7b5c..0x63dc780c, 23,080 instructions across 5,626 clean runs, stub_hits == []) in docs/avcam-map/linked-v3-functions-1.jsonl."
+evidence = ["E7027", "E7020", "E1882", "E1895"]
