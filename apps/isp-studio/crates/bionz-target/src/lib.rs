@@ -61,10 +61,10 @@ pub struct TargetFile {
     pub color_b8_pa: u32,
     #[serde(default)]
     pub movie_cc_pa: u32,
-    /// Kept for older profiles: the CC output record is a runtime pointer (E9224), never a constant.
+    /// Kept for older profiles: the CC output record is a runtime pointer (E9256), never a constant.
     #[serde(default)]
     pub cc_out_pa: u32,
-    /// `av-cam.bin` CC dispatcher entry whose `r1 + 0x0c` is the active CC output record (E9220/E9224).
+    /// `av-cam.bin` CC dispatcher entry whose `r1 + 0x0c` is the active CC output record (E9252/E9256).
     #[serde(default)]
     pub movie_cc_dispatch_va: u32,
     /// The dispatcher's 12-byte prologue (lowercase hex); the movie hook replaces it.
@@ -147,7 +147,7 @@ mod tests {
     #[test]
     fn a6400_8257_records_only_verified_addresses() {
         let t = get("a6400_8257").unwrap();
-        assert!(t.addresses_known, "every packing address is verified (E0792)");
+        assert!(t.addresses_known, "every packing address is verified (E0802)");
         assert_eq!(t.avcam_sha256, "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e");
         assert_eq!(t.avcam_sha256_bytes().unwrap()[..4], [0x90, 0xd5, 0x15, 0xcf]);
         assert_eq!(t.oril_b8, 0x644D_3380);
@@ -159,7 +159,7 @@ mod tests {
         assert_eq!(t.cc_tuning_pa, 0x0442_D8C2);
         assert_eq!(t.movie_cc_pa, 0x0442_D8B8);
         assert_eq!(t.event_push_va, 0x0655_A598);
-        // BM-1.1: content hits in live 8.2.5.7 LIRO RAM (E0792).
+        // BM-1.1: content hits in live 8.2.5.7 LIRO RAM (E0802).
         assert_eq!(t.color_a0_pa, 0x0442_D968);
         assert_eq!(t.color_a1_pa, 0x0442_D97A);
         assert_eq!(t.color_b2_pa, 0x0442_E88C);
@@ -171,9 +171,9 @@ mod tests {
         assert_eq!(t.set_color_mode_pa, Some(0x0440_8274));
         assert_eq!(t.set_movie_color_space_pa, Some(0x0440_8280));
         assert_eq!(t.set_still_color_space_pa, Some(0x0440_8284));
-        // CP-5 (E9214): the 8.2.5.7 structure that owns the matrices and both CC tuning words.
+        // CP-5 (E9246): the 8.2.5.7 structure that owns the matrices and both CC tuning words.
         assert_eq!(t.color_mode_va, 0x6442_D768);
-        // BM-3.5 (E9220/E9224): the CC output record is resolved at runtime from the dispatcher.
+        // BM-3.5 (E9252/E9256): the CC output record is resolved at runtime from the dispatcher.
         assert_eq!(t.movie_cc_dispatch_va, 0x63D8_FEC6);
         assert_eq!(t.movie_cc_dispatch_orig_bytes.as_deref(), Some("70b505460c4644f5a4fa2846"));
         for unknown in [

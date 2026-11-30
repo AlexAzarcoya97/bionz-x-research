@@ -16129,213 +16129,213 @@
         "file": "9213-a6700-appconfig-ufp-exit-cp-wait.md"
       }
     ],
-    "E9224": [
+    "E9256": [
       {
         "area": "mods",
         "kind": "claim",
         "id": "C24",
-        "file": "9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+        "file": "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
         "status": "verified-offline"
       },
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C976",
-        "file": "9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+        "file": "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
         "status": "verified-offline"
       }
     ],
-    "E9225": [
+    "E9257": [
       {
         "area": "mods",
         "kind": "claim",
         "id": "C24",
-        "file": "9225-bm74-live-picker-power-off-disarm-and-stock-restore.md",
+        "file": "9257-bm74-live-picker-power-off-disarm-and-stock-restore.md",
         "status": "verified-offline"
       }
     ],
-    "E9226": [
+    "E9258": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C977",
-        "file": "9226-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md",
+        "file": "9258-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md",
         "status": "verified-offline"
       },
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C978",
-        "file": "9226-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md",
+        "file": "9258-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md",
         "status": "verified-offline"
       }
     ],
-    "E9227": [
+    "E9259": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C984",
-        "file": "9227-qm4-filmpost-auto-on-enable-and-capture-fault.md",
+        "file": "9259-qm4-filmpost-auto-on-enable-and-capture-fault.md",
         "status": "verified-offline"
       }
     ],
-    "E9228": [
+    "E9260": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C979",
-        "file": "9228-qm4-fault-isolation-hook-executes-environment-race.md",
+        "file": "9260-qm4-fault-isolation-hook-executes-environment-race.md",
         "status": "verified-offline"
       }
     ],
-    "E9229": [
+    "E9261": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C980",
-        "file": "9229-qm4-pipeline-bisect-worker-batch-then-fault.md",
+        "file": "9261-qm4-pipeline-bisect-worker-batch-then-fault.md",
         "status": "verified-offline"
       }
     ],
-    "E9230": [
+    "E9262": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C981",
-        "file": "9230-qm4-inline-encode-experiment-pool-exonerated.md",
+        "file": "9262-qm4-inline-encode-experiment-pool-exonerated.md",
         "status": "verified-offline"
       }
     ],
-    "E9231": [
+    "E9263": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C982",
-        "file": "9231-qm4-stock-sustained-capture-control.md",
+        "file": "9263-qm4-stock-sustained-capture-control.md",
         "status": "verified-offline"
       }
     ],
-    "E9232": [
+    "E9264": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C983",
-        "file": "9232-bm42-loader-arm-matrix.md",
+        "file": "9264-bm42-loader-arm-matrix.md",
         "status": "verified-offline"
       }
     ],
-    "E9233": [
+    "E9265": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C985",
-        "file": "9233-bm42-guard-only-arm.md",
+        "file": "9265-bm42-guard-only-arm.md",
         "status": "verified-offline"
       }
     ],
-    "E9234": [
+    "E9266": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C986",
-        "file": "9234-bm42-restore-and-zero-write-arms.md",
+        "file": "9266-bm42-restore-and-zero-write-arms.md",
         "status": "verified-offline"
       }
     ],
-    "E9235": [
+    "E9267": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C987",
-        "file": "9235-bm42-cave-only-arm.md",
+        "file": "9267-bm42-cave-only-arm.md",
         "status": "verified-offline"
       }
     ],
-    "E9236": [
+    "E9268": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C988",
-        "file": "9236-bm42-per-signature-workflow-probe.md",
+        "file": "9268-bm42-per-signature-workflow-probe.md",
         "status": "verified-offline"
       }
     ],
-    "E9237": [
+    "E9269": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C989",
-        "file": "9237-bm42-timed-qm4-attempt-deadline-blocked.md",
+        "file": "9269-bm42-timed-qm4-attempt-deadline-blocked.md",
         "status": "verified-offline"
       }
     ],
-    "E9238": [
+    "E9270": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C990",
-        "file": "9238-bm42-hook-dispatch-discriminator.md",
+        "file": "9270-bm42-hook-dispatch-discriminator.md",
         "status": "verified-offline"
       }
     ],
-    "E9239": [
+    "E9271": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C991",
-        "file": "9239-bm42-single-pass-endgame.md",
+        "file": "9271-bm42-single-pass-endgame.md",
         "status": "verified-offline"
       }
     ],
-    "E9240": [
+    "E9272": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C992",
-        "file": "9240-bm42-quality-78-first-try.md",
+        "file": "9272-bm42-quality-78-first-try.md",
         "status": "verified-offline"
       }
     ],
-    "E9241": [
+    "E9273": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C993",
-        "file": "9241-bm42-batch-rate-measurement.md",
+        "file": "9273-bm42-batch-rate-measurement.md",
         "status": "verified-offline"
       }
     ],
-    "E9242": [
+    "E9274": [
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C994",
-        "file": "9242-bm42-image-size-menu-discovery.md",
+        "file": "9274-bm42-image-size-menu-discovery.md",
         "status": "verified-offline"
       }
     ],
-    "E9243": [
+    "E9275": [
       {
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C995",
-        "file": "9243-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md",
+        "file": "9275-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md",
         "status": "verified-offline"
       }
     ],
-    "E9244": [
+    "E9276": [
       {
         "area": "mods",
         "kind": "claim",
         "id": "C24",
-        "file": "9244-bm74-playback-ids-and-mode-dial-input-limit.md",
+        "file": "9276-bm74-playback-ids-and-mode-dial-input-limit.md",
         "status": "verified-offline"
       },
       {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C996",
-        "file": "9244-bm74-playback-ids-and-mode-dial-input-limit.md",
+        "file": "9276-bm74-playback-ids-and-mode-dial-input-limit.md",
         "status": "verified-offline"
       }
     ],
@@ -19014,7 +19014,7 @@
     "0791-qemu-peripherals-vmstate-five-devices.md": [
       "qemu-a6400"
     ],
-    "0792-bm-blockers-phase-a-8257-profile-live-picker-hardening.md": [
+    "0802-bm-blockers-phase-a-8257-profile-live-picker-hardening.md": [
       "imaging-pipeline",
       "mods"
     ],
@@ -19848,97 +19848,97 @@
     "9213-a6700-appconfig-ufp-exit-cp-wait.md": [
       "qemu-a6700"
     ],
-    "9214-cp5-8257-live-cc-tuning-and-color-mode-structure.md": [
+    "9246-cp5-8257-live-cc-tuning-and-color-mode-structure.md": [
       "imaging-pipeline"
     ],
-    "9215-cp6-8257-power-off-event-and-backup-ordering-dead-end.md": [
+    "9247-cp6-8257-power-off-event-and-backup-ordering-dead-end.md": [
       "qemu-a6400"
     ],
-    "9216-cp8-8257-libobj-mapping-and-aslr-anchor.md": [
+    "9248-cp8-8257-libobj-mapping-and-aslr-anchor.md": [
       "qemu-a6400"
     ],
-    "9217-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md": [
+    "9249-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md": [
       "imaging-pipeline"
     ],
-    "9218-cp9-gdbstub-breakpoints-and-bm22-retry-negative.md": [
+    "9250-cp9-gdbstub-breakpoints-and-bm22-retry-negative.md": [
       "qemu-a6400"
     ],
-    "9219-cp9-norandmaps-fixed-base-and-push-never-runs.md": [
+    "9251-cp9-norandmaps-fixed-base-and-push-never-runs.md": [
       "qemu-a6400"
     ],
-    "9220-bm3-8257-cc-lutmode-gate-and-movie-pack-gate.md": [
+    "9252-bm3-8257-cc-lutmode-gate-and-movie-pack-gate.md": [
       "imaging-pipeline"
     ],
-    "9221-cp11-app-ui-gated-on-ulogio-input.md": [
+    "9253-cp11-app-ui-gated-on-ulogio-input.md": [
       "qemu-a6400"
     ],
-    "9222-cp12-ulogio-input-absent-from-repo.md": [
+    "9254-cp12-ulogio-input-absent-from-repo.md": [
       "qemu-a6400"
     ],
-    "9223-cp12-resumed-ui-gate-native-ulogio-and-macos-filmpost-build.md": [
+    "9255-cp12-resumed-ui-gate-native-ulogio-and-macos-filmpost-build.md": [
       "qemu-a6400"
     ],
-    "9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md": [
+    "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md": [
       "qemu-a6400"
     ],
-    "9225-bm74-live-picker-power-off-disarm-and-stock-restore.md": [
+    "9257-bm74-live-picker-power-off-disarm-and-stock-restore.md": [
       "mods"
     ],
-    "9226-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md": [
+    "9258-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md": [
       "qemu-a6400"
     ],
-    "9227-qm4-filmpost-auto-on-enable-and-capture-fault.md": [
+    "9259-qm4-filmpost-auto-on-enable-and-capture-fault.md": [
       "qemu-a6400"
     ],
-    "9228-qm4-fault-isolation-hook-executes-environment-race.md": [
+    "9260-qm4-fault-isolation-hook-executes-environment-race.md": [
       "qemu-a6400"
     ],
-    "9229-qm4-pipeline-bisect-worker-batch-then-fault.md": [
+    "9261-qm4-pipeline-bisect-worker-batch-then-fault.md": [
       "qemu-a6400"
     ],
-    "9230-qm4-inline-encode-experiment-pool-exonerated.md": [
+    "9262-qm4-inline-encode-experiment-pool-exonerated.md": [
       "qemu-a6400"
     ],
-    "9231-qm4-stock-sustained-capture-control.md": [
+    "9263-qm4-stock-sustained-capture-control.md": [
       "qemu-a6400"
     ],
-    "9232-bm42-loader-arm-matrix.md": [
+    "9264-bm42-loader-arm-matrix.md": [
       "qemu-a6400"
     ],
-    "9233-bm42-guard-only-arm.md": [
+    "9265-bm42-guard-only-arm.md": [
       "qemu-a6400"
     ],
-    "9234-bm42-restore-and-zero-write-arms.md": [
+    "9266-bm42-restore-and-zero-write-arms.md": [
       "qemu-a6400"
     ],
-    "9235-bm42-cave-only-arm.md": [
+    "9267-bm42-cave-only-arm.md": [
       "qemu-a6400"
     ],
-    "9236-bm42-per-signature-workflow-probe.md": [
+    "9268-bm42-per-signature-workflow-probe.md": [
       "qemu-a6400"
     ],
-    "9237-bm42-timed-qm4-attempt-deadline-blocked.md": [
+    "9269-bm42-timed-qm4-attempt-deadline-blocked.md": [
       "qemu-a6400"
     ],
-    "9238-bm42-hook-dispatch-discriminator.md": [
+    "9270-bm42-hook-dispatch-discriminator.md": [
       "qemu-a6400"
     ],
-    "9239-bm42-single-pass-endgame.md": [
+    "9271-bm42-single-pass-endgame.md": [
       "qemu-a6400"
     ],
-    "9240-bm42-quality-78-first-try.md": [
+    "9272-bm42-quality-78-first-try.md": [
       "qemu-a6400"
     ],
-    "9241-bm42-batch-rate-measurement.md": [
+    "9273-bm42-batch-rate-measurement.md": [
       "qemu-a6400"
     ],
-    "9242-bm42-image-size-menu-discovery.md": [
+    "9274-bm42-image-size-menu-discovery.md": [
       "qemu-a6400"
     ],
-    "9243-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md": [
+    "9275-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md": [
       "imaging-pipeline"
     ],
-    "9244-bm74-playback-ids-and-mode-dial-input-limit.md": [
+    "9276-bm74-playback-ids-and-mode-dial-input-limit.md": [
       "qemu-a6400"
     ],
     "9245-bm74-playback-disarm-and-rearm.md": [

@@ -531,7 +531,7 @@ pub struct TargetAddrs {
     pub record31_ec_pa: u32,
     pub color_b8_pa: u32,
     pub movie_cc_pa: u32,
-    /// Superseded: the CC output record is a runtime pointer (E9224), never a profile constant.
+    /// Superseded: the CC output record is a runtime pointer (E9256), never a profile constant.
     pub cc_out_pa: u32,
     /// `av-cam.bin` CC dispatcher entry; at its entry `r1 + 0x0c` is the active CC output record.
     pub movie_cc_dispatch_va: u32,
@@ -642,7 +642,7 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             addresses_known: true,
             ec_gamma_pa: 0x03E3E6CC,
             fc_gamma_pa: 0x03E784F0,
-            // Live 8.2.5.7 LIRO RAM, single content hits at the recorded PAs (E0792).
+            // Live 8.2.5.7 LIRO RAM, single content hits at the recorded PAs (E0802).
             color_a0_pa: 0x0442D968,
             color_a1_pa: 0x0442D97A,
             color_b2_pa: 0x0442E88C,
@@ -657,11 +657,11 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             oril_bc: 0x000CEE64,
             osd_a_pa: 0,
             osd_b_pa: 0,
-            // BM-3.4 movie addresses recorded in `profiles/a6400_8257.toml` (E0505/E0792).
+            // BM-3.4 movie addresses recorded in `profiles/a6400_8257.toml` (E0505/E0802).
             record31_ec_pa: 0x03E3C9D8,
             color_b8_pa: 0x0442E8F8,
             movie_cc_pa: 0x0442D8B8,
-            // The CC output table is a runtime pointer (E9224); the movie emission resolves it
+            // The CC output table is a runtime pointer (E9256); the movie emission resolves it
             // from the dispatcher entry instead of carrying a constant PA.
             cc_out_pa: 0,
             // `av-cam.bin` 0x63D8FEC6 (ORIL offset 0x7C9EC6); `[r1+0xc]` is the active cc_out.
@@ -752,14 +752,14 @@ pub fn bake_camera_b8(target: &str, table: &mut CompiledTables) -> Result<()> {
 }
 
 /// Offset inside the CC dispatcher's `r1` that holds the active `cc_out` pointer at its entry
-/// (`ldr.w r9,[r1,#0xc]` in `FUN_63AD0FC8`, E9220). The movie code resolves the pointer per call.
+/// (`ldr.w r9,[r1,#0xc]` in `FUN_63AD0FC8`, E9252). The movie code resolves the pointer per call.
 pub const MOVIE_CC_CTX_OFF: u32 = 0x0c;
 /// Bytes the movie hook replaces at the dispatcher entry. Twelve bytes end at an instruction
 /// boundary (`push`, `mov`, `mov`, `bl`, `mov` at +10), so the trampoline can resume at +12.
 pub const MOVIE_CC_HOOK_PATCH: u32 = 12;
 
 /// The movie addresses BM-3.5 needs before a movie header can be written. The CC output record is
-/// not one of them: it is resolved at runtime from the dispatcher entry (E9224).
+/// not one of them: it is resolved at runtime from the dispatcher entry (E9256).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct MovieAddresses {
     pub record31_ec_pa: u32,
@@ -784,7 +784,7 @@ fn hook_prologue(text: &str) -> Option<[u8; 12]> {
 }
 
 /// Collect the movie addresses of a profile, refusing (never zero-filling) any that are unset.
-/// `cc_out_pa` is intentionally not required: E9224 proved the CC output record is a two-buffer
+/// `cc_out_pa` is intentionally not required: E9256 proved the CC output record is a two-buffer
 /// runtime pointer, so the emission carries the dispatcher and resolves it per call instead.
 pub fn movie_addresses(addrs: &TargetAddrs) -> Result<MovieAddresses> {
     if !addrs.addresses_known {

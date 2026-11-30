@@ -1442,7 +1442,7 @@ mod tests {
             hex32(&profile.avcam_sha256_bytes().unwrap()),
             "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e"
         );
-        assert!(profile.addresses_known, "the packing addresses are verified (E0792)");
+        assert!(profile.addresses_known, "the packing addresses are verified (E0802)");
         assert_eq!(profile.color_a0_pa, 0x0442_D968);
         assert_eq!(profile.pp_mode_pa, Some(0x0440_7DD8));
     }

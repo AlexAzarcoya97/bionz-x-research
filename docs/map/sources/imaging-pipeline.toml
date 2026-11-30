@@ -10,11 +10,11 @@ av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail 
 evidence_span = "see record index"
 reviewed = "2026-11-28"
 records = [
-  "E9243",
-  "E9220",
-  "E9217",
-  "E9214",
-  "E0792",
+  "E9275",
+  "E9252",
+  "E9249",
+  "E9246",
+  "E0802",
   "E0505",
   "E1788",
   "E1803",
@@ -1111,8 +1111,8 @@ evidence = ["E2001"]
 id = "C995"
 entities = ["img.cc-lut"]
 status = "verified-offline"
-text = "The movie emission carries no constant CC output address: it records the av-cam.bin CC dispatcher entry 0x63d8fec6 (12 stock bytes 70b505460c4644f5a4fa2846, resume 0x63d8fed2) and resolves cc_out = *(r1 + 0x0c) per call, matching E9224's two alternating pointers. The header is multi-look (LIVE_MAX_LOOKS 20 slots, one stock EC/B8 set plus per-look EC/B8) and a6400_8257's Movie variant is derived from a stored S-Log3 Movie variant (record-31 stock EC, identity A0/A1/B2, 8.2.5.7 digest, baked B8). Host-only; the mod container and the guest dispatch are not verified."
-evidence = ["E9243"]
+text = "The movie emission carries no constant CC output address: it records the av-cam.bin CC dispatcher entry 0x63d8fec6 (12 stock bytes 70b505460c4644f5a4fa2846, resume 0x63d8fed2) and resolves cc_out = *(r1 + 0x0c) per call, matching E9256's two alternating pointers. The header is multi-look (LIVE_MAX_LOOKS 20 slots, one stock EC/B8 set plus per-look EC/B8) and a6400_8257's Movie variant is derived from a stored S-Log3 Movie variant (record-31 stock EC, identity A0/A1/B2, 8.2.5.7 digest, baked B8). Host-only; the mod container and the guest dispatch are not verified."
+evidence = ["E9275"]
 
 [[frontier]]
 id = "F01"

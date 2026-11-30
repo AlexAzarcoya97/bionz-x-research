@@ -1,4 +1,4 @@
-# BM-7.4 playback capture receipts (E9244/E9245)
+# BM-7.4 playback capture receipts (E9276/E9245)
 
 Durable copy of the `artifacts/tests/qemu-cp36/` analysis (that tree is git-ignored). Source files:
 `analysis.json` and `summary.json` from the three-boot playback capture.

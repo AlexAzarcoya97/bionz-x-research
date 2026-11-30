@@ -4,7 +4,7 @@
 //! Every constant records the physical address it was read from. The EC/FC/record-31
 //! tables are read from the hash-verified image; the Color Mode matrices are a `.bss`
 //! region the image leaves zero, so their PAs come from a live `-M sony-a6400` read that
-//! held exactly these values (E0792). `CC_OUT` stays out: nothing identifies it.
+//! held exactly these values (E0802). `CC_OUT` stays out: nothing identifies it.
 
 pub const AVCAM_SHA256: &str = "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e";
 

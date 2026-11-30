@@ -13,7 +13,7 @@ The Color Mode matrices (`STOCK_A0/A1/B2/B8`) are **not** stored in the image: t
 around PA 0x0442D000..0x0442EFFF is a zero-filled `.bss` region that LIRO populates at boot
 (the file has zeros at every candidate PA, 8.2.5.7 and 8.2.6.0 alike). A live `-M sony-a6400`
 boot of the packaged image holds exactly these 9-word stock matrices at PA 0x0442D968,
-0x0442D97A, 0x0442E88C and 0x0442E8F8, stable across repeated `pmemsave` dumps (E0792).
+0x0442D97A, 0x0442E88C and 0x0442E8F8, stable across repeated `pmemsave` dumps (E0802).
 `--locate --dump` re-proves that: it requires exactly one content hit per matrix at its
 recorded PA in the dump, and it reports that the image file itself has none.
 
@@ -44,7 +44,7 @@ EC_REC28_V1_PA = 0x03E3E6CC
 FC_TBL0_PA = 0x03E784F0
 RECORD31_EC_SLOG3_PA = 0x03E3C9D8
 
-# (name, PA, 9 x int16 in row-major order). Read from live 8.2.5.7 LIRO RAM (E0792); the
+# (name, PA, 9 x int16 in row-major order). Read from live 8.2.5.7 LIRO RAM (E0802); the
 # values are the E0505 stock matrices, which the 8.2.6.0 capture also stores.
 MATRICES = (
     ("A0", 0x0442D968, [1241, -205, -12, 62, 1116, -154, 30, -251, 1245]),
@@ -95,7 +95,7 @@ def render(ec: list[int], fc: list[int], rec31: list[int]) -> str:
         "//! Every constant records the physical address it was read from. The EC/FC/record-31",
         "//! tables are read from the hash-verified image; the Color Mode matrices are a `.bss`",
         "//! region the image leaves zero, so their PAs come from a live `-M sony-a6400` read that",
-        "//! held exactly these values (E0792). `CC_OUT` stays out: nothing identifies it.",
+        "//! held exactly these values (E0802). `CC_OUT` stays out: nothing identifies it.",
         "",
         f'pub const AVCAM_SHA256: &str = "{AVCAM_SHA256}";',
         "",

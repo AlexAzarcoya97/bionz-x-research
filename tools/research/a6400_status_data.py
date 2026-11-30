@@ -221,8 +221,8 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-29",
     latest=EvidenceRef(
-        evidence_id="E9226",
-        path="docs/evidence/9226-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md",
+        evidence_id="E9258",
+        path="docs/evidence/9258-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md",
         date="2026-11-29",
         title="QM-4 negative: the stock 2c capture passes and MLV2 installs and loads its core, but FilmPost never enables and the loader-resident capture ends in a guest exception",
         demonstrated=(
@@ -247,12 +247,12 @@ STATUS_SNAPSHOT = StatusSnapshot(
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
         EvidenceRef(
-            evidence_id="E9225",
-            path="docs/evidence/9225-bm74-live-picker-power-off-disarm-and-stock-restore.md",
+            evidence_id="E9257",
+            path="docs/evidence/9257-bm74-live-picker-power-off-disarm-and-stock-restore.md",
             date="2026-11-29",
             title="BM-7.4 power-off half: the Live Picker disarms on the lever id 0x15010012 and restores Stock",
             demonstrated=(
-                "live_event_push treats the lever-only EventManager::push id 0x15010012 (measured in E9224) as "
+                "live_event_push treats the lever-only EventManager::push id 0x15010012 (measured in E9256) as "
                 "KEY_POWER_OFF: while armed it clears the OSD banner, runs apply_preset(0) with the stock EC/FC/A0/A1/B2 "
                 "tables, the RefAdr[0] clear and the BM-7.3-captured CC word, clears armed, logs power_off_disarm, then "
                 "tail-calls live_original_event_push. The thumbv7 Unicorn suite passes 16/16 with two new cases and the "
@@ -261,14 +261,14 @@ STATUS_SNAPSHOT = StatusSnapshot(
             boundary=(
                 "Offline ARM emulation of the template only: it does not show the guest accepting the restored tables "
                 "before power-down, and the forwarding is read from the source (code inspection; the harness stub cannot "
-                "distinguish forwarding from swallowing). Playback and Mode-Dial ids stay unmapped, and E9224 recorded no "
+                "distinguish forwarding from swallowing). Playback and Mode-Dial ids stay unmapped, and E9256 recorded no "
                 "Unit 0x30001 flush, so BM-2.2's ordering question is untouched."
             ),
             tier="OFFLINE EMULATION (Unicorn, thumbv7 template suite)",
         ),
         EvidenceRef(
-            evidence_id="E9224",
-            path="docs/evidence/9224-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
+            evidence_id="E9256",
+            path="docs/evidence/9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
             date="2026-11-29",
             title="CP-13: the media boot's push VA is verified in-boot, the power lever pushes 0x15010012, and cc_out is a runtime double buffer",
             demonstrated=(
@@ -288,8 +288,8 @@ STATUS_SNAPSHOT = StatusSnapshot(
             tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin + TCG observer)",
         ),
         EvidenceRef(
-            evidence_id="E9223",
-            path="docs/evidence/9223-cp12-resumed-ui-gate-native-ulogio-and-macos-filmpost-build.md",
+            evidence_id="E9255",
+            path="docs/evidence/9255-cp12-resumed-ui-gate-native-ulogio-and-macos-filmpost-build.md",
             date="2026-11-29",
             title="CP-12 resumed: the native a6400 ulogio.bin is the right input and the macOS toolchain builds the 8.2.5.7 FilmPost mod",
             demonstrated=(
@@ -301,13 +301,13 @@ STATUS_SNAPSHOT = StatusSnapshot(
             boundary=(
                 "The hub capture stays open: six MENU keys and the power lever gave 0 push and 0 flush hits at an address "
                 "derived for the minimal configuration, while the media configuration places libObj at 0x057DC000, so no "
-                "event id or ordering follows. E9222's external-input conclusion is superseded."
+                "event id or ordering follows. E9254's external-input conclusion is superseded."
             ),
             tier="OFFLINE EMULATION + HOST TOOLCHAIN (QEMU, macOS clang/lld)",
         ),
         EvidenceRef(
-            evidence_id="E9222",
-            path="docs/evidence/9222-cp12-ulogio-input-absent-from-repo.md",
+            evidence_id="E9254",
+            path="docs/evidence/9254-cp12-ulogio-input-absent-from-repo.md",
             date="2026-11-29",
             title="CP-12: the Appframework ulogio.bin gate was concluded external; superseded by the in-repo native a6400 file",
             demonstrated=(
@@ -317,15 +317,15 @@ STATUS_SNAPSHOT = StatusSnapshot(
                 "decision rather than emulator work."
             ),
             boundary=(
-                "The conclusion is superseded by E9223, which found the native a6400 file already in the checkout; the "
+                "The conclusion is superseded by E9255, which found the native a6400 file already in the checkout; the "
                 "record is kept for its search method and digest evidence. No file was synthesized or partly "
                 "reproduced, since a substitute would invalidate the gate."
             ),
             tier="STATIC ANALYSIS (repository and updater inventory)",
         ),
         EvidenceRef(
-            evidence_id="E9221",
-            path="docs/evidence/9221-cp11-app-ui-gated-on-ulogio-input.md",
+            evidence_id="E9253",
+            path="docs/evidence/9253-cp11-app-ui-gated-on-ulogio-input.md",
             date="2026-11-29",
             title="CP-11: the packaged QEMU boot cannot start the app UI because /setting/ulogio.bin is missing",
             demonstrated=(
@@ -336,14 +336,14 @@ STATUS_SNAPSHOT = StatusSnapshot(
             ),
             boundary=(
                 "Negative, scoped to a named missing input: the checkout carries ulogio.elf, osal_ulogio.ko and "
-                "libosal_ulogio.so only. Because the hub never ran, no event id or flush ordering was observed; E9223 "
+                "libosal_ulogio.so only. Because the hub never ran, no event id or flush ordering was observed; E9255 "
                 "later supplies the native a6400 file."
             ),
             tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 inputs)",
         ),
         EvidenceRef(
-            evidence_id="E9220",
-            path="docs/evidence/9220-bm3-8257-cc-lutmode-gate-and-movie-pack-gate.md",
+            evidence_id="E9252",
+            path="docs/evidence/9252-bm3-8257-cc-lutmode-gate-and-movie-pack-gate.md",
             date="2026-11-29",
             title="BM-3 offline: the 8.2.5.7 CC LutMode gate and builder call graph, and a fail-closed pack --mode movie",
             demonstrated=(
@@ -361,8 +361,8 @@ STATUS_SNAPSHOT = StatusSnapshot(
             tier="STATIC ANALYSIS (8.2.5.7 disassembly) + HOST TOOLING",
         ),
         EvidenceRef(
-            evidence_id="E9219",
-            path="docs/evidence/9219-cp9-norandmaps-fixed-base-and-push-never-runs.md",
+            evidence_id="E9251",
+            path="docs/evidence/9251-cp9-norandmaps-fixed-base-and-push-never-runs.md",
             date="2026-11-29",
             title="CP-9 round 2: the hub never runs during the stills boot and the shared Rsp client could not resume while lldb could",
             demonstrated=(
@@ -380,8 +380,8 @@ STATUS_SNAPSHOT = StatusSnapshot(
             tier="OFFLINE EMULATION (QEMU + TCG observer + gdbstub)",
         ),
         EvidenceRef(
-            evidence_id="E9218",
-            path="docs/evidence/9218-cp9-gdbstub-breakpoints-and-bm22-retry-negative.md",
+            evidence_id="E9250",
+            path="docs/evidence/9250-cp9-gdbstub-breakpoints-and-bm22-retry-negative.md",
             date="2026-11-29",
             title="CP-9 negative: the QEMU gdbstub accepts breakpoints but never resumes the guest from the shared client",
             demonstrated=(
@@ -392,14 +392,14 @@ STATUS_SNAPSHOT = StatusSnapshot(
             ),
             boundary=(
                 "Negative for the instrument, not the mechanism: BM-2.2 stays open with no event ids and no flush "
-                "observation, and no power-off run was performed with an unproven instrument. E9219 later shows lldb "
+                "observation, and no power-off run was performed with an unproven instrument. E9251 later shows lldb "
                 "resumes the same stub."
             ),
             tier="OFFLINE EMULATION (QEMU gdbstub + TCG observer)",
         ),
         EvidenceRef(
-            evidence_id="E9217",
-            path="docs/evidence/9217-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md",
+            evidence_id="E9249",
+            path="docs/evidence/9249-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md",
             date="2026-11-29",
             title="CP-7 negative: the 8.2.5.7 stills boot never enters the CC dispatcher, so cc_out_pa stays 0",
             demonstrated=(
@@ -414,8 +414,8 @@ STATUS_SNAPSHOT = StatusSnapshot(
             tier="OFFLINE EMULATION (QEMU + TCG observer)",
         ),
         EvidenceRef(
-            evidence_id="E9216",
-            path="docs/evidence/9216-cp8-8257-libobj-mapping-and-aslr-anchor.md",
+            evidence_id="E9248",
+            path="docs/evidence/9248-cp8-8257-libobj-mapping-and-aslr-anchor.md",
             date="2026-11-29",
             title="CP-8: libObj.so is mapped at a per-boot ASLR base in the packaged 8.2.5.7 boot, so 0x0655A598 is not the push VA",
             demonstrated=(
@@ -430,8 +430,8 @@ STATUS_SNAPSHOT = StatusSnapshot(
             tier="OFFLINE EMULATION (QEMU, guest /proc maps and memory reads)",
         ),
         EvidenceRef(
-            evidence_id="E9215",
-            path="docs/evidence/9215-cp6-8257-power-off-event-and-backup-ordering-dead-end.md",
+            evidence_id="E9247",
+            path="docs/evidence/9247-cp6-8257-power-off-event-and-backup-ordering-dead-end.md",
             date="2026-11-29",
             title="CP-6 dead end: the packaged stills boot shows no EventManager::push activity at the profile VA and the power lever changes nothing",
             demonstrated=(
@@ -442,13 +442,13 @@ STATUS_SNAPSHOT = StatusSnapshot(
             ),
             boundary=(
                 "Negative for BM-2.2 on this boot: the anchor's mapping stays unresolved and nothing shows the ordering is "
-                "late. E9216 later explains the miss as ASLR."
+                "late. E9248 later explains the miss as ASLR."
             ),
             tier="OFFLINE EMULATION (QEMU + TCG observer)",
         ),
         EvidenceRef(
-            evidence_id="E9214",
-            path="docs/evidence/9214-cp5-8257-live-cc-tuning-and-color-mode-structure.md",
+            evidence_id="E9246",
+            path="docs/evidence/9246-cp5-8257-live-cc-tuning-and-color-mode-structure.md",
             date="2026-11-29",
             title="CP-5: the 8.2.5.7 live photo CC tuning is 0xFFFF and the color-mode structure is VA 0x6442D768",
             demonstrated=(

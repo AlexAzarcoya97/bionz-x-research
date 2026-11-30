@@ -11,8 +11,8 @@ evidence_span = "see record index"
 reviewed = "2026-11-27"
 records = [
   "E9245",
-  "E9225",
-  "E0792",
+  "E9257",
+  "E0802",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -96,11 +96,11 @@ text = "The Live Picker records a Playback disarm in bit 1 of its u32 `armed` fi
 evidence = ["E9245"]
 
 [[claim]]
-id = "C24"
+id = "C25"
 entities = ["mod.film-sims-live-picker"]
 status = "verified-offline"
-text = "The Live Picker template handles the power lever: the lever-exclusive push id 0x15010012 (E9224; no release id, the lever latches) clears `armed`, clears the OSD banner, restores the stock EC/FC/A0/A1/B2 tables and the BM-7.3 captured CC word via `apply_preset(0)`, logs `power_off_disarm`, and still forwards the event to `live_original_event_push` without adding a payload field (48-byte bss). The restore is defensive because the power-off -> Unit 0x30001 flush ordering is still open (E9224). Playback is handled too (E9245): the press 0x150100E2 disarms into a playback-marked `armed` without any stock restore (the look persists in ISP RAM; only the banner is cleared and `playback_disarm` logged), and the shooting return 0x150702A2 re-arms, re-applies the look and redraws the banner, but only after a Playback disarm. The Mode-Dial half stays emulator-input-blocked (E9244). Verified by 21/21 Unicorn cases over the rebuilt 41,908-byte skeleton (3cee83e2…)."
-evidence = ["E9225", "E9224", "E9244", "E9245"]
+text = "The Live Picker template handles the power lever: the lever-exclusive push id 0x15010012 (E9256; no release id, the lever latches) clears `armed`, clears the OSD banner, restores the stock EC/FC/A0/A1/B2 tables and the BM-7.3 captured CC word via `apply_preset(0)`, logs `power_off_disarm`, and still forwards the event to `live_original_event_push` without adding a payload field (48-byte bss). The restore is defensive because the power-off -> Unit 0x30001 flush ordering is still open (E9256). Playback is handled too (E9245): the press 0x150100E2 disarms into a playback-marked `armed` without any stock restore (the look persists in ISP RAM; only the banner is cleared and `playback_disarm` logged), and the shooting return 0x150702A2 re-arms, re-applies the look and redraws the banner, but only after a Playback disarm. The Mode-Dial half stays emulator-input-blocked (E9276). Verified by 21/21 Unicorn cases over the rebuilt 41,908-byte skeleton (3cee83e2…)."
+evidence = ["E9257", "E9256", "E9276", "E9245"]
 
 [[claim]]
 id = "C01"
