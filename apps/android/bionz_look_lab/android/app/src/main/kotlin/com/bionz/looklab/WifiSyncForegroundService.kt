@@ -158,7 +158,12 @@ class WifiSyncForegroundService : Service() {
             ACTION_SYNC_NOW -> {
                 log("Manual sync trigger")
                 wakeWorker()
-                if (!running.get()) startSyncLoop()
+                if (!running.get()) {
+                    // Sent with startForegroundService(): a sync it starts must be
+                    // in the foreground at once, or Android stops the app.
+                    startInForeground("Searching for A6400 5 GHz AP...")
+                    startSyncLoop()
+                }
                 return START_STICKY
             }
             else -> {
@@ -1052,7 +1057,7 @@ class WifiSyncForegroundService : Service() {
         const val ACTION_GET_NOW = "com.bionz.looklab.GET_NOW"
         const val EXTRA_DCF_NAME = "dcfName"
         private const val CHANNEL_ID = "bionz_wifisync_channel"
-        private const val NOTIFICATION_ID = 4339
+        internal const val NOTIFICATION_ID = 4339
         private val CONFIG_KEYS = setOf("host", "port", "ssid", "psk", "autoSuggestWifi")
 
         private val stateLock = ReentrantLock()
