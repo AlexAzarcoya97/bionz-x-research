@@ -3284,7 +3284,8 @@
         "C7944",
         "C3105",
         "C6022",
-        "C6023"
+        "C6023",
+        "C6024"
       ],
       "inactive_claims": [
         "R06",
@@ -24896,6 +24897,13 @@
         "id": "C6021",
         "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6024",
+        "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6020": [
@@ -24945,6 +24953,22 @@
         "kind": "claim",
         "id": "C6023",
         "file": "6023-avcam-9r-s4-band-v14-split-preprologue-and-greedy-concolic-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6024",
+        "file": "6023-avcam-9r-s4-band-v14-split-preprologue-and-greedy-concolic-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6024": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6024",
+        "file": "6024-avcam-9r-s4-band-v15-containers-and-uncapped-greedy-concolic-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -32315,6 +32339,9 @@
       "qemu-a6400"
     ],
     "6023-avcam-9r-s4-band-v14-split-preprologue-and-greedy-concolic-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "6024-avcam-9r-s4-band-v15-containers-and-uncapped-greedy-concolic-upgrades.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
