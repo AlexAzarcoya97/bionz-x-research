@@ -104,7 +104,12 @@ class OfflineS9RS4BandLedgerAndFixtureTests(unittest.TestCase):
                 st = rec.get("state") or ("DECOMPILED" if "decompiled" in p.name else "SPEC_READY")
                 if st == "DECOMPILED":
                     prior_dec_vas.add(v)
-        self.assertEqual(set(fn_vas) & other_fn_vas, set())
+        # E6022's s4-band-functions-4.jsonl promotes 0x63acab46, which this ledger still records as DECOMPILED.
+        promoted_later = set()
+        later = MAP_DIR / "s4-band-functions-4.jsonl"
+        if later.is_file():
+            promoted_later = {int(rec["va"], 16) for rec in leaf_specs.read_ledger(later)}
+        self.assertEqual(set(fn_vas) & (other_fn_vas - promoted_later), set())
 
         # Verify every upgraded VA in s4-band-upgrades-1.jsonl comes from a prior DECOMPILED ledger and is disjoint from v4 upgrades
         v4_up_path = MAP_DIR / "linked-v4-upgrades-1.jsonl"
