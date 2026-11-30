@@ -2419,6 +2419,7 @@
       "address": null,
       "aliases": [
         "054C:0C02",
+        "054C:0C01",
         "a7 III",
         "ilce_7m3",
         "PMHOME"
@@ -2426,7 +2427,8 @@
       "anchor": "platform-multidevice.md#platform-ilce7m3",
       "active_claims": [
         "C15",
-        "C16"
+        "C16",
+        "C18"
       ],
       "inactive_claims": []
     },
@@ -14771,6 +14773,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C18",
+        "file": "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C216",
@@ -15204,6 +15213,21 @@
         "id": "C936",
         "file": "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0809": [
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C18",
+        "file": "0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "hazard",
+        "id": "H01",
+        "file": "0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md"
       }
     ],
     "E1777": [
@@ -32450,6 +32474,9 @@
     ],
     "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md": [
       "qemu-a6400"
+    ],
+    "0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md": [
+      "platform-multidevice"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
