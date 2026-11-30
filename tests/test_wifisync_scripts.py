@@ -321,7 +321,7 @@ down""", modules="bcmdhd 1 0 - Live 0x0\nmmcioWrapper 1 0 - Live 0x0\n")
         start = (f'echo {wpa_pid} > "$DIR/wpa.pid"; cat "$T/wpa.log.in" > "$DIR/wpa.log"'
                  if wpa_starts else "return 1")
         calls = self.run_ap(f"""
-PATH="$T/bin"
+PATH="$(cd "$T/bin" && pwd)"
 CFG="$DIR/wifisync.cfg"
 insmod() {{ echo "insmod $1" >> "$T/calls"; }}
 wlan_present() {{ true; }}
