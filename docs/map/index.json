@@ -3303,7 +3303,9 @@
         "C3105",
         "C7945",
         "C4022",
-        "C4023"
+        "C4023",
+        "C7946",
+        "C7948"
       ],
       "inactive_claims": [
         "R06",
@@ -24459,6 +24461,13 @@
         "id": "C5012",
         "file": "5012-avcam-s2c-golfshot-trk-complete-live-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7948",
+        "file": "5012-avcam-s2c-golfshot-trk-complete-live-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E5013": [
@@ -25983,6 +25992,13 @@
         "id": "C7945",
         "file": "7044-avcam-s9r-7bin-tags-batch1.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7946",
+        "file": "7044-avcam-s9r-7bin-tags-batch1.md",
+        "status": "verified-offline"
       }
     ],
     "E7045": [
@@ -25991,6 +26007,45 @@
         "kind": "claim",
         "id": "C7945",
         "file": "7045-avcam-s9r-7bin-tags-batch2.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7946",
+        "file": "7045-avcam-s9r-7bin-tags-batch2.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7948",
+        "file": "7045-avcam-s9r-7bin-tags-batch2.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7046": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7946",
+        "file": "7046-avcam-s9r-7bin-tags-batch3.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7948",
+        "file": "7046-avcam-s9r-7bin-tags-batch3.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7048": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7948",
+        "file": "7048-avcam-s9r-7bin-tags-batch4.md",
         "status": "verified-offline"
       }
     ],
@@ -32533,6 +32588,12 @@
       "qemu-a6400"
     ],
     "7045-avcam-s9r-7bin-tags-batch2.md": [
+      "qemu-a6400"
+    ],
+    "7046-avcam-s9r-7bin-tags-batch3.md": [
+      "qemu-a6400"
+    ],
+    "7048-avcam-s9r-7bin-tags-batch4.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
