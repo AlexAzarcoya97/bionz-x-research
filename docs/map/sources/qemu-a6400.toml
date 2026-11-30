@@ -854,6 +854,7 @@ records = [
   "E6022",
   "E6023",
   "E6024",
+  "E6025",
   "E0804",
   "E0802",
   "E4020",
@@ -6302,6 +6303,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "S4HarnessV15 combines uncapped 96-seed 6-deep greedy concolic chaining, C++ std::vector (begin, begin+stride, begin+0x100) / circular std::list / 1-node std::_Rb_tree container layouts, reverse-gradient field ordering, and 2-register simultaneous pairs to upgrade 40 cold-verified deep-branch DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-10.jsonl (decompiled: 15,008 -> 14,968, spec_ready: 40,181 -> 40,221, 3,769 SPEC_READY instructions, 276 conditional branches up to 20 branches at 0x63bb5d00 and 19 branches at 0x63b7f400, stub_hits == [])."
 evidence = ["E6024", "E6023", "E6019"]
+
+[[claim]]
+id = "C6025"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV16 separates osal_uipc.ko k_uipc_init (0x00300000) and k_osal_init (0x00400000) __get_free_pages arenas to restore live osal_valloc_msg_wait (0x63b1ce9c -> msg_va 0x004fffac), protects Sony's runtime fatal-assert byte at 0x643b66d7 (0x63b1c02c) from callee-read mutation, extracts 1-hop direct-callee constants, exercises 3-state liro.ko eventflags/semaphores, and resolves relocated .data descriptor function-pointer witnesses (0x645035ec, 0x6457744c..0x6457832c), upgrading 38 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-11.jsonl (decompiled: 14,968 -> 14,930, spec_ready: 40,221 -> 40,259, 2,358 SPEC_READY instructions up to 812 insns at 0x63baf62c, 110 conditional branches up to 11 branches at 0x63bbe522, stub_hits == [])."
+evidence = ["E6025", "E6024", "E6022", "E3001"]
 
 [[claim]]
 id = "C7945"
