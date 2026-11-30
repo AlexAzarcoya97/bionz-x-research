@@ -134,10 +134,11 @@ class CardLedger(context: Context) :
 
     /**
      * A full catalog read of [cameraId] ended: files it did not list are no
-     * longer on the card, and the baseline is done.
+     * longer on the card, and the baseline is done. With [markGone] false (a
+     * read that saw a page it could not trust), nothing is marked gone.
      */
     @Synchronized
-    fun finishScan(cameraId: String, listed: Set<String>) {
+    fun finishScan(cameraId: String, listed: Set<String>, markGone: Boolean = true) {
         val db = writableDatabase
         db.beginTransaction()
         try {
@@ -152,7 +153,7 @@ class CardLedger(context: Context) :
                 }
             }
             val off = ContentValues().apply { put("on_card", 0) }
-            for (args in gone) db.update("card_files", off, ROW_WHERE, args)
+            if (markGone) for (args in gone) db.update("card_files", off, ROW_WHERE, args)
             db.execSQL("UPDATE card_cameras SET baseline_done = 1 WHERE camera_id = ?", arrayOf(cameraId))
             db.setTransactionSuccessful()
         } finally {

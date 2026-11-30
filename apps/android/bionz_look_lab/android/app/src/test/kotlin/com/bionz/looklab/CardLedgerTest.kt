@@ -77,6 +77,14 @@ class CardLedgerTest {
     }
 
     @Test
+    fun aReadThatMetASuspiciousPageMarksNothingGone() {
+        readCard(e(1), e(2))
+        ledger.noteContact(cam, 1L)
+        ledger.finishScan(cam, setOf(CardLedger.rowKey("100MSDCF", "DSC00001.ARW", 1000L)), markGone = false)
+        assertTrue(ledger.rows(cam).all { it.onCard })
+    }
+
+    @Test
     fun aPhotoAlreadyOnThePhoneIsNeverFetchedAgain() {
         readCard(e(1), e(2)) { it.name == "DSC00002.ARW" }
         val rows = ledger.rows(cam).associateBy { it.name }

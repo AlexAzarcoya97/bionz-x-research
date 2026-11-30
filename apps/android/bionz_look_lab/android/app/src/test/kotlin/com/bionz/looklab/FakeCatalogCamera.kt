@@ -60,6 +60,10 @@ class FakeCatalogCamera(
     /** A page that reaches this folder is cut after the folder before it: next is that bare folder. */
     var cutBefore: String? = null
 
+    /** The next /catalog page comes back empty and done although entries were walked. */
+    @Volatile
+    var emptyDone = false
+
     @Volatile
     var queueHead = 0
 
@@ -105,6 +109,10 @@ class FakeCatalogCamera(
             path == "/catalog" && catalog && busy > 0 -> {
                 busy--
                 error(out, 503, "busy")
+            }
+            path == "/catalog" && catalog && emptyDone -> {
+                emptyDone = false
+                json(out, JSONObject("""{"after":"","limit":200,"files":[],"count":0,"next":"","done":true,"seen":40,"ms":6000}"""))
             }
             path == "/catalog" && catalog -> json(out, page(query["after"].orEmpty(), query["limit"]?.toIntOrNull() ?: 100))
             path.startsWith("/cinfo/") && catalog -> cinfo(out, path.removePrefix("/cinfo/"), query["crc"] == "1")

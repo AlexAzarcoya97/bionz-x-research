@@ -1618,7 +1618,8 @@ class WifiSyncForegroundService : Service() {
                 between = {
                     sleepWithSignal(CATALOG_PAGE_PAUSE_MS)
                     isCurrentRun(gen) && !(baselineDone && client.fetchStatus().queueHead > head)
-                }
+                },
+                log = ::log
             )
         } catch (e: CameraHttpException) {
             when (e.httpCode) {
@@ -1634,7 +1635,8 @@ class WifiSyncForegroundService : Service() {
             throw e
         }
         if (!whole) return false
-        ledger.finishScan(cameraId, scan.listed)
+        // A read that met a page it could not trust marks nothing gone.
+        ledger.finishScan(cameraId, scan.listed, markGone = !scan.suspicious)
         catalogRead = true
         cardScan = null
         updateState { cardVersion = CardLedger.version() }

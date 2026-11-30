@@ -69,18 +69,27 @@ data class CardEntry(
 /**
  * A page of GET /catalog: its files, what to pass as "after" for the next
  * one (a file key, or a bare folder when the camera cut the page on its
- * time limit), and [done] once nothing comes after it.
+ * time limit), [done] once nothing comes after it, and [seen], the
+ * directory entries the camera walked for it (-1 when it does not say).
  */
-data class CatalogPage(val entries: List<CardEntry>, val next: String?, val done: Boolean)
+data class CatalogPage(val entries: List<CardEntry>, val next: String?, val done: Boolean, val seen: Int = -1) {
+    /**
+     * No photo, though the camera walked entries: a listing the camera may
+     * have cut. Never read as "nothing there".
+     */
+    val suspicious: Boolean get() = entries.isEmpty() && seen > 0
+}
 
 /**
  * A read of the whole catalog in progress: where it is, and every file it
  * listed. Kept across busy answers and pauses for new photos, so the read
- * goes on from its cursor instead of starting over.
+ * goes on from its cursor instead of starting over. [suspicious] once a
+ * page looked cut: that read never marks a photo gone from the card.
  */
 class CatalogScan(val cameraId: String) {
     var cursor: String? = null
     val listed = HashSet<String>()
+    var suspicious = false
 }
 
 /**
@@ -90,16 +99,29 @@ class CatalogScan(val cameraId: String) {
  * read (false: new photos first; it goes on later from the cursor). Returns
  * true once the last page came. A page that does not move the cursor, or
  * more than [maxPages] pages, throws: the sync loop retries after a pause.
+ *
+ * An empty page from a camera that walked entries ([CatalogPage.suspicious],
+ * done or not) stops the read the same way: [log] says so, the scan is
+ * marked suspicious (it will mark nothing gone), and the cursor moves only
+ * to a later bare folder the camera gave.
  */
 fun readCatalogPages(
     fetch: (after: String?) -> CatalogPage,
     scan: CatalogScan,
     onPage: (List<CardEntry>) -> Unit,
     between: () -> Boolean,
+    log: (String) -> Unit = {},
     maxPages: Int = 1000
 ): Boolean {
     repeat(maxPages) {
         val page = fetch(scan.cursor)
+        if (page.suspicious) {
+            scan.suspicious = true
+            val next = page.next
+            if (!page.done && next != null && next != scan.cursor) scan.cursor = next
+            log("Card listing after ${scan.cursor ?: "the start"}: no photo though ${page.seen} entries were walked; read again later")
+            throw CameraHttpException("/catalog page empty with seen=${page.seen}", 503, "suspicious_page")
+        }
         if (page.entries.isNotEmpty()) onPage(page.entries)
         for (e in page.entries) scan.listed.add(CardLedger.rowKey(e.folder, e.name, e.sizeBytes))
         if (page.done) return true
@@ -207,7 +229,7 @@ object CatalogFormat {
             }
         }
         val next = if (j.isNull("next")) null else j.optString("next", "").ifEmpty { null }
-        return CatalogPage(out, next, j.optBoolean("done", false))
+        return CatalogPage(out, next, j.optBoolean("done", false), j.optInt("seen", -1))
     }
 
     /**

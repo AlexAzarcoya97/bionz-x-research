@@ -21,7 +21,8 @@ import java.nio.charset.StandardCharsets
 import java.util.Locale
 import java.util.zip.CRC32
 
-class CameraHttpException(message: String, val httpCode: Int = 0) : IOException(message)
+/** [errorCode]: the camera's {"error":"<code>"}, when its answer had one. */
+class CameraHttpException(message: String, val httpCode: Int = 0, val errorCode: String? = null) : IOException(message)
 
 data class DownloadResult(
     val sizeBytes: Long,

@@ -69,24 +69,57 @@ class CatalogClientTest {
     }
 
     @Test
-    fun aPageCutOnTheCameraTimeLimitMovesTheCursorByAWholeFolder() {
+    fun anEmptyCutPageStopsTheReadWhichGoesOnLaterAndMarksNothingGone() {
         val files = card(3, folder = "100MSDCF").apply { putAll(card(2, folder = "101MSDCF")) }
         FakeCatalogCamera(files, pageLimit = 3).use { cam ->
             cam.cutBefore = "101MSDCF"
             val scan = CatalogScan("a6400test")
-            assertTrue(read(cam, scan))
+            val logs = ArrayList<String>()
+            val client = cam.client()
+            try {
+                readCatalogPages({ client.fetchCatalogPage(it) }, scan, {}, { true }, logs::add)
+                fail("an empty page with entries walked is not \"nothing there\"")
+            } catch (e: CameraHttpException) {
+                assertEquals("tried again later, like busy", 503, e.httpCode)
+            }
+            assertTrue(scan.suspicious)
+            assertEquals(1, logs.size)
+            // The bare folder the camera gave: the read goes on after it.
+            assertEquals("100MSDCF", scan.cursor)
 
-            val pages = cam.requests.filter { it.startsWith("GET /catalog") }
+            assertTrue(read(cam, scan))
             assertEquals(
                 listOf(
                     "GET /catalog?limit=200",
                     "GET /catalog?limit=200&after=100MSDCF/DSC00003.ARW",
-                    // The empty cut page said the bare folder: after everything in it.
                     "GET /catalog?limit=200&after=100MSDCF"
                 ),
-                pages
+                cam.requests.filter { it.startsWith("GET /catalog") }
             )
             assertEquals(5, scan.listed.size)
+            assertTrue("this read marks nothing gone", scan.suspicious)
+        }
+    }
+
+    @Test
+    fun anEmptyLastPageWithEntriesWalkedIsNotAnEmptyCard() {
+        FakeCatalogCamera(card(4), pageLimit = 3).use { cam ->
+            val scan = CatalogScan("a6400test")
+            cam.emptyDone = true
+            try {
+                read(cam, scan)
+                fail("a short done page from a cut listing is not \"all listed\"")
+            } catch (e: CameraHttpException) {
+                assertEquals(503, e.httpCode)
+            }
+            assertTrue(scan.suspicious)
+            assertTrue(scan.listed.isEmpty())
+        }
+        // A card with no photo at all: an empty page with nothing walked.
+        FakeCatalogCamera(LinkedHashMap()).use { cam ->
+            val scan = CatalogScan("a6400test")
+            assertTrue(read(cam, scan))
+            assertFalse(scan.suspicious)
         }
     }
 
