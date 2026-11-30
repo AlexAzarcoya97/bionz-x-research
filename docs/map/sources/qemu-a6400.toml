@@ -872,6 +872,7 @@ records = [
   "E6026",
   "E6027",
   "E6028",
+  "E6029",
   "E0804",
   "E0802",
   "E4020",
@@ -6448,6 +6449,7 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay batch 4 with 4-KiB COW dirty-page rollback (tests/test_avcam_s9r_7bin_tags_batch4.py: av-cam.bin 90d515cf + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko + ScalarInfra/SSM/AudioIp/AedDrv/DfeMgr real firmware initializers 0x63a81cb4/0x63a7d558/0x639e8480/0x6376a67c/0x6378d490, liro.ko Cortex-A9 outer_cache/dma_ops configuration, unmodified .data code-pointer tables 0x644e33c8, 0x644e6370, 0x644f8748, 0x644fb4a0, AAPCS r4..r11 preserved, stub_hits == []) promotes 6 disjoint Shard 9R tags (67 indexed strings across 38 unique consumer functions: DFE, Debug, EDTSA, NotifyStillInfo, SMOD, Warning) from DECOMPILED to SPEC_READY (S9R tags 585 -> 591 SPEC_READY, 21 -> 15 DECOMPILED, overall maturity 95.27840647% -> 95.32653481%)."
 evidence = ["E7048", "E7046", "E7045", "E5012"]
+
 [[entity]]
 id = "qemu.sd-media"
 kind = "tool"
@@ -6476,6 +6478,7 @@ entities = ["qemu.handover"]
 status = "inference"
 text = "One cxd4115-wdt ch0 expiry (cmp 0x7A314, 500 ms) in six -icount runs on the same 3,000-file card, absent from a rerun with the same WiFiSync build and from a control without any mod, is most likely an emulator timing artifact: the kick runs in the tick interrupt, which no user thread can delay, and hwtimer_on 'caught up' lines show the guest arming timers after their expiry in these emulator runs. The cause of the expiry was not observed."
 evidence = ["E2761"]
+
 [[hazard]]
 id = "H03"
 title = "Blaming a mod for a single emulated watchdog reset"
@@ -6489,6 +6492,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v10 (tools/research/avcam_linked_v10_specs.py, docs/avcam-map/linked-v10-{upgrades-1,functions-1,decompiled-functions-1}.jsonl: 0x70000000..0x80000000 uncached MMIO, Dual-Pool 0x644071a8/0x644089e8 + std::locale::_S_initialize_once 0x63aa2cec, breadth-first VT_ITA_NEG1 0x6367439e / VT_ITA_DEREF4 0x63c15e4a & direct callback structs, 64-KiB wide48 extents, all-byte-nonzero 0x20041104 .bss seeding, [first, last) iterator & small-count container modes, 6-deep greedy concolic hill-climber, and LDR/VLDR [PC] + 0x63dc7280 .text boundary guards, stub_hits == []) cold-verifies 474 Slot-5-band (0x63c40000..0x63dc7280) Shard 9R contracts with 0 diffs: 464 DECOMPILED -> SPEC_READY (10,888 / 10,888 insns across 2,172 runs), 3 UNMAPPED -> SPEC_READY (50 / 50 insns across 6 runs), and 7 UNMAPPED -> DECOMPILED (267 insns), advancing S9R spec_ready 39,816 -> 40,283 and overall maturity 95.19819257% -> 95.29766973%."
 evidence = ["E7047", "E7043", "E6019", "E6021"]
+
+[[claims]]
+id = "C6029"
+statement = "FullOrilKuserKoGraphHarnessV20 links all 8 kernel modules in strict dependency order (osal_utm -> osal_uipc -> backup -> utimer -> dmm -> dmac -> dma330 -> liro) with non-overlapping 512-KiB __get_free_pages arenas and k_osal_init(), binds all 11 R_ARM_ABS32 kernel data imports (cpu_online_mask, udif_km_debug, malloc_sizes, cpu_cache, outer_cache, mem_section, udif_devnodes/devices, param_ops_*) to clean RAM descriptors, maps the genuine vmlinux.bin ARM Linux __kuser_helper page at 0xFFFF0FA0..0xFFFF1000 (__kuser_memory_barrier, __kuser_cmpxchg, __kuser_get_tls), and supports out-of-body .text tail-call B/B.W CFGs, upgrading 23 forward- and reverse-order cold-verified DECOMPILED functions (1,326 instructions, 86 conditional-branch sites) in Slot-4 band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-15.jsonl with stub_hits == []."
+status = "verified-model"
+evidence = ["E6029", "E6028"]
+tests = ["tests/test_avcam_s9r_s4_band_depko_kuser_abs32_v20_upgrades.py"]
 
 [[claim]]
 id = "C7949"

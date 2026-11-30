@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 893 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 894 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -950,7 +950,7 @@ Current knowledge:
 
 Related: [QEMU sony-a6400 board](#qemu-board)
 
-## Record index (893 files)
+## Record index (894 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1799,6 +1799,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E6026](../evidence/6026-avcam-9r-s4-band-v17-10bin-dmm-cow-tailcall-and-tls-upgrades.md) | 2026-11-30 | Shard 9R Slot-4 VA-Band (`0x63aa0000..0x63c40000`) v17 10-Input `vmlinux.bin` + `DmmConfig.bin` Copy-On-Write VM, Tail-Call / `CMP`-Bounded `TBB`/`TBH` CFG Decoder, ARM ELF TLS `DTV`, and Stack-Argument Probing (`131` `DECOMPILED -> SPEC_READY` Upgrades) |  |  |
 | [E6027](../evidence/6027-avcam-9r-s4-band-v18-subsys-perslotvt-wide64k-and-backup-upgrades.md) | 2026-11-30 | Shard 9R Slot-4 VA-Band (`0x63aa0000..0x63c40000`) v18 8-Subsystem Boot (`CamCore`/`ScalarInfra`/`SSM`/`AudioIp`), Per-Slot Field-Backed `.text` Vtable (`VT_PER_SLOT`), `64-KiB` Wide Extents & `backup.ko` Dual-State Replay (`38` `DECOMPILED -> SPEC_READY` Upgrades) |  |  |
 | [E6028](../evidence/6028-avcam-9r-s4-band-v19-209-oril-exif-ifd-and-nzgraph-upgrades.md) | 2026-11-30 | Shard 9R Slot-4 VA-Band (`0x63aa0000..0x63c40000`) v19 `209 / 209` Complete ORIL Closure, Dynamic EXIF/MakerNote IFD Streams (`0x6442ec6b` Mode Gate), & 3-Level All-Byte-Nonzero Object Graph (`25` `DECOMPILED -> SPEC_READY` Upgrades) |  |  |
+| [E6029](../evidence/6029-avcam-9r-s4-band-v20-depko-kuser-abs32-and-tailcall-upgrades.md) | 2026-11-30 | Shard `9R` Slot-4 Band (`0x63aa0000..0x63c40000`) `v20` Dependency-Ordered `.ko` Linkage, `vmlinux.bin` `__kuser_helper`, Clean `R_ARM_ABS32` Kernel Data Globals, and `.text` Tail-Call CFG Upgrades (`23` `DECOMPILED -> SPEC_READY`) |  |  |
 | [E7000](../evidence/7000-avcam-leaf-function-contracts-batch-3.md) | 2026-11-29 | Complete local contracts of 119 more av-cam leaf functions in shard 9R (batch 3) |  |  |
 | [E7001](../evidence/7001-avcam-call-dag-function-contracts-batch-1.md) | 2026-11-29 | Bottom-up Thumb-2 call-DAG contract verifier and pilot batch of 300 shard-9R functions |  |  |
 | [E7002](../evidence/7002-avcam-9r-f3c3-f50abc-mmio-and-powerstatus-replays.md) | 2026-11-29 | Shard 9R MMIO pages `0xf3c30000` and `0xf50a0000..0xf50c0000` and `PowerStatus` (`0x410a`) Unicorn replays |  |  |

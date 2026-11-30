@@ -35345,6 +35345,9 @@
     "6028-avcam-9r-s4-band-v19-209-oril-exif-ifd-and-nzgraph-upgrades.md": [
       "qemu-a6400"
     ],
+    "6029-avcam-9r-s4-band-v20-depko-kuser-abs32-and-tailcall-upgrades.md": [
+      "qemu-a6400"
+    ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
       "qemu-a6400"
     ],
