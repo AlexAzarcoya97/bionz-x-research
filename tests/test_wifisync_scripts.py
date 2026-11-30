@@ -103,6 +103,39 @@ class WifiSyncScriptTest(unittest.TestCase):
 
 
 
+class WifiSyncAdapterListingTest(unittest.TestCase):
+    """Card listings: on the thread's stack, stoppable, bounded, used whole
+    or not at all (poc/wifisync-final-2 runs them under its host shim)."""
+
+    def test_listing_walk(self) -> None:
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        self.assertNotIn("find_buf", text)
+        walk = text[text.index("static int fsys_walk("):]
+        walk = walk[:walk.index("\n}\n")]
+        self.assertIn("uint8_t fb[2112]", walk)
+        self.assertIn("platform_should_stop(0)", walk)
+        self.assertIn("return WS_WALK_ABANDONED;", walk)
+        disc = text[text.index("static int discover_dcim_dir("):]
+        disc = disc[:disc.index("\n}\n")]
+        # The result is applied only after both walks completed.
+        self.assertLess(disc.rindex("if (rc == WS_WALK_ABANDONED) return rc;"),
+                        disc.index("ws_memcpy(c->dcim_dir, dir"))
+        self.assertEqual(text.count("platform_now() + WS_LIST_BUDGET_MS"), 2)
+
+
+class WifiSyncAdapterConfigTest(unittest.TestCase):
+    def test_cfg_reread_keeps_folder_mode(self) -> None:
+        # ws_cfg() re-reads the cfg on the menu thread while the worker reads
+        # custom_folder: load_config() must not touch it, only ON stores it.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        load = text[text.index("static int load_config(ws_config *c) {"):]
+        load = load[:load.index("\n}\n")]
+        self.assertNotIn("custom_folder", load)
+        self.assertIn("WS_STATE->custom_folder = (uint32_t)load_config(&cfg);", text)
+        cfg = text[text.index("void ws_cfg(int reason)"):]
+        self.assertIn("(void)load_config(&cfg);", cfg[:cfg.index("\n}\n")])
+
+
 class WifiSyncApCfgTest(unittest.TestCase):
     def test_ap_cfg_replaced_whole(self) -> None:
         text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
