@@ -51,7 +51,7 @@ whether it is currently safe to hand the checkout to another machine.
 | `artifacts/.host-state/` | **no** | per-host pids, sockets, run logs, host config (`.stignore`) |
 | `venv/`, `.venv*/` | **no** | OS/arch-specific; rebuild with `scripts/bootstrap` |
 | `__pycache__/`, `.pytest_cache/` | **no** | caches |
-| `.mcp.json` | **no** | host-specific MCP bridge; see section 5 |
+| `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json` | **no** | generated per host by `tools.research.mcp_config`; see section 5 |
 | `emulators/qemu-a6400/inputs.local.json` | **no** | absolute capture path per device |
 | `~/.qemu-a6700-build`, `~/ghidra-projects` | **no** (own folder) | see section 4 |
 
@@ -124,9 +124,36 @@ python -m tools.research.ghidra_mcp stop   --port 8089
 ```
 
 The pid and log files live in `artifacts/.host-state/<platform>/`, so a hand-off never
-carries a stale pid. The MCP client config `.mcp.json` is host-specific and ignored by
-Git and Syncthing: keep the macOS bridge config on the Mac and the `wsl.exe` config
-(from `.mcp.json.example`) on Windows.
+carries a stale pid.
+
+### MCP client config is generated, not synced
+
+The MCP launch command is host-specific (native bridge on macOS, `wsl.exe` on Windows,
+`python3` in WSL/Linux), so the per-harness config files cannot be a synced
+byte-identical copy. The recipe lives in Git and a generator writes the right file for
+the current host:
+
+```bash
+python -m tools.research.mcp_config show            # resolved mcpServers JSON
+python -m tools.research.mcp_config show --format codex
+python -m tools.research.mcp_config write            # .mcp.json, .cursor/, .vscode/
+```
+
+`scripts/bootstrap` runs `write` after provisioning. `write` produces all three
+harness files:
+
+| Harness | File | Top-level key |
+| --- | --- | --- |
+| Claude Code / Copilot workspace | `.mcp.json` | `mcpServers` |
+| Cursor | `.cursor/mcp.json` | `mcpServers` |
+| VS Code Copilot | `.vscode/mcp.json` | `servers` |
+
+Codex (`~/.codex/config.toml`) and other harnesses read the same server table:
+`python -m tools.research.mcp_config show --format codex` prints a ready-to-paste TOML
+snippet. macOS serves `ghidra` through the local HTTP bridge; Windows/WSL expose the
+pinned `pyghidra`/`ghidra`/`reverify` workspace servers. The generated files are ignored
+by Git and Syncthing — regenerate them per device with `scripts/bootstrap`, do not copy
+the absolute Mac/Windows paths across.
 
 ## 6. Hand-off checklist
 
