@@ -11,7 +11,10 @@
 artifacts/.host-state/
 
 // Host-specific local configuration, regenerated per device by scripts/bootstrap
+// (MCP client config comes from tools.research.mcp_config)
 .mcp.json
+.cursor/
+.vscode/mcp.json
 emulators/qemu-a6400/inputs.local.json
 emulators/qemu-a6400/zve10-menu.inputs.local.json
 .secrets/

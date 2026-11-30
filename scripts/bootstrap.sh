@@ -23,12 +23,11 @@ PY="$REPO_ROOT/venv/bin/python"
 echo "venv    installing requirements-tools.txt"
 "$PY" -m pip install -r "$REPO_ROOT/requirements-tools.txt"
 
-echo "host    pinning paths to artifacts/.host-state/hostconfig.json"
+echo "host    pinning paths to artifacts/.host-state/<platform>/hostconfig.json"
 "$PY" -m tools.research.a6700_env --write-config
 
-if [ ! -f "$REPO_ROOT/.mcp.json" ]; then
-    echo "note    no .mcp.json: copy .mcp.json.example or create the Ghidra MCP bridge config"
-fi
+echo "host    writing MCP client config (.mcp.json, .cursor/, .vscode/)"
+"$PY" -m tools.research.mcp_config write
 
 echo
 "$PY" -m tools.research.a6700_env || true

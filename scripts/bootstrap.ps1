@@ -20,12 +20,11 @@ $VenvPy = Join-Path $RepoRoot "venv\Scripts\python.exe"
 Write-Host "venv    installing requirements-tools.txt"
 & $VenvPy -m pip install -r (Join-Path $RepoRoot "requirements-tools.txt")
 
-Write-Host "host    pinning paths to artifacts\.host-state\hostconfig.json"
+Write-Host "host    pinning paths to artifacts\.host-state\<platform>\hostconfig.json"
 & $VenvPy -m tools.research.a6700_env --write-config
 
-if (-not (Test-Path (Join-Path $RepoRoot ".mcp.json"))) {
-    Write-Host "note    no .mcp.json: copy .mcp.json.example or create the Ghidra MCP bridge config"
-}
+Write-Host "host    writing MCP client config (.mcp.json, .cursor\, .vscode\)"
+& $VenvPy -m tools.research.mcp_config write
 
 Write-Host ""
 & $VenvPy -m tools.research.a6700_env

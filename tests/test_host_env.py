@@ -23,6 +23,7 @@ from project_paths import (
 from tools.research.a6700_env import build_checks, overall
 from tools.research.ghidra_mcp import build_command, classpath, resolve_project
 from tools.research.host_check import port_is_free, sync_safe, write_config
+from tools.research.mcp_config import codex_toml, servers_for, write_configs
 
 
 class HostPlatformTests(unittest.TestCase):
@@ -129,6 +130,39 @@ class GhidraMcpTests(unittest.TestCase):
         config = {"ghidra_projects": "/somewhere/ghidra-projects"}
         self.assertEqual(resolve_project(config, ""),
                          Path("/somewhere/ghidra-projects/a6700-headless.gpr"))
+
+
+class McpConfigTests(unittest.TestCase):
+    def test_macos_serves_ghidra_through_the_http_bridge(self):
+        servers = servers_for("macos", bridge="/opt/bin/bridge")
+        self.assertEqual(list(servers), ["ghidra"])
+        self.assertEqual(servers["ghidra"]["command"], "/opt/bin/bridge")
+        self.assertIn("GHIDRA_MCP_URL", servers["ghidra"]["env"])
+
+    def test_windows_exposes_the_workspace_servers_via_wsl(self):
+        servers = servers_for("windows", distro="REA-Ubuntu-24.04")
+        self.assertEqual(set(servers), {"pyghidra", "ghidra", "reverify"})
+        for server in servers.values():
+            self.assertIn("wsl.exe", server["command"])
+            self.assertIn("tools.research.mcp_workspace", server["args"])
+
+    def test_write_configs_emits_each_harness_with_its_own_key(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            written = write_configs(root, platform="macos", bridge="/opt/bin/bridge")
+            self.assertEqual(len(written), 3)
+            claude = json.loads((root / ".mcp.json").read_text(encoding="utf-8"))
+            cursor = json.loads((root / ".cursor" / "mcp.json").read_text(encoding="utf-8"))
+            vscode = json.loads((root / ".vscode" / "mcp.json").read_text(encoding="utf-8"))
+            self.assertIn("mcpServers", claude)
+            self.assertIn("mcpServers", cursor)
+            self.assertIn("servers", vscode)
+            self.assertNotIn("mcpServers", vscode)
+
+    def test_codex_toml_renders_the_server_table(self):
+        rendered = codex_toml(servers_for("windows", distro="REA-Ubuntu-24.04"))
+        self.assertIn("[mcp_servers.ghidra]", rendered)
+        self.assertIn("tools.research.mcp_workspace", rendered)
 
 
 class A6700ReadinessTests(unittest.TestCase):
