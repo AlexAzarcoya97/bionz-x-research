@@ -3301,6 +3301,7 @@
         "C6021",
         "C7944",
         "C3105",
+        "C6022",
         "C7945",
         "C4022",
         "C4023"
@@ -24970,6 +24971,13 @@
         "id": "C7943",
         "file": "6018-avcam-9r-s4-band-dual-pool-and-kmod-bss-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6022",
+        "file": "6018-avcam-9r-s4-band-dual-pool-and-kmod-bss-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6019": [
@@ -25003,6 +25011,22 @@
         "kind": "claim",
         "id": "C6021",
         "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6022",
+        "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6022": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6022",
+        "file": "6022-avcam-9r-s4-band-v13-locale-classic-rw-rollback-and-retneg1-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -25956,6 +25980,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7943",
+        "file": "7042-avcam-linked-scale-engine-v8-subobject-lanes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6022",
         "file": "7042-avcam-linked-scale-engine-v8-subobject-lanes.md",
         "status": "verified-offline"
       }
@@ -32395,6 +32426,9 @@
       "qemu-a6400"
     ],
     "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md": [
+      "qemu-a6400"
+    ],
+    "6022-avcam-9r-s4-band-v13-locale-classic-rw-rollback-and-retneg1-upgrades.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [

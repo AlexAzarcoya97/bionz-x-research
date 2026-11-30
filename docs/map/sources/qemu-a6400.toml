@@ -162,8 +162,6 @@ records = [
   "E1852",
   "E1851",
   "E1855",
-  "E1857",
-  "E1856",
   "E1860",
   "E1859",
   "E1858",
@@ -281,7 +279,6 @@ records = [
   "E1916",
   "E1917",
   "E1918",
-  "E1905",
   "E1919",
   "E1963",
   "E1964",
@@ -830,7 +827,6 @@ records = [
   "E2376",
   "E1974",
   "E2865",
-  "E3101",
   "E3010",
   "E3102",
   "E3011",
@@ -839,11 +835,6 @@ records = [
   "E4011",
   "E3015",
   "E4012",
-  "E7036",
-  "E7037",
-  "E7038",
-  "E7039",
-  "E7040",
   "E6012",
   "E6013",
   "E6014",
@@ -854,6 +845,7 @@ records = [
   "E6019",
   "E6020",
   "E6021",
+  "E6022",
   "E0804",
   "E0802",
   "E4020",
@@ -6267,6 +6259,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "6-binary LinkedHarnessV4 + LinkedHarnessV7 execution (av-cam.bin 90d515cf... + osal_uipc.ko + osal_utm.ko + liro.ko + backup.ko + dmm.ko, stub_hits == [], unhandled_ext_hits == [], 0 code-skipping hooks) promotes all 139 remaining DECOMPILED Shard 1B functions to SPEC_READY (79 -> 218 / 218 = 100.00% SPEC_READY, including hookless osal_uipc.ko message-enqueue workers 0x636ce248 SDF::TaskMain and 0x63745dfc VEF::Subsystem::TaskMain, pre-prologue 0x6373fb9c +0xf0 virtual dispatch via 0x644f8a28, SDF session teardown 0x638d4818 with 0xffff handle sentinels at SDF + 0x6690, and ratio evaluator 0x63acd294), completing 100.00% of S1B_liro_ipc_commands.json (285/285 commands, 11/11 tags, 218/218 functions)."
 evidence = ["E3105", "E3104", "E3103", "E3101"]
+
+[[claim]]
+id = "C6022"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV13 executes genuine std::locale::_S_initialize_once (0x63aa2cec -> [0x643a8da4] = 0x643a908c with 14 RTTI facets), tracks page-level dirty writes across av-cam.bin .data/.bss (0x63dd6000..0x64a00000) and .ko/low-RAM (0x00100000..0x0093ffff), wires task_struct->stack (+0x08 -> 0x0021e000) for osal_valloc_msg_wait (0x001037b8), separates fast UcError faults from step-cap timeouts with osal_lock (0x00100240) spin short-circuiting, and adds 8-KiB zero_structs, 4x 8-KiB Itanium RTTI vtables (BX/RET0/RET1/NEG1 0x6367439f), and 3-level ops tables (0x14000..0x44000 & lvl1..lvl2), closing 13 uncredited UNMAPPED Shard 9R functions (6 SPEC_READY + 7 DECOMPILED; unmapped: 1,465 -> 1,452) and upgrading 156 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s4-band-functions-4.jsonl (decompiled: 15,360 -> 15,211, spec_ready: 39,816 -> 39,978, 6,421 SPEC_READY instructions, stub_hits == [])."
+evidence = ["E6022", "E6021", "E6018", "E7042"]
 
 [[claim]]
 id = "C7945"
