@@ -1293,7 +1293,8 @@
         "C51",
         "C76",
         "C265",
-        "C269"
+        "C269",
+        "C5011"
       ],
       "inactive_claims": []
     },
@@ -1417,7 +1418,8 @@
         "C5010",
         "C5009",
         "C493",
-        "C494"
+        "C494",
+        "C5011"
       ],
       "inactive_claims": []
     },
@@ -15604,6 +15606,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5011",
+        "file": "1869-avcam-proxy-geometry-report.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C131",
@@ -23012,6 +23021,13 @@
     ],
     "E2713": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5011",
+        "file": "2713-avcam-s9r-nof-rsw-gate-and-dfm-avio-functions.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C1213",
@@ -23066,6 +23082,13 @@
       }
     ],
     "E2721": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5011",
+        "file": "2721-avcam-decoder-state-and-channel-unset-tags.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -24068,6 +24091,15 @@
         "kind": "claim",
         "id": "C5010",
         "file": "5010-avcam-s2c-cmp-and-154-real-functions-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5011": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5011",
+        "file": "5011-avcam-9r-s3-band-tags-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -31627,6 +31659,9 @@
       "imaging-pipeline"
     ],
     "5010-avcam-s2c-cmp-and-154-real-functions-closure.md": [
+      "imaging-pipeline"
+    ],
+    "5011-avcam-9r-s3-band-tags-closure.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
