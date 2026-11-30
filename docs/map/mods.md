@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu.
 - **Evidence span:** see record index; last reviewed 2026-11-27.
-- **Deep review:** 0 of 23 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 24 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -127,6 +127,20 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
+### <a id="mod-bitrate-boost"></a>Bitrate Boost
+
+`mod.bitrate-boost` | module
+
+RAM-only SMOD v2 + SMNU mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that patches Sony's XAVC S start-parameter table config_start_param_avc (av-cam VA 0x63E24648, stride 0x64, 148 rows): HD 24-60p 50 to 100 Mbps at level 5.1, 4K 24-30p stock or 150/200/240 Mbps, HD slices 4 or 8, GOP stock, short (N halved to a multiple of M) or short without B-frames.
+
+Aliases: `BitrateBoost.mod`, `bitrate_boost`, `config_start_param_avc`
+
+Current knowledge:
+
+- **C25** `OFFLINE` BitrateBoost.mod (4,288 B, e3fdd250...) for the ILCE-6400 2.00 public-updater build (8.2.5.7, av-cam 90d515cf...) patches config_start_param_avc (VA 0x63E24648) rows 10-14 (HD 50 to 100 Mbps, level 5.1), 0/1/4 (4K 150/200/240 Mbps) and the M/N/Nd words of all eight rows (GOP Stock, Short with N halved to a multiple of M, Short without B-frames). In Unicorn on the retail image, Sony's unmodified lookup (0x639C8AF8), start-parameter packing and open-complete code carry the expected target/peak/CPB, level and M/N/Nd for all 48 option combinations; OFF restores the image byte for byte; a wrong build header, a foreign word or a wrong-address build writes nothing. In the E0786 emulator with the nfc-rfdet-idle option, Mod Loader v2 loaded the mod and it was switched from the real Mods menu; Sony's encoder start message read live carried M/N/Nd 3/15/30 (Short) or 1/15/30 (Short no-B), level 51 and 97.0/99.999/104 Mbit for HD 59.94p (stock 3/30/60, level 42, 50.0/59.998/64), and the clip closed. The encoder is a stub. The QoS update can cap the target at the trace bitrate (0x639CA06C) only after a SET_QOS_PARAM message, which did not occur in the emulated recordings. No physical camera and no measured bitrate. ([README](../evidence/external-bitrate-boost-retail-200/README.md))
+
+Related: [Mod Loader v2](#mod-loader-v2)
+
 ### <a id="mod-focus-bracket-a7c"></a>FocusBracket.mod (ILCE-7C)
 
 `mod.focus-bracket-a7c` | module
@@ -141,7 +155,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (30 files)
+## Record index (31 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -164,6 +178,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9104](../evidence/9104-a6100-photonbin-6mp-port.md) | 2026-11-24 | Porting `PhotonBin 6MP` to `ILCE-6100` (FW `1.00`) and Hardware Verification |  |  |
 | [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) | 2026-11-26 | Sony ILCE-7C (a7C) QEMU board, hostwin transfers, and Mod Loader v2 port |  |  |
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
+| [README.md](../evidence/external-bitrate-boost-retail-200/README.md) | 2026-11-29 | External receipt: Bitrate Boost on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-open-gate-retail-200/README.md) | 2026-11-28 | External receipt: Open Gate 3:2 on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-wifisync-retail-200/README.md) | 2026-11-29 | External receipt: WiFiSync build-specific values on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-zve10-menu/README.md) | 2026-11-21 | External ZV-E10 QEMU adapted-menu receipt |  | \| Input \| UART commands injected native function events. Vertical wire labels required correction; after-draw state was awaited after consumption. This is not physical button/ADC/FRONT emulation. \| / This comparison does not supersede the upstream a6400 results in |

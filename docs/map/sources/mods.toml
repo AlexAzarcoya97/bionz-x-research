@@ -25,6 +25,7 @@ records = [
   "mods/*",
   "external-zve10-menu/*",
   "external-open-gate-retail-200/*",
+  "external-bitrate-boost-retail-200/*",
   "external-wifisync-retail-200/*",
 ]
 
@@ -77,6 +78,14 @@ name = "OpenGate32 / OpenGateSensor"
 aliases = ["OpenGate32.mod", "OpenGateSensor.mod", "open_gate_32", "open_gate_sensor"]
 related = ["mod.loader-v2"]
 summary = "RAM-only 3-tier SMOD v2 + SMNU nested-submenu mods (5.1K True 4K 5064x3376/4140x2760 default, 6K Reg01 Full 6000x4000 + reg 0x0001=0x40 + S-Ele crash guard, and Full-FOV 2K Mode 10 1996x1332) synchronizing ExlHelper, DMM, VPI, ZIMA DVENC, and libmpr.so EncOpen (.text + .rodata) for 3240x2160, 1620x1080, or Anamorphic recording on ILCE-6400 and ILCE-6400A."
+
+[[entity]]
+id = "mod.bitrate-boost"
+kind = "module"
+name = "Bitrate Boost"
+aliases = ["BitrateBoost.mod", "bitrate_boost", "config_start_param_avc"]
+related = ["mod.loader-v2"]
+summary = "RAM-only SMOD v2 + SMNU mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that patches Sony's XAVC S start-parameter table config_start_param_avc (av-cam VA 0x63E24648, stride 0x64, 148 rows): HD 24-60p 50 to 100 Mbps at level 5.1, 4K 24-30p stock or 150/200/240 Mbps, HD slices 4 or 8, GOP stock, short (N halved to a multiple of M) or short without B-frames."
 
 [[claim]]
 id = "C01"
@@ -263,3 +272,10 @@ entities = ["mod.wifisync"]
 status = "verified-offline"
 text = "An ilce_6400_8257 target builds WiFiSync for the public-updater ILCE-6400 2.00 build (8.2.5.7): the libmpr.so/libInfraFsys.so size and first-4-KiB FNV pins and the ConPutWriteStill hook (libmpr.so +0x008791A4, same 12 original bytes) were re-read from the updater, and the six Fsys entry offsets and identity bytes equal the 8.2.6.0 pins. The default package is byte-identical before and after the change; the 8257 package passes the Unicorn packaging checks against the retail libmpr.so. Built offline, not run on a camera."
 evidence = ["doc:external-wifisync-retail-200/README.md"]
+
+[[claim]]
+id = "C25"
+entities = ["mod.bitrate-boost"]
+status = "verified-offline"
+text = "BitrateBoost.mod (4,288 B, e3fdd250...) for the ILCE-6400 2.00 public-updater build (8.2.5.7, av-cam 90d515cf...) patches config_start_param_avc (VA 0x63E24648) rows 10-14 (HD 50 to 100 Mbps, level 5.1), 0/1/4 (4K 150/200/240 Mbps) and the M/N/Nd words of all eight rows (GOP Stock, Short with N halved to a multiple of M, Short without B-frames). In Unicorn on the retail image, Sony's unmodified lookup (0x639C8AF8), start-parameter packing and open-complete code carry the expected target/peak/CPB, level and M/N/Nd for all 48 option combinations; OFF restores the image byte for byte; a wrong build header, a foreign word or a wrong-address build writes nothing. In the E0786 emulator with the nfc-rfdet-idle option, Mod Loader v2 loaded the mod and it was switched from the real Mods menu; Sony's encoder start message read live carried M/N/Nd 3/15/30 (Short) or 1/15/30 (Short no-B), level 51 and 97.0/99.999/104 Mbit for HD 59.94p (stock 3/30/60, level 42, 50.0/59.998/64), and the clip closed. The encoder is a stub. The QoS update can cap the target at the trace bitrate (0x639CA06C) only after a SET_QOS_PARAM message, which did not occur in the emulated recordings. No physical camera and no measured bitrate."
+evidence = ["doc:external-bitrate-boost-retail-200/README.md"]
