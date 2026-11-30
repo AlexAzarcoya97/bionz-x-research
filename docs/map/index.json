@@ -807,7 +807,8 @@
         "C434",
         "C435",
         "C436",
-        "C5004"
+        "C5004",
+        "C2383"
       ],
       "inactive_claims": []
     },
@@ -3165,7 +3166,8 @@
         "C609",
         "C610",
         "C611",
-        "C612"
+        "C612",
+        "C613"
       ],
       "inactive_claims": [
         "R06",
@@ -22739,6 +22741,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2383": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2383",
+        "file": "2383-avcam-color-grid-and-matrix-copy.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C613",
+        "file": "2383-avcam-color-grid-and-matrix-copy.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30481,6 +30499,10 @@
       "qemu-a6400"
     ],
     "2382-avcam-extinfo-exposure-threshold-lookup.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2383-avcam-color-grid-and-matrix-copy.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 4326,
+    "unmapped": 4324,
     "located": 141,
     "decompiled": 17832,
-    "spec_ready": 34483,
+    "spec_ready": 34485,
     "entry_points": []
   },
   "notes": [
@@ -5751,6 +5751,7 @@
     "E2378 and E2380: Index start 0x639752a2 (executed entry 0x6397529c) earns DECOMPILED. With modeled services stopped before dispatch, both extracts returned in 100 quiet cases and reached the diagnostic boundary in 50.",
     "E2380: Index start 0x63979be0 advances from UNMAPPED to DECOMPILED for the YC noise-reduction decision. Strict replay verifies 104 quiet returns and 56 diagnostic boundaries per extract.",
     "E2381: S9R exposure-factor helper 0x63b9bd88 advances from DECOMPILED to SPEC_READY for its local two-row coefficient calculation, with 94,074 complete returns per stock extraction.",
-    "E2382: The S9R ExtInfo lookup at 0x63b9bd48 advances from DECOMPILED to SPEC_READY. Stock replay verifies 41 inclusive thresholds and the mode-two override across 744 complete returns on each extraction."
+    "E2382: The S9R ExtInfo lookup at 0x63b9bd48 advances from DECOMPILED to SPEC_READY. Stock replay verifies 41 inclusive thresholds and the mode-two override across 744 complete returns on each extraction.",
+    "E2383: Two S9R entries advance from UNMAPPED to SPEC_READY. Color-grid publisher 0x63d91ffc completes 2,048 returns and matrix copy 0x63d9209a (entry 0x63d92094) completes 608 returns per stock extraction."
   ]
 }

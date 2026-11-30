@@ -435,6 +435,7 @@ records = [
   "E2380",
   "E2381",
   "E2382",
+  "E2383",
 ]
 
 [[entity]]
@@ -3496,3 +3497,10 @@ entities = ["img.exposure-arithmetic"]
 status = "verified-offline"
 text = "The ExtInfo lookup selects among 41 inclusive threshold rows and changes the result from 180 to 170 for keys 4496 through 4559 when the mode word equals two. Each stock extraction reproduced 744 returns."
 evidence = ["E2382"]
+
+[[claim]]
+id = "C2383"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock color-grid publisher verifies a 78-byte optional payload and three dimension pairs across all preset bytes. The matrix helper copies nine words in forward order, including every aligned overlap in 608 cases per extraction."
+evidence = ["E2383"]
