@@ -49,8 +49,8 @@
       {
         "tag": "Astra",
         "strings": 43,
-        "state": "LOCATED",
-        "notes": "SyncGetPrcFlow/Astra 640x480 cap (E9105)",
+        "state": "SPEC_READY",
+        "notes": "SyncGetPrcFlow/Astra 640x480 cap (E9105) E5007 censuses all 43 [Astra] strings across 25 functions (0x638d21f0, 0x638d23dc, 0x638d3fec, 0x63b080f0, 0x63b082d0, 0x63b087d8, 0x63b1093c, 0x63b10a26, 0x63b11694, 0x63b11e1e, 0x63b14158, 0x63b1d8a0, 0x63b1da5a, 0x63b1dc36, 0x63b1dd80, 0x63b1e3ac, 0x63b1e5f4, 0x63b1e840, 0x63b1e928, 0x63b1e9c8, 0x63b1eab0, 0x63b1eb90, 0x63b1eee6, 0x63b1f122, 0x63b1f678) and replays every function end-to-end in the 7-binary linked VM (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []), including 0x63db2386 callback-table initialization and all 6 tbb selector/error cases (r1 = 0..5) of 0x638d3fec -> 0x63d36218 -> 0x63b371bc -> 0x63db22f0 against :uc physical buffers at 0x14200000.",
         "auto": {
           "domain": "2C"
         }
@@ -76,8 +76,8 @@
       {
         "tag": "CMP",
         "strings": 25,
-        "state": "LOCATED",
-        "notes": "One of 25 indexed formats. The original SuperStableMovie initialization completion report reads u8 at r4+0x68 and forwards it as SaAcquiredId in r1. Original BL 0x63A8AE6A uses format 0x63F63A91. Replay ends before logger. The upstream producer and other formats remain open. E1823.",
+        "state": "DECOMPILED",
+        "notes": "CMP LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: all 25 indexed [SFRA/SFRS][CMP] formats have a verified static consumer (28 LDR+ADD sites in 13 functions). Consumers: SET_PATH_CMP helper 0x63A902F8; ScalarInfraAsyncMain pump 0x63A90C38 (10 formats: 0x63F7798C@0x63A90D80, 0x63F779FB@0x63A90E4E, 0x63F77A40@0x63A90EC6, 0x63F77A84@0x63A90EEA, 0x63F77AC9@0x63A90F12, 0x63F77B09@0x63A90F3A, 0x63F77B43@0x63A90F86, 0x63F77B81@0x63A90FAA, 0x63F77BC8@0x63A90FD6); close helpers 0x63A912B0/0x63A91CA8/0x63A92BFC (shared 0x63F77C24@0x63A912C6/0x63A91CE2/0x63A92C82) and 0x63A921C0 (0x63F783F0@0x63A92200); SA close 0x63A93E88/0x63A94098 (0x63F78B44@0x63A93EC6/0x63A940D8); EffectMovieRec init/teardown 0x63A97BBC/0x63A97EFC (0x63F7A2B7@0x63A97EC2, 0x63F7A2EE@0x63A97F50, 0x63F7A370@0x63A97F8A, 0x63F7A3F2@0x63A98062); MotionShotVideo finaliser 0x63A986E6 (0x63F7A5D0@0x63A98742, 0x63F7A601@0x63A98754, 0x63F7A67F@0x63A9879E, 0x63F7A714@0x63A987EC, 0x63F7A746@0x63A98802, 0x63F7A778@0x63A98856); SuperStableMovie init/finaliser 0x63A99812/0x63A99ED6 (0x63F7AF5C@0x63A99DE6, 0x63F7B170@0x63A9A1F0); plus 0x63F7780C@0x63A90312. Each site was re-decoded from raw bytes; the pool word and ADD-PC sum reproduce the string VA. E3008.",
         "auto": {
           "domain": "2C"
         }
@@ -85,8 +85,8 @@
       {
         "tag": "CMR",
         "strings": 22,
-        "state": "LOCATED",
-        "notes": "Three of 22 indexed formats. Original PI1, PI2 and RTG reporting slices compare independent sampled and saved words, update the saved word on change and forward the original sample-minus-current difference shifted right one. Exact formats and operands verified offline, without timing-source or motor behavior. E1819.",
+        "state": "SPEC_READY",
+        "notes": "Three of 22 indexed formats. Original PI1, PI2 and RTG reporting slices compare independent sampled and saved words, update the saved word on change and forward the original sample-minus-current difference shifted right one. Exact formats and operands verified offline, without timing-source or motor behavior. E1819. E5007 censuses all 22 [CMR] strings across 6 functions (0x63846814, 0x638469e6, 0x63846c52, 0x63846efa, 0x6384706c, 0x6384b4d4) and replays all 6 functions end-to-end in the 7-binary linked VM (stub_hits == []) with original UIPC log delivery.",
         "auto": {
           "domain": "2C"
         }
@@ -94,8 +94,8 @@
       {
         "tag": "FACE",
         "strings": 72,
-        "state": "LOCATED",
-        "notes": "Two original function prologues reach the respective start and stop reports with their exact formats. Registration and classification remain open. E1813.",
+        "state": "SPEC_READY",
+        "notes": "Two original function prologues reach the respective start and stop reports with their exact formats. Registration and classification remain open. E1813. E5007 censuses all 72 [FACE] strings across 26 functions (0x635ed550, 0x635ed644, 0x637650cc..0x637670a8 including 0x637659a4) and replays all 26 functions end-to-end in the 7-binary linked VM (stub_hits == []) with original [TRK] / osal_uipc.ko delivery.",
         "auto": {
           "domain": "2C"
         }
@@ -175,8 +175,8 @@
       {
         "tag": "STAPLE",
         "strings": 9,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Staple tracking-unit MMU and SA setup errors (\"[TRK]: [STAPLE] ...\"), printed through the [TRK] log helper 0x63763eb4 (r0 level 3, r1 format); all 9 formats located (Phase 0: 4). In comp_cbfunc 0x637749d0, when 0x637748c8 returns 0, LDR/ADD at 0x637749dc/0x637749e0 resolve r1 to 0x63ef01e8 (\"<comp_cbfunc> osal_handle == NULL\") for the tail B.W 0x63763eb4 at 0x637749e6 (after POP.W {r4,r5,r6,lr} at 0x637749e2; r0 = 3 from ADDS r0,#3 at 0x637749de with r0 = 0). In 0x63774bbe: \"CAM_MODE_CLOSE\" (0x63ef02f6) LDR/ADD 0x63774bfc/0x63774c02, BL at 0x63774c04 with r0 = 3, when BL 0x6376a10c at 0x63774bf6 returns 0; \"STATE ERROR : %d\" (0x63ef0315) LDR/ADD 0x63774c18/0x63774c1e, BL at 0x63774c20, with r2 = the nonzero result of BL 0x6376a3cc (r0 = 0x20) at 0x63774c10; \"GetHundleMMU Input error\" LDR/ADD 0x637758a4/0x637758a8, BL 0x637758aa, when the halfword loaded at 0x63775a88 is zero; \"mmu make param error %x\" 0x63775900/0x63775906, BL 0x63775908, with r2 = the nonzero word [sp+0x114] after BL 0x63d7eadc at 0x637758f4; \"SetMmu - MMU_HANDLE CloseError\" 0x63775a06/0x63775a0a when BL 0x63940ad0 at 0x637759fe returns nonzero, and \"OpenError\" 0x63775a0e/0x63775a12, both printed by the BL at 0x63775a14; \"ddl_saCalcStart(): %d\" 0x63775a42/0x63775a48, BL 0x63775a4a, when BL 0x63d7d880 at 0x63775a1a returns nonzero, followed by \"SA activation error:%d\" 0x63775a66/0x63775a6c, BL 0x63775a6e, with the result of BL 0x63940720 (r1 2, r2 6) at 0x63775a54. Not established: the MMU and SA call contracts, and the relation to the Staple tag. Static Thumb-2 xref in av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. Function 0x637749d0: LDR at 0x637749dc reads literal 0x0077b804 from 0x63774a0c; ADD PC at 0x637749e0 forms 0x63ef01e8 in r1 for the TRK/STAPLE comp_cbfunc NULL OSAL handle format on the zero-return path after BL 0x637749d4. B.W at 0x637749e6 forwards the format to #0x63763eb4. One format located. 9 [TRK]: [STAPLE] strings across 0x637749d0, 0x63774bbe. (E1842)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.9 at base 0x635c6000. Staple tracking-unit MMU and SA setup errors (\"[TRK]: [STAPLE] ...\"), printed through the [TRK] log helper 0x63763eb4 (r0 level 3, r1 format); all 9 formats located (Phase 0: 4). In comp_cbfunc 0x637749d0, when 0x637748c8 returns 0, LDR/ADD at 0x637749dc/0x637749e0 resolve r1 to 0x63ef01e8 (\"<comp_cbfunc> osal_handle == NULL\") for the tail B.W 0x63763eb4 at 0x637749e6 (after POP.W {r4,r5,r6,lr} at 0x637749e2; r0 = 3 from ADDS r0,#3 at 0x637749de with r0 = 0). In 0x63774bbe: \"CAM_MODE_CLOSE\" (0x63ef02f6) LDR/ADD 0x63774bfc/0x63774c02, BL at 0x63774c04 with r0 = 3, when BL 0x6376a10c at 0x63774bf6 returns 0; \"STATE ERROR : %d\" (0x63ef0315) LDR/ADD 0x63774c18/0x63774c1e, BL at 0x63774c20, with r2 = the nonzero result of BL 0x6376a3cc (r0 = 0x20) at 0x63774c10; \"GetHundleMMU Input error\" LDR/ADD 0x637758a4/0x637758a8, BL 0x637758aa, when the halfword loaded at 0x63775a88 is zero; \"mmu make param error %x\" 0x63ef0a59 at 0x63775900/0x63775906, BL 0x63775908, with r2 = [sp+0x114] after BL 0x63d7eadc at 0x637758f4; \"SetMmu - MMU_HANDLE CloseError\" 0x63ef0aa8 and \"OpenError\" 0x63ef0add at 0x63775a06..0x63775a14; \"ddl_saCalcStart(): %d\" 0x63ef0b11 and \"SA activation error:%d\" 0x63ef0b37 at 0x63775a42..0x63775a6e. (E1842) E5007 replays 0x637749d0, 0x63774bbe, and the 6-message DDL 0x009306cc MMU handle allocation/query/commit chain 0x63d7eadc -> 0x63a737a0 (using DmmConfig.bin unit 0x017b at PA 0x09916000 opened via 0x63940be4 and vmlinux.bin:arch_phys_to_va 0x6011f1f4) in the 7-binary linked VM with stub_hits == [].",
         "auto": {
           "domain": "2C"
         }
@@ -184,8 +184,8 @@
       {
         "tag": "Staple",
         "strings": 49,
-        "state": "LOCATED",
-        "notes": "Three color-patch reports locate the ordered horizontal, vertical and dimension checks. On the tested nonnegative domain the local size check continues for even widths and heights between 2 and 60 inclusive. E1813.",
+        "state": "SPEC_READY",
+        "notes": "Three color-patch reports locate the ordered horizontal, vertical and dimension checks. On the tested nonnegative domain the local size check continues for even widths and heights between 2 and 60 inclusive. E1813. E5007 censuses all 49 [Staple] strings across 8 functions (0x63774388, 0x637743f8, 0x63774434, 0x63774470, 0x637749d0, 0x63774a34, 0x63774bbe, 0x63775adc) and replays all 8 functions across error and valid 16x16..20x20 patch geometries in the 7-binary linked VM with stub_hits == [].",
         "auto": {
           "domain": "2C"
         }
@@ -476,10 +476,10 @@
   },
   "functions": {
     "total": 156,
-    "unmapped": 53,
-    "located": 3,
-    "decompiled": 3,
-    "spec_ready": 97,
+    "unmapped": 13,
+    "located": 2,
+    "decompiled": 0,
+    "spec_ready": 141,
     "entry_points": [
       "0x6395103a",
       "0x63950b9e",

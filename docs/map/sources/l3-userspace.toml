@@ -36,6 +36,7 @@ records = [
   "E9001-E9006",
   "E2741",
   "E2744",
+  "E2749",
 ]
 deep_reviewed = [
   "E0001-E0008",
@@ -732,6 +733,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "libObj.so carries only the base side of DefRootView startup: ActionCheckerListBase, ActionEventMapBase, ActionBase and CheckerBase. No libObj.so typeinfo derives from them, and a branch, relocated-word and PIC search finds no libObj.so caller of addChecker, addAction, Initialize, IsReadyExec, execCheck or execAction, so the startup order is set in viewUnified2.so, which was not decoded. Concrete checkers such as CheckerBootState derive in viewUnified2.so from libObj.so's exported CheckerBase typeinfo. No regular file of the nflasha15 or nflasha7 trees contains the string ObjPower; E0657 places the ObjPower producer in av-cam.bin. M_ROOT onGetInfo (0x6b2c18, ModelRoot vtable slot +0x48) is an 11-case dispatch (INFO_BOOT_STATE -> ParamList id 0x104 from M_ROOT+0x84, INFO_BOOT_TYPE -> 0x101 from +0x90, INFO_EE_CAP -> 0x10b from +0xac), reached from ViewManager::getModelInfo through 0x849590, 0x8411ba and ModelBase slot +0x2c (0x3fdcf8). The link from CheckerBootState to model/ROOT params 0x104 and 0x10B is E0657's; View::getModelInfo is a candidate route, since the checker bodies were not decoded. 87 original-code replays at load base 0 cover these paths, with PLT imports, pure virtual slots and three blog helpers as stops. CmnViewMenuData (item attributes 2 normal, 3 selected, 4 greyed, 5 greyed+selected; setGreyOut, cursorMoveTo, getSuperItemById) is replayed in 60 cases; no GEN_ function in libObj.so reaches it by a branch, relocated word or PIC address. The 71 GEN_* typeinfo objects (57 widgets under ux::wgtsys::WidgetBase, 14 GEN_Button state and event types) are enumerated from RTTI and cross-checked against .rodata names, O1C exports and primary vtables. ABI items def-root-view-boot and gen-menu-data-abi move LOCATED to DECOMPILED."
 evidence = ["E2748", "E0657"]
+
+[[claim]]
+id = "C1249"
+entities = ["lib.libobj", "lib.libmpr"]
+status = "verified-offline"
+text = "tools/research/elf_linked_specs.py maps libmpr.so and libObj.so with every library of their DT_NEEDED closure (17 and 42 SHA-256-pinned files found by DT_SONAME, breadth-first as E2741), applies R_ARM_RELATIVE, ABS32, GLOB_DAT and JUMP_SLOT with eager binding (every import's provider equals import-providers.json) and examines all 2,725 + 1,507 LOCATED exports. The E7001 engine, extended across the A32 PLT stubs into the bound code, proves 14 libObj.so exports SPEC_READY (all call libObj.so's own default-visibility methods through the PLT); 914 + 465 exports are DECOMPILED by a complete own-row decode and at least two of four labelled constructed profiles returning cleanly in original-code linked Unicorn runs (E7020/E7023 convention). SVC, TLS mrc, kernel user helpers, indirect calls and unbound imports stop a run; the symbolic derivation of 1,390 libmpr.so exports stops at osal_valloc_msg_wait, which has no provider in libmpr.so's closure. 516 of the 914 libmpr.so and 92 of the 465 libObj.so DECOMPILED rows are flagged startup_state: every clean run reads a zero word of the library's own writable segment that it never wrote (no constructor ran), so they are graded on the uninitialised-state path, which meets the E7023 partial-branch rule; 362 are MprIfMcmd handlers whose first such read is MprIfMcmd::mp_mprIf or m_msg. Every DECOMPILED and SPEC_READY ledger row carries the exact callee, branch and return addresses of its own-row decode with body and decode SHA-256. 1,405 export items and 1,393 function rows move from LOCATED."
+evidence = ["E2749"]
 
 [[frontier]]
 id = "F01"

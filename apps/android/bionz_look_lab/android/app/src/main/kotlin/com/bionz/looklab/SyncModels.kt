@@ -1,6 +1,7 @@
 package com.bionz.looklab
 
 import android.content.Context
+import android.content.SharedPreferences
 import java.io.File
 
 data class SyncConfig(
@@ -8,14 +9,16 @@ data class SyncConfig(
     val psk: String = DEFAULT_PSK,
     val host: String = DEFAULT_HOST,
     val port: Int = DEFAULT_PORT,
-    val autoSuggestWifi: Boolean = true
+    val autoSuggestWifi: Boolean = true,
+    val arwInstantPreview: Boolean = false
 ) {
     fun toMap(): Map<String, Any> = mapOf(
         "ssid" to ssid,
         "psk" to psk,
         "host" to host,
         "port" to port,
-        "autoSuggestWifi" to autoSuggestWifi
+        "autoSuggestWifi" to autoSuggestWifi,
+        "arwInstantPreview" to arwInstantPreview
     )
 
     companion object {
@@ -25,14 +28,18 @@ data class SyncConfig(
         const val DEFAULT_PORT = 8765
         private const val PREFS_NAME = "bionz_wifisync_prefs"
 
+        fun preferences(context: Context): SharedPreferences =
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
         fun load(context: Context): SyncConfig {
-            val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            val prefs = preferences(context)
             return SyncConfig(
                 ssid = prefs.getString("ssid", DEFAULT_SSID) ?: DEFAULT_SSID,
                 psk = prefs.getString("psk", DEFAULT_PSK) ?: DEFAULT_PSK,
                 host = prefs.getString("host", DEFAULT_HOST) ?: DEFAULT_HOST,
                 port = prefs.getInt("port", DEFAULT_PORT).coerceIn(1, 65535),
-                autoSuggestWifi = prefs.getBoolean("autoSuggestWifi", true)
+                autoSuggestWifi = prefs.getBoolean("autoSuggestWifi", true),
+                arwInstantPreview = prefs.getBoolean("arwInstantPreview", false)
             )
         }
 
@@ -43,6 +50,7 @@ data class SyncConfig(
                 .putString("host", cfg.host.trim().ifEmpty { DEFAULT_HOST })
                 .putInt("port", cfg.port.coerceIn(1, 65535))
                 .putBoolean("autoSuggestWifi", cfg.autoSuggestWifi)
+                .putBoolean("arwInstantPreview", cfg.arwInstantPreview)
                 .apply()
         }
     }

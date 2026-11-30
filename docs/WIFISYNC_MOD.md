@@ -69,8 +69,10 @@ still-file types, not a path, so the mod does not interpret its layout.
 ## 4. Transfer thread and I/O
 
 * One `SYS_clone` thread (`CLONE_VM|FS|FILES|SIGHAND|THREAD|SYSVSEM`) with a
-  64 KiB `mmap2` stack. It is the only long-running thread; no `fork` inside it
-  (AP transitions fork only brief `/bin/sh` helpers from the UI thread).
+  64 KiB `mmap2` stack. It is the only long-running thread. `ap.sh` is forked
+  as a brief `/bin/sh` helper from the UI thread at ON (`up`) and OFF (`down`),
+  and from this worker for STANDBY and ACTIVE (`standby`, `active`, or `down`
+  with deep standby); every call is capped (see the mod README).
 * The HTTP accept loop uses `poll(200 ms)`. Between requests, and between
   `/events` long-poll slices, the same thread runs `ws_scan` (1 s cadence),
   `ws_crc_step` and `ws_power_tick`. This keeps a single Fsys user on the hot
@@ -124,9 +126,9 @@ useful once the Phase 2.5 BLE wake exists; the phone currently has to retry, so
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 78/78 | command output in E0698 |
-| Unicorn Cortex-A5 Thumb + packaging | 93/93 | `artifacts/tests/wifisync-unicorn/receipt.json` |
-| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst) | 67/67 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
+| Core assertions (x86-64) | 107/107 | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging | 125/125 (`8.2.5.7`) | `artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json` |
+| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, cfg parsing) | 88/88 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
 | Phase 0 contracts | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard tests | 8/8 | `tests/test_wifisync_scripts.py` |
 | Contract unittest | 6/6 | `tests/test_wifisync_contracts.py` |

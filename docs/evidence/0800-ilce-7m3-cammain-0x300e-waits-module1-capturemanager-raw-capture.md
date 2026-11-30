@@ -38,6 +38,7 @@ No emulator code changes in this record.
   detect-control flag suggests a detection (for example defect) pass, but its purpose is not
   established. In this machine the readout path for drive mode `0x2B` is not modelled, so the
   power-off chain of E0799 cannot reach `backup_suspend`.
+  **Refined by [E0801](0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md):** the capture waits for DFE path-end factors (`0xFC0A0014`/`0xFC0A002C`); with `still-capture` it finishes, and the chain then stops at the sub-micro's `0x0D20` state.
 
 ## 1. Inputs and tools
 

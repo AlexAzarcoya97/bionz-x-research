@@ -5,6 +5,7 @@ class SyncConfig {
     this.host = '192.168.122.1',
     this.port = 8765,
     this.autoSuggestWifi = true,
+    this.arwInstantPreview = false,
   });
 
   final String ssid;
@@ -12,6 +13,7 @@ class SyncConfig {
   final String host;
   final int port;
   final bool autoSuggestWifi;
+  final bool arwInstantPreview;
 
   factory SyncConfig.fromMap(Map<dynamic, dynamic> map) {
     return SyncConfig(
@@ -20,6 +22,25 @@ class SyncConfig {
       host: (map['host'] as String?) ?? '192.168.122.1',
       port: (map['port'] as num?)?.toInt() ?? 8765,
       autoSuggestWifi: (map['autoSuggestWifi'] as bool?) ?? true,
+      arwInstantPreview: (map['arwInstantPreview'] as bool?) ?? false,
+    );
+  }
+
+  SyncConfig copyWith({
+    String? ssid,
+    String? psk,
+    String? host,
+    int? port,
+    bool? autoSuggestWifi,
+    bool? arwInstantPreview,
+  }) {
+    return SyncConfig(
+      ssid: ssid ?? this.ssid,
+      psk: psk ?? this.psk,
+      host: host ?? this.host,
+      port: port ?? this.port,
+      autoSuggestWifi: autoSuggestWifi ?? this.autoSuggestWifi,
+      arwInstantPreview: arwInstantPreview ?? this.arwInstantPreview,
     );
   }
 
@@ -29,6 +50,7 @@ class SyncConfig {
         'host': host,
         'port': port,
         'autoSuggestWifi': autoSuggestWifi,
+        'arwInstantPreview': arwInstantPreview,
       };
 }
 
@@ -54,6 +76,8 @@ class SyncedFile {
   double get sizeMb => sizeBytes / (1024.0 * 1024.0);
 
   bool get isRaw => dcfName.toUpperCase().endsWith('.ARW');
+
+  bool get isPreview => crc32Hex == 'preview';
 
   factory SyncedFile.fromMap(Map<dynamic, dynamic> map) {
     return SyncedFile(
@@ -83,6 +107,7 @@ class SyncSnapshot {
     this.progress = 0.0,
     this.speedMbps = 0.0,
     this.syncedCount = 0,
+    this.gradedCount = 0,
     this.lastError = '',
     this.hookName = 'NoOpPostTransferHook (Transfer-only v1)',
     this.recentFiles = const [],
@@ -102,6 +127,10 @@ class SyncSnapshot {
   final double progress;
   final double speedMbps;
   final int syncedCount;
+
+  /// Grades finished by the running service; the app re-reads the graded
+  /// photos when it changes.
+  final int gradedCount;
   final String lastError;
   final String hookName;
   final List<SyncedFile> recentFiles;
@@ -124,6 +153,7 @@ class SyncSnapshot {
       progress: (map['progress'] as num?)?.toDouble() ?? 0.0,
       speedMbps: (map['speedMbps'] as num?)?.toDouble() ?? 0.0,
       syncedCount: (map['syncedCount'] as num?)?.toInt() ?? 0,
+      gradedCount: (map['gradedCount'] as num?)?.toInt() ?? 0,
       lastError: (map['lastError'] as String?) ?? '',
       hookName:
           (map['hookName'] as String?) ?? 'NoOpPostTransferHook (Transfer-only v1)',
@@ -133,5 +163,35 @@ class SyncSnapshot {
           .toList(growable: false),
       logs: rawLogs.map((e) => e.toString()).toList(growable: false),
     );
+  }
+}
+
+/// Photos the app keeps for one camera (camera history).
+class CameraHistory {
+  const CameraHistory({
+    required this.cameraId,
+    required this.count,
+    required this.lastSyncedAtMs,
+  });
+
+  final String cameraId;
+  final int count;
+  final int lastSyncedAtMs;
+
+  factory CameraHistory.fromMap(Map<dynamic, dynamic> map) {
+    return CameraHistory(
+      cameraId: (map['cameraId'] as String?) ?? '',
+      count: (map['count'] as num?)?.toInt() ?? 0,
+      lastSyncedAtMs: (map['lastSyncedAtMs'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  static List<CameraHistory> listFrom(dynamic raw) {
+    if (raw is! List) return const [];
+    return raw
+        .whereType<Map<dynamic, dynamic>>()
+        .map(CameraHistory.fromMap)
+        .where((h) => h.cameraId.isNotEmpty)
+        .toList(growable: false);
   }
 }

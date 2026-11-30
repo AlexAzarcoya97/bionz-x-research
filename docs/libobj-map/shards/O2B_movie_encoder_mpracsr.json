@@ -116,24 +116,30 @@
       "vaddr": "0x008f8b98",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ObjMovieRecorder_RegisterCommand",
       "vaddr": "0x008f8ba4",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ObjMovieRecorder_UnregisterCommand",
       "vaddr": "0x008f8bb0",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     }
   ],
   "imports": [
@@ -2584,8 +2590,8 @@
   "functions": {
     "total": 14,
     "unmapped": 0,
-    "located": 11,
-    "decompiled": 3,
+    "located": 8,
+    "decompiled": 6,
     "spec_ready": 0,
     "sample_entries": [
       {

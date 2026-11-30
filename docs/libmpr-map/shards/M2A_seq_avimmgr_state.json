@@ -925,24 +925,30 @@
       "vaddr": "0x00776144",
       "size": 132,
       "cpp_class": "AviMMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr21GetWithProxyClipCountEN3MPR11ContentTypeEPm",
       "vaddr": "0x007761c8",
       "size": 104,
       "cpp_class": "AviMMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr18CheckSalvageStatusEN3MPR11ContentTypeEPbS2_S2_",
       "vaddr": "0x00776230",
       "size": 452,
       "cpp_class": "AviMMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN7AviMMgr18GetSalvageTimeExecEN3MPR11SalvageTypeEPm",
@@ -1585,8 +1591,10 @@
       "vaddr": "0x00798e50",
       "size": 32,
       "cpp_class": "MMgr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN4MMgr13WriteDpofFileEN3MPR8DpofTypeEPN7pubDpof13DpofEntryInfoEmS4_mNS0_20DpofDatePrintSettingEPvm",
@@ -2563,8 +2571,10 @@
       "vaddr": "0x007adce2",
       "size": 26,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf19GetContentTypesSyncEN11pub_EntryId16ContentConditionENS0_7EntryIdEmPmPN3MPR16EntryContentTypeE",
@@ -3051,16 +3061,20 @@
       "vaddr": "0x007ae6aa",
       "size": 26,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf17GetMovieFaceCountEN3MPR11ContentTypeEN11pub_EntryId7EntryIdE",
       "vaddr": "0x007ae6c4",
       "size": 26,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf19GetMovieFolderCountEN3MPR11ContentTypeE",
@@ -3077,24 +3091,30 @@
       "vaddr": "0x007ae6ee",
       "size": 26,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf13GetFolderDateEN3MPR11ContentTypeEN11pub_EntryId7EntryIdE",
       "vaddr": "0x007ae708",
       "size": 26,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf22GetTotalPbTimeInFolderEN3MPR11ContentTypeEN11pub_EntryId7EntryIdE",
       "vaddr": "0x007ae722",
       "size": 26,
       "cpp_class": "MMgrIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN6MMgrIf18GetDemoContentInfoEN3MPR11ContentTypeEm",
@@ -3469,8 +3489,8 @@
   "functions": {
     "total": 396,
     "unmapped": 0,
-    "located": 268,
-    "decompiled": 0,
+    "located": 258,
+    "decompiled": 10,
     "spec_ready": 128,
     "sample_entries": [
       {

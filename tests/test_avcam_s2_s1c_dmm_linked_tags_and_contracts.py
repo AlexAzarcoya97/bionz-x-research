@@ -287,7 +287,7 @@ class SyntheticS1cShardAndDmmProtocolTests(unittest.TestCase):
         fn = shard["functions"]
         self.assertEqual(fn["total"], 336)
         self.assertEqual(fn["unmapped"] + fn["located"] + fn["decompiled"] + fn["spec_ready"], 336)
-        self.assertEqual((fn["unmapped"], fn["located"], fn["decompiled"], fn["spec_ready"]), (152, 4, 77, 103))
+        self.assertEqual((fn["unmapped"], fn["located"], fn["decompiled"], fn["spec_ready"]), (121, 4, 108, 103))
 
     def test_s1c_promoted_function_sets_are_strictly_disjoint(self) -> None:
         sr_vas = {r[0] for r in LV2_SR_ROWS} | {r[0] for r in DAG_SR_ROWS} | {0x638DD51C}
