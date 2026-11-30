@@ -299,22 +299,23 @@ down""", modules="bcmdhd 1 0 - Live 0x0\nmmcioWrapper 1 0 - Live 0x0\n")
         bindir = self.root / "bin"
         bindir.mkdir()
         for tool in ("cat", "chmod", "grep", "mv", "rm"):
-            os.symlink(shutil.which(tool), bindir / tool)
+            src = Path(shutil.which(tool))
+            os.symlink(src, bindir / f"{tool}{src.suffix}")
         if wpa_cli is not None:
             fake = bindir / "wpa_cli"
             fake.write_text(f'#!/bin/sh\necho "wpa_cli $*" >> "$T/calls"\necho "wpa_state={wpa_cli}"\n',
-                            encoding="utf-8")
+                            encoding="utf-8", newline="\n")
             fake.chmod(0o755)
         net = self.root / "sys" / "class" / "net" / "wlan0"
         net.mkdir(parents=True)
         if operstate is not None:
-            (net / "operstate").write_text(operstate + "\n", encoding="utf-8")
+            (net / "operstate").write_text(operstate + "\n", encoding="utf-8", newline="\n")
         for d in net_dirs:
             (self.root / "proc" / "sys" / "net" / d).mkdir(parents=True)
         for key in self.TUNED:
             if key.split("/")[0] in net_dirs:
-                (self.root / "proc" / "sys" / "net" / key).write_text("0\n", encoding="utf-8")
-        (self.root / "wpa.log.in").write_text(wpa_log, encoding="utf-8")
+                (self.root / "proc" / "sys" / "net" / key).write_text("0\n", encoding="utf-8", newline="\n")
+        (self.root / "wpa.log.in").write_text(wpa_log, encoding="utf-8", newline="\n")
         start = (f'echo {wpa_pid} > "$DIR/wpa.pid"; cat "$T/wpa.log.in" > "$DIR/wpa.log"'
                  if wpa_starts else "return 1")
         calls = self.run_ap(f"""
