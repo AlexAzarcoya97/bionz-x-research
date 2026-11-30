@@ -6,8 +6,10 @@ must only write under /tmp_bt/wifisync, and must stay POSIX-shell clean.
 """
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -99,6 +101,135 @@ class WifiSyncScriptTest(unittest.TestCase):
         self.assertIn(values["width"], ("20", "40", "80"))
         self.assertEqual(values["standby"], "low")
 
+
+class WifiSyncApBehaviourTest(unittest.TestCase):
+    """Runs ap.sh's own functions in a sandbox: /proc, the module list and
+    every command that would touch the system (kill, ifconfig, rmmod, sleep,
+    usleep) are replaced, and each call is recorded."""
+
+    def setUp(self) -> None:
+        self.shell = shutil.which("sh")
+        if not self.shell:
+            self.skipTest("no POSIX sh")
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "dir").mkdir()
+        (self.root / "proc").mkdir()
+        text = SCRIPT.read_text(encoding="utf-8")
+        cut = text.index('case "${1:-status}" in')
+        (self.root / "lib.sh").write_text(text[:cut], encoding="utf-8")
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def proc(self, pid: int, comm: str) -> None:
+        d = self.root / "proc" / str(pid)
+        d.mkdir()
+        (d / "comm").write_text(comm + "\n", encoding="utf-8")
+
+    def run_ap(self, body: str, modules: str = "", usleep: bool = True) -> list[str]:
+        (self.root / "modules").write_text(modules, encoding="utf-8")
+        nap = 'usleep() { echo "usleep $*" >> "$T/calls"; }' if usleep else "usleep() { return 127; }"
+        script = f"""
+. "$T/lib.sh"
+DIR="$T/dir"; LOG="$DIR/ap.log"; STATE="$DIR/ap.state"; PROC="$T/proc"
+loaded() {{ grep -q "^$1 " "$T/modules" 2>/dev/null; }}
+kill() {{ echo "kill $*" >> "$T/calls"; }}
+sleep() {{ echo "sleep $*" >> "$T/calls"; }}
+{nap}
+ifconfig() {{ echo "ifconfig $*" >> "$T/calls"; }}
+rmmod() {{ echo "rmmod $*" >> "$T/calls"; }}
+: > "$T/calls"
+{body}
+"""
+        env = dict(os.environ, T=str(self.root))
+        subprocess.run([self.shell, "-c", script], check=True, timeout=30, env=env)
+        return (self.root / "calls").read_text(encoding="utf-8").splitlines()
+
+    def test_down_leaves_sony_wifi_alone(self) -> None:
+        # Sony's Wi-Fi is on: bcmdhd loaded, no `owned`, its daemons running.
+        self.proc(100, "wpa_supplicant")
+        self.proc(101, "dhcpd")
+        calls = self.run_ap("down", modules="bcmdhd 1 0 - Live 0x0\n")
+        self.assertEqual([c for c in calls if c.split()[0] in ("kill", "ifconfig", "rmmod")], [])
+
+    def test_stop_user_kills_only_our_pidfiles(self) -> None:
+        self.proc(100, "wpa_supplicant")          # Sony's: no pidfile of ours
+        self.proc(200, "wpa_supplicant")
+        self.proc(300, "im.elf")                  # a stale dhcpd.pid, pid reused
+        d = self.root / "dir"
+        (d / "owned").write_text("", encoding="utf-8")
+        (d / "wpa.pid").write_text("200\n", encoding="utf-8")
+        (d / "dhcpd.pid").write_text("300\n", encoding="utf-8")
+        calls = self.run_ap("down", modules="bcmdhd 1 0 - Live 0x0\n")
+        kills = [c for c in calls if c.startswith("kill")]
+        self.assertEqual(kills, ["kill 200", "kill -9 200"])
+        self.assertIn("ifconfig wlan0 down", calls)
+        self.assertIn("rmmod bcmdhd", calls)
+        self.assertFalse((d / "wpa.pid").exists())
+        self.assertFalse((d / "dhcpd.pid").exists())
+
+    def test_waits_stay_bounded_without_usleep(self) -> None:
+        # `up` waits 3 s for wlan0 and 5 s for the AP: 30 + 25 pauses with
+        # usleep, and whole seconds (3 + 5) without it, never 30 + 25 s.
+        calls = self.run_ap("retry_ms 3000 100 false; retry_ms 5000 200 false; true", usleep=False)
+        self.assertEqual(calls, ["sleep 1"] * 8)
+        calls = self.run_ap("retry_ms 3000 100 false; retry_ms 5000 200 false; true")
+        self.assertEqual(calls, ["usleep 100000"] * 30 + ["usleep 200000"] * 25)
+        calls = self.run_ap("retry_ms 3000 100 true")
+        self.assertEqual(calls, [])
+
+    def test_up_uses_the_bounded_waits(self) -> None:
+        text = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("retry_ms 3000 100 wlan_present", text)
+        self.assertIn("retry_ms 5000 200 ap_completed", text)
+        self.assertNotIn("|| sleep 1; i=$((i+1))", text)
+
+
+    def test_stop_user_pauses_once_for_both(self) -> None:
+        # At OFF this runs on the camera's menu thread: one pause, not one
+        # per daemon.
+        self.proc(200, "wpa_supplicant")
+        self.proc(201, "dhcpd")
+        d = self.root / "dir"
+        (d / "owned").write_text("", encoding="utf-8")
+        (d / "wpa.pid").write_text("200\n", encoding="utf-8")
+        (d / "dhcpd.pid").write_text("201\n", encoding="utf-8")
+        calls = self.run_ap("down", modules="")
+        self.assertEqual([c for c in calls if c.startswith("sleep")], ["sleep 1"])
+        self.assertEqual(sorted(c for c in calls if c.startswith("kill")),
+                         ["kill -9 200", "kill -9 201", "kill 200", "kill 201"])
+
+    def run_up(self, wpa_starts: bool) -> tuple[int, list[str]]:
+        cfg = self.root / "dir" / "wifisync.cfg"
+        cfg.write_text("ssid=T\npsk=testtest1\nchannel=36\nwidth=80\n", encoding="utf-8")
+        self.proc(400, "wpa_supplicant")
+        start = 'echo 400 > "$DIR/wpa.pid"' if wpa_starts else "return 1"
+        calls = self.run_ap(f"""
+CFG="$DIR/wifisync.cfg"
+insmod() {{ echo "insmod $1" >> "$T/calls"; }}
+wlan_present() {{ true; }}
+ap_completed() {{ false; }}
+tee() {{ cat > /dev/null; }}
+wl() {{ case "$*" in *bands*) echo "b a" ;; *chanspec) echo "36/80" ;; esac; }}
+wpa_supplicant() {{ {start}; }}
+up; echo "rc=$?" >> "$T/calls"
+""")
+        return int([c for c in calls if c.startswith("rc=")][-1][3:]), calls
+
+    def test_up_fails_without_wpa_supplicant(self) -> None:
+        rc, _ = self.run_up(wpa_starts=False)
+        self.assertEqual(rc, 5)
+        self.assertIn("wpa_not_running", (self.root / "dir" / "ap.log").read_text(encoding="utf-8"))
+
+    def test_up_succeeds_with_wpa_supplicant(self) -> None:
+        rc, _ = self.run_up(wpa_starts=True)
+        self.assertEqual(rc, 0)
+
+    def test_standby_and_active_report_wl_failure(self) -> None:
+        text = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('standby) wl -i "$IFACE" pm 2 2>>"$LOG" && echo', text)
+        self.assertIn('active) wl -i "$IFACE" pm 0 2>>"$LOG" && echo', text)
 
 class WifiSyncAdapterLifecycleTest(unittest.TestCase):
     """No suite executes wifisync_mod.c (raw ARM syscalls), so the ON gate is
