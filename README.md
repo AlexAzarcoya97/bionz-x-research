@@ -94,6 +94,7 @@ The last recorded full offline suite had 4399 tests (2026-11-30, [`docs/TOOLCHAI
 ![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=432aa6c6ad58)
 ![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=45cbe26314a8)
 ![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=61b849f487c3)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=e73e7d728012)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 

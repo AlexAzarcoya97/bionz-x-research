@@ -3386,7 +3386,9 @@
         "C929",
         "C930",
         "C933",
-        "C934"
+        "C934",
+        "C935",
+        "C936"
       ],
       "inactive_claims": [
         "C916",
@@ -6073,6 +6075,13 @@
         "id": "C01",
         "file": "0090-native-usb-debugger-contract-and-prepared-upgrade.md",
         "status": "verified-physical"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
+        "file": "0090-native-usb-debugger-contract-and-prepared-upgrade.md",
+        "status": "verified-offline"
       }
     ],
     "E0091": [
@@ -11607,6 +11616,13 @@
         "id": "C07",
         "file": "0517-pas-menulisttab-widgets-tabs-and-enter-action.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
+        "file": "0517-pas-menulisttab-widgets-tabs-and-enter-action.md",
+        "status": "verified-offline"
       }
     ],
     "E0518": [
@@ -11614,6 +11630,13 @@
         "area": "menu-touch-ui",
         "kind": "claim",
         "id": "C07",
+        "file": "0518-full-menu-touch-prototype-and-tab-page-bindings.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
         "file": "0518-full-menu-touch-prototype-and-tab-page-bindings.md",
         "status": "verified-offline"
       }
@@ -11666,6 +11689,13 @@
         "area": "menu-touch-ui",
         "kind": "claim",
         "id": "C09",
+        "file": "0523-mod-loader-ok-routing-diagnostics.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
         "file": "0523-mod-loader-ok-routing-diagnostics.md",
         "status": "verified-offline"
       }
@@ -12160,6 +12190,13 @@
         "area": "a6400a-acquisition",
         "kind": "claim",
         "id": "C03",
+        "file": "0554-a6400a-v101-jiritsu-command-dispatch.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C936",
         "file": "0554-a6400a-v101-jiritsu-command-dispatch.md",
         "status": "verified-offline"
       }
@@ -13153,6 +13190,13 @@
         "kind": "hazard",
         "id": "H01",
         "file": "0643-cxd90045-miscreg-efuse-and-a6400a-jiritsu-chunk-planner.md"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C936",
+        "file": "0643-cxd90045-miscreg-efuse-and-a6400a-jiritsu-chunk-planner.md",
+        "status": "verified-offline"
       }
     ],
     "E0644": [
@@ -13741,6 +13785,20 @@
         "id": "C934",
         "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
+        "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C936",
+        "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
+        "status": "verified-offline"
       }
     ],
     "E0688": [
@@ -14081,6 +14139,13 @@
         "area": "mods",
         "kind": "claim",
         "id": "C17",
+        "file": "0740-rear-lcd-60fps-high-quality-mod.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C936",
         "file": "0740-rear-lcd-60fps-high-quality-mod.md",
         "status": "verified-offline"
       }
@@ -14921,6 +14986,13 @@
         "id": "C934",
         "file": "0805-ilce-7m3-virtual-sd-slot1-mount-and-sd-staged-diagnostic.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
+        "file": "0805-ilce-7m3-virtual-sd-slot1-mount-and-sd-staged-diagnostic.md",
+        "status": "verified-offline"
       }
     ],
     "E0806": [
@@ -14929,6 +15001,38 @@
         "kind": "claim",
         "id": "C934",
         "file": "0806-ilce-7m3-persistent-sd-boot-companion-in-qemu.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
+        "file": "0806-ilce-7m3-persistent-sd-boot-companion-in-qemu.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0807": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
+        "file": "0807-ilce-7m3-mod-loader-v2-port-loads-smod-from-sd-in-qemu.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C936",
+        "file": "0807-ilce-7m3-mod-loader-v2-port-loads-smod-from-sd-in-qemu.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0808": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C936",
+        "file": "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md",
         "status": "verified-offline"
       }
     ],
@@ -26581,6 +26685,13 @@
         "id": "C05",
         "file": "9103-a6100-mod-loader-port.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
+        "file": "9103-a6100-mod-loader-port.md",
+        "status": "verified-offline"
       }
     ],
     "E9104": [
@@ -26719,6 +26830,13 @@
         "area": "mods",
         "kind": "claim",
         "id": "C19",
+        "file": "9203-ilce-7c-qemu-and-mlv2-port.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C935",
         "file": "9203-ilce-7c-qemu-and-mlv2-port.md",
         "status": "verified-offline"
       }
@@ -31229,6 +31347,13 @@
       "qemu-a6400"
     ],
     "0806-ilce-7m3-persistent-sd-boot-companion-in-qemu.md": [
+      "qemu-a6400"
+    ],
+    "0807-ilce-7m3-mod-loader-v2-port-loads-smod-from-sd-in-qemu.md": [
+      "mods",
+      "qemu-a6400"
+    ],
+    "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

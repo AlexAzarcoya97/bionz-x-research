@@ -759,6 +759,8 @@ records = [
   "E0801",
   "E0805",
   "E0806",
+  "E0807",
+  "E0808",
   "E2311",
   "E2312",
   "E2313",
@@ -5619,6 +5621,20 @@ entities = ["qemu.a7m3-boot"]
 status = "verified-offline"
 text = "ILCE-7M3 4.04 persistence from the SD card needs no kernel change: the E0681 user-space design (mlv2_sd_boot_hook.so in /etc/ld.so.preload, matched to /usr/bin/im.elf, forking /setting/mlv2_sd_boot.sh; mlv2_card_read.elf on /dev/mmca1 250:11) applies to 4.04, whose init has the same /setting/env.txt, mode/dmode and bootin.elf hooks and mounts /etc (nflasha10) and /setting (nflasha2) as rw vfat while /tmp_bt is a read-only directory. Built unchanged with host clang and a single-object linker, checked in Unicorn, and run with the new worker sd_boot_ilce7m3.sh (tmpfs at /tmp_bt, SHA-256-pinned MLV2.TAR, one read-only diag member instead of the unported guard) in sony-a7m3: an install into the disposable /setting and /etc persists across cold boots, im.elf loads the hook, the detached worker verifies and runs the diagnostic (exit 0) and reports card removal; MLV2.OFF, /setting/disable_sd_boot and a missing card stop it, and uninstall restores the stock files. The physical install path (Jiritsu on the ILCE-6400A), the guard and the usb_extcmd.ko ABI of 4.04 remain unqualified; with warm.mode=2 the hook would run only on cold boots (inferred from the ILCE-6400, C38)."
 evidence = ["E0806", "E0805", "E0681", "E0418:b-userspace", "E0789:ilce-7m3"]
+
+[[claim]]
+id = "C935"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "Mod Loader v2 runs on ILCE-7M3 4.04 in QEMU. The 4.04 menu is an older build of the ILCE-6400 PAS_MenuListTab code: set_root 0x5828CA and refresh 0x582A20 have the same shape with other constants (root at menu+0x181AC, frame 0x5C/0x10), and the enter hook is PAS_MenuListTab::openLevel2Popup 0x582FD0, which ViewSettingMenu 0x21F0E0 calls under the ILCE-6400 enter_selected conditions. Menu members moved (tab 0x1D4, page 0x1D8, row 0x1DC, title 0x542C, rows 0x9298 stride 0x10A8, labels +0x7A8/+0xB18); CmnViewSettingNode did not. Guard, shim and core built for MLV2_TARGET_ILCE7M3 (other targets byte-identical) pass Unicorn runs on the real 4.04 hook sites; in cold boots the SD worker's guard check reports a stock im.elf, guard install freezes 176 threads and installs, a seventh Mods tab runs hookless SMOD v2 test mods from the virtual card as a switch (ON/OFF), an action item (runs, posts the MENU key through the 4.04 EventManager::push, shows Active, stops) and an SMNU submenu (entered through the native PAS_MenuListTab refresh 0x58308C; options, live cfg, Mod Status, Back), card removal switches it OFF and restores the stock menu, reinsertion re-checks the hash and restores the tab, and MLV2.OFF, a changed archive, no card and /setting/disable_sd_boot leave the stock menu. /dev/mmca1 exists before the card mounts, so the worker waits up to 120 s. No qualified one-time write path exists for this body: the ILCE-6400/6400A ones use Senser/Jiritsu service mode, and 4.04 libJiritsu.so and usb_extcmd.ko are different builds (Unicorn, QEMU run receipts, screenshots)."
+evidence = ["E0807", "E0806", "E0805", "E9103", "E9203", "E0517", "E0518", "E0523", "E0681", "E0090"]
+
+[[claim]]
+id = "C936"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "Validated only in QEMU and Unicorn, nothing run on a camera. A one-shot launcher (ram_launch_ilce7m3.sh) loads Mod Loader v2 on ILCE-7M3 4.04 into im.elf and a tmpfs without /setting or /etc/ld.so.preload: it refuses to run outside tmpfs or over a persistent install, requires guard check stock before install and hooks=v2 shim=shim after it, and records /etc/ld.so.preload and a /setting manifest before and after (unchanged in run145, where the seventh Mods tab and a test mod ON/OFF worked; the cold boot run146 was stock). Its DT_INIT constructor (jiritsu_ram_loader_ilce7m3.S) only vforks, setsids, closes fds and execs the script; in QEMU it was triggered by LD_PRELOAD as a stand-in for USB. The 4.04 libJiritsu.so has the ILCE-6400A command structure at other addresses (dispatcher 0x6735, adj_cmd_set_file2 0x5E20, dlopen 0x60F8) and mounts /dev/nflasha6 read-write vfat (sync) and writes and fsyncs libJit.so there before dlopen, so a libJit.so route is never zero-write. RearLcd60fps built for TARGET_ILCE7M3 (Backup_read hook at libbackup.so+0x1204 with the ILCE-6400 prologue, no live apply) overrides only BK4 0x01071489 in Unicorn on the real 4.04 libbackup.so at two bases; in QEMU the core relocated the hook to the live base, 714 real calls passed through it and OFF restored the stock bytes, after fixing a one-byte log-buffer overflow of the first build (Unicorn, QEMU run receipts)."
+evidence = ["E0808", "E0807", "E0740", "E0554", "E0643", "E0681"]
 
 [[claim]]
 id = "C7000"
