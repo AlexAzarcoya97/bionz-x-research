@@ -307,6 +307,19 @@ class LinkedHarnessV3(v2.LinkedHarnessV2):
             self.mu.emu_start = orig_emu_start  # type: ignore[method-assign]
 
 
+NON_MATURITY_ANNOTATIONS = frozenset({
+    "docs/avcam-map/camera-build-xrefs.jsonl",
+    "docs/avcam-map/service-roots.tsv",
+    "docs/avcam-map/mode-activity.tsv",
+    "docs/avcam-map/zve10-function-names.tsv",
+    "docs/avcam-map/zve10-function-workings.md",
+    "docs/avcam-map/live-bss-pointers.tsv",
+    "docs/avcam-map/live-mmio-msc.jsonl",
+    "docs/avcam-map/live-mmio-msc-vs-liveview.jsonl",
+    "docs/avcam-map/live-runtime-answers.md",
+})
+
+
 def tracked_texts_excluding_ledgers(root: Path, revision: str) -> list[str]:
     git = ["git", "-C", str(root)]
     listing = subprocess.run(
@@ -319,26 +332,29 @@ def tracked_texts_excluding_ledgers(root: Path, revision: str) -> list[str]:
         if not raw:
             continue
         name = raw.decode("utf-8")
+        if name in NON_MATURITY_ANNOTATIONS:
+            continue
         p = Path(name)
-        if p.name.startswith((
-            "dag-functions",
-            "linked-functions",
-            "linked-v2-functions",
-            "linked-decompiled-functions",
-            "linked-v3-functions",
-            "linked-v3-decompiled-functions",
-        )) and p.suffix == ".jsonl":
+        if "functions" in p.name and p.suffix == ".jsonl":
             continue
         if p.suffix.lower() in leaf_specs._TEXT_SUFFIXES:
             names.append(name)
     request = "".join(f"{revision}:{name}\n" for name in names).encode("utf-8")
     stream = subprocess.run([*git, "cat-file", "--batch"], input=request, capture_output=True, check=True).stdout
     texts, pos = [], 0
-    for _name in names:
+    for name in names:
         end = stream.index(b"\n", pos)
         header = stream[pos:end].split()
         size = int(header[2])
-        texts.append(stream[end + 1:end + 1 + size].decode("utf-8", errors="replace"))
+        body = stream[end + 1:end + 1 + size].decode("utf-8", errors="replace")
+        if name == "docs/avcam-map/shards/S9R_residue.json":
+            shard_obj = json.loads(body)
+            texts.append(json.dumps({
+                "functions": shard_obj.get("functions"),
+                "notes": shard_obj.get("notes"),
+            }))
+        else:
+            texts.append(body)
         pos = end + 1 + size + 1
     return texts
 
@@ -361,10 +377,12 @@ def examine_row(
         row.update(status="rejected", reason=reason)
         return row
     entry_va, witness, cfg = resolved
-    if leaf_specs._range_cited(cited, entry_va, va + size):
+    local_pcs, req_edges, callees, cmp_imms, branch_sites = cfg
+    last_pc = max(local_pcs)
+    last_sz = next(book.md_strict.disasm(harness.img[last_pc - BASE:last_pc - BASE + 4], last_pc)).size
+    if leaf_specs._range_cited(cited, entry_va, last_pc + last_sz):
         row.update(status="rejected", reason="already-cited")
         return row
-    local_pcs, req_edges, callees, cmp_imms, branch_sites = cfg
     rep = harness.replay_function(book.md_strict, entry_va, va + size, witness, local_pcs, req_edges, callees, cmp_imms)
     if rep is None:
         row.update(status="rejected", reason="no-clean-runs-or-stub")

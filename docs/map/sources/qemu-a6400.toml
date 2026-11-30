@@ -300,6 +300,7 @@ records = [
   "E7028",
   "E7029",
   "E7030",
+  "E7031",
   "E1888",
   "E1889",
   "E1890",
@@ -5760,3 +5761,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Scale Engine v3 DECOMPILED ledger (docs/avcam-map/linked-v3-decompiled-functions-1.jsonl) records 1,265 disjoint shard-9R functions (0x635c6b02..0x63dc9778) with full local CFG/field/callee decode and 39,412 / 81,120 local instructions executed across 14,536 clean 6-binary linked Unicorn runs (stub_hits == [])."
 evidence = ["E7030", "E7027"]
+
+[[claim]]
+id = "C7531"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounding citation checks to exact reachable body extents [entry_va, last_pc + last_sz) and excluding ledger caller metadata and non-maturity annotation tables unlocks 1,472 additional disjoint shard-9R SPEC_READY contracts (0x635ccc58..0x63dca6dc, 37,209 instructions across 4,675 clean runs, stub_hits == []) in docs/avcam-map/linked-v3-functions-4.jsonl (combined Linked v3 SPEC_READY ledgers: 9,059 rows)."
+evidence = ["E7031", "E7027"]
