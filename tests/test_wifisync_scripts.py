@@ -103,6 +103,16 @@ class WifiSyncScriptTest(unittest.TestCase):
 
 
 
+class WifiSyncAdapterMemoryTest(unittest.TestCase):
+    def test_worker_stack_is_not_executable(self) -> None:
+        # ml_mmap() only maps the worker's stack: read-write, never RWX.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        mm = text[text.index("static uint32_t ml_mmap(uint32_t len) {"):]
+        mm = mm[:mm.index("\n}\n")]
+        self.assertIn("3 /*RW: a stack, never code*/", mm)
+        self.assertNotIn("7 /*RWX*/", mm)
+
+
 class WifiSyncAdapterListingTest(unittest.TestCase):
     """Card listings: on the thread's stack, stoppable, bounded, used whole
     or not at all (poc/wifisync-final-2 runs them under its host shim)."""
