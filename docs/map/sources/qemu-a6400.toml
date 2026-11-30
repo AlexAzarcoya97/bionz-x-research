@@ -295,6 +295,7 @@ records = [
   "E7023",
   "E7024",
   "E7025",
+  "E7026",
   "E1888",
   "E1889",
   "E1890",
@@ -5720,3 +5721,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 3 of Linked Scale Engine v2 partial-branch DECOMPILED contracts records 2,249 disjoint shard-9R functions (0x635c6e60..0x63dca4f4) in docs/avcam-map/linked-decompiled-functions-3.jsonl with full local CFG/field/callee decode and 76,143 / 146,637 local instructions executed across 25,093 clean runs (combined DECOMPILED ledgers: 6,749 rows)."
 evidence = ["E7025", "E7024", "E7020"]
+
+[[claim]]
+id = "C7526"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 4 of Linked Scale Engine v2 partial-branch DECOMPILED contracts records the remaining 2,211 deterministic shard-9R functions (0x635c6f28..0x63dca38a) in docs/avcam-map/linked-decompiled-functions-4.jsonl with full local CFG/field/callee decode and 77,750 / 143,685 local instructions executed across 24,841 clean runs (combined DECOMPILED ledgers: 8,960 rows)."
+evidence = ["E7026", "E7025", "E7020"]

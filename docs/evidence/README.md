@@ -40,6 +40,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E7026](7026-avcam-linked-decompiled-contracts-batch-4.md) | 2026-11-29 | 6-binary Linked Unicorn partial-branch `DECOMPILED` contracts batch 4: `2,211` remaining deterministic shard-9R functions in `docs/avcam-map/linked-decompiled-functions-4.jsonl` (`77,750 / 143,685` decoded instructions executed across `24,841` clean runs; `8,960` combined `DECOMPILED` rows) |
 | [E7025](7025-avcam-linked-decompiled-contracts-batch-3.md) | 2026-11-29 | 6-binary Linked Unicorn partial-branch `DECOMPILED` contracts batch 3: `2,249` shard-9R functions in `docs/avcam-map/linked-decompiled-functions-3.jsonl` (`76,143 / 146,637` decoded instructions executed across `25,093` clean runs; `6,749` combined `DECOMPILED` rows) |
 | [E7024](7024-avcam-linked-decompiled-contracts-batch-2.md) | 2026-11-29 | 6-binary Linked Unicorn partial-branch `DECOMPILED` contracts batch 2: `2,250` shard-9R functions in `docs/avcam-map/linked-decompiled-functions-2.jsonl` (`76,958 / 141,994` decoded instructions executed across `25,285` clean runs; `4,500` combined `DECOMPILED` rows) |
 | [E7023](7023-avcam-linked-decompiled-contracts-batch-1.md) | 2026-11-29 | 6-binary Linked Unicorn partial-branch `DECOMPILED` contracts batch 1: `2,250` shard-9R functions in `docs/avcam-map/linked-decompiled-functions-1.jsonl` (`78,484 / 144,590` decoded instructions executed across `25,477` clean runs with `stub_hits == []`) |
