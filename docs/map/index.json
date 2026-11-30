@@ -3253,6 +3253,8 @@
         "C4014",
         "C4015",
         "C4016",
+        "C4017",
+        "C4018",
         "C6011",
         "C7935",
         "C3010",
@@ -24197,6 +24199,24 @@
         "status": "verified-offline"
       }
     ],
+    "E4017": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4017",
+        "file": "4017-avcam-s2a-recpin-pinned-consumer.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4018": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4018",
+        "file": "4018-avcam-s2a-zero-site-seq-tags.md",
+        "status": "verified-offline"
+      }
+    ],
     "E5000": [
       {
         "area": "imaging-pipeline",
@@ -32167,6 +32187,12 @@
       "qemu-a6400"
     ],
     "4016-avcam-s2b-nsx-opd-pinned-rebaseline.md": [
+      "qemu-a6400"
+    ],
+    "4017-avcam-s2a-recpin-pinned-consumer.md": [
+      "qemu-a6400"
+    ],
+    "4018-avcam-s2a-zero-site-seq-tags.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
