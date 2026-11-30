@@ -3737,8 +3737,8 @@
       {
         "tag": "ADF",
         "strings": 506,
-        "state": "DECOMPILED",
-        "notes": "ADF audio driver framework dispatch / ObjMic AVBB_SCN_START_MICSENSE (E0528, E0529, E3004, E3006). Whole-image Thumb-2 PIC scan (LDR+ADD pc <=768 B) on av-cam.bin (90d515cf...) resolves 484/487 distinct [ADF] strings (506 tag rows) across 345 functions (561 PIC load sites). E3006 6-binary linked Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko, 0 unlinked service stubs): initializes audio singletons (0x639ec68c, 0x639eba80, 0x635e48b0) and replays 65+ S1B-attributed ADF functions cleanly end-to-end (21 at 100% local CFG + 100% conditional branch coverage, e.g. 0x635e6208, 0x635ea2c6..0x635ffe4e, 0x63608db4..0x636133f0; 44+ additional clean end-to-end handlers 0x635c7838..0x6360f6d8). Remaining multi-pin DSP state transitions keep the umbrella tag at DECOMPILED. (E0528, E0529, E1911, E3004, E3006)",
+        "state": "SPEC_READY",
+        "notes": "ADF audio driver framework dispatch / ObjMic AVBB_SCN_START_MICSENSE (E0528, E0529, E3004, E3006, E3103). Whole-image Thumb-2 PIC scan on av-cam.bin (90d515cf...) resolves 484/487 distinct [ADF] strings (506 tag rows) across 325 consumer functions, with whole-image zero-reference proof for the 3 orphaned .rodata strings. E3103 6-binary linked Unicorn replay (LinkedHarnessV4 + uITRON 0x635dcb22 + .init_array + osal_uipc.ko fblock_init/osal_alloc_init + 0x0061003c/0x00930101/0x00bd017a + relocated .data vtables 0x644e3cf0/0x644e42f8/0x644e6368 + singleton 0x643893e8 + 0x6360aa04 key/value table 0x6418d950/0x6418d988, stub_hits == [], unhandled_ext_hits == []) executes all 325/325 referencing [ADF] functions cleanly end-to-end. (E0528, E0529, E1911, E3004, E3006, E3103)",
         "auto": {
           "domain": "1B"
         }
@@ -3755,8 +3755,8 @@
       {
         "tag": "SDF",
         "strings": 177,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag [SDF] covers 177 strings at 0x63ec6166..0x63ecbaaa: whole-image PIC scan resolves 133/177 strings across 324 functions (820 PIC load sites; remaining 44 are unreferenced SDF_ERR_*/SDF_INTRA_ERR_* strings). E3006 6-binary linked Unicorn replay (0 unlinked stubs) executes C++ message-header dumper 0x636a2164(this, msg) (Phase 0 0x636a2166, firing all 4 header strings 0x63ec620d MSG LEN [r1+4], 0x63ec623d CMD ID [r1+8], 0x63ec626d ACK CATE ID [r1+0xc], 0x63ec629d CMP CATE ID [r1+0x10] via 0x63c154f4), SDF EXEC logger 0x636cb64c (E1967, E2712), and 17 S1B SDF functions (4 at 100% local CFG+branch coverage: 0x636a2840, 0x636af268, 0x636af84a, 0x636cad70; plus 13 clean end-to-end handlers 0x636a1e0c..0x636cc30c). Remaining cross-domain JPEG/red-eye state machines keep the umbrella tag at DECOMPILED. (E1839, E1967, E2712, E3006)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); 6-binary linked Unicorn replay at base 0x635c6000 (E1839, E1967, E2712, E3006, E3103). Tag [SDF] covers 177 strings at 0x63ec6166..0x63ecbaaa: 132 referenced across 323 consumer functions plus whole-image zero-reference proof for 45 orphaned .rodata SDF_ERR_*/SDF_INTRA_ERR_* strings. E3103 executes all 323/323 referencing [SDF] functions cleanly (stub_hits == [], unhandled_ext_hits == []) via LinkedHarnessV4 + osal_uipc.ko fblock_init/osal_alloc_init (backing osal_get_stack 0x635dd538 for 0x636c84e0) + relocated .data vtables 0x644f5880/0x644f5780/0x644f59d0 + Senser queue 0x0101 completion 0x638b844d (0x636d4dd4) + RT worker queues 0x005601b2 (0x636a6db8 -> ret_base) and 0x0056000f (0x636ce248 -> 0x636ce356). (E1839, E1967, E2712, E3006, E3103)",
         "auto": {
           "domain": "1B"
         }
@@ -3764,8 +3764,8 @@
       {
         "tag": "VDF",
         "strings": 120,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag [VDF] covers 120 display/EVF/panel strings at 0x63ed8b33..0x63ee62df: whole-image Thumb-2 PIC scan (LDR+ADD pc <=768 B) resolves all 120/120 strings (100%, including all 65 hoisted-literal strings missed by Phase 0 string_ref) across 104 functions (202 PIC sites). E3006 6-binary linked Unicorn replay (0 unlinked stubs) executes face-frame counter 0x63714db4(flag_ptr, vdf_obj) (Phase 0 0x63714db6, verifying both 0x636f8fd4() singleton byte == 0 returning counted 0x18-strided frames and firing 0x63ed99f5 \"[VDF] Face frame num=%d\" via 0x63c154f4, and singleton byte == 1 via 0x63c96568 returning 0), plus 12 S1B VDF functions (0x6372ff20, 0x637311c8 at 100% CFG+branch coverage, and 0x636ffe08..0x6372d72a). Remaining EVF/HDMI display command paths keep the umbrella tag at DECOMPILED. (E1839, E3006)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); 6-binary linked Unicorn replay at base 0x635c6000 (E1839, E3006, E3103). Tag [VDF] covers 120 display/EVF/panel strings at 0x63ed8b33..0x63ee62df: all 120/120 strings resolved across 81 consumer functions (0 orphans). E3103 executes all 81/81 referencing [VDF] functions cleanly (stub_hits == [], unhandled_ext_hits == []) via LinkedHarnessV4 + host queue 0x0061003c + relocated .data vtables 0x644f3258/0x644f5780/0x644f59d0 + 0x63c964b8 container at 0x20100000 via 0x63c01d7c + 0x641cadec slot-6 ready flag + circular sentinel 0x641ce77c -> 0x641ce694 + 0x644d308d -> .rodata 0x63a9c401 (0x63727300), and proves 0x63700c1c and 0x63700c90 single-body SPEC_READY. (E1839, E3006, E3103)",
         "auto": {
           "domain": "1B"
         }
@@ -3773,8 +3773,8 @@
       {
         "tag": "VEF",
         "strings": 135,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. 135 [VEF] format strings at 0x63efc43b..0x63efdd1a. Whole-code LDR/LDR.W Rd,[pc,#imm] + ADD/ADD.W Rd,pc census: 178 load sites in 92 functions; 131/135 strings referenced; 4 unreferenced orphans (0x63efc6fb, 0x63efc720, 0x63efcc19, 0x63efcfb0) with no pointer/data-word, ADR or MOVW/MOVT construction. Every one of the 178 sites passes the loaded string as r0 to the no-op sink 0x63c26e94 (163 direct BL; 15 via b/b.w or shared tails such as 0x6374e5c0, 0x6375961a, 0x63759b5c); the old 0x63c154f4 helper is not reached. Families: VefEffectCmdEffectCancel/Ready/SetEffect command objects 0x63749a18..0x6374add0; VefPathCmdSetPath/SetInputInfo 0x6374fc76..0x637507e4 and dispatcher 0x63754ff0; scroll/zoom state machines 0x637411b4..0x637418a8, 0x6375069c/0x63759d14/0x6375a1a0; map/DATEREC effect handlers 0x6374bd18, 0x6374c3d4/0x6374d720, 0x6374ec18, 0x63751e54, 0x6375634a; RC/VFX callbacks and drivers 0x63742b68..0x63744278, 0x63759058..0x637599dc; InfraMulticast 0x63758896..0x63758a64; YC/SDS helpers 0x6375374a..0x63759160; worker tables/task priority 0x637422a4..0x6374d438; OSAL messaging 0x6374b73c/0x63754b14/0x63754ef0; downconvert selector 0x6375406c; face/misc 0x637567c0. One sweep-only cross-pair artifact (0x636447ca) removed after red-team. DECOMPILED (bodies read), not SPEC_READY (no replay). (E3006)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); 6-binary linked Unicorn replay at base 0x635c6000 (E3006, E3103). 135 [VEF] format strings at 0x63efc43b..0x63efdd1a: 131/135 referenced across 90 consumer functions plus whole-image zero-reference proof for 4 orphaned .rodata strings (0x63efc6fb, 0x63efc720, 0x63efcc19, 0x63efcfb0). E3103 executes all 90/90 referencing [VEF] functions cleanly (stub_hits == [], unhandled_ext_hits == []) via LinkedHarnessV4 + VEF::CmdFactory::Initialize 0x63742230 + VEF::SubsystemMain::Initialize 0x63746070 + host queue 0x0061003c + relocated .data vtables 0x644f88c0/0x644f84d0/0x644f8a28/0x644e6368 + 0x6439397c node list + 0x644124c4/0x641d29d0 port table + RT worker queue 0x005a0048 (0x63745dfc -> 0x63745f8a). (E3006, E3103)",
         "auto": {
           "domain": "1B"
         }
@@ -3841,8 +3841,8 @@
     "total": 218,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 141,
-    "spec_ready": 77,
+    "decompiled": 139,
+    "spec_ready": 79,
     "entry_points": [
       "0x637481ba",
       "0x6378a2aa",
@@ -3859,6 +3859,7 @@
     ]
   },
   "notes": [
-    "2026-11-30 (E3101): Eliminated all 55 remaining S1B UNMAPPED functions (unmapped: 55 -> 0, located: 0), promoting 17 S1B functions to SPEC_READY (3 UNMAPPED -> SPEC_READY [0x6373bfc8, 0x6374affc, 0x6392274e] + 14 DECOMPILED -> SPEC_READY, 60 -> 77) and 52 S1B functions UNMAPPED -> DECOMPILED (103 - 14 + 52 = 141, including SDF::TaskMain 0x636ce248 replayed into its dispatch loop and 51 routines verified via decode_local_cfg_v2 and 6-binary LinkedHarnessV3 / SDF_CTX 0x641c3b08 / VEF::Subsystem 0x640b9988 replay with 0 unlinked service stubs)."
+    "2026-11-30 (E3101): Eliminated all 55 remaining S1B UNMAPPED functions (unmapped: 55 -> 0, located: 0), promoting 17 S1B functions to SPEC_READY (3 UNMAPPED -> SPEC_READY [0x6373bfc8, 0x6374affc, 0x6392274e] + 14 DECOMPILED -> SPEC_READY, 60 -> 77) and 52 S1B functions UNMAPPED -> DECOMPILED (103 - 14 + 52 = 141, including SDF::TaskMain 0x636ce248 replayed into its dispatch loop and 51 routines verified via decode_local_cfg_v2 and 6-binary LinkedHarnessV3 / SDF_CTX 0x641c3b08 / VEF::Subsystem 0x640b9988 replay with 0 unlinked service stubs).",
+    "2026-11-30 (E3103): Promoted all 4 remaining S1B tags (ADF [325/325 consumers], SDF [323/323 consumers], VDF [81/81 consumers], VEF [90/90 consumers]) DECOMPILED -> SPEC_READY via 6-binary LinkedHarnessV4 + osal_uipc.ko fblock_init/osal_alloc_init + relocated .data vtables (bringing S1B tags to 11/11 = 100.00% alongside commands 285/285 = 100.00%), plus 2 single-body S1B functions DECOMPILED -> SPEC_READY (0x63700c1c, 0x63700c90, 77 -> 79)."
   ]
 }

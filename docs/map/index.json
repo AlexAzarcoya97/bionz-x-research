@@ -2608,6 +2608,7 @@
         "C3001",
         "C3002",
         "C3101",
+        "C3103",
         "C3003",
         "C3004",
         "C7532",
@@ -23154,6 +23155,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3103",
+        "file": "3004-avcam-s1b-vef-adf-tag-and-function-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C3004",
         "file": "3004-avcam-s1b-vef-adf-tag-and-function-contracts.md",
         "status": "verified-offline"
@@ -23187,6 +23195,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3101",
+        "file": "3006-avcam-s1b-vef-abt-and-tag-function-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3103",
         "file": "3006-avcam-s1b-vef-abt-and-tag-function-closure.md",
         "status": "verified-offline"
       },
@@ -23238,6 +23253,22 @@
         "kind": "claim",
         "id": "C3101",
         "file": "3101-avcam-s1b-zero-unmapped-and-spec-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3103",
+        "file": "3101-avcam-s1b-zero-unmapped-and-spec-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3103": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3103",
+        "file": "3103-avcam-s1b-all-tags-100pct-spec-ready.md",
         "status": "verified-offline"
       }
     ],
@@ -24408,6 +24439,13 @@
       }
     ],
     "E7034": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3103",
+        "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -30548,6 +30586,9 @@
       "qemu-a6400"
     ],
     "3101-avcam-s1b-zero-unmapped-and-spec-closure.md": [
+      "qemu-a6400"
+    ],
+    "3103-avcam-s1b-all-tags-100pct-spec-ready.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [

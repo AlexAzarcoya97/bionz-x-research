@@ -259,6 +259,7 @@ records = [
   "E3001",
   "E3002",
   "E3101",
+  "E3103",
   "E3003",
   "E3004",
   "E3005",
@@ -1890,6 +1891,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "6-binary LinkedHarnessV3 plus .init_array-constructed SDF_CTX (0x641c3b08, 843-slot vtable 0x644f59d0, SDF::MsgAccessor 0x644f5780) and VEF::Subsystem (0x640b9988, VEF::SharedTable at 0x14200000 via 0x63c01d7c/0x63cb2760) eliminates all 55 remaining S1B UNMAPPED functions (unmapped: 55 -> 0), promoting 17 S1B functions to SPEC_READY (60 -> 77) and 52 UNMAPPED -> DECOMPILED (103 - 14 + 52 = 141, including SDF::TaskMain 0x636ce248 replayed into its dispatch loop)."
 evidence = ["E3101", "E3006:vef-abt", "E3004", "E3002", "E3001", "E7027"]
+
+[[claim]]
+id = "C3103"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV4 plus osal_uipc.ko fblock_init (+0x5054) and osal_alloc_init (+0x94, backing osal_get_stack 0x635dd538 for SDF 0x636c84e0), host/worker UIPC queues (0x0061003c, 0x00930101, 0x00bd017a, 0x0101 -> 0x638b844d, 0x005a0048, 0x005601b2, 0x0056000f), and relocated .data C++ vtables executes all 819/819 referencing consumer functions of ADF (325), SDF (323), VDF (81), and VEF (90) with stub_hits == [] and unhandled_ext_hits == [], promoting all 4 remaining S1B tags to SPEC_READY (11/11 = 100.00%) alongside 2 single-body S1B functions (0x63700c1c, 0x63700c90, 77 -> 79)."
+evidence = ["E3103", "E3101", "E3006:vef-abt", "E3004", "E7034"]
 
 [[claim]]
 id = "C3003"
