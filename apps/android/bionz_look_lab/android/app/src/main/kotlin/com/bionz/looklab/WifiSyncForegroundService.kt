@@ -138,6 +138,9 @@ class WifiSyncForegroundService : Service() {
     /** The catalog read in progress, kept across busy answers and new photos. Worker thread only. */
     private var cardScan: CatalogScan? = null
 
+    /** Why the card routes are off in this camera session ("weak_passphrase"); "" when they are not. Worker only. */
+    private var catalogBlock = ""
+
     /** Counts of the catalog pass, kept across its passes in one run. Worker thread only. */
     private val cardSession = LiveSyncSession()
 
@@ -977,8 +980,14 @@ class WifiSyncForegroundService : Service() {
                 lastRetryLogged = ""
                 if (isCurrentRun(gen)) updateNotification("Connected (${cfg.ssid}) • ${stateSnapshotSynced()} synced")
 
+                // A published Wi-Fi passphrase: the camera refuses its card
+                // routes (403), so the sync stays the one before catalogs.
+                if (status.catalog && status.weakPassphrase) blockCatalog(CameraHttpClient.WEAK_PASSPHRASE)
                 val catalogMode = status.catalog && !catalogBroken
-                updateState { catalog = if (catalogMode) 1 else 0 }
+                updateState {
+                    catalog = if (catalogMode) 1 else 0
+                    catalogBlocked = catalogBlock
+                }
 
                 var watermark = store.getWatermark(status.cameraId)
                 val start = manifestStart(watermark, status)
@@ -1051,6 +1060,11 @@ class WifiSyncForegroundService : Service() {
             } catch (t: Throwable) {
                 releaseTransferWakeLock()
                 if (!isCurrentRun(gen)) break
+                // Refused for the passphrase: no retry, the sync goes on without the card routes.
+                if (CameraHttpClient.isWeakPassphrase(t)) {
+                    blockCatalog(CameraHttpClient.WEAK_PASSPHRASE)
+                    continue
+                }
                 val msg = t.message ?: t.javaClass.simpleName
                 updateState {
                     connectionState = "Waiting ($backoffMs ms)"
@@ -1307,11 +1321,13 @@ class WifiSyncForegroundService : Service() {
         catalogRead = false
         catalogBroken = false
         cardScan = null
+        catalogBlock = ""
         var gen = 0
         updateState {
             gen = live.open()
             cardSync = CardSyncView.EMPTY
             catalog = -1
+            catalogBlocked = ""
         }
         return gen
     }
@@ -1328,10 +1344,11 @@ class WifiSyncForegroundService : Service() {
         cameraHasLog = true
         previewPolicy.forgetAnswer()
         seenMaxSeq = 0
-        // Another session may have another card, or another mod: read it again.
+        // Another session may have another card, another mod or passphrase: read it again.
         catalogRead = false
         catalogBroken = false
         cardScan = null
+        catalogBlock = ""
         if (change == CameraSessionTracker.Change.OTHER_CAMERA) {
             liveSession.reset()
             priorityRequests.clear()
@@ -1635,6 +1652,7 @@ class WifiSyncForegroundService : Service() {
             throw e
         }
         if (!whole) return false
+        catalogBlock = ""
         // A read that met a page it could not trust marks nothing gone.
         ledger.finishScan(cameraId, scan.listed, markGone = !scan.suspicious)
         catalogRead = true
@@ -1642,6 +1660,23 @@ class WifiSyncForegroundService : Service() {
         updateState { cardVersion = CardLedger.version() }
         log("Card read: ${scan.listed.size} files")
         return true
+    }
+
+    /**
+     * Turns the card routes off for this camera session, saying why: the
+     * sync before catalogs goes on, and the app explains what to change.
+     */
+    private fun blockCatalog(reason: String) {
+        catalogBroken = true
+        cardScan = null
+        if (catalogBlock != reason) {
+            log("Card browser off ($reason): the camera's Wi-Fi uses the published default passphrase; new photos still come")
+        }
+        catalogBlock = reason
+        updateState {
+            catalog = 0
+            catalogBlocked = reason
+        }
     }
 
     /** Keeps a card file's preview (capped cache) and notes it in the ledger. */
@@ -1974,6 +2009,9 @@ class WifiSyncForegroundService : Service() {
             /** The phone's measured download speed, kept between syncs (ThroughputMeter); 0 unknown. */
             var measuredRate: Double = 0.0
 
+            /** Why the camera's card routes are off ("weak_passphrase"); "" when they are not. */
+            var catalogBlocked: String = ""
+
             /** Camera tiles and session progress of the live gallery. */
             val live = LiveViewSlot()
             val logs: ArrayList<String> = ArrayList()
@@ -2009,6 +2047,7 @@ class WifiSyncForegroundService : Service() {
                 "cardVersion" to cardVersion,
                 "cardSync" to cardSync.toMap(),
                 "measuredRate" to measuredRate,
+                "catalogBlocked" to catalogBlocked,
                 "logs" to logs.toList()
             ) + cameraFacts
         }

@@ -220,6 +220,7 @@ class CameraHttpClient(
             target = j.optString("target", ""),
             dcimDir = j.optString("dcim_dir", ""),
             allFolders = j.optInt("all_folders", 0) != 0,
+            weakPassphrase = j.optInt("weak_passphrase", 0) != 0,
             suspendProtection = when {
                 j.has("suspend_protection") -> j.optString("suspend_protection", "")
                 j.has("suspend_hook") -> if (j.optInt("suspend_hook", 0) == 1) "hook" else "none"
@@ -244,7 +245,11 @@ class CameraHttpClient(
         }
         val resp = requestText("GET", query.toString())
         if (resp.statusCode != 200) {
-            throw CameraHttpException("/catalog failed with HTTP ${resp.statusCode}", resp.statusCode)
+            throw CameraHttpException(
+                "/catalog failed with HTTP ${resp.statusCode}",
+                resp.statusCode,
+                errorCodeOf(resp.bodyBytes)
+            )
         }
         return CatalogFormat.page(String(resp.bodyBytes, StandardCharsets.UTF_8))
     }
@@ -262,7 +267,11 @@ class CameraHttpClient(
             readTimeoutMs = if (computeCrc) CRC_READ_TIMEOUT_MS else DEFAULT_READ_TIMEOUT_MS
         )
         if (resp.statusCode != 200) {
-            throw CameraHttpException("/cinfo failed with HTTP ${resp.statusCode}", resp.statusCode)
+            throw CameraHttpException(
+                "/cinfo failed with HTTP ${resp.statusCode}",
+                resp.statusCode,
+                errorCodeOf(resp.bodyBytes)
+            )
         }
         val j = JSONObject(String(resp.bodyBytes, StandardCharsets.UTF_8))
         return CardFileInfo(
@@ -284,6 +293,8 @@ class CameraHttpClient(
             maxBodyBytes = MAX_PREVIEW_BYTES
         )
         return when (resp.statusCode) {
+            // The camera's Wi-Fi uses a published passphrase: no card routes.
+            403 -> throw CameraHttpException("/cpreview refused (HTTP 403)", 403, errorCodeOf(resp.bodyBytes))
             // The route exists (catalog): a 404 is "no preview in this file".
             404, 422 -> PreviewFetch.NotAvailable
             else -> PreviewFetch.classify(
@@ -414,7 +425,14 @@ class CameraHttpClient(
                 throw CameraHttpException("Range not satisfiable; cleared .part", 416)
             }
             if (code != 200 && code != 206) {
-                throw CameraHttpException("$path HTTP $code", code)
+                // A refusal says why in a small JSON body ({"error":"..."}).
+                val why = if (code == 403) {
+                    val len = headers["content-length"]?.toLongOrNull()
+                    errorCodeOf(readFixedBody(input, len, MAX_ERROR_BYTES, path))
+                } else {
+                    null
+                }
+                throw CameraHttpException("$path HTTP $code", code, why)
             }
             // The seq must still mean the listed photo: the camera numbers its
             // queue again from 1 after an OFF/ON, and says which file it sends.
@@ -529,6 +547,25 @@ class CameraHttpClient(
          * camera cut on its time limit). Nothing else is sent.
          */
         private val CATALOG_KEY = Regex("[1-9][0-9]{2}[A-Za-z0-9_]{5}(/[A-Za-z0-9_]{4}[0-9]{4}\\.[A-Za-z0-9]{3})?")
+
+        /** The longest refusal body read (an {"error":"..."} JSON). */
+        private const val MAX_ERROR_BYTES = 4096
+
+        private val ERROR_CODE = Regex("\"error\"\\s*:\\s*\"([A-Za-z0-9_]+)\"")
+
+        /** The camera's {"error":"<code>"}; null when the body has none. */
+        internal fun errorCodeOf(body: ByteArray): String? =
+            ERROR_CODE.find(String(body, StandardCharsets.UTF_8))?.groupValues?.get(1)
+
+        /**
+         * The card routes are refused while the camera's Wi-Fi uses a
+         * published passphrase (403 "weak_passphrase"): the sync before
+         * catalogs still works.
+         */
+        fun isWeakPassphrase(t: Throwable) =
+            t is CameraHttpException && t.httpCode == 403 && t.errorCode == WEAK_PASSPHRASE
+
+        const val WEAK_PASSPHRASE = "weak_passphrase"
 
         /** /cinfo?crc=1 reads a whole file on the camera before it answers. */
         private const val CRC_READ_TIMEOUT_MS = 120_000

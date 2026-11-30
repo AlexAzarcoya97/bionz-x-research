@@ -83,16 +83,16 @@ class SyncConfig {
   }
 
   Map<String, dynamic> toMap() => {
-        'ssid': ssid,
-        'psk': psk,
-        'host': host,
-        'port': port,
-        'autoSuggestWifi': autoSuggestWifi,
-        'arwInstantPreview': arwInstantPreview,
-        'fetchMode': fetchMode.wire,
-        'cardScope': cardScope.wire,
-        'previewCacheMb': previewCacheMb,
-      };
+    'ssid': ssid,
+    'psk': psk,
+    'host': host,
+    'port': port,
+    'autoSuggestWifi': autoSuggestWifi,
+    'arwInstantPreview': arwInstantPreview,
+    'fetchMode': fetchMode.wire,
+    'cardScope': cardScope.wire,
+    'previewCacheMb': previewCacheMb,
+  };
 
   /// The camera connection as typed in Settings or in the setup: an empty
   /// field keeps the saved value, the port is clamped to 1024..65535.
@@ -218,6 +218,7 @@ class SyncSnapshot {
     this.cardVersion = 0,
     this.cardSync = const CardSyncProgress(),
     this.measuredRate = 0,
+    this.catalogBlocked = '',
     this.logs = const [],
   });
 
@@ -308,6 +309,13 @@ class SyncSnapshot {
   /// The phone's measured download speed in bytes per second, kept between
   /// syncs; 0 while unknown.
   final double measuredRate;
+
+  /// Why the camera's card routes are off ("weak_passphrase"); "" when not.
+  final String catalogBlocked;
+
+  /// The camera refuses its card while its Wi-Fi uses the published default
+  /// passphrase: new photos still come, the card browser waits for a new one.
+  bool get catalogLocked => catalogBlocked == 'weak_passphrase';
   final List<String> logs;
 
   /// Camera tiles to show next to [files]: those of the connected camera that
@@ -354,7 +362,8 @@ class SyncSnapshot {
       gradedCount: (map['gradedCount'] as num?)?.toInt() ?? 0,
       lastError: (map['lastError'] as String?) ?? '',
       hookName:
-          (map['hookName'] as String?) ?? 'NoOpPostTransferHook (Transfer-only v1)',
+          (map['hookName'] as String?) ??
+          'NoOpPostTransferHook (Transfer-only v1)',
       cameraLink: (map['cameraLink'] as String?) ?? 'idle',
       cameraLinkDetail: (map['cameraLinkDetail'] as String?) ?? '',
       syncNowAsked: (map['syncNowAsked'] as num?)?.toInt() ?? 0,
@@ -382,6 +391,7 @@ class SyncSnapshot {
           ? CardSyncProgress.fromMap(map['cardSync'] as Map)
           : const CardSyncProgress(),
       measuredRate: (map['measuredRate'] as num?)?.toDouble() ?? 0,
+      catalogBlocked: (map['catalogBlocked'] as String?) ?? '',
       logs: rawLogs.map((e) => e.toString()).toList(growable: false),
     );
   }

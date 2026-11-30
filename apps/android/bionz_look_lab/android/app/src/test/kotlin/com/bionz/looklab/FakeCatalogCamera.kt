@@ -60,6 +60,10 @@ class FakeCatalogCamera(
     /** A page that reaches this folder is cut after the folder before it: next is that bare folder. */
     var cutBefore: String? = null
 
+    /** The camera's Wi-Fi uses the published passphrase: the card routes answer 403. */
+    @Volatile
+    var weakPassphrase = false
+
     /** The next /catalog page comes back empty and done although entries were walked. */
     @Volatile
     var emptyDone = false
@@ -106,6 +110,7 @@ class FakeCatalogCamera(
             .associate { it.substringBefore('=') to it.substringAfter('=') }
         when {
             path == "/status" -> json(out, status())
+            weakPassphrase && catalog && CARD_ROUTES.any { path.startsWith(it) } -> error(out, 403, "weak_passphrase")
             path == "/catalog" && catalog && busy > 0 -> {
                 busy--
                 error(out, 503, "busy")
@@ -135,6 +140,7 @@ class FakeCatalogCamera(
         put("power_state", 2)
         put("ack_mode", "per_file")
         if (catalog) put("catalog", 1)
+        put("weak_passphrase", if (weakPassphrase) 1 else 0)
     }
 
     /** The camera's page: everything strictly after [after] (a key, or a bare folder). */
@@ -245,6 +251,10 @@ class FakeCatalogCamera(
     }
 
     fun client() = CameraHttpClient("127.0.0.1", port, requireBoundNetwork = false) { null }
+
+    private companion object {
+        val CARD_ROUTES = listOf("/catalog", "/cpreview/", "/cfile/", "/cinfo/")
+    }
 
     override fun close() {
         server.close()

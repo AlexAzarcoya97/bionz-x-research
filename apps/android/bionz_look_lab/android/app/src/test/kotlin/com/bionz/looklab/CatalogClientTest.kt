@@ -44,6 +44,33 @@ class CatalogClientTest {
     }
 
     @Test
+    fun aPublishedPassphraseTurnsTheCardRoutesOffAndSaysWhy() {
+        FakeCatalogCamera(card(1)).use { cam ->
+            cam.weakPassphrase = true
+            val client = cam.client()
+            assertTrue(client.fetchStatus().weakPassphrase)
+            val part = File(Files.createTempDirectory("cfile").toFile(), "DSC00001.ARW.part")
+            for (call in listOf<() -> Unit>(
+                { client.fetchCatalogPage(null) },
+                { client.fetchCardPreview("100MSDCF", "DSC00001.ARW") },
+                { client.downloadCardFile(entry(size = 3000L), part, { _, _ -> }) },
+                { client.fetchCardInfo("100MSDCF", "DSC00001.ARW") }
+            )) {
+                try {
+                    call()
+                    fail("refused while the passphrase is the published one")
+                } catch (e: CameraHttpException) {
+                    assertTrue(e.message, CameraHttpClient.isWeakPassphrase(e))
+                }
+            }
+            assertFalse("nothing written", part.exists() && part.length() > 0)
+        }
+        FakeCatalogCamera(card(1)).use { cam ->
+            assertFalse(cam.client().fetchStatus().weakPassphrase)
+        }
+    }
+
+    @Test
     fun theWholeCatalogIsReadPageAfterPage() {
         FakeCatalogCamera(card(8), pageLimit = 3).use { cam ->
             cam.protectedKeys.add("100MSDCF/DSC00002.ARW")
