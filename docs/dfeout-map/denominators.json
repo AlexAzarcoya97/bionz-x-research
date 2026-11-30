@@ -5,15 +5,15 @@
   "oril_base": "0x635c6000",
   "contracts_count": 21,
   "pages_count": 29,
-  "registers_count": 319,
-  "functions_count": 43,
+  "registers_count": 371,
+  "functions_count": 56,
   "strings_count": 477,
   "domains": {
     "O1A": {
       "filename": "O1A_dfetop_irq_status.json",
       "contracts": 3,
       "pages": 5,
-      "registers": 42,
+      "registers": 44,
       "functions": 6,
       "strings": 157
     },
@@ -45,8 +45,8 @@
       "filename": "O2B_formatter_output_mwrap.json",
       "contracts": 3,
       "pages": 2,
-      "registers": 0,
-      "functions": 3,
+      "registers": 50,
+      "functions": 16,
       "strings": 13
     },
     "O2C": {
