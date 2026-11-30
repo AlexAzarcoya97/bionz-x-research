@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 4312,
-    "located": 140,
+    "unmapped": 4308,
+    "located": 139,
     "decompiled": 17831,
-    "spec_ready": 34499,
+    "spec_ready": 34504,
     "entry_points": []
   },
   "notes": [
@@ -5764,6 +5764,10 @@
     "E2395: Lens interpolation owner 0x63d0e454 retains the existing DECOMPILED grade after 9,504 native returns per extraction on normal lens calibration tables. Guard paths remain outside the replay.",
     "E2397: The original gamma bank and logarithm lookup keys 0x63ba812a and 0x63ba80da advance from UNMAPPED to SPEC_READY. Each extraction completes 32 packaged bank returns, 96 typed bank returns and 77,824 log returns.",
     "E2398: Gamma work-record preparation at 0x63dba69e advances from LOCATED to DECOMPILED. The original caller executes two native 56-byte copies and verifies three selector outputs at the 0x63ba83ea boundary in 300 cases per extraction.",
-    "E2401: Panorama sweep-end input producer 0x63d3453c advances from UNMAPPED to DECOMPILED. The original caller suffix builds an 84-byte record and conditionally passes two image planes. Each extraction verifies 216 cases across early reports, end reports, geometry handoffs and skips. E1937 and E2149 qualify the separate consumer at 0x638bae10. The PanoramaSweepEnd tag retains DECOMPILED."
+    "E2401: Panorama sweep-end input producer 0x63d3453c advances from UNMAPPED to DECOMPILED. The original caller suffix builds an 84-byte record and conditionally passes two image planes. Each extraction verifies 216 cases across early reports, end reports, geometry handoffs and skips. E1937 and E2149 qualify the separate consumer at 0x638bae10. The PanoramaSweepEnd tag retains DECOMPILED.",
+    "E2402: Panorama geometry bridge 0x638ba094 advances from LOCATED to DECOMPILED for the native packed configuration conversion, geometry handoff and first composition initializer argument.",
+    "E2403: Inverse gamma scalar key 0x63db8340 (native entry 0x63db833e) advances from UNMAPPED to SPEC_READY, with 77,568 complete native returns per extraction.",
+    "E2404: Lens descriptor builder 0x63d0e010 advances from DECOMPILED to SPEC_READY. Native replay covers all 31 builder instructions and verifies the downstream pointer handoff in 270 consumer returns per extraction.",
+    "E2405: Binary32 position key 0x63763ce6 and metering predicate keys 0x63d98528 and 0x63d9853e advance from UNMAPPED to SPEC_READY for their local native contracts."
   ]
 }

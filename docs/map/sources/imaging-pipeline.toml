@@ -449,6 +449,10 @@ records = [
   "E2397",
   "E2398",
   "E2401",
+  "E2402",
+  "E2403",
+  "E2404",
+  "E2405",
 ]
 
 [[entity]]
@@ -3608,3 +3612,31 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "The stock caller suffix builds an 84-byte panorama sweep-end input in mode zero and conditionally supplies two image planes. Each stock extraction verifies 36 early reports, 54 end reports, 54 geometry handoffs and 72 skips across 216 cases."
 evidence = ["E2401"]
+
+[[claim]]
+id = "C2402"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The stock panorama bridge converts a packed 21-byte configuration, passes aligned geometry and optional image planes to the composition entry, and selects 100 or 150 for its first initializer. Replay verifies 432 handoffs and 12 direct rejection returns per extraction."
+evidence = ["E2402"]
+
+[[claim]]
+id = "C2403"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock inverse gamma scalar applies unsigned endpoint precedence and rounded interior interpolation using a low-halfword span and a signed divider. Replay checks 77,568 complete returns per extraction and both outcomes of all three conditional branches."
+evidence = ["E2403"]
+
+[[claim]]
+id = "C2404"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The stock lens lookup selects among 45 packaged records. The builder copies descriptor and sample pointers into the lens object, and the native Q7 consumer uses those pointers. Replay verifies 1,620 builder returns and 270 consumer returns per extraction."
+evidence = ["E2404"]
+
+[[claim]]
+id = "C2405"
+entities = ["img.exposure-arithmetic", "img.frame-geometry"]
+status = "verified-offline"
+text = "Two stock metering predicates test singleton words against 2 and 4 respectively. The binary32 position constructor copies the coordinate bit patterns into a typed record, and native publication stores the coordinate words at singleton offsets +0x6c and +0x70."
+evidence = ["E2405"]

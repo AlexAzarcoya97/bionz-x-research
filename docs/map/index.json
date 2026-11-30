@@ -813,7 +813,8 @@
         "C2386",
         "C2388",
         "C2397",
-        "C2398"
+        "C2398",
+        "C2403"
       ],
       "inactive_claims": []
     },
@@ -886,7 +887,8 @@
         "C474",
         "C476",
         "C2381",
-        "C2382"
+        "C2382",
+        "C2405"
       ],
       "inactive_claims": []
     },
@@ -955,7 +957,8 @@
         "C450",
         "C485",
         "C2390",
-        "C2395"
+        "C2395",
+        "C2404"
       ],
       "inactive_claims": []
     },
@@ -1123,7 +1126,8 @@
         "C479",
         "C489",
         "C490",
-        "C2394"
+        "C2394",
+        "C2405"
       ],
       "inactive_claims": []
     },
@@ -1276,7 +1280,8 @@
         "C464",
         "C2389",
         "C2392",
-        "C2401"
+        "C2401",
+        "C2402"
       ],
       "inactive_claims": []
     },
@@ -3193,7 +3198,11 @@
         "C623",
         "C624",
         "C625",
-        "C626"
+        "C626",
+        "C627",
+        "C628",
+        "C629",
+        "C630"
       ],
       "inactive_claims": [
         "R06",
@@ -22991,6 +23000,70 @@
         "status": "verified-offline"
       }
     ],
+    "E2402": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2402",
+        "file": "2402-avcam-panorama-composition-geometry.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C627",
+        "file": "2402-avcam-panorama-composition-geometry.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2403": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2403",
+        "file": "2403-avcam-gamma-inverse-interpolation-scalar.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C628",
+        "file": "2403-avcam-gamma-inverse-interpolation-scalar.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2404": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2404",
+        "file": "2404-avcam-lens-calibration-descriptor-builder.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C629",
+        "file": "2404-avcam-lens-calibration-descriptor-builder.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2405": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2405",
+        "file": "2405-avcam-metering-state-and-binary32-position.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C630",
+        "file": "2405-avcam-metering-state-and-binary32-position.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30789,6 +30862,22 @@
       "qemu-a6400"
     ],
     "2401-avcam-panorama-sweep-end-record-producer.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2402-avcam-panorama-composition-geometry.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2403-avcam-gamma-inverse-interpolation-scalar.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2404-avcam-lens-calibration-descriptor-builder.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2405-avcam-metering-state-and-binary32-position.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
