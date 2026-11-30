@@ -3275,7 +3275,8 @@
         "C6018",
         "C7942",
         "C6019",
-        "C6020"
+        "C6020",
+        "C6021"
       ],
       "inactive_claims": [
         "R06",
@@ -24679,6 +24680,13 @@
         "id": "C6019",
         "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6021",
+        "file": "6019-avcam-9r-s4-band-7bin-dmm-wide48-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6020": [
@@ -24687,6 +24695,15 @@
         "kind": "claim",
         "id": "C6020",
         "file": "6020-avcam-2f-complete-94-functions-mmio-dumper-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6021": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6021",
+        "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -25557,6 +25574,13 @@
         "id": "C7940",
         "file": "7038-avcam-linked-scale-engine-v6-3state-osal.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6021",
+        "file": "7038-avcam-linked-scale-engine-v6-3state-osal.md",
+        "status": "verified-offline"
       }
     ],
     "E7039": [
@@ -25596,6 +25620,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7942",
+        "file": "7041-avcam-s9r-cmp-guided-tag-contracts-v3.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6021",
         "file": "7041-avcam-s9r-cmp-guided-tag-contracts-v3.md",
         "status": "verified-offline"
       }
@@ -31959,6 +31990,9 @@
       "qemu-a6400"
     ],
     "6020-avcam-2f-complete-94-functions-mmio-dumper-closure.md": [
+      "qemu-a6400"
+    ],
+    "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [

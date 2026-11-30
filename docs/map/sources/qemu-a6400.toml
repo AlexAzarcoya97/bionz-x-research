@@ -840,6 +840,7 @@ records = [
   "E6018",
   "E6019",
   "E6020",
+  "E6021",
   "E0804",
   "E0802",
 ]
@@ -6188,3 +6189,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "LinkedHarnessV4 execution with the 0x70000000..0x80000000 uncached MMIO aperture mapped (arch_phys_to_noncache(0xFxxxxxxx) -> 0x7xxxxxxx) promotes all 7 remaining Shard 2F SIO DMAC (0xF2405000..0xF2405840: 0x63a5bd4c, 0x63a5bdac, 0x63a5bf90, 0x63a5bfc4/entry 0x63a5bfc0, 0x63a5c02c, 0x63a5c0a4) and SDIO/MS (0xF3802000: 0x639f02d0) diagnostic register-dump functions from DECOMPILED to SPEC_READY across 250/250 instructions and 14/14 conditional-branch edges (94/94 = 100.00% of Shard 2F functions SPEC_READY, stub_hits == [], unhandled_ext_hits == [])."
 evidence = ["E6020", "E6010", "E6006"]
+
+[[claim]]
+id = "C6021"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV12 (9-binary liro.ko + dmm.ko + osal_uipc.ko VM, 0x70000000 uncached MMIO aperture, Dual-Pool 0x63bcacec @ 0x644071a8/0x644089e8, 256-slot Itanium RTTI Thumb vtables, own_reads-first sub-object/lane-exact patching, PC-relative literal CMPs, CLI argv atoi, and liro.ko del_flg/del_sem E_NOEXS) plus resolve_and_decode_v6 close 147 remaining non-cited UNMAPPED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 (44 UNMAPPED -> SPEC_READY + 103 UNMAPPED -> DECOMPILED; unmapped: 1,612 -> 1,465) and upgrade 206 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s4-band-functions-3.jsonl (decompiled: 15,463 -> 15,360, spec_ready: 39,566 -> 39,816, 5,697 SPEC_READY instructions, stub_hits == [])."
+evidence = ["E6021", "E6019", "E7038", "E7041"]
