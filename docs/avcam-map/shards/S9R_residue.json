@@ -5712,7 +5712,7 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 1284,
+    "unmapped": 1455,
     "located": 385,
     "decompiled": 14919,
     "spec_ready": 41073,
