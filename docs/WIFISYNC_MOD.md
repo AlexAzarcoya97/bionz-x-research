@@ -191,3 +191,33 @@ useful once the Phase 2.5 BLE wake exists; the phone currently has to retry, so
 
 Do not start Phase 1 without the user's explicit go-ahead: it changes the Wi-Fi
 mode, loads kernel modules and starts the radio.
+
+## 10. Collecting a diagnostic
+
+`tools/wifisync_diag.py` collects what is needed to diagnose a WiFiSync problem
+on a real camera. It is read-only: it only uses debugger reads, never pushes,
+never writes to the camera, and never enters Senser or updater mode.
+
+Plug the camera in over USB, set USB Connection to Mass Storage, then run (use
+the repo venv interpreter by absolute path; with `sudo` this is mandatory):
+
+```
+sudo /path/to/bionz-x-research/.venv-gui/bin/python -m tools.wifisync_diag collect --out ./diag
+```
+
+Run it **before** any mod push, or right after an unexpected reboot: the kept
+kernel ring of the previous boot (`/proc/klog`, 128 KiB) can be overwritten by
+a push or a new boot.
+
+The output directory gets one file per artifact (`wifisync.log`, `ap.log`,
+`ap.state`, `klog.txt`, `dmesg-grep.txt`, `uptime.txt`, `modules.txt`,
+`ls-wifisync.txt`, `ls-mods.txt`, `df.txt`, and, on a protocol v2 debugger,
+`dmesg-op.txt` and `klog-ring.bin`) and a `summary.txt`: `/proc/klog` split on
+`WARMBOOT`, `request_cmd52` counts, WiFiSync events, `Entering exception
+monitor` / Oops / panic / `page allocation failure` flags and `/tmp_bt` usage.
+A missing file is reported and skipped. A v1 debugger answers error -38 to the
+dmesg and ring operations; that is reported and the rest is still collected.
+
+MAC addresses are redacted in `summary.txt` only. The raw artifacts keep them,
+so review them before sharing.
+
