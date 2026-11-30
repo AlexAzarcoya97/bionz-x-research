@@ -6,7 +6,7 @@
   - Firmware image: ILCE-6400 v2.00 `av-cam.bin` (`SHA-256: 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, ORIL v4 base `0x635c6000`, size `16,674,456` bytes)
   - Complete `209 / 209` ORIL linked runtime (`FullOrilExifNzCowHarnessV19`): `vmlinux.bin` (`5,261` `__ksymtab` exports incl. `tmonitor_write`, `tmonitor_start`, `tmonitor_stop`, `tmonitor_dump`, `memcpy`, `outer_cache_fc_open`, `outer_cache_fc_close`), `osal_uipc.ko`, `osal_utm.ko` (`k_utm_init` thread/subsystem exports), `liro.ko`, `backup.ko` (`CX62600_UC2.bin`), `utimer.ko`, `dmm.ko` (`/setting/DmmConfig.bin` + `0x63be06d4`), `dmac.ko` (`dmac_mem_transfer_async`), `dma330.ko` (`dma330_mem_transfer_async`), plus `8` firmware subsystem singletons (`0x6388eb70..0x639e8480`) and 3rd Dual-Pool slab `0x644089e8 -> 0x20880000`
   - Index database: `artifacts/analysis/avcam-map/avcam_map.sqlite` (`58,144` Phase-0 function rows; `56,782` Shard `9R` rows)
-  - Committed ledger: `docs/avcam-map/s4-band-upgrades-14.jsonl` (`25` rows in `[0x63ac5dc4, 0x63c33cf8]`, SHA-256 `6f8687ed54d19fb66e3f00ed9da0ba1192c3ca91eefa7caf3ff2b2a7652b7430`)
+  - Committed ledger: `docs/avcam-map/s4-band-upgrades-14.jsonl` (`25` rows in `[0x63ac5dc4, 0x63c33cf8]`, SHA-256 `0111d79e62bbc95e39012e4a17cc191a964246ee3490ee6659eb4bc1261396fa`)
   - Verification suite: `tests/test_avcam_s9r_s4_band_209_oril_exif_nzgraph_v19_upgrades.py`
 
 ## 1. Root-Cause Findings & `FullOrilExifNzCowHarnessV19` Mechanics

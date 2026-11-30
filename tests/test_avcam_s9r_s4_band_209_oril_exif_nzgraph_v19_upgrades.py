@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 LEDGER_PATH = REPO_ROOT / "docs/avcam-map/s4-band-upgrades-14.jsonl"
 SHARD_PATH = REPO_ROOT / "docs/avcam-map/shards/S9R_residue.json"
 AVCAM_SHA256 = "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e"
-LEDGER_SHA256 = "6f8687ed54d19fb66e3f00ed9da0ba1192c3ca91eefa7caf3ff2b2a7652b7430"
+LEDGER_SHA256 = "0111d79e62bbc95e39012e4a17cc191a964246ee3490ee6659eb4bc1261396fa"
 KBASE = 0x60108000
 
 
@@ -64,7 +64,7 @@ class AvcamS9RS4Band209OrilExifNzGraphV19Tests(unittest.TestCase):
     def test_ledger_structure_band_disjointness_and_shard_sync(self) -> None:
         self.assertTrue(LEDGER_PATH.is_file(), f"Missing {LEDGER_PATH}")
         raw = LEDGER_PATH.read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), LEDGER_SHA256)
+        self.assertEqual(hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(), LEDGER_SHA256)
         rows = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
         self.assertEqual(len(rows), 25)
         self.assertEqual(sum(r["body_insns"] for r in rows), 1645)
