@@ -32198,6 +32198,12 @@
     "4019-avcam-s2b-idt-string-ledger-rebaseline.md": [
       "qemu-a6400"
     ],
+    "4020-avcam-s2c-zero-site-cmp-closure.md": [
+      "qemu-a6400"
+    ],
+    "4021-avcam-s2f-zero-site-lens-closure.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
