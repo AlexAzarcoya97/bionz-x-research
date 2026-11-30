@@ -5714,8 +5714,8 @@
     "total": 56782,
     "unmapped": 1274,
     "located": 385,
-    "decompiled": 13993,
-    "spec_ready": 41718,
+    "decompiled": 13317,
+    "spec_ready": 41806,
     "entry_points": []
   },
   "notes": [
