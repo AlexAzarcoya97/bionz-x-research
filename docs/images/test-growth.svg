@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="844" viewBox="0 0 920 844" role="img" aria-labelledby="title desc">
-<title id="title">Automated Test Suite Growth — 2026-10-18 to 2026-11-30 (4,053 passing)</title>
-<desc id="desc">Daily cumulative test suite growth across 35 days from 204 tests on 2026-10-18 to 4,053 tests on 2026-11-30. Bounded offline and hardware checks, not a firmware compatibility percentage.</desc>
+<title id="title">Automated Test Suite Growth — 2026-10-18 to 2026-11-30 (4,399 passing)</title>
+<desc id="desc">Daily cumulative test suite growth across 35 days from 204 tests on 2026-10-18 to 4,399 tests on 2026-11-30. Bounded offline and hardware checks, not a firmware compatibility percentage.</desc>
 <defs>
   <linearGradient id="tg-area-grad" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0%" stop-color="#2ea043" stop-opacity="0.42" />
@@ -66,27 +66,27 @@
 <rect x="694.352" y="22" width="201.648" height="24" rx="12" fill="#1c222b" stroke="#30363d" stroke-width="1" />
 <circle cx="707.352" cy="34" r="6.5" fill="#3fb950" opacity="0.2" />
 <circle cx="707.352" cy="34" r="3.5" fill="#3fb950" />
-<text x="885" y="37.5" fill="#f0f6fc" font-size="10" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2026-11-30 | 4,053 PASSING</text>
+<text x="885" y="37.5" fill="#f0f6fc" font-size="10" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2026-11-30 | 4,399 PASSING</text>
 <rect x="24" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
 <rect x="25" y="71" width="162" height="3" rx="1.5" fill="#3fb950" />
 <text x="36" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">CURRENT SUITE</text>
-<text x="36" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">4,053</text>
-<text x="36" y="129" fill="#3fb950" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">+847 today · E9260</text>
+<text x="36" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">4,399</text>
+<text x="36" y="129" fill="#3fb950" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">+1193 today · E9260</text>
 <rect x="201" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
 <rect x="202" y="71" width="162" height="3" rx="1.5" fill="#39c5cf" />
 <text x="213" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">NET EXPANSION</text>
-<text x="213" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+3,849</text>
-<text x="213" y="129" fill="#39c5cf" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">204 -&gt; 4,053 (35d)</text>
+<text x="213" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+4,195</text>
+<text x="213" y="129" fill="#39c5cf" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">204 -&gt; 4,399 (35d)</text>
 <rect x="378" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
 <rect x="379" y="71" width="162" height="3" rx="1.5" fill="#bc8cff" />
 <text x="390" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">PEAK DAY SURGE</text>
-<text x="390" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+847</text>
+<text x="390" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+1193</text>
 <text x="390" y="129" fill="#bc8cff" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">2026-11-30 · E9260</text>
 <rect x="555" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
 <rect x="556" y="71" width="162" height="3" rx="1.5" fill="#f0883e" />
 <text x="567" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">7-DAY VELOCITY</text>
-<text x="567" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+2,158</text>
-<text x="567" y="129" fill="#f0883e" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">avg +308.3/d · Nov 08-14</text>
+<text x="567" y="113" fill="#f0f6fc" font-size="17" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="start">+2,504</text>
+<text x="567" y="129" fill="#f0883e" font-size="8.2" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">avg +357.7/d · Nov 08-14</text>
 <rect x="732" y="70" width="164" height="68" rx="8" fill="url(#tg-card-bg)" stroke="#30363d" stroke-width="1" />
 <rect x="733" y="71" width="162" height="3" rx="1.5" fill="#58a6ff" />
 <text x="744" y="90" fill="#8b949e" font-size="8.2" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">ACTIVE CADENCE</text>
@@ -120,37 +120,39 @@
 <text x="749.343" y="220" fill="#9da7b3" font-size="7.6" font-weight="700" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">PHASE III · KERNEL BOOT</text>
 <line x1="70" y1="470" x2="876" y2="470" stroke="#30363d" stroke-width="1" opacity="0.85" />
 <text x="62" y="473" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">0</text>
-<line x1="70" y1="450" x2="876" y2="450" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="453" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">400</text>
-<line x1="70" y1="430" x2="876" y2="430" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="433" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">800</text>
-<line x1="70" y1="410" x2="876" y2="410" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="413" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,200</text>
-<line x1="70" y1="390" x2="876" y2="390" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="393" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,600</text>
-<line x1="70" y1="370" x2="876" y2="370" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="373" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2,000</text>
-<line x1="70" y1="350" x2="876" y2="350" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="353" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2,400</text>
-<line x1="70" y1="330" x2="876" y2="330" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="333" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2,800</text>
-<line x1="70" y1="310" x2="876" y2="310" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="313" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">3,200</text>
-<line x1="70" y1="290" x2="876" y2="290" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="293" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">3,600</text>
-<line x1="70" y1="270" x2="876" y2="270" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="273" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">4,000</text>
-<line x1="70" y1="250" x2="876" y2="250" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="253" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">4,400</text>
+<line x1="70" y1="451.538" x2="876" y2="451.538" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="454.538" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">400</text>
+<line x1="70" y1="433.077" x2="876" y2="433.077" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="436.077" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">800</text>
+<line x1="70" y1="414.615" x2="876" y2="414.615" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="417.615" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,200</text>
+<line x1="70" y1="396.154" x2="876" y2="396.154" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="399.154" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,600</text>
+<line x1="70" y1="377.692" x2="876" y2="377.692" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="380.692" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2,000</text>
+<line x1="70" y1="359.231" x2="876" y2="359.231" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="362.231" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2,400</text>
+<line x1="70" y1="340.769" x2="876" y2="340.769" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="343.769" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">2,800</text>
+<line x1="70" y1="322.308" x2="876" y2="322.308" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="325.308" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">3,200</text>
+<line x1="70" y1="303.846" x2="876" y2="303.846" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="306.846" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">3,600</text>
+<line x1="70" y1="285.385" x2="876" y2="285.385" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="288.385" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">4,000</text>
+<line x1="70" y1="266.923" x2="876" y2="266.923" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="269.923" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">4,400</text>
+<line x1="70" y1="248.462" x2="876" y2="248.462" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
+<text x="62" y="251.462" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">4,800</text>
 <line x1="70" y1="230" x2="876" y2="230" stroke="#30363d" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.55" />
-<text x="62" y="233" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">4,800</text>
-<rect x="73.5143" y="449.287" width="16" height="20.7131" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
-<rect x="96.5429" y="457.105" width="16" height="12.8949" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<text x="62" y="233" fill="#8b949e" font-size="8.5" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">5,200</text>
+<rect x="73.5143" y="455.294" width="16" height="14.7058" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
+<rect x="96.5429" y="460.845" width="16" height="9.15507" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
 <rect x="119.571" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
 <rect x="142.6" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
 <rect x="165.629" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
 <rect x="188.657" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
-<rect x="211.686" y="461.471" width="16" height="8.52893" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<rect x="211.686" y="463.945" width="16" height="6.05532" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
 <rect x="234.714" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
 <rect x="257.743" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
 <rect x="280.771" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
@@ -161,82 +163,82 @@
 <rect x="395.914" y="468" width="16" height="2" rx="1" fill="#30363d" opacity="0.7" />
 <rect x="418.943" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
 <rect x="441.971" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
-<rect x="465" y="465.939" width="16" height="4.06139" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<rect x="465" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
 <rect x="488.029" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
 <rect x="511.057" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
 <rect x="534.086" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
 <rect x="557.114" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
-<rect x="580.143" y="452.434" width="16" height="17.5655" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
-<rect x="603.171" y="459.542" width="16" height="10.4581" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
-<text x="611.171" y="454.542" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+103</text>
-<rect x="626.2" y="426.238" width="16" height="43.7615" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
-<rect x="649.229" y="449.896" width="16" height="20.1039" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
-<text x="657.229" y="444.896" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+198</text>
-<rect x="672.257" y="447.967" width="16" height="22.0331" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
-<text x="680.257" y="442.967" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+217</text>
-<rect x="695.286" y="452.942" width="16" height="17.0579" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
-<text x="703.286" y="447.942" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+168</text>
+<rect x="580.143" y="457.529" width="16" height="12.4711" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
+<rect x="603.171" y="462.575" width="16" height="7.42498" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<text x="611.171" y="457.575" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+103</text>
+<rect x="626.2" y="438.93" width="16" height="31.0696" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
+<text x="634.2" y="433.93" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+431</text>
+<rect x="649.229" y="455.727" width="16" height="14.2733" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
+<text x="657.229" y="450.727" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+198</text>
+<rect x="672.257" y="454.357" width="16" height="15.6429" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
+<text x="680.257" y="449.357" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+217</text>
+<rect x="695.286" y="457.889" width="16" height="12.1106" rx="3" fill="url(#tg-bar-emerald)" opacity="0.82" />
+<text x="703.286" y="452.889" fill="#f0883e" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+168</text>
 <rect x="718.314" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
 <rect x="741.343" y="466" width="16" height="4" rx="3" fill="url(#tg-bar-blue)" opacity="0.82" />
-<rect x="764.371" y="461.166" width="16" height="8.83353" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
-<rect x="787.4" y="459.948" width="16" height="10.0519" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
-<rect x="810.429" y="387.96" width="16" height="82.0401" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
-<text x="818.429" y="382.96" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+808</text>
-<rect x="833.457" y="438.829" width="16" height="31.1712" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
-<text x="841.457" y="433.829" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+307</text>
+<rect x="764.371" y="463.728" width="16" height="6.27158" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<rect x="787.4" y="462.863" width="16" height="7.13663" rx="3" fill="url(#tg-bar-amber)" opacity="0.82" />
+<rect x="810.429" y="411.754" width="16" height="58.2464" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
+<text x="818.429" y="406.754" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+808</text>
+<rect x="833.457" y="447.869" width="16" height="22.1308" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
+<text x="841.457" y="442.869" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+307</text>
 <rect x="856.486" y="384" width="16" height="86" rx="3" fill="url(#tg-bar-peak)" opacity="0.82" />
-<text x="864.486" y="379" fill="#bc8cff" font-size="7.6" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">+847</text>
-<path d="M 81.51 459.80 C 89.19 457.68, 96.87 454.28, 104.54 453.45 C 112.22 452.62, 119.90 451.90, 127.57 451.90 C 135.25 451.90, 142.92 451.90, 150.60 451.90 C 158.28 451.90, 165.95 451.90, 173.63 451.90 C 181.30 451.90, 188.98 451.90, 196.66 451.90 C 204.33 451.90, 212.01 447.70, 219.69 447.70 C 227.36 447.70, 235.04 447.70, 242.71 447.70 C 250.39 447.70, 258.07 447.70, 265.74 447.70 C 273.42 447.70, 281.10 446.80, 288.77 446.60 C 296.45 446.40, 304.12 446.35, 311.80 446.20 C 319.48 446.05, 327.15 445.70, 334.83 445.70 C 342.50 445.70, 350.18 445.70, 357.86 445.70 C 365.53 445.70, 373.21 445.70, 380.89 445.70 C 388.56 445.70, 396.24 445.70, 403.91 445.70 C 411.59 445.70, 419.27 445.26, 426.94 445.10 C 434.62 444.94, 442.30 444.92, 449.97 444.70 C 457.65 444.48, 465.32 443.06, 473.00 442.70 C 480.68 442.34, 488.35 442.07, 496.03 441.95 C 503.70 441.82, 511.38 441.84, 519.06 441.70 C 526.73 441.56, 534.41 440.22, 542.09 440.05 C 549.76 439.88, 557.44 439.94, 565.11 439.75 C 572.79 439.56, 580.47 433.25, 588.14 431.10 C 595.82 428.95, 603.50 428.72, 611.17 425.95 C 618.85 423.18, 626.52 408.92, 634.20 404.40 C 641.88 399.88, 649.55 397.95, 657.23 394.50 C 664.90 391.05, 672.58 386.81, 680.26 383.65 C 687.93 380.49, 695.61 375.50, 703.29 375.25 C 710.96 375.00, 718.64 374.90, 726.31 374.85 C 733.99 374.80, 741.67 374.82, 749.34 374.75 C 757.02 374.68, 764.70 371.94, 772.37 370.40 C 780.05 368.86, 787.72 368.39, 795.40 365.45 C 803.08 362.51, 810.75 332.47, 818.43 325.05 C 826.10 317.63, 833.78 317.21, 841.46 309.70 C 849.13 302.19, 856.81 281.47, 864.49 267.35 L 864.49 470.00 L 81.51 470.00 Z" fill="url(#tg-area-grad)" />
-<path d="M 81.51 459.80 C 89.19 457.68, 96.87 454.28, 104.54 453.45 C 112.22 452.62, 119.90 451.90, 127.57 451.90 C 135.25 451.90, 142.92 451.90, 150.60 451.90 C 158.28 451.90, 165.95 451.90, 173.63 451.90 C 181.30 451.90, 188.98 451.90, 196.66 451.90 C 204.33 451.90, 212.01 447.70, 219.69 447.70 C 227.36 447.70, 235.04 447.70, 242.71 447.70 C 250.39 447.70, 258.07 447.70, 265.74 447.70 C 273.42 447.70, 281.10 446.80, 288.77 446.60 C 296.45 446.40, 304.12 446.35, 311.80 446.20 C 319.48 446.05, 327.15 445.70, 334.83 445.70 C 342.50 445.70, 350.18 445.70, 357.86 445.70 C 365.53 445.70, 373.21 445.70, 380.89 445.70 C 388.56 445.70, 396.24 445.70, 403.91 445.70 C 411.59 445.70, 419.27 445.26, 426.94 445.10 C 434.62 444.94, 442.30 444.92, 449.97 444.70 C 457.65 444.48, 465.32 443.06, 473.00 442.70 C 480.68 442.34, 488.35 442.07, 496.03 441.95 C 503.70 441.82, 511.38 441.84, 519.06 441.70 C 526.73 441.56, 534.41 440.22, 542.09 440.05 C 549.76 439.88, 557.44 439.94, 565.11 439.75 C 572.79 439.56, 580.47 433.25, 588.14 431.10 C 595.82 428.95, 603.50 428.72, 611.17 425.95 C 618.85 423.18, 626.52 408.92, 634.20 404.40 C 641.88 399.88, 649.55 397.95, 657.23 394.50 C 664.90 391.05, 672.58 386.81, 680.26 383.65 C 687.93 380.49, 695.61 375.50, 703.29 375.25 C 710.96 375.00, 718.64 374.90, 726.31 374.85 C 733.99 374.80, 741.67 374.82, 749.34 374.75 C 757.02 374.68, 764.70 371.94, 772.37 370.40 C 780.05 368.86, 787.72 368.39, 795.40 365.45 C 803.08 362.51, 810.75 332.47, 818.43 325.05 C 826.10 317.63, 833.78 317.21, 841.46 309.70 C 849.13 302.19, 856.81 281.47, 864.49 267.35" fill="none" stroke="url(#tg-line-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#tg-glow)" />
-<circle cx="81.5143" cy="459.8" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
-<circle cx="104.543" cy="453.45" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="127.571" cy="451.9" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="150.6" cy="451.9" r="1.8" fill="#8b949e" opacity="0.7" />
-<circle cx="173.629" cy="451.9" r="1.8" fill="#8b949e" opacity="0.7" />
-<circle cx="196.657" cy="451.9" r="1.8" fill="#8b949e" opacity="0.7" />
-<circle cx="219.686" cy="447.7" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
-<circle cx="242.714" cy="447.7" r="1.8" fill="#8b949e" opacity="0.7" />
-<circle cx="265.743" cy="447.7" r="1.8" fill="#8b949e" opacity="0.7" />
-<circle cx="288.771" cy="446.6" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="311.8" cy="446.2" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="334.829" cy="445.7" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="357.857" cy="445.7" r="1.8" fill="#8b949e" opacity="0.7" />
-<circle cx="380.886" cy="445.7" r="1.8" fill="#8b949e" opacity="0.7" />
-<circle cx="403.914" cy="445.7" r="1.8" fill="#8b949e" opacity="0.7" />
-<circle cx="426.943" cy="445.1" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
-<circle cx="449.971" cy="444.7" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="473" cy="442.7" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="496.029" cy="441.95" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="519.057" cy="441.7" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="542.086" cy="440.05" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
-<circle cx="565.114" cy="439.75" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="588.143" cy="431.1" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
-<circle cx="611.171" cy="425.95" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="634.2" cy="404.4" r="3.8" fill="#bc8cff" stroke="#0d1117" stroke-width="1.5" />
-<circle cx="657.229" cy="394.5" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
-<circle cx="680.257" cy="383.65" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
-<circle cx="703.286" cy="375.25" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
-<circle cx="726.314" cy="374.85" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="749.343" cy="374.75" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="772.371" cy="370.4" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="795.4" cy="365.45" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="818.429" cy="325.05" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="841.457" cy="309.7" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
-<circle cx="864.486" cy="267.35" r="9" fill="#3fb950" opacity="0.22" />
-<circle cx="864.486" cy="267.35" r="4.8" fill="#3fb950" stroke="#0d1117" stroke-width="2" />
-<text x="81.5143" y="434.8" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">204</text>
-<text x="219.686" y="435.7" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">446</text>
-<text x="426.943" y="433.1" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">498</text>
-<text x="542.086" y="428.05" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">599</text>
-<text x="588.143" y="419.1" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">778</text>
-<text x="616.2" y="406.4" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,312</text>
-<line x1="629.2" y1="404.4" x2="619.2" y2="404.4" stroke="#8b949e" stroke-width="0.9" opacity="0.7" />
-<text x="639.229" y="396.5" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,510</text>
-<line x1="652.229" y1="394.5" x2="642.229" y2="394.5" stroke="#8b949e" stroke-width="0.9" opacity="0.7" />
-<text x="662.257" y="382.65" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,727</text>
-<line x1="675.257" y1="383.65" x2="665.257" y2="380.65" stroke="#8b949e" stroke-width="0.9" opacity="0.7" />
-<rect x="802.486" y="254.35" width="48" height="18" rx="5" fill="#2ea043" stroke="#3fb950" stroke-width="1" />
-<text x="826.486" y="266.55" fill="#ffffff" font-size="8.8" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">4,053</text>
+<path d="M 81.51 460.58 C 89.19 458.63, 96.87 455.49, 104.54 454.72 C 112.22 453.96, 119.90 453.29, 127.57 453.29 C 135.25 453.29, 142.92 453.29, 150.60 453.29 C 158.28 453.29, 165.95 453.29, 173.63 453.29 C 181.30 453.29, 188.98 453.29, 196.66 453.29 C 204.33 453.29, 212.01 449.42, 219.69 449.42 C 227.36 449.42, 235.04 449.42, 242.71 449.42 C 250.39 449.42, 258.07 449.42, 265.74 449.42 C 273.42 449.42, 281.10 448.58, 288.77 448.40 C 296.45 448.22, 304.12 448.17, 311.80 448.03 C 319.48 447.89, 327.15 447.57, 334.83 447.57 C 342.50 447.57, 350.18 447.57, 357.86 447.57 C 365.53 447.57, 373.21 447.57, 380.89 447.57 C 388.56 447.57, 396.24 447.57, 403.91 447.57 C 411.59 447.57, 419.27 447.16, 426.94 447.02 C 434.62 446.87, 442.30 446.85, 449.97 446.65 C 457.65 446.44, 465.32 445.14, 473.00 444.80 C 480.68 444.46, 488.35 444.22, 496.03 444.11 C 503.70 443.99, 511.38 444.01, 519.06 443.88 C 526.73 443.74, 534.41 442.51, 542.09 442.35 C 549.76 442.20, 557.44 442.26, 565.11 442.08 C 572.79 441.90, 580.47 436.08, 588.14 434.09 C 595.82 432.11, 603.50 431.90, 611.17 429.34 C 618.85 426.78, 626.52 413.62, 634.20 409.45 C 641.88 405.27, 649.55 403.49, 657.23 400.31 C 664.90 397.12, 672.58 393.21, 680.26 390.29 C 687.93 387.38, 695.61 382.77, 703.29 382.54 C 710.96 382.30, 718.64 382.22, 726.31 382.17 C 733.99 382.12, 741.67 382.14, 749.34 382.08 C 757.02 382.02, 764.70 379.49, 772.37 378.06 C 780.05 376.64, 787.72 376.21, 795.40 373.49 C 803.08 370.78, 810.75 343.05, 818.43 336.20 C 826.10 329.35, 833.78 329.54, 841.46 322.03 C 849.13 314.52, 856.81 285.32, 864.49 266.97 L 864.49 470.00 L 81.51 470.00 Z" fill="url(#tg-area-grad)" />
+<path d="M 81.51 460.58 C 89.19 458.63, 96.87 455.49, 104.54 454.72 C 112.22 453.96, 119.90 453.29, 127.57 453.29 C 135.25 453.29, 142.92 453.29, 150.60 453.29 C 158.28 453.29, 165.95 453.29, 173.63 453.29 C 181.30 453.29, 188.98 453.29, 196.66 453.29 C 204.33 453.29, 212.01 449.42, 219.69 449.42 C 227.36 449.42, 235.04 449.42, 242.71 449.42 C 250.39 449.42, 258.07 449.42, 265.74 449.42 C 273.42 449.42, 281.10 448.58, 288.77 448.40 C 296.45 448.22, 304.12 448.17, 311.80 448.03 C 319.48 447.89, 327.15 447.57, 334.83 447.57 C 342.50 447.57, 350.18 447.57, 357.86 447.57 C 365.53 447.57, 373.21 447.57, 380.89 447.57 C 388.56 447.57, 396.24 447.57, 403.91 447.57 C 411.59 447.57, 419.27 447.16, 426.94 447.02 C 434.62 446.87, 442.30 446.85, 449.97 446.65 C 457.65 446.44, 465.32 445.14, 473.00 444.80 C 480.68 444.46, 488.35 444.22, 496.03 444.11 C 503.70 443.99, 511.38 444.01, 519.06 443.88 C 526.73 443.74, 534.41 442.51, 542.09 442.35 C 549.76 442.20, 557.44 442.26, 565.11 442.08 C 572.79 441.90, 580.47 436.08, 588.14 434.09 C 595.82 432.11, 603.50 431.90, 611.17 429.34 C 618.85 426.78, 626.52 413.62, 634.20 409.45 C 641.88 405.27, 649.55 403.49, 657.23 400.31 C 664.90 397.12, 672.58 393.21, 680.26 390.29 C 687.93 387.38, 695.61 382.77, 703.29 382.54 C 710.96 382.30, 718.64 382.22, 726.31 382.17 C 733.99 382.12, 741.67 382.14, 749.34 382.08 C 757.02 382.02, 764.70 379.49, 772.37 378.06 C 780.05 376.64, 787.72 376.21, 795.40 373.49 C 803.08 370.78, 810.75 343.05, 818.43 336.20 C 826.10 329.35, 833.78 329.54, 841.46 322.03 C 849.13 314.52, 856.81 285.32, 864.49 266.97" fill="none" stroke="url(#tg-line-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#tg-glow)" />
+<circle cx="81.5143" cy="460.585" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="104.543" cy="454.723" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="127.571" cy="453.292" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="150.6" cy="453.292" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="173.629" cy="453.292" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="196.657" cy="453.292" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="219.686" cy="449.415" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="242.714" cy="449.415" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="265.743" cy="449.415" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="288.771" cy="448.4" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="311.8" cy="448.031" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="334.829" cy="447.569" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="357.857" cy="447.569" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="380.886" cy="447.569" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="403.914" cy="447.569" r="1.8" fill="#8b949e" opacity="0.7" />
+<circle cx="426.943" cy="447.015" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="449.971" cy="446.646" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="473" cy="444.8" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="496.029" cy="444.108" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="519.057" cy="443.877" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="542.086" cy="442.354" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="565.114" cy="442.077" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="588.143" cy="434.092" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="611.171" cy="429.338" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="634.2" cy="409.446" r="3.8" fill="#bc8cff" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="657.229" cy="400.308" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="680.257" cy="390.292" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="703.286" cy="382.538" r="3.8" fill="#3fb950" stroke="#0d1117" stroke-width="1.5" />
+<circle cx="726.314" cy="382.169" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="749.343" cy="382.077" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="772.371" cy="378.062" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="795.4" cy="373.492" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="818.429" cy="336.2" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="841.457" cy="322.031" r="2.3" fill="#39c5cf" stroke="#0d1117" stroke-width="1" />
+<circle cx="864.486" cy="266.969" r="9" fill="#3fb950" opacity="0.22" />
+<circle cx="864.486" cy="266.969" r="4.8" fill="#3fb950" stroke="#0d1117" stroke-width="2" />
+<text x="81.5143" y="435.585" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">204</text>
+<text x="219.686" y="437.415" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">446</text>
+<text x="426.943" y="435.015" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">498</text>
+<text x="542.086" y="430.354" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">599</text>
+<text x="588.143" y="422.092" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">778</text>
+<text x="616.2" y="411.446" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,312</text>
+<line x1="629.2" y1="409.446" x2="619.2" y2="409.446" stroke="#8b949e" stroke-width="0.9" opacity="0.7" />
+<text x="639.229" y="396.308" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,510</text>
+<line x1="652.229" y1="400.308" x2="642.229" y2="394.308" stroke="#8b949e" stroke-width="0.9" opacity="0.7" />
+<text x="662.257" y="383.292" fill="#f0f6fc" font-size="8.4" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="end">1,727</text>
+<line x1="675.257" y1="390.292" x2="665.257" y2="381.292" stroke="#8b949e" stroke-width="0.9" opacity="0.7" />
+<rect x="802.486" y="253.969" width="48" height="18" rx="5" fill="#2ea043" stroke="#3fb950" stroke-width="1" />
+<text x="826.486" y="266.169" fill="#ffffff" font-size="8.8" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">4,399</text>
 <line x1="392.4" y1="470" x2="392.4" y2="496" stroke="#30363d" stroke-width="1" />
 <line x1="81.5143" y1="470" x2="81.5143" y2="474" stroke="#30363d" stroke-width="1" />
 <text x="81.5143" y="485" fill="#c9d1d9" font-size="7.8" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="middle">18</text>
@@ -503,6 +505,6 @@
 <text x="823" y="770" fill="#3fb950" font-size="8.2" font-weight="600" font-family="Consolas, 'Courier New', monospace" text-anchor="end">+168</text>
 <text x="872" y="770" fill="#8b949e" font-size="8" font-weight="400" font-family="Consolas, 'Courier New', monospace" text-anchor="end">E0510</text>
 <text x="24" y="822" fill="#9da7b3" font-size="8.6" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="start">Source: tools/research/a6400_status_data.py (DAILY_TEST_HISTORY) · Git history &amp; docs/evidence/E0001-E0510</text>
-<text x="896" y="822" fill="#9da7b3" font-size="8.6" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">Deterministic stdlib SVG · 4,053 total tests</text>
+<text x="896" y="822" fill="#9da7b3" font-size="8.6" font-weight="400" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">Deterministic stdlib SVG · 4,399 total tests</text>
 </g>
 </svg>

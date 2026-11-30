@@ -1077,11 +1077,11 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=4053,
+        test_count=4399,
         recorded_at="2026-11-30",
         evidence_id="E9255",
         command=(
-            "python -m unittest discover -s tests -q (Python 3.15, macOS; 4053 run, 431 skipped)"
+            "python -m unittest discover -s tests -q (Python 3.15, macOS; 4399 run, 500 skipped)"
         ),
     ),
     footer=(
@@ -1225,8 +1225,8 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     ),
     DailyTestPoint(
         "2026-11-30",
-        4053,
-        847,
+        4399,
+        1193,
         "E9260",
         "a6700 CP DMAC model, AIF/CamCore pages, ZPD decode, icdt/ADF reply chain, CP link both sides and the scanout tap design",
     ),
