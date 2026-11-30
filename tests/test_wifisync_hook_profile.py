@@ -579,7 +579,7 @@ class TestCommittedProfiles(unittest.TestCase):
         self.assertIsNone(hp.library_match(profiles, other, p["files"]["libInfraFsys.so"]))
 
     def test_former_target_values_still_readable(self):
-        # tools/fw_profiles read the per-target #defines and prologues of wifisync_mod.c: the
+        # tools/fw_profiles (#1020) read the per-target #defines and prologues of wifisync_mod.c: the
         # same names now come from the profiles.
         pins = hp.pinned_targets()
         self.assertEqual(pins["ilce_6400_8257"]["LIBMPR_LEN"], 12740352)

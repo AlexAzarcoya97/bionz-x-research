@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """WiFiSync camera profile: find, in one firmware, every value the mod depends on.
 
-WiFiSync runs on several bodies and firmware builds from one package: at ON it fingerprints
-the running libmpr.so and libInfraFsys.so (size and FNV-1a of the first 4096 bytes) and uses
-the first *camera profile* (mods/wifisync/camera_profiles/<id>.json) that has them. A
-profile holds, for one body and build:
+WiFiSync runs on several bodies and firmware builds from one package: at ON it reads the body
+code in /version.txt, fingerprints the running libmpr.so and libInfraFsys.so (size and FNV-1a
+of the first 4096 bytes), and uses the first *camera profile*
+(mods/wifisync/camera_profiles/<id>.json) of that body that has them. A profile holds, for one
+body and build:
 
 - the two library fingerprints, and the camera_id, target, model, firmware and build that
   /status reports;
@@ -1018,7 +1019,8 @@ FIRMWARE_FILES = {
 }
 UPDATER_USR = "firmware.tar_unpacked/0700_part_image/dev/nflasha15_unpacked"
 # The root file system's version.txt (nflasha7, "/" on the camera): next to the files in a flat
-# folder, in root/ beside an extracted usr/ (tools/fw_profiles' cache), or in an unpacked updater.
+# folder, in root/ beside an extracted usr/ (the cache of tools/fw_profiles, pull request #1020), or
+# in an unpacked updater.
 VERSION_TXT = ("version.txt", "../root/version.txt", "root/version.txt",
                "firmware.tar_unpacked/0700_part_image/dev/nflasha7_unpacked/version.txt")
 SYSTEM_VERSION_RE = re.compile(r"^([0-9]{1,7})_[0-9A-Za-z.]{1,24}$")
@@ -1220,7 +1222,7 @@ def library_print(data: bytes) -> dict:
             "fnv1a32_first_4096": hx(fnv1a32(data[:4096]))}
 
 
-# Site names and fields shared with tools/fw_profiles (profiles/<id>.json, "sites"): the lib,
+# Site names and fields shared with tools/fw_profiles (#1020; profiles/<id>.json, "sites"): the lib,
 # the value (offset from the library's load base, no Thumb bit) and how it was found.
 CON_PUT_SITE = "WiFiSync.CON_PUT"
 FSYS_SITES = {"open": "WiFiSync.FSYS_OPEN", "read": "WiFiSync.FSYS_READ", "close": "WiFiSync.FSYS_CLOSE",
@@ -1326,8 +1328,8 @@ CAMERA_METHOD = (
     "/version.txt at ON and uses a profile only on that body, since two bodies can share library "
     "fingerprints.",
     "files: libmpr.so and libInfraFsys.so, size, SHA-256 and 32-bit FNV-1a of the first 4096 "
-    "bytes, the fingerprint the mod reads from /usr/lib at ON. The first profile with both "
-    "fingerprints is used; with none, ON is refused.",
+    "bytes, the fingerprint the mod reads from /usr/lib at ON. The first profile of the running "
+    "body (identity.system_version) with both fingerprints is used; with none, ON is refused.",
     "sites, WiFiSync.CON_PUT: MprMonCtrl::ConPutWriteStill, the exported .dynsym symbol, else "
     "the 12 replayed bytes as a pattern with byte 10 (the ldr offset) wild, unique match only. "
     "patch: its 12 bytes, which must be the ones the trampoline replays; literal_word: the raw "
@@ -1338,7 +1340,8 @@ CAMERA_METHOD = (
     "match only. identity: the bytes the mod hashes at each entry before calling it.",
     "Site values are offsets from the library's load base (first PT_LOAD at 0), without the "
     "Thumb bit. The profile holds sizes, offsets, one pointer-sized literal and hashes, never "
-    "code bytes. Field names follow tools/fw_profiles where both describe the same thing.",
+    "code bytes. Field names follow tools/fw_profiles (pull request #1020) where both describe "
+    "the same thing.",
 )
 STRING_LIMITS = {"target": 15, "body": 11, "firmware": 7, "build": 7}
 

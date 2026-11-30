@@ -45,7 +45,7 @@ SCHEMA = "wifisync-camera-profile/1"
 RANGE_NAMES = ("suspend_fn", "path", "open_plt", "close_plt")
 FSYS_KEYS = ("open", "read", "close", "stat", "find_first", "find_next")
 FSYS_SYMBOLS = ("Fsys_Open", "Fsys_Read", "Fsys_Close", "Fsys_Stat", "Fsys_FindFirst", "Fsys_FindNext")
-# Site names shared with tools/fw_profiles (profiles/<id>.json, "sites").
+# Site names shared with tools/fw_profiles (pull request #1020; profiles/<id>.json, "sites").
 FSYS_SITES = ("WiFiSync.FSYS_OPEN", "WiFiSync.FSYS_READ", "WiFiSync.FSYS_CLOSE", "WiFiSync.FSYS_STAT",
               "WiFiSync.FSYS_FINDFIRST", "WiFiSync.FSYS_FINDNEXT")
 CON_PUT_SITE = "WiFiSync.CON_PUT"
