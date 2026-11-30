@@ -1,15 +1,17 @@
 """Camera profiles (tools/fw_profiles): catalogue, learning, resolver, ingest, report.
 
 Offline and read-only. Most cases run on small ARM ELF files built here, so no firmware byte
-is needed or kept. The real-body cases use the private cache (photo/ref/fw-cache, or
-FW_PROFILES_CACHE) and are skipped when the ILCE-6400 2.00 or the ILCE-6400A 1.01 is not in it;
-the container case is skipped without Docker and the wifisync-build:24.04 image.
+is needed or kept. The real-body cases use the private cache (FW_PROFILES_CACHE, else the
+repository's ignored .cache/fw-cache) and are skipped when the ILCE-6400 2.00 or the ILCE-6400A
+1.01 is not in it; the container case is skipped without Docker and the wifisync-build:24.04
+image.
 """
 from __future__ import annotations
 
 import contextlib
 import io
 import json
+import os
 import re
 import shutil
 import struct
@@ -18,6 +20,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 from tests.test_wifisync_hook_profile import Thumb, build_im_elf
 from tools import wifisync_hook_profile as hp
@@ -623,6 +626,16 @@ class TestPlatform(unittest.TestCase):
 
 
 class TestCli(unittest.TestCase):
+    def test_neutral_defaults(self):
+        from tools.fw_profiles import __main__ as cli
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("FW_PROFILES_CACHE", None)
+            self.assertEqual(ig.default_cache(), ROOT / ".cache" / "fw-cache")
+        with mock.patch.dict(os.environ, {"FW_PROFILES_CACHE": "/some/cache"}):
+            self.assertEqual(ig.default_cache(), Path("/some/cache"))
+        self.assertIn(".cache/", (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines())
+        self.assertEqual(cli.default_report(Path("/some/cache")), Path("/some/cache") / "coverage.md")
+
     def test_labels_and_collections(self):
         from tools.fw_profiles import __main__ as cli
         self.assertEqual(cli.label_for(Path("x/ZV-E10"), ["ILCE-6400=ILCE-6400:2.00", "ZV-E10=ZV-E10:2.02"]),
