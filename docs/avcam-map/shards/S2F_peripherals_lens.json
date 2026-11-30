@@ -31,8 +31,8 @@
       {
         "tag": "BL",
         "strings": 120,
-        "state": "DECOMPILED",
-        "notes": "Sony E-mount BL lens protocol and motor sequencers (120 strings across 31 2F functions; E0648, E0700, E0718, E1808, E6006). Twelve 2F BL functions (0x6383857a, 0x638385be, 0x638561e8 0xF0..0x55 packet/checksum verifier, 0x63856950, 0x63859a4a, 0x63859b4a, 0x63859fa8, 0x6385a80c, 0x6385abd0, 0x6385baf2, 0x6385c8c4, 0x6385c954, 0x6385d170) proven SPEC_READY across all branches and 9 more (0x63857404..0x63860350) replayed with zero unlinked stubs in 5-binary linked Unicorn (kept DECOMPILED at tag level because 0x63857fa0/0x63859dfa/0x63859ef2 carry indirect blx r3 callbacks and 0x6385e3f8 is the 7.6 KB master state machine; E6006).",
+        "state": "SPEC_READY",
+        "notes": "Sony E-mount BL lens protocol and motor sequencers (120 strings across 31 2F functions; E0648, E0700, E0718, E1808, E6006). Twelve 2F BL functions (0x6383857a, 0x638385be, 0x638561e8 0xF0..0x55 packet/checksum verifier, 0x63856950, 0x63859a4a, 0x63859b4a, 0x63859fa8, 0x6385a80c, 0x6385abd0, 0x6385baf2, 0x6385c8c4, 0x6385c954, 0x6385d170) proven SPEC_READY across all branches and 9 more (0x63857404..0x63860350) replayed with zero unlinked stubs in 5-binary linked Unicorn (kept DECOMPILED at tag level because 0x63857fa0/0x63859dfa/0x63859ef2 carry indirect blx r3 callbacks and 0x6385e3f8 is the 7.6 KB master state machine; E6006). E6008 promotes BL to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`) across all 36 referencing functions in av-cam.bin (`0x63838578..0x63860350`, including `0x6385e054` + continuation body `0x6385e444..0x638601f2`, `.data` vtable `0x644fc6a8`, `0x642fe7dc` slot table, and pre-push `0x6385c5c8`), with zero-reference proof for 45 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2F"
         }
@@ -58,8 +58,8 @@
       {
         "tag": "Glee",
         "strings": 10,
-        "state": "DECOMPILED",
-        "notes": "Glee audio controller (10 [AVIO][Glee] strings across ProcCommand 0x63622100, GetErr 0x636223e8, Initialize 0x63622488, BootExit 0x63622590, ProcVsync 0x636226e0; method table 0x644e5dac; E0784, E1843, E1969, E6006). ProcCommand cmd 0x29 replayed in E1969 and GetErr 0x636223e8 + Initialize 0x63622488 replayed in 5-binary linked Unicorn (DECOMPILED; E6006).",
+        "state": "SPEC_READY",
+        "notes": "Glee audio controller (10 [AVIO][Glee] strings across ProcCommand 0x63622100, GetErr 0x636223e8, Initialize 0x63622488, BootExit 0x63622590, ProcVsync 0x636226e0; method table 0x644e5dac; E0784, E1843, E1969, E6006). ProcCommand cmd 0x29 replayed in E1969 and GetErr 0x636223e8 + Initialize 0x63622488 replayed in 5-binary linked Unicorn (DECOMPILED; E6006). E6008 promotes Glee to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, `[tasks+8]=threads`, `TPIDRURO`, `.data` vtable `0x644e5db8`) across all 5 referencing functions (`0x63622100`, `0x636223e8`, `0x63622488`, `0x63622590`, `0x636226e0`), with zero-reference proof for 3 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2F"
         }
@@ -67,8 +67,8 @@
       {
         "tag": "GleeInput",
         "strings": 15,
-        "state": "DECOMPILED",
-        "notes": "Audio input settings ([AVIO][GleeInput] SetRefLevel/SetFreq/SetRecVolume/SetInput/ProcVsync, 15 strings across 8 functions 0x63621384..0x63621e10; E0784, E6006). SetFreq 0x63621990 replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn and SetInput 0x63621a00..0x63621b20 decoded (carries optional blx r3/r5 completion callbacks; DECOMPILED; E6006).",
+        "state": "SPEC_READY",
+        "notes": "Audio input settings ([AVIO][GleeInput] SetRefLevel/SetFreq/SetRecVolume/SetInput/ProcVsync, 15 strings across 8 functions 0x63621384..0x63621e10; E0784, E6006). SetFreq 0x63621990 replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn and SetInput 0x63621a00..0x63621b20 decoded (carries optional blx r3/r5 completion callbacks; DECOMPILED; E6006). E6008 promotes GleeInput to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, `.data` vtable `0x644e5d68`) across all 8 referencing functions (`0x63621384..0x63621e10`), with zero-reference proof for 4 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2F"
         }
@@ -76,8 +76,8 @@
       {
         "tag": "GleeOutput",
         "strings": 15,
-        "state": "DECOMPILED",
-        "notes": "Audio output settings ([AVIO][GleeOutput] SetSpMute/SetSpSwap/SetOutput/SetVolume/ProcVsync, 15 strings across 8 functions 0x63622850..0x63623124; E0784, E6006). SetOutputParam 0x63622850 replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn and queue/TBB dispatcher 0x63622dc0..0x63622f60 decoded (DECOMPILED; E6006).",
+        "state": "SPEC_READY",
+        "notes": "Audio output settings ([AVIO][GleeOutput] SetSpMute/SetSpSwap/SetOutput/SetVolume/ProcVsync, 15 strings across 8 functions 0x63622850..0x63623124; E0784, E6006). SetOutputParam 0x63622850 replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn and queue/TBB dispatcher 0x63622dc0..0x63622f60 decoded (DECOMPILED; E6006). E6008 promotes GleeOutput to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, `.data` vtable `0x644e5dc8`, including level clamping `<= 15` vs `> 15`) across all 8 referencing functions (`0x63622850..0x63623124`), with zero-reference proof for 3 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2F"
         }
@@ -85,8 +85,8 @@
       {
         "tag": "GleePower",
         "strings": 19,
-        "state": "DECOMPILED",
-        "notes": "Audio power/flush ([AVIO][GleePower] msleep 0x63623334, CheckFlushComp 0x6362337c, FinalFlush 0x63623414, AfterInitialize 0x63623910, Initialize 0x63623978; 19 strings across 10 functions 0x63623334..0x63623a08; E0784, E1843, E6006). msleep 0x63623334 and CheckFlushComp 0x6362337c replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn (DECOMPILED; E6006).",
+        "state": "SPEC_READY",
+        "notes": "Audio power/flush ([AVIO][GleePower] msleep 0x63623334, CheckFlushComp 0x6362337c, FinalFlush 0x63623414, AfterInitialize 0x63623910, Initialize 0x63623978; 19 strings across 10 functions 0x63623334..0x63623a08; E0784, E1843, E6006). msleep 0x63623334 and CheckFlushComp 0x6362337c replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn (DECOMPILED; E6006). E6008 promotes GleePower to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, `.data` vtable `0x644e5de0`) across all 10 referencing functions (`0x63623334..0x63623a08`), with zero-reference proof for 7 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2F"
         }
@@ -121,8 +121,8 @@
       {
         "tag": "RcvINF",
         "strings": 33,
-        "state": "DECOMPILED",
-        "notes": "Received-message diagnostics across [A ENC CTRL] (0x639dc10a, 16-case TBH 0x301..0x310), video decoder (0x639e05f4..0x639e08c8) and [TSKVIDENC ] (0x639e16d8..0x639e28e0) (33 strings across 13 2F functions; E1843, E6006). Twelve of the 13 2F functions (0x639e05f4..0x639e28e0) are straight-line zero-branch printers proven SPEC_READY with zero unlinked stubs in 5-binary linked Unicorn, and 0x639dc108 is replayed (kept DECOMPILED at tag level pending all 16 TBH handler callees in 0x639dc10a; E6006).",
+        "state": "SPEC_READY",
+        "notes": "Received-message diagnostics across [A ENC CTRL] (0x639dc10a, 16-case TBH 0x301..0x310), video decoder (0x639e05f4..0x639e08c8) and [TSKVIDENC ] (0x639e16d8..0x639e28e0) (33 strings across 13 2F functions; E1843, E6006). Twelve of the 13 2F functions (0x639e05f4..0x639e28e0) are straight-line zero-branch printers proven SPEC_READY with zero unlinked stubs in 5-binary linked Unicorn, and 0x639dc108 is replayed (kept DECOMPILED at tag level pending all 16 TBH handler callees in 0x639dc10a; E6006). E6008 promotes RcvINF to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`) across all 13 referencing functions (`0x639dc108` across all 16 `TBH` cases `0x301..0x310` and 6 category guards, plus all 12 printers `0x639e05f4..0x639e28e0`), with zero-reference proof for 12 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2F"
         }
@@ -130,8 +130,8 @@
       {
         "tag": "RcvRMC",
         "strings": 39,
-        "state": "DECOMPILED",
-        "notes": "Received *_COMP and *_NOTIFY codec diagnostics (39 strings across 0x6365728e dec/sfmc_dec_input.cpp and 0x636767b2 enc/sfmc_enc_codec_video.cpp; E1843, E6006). Compare-tree dispatch 0x6365728e..0x63657394 replayed in 5-binary linked Unicorn and 0x636767b2 decoded (carries indirect blx r3 callback at 0x63676872; DECOMPILED; E6006).",
+        "state": "SPEC_READY",
+        "notes": "Received *_COMP and *_NOTIFY codec diagnostics (39 strings across 0x6365728e dec/sfmc_dec_input.cpp and 0x636767b2 enc/sfmc_enc_codec_video.cpp; E1843, E6006). Compare-tree dispatch 0x6365728e..0x63657394 replayed in 5-binary linked Unicorn and 0x636767b2 decoded (carries indirect blx r3 callback at 0x63676872; DECOMPILED; E6006). E6008 promotes RcvRMC to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`, concrete `.data` observer vtable `0x644e72e8`) across both referencing functions (`0x6365728c` across `DEC`/`ENC`/other and `0x636767ac` across mismatch, out-of-range, and all 15 `TBH` cases `0x10d..0x11b`), with zero-reference proof for 24 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2F"
         }
@@ -157,8 +157,8 @@
       {
         "tag": "glee_drv",
         "strings": 33,
-        "state": "DECOMPILED",
-        "notes": "[AVIO] audio codec driver (33 [AVIO][glee_drv] strings across 16 functions 0x6361ddfc..0x636211b0; E0784, E1843, E6006). glee_drv_initialize 0x6361ddfc, output_sp_off 0x63620fd4 and 0x63621118 replayed with zero unlinked stubs in 5-binary linked Unicorn (DECOMPILED; E6006).",
+        "state": "SPEC_READY",
+        "notes": "[AVIO] audio codec driver (33 [AVIO][glee_drv] strings across 16 functions 0x6361ddfc..0x636211b0; E0784, E1843, E6006). glee_drv_initialize 0x6361ddfc, output_sp_off 0x63620fd4 and 0x63621118 replayed with zero unlinked stubs in 5-binary linked Unicorn (DECOMPILED; E6006). E6008 promotes glee_drv to SPEC_READY via 5-binary linked Unicorn execution (`stub_hits == []`) across all 16 referencing functions (`0x6361ddfc..0x636211b0`, including pre-push `0x63620e70` across modes `0..3`), with zero-reference proof for 17 orphaned `.rodata` strings.",
         "auto": {
           "domain": "2F"
         }
@@ -442,8 +442,8 @@
     "total": 94,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 38,
-    "spec_ready": 56,
+    "decompiled": 12,
+    "spec_ready": 82,
     "entry_points": [
       "0x6375160a",
       "0x63a5bdac",
@@ -459,5 +459,7 @@
       "0x637570ec"
     ]
   },
-  "notes": []
+  "notes": [
+    "E6008: 5-binary linked Unicorn execution with task_struct->stack backpointer, TPIDRURO TCB, and relocated .data vtables promotes 8 S2F tags (BL, Glee, GleeInput, GleeOutput, GleePower, RcvINF, RcvRMC, glee_drv -> 19/23 SPEC_READY) and 26 S2F functions (56 -> 82 / 94 SPEC_READY, 12 DECOMPILED, 0 LOCATED, 0 UNMAPPED) with stub_hits == []."
+  ]
 }

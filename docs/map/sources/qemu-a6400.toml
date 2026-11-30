@@ -219,6 +219,7 @@ records = [
   "E1978",
   "E1979",
   "E1976:sfra",
+  "E2184",
   "E1980",
   "E2030",
   "E2075",
@@ -233,6 +234,8 @@ records = [
   "E6005",
   "E6006",
   "E6007",
+  "E6008",
+  "E6009",
   "E0761",
   "E0763",
   "E0762",
@@ -252,6 +255,8 @@ records = [
   "E3003",
   "E3004",
   "E3005",
+  "E3006:vef-abt",
+  "E3006:vef-consumers",
   "E1910",
   "E1911",
   "E1912",
@@ -294,6 +299,13 @@ records = [
   "E7022",
   "E7023",
   "E7024",
+  "E7025",
+  "E7026",
+  "E7027",
+  "E7028",
+  "E7029",
+  "E7030",
+  "E7031",
   "E1888",
   "E1889",
   "E1890",
@@ -334,6 +346,7 @@ records = [
   "E4005",
   "E4006",
   "E4007",
+  "E4008",
   "E1939",
   "E1940",
   "E1941",
@@ -1869,11 +1882,25 @@ text = "Linking av-cam.bin with vmlinux.bin (arch_phys_to_cache 0x6011f07c), osa
 evidence = ["E3004", "E2704", "E1911", "E0528", "E0529"]
 
 [[claim]]
+id = "C7532"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, the 135 [VEF]-tagged format strings (0x63efc43b..0x63efdd1a) were re-censused independently of the index string_ref rows: 178 LDR/LDR.W + ADD/ADD.W pc load sites in 92 functions, 131 strings referenced and 4 unreferenced orphans, every site passing the string as r0 to the no-op sink 0x63c26e94 (163 direct BL, 15 via b/b.w or shared tails). The families are the VefEffectCmdEffectCancel/Ready/SetEffect command objects, VefPathCmdSetPath/SetInputInfo, scroll/zoom, map/DATEREC effect handlers, RC/VFX callbacks and drivers, InfraMulticast, YC/SDS helpers, worker/task-priority tables, OSAL messaging, the downconvert clock selector and face/misc senders. One sweep-only cross-pair artifact at 0x636447ca was refuted. Shard item VEF is DECOMPILED, not replayed."
+evidence = ["E3006:vef-consumers"]
+
+[[claim]]
 id = "C3005"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking av-cam.bin with vmlinux.bin, osal_uipc.ko, liro.ko, backup.ko (Data_init on CX62600_UC2.bin for 0x635dd5a8 Backup_read), and utimer.ko (utimer_init queue 0x910041 for 0x639f04fc) and seeding E2291 live MSC clock-unit handshake values (+0x04=0x11, +0x2c=0x0a, +0x30=0) executes all 18 remaining S1A clock/reset and clock-group MMIO pages (0xf2800000..0xf2a32000) and 35 S1A functions (14 LOCATED + 21 UNMAPPED) with zero unlinked service stubs, bringing S1A MMIO to 36/36 (100.00% SPEC_READY)."
 evidence = ["E3005", "E3003", "E2291", "E1835", "E1838", "E0423", "E0715"]
+
+[[claim]]
+id = "C3006"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linking av-cam.bin with vmlinux.bin, osal_uipc.ko, liro.ko, backup.ko (Backup_read_4Byte on CX62600_UC2.bin), and utimer.ko and executing VEF::CmdFactory::Initialize (0x63742230) plus VEF::SubsystemMain::Initialize (0x63746070) proves all 22 VEF-ABT functions and 3/3 [VEF-ABT] strings to SPEC_READY with zero unlinked stubs, resolves whole-image PIC sites and replays ADF, SDF (0x636a2164), VDF (0x63714db4), and VEF to DECOMPILED, and promotes 49 S1B functions to SPEC_READY (11 -> 60) and 102 S1B functions to DECOMPILED (1 -> 103)."
+evidence = ["E3006:vef-abt", "E3004", "E2712", "E1967", "E1911", "E1839", "E0528", "E0529"]
 
 [[claim]]
 id = "C131"
@@ -5343,6 +5370,13 @@ text = "On av-cam.bin dd8f8d0c, all 107 SFRA-tagged strings (0x63f76ade..0x63f78
 evidence = ["E1976:sfra"]
 
 [[claim]]
+id = "C2184"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, the shard-2D tag RC core [RC] Resize/Copy/Fill/Distortion driver log family is read and promoted LOCATED to DECOMPILED: 65 NUL-terminated [RC] format strings live in 0x63f73926..0x63f74442, 63 are referenced by 570 LDR/LDR.W+ADD-pc sites in 142 functions spanning 0x63a1388c..0x63a27f5c (src/api_rc.cpp 40, RcDriver.cpp 31, RcResize.cpp 23, RcCalc.cpp and RcCalcDst.cpp, RcResizeDst/Calc/List/V/H/DstV, RcCopy, RcFill, RcNormalizeDist, RcRequest, RcResourceMgr), and all reach the no-op sink 0x63c26e94 (568 direct BL, one tail B.W at 0x63a19c00, one through the join 0x63a145ec -> b 0x63a14646 -> bl); the detailed format 0x63f73938 passes the function name (r2), source file (r3), error code (r1) and line ([sp]). Two strings (0x63f73a3f, 0x63f73a6c) are unreferenced. The index drops every newline-terminated string, so 59 of the 65 are absent from it and string_tag labels only 6; the 2 [SFR][RC] and 4 [SFRA][RC] index rows belong to the SFR (E1978) and SFRA items."
+evidence = ["E2184"]
+
+[[claim]]
 id = "C917"
 entities = ["qemu.a7m3-boot", "qemu.submicro"]
 status = "verified-offline"
@@ -5712,3 +5746,73 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 2 of Linked Scale Engine v2 partial-branch DECOMPILED contracts records 2,250 disjoint shard-9R functions (0x635c6c58..0x63dca43e) in docs/avcam-map/linked-decompiled-functions-2.jsonl with full local CFG/field/callee decode and 76,958 / 141,994 local instructions executed across 25,285 clean runs (combined DECOMPILED ledgers: 4,500 rows)."
 evidence = ["E7024", "E7023", "E7020"]
+
+[[claim]]
+id = "C7525"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 3 of Linked Scale Engine v2 partial-branch DECOMPILED contracts records 2,249 disjoint shard-9R functions (0x635c6e60..0x63dca4f4) in docs/avcam-map/linked-decompiled-functions-3.jsonl with full local CFG/field/callee decode and 76,143 / 146,637 local instructions executed across 25,093 clean runs (combined DECOMPILED ledgers: 6,749 rows)."
+evidence = ["E7025", "E7024", "E7020"]
+
+[[claim]]
+id = "C7526"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 4 of Linked Scale Engine v2 partial-branch DECOMPILED contracts records the remaining 2,211 deterministic shard-9R functions (0x635c6f28..0x63dca38a) in docs/avcam-map/linked-decompiled-functions-4.jsonl with full local CFG/field/callee decode and 77,750 / 143,685 local instructions executed across 24,841 clean runs (combined DECOMPILED ledgers: 8,960 rows)."
+evidence = ["E7026", "E7025", "E7020"]
+
+[[claim]]
+id = "C6008"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Adding the Linux task_struct->stack backpointer ([tasks + 8] = threads), ARM TPIDRURO TCB pointer, and relocated -fPIC .data C++ vtables/transition tables (0x644e5d68..0x644e5de0, 0x644e72e8, 0x644e9bd0, 0x644fc6a8, 0x64515900, 0x64550ed8) to the 5-binary linked Unicorn VM promotes 8 Shard 2F tags (BL across all 36/36 referencing functions, Glee 5/5, GleeInput 8/8, GleeOutput 8/8, GleePower 10/10, RcvINF 13/13, RcvRMC 2/2, glee_drv 16/16 -> 19/23 SPEC_READY) and 26 Shard 2F functions (56 -> 82 / 94 SPEC_READY, 12 DECOMPILED) with zero synthesized callee returns."
+evidence = ["E6008", "E6006", "E6004", "E1793", "E1969"]
+
+[[claim]]
+id = "C7527"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v3 (tools/research/avcam_linked_v3_specs.py: WitnessBookV3 external B/B.W C++ constructor/destructor alias thunks outside literal pools, indirect_edge, service-roots.tsv, shrink-wrapped pre-prologues <= 160B, and per-profile r12/d0..d15 VFP reset) proves 7,587 additional SPEC_READY and 1,272 DECOMPILED shard-9R functions, recording batch 1 of 2,550 SPEC_READY contracts (0x635c7b5c..0x63dc780c, 23,080 instructions across 5,626 clean runs, stub_hits == []) in docs/avcam-map/linked-v3-functions-1.jsonl."
+evidence = ["E7027", "E7020", "E1882", "E1895"]
+
+[[claim]]
+id = "C7528"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 2 of Linked Scale Engine v3 adds 2,550 disjoint shard-9R SPEC_READY contracts (0x635ded34..0x63dc7efa, 24,031 instructions across 5,655 clean runs, stub_hits == []) in docs/avcam-map/linked-v3-functions-2.jsonl (combined Linked v3 SPEC_READY ledgers: 5,100 rows)."
+evidence = ["E7028", "E7027"]
+
+[[claim]]
+id = "C7529"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Batch 3 of Linked Scale Engine v3 adds the remaining 2,487 proven shard-9R SPEC_READY contracts (0x635e1138..0x63dc4658, 23,312 instructions across 5,430 clean runs, stub_hits == []) in docs/avcam-map/linked-v3-functions-3.jsonl (combined Linked v3 SPEC_READY ledgers: 7,587 rows)."
+evidence = ["E7029", "E7028", "E7027"]
+
+[[claim]]
+id = "C7530"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Scale Engine v3 DECOMPILED ledger (docs/avcam-map/linked-v3-decompiled-functions-1.jsonl) records 1,265 disjoint shard-9R functions (0x635c6b02..0x63dc9778) with full local CFG/field/callee decode and 39,412 / 81,120 local instructions executed across 14,536 clean 6-binary linked Unicorn runs (stub_hits == [])."
+evidence = ["E7030", "E7027"]
+
+[[claim]]
+id = "C4008"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linking unmodified av-cam.bin with dmm.ko (initialized against the 77,108-byte DmmConfig.bin defining 592 units), utimer.ko (kif counter server on 0x00910042), osal_uipc.ko, liro.ko, and backup.ko allocates real DMM unit handles 0x0403 (0x292 at PA 0xfe0a4000) and 0x0404 (0x1df at PA 0x1a000000) and closes all 3/3 (100%) S1C diagnostic tags (MemAreaMSDebug_MiniRAW 0x638dd778, MemAreaMSDebug_YC 0x638dd51c, MemAreaMSDebug_RAW 0x638dd294 including both Raw decomp inputImage and IMAGE_SIZE_INFO paths) to SPEC_READY with stub_hits == [], while LinkedHarnessV2 and call-DAG equivalence promote 93 S1C functions to SPEC_READY (10 -> 103) and 76 S1C functions to DECOMPILED (7 -> 77)."
+evidence = ["E4008", "E4002", "E2703", "E2725"]
+
+[[claim]]
+id = "C6009"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "5-binary linked Unicorn 2.1.4 execution ([tasks + 8] = threads, TPIDRURO TCB pointer, SRAM 0xFE000000 aperture, and relocated -fPIC .data C++ vtables) promotes the final 4 Shard 2E tags (AVIO 47/47, SYSV 8/8, SndINF 7/7, Sysv 0x636d8844 -> 10/10 = 100% SPEC_READY) and final 3 Shard 2E functions (0x6360fb9a, 0x636d8844, 0x639dc6a8 -> 50/50 = 100% SPEC_READY) with zero synthesized callee returns, completing 100.00% of S2E_display_audio.json across all 10 tags, 26 MMIO pages, and 50 functions."
+evidence = ["E6009", "E6007", "E6005", "E6003", "E6002", "E6001", "E6000", "E2701"]
+
+[[claim]]
+id = "C7531"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Bounding citation checks to exact reachable body extents [entry_va, last_pc + last_sz) and excluding ledger caller metadata and non-maturity annotation tables unlocks 1,472 additional disjoint shard-9R SPEC_READY contracts (0x635ccc58..0x63dca6dc, 37,209 instructions across 4,675 clean runs, stub_hits == []) in docs/avcam-map/linked-v3-functions-4.jsonl (combined Linked v3 SPEC_READY ledgers: 9,059 rows)."
+evidence = ["E7031", "E7027"]

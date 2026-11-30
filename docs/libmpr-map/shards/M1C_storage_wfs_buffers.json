@@ -9,9 +9,11 @@
   "abi_items": [
     {
       "id": "wfs-fsys-io-contract",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "description": "MMgrWfsFileAccessCtrl / MprFileIf WFS and SD media I/O contract",
-      "evidence": []
+      "evidence": [
+        "E2747:M1C:wfs-fileif-replay"
+      ]
     }
   ],
   "exports": [

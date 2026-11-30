@@ -9,9 +9,11 @@
   "abi_items": [
     {
       "id": "fea-core-lifecycle",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "description": "FeaIf / FeaCore enter-rec, pre-proc, and teardown state machine",
-      "evidence": []
+      "evidence": [
+        "E2747:M1B:feacore-queue-replay"
+      ]
     },
     {
       "id": "mpr-if-command-bus",

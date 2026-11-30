@@ -87,8 +87,9 @@ and state which convention an address uses in every record.
 
 ### 2.4 Programs and analysis state (2026-11-29)
 
-The project holds 135 programs: `im.elf`, `bootin.elf`, `sen.elf`, `ulogio.elf`,
-`vmlinux.bin`, `vmlinux-kallsyms.elf`, both `av-cam-a6700*.elf`, the libraries `appFw.so`,
+The project holds 144 programs: `im.elf`, `bootin.elf`, `sen.elf`, `ulogio.elf`,
+`vmlinux.bin`, `vmlinux-kallsyms.elf`, both `av-cam-a6700*.elf`, the standalone CP image
+`/cp/cpapp-b.bin` (section 2.7), the libraries `appFw.so`,
 `AdjChkConfig.so`, `libObj.so`, `libgpe.so`, `libIMDB.so`, `libmpr.so`, `libosal_uipc.so`,
 and all 120 kernel modules from `usr_full/kmod`. Most other `/usr/lib` libraries are
 **not** imported; check `list_project_files` before assuming one is missing from the
@@ -168,6 +169,75 @@ repository pins capstone 5.0.9). `vmlinux-to-elf` lives in its own venv under
 `/opt/homebrew/opt/llvm/bin` (not on `PATH`); `dtc` and `lldb` are available; there is no
 `aarch64-linux-gnu-objdump` and no gdb, so use `tools/research/gdb_rsp.py` for the gdbstub.
 
+### 2.7 CP firmware (`cpapp-b.bin`) and the swarm
+
+The standalone CP image is imported in the shared project as `/cp/cpapp-b.bin`
+(17,892,024 B, `ARM:LE:32:v7`, image base `0x00108000`, 48,731 functions, 179,263 symbols).
+The image is flat ARM32 with a Thumb-2 body; **Ghidra address = file offset + `0x108000` =
+runtime VA**, so the evidence and the QEMU guest use the same numbers as Ghidra.
+
+Query it over plain HTTP on the shared server; this does not move the bridge's global
+instance and is safe for parallel workers:
+
+```sh
+P='program=/cp/cpapp-b.bin'
+curl -s "http://127.0.0.1:8089/get_metadata?$P"
+curl -s "http://127.0.0.1:8089/get_functions?$P&function=0xC00FA8"
+curl -s "http://127.0.0.1:8089/get_xrefs_to?$P&address=0x019D8070"
+curl -s "http://127.0.0.1:8089/get_function_call_graph?$P&function=0xC00FA8&depth=2"
+curl -s "http://127.0.0.1:8089/search_strings?$P&query=dmm_module"
+```
+
+Rules for the shared CP program:
+
+- Read-only by default. Do not run program-wide auto-analysis, do not call
+  `disassemble_bytes` on a Thumb range (E9217 records one such call at
+  `0xC01B80..0xC01BE3` that put ARM instructions into Thumb code), and do not close a
+  program another worker opened.
+- `function=0x...` must be a real function entry. For an interior address use
+  `get_xrefs_to`/`get_xrefs_from`, or disassemble the bytes with `capstone` (the QEMU build
+  venv has 5.0.7).
+- For byte-level strings, references and direct callers, use
+  `python3 -m tools.research.cp_image_index artifacts/a6700-boot/cp-fw/cpapp-b.bin
+  --base 0x108000 query ...` (strings/xref/callers/mmio). It is a raw pattern scan and
+  labels every function as heuristic.
+- The E9217 entry points are listed below; add a row only with a new evidence receipt.
+
+| Address | Role in E9217 | Used by |
+| --- | --- | --- |
+| `0x00BFFA2E` | builds the `0x022A32E0` tables, calls the parser, loops over `0x50` records | `INIT1` |
+| `0x00C00FA8` | unit-config parser: `0x50` blocks + `0x14` records via `GetConfigData` | `FUN_00BFFA2E` |
+| `0x00591F04` | `dmm_module_GetConfigData`: resource id -> 64-bit address -> window map -> copy | parser thunk |
+| `0x00BCCEDA` | 24-bit resource-id lookup (type 8), returns the two words of the entry | `GetConfigData` |
+| `0x00CD0960` | four 8-word window records (segments `0x5`, `0x8`, `0xFE000000`, `0xFE800000`) | `GetConfigData` |
+| `0x00C02BEE` | installs the device-registry table; writer of `0x019D8070` at `+0x76` | after a successful parse |
+| `0x00C02C6E` | reads the installed registry (`ldr r0,[0x019D8070]`) | `INIT1` |
+| `0x00C01540` | OSAL queue request `0x8F0139`/`0x8F013A` in the same init path | `INIT1` |
+
+`DmmCfg.bin` in the same directory is the matching stream, not just a look-alike: it has a
+`0x50` block, eleven `0x14` records, a `-1` terminator at file `0x12C`, a sentinel `0x50`
+block at `0x140`, then the second table. `python3 -m tools.research.cp_unit_config check
+artifacts/a6700-boot/cp-fw/DmmCfg.bin` validates the whole stream (E9218). The stock loader's
+placement at `0x09A08E00` and its choice of the map-B record are still open (F14).
+
+**AArch64 loader project.** The skipped loader stage is AArch64, not ARM. A separate
+project holds the three raw AArch64 images imported with `AARCH64:LE:64:v8A` (not the ARM
+language):
+
+| Project | Program | Ghidra base | Functions |
+| --- | --- | --- | ---: |
+| `~/ghidra-projects/a6700-cp-loader.gpr` | `/loader_spi.bin` | `0x0` (file offset) | 156 |
+| `~/ghidra-projects/a6700-cp-loader.gpr` | `/mini_ldr.bin` | `0x0` (file offset) | 83 |
+| `~/ghidra-projects/a6700-cp-loader.gpr` | `/DGU.bin_` | `0x0` (file offset; runtime base `0xFE040800`) | 33 |
+
+It is served on `http://127.0.0.1:8092` by
+`PORT=8092 artifacts/tools/ghidra-mcp/run-headless-cp.sh --project
+~/ghidra-projects/a6700-cp-loader.gpr --program loader_spi.bin`; pass
+`program=/mini_ldr.bin` or `program=/DGU.bin_` on a call to switch. `MIS.bin` is a data
+container (`MIS_HEAD`), not code, and is not imported. If you create another raw import,
+use `-processor AARCH64:LE:64:v8A -loader BinaryLoader`; never import these files as
+`ARM:LE:32:*`.
+
 ## 3. Probe conventions
 
 - **Observer-free first (E9211).** A claim that execution stops or blocks at a point
@@ -242,8 +312,10 @@ repository pins capstone 5.0.9). `vmlinux-to-elf` lives in its own venv under
 
 Tracked:
 
-- Evidence records `E9200`-`E9212` in [evidence/](evidence/) and the
+- Evidence records `E9200`-`E9229` in [evidence/](evidence/) and the
   [qemu-a6700 map page](map/qemu-a6700.md).
+- The CP contracts and handoff live in [a6700-cp/README.md](a6700-cp/README.md) and
+  [a6700-cp/NEXT_SESSION.md](a6700-cp/NEXT_SESSION.md).
 - [emulators/qemu-a6700/README.md](../emulators/qemu-a6700/README.md): machine build and
   device-model options.
 
