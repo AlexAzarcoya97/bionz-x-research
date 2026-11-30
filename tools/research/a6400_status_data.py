@@ -221,26 +221,25 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9314",
-        path="docs/evidence/9314-a6700-adf-img-4037.md",
+        evidence_id="E9315",
+        path="docs/evidence/9315-a6700-bk4-idt-cam-preload.md",
         date="2026-11-30",
-        title="ILCE-6700 CP: the 0x003D block is the preload sabin/idt_cam.bin; the 0x4037 still-unlock row is send-only; the 0x7B overlay removes the NULL read without completing CAM_INIT",
+        title="ILCE-6700 CP: preloading the sabin/idt_cam.bin block at 0x09139000 opens the IDT TOP gate 0x17AF0D8 after the 0x7B overlay",
         demonstrated=(
-            "The BK4 map-B resource item 0x00FA007B points at 0x8_09139000, and E9313 finds the u16 0x003D block there: "
-            "the /system file sabin/idt_cam.bin (167,312 B, a418791b...), placed at that address by the volume's own "
-            "0x90-byte placement manifest (block 1, file 0x14D248) - a loader/AP preload, not a CP store, and a correction "
-            "to the E9233 manifest start (E9313). The derived two-item 0x6C+0x7B overlay (3b6c1c4d..., 16 changed bytes) "
-            "passes both static window checks; in run-caminit-7b-01 the E9300 NULL read at 0x002F95A6 is gone while "
-            "p09139000 is zero, so the 0x003D compare still fails and CAM_INIT does not complete (E9312). The 0x90040193 "
-            "pid 0x4037 PID_SET_STILL_UNLOCK row is decoded as send-only set_still_unlock and answered with an ACK-only row "
-            "behind cp-adf-svc9004-4037; the AP head moves 37 -> 38 -> 39 and freezes on an unmodelled 0x90030001 pid "
-            "0x4022 len-32 row (E9314)."
+            "The retail BK4 item 0x00FA007B points at 0x8_09139000, where E9313 places the /system "
+            "preload sabin/idt_cam.bin (167,312 B, a418791b..., first halfword 0x003D). Supplying that "
+            "block as cp-preload=0x9139000=<idt_cam.bin> together with the derived 6C+7B overlay makes "
+            "the 0x7B resolver run: the HMP dump reads the IDT TOP mode gate 0x17AF0D8 = 1 and the "
+            "cached word 0x17AF0E0 = 0xB03B003D, exactly idt_cam.bin's first word. The 0x002F95A6 NULL "
+            "read does not recur in a 20 s or a 40 s run, and the control without the preload keeps the "
+            "gate at 0 and the page zero (E9315)."
         ),
         boundary=(
-            "Offline QEMU contracts and static analysis, not firmware compatibility or a camera frame. The idt_cam.bin "
-            "preload is a derived input the model never supplies; E9312 removes the NULL read but not the missing block, "
-            "so the IDT TOP gate stays 0 and no pixel or draw is claimed. The 0x4022/0x4023 rows and the CP TYPE_PARAM_SET "
-            "state dispatch are undecoded and stay fail-closed. No camera, USB, SD or /dev/mem access was made."
+            "Offline QEMU contract, not firmware compatibility or a frame. The preload is a derived "
+            "input; whether real hardware places the chained block that way is [U]. The FUN_005F278C "
+            "page-table-level acceptance is inferred from the absence of the 0x2F95A6 fault, and full "
+            "CAM_INIT/Init_Biz completion, the numeric virtual time and the CP [IDT] log sink are not "
+            "established. No visible UI, no pixels and no camera, USB, SD or /dev/mem access."
         ),
         tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
     ),
@@ -1230,8 +1229,8 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
         "2026-11-30",
         4616,
         1410,
-        "E9314",
-        "a6700 CP: retail 0x7B map-A/map-B values, the sabin/idt_cam.bin preload at 0x09139000, the 6C+7B overlay run and the send-only 0x4037 still-unlock row",
+        "E9315",
+        "a6700 CP: idt_cam.bin preload at 0x09139000 opens the IDT TOP gate after the 6C+7B overlay; retail 0x7B values, the send-only 0x4037 row and the 0x4022 stop",
     ),
 )
 
