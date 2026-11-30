@@ -99,14 +99,20 @@ still-file types, not a path, so the mod does not interpret its layout.
   (`ready=0`); `/manifest` and `/file` skip it and `ws_queue_ack` advances the
   watermark past it.
 * A growth in an already queued file updates its size and re-arms the CRC.
-* `/ack` is idempotent; a size/CRC mismatch returns `409` and keeps the
-  watermark. The client acks only after `fsync` + atomic rename.
+* `/ack` is per file and idempotent; a size/CRC mismatch returns `409` and
+  records nothing. The client acks only after `fsync` + atomic rename. The
+  record is marked `done`; the watermark moves over the contiguous run of
+  `done` or superseded records from the bottom, so an out-of-order ack never
+  passes an older pending record, and an in-order client sees the cumulative
+  watermark of before. `/status` reports `ack_mode:"per_file"`,
+  `acked_ahead` and `ring_free`.
 * Each accepted `/ack` also sets the stem's bit in a 1,250-byte delivered
   bitmap (DCF stems 0..9999); so does a duplicate `/ack` of a record the
   watermark passed, when the ring still holds it and the size matches. OFF
   saves it to `/tmp_bt/wifisync/delivered.bin` (magic, FNV-1a key of the
   folder and the effective prefix, bitmap, CRC-32; 1,262 bytes). ON hands the
-  saved watermark, `acked_index` and the record to `ws_restore()`: with
+  saved highest acknowledged seq, the highest acknowledged stem (the legacy
+  `acked_index` floor) and the record to `ws_restore()`: with
   `folder=` a valid record replaces the `acked_index` high-water mark as the
   skip rule, so a photo is skipped only if the phone acknowledged that photo
   (B17); without `folder=` the "new photos only" floor still applies.
