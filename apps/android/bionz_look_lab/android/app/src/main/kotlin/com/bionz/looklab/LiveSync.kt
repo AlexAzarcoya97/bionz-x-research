@@ -3,6 +3,7 @@ package com.bionz.looklab
 import java.io.File
 import java.util.Locale
 import java.util.TreeMap
+import java.util.concurrent.atomic.AtomicBoolean
 
 // Live camera gallery: the camera's queue shown as tiles, the JPEG embedded in
 // each pending .ARW fetched before the full files, and progress for the whole
@@ -93,6 +94,10 @@ class LiveSyncSession {
         private set
     var bytesDone = 0L
         private set
+
+    /** Files of the priority lane among [filesDone] (full files that jumped the backlog). */
+    var priorityFilesDone = 0
+        private set
     var isOpen = false
         private set
     private var fullWireBytes = 0L
@@ -112,6 +117,7 @@ class LiveSyncSession {
     fun reset() {
         filesDone = 0
         bytesDone = 0L
+        priorityFilesDone = 0
         fullWireBytes = 0L
         fullNanos = 0L
         previewWireBytes = 0L
@@ -119,9 +125,15 @@ class LiveSyncSession {
         isOpen = false
     }
 
-    fun fileDone(sizeBytes: Long, wireBytes: Long, nanos: Long) {
+    fun fileDone(sizeBytes: Long, wireBytes: Long, nanos: Long, priority: Boolean = false) {
         filesDone++
+        if (priority) priorityFilesDone++
         bytesDone += sizeBytes
+        wireDone(wireBytes, nanos)
+    }
+
+    /** Bytes moved by a download attempt, a paused one included (for the speed). */
+    fun wireDone(wireBytes: Long, nanos: Long) {
         fullWireBytes += wireBytes
         fullNanos += nanos
     }
@@ -155,7 +167,14 @@ enum class LiveItemState(val wire: String) {
     RECEIVING("receiving"),
 
     /** Verified, being saved to the phone's gallery. */
-    SAVING("saving")
+    SAVING("saving"),
+
+    /**
+     * On the phone and listed, while older photos still wait on the camera:
+     * the tile stays in place as the photo instead of jumping to the synced
+     * list, after every tile still on the camera (a "Get it now" or a new shot).
+     */
+    LANDED("landed")
 }
 
 data class LiveQueueItem(
@@ -164,7 +183,11 @@ data class LiveQueueItem(
     val sizeBytes: Long,
     val state: LiveItemState,
     val hasPreview: Boolean,
-    val receivedBytes: Long
+    val receivedBytes: Long,
+    /** Still on the camera, next in the priority lane. */
+    val priority: Boolean = false,
+    /** "Get it now" would bring it sooner. */
+    val canAsk: Boolean = false
 ) {
     fun toMap(): Map<String, Any> = mapOf(
         "seqId" to seqId,
@@ -172,7 +195,9 @@ data class LiveQueueItem(
         "sizeBytes" to sizeBytes,
         "state" to state.wire,
         "hasPreview" to hasPreview,
-        "receivedBytes" to receivedBytes
+        "receivedBytes" to receivedBytes,
+        "priority" to priority,
+        "canAsk" to canAsk
     )
 }
 
@@ -186,7 +211,14 @@ data class LiveSyncView(
     val rateBytesPerSec: Double,
     val previewsDone: Int,
     val previewsTotal: Int,
-    val previewsSupported: Boolean?
+    val previewsSupported: Boolean?,
+    /** The priority lane: new arrivals, and photos the user asked for, still to come. */
+    val newArriving: Int = 0,
+    val askedArriving: Int = 0,
+    /** The background lane: the backlog's files done, in all, and the bytes left. */
+    val olderDone: Int = 0,
+    val olderTotal: Int = 0,
+    val olderBytesRemaining: Long = 0L
 ) {
     /** previewsSupported is left out while the camera has not answered. */
     fun sessionMap(): Map<String, Any> = buildMap {
@@ -198,11 +230,117 @@ data class LiveSyncView(
         put("previewsDone", previewsDone)
         put("previewsTotal", previewsTotal)
         previewsSupported?.let { put("previewsSupported", it) }
+        put("newArriving", newArriving)
+        put("askedArriving", askedArriving)
+        put("olderDone", olderDone)
+        put("olderTotal", olderTotal)
+        put("olderBytesRemaining", olderBytesRemaining)
     }
 
     companion object {
         val EMPTY = LiveSyncView(emptyList(), 0, 0, 0L, 0L, 0.0, 0, 0, null)
     }
+}
+
+/**
+ * The user's "Get it now" requests, by file name: seq numbers start again every
+ * camera session, names do not. Written by the app's thread, read by the sync
+ * worker; the newest request goes first.
+ */
+class PriorityRequests {
+    private val order = HashMap<String, Long>()
+    private var counter = 0L
+    private val changed = AtomicBoolean(false)
+
+    @Synchronized
+    fun ask(name: String) {
+        order[name] = ++counter
+        changed.set(true)
+    }
+
+    /** When [name] was asked for (higher is newer); 0 when it was not. */
+    @Synchronized
+    fun orderOf(name: String): Long = order[name] ?: 0L
+
+    /** The file is on the phone: its request is done. */
+    @Synchronized
+    fun done(name: String) {
+        order.remove(name)
+    }
+
+    @Synchronized
+    fun clear() {
+        order.clear()
+        changed.set(false)
+    }
+
+    /** True once after new requests came in. */
+    fun takeChanged(): Boolean = changed.getAndSet(false)
+}
+
+/**
+ * How rarely the sync resumes a file with a Range request. Bytes are only
+ * kept after a genuine link loss (the sync never pauses a download itself),
+ * and even then at most one resume every five minutes: a Range resume of a
+ * file whose CRC the camera does not know yet makes it read the whole file
+ * first, and the camera restarted under such resumes. Otherwise the file
+ * comes again from its start. Kept by the sync service across runs; only its
+ * worker thread uses it.
+ */
+class ResumeBudget(private val intervalNanos: Long = RESUME_INTERVAL_MS * 1_000_000L) {
+    private var lastResume: Long? = null
+
+    /** A resume now would be within the budget. */
+    fun canResume(now: Long) = lastResume.let { it == null || now - it >= intervalNanos }
+
+    /** Spends the budget on a resume now; false when it is spent. */
+    fun takeResume(now: Long): Boolean {
+        if (!canResume(now)) return false
+        lastResume = now
+        return true
+    }
+
+    companion object {
+        const val RESUME_INTERVAL_MS = 300_000L
+    }
+}
+
+/** What the pass tells the transfer of one full file while it runs. */
+interface TransferControl {
+    /**
+     * Bytes of the file on the phone so far (a resumed download starts above 0).
+     * Returns the view to show.
+     */
+    fun progress(receivedBytes: Long): LiveSyncView
+
+    /**
+     * Asked after every chunk written, before the last one: true to stop at this
+     * chunk boundary and keep the partial file, which a later request resumes
+     * with a Range header.
+     */
+    fun shouldPause(): Boolean
+
+    /**
+     * The highest watermark the phone may store once this file is acked. With
+     * per-file acks the camera's ack no longer covers every lower seq, so it is
+     * the seq below the oldest file not acked yet; otherwise no cap.
+     */
+    val watermarkCap: Int
+
+    /**
+     * false: the bytes kept from an earlier attempt are dropped and the file
+     * comes again from its start (one stream, no CRC pre-read on the camera).
+     */
+    val mayResume: Boolean
+}
+
+/** How the transfer of one full file ended. */
+sealed class TransferEnd {
+    /** Downloaded, verified, acked, and being saved. */
+    class Done(val result: DownloadResult) : TransferEnd()
+
+    /** Stopped at a chunk boundary; [keptBytes] stay in the partial file. */
+    class Paused(val keptBytes: Long) : TransferEnd()
 }
 
 /** What a live pass needs from the camera and the phone. */
@@ -218,15 +356,16 @@ interface LiveSyncIo {
     fun onPreview(entry: ManifestEntry, jpeg: ByteArray)
 
     /**
-     * The sync's own transfer of one full file: download and verify, ack, then
-     * record it as synced (the record follows a successful ack). A refused ack
-     * throws and nothing is recorded, so the next pass downloads it again.
-     * [progress] gets the bytes received so far and returns the view to show.
+     * The sync's own transfer of one full file into its partial file: download
+     * and verify, ack, then record it as synced (the record follows a successful
+     * ack). A refused ack throws and nothing is recorded, so the next pass
+     * downloads it again. It may stop early when [TransferControl.shouldPause]
+     * says so; the partial file is kept, and so it is when the link drops.
      */
-    fun transfer(entry: ManifestEntry, progress: (Long) -> LiveSyncView): DownloadResult
+    fun transfer(entry: ManifestEntry, control: TransferControl): TransferEnd
 
     /** Acks a file the phone already keeps, with the manifest's values (dedup rule). */
-    fun ack(entry: ManifestEntry, sizeBytes: Long, crc32Hex: String)
+    fun ack(entry: ManifestEntry, sizeBytes: Long, crc32Hex: String, watermarkCap: Int)
 
     /**
      * Entries queued after [afterSeq] (empty when none). null when the camera's
@@ -236,6 +375,12 @@ interface LiveSyncIo {
 
     /** bytes_pending of the camera's last /status, or -1 when it does not say. */
     fun cameraBytesPending(): Long
+
+    /** ring_free of the camera's last /status, or -1 when it does not say. */
+    fun cameraRingFree(): Int = -1
+
+    /** Bytes of [entry] kept from an earlier attempt (its partial file). */
+    fun keptBytes(entry: ManifestEntry): Long = 0L
 
     /** The full file's record is saved and shown in the synced list. */
     fun hasLanded(entry: ManifestEntry): Boolean
@@ -248,20 +393,32 @@ interface LiveSyncIo {
 }
 
 /**
- * One pass over the camera's queue, from the manifest until nothing is left.
+ * One pass over the camera's queue, from the manifest until nothing is left,
+ * in two lanes on the camera's one connection:
+ * - the priority lane: photos the user asked for ("Get it now"), newest request
+ *   first, then new arrivals (seen as the queue head moving), newest first;
+ * - the background lane: the backlog, previews newest first, then full files
+ *   oldest first.
  *
- * Full files go strictly in seq order, oldest first, each acked right after its
- * verified download: the download and ack order of the sync before the live
- * gallery. Only previews are reordered: those of new arrivals first, then those
- * of everything already queued, newest first, so the whole card shows quickly.
- * New arrivals are spotted with a cheap /status check between steps, never with
- * the long poll, which only runs once the pass is over. Every request is
- * sequential: the camera serves one connection at a time.
+ * What may jump depends on the camera's acks. A cumulative ack is a watermark
+ * (acking seq N also passes every pending seq below N), so only previews jump
+ * and full files go strictly in seq order, each acked right after its verified
+ * download: the order of the sync before the live gallery. When the camera acks
+ * each file on its own ("ack_mode":"per_file"), full files of the priority lane
+ * jump too, each acked right after its verified download, and the phone's
+ * watermark never passes a file it has not acked.
  *
- * A camera ack is a watermark (acking seq N also passes every pending seq below
- * N), which is why full files never jump the queue. A preview is never acked and
- * never recorded as synced. On a camera without /preview, the pass asks once and
- * then downloads and acks exactly as before.
+ * Everything moves between files: a download in flight is never paused or
+ * aborted, for a new shot, a "Get it now" or Stop (the camera restarted when
+ * downloads were closed mid-file and resumed). New arrivals are seen by a
+ * /status check between files; a photo asked for becomes the next file (its
+ * preview first when it has none). Bytes kept after a lost link are resumed
+ * at most once every five minutes (ResumeBudget), else the file starts over.
+ * With per-file acks, records above the oldest pending one hold camera queue
+ * slots, so full files stop jumping while the camera is short of them
+ * (ring_free) and the oldest pending file comes next. A preview is never acked
+ * and never recorded as synced. On a camera without /preview and without per-file acks, nothing can
+ * jump: the pass asks for a preview once, then downloads and acks as before.
  */
 class LiveSyncPass(
     private val io: LiveSyncIo,
@@ -271,7 +428,11 @@ class LiveSyncPass(
     /** Entries above this seq count as new arrivals (they arrived after we last looked). */
     private val freshAfterSeq: Int = Int.MAX_VALUE,
     private val nanoTime: () -> Long = System::nanoTime,
-    private val pollIntervalNanos: Long = POLL_INTERVAL_MS * 1_000_000L
+    private val pollIntervalNanos: Long = POLL_INTERVAL_MS * 1_000_000L,
+    /** The camera acks each file on its own: full files may leave seq order. */
+    private val perFileAcks: Boolean = false,
+    private val requests: PriorityRequests = PriorityRequests(),
+    private val resumes: ResumeBudget = ResumeBudget()
 ) {
     enum class Outcome { DONE, STOPPED, CAMERA_RESTARTED }
 
@@ -280,7 +441,12 @@ class LiveSyncPass(
         var previewAttempts = 0
         var previewSettled = false
         var hasPreview = false
+
+        /** Bytes on the phone: the download in flight, or a paused one's partial file. */
         var received = 0L
+
+        /** When the user asked for it ("Get it now"); 0 when not asked. */
+        var askedAt = 0L
 
         /** Downloaded, verified and acked by this pass; its record is being saved. */
         var downloaded = false
@@ -290,9 +456,9 @@ class LiveSyncPass(
         var acked = false
     }
 
-    private sealed class Step {
-        class Preview(val item: Item) : Step()
-        class Full(val item: Item) : Step()
+    private sealed class Step(val item: Item) {
+        class Preview(item: Item) : Step(item)
+        class Full(item: Item) : Step(item)
     }
 
     private val items = TreeMap<Int, Item>()
@@ -304,13 +470,22 @@ class LiveSyncPass(
     private var inflightBaseNanos = 0L
     private var extraPendingBytes = 0L
 
+    /**
+     * The camera is short of queue slots: records above the oldest pending one
+     * hold theirs until it is acked, so full files stop jumping until the
+     * backlog has freed some (previews still do).
+     */
+    private var ringTight = false
+
     /** Highest seq seen in this pass. */
     var maxSeq = 0
         private set
 
     init {
         add(entries, poll = false)
+        noteRequests()
         noteCameraBytesPending()
+        noteRing()
     }
 
     fun run(): Outcome {
@@ -320,6 +495,10 @@ class LiveSyncPass(
             publish()
             while (true) {
                 if (!io.keepGoing()) return Outcome.STOPPED
+                if (requests.takeChanged()) {
+                    noteRequests()
+                    publish()
+                }
                 val idle = nextStep() == null
                 if (idle || nanoTime() - lastPollNanos >= pollIntervalNanos) {
                     if (!poll()) return Outcome.CAMERA_RESTARTED
@@ -348,9 +527,16 @@ class LiveSyncPass(
                 item.hasPreview = io.hasCachedPreview(e)
                 item.wantsPreview = item.hasPreview || previews.wants(e)
                 item.previewSettled = item.hasPreview
+                item.askedAt = requests.orderOf(e.name)
             }
             items[e.seqId] = item
             if (e.seqId > maxSeq) maxSeq = e.seqId
+        }
+    }
+
+    private fun noteRequests() {
+        for (item in items.values) {
+            if (!item.acked && !item.alreadySynced) item.askedAt = requests.orderOf(item.entry.name)
         }
     }
 
@@ -359,6 +545,7 @@ class LiveSyncPass(
         lastPollNanos = nanoTime()
         val fresh = io.pollNew(maxSeq) ?: return false
         noteCameraBytesPending()
+        noteRing()
         val before = items.size
         add(fresh.filter { it.seqId > maxSeq }, poll = true)
         if (items.size > before) publish()
@@ -372,22 +559,70 @@ class LiveSyncPass(
         extraPendingBytes = if (pending < 0L) 0L else maxOf(0L, pending - unacked)
     }
 
+    private fun noteRing() {
+        val free = io.cameraRingFree()
+        ringTight = free >= 0 && (free < RING_LOW || (ringTight && free < RING_HIGH))
+    }
+
+    /** Full files of the priority lane may leave seq order now. */
+    private fun fullsMayJump() = perFileAcks && !ringTight
+
     private fun needsPreview(i: Item) =
         i.wantsPreview && !i.previewSettled && previews.supported != false
+
+    /** 2: asked for by the user, 1: a new arrival, 0: the backlog. */
+    private fun rank(i: Item) = when {
+        i.askedAt > 0L -> 2
+        i.fresh -> 1
+        else -> 0
+    }
+
+    /** Its full file goes before the backlog's (per-file acks only). */
+    private fun fullJumps(i: Item) = fullsMayJump() && rank(i) > 0
+
+    /** Waiting for a step of the priority lane: its preview, or its full file when it may jump. */
+    private fun inPriorityLane(i: Item) =
+        !i.acked && !i.alreadySynced && rank(i) > 0 && (needsPreview(i) || fullsMayJump())
+
+    /** "Get it now" would change something: its preview can jump, or its full file can. */
+    private fun canAsk(i: Item) = i.askedAt == 0L && (fullsMayJump() || needsPreview(i))
+
+    /** New arrivals can jump something: their previews, or their full files. */
+    private fun newArrivalsCanJump() =
+        fullsMayJump() || (previews.enabled && previews.supported != false)
 
     private fun nextStep(): Step? {
         val pending = items.values.filter { !it.acked }
         if (pending.isEmpty()) return null
-        // Previews: new arrivals first, newest first; first attempts before the
-        // one retry of a busy file.
+        // First attempts before the one retry of a busy file, newest first.
         fun previewOf(list: List<Item>): Item? =
             list.lastOrNull { needsPreview(it) && it.previewAttempts == 0 }
                 ?: list.lastOrNull { needsPreview(it) }
-        val (fresh, backlog) = pending.partition { it.fresh }
+        // 1. Asked for, newest request first: its preview, then its full file.
+        val asked = pending.filter { it.askedAt > 0L }.sortedBy { it.askedAt }
+        previewOf(asked)?.let { return Step.Preview(it) }
+        if (fullsMayJump()) asked.lastOrNull()?.let { return Step.Full(it) }
+        // 2. New arrivals: previews newest first, then full files oldest first.
+        val (fresh, backlog) = pending.filter { it.askedAt == 0L }.partition { it.fresh }
         previewOf(fresh)?.let { return Step.Preview(it) }
+        if (fullsMayJump()) fresh.firstOrNull()?.let { return Step.Full(it) }
+        // 3. The backlog: previews newest first, then full files strictly in seq order.
         previewOf(backlog)?.let { return Step.Preview(it) }
-        // Full files: strictly in seq order.
         return Step.Full(pending.first())
+    }
+
+    /**
+     * Asked after each chunk of a download. It never pauses it, not even for
+     * Stop: closing a download mid-file and resuming it later made the camera
+     * restart. A photo asked for meanwhile shows as "Up next" at once and comes
+     * right after this file.
+     */
+    private fun duringDownload(): Boolean {
+        if (requests.takeChanged()) {
+            noteRequests()
+            publish()
+        }
+        return false
     }
 
     private fun preview(item: Item) {
@@ -423,36 +658,69 @@ class LiveSyncPass(
         publish()
     }
 
-    /** The head of the queue: acked if already on the phone, else transferred. */
+    /**
+     * The highest watermark the phone may store after acking [acking]: with
+     * per-file acks, the seq below the oldest other file not acked yet.
+     */
+    private fun watermarkCap(acking: Item): Int {
+        if (!perFileAcks) return Int.MAX_VALUE
+        val oldest = items.values.firstOrNull { !it.acked && it !== acking }
+        return oldest?.let { it.entry.seqId - 1 } ?: maxSeq
+    }
+
+    /** A full file: acked if already on the phone, else transferred (or resumed). */
     private fun full(item: Item) {
         if (io.isSynced(item.entry)) {
             item.alreadySynced = true
-            io.ack(item.entry, item.entry.sizeBytes, item.entry.crc32Hex)
+            io.ack(item.entry, item.entry.sizeBytes, item.entry.crc32Hex, watermarkCap(item))
             item.acked = true
+            requests.done(item.entry.name)
             publish()
             return
         }
         inflight = item
         val startNanos = nanoTime()
         inflightBaseRx = -1L
-        item.received = 0L
+        // Bytes kept from a lost link are resumed only within the budget;
+        // otherwise the file comes again from its start.
+        val mayResume = io.keptBytes(item.entry) <= 0L || resumes.takeResume(startNanos)
+        if (!mayResume) io.log("Starting ${item.entry.name} over: one resume every 5 min at most")
         publish()
-        val dl = io.transfer(item.entry) { rx ->
-            if (inflightBaseRx < 0L) {
-                inflightBaseRx = rx
-                inflightBaseNanos = nanoTime()
+        val end = io.transfer(item.entry, object : TransferControl {
+            override fun progress(receivedBytes: Long): LiveSyncView {
+                if (inflightBaseRx < 0L) {
+                    inflightBaseRx = receivedBytes
+                    inflightBaseNanos = nanoTime()
+                }
+                item.received = receivedBytes
+                return view()
             }
-            item.received = rx
-            view()
-        }
+
+            override fun shouldPause() = duringDownload()
+
+            override val watermarkCap = watermarkCap(item)
+
+            override val mayResume = mayResume
+        })
         inflight = null
-        item.downloaded = true
-        item.acked = true
-        session.fileDone(
-            item.entry.sizeBytes,
-            dl.sizeBytes - dl.resumedFromBytes,
-            nanoTime() - startNanos
-        )
+        when (end) {
+            is TransferEnd.Paused -> {
+                val moved = if (inflightBaseRx >= 0L) end.keptBytes - inflightBaseRx else 0L
+                item.received = end.keptBytes
+                session.wireDone(maxOf(0L, moved), nanoTime() - startNanos)
+            }
+            is TransferEnd.Done -> {
+                item.downloaded = true
+                item.acked = true
+                requests.done(item.entry.name)
+                session.fileDone(
+                    item.entry.sizeBytes,
+                    end.result.sizeBytes - end.result.resumedFromBytes,
+                    nanoTime() - startNanos,
+                    priority = fullJumps(item)
+                )
+            }
+        }
         publish()
     }
 
@@ -461,24 +729,32 @@ class LiveSyncPass(
     fun view(): LiveSyncView {
         val live = inflight
         val waiting = items.values.filter { !it.acked && !it.alreadySynced }
-        val inflightRx = live?.received ?: 0L
+        // In flight, or kept in a paused download's partial file.
+        val kept = waiting.sumOf { it.received }
         // Speed of this attempt only: a resumed download starts above 0.
         val measured = live != null && inflightBaseRx >= 0L
-        val wireBytes = if (measured) inflightRx - inflightBaseRx else 0L
+        val wireBytes = if (measured) live!!.received - inflightBaseRx else 0L
         val wireNanos = if (measured) nanoTime() - inflightBaseNanos else 0L
+        // The oldest photo not on the phone yet: a photo that landed before it
+        // keeps its tile in place.
+        val oldestOpen = items.values.firstOrNull {
+            !it.alreadySynced && !(it.downloaded && io.hasLanded(it.entry))
+        }?.entry?.seqId ?: Int.MAX_VALUE
         val shown = ArrayList<LiveQueueItem>()
         for (item in items.descendingMap().values) {
             if (shown.size >= MAX_SHOWN) break
             if (item.alreadySynced) continue
             val state = when {
-                item.downloaded -> {
-                    // Saved and shown in the synced list: its tile goes.
-                    if (io.hasLanded(item.entry)) continue
-                    LiveItemState.SAVING
+                item.downloaded -> when {
+                    !io.hasLanded(item.entry) -> LiveItemState.SAVING
+                    item.entry.seqId > oldestOpen -> LiveItemState.LANDED
+                    // In order: the synced list starts right after the tiles.
+                    else -> continue
                 }
                 item === live -> LiveItemState.RECEIVING
                 else -> LiveItemState.ON_CAMERA
             }
+            val waitingTile = state == LiveItemState.ON_CAMERA
             shown.add(
                 LiveQueueItem(
                     seqId = item.entry.seqId,
@@ -486,30 +762,43 @@ class LiveSyncPass(
                     sizeBytes = item.entry.sizeBytes,
                     state = state,
                     hasPreview = item.hasPreview,
-                    receivedBytes = if (state == LiveItemState.ON_CAMERA) 0L else item.received
+                    receivedBytes = if (waitingTile) 0L else item.received,
+                    priority = waitingTile && inPriorityLane(item),
+                    canAsk = waitingTile && canAsk(item)
                 )
             )
         }
         val wanted = items.values.filter { it.wantsPreview && (it.previewSettled || !it.acked) }
+        val (lane, older) = waiting.partition { inPriorityLane(it) }
+        val olderDone = session.filesDone - session.priorityFilesDone
         return LiveSyncView(
             items = shown,
             filesDone = session.filesDone,
             filesTotal = session.filesDone + waiting.size,
-            bytesDone = session.bytesDone + inflightRx,
-            bytesRemaining = maxOf(
-                0L,
-                waiting.sumOf { it.entry.sizeBytes } - inflightRx + extraPendingBytes
-            ),
+            bytesDone = session.bytesDone + kept,
+            bytesRemaining = maxOf(0L, waiting.sumOf { it.entry.sizeBytes } - kept + extraPendingBytes),
             rateBytesPerSec = session.rateBytesPerSec(wireBytes, wireNanos),
             previewsDone = wanted.count { it.previewSettled },
             previewsTotal = wanted.size,
-            previewsSupported = previews.supported
+            previewsSupported = previews.supported,
+            newArriving = lane.count { it.askedAt == 0L },
+            askedArriving = lane.count { it.askedAt > 0L },
+            olderDone = olderDone,
+            olderTotal = olderDone + older.size,
+            olderBytesRemaining = maxOf(
+                0L,
+                older.sumOf { it.entry.sizeBytes - it.received } + extraPendingBytes
+            )
         )
     }
 
     companion object {
         /** How often new arrivals are checked between steps. */
         const val POLL_INTERVAL_MS = 2_000L
+
+        /** Queue slots left under which full files stop jumping, and over which they may again. */
+        const val RING_LOW = 32
+        const val RING_HIGH = 96
 
         /** Camera tiles sent to the app at most (the counts cover everything). */
         const val MAX_SHOWN = 120
@@ -572,9 +861,31 @@ class LiveViewSlot {
         return true
     }
 
-    /** The full file of [name] is saved and listed: its tile goes. */
+    /**
+     * The full file of [name] is saved and listed. Its tile goes, unless an
+     * older tile is still on its way: then it stays in place as the photo
+     * (LANDED), as the next view from the pass shows it too.
+     */
     fun drop(name: String) {
-        view = view.copy(items = view.items.filterNot { it.name == name })
+        val tile = view.items.firstOrNull { it.name == name } ?: return
+        val olderWaiting = view.items.any { it.seqId < tile.seqId && it.state != LiveItemState.LANDED }
+        val items = if (olderWaiting) {
+            view.items.map {
+                if (it.name != name) {
+                    it
+                } else {
+                    it.copy(
+                        state = LiveItemState.LANDED,
+                        receivedBytes = it.sizeBytes,
+                        priority = false,
+                        canAsk = false
+                    )
+                }
+            }
+        } else {
+            view.items.filterNot { it.name == name }
+        }
+        view = view.copy(items = items)
     }
 }
 

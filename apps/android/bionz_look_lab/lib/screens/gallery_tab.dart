@@ -29,12 +29,14 @@ class GalleryTab extends StatelessWidget {
     required this.onSyncNow,
     this.cameraItems = const [],
     this.onCameraItemTap,
+    this.onCameraItemLongPress,
   });
 
   final SyncSnapshot snapshot;
   final List<SyncedFile> files;
   final List<CameraQueueItem> cameraItems;
   final ValueChanged<CameraQueueItem>? onCameraItemTap;
+  final ValueChanged<CameraQueueItem>? onCameraItemLongPress;
   final int totalCount;
   final List<CameraHistory> history;
   final String? currentCameraId;
@@ -69,6 +71,23 @@ class GalleryTab extends StatelessWidget {
         Widget label(String text) => SliverPadding(
           padding: EdgeInsets.fromLTRB(side, 0, side, Space.sm),
           sliver: SliverToBoxAdapter(child: DividerLabel(text)),
+        );
+        // A photo that landed before older ones takes its tile's place.
+        final byName = {for (final f in files) f.dcfName: f};
+        final inPlace = photosInPlace(cameraItems, files);
+        final listed = files
+            .where((f) => !inPlace.contains(f.dcfName))
+            .toList(growable: false);
+        Widget photo(SyncedFile f) => PhotoTile(
+          key: ValueKey(f.dcfName),
+          heroTag: photoHeroTag(f.dcfName),
+          file: f,
+          bytes: thumbFor(f.dcfName),
+          graded: gradedNames.contains(f.dcfName),
+          aspectRatio: 1,
+          caption: fileStem(f.dcfName),
+          onTap: () => onOpenPhoto(f),
+          onLongPress: () => onPhotoActions(f),
         );
         return CustomScrollView(
           slivers: [
@@ -141,6 +160,9 @@ class GalleryTab extends StatelessWidget {
                     childCount: cameraItems.length,
                     (ctx, idx) {
                       final item = cameraItems[idx];
+                      if (inPlace.contains(item.dcfName)) {
+                        return photo(byName[item.dcfName]!);
+                      }
                       return CameraTile(
                         key: ValueKey('camera:${item.dcfName}'),
                         item: item,
@@ -148,6 +170,7 @@ class GalleryTab extends StatelessWidget {
                         aspectRatio: 1,
                         caption: fileStem(item.dcfName),
                         onTap: () => onCameraItemTap?.call(item),
+                        onLongPress: () => onCameraItemLongPress?.call(item),
                       );
                     },
                   ),
@@ -175,21 +198,8 @@ class GalleryTab extends StatelessWidget {
                 sliver: SliverGrid(
                   gridDelegate: grid,
                   delegate: SliverChildBuilderDelegate(
-                    childCount: files.length,
-                    (ctx, idx) {
-                      final f = files[idx];
-                      return PhotoTile(
-                        key: ValueKey(f.dcfName),
-                        heroTag: photoHeroTag(f.dcfName),
-                        file: f,
-                        bytes: thumbFor(f.dcfName),
-                        graded: gradedNames.contains(f.dcfName),
-                        aspectRatio: 1,
-                        caption: fileStem(f.dcfName),
-                        onTap: () => onOpenPhoto(f),
-                        onLongPress: () => onPhotoActions(f),
-                      );
-                    },
+                    childCount: listed.length,
+                    (ctx, idx) => photo(listed[idx]),
                   ),
                 ),
               ),

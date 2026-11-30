@@ -199,19 +199,19 @@ class SyncFolderKeyTest {
         override fun fetchPreview(entry: ManifestEntry) = PreviewFetch.NotAvailable
         override fun onPreview(entry: ManifestEntry, jpeg: ByteArray) = Unit
 
-        override fun transfer(entry: ManifestEntry, progress: (Long) -> LiveSyncView): DownloadResult {
+        override fun transfer(entry: ManifestEntry, control: TransferControl): TransferEnd {
             calls.add("full ${entry.seqId}")
-            ack(entry, entry.sizeBytes, entry.crc32Hex)
+            ack(entry, entry.sizeBytes, entry.crc32Hex, control.watermarkCap)
             store.recordSynced(
                 SyncedFileRecord(
                     CAM, entry.name, entry.seqId, entry.sizeBytes, entry.crc32Hex,
                     "DCIM/BionzLookLab/${entry.name}", 2_000L, entry.folder
                 )
             )
-            return DownloadResult(entry.sizeBytes, entry.crc32Hex, 0L)
+            return TransferEnd.Done(DownloadResult(entry.sizeBytes, entry.crc32Hex, 0L))
         }
 
-        override fun ack(entry: ManifestEntry, sizeBytes: Long, crc32Hex: String) {
+        override fun ack(entry: ManifestEntry, sizeBytes: Long, crc32Hex: String, watermarkCap: Int) {
             calls.add("ack ${entry.seqId}")
         }
 
