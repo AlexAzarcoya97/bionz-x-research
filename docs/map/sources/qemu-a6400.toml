@@ -302,6 +302,7 @@ records = [
   "E7027",
   "E7028",
   "E7029",
+  "E7030",
   "E1888",
   "E1889",
   "E1890",
@@ -5779,3 +5780,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 3 of Linked Scale Engine v3 adds the remaining 2,487 proven shard-9R SPEC_READY contracts (0x635e1138..0x63dc4658, 23,312 instructions across 5,430 clean runs, stub_hits == []) in docs/avcam-map/linked-v3-functions-3.jsonl (combined Linked v3 SPEC_READY ledgers: 7,587 rows)."
 evidence = ["E7029", "E7028", "E7027"]
+
+[[claim]]
+id = "C7530"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Scale Engine v3 DECOMPILED ledger (docs/avcam-map/linked-v3-decompiled-functions-1.jsonl) records 1,265 disjoint shard-9R functions (0x635c6b02..0x63dc9778) with full local CFG/field/callee decode and 39,412 / 81,120 local instructions executed across 14,536 clean 6-binary linked Unicorn runs (stub_hits == [])."
+evidence = ["E7030", "E7027"]
