@@ -102,6 +102,20 @@ class WifiSyncScriptTest(unittest.TestCase):
         self.assertEqual(values["standby"], "low")
 
 
+
+class WifiSyncAdapterSocketTest(unittest.TestCase):
+    """No suite executes wifisync_mod.c here (poc/wifisync-final has a host
+    shim that runs these paths): guard the socket calls on the source."""
+
+    def test_worker_never_blocks_in_a_socket_call(self) -> None:
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        ready = text[text.index("static int sock_ready(int fd, short events) {"):]
+        ready = ready[:ready.index("\n}\n")]
+        self.assertIn("if (platform_should_stop(0)) return -1;", ready)
+        self.assertIn("sc3(SYS_poll, (int)&p, 1, 200)", ready)
+        self.assertIn("MSG_NOSIGNAL | MSG_DONTWAIT", text)
+        self.assertIn("SYS_recvfrom, fd, (int)buf, (int)len, MSG_DONTWAIT", text)
+
 class WifiSyncApBehaviourTest(unittest.TestCase):
     """Runs ap.sh's own functions in a sandbox: /proc, the module list and
     every command that would touch the system (kill, ifconfig, rmmod, sleep,
