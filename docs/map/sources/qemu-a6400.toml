@@ -269,6 +269,7 @@ records = [
   "E3109",
   "E3110",
   "E3111",
+  "E3112",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -6362,6 +6363,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "10-binary S1HarnessV17 execution (separating osal_uipc.ko k_uipc_init 0x00300000 and k_osal_init 0x00400000 1-MiB __get_free_pages arenas so osal_valloc_msg_wait 0x63b1ce9c and osal_snd_sync_msg 0x635dd420 exercise both live vpool allocation and OOM -1023 across ORIL/ADF/SDF/VDF/VEF IPC senders, protecting Sony's fatal-assert config byte at 0x643b66d7, and resolving relocated .data function-pointer pre-prologue witnesses up to an 864-insn CFG window; stub_hits == []) upgrades 143 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635dd9b0..0x63756838, 6,550 / 6,550 local instructions covered 100% across 526 clean runs and 233 conditional-branch sites including 771-insn 0x636857a0) to SPEC_READY in docs/avcam-map/s1-band-upgrades-5.jsonl (decompiled: 15,007 -> 14,864, spec_ready: 40,180 -> 40,323, overall maturity 95.35221998% -> 95.38173291%)."
 evidence = ["E3111", "E3110", "E3109", "E3108"]
+
+[[claim]]
+id = "C3112"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "10-binary S1HarnessV18 execution (genuine av-cam.bin .text r3-based [r1/r2+off] nonzero writer vtables at 0x20608010..0x2061e010 immune to memset r2 zeroing, 4-KiB OPS_OBJ_RET0/RET1/NEG1 multi-embedded-vptr blocks at 0x20660010..0x20664010 with an abort-rescue concolic frontier, 3-level 0x01-byte aligned object graphs at 0x20620104..0x20650104, and whole-image BL pre-prologue step-back witnesses; stub_hits == []) upgrades 50 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635df3a4..0x6375ca40, 2,017 / 2,017 local instructions covered 100% across 191 clean runs and 95 conditional-branch sites including 115-insn 0x6367ddc8, 105-insn 0x636de1f2, 0x635df3a4/0x635df3c4, 0x635e50b8, and 0x635e82d0) to SPEC_READY in docs/avcam-map/s1-band-upgrades-6.jsonl (decompiled: 14,040 -> 13,990, spec_ready: 41,073 -> 41,123, overall maturity 95.52573746% -> 95.53605666%)."
+evidence = ["E3112", "E3111", "E3110", "E3109"]
 
 [[claim]]
 id = "C4022"
