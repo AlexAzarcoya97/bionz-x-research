@@ -2605,6 +2605,7 @@
         "C7532",
         "C3005",
         "C3006",
+        "C3008",
         "C131",
         "C132",
         "C133",
@@ -14512,6 +14513,13 @@
         "id": "C79",
         "file": "1813-avcam-tracking-frame-and-color-patch.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3008",
+        "file": "1813-avcam-tracking-frame-and-color-patch.md",
+        "status": "verified-offline"
       }
     ],
     "E1814": [
@@ -14580,6 +14588,13 @@
         "id": "C85",
         "file": "1819-avcam-fill-and-cmr-timing-reports.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3008",
+        "file": "1819-avcam-fill-and-cmr-timing-reports.md",
+        "status": "verified-offline"
       }
     ],
     "E1821": [
@@ -14605,6 +14620,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C88",
+        "file": "1823-avcam-superstablemovie-completion-report.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3008",
         "file": "1823-avcam-superstablemovie-completion-report.md",
         "status": "verified-offline"
       }
@@ -14860,6 +14882,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C104",
+        "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3008",
         "file": "1842-avcam-local-distortion-coordinate-arithmetic.md",
         "status": "verified-offline"
       }
@@ -22916,6 +22945,15 @@
         "status": "verified-offline"
       }
     ],
+    "E3008": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3008",
+        "file": "3008-avcam-s2c-residual-small-tags.md",
+        "status": "verified-offline"
+      }
+    ],
     "E4000": [
       {
         "area": "qemu-a6400",
@@ -30076,6 +30114,9 @@
       "qemu-a6400"
     ],
     "3006-avcam-s1b-vef-consumers.md": [
+      "qemu-a6400"
+    ],
+    "3008-avcam-s2c-residual-small-tags.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
