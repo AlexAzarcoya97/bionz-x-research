@@ -3542,6 +3542,8 @@ entities = ["img.proxy-geometry-report", "img.recording-paths"]
 status = "verified-offline"
 text = "Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, zero synthetic vtables, stub_hits == []) promotes 38 additional Slot-3-band (0x63900000..0x63aa0000) S9R tags (40 verified across 232 strings and all 83 unique consumer functions, including PROXYPin 0x6392add4, SetRswConfigExecGard/ABB 0x639e9150 -> real 0x639ed280 + 0x63d65a0e, AVC_DEC_TASK 0x639dffac channel 0 vs nonzero abort at 0x63d62088, IMLCMNSTATE, LIB_VFC, MC, DEC, GET_HW_LOG, CTRLJPGDEC, CTRLJPGENC, ddl_jpeg_open/close/sort_open/sort_close/decode_sync, osal_snd_msg, osal_try_valloc_msg, TSKCORE 0x63a01888 on 0x006406a6, VFX, ACTSENS_R_I, BUF, OPTION, and NOTIFY) to SPEC_READY, while proving that ddl_jpeg_analyze_stream_info and ddl_jpeg_decode (0x639f5ab4) hardcode dev-board PA 0xB6000000 above vmlinux.bin Bank-1 ceiling 0x8FFFFFFF."
 evidence = ["E5011", "E2713", "E2721", "E1869"]
+
+[[claim]]
 id = "C5012"
 entities = ["img.s2c-mif-and-pqd-overlay", "img.recording-paths"]
 status = "verified-offline"
