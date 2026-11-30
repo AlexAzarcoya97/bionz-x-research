@@ -157,6 +157,7 @@ import time
 from pathlib import Path
 
 from project_paths import PROJECT_ROOT
+from tools.research.a6700_cp_backup_overlay import verify_overlay_pin
 from tools.research.a6700_run import QBIN
 
 DEFAULT_TOMCO = PROJECT_ROOT / "artifacts" / "a6700-boot" / "cp-fw" / "tomco.txt"
@@ -360,9 +361,17 @@ def run(args: argparse.Namespace) -> dict:
     tomco = None if args.tomco in (None, "none") else Path(args.tomco).resolve()
     if tomco and not tomco.is_file():
         raise SystemExit(f"tomco not found: {tomco}")
-    backup = None if args.backup in (None, "none") else Path(args.backup).resolve()
-    if backup and not backup.is_file():
-        raise SystemExit(f"backup not found: {backup}")
+    overlay = verify_overlay_pin(getattr(args, "cp_backup_overlay", None),
+                                 getattr(args, "cp_backup_overlay_sha256", None),
+                                 stock=DEFAULT_BACKUP)
+    if overlay is not None:
+        if args.backup != str(DEFAULT_BACKUP):
+            raise SystemExit("--cp-backup-overlay replaces the Backup input; do not also pass --backup")
+        backup = overlay  # a separate, pinned, read-only input; the stock file is not touched
+    else:
+        backup = None if args.backup in (None, "none") else Path(args.backup).resolve()
+        if backup and not backup.is_file():
+            raise SystemExit(f"backup not found: {backup}")
     preload = parse_preload(getattr(args, "preload", []))
     for _, path in preload:
         if not path.is_file():
@@ -471,6 +480,7 @@ def run(args: argparse.Namespace) -> dict:
                "cp_tdlaif_ports": tdlaif_ports,
                "cp_camtdl_ports": camtdl_ports,
                "cp_rdcl0_groups": rdcl0_groups,
+                "cp_backup_overlay": str(overlay) if overlay else None,
                "cp_dmac_model": dmac_model,
                "cp_link": cp_link,
                "cp_link_chardev": "chl_2" if cp_link else None,
@@ -577,6 +587,14 @@ def main(argv=None) -> int:
                          "RdcL0 groups 0xF3410000 (CAM0) and 0xF3510000 (CAM1) "
                          "as two 4 KiB plain-storage pages each, B and B+0x2000 "
                          "(E9291); B+0x1000 is never mapped here (default 0)")
+    ap.add_argument("--cp-backup-overlay", metavar="PATH",
+                    help="use this derived Backup instead of --backup (E9297 option A, E9300: "
+                         "stock item 0xFA/0x6C sentinel replaced by 0x5_00000000); needs "
+                         "--cp-backup-overlay-sha256 and must not be combined with --backup; "
+                         "the stock file is never written (default off)")
+    ap.add_argument("--cp-backup-overlay-sha256", metavar="HEX64",
+                    help="pinned sha256 of the --cp-backup-overlay file; a mismatch refuses "
+                         "the run before any output directory is created")
     ap.add_argument("--cp-dmac-model", action="store_true",
                     help="pass cp-dmac-model=on: replace the plain-storage "
                          "0xF6780000 window with the E9239 CP-side PCIe DMAC "
