@@ -255,7 +255,7 @@ def execute(raw, *, libc_raw=None, loader_state=None, pthread_raw=None, lookup_r
     mu.reg_write(arm.UC_ARM_REG_R0, OBJECT)
     mu.reg_write(arm.UC_ARM_REG_LR, 0x09000001)
     try:
-        mu.emu_start(0x71fbf5, 0, count=1000, timeout=100000)
+        mu.emu_start(0x71fbf5, 0, count=1000, timeout=2000000)
     except unicorn.UcError as error:
         if report['status'] == 'running':
             report.update(status='execution_fault', error=str(error))
@@ -282,7 +282,7 @@ def execute(raw, *, libc_raw=None, loader_state=None, pthread_raw=None, lookup_r
         mu.reg_write(arm.UC_ARM_REG_R3, name_address)
         mu.reg_write(arm.UC_ARM_REG_LR, 0x09000001)
         try:
-            mu.emu_start(0x71fc65, 0, count=1000, timeout=100000)
+            mu.emu_start(0x71fc65, 0, count=1000, timeout=2000000)
         except unicorn.UcError as error:
             if report['status'] == 'running':
                 report.update(status='execution_fault', error=str(error))
