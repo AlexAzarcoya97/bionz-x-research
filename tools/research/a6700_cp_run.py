@@ -49,6 +49,83 @@ plain storage with reset 0. The first post-tsk_init MMIO is the read-modify-writ
 status bit, clock gate, transfer or interrupt is modelled, and every other AIF port
 page stays unmapped. Default off.
 
+--cp-aif-window2 passes cp-aif-window2=on: the AIF/AIC port register page 0xF3511000
+(4 KiB; port rows 7/17/31/33, the CAM1 copy of the 0xF3411000 page) as plain storage
+with reset 0, an opt-in independent from --cp-aif-window. The walk's next measured
+stop is the read-modify-write of +0x8 for port row 17 at 0x00B44894 (E9228
+cp-run-116). No port status bit, clock gate, transfer or interrupt is modelled, and
+every other AIF port page stays unmapped. Default off.
+
+--cp-aif-family N (0..9) passes cp-aif-family=N: map the first N pages of the
+measured remaining AIF/AIC port order 0xF3C11000, 0xF3822000, 0xF3922000,
+0xF3C22000, 0xF3832000, 0xF3932000, 0xF3C32000, 0xF3580000, 0xF3582000 as plain
+4 KiB storage with reset 0, independent of --cp-aif-window/--cp-aif-window2. Only
+the pages up to N exist; page N+1 stays unmapped and fail-closed, so each increment
+moves the stop by one measured page (E9237 §8.2, E9245). Default 0 maps nothing and
+keeps the command byte-identical.
+
+--cp-f348-window passes cp-f348-window=on: exactly the four measured 4 KiB
+sub-pages of the CamCore IIF/SGC group 0xF3480000, 0xF3481000, 0xF3483000,
+0xF3485000 (E9247 §7, the 50-word boot census over those four pages) as plain
+storage with reset 0, one page at a time. No side effect, no hardware-set
+status, no interrupt, no clock, no transfer; 0xF3482000, 0xF3484000 and
+everything above 0xF3485FFF stay unmapped and fail-closed. Default off keeps
+the command byte-identical.
+
+--cp-zpd-window passes cp-zpd-window=on: exactly the one measured 4 KiB page of
+the ZPD CamCore group, 0xF5800000 (E9258 §3/§4, E9260 §4.1: one word, +0x818 =
+1 written at PC 0x00774F96), as plain storage with reset 0. One explicit
+exception: the +0x904 status/ack word reads 0 and discards writes (logged once,
+no storage), because the 0x772690 ack reads it back and would re-dispatch. No
+status bit, interrupt, clock or transfer is modelled; 0xF5801000, 0xF5807000
+and 0xF5808000..0xF580FFFF stay unmapped and fail-closed. Default off keeps the
+command byte-identical.
+
+--cp-camtdl-window passes cp-camtdl-window=on: exactly the one measured 4 KiB
+page of the CamTdl CamCore group, 0xF3400000 (E9262 §4.1: eight writes,
++0x00 = 8, +0x08 = 8, +0xA0/+0xAC = 2, +0xA4/+0xB0 = 3, +0xA8/+0xB4 = 2; no
+read of the page anywhere in the image), as plain storage with reset 0, writes
+read back, no exception word and no side effect. No status bit, interrupt,
+clock or transfer is modelled; 0xF3401000, 0xF3402000 and 0xF3403000..
+0xF340FFFF stay unmapped and fail-closed. Default off keeps the command
+byte-identical.
+
+--cp-tdlaif-ports N passes cp-tdlaif-ports=N: the first N (0..3) pages of the
+measured TDL group AIF order 0xF3A2E000, 0xF3A2F000, 0xF3A58000 (E9264, E9277
+section 6), each one 4 KiB plain-storage region with reset 0, writes read back,
+no exception word and no side effect. N=1 answers the E9264/E9265 stop at
+0xF3A2E008, so the fail-closed stop moves to the AIC page 0xF382E008. When
+--cp-camtdl-ports also covers the same group, the AIF and AIC pages of that
+pair are ONE storage behind two views (E9272 [I], E9277 section 5). No hardware
+status, descriptor producer, transfer, clock or interrupt is modelled. Default
+0 maps nothing and keeps the command byte-identical.
+
+--cp-camtdl-ports N passes cp-camtdl-ports=N: the first N (0..5) pages of the
+measured AIC port family order 0xF382E000, 0xF382F000, 0xF3858000, 0xF40A0000,
+0xF3C80000 (E9268 §7, E9266 for the first page), each one 4 KiB plain-storage
+region with reset 0, writes read back, no exception word and no side effect.
+N=1 answers the E9265 stop at 0xF382E008, so the fail-closed stop moves to the
+sibling AIF page 0xF3A2F804; N=2..5 are observable in the --mmio-stop off
+list/dumps because 0xF3A2F804 is not in the family. No hardware-set status bit
+(AIF_INT_*/_STAT/_FIFO), interrupt, clock or transfer is modelled, the two
+dual-role pages are mapped once (no alias region), and the AIF pages
+0xF3A2E000/0xF3A2F000/0xF3A58000 stay unmapped and fail-closed. Default 0 maps
+nothing and keeps the command byte-identical.
+
+--cp-dmac-model passes cp-dmac-model=on: the CP-side PCIe DMAC contract at 0xF6780000
+(E9239 C1-C16) replaces the plain-storage window: measured register set 0x1200 bytes,
+W1C never stored, synchronous list executor (kinds 1/9 copy, 6 stops), peer operands
+0x8_03F8xxxx resolved into a separate model-internal shadow, completions/aborts on GIC
+INTID 403, unmodelled words logged once and answered 0. Default off keeps the
+plain-storage behaviour of E9228 byte-identical.
+
+--cp-link SOCKET passes cp-link=chl_2 and adds
+-chardev socket,id=chl_2,path=SOCKET,server=on,wait=off,telnet=off: the typed CP<->AP
+link transport (docs/evidence/9254-a6700-cp-link-transport.md). QEMU is the socket
+server; a host test peer connects and speaks HELLO (role AP), WRITE, READ_REQ/READ_RESP
+and BELL. A stale socket at SOCKET is removed only if it is a socket; any other file or
+directory is refused. Default off keeps the command byte-identical.
+
 Default: `info registers -a` samples every --sample-interval (3 s) over a private
 HMP socket (read-only), recorded as pc_samples/lr_samples; 3 identical samples on all
 cores end the run early with verdict `stalled` (stop.kind = stalled). The QEMU process
@@ -65,6 +142,7 @@ import os
 import re
 import signal
 import socket
+import stat
 import subprocess
 import sys
 import time
@@ -190,6 +268,16 @@ def trace_args(log: Path) -> list[str]:
     return ["-d", "int,guest_errors,cpu_reset", "-D", str(log)]
 
 
+def append_cp_link(opts: str, cp_link: str) -> str:
+    """Append cp-link=chl_2 to a machine option string, refusing duplicates."""
+    if "cp-link=" in opts:
+        raise SystemExit("--cp-link adds cp-link=chl_2; do not also pass "
+                         "cp-link in the machine options")
+    if "," in cp_link or ";" in cp_link:
+        raise SystemExit(f"--cp-link socket path must not contain ',' or ';': {cp_link}")
+    return opts + ",cp-link=chl_2"
+
+
 def build_cmd(image: Path, mmio_stop: str, cores: int = 4,
               monitor: Path | None = None, tomco: Path | None = None,
               uart: Path | None = None, trace_int: Path | None = None,
@@ -199,8 +287,23 @@ def build_cmd(image: Path, mmio_stop: str, cores: int = 4,
               pcie_ep_respond: bool = False,
               timer_irq: bool = False,
               dma_window: bool = False,
-              aif_window: bool = False) -> list[str]:
+              aif_window: bool = False,
+              aif_window2: bool = False,
+              aif_family: int = 0,
+              dmac_model: bool = False,
+              cp_link: str | None = None,
+              f348_window: bool = False,
+              zpd_window: bool = False,
+              camtdl_window: bool = False,
+              tdlaif_ports: int = 0,
+              camtdl_ports: int = 0) -> list[str]:
     uart = uart or Path("/dev/null")
+    if not 0 <= aif_family <= 9:
+        raise SystemExit(f"--cp-aif-family must be 0..9, not {aif_family}")
+    if not 0 <= tdlaif_ports <= 3:
+        raise SystemExit(f"--cp-tdlaif-ports must be 0..3, not {tdlaif_ports}")
+    if not 0 <= camtdl_ports <= 5:
+        raise SystemExit(f"--cp-camtdl-ports must be 0..5, not {camtdl_ports}")
     if loader_exec:
         # The loader stage needs its windows; every core resets at 0xFE049000 and
         # the loader releases cores 2..4 itself (cp-run-073+), so --cores is kept.
@@ -213,13 +316,27 @@ def build_cmd(image: Path, mmio_stop: str, cores: int = 4,
             + (",cp-pcie-ep=respond" if pcie_ep_respond else "")
             + (",cp-timer-irq=on" if timer_irq else "")
             + (",cp-dma-window=on" if dma_window else "")
-            + (",cp-aif-window=on" if aif_window else ""))
+            + (",cp-aif-window=on" if aif_window else "")
+            + (",cp-aif-window2=on" if aif_window2 else "")
+            + (f",cp-aif-family={aif_family}" if aif_family else "")
+            + (",cp-f348-window=on" if f348_window else "")
+            + (",cp-zpd-window=on" if zpd_window else "")
+            + (",cp-camtdl-window=on" if camtdl_window else "")
+            + (f",cp-tdlaif-ports={tdlaif_ports}" if tdlaif_ports else "")
+            + (f",cp-camtdl-ports={camtdl_ports}" if camtdl_ports else "")
+            + (",cp-dmac-model=on" if dmac_model else ""))
+    if cp_link:
+        opts = append_cp_link(opts, cp_link)
     if preload:
         opts += ",cp-preload=" + ";".join(f"{addr:#x}={path}" for addr, path in preload)
-    return [str(QBIN), "-M", opts,
-            "-smp", str(cores), "-display", "none", "-serial", f"file:{uart}", "-no-reboot",
-            "-monitor", f"unix:{monitor.name},server,nowait" if monitor else "none",
-            *(trace_args(trace_int) if trace_int else [])]
+    cmd = [str(QBIN), "-M", opts,
+           "-smp", str(cores), "-display", "none", "-serial", f"file:{uart}", "-no-reboot",
+           "-monitor", f"unix:{monitor.name},server,nowait" if monitor else "none",
+           *(trace_args(trace_int) if trace_int else [])]
+    if cp_link:
+        cmd += ["-chardev",
+                f"socket,id=chl_2,path={cp_link},server=on,wait=off,telnet=off"]
+    return cmd
 
 
 def run(args: argparse.Namespace) -> dict:
@@ -245,11 +362,25 @@ def run(args: argparse.Namespace) -> dict:
     timer_irq = getattr(args, "cp_timer_irq", False)
     dma_window = getattr(args, "cp_dma_window", False)
     aif_window = getattr(args, "cp_aif_window", False)
+    aif_window2 = getattr(args, "cp_aif_window2", False)
+    aif_family = getattr(args, "cp_aif_family", 0)
+    dmac_model = getattr(args, "cp_dmac_model", False)
+    cp_link = getattr(args, "cp_link", None)
+    f348_window = getattr(args, "cp_f348_window", False)
+    zpd_window = getattr(args, "cp_zpd_window", False)
+    camtdl_window = getattr(args, "cp_camtdl_window", False)
+    tdlaif_ports = getattr(args, "cp_tdlaif_ports", 0)
+    camtdl_ports = getattr(args, "cp_camtdl_ports", 0)
     cores = args.cores
     if loader_exec:
         loader = True
     if pcie_ep_respond and not loader_exec:
         raise SystemExit("--pcie-ep-respond needs --loader-exec")
+    if cp_link:
+        sock = Path(cp_link)
+        if sock.exists() and not stat.S_ISSOCK(sock.stat().st_mode):
+            raise SystemExit(f"--cp-link refuses to remove a non-socket path: {sock}")
+        sock.unlink(missing_ok=True)
     if not QBIN.is_file():
         raise SystemExit(f"QEMU binary not found: {QBIN}")
     rundir.mkdir(parents=True)
@@ -257,7 +388,9 @@ def run(args: argparse.Namespace) -> dict:
                     rundir / "hmp.sock" if args.dump_klog or args.hmp_sample else None, tomco,
                     rundir / "cp-uart.log", rundir / "qemu.log" if args.trace_int else None, backup,
                     loader, preload, loader_exec, pcie_ep_respond, timer_irq,
-                    dma_window, aif_window)
+                    dma_window, aif_window, aif_window2, aif_family, dmac_model,
+                    cp_link, f348_window, zpd_window, camtdl_window,
+                    tdlaif_ports, camtdl_ports)
     pcs: list = []
     lrs: list = []
     verdict = "exited"
@@ -317,6 +450,16 @@ def run(args: argparse.Namespace) -> dict:
                "cp_timer_irq": timer_irq,
                "cp_dma_window": dma_window,
                "cp_aif_window": aif_window,
+               "cp_aif_window2": aif_window2,
+               "cp_aif_family": aif_family,
+               "cp_f348_window": f348_window,
+               "cp_zpd_window": zpd_window,
+               "cp_camtdl_window": camtdl_window,
+               "cp_tdlaif_ports": tdlaif_ports,
+               "cp_camtdl_ports": camtdl_ports,
+               "cp_dmac_model": dmac_model,
+               "cp_link": cp_link,
+               "cp_link_chardev": "chl_2" if cp_link else None,
                "preload": [{"addr": f"{addr:#x}", "path": str(path),
                             "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
                            for addr, path in preload],
@@ -360,6 +503,73 @@ def main(argv=None) -> int:
                          "0xF3411000 (4 KiB, port rows 6/16/30/32) as plain storage, "
                          "reset 0, no status bit, clock gate or transfer; the other "
                          "port pages stay unmapped (default off)")
+    ap.add_argument("--cp-aif-window2", action="store_true",
+                    help="pass cp-aif-window2=on: map the AIF/AIC port register page "
+                         "0xF3511000 (4 KiB, port rows 7/17/31/33, the CAM1 copy of "
+                         "the 0xF3411000 page) as plain storage, reset 0, no status "
+                         "bit, clock gate or transfer; independent from "
+                         "--cp-aif-window, the other port pages stay unmapped "
+                         "(default off)")
+    ap.add_argument("--cp-aif-family", type=int, choices=range(0, 10), default=0,
+                    metavar="N",
+                    help="pass cp-aif-family=N: map the first N (0..9) pages of the "
+                         "measured remaining AIF/AIC port order 0xF3C11000, "
+                         "0xF3822000, 0xF3922000, 0xF3C22000, 0xF3832000, "
+                         "0xF3932000, 0xF3C32000, 0xF3580000, 0xF3582000 as plain "
+                         "4 KiB storage, reset 0; only the pages up to N exist and "
+                         "page N+1 stays fail-closed (E9237 §8.2, E9245; default 0)")
+    ap.add_argument("--cp-f348-window", action="store_true",
+                    help="pass cp-f348-window=on: map exactly the four measured "
+                         "4 KiB sub-pages of the CamCore IIF/SGC group 0xF3480000, "
+                         "0xF3481000, 0xF3483000, 0xF3485000 (E9247 §7) as plain "
+                         "storage, reset 0, one page at a time; 0xF3482000, "
+                         "0xF3484000 and everything above 0xF3485FFF stay "
+                         "unmapped and fail-closed (default off)")
+    ap.add_argument("--cp-zpd-window", action="store_true",
+                    help="pass cp-zpd-window=on: map exactly the one measured "
+                         "ZPD CamCore 4 KiB page 0xF5800000 (E9260) as plain "
+                         "storage, reset 0; the +0x904 status/ack word reads 0 "
+                         "and discards writes, and 0xF5801000, 0xF5807000, "
+                         "0xF5808000..0xF580FFFF stay unmapped and fail-closed "
+                         "(default off)")
+    ap.add_argument("--cp-camtdl-window", action="store_true",
+                    help="pass cp-camtdl-window=on: map exactly the one "
+                         "measured 4 KiB CamTdl control page 0xF3400000 "
+                         "(E9262) as plain storage, reset 0, writes read "
+                         "back, no exception word and no side effect; "
+                         "0xF3401000, 0xF3402000 and 0xF3403000..0xF340FFFF "
+                         "stay unmapped and fail-closed (default off)")
+    ap.add_argument("--cp-tdlaif-ports", type=int, default=0, metavar="N",
+                    help="pass cp-tdlaif-ports=N for N in 0..3: map the first N "
+                         "pages of the measured TDL group AIF order "
+                         "0xF3A2E000, 0xF3A2F000, 0xF3A58000 (E9264, E9277) "
+                         "as plain 4 KiB storage, reset 0, writes read back, "
+                         "no exception word and no side effect; when "
+                         "--cp-camtdl-ports covers the same group, the AIF "
+                         "and AIC pages are one storage behind two views "
+                         "(E9272 [I], E9277 section 5) (default 0)")
+    ap.add_argument("--cp-camtdl-ports", type=int, default=0, metavar="N",
+                    help="pass cp-camtdl-ports=N for N in 0..5: map the first N "
+                         "pages of the measured AIC port family order "
+                         "0xF382E000, 0xF382F000, 0xF3858000, 0xF40A0000, "
+                         "0xF3C80000 (E9268) as plain 4 KiB storage, reset 0, "
+                         "writes read back, no exception word and no side "
+                         "effect; the hardware-set status bits stay out, and "
+                         "a page whose AIF group is also covered by "
+                         "--cp-tdlaif-ports is that one storage's alias "
+                         "(E9272 [I], E9277 section 5) (default 0)")
+    ap.add_argument("--cp-dmac-model", action="store_true",
+                    help="pass cp-dmac-model=on: replace the plain-storage "
+                         "0xF6780000 window with the E9239 CP-side PCIe DMAC "
+                         "contract (C1-C16, synchronous list executor, peer "
+                         "shadow separate from guest DRAM, INTID 403 "
+                         "completions, fail-closed unmodelled words); default "
+                         "off keeps the plain-storage path")
+    ap.add_argument("--cp-link", metavar="SOCKET",
+                    help="typed CP<->AP link peer: adds -chardev "
+                         "socket,id=chl_2,path=SOCKET (server, wait=off) and "
+                         "cp-link=chl_2; a stale socket at SOCKET is removed, "
+                         "any other file is refused (default off)")
     ap.add_argument("--preload", action="append", default=[], metavar="ADDR=PATH",
                     help="load a file into guest RAM before reset (repeatable)")
     ap.add_argument("--trace-int", action="store_true", help="-d int,guest_errors,cpu_reset")
