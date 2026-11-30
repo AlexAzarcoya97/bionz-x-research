@@ -3285,7 +3285,8 @@
         "C6021",
         "C7944",
         "C3105",
-        "C7945"
+        "C7945",
+        "C4023"
       ],
       "inactive_claims": [
         "R06",
@@ -24163,6 +24164,13 @@
         "id": "C4013",
         "file": "4013-avcam-s2a-pinned-rebaseline.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4023",
+        "file": "4013-avcam-s2a-pinned-rebaseline.md",
+        "status": "verified-offline"
       }
     ],
     "E4014": [
@@ -24206,6 +24214,13 @@
         "id": "C4017",
         "file": "4017-avcam-s2a-recpin-pinned-consumer.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4023",
+        "file": "4017-avcam-s2a-recpin-pinned-consumer.md",
+        "status": "verified-offline"
       }
     ],
     "E4018": [
@@ -24214,6 +24229,15 @@
         "kind": "claim",
         "id": "C4018",
         "file": "4018-avcam-s2a-zero-site-seq-tags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4023": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4023",
+        "file": "4023-avcam-s2a-re-tag-consumers.md",
         "status": "verified-offline"
       }
     ],
@@ -32196,6 +32220,9 @@
       "qemu-a6400"
     ],
     "4019-avcam-s2b-idt-string-ledger-rebaseline.md": [
+      "qemu-a6400"
+    ],
+    "4023-avcam-s2a-re-tag-consumers.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
