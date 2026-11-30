@@ -40,8 +40,8 @@
       {
         "tag": "IDT",
         "strings": 391,
-        "state": "LOCATED",
-        "notes": "IDT_CAM / idt_opdtop_set_intn_capdat @ 0x63B3BD1C (E0715)",
+        "state": "DECOMPILED",
+        "notes": "IDT_CAM / idt_opdtop_set_intn_capdat @ 0x63B3BD1C (E0715) E4009: Phase-0 literal references (218 strings across 115 functions) plus 16-bit and 32-bit Thumb PIC ldr+add pc resolution map 385/391 (98.5%) [IDT] diagnostic strings across 0x63769610..0x637696e6 and the sensor/AF/OPD/Astra parameter-validation subsystem 0x63b261d4..0x63b417dc; 54 shard-2B [IDT] functions (11 SPEC_READY: 0x63b29644..0x63b3f850; 43 DECOMPILED: 0x63769612, 0x63b261d4..0x63b417dc) execute cleanly in LinkedHarnessV2 with stub_hits == [] -> DECOMPILED.",
         "auto": {
           "domain": "2B"
         }
@@ -50,7 +50,7 @@
         "tag": "NSX_OPD",
         "strings": 59,
         "state": "DECOMPILED",
-        "notes": "OPD statistics producer comparison (E0563) E4007: 8 of 10 NSX_OPD functions (0x6376761c, 0x63767acc, 0x63767ec8, 0x63767f18, 0x63768420, 0x637688ac, 0x6376897c, 0x63778644) execute end-to-end in 4-binary linked Unicorn with stub_hits == [], with 0x63767774 and 0x63768740 statically decoded -> DECOMPILED.",
+        "notes": "OPD statistics producer comparison (E0563) E4007: 8 of 10 NSX_OPD functions (0x6376761c, 0x63767acc, 0x63767ec8, 0x63767f18, 0x63768420, 0x637688ac, 0x6376897c, 0x63778644) execute end-to-end in 4-binary linked Unicorn with stub_hits == [], with 0x63767774 and 0x63768740 statically decoded -> DECOMPILED. E4009: Replays 0x63767774 and pre-prologue entry 0x6376873c (0x63768740) end-to-end in 4-binary linked Unicorn with stub_hits == [] (10/10 NSX_OPD functions executed) and proves 0x637688ac to 100% SPEC_READY.",
         "auto": {
           "domain": "2B"
         }
@@ -58,8 +58,8 @@
       {
         "tag": "SENS",
         "strings": 34,
-        "state": "DECOMPILED",
-        "notes": "[MC] Senser service-packet handler (resource_senser.cpp), not the image sensor: header at obj+0x270, CommandCode 0x10 ECHO_BACK / 0x20 GET_HW_LOG, dispatch 0x639df414 (E1825) E4007: All 34 [MC][SENS] format strings (0x63f4c15e..0x63f4c739) reside in 0x639def54, 0x639def98, 0x639defc8, 0x639df018, 0x639df0d8, 0x639df204, and 0x639df414, all 7 of which execute in 4-binary linked Unicorn with stub_hits == []; secondary GET_HW_LOG enc/dec modes remain unexercised -> DECOMPILED.",
+        "state": "SPEC_READY",
+        "notes": "[MC] Senser service-packet handler (resource_senser.cpp), not the image sensor: header at obj+0x270, CommandCode 0x10 ECHO_BACK / 0x20 GET_HW_LOG, dispatch 0x639df414 (E1825) E4007: All 34 [MC][SENS] format strings (0x63f4c15e..0x63f4c739) reside in 0x639def54, 0x639def98, 0x639defc8, 0x639df018, 0x639df0d8, 0x639df204, and 0x639df414, all 7 of which execute in 4-binary linked Unicorn with stub_hits == []. E4009: 6-binary DMM-linked Unicorn replay (dmm.ko + DmmConfig.bin + utimer.ko + osal_uipc.ko + liro.ko + backup.ko) constructs sens_obj via 0x63d61de4, allocates all 3 real DMM unit 0x3a1 hardware-log buffers (hdl 0x0403..0x0405, 512 KiB each at PA 0x16c8c480..0x16d8c480), exercises genuine 4th-call unit exhaustion and all 3 deallocator paths in 0x639df018, and replays 100% (514/514) of all instructions across all 7 [MC][SENS] functions (including GET_HW_LOG stage-1 and stage-2 UIPC roundtrips on 0x006800f3/0x006800f5/0x0068030c and genuine osal_uipc.ko vpool exhaustion) with stub_hits == [] -> SPEC_READY.",
         "auto": {
           "domain": "2B"
         }
@@ -548,10 +548,10 @@
   },
   "functions": {
     "total": 167,
-    "unmapped": 95,
+    "unmapped": 33,
     "located": 1,
-    "decompiled": 23,
-    "spec_ready": 48,
+    "decompiled": 69,
+    "spec_ready": 64,
     "entry_points": [
       "0x63951bf6",
       "0x63b3756c",
@@ -571,6 +571,7 @@
     "E4003 proves 6 S2B hardware MMIO pages (0xfc002000, 0xfc021000, 0xfc040000, 0xfc060000, 0xfc0a9000, 0xfc0ac000 -> SPEC_READY), 2 S2B MMIO pages (0xfc00a000, 0xfc0a7000 -> DECOMPILED), and 16 pure S2B functions (0x637801cc, 0x6378081c, 0x63780ac0, 0x63781eb4, 0x63783b84, 0x6378417c, 0x637847ec, 0x63784b9c, 0x63785d98, 0x63786248, 0x63787264, 0x63788ef4, 0x6378b546, 0x639ad5c4, 0x639ad64c, 0x63d48ebc -> SPEC_READY) via Unicorn Cortex-A9 replay in tests/test_avcam_s2_s2b_dfe_mmio_and_ctors.py.",
     "E4004 proves 16 additional S2B hardware MMIO pages (0xfc01f000, 0xfc09b000, 0xfc0b0000..0xfc0b6000, 0xfc0b8000..0xfc0be000 -> SPEC_READY), proves S2B virtual methods 0x63783ca4 and 0x63784c9c to SPEC_READY (100% instruction coverage, spec_ready=18), and promotes 0x63783ee8 to DECOMPILED (decompiled=3) in tests/test_avcam_s2_s2b_noncyc_tables_and_setters.py.",
     "E4006 proves 16 additional S2B hardware MMIO pages (0xfc00a000, 0xfc016000, 0xfc01e000, 0xfc020000, 0xfc02b000, 0xfc02d000, 0xfc02e000, 0xfc038000, 0xfc080000, 0xfc098000, 0xfc0a3000..0xfc0a7000, 0xfc0f0000 -> SPEC_READY, 38/51 total), 2 S2B tags (SENSER, idt_SetAF_sync -> SPEC_READY), and 14 S2B functions (0x6377dc08, 0x6377ddfa, 0x63780bd8, 0x63780cd4, 0x63780d54, 0x63780dc8, 0x63783ee8, 0x63784764, 0x63784f4a, 0x63786fd0, 0x6378a3a8, 0x6378a3e0, 0x63951742, 0x63951bf6 -> SPEC_READY, spec_ready=32; plus 0x639a79c8 -> DECOMPILED) via 4-binary linked Unicorn replay (stub_hits == []) in tests/test_avcam_s2_s2b_liro_linked_mmio_and_tags.py.",
-    "E4007 closes the final 13 S2B hardware MMIO pages (0xf3020000, 0xf3021000, 0xfc001000, 0xfc01c000, 0xfc02a000, 0xfc02c000, 0xfc030000, 0xfc033000, 0xfc036000, 0xfc03b000, 0xfc099000, 0xfc09a000, 0xfc0a0000 -> SPEC_READY, 51/51 = 100.00% S2B MMIO!), promotes GENLOCK to SPEC_READY and SENS & NSX_OPD to DECOMPILED, and advances 36 S2B functions (16 -> SPEC_READY, spec_ready=48; 20 -> DECOMPILED, decompiled=23) in tests/test_avcam_s2_s2b_final_mmio_and_tags.py."
+    "E4007 closes the final 13 S2B hardware MMIO pages (0xf3020000, 0xf3021000, 0xfc001000, 0xfc01c000, 0xfc02a000, 0xfc02c000, 0xfc030000, 0xfc033000, 0xfc036000, 0xfc03b000, 0xfc099000, 0xfc09a000, 0xfc0a0000 -> SPEC_READY, 51/51 = 100.00% S2B MMIO!), promotes GENLOCK to SPEC_READY and SENS & NSX_OPD to DECOMPILED, and advances 36 S2B functions (16 -> SPEC_READY, spec_ready=48; 20 -> DECOMPILED, decompiled=23) in tests/test_avcam_s2_s2b_final_mmio_and_tags.py.",
+    "E4009 promotes SENS to SPEC_READY (514/514 instructions across all 7 [MC][SENS] functions in the 6-binary DMM-linked VM with real unit-0x3a1 DMM buffers, stub_hits == []), promotes IDT (385/391 strings resolved + 54 S2B [IDT] functions replayed) from LOCATED to DECOMPILED, completes 10/10 NSX_OPD function replays, promotes 16 S2B functions to SPEC_READY (incl. 0x637688ac & 0x63775c10; spec_ready: 48 -> 64), and promotes 48 S2B functions to DECOMPILED (decompiled: 23 -> 69, unmapped: 95 -> 33) in tests/test_avcam_s2_s2b_sens_idt_and_linked_contracts.py."
   ]
 }

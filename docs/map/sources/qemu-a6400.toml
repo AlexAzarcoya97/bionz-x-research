@@ -334,6 +334,7 @@ records = [
   "E4005",
   "E4006",
   "E4007",
+  "E4009",
   "E1939",
   "E1940",
   "E1941",
@@ -5712,3 +5713,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 2 of Linked Scale Engine v2 partial-branch DECOMPILED contracts records 2,250 disjoint shard-9R functions (0x635c6c58..0x63dca43e) in docs/avcam-map/linked-decompiled-functions-2.jsonl with full local CFG/field/callee decode and 76,958 / 141,994 local instructions executed across 25,285 clean runs (combined DECOMPILED ledgers: 4,500 rows)."
 evidence = ["E7024", "E7023", "E7020"]
+
+[[claim]]
+id = "C4009"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six-binary DMM-linked Unicorn replay (dmm.ko + DmmConfig.bin + utimer.ko + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []) allocates all 3 real DMM unit-0x3a1 hardware-log buffers (handles 0x0403..0x0405, 512 KiB each at PA 0x16c8c480..0x16d8c480) and executes 514/514 (100.00%) instructions across all 7 [MC][SENS] functions (0x639def54..0x639df414, including GET_HW_LOG stage-1 and stage-2 UIPC roundtrips and genuine vpool exhaustion), promoting SENS to SPEC_READY; PIC + SQLite resolution of 385/391 [IDT] strings and LinkedHarnessV2 replays promote IDT to DECOMPILED, complete 10/10 NSX_OPD function executions, and promote 16 S2B functions to SPEC_READY (48 -> 64) and 48 S2B functions to DECOMPILED (23 -> 69)."
+evidence = ["E4009", "E4007", "E4006", "E1825", "E0715"]
