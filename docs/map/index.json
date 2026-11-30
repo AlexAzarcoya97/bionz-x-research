@@ -2607,6 +2607,7 @@
         "C207",
         "C3001",
         "C3002",
+        "C3101",
         "C3003",
         "C3004",
         "C7532",
@@ -23066,6 +23067,13 @@
         "id": "C3002",
         "file": "3001-avcam-s1b-uipc-linked-command-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3101",
+        "file": "3001-avcam-s1b-uipc-linked-command-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E3002": [
@@ -23073,6 +23081,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3002",
+        "file": "3002-avcam-s1b-liro-backup-command-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3101",
         "file": "3002-avcam-s1b-liro-backup-command-closure.md",
         "status": "verified-offline"
       },
@@ -23132,6 +23147,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3101",
+        "file": "3004-avcam-s1b-vef-adf-tag-and-function-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C3004",
         "file": "3004-avcam-s1b-vef-adf-tag-and-function-contracts.md",
         "status": "verified-offline"
@@ -23161,6 +23183,13 @@
       }
     ],
     "E3006": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3101",
+        "file": "3006-avcam-s1b-vef-abt-and-tag-function-closure.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -23200,6 +23229,15 @@
         "kind": "claim",
         "id": "C3100",
         "file": "3100-avcam-s1a-tags-and-functions-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3101": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3101",
+        "file": "3101-avcam-s1b-zero-unmapped-and-spec-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -24237,6 +24275,13 @@
       }
     ],
     "E7027": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3101",
+        "file": "7027-avcam-linked-scale-engine-v3-and-batch-1.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -30500,6 +30545,9 @@
       "qemu-a6400"
     ],
     "3100-avcam-s1a-tags-and-functions-closure.md": [
+      "qemu-a6400"
+    ],
+    "3101-avcam-s1b-zero-unmapped-and-spec-closure.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
