@@ -349,6 +349,7 @@ records = [
   "E4006",
   "E4007",
   "E4008",
+  "E4009",
   "E1939",
   "E1940",
   "E1941",
@@ -5832,3 +5833,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The 6-binary linked Unicorn S9R tag consumer engine (tools/research/avcam_s9r_tag_specs.py, docs/avcam-map/s9r-tag-contracts.jsonl) resolves 1,981 string load sites across 590 consumer functions and promotes 140 Shard 9R tags: 13 LOCATED -> SPEC_READY (CUT, CdDummyAvCtrlMemoryManager, Data, DstId, STATECAC_I, STATE_DUMMY, cb, ddl_jpeg_tanz_encode, ddl_jpeg_tanz_ready, guard, i, icon, usec), 5 DECOMPILED -> SPEC_READY (SET_DIAG_MODE, ZDL, area, fps, sakuhinka), and 122 LOCATED -> DECOMPILED (stub_hits == [])."
 evidence = ["E7033", "E7027"]
+id = "C4009"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Six-binary DMM-linked Unicorn replay (dmm.ko + DmmConfig.bin + utimer.ko + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []) allocates all 3 real DMM unit-0x3a1 hardware-log buffers (handles 0x0403..0x0405, 512 KiB each at PA 0x16c8c480..0x16d8c480) and executes 514/514 (100.00%) instructions across all 7 [MC][SENS] functions (0x639def54..0x639df414, including GET_HW_LOG stage-1 and stage-2 UIPC roundtrips and genuine vpool exhaustion), promoting SENS to SPEC_READY; PIC + SQLite resolution of 385/391 [IDT] strings and LinkedHarnessV2 replays promote IDT to DECOMPILED, complete 10/10 NSX_OPD function executions, and promote 16 S2B functions to SPEC_READY (48 -> 64) and 48 S2B functions to DECOMPILED (23 -> 69)."
+evidence = ["E4009", "E4007", "E4006", "E1825", "E0715"]
