@@ -103,6 +103,16 @@ class WifiSyncScriptTest(unittest.TestCase):
 
 
 
+class WifiSyncAdapterSeqTest(unittest.TestCase):
+    def test_off_saves_the_highest_seq_assigned(self) -> None:
+        # The next ON restores the saved value as watermark and head: it must
+        # be the head, or the seqs listed but not acked are handed out again.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        # (the third argument, worker or menu thread, comes from the atomic state.txt fix)
+        self.assertEqual(text.count("save_state(ws_seq_floor(&WS_STATE->srv), WS_STATE->srv.acked_index, "), 2)
+        self.assertNotIn("save_state(WS_STATE->srv.q.ack,", text)
+
+
 class WifiSyncAdapterStateFileTest(unittest.TestCase):
     def test_state_file_written_whole(self) -> None:
         # The worker and OFF can both save after a worker_stop_timeout: each
