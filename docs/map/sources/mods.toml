@@ -28,6 +28,7 @@ records = [
   "external-bitrate-boost-retail-200/*",
   "external-movie-nr-retail-200/*",
   "external-dcv-soft-retail-200/*",
+  "external-slog3-ext-retail-200/*",
   "external-wifisync-retail-200/*",
 ]
 
@@ -100,6 +101,12 @@ name = "DCV Soft 50%"
 aliases = ["DcvSoft.mod", "dcv_soft", "dcv_psf_table_movie_4k.bin", "dcv_psf_table_movie_bayer.bin"]
 related = ["mod.loader-v2"]
 summary = "RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that rebuilds the three movie dcv_psf deconvolution tables at half strength with the corrected E0678 layout (data at byte 144, 63 symmetric zones; Bayer 3x63x48) and bind-mounts them from tmpfs over /usr/sabin; OFF detaches the mounts."
+id = "mod.slog3-ext"
+kind = "module"
+name = "S-Log3 Ext"
+aliases = ["SLog3Ext.mod", "slog3_ext", "EC record 31"]
+related = ["mod.loader-v2"]
+summary = "RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that continues Sony's S-Log3 tone record (EC record 31, VA 0x63E3C9D8) above input 4096 with the published S-Log3 formula (knots 88..95: 816 ... 882 instead of 803); every knot at or below 4096 is unchanged; OFF restores the stock words."
 
 [[claim]]
 id = "C01"
@@ -317,3 +324,8 @@ entities = ["mod.dcv-soft"]
 status = "verified-offline"
 text = "DcvSoft.mod (1,968 B, ac736c04...) for the ILCE-6400 2.00 public-updater build (8.2.5.7) reads the retail /usr/sabin dcv_psf_table_movie.bin, _movie_4k.bin and _movie_bayer.bin (exact size and FNV-1a), scales every zone record by 1/2 with the corrected layout (rounding folded into the centre tap), checks the result against the host generator tools/research/dcv_psf_table.py and bind-mounts it from /tmp_bt; OFF detaches. In Unicorn the mod code writes tables byte-identical to the generator and restores the stock view; a 3/5-gain mutant mounts nothing. The retail loader 0x6395C414 picks movie_4k only for class 1 with flag bit 0x02 and movie_bayer only for class 2 with bit 0x04; in the E0786 emulator every call chose dcv_psf_table_movie.bin with the load flag clear, so the emulator never read any table. Host model at Q14 (assumed): half strength lowers white-noise gain 1.49 to 1.24 and MTF50 0.272 to 0.254 cy/px. No physical camera."
 evidence = ["doc:external-dcv-soft-retail-200/README.md"]
+id = "C30"
+entities = ["mod.slog3-ext"]
+status = "verified-offline"
+text = "In the E0786 emulator with Picture Profile PP8 the EC work record selects curve slot 63 = record 31 (VA 0x63E3C9D8): codes 84 ... 799 then 803 for knots 87..95 (inputs 4096 ... 8191) and five runtime copies of the curve, none in Backup RAM. Sony's knots 40..87 fit the published S-Log3 formula with rms 0.27 code; the stock clip at input 4096 is 4.94 stops over 18% grey. SLog3Ext.mod (1,456 B, dcb3656d...) writes knots 88..95 = 816 828 839 849 858 867 874 882 after checking the build, slot 63 and an FNV-1a of the other 97 words; in Unicorn only those 32 bytes change and Sony's three-stage EC evaluator (0x63BA88B8) returns the same result for all 1,024 inputs with the live wide flag 0; through Mod Loader v2 all five curve copies carried the new codes and a fail-closed control run with the same keys showed no extra persistent write. Assuming round(v/4) to 8 bit, the top input stop gets 21 codes instead of 1. Whether a real sensor/ISP delivers EC input above 4096 is unknown; no physical camera."
+evidence = ["doc:external-slog3-ext-retail-200/README.md"]

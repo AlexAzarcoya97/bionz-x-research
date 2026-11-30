@@ -41,6 +41,10 @@ snapshot or its recorded test count.
   tables, corrected layout, tmpfs bind mounts) through Mod Loader v2 in QEMU with a persistence check
   against a fail-closed control; CalcCnr, E1836 OPTION fields and S-Log3 record 31 read.
   No physical camera, no measured image.
+- [ILCE-6400 retail FW 2.00 S-Log3 Ext receipt, 2026-11-30](external-slog3-ext-retail-200/README.md):
+  `mods/slog3_ext/` continues S-Log3 record 31 above input 4096 on the public-updater build (`8.2.5.7`),
+  checked with Sony's three-stage EC evaluator; Mod Loader v2 in QEMU with PP8 and a persistence check
+  against a fail-closed control. No physical camera, no measured image.
 - [ILCE-6400 retail FW 2.00 WiFiSync receipt, 2026-11-29](external-wifisync-retail-200/README.md):
   `ilce_6400_8257` target for `mods/wifisync/` on the public-updater build (`8.2.5.7`);
   library identities, hook site and Fsys entry points re-read from the updater, default
