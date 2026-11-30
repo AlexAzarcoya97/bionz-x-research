@@ -289,6 +289,12 @@ class TestSyntheticResolver(unittest.TestCase):
 
 # ------------------------------------------------------------ catalogue and pins
 
+    def test_report_is_plain_english(self):
+        text = rep.markdown(self.cat, [self.prof], None, Path("unused-cache"))
+        self.assertIn("## In short", text)
+        self.assertIsNone(re.search(r"[^\x00-\x7f]", text), "the report is plain English")
+
+
 class TestCatalog(unittest.TestCase):
     def test_every_pin_matches_its_source(self):
         res = catmod.check_pins(catmod.load())
@@ -587,7 +593,8 @@ class TestRealBodies(unittest.TestCase):
     def test_report_mentions_every_body(self):
         text = rep.markdown(self.cat, list(self.prof.values()), None, CACHE)
         self.assertIn("ILCE-6400A 1.01", text)
-        self.assertIn("## En bref", text)
+        self.assertIn("## In short", text)
+        self.assertIsNone(re.search(r"[^\x00-\x7f]", text), "the report is plain English")
         self.assertNotIn("—", text)
 
 
