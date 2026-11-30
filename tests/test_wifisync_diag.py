@@ -302,3 +302,25 @@ class MainTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FindPmcaTest(unittest.TestCase):
+    def _make(self, base):
+        pm = base / "ref" / "sony-pmca-re" / "pmca" / "usb"
+        pm.mkdir(parents=True)
+        (pm / "sony.py").write_text("")
+        return base / "ref" / "sony-pmca-re"
+
+    def test_found_from_nested_worktree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            photo = Path(tmp) / "photo"
+            want = self._make(photo)
+            root = photo / "repo" / ".claude" / "worktrees" / "wt"
+            root.mkdir(parents=True)
+            self.assertEqual(wd.find_pmca(root), want)
+
+    def test_explicit_wins_and_missing_is_none(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            want = self._make(Path(tmp) / "other")
+            self.assertEqual(wd.find_pmca(Path(tmp) / "x", explicit=want), want)
+            self.assertIsNone(wd.find_pmca(Path(tmp) / "x"))

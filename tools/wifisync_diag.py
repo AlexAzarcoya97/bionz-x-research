@@ -34,6 +34,29 @@ if str(ROOT) not in sys.path:
 
 from tools import camera_debugger as cd  # noqa: E402
 
+
+def find_pmca(root=ROOT, explicit=None):
+    """Return the PMCA checkout dir (``ref/sony-pmca-re``), computed from the file location.
+
+    Walks up from ``root`` so it also works from a git worktree nested anywhere under the
+    photo/ folder. Never reads an environment variable (``sudo`` clears them).
+    """
+    candidates = [Path(explicit)] if explicit else []
+    for base in (root, *root.parents):
+        candidates += [base / "ref" / "sony-pmca-re", base / "photo" / "ref" / "sony-pmca-re"]
+    for cand in candidates:
+        if (cand / "pmca" / "usb" / "sony.py").is_file():
+            return cand
+    return None
+
+
+def ensure_pmca(root=ROOT, explicit=None):
+    """Put PMCA on sys.path; return its dir, or None when only camera_debugger's own search applies."""
+    found = find_pmca(root, explicit)
+    if found and str(found) not in sys.path:
+        sys.path.insert(0, str(found))
+    return found
+
 ERR_UNSUPPORTED = -38  # ENOSYS: protocol v1 debugger has no dmesg / ring ops
 KLOG_LIMIT = 256 * 1024  # the kept ring is 128 KiB; leave headroom
 
@@ -321,12 +344,14 @@ def build_parser():
         "--with-ring", action="store_true",
         help="also save the raw klog ring (klog-ring.bin); the camera daemon reads it from "
              "/dev/mem in 128 KiB blocks, so it is off by default (/proc/klog has the same text)")
+    collect_cmd.add_argument("--pmca", default=None, help="PMCA checkout dir (default: ref/sony-pmca-re found from the repo location)")
     return parser
 
 
 def main(argv=None, connect=None):
     args = build_parser().parse_args(argv)
     connect = connect or cd.connect
+    ensure_pmca(explicit=getattr(args, "pmca", None))
     try:
         with connect(args.transport, host=args.host, port=args.port) as debugger:
             steps, _summary = collect(debugger, args.out, with_ring=args.with_ring)
