@@ -10,7 +10,7 @@
 | Research contracts | 20% | 0.00 % | 21 |
 | Target MMIO pages | 10% | 0.00 % | 29 |
 | Register sites | 30% | 0.00 % | 319 |
-| Accessor functions | 25% | 0.00 % | 44 |
+| Accessor functions | 25% | 0.00 % | 43 |
 | DFE-path strings | 15% | 0.00 % | 477 |
 
 ## Domains
@@ -23,6 +23,6 @@
 | O2A Formatter core & Ofmt_OfSgc | 2 | 2 | 6 | 168 | 5 | 23 | 0.00 % |
 | O2B Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 2 | 3 | 2 | 0 | 3 | 13 | 0.00 % |
 | O2C RdcW0 & AIF RAW DMA writers | 2 | 3 | 5 | 0 | 5 | 97 | 0.00 % |
-| O2D IIF/MIF handoff into the ISP | 2 | 2 | 4 | 12 | 17 | 10 | 0.00 % |
+| O2D IIF/MIF handoff into the ISP | 2 | 2 | 4 | 12 | 16 | 10 | 0.00 % |
 | O2E Stock preview arming sequence | 2 | 3 | 0 | 0 | 0 | 60 | 0.00 % |
 | O9R Residue: unattributed DFE-path items | 2 | 0 | 0 | 0 | 0 | 0 | 0.00 % |
