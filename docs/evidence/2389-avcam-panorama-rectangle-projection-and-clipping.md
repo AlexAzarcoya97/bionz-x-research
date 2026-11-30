@@ -36,6 +36,8 @@ The exact wrapper is absent from the function ledgers, manual evidence, map sour
 
 Propose only `0x63d27d0e`, S9R `UNMAPPED → DECOMPILED`, for its complete wrapper plus bounded original numerical child routes. The child `0x63d27946` and all the panorama tags keep their current grades. This experiment does not close the full child contract or the tagged panorama report/consumer routes.
 
+[E2392](2392-avcam-panorama-multiple-row-clipping.md) extends this one-row result to multi-row traversal and records the subsequent grades for the two distinct entries.
+
 ## Executable verifier
 
 ```python

@@ -749,6 +749,8 @@ snapshot or its recorded test count.
 | [E2388](2388-avcam-signed-color-history-weight-wrap.md) | 2026-11-30 | Signed color history with byte-weight wrap |
 | [E2389](2389-avcam-panorama-rectangle-projection-and-clipping.md) | 2026-11-30 | Panorama rectangle projection and clipping |
 | [E2390](2390-avcam-lens-calibration-bracket-search.md) | 2026-11-30 | Unsigned lens calibration bracket search |
+| [E2391](2391-avcam-yknee-output-overrides.md) | 2026-11-30 | YKNEE style and final output overrides |
+| [E2392](2392-avcam-panorama-multiple-row-clipping.md) | 2026-11-30 | Multi-row panorama projection and clipping |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

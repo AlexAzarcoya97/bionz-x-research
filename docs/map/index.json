@@ -1187,7 +1187,8 @@
         "C55",
         "C314",
         "C445",
-        "C447"
+        "C447",
+        "C2391"
       ],
       "inactive_claims": []
     },
@@ -1269,7 +1270,8 @@
         "C383",
         "C381",
         "C464",
-        "C2389"
+        "C2389",
+        "C2392"
       ],
       "inactive_claims": []
     },
@@ -3179,7 +3181,9 @@
         "C616",
         "C617",
         "C618",
-        "C619"
+        "C619",
+        "C620",
+        "C621"
       ],
       "inactive_claims": [
         "R06",
@@ -22865,6 +22869,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2391": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2391",
+        "file": "2391-avcam-yknee-output-overrides.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C620",
+        "file": "2391-avcam-yknee-output-overrides.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2392": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2392",
+        "file": "2392-avcam-panorama-multiple-row-clipping.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C621",
+        "file": "2392-avcam-panorama-multiple-row-clipping.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30635,6 +30671,14 @@
       "qemu-a6400"
     ],
     "2390-avcam-lens-calibration-bracket-search.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2391-avcam-yknee-output-overrides.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2392-avcam-panorama-multiple-row-clipping.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

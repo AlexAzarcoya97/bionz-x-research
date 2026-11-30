@@ -442,6 +442,8 @@ records = [
   "E2388",
   "E2389",
   "E2390",
+  "E2391",
+  "E2392",
 ]
 
 [[entity]]
@@ -3552,3 +3554,17 @@ entities = ["img.optical-curve-fit"]
 status = "verified-offline"
 text = "The lens bracket search returns a matching midpoint immediately and tests the upper endpoint when two candidates remain. Stock replay verifies every local edge, including duplicate keys, in 22,126 complete returns per extraction."
 evidence = ["E2390"]
+
+[[claim]]
+id = "C2391"
+entities = ["img.yknee"]
+status = "verified-offline"
+text = "The YKNEE caller combines a native ratio and knee pair with seven calibration bits to publish disabled, fixed or style-dependent output. Stock replay covers 870 complete returns across the three selected styles."
+evidence = ["E2391"]
+
+[[claim]]
+id = "C2392"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "The panorama projector snapshots each row count, processes the original index range in order and clips each projected rectangle to the local bounds. A full positive-capacity row reuses its last slot. Stock replay checks direct and wrapper returns."
+evidence = ["E2392"]

@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 4320,
+    "unmapped": 4318,
     "located": 141,
     "decompiled": 17829,
-    "spec_ready": 34492,
+    "spec_ready": 34494,
     "entry_points": []
   },
   "notes": [
@@ -5757,6 +5757,8 @@
     "E2386: Calibration line builder 0x63d91538 advances from UNMAPPED to SPEC_READY. Predicate 0x63ae28e4 (native entry 0x63ae28e0) and selector 0x63d9158a advance from DECOMPILED to SPEC_READY. Stock replay covers 768 line returns, 7,184 predicate returns and 898 selector returns per extraction.",
     "E2388: Signed color history entry 0x63d908f8 advances from DECOMPILED to SPEC_READY for its byte-weight denominator and low-word publication. Each stock extraction completed 1,028 returns.",
     "E2389: Panorama wrapper 0x63d27d0e advances from UNMAPPED to DECOMPILED. Each extraction completed 182 native returns on empty, clipped, rejected and unclipped row fixtures.",
-    "E2390: Lens calibration bracket search 0x63d0e3b2 advances from DECOMPILED to SPEC_READY. Replays verify all 23 instructions and 101,426 ordered key reads per extraction."
+    "E2390: Lens calibration bracket search 0x63d0e3b2 advances from DECOMPILED to SPEC_READY. Replays verify all 23 instructions and 101,426 ordered key reads per extraction.",
+    "E2391: The YKNEE owner 0x63bc8098 advances from UNMAPPED to DECOMPILED. Each extraction verifies 870 complete returns for three styles and three result-publication routes.",
+    "E2392: The panorama projector 0x63d27946 advances from UNMAPPED to SPEC_READY for bounded multi-row geometry, and its wrapper 0x63d27d0e advances from the E2389 DECOMPILED grade to SPEC_READY. All destination writes stay within the allocated row records."
   ]
 }
