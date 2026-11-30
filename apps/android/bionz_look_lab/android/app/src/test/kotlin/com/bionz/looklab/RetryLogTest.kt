@@ -20,6 +20,18 @@ class RetryLogTest {
     }
 
     @Test
+    fun aLateOrBusyCameraIsLeftItsTimeBeforeTheNextTry() {
+        // A read that timed out: the camera may still be on it (one worker).
+        assertEquals(8_000L, WifiSyncForegroundService.retryWaitMs(java.net.SocketTimeoutException("Read timed out"), 1_000L))
+        // 503 "busy" (a catalog listing cut): at least 3 s.
+        assertEquals(3_000L, WifiSyncForegroundService.retryWaitMs(CameraHttpException("/catalog failed with HTTP 503", 503, "busy"), 1_000L))
+        // The backoff, when it is longer already.
+        assertEquals(10_000L, WifiSyncForegroundService.retryWaitMs(CameraHttpException("busy", 503), 10_000L))
+        // Anything else: the backoff as before.
+        assertEquals(1_000L, WifiSyncForegroundService.retryWaitMs(java.io.IOException("Wi-Fi dropped"), 1_000L))
+    }
+
+    @Test
     fun anotherFailureIsAnotherReason() {
         assertNotEquals(
             WifiSyncForegroundService.retryReason("Camera Wi-Fi network not bound"),

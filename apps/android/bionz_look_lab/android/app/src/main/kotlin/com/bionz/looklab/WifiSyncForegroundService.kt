@@ -28,6 +28,7 @@ import android.provider.DocumentsContract
 import java.io.File
 import java.io.IOException
 import java.net.Inet4Address
+import java.net.SocketTimeoutException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -1048,12 +1049,17 @@ class WifiSyncForegroundService : Service() {
                 if (manualSyncs.get() > manualAnswered) continue
                 // Files asked for, Pause or Resume during the pass: the same.
                 if (cardWake.getAndSet(false)) continue
+                // The long poll holds the camera's one worker: it is only ever
+                // open here, after the card's work, and a tap in the app cuts
+                // it before anything else is asked of the camera.
                 waitingClient = client
                 try {
                     client.waitEvent(status.queueHead)
                 } catch (e: IOException) {
                     // Cut short by "Sync now" or a change in the app: not a connection problem.
                     if (manualSyncs.get() <= manualAnswered && !cardWake.getAndSet(false)) throw e
+                    // The camera drops the closed long poll before it takes the next request.
+                    sleepWithSignal(LONG_POLL_CUT_PAUSE_MS)
                 } finally {
                     waitingClient = null
                 }
@@ -1066,8 +1072,11 @@ class WifiSyncForegroundService : Service() {
                     continue
                 }
                 val msg = t.message ?: t.javaClass.simpleName
+                // A camera that answered late or busy may still be on that
+                // request: leave it its time, never pile up retries.
+                val waitMs = retryWaitMs(t, backoffMs)
                 updateState {
-                    connectionState = "Waiting ($backoffMs ms)"
+                    connectionState = "Waiting ($waitMs ms)"
                     lastError = msg
                     activeFile = ""
                     progress = 0.0
@@ -1084,13 +1093,20 @@ class WifiSyncForegroundService : Service() {
                 val reason = retryReason(msg)
                 if (reason != lastRetryLogged) {
                     lastRetryLogged = reason
-                    log("Retry in ${backoffMs}ms: $msg")
+                    log("Retry in ${waitMs}ms: $msg")
                 }
                 if (absence.missing()) {
                     giveUp(gen)
                     return
                 }
-                sleepWithSignal(backoffMs)
+                val leaveCameraUntil = System.nanoTime() + (waitMs - backoffMs).coerceAtLeast(0L) * 1_000_000L
+                sleepWithSignal(waitMs)
+                // Woken early (a tap in the app): the camera's own time still holds.
+                while (isCurrentRun(gen)) {
+                    val left = (leaveCameraUntil - System.nanoTime()) / 1_000_000L
+                    if (left <= 0L) break
+                    sleepWithSignal(left)
+                }
                 backoffMs = minOf(backoffMs * 2L, 10_000L)
             }
         }
@@ -1927,6 +1943,28 @@ class WifiSyncForegroundService : Service() {
 
         /** A retry message without its numbers: one log line per reason, not per try. */
         internal fun retryReason(message: String) = message.replace(Regex("\\d+"), "#")
+
+        /**
+         * The wait before the next try after [t]: the loop's [backoffMs], but
+         * at least long enough for a camera that answered late, or busy, to
+         * be done with the request it was on. It has one worker and a listen
+         * backlog of 2, and lists a catalog page for up to 6 s: a read that
+         * timed out waits [LATE_ANSWER_WAIT_MS], a 503 [BUSY_WAIT_MS].
+         */
+        internal fun retryWaitMs(t: Throwable, backoffMs: Long): Long = maxOf(
+            backoffMs,
+            when {
+                t is SocketTimeoutException -> LATE_ANSWER_WAIT_MS
+                t is CameraHttpException && t.httpCode == 503 -> BUSY_WAIT_MS
+                else -> 0L
+            }
+        )
+
+        internal const val LATE_ANSWER_WAIT_MS = 8_000L
+        internal const val BUSY_WAIT_MS = 3_000L
+
+        /** After cutting the long poll short, before the next request. */
+        private const val LONG_POLL_CUT_PAUSE_MS = 300L
 
         /**
          * Longest a stop waits for the file in flight before it lets go of the
