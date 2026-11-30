@@ -3,7 +3,8 @@
   python3 -m tools.research.a6700_fbdump convert <raw> --format rgba4444 \
       --width 640 --height 480 --stride 640 --out frame.png
   python3 -m tools.research.a6700_fbdump capture <rundir>/hmp.sock --out-dir DIR \
-      --preset a6700-ui-osd:0x12340000 --uart-log <rundir>/uart0.log
+      --preset a6700-ui-osd:0x12340000 --uart-log <rundir>/uart0.log \
+      [--qemu-cwd <dir the QEMU process was started in>]
   python3 -m tools.research.a6700_fbdump list-presets
 
 Implements display-output-path.md section 4 "Stage 0: no QEMU change": turn the
@@ -52,6 +53,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import socket
 import struct
 import sys
@@ -362,13 +364,26 @@ class HmpClient:
 
 
 def pmemsave_command(pa: int, size: int, raw_path: Path) -> str:
-    """``pmemsave`` HMP command for one framebuffer window (low DRAM alias)."""
+    """``pmemsave`` HMP command for one framebuffer window (low DRAM alias).
+
+    ``raw_path`` is the file name as QEMU must see it: QEMU resolves it against
+    its own working directory, so it must be a bare name.  HMP parses the size
+    argument as a C expression, so a ``/`` in the file argument is read as
+    division (E9271 section 6); such paths are refused here.
+    """
     if pa < 0 or size <= 0:
         raise ValueError(f"bad pmemsave window pa={pa:#x} size={size}")
     if " " in str(raw_path):
         raise ValueError(f"HMP splits on whitespace; path must not contain "
                          f"spaces: {raw_path}")
+    if "/" in str(raw_path):
+        raise ValueError(f"HMP reads a '/' in the pmemsave file argument as "
+                         f"division; pass a bare file name, not {raw_path}")
     return f"pmemsave {RAM_BASE + pa:#x} {size} {raw_path.as_posix()}"
+
+
+# Region names become file names (<name>.raw) and HMP file arguments.
+REGION_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
 
 
 # --------------------------------------------------------------------------- #
@@ -551,14 +566,29 @@ def describe(result: ConvertResult, name: str, fmt: str, width: int,
 
 
 def capture(client: HmpClient, regions: list[Region], out_dir: Path,
-            guest_time: float | None) -> list[ConvertResult]:
+            guest_time: float | None,
+            qemu_cwd: Path | None = None) -> list[ConvertResult]:
     """pmemsave every region over the connected monitor, then convert.
+
+    HMP resolves the pmemsave file name against the QEMU process's working
+    directory (``qemu_cwd``), which this client cannot change.  So the file name
+    sent is bare: when ``out_dir`` is ``qemu_cwd`` it is ``<name>.raw`` itself;
+    otherwise QEMU writes ``fbdump-stage-<name>.raw`` into ``qemu_cwd`` (a name
+    that must not already exist) and the verified file is moved to
+    ``out_dir/<name>.raw``.  The receipt records both locations.
 
     Only ``pmemsave`` is sent (see HmpClient.command); the guest keeps running
     and the dump may tear mid-frame, which is inherent to a live observer.
     """
     if not regions:
         raise ValueError("no regions to capture: pass --preset/--region/--pa")
+    if qemu_cwd is None:
+        raise ValueError("qemu_cwd is required: the directory the QEMU process "
+                         "runs in (HMP resolves relative file names there)")
+    out_dir = Path(out_dir).resolve()
+    qemu_cwd = Path(qemu_cwd).resolve()
+    if not qemu_cwd.is_dir():
+        raise ValueError(f"qemu_cwd {qemu_cwd} is not a directory")
     out_dir.mkdir(parents=True, exist_ok=True)
     results = []
     for r in regions:
@@ -568,16 +598,34 @@ def capture(client: HmpClient, regions: list[Region], out_dir: Path,
                 f"reference; refusing to pmemsave it from an a6700 QEMU")
         if r.pa is None:
             raise ValueError(f"region {r.name!r} has no PA")
+        if not REGION_NAME.match(r.name):
+            raise ValueError(f"region name {r.name!r} must match "
+                             f"{REGION_NAME.pattern} (it becomes a file name)")
         bpp = require_format(r.fmt)
         size = r.stride_px * bpp * r.height
-        raw_path = out_dir / f"{r.name}.raw"
-        cmd = pmemsave_command(r.pa, size, raw_path)
-        print(f"{r.name}: {cmd}")
-        client.command(cmd)
-        if not raw_path.exists():
+        final_raw = out_dir / f"{r.name}.raw"
+        if final_raw.parent == qemu_cwd:
+            hmp_name, staged = final_raw.name, False
+        else:
+            hmp_name, staged = f"fbdump-stage-{r.name}.raw", True
+        qemu_file = qemu_cwd / hmp_name
+        if qemu_file.exists():
             raise RuntimeError(
-                f"{r.name}: pmemsave produced no file (transcript tail: "
+                f"{r.name}: {qemu_file} already exists; refusing to let "
+                f"pmemsave overwrite it")
+        cmd = pmemsave_command(r.pa, size, Path(hmp_name))
+        print(f"{r.name}: {cmd}"
+              + (f"  (QEMU cwd {qemu_cwd}; moved to {final_raw})" if staged
+                 else ""))
+        client.command(cmd)
+        if not qemu_file.exists():
+            raise RuntimeError(
+                f"{r.name}: pmemsave produced no file at {qemu_file} (is "
+                f"--qemu-cwd the directory QEMU runs in?; transcript tail: "
                 f"{client.transcript[-1][-200:]!r})")
+        if staged:
+            shutil.move(str(qemu_file), str(final_raw))
+        raw_path = final_raw
         raw = raw_path.read_bytes()
         if len(raw) != size:
             raise RuntimeError(
@@ -592,6 +640,9 @@ def capture(client: HmpClient, regions: list[Region], out_dir: Path,
                 "pa": f"0x{r.pa:x}",
                 "ram_base": f"0x{RAM_BASE:x}",
                 "pmemsave_command": cmd,
+                "hmp_file": hmp_name,
+                "qemu_cwd": str(qemu_cwd),
+                "staged_from": str(qemu_file) if staged else None,
                 "source": r.source,
                 "labels": list(r.labels),
                 "guest_time_s": guest_time,
@@ -700,15 +751,20 @@ def cmd_capture(args: argparse.Namespace) -> int:
         args.assume_guest_past_6s)
     out_dir = Path(args.out_dir)
     if " " in str(out_dir):
-        raise SystemExit("refusing: out-dir path contains a space (HMP "
-                         "pmemsave splits on whitespace)")
+        raise SystemExit("refusing: out-dir path contains a space (kept as a "
+                         "conservative rule; the HMP name is staged, see "
+                         "--qemu-cwd)")
+    qemu_cwd = Path(args.qemu_cwd) if args.qemu_cwd else Path.cwd()
+    if not qemu_cwd.is_dir():
+        raise SystemExit(f"--qemu-cwd {qemu_cwd} is not a directory")
     sock_path = Path(args.hmp_socket)
     if not sock_path.exists():
         raise SystemExit(f"no HMP socket at {sock_path} (a6700_run creates "
                          f"rundir/hmp.sock only for snapshot runs)")
     client = HmpClient.connect(sock_path, timeout=args.timeout)
     try:
-        results = capture(client, regions, out_dir, guest_time)
+        results = capture(client, regions, out_dir, guest_time,
+                          qemu_cwd=qemu_cwd)
     finally:
         client.close()
     print(f"captured {len(results)} region(s) into {out_dir}; "
@@ -763,6 +819,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--assume-guest-past-6s", action="store_true",
                    help="skip the guest-time guard; only with an independent "
                         "verification that the boot is past 6 s")
+    p.add_argument("--qemu-cwd",
+                   help="directory the QEMU process was started in (HMP "
+                        "resolves pmemsave file names there); default: the "
+                        "current directory. Files are staged there when "
+                        "--out-dir differs from it.")
     p.add_argument("--timeout", type=float, default=30.0)
     _add_geometry_args(p)
     p.set_defaults(fn=cmd_capture)
