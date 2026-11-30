@@ -39,10 +39,13 @@ Labels: [C] confirmed by disassembly of the 4.04 files, an emulation receipt or 
   compiled from the changed sources are byte-identical to the unchanged sources (clang, same flags).
 - [C] **Built and checked without ARM binutils.** Host clang plus a local single-object linker
   (flat images for shim and core, static executable for the guard with a local freestanding libc
-  subset); `package.py --target ilce_7m3` records 23 shim relocations. No VFP/NEON instruction in
-  any binary (the first core build had NEON struct copies; the camera's Cortex-A5 is VFPv3-D16
-  without NEON: the kernel requires `HWCAP_VFPv3D16` (E0656) and the run140 guest reports `vfp edsp vfpv3
-  vfpv3d16 tls`, so `-mfloat-abi=soft` is required). Unicorn: the guard passes 15/15 checks
+  subset); `package.py --target ilce_7m3` records 23 shim relocations. NEON must not reach the
+  camera: its Cortex-A5 is VFPv3-D16 without NEON (the kernel requires `HWCAP_VFPv3D16`, E0656, and the
+  run140 guest reports `vfp edsp vfpv3 vfpv3d16 tls`), and the first clang core build had NEON struct
+  copies. The tested clang binaries are built with `-mfloat-abi=soft -mfpu=none` and contain no VFP or
+  NEON instruction; the reference build (`build_wsl.sh --target ilce_7m3`, gcc) keeps the repository's
+  `-mfloat-abi=softfp`, adds `-mfpu=vfpv3-d16` (VFP allowed, NEON impossible) and fails on any NEON
+  instruction. Unicorn: the guard passes 15/15 checks
   against a model `im.elf` mapping the real 4.04 libraries at other bases; shim + core pass 35/35
   checks executing the real patched 4.04 hook sites.
 - [C] **QEMU, cold boots on one overlay.** The worker reads the pinned `MLV2.TAR`, `guard check`
@@ -178,7 +181,7 @@ together about two minutes after the wizard while QEMU kept running until its ow
 showed no fault. From run142 on the helpers run in their own session (`setsid`), and it did not recur.
 
 No exception-monitor dump or kernel oops in runs 130–138. With the companion installed, runs 131–137 are seven consecutive cold boots of one overlay; the UI and live view work in each. Screenshots and console logs stay outside
-the repository (run receipts, `~/a7m3-runs`).
+the repository, in the owner's local run directory; they are not published.
 
 ## 5. Assumptions and limits
 
