@@ -864,6 +864,7 @@ records = [
   "E6024",
   "E6025",
   "E6026",
+  "E6027",
   "E0804",
   "E0802",
   "E4020",
@@ -6328,6 +6329,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "FullDmmCowHarness + S4HarnessV17 link the 10-input runtime (vmlinux.bin kemco.txt memrsv= + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko dmm_module_InitModule /setting/DmmConfig.bin + av-cam.bin DMM client init 0x63be06d4 + 10 distinct live DMM unit handles 0x403..0x40c + hwtimer_read_clock_cpu) with pre-write 4-KiB Copy-On-Write page rollback, unconditional tail-call B/B.W and CMP-bounded TBB/TBH switch CFG decoding, ARM ELF TLS DTV ([TPIDRURO] -> dtv -> tls_block) for ___tls_get_addr (0x63ab9eb4), whole-image .rodata/.data/BL entry witnesses, and caller stack-argument ([sp_init..+0x38]) + int16_t saturation probing, upgrading 131 forward- and reverse-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-12.jsonl (decompiled: 14,930 -> 14,799, spec_ready: 40,259 -> 40,390, 7,401 SPEC_READY instructions up to 446 insns at 0x63b6069c, 415 conditional branches up to 18 branches at 0x63bb015c, stub_hits == [])."
 evidence = ["E6026", "E6025", "E6019", "E3002"]
+
+[[claim]]
+id = "C6027"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "FullDmmSubsysCowHarnessV18 boots 8 firmware subsystem singletons (0x6388eb70, 0x639220a0, 0x638b24a4, 0x638b6140, 0x638edf6c, ScalarInfra 0x63a81cb4, SSM 0x63a7d558, AudioIp 0x639e8480), constructs VT_PER_SLOT (0x20320100) cycling 30 genuine av-cam.bin .text `ldr r0, [r0, #4*k]; bx lr` getters so multiple virtual calls on the same object return independent concolic field values, expands p0..p3 to 64-KiB non-overlapping [-16 KiB..+48 KiB) extents, registers dynamic UIPC sync/async peer callbacks, and toggles backup.ko dual-state (live Data_init vs pre-Data_init COW snapshot), upgrading 38 forward- and reverse-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-13.jsonl (decompiled: 14,799 -> 14,761, spec_ready: 40,390 -> 40,428, 2,433 SPEC_READY instructions up to 269 insns at 0x63aee26c, 182 conditional branches up to 16 branches at 0x63bea654, stub_hits == [])."
+evidence = ["E6027", "E6026", "E7045", "E3002"]
 
 [[claim]]
 id = "C7945"
