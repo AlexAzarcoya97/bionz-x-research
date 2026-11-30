@@ -1510,7 +1510,8 @@
         "C23",
         "C24",
         "C495",
-        "C8100"
+        "C8100",
+        "C8101"
       ],
       "inactive_claims": []
     },
@@ -24033,6 +24034,13 @@
     ],
     "E4004": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8101",
+        "file": "4004-avcam-s2b-noncyc-tables-and-setter-bank-replay.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4004",
@@ -26015,6 +26023,22 @@
         "kind": "claim",
         "id": "C8100",
         "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8101",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8101": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8101",
+        "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
         "status": "verified-offline"
       }
     ],
@@ -32560,6 +32584,9 @@
       "qemu-a6400"
     ],
     "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md": [
+      "imaging-pipeline"
+    ],
+    "8101-dfeout-drive-mode-header-lookup-and-script-players.md": [
       "imaging-pipeline"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

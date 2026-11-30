@@ -1,7 +1,7 @@
 """Tests for the dfeout object-base origins (tools/research/dfeout_objbase.py).
 
 The synthetic cases run without firmware (CI). The last class needs the local
-ILCE-6400 2.00 av-cam.bin and pins the E8100 counts.
+ILCE-6400 2.00 av-cam.bin and pins the E8100/E8101 counts.
 """
 from __future__ import annotations
 
@@ -29,29 +29,46 @@ def _put(img: bytearray, off: int, *words: int) -> None:
 
 
 class TestScriptSites(unittest.TestCase):
-    def test_only_referenced_scripts_on_owned_pages_become_sites(self) -> None:
+    def test_only_scripts_in_declared_header_slots_become_sites(self) -> None:
         img = _image()
-        # 0x100: script on the Mwrap page (owned) + one pair off the target pages.
-        _put(img, 0x100, 0xFC0A7010, 7, 0xFC0AD0D0, 0, 0xFC0A7014, 3, 0)
-        # 0x140: identical script nothing points at -> ignored.
-        _put(img, 0x140, 0xFC0A7018, 9, 0)
-        # 0x160: referenced script on the DrvSGC page (not owned) -> lead only.
-        _put(img, 0x160, 0xFC0A1208, 1, 0xFC0A1220, 2, 0)
-        # 0x180: unterminated run (runs into a non-device word) -> ignored.
-        _put(img, 0x180, 0xFC0A701C, 1, 0x12345678)
-        _put(img, 0x300, BASE + 0x100, BASE + 0x160, BASE + 0x180)
-        sites, used, pairs, leads = ob.script_sites(bytes(img), BASE)
-        self.assertEqual((used, pairs), (1, 2))
-        self.assertEqual(leads, {"0xfc0a1000": 1})
+        # 0x100: script in header slot +0x08 (one pair off the target pages).
+        _put(img, 0x100, 0xFC0A1304, 7, 0xFC0AD0D0, 0, 0xFC0A1308, 3, 0)
+        # 0x140: referenced script in an undeclared slot (+0x00) -> lead only.
+        _put(img, 0x140, 0xFC0A1208, 1, 0)
+        # 0x160: script nothing points at -> ignored entirely.
+        _put(img, 0x160, 0xFC0A1210, 9, 0)
+        # 0x180: unterminated run -> ignored.
+        _put(img, 0x180, 0xFC0A7018, 1, 0x12345678)
+        header = 0x300
+        _put(img, header + 0x00, BASE + 0x140)
+        _put(img, header + 0x08, BASE + 0x100)
+        _put(img, 0x380, BASE + 0x180)
+        slots = (ob.HeaderSlot(0x08, 0, "synthetic", ()),)
+        sites, stats = ob.script_sites(bytes(img), BASE, [BASE + header], slots)
+        self.assertEqual((stats.scripts, stats.script_pairs_on_target), (1, 2))
+        self.assertEqual(stats.script_slots, {"+0x08": 1})
+        self.assertEqual(stats.script_leads, {"0xfc0a1000": 1})
         self.assertEqual([(s.function_va, s.site_va, s.address, s.kind, s.width, s.value) for s in sites], [
-            (ob.SCRIPT_PLAYER, BASE + 0x100, 0xFC0A7010, "write", 4, 7),
-            (ob.SCRIPT_PLAYER, BASE + 0x110, 0xFC0A7014, "write", 4, 3),
+            (ob.SCRIPT_PLAYER, BASE + 0x100, 0xFC0A1304, "write", 4, 7),
+            (ob.SCRIPT_PLAYER, BASE + 0x110, 0xFC0A1308, "write", 4, 3),
         ])
 
-    def test_classes_own_only_target_pages(self) -> None:
-        for cls in ob.CLASSES:
-            for page in cls.pages:
-                self.assertIn(page, domains.PAGE_BY_ADDR, cls.name)
+    def test_header_lookup_replay(self) -> None:
+        img = _image()
+        # 0x00: cmp r1,#1 ; ite eq ; ldreq r0,[pc,#4] ; ldrne r0,[pc,#8] ; bx lr ; nop
+        #       .word header_a ; .word header_b      (both 4-aligned literal slots)
+        struct.pack_into("<6H", img, 0x00, 0x2901, 0xBF0C, 0x4801, 0x4802, 0x4770, 0xBF00)
+        _put(img, 0x0C, BASE + 0x200, BASE + 0x280)
+        headers, failed = ob.header_records(bytes(img), BASE, BASE, range(4))
+        self.assertEqual(failed, [])
+        self.assertEqual(headers, [BASE + 0x200, BASE + 0x280])
+        # A "lookup" that reads device memory is rejected for every ID.
+        img2 = _image()
+        # ldr r1,[pc,#4] ; ldr r0,[r1] ; bx lr ; nop ; .word 0xFC0A0000
+        struct.pack_into("<4H", img2, 0x00, 0x4901, 0x6808, 0x4770, 0xBF00)
+        _put(img2, 0x08, 0xFC0A0000)
+        headers, failed = ob.header_records(bytes(img2), BASE, BASE, range(3))
+        self.assertEqual((headers, failed), ([], [0, 1, 2]))
 
 
 class TestReplaySites(unittest.TestCase):
@@ -65,7 +82,7 @@ class TestReplaySites(unittest.TestCase):
         struct.pack_into("<8H", img, 0x10, 0x6840, 0x2101, 0x6101, 0x6942, 0x6981, 0x3101, 0x6181, 0x4770)
         _put(img, 0x40, BASE + 0x10 | 1)  # vtable slot 0
         cls = ob.ObjectClass(name="synthetic", ctor=BASE, vtable=BASE + 0x40, instances=((0,),),
-                             calls=(ob.MethodCall(slot=0),), pages=(0xFC0A7000,))
+                             calls=(ob.MethodCall(slot=0),))
         return bytes(img), cls
 
     def test_replay_records_method_sites_and_only_fill_independent_values(self) -> None:
@@ -99,12 +116,15 @@ class TestA6400ObjectBaseCounts(unittest.TestCase):
         for a in regs:
             d = domains.domain_for_address(a)
             by_domain[d] = by_domain.get(d, 0) + 1
-        self.assertEqual(by_domain, {"O2B": 50, "O1A": 2})
+        self.assertEqual(by_domain, {"O1B": 144, "O2B": 50, "O1A": 2})
         self.assertIn(0xFC0A0200, regs)
         self.assertIn(0xFC0A0204, regs)
         self.assertEqual(len({s.function_va for s in self.replay + self.scripts}), 13)
-        self.assertEqual((self.stats.scripts, len(self.scripts)), (12, 252))
-        self.assertEqual(self.stats.script_leads, {"0xfc099000": 3, "0xfc0a1000": 48})
+        self.assertEqual(len(self.stats.headers), 13)
+        self.assertEqual(self.stats.lookup_failed_ids, [])
+        self.assertEqual(self.stats.script_slots, {"+0x08": 12, "+0x0c": 1, "+0x18": 6, "+0x38": 12})
+        self.assertEqual((self.stats.scripts, len(self.scripts)), (31, 1536))
+        self.assertEqual(self.stats.script_leads, {"0xfc099000": 3, "0xfc0a1000": 30})
 
     def test_only_the_unbounded_outsgc_stop_poll_is_incomplete(self) -> None:
         self.assertEqual(self.stats.incomplete_calls, [
