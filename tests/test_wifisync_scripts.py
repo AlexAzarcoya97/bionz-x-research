@@ -186,6 +186,20 @@ rmmod() {{ echo "rmmod $*" >> "$T/calls"; }}
         self.assertNotIn("|| sleep 1; i=$((i+1))", text)
 
 
+    def test_stop_user_pauses_once_for_both(self) -> None:
+        # At OFF this runs on the camera's menu thread: one pause, not one
+        # per daemon.
+        self.proc(200, "wpa_supplicant")
+        self.proc(201, "dhcpd")
+        d = self.root / "dir"
+        (d / "owned").write_text("", encoding="utf-8")
+        (d / "wpa.pid").write_text("200\n", encoding="utf-8")
+        (d / "dhcpd.pid").write_text("201\n", encoding="utf-8")
+        calls = self.run_ap("down", modules="")
+        self.assertEqual([c for c in calls if c.startswith("sleep")], ["sleep 1"])
+        self.assertEqual(sorted(c for c in calls if c.startswith("kill")),
+                         ["kill -9 200", "kill -9 201", "kill 200", "kill 201"])
+
     def run_up(self, wpa_starts: bool) -> tuple[int, list[str]]:
         cfg = self.root / "dir" / "wifisync.cfg"
         cfg.write_text("ssid=T\npsk=testtest1\nchannel=36\nwidth=80\n", encoding="utf-8")
