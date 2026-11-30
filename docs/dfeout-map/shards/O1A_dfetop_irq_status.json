@@ -496,6 +496,36 @@
       "constant_values": [],
       "state": "UNMAPPED",
       "evidence": []
+    },
+    {
+      "address": "0xfc0a0200",
+      "offset": "0x200",
+      "reads": 0,
+      "writes": 4,
+      "functions": 2,
+      "constant_values": [
+        "0x00000010",
+        "0x00000020"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
+    },
+    {
+      "address": "0xfc0a0204",
+      "offset": "0x204",
+      "reads": 0,
+      "writes": 2,
+      "functions": 1,
+      "constant_values": [
+        "0x00000010",
+        "0x00000020"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8100"
+      ]
     }
   ],
   "functions": [
