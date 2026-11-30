@@ -38,7 +38,7 @@ class TrackedLinkedV3LedgerTests(unittest.TestCase):
             return
         prior_paths = [
             p for p in sorted(MAP_DIR.glob("*functions*.jsonl"))
-            if p not in v3_paths and not p.name.startswith("linked-v5-") and not p.name.startswith("linked-v4-")
+            if p not in v3_paths and not p.name.startswith(("linked-v4-", "linked-v5-", "linked-v6-"))
         ]
         prior: list[dict] = []
         for p in prior_paths:

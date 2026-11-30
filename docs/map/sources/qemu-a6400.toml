@@ -321,6 +321,7 @@ records = [
   "E7035",
   "E7036",
   "E7037",
+  "E7038",
   "E1888",
   "E1889",
   "E1890",
@@ -5933,3 +5934,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three-state osal_uipc.ko linked Unicorn tag engine (tools/research/avcam_s9r_tag_v2_specs.py, docs/avcam-map/s9r-tag-contracts-v2.jsonl: pre-k_uipc_init, initialized-unregistered, and dynamically registered queues/signaled semaphores with full multi-word _find_first_zero_bit_le + .data descriptor/command-table walker resolution, stub_hits == []) promotes 15 Shard 9R tags: 2 LOCATED -> SPEC_READY (PRC across 30 consumers, ms), 1 LOCATED -> DECOMPILED (BR), and 12 DECOMPILED -> SPEC_READY (ENC, MAGIC, MINNA, NO_TRANS, SetDfmAVIO, TIMING240p, ZNR, app, get_sa_info, tgt, vd, volume)."
 evidence = ["E7037", "E7036", "E7033"]
+
+[[claim]]
+id = "C7938"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v6 (tools/research/avcam_linked_v6_specs.py: 4-phase genuine osal_uipc.ko replay across pre-init, initialized-unregistered, and dynamically registered ret0/ret1 peer callbacks + 4,096-insn wide CFG, indirect-switch, and prologue-CFG decode, stub_hits == []) promotes 3 UNMAPPED -> SPEC_READY (linked-v6-functions-1.jsonl), upgrades 153 DECOMPILED -> SPEC_READY (linked-v6-upgrades-1.jsonl), and promotes 268 UNMAPPED -> DECOMPILED (linked-v6-decompiled-functions-1.jsonl) with 0 verification diffs across 424 Shard 9R rows."
+evidence = ["E7038", "E7037", "E2850"]

@@ -3158,7 +3158,8 @@
         "C6011",
         "C7935",
         "C7936",
-        "C7937"
+        "C7937",
+        "C7938"
       ],
       "inactive_claims": [
         "R06",
@@ -23024,6 +23025,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2850": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7938",
+        "file": "2850-avcam-1c-paired-static-accessors.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -24432,6 +24442,22 @@
         "kind": "claim",
         "id": "C7937",
         "file": "7037-avcam-s9r-3state-osal-tag-contracts-v2.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7938",
+        "file": "7037-avcam-s9r-3state-osal-tag-contracts-v2.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7038": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7938",
+        "file": "7038-avcam-linked-scale-engine-v6-3state-osal.md",
         "status": "verified-offline"
       }
     ],
@@ -30755,6 +30781,9 @@
       "qemu-a6400"
     ],
     "7037-avcam-s9r-3state-osal-tag-contracts-v2.md": [
+      "qemu-a6400"
+    ],
+    "7038-avcam-linked-scale-engine-v6-3state-osal.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
