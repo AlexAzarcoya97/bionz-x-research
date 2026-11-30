@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import contextlib
 import io
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from src.a6400 import usb_debug_ring
 from tools import camera_debugger as cd
@@ -409,6 +411,49 @@ class MainErrorsTest(unittest.TestCase):
         self.assertIn("cannot write", err.getvalue())
         self.assertNotIn("No camera found", err.getvalue())
         self.assertNotIn("could not talk to the camera", err.getvalue())
+
+
+class PmcaOptionTest(unittest.TestCase):
+    """--pmca names the checkout to use. A folder that is not one must stop the run:
+    falling back to another copy would run code the user did not choose, under sudo."""
+
+    def test_find_pmca_rejects_an_explicit_folder_that_is_not_a_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            photo = Path(tmp) / "photo"
+            pm = photo / "ref" / "sony-pmca-re" / "pmca" / "usb"
+            pm.mkdir(parents=True)
+            (pm / "sony.py").write_text("")
+            wrong = Path(tmp) / "typo"
+            wrong.mkdir()
+            with self.assertRaises(wd.PmcaNotFound):
+                wd.find_pmca(photo / "repo", explicit=wrong)
+
+    def test_main_stops_before_the_camera_on_a_wrong_pmca(self):
+        def never(*a, **k):
+            raise AssertionError("connect called")
+        err = io.StringIO()
+        before = list(sys.path)
+        with contextlib.redirect_stderr(err), tempfile.TemporaryDirectory() as tmp:
+            code = wd.main(["collect", "--out", str(Path(tmp) / "d"), "--pmca", str(Path(tmp) / "nope")],
+                           connect=never)
+        self.assertEqual(code, 2)
+        self.assertIn("--pmca", err.getvalue())
+        self.assertIn("nope", err.getvalue())
+        self.assertEqual(sys.path, before)
+
+    def test_an_injected_connect_does_not_put_a_checkout_on_sys_path(self):
+        """Tests (and other callers with their own transport) must not get whatever
+        ref/sony-pmca-re sits above the repository added to the import path."""
+        @contextlib.contextmanager
+        def fake(*a, **k):
+            yield good_debugger()
+        before = list(sys.path)
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(wd, "find_pmca", return_value=Path(tmp) / "some-checkout") as finder, \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(wd.main(["collect", "--out", str(Path(tmp) / "d")], connect=fake), 0)
+        self.assertEqual(sys.path, before)
+        finder.assert_not_called()
 
 
 if __name__ == "__main__":

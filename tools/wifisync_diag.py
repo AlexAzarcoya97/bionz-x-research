@@ -38,17 +38,32 @@ if str(ROOT) not in sys.path:
 from tools import camera_debugger as cd  # noqa: E402
 
 
+class PmcaNotFound(ValueError):
+    """The folder given with --pmca is not a PMCA checkout."""
+
+
+def _is_pmca(path):
+    return (path / "pmca" / "usb" / "sony.py").is_file()
+
+
 def find_pmca(root=ROOT, explicit=None):
     """Return the PMCA checkout dir (``ref/sony-pmca-re``), computed from the file location.
 
     Walks up from ``root`` so it also works from a git worktree nested anywhere under the
     photo/ folder. Never reads an environment variable (``sudo`` clears them).
+
+    ``explicit`` is used as given or refused (PmcaNotFound): a wrong --pmca never falls
+    back to another copy, because that copy would then be imported, often under sudo.
     """
-    candidates = [Path(explicit)] if explicit else []
+    if explicit:
+        if not _is_pmca(Path(explicit)):
+            raise PmcaNotFound(f"--pmca {explicit}: not a PMCA checkout (pmca/usb/sony.py is missing)")
+        return Path(explicit)
+    candidates = []
     for base in (root, *root.parents):
         candidates += [base / "ref" / "sony-pmca-re", base / "photo" / "ref" / "sony-pmca-re"]
     for cand in candidates:
-        if (cand / "pmca" / "usb" / "sony.py").is_file():
+        if _is_pmca(cand):
             return cand
     return None
 
@@ -382,7 +397,14 @@ def main(argv=None, connect=None):
     except OSError as exc:
         print(f"wifisync_diag: cannot write to {args.out}: {exc}", file=sys.stderr)
         return 2
-    ensure_pmca(explicit=getattr(args, "pmca", None))
+    # Our own PMCA search only serves the real transport: a caller that brings its own
+    # connect (the tests) gets nothing added to sys.path, unless it names a folder.
+    if connect is cd.connect or args.pmca:
+        try:
+            ensure_pmca(explicit=args.pmca)
+        except PmcaNotFound as exc:
+            print(f"wifisync_diag: {exc}", file=sys.stderr)
+            return 2
     try:
         with connect(args.transport, host=args.host, port=args.port) as debugger:
             steps, _summary = collect(debugger, args.out, with_ring=args.with_ring)
