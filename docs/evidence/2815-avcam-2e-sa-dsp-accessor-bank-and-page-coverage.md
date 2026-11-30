@@ -139,14 +139,14 @@ The roles of the `0x635dd...` functions were not read (compare E2075 3.2).
 | `0xF35C0000` | 40 | the same | 1 |
 | `0xF35D0000` | 41 | the same | 2 |
 
-No candidate load was rejected as a mid-instruction artifact. The four words that no
-instruction loads are:
+No candidate load was rejected as a mid-instruction artifact. No instruction loads the
+following four word positions, which hold three distinct values:
 
 - `0xF34A0006` at `0x6376d7ac`
 - `0xF35C010C` at `0x63a132c8`
 - `0xF35D0118` at `0x63a10700` and `0x63a10728`
 
-All four were decoded in context. Each spans the end of one Thumb-2 instruction
+All four positions were decoded in context. Each spans the end of one Thumb-2 instruction
 (`add.w`, or `ldr.w r0, [r4, #0x118]`) and the start of a `bl`/`blx`. No Thumb or ARM
 PC-relative `ldr` within ±4 KiB loads them. They are instruction bytes, the false
 positive E1840 describes.
@@ -205,3 +205,11 @@ Results are recorded in the pull request.
 Read the bank's callers (`0x63a7a098`, `0x63a7a728`, `0x63a72b60`, `0x63a74fcc`,
 `0x63d807a4` and others) to name the SA DSP fields, and finish the other writers of
 pages `0xF3400000` and `0xF3402000`.
+
+## Red-team correction
+
+Wording note from the review of PR #662 (upheld): section 3.5 first called these "the
+four words that no instruction loads". They are four load-site positions holding three
+distinct values (`0xF35D0118` occurs at both `0x63a10700` and `0x63a10728`), as the
+table's per-page counts (1 + 0 + 0 + 1 + 2) already show. The wording of 3.5 is
+corrected. No count, grade or address changes.

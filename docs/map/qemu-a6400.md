@@ -1611,7 +1611,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2735](../evidence/2735-avcam-genlock-console-replay.md) | 2026-11-29 | GENLOCK debug-console handlers and their [GENLOCK][DBG] reports replayed to the OSAL boundary |  |  |
 | [E2736](../evidence/2736-avcam-spi-flag-message-and-astra-debug-switches.md) | 2026-11-29 | SPI flag and message functions and ASTRA debug switches |  |  |
 | [E2810](../evidence/2810-avcam-2e-audioip-9e64-span-and-page-coverage.md) | 2026-11-29 | `av-cam.bin` shard 2E: the AudioIp `0x639e9e64` span and a full literal scan of the AudioIp pages |  |  |
-| [E2815](../evidence/2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md) | 2026-11-29 | `av-cam.bin` shard 2E: the SA DSP accessor bank, read in full, and a literal scan of its five pages |  |  |
+| [E2815](../evidence/2815-avcam-2e-sa-dsp-accessor-bank-and-page-coverage.md) | 2026-11-29 | `av-cam.bin` shard 2E: the SA DSP accessor bank, read in full, and a literal scan of its five pages |  | Red-team correction / corrected. No count, grade or address changes. |
 | [E2830](../evidence/2830-avcam-2d-sfryc-record-builder.md) | 2026-11-29 | `av-cam.bin` shard 2D: the `SfrYc.cpp` record builder and its `stdYc2sfrYc_*` converters |  |  |
 | [E2840](../evidence/2840-avcam-1a-static-object-accessors.md) | 2026-11-30 | `av-cam.bin` shard 1A: 21 function-local static object accessors and the destructor registration path |  |  |
 | [E2845](../evidence/2845-avcam-1c-static-object-accessors.md) | 2026-11-30 | `av-cam.bin` shard 1C: 21 function-local static object accessors |  |  |
