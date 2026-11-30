@@ -1876,6 +1876,13 @@ text = "Linking av-cam.bin with vmlinux.bin (arch_phys_to_cache 0x6011f07c), osa
 evidence = ["E3004", "E2704", "E1911", "E0528", "E0529"]
 
 [[claim]]
+id = "C3006"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, the 135 [VEF]-tagged format strings (0x63efc43b..0x63efdd1a) were re-censused independently of the index string_ref rows: 178 LDR/LDR.W + ADD/ADD.W pc load sites in 92 functions, 131 strings referenced and 4 unreferenced orphans, every site passing the string as r0 to the no-op sink 0x63c26e94 (163 direct BL, 15 via b/b.w or shared tails). The families are the VefEffectCmdEffectCancel/Ready/SetEffect command objects, VefPathCmdSetPath/SetInputInfo, scroll/zoom, map/DATEREC effect handlers, RC/VFX callbacks and drivers, InfraMulticast, YC/SDS helpers, worker/task-priority tables, OSAL messaging, the downconvert clock selector and face/misc senders. One sweep-only cross-pair artifact at 0x636447ca was refuted. Shard item VEF is DECOMPILED, not replayed."
+evidence = ["E3006"]
+
+[[claim]]
 id = "C3005"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"

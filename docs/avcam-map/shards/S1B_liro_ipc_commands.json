@@ -1,3 +1,4 @@
+  [warn] unknown key_field in items.commands: ['id', 'handler', 'checker', 'flag', 'state', 'notes', 'auto']
 {
   "schema_version": 1,
   "domain": "1B",
@@ -85,7 +86,7 @@
         "checker": "0x63dc41d1",
         "flag": 1,
         "state": "SPEC_READY",
-        "notes": "Face detection mode: no-op original checker; exhaustive selector branching for 0\u2013255 verifies nine ordered writes. Mode 5 clears the common detection enables and sets the two alternate bytes. Message +9 is copied and +10 becomes bool(value==1). Original log or completion boundary verified. (E0781)",
+        "notes": "Face detection mode: no-op original checker; exhaustive selector branching for 0–255 verifies nine ordered writes. Mode 5 clears the common detection enables and sets the two alternate bytes. Message +9 is copied and +10 becomes bool(value==1). Original log or completion boundary verified. (E0781)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -501,7 +502,7 @@
         "checker": "0x63bd736d",
         "flag": 0,
         "state": "SPEC_READY",
-        "notes": "SET_FOCUS_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FOCUS_DRIVE: u8@0x644080ec=u8le(payload+0x8), u32@0x644080f8=1, u8@0x644080ed=old8 \u00b1 1 mod 256 (subtract for payload[9]=1, add for =2, otherwise leave unchanged). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
+        "notes": "SET_FOCUS_DRIVE: 1 original checker fields. Original direct policy publishes the independently verified settings writes and completion state. The replay stops before any common logger implementation or downstream processing. (E1777) Earlier handler evidence: SET_FOCUS_DRIVE: u8@0x644080ec=u8le(payload+0x8), u32@0x644080f8=1, u8@0x644080ed=old8 ± 1 mod 256 (subtract for payload[9]=1, add for =2, otherwise leave unchanged). Original log-clear path returns r0=1. Log-enabled replay stops at 0x6393ff0c. Checker and downstream state consumers remain open. (E0767)",
         "auto": {
           "candidate": "9R",
           "handler_domain": null,
@@ -3774,7 +3775,7 @@
         "tag": "VEF",
         "strings": 135,
         "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag [VEF] covers 135 visual-effect/path subsystem strings at 0x63ee4f32..0x63ee6811: whole-image Thumb-2 PIC scan resolves 131/135 strings across 105 functions (198 PIC sites), while 0x63ee51f2, 0x63ee5217, 0x63ee5710, and 0x63ee5aa7 have zero PIC or 32-bit pointer references in av-cam.bin. E3006 6-binary linked Unicorn replay (0 unlinked stubs) executes VEF::CmdFactory::Initialize (0x63742230) and VEF::SubsystemMain::Initialize (0x63746070), initializing VEF::SubsystemFactory (0x640baf50), VEF context (0x640b9980), and VEF::WaitQueue (0x641d4418), and replays 70+ VEF functions end-to-end (including 10 S1B VEF functions at 100% CFG+branch coverage 0x63732772..0x63749d4c and 20+ S1B VEF command/task methods). Remaining multi-stage effect/path sub-handlers keep the umbrella tag at DECOMPILED. (E1839, E3004, E3006)",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 at base 0x635c6000. 135 [VEF] format strings at 0x63efc43b..0x63efdd1a. Whole-code LDR/LDR.W Rd,[pc,#imm] + ADD/ADD.W Rd,pc census: 178 load sites in 92 functions; 131/135 strings referenced; 4 unreferenced orphans (0x63efc6fb, 0x63efc720, 0x63efcc19, 0x63efcfb0) with no pointer/data-word, ADR or MOVW/MOVT construction. Every one of the 178 sites passes the loaded string as r0 to the no-op sink 0x63c26e94 (163 direct BL; 15 via b/b.w or shared tails such as 0x6374e5c0, 0x6375961a, 0x63759b5c); the old 0x63c154f4 helper is not reached. Families: VefEffectCmdEffectCancel/Ready/SetEffect command objects 0x63749a18..0x6374add0; VefPathCmdSetPath/SetInputInfo 0x6374fc76..0x637507e4 and dispatcher 0x63754ff0; scroll/zoom state machines 0x637411b4..0x637418a8, 0x6375069c/0x63759d14/0x6375a1a0; map/DATEREC effect handlers 0x6374bd18, 0x6374c3d4/0x6374d720, 0x6374ec18, 0x63751e54, 0x6375634a; RC/VFX callbacks and drivers 0x63742b68..0x63744278, 0x63759058..0x637599dc; InfraMulticast 0x63758896..0x63758a64; YC/SDS helpers 0x6375374a..0x63759160; worker tables/task priority 0x637422a4..0x6374d438; OSAL messaging 0x6374b73c/0x63754b14/0x63754ef0; downconvert selector 0x6375406c; face/misc 0x637567c0. One sweep-only cross-pair artifact (0x636447ca) removed after red-team. DECOMPILED (bodies read), not SPEC_READY (no replay). (E3006)",
         "auto": {
           "domain": "1B"
         }
