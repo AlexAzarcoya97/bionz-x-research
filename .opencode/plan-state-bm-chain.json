@@ -268,6 +268,22 @@
       "next": "dispatch reliability (menu open/close before the shutter; hook-site read at shutter time); BM-2.2 flush-ordering probe on the now-stable guest",
       "review_status": "confirmed",
       "verdict_note": "confirm round ses_dd7635c4affeUvb5a1YPvXyQ4k: all five fixes verified; EOI 720,939 (end 720,941) confirms the numbers; t1 dispatch count corrected to 1"
+    },
+    {
+      "id": "E9247",
+      "title": "BM-2.2 flush-ordering probe on the clean guest",
+      "status": "DONE",
+      "depends_on": [
+        "E9246",
+        "merged nfc-rfdet-idle"
+      ],
+      "reviews": [],
+      "verdict": null,
+      "child_session": null,
+      "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9279-bm22-flush-ordering-probe-on-stable-guest.md",
+      "summary": "Flush-site watch (probes flush1 0x638FFBFC, flush2 0x639004F4, flush3 0x638FF564 via libtcg_trace.dylib) on the stable guest (nfc-rfdet-idle=1, QEMU 3c9bff6e...): five completed runs across stock+power-off (a1, a2), loader-only+power-off (b1, b2) and loader+FilmPost auto-on+capture+power-off (c1) all recorded ZERO flush hits and no 0x30001 traffic; no nfc fault occurred and the 120 s OFF windows completed, so the old unstable-guest caveat is removed. b2 (UTIMER2, 18.760073) and c1 (UTIMER1, 23.796761) faulted at the OFF instant - the known UTIMER class. Judgment: the flush does not execute in any reachable configuration here, so BM-2.2 is bounded as an environment boundary, not an instrumentation gap; no ordering is claimed. c2 did not complete. Receipts: artifacts/tests/qemu-cp39/.",
+      "review_status": "pending"
     }
   ],
   "archived_milestones": {

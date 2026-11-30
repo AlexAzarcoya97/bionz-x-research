@@ -2395,7 +2395,8 @@
         "C996",
         "C984",
         "C7936",
-        "C7937"
+        "C7937",
+        "C7938"
       ],
       "inactive_claims": []
     },
@@ -25850,6 +25851,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9279": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7938",
+        "file": "9279-bm22-flush-ordering-probe-on-stable-guest.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -31284,6 +31294,9 @@
       "qemu-a6400"
     ],
     "9278-qm4-nfc-rfdet-idle-confirmation-and-q78-overflow.md": [
+      "qemu-a6400"
+    ],
+    "9279-bm22-flush-ordering-probe-on-stable-guest.md": [
       "qemu-a6400"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
