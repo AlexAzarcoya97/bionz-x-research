@@ -348,9 +348,8 @@ up; echo "rc=$?" >> "$T/calls"
     def test_up_with_wpa_cli_asks_it_as_before(self) -> None:
         rc, calls = self.run_up(wpa_starts=True, wpa_cli="COMPLETED", operstate="dormant")
         self.assertEqual(rc, 0)
-        d = self.root / "dir"
         self.assertEqual([c for c in calls if c.startswith("wpa_cli")],
-                         [f"wpa_cli -p {d}/ctrl -i wlan0 status"])
+                         [f"wpa_cli -p {self.root}/dir/ctrl -i wlan0 status"])
         self.assertNotIn("usleep 200000", calls)
         log = self.ap_log()
         self.assertNotIn("ap_not_completed", log)
