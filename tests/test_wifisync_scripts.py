@@ -148,5 +148,19 @@ class WifiSyncAdapterLifecycleTest(unittest.TestCase):
         self.assertNotIn("ml_close(WS_STATE->listen_fd)", worker)
 
 
+
+class WifiSyncAdapterStackTest(unittest.TestCase):
+    def test_worker_stack_found_again(self) -> None:
+        # worker_stack is zeroed by the loader at every ON: the address must
+        # come back from the file, after the checks for a live worker.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        self.assertIn("WS_STATE->worker_stack = worker_stack_get();", text)
+        get = text[text.index("static uint32_t worker_stack_get(void) {"):]
+        get = get[:get.index("\n}\n")]
+        self.assertIn("maps_rw_covers(a, WS_STACK_SIZE)", get)
+        self.assertIn("(WS_STACK_COOKIE ^ a)", get)
+        on = text[text.index("void ws_on(int on)"):]
+        self.assertLess(on.index("worker_alive()"), on.index("worker_stack_get()"))
+
 if __name__ == "__main__":
     unittest.main()
