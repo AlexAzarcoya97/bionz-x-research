@@ -5966,6 +5966,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, S2A tags RECPin, seq_panoramaParallelStitch and RE were re-baselined with no state change (all remain DECOMPILED). RECPin: the sole tagged string 0x63f2fff4 is loaded by LDR 0x6393a900 + add r0,pc 0x6393a902 in function 0x6393a7ac, and the index has 0 string_ref rows for it, so the earlier zero-reference census was a false negative. seq_panoramaParallelStitch: all 12 strings at 12 LDR/LDR.W + add(,pc) sites in function 0x638cc738, all reaching log sink 0x638ca678 (shared tails 0x638cc7fe/0x638ccc84/0x638ccfae); every source-file load resolves to still_seq_panoramaStitch.cpp at 0x63f20b17. RE: 30 strings at 33 sites in 15 functions (VDF 2/2, VEF 30/27, SFR 1/1), all reaching the no-op discard stub 0x63c26e94, so no downstream log sink is reachable in-image; the old sink 0x63c154f4 is an interior instruction of 0x63c154c8. The two RE thunks 0x6374a368/0x6374fc74 are indexed 2 bytes late. The same whole-image census (calibrated on TRK = 582 sites/338 distinct strings) finds 0 sites for all 23 UNMAPPED tags, which stay UNMAPPED. No SPEC_READY claim: linked-VM binaries are absent."
 evidence = ["E4013", "E1841"]
+
+[[claim]]
 id = "C4014"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -5985,13 +5987,6 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v4 DECOMPILED ledgers (docs/avcam-map/linked-v4-decompiled-functions-1..4.jsonl) promote 6,809 disjoint shard-9R functions (0x635c8480..0x63dca648) from UNMAPPED to DECOMPILED with complete local CFG, stack-frame, register/field, and direct-callee decode plus 93,131 / 492,671 instructions executed across 9,416 clean 6-binary linked Unicorn runs (8,539 combined Linked v4 rows verified with 0 diffs)."
 evidence = ["E7035", "E7034"]
-
-[[claim]]
-id = "C3101"
-entities = ["qemu.avcam-map"]
-status = "verified-offline"
-text = "6-binary LinkedHarnessV3 plus .init_array-constructed SDF_CTX (0x641c3b08, 843-slot vtable 0x644f59d0, SDF::MsgAccessor 0x644f5780) and VEF::Subsystem (0x640b9988, VEF::SharedTable at 0x14200000 via 0x63c01d7c/0x63cb2760) eliminates all 55 remaining S1B UNMAPPED functions (unmapped: 55 -> 0), promoting 17 S1B functions to SPEC_READY (60 -> 77) and 52 UNMAPPED -> DECOMPILED (103 - 14 + 52 = 141, including SDF::TaskMain 0x636ce248 replayed into its dispatch loop)."
-evidence = ["E3101", "E3006:vef-abt", "E3004", "E3002", "E3001", "E7027"]
 
 [[claim]]
 id = "C3010"
@@ -6139,6 +6134,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Wide 8-KiB genuine-.text vtable/ops arenas (0x20320000..0x20326000 covering virtual and direct C ops-table callbacks up to +0x1ffc), pure writable pImpl/C-struct profiles (vp=None, poly_vt=0 avoiding TU-vtable .rodata write-protection collisions), .bss Thumb callback pointers, priority pairwise immediate sums (e.g. 0x409+0x7e=0x487), 2D multi-index grids, selective single-.bss zeroing, and schedule + guarded _find_first_zero_bit_le upgrades 89 cold-verified PR-#856-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-6.jsonl (decompiled: 17,347 -> 17,258, spec_ready: 35,223 -> 35,312, stub_hits == [])."
 evidence = ["E6017", "E6016", "E6015", "E7034"]
+
+[[claim]]
 id = "C7941"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
