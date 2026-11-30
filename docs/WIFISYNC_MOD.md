@@ -151,9 +151,9 @@ useful once the Phase 2.5 BLE wake exists; the phone currently has to retry, so
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 230/230 | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging | 249/249 (`8.2.5.7`) | `artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json` |
-| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, progress fields, `/preview`, cfg parsing, ack of a file still being written) | 135/135 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
+| Core assertions (x86-64) | 263/263 | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging | 282/282 (`8.2.5.7`) | `artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json` |
+| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, per-file ack, events, burst, OFF/ON, progress fields, `/preview`, cfg parsing, ack of a file still being written) | 147/147 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
 | Phase 0 contracts | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard tests | 8/8 | `tests/test_wifisync_scripts.py` |
 | Contract unittest | 6/6 | `tests/test_wifisync_contracts.py` |
