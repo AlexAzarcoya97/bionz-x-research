@@ -2366,7 +2366,8 @@
         "C18",
         "C23",
         "C26",
-        "C27"
+        "C27",
+        "C929"
       ],
       "inactive_claims": [
         "R02",
@@ -3161,7 +3162,14 @@
         "0xF292C160",
         "hdmi_tx_stop_executor",
         "hpd_exec_on_completed",
-        "entry_suspend"
+        "entry_suspend",
+        "0x300E",
+        "CamMain",
+        "CameraBackground",
+        "CaptureManager",
+        "WAIT 0x8201",
+        "0x64685BBA",
+        "EC_CaptureRaw_DSLRGP"
       ],
       "anchor": "qemu-a6400.md#qemu-a7m3-boot",
       "active_claims": [
@@ -3176,13 +3184,14 @@
         "C924",
         "C925",
         "C927",
-        "C928"
+        "C929"
       ],
       "inactive_claims": [
         "C916",
         "C918",
         "C921",
-        "C926"
+        "C926",
+        "C928"
       ]
     },
     "qemu.a6700-board": {
@@ -11412,6 +11421,13 @@
         "id": "C07",
         "file": "0544-qemu-a6400-mode-sequencer-waits-at-step-12.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C929",
+        "file": "0544-qemu-a6400-mode-sequencer-waits-at-step-12.md",
+        "status": "verified-offline"
       }
     ],
     "E0545": [
@@ -11478,6 +11494,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C07",
+        "file": "0550-qemu-a6400-path-selector-already-accepted-0x3003.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C929",
         "file": "0550-qemu-a6400-path-selector-already-accepted-0x3003.md",
         "status": "verified-offline"
       }
@@ -11547,6 +11570,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C07",
+        "file": "0557-qemu-a6400-hs-root-order-passes-step-12.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C929",
         "file": "0557-qemu-a6400-hs-root-order-passes-step-12.md",
         "status": "verified-offline"
       }
@@ -14006,6 +14036,13 @@
         "kind": "claim",
         "id": "C928",
         "file": "0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C929",
+        "file": "0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md",
         "status": "verified-offline"
       }
     ],
@@ -14015,6 +14052,22 @@
         "kind": "claim",
         "id": "C928",
         "file": "0799-ilce-7m3-avcam-suspend-ter-tsk-stall-and-power-lever-chain.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C929",
+        "file": "0799-ilce-7m3-avcam-suspend-ter-tsk-stall-and-power-lever-chain.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0800": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C929",
+        "file": "0800-ilce-7m3-cammain-0x300e-waits-module1-capturemanager-raw-capture.md",
         "status": "verified-offline"
       }
     ],
@@ -15681,6 +15734,13 @@
         "kind": "claim",
         "id": "C928",
         "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C929",
+        "file": "1907-avcam-work-dma-completion-and-suspend-contract.md",
         "status": "verified-offline"
       }
     ],
@@ -15817,6 +15877,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C928",
+        "file": "1916-avcam-task-semaphore-flag-service-contract.md",
+        "status": "retracted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C929",
         "file": "1916-avcam-task-semaphore-flag-service-contract.md",
         "status": "verified-offline"
       }
@@ -26792,6 +26859,9 @@
       "qemu-a6400"
     ],
     "0799-ilce-7m3-avcam-suspend-ter-tsk-stall-and-power-lever-chain.md": [
+      "qemu-a6400"
+    ],
+    "0800-ilce-7m3-cammain-0x300e-waits-module1-capturemanager-raw-capture.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

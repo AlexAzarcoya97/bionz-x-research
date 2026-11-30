@@ -197,6 +197,12 @@ dequeues the next request. [I] The step-`0x60` script of `0x300E` waits for some
 arrives in this machine. The handlers that test `(byte & 0xF0) == 0x60` are at `0x6392AE96`,
 `0x6392B224` and `0x6392FAAE`.
 
+- **Superseded by [E0800](0800-ilce-7m3-cammain-0x300e-waits-module1-capturemanager-raw-capture.md).**
+  `0x60` is the mode-sequencer script number, not a step, and the bit-`0x8000` word is a wait
+  step (module mask), not an end marker. Script `0x60` is parked at step 18 (`WAIT 0x8201`):
+  module 1 reports `0x011A` instead of `0x0104` until a CaptureManager RAW capture started at
+  power-off completes, and in QEMU that capture fails in the sensor readout.
+
 ## 5. Checks
 
 - Two independent dumps agree on the warm-path state: run74 (stacks, task records, hook word) and
@@ -219,6 +225,11 @@ arrives in this machine. The handlers that test `(byte & 0xF0) == 0x60` are at `
   before the cap or runs below it.
 
 ## 7. Next boundary
+
+Superseded by [E0800](0800-ilce-7m3-cammain-0x300e-waits-module1-capturemanager-raw-capture.md),
+which answers this boundary: script `0x60` waits at step 18 for module 1, which waits for a
+CaptureManager RAW capture.
+
 
 What completes CamMain step `0x60` of request `0x300E`:
 
