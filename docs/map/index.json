@@ -1422,7 +1422,8 @@
         "C5011",
         "C5012",
         "C5013",
-        "C5014"
+        "C5014",
+        "C5015"
       ],
       "inactive_claims": []
     },
@@ -24903,6 +24904,29 @@
         "id": "C5014",
         "file": "5014-avcam-9r-s3-band-unmapped-sweep-and-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5015",
+        "file": "5014-avcam-9r-s3-band-unmapped-sweep-and-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5015": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5014",
+        "file": "5015-avcam-9r-s3-band-v15-exif-ifd-and-bss-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5015",
+        "file": "5015-avcam-9r-s3-band-v15-exif-ifd-and-bss-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6000": [
@@ -25410,6 +25434,13 @@
       }
     ],
     "E6021": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5015",
+        "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -26396,6 +26427,13 @@
       }
     ],
     "E7043": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5015",
+        "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -33606,6 +33644,9 @@
       "imaging-pipeline"
     ],
     "5014-avcam-9r-s3-band-unmapped-sweep-and-upgrades.md": [
+      "imaging-pipeline"
+    ],
+    "5015-avcam-9r-s3-band-v15-exif-ifd-and-bss-upgrades.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
