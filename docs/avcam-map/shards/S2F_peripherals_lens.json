@@ -6,7 +6,7 @@
   "milestone": "M4",
   "summary": "SIO channel 3 and the sub-micro link, E-mount BL lens protocol on UART1/PL080, GPIO/ADC keys, touch, USB/SDIO glue and SPI/PMIC windows.",
   "owner": "unassigned",
-  "status": "LOCATED",
+  "status": "DECOMPILED",
   "image": {
     "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
     "base": "0x635c6000"
@@ -49,8 +49,8 @@
       {
         "tag": "BT",
         "strings": 45,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and 5-binary linked Unicorn replay at base 0x635c6000 (E1843, E6006). Tracker sub-module ([TRK]: [BT] ..., 45 strings across 6 functions 0x6376ab44..0x6376bb20). Stop-message sender 0x6376abb4 and CAM_MODE_CLOSE handler 0x6376b190 (storing 0xa through [r0+0x108] at 0x6376ba4c) replayed end-to-end with zero unlinked stubs in 5-binary linked Unicorn (DECOMPILED: SA calc / MMU handle paths in 0x6376b190/0x6376ae4a remain open; E6006).",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly and 7-binary linked Unicorn replay at base 0x635c6000 (E1843, E6006, E6010). Tracker sub-module ([TRK]: [BT] ..., 45 strings across 6 functions 0x6376ab44..0x6376bb20). Linking utimer.ko (10bf86d6..., OSAL sync queue 0x00910042) and dmm.ko (c5cb6257..., ORIL slot +704 dmm_direct_call 0x00726fd8) alongside kemco.txt memrsv=704M@0x14000000:uc (vmlinux.bin arch_phys_to_noncache(0x14080000) == 0x74080000 via 0x6376acd0/0x63c01d7c) executes all 6/6 BT functions (0x6376ab44, 0x6376abb4, 0x6376aeec, 0x6376af98 across all 12 sb_mode=0..3 x scale_mode=0..2 branches including ROI scaler 0x63cd3424, 0x6376b190 across sb_mode=0..2, and 0x6376bb20) with stub_hits == [] (E6010).",
         "auto": {
           "domain": "2F"
         }
@@ -442,8 +442,8 @@
     "total": 94,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 12,
-    "spec_ready": 82,
+    "decompiled": 7,
+    "spec_ready": 87,
     "entry_points": [
       "0x6375160a",
       "0x63a5bdac",
@@ -460,6 +460,7 @@
     ]
   },
   "notes": [
-    "E6008: 5-binary linked Unicorn execution with task_struct->stack backpointer, TPIDRURO TCB, and relocated .data vtables promotes 8 S2F tags (BL, Glee, GleeInput, GleeOutput, GleePower, RcvINF, RcvRMC, glee_drv -> 19/23 SPEC_READY) and 26 S2F functions (56 -> 82 / 94 SPEC_READY, 12 DECOMPILED, 0 LOCATED, 0 UNMAPPED) with stub_hits == []."
+    "E6008: 5-binary linked Unicorn execution with task_struct->stack backpointer, TPIDRURO TCB, and relocated .data vtables promotes 8 S2F tags (BL, Glee, GleeInput, GleeOutput, GleePower, RcvINF, RcvRMC, glee_drv -> 19/23 SPEC_READY) and 26 S2F functions (56 -> 82 / 94 SPEC_READY, 12 DECOMPILED, 0 LOCATED, 0 UNMAPPED) with stub_hits == [].",
+    "E6010: 7-binary linked Unicorn execution (+ utimer.ko 10bf86d6... and dmm.ko c5cb6257..., plus cross-linked backup.ko Backup_write_async 0x001528a4) promotes BT to SPEC_READY (20/20 = 100% of code-referenced S2F tags SPEC_READY; only zero-reference zpd_capture_sequence.cpp .rodata literals LensData0, LensData1, LensDrive remain UNMAPPED) and promotes all 5 remaining non-dumper S2F functions (0x6374f870, 0x639c67e4, 0x639c71f4, 0x639c72b0, 0x63a1fb54 -> 87/94 SPEC_READY, leaving only the 7 legacy console MMIO dumpers 0x63a5bd4c..0x63a5c0a4 and 0x639f02d0 where vmlinux.bin arch_phys_to_noncache returns NULL as DECOMPILED)."
   ]
 }

@@ -236,6 +236,7 @@ records = [
   "E6007",
   "E6008",
   "E6009",
+  "E6010",
   "E0761",
   "E0763",
   "E0762",
@@ -5816,3 +5817,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Bounding citation checks to exact reachable body extents [entry_va, last_pc + last_sz) and excluding ledger caller metadata and non-maturity annotation tables unlocks 1,472 additional disjoint shard-9R SPEC_READY contracts (0x635ccc58..0x63dca6dc, 37,209 instructions across 4,675 clean runs, stub_hits == []) in docs/avcam-map/linked-v3-functions-4.jsonl (combined Linked v3 SPEC_READY ledgers: 9,059 rows)."
 evidence = ["E7031", "E7027"]
+
+[[claim]]
+id = "C6010"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary linked Unicorn 2.1.4 execution (+ utimer.ko 10bf86d6 on OSAL sync queue 0x00910042, dmm.ko c5cb6257 dmm_direct_call slot +704, cross-linked backup.ko Backup_write_async 0x001528a4, and kemco.txt memrsv=704M@0x14000000:uc -> VA 0x74080000) promotes Shard 2F tag BT (all 6/6 functions 0x6376ab44..0x6376bb20 incl. 12 sb_mode x scale_mode branches of 0x6376af98 and ROI scaler 0x63cd3424 -> 20/20 = 100% of code-referenced S2F tags SPEC_READY) and all 5 remaining non-dumper Shard 2F functions (0x6374f870, 0x639c67e4, 0x639c71f4, 0x639c72b0, 0x63a1fb54 -> 87/94 SPEC_READY, leaving only the 7 legacy console MMIO dumpers where vmlinux arch_phys_to_noncache returns NULL as DECOMPILED) with zero synthesized callee returns."
+evidence = ["E6010", "E6008", "E6006", "E1843"]
+
