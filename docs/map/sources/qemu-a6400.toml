@@ -286,6 +286,7 @@ records = [
   "E7017",
   "E7018",
   "E7019",
+  "E7020",
   "E1888",
   "E1889",
   "E1890",
@@ -5638,3 +5639,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 3 of the stateless 4-binary linked Unicorn Function Scale Engine adds the remaining 1,529 disjoint v1 shard-9R SPEC_READY contracts (0x635c7758..0x63dc99aa, 29,803 instructions across 3,446 clean runs) in docs/avcam-map/linked-functions-3.jsonl (combined linked ledgers: 4,579 SPEC_READY rows)."
 evidence = ["E7019", "E7018", "E7017"]
+
+[[claim]]
+id = "C7020"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The 6-binary cross-linked Unicorn Function Scale Engine v2 (tools/research/avcam_linked_v2_specs.py: av-cam.bin + osal_uipc.ko + osal_utm.ko + liro.ko + backup.ko + dmm.ko, real .rodata C++ vptr dispatch, negative-offset-safe 3-level pointer chains, TBB/TBH switch coverage, and 1-hop callee/GOT scalar hints, stub_hits == []) proves 6,832 additional SPEC_READY and 9,008 DECOMPILED shard-9R functions, recording batch 1 of 2,300 SPEC_READY contracts (0x635c6bf8..0x63dca1ac, 41,976 instructions across 7,219 clean runs, including 1,234 pointer-table C++ virtual methods) in docs/avcam-map/linked-v2-functions-1.jsonl."
+evidence = ["E7020", "E7017", "E3000"]
