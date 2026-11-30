@@ -299,8 +299,10 @@ down""", modules="bcmdhd 1 0 - Live 0x0\nmmcioWrapper 1 0 - Live 0x0\n")
         bindir = self.root / "bin"
         bindir.mkdir()
         for tool in ("cat", "chmod", "grep", "mv", "rm"):
-            src = Path(shutil.which(tool))
-            os.symlink(src, bindir / f"{tool}{src.suffix}")
+            src = Path(shutil.which(tool)).as_posix()
+            wrapper = bindir / tool
+            wrapper.write_text(f'#!/bin/sh\nexec "{src}" "$@"\n', encoding="utf-8", newline="\n")
+            wrapper.chmod(0o755)
         if wpa_cli is not None:
             fake = bindir / "wpa_cli"
             fake.write_text(f'#!/bin/sh\necho "wpa_cli $*" >> "$T/calls"\necho "wpa_state={wpa_cli}"\n',
