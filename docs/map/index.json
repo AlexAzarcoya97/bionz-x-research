@@ -3285,7 +3285,8 @@
         "C6021",
         "C7944",
         "C3105",
-        "C7945"
+        "C7945",
+        "C3106"
       ],
       "inactive_claims": [
         "R06",
@@ -15423,6 +15424,13 @@
         "id": "C108",
         "file": "1846-avcam-secondary-timecode-report-fields.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3106",
+        "file": "1846-avcam-secondary-timecode-report-fields.md",
+        "status": "verified-offline"
       }
     ],
     "E1847": [
@@ -22892,6 +22900,13 @@
         "id": "C597",
         "file": "2366-avcam-high-frame-rate-timing-diagnostics.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3106",
+        "file": "2366-avcam-high-frame-rate-timing-diagnostics.md",
+        "status": "verified-offline"
       }
     ],
     "E2367": [
@@ -23781,6 +23796,13 @@
         "id": "C3011",
         "file": "3011-avcam-s9r-d-tag-consumers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3106",
+        "file": "3011-avcam-s9r-d-tag-consumers.md",
+        "status": "verified-offline"
       }
     ],
     "E3012": [
@@ -23797,6 +23819,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3013",
+        "file": "3013-avcam-s9r-int-error-tag-consumers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3106",
         "file": "3013-avcam-s9r-int-error-tag-consumers.md",
         "status": "verified-offline"
       }
@@ -23893,6 +23922,13 @@
         "id": "C3105",
         "file": "3103-avcam-s1b-all-tags-100pct-spec-ready.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3106",
+        "file": "3103-avcam-s1b-all-tags-100pct-spec-ready.md",
+        "status": "verified-offline"
       }
     ],
     "E3104": [
@@ -23917,6 +23953,15 @@
         "kind": "claim",
         "id": "C3105",
         "file": "3105-avcam-s1b-100pct-complete-shard-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3106": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3106",
+        "file": "3106-avcam-9r-s1-band-tags-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -32136,6 +32181,9 @@
       "qemu-a6400"
     ],
     "3105-avcam-s1b-100pct-complete-shard-closure.md": [
+      "qemu-a6400"
+    ],
+    "3106-avcam-9r-s1-band-tags-closure.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
