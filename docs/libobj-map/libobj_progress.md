@@ -9,7 +9,7 @@
 | --- | ---: | ---: | ---: |
 | ELF ABI & Init | 15% | 65.00 % | 10 |
 | Exported C++ API | 20% | 48.54 % | 1,853 |
-| `[TAG]` Subsystems | 15% | 24.75 % | 1,548 |
+| `[TAG]` Subsystems | 15% | 24.77 % | 1,548 |
 | `.ARM.exidx` Functions | 30% | 18.60 % | 60,213 |
 | External `UND` Imports | 20% | 24.90 % | 1,919 |
 
@@ -22,7 +22,7 @@
 | O1C GEN_* widgets & CmnViewMenuData | 1 | 472 | 472 | 0 | 36 | 1 | 53.91 % |
 | O2A ModelCamera, M_MEDIA, M_REPAIR & InfBase | 2 | 188 | 188 | 0 | 19 | 1 | 30.23 % |
 | O2B InfMovieEncoder, MprAcsr & Movie/Open Gate | 2 | 14 | 14 | 442 | 9 | 1 | 25.95 % |
-| O2C ObjEffect, InfAVEFCT, InfDecoder & Still | 2 | 21 | 21 | 0 | 61 | 0 | 32.52 % |
+| O2C ObjEffect, InfAVEFCT, InfDecoder & Still | 2 | 21 | 21 | 0 | 61 | 0 | 32.86 % |
 | O2D ObjRenderer, ObjDisplay & HighlightManager | 2 | 35 | 35 | 59 | 7 | 1 | 36.35 % |
 | O2E ObjSpeaker, AudioProcessor & ObjMixer | 2 | 14 | 14 | 2 | 12 | 0 | 55.00 % |
 | O2F USB, PTP, Network & External Interfaces | 2 | 48 | 48 | 74 | 18 | 0 | 29.36 % |
