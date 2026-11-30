@@ -19,9 +19,11 @@ A passing mode returns true when the unsigned ISO halfword at offset zero is at 
 
 ## Attribution and limits
 
-Count one S9R function transition from UNMAPPED to SPEC_READY at the indexed start, using its witnessed entry. The two addresses denote the same function. Neither has a function ledger row at `4c855a43`. E1811 and E7033 credited tags. E2262's function transition belonged to `0x63d43b58`. The prior function state is inferred from those records and the shard's aggregate accounting.
+Count one S9R function transition from UNMAPPED to DECOMPILED at the indexed start, using its witnessed entry. The two addresses denote the same function. Neither has a function ledger row at `4c855a43`. E1811 and E7033 credited tags. E2262's function transition belonged to `0x63d43b58`. The prior function state is inferred from those records and the shard's aggregate accounting.
 
-Both stock extractions produced 150 clean returns with 55/55 local instructions and 26/26 required CFG edges covered across the runs. Private fixtures supply the record, gates, and threshold. The linked harness reported an unhandled external during initialization, before any profile. During each measured profile the service-stub and unhandled-external lists were empty. These runs establish the local function on the tested stock build. The Open Error, Param, and Close Error formats still need consumer attribution for tag-wide closure.
+The initial replay returned in all 150 profiles per extraction, covering 55/55 local instructions and 26/26 required edges. A subsequent external-service audit found that the 50 reporting profiles used modeled `memset` and spin lock/unlock. The initialization phase also recorded an unhandled `__rt_mutex_init`. The earlier counters for service stubs and unhandled calls omitted allowed models.
+
+The [fail-closed replay in E2380](2380-avcam-yc-dfe-mode-gate.md) stopped before modeled dispatch. It verified 100 native quiet returns, covering 47 of 55 local instructions and 23 of 26 required edges. The other 50 runs verified the original logger's format and ISO arguments and stopped at its first modeled dependency. They provide no diagnostic return credit. The three additional YC/NLAP formats still require consumer attribution.
 
 ## Reproduction
 

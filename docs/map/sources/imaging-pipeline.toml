@@ -432,6 +432,8 @@ records = [
   "E2375",
   "E2376",
   "E2378",
+  "E2380",
+  "E2381",
 ]
 
 [[entity]]
@@ -3470,5 +3472,19 @@ evidence = ["E5007", "E5005", "E2078"]
 id = "C2378"
 entities = ["img.yc-parameters"]
 status = "verified-offline"
-text = "The original YC ISO-control predicate selects its Boolean from the override, mode and unsigned threshold, then optionally reports the result. Two stock extractions each reproduced 150 returns with all 55 local instructions and 26 required edges."
-evidence = ["E2378"]
+text = "The YC ISO-control predicate selects its Boolean from the override, mode and unsigned threshold. Strict replay produced 100 quiet returns and verified the format and ISO arguments in 50 reporting cases before their first modeled dependency."
+evidence = ["E2378", "E2380"]
+
+[[claim]]
+id = "C2380"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The YC noise-reduction gate selects from the high mode nibble and an input byte. On each extraction 104 quiet cases returned and 56 reached the stock diagnostic with the expected arguments."
+evidence = ["E2380"]
+
+[[claim]]
+id = "C2381"
+entities = ["img.exposure-arithmetic"]
+status = "verified-offline"
+text = "The ExtInfo exposure helper selects one of eight lanes, multiplies a stock coefficient by the sample and writes the unsigned maximum of the low product word and the previous value. Each stock extract reproduced 94,074 returns."
+evidence = ["E2381"]

@@ -878,7 +878,8 @@
         "C471",
         "C472",
         "C474",
-        "C476"
+        "C476",
+        "C2381"
       ],
       "inactive_claims": []
     },
@@ -1014,7 +1015,8 @@
         "C480",
         "C484",
         "C487",
-        "C2378"
+        "C2378",
+        "C2380"
       ],
       "inactive_claims": []
     },
@@ -3159,7 +3161,9 @@
         "C6011",
         "C7935",
         "C608",
-        "C609"
+        "C609",
+        "C610",
+        "C611"
       ],
       "inactive_claims": [
         "R06",
@@ -22671,6 +22675,52 @@
         "status": "verified-offline"
       }
     ],
+    "E2380": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2378",
+        "file": "2380-avcam-yc-dfe-mode-gate.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2380",
+        "file": "2380-avcam-yc-dfe-mode-gate.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C609",
+        "file": "2380-avcam-yc-dfe-mode-gate.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C610",
+        "file": "2380-avcam-yc-dfe-mode-gate.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2381": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2381",
+        "file": "2381-avcam-extinfo-exposure-factor.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C611",
+        "file": "2381-avcam-extinfo-exposure-factor.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30401,6 +30451,14 @@
       "qemu-a6400"
     ],
     "2378-avcam-yc-iso-control-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2380-avcam-yc-dfe-mode-gate.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2381-avcam-extinfo-exposure-factor.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
