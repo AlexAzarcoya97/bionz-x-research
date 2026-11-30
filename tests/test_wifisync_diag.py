@@ -305,24 +305,70 @@ class MainTest(unittest.TestCase):
 
 class FindPmcaTest(unittest.TestCase):
     def _make(self, base):
-        pm = base / "ref" / "sony-pmca-re" / "pmca" / "usb"
+        pm = base / ".cache" / "Sony-PMCA-RE" / "pmca" / "usb"
         pm.mkdir(parents=True)
         (pm / "sony.py").write_text("")
-        return base / "ref" / "sony-pmca-re"
+        return base / ".cache" / "Sony-PMCA-RE"
 
     def test_found_from_nested_worktree(self):
         with tempfile.TemporaryDirectory() as tmp:
-            photo = Path(tmp) / "photo"
-            want = self._make(photo)
-            root = photo / "repo" / ".claude" / "worktrees" / "wt"
+            repo = Path(tmp) / "repo"
+            want = self._make(repo)
+            root = repo / ".claude" / "worktrees" / "wt"
             root.mkdir(parents=True)
             self.assertEqual(wd.find_pmca(root), want)
 
+    def test_the_repo_cache_of_the_tool_itself_is_found_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            outer = Path(tmp)
+            self._make(outer)
+            inner = outer / "repo"
+            want = self._make(inner)
+            self.assertEqual(wd.find_pmca(inner / "tools"), want)
+
+    def test_no_private_layout_is_searched(self):
+        """ref/sony-pmca-re (the owner's own layout) is not part of the search."""
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel in ("ref/sony-pmca-re", "photo/ref/sony-pmca-re"):
+                pm = Path(tmp) / rel / "pmca" / "usb"
+                pm.mkdir(parents=True)
+                (pm / "sony.py").write_text("")
+            root = Path(tmp) / "photo" / "repo"
+            root.mkdir(parents=True, exist_ok=True)
+            self.assertIsNone(wd.find_pmca(root))
+        self.assertNotIn("sony-pmca-re", Path(wd.__file__).read_text())
+
     def test_explicit_wins_and_missing_is_none(self):
         with tempfile.TemporaryDirectory() as tmp:
-            want = self._make(Path(tmp) / "other")
+            want = Path(tmp) / "other"
+            pm = want / "pmca" / "usb"
+            pm.mkdir(parents=True)
+            (pm / "sony.py").write_text("")
+            self._make(Path(tmp) / "x")
             self.assertEqual(wd.find_pmca(Path(tmp) / "x", explicit=want), want)
-            self.assertIsNone(wd.find_pmca(Path(tmp) / "x"))
+            self.assertIsNone(wd.find_pmca(Path(tmp) / "nowhere"))
+
+    def test_the_located_copy_is_the_one_camera_debugger_imports(self):
+        """camera_debugger's own search must not put another copy in front of ours."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ours = Path(tmp) / "ours"
+            other = Path(tmp) / "other"
+            for base in (ours, other):
+                (base / "pmca" / "usb").mkdir(parents=True)
+                (base / "pmca" / "usb" / "sony.py").write_text("")
+                (base / "config.py").write_text("")
+            saved = list(sys.path)
+            try:
+                with mock.patch.object(cd, "ROOT", other.parent / "x"), \
+                        mock.patch.object(cd, "_PINNED_PMCA", None):
+                    (other.parent / "x" / ".cache").mkdir(parents=True)
+                    (other.parent / "x" / ".cache" / "Sony-PMCA-RE").symlink_to(other)
+                    wd.ensure_pmca(explicit=ours)
+                    self.assertEqual(cd._ensure_pmca_path(), ours)
+                    self.assertEqual(sys.path[0], str(ours))
+                    self.assertNotIn(str(other), sys.path)
+            finally:
+                sys.path[:] = saved
 
 
 class OutputDirTest(unittest.TestCase):
@@ -421,7 +467,7 @@ class PmcaOptionTest(unittest.TestCase):
     def test_find_pmca_rejects_an_explicit_folder_that_is_not_a_checkout(self):
         with tempfile.TemporaryDirectory() as tmp:
             photo = Path(tmp) / "photo"
-            pm = photo / "ref" / "sony-pmca-re" / "pmca" / "usb"
+            pm = photo / ".cache" / "Sony-PMCA-RE" / "pmca" / "usb"
             pm.mkdir(parents=True)
             (pm / "sony.py").write_text("")
             wrong = Path(tmp) / "typo"

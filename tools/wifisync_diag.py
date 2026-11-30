@@ -47,32 +47,36 @@ def _is_pmca(path):
 
 
 def find_pmca(root=ROOT, explicit=None):
-    """Return the PMCA checkout dir (``ref/sony-pmca-re``), computed from the file location.
+    """Return the PMCA checkout dir, or None when there is none.
 
-    Walks up from ``root`` so it also works from a git worktree nested anywhere under the
-    photo/ folder. Never reads an environment variable (``sudo`` clears them).
+    Same convention as tools/camera_debugger.py: ``.cache/Sony-PMCA-RE`` at the repo root.
+    The search walks up from ``root`` (the tool's repo), so it also works from a git
+    worktree under ``.claude/worktrees/``: walking up reaches the main checkout's ``.cache``.
+    Never reads an environment variable (``sudo`` clears them).
 
-    ``explicit`` is used as given or refused (PmcaNotFound): a wrong --pmca never falls
-    back to another copy, because that copy would then be imported, often under sudo.
+    ``explicit`` (--pmca) is used as given or refused (PmcaNotFound): a wrong --pmca never
+    falls back to another copy, because that copy would then be imported, often under sudo.
     """
     if explicit:
         if not _is_pmca(Path(explicit)):
             raise PmcaNotFound(f"--pmca {explicit}: not a PMCA checkout (pmca/usb/sony.py is missing)")
         return Path(explicit)
-    candidates = []
     for base in (root, *root.parents):
-        candidates += [base / "ref" / "sony-pmca-re", base / "photo" / "ref" / "sony-pmca-re"]
-    for cand in candidates:
+        cand = base / ".cache" / "Sony-PMCA-RE"
         if _is_pmca(cand):
             return cand
     return None
 
 
 def ensure_pmca(root=ROOT, explicit=None):
-    """Put PMCA on sys.path; return its dir, or None when only camera_debugger's own search applies."""
+    """Put PMCA on sys.path and pin it in camera_debugger; return its dir (None: none found).
+
+    The pin makes this the one copy imported: camera_debugger's own search is skipped
+    once a copy is pinned, so it cannot insert another one in front later.
+    """
     found = find_pmca(root, explicit)
-    if found and str(found) not in sys.path:
-        sys.path.insert(0, str(found))
+    if found:
+        cd.pin_pmca(found)
     return found
 
 ERR_UNSUPPORTED = -38  # ENOSYS: protocol v1 debugger has no dmesg / ring ops
@@ -388,7 +392,7 @@ def build_parser():
         "--with-ring", action="store_true",
         help="also save the raw klog ring (klog-ring.bin); the camera daemon reads it from "
              "/dev/mem in 128 KiB blocks, so it is off by default (/proc/klog has the same text)")
-    collect_cmd.add_argument("--pmca", default=None, help="PMCA checkout dir (default: ref/sony-pmca-re found from the repo location)")
+    collect_cmd.add_argument("--pmca", default=None, help="PMCA checkout dir (default: .cache/Sony-PMCA-RE, searched upward from this tool)")
     return parser
 
 
