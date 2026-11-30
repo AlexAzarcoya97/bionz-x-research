@@ -267,6 +267,7 @@ records = [
   "E3105",
   "E3106",
   "E3107",
+  "E3108",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -6286,3 +6287,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "7-binary S1HarnessV13 execution (0x70000000 uncached MMIO aperture, std::locale::_S_initialize_once 0x63aa2cec, dirty-page .data/.bss rollback, stub_hits == []) and byte-exact Thumb LDR/VLDR [PC] literal-pool proof close all 161 strict zero-evidence-overlap UNMAPPED Shard 9R entries in Slot 1's VA band 0x635c6000..0x63760000 (150 literal-pool constants UNMAPPED -> LOCATED, 3 UNMAPPED -> SPEC_READY, and 8 UNMAPPED -> DECOMPILED in docs/avcam-map/s1-band-functions-1.jsonl) and upgrade 8 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s1-band-upgrades-1.jsonl (169 contracts, unmapped: 1,465 -> 1,304, located: 141 -> 291, spec_ready: 39,816 -> 39,827, overall maturity 95.25444064% -> 95.27936638%)."
 evidence = ["E3107", "E3106", "E7043", "E6021"]
+
+[[claim]]
+id = "C3108"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary S1HarnessV14 execution (5-deep cumulative greedy concolic frontier walk across own_reads + callee_reads, backup.ko CX62600_UC2.bin bank-count dual-state at 0x00680010 and 0x00680000..0x0088ffff payload lane probing, cached osal_uipc.ko 0x2000 static-semaphore ceiling, std::locale::_S_initialize_once 0x63aa2cec, dirty-page .data/.bss rollback, stub_hits == []) upgrades 225 cold-verified DECOMPILED Shard 9R functions across Slot 1's VA band 0x635c6000..0x63760000 (0x635c74e8..0x6375cd08, 10,281 / 10,281 local instructions covered 100% across 958 clean runs and 457 conditional-branch sites) to SPEC_READY in docs/avcam-map/s1-band-upgrades-2.jsonl (decompiled: 15,360 -> 15,135, spec_ready: 39,827 -> 40,052, overall maturity 95.27936638% -> 95.32580281%)."
+evidence = ["E3108", "E3107", "E7043", "E6021"]

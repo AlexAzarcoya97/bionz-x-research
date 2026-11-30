@@ -3287,7 +3287,8 @@
         "C3105",
         "C7945",
         "C3106",
-        "C3107"
+        "C3107",
+        "C3108"
       ],
       "inactive_claims": [
         "R06",
@@ -23980,6 +23981,22 @@
         "id": "C3107",
         "file": "3107-avcam-9r-s1-band-unmapped-and-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3108",
+        "file": "3107-avcam-9r-s1-band-unmapped-and-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3108": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3108",
+        "file": "3108-avcam-9r-s1-band-v14-concolic-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E4000": [
@@ -25009,6 +25026,13 @@
         "id": "C3107",
         "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3108",
+        "file": "6021-avcam-9r-s4-band-v12-subobject-lanes-and-unmapped-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E7000": [
@@ -25977,6 +26001,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3107",
+        "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3108",
         "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
         "status": "verified-offline"
       }
@@ -32218,6 +32249,9 @@
       "qemu-a6400"
     ],
     "3107-avcam-9r-s1-band-unmapped-and-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "3108-avcam-9r-s1-band-v14-concolic-upgrades.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
