@@ -375,6 +375,7 @@ records = [
   "E4013",
   "E4014",
   "E4015",
+  "E4016",
   "E1939",
   "E1940",
   "E1941",
@@ -5992,6 +5993,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c the Shard 2A DBGCMD string ledger is closed to the image surface: 122 distinct [ADF][DBGCMD] strings at 136 LDR+add(,pc) sites (every target an exact string start, zero absolute pointer words) in 101 true handler entries, all 136 sites loading r0 with the format pointer and BL 0x63c26e94 (the 8-byte discard stub), so no downstream log sink is reachable in-image; 97 handlers have a direct row in the adf console table 0x6452aecc and the only four without one are the same helpers/wrappers as E4014 (0x6360c71c, 0x6360cda8, 0x6360e26c, 0x6360e414). The 33 strings / 45 sites E4014 left untagged resolve to 28 handlers: 27 console commands (countq, ctime, eboot, ghsid, gmem, gmix, gzoom, rpinc, rpindc, sagclink, santi, secho, sfade, shon, shson, sint, slimit, smanlink, smix, source, spath, speak, srlmode, sshoe, ssreqp, strim, stype) plus the 0x6360e414 wrapper. Root cause: tools/research/avcam_image.extract_strings rejects any NUL-terminated run with a byte outside 0x20..0x7e, so all 33 (ending in a newline) are absent from string, string_ref and string_tag; the same measurement over data/rodata counts 21,112 accepted runs (exactly the index count), 4,022 lost runs, 2,988 of them tagged, 3,689 tag occurrences over 148 tags, and 83 tag tokens absent from the index denominator (not rebuilt here; E4015 section 5). A second gap: string_ref has only 29 (function,string) rows for the 89 already-tagged DBGCMD strings (91 sites / 79 handlers). DBGCMD stays DECOMPILED (discard stub, linked-VM binaries absent); the full 136-site ledger is docs/avcam-map/dbgcmd-site-ledger.jsonl."
 evidence = ["E4015", "E4014"]
+id = "C4016"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S2B tag NSX_OPD was re-baselined with no state change (stays DECOMPILED). The earlier E4007/E4009 VAs belong to the 90d515cf build and do not carry this consumer set. The live surface is 59 indexed [NSX_OPD] strings, 58 referenced by 59 LDR/LDR.W + add(,pc) sites in 14 functions with 0 absolute pointer words; 0x63f0818a (FRM start unknown) is an orphan, and 0x63f0496a has two sites, the second statically unreachable. Consumers: 0x63775f64 IDT[0x10][1] fetch wrapper, 0x63776334 AFMAP window-3 set/start, 0x6377648c CC/EC and RCRAW calc, 0x637767e4 LC calc, 0x637769c0 FC calc, 0x63776be0 rcraw SGC size calc, 0x63776c30 FC set, 0x63777138 PBL start/AIF_START for W0..W4/R0, 0x63777454 (pre-prologue entry of 0x63777458) ddl_set_rcraw_params, 0x637775c4 FRM calc, 0x63777694 FRM set, 0x6378735c FOPD AIF status/clear, 0x63787884 FRM set SGC, 0x63787a08 VATR released. Reports reach the real logger 0x637732f8, not the S2A discard stub; callers include S:A_KickFOPD 0x63b45f1e, E:A_KickFOPD 0x63b462a8 and E:S_KickFOPD 0x63b47898. 0x6377648c and 0x637769c0 log a null-pointer report then null-dereference; 0x6378735c clears AIF bits on a -7 status and writes 0xf3020754/64/74=0x33f3ffff. Bounded av-cam-only Unicorn replay reaches 829/914 (calc) and 711/908 (PBL/AIF/FRM) with stubs, so no SPEC_READY claim."
+evidence = ["E4016", "E0563", "E4007", "E4009"]
 
 [[claim]]
 id = "C6011"
