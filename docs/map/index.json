@@ -35195,6 +35195,9 @@
     "4029-avcam-s9r-small-residue-tags.md": [
       "qemu-a6400"
     ],
+    "4030-avcam-s9r-error-untagged-band.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
