@@ -2697,6 +2697,7 @@
         "C3004",
         "C7532",
         "C3005",
+        "C3104",
         "C3006",
         "C3007",
         "C3008",
@@ -23307,6 +23308,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2840": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3104",
+        "file": "2840-avcam-1a-static-object-accessors.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2845": [
       {
         "area": "qemu-a6400",
@@ -23500,6 +23510,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3104",
+        "file": "3005-avcam-s1a-clock-reset-mmio-complete.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C3100",
         "file": "3005-avcam-s1a-clock-reset-mmio-complete.md",
         "status": "verified-offline"
@@ -23644,6 +23661,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3104",
+        "file": "3100-avcam-s1a-tags-and-functions-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C3100",
         "file": "3100-avcam-s1a-tags-and-functions-closure.md",
         "status": "verified-offline"
@@ -23676,6 +23700,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3104",
+        "file": "3102-avcam-s1a-zero-unmapped-and-spec-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C3102",
         "file": "3102-avcam-s1a-zero-unmapped-and-spec-closure.md",
         "status": "verified-offline"
@@ -23687,6 +23718,15 @@
         "kind": "claim",
         "id": "C3103",
         "file": "3103-avcam-s1b-all-tags-100pct-spec-ready.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3104": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3104",
+        "file": "3104-avcam-s1a-100pct-complete-shard-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -25162,6 +25202,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3103",
+        "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3104",
         "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
         "status": "verified-offline"
       },
@@ -31549,6 +31596,9 @@
       "qemu-a6400"
     ],
     "3103-avcam-s1b-all-tags-100pct-spec-ready.md": [
+      "qemu-a6400"
+    ],
+    "3104-avcam-s1a-100pct-complete-shard-closure.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [

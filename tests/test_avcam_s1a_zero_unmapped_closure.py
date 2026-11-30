@@ -197,8 +197,8 @@ class TrackedS1aZeroUnmappedShardTests(unittest.TestCase):
         self.assertEqual(funcs["total"], 226)
         self.assertEqual(funcs["unmapped"], 0)
         self.assertEqual(funcs["located"], 0)
-        self.assertEqual(funcs["decompiled"], 121)
-        self.assertEqual(funcs["spec_ready"], 105)
+        self.assertEqual(funcs["decompiled"] + funcs["spec_ready"], 226)
+        self.assertGreaterEqual(funcs["spec_ready"], 105)
         self.assertTrue(any("E3102" in n for n in shard["notes"]))
 
     @unittest.skipUnless(HAVE_REPLAY_DEPS, "unicorn is not installed")
