@@ -866,6 +866,7 @@ records = [
   "E6025",
   "E6026",
   "E6027",
+  "E6028",
   "E0804",
   "E0802",
   "E4020",
@@ -6337,6 +6338,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "FullDmmSubsysCowHarnessV18 boots 8 firmware subsystem singletons (0x6388eb70, 0x639220a0, 0x638b24a4, 0x638b6140, 0x638edf6c, ScalarInfra 0x63a81cb4, SSM 0x63a7d558, AudioIp 0x639e8480), constructs VT_PER_SLOT (0x20320100) cycling 30 genuine av-cam.bin .text `ldr r0, [r0, #4*k]; bx lr` getters so multiple virtual calls on the same object return independent concolic field values, expands p0..p3 to 64-KiB non-overlapping [-16 KiB..+48 KiB) extents, registers dynamic UIPC sync/async peer callbacks, and toggles backup.ko dual-state (live Data_init vs pre-Data_init COW snapshot), upgrading 38 forward- and reverse-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-13.jsonl (decompiled: 14,799 -> 14,761, spec_ready: 40,390 -> 40,428, 2,433 SPEC_READY instructions up to 269 insns at 0x63aee26c, 182 conditional branches up to 16 branches at 0x63bea654, stub_hits == [])."
 evidence = ["E6027", "E6026", "E7045", "E3002"]
+
+[[claim]]
+id = "C6028"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "FullOrilExifNzCowHarnessV19 completes 209 / 209 (100%) ORIL service table closure (linking osal_utm.ko k_utm_init, dmac.ko, dma330.ko, and vmlinux.bin __ksymtab so unresolved liro.ko ORIL relocations drop to 0), synthesizes per-function Sony EXIF/MakerNote 12-byte IFD directory streams (IFD2_VA/IFD4_VA) paired with the 0x638a5d3c ([0x6442ec6b] == 0 vs 6) mode gate across 0x63aea82c..0x63aeac1c, and seeds a 3-level all-byte-nonzero aligned object graph (0x20611104 -> 0x20341104 -> 0x20381104 -> 0x01010101), upgrading 25 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-14.jsonl (decompiled: 13,871 -> 13,846, spec_ready: 41,242 -> 41,267, 1,645 SPEC_READY instructions up to 287 insns at 0x63b7ed70, 86 conditional branches up to 12 branches at 0x63b7486c, stub_hits == [])."
+evidence = ["E6028", "E6027", "E3110", "E5015"]
 
 [[claim]]
 id = "C7945"
