@@ -370,6 +370,26 @@ class TestInboxHost(unittest.TestCase):
             self.assertTrue(inbox.carve_dat(e, d))
             self.assertEqual(d.read_bytes(), dat)
 
+    def test_other_partition_formats_and_rtos_only_folders_are_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "PXW-TEST"
+            d.mkdir()
+            (d / "nflasha15.raw").write_bytes(b"hsqs" + bytes(4096))
+            with self.assertRaisesRegex(inbox.Unsupported, "squashfs, not ext2"):
+                inbox.classify(d, Path(tmp), [])
+            (d / "nflasha15.raw").unlink()
+            (d / "av-cam.bin").write_bytes(b"\x0a\x00\x00\xea" + bytes(64))
+            (d / "notes.md").write_text("x")
+            with self.assertRaisesRegex(inbox.Unsupported, "av-cam.bin"):
+                inbox.classify(d, Path(tmp), [])
+
+    def test_sdm_table(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            img = TestIngestContainer.full_flash(Path(tmp) / "f", {7: b"r" * 512, 15: b"u" * 1024})
+            table = inbox.sdm_partitions(img)
+            self.assertEqual(sorted(table), [7, 15])
+            self.assertEqual(table[15], (0x10000 + 512, 1024))
+
     def test_dmg_is_refused_with_advice(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "Update.dmg"
@@ -437,10 +457,43 @@ class TestIngestContainer(unittest.TestCase):
             self.assertEqual((d / "usr" / "lib" / "libObj.so").read_bytes(), build_lib("A")[0])
             m = json.loads((d / "manifest.json").read_text())
             self.assertTrue(m["usr_presence"]["bin/wl"])
-            self.assertIn("nflasha2 and nflasha3 not opened", m["steps"][0])
+            self.assertIn("no other partition opened", m["steps"][0])
             self.assertEqual(ident["system_version"], "39999_03.2027010101")
+            self.assertEqual(ident["platform"], "ARM 32-bit")
+
+            # The same partitions as .img files in a nested folder with spaces, under a folder
+            # named after the body: the folder names give the body and the firmware.
+            nested = tmp / "ILCE-TEST" / "Sony TEST 9.99 dump" / "partitions"
+            nested.mkdir(parents=True)
+            for n in (2, 7, 15):
+                shutil.copyfile(dump / f"nflasha{n}.bin", nested / f"nflasha{n}.img")
+            ident = ig.ingest(tmp / "ILCE-TEST", cache, ig.BASE_IMAGE)
+            self.assertEqual(ident["id"], "ilcetest-fw999-nobuild")
+            self.assertIn("folder name", ident["body_how"])
+
+            # A full-flash image with an SDM partition table: only 15 and 7 are copied out.
+            parts = {2: (dump / "nflasha2.bin").read_bytes(), 7: (dump / "nflasha7.bin").read_bytes(),
+                     15: (dump / "nflasha15.bin").read_bytes()}
+            ident2 = ig.ingest(self.full_flash(tmp / "flash", parts), cache, ig.BASE_IMAGE, "ILCE-FLASH:1.00")
+            m = json.loads((Path(ident2["dir"]) / "manifest.json").read_text())
+            self.assertIn("copied out 15 and 7 only", " ".join(m["steps"]))
+            self.assertEqual((Path(ident2["dir"]) / "usr" / "lib" / "libObj.so").read_bytes(), build_lib("A")[0])
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+    @staticmethod
+    def full_flash(folder: Path, parts: dict[int, bytes]) -> Path:
+        folder.mkdir()
+        table = bytearray(b"82461.00" + struct.pack("<I", 30) + bytes(20))
+        body, offset = bytearray(), 0x10000
+        for n in range(1, 31):
+            blob = parts.get(n, b"")
+            table += struct.pack("<4I", offset if blob else 0, len(blob), 0, 0xFFFFFFFF if blob else 0)
+            body += blob
+            offset += len(blob)
+        image = bytes(table) + bytes(0x10000 - len(table)) + bytes(body)
+        (folder / "full-flash.bin").write_bytes(image + bytes((64 << 20) + 1 - len(image)) if len(image) < (64 << 20) else image)
+        return folder / "full-flash.bin"
 
 
 # ------------------------------------------------------------ the two real bodies
@@ -489,8 +542,8 @@ class TestRealBodies(unittest.TestCase):
                          (411536, "0x70bb59f6"))
         self.assertEqual(items["ConPutWriteStill literal word (+0x10C)"]["value"], "0x00b1b8cc")
         self.assertEqual(items["suspend hook (im.elf)"]["existing_profile"], KA)
-        self.assertEqual(items["program wpa_cli"]["status"], "manual")
-        self.assertEqual(items["Wi-Fi power pin (WL_REG_ON)"]["status"], "camera")
+        self.assertEqual(items["program wpa_cli"]["status"], "info")           # ap.sh no longer needs it
+        self.assertEqual(items["Wi-Fi power pin (WL_REG_ON)"]["status"], "ok")    # group 9, bit 18, as the 6400
 
     def test_study_replay_gives_the_study_numbers(self):
         res = rep.study_replay(self.cat, CACHE)
@@ -505,6 +558,32 @@ class TestRealBodies(unittest.TestCase):
             for word in re.findall(r"[0-9a-f]{16,}", text):
                 self.assertIn(word, shas | {self.prof[body]["identity"].get("sha256", "")}, (body, word))
 
+    def test_8260_blind_check_against_the_default_targets(self):
+        """ILCE-6400 2.00 build 8.2.6.0 is never learned from: its default-target pins must be
+        found as they are, or as another access path of the same name, or flagged."""
+        body = CACHE / "ilce6400-fw200-8260"
+        if not (body / "usr" / "lib" / "libObj.so").is_file():
+            self.skipTest("the ILCE-6400 8.2.6.0 dump is not in the cache")
+        prof = R.resolve_body(L.Body(body), self.cat, self.learned, ws.check)
+        for sid, r in prof["sites"].items():
+            self.assertTrue(r["matches_pin"] or r.get("pin_same_symbol") or
+                            (r["needs_human"] and r["pin_among_candidates"]), (sid, r["value"], r["pin"]))
+        items = {i["name"]: i for i in prof["wifisync"]["items"]}
+        self.assertEqual(items["suspend hook (im.elf)"]["existing_profile"], K57)
+        pins = hp.pinned_targets(hp.MOD_SRC.read_text(encoding="utf-8"))["ilce_6400"]
+        self.assertEqual(items["libmpr.so identity"]["size"], pins["LIBMPR_LEN"])
+        self.assertEqual(int(items["libInfraFsys.so identity"]["fnv4096"], 16), pins["LIBFSYS_FNV4096"])
+
+    def test_repo_targets_of_other_bodies(self):
+        profs = [json.loads(p.read_text()) for p in CACHE.glob("*/profile.json")]
+        checks = {c["target"]: c for c in catmod.check_repo_targets(self.cat, profs)}
+        if "MLV2_TARGET_A6100" in checks:
+            self.assertTrue(all(r["verdict"] == "same" for r in checks["MLV2_TARGET_A6100"]["rows"]))
+        if "MLV2_TARGET_A7C" in checks:
+            verdicts = {r["site"]: r["verdict"] for r in checks["MLV2_TARGET_A7C"]["rows"]}
+            self.assertEqual(verdicts["MLV2.HOOK_SET_ROOT"], "same")
+            self.assertEqual(verdicts["MLV2.SET_TEXT"], "different")     # their PLT offset is 0x40 short
+
     def test_report_mentions_every_body(self):
         text = rep.markdown(self.cat, list(self.prof.values()), None, CACHE)
         self.assertIn("ILCE-6400A 1.01", text)
@@ -512,7 +591,43 @@ class TestRealBodies(unittest.TestCase):
         self.assertNotIn("—", text)
 
 
+class TestPlatform(unittest.TestCase):
+    def test_another_platform_makes_every_mod_not_applicable(self):
+        s = SyntheticBodies()
+        try:
+            cat = synthetic_catalog(s.facts["A"], s.facts["B"])
+            learned = L.learn(cat, {k: s.bodies[k] for k in "AB"})
+            body = s.bodies["C"]
+            body.identity["platform"] = "AArch64 64-bit"
+            prof = R.resolve_body(body, cat, learned)
+            self.assertEqual(prof["mods"]["m"]["status"], "not applicable")
+            self.assertIn("AArch64", prof["mods"]["m"]["not_applicable"])
+        finally:
+            s.close()
+
+    def test_elf_platform_and_folder_hints(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "im.elf"
+            p.write_bytes(b"\x7fELF\x02\x01\x01" + bytes(11) + struct.pack("<H", 183) + bytes(40))
+            self.assertEqual(ig.elf_platform(p), "AArch64 64-bit")
+        self.assertEqual(ig.folder_hints({"input": "ILCE-7C", "found_in": "Sony A7C 2.00 dump/partitions"}),
+                         ("ILCE-7C", "2.00"))
+        self.assertEqual(ig.folder_hints({"input": "dump"}), (None, None))
+
+
 class TestCli(unittest.TestCase):
+    def test_labels_and_collections(self):
+        from tools.fw_profiles import __main__ as cli
+        self.assertEqual(cli.label_for(Path("x/ZV-E10"), ["ILCE-6400=ILCE-6400:2.00", "ZV-E10=ZV-E10:2.02"]),
+                         "ZV-E10:2.02")
+        self.assertIsNone(cli.label_for(Path("x/ILCE-7C"), ["ZV-E10=ZV-E10:2.02"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "fw-collection"
+            (root / "sorted" / "ILCE-7C" / "deep").mkdir(parents=True)
+            (root / "sorted" / "ZV-E10").mkdir()
+            (root / "loose-updater.exe").write_bytes(b"MZ")
+            self.assertEqual([p.name for p in cli.expand(root)], ["loose-updater.exe", "ILCE-7C", "ZV-E10"])
+
     def test_pins_command(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
