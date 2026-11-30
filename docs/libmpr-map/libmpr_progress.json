@@ -1,7 +1,7 @@
 {
   "image_sha256": "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12",
   "image_bytes": 12740352,
-  "overall_pct": 27.10848331036604,
+  "overall_pct": 30.031998319946624,
   "metrics": {
     "abi": {
       "weight": 0.15,
@@ -34,12 +34,12 @@
     "functions": {
       "weight": 0.3,
       "denominator": 37576,
-      "maturity_pct": 5.712289759420906,
+      "maturity_pct": 15.457339791356185,
       "states": {
-        "UNMAPPED": 33702,
+        "UNMAPPED": 27603,
         "LOCATED": 1809,
-        "DECOMPILED": 927,
-        "SPEC_READY": 1138
+        "DECOMPILED": 7020,
+        "SPEC_READY": 1144
       }
     },
     "imports": {
@@ -172,7 +172,7 @@
       "imports": 327,
       "tags": 934,
       "functions": 34848,
-      "maturity_pct": 3.7984006155706385
+      "maturity_pct": 13.861331721124516
     }
   ]
 }

@@ -26537,10 +26537,10 @@
   ],
   "functions": {
     "total": 58992,
-    "unmapped": 55897,
+    "unmapped": 42937,
     "located": 354,
-    "decompiled": 173,
-    "spec_ready": 2568,
+    "decompiled": 12971,
+    "spec_ready": 2730,
     "sample_entries": [
       {
         "vaddr": "0x000fcb30",
