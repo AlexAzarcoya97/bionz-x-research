@@ -103,6 +103,29 @@ class WifiSyncScriptTest(unittest.TestCase):
 
 
 
+class WifiSyncAdapterSeqTest(unittest.TestCase):
+    def test_off_saves_the_highest_seq_assigned(self) -> None:
+        # The next ON restores the saved value as watermark and head: it must
+        # be the head, or the seqs listed but not acked are handed out again.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        # (the third argument, worker or menu thread, comes from the atomic state.txt fix)
+        self.assertEqual(text.count("save_state(ws_seq_floor(&WS_STATE->srv), WS_STATE->srv.acked_index, "), 2)
+        self.assertNotIn("save_state(WS_STATE->srv.q.ack,", text)
+
+
+class WifiSyncAdapterStateFileTest(unittest.TestCase):
+    def test_state_file_written_whole(self) -> None:
+        # The worker and OFF can both save after a worker_stop_timeout: each
+        # writes its own temporary and renames it over state.txt.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        save = text[text.index("static void save_state("):]
+        save = save[:save.index("\n}\n")]
+        self.assertIn('"/tmp_bt/wifisync/state.txt.w"', save)
+        self.assertIn('"/tmp_bt/wifisync/state.txt.m"', save)
+        self.assertIn("SYS_rename", save)
+        self.assertNotIn('write_file("/tmp_bt/wifisync/state.txt", line', save)
+
+
 class WifiSyncAdapterSocketTest(unittest.TestCase):
     """No suite executes wifisync_mod.c here (poc/wifisync-final has a host
     shim that runs these paths): guard the socket calls on the source."""
