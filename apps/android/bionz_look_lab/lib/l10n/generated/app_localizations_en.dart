@@ -481,6 +481,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectionSaved => 'Camera connection saved.';
 
   @override
+  String get testConnection => 'Test connection';
+
+  @override
+  String get testingConnection => 'Testing…';
+
+  @override
+  String get testingConnectionLong => 'Asking the camera…';
+
+  @override
+  String testOk(String id) {
+    return 'Camera $id answered. You are all set.';
+  }
+
+  @override
+  String testOkBand(String id, String band) {
+    return 'Camera $id answered, on Wi-Fi $band. You are all set.';
+  }
+
+  @override
+  String get testNotOnCameraWifi =>
+      'Your phone is not on the camera\'s Wi-Fi. Check the network name and password, then join it in Android\'s Wi-Fi settings.';
+
+  @override
+  String get testPasswordInvalid =>
+      'This password cannot be right: a Wi-Fi password has 8 to 63 characters.';
+
+  @override
+  String get testNoAnswer =>
+      'The camera does not answer. Check that it is on and close to the phone.';
+
+  @override
+  String get testWifiSyncOff =>
+      'The camera\'s Wi-Fi is on, but WiFiSync is not running. Open WiFiSync on the camera.';
+
+  @override
+  String get testUnknown => 'The test could not finish. Try again in a moment.';
+
+  @override
+  String get testOkPlain => 'The camera answered. You are all set.';
+
+  @override
+  String testOkSyncing(String id) {
+    return 'Connected · syncing with camera $id. Photos come in by themselves.';
+  }
+
+  @override
+  String get testOkSyncOff => 'Start syncing to receive photos.';
+
+  @override
+  String get testBusy =>
+      'The camera is there but busy sending photos. Try again in a moment.';
+
+  @override
+  String get testCameraError =>
+      'The camera answered with an error. Turn WiFiSync off and on again on the camera.';
+
+  @override
+  String get testNotOnCameraWifiJoin =>
+      'Your phone is not on the camera\'s Wi-Fi yet. Check the network name and password, then connect from here.';
+
+  @override
+  String get addressCustomNotice =>
+      'This app uses a different address from the camera\'s own.';
+
+  @override
+  String get useDefaultAddress => 'Use the camera\'s default address';
+
+  @override
+  String get defaultAddressRestored => 'Back to the camera\'s default address.';
+
+  @override
+  String get testWrongAddressHint =>
+      'Your phone is on the camera\'s Wi-Fi, but this app looks for the camera at another address.';
+
+  @override
   String get instantPreview => 'Instant preview for RAW files';
 
   @override

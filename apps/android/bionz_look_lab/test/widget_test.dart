@@ -5,10 +5,14 @@ import 'package:bionz_look_lab/l10n/l10n.dart';
 import 'package:bionz_look_lab/main.dart';
 import 'package:bionz_look_lab/models/look_models.dart';
 import 'package:bionz_look_lab/models/sync_models.dart';
+import 'package:bionz_look_lab/services/camera_wifi.dart';
+import 'package:bionz_look_lab/services/connection_test.dart';
 import 'package:bionz_look_lab/services/sync_bridge.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter/widgets.dart'
     show
         Animation,
+        Column,
         CustomPaint,
         EditableText,
         FadeTransition,
@@ -279,6 +283,67 @@ class _StorageFullBridge extends _FakeSyncBridge {
         connectionState: 'Waiting (4000 ms)',
         lastError: 'write failed: ENOSPC (No space left on device)',
       );
+}
+
+/// A bridge whose "Test connection" answers with [answer].
+class _TestingBridge extends _FakeSyncBridge implements ConnectionTesting {
+  _TestingBridge(this.answer);
+
+  final Future<ConnectionTestResult> Function() answer;
+  final List<(String, int)> tests = [];
+  int wifiSettingsOpened = 0;
+  int syncRequests = 0;
+
+  /// Saves and tests, in the order they happened.
+  final List<String> calls = [];
+
+  /// Makes the next save fail like a platform error.
+  bool failNextSave = false;
+
+  @override
+  Future<SyncConfig> saveConfig(SyncConfig config) async {
+    calls.add('save');
+    if (failNextSave) {
+      failNextSave = false;
+      throw PlatformException(code: 'save');
+    }
+    return super.saveConfig(config);
+  }
+
+  @override
+  Future<ConnectionTestResult> testConnection({
+    required String host,
+    required int port,
+  }) {
+    calls.add('test');
+    tests.add((host, port));
+    return answer();
+  }
+
+  @override
+  Future<void> openWifiSettings() async => wifiSettingsOpened++;
+
+  @override
+  Future<void> syncNow() async => syncRequests++;
+}
+
+/// Can also join the camera Wi-Fi itself (feat/join-camera-wifi).
+class _TestingJoinBridge extends _TestingBridge implements CameraWifiJoining {
+  _TestingJoinBridge(super.answer);
+
+  int joins = 0;
+
+  @override
+  Future<void> joinCameraWifi() async => joins++;
+}
+
+Future<void> _openConnectionTest(WidgetTester tester, SyncBridge bridge) async {
+  await tester.pumpWidget(BionzLookLabApp(bridge: bridge));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byTooltip('Settings'));
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(find.text('Test connection'));
+  await tester.pumpAndSettle();
 }
 
 /// Progress (0 to 1) of the active ring drawn around a tab icon.
@@ -749,5 +814,343 @@ void main() {
     expect(find.text('Try again now'), findsOneWidget);
     // The raw message stays in the folded technical details.
     expect(find.textContaining('ENOSPC'), findsNothing);
+  });
+
+  test('a connection test answer is read from the channel map', () {
+    final ok = ConnectionTestResult.fromMap({
+      'ok': true,
+      'cameraId': 'a6c5b626',
+      'channel': 36,
+      'widthMhz': 80,
+    });
+    expect(ok.ok, isTrue);
+    expect(ok.band, '5 GHz');
+    expect(
+      ConnectionTestResult.fromMap({'ok': false, 'reason': 'wifiSyncOff'})
+          .problem,
+      ConnectionProblem.wifiSyncOff,
+    );
+    expect(
+      ConnectionTestResult.fromMap({'ok': false, 'reason': 'later'}).problem,
+      ConnectionProblem.unknown,
+    );
+    expect(
+      const ConnectionTestResult.success(cameraId: 'x', channel: 6).band,
+      '2.4 GHz',
+    );
+  });
+
+  testWidgets('Test connection saves the fields, then names the camera',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async => const ConnectionTestResult.success(
+        cameraId: 'a6c5b626',
+        channel: 36,
+        widthMhz: 80,
+      ),
+    );
+    await _openConnectionTest(tester, bridge);
+    expect(find.text('Save'), findsNothing);
+
+    await tester.enterText(find.byType(EditableText).first, 'A6400-TEST');
+    await tester.pump();
+    await tester.ensureVisible(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+
+    expect((await bridge.getConfig()).ssid, 'A6400-TEST');
+    // Saved first, then tested.
+    expect(bridge.calls, ['save', 'test']);
+    expect(bridge.tests, [('192.168.122.1', 8765)]);
+    expect(
+      find.text('Camera a6c5b626 answered, on Wi-Fi 5 GHz. You are all set.'),
+      findsOneWidget,
+    );
+    // The answer is the confirmation: no "saved" snackbar on top of it.
+    expect(find.text('Camera connection saved.'), findsNothing);
+
+    // Editing a field again clears the old answer.
+    await tester.enterText(find.byType(EditableText).first, 'A6400-OTHER');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('answered'), findsNothing);
+  });
+
+  testWidgets('A camera that never answers reads as not answering',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () => Completer<ConnectionTestResult>().future,
+    );
+    await _openConnectionTest(tester, bridge);
+    await tester.tap(find.text('Test connection'));
+    await tester.pump();
+    expect(find.text('Testing…'), findsOneWidget);
+
+    await tester.pump(connectionTestTimeout);
+    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'The camera does not answer. Check that it is on and close to the phone.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Test connection'), findsOneWidget);
+  });
+
+  testWidgets('Each failure is said in plain words', (WidgetTester tester) async {
+    var answer = const ConnectionTestResult.failure(
+      ConnectionProblem.wifiSyncOff,
+    );
+    final bridge = _TestingBridge(() async => answer);
+    await _openConnectionTest(tester, bridge);
+
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('WiFiSync is not running'), findsOneWidget);
+
+    answer = const ConnectionTestResult.failure(ConnectionProblem.passwordInvalid);
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('8 to 63 characters'), findsOneWidget);
+
+    answer = const ConnectionTestResult.failure(ConnectionProblem.notOnCameraWifi);
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining("not on the camera's Wi-Fi"), findsOneWidget);
+    await tester.tap(find.text('Wi-Fi settings'));
+    await tester.pumpAndSettle();
+    expect(bridge.wifiSettingsOpened, 1);
+  });
+
+  testWidgets('The camera address is filled in and kept under Advanced',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async => const ConnectionTestResult.success(cameraId: 'a6c5b626'),
+    );
+    await _openConnectionTest(tester, bridge);
+    // The main card never shows an address, nor a reset offer by default.
+    expect(find.text('192.168.122.1'), findsNothing);
+    expect(find.text("Use the camera's default address"), findsNothing);
+
+    await tester.ensureVisible(find.text('Advanced'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Advanced'));
+    await tester.pumpAndSettle();
+    expect(find.text('192.168.122.1'), findsOneWidget);
+    expect(find.text('8765'), findsOneWidget);
+  });
+
+  testWidgets('A leftover address goes back to the camera one in one tap',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async => const ConnectionTestResult.success(cameraId: 'a6c5b626'),
+    );
+    await bridge.saveConfig(const SyncConfig(host: '10.0.0.5', port: 9000));
+    await _openConnectionTest(tester, bridge);
+    const notice = "This app uses a different address from the camera's own.";
+    await tester.ensureVisible(find.text(notice));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text("Use the camera's default address"));
+    await tester.pumpAndSettle();
+    final saved = await bridge.getConfig();
+    expect(saved.host, '192.168.122.1');
+    expect(saved.port, 8765);
+    expect(find.text(notice), findsNothing);
+    expect(find.text("Back to the camera's default address."), findsOneWidget);
+    expect(bridge.tests, isEmpty);
+  });
+
+  testWidgets('A failed test on the camera Wi-Fi points at the address',
+      (WidgetTester tester) async {
+    final answers = [
+      const ConnectionTestResult.failure(
+        ConnectionProblem.noAnswer,
+        onCameraWifi: true,
+      ),
+      const ConnectionTestResult.success(cameraId: 'a6c5b626', channel: 36),
+    ];
+    final bridge = _TestingBridge(() async => answers.removeAt(0));
+    await bridge.saveConfig(const SyncConfig(host: '10.0.0.5'));
+    await _openConnectionTest(tester, bridge);
+
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        "Your phone is on the camera's Wi-Fi, but this app looks for the "
+        'camera at another address.',
+      ),
+      findsOneWidget,
+    );
+    // One offer only: the hint replaces the card's notice.
+    expect(find.text("Use the camera's default address"), findsOneWidget);
+
+    await tester.ensureVisible(find.text("Use the camera's default address"));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("Use the camera's default address"));
+    await tester.pumpAndSettle();
+    expect((await bridge.getConfig()).host, '192.168.122.1');
+    expect(bridge.tests, [('10.0.0.5', 8765), ('192.168.122.1', 8765)]);
+    expect(
+      find.text('Camera a6c5b626 answered, on Wi-Fi 5 GHz. You are all set.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Off the camera Wi-Fi, a failure does not blame the address',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async => const ConnectionTestResult.failure(ConnectionProblem.noAnswer),
+    );
+    await bridge.saveConfig(const SyncConfig(host: '10.0.0.5'));
+    await _openConnectionTest(tester, bridge);
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('looks for the camera at another'), findsNothing);
+    // The card's own notice still offers the camera address.
+    expect(find.text("Use the camera's default address"), findsOneWidget);
+  });
+
+  testWidgets('A running sync answers for the camera, never "check it is on"',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async => const ConnectionTestResult.success(
+        cameraId: 'a6c5b626',
+        channel: 36,
+        syncing: true,
+      ),
+    );
+    await bridge.saveConfig(const SyncConfig(host: '10.0.0.5'));
+    await _openConnectionTest(tester, bridge);
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'Connected · syncing with camera a6c5b626. Photos come in by themselves.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('looks for the camera at another'), findsNothing);
+  });
+
+  testWidgets('A busy camera is not blamed on the address',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async => const ConnectionTestResult.failure(
+        ConnectionProblem.busy,
+        onCameraWifi: true,
+      ),
+    );
+    await bridge.saveConfig(const SyncConfig(host: '10.0.0.5'));
+    await _openConnectionTest(tester, bridge);
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('busy sending photos'), findsOneWidget);
+    expect(find.textContaining('Check that it is on'), findsNothing);
+    expect(find.textContaining('looks for the camera at another'), findsNothing);
+  });
+
+  testWidgets('Off the camera Wi-Fi, the app offers to connect itself',
+      (WidgetTester tester) async {
+    final bridge = _TestingJoinBridge(
+      () async =>
+          const ConnectionTestResult.failure(ConnectionProblem.notOnCameraWifi),
+    );
+    await _openConnectionTest(tester, bridge);
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('connect from here'), findsOneWidget);
+    // The link in the answer, not Android's Wi-Fi settings.
+    final link = find.descendant(
+      of: find.ancestor(
+        of: find.textContaining('connect from here'),
+        matching: find.byType(Column),
+      ).first,
+      matching: find.text("Connect to the camera's Wi-Fi"),
+    );
+    expect(link, findsOneWidget);
+    expect(find.text('Wi-Fi settings'), findsNothing);
+    await tester.ensureVisible(link);
+    await tester.pumpAndSettle();
+    await tester.tap(link);
+    await tester.pumpAndSettle();
+    expect(bridge.joins, 1);
+    expect(bridge.wifiSettingsOpened, 0);
+  });
+
+  testWidgets('Found with sync off: the answer offers to start syncing',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async => const ConnectionTestResult.success(cameraId: 'a6c5b626'),
+    );
+    await _openConnectionTest(tester, bridge);
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(find.text('Start syncing to receive photos.'), findsOneWidget);
+    await tester.ensureVisible(find.text('Start syncing'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start syncing'));
+    await tester.pumpAndSettle();
+    expect(bridge.started, isTrue);
+  });
+
+  testWidgets('A failed save ends the test instead of spinning',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async => const ConnectionTestResult.success(cameraId: 'a6c5b626'),
+    )..failNextSave = true;
+    await _openConnectionTest(tester, bridge);
+    await tester.enterText(find.byType(EditableText).first, 'A6400-TEST');
+    await tester.pump();
+    await tester.ensureVisible(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(bridge.calls, ['save']);
+    expect(find.text('Testing…'), findsNothing);
+    expect(find.text('Test connection'), findsOneWidget);
+    expect(find.textContaining('could not finish'), findsOneWidget);
+  });
+
+  testWidgets('Tapping a field keeps the answer; changing it clears it',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async =>
+          const ConnectionTestResult.failure(ConnectionProblem.passwordInvalid),
+    );
+    await _openConnectionTest(tester, bridge);
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('8 to 63 characters'), findsOneWidget);
+    final password = find.byType(EditableText).at(1);
+    await tester.ensureVisible(password);
+    await tester.tap(password);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('8 to 63 characters'), findsOneWidget);
+    await tester.enterText(password, 'a-longer-password');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('8 to 63 characters'), findsNothing);
+  });
+
+  testWidgets('The camera address comes back alone; other edits stay typed',
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async => const ConnectionTestResult.success(cameraId: 'a6c5b626'),
+    );
+    await bridge.saveConfig(const SyncConfig(host: '10.0.0.5'));
+    await _openConnectionTest(tester, bridge);
+    await tester.enterText(find.byType(EditableText).first, 'A6400-TYPED');
+    await tester.pump();
+    final reset = find.text("Use the camera's default address");
+    await tester.ensureVisible(reset);
+    await tester.pumpAndSettle();
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    final saved = await bridge.getConfig();
+    expect(saved.host, '192.168.122.1');
+    expect(saved.ssid, 'A6400-5G-SYNC');
+    expect(find.text('A6400-TYPED'), findsOneWidget);
   });
 }

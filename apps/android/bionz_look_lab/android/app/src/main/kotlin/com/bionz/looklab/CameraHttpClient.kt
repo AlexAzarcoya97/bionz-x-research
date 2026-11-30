@@ -33,6 +33,7 @@ class CameraHttpClient(
     private val host: String,
     private val port: Int,
     private val requireBoundNetwork: Boolean = true,
+    private val connectTimeoutMs: Int = CONNECT_TIMEOUT_MS,
     private val networkProvider: () -> Network?
 ) {
     private data class HttpResponse(
@@ -41,16 +42,33 @@ class CameraHttpClient(
         val bodyBytes: ByteArray
     )
 
+    /**
+     * True once a TCP connection to [host] went through: the camera and its
+     * listener are there, even if the answer then does not come in time.
+     */
+    @Volatile
+    var connected = false
+        private set
+
     private fun openBoundSocket(readTimeoutMs: Int): Socket {
         val net = networkProvider()
         if (requireBoundNetwork && net == null) {
             throw CameraHttpException("Camera Wi-Fi network not bound")
         }
         val sock = net?.socketFactory?.createSocket() ?: Socket()
-        sock.soTimeout = readTimeoutMs
-        sock.tcpNoDelay = true
-        sock.receiveBufferSize = 1024 * 1024
-        sock.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)
+        try {
+            sock.soTimeout = readTimeoutMs
+            sock.tcpNoDelay = true
+            sock.receiveBufferSize = 1024 * 1024
+            sock.connect(InetSocketAddress(host, port), connectTimeoutMs)
+        } catch (t: Throwable) {
+            try {
+                sock.close()
+            } catch (_: Throwable) {
+            }
+            throw t
+        }
+        connected = true
         return sock
     }
 
@@ -138,8 +156,8 @@ class CameraHttpClient(
         }
     }
 
-    fun fetchStatus(): CameraStatus {
-        val resp = requestText("GET", "/status")
+    fun fetchStatus(readTimeoutMs: Int = DEFAULT_READ_TIMEOUT_MS): CameraStatus {
+        val resp = requestText("GET", "/status", readTimeoutMs = readTimeoutMs)
         if (resp.statusCode != 200) {
             throw CameraHttpException("/status failed with HTTP ${resp.statusCode}", resp.statusCode)
         }
