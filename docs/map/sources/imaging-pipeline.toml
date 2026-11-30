@@ -105,6 +105,7 @@ records = [
   "E5001",
   "E5002",
   "E5003",
+  "E5006",
   "E9105",
   "E1888",
   "E1890",
@@ -3448,6 +3449,13 @@ entities = ["img.rcraw", "img.recording-paths"]
 status = "verified-offline"
 text = "UIPC-linked Unicorn execution of unmodified ILCE-6400 2.00 av-cam.bin with osal_uipc.ko (k_uipc_init) plus live E2291 cross-check closes all three S2D MMIO pages to SPEC_READY: 0xF3030000 cRAW2 (51 register literals across 0x63778e20..0x63779314 + 3 .text bl.w pairs, 7-channel clear 0x63cd5d80, ISR dispatcher 0x637790f0), 0xF3031000 RCRAW/IDT (25 live-changing words in E2291, 512-word LUT 0x637792e8/0x63779300, 0x63778d40, 0x637686c4, 0x63b3ef40, 0x63b3ef7c, 0x63b3f0b8, 0x63b3f22c), and 0xF3040000 Camera::Prc (0x6377964c, 20 leaves 0x63779680..0x637797f0, Stop 0x637794a0, IntSrc 0x637795ec), while also verifying S2D tags CODEC_DIAG, SFR_ERR_NOTREADY, rcraw_spatial_equal (including the 16-entry sp+0x08 stack overflow on r7=16 at 0x637679d8), and IMLDECSTAT."
 evidence = ["E5003", "E2291"]
+
+[[claim]]
+id = "C5006"
+entities = ["img.rcraw", "img.recording-paths"]
+status = "verified-offline"
+text = "Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin with all ten ORIL +0x2e0..+0x310 adrs_conv routines + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko initialized against CX62600_UC2.bin, DmmConfig.bin, and kemco.txt, stub_hits == []) closes S2D tags RATECONTROL (0x63a82740, 0x63a82ba4, 0x63a834a8, 0x63a835dc), RcvMPR (0x6366aa9c via parent sfmc_dec ctor 0x6363b85c across all 4 codes and cid 0..7), and SEG (0x63772e2c..0x63773788 via DDL queue 0x009306cc and DmmConfig.bin unit 0x017b, plus whole-image proof that 0x63eef831 is dead), promotes 45 S2D functions (including all 13 E2830 SfrYc.cpp functions 0x63a85980..0x63a862ec running against av-cam.bin's live SDS server on 0x01670464 and 17 RCRAW/DMM functions writing DmmConfig.bin PAs 0x17ae3000/0xfe413e80/0x16796000 to 0xf303159c/7c0/7c4), and restores E5003's 15 S2D SPEC_READY functions (60/95 SPEC_READY)."
+evidence = ["E5006", "E5003", "E2830"]
 
 
 
