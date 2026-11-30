@@ -1,9 +1,10 @@
-# Porting WiFiSync's suspend hook to another ILCE-6400 firmware build
+# Porting WiFiSync to another firmware build or body
 
-This guide is for someone who owns an ILCE-6400 whose firmware build WiFiSync does not
-cover yet and wants to make it work there without sending anyone their firmware: another
-firmware build of the ILCE-6400 (first case: ILCE-6400 2.00 build `8.2.6.0`). Only the
-suspend hook in `im.elf` has to be checked, and a tool does most of it.
+This guide is for someone whose camera WiFiSync does not cover yet (another firmware build
+of a covered body, or a new body) and who wants to make it work there without sending anyone
+their firmware. WiFiSync needs a *camera profile* for each body and build: the offsets,
+sizes and hashes of what it uses in `libmpr.so`, `libInfraFsys.so` and `im.elf`. A tool
+checks whether an existing profile fits your files, and makes a new one from them.
 
 - [Part 1](#part-1-another-build-of-a-covered-body): another firmware build of a body
   WiFiSync already supports (first case: ILCE-6400 2.00 build `8.2.6.0`). The build needs a
@@ -36,13 +37,15 @@ are the running ones ([README, Camera profiles](../mods/wifisync/README.md#camer
 
 ### What a build needs
 
-At ON, WiFiSync reads the size and the FNV-1a of the first 4096 bytes of
-`/usr/lib/libInfraFsys.so` and `/usr/lib/libmpr.so`, and uses the first camera profile
-(`mods/wifisync/camera_profiles/<id>.json`, in file name order) that has both. A build whose
-libraries no profile has is refused at ON (`camera_profile_none`), before anything else of a
-profile is used. The chosen profile then gives the offsets and hashes of the six Fsys entry
-points and of the capture site (`MprMonCtrl::ConPutWriteStill` in `libmpr.so`), which the
-mod checks before it uses them, and, when the build has one, a suspend-hook section.
+At ON, WiFiSync reads the body code (the digits before `_` in `/version.txt`) and the size
+and the FNV-1a of the first 4096 bytes of `/usr/lib/libInfraFsys.so` and
+`/usr/lib/libmpr.so`, and uses the first camera profile
+(`mods/wifisync/camera_profiles/<id>.json`, in file name order) of that body that has both.
+A body or build no profile has is refused at ON (`camera_profile_none`), before anything
+else of a profile is used. The chosen profile then gives the offsets and hashes of the six
+Fsys entry points and of the capture site (`MprMonCtrl::ConPutWriteStill` in `libmpr.so`),
+which the mod checks before it uses them, and, when the build has one, a suspend-hook
+section.
 
 The suspend hook: when the camera goes to sleep, Sony's `im.elf` writes `mem` or `warm` to
 `/sys/power/state`. If WiFiSync's Wi-Fi driver is still loaded then, the camera crashes on
@@ -65,10 +68,10 @@ and does a suspend-hook section fit its `im.elf` (if not, there is no hook).
 Your build may already be covered. Between `8.2.5.7` and `8.2.6.0`, for example, the
 WiFiSync hook site in `libmpr.so` has the same 12 original bytes (at another offset) and
 the six Fsys entry points have the same offsets and identity bytes
-([map, C24](map/mods.md)), so the `im.elf` code may well be unchanged too: for the `im.elf` of
-one read-only `8.2.6.0` camera dump it is (the same four ranges, recorded in
-`ilce6400-fw200-8257.json`'s `also_seen_on`; that build has not run on a camera). Two ways
-to find out for yours, both without writing anything:
+([map, C24](map/mods.md)), and in the `im.elf` of one read-only `8.2.6.0` camera dump the
+suspend writer, its path, PLT stubs and GOT words are where the `8.2.5.7` section says them
+(that dump now has its own profile, `ilce6400-fw200-8260`; no `8.2.6.0` camera has run
+WiFiSync yet). Two ways to find out for yours, both without writing anything:
 
 **Offline, with your files** (step 2 says how to get them):
 
@@ -92,11 +95,13 @@ words against your file's relocations, and runs the analysis of step 3 on your f
 confirm it finds the same thing. On the public `8.2.5.7` files (lines shortened with `...`):
 
 ```text
+version.txt: 38111_03.2019052701
 libmpr.so: 12740352 bytes, FNV-1a 4096 0x7a4ed0d1
 libInfraFsys.so: 411548 bytes, FNV-1a 4096 0x61e41f02
 LIBRARIES MATCH ilce6400-fw200-8257: the mod would pick this profile at ON (expect 'camera_profile 2799968002' in its log). Check its offsets with: verify camera_profiles/ilce6400-fw200-8257.json
 im.elf: ... (21868 bytes, SHA-256 866729eb0bc1e6f5...)
 MATCH ilce6400-fw200-8257 suspend hook (the same file)
+MATCH ilce6400-fw200-8260 suspend hook
 no    ilce6400a-fw101-8276 suspend hook: differs at ...
 The analysis of this file agrees: one function writes /sys/power/state, through these PLT stubs and GOT words.
 The mod would use the suspend hook of ilce6400-fw200-8257 on this im.elf: expect 'hook_profile 2254907883' then 'suspend_hook 1' in its log at ON.
@@ -110,6 +115,10 @@ The mod would use the suspend hook of ilce6400-fw200-8257 on this im.elf: expect
   hook fits this im.elf.` is followed either by where the analysis finds the suspend writer
   (the profile you make in step 3 gets a suspend-hook section) or by `NO PROFILE:` and why
   (see [When the writer is not found](#when-the-writer-is-not-found)).
+- `The mod would use the suspend hook of <id>`: the section the mod takes, picked as the mod
+  picks it: the section of the profile your libraries match when it fits, else the first
+  that fits in file name order. Without the libraries the tool cannot know that profile:
+  when several sections fit it says `Several sections fit` and names the first.
 - Exit code 0: the libraries match (or were not given) and a section fits (or no `im.elf`
   was given). 1: no profile has the libraries, or no section fits. 2: the `im.elf` is not
   an ARM ELF32 executable.
@@ -120,7 +129,8 @@ package pinned, so `LIBRARIES MATCH ilce6400-fw200-8260` (`camera_profile 279797
 means your libraries are those. That dump's `im.elf` (21,820 bytes) differs from the
 `8.2.5.7` one but has the same suspend writer, path, PLT stubs and GOT words, so on such an
 `im.elf` both the `8.2.5.7` and the `8.2.6.0` sections print `MATCH`; the mod uses its own
-profile's first (`hook_profile 2877222145`).
+profile's first, and `check` names it: `The mod would use the suspend hook of
+ilce6400-fw200-8260 on this im.elf: expect 'hook_profile 2877222145'`.
 
 Exit code 0 means nothing to port: build the package (step 5), run the checks (step 6) and
 do the supervised test (step 7). Please still report the result (step 8): a match on a new
@@ -355,9 +365,10 @@ other reasons:
   literal word) outside `libmpr.so` in that layout, a literal word past the end of the
   library, or any table word, strings included, that falls inside a library of that layout:
   `pack_mod_v2` would relocate it;
-- the same libraries as another profile (size and FNV-1a of both): the first would always
-  win. Add your build to that profile's `also_seen_on` list instead. If that profile's
-  section does not fit your `im.elf`, open an issue with the output of `check`.
+- the same libraries and body as another profile (size and FNV-1a of both, and the body
+  code of `identity.system_version`): the first would always win. Add your build to that
+  profile's `also_seen_on` list instead. If that profile's section does not fit your
+  `im.elf`, open an issue with the output of `check`.
 
 ### Step 5: build the package
 
@@ -409,7 +420,7 @@ docker run --rm -v "$PWD":/repo -v "$PWD/artifacts/private":/private:ro -w /repo
 For each profile whose files are found, the suite recomputes the profile with the tool and
 runs the mod's `camera_profile_pick()`, `camera_code_check()` and `hook_ranges_match()` in
 Unicorn on those files, mapped as data. For your profile it must print `PASS
-profile_<id>:...` lines, among them `mod_picks_it_from_its_libraries`,
+profile_<id>:...` lines, among them `mod_picks_it_from_its_libraries_and_body`,
 `mod_accepts_its_code`, `mod_accepts_its_own_jump`,
 `mod_refuses_a_changed_byte_in_each_fsys_entry`, `literal_is_the_file_word` and
 `trampoline_arrives_as_the_original_code` (the start of your `ConPutWriteStill` run as it is
@@ -421,7 +432,8 @@ A profile whose files are not given is a `SKIP profile_<id>`, which fails the ru
 `--allow-skip` (the `8.2.5.7` profile's files are found without an option when the public
 updater is unpacked at `firmware/extracted_a6400`). A profile that records no file hashes
 (none at this revision) is only a `NOTE`. An `im.elf` that no profile records reports
-`NOTE im_elf_<sha>: ... the mod would use the section of <id>` when another section fits
+`NOTE im_elf_<sha>: ... sections that fit: <ids>; the mod uses its own profile's when that
+one is listed, else <id>` when other sections fit
 (step 1), or `SKIP im_elf_<sha>:mod_selects_a_section` when none does.
 
 Then the tool and generator tests and the repository guardrails (standard library only):
