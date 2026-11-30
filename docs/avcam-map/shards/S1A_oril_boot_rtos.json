@@ -1,3 +1,4 @@
+  [warn] unknown key_field in items.abi: ['id', 'kind', 'address', 'state', 'notes', 'auto']
 {
   "schema_version": 1,
   "domain": "1A",
@@ -313,7 +314,7 @@
         "page": "0xf2a01000",
         "literal_loads": 34,
         "state": "SPEC_READY",
-        "notes": "Clock-group 0 unit page clkgrp_f2a01 (E1835, E2291, E3005). Policy-verified live MSC & LiveView baseline in live-mmio-msc.jsonl / live-mmio-msc-vs-liveview.jsonl (E2291) records +0x000=0x0000001b, +0x004=0x00000011, +0x014=0x00000001, +0x02c=0x0000000a. Init 0x639f3b58, shutdown 0x639f3ffc, divider switches 0x639f1e24/0x639f1ecc/0x639f1f26, and 0x63a94044 program +0x000 RMW, poll +0x004 bit 0 and +0x02c bit 1, trigger +0x030 via 0x63d66b4e, and write +0x100..+0x180 via 0x639f04c4. E3005 6-binary Unicorn replay (0 unlinked stubs): replayed 0x639f3b58, 0x639f3ffc, all 0x639f1e24..0x639f1f26 selector inputs, and 0x63a94044 across 70+ live MMIO operations. PLL frequency ratios remain open. (E1835, E2291, E3005)",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000, whole-.text MOVT #0xF2A0 scan = 0. PLL0 clock-group unit (debug command row 0x64555d7c {\"35\", \"pbl_pll0_on\", 0x639f1189}), paired with bank 0xF2A00000. Posted-write helper 0x639f04c4 writes [r0]=r1, reads back [r0], and stores to *0x645ac92c (0x6438d644); 0x63d66a38 reads *(u32*)r0. Init 0x639f3b58 (one-shot guard 0x639f3f88, called by 0x63d67034 from 0x6362a968 before 0x63d66b68(1) sets 0xF2A00024=1): sets +0x020 |= 0x100, writes +0x024=1, polls +0x02C bit 1, writes +0x010=0, reads mode global [0x64555f60] (set by 0x639f3edc, default 1), RMWs +0x000 clearing bit 24 and bits 5:0 and ORing 0x0C (mode 0x50000/0x60000) else 0x1B, writes output dividers +0x100=0x0B/+0x110=0x17/+0x120=0x2F/+0x160=7, polls +0x004 bit 0 (PLL lock), then writes +0x030=1 and polls +0x030==0. Pre-init 0x639f3ffc clears 0xF2A00028 bit 0, sets +0x000 bit 24, then clears +0x000 bits 5:0. Pre-prologue divider/gate helpers 0x639f1e24 (+0x130 in {5,7,19}, 0xF2A00024/28 bit 12), 0x639f1ecc (+0x140 in {8,0xb,0x1a}, bit 16), 0x639f1f24 (+0x150 in {0xb,0x17}, bit 20), and 0x639f1f78 (TBB r0=1 -> +0x180=3, 0xF2A00034/38 bit 24) all strobe commit +0x030=1 via 0x63d66b4e. Zero-stub Unicorn replay verified 0x639f3b58 (modes 1, 0x50000, 0x60000), 0x639f3f88, 0x63d67034, 0x639f3ffc, 0x639f1e24, 0x639f1ecc, 0x639f1f24, and 0x639f1f78 across all 34 Phase 0 mmio_ref offsets (with +0x004/+0x008 in 0x63a94044 from E1835/E3003). Analog PLL/VCO bit semantics remain open. (E1835)",
         "auto": {
           "domain": "1A"
         }
@@ -331,7 +332,7 @@
         "page": "0xf2a11000",
         "literal_loads": 30,
         "state": "SPEC_READY",
-        "notes": "Clock-group 1 unit A page clkgrp_f2a11 (E1835, E2291, E3005). Policy-verified live MSC & LiveView baseline in live-mmio-msc.jsonl / live-mmio-msc-vs-liveview.jsonl (E2291) records +0x000=0x0000001e, +0x004=0x00000011, +0x014=0x00000001, +0x02c=0x0000000a. Init 0x639f3c38(0/1), shutdown 0x639f402c, divider switches 0x639f201c/0x639f20b4, and 0x63a94044 program +0x000..+0x030 and +0x100..+0x150 via 0x639f04c4/0x63d66b4e. E3005 6-binary Unicorn replay (0 unlinked stubs): replayed all entry points across 113+ live MMIO operations. PLL frequency ratios remain open. (E1835, E2291, E3005)",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000, whole-.text MOVT #0xF2A1 scan = 0. PLL1a clock-group unit paired with 0xf2a12000 (PLL1b) and bank 0xf2a10000 (debug row 0x64555d88 {\"36\", \"pbl_pll1_on\", 0x639f1081}). Init 0x639f3c38(r0) (called via 0x639f3fc0 and one-shot guard 0x639f3fa0 [byte 0x64495a0a -> 0x63c01e02 -> 0x635dd984 backup 0x010704fd]): programs 0xf2a10004/0x8, sets +0x020 |= 0x100, +0x024=1, polls +0x02C bit 1, writes +0x010=0, RMWs +0x000 & 0xfefff0c0 ORing 0x20/0x10c/0x21/0x11e from ([0x64555f60], r0), writes +0x100=3/+0x110=3/+0x120=7/+0x130=0xf/+0x140=1, polls +0x004 bit 0, and pulses +0x030=1 until 0. Pre-init 0x639f402c (in 0x639f3ffc) clears 0xf2a10028 bit 0 and sets +0x000 bit 24 / clears bits 5:0. Pre-prologue helpers 0x639f201c (+0x100 in {1,3,7} for r0 in {0,1,3} + 0xf2a10024/28 bit 0, guard-set zero-stub) and 0x639f20b4 (+0x150 in {3,9,0xf} + 0xf2a10024/28 bit 24) commit via 0x63d66b4e (+0x030=1). Zero-stub Unicorn replay verified 0x639f3c38 across all (mode, r0) pairs, 0x639f402c, 0x639f201c (guard-set), and 0x639f20b4, exercising all 30 Phase 0 mmio_ref offsets (with 0x63a94044 +0x004/+0x008 from E1835/E3003 and pbl_pll1_on in 0x639f05ac). Analog PLL1 bit semantics remain open. (E1835)",
         "auto": {
           "domain": "1A"
         }
@@ -340,7 +341,7 @@
         "page": "0xf2a12000",
         "literal_loads": 28,
         "state": "SPEC_READY",
-        "notes": "Clock-group 1 unit B page clkgrp_f2a12 (E1835, E2291, E3005). Policy-verified live MSC & LiveView baseline in live-mmio-msc.jsonl / live-mmio-msc-vs-liveview.jsonl (E2291) records +0x000=0x00000019, +0x004=0x00000011, +0x014=0x00000001, +0x02c=0x0000000a. Init 0x639f3c38(0/1), shutdown 0x639f402c, and divider switches 0x639f201c/0x639f2110 program +0x000..+0x030 and +0x100..+0x150 via 0x639f04c4/0x63d66b4e. E3005 6-binary Unicorn replay (0 unlinked stubs): replayed all entry points across 111+ live MMIO operations. PLL frequency ratios remain open. (E1835, E2291, E3005)",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000, whole-.text MOVT #0xF2A1 scan = 0. PLL1b clock-group unit paired with 0xf2a11000 (PLL1a) and bank 0xf2a10000 (debug row 0x64555d88 {\"36\", \"pbl_pll1_on\", 0x639f1081}). Init 0x639f3c38(r0) configures 0xf2a12000 after 0xf2a11000: +0x020 |= 0x100, +0x024=1, polls +0x02C bit 1, writes +0x010=0, RMWs +0x000 & 0xfefff0c0 ORing 0x116 ([0x64555f60]==0x20000 && r0==0) else 0x119, writes +0x100=3/+0x110=3/+0x120=7/+0x130=0xf/+0x140=3, polls +0x004 bit 0, and pulses +0x030=1 until 0. Pre-init 0x639f402c clears 0xf2a10028 bit 0 and sets +0x000 bit 24 / clears bits 5:0. Pre-prologue helpers 0x639f201c (+0x100 in {1,3,7} alongside 0xf2a11100) and 0x639f2110 (first routine in Phase 0 0x639f2114; +0x150 in {3,9,0xf} + 0xf2a10024/28 bit 25) commit via 0x63d66b4e (+0x030=1). Zero-stub Unicorn replay verified 0x639f3c38, 0x639f402c, 0x639f201c (guard-set), and 0x639f2110 across all 28 Phase 0 mmio_ref offsets (with pbl_pll1_on in 0x639f05ac). Analog PLL1b bit semantics remain open. (E1835)",
         "auto": {
           "domain": "1A"
         }
@@ -594,5 +595,8 @@
       "0x63a59170"
     ]
   },
-  "notes": []
+  "notes": [
+    "2026-11-30: Promoted MMIO 0xf2a01000 (PLL0) and 5 E1835 LOCATED functions (0x639f3b58, 0x639f1e2a [entry 0x639f1e24], 0x639f1ed0 [entry 0x639f1ecc], 0x639f1f2a [entry 0x639f1f24], 0x639f1f7a [entry 0x639f1f78]) to SPEC_READY after Capstone disassembly and zero-stub Unicorn replay against av-cam.bin (90d515cf...); promoted 0x639f05ac UNMAPPED -> LOCATED (4,042-byte Phase 0 container enclosing 46 debug console handlers 0x64555bf0..0x64555f44, including pbl_pll0_on 0x639f1188, pbl_pll1_on 0x639f1080, pbl_pll2_on 0x639f0fcc, pbl_pll_refclk 0x639f120c, and pbl_ck_*); extended 0xf2a00000 notes.",
+    "2026-11-30: Promoted MMIO 0xf2a11000 (PLL1a) and 0xf2a12000 (PLL1b), plus E1835 LOCATED functions 0x639f3c38 and 0x639f20b8 [entry 0x639f20b4], to SPEC_READY after Capstone disassembly and zero-stub Unicorn replay against av-cam.bin (90d515cf...); promoted 0x639f201e [entry 0x639f201c] (guard-set replayed zero-stub; first-call enters backup 0x010704fd via 0x639f3fa0 -> 0x63c01e02 -> 0x635dd984) and 0x639f2114 (0x639f2110..0x639f2160 replayed zero-stub; 0x639f216c..0x639f2214 covers 0xf2a31000) to DECOMPILED; extended 0xf2a10000 notes."
+  ]
 }
