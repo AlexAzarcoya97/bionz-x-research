@@ -332,6 +332,7 @@ records = [
   "E7042",
   "E7043",
   "E7044",
+  "E7045",
   "E1888",
   "E1889",
   "E1890",
@@ -6244,3 +6245,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "6-binary LinkedHarnessV4 + LinkedHarnessV7 execution (av-cam.bin 90d515cf... + osal_uipc.ko + osal_utm.ko + liro.ko + backup.ko + dmm.ko, stub_hits == [], unhandled_ext_hits == [], 0 code-skipping hooks) promotes all 139 remaining DECOMPILED Shard 1B functions to SPEC_READY (79 -> 218 / 218 = 100.00% SPEC_READY, including hookless osal_uipc.ko message-enqueue workers 0x636ce248 SDF::TaskMain and 0x63745dfc VEF::Subsystem::TaskMain, pre-prologue 0x6373fb9c +0xf0 virtual dispatch via 0x644f8a28, SDF session teardown 0x638d4818 with 0xffff handle sentinels at SDF + 0x6690, and ratio evaluator 0x63acd294), completing 100.00% of S1B_liro_ipc_commands.json (285/285 commands, 11/11 tags, 218/218 functions)."
 evidence = ["E3105", "E3104", "E3103", "E3101"]
+
+[[claim]]
+id = "C7945"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay batch 2 (tests/test_avcam_s9r_7bin_tags_batch2.py: av-cam.bin 90d515cf + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko + ScalarInfra/SSM/AudioIp real firmware initializers 0x63a81cb4/0x63a7d558/0x639e8480, spinlock-clean .ko RW snapshots, 8 KiB sub-object and 64 KiB zero-filled CamCore/out-pointer struct modes, unmodified .rodata/.data code-pointer tables 0x63e37428..0x645a87bc, AAPCS r4..r11 preserved, stub_hits == []) promotes 34 additional Shard 9R tags (137 indexed strings across 73 unique consumer functions: AFmap, ATTR, BASE, Buffering, Core, Core2, CrePIN, IMME, LC, LIF, LockError, MON, OK, PROC, PanelEvf, PanoramaStitch, PanoramaSweepEnd, SCN, STOP, SYNC_MGR, SndPIN, THM, Transfer, UpdateSweepCanvas, WRAP, dda_jpg_decode, dda_jpg_fill, dda_jpg_get_stream_samplingfactor, dda_jpg_stream_anlyze, dda_rc_fill, ddl_set_rcraw_params, ddls_srotate_sa_start_cb, ddls_stitch_sa_start_cb, history) from DECOMPILED to SPEC_READY (S9R tags 541 -> 575 SPEC_READY, overall maturity 94.86220855% -> 95.13493582%)."
+evidence = ["E7045", "E7044", "E5013", "E2724"]
