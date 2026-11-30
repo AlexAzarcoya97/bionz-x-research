@@ -867,6 +867,7 @@ records = [
   "E4020",
   "E4021",
   "E2762",
+  "E2761",
 ]
 
 [[entity]]
@@ -6413,3 +6414,18 @@ id = "C2762"
 entities = ["qemu.sd-media"]
 text = "create_sdhc_fat32_image gave each directory one cluster, so with 32 KiB clusters a folder kept only its first 1,022 files (1,023 entries in the root) and later entries were silently unreachable (1,100 files: mdir lists 1,022, fsck.fat reclaims 78 clusters). Directories are now cluster chains linked in the FAT: the same card lists 1,100 files and fsck.fat exits 0; cards whose folders fit in one cluster are byte-identical to before; a folder over the FAT32 limit of 65,536 entries is refused."
 evidence = ["E2762"]
+id = "C2761"
+entities = ["qemu.handover", "qemu.board"]
+text = "In the public-updater kernel (vmlinux.bin 12eeec82...) the SoC watchdog at 0xF2402000 is cleared by watchdog_tick only on CPU 0, from the periodic tick (tick_handle_periodic -> tick_periodic -> update_process_times -> run_local_timers -> watchdog_tick); on every CPU the tick also reloads the private watchdog at 0xF8000620 (cpu_wdt_restart). watchdog_touch has 12 direct callers, all in the warm-boot image and suspend paths. The kernel has no tickless or high-resolution tick symbols."
+evidence = ["E2761", "E0636"]
+id = "C2761-2"
+entities = ["qemu.handover"]
+status = "inference"
+text = "One cxd4115-wdt ch0 expiry (cmp 0x7A314, 500 ms) in six -icount runs on the same 3,000-file card, absent from a rerun with the same WiFiSync build and from a control without any mod, is most likely an emulator timing artifact: the kick runs in the tick interrupt, which no user thread can delay, and hwtimer_on 'caught up' lines show the guest arming timers after their expiry in these emulator runs. The cause of the expiry was not observed."
+evidence = ["E2761"]
+[[hazard]]
+id = "H03"
+title = "Blaming a mod for a single emulated watchdog reset"
+effect = "One of six runs on a 3,000-file card reset the emulated camera through the CXD4115 watchdog model; it was first attributed to the WiFiSync build under test, which then needed five more runs to clear."
+rule = "A user-space mod cannot starve the watchdog kick (E2761). Before attributing a cxd4115-wdt expiry to a mod, repeat the run, add a control without the mod, and look for hwtimer_on 'caught up' lines in the console."
+evidence = ["E2761"]
