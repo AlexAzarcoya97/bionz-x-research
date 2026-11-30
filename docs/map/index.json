@@ -1419,7 +1419,8 @@
         "C5009",
         "C493",
         "C494",
-        "C5011"
+        "C5011",
+        "C5013"
       ],
       "inactive_claims": []
     },
@@ -17326,6 +17327,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5013",
+        "file": "1979-avcam-s2d-sfrs-consumers.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C1979",
@@ -23028,6 +23036,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5013",
+        "file": "2713-avcam-s9r-nof-rsw-gate-and-dfm-avio-functions.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C1213",
@@ -23352,6 +23367,15 @@
         "kind": "claim",
         "id": "C7938",
         "file": "2850-avcam-1c-paired-static-accessors.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2865": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5013",
+        "file": "2865-avcam-9r-cmd-dfe-ec-out-sa-tag-consumers.md",
         "status": "verified-offline"
       }
     ],
@@ -24100,6 +24124,22 @@
         "kind": "claim",
         "id": "C5011",
         "file": "5011-avcam-9r-s3-band-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5013",
+        "file": "5011-avcam-9r-s3-band-tags-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5013": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5013",
+        "file": "5013-avcam-9r-s3-band-polymorphic-tags-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -31662,6 +31702,9 @@
       "imaging-pipeline"
     ],
     "5011-avcam-9r-s3-band-tags-closure.md": [
+      "imaging-pipeline"
+    ],
+    "5013-avcam-9r-s3-band-polymorphic-tags-closure.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
