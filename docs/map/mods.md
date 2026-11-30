@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu.
 - **Evidence span:** see record index; last reviewed 2026-11-27.
-- **Deep review:** 0 of 23 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 24 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -127,6 +127,22 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
+### <a id="mod-movie-nr"></a>Movie NR
+
+`mod.movie-nr` | module
+
+RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) with two options: Movie NR Off (default) and 2nd NR block Off (the CAMNRSTL block in Sony's own all-off state). Block 1 clears the six YC movie-NR stage switches NR::CalcOnOff (0x6397CA18) reads from the NR tuning working copy (VA 0x64338B70, filled from Backup property 0x3002E) and restores the saved bytes on OFF; while ON it points CamShadow's slot for that copy (0x64542568) at the property's live copy in Backup RAM, so a CamShadow save cannot store the cleared switches.
+
+Aliases: `MovieNR.mod`, `movie_nr`, `NR::CalcOnOff`, `Movie NR Off`, `CAMNRSTL`
+
+Current knowledge:
+
+- **C26** `OFFLINE` MovieNR.mod (2,756 B, 04a8db1a...) clears bytes 0..5 of the NR tuning working copy (VA 0x64338B70, from Backup property 0x3002E) that NR::CalcOnOff (0x6397CA18) copies into the movie NR output for ApiIdx 2/4/7, and restores the saved bytes on OFF. Unicorn on the retail image: Sony's NR::CalcOnOff returns 01 01 01 01 01 00 before, 00x6 after ON, stock after OFF. In the E0786 emulator (Mod Loader v2, real Mods menu) CAMNRMOV::job_YC_CalcParam ran with ApiIdx 7 in live view and while recording, and its output switches were 00x6 with the mod ON. A run with both pack mods ON and a control run with fail-closed wrong-address builds and the same keys wrote the same eMMC regions (/setting 843,935 B, /tmp 1,958,195 B) and the same Backup file offsets; no Backup RAM byte changed in the pack run that did not also change in the control runs. The emulator ISP applies no NR; no physical camera. ([README](../evidence/external-movie-nr-retail-200/README.md))
+- **C27** `OFFLINE` The NR working copy MovieNR clears is CamShadow's shadow of Backup 0x3002E (0x300D7 in PAL): CamShadowWriteBackup (0x638F1738, adjust command 0x0404/0xE2) and CamShadowFinalize (0x638F1548, av-cam teardown) copy it back into Backup RAM. In QEMU, with the earlier package a58fc104... ON, adjstctl.elf 0x0404 0x00e2 d:0x0003002E stored 00x6 in Backup RAM 0x3002E, and a reload (0x00e1) brought NR off back with the mod OFF; seven menu changes (NR, ISO, Picture Profile, movie format, NTSC/PAL) never wrote 0x3002E. Package 04a8db1a... points CamShadow's slot 0x64542568 at the Backup live copy while ON: the same save, a save-all and a reload left Backup stock; 20 Unicorn tests include Sony's CamShadowWriteBackup on the retail image and a red check. The trigger of the teardown task on a real body is not identified; no physical camera. ([README](../evidence/external-movie-nr-retail-200/README.md))
+- **C28** `OFFLINE` MovieNR.mod (3,880 B, c559e9be...) adds a '2nd NR block' option for the CAMNRSTL block (0x63977E7C, ApiIdx 2, every frame before CAMNRMOV): Off writes 0 to working copy +0xA60..+0xA65 and to the two q<t gate tables (+0x1B00, +0x1B10) and 0xFFFF to the four q>=t tables (+0x1B20, +0x1B30, +0x1B40, +0x2FA0), the inputs of Sony's on/off routine 0x63975820, so its twelve outputs are 0 as in Sony's own CamNrOnOff==1 path. In Unicorn on the retail image Sony's routine gives the stock outputs before ON (banks 0..7, 15 queries), all zero with Off, stock after OFF, and SetNrOnOff (0x63975A4C) publishes 00 00 00 00 01 00. In the E0786 emulator the hardware set sequence (0x639A2514 -> 0x63975B98) copied the CAMNRSTL output into a hardware parameter buffer (0x6440A550) in live view and around a recording; with the mod ON through Mod Loader v2 that buffer held 00 00 00 00 01 00 and zero switches, CamShadow's slot pointed at the Backup live copy, and against a fail-closed control with the same keys no Backup RAM byte changed that a stock recording did not also change. Which stage each switch controls (luma or chroma) is not decoded; the emulator ISP applies no NR; no physical camera. ([README](../evidence/external-movie-nr-retail-200/README.md))
+
+Related: [Mod Loader v2](#mod-loader-v2)
+
 ### <a id="mod-focus-bracket-a7c"></a>FocusBracket.mod (ILCE-7C)
 
 `mod.focus-bracket-a7c` | module
@@ -141,7 +157,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (30 files)
+## Record index (31 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -164,6 +180,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9104](../evidence/9104-a6100-photonbin-6mp-port.md) | 2026-11-24 | Porting `PhotonBin 6MP` to `ILCE-6100` (FW `1.00`) and Hardware Verification |  |  |
 | [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) | 2026-11-26 | Sony ILCE-7C (a7C) QEMU board, hostwin transfers, and Mod Loader v2 port |  |  |
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
+| [README.md](../evidence/external-movie-nr-retail-200/README.md) | 2026-11-29 | External receipt: Movie NR (`MovieNR.mod`) on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-open-gate-retail-200/README.md) | 2026-11-28 | External receipt: Open Gate 3:2 on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-wifisync-retail-200/README.md) | 2026-11-29 | External receipt: WiFiSync build-specific values on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-zve10-menu/README.md) | 2026-11-21 | External ZV-E10 QEMU adapted-menu receipt |  | \| Input \| UART commands injected native function events. Vertical wire labels required correction; after-draw state was awaited after consumption. This is not physical button/ADC/FRONT emulation. \| / This comparison does not supersede the upstream a6400 results in |

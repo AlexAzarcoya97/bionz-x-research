@@ -26,6 +26,11 @@ snapshot or its recorded test count.
   `ilce_6400_8257` target for `mods/open_gate/` on the public-updater build (`8.2.5.7`);
   addresses located from content, four QEMU receipts equal to E0741, Unicorn e2e on
   the retail images. No physical camera, no recorded clip.
+- [ILCE-6400 retail FW 2.00 Movie NR receipt, 2026-11-29/30](external-movie-nr-retail-200/README.md):
+  `mods/movie_nr/` on the public-updater build (`8.2.5.7`): the two YC NR blocks (`CAMNRMOV`,
+  `CAMNRSTL`) traced to Sony's on/off code and hardware parameter buffers; CamShadow saving the
+  cleared switches into Backup found and blocked; Mod Loader v2 in QEMU with persistence checks
+  against fail-closed controls. No physical camera, no measured image.
 - [ILCE-6400 retail FW 2.00 WiFiSync receipt, 2026-11-29](external-wifisync-retail-200/README.md):
   `ilce_6400_8257` target for `mods/wifisync/` on the public-updater build (`8.2.5.7`);
   library identities, hook site and Fsys entry points re-read from the updater, default

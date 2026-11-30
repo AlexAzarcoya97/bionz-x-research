@@ -25,6 +25,7 @@ records = [
   "mods/*",
   "external-zve10-menu/*",
   "external-open-gate-retail-200/*",
+  "external-movie-nr-retail-200/*",
   "external-wifisync-retail-200/*",
 ]
 
@@ -77,6 +78,14 @@ name = "OpenGate32 / OpenGateSensor"
 aliases = ["OpenGate32.mod", "OpenGateSensor.mod", "open_gate_32", "open_gate_sensor"]
 related = ["mod.loader-v2"]
 summary = "RAM-only 3-tier SMOD v2 + SMNU nested-submenu mods (5.1K True 4K 5064x3376/4140x2760 default, 6K Reg01 Full 6000x4000 + reg 0x0001=0x40 + S-Ele crash guard, and Full-FOV 2K Mode 10 1996x1332) synchronizing ExlHelper, DMM, VPI, ZIMA DVENC, and libmpr.so EncOpen (.text + .rodata) for 3240x2160, 1620x1080, or Anamorphic recording on ILCE-6400 and ILCE-6400A."
+
+[[entity]]
+id = "mod.movie-nr"
+kind = "module"
+name = "Movie NR"
+aliases = ["MovieNR.mod", "movie_nr", "NR::CalcOnOff", "Movie NR Off", "CAMNRSTL"]
+related = ["mod.loader-v2"]
+summary = "RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) with two options: Movie NR Off (default) and 2nd NR block Off (the CAMNRSTL block in Sony's own all-off state). Block 1 clears the six YC movie-NR stage switches NR::CalcOnOff (0x6397CA18) reads from the NR tuning working copy (VA 0x64338B70, filled from Backup property 0x3002E) and restores the saved bytes on OFF; while ON it points CamShadow's slot for that copy (0x64542568) at the property's live copy in Backup RAM, so a CamShadow save cannot store the cleared switches."
 
 [[claim]]
 id = "C01"
@@ -263,3 +272,24 @@ entities = ["mod.wifisync"]
 status = "verified-offline"
 text = "An ilce_6400_8257 target builds WiFiSync for the public-updater ILCE-6400 2.00 build (8.2.5.7): the libmpr.so/libInfraFsys.so size and first-4-KiB FNV pins and the ConPutWriteStill hook (libmpr.so +0x008791A4, same 12 original bytes) were re-read from the updater, and the six Fsys entry offsets and identity bytes equal the 8.2.6.0 pins. The default package is byte-identical before and after the change; the 8257 package passes the Unicorn packaging checks against the retail libmpr.so. Built offline, not run on a camera."
 evidence = ["doc:external-wifisync-retail-200/README.md"]
+
+[[claim]]
+id = "C26"
+entities = ["mod.movie-nr"]
+status = "verified-offline"
+text = "MovieNR.mod (2,756 B, 04a8db1a...) clears bytes 0..5 of the NR tuning working copy (VA 0x64338B70, from Backup property 0x3002E) that NR::CalcOnOff (0x6397CA18) copies into the movie NR output for ApiIdx 2/4/7, and restores the saved bytes on OFF. Unicorn on the retail image: Sony's NR::CalcOnOff returns 01 01 01 01 01 00 before, 00x6 after ON, stock after OFF. In the E0786 emulator (Mod Loader v2, real Mods menu) CAMNRMOV::job_YC_CalcParam ran with ApiIdx 7 in live view and while recording, and its output switches were 00x6 with the mod ON. A run with both pack mods ON and a control run with fail-closed wrong-address builds and the same keys wrote the same eMMC regions (/setting 843,935 B, /tmp 1,958,195 B) and the same Backup file offsets; no Backup RAM byte changed in the pack run that did not also change in the control runs. The emulator ISP applies no NR; no physical camera."
+evidence = ["doc:external-movie-nr-retail-200/README.md"]
+
+[[claim]]
+id = "C27"
+entities = ["mod.movie-nr"]
+status = "verified-offline"
+text = "The NR working copy MovieNR clears is CamShadow's shadow of Backup 0x3002E (0x300D7 in PAL): CamShadowWriteBackup (0x638F1738, adjust command 0x0404/0xE2) and CamShadowFinalize (0x638F1548, av-cam teardown) copy it back into Backup RAM. In QEMU, with the earlier package a58fc104... ON, adjstctl.elf 0x0404 0x00e2 d:0x0003002E stored 00x6 in Backup RAM 0x3002E, and a reload (0x00e1) brought NR off back with the mod OFF; seven menu changes (NR, ISO, Picture Profile, movie format, NTSC/PAL) never wrote 0x3002E. Package 04a8db1a... points CamShadow's slot 0x64542568 at the Backup live copy while ON: the same save, a save-all and a reload left Backup stock; 20 Unicorn tests include Sony's CamShadowWriteBackup on the retail image and a red check. The trigger of the teardown task on a real body is not identified; no physical camera."
+evidence = ["doc:external-movie-nr-retail-200/README.md"]
+
+[[claim]]
+id = "C28"
+entities = ["mod.movie-nr"]
+status = "verified-offline"
+text = "MovieNR.mod (3,880 B, c559e9be...) adds a '2nd NR block' option for the CAMNRSTL block (0x63977E7C, ApiIdx 2, every frame before CAMNRMOV): Off writes 0 to working copy +0xA60..+0xA65 and to the two q<t gate tables (+0x1B00, +0x1B10) and 0xFFFF to the four q>=t tables (+0x1B20, +0x1B30, +0x1B40, +0x2FA0), the inputs of Sony's on/off routine 0x63975820, so its twelve outputs are 0 as in Sony's own CamNrOnOff==1 path. In Unicorn on the retail image Sony's routine gives the stock outputs before ON (banks 0..7, 15 queries), all zero with Off, stock after OFF, and SetNrOnOff (0x63975A4C) publishes 00 00 00 00 01 00. In the E0786 emulator the hardware set sequence (0x639A2514 -> 0x63975B98) copied the CAMNRSTL output into a hardware parameter buffer (0x6440A550) in live view and around a recording; with the mod ON through Mod Loader v2 that buffer held 00 00 00 00 01 00 and zero switches, CamShadow's slot pointed at the Backup live copy, and against a fail-closed control with the same keys no Backup RAM byte changed that a stock recording did not also change. Which stage each switch controls (luma or chroma) is not decoded; the emulator ISP applies no NR; no physical camera."
+evidence = ["doc:external-movie-nr-retail-200/README.md"]

@@ -2148,6 +2148,26 @@
       ],
       "inactive_claims": []
     },
+    "mod.movie-nr": {
+      "area": "mods",
+      "name": "Movie NR",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "MovieNR.mod",
+        "movie_nr",
+        "NR::CalcOnOff",
+        "Movie NR Off",
+        "CAMNRSTL"
+      ],
+      "anchor": "mods.md#mod-movie-nr",
+      "active_claims": [
+        "C26",
+        "C27",
+        "C28"
+      ],
+      "inactive_claims": []
+    },
     "mod.focus-bracket-a7c": {
       "area": "mods",
       "name": "FocusBracket.mod (ILCE-7C)",
@@ -25670,6 +25690,27 @@
         "status": "verified-offline"
       },
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C26",
+        "file": "external-movie-nr-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C27",
+        "file": "external-movie-nr-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C28",
+        "file": "external-movie-nr-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C25",
@@ -30921,6 +30962,9 @@
     ],
     "external-ilce7c-usb-ids/README.md": [
       "platform-multidevice"
+    ],
+    "external-movie-nr-retail-200/README.md": [
+      "mods"
     ],
     "external-open-gate-retail-200/README.md": [
       "mods"
