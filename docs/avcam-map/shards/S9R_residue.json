@@ -5714,8 +5714,8 @@
     "total": 56782,
     "unmapped": 1612,
     "located": 141,
-    "decompiled": 18005,
-    "spec_ready": 37024,
+    "decompiled": 16455,
+    "spec_ready": 38574,
     "entry_points": []
   },
   "notes": [
@@ -5754,6 +5754,7 @@
     "E7037 and docs/avcam-map/s9r-tag-contracts-v2.jsonl promote 15 shard-9R tags via 3-state osal_uipc.ko linked Unicorn replay and .data descriptor/command-table walker resolution: 2 LOCATED -> SPEC_READY (PRC across 30 consumers, ms), 1 LOCATED -> DECOMPILED (BR), and 12 DECOMPILED -> SPEC_READY (ENC, MAGIC, MINNA, NO_TRANS, SetDfmAVIO, TIMING240p, ZNR, app, get_sa_info, tgt, vd, volume; stub_hits == [], functions untouched).",
     "E7038 and docs/avcam-map/linked-v6-{functions-1,upgrades-1,decompiled-functions-1}.jsonl promote 3 UNMAPPED -> SPEC_READY, upgrade 153 DECOMPILED -> SPEC_READY, and promote 268 UNMAPPED -> DECOMPILED shard-9R functions (424 contracts verified with 0 diffs outside [0x63aa0000, 0x63c40000) via Linked Scale Engine v6: 4-phase genuine osal_uipc.ko replay + 4,096-insn wide CFG, indirect-switch, and prologue-CFG decode).",
     "E7039 and docs/avcam-map/linked-v6-{functions-2,decompiled-functions-2}.jsonl promote 209 UNMAPPED -> SPEC_READY and 378 UNMAPPED -> DECOMPILED shard-9R functions (587 contracts; 1,011 combined Linked v6 rows verified with 0 diffs outside [0x63aa0000, 0x63c40000) after excluding cross-shard S1A..S2F.json and interior call-site prose false positives).",
-    "E6014: Dual-UIPC (osal_uipc.ko k_uipc_init live vpools vs OOM -1023), TBB/TBH 0..21 switch sweep, and 5-level deep pointer-chain engine closes 24 remaining S4-band UNMAPPED functions in docs/avcam-map/s4-band-functions-2.jsonl (12 SPEC_READY + 12 DECOMPILED; unmapped: 4,095 -> 4,071) and upgrades 112 cold-verified DECOMPILED functions in 0x63aa0000..0x63c40000 (strictly disjoint from PR #843) to SPEC_READY in docs/avcam-map/s4-band-upgrades-3.jsonl (decompiled: 17,783 -> 17,683, spec_ready: 34,763 -> 34,887, stub_hits == [])."
+    "E6014: Dual-UIPC (osal_uipc.ko k_uipc_init live vpools vs OOM -1023), TBB/TBH 0..21 switch sweep, and 5-level deep pointer-chain engine closes 24 remaining S4-band UNMAPPED functions in docs/avcam-map/s4-band-functions-2.jsonl (12 SPEC_READY + 12 DECOMPILED; unmapped: 4,095 -> 4,071) and upgrades 112 cold-verified DECOMPILED functions in 0x63aa0000..0x63c40000 (strictly disjoint from PR #843) to SPEC_READY in docs/avcam-map/s4-band-upgrades-3.jsonl (decompiled: 17,783 -> 17,683, spec_ready: 34,763 -> 34,887, stub_hits == []).",
+    "E7040 and docs/avcam-map/linked-v7-upgrades-1.jsonl upgrade 1,550 DECOMPILED -> SPEC_READY shard-9R functions (31,268 / 31,268 local instructions covered 100% across 4,798 clean runs with 0 diffs outside [0x63aa0000, 0x63c40000) via Linked Scale Engine v7: polymorphic Sony av-cam.bin base/dummy vtable seeding 0x644e6370 / 0x644f8748 + 4-phase genuine osal_uipc.ko replay, stub_hits == [])."
   ]
 }
