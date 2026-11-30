@@ -329,6 +329,7 @@ records = [
   "E7040",
   "E7041",
   "E7042",
+  "E7043",
   "E1888",
   "E1889",
   "E1890",
@@ -6194,3 +6195,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "LinkedHarnessV4 execution with the 0x70000000..0x80000000 uncached MMIO aperture mapped (arch_phys_to_noncache(0xFxxxxxxx) -> 0x7xxxxxxx) promotes all 7 remaining Shard 2F SIO DMAC (0xF2405000..0xF2405840: 0x63a5bd4c, 0x63a5bdac, 0x63a5bf90, 0x63a5bfc4/entry 0x63a5bfc0, 0x63a5c02c, 0x63a5c0a4) and SDIO/MS (0xF3802000: 0x639f02d0) diagnostic register-dump functions from DECOMPILED to SPEC_READY across 250/250 instructions and 14/14 conditional-branch edges (94/94 = 100.00% of Shard 2F functions SPEC_READY, stub_hits == [], unhandled_ext_hits == [])."
 evidence = ["E6020", "E6010", "E6006"]
+
+[[claim]]
+id = "C7943"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linked Unicorn Function Scale Engine v9 (tools/research/avcam_linked_v9_specs.py, docs/avcam-map/linked-v9-{upgrades-1,functions-1,decompiled-functions-1}.jsonl: boot-time std::locale::classic() 0x63aa205c, Dual-Pool 8-slab allocator 0x63bcacec @ 0x20800000 vs pre-init OOM, 8-KiB Itanium C++ ABI negative-offset RTTI BX/RET0/RET1 vtables + mandatory vt=None pure writable pImpl override, writable .ko .data/.bss & backup.ko preset 0x00680000+ probing, pairwise immediate sums, 2D multi-index grids, selective single-.bss zeroing, and strict function-crediting citation filtering, stub_hits == []) upgrades 169 DECOMPILED -> SPEC_READY (4,415 / 4,415 insns across 801 runs), promotes 17 UNMAPPED -> SPEC_READY (443 / 443 insns across 66 runs), and promotes 61 UNMAPPED -> DECOMPILED (8,499 insns decoded) across Shard 9R outside [0x63aa0000, 0x63c40000) with 0 verification diffs across 247 rows."
+evidence = ["E7043", "E7042", "E6016", "E6017", "E6018"]

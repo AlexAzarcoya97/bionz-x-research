@@ -3275,7 +3275,8 @@
         "C6018",
         "C7942",
         "C6019",
-        "C6020"
+        "C6020",
+        "C7943"
       ],
       "inactive_claims": [
         "R06",
@@ -24631,6 +24632,13 @@
         "id": "C6018",
         "file": "6016-avcam-9r-s4-band-poly-vtables-and-locale-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7943",
+        "file": "6016-avcam-9r-s4-band-poly-vtables-and-locale-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6017": [
@@ -24654,6 +24662,13 @@
         "id": "C6019",
         "file": "6017-avcam-9r-s4-band-wide-ops-and-pimpl-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7943",
+        "file": "6017-avcam-9r-s4-band-wide-ops-and-pimpl-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6018": [
@@ -24668,6 +24683,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6019",
+        "file": "6018-avcam-9r-s4-band-dual-pool-and-kmod-bss-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7943",
         "file": "6018-avcam-9r-s4-band-dual-pool-and-kmod-bss-upgrades.md",
         "status": "verified-offline"
       }
@@ -25606,6 +25628,22 @@
         "kind": "claim",
         "id": "C7942",
         "file": "7042-avcam-linked-scale-engine-v8-subobject-lanes.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7943",
+        "file": "7042-avcam-linked-scale-engine-v8-subobject-lanes.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7043": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7943",
+        "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
         "status": "verified-offline"
       }
     ],
@@ -32088,6 +32126,9 @@
       "qemu-a6400"
     ],
     "7042-avcam-linked-scale-engine-v8-subobject-lanes.md": [
+      "qemu-a6400"
+    ],
+    "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
