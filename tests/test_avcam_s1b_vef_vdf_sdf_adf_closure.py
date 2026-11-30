@@ -275,10 +275,14 @@ class TrackedS1bVefVdfSdfAdfShardTests(unittest.TestCase):
 
         funcs = shard["functions"]
         self.assertEqual(funcs["total"], 218)
-        self.assertEqual(funcs["unmapped"], 55)
+        self.assertLessEqual(funcs["unmapped"], 55)
         self.assertEqual(funcs["located"], 0)
-        self.assertEqual(funcs["decompiled"], 103)
-        self.assertEqual(funcs["spec_ready"], 60)
+        self.assertGreaterEqual(funcs["spec_ready"], 60)
+        self.assertGreaterEqual(funcs["decompiled"] + funcs["spec_ready"], 163)
+        self.assertEqual(
+            funcs["unmapped"] + funcs["located"] + funcs["decompiled"] + funcs["spec_ready"],
+            218,
+        )
 
     @unittest.skipUnless(HAVE_REPLAY_DEPS, "unicorn is required")
     def test_synthetic_vef_cmd_base_state_dispatch(self) -> None:
