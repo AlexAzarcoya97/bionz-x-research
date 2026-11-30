@@ -3156,7 +3156,8 @@
         "C6010",
         "C4010",
         "C6011",
-        "C7935"
+        "C7935",
+        "C4011"
       ],
       "inactive_claims": [
         "R06",
@@ -23350,6 +23351,13 @@
         "id": "C4009",
         "file": "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4011",
+        "file": "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md",
+        "status": "verified-offline"
       }
     ],
     "E4008": [
@@ -23368,6 +23376,13 @@
         "id": "C4009",
         "file": "4009-avcam-s2b-sens-spec-ready-idt-and-linked-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4011",
+        "file": "4009-avcam-s2b-sens-spec-ready-idt-and-linked-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E4010": [
@@ -23376,6 +23391,15 @@
         "kind": "claim",
         "id": "C4010",
         "file": "4010-avcam-s2a-brc-clipping-pmv-and-20of20-functions.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4011": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4011",
+        "file": "4011-avcam-s2b-100pct-replayed-and-dfe-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -24374,6 +24398,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7935",
+        "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4011",
         "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
         "status": "verified-offline"
       }
@@ -30533,6 +30564,9 @@
       "qemu-a6400"
     ],
     "4010-avcam-s2a-brc-clipping-pmv-and-20of20-functions.md": [
+      "qemu-a6400"
+    ],
+    "4011-avcam-s2b-100pct-replayed-and-dfe-closure.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
