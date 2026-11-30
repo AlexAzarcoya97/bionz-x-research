@@ -6,13 +6,14 @@
 area = "platform-multidevice"
 title = "CXD90045 multi-device platform"
 scope = """
-Thirteen official updaters, nine kernels, command tables, IPC and call graphs, update-chain integrity, firmware signatures, additional bodies (ILCE-7RM4A, ILCE-7M3) and the project checkpoint inventory."""
+Thirteen official updaters, nine kernels, command tables, IPC and call graphs, update-chain integrity, firmware signatures, additional bodies (ILCE-7RM4A, ILCE-7M3, ILCE-7RM3A QEMU profile) and the project checkpoint inventory."""
 evidence_span = "see record index"
-reviewed = "2026-11-28"
+reviewed = "2026-11-30"
 records = [
   "notes/README.md",
   "notes/a6100-picture-profiles.md",
   "notes/ilce6400-fw200-8257-macos-patch-notes.md",
+  "notes/ilce-7rm3a-qemu.md",
   "E0110",
   "E0477-E0490",
   "E0570",
@@ -74,6 +75,20 @@ kind = "usb-identity"
 name = "ILCE-7M3 (a7 III) reference body"
 aliases = ["054C:0C02", "a7 III", "ilce_7m3", "PMHOME"]
 summary = "Reference body with a host-observed identity on firmware 4.04: Mass Storage 054C:0C02 with three LUNs, LUN 2 a read-only 2 MiB FAT12 PMBP volume."
+
+[[entity]]
+id = "platform.ilce7rm3a-qemu"
+kind = "tool"
+name = "ILCE-7RM3A QEMU boot profile"
+aliases = ["ILCE-7RM3A", "a7R IIIA", "qemu-a7rm3a"]
+summary = "Profile that prepares an ILCE-7RM3A firmware capture from individual partition images and boots it on the related sony-a7c QEMU machine; the original partition table and model-specific peripheral fidelity remain open."
+
+[[claim]]
+id = "C17"
+entities = ["platform.ilce7rm3a-qemu"]
+status = "verified-offline"
+text = "The ILCE-7RM3A 2021 firmware capture boots on the related sony-a7c QEMU machine through Linux root mount, eMMC partition enumeration, raw filesystem fallbacks and AV-CAM startup; CRC-valid power-micro frames extracted from nflasha5.bin pass the liro-kliro_66 fault and the guest logs AIF-LV live-view DMA, while full camera UI behavior remains unverified."
+evidence = ["doc:notes/ilce-7rm3a-qemu.md"]
 
 [[claim]]
 id = "C01"
