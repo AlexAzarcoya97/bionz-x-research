@@ -1,9 +1,9 @@
-# A6700 CP unit-config record contract (`/cp/DmmCfg.bin`)
+# E9232 - A6700 CP unit-config record contract (`/cp/DmmCfg.bin`)
 
 Date: 2026-11-30. Static analysis only: Ghidra (`/cp/cpapp-b.bin` in the shared project,
 read-only) plus an independent capstone decode of the same bytes. No camera, USB, SD,
 `/dev/mem` access and no QEMU run here. Follows `E9217`; `E9218` is the runtime record
-quoted in §9, and [A6700_CP_RESOURCE_CONTRACT.md](A6700_CP_RESOURCE_CONTRACT.md) covers
+quoted in §9, and [9231-a6700-cp-resource-contract.md](9231-a6700-cp-resource-contract.md) covers
 the resolver/window/loader side of the same pipeline. Map frontier: `F13`.
 
 Inputs:
@@ -346,7 +346,7 @@ not by `cpapp-b.bin`; it is out of scope here.
 
 Two observer-free runs supplied the captured file at the address the resolver returns and
 measured the parser's own bookkeeping on the guest
-([E9218](../evidence/9218-a6700-cp-unit-config-stream-and-init1-progress.md)). These values
+([E9218](9218-a6700-cp-unit-config-stream-and-init1-progress.md)). These values
 were **not** re-measured by the static work in this document and no emulator was started
 for it; they are quoted because they check exactly the offsets and pointers below.
 

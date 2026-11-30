@@ -4,7 +4,7 @@ Date: 2026-11-30. Offline QEMU 10.0.0 (`sony-a6700`) only: no camera, USB,
 SD or host `/dev/mem` access. Observer-free runs (no gdbstub, no monitor, no
 stepping; E9211 rule). Follows
 [E9225](9225-a6700-cp-link-ap-loopback.md) and
-[../A6700_CP_LINK_AP.md](../a6700-cp/A6700_CP_LINK_AP.md). Labels: **[O]** observed in
+[9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md). Labels: **[O]** observed in
 bytes, machine source, guest memory or a recorded model/peer log; **[I]**
 inference; **[A]** assumption (a chosen value, not derived); **[U]** unknown.
 
@@ -42,7 +42,7 @@ being prepared (`-read-1`, `-badread-1`, `-stall-1`, `-stall-2`,
 
 1. **READ_RESP id mismatch is fail-closed.** Pre-change, a READ_RESP whose
    id did not match the outstanding pull was logged and ignored
-   (E9225's "ignored" line) while `A6700_CP_LINK_AP.md` 3.4 promised the
+   (E9225's "ignored" line) while `9241-a6700-cp-link-ap.md` 3.4 promised the
    error bit. The code now matches the document: with a pull outstanding, a
    wrong id frees the pull, discards the bytes, sets `BIT(16+q)` and raises
    the DMA IRQ (the same refusal tail as a non-zero status or a wrong
@@ -324,7 +324,7 @@ Changed by this task: `emulators/qemu-a6700/hw/arm/sony-a6700.c`
 and its timer; the ACK label in the overflow log),
 `tests/test_a6700_link_backend.py` (golden HIGH publish, mirrors, source
 pins, provenance fix),
-`docs/a6700-cp/A6700_CP_LINK_AP.md` (contract update), this record, and the
+`docs/evidence/9241-a6700-cp-link-ap.md` (contract update), this record, and the
 git-ignored `artifacts/a6700-boot/analysis/a6700-link/peer.py` plus the run
 directories above. Not edited: `tools/research/a6700_link.py`,
 `sony-a6700-cp.c`, the loader/exec files, `tools/research/a6700_run.py`

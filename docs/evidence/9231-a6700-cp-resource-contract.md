@@ -1,4 +1,4 @@
-# A6700 CP resource lookup and window map: the contract behind `dmm_module_GetConfigData` (E9217 / F13)
+# E9231 - A6700 CP resource lookup and window map: the contract behind `dmm_module_GetConfigData` (E9217 / F13)
 
 Date: 2026-11-30. Offline static analysis plus previously measured runtime receipts; no
 camera, USB, SD, `/dev/mem`, or QEMU was started for this document. Labels: **[O]**
@@ -7,16 +7,16 @@ inference from [O] facts; **[A]** assumption (a chosen value, not derived); **[U
 unknown.
 
 This record supersedes one conclusion of
-[E9217](../evidence/9217-a6700-cp-standalone-boot-and-unit-config-boundary.md) §1.5: the
+[E9217](9217-a6700-cp-standalone-boot-and-unit-config-boundary.md) §1.5: the
 runtime address maps at `0x019CA35C..0x019CA370` are **not** empty at the `INIT1`
 fault. They are populated at boot (measured, §5.1), and the stock failure is the
 missing **segment-4 window**, not a missing map. The rest of E9217 (the `0x019D8070`
 null read, the `0x8F013A` traffic, the dead ends) stands.
 
-Companion records, same date: [E9218](../evidence/9218-a6700-cp-unit-config-stream-and-init1-progress.md)
+Companion records, same date: [E9218](9218-a6700-cp-unit-config-stream-and-init1-progress.md)
 holds the runtime receipts for §5 (cp-run-036..044) and the constructed-input limits;
-[A6700_CP_UNIT_CONFIG.md](A6700_CP_UNIT_CONFIG.md) is the payload/record contract for the
-stream and the second/third readers; [A6700_CP_LOADER_STAGE.md](A6700_CP_LOADER_STAGE.md)
+[9232-a6700-cp-unit-config.md](9232-a6700-cp-unit-config.md) is the payload/record contract for the
+stream and the second/third readers; [9230-a6700-cp-loader-stage.md](9230-a6700-cp-loader-stage.md)
 covers the loader containers and the candidate payload slice. This document is the
 lookup/window contract those three depend on. One statement in the loader document is
 superseded here: its §5.2 says "nothing in `cpapp-b.bin` writes `0x019CA35C`". That came
@@ -461,7 +461,7 @@ mean the mount did not run. The measured boot proves it did.
 
 ## 5. Measured resource values for id `0x00FA0182`
 
-### 5.1 Boot-time pointers (measured, [E9218](../evidence/9218-a6700-cp-unit-config-stream-and-init1-progress.md) §2)
+### 5.1 Boot-time pointers (measured, [E9218](9218-a6700-cp-unit-config-stream-and-init1-progress.md) §2)
 
 ```
 [0x019CA35C]=0x04000000  [0x019CA360]=0x04000100  [0x019CA364]=0x04001432   ; map A
@@ -592,7 +592,7 @@ different path (`cp-preload` only accepts `cp_ram`/`cp-loader` targets outside t
 image), so the pointer route still needs its own receipt.
 
 A second declared variant is in
-[A6700_CP_LOADER_STAGE.md](A6700_CP_LOADER_STAGE.md) §7.2: put the stream at a free
+[9230-a6700-cp-loader-stage.md](9230-a6700-cp-loader-stage.md) §7.2: put the stream at a free
 address inside the `0xFE000000` identity window (e.g. `0xFE030000`) and make the
 type-8 entry hold `{0xFE030000, 0}`. It is equivalent for the resolver, with one
 correction from §3.3: the header count at `base+0x10` must be at least `0xFB`, because
@@ -642,12 +642,12 @@ violations) [O]:
   group records of `{8-byte group, 4-byte member}` ending with `0xFFFFFFFF` at `0xAB90`,
   followed by the ASCII string `"for ilc8g8g26m-ipsxcp    2025/01/16 15:20:57"` at
   `0xAB98..0xABC4` [O bytes; the group/member decode is from the companion contract
-  [A6700_CP_UNIT_CONFIG.md](A6700_CP_UNIT_CONFIG.md) §8, which rebuilt the file
+  [9232-a6700-cp-unit-config.md](9232-a6700-cp-unit-config.md) §8, which rebuilt the file
   byte-exactly from it].
 
 The measured cursor reached `0xABC4`, i.e. the end of that third section, while the
 `0x50`/`0x14` walk alone stops at `0x9600`. This is consistent with the companion
-contract in [A6700_CP_UNIT_CONFIG.md](A6700_CP_UNIT_CONFIG.md) §1/§8: the same global
+contract in [9232-a6700-cp-unit-config.md](9232-a6700-cp-unit-config.md) §1/§8: the same global
 cursor is continued by `FUN_00C02BEE` (8-byte group records plus 4-byte member lists,
 `0x9600..0xAB98`) and then by the `0x2C`-byte trailer read through the dead-looking
 veneer at `0x00BFE4EA` into `0x01A69824`. That trailer read is the one I can check
@@ -694,10 +694,10 @@ parser in `FUN_00C00FA8` itself only requires the first section.
 6. **Knowledge map.** The map has already moved F13 to `done` and opened F14 (loader
    selection / post-config device boundary). The map should also link this document as
    the lookup/window contract behind E9218/F14 (out of scope here: this worker owns only
-   `docs/a6700-cp/A6700_CP_RESOURCE_CONTRACT.md` and
+   `docs/evidence/9231-a6700-cp-resource-contract.md` and
    `artifacts/a6700-boot/analysis/cp-resource/`).
 7. **`0x019D8078 = 0xABC4` accounted for.** [O] `0x9600` (parser) + `0xAB98`
-   (group/member section, [A6700_CP_UNIT_CONFIG.md](A6700_CP_UNIT_CONFIG.md) §8) + the
+   (group/member section, [9232-a6700-cp-unit-config.md](9232-a6700-cp-unit-config.md) §8) + the
    `0x2C` trailer read through the `0x00BFE4EA` veneer = `0xABC4`. The remaining check is
    only to log `(offset, len, caller)` per `FUN_00591f04` call in one observer-free run
    if a receipt ever needs the exact per-call split; it is not a boundary.
@@ -731,7 +731,7 @@ Working-directory outputs (git-ignored, `artifacts/a6700-boot/analysis/cp-resour
 `dis_00C00FA8.txt`, `dec_*.json` (Ghidra decompiles of 20+ functions).
 
 Runtime receipts cited (measured by the session owner, not re-run here; details in
-[E9218](../evidence/9218-a6700-cp-unit-config-stream-and-init1-progress.md)):
+[E9218](9218-a6700-cp-unit-config-stream-and-init1-progress.md)):
 `artifacts/a6700-boot/cp-run-027` (E9217 boot boundary), `cp-run-041-control-stockmap`,
 `cp-run-042-devwindows`, `cp-run-043-init1-running`, `cp-run-044-control-nopayload`,
 `cp-run-045-image-patch`;

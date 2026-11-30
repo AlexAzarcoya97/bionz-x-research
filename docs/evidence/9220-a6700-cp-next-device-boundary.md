@@ -8,7 +8,7 @@ and [E9219](9219-a6700-cp-device-decode-and-backup-placement.md). Labels: **[O]*
 in bytes, disassembly, guest memory or logs; **[I]** inference; **[A]** assumption (a chosen
 value, not derived); **[U]** unknown.
 
-The parallel static contract [docs/a6700-cp/A6700_CP_STREAM_LINK.md](../a6700-cp/A6700_CP_STREAM_LINK.md)
+The parallel static contract [docs/evidence/9234-a6700-cp-stream-link.md](9234-a6700-cp-stream-link.md)
 (created 2026-11-30, no QEMU run of its own) decodes the same pages from the image. Where it
 corrects E9219 it is cited below, and its §4.3 register table is cross-checked against the
 measured dump in §5.
@@ -60,7 +60,7 @@ two windows added after E9219 are `cp-adc1` and `cp-hs`.
 
 **Address correction for `pbl_adc` channel 1** (E9219 §2 said `0xF1050000`): the helpers
 compute `0xF1040000 + (ch << 12)`, so channel 1 is `0xF1041000`, and the image has no
-reference in `0xF1050000..0xF1053FFF` [O, `docs/a6700-cp/A6700_CP_STREAM_LINK.md` §1.1, re-read in
+reference in `0xF1050000..0xF1053FFF` [O, `docs/evidence/9234-a6700-cp-stream-link.md` §1.1, re-read in
 `cpapp-b.bin` here: `0xBD8A78 lsls r0,r0,#0xc` then `0xBD8A7E movt r2,#0xf104`; the two ch1
 diagnostics build the base as a literal — `0x56E708` calls `0xBD8AAE(1,0)` at `0x56E714` and
 then loads `0xF1041048` (`movw r2,#0x1048` / `movt r2,#0xf104` at `0x56E718`/`0x56E722`,
@@ -164,7 +164,7 @@ Dumps at 10 s (`cp-run-052`; 051/052 agree, 059 repeats the ADC cells) [O]:
 | `0xF4930000` | `+0xE8 = 0x17`, `+0xEC = 0x01` |
 
 These are the same writes E9218 §3 saw logged in `cp-run-040`, now with values. The ADC0 set
-is exactly the register list of `docs/a6700-cp/A6700_CP_STREAM_LINK.md` §4.3 (`+0x00 = 1`,
+is exactly the register list of `docs/evidence/9234-a6700-cp-stream-link.md` §4.3 (`+0x00 = 1`,
 `+0x04` start bit, `+0x08 = 1`, `+0x0C` bits 4 and 8 = `0x110`, `+0x44 = 1`, `+0x4C = 1`,
 `+0x50 = 2`, with the `+0x48 = 0` write invisible because it writes zero) [O for both
 independently; the agreement is a cross-check of the two decodes]. `0x3FF` in `+0xF8` of the
@@ -178,7 +178,7 @@ not mapped; the fail-closed catch-all would stop the run (`mmio-stop=on`) or log
 (`mmio-stop=off`), and neither happened in any run, so channel 1's page was never touched
 [O]. That is a stronger statement than the all-zero dump of the unused `0xF1050000` window.
 
-`0xF4800000` is the base of the page that `docs/a6700-cp/A6700_CP_STREAM_LINK.md` §2 decodes: a
+`0xF4800000` is the base of the page that `docs/evidence/9234-a6700-cp-stream-link.md` §2 decodes: a
 five-block lane/PHY register set at `+0x4100..+0x4230` (four identical lane blocks and one
 control block) that only `0x2713F0`/`0x271738` write, reached from the `Init_MVS` task, and
 never read for a decision (§2.9: zero test/branch on any `0xF4804xxx` load). That task's
@@ -284,7 +284,7 @@ Cells of the ADC driver at 10 s (`cp-run-059`/`060`) [O]:
 | `0x01A68C20` | `0x01` (byte 0 = ch0 "open", byte 2 = ch0 "complete" = **0**) |
 | `0x01A68C21` / `0x01A68C23` | `0x00` / `0x00` (ch1 "open" / "complete") |
 
-The path is `0x00BD90E2 bl 0x0057255C(0)` → `0x00571AEC(0)` (`docs/a6700-cp/A6700_CP_STREAM_LINK.md`
+The path is `0x00BD90E2 bl 0x0057255C(0)` → `0x00571AEC(0)` (`docs/evidence/9234-a6700-cp-stream-link.md`
 §4.1/§4.3): `0x571B0E` reads the "open" byte `[0x01A68C20]`, `0x571B2A` sets it, the
 register writes of §5 run, `0x571BE0` clears the completion byte `[0x01A68C22]`, `0x571BE2`
 writes the `+0x04` start bit, and `0x571BEC..0x571C4A` waits for either the completion byte
@@ -356,7 +356,7 @@ the OS idle/scheduler with one task blocked inside the ADC init [I].
 
 ### 8.1 Backup generation: the next input should select block 1, not model a loader
 
-[docs/a6700-cp/A6700_CP_BACKUP_GENERATION.md](../a6700-cp/A6700_CP_BACKUP_GENERATION.md) (2026-11-30) shows that
+[docs/evidence/9233-a6700-cp-backup-generation.md](9233-a6700-cp-backup-generation.md) (2026-11-30) shows that
 the captured `Backup.bin` block 0 is a live write cycle whose `0xFA0182` record
 `{0x110C4000, 4}` disagrees with the volume's own placement manifest (`\DmmCfg.bin` ->
 `0x09A08E00` at file `0x14D3F8`), while block 1 is the self-consistent generation (group
@@ -385,7 +385,7 @@ measurements must not be re-read as stock-generation behaviour.
    stall window. A CPU PC read cannot show a blocked task.
 3. **Register question to answer before modelling anything:** `0xF1040000+0x04` is written
    as a **start** bit by `0xBD8B7E` and the wait is on the RAM completion byte, not on a
-   hardware bit (`docs/a6700-cp/A6700_CP_STREAM_LINK.md` §1.2/§4.5) [O]. A model must neither
+   hardware bit (`docs/evidence/9234-a6700-cp-stream-link.md` §1.2/§4.5) [O]. A model must neither
    self-clear it nor assert completion, and none of the measured runs spins on it.
 4. **Do not add `0xF4800000` behaviour.** It shows no non-zero state in any run; it has no
    code literal at all and only `0xF4804200` is referenced (by `0x00795A74`), so nothing

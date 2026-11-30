@@ -3,7 +3,7 @@
 Date: 2026-11-30. Offline QEMU 10.0.0 `sony-a6700-cp` only: no camera, USB, SD or host
 `/dev/mem` access. Follows [E9224](9224-a6700-cp-adc-wait.md), whose fail-closed stop
 was the PL330 read at `0xF1056000`. The register/INTID contract is written up in
-[../A6700_CP_PL330.md](../a6700-cp/A6700_CP_PL330.md). Labels: **[O]** observed in bytes,
+[9236-a6700-cp-pl330.md](9236-a6700-cp-pl330.md). Labels: **[O]** observed in bytes,
 disassembly, machine source or a recorded guest measurement; **[I]** inference; **[A]**
 assumption (a chosen value, not derived); **[U]** unknown.
 

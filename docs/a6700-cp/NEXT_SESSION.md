@@ -1,15 +1,15 @@
 # ILCE-6700 CP simulator — next-session handoff
 
-Status at the end of the E9229 work. This is a handoff, not a new result.
-The numbered evidence is E9218–E9229 in [`../evidence/`](../evidence/); the
-technical contracts are indexed in [`README.md`](README.md).
+Status at the end of the E9244 work. This is a handoff, not a new result.
+The run receipts are E9218–E9229; the technical contracts are numbered evidence
+E9230–E9244. [`README.md`](README.md) is the navigation index.
 
 ## Repository state
 
 | Item | Value |
 | --- | --- |
 | Branch | `feat/a6700-cp-sim-e9229` |
-| Commit | work `77984a37` + this handoff commit (PR [#798](https://github.com/ivica00/bionz-x-research/pull/798) head) |
+| Commit | PR [#798](https://github.com/ivica00/bionz-x-research/pull/798) head (work `77984a37` plus the handoff/evidence-layout commits) |
 | Base | `origin/main` `f7ca7607` (rebased; the E9217 commit is included) |
 | Full suite | **3547 tests OK, 411 skipped** (`~/qemu-a6700-build/venv/bin/python -m unittest discover -s tests -q`) |
 | QEMU snapshots | `artifacts/a6700-boot/qemu-snapshots/` (`f435bee3…` E9227, `6193ca73…` E9228, `a5902a17…` E9226, `b0acf69a…` E9229) |
@@ -39,7 +39,7 @@ the receipts. Never cite a short hash without the record that pins it.
 | --- | --- | --- |
 | **F18** AIF/AIC ports | open | Decode/model `0xF3511008` (port 17), then `0xF3C11008`, `0xF3822008`, `0xF3580000` one measured page at a time; keep `cp-aif-window` default-off |
 | **F19** `0xF3480000` | open | Decode the 64 KiB line/timing-like group at `0x7744BC`; do not map it as one blanket page |
-| **F17** CP-side link endpoint | open | Implement ring/DMAC/doorbells/INTID 289/290/403 against `A6700_CP_DMAC.md`; `a6700_link_harness.py --side cp|both` is ready and fails closed until it exists |
+| **F17** CP-side link endpoint | open | Implement ring/DMAC/doorbells/INTID 289/290/403 against `9239-a6700-cp-dmac.md`; `a6700_link_harness.py --side cp|both` is ready and fails closed until it exists |
 | **F14** stock Backup generation | open | Implement the specified `cp-backup-slot=a|b|ring`/`cp-placement`; block 0 is live/inconsistent, block 1 self-consistent; stock still aborts at `0xC0135E` |
 | **F12** first content frame | open | After the CP link/display path, answer `osdTrans 0x2001` and capture a non-zero framebuffer with a recorded draw count |
 | **UI** | **not working** | No visible frame; AP first draw is all-zero, CP display/OSD is early |
@@ -86,7 +86,7 @@ The expected tail is `tsk_init end`; with `--cp-aif-window` the first stop is
 
 1. Add `cp-aif-window` for `0xF3511000` and record the next stop (F18).
 2. Decode `0x7744BC` / `0xF3480000` as a 64 KiB group with a measured contract (F19).
-3. Implement the CP-side link endpoint from `A6700_CP_DMAC.md` and run
+3. Implement the CP-side link endpoint from `9239-a6700-cp-dmac.md` and run
    `a6700_link_harness.py --side both` (F17).
 4. Implement `cp-backup-slot=b|ring`/`cp-placement` and run the five acceptance
    rows without the manual Backup patch (F14).

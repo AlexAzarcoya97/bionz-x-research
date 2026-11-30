@@ -15,11 +15,11 @@ CP-side ring shadow with its fire-and-forget upm acks, the decoded cold-boot CP 
 (opt/capid/capidtbl/seq/dmm) that reach the first GPE draw and the first captured framebuffer,
 and the standalone sony-a6700-cp scaffold that runs the stock CP firmware through the
 unit-config stream and past the INIT1 abort under a constructed loader input."""
-evidence_span = "E9201-E9202, E9205-E9227"
+evidence_span = "E9201-E9202, E9205-E9244"
 reviewed = "2026-11-30"
-# E9205-E9229 were read in full for this page; E9201/E9202 are summarised from their
-# lead paragraphs and the E9205-E9229 references.
-deep_reviewed = ["E9205-E9229"]
+# E9205-E9244 were read in full for this page; E9201/E9202 are summarised from their
+# lead paragraphs and the E9205-E9244 references.
+deep_reviewed = ["E9205-E9244"]
 records = [
   "E9201",
   "E9202",
@@ -38,6 +38,7 @@ records = [
   "E9227",
   "E9228",
   "E9229",
+  "E9230-E9244",
 ]
 
 [[entity]]
@@ -572,7 +573,7 @@ evidence = ["E9225"]
 id = "C59"
 entities = ["qemu.a6700-cp-machine", "qemu.a6700-cp-link"]
 status = "verified-offline"
-text = "The co-simulation harness a6700_link_harness.py runs the AP machine with cp-link and a fake or protocol peer: a6700_link.Peer is sequence-validated against the C endpoint (27 frames, first publish byte-identical to the golden 112-byte WRITE, ack applied, BELL raises P17.4), and the bank-B path completes end-to-end (READ_REQ id 1 space 2 PA 0x600000000 len 8 -> READ_RESP id 1 status 0 -> AP DRAM 0x4081fd140 len 8; bank B done bit 0; reads_served 1). The fail-closed run with cp-stub=off is refused by QEMU, kills its peer (-9), removes the socket, writes the receipt and exits 1. 37 harness tests; run-ap-fake-1 (10/10) and run-ap-protocol-1 (11/11). This closes E9225 §8.1/§8.2 and a6700-cp/A6700_CP_LINK_AP §6 item 2; the CP-side endpoint and guest-side consumption remain open."
+text = "The co-simulation harness a6700_link_harness.py runs the AP machine with cp-link and a fake or protocol peer: a6700_link.Peer is sequence-validated against the C endpoint (27 frames, first publish byte-identical to the golden 112-byte WRITE, ack applied, BELL raises P17.4), and the bank-B path completes end-to-end (READ_REQ id 1 space 2 PA 0x600000000 len 8 -> READ_RESP id 1 status 0 -> AP DRAM 0x4081fd140 len 8; bank B done bit 0; reads_served 1). The fail-closed run with cp-stub=off is refused by QEMU, kills its peer (-9), removes the socket, writes the receipt and exits 1. 37 harness tests; run-ap-fake-1 (10/10) and run-ap-protocol-1 (11/11). This closes E9225 §8.1/§8.2 and E9241 §6 item 2; the CP-side endpoint and guest-side consumption remain open."
 evidence = ["E9229"]
 
 [[claim]]
@@ -619,7 +620,7 @@ title = "CP Backup generation: block 0 live/inconsistent, block 1 self-consisten
 state = "open"
 entities = ["qemu.a6700-cp-machine"]
 evidence = ["E9218", "E9219", "E9220", "E9221"]
-next = "E9218 passes the unit-config parse with a constructed map-B input. E9219/E9221 show the loader/BACKUP selection is not a loader step: the AArch64 images never touch Backup.bin, cpapp installs map A from block 0 and map B from block 1 unconditionally, and the captured block-0 record {0x110C4000,4} disagrees with the volume's own placement table (\\DmmCfg.bin -> 0x09A08E00 at file 0x14D3F8). a6700-cp/A6700_CP_BACKUP_GENERATION.md and cp_volume.py show block 0 is a live write cycle (group 0x76 empty, 0x4_110C4000) and block 1 is self-consistent (group 0x76 populated, 0xFA0191/0xFA0183 match the manifest). Next receipt: implement the spec'd opt-in cp-backup-slot=a|b|ring (and cp-placement) in the machine/runner and run the five acceptance rows observer-free; the stock path without a slot model still aborts at 0xC0135E. The captured volume is not a stale copy; which block the real loader places at 0x04000000 remains [U]."
+next = "E9218 passes the unit-config parse with a constructed map-B input. E9219/E9221 show the loader/BACKUP selection is not a loader step: the AArch64 images never touch Backup.bin, cpapp installs map A from block 0 and map B from block 1 unconditionally, and the captured block-0 record {0x110C4000,4} disagrees with the volume's own placement table (\\DmmCfg.bin -> 0x09A08E00 at file 0x14D3F8). evidence/9233-a6700-cp-backup-generation.md and cp_volume.py show block 0 is a live write cycle (group 0x76 empty, 0x4_110C4000) and block 1 is self-consistent (group 0x76 populated, 0xFA0191/0xFA0183 match the manifest). Next receipt: implement the spec'd opt-in cp-backup-slot=a|b|ring (and cp-placement) in the machine/runner and run the five acceptance rows observer-free; the stock path without a slot model still aborts at 0xC0135E. The captured volume is not a stale copy; which block the real loader places at 0x04000000 remains [U]."
 
 [[frontier]]
 id = "F15"
@@ -659,7 +660,7 @@ title = "AP-CP link: AP cp-link loopback works; the CP-side endpoint and READ_RE
 state = "open"
 entities = ["qemu.a6700-cp-machine", "qemu.a6700-cp-link"]
 evidence = ["E9225"]
-next = "E9225/E9229 prove the AP side: cp-link chardev, atomic bank-A WRITE, ack, BELL(P17.4/INTID 92), 27 frames, fail-closed out-of-range probe, and the bank-B READ_REQ/READ_RESP end-to-end (reads_served 1, AP DRAM 0x4081fd140 len 8). Next receipts: (1) implement the CP-side link endpoint (ring pages 0x03F80000+((ch*2+mode)<<17), doorbells P18.3/P18.2, INTID 289/290/403, DMAC 0xF6780000 per a6700-cp/A6700_CP_DMAC.md) against the same protocol; (2) guest-side consumption pmemsave proofs and steady-state ack/61-slot bound (E9226 has one pull per run; the non-blocking backlog and stall control are done); (3) retire the [A] STBY/JUMP cell with the real producer. The AP-side cp-peer remains the default backend and its E9214-E9216 receipts are unchanged."
+next = "E9225/E9229 prove the AP side: cp-link chardev, atomic bank-A WRITE, ack, BELL(P17.4/INTID 92), 27 frames, fail-closed out-of-range probe, and the bank-B READ_REQ/READ_RESP end-to-end (reads_served 1, AP DRAM 0x4081fd140 len 8). Next receipts: (1) implement the CP-side link endpoint (ring pages 0x03F80000+((ch*2+mode)<<17), doorbells P18.3/P18.2, INTID 289/290/403, DMAC 0xF6780000 per evidence/9239-a6700-cp-dmac.md) against the same protocol; (2) guest-side consumption pmemsave proofs and steady-state ack/61-slot bound (E9226 has one pull per run; the non-blocking backlog and stall control are done); (3) retire the [A] STBY/JUMP cell with the real producer. The AP-side cp-peer remains the default backend and its E9214-E9216 receipts are unchanged."
 
 [[frontier]]
 id = "F09"

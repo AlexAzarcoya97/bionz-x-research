@@ -20,7 +20,7 @@ the image blob is registered; every other target is a reset-time blob after the
 image and Backup. The guest may still zero a region during its own init (the
 0x019D8070 registry is one such case).
 
---loader-exec is the AArch64 loader stage (docs/A6700_CP_LOADER_EXEC.md): it passes
+--loader-exec is the AArch64 loader stage (docs/evidence/9244-a6700-cp-loader-exec.md): it passes
 cp-loader=on,cp-loader-exec=on, so the machine resets cortex-a53 cores with EL3/EL2 at
 0xFE049000 and aliases 0x8_00000000 over the first 256 MiB of DRAM. --cores selects
 the core count (1..4, default 4); every core starts at the loader base and the loader

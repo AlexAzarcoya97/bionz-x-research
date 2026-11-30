@@ -1,4 +1,4 @@
-# A6700 CP wait map: init-task waits, device polls and AP-message waits
+# E9238 - A6700 CP wait map: init-task waits, device polls and AP-message waits
 
 Date: 2026-11-30. Offline static analysis of the CP image plus a re-read of existing
 receipts. No QEMU run, no camera, no USB, SD or host `/dev/mem` access, and no emulator
@@ -249,7 +249,7 @@ own; `pbl_adc_set_ch(0, %x)` is only the *debug shell* label at `0x56DFF0` [O].
   Every helper computes `0xF1040000 + (ch << 12) + off` (`FUN_00bd8aae`:
   `*(ushort*)(&DAT_f1040048 + ch*0x1000)`), so **ch1 is `0xF1041000`, not the `0xF1050000`
   quoted in E9219 §2**; the fuller register record is
-  [A6700_CP_STREAM_LINK.md](A6700_CP_STREAM_LINK.md) §4.1-4.2. The machine owner has
+  [9234-a6700-cp-stream-link.md](9234-a6700-cp-stream-link.md) §4.1-4.2. The machine owner has
   since corrected `cp-adc1` to `0xF1041000` (E9224; `sony-a6700-cp.c`); `0xF1050000` is
   not a firmware page [O].
 

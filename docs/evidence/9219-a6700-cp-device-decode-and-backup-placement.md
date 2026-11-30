@@ -98,7 +98,7 @@ Consequences:
 `0x14D410` [O]. The placement table starts at `0x14D2D8` (ten `0x90`-byte records);
 the sibling `\cpapp-b.bin` and `\cpImg.dat` records start at `0x14D5A8`/`0x14D6C8`.
 The first draft's `0x14D630`/`0x14D6F0` addresses are inside those records, not record
-starts (correction from [A6700_CP_BACKUP_GENERATION.md](../a6700-cp/A6700_CP_BACKUP_GENERATION.md)).
+starts (correction from [9233-a6700-cp-backup-generation.md](9233-a6700-cp-backup-generation.md)).
 The trailing mixed-endian byte (`0x05`/`0x07`) is [U].
 
 The AArch64 loader images do **not** touch the Backup image or the CP map/window
@@ -124,7 +124,7 @@ own placement table declares `0x09A08E00`, so the captured block-0 record is
 cycle (the three `run/fat` captures differ only in the write counter, checksum and two
 payload bytes), not a stale capture; block 1 is the self-consistent generation (group
 `0x76` populated, `0xFA0191` and `0xFA0183` match the manifest)
-([A6700_CP_BACKUP_GENERATION.md](../a6700-cp/A6700_CP_BACKUP_GENERATION.md)). The stock failure
+([9233-a6700-cp-backup-generation.md](9233-a6700-cp-backup-generation.md)). The stock failure
 is therefore a volume-generation mismatch, not a loader step that was skipped in the
 E9217 scaffold.
 

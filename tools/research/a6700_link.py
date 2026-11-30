@@ -9,17 +9,17 @@ act as either side for a host-only loopback.
 The AP endpoint's extension is included with the same header, sequence and
 bounds: ``WRITE`` (0x30, one atomic multi-part write), ``READ_REQ`` (0x31) and
 ``READ_RESP`` (0x32), plus ``BELL`` as its name for the v1 doorbell body at
-0x20.  Their shapes are ``docs/A6700_CP_LINK_AP.md`` 3; stage-1 frames are
+0x20.  Their shapes are ``docs/evidence/9241-a6700-cp-link-ap.md`` 3; stage-1 frames are
 unchanged.
 
 This module carries *transport* only.  It never reads guest memory, models no
 device, and claims no hardware behaviour that the evidence records do not
 state.  The hardware constants below are lifted from
-``docs/A6700_CP_AP_LINK.md`` (which cites E9217/E9218 and the AP-side
+``docs/evidence/9240-a6700-cp-ap-link.md`` (which cites E9217/E9218 and the AP-side
 E9214/E9215/E9216) and each is labelled [O] (observed in instruction bytes,
 data words or a recorded guest measurement), [I] (inference from [O] facts) or
 [A] (a chosen value).  The wire format and the state machine are documented in
-``docs/A6700_LINK_PROTOCOL.md``; the C chardev endpoint implements the same
+``docs/evidence/9242-a6700-link-protocol.md``; the C chardev endpoint implements the same
 frames, not this Python code.
 
 Layer boundary: the ring *words* below are guest physical addresses on the
@@ -603,7 +603,7 @@ class RingPublish(_RingRef):
     flag (``0x560344..0x560360`` for AP requests; ``0xBD28C2``/``0xBD28AE``/
     ``0xBD28CE`` for CP messages).  One frame describes the descriptor write;
     the tail and flag words are the endpoint's own bookkeeping, derived from
-    this frame's ``index`` (see docs/A6700_LINK_PROTOCOL.md 4).
+    this frame's ``index`` (see docs/evidence/9242-a6700-link-protocol.md 4).
     """
 
     descriptor: RingDescriptor
@@ -1647,7 +1647,7 @@ class Peer:
 
         The parts are the caller's; the ring contract's bank-A publish is
         ``[slot 32 B, tail 4 B, flag 4 B]`` with ``Space.CP_RING``
-        (docs/A6700_LINK_PROTOCOL.md 3.9).
+        (docs/evidence/9242-a6700-link-protocol.md 3.9).
         """
         if self.state is not PeerState.OPEN:
             raise LinkError(f"{self.name}: write before the link is open")

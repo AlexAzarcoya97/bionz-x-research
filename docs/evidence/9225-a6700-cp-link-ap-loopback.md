@@ -6,7 +6,7 @@ stepping; E9211 rule). Follows
 [E9214](9214-a6700-cp-transport-ring-page-and-slot-decode-fixes.md),
 [E9215](9215-a6700-cp-peer-transport-and-upm-acks.md),
 [E9216](9216-a6700-cp-reply-chain-first-draw-and-framebuffer-capture.md) and
-[../A6700_CP_LINK_AP.md](../a6700-cp/A6700_CP_LINK_AP.md). Labels: **[O]** observed in
+[9241-a6700-cp-link-ap.md](9241-a6700-cp-link-ap.md). Labels: **[O]** observed in
 bytes, machine source, guest memory or a recorded model/peer log; **[I]**
 inference; **[A]** assumption (a chosen value, not derived); **[U]** unknown.
 
@@ -22,7 +22,7 @@ model, not a CP boot and not a camera claim. The peer is a host test double.
 | `artifacts/a6700-boot/analysis/a6700-link/peer.py` (fake CP peer) | 13,848 B, SHA-256 `015ca8927bc3b13136089a23b234f35826a0e709e3ec8f0aa5b60e84c89ad190` |
 | `tests/test_a6700_link_backend.py` (frame codec + golden WRITE) | SHA-256 `a94b57161aae9f3afb28cbcecaf195ded904229bb3fa174061091b2e2c2e34e8` |
 | `tools/research/a6700_link.py` (read-only, **not edited**; current revision) | SHA-256 `1b7b6deb4f8298e275fcecc9de2e45dcd7ef6be4c66d26624a353ec3b1a7a2d3`; the receipt ran while the file was stage 1 at `831dc5d0fadc893381020f5e1f34e18866a4bcf4e326a31fa1daa3a475fe6053` (no `WRITE`/`READ_REQ`/`READ_RESP`), and the current revision adds them (see §7.1) |
-| `docs/a6700-cp/A6700_CP_LINK_AP.md` (contract) | SHA-256 `94f1e3764d025deb6b724757570f6853089c067680d05a299049ccc63d8d02c6` |
+| `docs/evidence/9241-a6700-cp-link-ap.md` (contract) | SHA-256 `94f1e3764d025deb6b724757570f6853089c067680d05a299049ccc63d8d02c6` |
 | QEMU used by every receipt below | 33,915,728 B, SHA-256 `153f6f04da674289d133dd6abe4d8b96e18857f983e028babe656bfa9ca9acd5` |
 | `artifacts/a6700-boot/vmlinux.bin` | SHA-256 `bf878384f09ac2fc7ca5cd673e7ededb803a214f3fb410e19102ce575d6b16da` |
 | `artifacts/a6700-boot/cxd90057.dtb` | SHA-256 `c5735ad9c6da8c48fb24eeee0bb743d07c486a47d5db19bef13b5eaea24ad280` |
@@ -66,7 +66,7 @@ of the machine change.
 3. **Frames.** Header and `HELLO`/`ACK`/`NACK`/`ERROR` follow
    `a6700_link.py`; `BELL` (`0x20`) is its `Doorbell(ch,EDGE,level)` body.
    `WRITE` (`0x30`), `READ_REQ` (`0x31`) and `READ_RESP` (`0x32`) are the
-   AP-side extension defined in `A6700_CP_LINK_AP.md` §3. At receipt time the
+   AP-side extension defined in `9241-a6700-cp-link-ap.md` §3. At receipt time the
    Python module was stage 1 (hash `831dc5d0…`) and did not have those three
    types; the current module revision (`1b7b6deb…`) defines the same bytes,
    and §7.1 shows the captured frame decoding with it. The module is not used
@@ -286,7 +286,7 @@ l.encode_frame(f.body, f.sequence, f.flags) == GOLDEN_WRITE   # True
 `ReadReq`/`ReadResp`/`Doorbell` (the module's name for `BELL`, type `0x20`)
 round-trip through the same codec with the field layout in §2 item 3. The module
 was not the transport in the QEMU run; this check is a codec agreement, not a
-state-machine integration. `A6700_CP_LINK_AP.md` §3 and §6 item 1 still describe
+state-machine integration. `9241-a6700-cp-link-ap.md` §3 and §6 item 1 still describe
 the module as stage 1; those paragraphs are superseded on this point by this
 record and §7.1 (the contract document was left unchanged in this task).
 
@@ -345,7 +345,7 @@ record and §7.1 (the contract document was left unchanged in this task).
 
 Changed: `emulators/qemu-a6700/hw/arm/sony-a6700.c`,
 `tools/research/a6700_run.py`, `tests/test_a6700_link_backend.py` (new),
-`docs/a6700-cp/A6700_CP_LINK_AP.md` (new) and this record. Added as git-ignored
+`docs/evidence/9241-a6700-cp-link-ap.md` (new) and this record. Added as git-ignored
 artifacts: `artifacts/a6700-boot/analysis/a6700-link/peer.py` and the three
 run directories above. Not edited by this work: `sony-a6700-cp.c`, the
 loader/exec files, any other document, and `tools/research/a6700_link.py`
