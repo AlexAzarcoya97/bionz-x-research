@@ -2376,7 +2376,8 @@
         "C23",
         "C26",
         "C27",
-        "C929"
+        "C929",
+        "C930"
       ],
       "inactive_claims": [
         "R02",
@@ -2398,7 +2399,8 @@
         "C03",
         "C17",
         "C23",
-        "C917"
+        "C917",
+        "C930"
       ],
       "inactive_claims": []
     },
@@ -2469,7 +2471,8 @@
       ],
       "anchor": "qemu-a6400.md#qemu-dfe-sensor",
       "active_claims": [
-        "C28"
+        "C28",
+        "C930"
       ],
       "inactive_claims": []
     },
@@ -3218,7 +3221,8 @@
         "C924",
         "C925",
         "C927",
-        "C929"
+        "C929",
+        "C930"
       ],
       "inactive_claims": [
         "C916",
@@ -13616,6 +13620,13 @@
         "id": "C28",
         "file": "0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C930",
+        "file": "0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md",
+        "status": "verified-offline"
       }
     ],
     "E0758": [
@@ -13894,6 +13905,13 @@
       },
       {
         "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C930",
+        "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
         "kind": "frontier",
         "id": "F01",
         "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md"
@@ -13904,6 +13922,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C78",
+        "file": "0786-qemu-f01-packaged-fsys-media-flows.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C930",
         "file": "0786-qemu-f01-packaged-fsys-media-flows.md",
         "status": "verified-offline"
       },
@@ -13933,6 +13958,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C216",
+        "file": "0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C930",
         "file": "0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md",
         "status": "verified-offline"
       },
@@ -13971,6 +14003,13 @@
         "id": "C916",
         "file": "0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md",
         "status": "retracted"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C930",
+        "file": "0790-ilce-7m3-qemu-boot-pcie-fe-dmac-dfe-ddr.md",
+        "status": "verified-offline"
       }
     ],
     "E0791": [
@@ -14178,6 +14217,22 @@
         "kind": "claim",
         "id": "C929",
         "file": "0800-ilce-7m3-cammain-0x300e-waits-module1-capturemanager-raw-capture.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C930",
+        "file": "0800-ilce-7m3-cammain-0x300e-waits-module1-capturemanager-raw-capture.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0801": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C930",
+        "file": "0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md",
         "status": "verified-offline"
       }
     ],
@@ -27844,6 +27899,9 @@
       "qemu-a6400"
     ],
     "0800-ilce-7m3-cammain-0x300e-waits-module1-capturemanager-raw-capture.md": [
+      "qemu-a6400"
+    ],
+    "0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
