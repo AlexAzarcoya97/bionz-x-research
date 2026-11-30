@@ -3333,6 +3333,7 @@
         "C3110",
         "C3111",
         "C3112",
+        "C3113",
         "C4022",
         "C4023",
         "C7946",
@@ -24868,6 +24869,13 @@
         "id": "C3112",
         "file": "3110-avcam-9r-s1-band-v16-10bin-vmlinux-dmac-and-wide-vtables.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3113",
+        "file": "3110-avcam-9r-s1-band-v16-10bin-vmlinux-dmac-and-wide-vtables.md",
+        "status": "verified-offline"
       }
     ],
     "E3111": [
@@ -24884,6 +24892,13 @@
         "id": "C3112",
         "file": "3111-avcam-9r-s1-band-v17-uipc-vpool-and-utimer-sync-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3113",
+        "file": "3111-avcam-9r-s1-band-v17-uipc-vpool-and-utimer-sync-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E3112": [
@@ -24892,6 +24907,22 @@
         "kind": "claim",
         "id": "C3112",
         "file": "3112-avcam-9r-s1-band-v18-osalsem-outstruct-and-nzgraph-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3113",
+        "file": "3112-avcam-9r-s1-band-v18-osalsem-outstruct-and-nzgraph-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3113": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3113",
+        "file": "3113-avcam-9r-s1-band-v19-kolink-etmout-and-2pair-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -34808,6 +34839,9 @@
       "qemu-a6400"
     ],
     "3112-avcam-9r-s1-band-v18-osalsem-outstruct-and-nzgraph-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "3113-avcam-9r-s1-band-v19-kolink-etmout-and-2pair-upgrades.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
