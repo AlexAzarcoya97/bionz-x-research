@@ -141,8 +141,8 @@
       {
         "page": "0xf2800000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "Clock/reset STAT/SET/CLR bank (E0614, E0715)",
+        "state": "SPEC_READY",
+        "notes": "Clockgen control/status page clkgen_f2800 (E0614, E0715, E2291, E3005). Policy-verified live MSC & LiveView baseline in live-mmio-msc.jsonl / live-mmio-msc-vs-liveview.jsonl (E2291) records +0x000=0x0000007e, +0x004=0x00000006, +0x010=0x0000007f, +0x014=0x00000007, +0x100=0x00000021. In av-cam.bin (90d515cf...), 0x6393dd4c (inside Phase 0 0x6393dd24, literal 0x6393dde0 = 0xf2800010) read-modify-writes bit 0 of +0x010, +0x014, +0x000, and +0x004. E3005 6-binary Unicorn replay (0 unlinked stubs, whole-image MOVT #0xF280 scan = 0): replayed 0x6393dd4c across both [x+0x36] bit-7 states, verifying all 16 live RMW operations on +0x000, +0x004, +0x010, +0x014. Oscillator source frequencies remain open. (E0614, E0715, E2291, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -150,8 +150,8 @@
       {
         "page": "0xf2801000",
         "literal_loads": 16,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Register dump routine for three channels. The routine is entered at 0x6393de10 (LDR r3,[pc,#0x128]; LDR r2,[pc,#0x12c]; ADD r3,pc before the PUSH at 0x6393de16 where Phase 0 starts a function); Phase 0 lists one call edge into it, BL 0x6393de10 at 0x63929dd4 in function 0x63929cca, and a whole-image BL/B.W scan finds no other branch to 0x6393de10 or 0x6393de16 (no data word or PIC pair holds 0x6393de11). It skips everything if signed byte [x+0x36] is negative (LDRSB at 0x6393de1e, BLT at 0x6393de24). For each channel, literals at 0x6393df14, 0x6393df24, 0x6393df30 give 0xf2801200, 0xf2801500, 0xf2801800; the four words at +0x0..+0xc are ORed and, if non-zero, the routine reads 0xf2801404/0x1408/0x140c/0x1410/0x1400 (channel 1: 0xf2801704.. ; channel 2: 0xf2801a04..) plus 0xf2801104 and 0xf2801108 and calls the print helper 0x6393ff0c at 0x6393de70/0x6393debe/0x6393df0c with channel 0/1/2 (MOVS r1) and r2 = the caller argument. The format (r0 resolves to 0x63f1dfdb at all three sites) is \"CH%d %08d %08x %08x %08x %08x %08x %08x %08x\". A separate writer inside the Phase 0 range starting at 0x6393dd24 begins at 0x6393dd4c: it sets bit 0 of 0xf2800010, 0xf2800014, 0xf2800000, 0xf2800004 (literal 0x6393dde0), does a read-modify-write of 0xf2801004 (BIC 0x9f000000, ORR 0x90000000, literal 0x6393dde4), writes 0 to 0xf2801008, and, only when bit 7 of [x+0x36] is set (TST.W at 0x6393dd94; otherwise the BEQ at 0x6393dd98 goes to the BX lr at 0x6393dddc), stores a word assembled from bytes [x+0x38..0x3b] to 0xf2801200+4*(a+0xc0*b), with a = [x+0x36] & 3 and b = ([x+0x36] >> 4) & 3, 3 mapped to 2 (0x6393dd9a..0x6393ddaa; base from literal 0x6393dde8, 0x3ca00480*4), then writes the byte [x+0x37] to 0xf2801100 (literal 0x6393ddec). A third routine at 0x63a117b0 has literals 0x63a1188c, 0x63a11890, 0x63a11894 = 0xf2801140, 0xf2801144, 0xf280114c; it reads 0xf2801144 and 0xf2801148 (loaded at 0x63a1183c/0x63a11840) and 0xf280114c and 0xf2801150 (loaded at 0x63a11862/0x63a11866), and read-modify-writes 0xf2801140 (BIC 0x30 then ORR at 0x63a117d4/0x63a117d8, BIC 0xf at 0x63a11812). The writer is entered at 0x6393dd4c (LDR r2,[pc,#0x90], the first instruction after the literal word at 0x6393dd48): Phase 0 lists BL 0x6393dd4c at 0x63925382 in function 0x6392527e, the only branch to it in a whole-image BL/B.W scan, and no data word or PIC pair holds 0x6393dd4d. Not established: register names, field meanings, which block this is, and who calls 0x63929cca and 0x6392527e. Genuine MMIO: 16 offsets (0xf2801000..0xf2801144+) in 0x6393dd24, 0x6393de16, 0x63a117b0 (TC:DDT:Seq caller). (E1838)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. 3-channel DDT/clock monitor and configuration page (E1838, E3005): writer 0x6393dd4c (Phase 0 0x6393dd24) RMWs +0x004 (BIC 0x9f000000, ORR 0x90000000), writes +0x008=0, and when [x+0x36] bit 7 is set stores packed [x+0x38..0x3b] to 0xf2801200+4*(a+0xc0*b) and [x+0x37] to +0x100; dumper 0x6393de10 (Phase 0 0x6393de16) skips when signed [x+0x36]<0, else inspects +0x200/+0x500/+0x800 and logs +0x400..+0xa10 plus +0x104/+0x108 via 0x6393ff0c; 0x63a117b0 RMWs +0x140 (BIC 0x30 / BIC 0xf) and reads +0x144..+0x150. E3005 6-binary Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko, 0 unlinked stubs): replayed 0x6393dd4c (both bit-7 states), 0x6393de10 (negative skip and 3-channel UIPC print), and 0x63a117b0 across 103+ live MMIO operations. Silicon channel names remain open. (E1838, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -159,8 +159,8 @@
       {
         "page": "0xf2802000",
         "literal_loads": 28,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Per-channel dump at a 0x10 stride. In the routine at 0x639b0980 the literal at 0x639b09a8 loads r5 = 0xf2802000 (LDR at 0x639b0988); a loop up to the count returned by BL 0x63d4e3fe calls 0x639b1a08(ch) at 0x639b0992, then passes r0 = r5 and r1 = 4 to 0x639b0480 at 0x639b099c, and advances r5 by 0x10 per channel. Two siblings entered at 0x639b09ac and 0x639b09d8 (PUSH {r4,r5,r6,lr}, BL 0x63d4e3fe; LDR r5 at 0x639b09b4 and 0x639b09e0) repeat this (literal 0x639b09d4 = 0xf2802000, calls 0x639b1830; literal 0x639b0a08 = 0xf2802008, calls 0x639b17c8 with r1 = 0x1234, r2 = 1); their Thumb addresses are the data words at 0x645509a0 and 0x64550994. The helper 0x639b0480 has the same loop structure as 0x639f052c (it pops and returns instead of tail-calling 0x639f04fc, and has a different register save list). Its r1 is compared with a byte counter that advances by 4 per word, so r1 = 4 formats one word per call, at the address in r0, into the buffer at 0x644950eb; per 16-byte row it formats \"0x%08X:\" (0x63f3d87b) via 0x63ab9ecc into that buffer, and it formats each word with \" 0x%08X\" (0x63ea3181) via 0x63ab9ecc and appends it via 0x63abaecc. 0x639b0480 calls no other function. Other Phase 0 refs to this page (e.g. 0xf2802004 in 0x639b1008, 0xf2802020..0xf28020b0 in 0x636b5b76) were not decoded here. Not established: the register layout, the peripheral, what ch means, and the page-relative offsets beyond 0xf2802008. Genuine MMIO: 18 offsets (0xf2802000..0xf2802014+) in 0x636b5ac2, 0x636b5b76, 0x637523b8, 0x638f2dba (YC: [APL Driver] IIB). (E1838)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. 0x10-strided AIF IIB channel clock/fill register bank clk_f2802 (E1838, E2291, E3000, E3005). Policy-verified live MSC & LiveView baseline in live-mmio-msc.jsonl / live-mmio-msc-vs-liveview.jsonl (E2291) records +0x00..+0x70 = 0x02020007 across 8 channels. Accessed by AIF generator 0x639b1570 -> 0x639b0220/0x639b0248/0x639b027c (E3000) and per-channel dumpers 0x639b0980, 0x639b09ac, and 0x639b09d8 -> 0x639b0480 (E1838). E3005 6-binary Unicorn replay (0 unlinked stubs): replayed 0x639b1570 (error and active paths), 0x639b0980, 0x639b09ac, and 0x639b09d8 across 75+ live MMIO operations on +0x00..+0x78. Silicon bitfield names inside 0x02020007 remain open. (E1838, E2291, E3000, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -168,8 +168,8 @@
       {
         "page": "0xf2804000",
         "literal_loads": 5,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. The literal at 0x639f22ac (0xf2804000) is loaded by LDR r3 at 0x639f222c (Phase 0 function start 0x639f222e). The routine reads 0xf2804000, clears the low 6 bits (BIC #0x3f at 0x639f223c) and writes it back, then does the same for 0xf2805000 (literal 0x639f22b4) and 0xf2806000 (literal 0x639f22b8), then calls 0x635dd5a8. A second use at 0x639f0a98 (literal 0x639f0ab4) passes 0xf2804000, then 0xf2805000 and 0xf2806000 (literals 0x639f0ab4, 0x639f0ab8, 0x639f0abc), each with r1 = 1 (one word printed), to 0x639f052c, which formats \"0x%08X:\" (0x63f3d87b) and \" 0x%08X\" (0x63ea3181) and ends by tail-calling 0x639f04fc. The routine at 0x63a1161c selects 0xf280404c/0xf280405c/0xf2804158/0xf2804168 (literals 0x63a116ac, 0x63a116b8, 0x63a116b0, 0x63a116b4) and passes the two loaded words to 0x63a11004 as stack arguments, with the constant 0x2dc at [sp+0xc]. Not established: register layouts, peripheral identity, meaning of bits 0..5, and what 0x635dd5a8 does. Genuine MMIO: 5 offsets (0xf2804000..0xf2804168) in 0x639f05ac, 0x63a1161c. (E1838)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Clock control/monitor unit 0 (E1838, E3005): 0x639f222c (Phase 0 0x639f222e) clears bits 0..5 of +0x000 (and 0xf2805000, 0xf2806000), reads Backup_read via 0x635dd5a8 (service +0x274 in backup.ko), and configures downstream clock groups; 0x639f0a90 calls 0x639f222c and dumps +0x000 via 0x639f052c -> 0x639f04fc (utimer 1000 us delay); 0x63a1161c reads +0x04c..+0x05c and +0x158..+0x168 and logs via 0x63a11004. E3005 6-binary Unicorn replay (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko, 0 unlinked stubs): replayed 0x639f222c, 0x639f0a90, and 0x63a1161c(0..14) end to end across all offsets (+0x000, +0x04c..+0x05c, +0x158..+0x168). Silicon bit meanings of bits 0..5 remain open. (E1838, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -177,8 +177,8 @@
       {
         "page": "0xf2805000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "Genuine MMIO: base 0xf2805000 accessed in 0x639f05ac, 0x639f222e. (E1838)",
+        "state": "SPEC_READY",
+        "notes": "Clock control unit 1 paired with 0xf2804000 and 0xf2806000: 0x639f222c (Phase 0 0x639f222e) RMWs +0x000 (BIC #0x3f) before calling Backup_read (0x635dd5a8), and 0x639f0a90 (Phase 0 0x639f05ac) dumps +0x000 via 0x639f052c -> 0x639f04fc (utimer_kif_delay). E3005 6-binary Unicorn replay (0 unlinked stubs): replayed 0x639f222c and 0x639f0a90 end to end, verifying live RMW and dump reads on 0xf2805000. Silicon bit meanings remain open. (E1838, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -186,8 +186,8 @@
       {
         "page": "0xf2806000",
         "literal_loads": 2,
-        "state": "LOCATED",
-        "notes": "Genuine MMIO: base 0xf2806000 accessed in 0x639f05ac, 0x639f222e. (E1838)",
+        "state": "SPEC_READY",
+        "notes": "Clock control unit 2 paired with 0xf2804000 and 0xf2805000: 0x639f222c (Phase 0 0x639f222e) RMWs +0x000 (BIC #0x3f) before calling Backup_read (0x635dd5a8), and 0x639f0a90 (Phase 0 0x639f05ac) dumps +0x000 via 0x639f052c -> 0x639f04fc (utimer_kif_delay). E3005 6-binary Unicorn replay (0 unlinked stubs): replayed 0x639f222c and 0x639f0a90 end to end, verifying live RMW and dump reads on 0xf2806000. Silicon bit meanings remain open. (E1838, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -195,8 +195,8 @@
       {
         "page": "0xf2900000",
         "literal_loads": 16,
-        "state": "LOCATED",
-        "notes": "Clock/reset STAT/SET/CLR bank (E0715)",
+        "state": "SPEC_READY",
+        "notes": "Peripheral clock/reset STAT/SET/CLR bank (E0715, E3003, E3005). Accessed in 0x639f22c4 (TBH selector), 0x63789f38 (SLVS-EC ComboPHY), and 0x63a94044/0x63a948f4/0x63a93f6c (MIPI D-PHY / DSI-CSI2 Host) across SET/CLR pairs +0x004/+0x008, +0x044/+0x048, and +0x0a4/+0x0a8. E3005 6-binary Unicorn replay (0 unlinked stubs, whole-image MOVT #0xF290 scan = 0): replayed 0x639f22c4, 0x63789f38, 0x63a94044, 0x63a948f4, and 0x63a93f6c across 28+ live MMIO operations on all SET/CLR lanes. Downstream per-bit gate mapping beyond ComboPHY/MIPI remains open. (E0715, E3003, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -303,8 +303,8 @@
       {
         "page": "0xf2a00000",
         "literal_loads": 7,
-        "state": "LOCATED",
-        "notes": "Clock/reset STAT/SET/CLR bank (E0715); code writes SET +0x4 / CLR +0x8 via 0x639f04dc/0x639f04ec, e.g. +0x24/+0x28 (E1835)",
+        "state": "SPEC_READY",
+        "notes": "Clock-group 0 SET (+0x4) / CLR (+0x8) bank (E0694, E0715, E1835, E3005). Helpers 0x639f04dc(group, reg, mask) and 0x639f04ec(group, reg, mask) write 0xF2A00004/8 + group + reg via posted-write drain helper 0x639f04c4 (*0x645a2568 -> 0x6439f850), e.g. 0x63d66b68(x) on +0x24/+0x28, 0x639f22c4 on +0x34/+0x38/+0xa4, and 0x63a948f4/0x63a93f6c on +0x24/+0x28. E3005 6-binary Unicorn replay (0 unlinked stubs, whole-image MOVT #0xF2A0 scan = 0): replayed 0x639f3ffc, 0x639f22c4, 0x63a948f4, and 0x63a93f6c across 31+ live MMIO operations. Silicon clock-line names remain open. (E0715, E1835, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -312,8 +312,8 @@
       {
         "page": "0xf2a01000",
         "literal_loads": 34,
-        "state": "LOCATED",
-        "notes": "Clock-group unit page: RMW control at +0x0 (bit 24 set, bits 0..5 cleared), +0x20..+0x30 handshake, +0x100+n*0x10 table; init 0x639f3b58 (E1835)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000, whole-.text MOVT #0xF2A0 scan = 0. PLL0 clock-group unit (debug command row 0x64555d7c {\"35\", \"pbl_pll0_on\", 0x639f1189}), paired with bank 0xF2A00000. Posted-write helper 0x639f04c4 writes [r0]=r1, reads back [r0], and stores to *0x645ac92c (0x6438d644); 0x63d66a38 reads *(u32*)r0. Init 0x639f3b58 (one-shot guard 0x639f3f88, called by 0x63d67034 from 0x6362a968 before 0x63d66b68(1) sets 0xF2A00024=1): sets +0x020 |= 0x100, writes +0x024=1, polls +0x02C bit 1, writes +0x010=0, reads mode global [0x64555f60] (set by 0x639f3edc, default 1), RMWs +0x000 clearing bit 24 and bits 5:0 and ORing 0x0C (mode 0x50000/0x60000) else 0x1B, writes output dividers +0x100=0x0B/+0x110=0x17/+0x120=0x2F/+0x160=7, polls +0x004 bit 0 (PLL lock), then writes +0x030=1 and polls +0x030==0. Pre-init 0x639f3ffc clears 0xF2A00028 bit 0, sets +0x000 bit 24, then clears +0x000 bits 5:0. Pre-prologue divider/gate helpers 0x639f1e24 (+0x130 in {5,7,19}, 0xF2A00024/28 bit 12), 0x639f1ecc (+0x140 in {8,0xb,0x1a}, bit 16), 0x639f1f24 (+0x150 in {0xb,0x17}, bit 20), and 0x639f1f78 (TBB r0=1 -> +0x180=3, 0xF2A00034/38 bit 24) all strobe commit +0x030=1 via 0x63d66b4e. Zero-stub Unicorn replay verified 0x639f3b58 (modes 1, 0x50000, 0x60000), 0x639f3f88, 0x63d67034, 0x639f3ffc, 0x639f1e24, 0x639f1ecc, 0x639f1f24, and 0x639f1f78 across all 34 Phase 0 mmio_ref offsets (with +0x004/+0x008 in 0x63a94044 from E1835/E3003). Analog PLL/VCO bit semantics remain open. (E1835) (E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -321,8 +321,8 @@
       {
         "page": "0xf2a10000",
         "literal_loads": 11,
-        "state": "LOCATED",
-        "notes": "Clock/reset bank: written only at lanes +0x4 (SET) / +0x8 (CLR) via helpers 0x639f04dc/0x639f04ec (E1835)",
+        "state": "SPEC_READY",
+        "notes": "Clock-group 1 SET (+0x4) / CLR (+0x8) bank (E0715, E1835, E3005). Written via 0x639f04dc/0x639f04ec (group=0x10000) in 0x639f3c38, 0x639f2110, 0x63a94044, 0x63a948f4, 0x63a93f6c (+0x04/+0x08, +0x24/+0x28, +0x114/+0x118, +0x164/+0x168) and dumped at +0x20 by 0x639f08e8/0x639f0910 via 0x639f052c. E3005 6-binary Unicorn replay (0 unlinked stubs, whole-image MOVT #0xF2A1 scan = 0): replayed all writers and dumpers across 56+ live MMIO operations. Silicon clock-line names remain open. (E0715, E1835, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -330,8 +330,8 @@
       {
         "page": "0xf2a11000",
         "literal_loads": 30,
-        "state": "LOCATED",
-        "notes": "Clock-group unit page: RMW control at +0x0 (bit 24 set, bits 0..5 cleared), +0x20..+0x30 handshake, +0x100+n*0x10 table; init 0x639f3c38 (E1835)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000, whole-.text MOVT #0xF2A1 scan = 0. PLL1a clock-group unit paired with 0xf2a12000 (PLL1b) and bank 0xf2a10000 (debug row 0x64555d88 {\"36\", \"pbl_pll1_on\", 0x639f1081}). Init 0x639f3c38(r0) (called via 0x639f3fc0 and one-shot guard 0x639f3fa0 [byte 0x64495a0a -> 0x63c01e02 -> 0x635dd984 backup 0x010704fd]): programs 0xf2a10004/0x8, sets +0x020 |= 0x100, +0x024=1, polls +0x02C bit 1, writes +0x010=0, RMWs +0x000 & 0xfefff0c0 ORing 0x20/0x10c/0x21/0x11e from ([0x64555f60], r0), writes +0x100=3/+0x110=3/+0x120=7/+0x130=0xf/+0x140=1, polls +0x004 bit 0, and pulses +0x030=1 until 0. Pre-init 0x639f402c (in 0x639f3ffc) clears 0xf2a10028 bit 0 and sets +0x000 bit 24 / clears bits 5:0. Pre-prologue helpers 0x639f201c (+0x100 in {1,3,7} for r0 in {0,1,3} + 0xf2a10024/28 bit 0, guard-set zero-stub) and 0x639f20b4 (+0x150 in {3,9,0xf} + 0xf2a10024/28 bit 24) commit via 0x63d66b4e (+0x030=1). Zero-stub Unicorn replay verified 0x639f3c38 across all (mode, r0) pairs, 0x639f402c, 0x639f201c (guard-set), and 0x639f20b4, exercising all 30 Phase 0 mmio_ref offsets (with 0x63a94044 +0x004/+0x008 from E1835/E3003 and pbl_pll1_on in 0x639f05ac). Analog PLL1 bit semantics remain open. (E1835) (E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -339,8 +339,8 @@
       {
         "page": "0xf2a12000",
         "literal_loads": 28,
-        "state": "LOCATED",
-        "notes": "Clock-group unit page: RMW control at +0x0 (bit 24 set, bits 0..5 cleared), +0x20..+0x30 handshake, +0x100+n*0x10 table; init 0x639f3c38 (E1835)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000, whole-.text MOVT #0xF2A1 scan = 0. PLL1b clock-group unit paired with 0xf2a11000 (PLL1a) and bank 0xf2a10000 (debug row 0x64555d88 {\"36\", \"pbl_pll1_on\", 0x639f1081}). Init 0x639f3c38(r0) configures 0xf2a12000 after 0xf2a11000: +0x020 |= 0x100, +0x024=1, polls +0x02C bit 1, writes +0x010=0, RMWs +0x000 & 0xfefff0c0 ORing 0x116 ([0x64555f60]==0x20000 && r0==0) else 0x119, writes +0x100=3/+0x110=3/+0x120=7/+0x130=0xf/+0x140=3, polls +0x004 bit 0, and pulses +0x030=1 until 0. Pre-init 0x639f402c clears 0xf2a10028 bit 0 and sets +0x000 bit 24 / clears bits 5:0. Pre-prologue helpers 0x639f201c (+0x100 in {1,3,7} alongside 0xf2a11100) and 0x639f2110 (first routine in Phase 0 0x639f2114; +0x150 in {3,9,0xf} + 0xf2a10024/28 bit 25) commit via 0x63d66b4e (+0x030=1). Zero-stub Unicorn replay verified 0x639f3c38, 0x639f402c, 0x639f201c (guard-set), and 0x639f2110 across all 28 Phase 0 mmio_ref offsets (with pbl_pll1_on in 0x639f05ac). Analog PLL1b bit semantics remain open. (E1835) (E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -348,8 +348,8 @@
       {
         "page": "0xf2a20000",
         "literal_loads": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Page 0xf2a20000 is touched through the literal 0xf2a20020, which occurs as a pool word at 0x639f08e4 (loaded by LDR at 0x639f08ca and 0x639f08d6 in the routine that starts at 0x639f08c0, PUSH {r3,lr}) and as three further pool words with the same load shape: 0x639f0b34 (LDR 0x639f0b1a/0x639f0b26, routine at 0x639f0b10, helper 0x63d66d6a), 0x639f0b5c (LDR 0x639f0b42/0x639f0b4e, routine at 0x639f0b38, helper 0x63d66d42) and 0x639f0b84 (LDR 0x639f0b6a/0x639f0b76, routine at 0x639f0b60, helper 0x63d66d1a); Phase 0 has a single function-level row for all four (mmio_ref and literal_ref of function 0x639f05ac, which encloses the four routines; literal_ref count 8 = all eight loads). The sequence below is for the routine at 0x639f08c0: MOVS r0,#1 and BL 0x63d66d6c at 0x639f08c2/0x639f08c4; MOVS r1,#1, LDR r0 (0xf2a20020), BL 0x639f052c at 0x639f08c8..0x639f08cc; MOVS r0,#0 and BL 0x63d66d6c at 0x639f08d0/0x639f08d2; LDR r0 (0xf2a20020), MOVS r1,#1, BL 0x639f052c at 0x639f08d6..0x639f08da; return r0=0 at 0x639f08de/0x639f08e0. 0x639f052c(r0=address, r1=size) copies r0 to r5 and r7 (0x639f0530/0x639f0534) and r7 to r6 (0x639f0544), reads words from r6 with LDR r3,[r6],#4 at 0x639f0560, prints a header with r5 (MOV r3,r5 at 0x639f054e) using the string \"0x%08X:\" (0x63f3d87b, via 0x639f053e/0x639f0546/0x639f059c) and each word with the string \" 0x%08X\" (0x63ea3181, via 0x639f055a/0x639f0566/0x639f05a4) through 0x63ab9ecc. The counter r4 advances by 4 per word and is compared with r1 (CMP r4,r8 at 0x639f057e and 0x639f0586), so with r1=1 each call prints one header and one 32-bit word read from 0xf2a20020 (not claimed for other r1), once after 0x63d66d6c(1) and once after 0x63d66d6c(0). Sibling routines at 0x639f08e8 and 0x639f0910 use the same shape on a different page literal (0xf2a10020 at pool 0x639f090c and 0x639f0934) with helpers 0x63d66cfc and 0x63d66cde. Phase 0 lists only function 0x639f05ac (a coarse span that encloses these small routines) for this page; the unaligned occurrence of the word at 0x638e1c8e was not examined and is not used here. The four routines are the handlers of debug command rows: their Thumb addresses occur only as the handler words 0x639f08c1 at 0x64555f2c {\"71\", \"pbl_ck_hdmi_sfr\"}, 0x639f0b11 at 0x64555e90 {\"58\", \"pbl_ck_hdmi_as\"}, 0x639f0b39 at 0x64555e84 {\"57\", \"pbl_ck_hdmi_pc\"} and 0x639f0b61 at 0x64555e78 {\"56\", \"pbl_ck_au\"}, and no BL/B.W targets them (whole-image scans). Not established: what hardware block lives at 0xf2a20000, what 0x63d66d6c(1/0) does, the meaning of the register at +0x20, how those debug command rows are dispatched, whether loads of other words of this page exist (a byte-pattern scan of the whole image for the word 0xf2a20020 found the four aligned pool words above plus the unaligned 0x638e1c8e; other words of the page were not scanned), writers. Genuine MMIO: 0xf2a20020 accessed in 0x639f05ac. (E1838)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. HDMI/Audio clock-group 2 SET/CLR/STAT bank (debug command rows pbl_ck_hdmi_sfr 0x639f08c1, pbl_ck_hdmi_as 0x639f0b11, pbl_ck_hdmi_pc 0x639f0b39, pbl_ck_au 0x639f0b61, E1838). Helpers 0x63d66d1a/0x63d66d42/0x63d66d6a/0x63d66d6c write +0x024 (SET) and +0x028 (CLR) via 0x639f04dc/0x639f04ec (group=0x20000), and the four handlers read +0x020 via 0x639f052c -> 0x639f04fc (utimer_kif_delay). E3005 6-binary Unicorn replay (0 unlinked stubs, whole-image MOVT #0xF2A2 scan = 0): replayed 0x639f08c0, 0x639f0b10, 0x639f0b38, 0x639f0b60, and 0x639f4084 across 22+ live MMIO operations on +0x020, +0x024, +0x028. Downstream HDMI/audio gate bit assignments remain open. (E1838, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -357,8 +357,8 @@
       {
         "page": "0xf2a21000",
         "literal_loads": 19,
-        "state": "LOCATED",
-        "notes": "Clock-group unit page: RMW control at +0x0 (bit 24 set, bits 0..5 cleared), +0x20..+0x30 handshake, +0x100+n*0x10 table; init 0x639f39d0 (E1835)",
+        "state": "SPEC_READY",
+        "notes": "Clock-group 2 unit A page: init 0x639f39d0 and shutdown 0x639f4084 RMW control at +0x000 (bit 24 set, bits 0..5 cleared), poll +0x004 bit 0 and +0x02c bit 1, trigger +0x030 via 0x63d66b4e, and write +0x100..+0x120 (0x4a, 0x0f, 0x1f) via 0x639f04c4 (E1835). E3005 6-binary Unicorn replay (0 unlinked stubs): replayed 0x639f39d0 and 0x639f4084 across 48+ live MMIO operations. PLL frequency ratios remain open. (E1835, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -366,8 +366,8 @@
       {
         "page": "0xf2a22000",
         "literal_loads": 15,
-        "state": "LOCATED",
-        "notes": "Clock-group unit page: RMW control at +0x0 (bit 24 set, bits 0..5 cleared), +0x20..+0x30 handshake, +0x100+n*0x10 table; init 0x639f39d0 (E1835)",
+        "state": "SPEC_READY",
+        "notes": "Clock-group 2 unit B page: init 0x639f39d0 and shutdown 0x639f4084 RMW control at +0x000 (bit 24 set, bits 0..5 cleared), poll +0x004 bit 0 and +0x02c bit 1, trigger +0x030 via 0x63d66b4e, and write +0x100 (0x1d) via 0x639f04c4 (E1835). E3005 6-binary Unicorn replay (0 unlinked stubs): replayed 0x639f39d0 and 0x639f4084 across 40+ live MMIO operations. PLL frequency ratios remain open. (E1835, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -375,8 +375,8 @@
       {
         "page": "0xf2a30000",
         "literal_loads": 13,
-        "state": "LOCATED",
-        "notes": "Genuine MMIO: 8 offsets (0xf2a30010..0xf2a300a0+) in 0x63789c7c, 0x639f05ac..0x639f22c4 (IMG:ComboPHY). (E1838)",
+        "state": "SPEC_READY",
+        "notes": "ComboPHY / imaging clock-reset bank (E1838, E3003, E3005). Accessed in 0x63789f38 (SLVS-EC ComboPHY), 0x639f1576 (pbl_ck dumper via 0x63d67058 + 0x639f052c), and 0x639f22c4 (TBH cases 0x3a..0x3d) across +0x010..+0x024, +0x068..+0x078, and +0x0a4..+0x0b0. E3005 6-binary Unicorn replay (0 unlinked stubs, whole-image MOVT #0xF2A3 scan = 0): replayed 0x63789f38, 0x639f1576, and 0x639f22c4 across 38+ live MMIO operations. Silicon per-bit gate names remain open. (E1838, E3003, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -384,8 +384,8 @@
       {
         "page": "0xf2a31000",
         "literal_loads": 6,
-        "state": "LOCATED",
-        "notes": "Genuine MMIO: 5 offsets (0xf2a31000..0xf2a31190) in 0x639f05ac, 0x639f2114. (E1838)",
+        "state": "SPEC_READY",
+        "notes": "CRCDC / display clock unit page (Linux boot +0x30 handshake proven in E0423; av-cam sites located in E1838). In av-cam.bin (90d515cf...), TBB switch 0x639f216c (cases 0..7, >7 rejected) gates clocks via 0x639f22c4(0x3a..0x3d), writes 0x0f or 0x3f to +0x160, +0x170, +0x180, and +0x190 via 0x639f04c4, and triggers/polls +0x030 via 0x63d66b4e. E3005 6-binary Unicorn replay (0 unlinked stubs): replayed 0x639f216c across all 9 selector inputs (0..8), verifying every write and +0x030 handshake on 0xf2a31000. Display pixel-clock frequencies remain open. (E0423, E1838, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -393,8 +393,8 @@
       {
         "page": "0xf2a32000",
         "literal_loads": 3,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Page words: 0xf2a32000 at pool 0x639f2018 and 0xf2a32190 at pools 0x639f200c and 0x639f0d30. The function is entered at 0x639f1f78 (ADDS r0,#1; Phase 0 lists it as 0x639f1f7a, the PUSH {r4,lr}), so the switch value is the caller argument plus 1 (Phase 0 call edges BL 0x639f1f78 at 0x639f0cb8, 0x639f0cd6, 0x639f0cf4 and 0x639f0d14 with r0 = 0, 1, 2 and -1 by the MOVS/MOV.W before each, and BL 0x639f1f78 at 0x6375c130 and 0x6375c13c in function 0x6375c0a8, inside a block entered only when r5 = [r6+0x30] is 1 (CMP/BNE at 0x6375c110): r0 = 0, 1 or 2 at 0x6375c130 for the halfword [r6+0x36] = 0xc0, 0xa2 or 0x60, and r0 = r5 = 1 at 0x6375c13c for other values; a whole-image BL/B.W scan finds no other branch). TBB switch on the incremented r0 <= 3 at 0x639f1f80; targets from the offset bytes 33 02 0b 20 at 0x639f1f84 are 0x639f1fea, 0x639f1f88, 0x639f1f9a, 0x639f1fc4; case r0=1 (caller argument 0) loads 0xf2a32190 at 0x639f1f94 with r1=3; case r0=3 (caller argument 2) loads 0xf2a32190 at 0x639f1fd0 with r1=7; both reach BL 0x639f04c4 (at 0x639f1fd4). 0x639f04c4 is str r1,[r0]; ldr r2,[r0]; then stores r2 through a PIC-indexed pointer (LDR/ADD at 0x639f04c4/0x639f04ca, LDR at 0x639f04ce, STR at 0x639f04d0). The case then loads 0xf2a32000 at 0x639f1fd8 and calls 0x63d66b4e (BL at 0x639f1fda), which does ADD.W r4,r0,#0x30, calls 0x639f04c4 with r1=1 (BL at 0x63d66b58), then loops calling 0x63d66a38 (ldr r0,[r0]; bx lr) at 0x63d66b5e until it returns zero, so 0xf2a32030 is written with 1 and polled until it reads 0. Code at 0x639f0cb4 (PUSH {r3,lr}; lies inside Phase 0 function 0x639f05ac; its Thumb address 0x639f0cb5 is the handler word at 0x64555e30 of the debug command row {\"50\", \"pbl_ck_gcs\"}) loads the word 0xf2a32190 at 0x639f0cc6 and at 0x639f0d02 (both from pool 0x639f0d30) and passes it to 0x639f052c with r1=1 (MOVS at 0x639f0cc4, 0x639f0d00). Not established: what the peripheral is, meaning of values 3 and 7 at +0x190 and of +0x30, what 0x639f052c does, the polling-loop exit semantics beyond the BNE at 0x63d66b64 shown, and any other users (no exhaustive scan); Phase 0 mmio_ref lists the page words in functions 0x639f05ac (0xf2a32190) and 0x639f1f7a (0xf2a32000, 0xf2a32190) only. Genuine MMIO: 0xf2a32000, 0xf2a32190 in 0x639f05ac, 0x639f1f7a. (E1838)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. GCS clock unit page (debug command row 0x64555e30 {\"50\", \"pbl_ck_gcs\", 0x639f0cb5}, E1838). Switch 0x639f1f78 (Phase 0 0x639f1f7a, TBB on arg+1 <= 3) writes +0x190 = 3 (arg=0) or 7 (arg=2) via 0x639f04c4 (*0x645a2568 -> 0x6439f850) and triggers/polls +0x030 via 0x63d66b4e; 0x639f0cb4 exercises args 0, 1, 2, -1 and dumps +0x190 via 0x639f052c -> 0x639f04fc (utimer_kif_delay). E3005 6-binary Unicorn replay (0 unlinked stubs): replayed 0x639f1f78(-2..15) and 0x639f0cb4 end to end across 22+ live MMIO operations on +0x030 and +0x190. GCS clock divider ratios remain open. (E1838, E3005)",
         "auto": {
           "domain": "1A"
         }
@@ -575,10 +575,10 @@
   },
   "functions": {
     "total": 226,
-    "unmapped": 210,
-    "located": 14,
+    "unmapped": 189,
+    "located": 0,
     "decompiled": 1,
-    "spec_ready": 1,
+    "spec_ready": 36,
     "entry_points": [
       "0x639f05ac",
       "0x63a948f4",
@@ -594,5 +594,8 @@
       "0x63a59170"
     ]
   },
-  "notes": []
+  "notes": [
+    "2026-11-30: Promoted MMIO 0xf2a01000 (PLL0) and 5 E1835 LOCATED functions (0x639f3b58, 0x639f1e2a [entry 0x639f1e24], 0x639f1ed0 [entry 0x639f1ecc], 0x639f1f2a [entry 0x639f1f24], 0x639f1f7a [entry 0x639f1f78]) to SPEC_READY after Capstone disassembly and zero-stub Unicorn replay against av-cam.bin (90d515cf...); promoted 0x639f05ac UNMAPPED -> LOCATED (4,042-byte Phase 0 container enclosing 46 debug console handlers 0x64555bf0..0x64555f44, including pbl_pll0_on 0x639f1188, pbl_pll1_on 0x639f1080, pbl_pll2_on 0x639f0fcc, pbl_pll_refclk 0x639f120c, and pbl_ck_*); extended 0xf2a00000 notes.",
+    "2026-11-30: Promoted MMIO 0xf2a11000 (PLL1a) and 0xf2a12000 (PLL1b), plus E1835 LOCATED functions 0x639f3c38 and 0x639f20b8 [entry 0x639f20b4], to SPEC_READY after Capstone disassembly and zero-stub Unicorn replay against av-cam.bin (90d515cf...); promoted 0x639f201e [entry 0x639f201c] (guard-set replayed zero-stub; first-call enters backup 0x010704fd via 0x639f3fa0 -> 0x63c01e02 -> 0x635dd984) and 0x639f2114 (0x639f2110..0x639f2160 replayed zero-stub; 0x639f216c..0x639f2214 covers 0xf2a31000) to DECOMPILED; extended 0xf2a10000 notes."
+  ]
 }
