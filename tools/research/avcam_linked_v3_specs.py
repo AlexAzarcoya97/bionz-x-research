@@ -319,6 +319,7 @@ NON_MATURITY_ANNOTATIONS = frozenset({
     "docs/avcam-map/live-runtime-answers.md",
     "docs/avcam-map/s9r-tag-contracts.jsonl",
     "docs/avcam-map/s9r-tag-contracts-v2.jsonl",
+    "docs/avcam-map/s9r-tag-contracts-v3.jsonl",
 })
 
 

@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu.
 - **Evidence span:** see record index; last reviewed 2026-11-27.
-- **Deep review:** 0 of 23 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 27 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -127,6 +127,64 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
+### <a id="mod-bitrate-boost"></a>Bitrate Boost
+
+`mod.bitrate-boost` | module
+
+RAM-only SMOD v2 + SMNU mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that patches Sony's XAVC S start-parameter table config_start_param_avc (av-cam VA 0x63E24648, stride 0x64, 148 rows): HD 24-60p 50 to 100 Mbps at level 5.1, 4K 24-30p stock or 150/200/240 Mbps, HD slices 4 or 8, GOP stock, short (N halved to a multiple of M) or short without B-frames.
+
+Aliases: `BitrateBoost.mod`, `bitrate_boost`, `config_start_param_avc`
+
+Current knowledge:
+
+- **C25** `OFFLINE` BitrateBoost.mod (4,288 B, e3fdd250...) for the ILCE-6400 2.00 public-updater build (8.2.5.7, av-cam 90d515cf...) patches config_start_param_avc (VA 0x63E24648) rows 10-14 (HD 50 to 100 Mbps, level 5.1), 0/1/4 (4K 150/200/240 Mbps) and the M/N/Nd words of all eight rows (GOP Stock, Short with N halved to a multiple of M, Short without B-frames). In Unicorn on the retail image, Sony's unmodified lookup (0x639C8AF8), start-parameter packing and open-complete code carry the expected target/peak/CPB, level and M/N/Nd for all 48 option combinations; OFF restores the image byte for byte; a wrong build header, a foreign word or a wrong-address build writes nothing. In the E0786 emulator with the nfc-rfdet-idle option, Mod Loader v2 loaded the mod and it was switched from the real Mods menu; Sony's encoder start message read live carried M/N/Nd 3/15/30 (Short) or 1/15/30 (Short no-B), level 51 and 97.0/99.999/104 Mbit for HD 59.94p (stock 3/30/60, level 42, 50.0/59.998/64), and the clip closed. The encoder is a stub. The QoS update can cap the target at the trace bitrate (0x639CA06C) only after a SET_QOS_PARAM message, which did not occur in the emulated recordings. No physical camera and no measured bitrate. ([README](../evidence/external-bitrate-boost-retail-200/README.md))
+
+Related: [Mod Loader v2](#mod-loader-v2)
+
+### <a id="mod-movie-nr"></a>Movie NR
+
+`mod.movie-nr` | module
+
+RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) with two options: Movie NR Off (default) and 2nd NR block Off (the CAMNRSTL block in Sony's own all-off state). Block 1 clears the six YC movie-NR stage switches NR::CalcOnOff (0x6397CA18) reads from the NR tuning working copy (VA 0x64338B70, filled from Backup property 0x3002E) and restores the saved bytes on OFF; while ON it points CamShadow's slot for that copy (0x64542568) at the property's live copy in Backup RAM, so a CamShadow save cannot store the cleared switches.
+
+Aliases: `MovieNR.mod`, `movie_nr`, `NR::CalcOnOff`, `Movie NR Off`, `CAMNRSTL`
+
+Current knowledge:
+
+- **C26** `OFFLINE` MovieNR.mod (2,756 B, 04a8db1a...) clears bytes 0..5 of the NR tuning working copy (VA 0x64338B70, from Backup property 0x3002E) that NR::CalcOnOff (0x6397CA18) copies into the movie NR output for ApiIdx 2/4/7, and restores the saved bytes on OFF. Unicorn on the retail image: Sony's NR::CalcOnOff returns 01 01 01 01 01 00 before, 00x6 after ON, stock after OFF. In the E0786 emulator (Mod Loader v2, real Mods menu) CAMNRMOV::job_YC_CalcParam ran with ApiIdx 7 in live view and while recording, and its output switches were 00x6 with the mod ON. A run with both pack mods ON and a control run with fail-closed wrong-address builds and the same keys wrote the same eMMC regions (/setting 843,935 B, /tmp 1,958,195 B) and the same Backup file offsets; no Backup RAM byte changed in the pack run that did not also change in the control runs. The emulator ISP applies no NR; no physical camera. ([README](../evidence/external-movie-nr-retail-200/README.md))
+- **C27** `OFFLINE` The NR working copy MovieNR clears is CamShadow's shadow of Backup 0x3002E (0x300D7 in PAL): CamShadowWriteBackup (0x638F1738, adjust command 0x0404/0xE2) and CamShadowFinalize (0x638F1548, av-cam teardown) copy it back into Backup RAM. In QEMU, with the earlier package a58fc104... ON, adjstctl.elf 0x0404 0x00e2 d:0x0003002E stored 00x6 in Backup RAM 0x3002E, and a reload (0x00e1) brought NR off back with the mod OFF; seven menu changes (NR, ISO, Picture Profile, movie format, NTSC/PAL) never wrote 0x3002E. Package 04a8db1a... points CamShadow's slot 0x64542568 at the Backup live copy while ON: the same save, a save-all and a reload left Backup stock; 20 Unicorn tests include Sony's CamShadowWriteBackup on the retail image and a red check. The trigger of the teardown task on a real body is not identified; no physical camera. ([README](../evidence/external-movie-nr-retail-200/README.md))
+- **C28** `OFFLINE` MovieNR.mod (3,880 B, c559e9be...) adds a '2nd NR block' option for the CAMNRSTL block (0x63977E7C, ApiIdx 2, every frame before CAMNRMOV): Off writes 0 to working copy +0xA60..+0xA65 and to the two q<t gate tables (+0x1B00, +0x1B10) and 0xFFFF to the four q>=t tables (+0x1B20, +0x1B30, +0x1B40, +0x2FA0), the inputs of Sony's on/off routine 0x63975820, so its twelve outputs are 0 as in Sony's own CamNrOnOff==1 path. In Unicorn on the retail image Sony's routine gives the stock outputs before ON (banks 0..7, 15 queries), all zero with Off, stock after OFF, and SetNrOnOff (0x63975A4C) publishes 00 00 00 00 01 00. In the E0786 emulator the hardware set sequence (0x639A2514 -> 0x63975B98) copied the CAMNRSTL output into a hardware parameter buffer (0x6440A550) in live view and around a recording; with the mod ON through Mod Loader v2 that buffer held 00 00 00 00 01 00 and zero switches, CamShadow's slot pointed at the Backup live copy, and against a fail-closed control with the same keys no Backup RAM byte changed that a stock recording did not also change. Which stage each switch controls (luma or chroma) is not decoded; the emulator ISP applies no NR; no physical camera. ([README](../evidence/external-movie-nr-retail-200/README.md))
+
+Related: [Mod Loader v2](#mod-loader-v2)
+
+### <a id="mod-dcv-soft"></a>DCV Soft 50%
+
+`mod.dcv-soft` | module
+
+RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that rebuilds the three movie dcv_psf deconvolution tables at half strength with the corrected E0678 layout (data at byte 144, 63 symmetric zones; Bayer 3x63x48) and bind-mounts them from tmpfs over /usr/sabin; OFF detaches the mounts.
+
+Aliases: `DcvSoft.mod`, `dcv_soft`, `dcv_psf_table_movie_4k.bin`, `dcv_psf_table_movie_bayer.bin`
+
+Current knowledge:
+
+- **C29** `OFFLINE` DcvSoft.mod (1,968 B, ac736c04...) for the ILCE-6400 2.00 public-updater build (8.2.5.7) reads the retail /usr/sabin dcv_psf_table_movie.bin, _movie_4k.bin and _movie_bayer.bin (exact size and FNV-1a), scales every zone record by 1/2 with the corrected layout (rounding folded into the centre tap), checks the result against the host generator tools/research/dcv_psf_table.py and bind-mounts it from /tmp_bt; OFF detaches. In Unicorn the mod code writes tables byte-identical to the generator and restores the stock view; a 3/5-gain mutant mounts nothing. The retail loader 0x6395C414 picks movie_4k only for class 1 with flag bit 0x02 and movie_bayer only for class 2 with bit 0x04; in the E0786 emulator every call chose dcv_psf_table_movie.bin with the load flag clear, so the emulator never read any table. Host model at Q14 (assumed): half strength lowers white-noise gain 1.49 to 1.24 and MTF50 0.272 to 0.254 cy/px. No physical camera. ([README](../evidence/external-dcv-soft-retail-200/README.md))
+
+Related: [Mod Loader v2](#mod-loader-v2)
+
+### <a id="mod-slog3-ext"></a>S-Log3 Ext
+
+`mod.slog3-ext` | module
+
+RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that continues Sony's S-Log3 tone record (EC record 31, VA 0x63E3C9D8) above input 4096 with the published S-Log3 formula (knots 88..95: 816 ... 882 instead of 803); every knot at or below 4096 is unchanged; OFF restores the stock words.
+
+Aliases: `SLog3Ext.mod`, `slog3_ext`, `EC record 31`
+
+Current knowledge:
+
+- **C30** `OFFLINE` In the E0786 emulator with Picture Profile PP8 the EC work record selects curve slot 63 = record 31 (VA 0x63E3C9D8): codes 84 ... 799 then 803 for knots 87..95 (inputs 4096 ... 8191) and five runtime copies of the curve, none in Backup RAM. Sony's knots 40..87 fit the published S-Log3 formula with rms 0.27 code; the stock clip at input 4096 is 4.94 stops over 18% grey. SLog3Ext.mod (1,456 B, dcb3656d...) writes knots 88..95 = 816 828 839 849 858 867 874 882 after checking the build, slot 63 and an FNV-1a of the other 97 words; in Unicorn only those 32 bytes change and Sony's three-stage EC evaluator (0x63BA88B8) returns the same result for all 1,024 inputs with the live wide flag 0; through Mod Loader v2 all five curve copies carried the new codes and a fail-closed control run with the same keys showed no extra persistent write. Assuming round(v/4) to 8 bit, the top input stop gets 21 codes instead of 1. Whether a real sensor/ISP delivers EC input above 4096 is unknown; no physical camera. ([README](../evidence/external-slog3-ext-retail-200/README.md))
+
+Related: [Mod Loader v2](#mod-loader-v2)
+
 ### <a id="mod-focus-bracket-a7c"></a>FocusBracket.mod (ILCE-7C)
 
 `mod.focus-bracket-a7c` | module
@@ -141,7 +199,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (30 files)
+## Record index (34 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -164,7 +222,11 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9104](../evidence/9104-a6100-photonbin-6mp-port.md) | 2026-11-24 | Porting `PhotonBin 6MP` to `ILCE-6100` (FW `1.00`) and Hardware Verification |  |  |
 | [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) | 2026-11-26 | Sony ILCE-7C (a7C) QEMU board, hostwin transfers, and Mod Loader v2 port |  |  |
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
+| [README.md](../evidence/external-bitrate-boost-retail-200/README.md) | 2026-11-29 | External receipt: Bitrate Boost on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
+| [README.md](../evidence/external-dcv-soft-retail-200/README.md) | 2026-11-30 | External receipt: DCV Soft 50% (`DcvSoft.mod`) and movie image-quality reads on ILCE-6400 retail FW 2.00 (`8.2.5.7`) — 2026-11-30 |  | ac736c0454ed57fd0ea1c41a5d8176d2efdf0620ad43bd77cf163ea0cc9ed50f`). Corrected layout per E0678; |
+| [README.md](../evidence/external-movie-nr-retail-200/README.md) | 2026-11-29 | External receipt: Movie NR (`MovieNR.mod`) on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-open-gate-retail-200/README.md) | 2026-11-28 | External receipt: Open Gate 3:2 on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
+| [README.md](../evidence/external-slog3-ext-retail-200/README.md) | 2026-11-30 | External receipt: S-Log3 Ext (`SLog3Ext.mod`) on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-wifisync-retail-200/README.md) | 2026-11-29 | External receipt: WiFiSync build-specific values on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-zve10-menu/README.md) | 2026-11-21 | External ZV-E10 QEMU adapted-menu receipt |  | \| Input \| UART commands injected native function events. Vertical wire labels required correction; after-draw state was awaited after consumption. This is not physical button/ADC/FRONT emulation. \| / This comparison does not supersede the upstream a6400 results in |
 | [acceptance-receipt.json](../evidence/external-zve10-menu/acceptance-receipt.json) |  | attachment |  |  |

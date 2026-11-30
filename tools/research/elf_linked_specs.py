@@ -55,6 +55,15 @@ Commands::
     elf_linked_specs apply   libmpr --db DB
     elf_linked_specs verify  libmpr TREE --db DB --jobs N
 
+Internal rows (E2751): the same two tiers over the unnamed ``.ARM.exidx`` rows
+that E2745 did not grade, in address order (``--limit`` takes a prefix)::
+
+    elf_linked_specs scan-internal   libmpr TREE --db DB --out DIR --base-rev REV --jobs N
+    elf_linked_specs ledger-internal libmpr DIR/libmpr_linked_internal_scan.json
+    elf_linked_specs apply-internal  libmpr --db DB
+    elf_linked_specs decode-internal libmpr TREE --db DB --out FILE
+    elf_linked_specs verify-internal libmpr TREE --db DB --jobs N
+
 ``TREE`` is the ``firmware.tar_unpacked/0700_part_image/dev`` directory of the
 updater (it holds ``nflasha15_unpacked/lib`` and ``nflasha7_unpacked/lib``).
 """
@@ -1613,6 +1622,777 @@ def verify(library: str, tree: Path, map_dir: Path, database: Path, jobs: int) -
     return counts
 
 
+# --------------------------------------------------------------------------
+# Internal rows (E2751): the same two tiers over the unnamed .ARM.exidx rows.
+# --------------------------------------------------------------------------
+
+INTERNAL_EVIDENCE = "E2751"
+INTERNAL_INDEX = specs.LINKED_INTERNAL_INDEX
+INTERNAL_SPEC_LEDGER = "linked-internal-spec-ready.jsonl"
+#: Rows per ledger part; a part line is about 300 bytes, so a part stays well under 2 MiB.
+PART_ROWS = 5000
+#: The "already cited" set: E2745's (every tracked text file at its cited commit) and every
+#: tracked text file at the base commit outside the generated map directories.
+E2745_CITED_REV = "6935d039a8780735c88ee8114f748cd235360945"
+GENERATED_MAP_DIRS = ("docs/libmpr-map/", "docs/libobj-map/")
+#: One character per run outcome, in profile order (``PROFILES``).
+OUTCOME_CODES = {"return": "R", "return-abi-violation": "A", "fault": "F",
+                 "instruction-budget": "X", "svc": "S", "tls": "T", "kuser-helper": "K",
+                 "unbound-import": "U", "indirect-call": "I", "indirect-branch": "B",
+                 "unapplied-relocation": "Z"}
+#: Columns of one ledger line (a JSON array).
+INTERNAL_COLUMNS = ("va", "state", "witness", "decoded_instructions", "own_executed_clean",
+                    "decode_sha256", "body_sha256", "outcomes", "startup_state",
+                    "receipt_sha256")
+SHORT_STATE_NAME = {"D": STATE_DECOMPILED, "S": STATE_SPEC}
+#: An internal row that is not graded keeps its map state: the residue shards count
+#: every internal row not graded by E2745 as ``unmapped``.
+STATE_UNGRADED = "UNMAPPED"
+
+
+def _outcome_code(outcome: str) -> str:
+    return OUTCOME_CODES.get(outcome, "E")       # E: an exception number other than svc
+
+
+def tracked_texts_outside(root: Path, revision: str, excluded: tuple[str, ...]) -> tuple[str, list]:
+    """``(commit, texts)`` of the tracked text files at ``revision`` outside ``excluded``."""
+    import subprocess
+    try:
+        from tools.research import avcam_leaf_specs as avcam
+    except ImportError:  # pragma: no cover
+        import avcam_leaf_specs as avcam  # type: ignore
+    git = ["git", "-C", str(root)]
+    commit = subprocess.run([*git, "rev-parse", revision], capture_output=True, check=True,
+                            text=True).stdout.strip()
+    listing = subprocess.run([*git, "ls-tree", "-r", "-z", "--name-only", commit],
+                             capture_output=True, check=True).stdout.split(b"\0")
+    names = [raw.decode("utf-8") for raw in listing if raw]
+    names = [name for name in names if Path(name).suffix.lower() in avcam._TEXT_SUFFIXES
+             and not name.startswith(excluded)]
+    request = "".join(f"{commit}:{name}\n" for name in names).encode("utf-8")
+    stream = subprocess.run([*git, "cat-file", "--batch"], input=request, capture_output=True,
+                            check=True).stdout
+    texts, position = [], 0
+    for name in names:
+        end = stream.index(b"\n", position)
+        header = stream[position:end].split()
+        if len(header) != 3 or header[1] != b"blob":
+            raise SystemExit(f"cannot read {name} at {commit}")
+        size = int(header[2])
+        texts.append(stream[end + 1:end + 1 + size].decode("utf-8", errors="replace"))
+        position = end + 1 + size + 1
+    return commit, texts
+
+
+def internal_cited(root: Path, base_rev: str, low: int, high: int) -> dict:
+    """The cited code addresses: E2745's set, and the base commit outside the generated maps."""
+    e2745_commit, e2745_files, e2745 = specs.repository_cited(root, E2745_CITED_REV, low, high)
+    base_commit, texts = tracked_texts_outside(root, base_rev, GENERATED_MAP_DIRS)
+    base = specs.cited_code_addresses(texts, low, high)
+    return {"e2745_revision": e2745_commit, "e2745_text_files": e2745_files,
+            "e2745_addresses": len(e2745), "base_revision": base_commit,
+            "base_text_files": len(texts), "base_excluded_paths": list(GENERATED_MAP_DIRS),
+            "base_addresses": len(base), "addresses": sorted(set(e2745) | set(base))}
+
+
+def exidx_starts(data: bytes) -> set[int]:
+    try:
+        from tools.research import libmpr_image as img
+    except ImportError:  # pragma: no cover
+        import libmpr_image as img  # type: ignore
+    return set(img.decode_exidx_functions(data, img.parse_sections(data)))
+
+
+@dataclass
+class InternalContext:
+    image: LinkedImage
+    machine: Machine
+    index: object
+    exidx: set
+    witnesses: dict      # va -> "bl 0x<site>" (E2745 direct-BL witness)
+    pointers: dict       # va -> "ptr 0x<place>" (R_ARM_RELATIVE Thumb pointer)
+    cited: list
+
+
+def _kept(row: dict, reason: str) -> dict:
+    row.update(state=STATE_UNGRADED, reason=reason)
+    return row
+
+
+def examine_internal(ctx: InternalContext, va: int) -> dict:
+    """Both tiers over one internal row; SPEC_READY needs a direct-BL witness (E2745)."""
+    index = ctx.index
+    size = index.extent(va)
+    row = {"va": f"{va:#010x}", "shard": index.domain(va), "index_size": size}
+    if not index.internal(va):
+        return _kept(row, "exported-row")
+    if va not in ctx.exidx:
+        return _kept(row, "not-an-exidx-row-start")
+    witness = ctx.witnesses.get(va) or ctx.pointers.get(va)
+    if witness is None:
+        return _kept(row, "no-entry-witness")
+    row["witness"] = witness
+    if specs.range_cited(ctx.cited, va, va + size):
+        return _kept(row, "already-cited")
+    if witness.startswith("bl "):
+        sym = symbolic_tier(ctx.image, va, size)
+    else:
+        sym = {"status": "rejected", "reason": "no-direct-bl-witness", "detail": ""}
+    con = concrete_tier(ctx.image, ctx.machine, va, size)
+    row["symbolic"], row["concrete"] = sym, con
+    if sym["status"] == "proven":
+        row["state"] = STATE_SPEC
+    elif con["status"] == "decompiled":
+        row["state"] = STATE_DECOMPILED
+    else:
+        row["state"] = STATE_UNGRADED
+        row["reason"] = con.get("reason", "?")
+    if "addresses" in con:
+        low, high = index.text_low, index.text_high
+        row["interior_callees"] = sorted(
+            target for target in con["addresses"]["direct_callees"]
+            if low <= int(target, 16) < high and int(target, 16) not in index.rows)
+    return row
+
+
+_INTERNAL_WORKER: dict = {}
+
+
+def _internal_init(library: str, tree: str, database: str, witnesses: dict, pointers: dict,
+                   cited: list) -> None:
+    image = LinkedImage(Path(tree), TARGETS[library])
+    run_image = LinkedImage(Path(tree), TARGETS[library], target_base=RUN_BASE)
+    lib = specs.LIBRARIES[library]
+    _INTERNAL_WORKER["ctx"] = InternalContext(
+        image, Machine(run_image), specs.RowIndex(lib, image.target.data, Path(database)),
+        exidx_starts(image.target.data), witnesses, pointers, cited)
+
+
+def _internal_worker(va: int) -> dict:
+    return examine_internal(_INTERNAL_WORKER["ctx"], va)
+
+
+def internal_line(row: dict) -> list:
+    """The ledger line of a graded row (``INTERNAL_COLUMNS``)."""
+    sym, con = row["symbolic"], row["concrete"]
+    runs = con.get("runs", [])
+    outcomes = "".join(_outcome_code(run["outcome"]) for run in runs)
+    startup = con.get("startup_state")
+    startup_cell = 0 if not startup else [startup["clean_runs"], startup["zero_reads"],
+                                         startup["first_zero_read"]]
+    if row["state"] == STATE_SPEC:
+        decoded = con.get("decode", {}).get("instructions")
+        return [row["va"], "S", row["witness"], decoded, con.get("own_executed_clean"),
+                con.get("decode_sha256"), con.get("addresses", {}).get("body_sha256"),
+                outcomes, startup_cell, sym["receipt_sha256"]]
+    return [row["va"], "D", row["witness"], con["decode"]["instructions"],
+            con["own_executed_clean"], con["decode_sha256"], con["addresses"]["body_sha256"],
+            outcomes, startup_cell, con["receipt_sha256"]]
+
+
+def internal_spec_record(row: dict) -> dict:
+    """A full record (the E2749 SPEC_READY fields) for a SPEC_READY internal row."""
+    sym = row["symbolic"]
+    receipt = sym["receipt"]
+    proof = (f"{SPEC_METHOD}; {sym['paths']} path(s), all replayed; inputs: "
+             + ", ".join(f"{count} {label}" for label, count in receipt["cases"].items())
+             + f"; {receipt['accesses_compared']} memory accesses and every register "
+             f"compared; receipt sha256 {sym['receipt_sha256']}")
+    record = {"va": row["va"], "roles": {"linked": [INTERNAL_EVIDENCE]}, "shard": row["shard"],
+              "index_size": row["index_size"], "origins": ["arm-exidx"],
+              "entry_witness": row["witness"], "state": STATE_SPEC}
+    record.update({key: sym[key] for key in (
+        "callees", "max_call_depth", "body_instruction_count", "own_instruction_count",
+        "provider_instruction_count", "return_sites", "body_sha256", "literal_sha256",
+        "plt_calls", "shape", "paths", "stack_bytes", "contract")})
+    record["proof"] = [proof]
+    record["receipt_sha256"] = sym["receipt_sha256"]
+    return record
+
+
+def check_internal_lines(lines: list[list]) -> Counter:
+    """Structural rules of the ledger lines (no firmware needed); returns state counts."""
+    counts: Counter = Counter()
+    last = -1
+    for line in lines:
+        if len(line) != len(INTERNAL_COLUMNS):
+            raise ValueError(f"{line[:1]}: expected {len(INTERNAL_COLUMNS)} columns")
+        va, state, witness, decoded, own, decode_sha, body_sha, outcomes, startup, receipt = line
+        address = int(va, 16)
+        if address & 1 or address <= last:
+            raise ValueError(f"{va}: addresses must be even, unique and ascending")
+        last = address
+        if not (witness.startswith("bl 0x") or witness.startswith("ptr 0x")):
+            raise ValueError(f"{va}: malformed entry witness")
+        if len(receipt) != 64:
+            raise ValueError(f"{va}: malformed receipt")
+        if state == "D":
+            if len(outcomes) != len(PROFILES) or outcomes.count("R") < CLEAN_RUNS:
+                raise ValueError(f"{va}: fewer than {CLEAN_RUNS} clean runs")
+            if len(decode_sha or "") != 64 or len(body_sha or "") != 64 or not decoded \
+                    or own is None or own > decoded:
+                raise ValueError(f"{va}: DECOMPILED line without its decode digests")
+            if startup and (len(startup) != 3 or startup[0] != outcomes.count("R")
+                            or startup[1] < 1):
+                raise ValueError(f"{va}: malformed startup_state")
+        elif state == "S":
+            if not witness.startswith("bl 0x"):
+                raise ValueError(f"{va}: SPEC_READY needs a direct-BL witness")
+        else:
+            raise ValueError(f"{va}: unknown state {state}")
+        counts[state] += 1
+    return counts
+
+
+def internal_taken(lib: specs.Library, image: LinkedImage, map_dir: Path) -> set[int]:
+    """Halfwords of every recorded body: E2743/E2745 bodies and the rows E2749 graded."""
+    taken = recorded_halfwords(lib, image.target.data, map_dir)
+    path = Path(map_dir) / LEDGER
+    if path.is_file():
+        for record in specs.read_ledger(path):
+            if record["state"] != STATE_KEPT:
+                va = int(record["va"], 16)
+                taken |= set(range(va, va + record["index_size"], 2))
+    return taken
+
+
+def settle_internal(rows: list[dict], taken: set[int]) -> None:
+    owner: dict[int, list[int]] = {}
+    for position, row in enumerate(rows):
+        if row["state"] in (STATE_SPEC, STATE_DECOMPILED):
+            tier = row["symbolic"] if row["state"] == STATE_SPEC else row["concrete"]
+            for half in tier["own_halfwords"]:
+                owner.setdefault(half, []).append(position)
+    shared = {position for half, owners in owner.items()
+              if len(owners) > 1 or half in taken for position in owners}
+    for position in sorted(shared):
+        _kept(rows[position], "body-overlaps-recorded-body")
+
+
+def internal_targets(index, map_dir: Path, limit: int | None) -> list[int]:
+    """Unnamed rows not graded by E2745, in address order; the first ``limit`` of them."""
+    done = {int(record["va"], 16) for record in specs.internal_rows_of(map_dir)}
+    rows = [va for va in index.starts if index.internal(va) and va not in done]
+    return rows if limit is None else rows[:limit]
+
+
+def _thumb_width(halfword: int) -> int:
+    """Width of a Thumb instruction from its first halfword (32 bits for 0b11101/0b11110/0b11111)."""
+    return 4 if halfword >> 11 in (0x1D, 0x1E, 0x1F) else 2
+
+
+def literal_loads(image: LinkedImage, low: int, high: int) -> dict[int, list[int]]:
+    """``{literal word: [sites]}`` of every ``LDR rX, [pc, #imm]`` in a linear Thumb sweep.
+
+    The sweep starts at ``low`` (a row start) and steps by the encoded width of
+    each instruction up to ``high`` (the row's bound). Both literal encodings
+    are read from the bytes: T1 ``LDR Rt, [pc, #imm8*4]`` and T2
+    ``LDR.W Rt, [pc, #+/-imm12]`` with ``Rt`` not ``pc``. The word loaded is
+    ``Align(site + 4, 4)`` plus or minus the offset.
+    """
+    raw = image.read(low, high - low)
+    loads: dict[int, list[int]] = {}
+    position = 0
+    while position + 2 <= len(raw):
+        first = raw[position] | raw[position + 1] << 8
+        width = _thumb_width(first)
+        site = low + position
+        base = (site + 4) & ~3
+        word = None
+        if first & 0xF800 == 0x4800:
+            word = base + 4 * (first & 0xFF)
+        elif width == 4 and position + 4 <= len(raw) and first & 0xFF7F == 0xF85F:
+            second = raw[position + 2] | raw[position + 3] << 8
+            if second >> 12 != 15:
+                offset = second & 0xFFF
+                word = base + offset if first & 0x80 else base - offset
+        if word is not None:
+            loads.setdefault(word, []).append(site)
+        position += width
+    return loads
+
+
+def text_literal_load(image: LinkedImage, index, place: int) -> dict | None:
+    """The ``LDR rX, [pc, #imm]`` that loads the ``.text`` word at ``place``, or None.
+
+    The load must be in the row that contains the word (the index row whose
+    ``[start, bound)`` holds all four bytes), and Capstone must decode the
+    site as an ``ldr`` with base ``pc``. The lowest such site is returned.
+    """
+    position = bisect.bisect_right(index.starts, place) - 1
+    if position < 0:
+        return None
+    row = index.starts[position]
+    bound = row + index.extent(row)
+    if not (row <= place and place + 4 <= bound):
+        return None
+    for site in literal_loads(image, row, bound).get(place, []):
+        first = image.read(site, 2)
+        width = _thumb_width(first[0] | first[1] << 8)
+        insn = next(_thumb_md().disasm(image.read(site, width), site, count=1), None)
+        if insn is not None and insn.mnemonic.split(".")[0] == "ldr" \
+                and insn.op_str.split(", ", 1)[-1].startswith("[pc"):
+            return {"row": f"{row:#010x}", "site": f"{site:#010x}",
+                    "insn": f"{insn.mnemonic} {insn.op_str}"}
+    return None
+
+
+def pointer_witnesses(image: LinkedImage, index) -> tuple[dict, dict, list]:
+    """``(pointers, loads, failures)`` for the internal rows with an ``R_ARM_RELATIVE`` Thumb pointer.
+
+    The places are those of ``ElfImage.thumb_pointers`` (a relocated word whose
+    value is the row address with bit 0 set), tried in address order. A place
+    inside ``.text`` is a literal-pool word: it is a witness only when an
+    ``LDR rX, [pc, #imm]`` of its containing row loads it (``text_literal_load``,
+    kept in ``loads``); otherwise it is listed in ``failures`` and the next place
+    is tried. A row with no accepted place has no pointer witness.
+    """
+    elf = specs.ElfImage(image.target.data)
+    places: dict[int, list[int]] = {}
+    for place in sorted(elf.relative_places):
+        if elf.segment(place, 4) is None:
+            continue
+        value = elf._word(place)
+        if value & 1:
+            places.setdefault(value & ~1, []).append(place)
+    pointers: dict[int, str] = {}
+    loads: dict[int, dict] = {}
+    failures: list[tuple[str, str]] = []
+    for va, candidates in sorted(places.items()):
+        if not index.internal(va):
+            continue
+        for place in candidates:
+            if index.text_low <= place < index.text_high:
+                load = text_literal_load(image, index, place)
+                if load is None:
+                    failures.append((f"{va:#010x}", f"{place:#010x}"))
+                    continue
+                loads[va] = load
+            pointers[va] = f"ptr {place:#010x}"
+            break
+    return pointers, loads, failures
+
+
+def _witness_maps(lib: specs.Library, image: LinkedImage, index, database: Path,
+                  jobs: int) -> tuple[dict, dict, dict, list]:
+    """E2745's direct-BL witnesses, and the internal rows with an ``R_ARM_RELATIVE`` Thumb pointer."""
+    witnesses, _stats = specs.closure_with_pool(lib, Path(image.target.path), database, jobs)
+    bl = {va: f"bl {witness['site']}" for va, witness in witnesses.items()}
+    pointers, loads, failures = pointer_witnesses(image, index)
+    return bl, pointers, loads, failures
+
+
+def run_internal(library: str, tree: Path, database: Path, map_dir: Path, base_rev: str,
+                 limit: int | None, jobs: int, root: Path) -> tuple[list[dict], dict]:
+    lib = specs.LIBRARIES[library]
+    image = LinkedImage(tree, TARGETS[library])
+    if image.target.sha256 != lib.image_sha256:
+        raise SystemExit("target image is not the mapped library")
+    providers_checked = check_providers(image, map_dir)
+    index = specs.RowIndex(lib, image.target.data, database)
+    vas = internal_targets(index, map_dir, limit)
+    bl, pointers, loads, failures = _witness_maps(lib, image, index, database, jobs)
+    cited = internal_cited(root, base_rev, index.text_low, index.text_high)
+    initargs = (library, str(tree), str(database), bl, pointers, cited["addresses"])
+    with ProcessPoolExecutor(max_workers=jobs, initializer=_internal_init,
+                             initargs=initargs) as pool:
+        rows = list(pool.map(_internal_worker, vas, chunksize=16))
+    settle_internal(rows, internal_taken(lib, image, map_dir))
+    meta = {"providers_checked": providers_checked, "cited": cited, "image": image,
+            "internal_rows": sum(1 for va in index.starts if index.internal(va)),
+            "e2745_rows": len(specs.internal_rows_of(map_dir)),
+            "pointer_loads": loads, "pointer_load_failures": failures,
+            "text_bounds": (index.text_low, index.text_high),
+            "next_row": None}
+    remaining = internal_targets(index, map_dir, None)
+    if limit is not None and len(remaining) > len(vas):
+        meta["next_row"] = f"{remaining[len(vas)]:#010x}"
+    return rows, meta
+
+
+def summarize_internal(rows: list[dict]) -> dict:
+    graded = [row for row in rows if row["state"] in (STATE_SPEC, STATE_DECOMPILED)]
+    decompiled = [row for row in rows if row["state"] == STATE_DECOMPILED]
+    runs = Counter()
+    clean_hist = Counter()
+    for row in rows:
+        for run in row.get("concrete", {}).get("runs", []):
+            runs[run["outcome"]] += 1
+    for row in decompiled:
+        clean_hist[sum(1 for run in row["concrete"]["runs"] if run["outcome"] == "return")] += 1
+    interior = set()
+    for row in graded:
+        interior.update(row.get("interior_callees", []))
+    any_zero = sum(1 for row in decompiled if any(
+        run["startup_zero_reads"] for run in row["concrete"]["runs"] if run["outcome"] == "return"))
+    data_only = sum(1 for row in decompiled if not row["concrete"]["startup_state"] and all(
+        run["startup_data_reads"] for run in row["concrete"]["runs"] if run["outcome"] == "return"))
+    return {
+        "examined": len(rows),
+        "by_state": dict(sorted(Counter(row["state"] for row in rows).items())),
+        "by_shard_state": {f"{shard} {state}": count for (shard, state), count in sorted(
+            Counter((row["shard"], row["state"]) for row in rows).items())},
+        "kept_reasons": dict(Counter(row["reason"] for row in rows
+                                     if row["state"] == STATE_UNGRADED).most_common()),
+        "examined_by_witness": dict(sorted(Counter(
+            row["witness"].split()[0] if "witness" in row else "none" for row in rows).items())),
+        "graded_by_witness": {f"{state} {kind}": count for (state, kind), count in sorted(Counter(
+            (row["state"], row["witness"].split()[0]) for row in graded).items())},
+        "symbolic_outcomes": dict(Counter(row["symbolic"].get("reason", "proven")
+                                          for row in rows if "symbolic" in row).most_common()),
+        "concrete_outcomes": dict(Counter(row["concrete"].get("reason", "decompiled")
+                                          for row in rows if "concrete" in row).most_common()),
+        "run_outcomes": dict(runs.most_common()),
+        "decompiled_clean_runs": {str(k): v for k, v in sorted(clean_hist.items())},
+        "decompiled_own_executed_clean": sum(row["concrete"]["own_executed_clean"]
+                                             for row in decompiled),
+        "decompiled_decoded_instructions": sum(row["concrete"]["decode"]["instructions"]
+                                               for row in decompiled),
+        "decompiled_fully_executed": sum(1 for row in decompiled
+                                         if row["concrete"]["own_executed_clean"]
+                                         == row["concrete"]["decode"]["instructions"]),
+        "decompiled_startup_state": sum(1 for row in decompiled
+                                        if row["concrete"]["startup_state"]),
+        "decompiled_any_clean_run_startup_zero_read": any_zero,
+        "decompiled_unflagged_every_clean_run_reads_startup_data": data_only,
+        "decompiled_with_plt_call": sum(1 for row in decompiled
+                                        if row["concrete"]["decode"]["plt_calls"]),
+        "decompiled_clean_run_in_another_library": sum(1 for row in decompiled if any(
+            run["provider_instructions"] for run in row["concrete"]["runs"]
+            if run["outcome"] == "return")),
+        "graded_interior_callees": len(interior),
+    }
+
+
+def scan_internal(library: str, tree: Path, database: Path, out_dir: Path, map_dir: Path,
+                  base_rev: str, limit: int | None, jobs: int, root: Path) -> dict:
+    rows, meta = run_internal(library, tree, database, map_dir, base_rev, limit, jobs, root)
+    image = meta["image"]
+    graded = [row for row in rows if row["state"] in (STATE_SPEC, STATE_DECOMPILED)]
+    cited = dict(meta["cited"])
+    cited["addresses"] = len(cited["addresses"])
+    payload = {
+        "schema_version": 1,
+        "evidence": INTERNAL_EVIDENCE,
+        "library": library,
+        "image_sha256": specs.LIBRARIES[library].image_sha256,
+        "linked_set_sha256": image.set_sha256,
+        "run_linked_set_sha256": LinkedImage(tree, TARGETS[library],
+                                             target_base=RUN_BASE).set_sha256,
+        "imports_checked_against_e2741": meta["providers_checked"],
+        "internal_rows": meta["internal_rows"],
+        "e2745_rows": meta["e2745_rows"],
+        "cited": cited,
+        "prefix": {"rows": len(rows), "first": rows[0]["va"] if rows else None,
+                   "last": rows[-1]["va"] if rows else None, "next_row": meta["next_row"]},
+        "profiles": [list(profile) for profile in PROFILES],
+        "run_budget": RUN_BUDGET,
+        "limits": vars(LIMITS),
+        "summary": summarize_internal(rows),
+        "lines": [internal_line(row) for row in graded],
+        "spec_records": [internal_spec_record(row) for row in graded
+                         if row["state"] == STATE_SPEC],
+        "rows": [{key: row[key] for key in ("va", "shard", "state", "reason", "witness")
+                  if key in row} | ({"outcomes": "".join(
+                      _outcome_code(run["outcome"]) for run in row["concrete"]["runs"])}
+                      if "runs" in row.get("concrete", {}) else {})
+                 for row in rows],
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{library}_linked_internal_scan.json"
+    path.write_text(json.dumps(payload, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    payload["path"] = str(path)
+    return payload
+
+
+def _lf_sha256(raw: bytes) -> str:
+    """SHA-256 of ``raw`` with CRLF line ends read as LF.
+
+    The ledgers are written with LF line ends; a checkout that converts them
+    (``core.autocrlf`` on Windows) must still verify against the same digest.
+    """
+    return hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _sha256_file(path: Path) -> str:
+    return _lf_sha256(Path(path).read_bytes())
+
+
+def _dump_lines(lines: list) -> str:
+    return "".join(json.dumps(line, separators=(",", ":")) + "\n" for line in lines)
+
+
+def write_internal_ledger(payload: dict, map_dir: Path) -> dict:
+    """Write the ledger parts, the SPEC_READY file and the index from a scan payload."""
+    lines = payload["lines"]
+    counts = check_internal_lines(lines)
+    shard = {row["va"]: row["shard"] for row in payload["rows"]}
+    shards = sorted({shard[line[0]] for line in lines})
+    parts = []
+    for domain in shards:
+        own = [line for line in lines if shard[line[0]] == domain]
+        for number, start in enumerate(range(0, len(own), PART_ROWS), 1):
+            chunk = own[start:start + PART_ROWS]
+            name = f"linked-internal-{domain}-{number:02d}.jsonl"
+            text = _dump_lines(chunk)
+            (Path(map_dir) / name).write_text(text, encoding="utf-8", newline="\n")
+            parts.append({"file": name, "shard": domain, "rows": len(chunk),
+                          "first": chunk[0][0], "last": chunk[-1][0],
+                          "states": dict(sorted(Counter(line[1] for line in chunk).items())),
+                          "bytes": len(text.encode()),
+                          "sha256": hashlib.sha256(text.encode()).hexdigest()})
+    spec_text = "".join(json.dumps(record, separators=(",", ":")) + "\n"
+                        for record in payload["spec_records"])
+    spec_path = Path(map_dir) / INTERNAL_SPEC_LEDGER
+    if spec_text:
+        spec_path.write_text(spec_text, encoding="utf-8", newline="\n")
+    elif spec_path.exists():
+        spec_path.unlink()
+    by_shard = Counter((shard[line[0]], line[1]) for line in lines)
+    index = {
+        "evidence": INTERNAL_EVIDENCE,
+        "library": payload["library"],
+        "image_sha256": payload["image_sha256"],
+        "linked_set_sha256": payload["linked_set_sha256"],
+        "run_linked_set_sha256": payload["run_linked_set_sha256"],
+        "internal_rows": payload["internal_rows"],
+        "e2745_rows": payload["e2745_rows"],
+        "cited": payload["cited"],
+        "prefix": payload["prefix"],
+        "columns": list(INTERNAL_COLUMNS),
+        "states": {"D": STATE_DECOMPILED, "S": STATE_SPEC},
+        "outcome_codes": OUTCOME_CODES | {"exception-N (other than svc)": "E"},
+        "profiles": [name for name, _text in PROFILES],
+        "run_budget": RUN_BUDGET,
+        "method": {"S": SPEC_METHOD, "D": DECOMPILED_METHOD},
+        "graded": {f"{domain} {SHORT_STATE_NAME[state]}": count
+                   for (domain, state), count in sorted(by_shard.items())},
+        "totals": {SHORT_STATE_NAME[state]: count for state, count in sorted(counts.items())},
+        "summary": payload["summary"],
+        "parts": parts,
+        "spec_ready": {"file": INTERNAL_SPEC_LEDGER, "rows": len(payload["spec_records"]),
+                       "sha256": hashlib.sha256(spec_text.encode()).hexdigest()}
+        if spec_text else None,
+    }
+    (Path(map_dir) / INTERNAL_INDEX).write_text(json.dumps(index, indent=1) + "\n",
+                                                encoding="utf-8", newline="\n")
+    return index
+
+
+
+def read_internal_ledger(map_dir: Path, check_hashes: bool = True) -> tuple[dict, list[list]]:
+    """``(index, lines in address order)``; every part is checked against its SHA-256."""
+    path = Path(map_dir) / INTERNAL_INDEX
+    index = json.loads(path.read_text(encoding="utf-8"))
+    lines: list[list] = []
+    for part in index["parts"]:
+        raw = (Path(map_dir) / part["file"]).read_bytes()
+        if check_hashes and _lf_sha256(raw) != part["sha256"]:
+            raise SystemExit(f"{part['file']}: SHA-256 differs from {INTERNAL_INDEX}")
+        chunk = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+        if len(chunk) != part["rows"] or chunk[0][0] != part["first"] \
+                or chunk[-1][0] != part["last"]:
+            raise SystemExit(f"{part['file']}: rows or bounds differ from {INTERNAL_INDEX}")
+        lines += chunk
+    lines.sort(key=lambda line: int(line[0], 16))
+    spec = index.get("spec_ready")
+    if spec:
+        raw = (Path(map_dir) / spec["file"]).read_bytes()
+        if check_hashes and _lf_sha256(raw) != spec["sha256"]:
+            raise SystemExit(f"{spec['file']}: SHA-256 differs from {INTERNAL_INDEX}")
+    return index, lines
+
+
+def apply_internal(map_dir: Path, database: Path) -> dict[str, dict]:
+    """Count the graded internal rows out of ``unmapped`` (``-> decompiled / spec_ready``).
+
+    The shards keep the function rows of the residue shards as counts only (as
+    E2745). Before this step a shard holds ``unmapped == unnamed - E2745 rows``;
+    after it ``unmapped == unnamed - E2745 rows - E2751 rows``. A shard already
+    there is left alone; any other value is refused. Idempotent.
+    """
+    table = specs.function_rows(database)
+    unnamed = Counter(domain for name, domain in table.values() if name is None)
+    e2745 = Counter()
+    for record in specs.internal_rows_of(map_dir):
+        e2745[record["shard"]] += 1
+    _index, lines = read_internal_ledger(map_dir)
+    check_internal_lines(lines)
+    graded: dict[str, Counter] = {}
+    for line in lines:
+        name, domain = table.get(int(line[0], 16), ("?", None))
+        if name is not None or domain is None:
+            raise SystemExit(f"{line[0]}: not an unnamed function row")
+        graded.setdefault(domain, Counter())[line[1]] += 1
+    report: dict[str, dict] = {}
+    for path in sorted((Path(map_dir) / "shards").glob("*.json")):
+        shard = json.loads(path.read_text(encoding="utf-8"))
+        domain = shard["domain"]
+        if domain not in graded:
+            continue
+        block = shard["functions"]
+        moved_d, moved_s = graded[domain]["D"], graded[domain]["S"]
+        before = unnamed[domain] - e2745[domain]
+        after = before - moved_d - moved_s
+        if block["unmapped"] == after:
+            report[domain] = {"decompiled": 0, "spec_ready": 0}
+            continue
+        if block["unmapped"] != before:
+            raise SystemExit(f"{domain}: {block['unmapped']} unmapped rows, expected {before} "
+                             f"(before) or {after} (after)")
+        block["unmapped"] -= moved_d + moved_s
+        block["decompiled"] += moved_d
+        block["spec_ready"] += moved_s
+        path.write_text(json.dumps(shard, indent=2) + "\n", encoding="utf-8", newline="\n")
+        report[domain] = {"decompiled": moved_d, "spec_ready": moved_s}
+    return report
+
+
+def witness_detail(image: LinkedImage, rows, sections: list, witness: str) -> dict:
+    """The entry witness of a ledger line, with the section of a pointer place.
+
+    For a place inside ``.text`` (a literal-pool word) it adds the load:
+    the containing row, the ``LDR rX, [pc, #imm]`` site and its text
+    (``text_literal_load``); a place without one is refused.
+    """
+    kind, address = witness.split()
+    if kind == "bl":
+        return {"kind": "bl", "site": address}
+    place = int(address, 16)
+    names = [section.name for section in sections
+             if section.addr and section.addr <= place < section.addr + section.size]
+    detail = {"kind": "ptr", "place": address, "section": names[0] if names else None}
+    if rows.text_low <= place < rows.text_high:
+        load = text_literal_load(image, rows, place)
+        if load is None:
+            raise SystemExit(f"{address}: .text pointer witness without its LDR")
+        detail["load"] = load
+    return detail
+
+
+def decode_internal(library: str, tree: Path, map_dir: Path, database: Path,
+                    out: Path) -> tuple[int, int]:
+    """Write the exact addresses of every graded row's own-row decode and check its digests.
+
+    One JSON line per ledger line with a decode, in address order: the canonical
+    decode (instruction addresses and sizes, conditional sites, in-row branch
+    edges, direct calls, PLT calls with provider, indirect call sites, tails and
+    returns) whose ``decode_sha256`` and ``body_sha256`` must equal the ledger's,
+    and the entry witness (``witness_detail``: the pointer's section, and for a
+    ``.text`` literal word the ``LDR`` that loads it).
+    """
+    try:
+        from tools.research import libmpr_image as img
+    except ImportError:  # pragma: no cover
+        import libmpr_image as img  # type: ignore
+    image = LinkedImage(tree, TARGETS[library])
+    rows = specs.RowIndex(specs.LIBRARIES[library], image.target.data, database)
+    sections = sorted(img.parse_sections(image.target.data).values(), key=lambda item: item.addr)
+    _index, lines = read_internal_ledger(map_dir)
+    with open(out, "w", encoding="utf-8", newline="\n") as handle:
+        written = literal = 0
+        for line in lines:
+            va, decode_sha, body_sha = int(line[0], 16), line[5], line[6]
+            if decode_sha is None:
+                continue
+            size = rows.extent(va)
+            decoded = decode_row(image, va, va + size)
+            canonical = _canonical(image, decoded)
+            body = b"".join(image.read(address, length)
+                            for address, length in sorted(decoded["insns"].items()))
+            if _digest(canonical) != decode_sha or hashlib.sha256(body).hexdigest() != body_sha:
+                raise SystemExit(f"{line[0]}: decode differs from the ledger")
+            witness = witness_detail(image, rows, sections, line[2])
+            literal += "load" in witness
+            handle.write(json.dumps({"va": line[0], "state": line[1], "index_size": size,
+                                     "witness": witness,
+                                     "decode_sha256": decode_sha, "body_sha256": body_sha,
+                                     **canonical}, separators=(",", ":")) + "\n")
+            written += 1
+    return written, literal
+
+
+def _canonical(image: LinkedImage, decoded: dict) -> dict:
+    """The canonical decode of ``concrete_tier`` (same fields, same order)."""
+    plt_list = []
+    for site, entry in sorted(decoded["plt"].items()):
+        record = image.places.get(image.plt_slots[entry], {})
+        provider = "unbound" if record.get("unbound") else record.get("provider")
+        plt_list.append([f"{site:#010x}", f"{entry:#010x}", record.get("symbol"), provider])
+    return {
+        "insns": [[f"{a:#010x}", n] for a, n in sorted(decoded["insns"].items())],
+        "conditional": [f"{a:#010x}" for a in decoded["conditional"]],
+        "branches": [[f"{a:#010x}", f"{t:#010x}"] for a, t in sorted(decoded["branches"].items())],
+        "calls": [[f"{a:#010x}", f"{t:#010x}"] for a, t in sorted(decoded["calls"].items())],
+        "plt": plt_list,
+        "indirect_calls": [f"{a:#010x}" for a in decoded["indirect_calls"]],
+        "tails": [[f"{a:#010x}", f"{t:#010x}"] for a, t in sorted(decoded["tails"].items())],
+        "returns": [f"{a:#010x}" for a in decoded["returns"]],
+    }
+
+
+def check_internal_shards(map_dir: Path, index: dict, lines: list[list]) -> None:
+    """The residue shard counts hold the E2745 and E2751 rows out of ``unmapped``."""
+    e2745 = Counter(record["shard"] for record in specs.internal_rows_of(map_dir))
+    graded = Counter()
+    for part in index["parts"]:
+        graded[part["shard"]] += part["rows"]
+    if sum(graded.values()) != len(lines):
+        raise SystemExit("the parts do not add up to the ledger lines")
+    for path in sorted((Path(map_dir) / "shards").glob("*.json")):
+        shard = json.loads(path.read_text(encoding="utf-8"))
+        domain = shard["domain"]
+        if domain in graded:
+            want = index["internal_rows"] - e2745[domain] - graded[domain]
+            if shard["functions"]["unmapped"] != want:
+                raise SystemExit(f"{domain}: unmapped {shard['functions']['unmapped']}, "
+                                 f"expected {want}")
+
+
+def verify_internal(library: str, tree: Path, map_dir: Path, database: Path, base_rev: str,
+                    jobs: int, root: Path) -> Counter:
+    """Re-run every row of the recorded prefix; require the tracked ledger and shards."""
+    index_file, lines = read_internal_ledger(map_dir)
+    counts = check_internal_lines(lines)
+    if base_rev is None:
+        base_rev = index_file["cited"]["base_revision"]
+    rows, meta = run_internal(library, tree, database, map_dir, base_rev,
+                              index_file["prefix"]["rows"], jobs, root)
+    if rows and (rows[0]["va"], rows[-1]["va"]) != (index_file["prefix"]["first"],
+                                                    index_file["prefix"]["last"]):
+        raise SystemExit("the recorded prefix differs from the rows examined")
+    if meta["next_row"] != index_file["prefix"]["next_row"]:
+        raise SystemExit("the next row differs from the recorded prefix")
+    fresh = [internal_line(row) for row in rows if row["state"] in (STATE_SPEC, STATE_DECOMPILED)]
+    if fresh != lines:
+        recorded = {line[0]: line for line in lines}
+        for line in fresh:
+            if recorded.get(line[0]) != line:
+                raise SystemExit(f"{line[0]}: ledger line differs: {recorded.get(line[0])} "
+                                 f"!= {line}")
+        raise SystemExit("the ledger holds rows the re-run does not grade")
+    spec = [internal_spec_record(row) for row in rows if row["state"] == STATE_SPEC]
+    if spec:
+        tracked = specs.read_ledger(Path(map_dir) / INTERNAL_SPEC_LEDGER)
+        if tracked != spec:
+            raise SystemExit("the SPEC_READY records differ")
+    check_internal_shards(map_dir, index_file, lines)
+    literal = text_pointer_lines(lines, meta["text_bounds"])
+    missing = [line[0] for line in literal if int(line[0], 16) not in meta["pointer_loads"]]
+    if missing:
+        raise SystemExit(f"{missing[0]}: .text pointer witness without its LDR")
+    counts["text_literal_loads"] = len(literal)
+    counts["text_literal_refused"] = len(meta["pointer_load_failures"])
+    return counts
+
+
+def text_pointer_lines(lines: list[list], bounds: tuple[int, int]) -> list:
+    """The ledger lines whose witness is a ``ptr`` place inside ``.text`` (a literal-pool word)."""
+    low, high = bounds
+    return [line for line in lines if line[2].startswith("ptr ")
+            and low <= int(line[2].split()[1], 16) < high]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -1640,6 +2420,36 @@ def main(argv: list[str] | None = None) -> int:
     verify_parser.add_argument("--db", type=Path, required=True)
     verify_parser.add_argument("--map", type=Path)
     verify_parser.add_argument("--jobs", type=int, default=4)
+    for name, text in (("scan-internal", "examine the internal rows (E2751)"),
+                       ("verify-internal", "re-run the recorded internal prefix (E2751)")):
+        internal = sub.add_parser(name, help=text)
+        internal.add_argument("library", choices=sorted(TARGETS))
+        internal.add_argument("tree", type=Path)
+        internal.add_argument("--db", type=Path, required=True)
+        internal.add_argument("--map", type=Path)
+        internal.add_argument("--jobs", type=int, default=4)
+        internal.add_argument("--base-rev", default=None,
+                              help="commit of the cited text outside the generated maps")
+        internal.add_argument("--root", type=Path, default=Path("."))
+        if name == "scan-internal":
+            internal.add_argument("--out", type=Path, required=True)
+            internal.add_argument("--limit", type=int, default=None,
+                                  help="examine only the first N rows in address order")
+    ledger_internal = sub.add_parser("ledger-internal", help="write the internal ledger parts")
+    ledger_internal.add_argument("library", choices=sorted(TARGETS))
+    ledger_internal.add_argument("scan", type=Path)
+    ledger_internal.add_argument("--map", type=Path)
+    apply_internal_parser = sub.add_parser("apply-internal", help="count the graded internal rows")
+    apply_internal_parser.add_argument("library", choices=sorted(TARGETS))
+    apply_internal_parser.add_argument("--db", type=Path, required=True)
+    apply_internal_parser.add_argument("--map", type=Path)
+    decode_parser = sub.add_parser("decode-internal",
+                                   help="write the exact decode addresses of the graded rows")
+    decode_parser.add_argument("library", choices=sorted(TARGETS))
+    decode_parser.add_argument("tree", type=Path)
+    decode_parser.add_argument("--db", type=Path, required=True)
+    decode_parser.add_argument("--map", type=Path)
+    decode_parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     map_dir = getattr(args, "map", None) or specs.LIBRARIES[args.library].map_dir
 
@@ -1668,6 +2478,40 @@ def main(argv: list[str] | None = None) -> int:
         for domain, entry in sorted(apply(records, map_dir, args.db).items()):
             if entry["exports"]:
                 print(f"{domain}: {json.dumps(entry, sort_keys=True)}")
+        return 0
+    if args.command == "scan-internal":
+        if args.base_rev is None:
+            raise SystemExit("scan-internal needs --base-rev")
+        payload = scan_internal(args.library, args.tree, args.db, args.out, map_dir,
+                                args.base_rev, args.limit, args.jobs, args.root)
+        print(f"{payload['prefix']['rows']} internal rows {payload['prefix']['first']}.."
+              f"{payload['prefix']['last']} (next {payload['prefix']['next_row']}): "
+              f"{payload['summary']['by_state']} -> {payload['path']}")
+        return 0
+    if args.command == "ledger-internal":
+        payload = json.loads(Path(args.scan).read_text(encoding="utf-8"))
+        index = write_internal_ledger(payload, map_dir)
+        print(f"wrote {len(index['parts'])} parts to {map_dir}: {index['totals']}")
+        return 0
+    if args.command == "apply-internal":
+        for domain, entry in sorted(apply_internal(map_dir, args.db).items()):
+            if entry["decompiled"] or entry["spec_ready"]:
+                print(f"{domain}: {json.dumps(entry, sort_keys=True)}")
+        return 0
+    if args.command == "decode-internal":
+        written, literal = decode_internal(args.library, args.tree, map_dir, args.db, args.out)
+        print(f"wrote {written} decodes to {args.out} (sha256 {_sha256_file(args.out)}); "
+              f"{literal} .text literal witnesses with their LDR")
+        return 0
+    if args.command == "verify-internal":
+        counts = verify_internal(args.library, args.tree, map_dir, args.db, args.base_rev,
+                                 args.jobs, args.root)
+        literal = counts.pop("text_literal_loads")
+        refused = counts.pop("text_literal_refused")
+        print(f"verified {sum(counts.values())} internal ledger lines: "
+              f"{ {SHORT_STATE_NAME[k]: v for k, v in sorted(counts.items())} }; "
+              f"{literal} graded .text literal pointer witnesses, each loaded by an LDR of "
+              f"its row; {refused} .text pointer places refused")
         return 0
     counts = verify(args.library, args.tree, map_dir, args.db, args.jobs)
     by_state = Counter()
