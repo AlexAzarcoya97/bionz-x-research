@@ -33,9 +33,9 @@
 <text x="209" y="235" fill="#8b949e" font-size="11" class="mono">w=15%</text>
 <rect x="269" y="225" width="430" height="12" rx="4" fill="#21262d"/>
 <rect x="269.0" y="225" width="236.3" height="12" rx="2" fill="#3fb950"/>
-<rect x="505.3" y="225" width="59.2" height="12" rx="2" fill="#58a6ff"/>
-<rect x="564.5" y="225" width="121.3" height="12" rx="2" fill="#d29922"/>
-<text x="876" y="235" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 70.26%  (n=748)</text>
+<rect x="505.3" y="225" width="59.8" height="12" rx="2" fill="#58a6ff"/>
+<rect x="565.1" y="225" width="120.7" height="12" rx="2" fill="#d29922"/>
+<text x="876" y="235" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 70.31%  (n=748)</text>
 <text x="44" y="261" fill="#c9d1d9" font-size="12" font-weight="600">Candidate Functions</text>
 <text x="209" y="261" fill="#8b949e" font-size="11" class="mono">w=30%</text>
 <rect x="269" y="251" width="430" height="12" rx="4" fill="#21262d"/>
@@ -108,10 +108,10 @@
 <text x="314" y="609" fill="#8b949e" font-size="11" class="mono">P2/M4</text>
 <rect x="384" y="599" width="250" height="12" rx="4" fill="#21262d"/>
 <rect x="384.0" y="599" width="8.7" height="12" rx="2" fill="#3fb950"/>
-<rect x="392.7" y="599" width="37.0" height="12" rx="2" fill="#58a6ff"/>
-<rect x="429.7" y="599" width="60.9" height="12" rx="2" fill="#d29922"/>
+<rect x="392.7" y="599" width="39.1" height="12" rx="2" fill="#58a6ff"/>
+<rect x="431.8" y="599" width="58.7" height="12" rx="2" fill="#d29922"/>
 <text x="664" y="609" fill="#8b949e" font-size="11" class="mono">95 fn / 20 it</text>
-<text x="876" y="609" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 18.43%</text>
+<text x="876" y="609" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 18.74%</text>
 <text x="44" y="643" fill="#c9d1d9" font-size="12">2E  Display, EVF/LCD, HDMI, CEC...</text>
 <text x="314" y="643" fill="#8b949e" font-size="11" class="mono">P2/M3</text>
 <rect x="384" y="633" width="250" height="12" rx="4" fill="#21262d"/>
