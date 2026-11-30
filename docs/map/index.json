@@ -1411,7 +1411,9 @@
         "C482",
         "C486",
         "C5003",
-        "C5006"
+        "C5006",
+        "C493",
+        "C494"
       ],
       "inactive_claims": []
     },
@@ -1495,7 +1497,8 @@
       "anchor": "imaging-pipeline.md#img-dfe-sgc0-syncseq",
       "active_claims": [
         "C23",
-        "C24"
+        "C24",
+        "C495"
       ],
       "inactive_claims": []
     },
@@ -1521,7 +1524,9 @@
         "C427",
         "C428",
         "C429",
-        "C430"
+        "C430",
+        "C491",
+        "C492"
       ],
       "inactive_claims": []
     },
@@ -14163,6 +14168,20 @@
       },
       {
         "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C491",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C492",
+        "file": "0795-a6400-libmpr-libobj-opengate-swarm.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
         "kind": "hazard",
         "id": "H02",
         "file": "0795-a6400-libmpr-libobj-opengate-swarm.md"
@@ -14275,6 +14294,43 @@
         "kind": "claim",
         "id": "C930",
         "file": "0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0803": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C491",
+        "file": "0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C492",
+        "file": "0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C493",
+        "file": "0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C494",
+        "file": "0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md",
+        "status": "inference"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C495",
+        "file": "0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md",
         "status": "verified-offline"
       }
     ],
@@ -28245,6 +28301,9 @@
     ],
     "0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md": [
       "qemu-a6400"
+    ],
+    "0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md": [
+      "imaging-pipeline"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
