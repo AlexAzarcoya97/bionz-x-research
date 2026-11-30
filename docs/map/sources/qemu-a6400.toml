@@ -274,6 +274,7 @@ records = [
   "E3006:vef-abt",
   "E3006:vef-consumers",
   "E3007",
+  "E3015",
   "E1910",
   "E1911",
   "E1912",
@@ -1975,6 +1976,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, S9R tag ERR was promoted LOCATED -> DECOMPILED: a raw even-halfword Thumb census over [0x635c6000,0x63de6000) finds 202 LDR/LDR.W + ADD(PC) sites over 190 of the 191 indexed [ERR] strings in 135 functions (0x635e7800..0x63a9fa70); the index string_ref records only 96 base sites over 93 strings. Every accepted site's pool word plus the same-register ADD rd,pc reproduces the string VA (0 rejects; index row 0x635ea870 is a literal-pool false positive). Next direct branch after the string ADD: 178 to the no-op sink 0x63c26e94, 18 to 0x6363e408, 3 to 0x63a93b68, 2 via the [d] variadic wrapper 0x63d6c784 (0x63682e3a), 1 to 0x63a0f888. Prefix families: [ADF] 71, [SFRS] 71, [CDiag CdCtrlCore] 11, [ERR] 9, [SFR] 9, [TCUB] 4, [SFRA] 4, other CDiag/CODEC/SYSV/VEF/ABB 9. Heaviest consumers: ADF error paths 0x6363b058/0x6363b3a0/0x6363b3e8 (10 sites in 0x6363b3e8) and SFRS SuperStableMovie/EffectMovieRec/MotionShotVideo helpers 0x63a99812/0x63a9aac6 (7 each), 0x63a8edf2/0x63a8f26e/0x63a93b4c/0x63a97bbc/0x63a98d5e/0x63a99ed6 (4 each). One string 0x63efc720 [VEF][ERR] VefVfxEffectDrvAccessor::Exec err %d has zero static references (0 aligned/unaligned words, 0 PIC sites, 0 index rows) and stays documented, not counted. Four workers and four independent verifiers re-derived every site from raw bytes."
 evidence = ["E3012", "E1921", "E3007", "E3008"]
+id = "C3015"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S2C tag TRK was promoted LOCATED -> DECOMPILED: the 339 string_tag rows are 338 distinct strings, 332 of which are referenced through 582 LDR/LDR.W + add(,pc) sites in 167 functions (LDR VAs 0x63772fac..0x63784850; 549 ldr + 33 ldr.w; all 582 add; all attributed inside an indexed function). Every site reaches the log/format helper 0x63772bcc (439 bl + 24 b.w direct, 9 via helpers 0x6394ec5c (6) and 0x63ce4b44 (3), 110 via in-function b/b.w shared tails); the shared prefix string 0x63f0521d has 117 sites. Six tagged strings have no static consumer in this image: 0x63f032d1, 0x63f032f8, 0x63f05b13, 0x63f05b38, 0x63f06d3a, 0x63f0808b. The index keys string_ref.site_va on the ADD; 287 of the 582 add_vas are indexed (all via=base) and the rest are census-only. Anomalies recorded: duplicate tag row 0x63f0507c; the 0x63f05cf2 row at 0x6377b0e6 is a non-PC desync (real LDR 0x6377b132/add 0x6377b138); index function boundaries off by 4 at 0x63779908, 0x63781b80, 0x63782670 and 0x637831c4. Five read-only workers and five independent verifiers re-decoded every site from raw bytes."
+evidence = ["E3015", "E1813", "E1842"]
 
 [[claim]]
 id = "C131"
