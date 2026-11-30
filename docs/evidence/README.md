@@ -31,6 +31,11 @@ snapshot or its recorded test count.
   build (`8.2.5.7`): HD 100 Mbps, 4K 150/200/240, slices, GOP; Unicorn with Sony's lookup,
   start-parameter, open-complete and QoS code; Mod Loader v2 in QEMU with the encoder start message
   read live and a persistence check against a fail-closed control. No physical camera, no measured bitrate.
+- [ILCE-6400 retail FW 2.00 Movie NR receipt, 2026-11-29/30](external-movie-nr-retail-200/README.md):
+  `mods/movie_nr/` on the public-updater build (`8.2.5.7`): the two YC NR blocks (`CAMNRMOV`,
+  `CAMNRSTL`) traced to Sony's on/off code and hardware parameter buffers; CamShadow saving the
+  cleared switches into Backup found and blocked; Mod Loader v2 in QEMU with persistence checks
+  against fail-closed controls. No physical camera, no measured image.
 - [ILCE-6400 retail FW 2.00 WiFiSync receipt, 2026-11-29](external-wifisync-retail-200/README.md):
   `ilce_6400_8257` target for `mods/wifisync/` on the public-updater build (`8.2.5.7`);
   library identities, hook site and Fsys entry points re-read from the updater, default
