@@ -3122,7 +3122,8 @@
         "C7525",
         "C7526",
         "C7527",
-        "C7528"
+        "C7528",
+        "C7529"
       ],
       "inactive_claims": [
         "R06",
@@ -23593,6 +23594,13 @@
         "id": "C7528",
         "file": "7027-avcam-linked-scale-engine-v3-and-batch-1.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7529",
+        "file": "7027-avcam-linked-scale-engine-v3-and-batch-1.md",
+        "status": "verified-offline"
       }
     ],
     "E7028": [
@@ -23601,6 +23609,22 @@
         "kind": "claim",
         "id": "C7528",
         "file": "7028-avcam-linked-scale-engine-v3-batch-2.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7529",
+        "file": "7028-avcam-linked-scale-engine-v3-batch-2.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7029": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7529",
+        "file": "7029-avcam-linked-scale-engine-v3-batch-3.md",
         "status": "verified-offline"
       }
     ],
@@ -29599,6 +29623,9 @@
       "qemu-a6400"
     ],
     "7028-avcam-linked-scale-engine-v3-batch-2.md": [
+      "qemu-a6400"
+    ],
+    "7029-avcam-linked-scale-engine-v3-batch-3.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
