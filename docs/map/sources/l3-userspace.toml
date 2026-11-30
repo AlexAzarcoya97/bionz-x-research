@@ -32,6 +32,7 @@ records = [
   "E2745",
   "E2746",
   "E2747",
+  "E2748",
   "E9001-E9006",
   "E2741",
   "E2744",
@@ -724,6 +725,13 @@ entities = ["lib.libmpr", "dev.uipc-osal"]
 status = "verified-offline"
 text = "Three libmpr.so ABI items are decoded with exact addresses and replayed as original Thumb-2 code to their import stops (tools/research/libmpr_abi_replay.py), raising osal-uipc-bridge UNMAPPED -> DECOMPILED and fea-core-lifecycle and wfs-fsys-io-contract LOCATED -> DECOMPILED. OSAL: 14 osal_* imports (9 from libosal_uipc.so, 5 from libosal_utm.so, both outside the DT_NEEDED closure) are called from 128 sites in 45 rows, all reached by recursive descent, in seven wrapper families: request/reply over a private reply queue (osal_dynamic_id 0x2a/0x4a; DMM queue 0x0061003c at 0x718db0, SacLib 0x00930101), synchronous direct calls (utimer 0x910040..42, UpmCtrl 0x00920277), log records (0x8f013a with fallback 0x8f0313, printf-style 0x8f0139), queries (GPS 0x00a00214/0x00a08216, META_SUPPLIER 0x019c0506), codec messages (0x0055001f/0x00c70047), queue callbacks and waitable threads; osal_snd_sync_direct takes (queue, block) with the size in block word +0, and the 90 queue-id literal loads carry no relocation. FeaCore is built by 0x51b698 from FeaIf's constructor and torn down by its destructor 0x51b374, which start and release a utimer.ko 0x910040 timer whose [UTIMER] callback is 0x51b2b9. FeaCore: MprIf facades post API ids 0x4000000c/0d/98/99 through FeaIf (API-class locks 0x54b878, accept FeaCore vtable+0x18 = 0x51b158, stage 0x51bc08, post +0x20) into a 32-slot ring queue built by 0x51aea8; the core thread step 0x51bf6c dispatches through 0x51c54c into handlers such as FeaCore::PreRecStart 0x532a30, which stops at the codec-reply wait. The replayed 220-case accept matrix accepts everything when the ready byte is set; otherwise the decoded accept function is a whitelist over six still/stop interrupt APIs. WFS: CreateFileAccessCtrl makes MMgrWfsFileAccessCtrl only for /dev/sxs_blk0/1 and /dev/mssdadp0/1; CanAccess tables hold one row each (/General/Sony, \\PRIVATE\\PXROOT\\General\\Sony); MprFileIfCore routes by case-insensitive mount prefix to MMgr virtual slots +0x2b8..+0x300. The consumers of the destination queues, including any av-cam.bin side, are not established, so osal-uipc-bridge is DECOMPILED for the libmpr.so side only; constructed OSAL and MMgr results keep all three below SPEC_READY."
 evidence = ["E2747"]
+
+[[claim]]
+id = "C1248"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "libObj.so carries only the base side of DefRootView startup: ActionCheckerListBase, ActionEventMapBase, ActionBase and CheckerBase. No libObj.so typeinfo derives from them, and a branch, relocated-word and PIC search finds no libObj.so caller of addChecker, addAction, Initialize, IsReadyExec, execCheck or execAction, so the startup order is set in viewUnified2.so, which was not decoded. Concrete checkers such as CheckerBootState derive in viewUnified2.so from libObj.so's exported CheckerBase typeinfo. No regular file of the nflasha15 or nflasha7 trees contains the string ObjPower; E0657 places the ObjPower producer in av-cam.bin. M_ROOT onGetInfo (0x6b2c18, ModelRoot vtable slot +0x48) is an 11-case dispatch (INFO_BOOT_STATE -> ParamList id 0x104 from M_ROOT+0x84, INFO_BOOT_TYPE -> 0x101 from +0x90, INFO_EE_CAP -> 0x10b from +0xac), reached from ViewManager::getModelInfo through 0x849590, 0x8411ba and ModelBase slot +0x2c (0x3fdcf8). The link from CheckerBootState to model/ROOT params 0x104 and 0x10B is E0657's; View::getModelInfo is a candidate route, since the checker bodies were not decoded. 87 original-code replays at load base 0 cover these paths, with PLT imports, pure virtual slots and three blog helpers as stops. CmnViewMenuData (item attributes 2 normal, 3 selected, 4 greyed, 5 greyed+selected; setGreyOut, cursorMoveTo, getSuperItemById) is replayed in 60 cases; no GEN_ function in libObj.so reaches it by a branch, relocated word or PIC address. The 71 GEN_* typeinfo objects (57 widgets under ux::wgtsys::WidgetBase, 14 GEN_Button state and event types) are enumerated from RTTI and cross-checked against .rodata names, O1C exports and primary vtables. ABI items def-root-view-boot and gen-menu-data-abi move LOCATED to DECOMPILED."
+evidence = ["E2748", "E0657"]
 
 [[frontier]]
 id = "F01"

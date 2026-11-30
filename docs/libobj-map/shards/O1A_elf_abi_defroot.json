@@ -15,9 +15,11 @@
     },
     {
       "id": "def-root-view-boot",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "description": "DefRootView / CheckerBootState / ObjPower startup contract",
-      "evidence": []
+      "evidence": [
+        "E2748:O1A:defroot-mroot"
+      ]
     },
     {
       "id": "elf-header-phdr",

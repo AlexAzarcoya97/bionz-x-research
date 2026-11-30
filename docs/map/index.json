@@ -625,7 +625,8 @@
         "C1243",
         "C1244",
         "C1245",
-        "C1246"
+        "C1246",
+        "C1248"
       ],
       "inactive_claims": [
         "R01",
@@ -12841,6 +12842,13 @@
       },
       {
         "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1248",
+        "file": "0657-unicorn-l3-allocator-gles-init-and-sugilite-gpu.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
         "kind": "frontier",
         "id": "F01",
         "file": "0657-unicorn-l3-allocator-gles-init-and-sugilite-gpu.md"
@@ -22574,6 +22582,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2748": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1248",
+        "file": "2748-libobj-defroot-boot-and-menu-data-abi.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -29280,6 +29297,9 @@
       "l3-userspace"
     ],
     "2747-libmpr-osal-uipc-feacore-lifecycle-wfs-fileif-abi.md": [
+      "l3-userspace"
+    ],
+    "2748-libobj-defroot-boot-and-menu-data-abi.md": [
       "l3-userspace"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [
