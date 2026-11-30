@@ -264,6 +264,7 @@ records = [
   "E3004",
   "E3005",
   "E3104",
+  "E3105",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -6188,3 +6189,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "LinkedHarnessV4 execution with the 0x70000000..0x80000000 uncached MMIO aperture mapped (arch_phys_to_noncache(0xFxxxxxxx) -> 0x7xxxxxxx) promotes all 7 remaining Shard 2F SIO DMAC (0xF2405000..0xF2405840: 0x63a5bd4c, 0x63a5bdac, 0x63a5bf90, 0x63a5bfc4/entry 0x63a5bfc0, 0x63a5c02c, 0x63a5c0a4) and SDIO/MS (0xF3802000: 0x639f02d0) diagnostic register-dump functions from DECOMPILED to SPEC_READY across 250/250 instructions and 14/14 conditional-branch edges (94/94 = 100.00% of Shard 2F functions SPEC_READY, stub_hits == [], unhandled_ext_hits == [])."
 evidence = ["E6020", "E6010", "E6006"]
+
+[[claim]]
+id = "C3105"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV4 + LinkedHarnessV7 execution (av-cam.bin 90d515cf... + osal_uipc.ko + osal_utm.ko + liro.ko + backup.ko + dmm.ko, stub_hits == [], unhandled_ext_hits == [], 0 code-skipping hooks) promotes all 139 remaining DECOMPILED Shard 1B functions to SPEC_READY (79 -> 218 / 218 = 100.00% SPEC_READY, including hookless osal_uipc.ko message-enqueue workers 0x636ce248 SDF::TaskMain and 0x63745dfc VEF::Subsystem::TaskMain, pre-prologue 0x6373fb9c +0xf0 virtual dispatch via 0x644f8a28, SDF session teardown 0x638d4818 with 0xffff handle sentinels at SDF + 0x6690, and ratio evaluator 0x63acd294), completing 100.00% of S1B_liro_ipc_commands.json (285/285 commands, 11/11 tags, 218/218 functions)."
+evidence = ["E3105", "E3104", "E3103", "E3101"]

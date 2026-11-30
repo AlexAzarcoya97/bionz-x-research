@@ -3275,7 +3275,8 @@
         "C6018",
         "C7942",
         "C6019",
-        "C6020"
+        "C6020",
+        "C3105"
       ],
       "inactive_claims": [
         "R06",
@@ -23761,6 +23762,13 @@
         "id": "C3103",
         "file": "3101-avcam-s1b-zero-unmapped-and-spec-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3105",
+        "file": "3101-avcam-s1b-zero-unmapped-and-spec-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E3102": [
@@ -23786,6 +23794,13 @@
         "id": "C3103",
         "file": "3103-avcam-s1b-all-tags-100pct-spec-ready.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3105",
+        "file": "3103-avcam-s1b-all-tags-100pct-spec-ready.md",
+        "status": "verified-offline"
       }
     ],
     "E3104": [
@@ -23794,6 +23809,22 @@
         "kind": "claim",
         "id": "C3104",
         "file": "3104-avcam-s1a-100pct-complete-shard-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3105",
+        "file": "3104-avcam-s1a-100pct-complete-shard-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3105": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3105",
+        "file": "3105-avcam-s1b-100pct-complete-shard-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -31806,6 +31837,9 @@
       "qemu-a6400"
     ],
     "3104-avcam-s1a-100pct-complete-shard-closure.md": [
+      "qemu-a6400"
+    ],
+    "3105-avcam-s1b-100pct-complete-shard-closure.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
