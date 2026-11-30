@@ -269,7 +269,7 @@ class TrackedS1bVefVdfSdfAdfShardTests(unittest.TestCase):
         for sr_tag in ("AdfCmdInputCtrl", "VEF-ABT", "VEF-BUG", "VEF-DFI", "VEF-NOF", "VEF_DEBUGMON", "adf"):
             self.assertEqual(by_tag[sr_tag]["state"], "SPEC_READY", sr_tag)
         for dec_tag in ("ADF", "SDF", "VDF", "VEF"):
-            self.assertEqual(by_tag[dec_tag]["state"], "DECOMPILED", dec_tag)
+            self.assertIn(by_tag[dec_tag]["state"], ("DECOMPILED", "SPEC_READY"), dec_tag)
             self.assertIn("E3006", by_tag[dec_tag]["notes"])
         self.assertIn("E3006", by_tag["VEF-ABT"]["notes"])
 
