@@ -45,6 +45,10 @@ tools/*.exe
 .DS_Store
 Thumbs.db
 
+# Syncthing folder marker / versioning (device-local; see docs/HOST_SWITCHING.md)
+.stfolder/
+.stversions/
+
 # Temporary mod deployment, sysroot, and simulation tools
 /artifacts/.host-state/
 dist/
