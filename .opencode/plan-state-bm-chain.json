@@ -3,7 +3,7 @@
   "updated": "2026-11-30",
   "task": "BIONZ X Fujifilm film-simulation on-device port: blocked-workstream checkpoint ledger (BM-1..BM-7, CP-5..CP-13)",
   "branch": "feat/bm-blockers-phase-a",
-  "branch_head": "86ca18beec74b52c206195be1ed719e85b9ac59c",
+  "branch_head": "fc358fd16edd4b6d054f67d4f28e0f88806cb346",
   "provenance": {
     "implementer": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
     "implementer_session": "ses_dd991ba9fffepyr4hrzQeNb95V",
@@ -167,9 +167,6 @@
       "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
       "evidence": "docs/evidence/9271-bm42-single-pass-endgame.md",
       "summary": "The quality ladder was capped at one try (#ifdef FP_SINGLE_PASS) and built as e0084e71 (flags 0x2C, 2 hooks). Four timed captures: p3 dispatched at 20.45 s but logged fp_skip ovfl 0009782d:00378000 and faulted at 35.43 - the single try at quality 92 exceeds the destination budget and the fitting retries are compiled out. QM-4 not satisfied.",
-      "notes": [
-        "no reviewer round ran on this record."
-      ],
       "review_status": "confirmed"
     },
     {
