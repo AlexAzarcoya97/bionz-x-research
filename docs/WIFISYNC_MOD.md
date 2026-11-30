@@ -74,6 +74,15 @@ still-file types, not a path, so the mod does not interpret its layout.
   as a brief `/bin/sh` helper from the UI thread at ON (`up`) and OFF (`down`),
   and from this worker for STANDBY and ACTIVE (`standby`, `active`, or `down`
   with deep standby); every call is capped (see the mod README).
+* The worker is cloned from the camera's menu thread and would inherit its
+  real-time class. At start it logs that class (`worker_sched`,
+  `worker_sched_prio` in `/log`), then runs as a normal task (SCHED_OTHER,
+  nice 0), like the `ap.sh` child: a real-time worker in a long Fsys loop can
+  starve the Wi-Fi driver's threads (bcmdhd SDIO/DPC). A camera reboot during
+  transfers with Range resumes came with an SDIO error storm in the kernel log.
+* The stream, the Range skip and every CRC pass check between reads whether
+  the client hung up (a `poll` that does not wait, for POLLHUP, POLLERR or
+  POLLRDHUP) or OFF came, and stop at once.
 * The HTTP accept loop uses `poll(200 ms)`. Between requests, and between
   `/events` long-poll slices, the same thread runs `ws_scan` (1 s cadence),
   `ws_crc_step` and `ws_power_tick`. This keeps a single Fsys user on the hot
@@ -161,9 +170,9 @@ useful once the Phase 2.5 BLE wake exists; the phone currently has to retry, so
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 292/292 | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging | 311/311 (`8.2.5.7`) | `artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json` |
-| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, per-file ack, events, burst, OFF/ON, progress fields, `/preview`, cfg parsing, ack of a file still being written) | 157/157 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
+| Core assertions (x86-64) | 303/303 | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging | 322/322 (`8.2.5.7`) | `artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json` |
+| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, per-file ack, events, burst, OFF/ON, progress fields, `/preview`, cfg parsing, ack of a file still being written) | 158/158 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
 | Phase 0 contracts | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard tests | 8/8 | `tests/test_wifisync_scripts.py` |
 | Contract unittest | 6/6 | `tests/test_wifisync_contracts.py` |
