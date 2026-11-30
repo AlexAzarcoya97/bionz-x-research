@@ -1424,7 +1424,8 @@
         "C5013",
         "C5014",
         "C5015",
-        "C5016"
+        "C5016",
+        "C5017"
       ],
       "inactive_claims": []
     },
@@ -23649,6 +23650,13 @@
     ],
     "E3005": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5017",
+        "file": "3005-avcam-s1a-clock-reset-mmio-complete.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3005",
@@ -24466,6 +24474,13 @@
         "id": "C5016",
         "file": "5015-avcam-9r-s3-band-v15-exif-ifd-and-bss-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5017",
+        "file": "5015-avcam-9r-s3-band-v15-exif-ifd-and-bss-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E5016": [
@@ -24474,6 +24489,22 @@
         "kind": "claim",
         "id": "C5016",
         "file": "5016-avcam-9r-s3-band-v18-dmm-concolic-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5017",
+        "file": "5016-avcam-9r-s3-band-v18-dmm-concolic-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5017": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5017",
+        "file": "5017-avcam-9r-s3-band-v20-bkup-nzgraph-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -32323,6 +32354,9 @@
       "imaging-pipeline"
     ],
     "5016-avcam-9r-s3-band-v18-dmm-concolic-upgrades.md": [
+      "imaging-pipeline"
+    ],
+    "5017-avcam-9r-s3-band-v20-bkup-nzgraph-upgrades.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [

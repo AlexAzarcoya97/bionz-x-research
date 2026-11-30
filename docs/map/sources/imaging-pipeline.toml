@@ -108,6 +108,7 @@ records = [
   "E5014",
   "E5015",
   "E5016",
+  "E5017",
   "E5004",
   "E5000",
   "E5001",
@@ -3580,4 +3581,12 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Initializing k_osal_init on non-overlapping 0x00380000, registering dmm.ko sync queue 0x00910042 with ring buffer 0x0090ef38 -> 0x009e1000, seeding 5-level pointer chains (0x00044000 -> 0x00054000) and C++ std::vector/std::list containers, separating fast UcError faults from real step-cap timeouts, and running a 6-deep missing-edge-source prioritized live greedy concolic chainer cold-verifies 162 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-3.jsonl (8,563 instructions, 1,269 conditional-branch edges across 764 runs, up to 48 branches in 0x63a5714e, stub_hits == [])."
 evidence = ["E5016", "E5015", "E6019", "E6021", "E7043"]
+
+[[claim]]
+id = "C5017"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Toggling backup.ko CX62600_UC2.bin bank count [0x00680010] (0 vs 0x2b3) with page-tracked 0x00680000..0x0088ffff NVRAM value probing, baking uipc_opt+4 = 0x2000, constructing a 3-level all-byte-nonzero aligned object graph (p0..p3 -> 0x20341104 -> 0x20351104 -> 0x01010101) for byte/halfword handle guards (e.g. 0x63d6a930), and passing 1-hop direct IFD4_VA/IFD2_VA (0x20950000/0x20960000) stream contexts cold-verifies 57 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-4.jsonl (3,112 instructions, 390 conditional-branch edges across 239 runs, up to 30 edges in 0x639566fc and 167 instructions in 0x6391ae64, stub_hits == [])."
+evidence = ["E5017", "E5016", "E5015", "E3005"]
+
 
