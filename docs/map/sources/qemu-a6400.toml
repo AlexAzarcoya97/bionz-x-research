@@ -243,6 +243,7 @@ records = [
   "E6009",
   "E6010",
   "E6011",
+  "E6012",
   "E0761",
   "E0763",
   "E0762",
@@ -5934,3 +5935,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v4 DECOMPILED ledgers (docs/avcam-map/linked-v4-decompiled-functions-1..4.jsonl) promote 6,809 disjoint shard-9R functions (0x635c8480..0x63dca648) from UNMAPPED to DECOMPILED with complete local CFG, stack-frame, register/field, and direct-callee decode plus 93,131 / 492,671 instructions executed across 9,416 clean 6-binary linked Unicorn runs (8,539 combined Linked v4 rows verified with 0 diffs)."
 evidence = ["E7035", "E7034"]
+
+[[claim]]
+id = "C6012"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary LinkedHarnessV3 execution with zero-buffer C++ object profiles, 0x63dc8000..0x63dea000 .rodata vtable discovery, and .bss scalar probing closes all 235 remaining strict full-extent UNMAPPED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 (9 UNMAPPED -> SPEC_READY + 226 UNMAPPED -> DECOMPILED in docs/avcam-map/s4-band-functions-1.jsonl; unmapped: 4,330 -> 4,095) and upgrades 36 prior DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-1.jsonl (spec_ready: 34,481 -> 34,526, decompiled: 17,830 -> 18,020, stub_hits == [])."
+evidence = ["E6012", "E6011", "E7034", "E7035"]
+
