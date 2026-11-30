@@ -221,7 +221,7 @@ class WifiSyncApBehaviourTest(unittest.TestCase):
         (self.root / "proc").mkdir()
         text = SCRIPT.read_text(encoding="utf-8")
         cut = text.index('case "${1:-status}" in')
-        (self.root / "lib.sh").write_text(text[:cut], encoding="utf-8")
+        (self.root / "lib.sh").write_text(text[:cut], encoding="utf-8", newline="\n")
 
     def tearDown(self) -> None:
         self.tmp.cleanup()
@@ -229,10 +229,10 @@ class WifiSyncApBehaviourTest(unittest.TestCase):
     def proc(self, pid: int, comm: str) -> None:
         d = self.root / "proc" / str(pid)
         d.mkdir()
-        (d / "comm").write_text(comm + "\n", encoding="utf-8")
+        (d / "comm").write_text(comm + "\n", encoding="utf-8", newline="\n")
 
     def run_ap(self, body: str, modules: str = "", usleep: bool = True) -> list[str]:
-        (self.root / "modules").write_text(modules, encoding="utf-8")
+        (self.root / "modules").write_text(modules, encoding="utf-8", newline="\n")
         nap = 'usleep() { echo "usleep $*" >> "$T/calls"; }' if usleep else "usleep() { return 127; }"
         script = f"""
 . "$T/lib.sh"
@@ -263,8 +263,8 @@ rmmod() {{ echo "rmmod $*" >> "$T/calls"; }}
         self.proc(300, "im.elf")                  # a stale dhcpd.pid, pid reused
         d = self.root / "dir"
         (d / "owned").write_text("", encoding="utf-8")
-        (d / "wpa.pid").write_text("200\n", encoding="utf-8")
-        (d / "dhcpd.pid").write_text("300\n", encoding="utf-8")
+        (d / "wpa.pid").write_text("200\n", encoding="utf-8", newline="\n")
+        (d / "dhcpd.pid").write_text("300\n", encoding="utf-8", newline="\n")
         calls = self.run_ap("down", modules="bcmdhd 1 0 - Live 0x0\n")
         kills = [c for c in calls if c.startswith("kill")]
         self.assertEqual(kills, ["kill 200", "kill -9 200"])
@@ -297,8 +297,8 @@ rmmod() {{ echo "rmmod $*" >> "$T/calls"; }}
         self.proc(201, "dhcpd")
         d = self.root / "dir"
         (d / "owned").write_text("", encoding="utf-8")
-        (d / "wpa.pid").write_text("200\n", encoding="utf-8")
-        (d / "dhcpd.pid").write_text("201\n", encoding="utf-8")
+        (d / "wpa.pid").write_text("200\n", encoding="utf-8", newline="\n")
+        (d / "dhcpd.pid").write_text("201\n", encoding="utf-8", newline="\n")
         calls = self.run_ap("down", modules="")
         self.assertEqual([c for c in calls if c.startswith("sleep")], ["sleep 1"])
         self.assertEqual(sorted(c for c in calls if c.startswith("kill")),
@@ -306,7 +306,7 @@ rmmod() {{ echo "rmmod $*" >> "$T/calls"; }}
 
     def run_up(self, wpa_starts: bool) -> tuple[int, list[str]]:
         cfg = self.root / "dir" / "wifisync.cfg"
-        cfg.write_text("ssid=T\npsk=testtest1\nchannel=36\nwidth=80\n", encoding="utf-8")
+        cfg.write_text("ssid=T\npsk=testtest1\nchannel=36\nwidth=80\n", encoding="utf-8", newline="\n")
         self.proc(400, "wpa_supplicant")
         start = 'echo 400 > "$DIR/wpa.pid"' if wpa_starts else "return 1"
         calls = self.run_ap(f"""
