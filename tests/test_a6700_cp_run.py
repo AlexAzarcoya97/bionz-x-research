@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from cp_qemu_stub import write_qemu_stub
 from tools.research import a6700_cp_run as cp
 
 MACHINE = Path(__file__).resolve().parents[1] / "emulators/qemu-a6700/hw/arm/sony-a6700-cp.c"
@@ -95,6 +96,20 @@ class ParserTests(unittest.TestCase):
                            dma_window=True, aif_window=True)
         opts = cmd[cmd.index("-M") + 1]
         self.assertTrue(opts.endswith(",cp-dma-window=on,cp-aif-window=on"), opts)
+
+    def test_cp_aif_window2_option(self) -> None:
+        # The CAM1 port register page is a second, independent opt-in appended
+        # after --cp-aif-window; the default command and the window-one command
+        # must not carry the switch.
+        base = cp.build_cmd(Path("/x.bin"), "on")[cp.build_cmd(Path("/x.bin"), "on").index("-M") + 1]
+        self.assertNotIn("cp-aif-window2", base)
+        with_one = cp.build_cmd(Path("/x.bin"), "on", 4, loader_exec=True,
+                                timer_irq=True, dma_window=True, aif_window=True)
+        self.assertNotIn("cp-aif-window2", with_one[with_one.index("-M") + 1])
+        cmd = cp.build_cmd(Path("/x.bin"), "on", 4, loader_exec=True, timer_irq=True,
+                           dma_window=True, aif_window=True, aif_window2=True)
+        opts = cmd[cmd.index("-M") + 1]
+        self.assertTrue(opts.endswith(",cp-aif-window=on,cp-aif-window2=on"), opts)
 
     @unittest.skipUnless(cp.DEFAULT_IMAGE.is_file(), "cpapp-b.bin absent")
     def test_pcie_ep_respond_requires_loader_exec(self) -> None:
@@ -203,6 +218,36 @@ class CliRefusalTests(unittest.TestCase):
             cp.main(["x", "--mmio-stop", "maybe"])
 
 
+class SummaryFieldTests(unittest.TestCase):
+    def test_cp_aif_window2_summary_field(self) -> None:
+        # run() records the effective window switches in summary.json; a stub
+        # QEMU binary is enough because the field is written by run() itself
+        # and needs no guest execution.
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as d:
+            stub = write_qemu_stub(Path(d))
+            img = Path(d) / "img.bin"
+            img.write_bytes(b"\x00" * 16)
+            run = Path(d) / "run"
+            orig = cp.QBIN
+            cp.QBIN = stub
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    cp.main([str(run), "--image", str(img), "--tomco", "none",
+                             "--backup", "none", "--timeout", "2",
+                             "--no-hmp-sample", "--cp-aif-window2"])
+            finally:
+                cp.QBIN = orig
+            data = json.loads((run / "summary.json").read_text())
+        self.assertTrue(data["cp_aif_window2"])
+        self.assertFalse(data["cp_aif_window"])
+        self.assertFalse(data["cp_dma_window"])
+        opts = data["command"][data["command"].index("-M") + 1]
+        self.assertIn(",cp-aif-window2=on", opts)
+        self.assertNotIn("cp-aif-window=on", opts)
+
+
 class MachineSourceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -306,13 +351,38 @@ class MachineSourceTests(unittest.TestCase):
         self.assertIn('cp_create_regs(sysmem, "cp-aif-port0", CP_AIF_PORT0_BASE, '
                       'CP_AIF_PAGE, false);', self.src)
         self.assertIn('object_class_property_add_bool(oc, "cp-aif-window"', self.src)
-        # Exactly one AIF region exists; 0xF3511000, 0xF3822000, 0xF3922000,
-        # 0xF3832000, 0xF3932000, 0xF3C11000, 0xF3C22000, 0xF3C32000, 0xF3580000
-        # and 0xF3582000 therefore stay fail-closed (they are named only in the
-        # contract comment).
-        self.assertEqual(self.src.count('cp_create_regs(sysmem, "cp-aif'), 1)
+        # Exactly two AIF regions exist (port 16's page here, port 17's under
+        # cp-aif-window2); 0xF3822000, 0xF3922000, 0xF3832000, 0xF3932000,
+        # 0xF3C11000, 0xF3C22000, 0xF3C32000, 0xF3580000 and 0xF3582000
+        # therefore stay fail-closed (they are named only in the contract
+        # comment).
+        self.assertEqual(self.src.count('cp_create_regs(sysmem, "cp-aif'), 2)
         start = self.src.index('cp_create_regs(sysmem, "cp-aif-port0"')
         self.assertGreater(self.src.rfind("if (s->aif_window) {", 0, start), 0)
+
+    def test_aif_window2_is_one_opt_in_plain_page(self) -> None:
+        # The CAM1 page 0xF3511000 (port rows 7/17/31/33) is a second,
+        # independent opt-in plain-storage page: the walk FUN_0076F654 calls
+        # the same +0x8 field setter for port 17 right after port 16, so the
+        # fail-closed stop with only cp-aif-window on is the read of
+        # 0xF3511008 at PC 0x00B44894 (E9228 cp-run-116). Default off.
+        self.assertIn("#define CP_AIF_PORT17_BASE 0xF3511000ULL", self.src)
+        self.assertIn("->aif_window2 = false;", self.src)
+        self.assertIn('cp_create_regs(sysmem, "cp-aif-port17", CP_AIF_PORT17_BASE, '
+                      'CP_AIF_PAGE, false);', self.src)
+        self.assertIn('object_class_property_add_bool(oc, "cp-aif-window2"', self.src)
+        # Two AIF pages total, each behind its own guard; every other port
+        # page stays unmapped (fail-closed).
+        self.assertEqual(self.src.count('cp_create_regs(sysmem, "cp-aif'), 2)
+        start0 = self.src.index('cp_create_regs(sysmem, "cp-aif-port0"')
+        start17 = self.src.index('cp_create_regs(sysmem, "cp-aif-port17"')
+        guard0 = self.src.rfind("if (s->aif_window) {", 0, start0)
+        guard17 = self.src.rfind("if (s->aif_window2) {", 0, start17)
+        self.assertGreater(guard0, 0)
+        self.assertGreater(guard17, guard0)
+        # The port-17 create is NOT inside the port-0 guard: each opt-in maps
+        # its page alone.
+        self.assertLess(self.src.rfind("}", guard0, start17), guard17)
 
     def test_tomco_loader_and_gic_size(self) -> None:
         self.assertIn("#define CP_TOMCO_ADDR   0x00100000ULL", self.src)
