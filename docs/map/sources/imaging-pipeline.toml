@@ -436,6 +436,8 @@ records = [
   "E2381",
   "E2382",
   "E2383",
+  "E2384",
+  "E2385",
 ]
 
 [[entity]]
@@ -3504,3 +3506,17 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The stock color-grid publisher verifies a 78-byte optional payload and three dimension pairs across all preset bytes. The matrix helper copies nine words in forward order, including every aligned overlap in 608 cases per extraction."
 evidence = ["E2383"]
+
+[[claim]]
+id = "C2384"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "The original still-image diagnostic formats both admitted file-format values when the MakerNote pointer is zero. It supplies the 73-byte message length, channel 1 and the terminated buffer at the first output handoff."
+evidence = ["E2384"]
+
+[[claim]]
+id = "C2385"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Stock color helpers sign-extend nine matrix halfwords and stage six unsigned calibration coefficients plus one zero. Replay verifies the ordered stores and original returns in 527 cases per extraction."
+evidence = ["E2385"]

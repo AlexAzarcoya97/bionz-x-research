@@ -808,7 +808,8 @@
         "C435",
         "C436",
         "C5004",
-        "C2383"
+        "C2383",
+        "C2385"
       ],
       "inactive_claims": []
     },
@@ -1416,7 +1417,8 @@
         "C482",
         "C486",
         "C5003",
-        "C5006"
+        "C5006",
+        "C2384"
       ],
       "inactive_claims": []
     },
@@ -3167,7 +3169,9 @@
         "C610",
         "C611",
         "C612",
-        "C613"
+        "C613",
+        "C614",
+        "C615"
       ],
       "inactive_claims": [
         "R06",
@@ -22757,6 +22761,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2384": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2384",
+        "file": "2384-avcam-still-makernote-diagnostic-text.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C614",
+        "file": "2384-avcam-still-makernote-diagnostic-text.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2385": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2385",
+        "file": "2385-avcam-matrix-widening-and-coefficient-seed.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C615",
+        "file": "2385-avcam-matrix-widening-and-coefficient-seed.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30503,6 +30539,14 @@
       "qemu-a6400"
     ],
     "2383-avcam-color-grid-and-matrix-copy.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2384-avcam-still-makernote-diagnostic-text.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2385-avcam-matrix-widening-and-coefficient-seed.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
