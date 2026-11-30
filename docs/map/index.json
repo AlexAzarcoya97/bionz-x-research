@@ -1432,7 +1432,8 @@
         "C5015",
         "C5016",
         "C5017",
-        "C5018"
+        "C5018",
+        "C5019"
       ],
       "inactive_claims": []
     },
@@ -25350,6 +25351,13 @@
         "id": "C5008",
         "file": "5006-avcam-s2d-seven-binary-ratecontrol-rcvmpr-seg-and-sfryc-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5019",
+        "file": "5006-avcam-s2d-seven-binary-ratecontrol-rcvmpr-seg-and-sfryc-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E5007": [
@@ -25583,6 +25591,22 @@
         "kind": "claim",
         "id": "C5018",
         "file": "5018-avcam-9r-s3-band-v21-10bin-vpool-fptr-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5019",
+        "file": "5018-avcam-9r-s3-band-v21-10bin-vpool-fptr-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5019": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5019",
+        "file": "5019-avcam-9r-s3-band-v22-dmm-cow-tls-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -34990,6 +35014,9 @@
       "imaging-pipeline"
     ],
     "5018-avcam-9r-s3-band-v21-10bin-vpool-fptr-upgrades.md": [
+      "imaging-pipeline"
+    ],
+    "5019-avcam-9r-s3-band-v22-dmm-cow-tls-upgrades.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
