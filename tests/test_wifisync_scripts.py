@@ -103,6 +103,28 @@ class WifiSyncScriptTest(unittest.TestCase):
 
 
 
+class WifiSyncApCfgTest(unittest.TestCase):
+    def test_ap_cfg_replaced_whole(self) -> None:
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        self.assertNotIn('write_file("/tmp_bt/wifisync/wifisync.cfg", out', text)
+        self.assertIn('(int)"/tmp_bt/wifisync/wifisync.cfg.m", (int)"/tmp_bt/wifisync/wifisync.cfg"', text)
+
+
+class WifiSyncLogCapTest(unittest.TestCase):
+    def test_up_rotates_its_logs(self) -> None:
+        text = SCRIPT.read_text(encoding="utf-8")
+        up = text[text.index("up() {"):]
+        self.assertLess(up.index('rotate "$LOG"'), up.index("ssid=$(val ssid)"))
+        self.assertIn('rotate "$DIR/wpa.log"', up)
+
+    def test_worker_caps_the_ap_logs(self) -> None:
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        self.assertIn('ap_log_cap("/tmp_bt/wifisync/ap.log");', text)
+        self.assertIn('ap_log_cap("/tmp_bt/wifisync/wpa.log");', text)
+        health = text[text.index("uint32_t h = ap_health_bits();"):]
+        self.assertIn("ap_logs_cap();", health[:300])
+
+
 class WifiSyncAdapterSeqTest(unittest.TestCase):
     def test_off_saves_the_highest_seq_assigned(self) -> None:
         # The next ON restores the saved value as watermark and head: it must
