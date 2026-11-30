@@ -98,9 +98,9 @@
   },
   "functions": {
     "total": 336,
-    "unmapped": 152,
+    "unmapped": 140,
     "located": 4,
-    "decompiled": 77,
+    "decompiled": 89,
     "spec_ready": 103,
     "entry_points": [
       "0x63be0f34",
