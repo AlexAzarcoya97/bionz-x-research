@@ -243,6 +243,7 @@ records = [
   "E6010",
   "E6011",
   "E6012",
+  "E6013",
   "E0761",
   "E0763",
   "E0762",
@@ -5925,4 +5926,12 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "6-binary LinkedHarnessV3 execution with zero-buffer C++ object profiles, 0x63dc8000..0x63dea000 .rodata vtable discovery, and .bss scalar probing closes all 235 remaining strict full-extent UNMAPPED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 (9 UNMAPPED -> SPEC_READY + 226 UNMAPPED -> DECOMPILED in docs/avcam-map/s4-band-functions-1.jsonl; unmapped: 4,330 -> 4,095) and upgrades 36 prior DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-1.jsonl (spec_ready: 34,481 -> 34,526, decompiled: 17,830 -> 18,020, stub_hits == [])."
 evidence = ["E6012", "E6011", "E7034", "E7035"]
+
+[[claim]]
+id = "C6013"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "6-binary and 7-binary DmmConfig.bin-linked Unicorn execution (stub_hits == []) promotes all 6 pure Slot-4 VA-band (0x63aa0000..0x63c40000) Shard 9R tags (APL across all 5 consumers 0x63afb240..0x63afb858 with 7 live DmmConfig.bin handles 0x0403..0x040b, CompFace constructed via 0x63b053b8/0x63b05264/0x63b04e84 across steps 1..4 expiry & reset, DRT constructed via 0x63b14d1c across 0x63b14e5c/0x63b14f14/0x63b14ea0/0x63da9092, KickPrc 0x63b1dd80 across all 3 bit-3/p_dist_data branches, KickFOPD across 0x63b37fc0 and pre-push 0x63b384ec, and job_SB_ConvZpdHiResFrame 0x63bb94a4 across ERR_SETINFO and valid ZPD continuation) from DECOMPILED to SPEC_READY, while two-pass .bss-singleton discovery, width-exact 1/2/4-byte mutations, and frontier-guided concolic branch flipping upgrade 237 cold-verified DECOMPILED functions in 0x63aa0000..0x63c40000 (strictly disjoint from PR #843) to SPEC_READY in docs/avcam-map/s4-band-upgrades-2.jsonl (decompiled: 18,020 -> 17,783, spec_ready: 34,526 -> 34,763)."
+evidence = ["E6013", "E6012", "E6010", "E5007", "E7034"]
+
 

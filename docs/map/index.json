@@ -3157,7 +3157,8 @@
         "C4010",
         "C6011",
         "C7935",
-        "C6012"
+        "C6012",
+        "C6013"
       ],
       "inactive_claims": [
         "R06",
@@ -23464,6 +23465,13 @@
         "id": "C5007",
         "file": "5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6013",
+        "file": "5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E6000": [
@@ -23696,6 +23704,13 @@
         "id": "C6010",
         "file": "6010-avcam-2f-7binary-bt-and-workers-closure.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6013",
+        "file": "6010-avcam-2f-7binary-bt-and-workers-closure.md",
+        "status": "verified-offline"
       }
     ],
     "E6011": [
@@ -23720,6 +23735,22 @@
         "kind": "claim",
         "id": "C6012",
         "file": "6012-avcam-9r-s4-band-unmapped-sweep-and-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6013",
+        "file": "6012-avcam-9r-s4-band-unmapped-sweep-and-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6013": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6013",
+        "file": "6013-avcam-9r-s4-band-six-tags-and-v5-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -24398,6 +24429,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C6012",
+        "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6013",
         "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
         "status": "verified-offline"
       }
@@ -30627,6 +30665,9 @@
       "qemu-a6400"
     ],
     "6012-avcam-9r-s4-band-unmapped-sweep-and-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "6013-avcam-9r-s4-band-six-tags-and-v5-upgrades.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
