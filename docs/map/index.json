@@ -2157,6 +2157,22 @@
       ],
       "inactive_claims": []
     },
+    "mod.bitrate-boost": {
+      "area": "mods",
+      "name": "Bitrate Boost",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "BitrateBoost.mod",
+        "bitrate_boost",
+        "config_start_param_avc"
+      ],
+      "anchor": "mods.md#mod-bitrate-boost",
+      "active_claims": [
+        "C25"
+      ],
+      "inactive_claims": []
+    },
     "mod.focus-bracket-a7c": {
       "area": "mods",
       "name": "FocusBracket.mod (ILCE-7C)",
@@ -26330,6 +26346,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C25",
+        "file": "external-bitrate-boost-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C25",
@@ -31650,6 +31673,9 @@
     ],
     "external-a6000-emulator/README.md": [
       "a6000-emulator"
+    ],
+    "external-bitrate-boost-retail-200/README.md": [
+      "mods"
     ],
     "external-ilce7c-usb-ids/README.md": [
       "platform-multidevice"

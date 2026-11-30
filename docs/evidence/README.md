@@ -26,6 +26,11 @@ snapshot or its recorded test count.
   `ilce_6400_8257` target for `mods/open_gate/` on the public-updater build (`8.2.5.7`);
   addresses located from content, four QEMU receipts equal to E0741, Unicorn e2e on
   the retail images. No physical camera, no recorded clip.
+- [ILCE-6400 retail FW 2.00 Bitrate Boost receipt, 2026-11-29/30](external-bitrate-boost-retail-200/README.md):
+  `mods/bitrate_boost/` RAM patch of Sony's XAVC S start-parameter table on the public-updater
+  build (`8.2.5.7`): HD 100 Mbps, 4K 150/200/240, slices, GOP; Unicorn with Sony's lookup,
+  start-parameter, open-complete and QoS code; Mod Loader v2 in QEMU with the encoder start message
+  read live and a persistence check against a fail-closed control. No physical camera, no measured bitrate.
 - [ILCE-6400 retail FW 2.00 WiFiSync receipt, 2026-11-29](external-wifisync-retail-200/README.md):
   `ilce_6400_8257` target for `mods/wifisync/` on the public-updater build (`8.2.5.7`);
   library identities, hook site and Fsys entry points re-read from the updater, default
