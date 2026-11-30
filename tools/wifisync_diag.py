@@ -123,7 +123,9 @@ def _step(name, how, fetch, out):
             entry["status"] = "missing" if exc.status in (-2, -20) else "error"
             entry["detail"] = f"camera error {exc.status}: {exc.payload.decode(errors='replace').strip()}"
         return entry
-    except (cd.ProtocolError, OSError, TimeoutError) as exc:
+    except (cd.ProtocolError, OSError, TimeoutError, ValueError) as exc:
+        # ValueError: ring_capture() raises usb_debug_ring.RingFormatError when the kept
+        # ring is invalid or changed between its receipt and its dump.
         entry["status"] = "error"
         entry["detail"] = f"{type(exc).__name__}: {exc}"
         return entry

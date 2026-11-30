@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from src.a6400 import usb_debug_ring
 from tools import camera_debugger as cd
 from tools import wifisync_diag as wd
 
@@ -27,14 +28,17 @@ DF = "Filesystem 1K-blocks Used Available Use% Mounted on\ntmpfs 10000 2500 7500
 class FakeDebugger:
     """Mimics the camera_debugger.Debugger methods that wifisync_diag may call."""
 
-    def __init__(self, files=None, execs=None, v1=False):
+    def __init__(self, files=None, execs=None, v1=False, ring_error=None):
         self.files = files or {}
         self.execs = execs or {}
         self.v1 = v1
+        self.ring_error = ring_error
         self.exec_log = []
+        self.read_log = []
         self.writes = []
 
     def read_all(self, path, limit=0):
+        self.read_log.append(path)
         if path not in self.files:
             raise cd.DebuggerError(-2, b"No such file")
         return self.files[path].encode(), False
@@ -55,6 +59,8 @@ class FakeDebugger:
     def ring_capture(self):
         if self.v1:
             raise cd.DebuggerError(-38, b"")
+        if self.ring_error:
+            raise self.ring_error
         return b"ring", {}, {}, {}
 
     def push(self, *a, **k):  # must never be called
@@ -144,6 +150,35 @@ class V1DebuggerTest(unittest.TestCase):
             self.assertIn("error -38", summary)
             self.assertEqual(by_name["klog.txt"]["status"], "ok")
             self.assertFalse((Path(tmp) / "dmesg-op.txt").exists())
+
+
+class RingFailureTest(unittest.TestCase):
+    """ring_capture() raises RingFormatError (a ValueError) when the kept ring is
+    invalid or changes between the receipt and the dump; that must not lose the summary."""
+
+    def test_invalid_ring_is_reported_and_summary_still_written(self):
+        fake = good_debugger()
+        fake.ring_error = usb_debug_ring.RingFormatError("klog ring unavailable: klog_magic_mismatch(0x00000000)")
+        with tempfile.TemporaryDirectory() as tmp:
+            steps, summary = wd.collect(fake, tmp)
+            by_name = {s["name"]: s for s in steps}
+            self.assertEqual(by_name["klog-ring.bin"]["status"], "error")
+            self.assertIn("klog_magic_mismatch", by_name["klog-ring.bin"]["detail"])
+            self.assertEqual(by_name["klog.txt"]["status"], "ok")
+            self.assertTrue((Path(tmp) / "summary.txt").is_file())
+            self.assertFalse((Path(tmp) / "klog-ring.bin").exists())
+
+    def test_main_does_not_blame_a_missing_camera_for_a_bad_ring(self):
+        @contextlib.contextmanager
+        def fake(*a, **k):
+            debugger = good_debugger()
+            debugger.ring_error = usb_debug_ring.RingFormatError("ring/receipt mismatch: crc32")
+            yield debugger
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err), \
+                tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(wd.main(["collect", "--out", tmp], connect=fake), 0)
+        self.assertNotIn("No camera found", err.getvalue())
 
 
 class RedactionTest(unittest.TestCase):
