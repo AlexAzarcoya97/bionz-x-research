@@ -59,6 +59,8 @@ is an entry, and the hash of its replay receipt. Check it from the image with
 
 `linked-v3-functions-*.jsonl` (`tools.research.avcam_linked_v3_specs`, E7027–E7029, E7031; 9,059 `SPEC_READY` rows across `linked-v3-functions-1..4.jsonl`) and `linked-v3-decompiled-functions-*.jsonl` (E7030, E7032; 2,661 `DECOMPILED` rows across `linked-v3-decompiled-functions-1..2.jsonl`) add `WitnessBookV3` (`avcam_indirect` `indirect_edge`/`pointer_table`, `service-roots.tsv`, external post-return `B`/`B.W` C++ constructor/destructor alias thunks outside literal pools, and shrink-wrapped pre-prologues `<= 160` bytes) plus per-profile `r12` and VFP `d0..d15` register resets. Verify after `avcam_indirect apply` with `python -m tools.research.avcam_linked_v3_specs verify <firmware.tar_unpacked> <avcam_map.sqlite> <ledger.jsonl> --prior ...`.
 
+`s9r-tag-contracts.jsonl` (`tools.research.avcam_s9r_tag_specs`, E7033; 140 tag contracts across `1,981` string load sites and `590` consumer functions) records 6-binary linked Unicorn consumer replays and local Thumb-2 CFG/PIC-site decodes for Shard `9R` `[TAG]` items (`18` `SPEC_READY` promotions and `122` `LOCATED -> DECOMPILED` promotions). Verify with `python -m tools.research.avcam_s9r_tag_specs verify <firmware.tar_unpacked> <avcam_map.sqlite>`.
+
 [`live-bss-pointers.tsv`](live-bss-pointers.tsv), [`live-mmio-msc.jsonl`](live-mmio-msc.jsonl), [`live-mmio-msc-vs-liveview.jsonl`](live-mmio-msc-vs-liveview.jsonl),
 and [`live-runtime-answers.md`](live-runtime-answers.md) provide policy-verified, cross-build-translated
 MSC and Live View ground truth from a physical `ILCE-6400` (`tools.research.avcam_live_oracle`, E2290, E2291).

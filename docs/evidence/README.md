@@ -40,6 +40,7 @@ snapshot or its recorded test count.
 
 | ID | Date | Claim |
 | --- | --- | --- |
+| [E7033](7033-avcam-s9r-linked-tag-contracts.md) | 2026-11-29 | Shard 9R 6-binary linked Unicorn `[TAG]` consumer replay engine (`tools/research/avcam_s9r_tag_specs.py`, `docs/avcam-map/s9r-tag-contracts.jsonl`): promotes `140` `S9R` tags (`13 LOCATED -> SPEC_READY`, `5 DECOMPILED -> SPEC_READY`, `122 LOCATED -> DECOMPILED`) across `1,981` string load sites and `590` consumer functions (`stub_hits == []`) |
 | [E7032](7032-avcam-linked-scale-engine-v3-decompiled-batch-2.md) | 2026-11-29 | Linked Unicorn Function Scale Engine v3 `DECOMPILED` contracts batch 2: `1,396` more shard-9R functions in `docs/avcam-map/linked-v3-decompiled-functions-2.jsonl` (`53,254 / 103,444` decoded instructions executed across `15,855` clean runs; `2,661` combined Linked v3 `DECOMPILED` rows) |
 | [E7031](7031-avcam-linked-scale-engine-v3-batch-4.md) | 2026-11-29 | Linked Unicorn Function Scale Engine v3 exact body-extent & caller/annotation unblocking + batch 4: `1,472` more shard-9R `SPEC_READY` contracts in `docs/avcam-map/linked-v3-functions-4.jsonl` (`37,209` instructions across `4,675` clean runs; `9,059` combined Linked v3 `SPEC_READY` rows) |
 | [E7030](7030-avcam-linked-scale-engine-v3-decompiled-batch-1.md) | 2026-11-29 | Linked Unicorn Function Scale Engine v3 `DECOMPILED` contracts: `1,265` shard-9R functions in `docs/avcam-map/linked-v3-decompiled-functions-1.jsonl` (`39,412 / 81,120` decoded instructions executed across `14,536` clean runs, `stub_hits == []`) |

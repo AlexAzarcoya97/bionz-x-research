@@ -307,6 +307,7 @@ records = [
   "E7030",
   "E7031",
   "E7032",
+  "E7033",
   "E1888",
   "E1889",
   "E1890",
@@ -5824,3 +5825,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 2 of Linked Scale Engine v3 DECOMPILED contracts records 1,396 disjoint shard-9R functions (0x635cbaa0..0x63dca56a) in docs/avcam-map/linked-v3-decompiled-functions-2.jsonl with full local CFG/field/callee decode and 53,254 / 103,444 local instructions executed across 15,855 clean 6-binary linked Unicorn runs (combined Linked v3 DECOMPILED ledgers: 2,661 rows)."
 evidence = ["E7032", "E7031", "E7027"]
+
+[[claim]]
+id = "C7933"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The 6-binary linked Unicorn S9R tag consumer engine (tools/research/avcam_s9r_tag_specs.py, docs/avcam-map/s9r-tag-contracts.jsonl) resolves 1,981 string load sites across 590 consumer functions and promotes 140 Shard 9R tags: 13 LOCATED -> SPEC_READY (CUT, CdDummyAvCtrlMemoryManager, Data, DstId, STATECAC_I, STATE_DUMMY, cb, ddl_jpeg_tanz_encode, ddl_jpeg_tanz_ready, guard, i, icon, usec), 5 DECOMPILED -> SPEC_READY (SET_DIAG_MODE, ZDL, area, fps, sakuhinka), and 122 LOCATED -> DECOMPILED (stub_hits == [])."
+evidence = ["E7033", "E7027"]
