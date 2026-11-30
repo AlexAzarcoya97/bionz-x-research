@@ -50,8 +50,10 @@
       "vaddr": "0x003dccf8",
       "size": 28,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView21ActionCheckerListBase4ExecEv",
@@ -66,8 +68,10 @@
       "vaddr": "0x003dcd48",
       "size": 58,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView21ActionCheckerListBase11IsReadyExecEv",
@@ -82,8 +86,10 @@
       "vaddr": "0x003dd3c6",
       "size": 36,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView21ActionCheckerListBaseD2Ev",
@@ -98,16 +104,20 @@
       "vaddr": "0x003dd818",
       "size": 128,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView21ActionCheckerListBase9execCheckEi",
       "vaddr": "0x003de184",
       "size": 94,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView21ActionCheckerListBase10addCheckerEiPNS_11CheckerBaseE",
@@ -122,8 +132,10 @@
       "vaddr": "0x003de624",
       "size": 86,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView21ActionCheckerListBase9addActionEiPNS_10ActionBaseE",
@@ -146,16 +158,20 @@
       "vaddr": "0x003e81e4",
       "size": 14,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView18ActionEventMapBase12SetBlogParamEiiii",
       "vaddr": "0x003e8212",
       "size": 46,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView18ActionEventMapBaseD2Ev",
@@ -170,16 +186,20 @@
       "vaddr": "0x003e82e0",
       "size": 76,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView18ActionEventMapBase10execActionEi",
       "vaddr": "0x003e832c",
       "size": 96,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView18ActionEventMapBase9addActionEiPNS_10ActionBaseE",
@@ -194,8 +214,10 @@
       "vaddr": "0x00404b84",
       "size": 28,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView11CheckerBaseD2Ev",
@@ -210,8 +232,10 @@
       "vaddr": "0x00418ee4",
       "size": 60,
       "cpp_class": "DefRootView",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11DefRootView11CheckerBase14addUpdateEventEm",
@@ -984,8 +1008,8 @@
   "functions": {
     "total": 22,
     "unmapped": 0,
-    "located": 22,
-    "decompiled": 0,
+    "located": 10,
+    "decompiled": 12,
     "spec_ready": 0,
     "sample_entries": [
       {

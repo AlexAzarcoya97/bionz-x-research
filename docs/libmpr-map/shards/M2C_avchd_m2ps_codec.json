@@ -139,8 +139,10 @@
       "vaddr": "0x007af810",
       "size": 38,
       "cpp_class": "MMgrAvcHdIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN16MMgrAvcHdIfoAcsr19GetFolderCreateDateEPN11pub_EntryId7EntryIdEPN3MPR5T_LTME",
@@ -227,8 +229,10 @@
       "vaddr": "0x007b9ca4",
       "size": 38,
       "cpp_class": "MMgrM2psIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN15MMgrM2psIfoAcsr19GetFolderCreateDateEPN11pub_EntryId7EntryIdEPN3MPR5T_LTME",
@@ -353,8 +357,8 @@
   "functions": {
     "total": 36,
     "unmapped": 0,
-    "located": 31,
-    "decompiled": 0,
+    "located": 29,
+    "decompiled": 2,
     "spec_ready": 5,
     "sample_entries": [
       {

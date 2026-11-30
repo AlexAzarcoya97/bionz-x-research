@@ -22,8 +22,10 @@
       "vaddr": "0x004b7714",
       "size": 128,
       "cpp_class": "DirectEngRssSequencer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN21DirectEngRssSequencer26SetEndSceneEffectInfoForBSEN16DirectEng_Global7IfoTypeEN3MPR14HighlightThemeEm",
@@ -98,8 +100,10 @@
       "vaddr": "0x004c92fc",
       "size": 116,
       "cpp_class": "BaseChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11BaseChpList21EventRecoveryCompleteEN3MPR5ErrCdE",
@@ -114,40 +118,50 @@
       "vaddr": "0x004c9618",
       "size": 208,
       "cpp_class": "BaseChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN15CompositChpList4InitEPN11BaseChpList12CallbackInfoEP10DubLoadLibmmN3MPR11DubbingTypeEb",
       "vaddr": "0x004c99b8",
       "size": 1176,
       "cpp_class": "CompositChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN15CompositChpList25SetChpListDownConRecParamEPN3MPR15DownConRecParamEm",
       "vaddr": "0x004ca02e",
       "size": 48,
       "cpp_class": "CompositChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN15CompositChpList21GetCurrentContentTypeEPN3MPR11ContentTypeE",
       "vaddr": "0x004cbdd4",
       "size": 72,
       "cpp_class": "CompositChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN10DcfChpList24UpdateDubbingEndPositionEN3MPR5ErrCdEm",
       "vaddr": "0x004cc170",
       "size": 144,
       "cpp_class": "DcfChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN10DcfChpList18DubbingPostProcessEN3MPR5ErrCdEmb",
@@ -170,16 +184,20 @@
       "vaddr": "0x004cd29c",
       "size": 56,
       "cpp_class": "DownConChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN14DownConChpList18DownPictureQualityEN3MPR8VQualityE",
       "vaddr": "0x004cd2d4",
       "size": 52,
       "cpp_class": "DownConChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN6DubMgr11SetListTypeEP4MMgrmmN3MPR11DubbingTypeEPN11BaseChpList8ListTypeE",
@@ -194,8 +212,10 @@
       "vaddr": "0x004d5912",
       "size": 112,
       "cpp_class": "HLWorkChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN13HLWorkChpList24UpdateDubbingEndPositionEN3MPR5ErrCdEm",
@@ -220,8 +240,10 @@
       "vaddr": "0x004d7368",
       "size": 144,
       "cpp_class": "McfChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN10McfChpList18DubbingPostProcessEN3MPR5ErrCdEmb",
@@ -260,8 +282,10 @@
       "vaddr": "0x004d9d50",
       "size": 144,
       "cpp_class": "XavcChpList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11XavcChpList18DubbingPostProcessEN3MPR5ErrCdEmb",
@@ -308,16 +332,20 @@
       "vaddr": "0x005be8bc",
       "size": 116,
       "cpp_class": "PlaybackManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN15PlaybackManager20setStartInfoMetaInfoERKNS_8ClipInfoEP18METADECKMETADATA_tN3MPR9PlaySpeedEb",
       "vaddr": "0x005be930",
       "size": 176,
       "cpp_class": "PlaybackManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN15PlaybackManager14updateMetaInfoEN11pub_EntryId16ContentConditionEPNS_8ClipInfoEN3MPR9PlaySpeedEbRKN7pub_Ifo7PBRangeEPP9mxfIfo_Ifb",
@@ -640,8 +668,10 @@
       "vaddr": "0x007b3308",
       "size": 16,
       "cpp_class": "MMgrDcfIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN14MMgrDcfIfoAcsr15GetGpsBasicInfoERKN11pub_EntryId7EntryIdEPbPN3MPR12GpsBasicInfoE",
@@ -784,8 +814,10 @@
       "vaddr": "0x007b6d3a",
       "size": 38,
       "cpp_class": "MMgrDvdIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN14MMgrDvdIfoAcsr13DivideChapterEPN3MPR8RSMPointEPN11pub_EntryId7EntryIdES5_",
@@ -808,8 +840,10 @@
       "vaddr": "0x007b7dc0",
       "size": 134,
       "cpp_class": "MMgrIfoComposer",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN15MMgrIfoComposer13GetFolderDateERKN11pub_EntryId16ContentConditionERKNS0_7EntryIdEPN3MPR5T_LTME",
@@ -848,8 +882,10 @@
       "vaddr": "0x007bba3c",
       "size": 38,
       "cpp_class": "MMgrMp4IfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN14MMgrMp4IfoAcsr10GetInhInfoEN3MPR9NumberingEPNS_10Mp4InhInfoE",
@@ -904,8 +940,10 @@
       "vaddr": "0x007bd9d4",
       "size": 38,
       "cpp_class": "MMgrMxfIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN14MMgrMxfIfoAcsr21GetContentExtentCountEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEPNS3_6ExtentEPm",
@@ -936,8 +974,10 @@
       "vaddr": "0x007beb30",
       "size": 144,
       "cpp_class": "MMgrMxfIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN14MMgrMxfIfoAcsr18GetContentPropertyEPN11pub_EntryId7EntryIdEN3MPR20ContentExtentGetTypeEmmP6dcf_IfPNS3_15ContentPropertyE",
@@ -1028,8 +1068,10 @@
       "vaddr": "0x007c1430",
       "size": 38,
       "cpp_class": "MMgrXavcIfoAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN15MMgrXavcIfoAcsr18SetInstanceManagerEP19MMgrInstanceManager",
@@ -1112,16 +1154,20 @@
       "vaddr": "0x007c7724",
       "size": 24,
       "cpp_class": "MMgrMbpAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11MMgrMbpAcsr17CnvPmFunctionTypeEN3MPR20PlanningMetaLoadTypeE",
       "vaddr": "0x007c773c",
       "size": 24,
       "cpp_class": "MMgrMbpAcsr",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN11MMgrMbpAcsr27GetPlanningMetaFileInfoListEPcmPN3MPR20PlanningMetaFileInfoEPbPm",
@@ -1176,8 +1222,10 @@
       "vaddr": "0x00873de8",
       "size": 38,
       "cpp_class": "MprCnv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN5MsmIf17SetDvdIfoTvSystemEN3MPR8TvSystemE",
@@ -1486,8 +1534,8 @@
   "functions": {
     "total": 170,
     "unmapped": 0,
-    "located": 146,
-    "decompiled": 0,
+    "located": 122,
+    "decompiled": 24,
     "spec_ready": 24,
     "sample_entries": [
       {

@@ -50,24 +50,30 @@
       "vaddr": "0x0011f928",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "InfraMediaConfig_Suspend",
       "vaddr": "0x0011f958",
       "size": 28,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "InfraMediaConfig_Resume",
       "vaddr": "0x0011f974",
       "size": 28,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "InfraAdjMedia_Init",
@@ -82,8 +88,10 @@
       "vaddr": "0x0014f648",
       "size": 40,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "CameraBackground_act",
@@ -122,16 +130,20 @@
       "vaddr": "0x0038e624",
       "size": 24,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "getModelConfig",
       "vaddr": "0x0038e63c",
       "size": 16,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "initializeModelTree",
@@ -146,16 +158,20 @@
       "vaddr": "0x0039ccb4",
       "size": 24,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "getModelTree",
       "vaddr": "0x0039cccc",
       "size": 16,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "Model3dPbToInstance",
@@ -210,8 +226,10 @@
       "vaddr": "0x003ca8b8",
       "size": 12,
       "cpp_class": "CameraProfileServiceIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN22CameraProfileServiceIf12get_listInfoEhPNS_8ListInfoE",
@@ -226,16 +244,20 @@
       "vaddr": "0x003ca978",
       "size": 12,
       "cpp_class": "CameraProfileServiceIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN22CameraProfileServiceIf18read_data_byFileIdEhPNS_17CameraProfileData17FormatInformationEPvj",
       "vaddr": "0x003ca984",
       "size": 12,
       "cpp_class": "CameraProfileServiceIf",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN7LkmBase19requestModelExecuteEPKcmP9ParamList",
@@ -274,8 +296,10 @@
       "vaddr": "0x003f2c74",
       "size": 56,
       "cpp_class": "LkmBeepIF",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ModelBigImagePbToInstance",
@@ -1326,8 +1350,10 @@
       "vaddr": "0x008692ec",
       "size": 56,
       "cpp_class": "InfraLanc",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "InfraMediaPwrMgr_init",
@@ -1390,8 +1416,10 @@
       "vaddr": "0x009c7a44",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ObjMedia_Create",
@@ -1414,16 +1442,20 @@
       "vaddr": "0x009c7a88",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ObjMedia_UnregisterCommand",
       "vaddr": "0x009c7a94",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ObjCamera_Create",
@@ -1446,40 +1478,50 @@
       "vaddr": "0x00d64fa0",
       "size": 432,
       "cpp_class": "MprCnv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN6MprCnv13Exchg_CamInfoEPN9DefStruct7CamInfoEPN3MPR7CamInfoE",
       "vaddr": "0x00d65150",
       "size": 330,
       "cpp_class": "MprCnv",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN18MediaConfigWrapper16GetRsrcInhOffsetEjPj",
       "vaddr": "0x00d65dc0",
       "size": 220,
       "cpp_class": "MediaConfigWrapper",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN18MediaConfigWrapper13GetRsrcAcsrIdENS_8RsrcTypeEjPN7DefRsrc8AcsrId_tE",
       "vaddr": "0x00d65e9c",
       "size": 160,
       "cpp_class": "MediaConfigWrapper",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN18MediaConfigWrapper12GetMediaInfoEjPNS_15MediaConfigInfoE",
       "vaddr": "0x00d65f58",
       "size": 328,
       "cpp_class": "MediaConfigWrapper",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN18MediaConfigWrapper13GetDeviceTypeEj",
@@ -1701,8 +1743,8 @@
   "functions": {
     "total": 188,
     "unmapped": 0,
-    "located": 184,
-    "decompiled": 0,
+    "located": 163,
+    "decompiled": 21,
     "spec_ready": 4,
     "sample_entries": [
       {

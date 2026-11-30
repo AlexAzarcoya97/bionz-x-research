@@ -45,16 +45,20 @@
       "vaddr": "0x00261152",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ObjSpeaker_UnregisterCommand",
       "vaddr": "0x0026115e",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ObjSystemSound_Create",
@@ -109,16 +113,20 @@
       "vaddr": "0x00d87cf0",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ObjAudioProcessor_UnregisterCommand",
       "vaddr": "0x00d87cfc",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     }
   ],
   "imports": [
@@ -242,8 +250,8 @@
   "functions": {
     "total": 14,
     "unmapped": 0,
-    "located": 14,
-    "decompiled": 0,
+    "located": 10,
+    "decompiled": 4,
     "spec_ready": 0,
     "sample_entries": [
       {
