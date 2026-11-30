@@ -162,8 +162,6 @@ records = [
   "E1852",
   "E1851",
   "E1855",
-  "E1857",
-  "E1856",
   "E1860",
   "E1859",
   "E1858",
@@ -265,6 +263,12 @@ records = [
   "E3005",
   "E3104",
   "E3105",
+  "E3106",
+  "E3107",
+  "E3108",
+  "E3109",
+  "E3110",
+  "E3111",
   "E3008",
   "E3006:vef-abt",
   "E3006:vef-consumers",
@@ -281,7 +285,6 @@ records = [
   "E1916",
   "E1917",
   "E1918",
-  "E1905",
   "E1919",
   "E1963",
   "E1964",
@@ -386,6 +389,7 @@ records = [
   "E4022",
   "E4023",
   "E4024",
+  "E4025",
   "E1939",
   "E1940",
   "E1941",
@@ -832,7 +836,6 @@ records = [
   "E2376",
   "E1974",
   "E2865",
-  "E3101",
   "E3010",
   "E3102",
   "E3011",
@@ -841,11 +844,6 @@ records = [
   "E4011",
   "E3015",
   "E4012",
-  "E7036",
-  "E7037",
-  "E7038",
-  "E7039",
-  "E7040",
   "E6012",
   "E6013",
   "E6014",
@@ -856,6 +854,10 @@ records = [
   "E6019",
   "E6020",
   "E6021",
+  "E6022",
+  "E6023",
+  "E6024",
+  "E6025",
   "E0804",
   "E0802",
   "E4020",
@@ -6285,6 +6287,34 @@ text = "6-binary LinkedHarnessV4 + LinkedHarnessV7 execution (av-cam.bin 90d515c
 evidence = ["E3105", "E3104", "E3103", "E3101"]
 
 [[claim]]
+id = "C6022"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV13 executes genuine std::locale::_S_initialize_once (0x63aa2cec -> [0x643a8da4] = 0x643a908c with 14 RTTI facets), tracks page-level dirty writes across av-cam.bin .data/.bss (0x63dd6000..0x64a00000) and .ko/low-RAM (0x00100000..0x0093ffff), wires task_struct->stack (+0x08 -> 0x0021e000) for osal_valloc_msg_wait (0x001037b8), separates fast UcError faults from step-cap timeouts with osal_lock (0x00100240) spin short-circuiting, and adds 8-KiB zero_structs, 4x 8-KiB Itanium RTTI vtables (BX/RET0/RET1/NEG1 0x6367439f), and 3-level ops tables (0x14000..0x44000 & lvl1..lvl2), closing 13 uncredited UNMAPPED Shard 9R functions (6 SPEC_READY + 7 DECOMPILED; unmapped: 1,465 -> 1,452) and upgrading 156 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s4-band-functions-4.jsonl (decompiled: 15,360 -> 15,211, spec_ready: 39,816 -> 39,978, 6,421 SPEC_READY instructions, stub_hits == [])."
+evidence = ["E6022", "E6021", "E6018", "E7042"]
+
+[[claim]]
+id = "C6023"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV14 unblocks 149 split pre-prologue pointer-table and shrinkwrap-bl entry rows across their true [ent_va, nxt_va + nxt_sz) body extents and combines 6-deep live greedy concolic frontier edge-flipping, 128-arm TBB/TBH switch CFG decoding, vtable signature deduplication, and signed/IEEE-754 boundary seeding to upgrade 203 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-9.jsonl (decompiled: 15,211 -> 15,008, spec_ready: 39,978 -> 40,181, 5,997 SPEC_READY instructions, 397 conditional branches, stub_hits == [])."
+evidence = ["E6023", "E6022", "E7031", "E7042"]
+
+[[claim]]
+id = "C6024"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV15 combines uncapped 96-seed 6-deep greedy concolic chaining, C++ std::vector (begin, begin+stride, begin+0x100) / circular std::list / 1-node std::_Rb_tree container layouts, reverse-gradient field ordering, and 2-register simultaneous pairs to upgrade 40 cold-verified deep-branch DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-10.jsonl (decompiled: 15,008 -> 14,968, spec_ready: 40,181 -> 40,221, 3,769 SPEC_READY instructions, 276 conditional branches up to 20 branches at 0x63bb5d00 and 19 branches at 0x63b7f400, stub_hits == [])."
+evidence = ["E6024", "E6023", "E6019"]
+
+[[claim]]
+id = "C6025"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV16 separates osal_uipc.ko k_uipc_init (0x00300000) and k_osal_init (0x00400000) __get_free_pages arenas to restore live osal_valloc_msg_wait (0x63b1ce9c -> msg_va 0x004fffac), protects Sony's runtime fatal-assert byte at 0x643b66d7 (0x63b1c02c) from callee-read mutation, extracts 1-hop direct-callee constants, exercises 3-state liro.ko eventflags/semaphores, and resolves relocated .data descriptor function-pointer witnesses (0x645035ec, 0x6457744c..0x6457832c), upgrading 38 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-11.jsonl (decompiled: 14,968 -> 14,930, spec_ready: 40,221 -> 40,259, 2,358 SPEC_READY instructions up to 812 insns at 0x63baf62c, 110 conditional branches up to 11 branches at 0x63bbe522, stub_hits == [])."
+evidence = ["E6025", "E6024", "E6022", "E3001"]
+
+[[claim]]
 id = "C7945"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
@@ -6292,12 +6322,53 @@ text = "Order-independent (ascending and descending) 7-binary linked Unicorn rep
 evidence = ["E7045", "E7044", "E5013", "E2724"]
 
 [[claim]]
+id = "C3106"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Whole-image Thumb-2 PIC literal census across av-cam.bin (90d515cf..., out_band == 0 across 207 tag-string entries and 389 unique consumer functions strictly inside Slot 1's VA band 0x635c6000..0x63760000) and 6-binary LinkedHarnessV4 execution using unmodified relocated .data C++ vtables (0x644e6370, 0x644f06e8..0x644f28f0, 0x644f8748, 0x644f8a28; stub_hits == [], unhandled_ext_hits == []) promote all 7 PR-#931-disjoint pure Slot-1 VA-band Shard 9R tags (CANNOT_QUEUE_EVENT, INT_ERROR, RG, TCUB, TIMING120p, d, debug) from DECOMPILED to SPEC_READY (tags: 95.320856% -> 95.695187%, overall maturity 95.19829090% -> 95.25444064%)."
+evidence = ["E3106", "E3103", "E3013", "E3011", "E1846", "E2366"]
+
+[[claim]]
+id = "C3107"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary S1HarnessV13 execution (0x70000000 uncached MMIO aperture, std::locale::_S_initialize_once 0x63aa2cec, dirty-page .data/.bss rollback, stub_hits == []) and byte-exact Thumb LDR/VLDR [PC] literal-pool proof close all 161 strict zero-evidence-overlap UNMAPPED Shard 9R entries in Slot 1's VA band 0x635c6000..0x63760000 (150 literal-pool constants UNMAPPED -> LOCATED, 3 UNMAPPED -> SPEC_READY, and 8 UNMAPPED -> DECOMPILED in docs/avcam-map/s1-band-functions-1.jsonl) and upgrade 8 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s1-band-upgrades-1.jsonl (169 contracts, unmapped: 1,465 -> 1,304, located: 141 -> 291, spec_ready: 39,816 -> 39,827, overall maturity 95.25444064% -> 95.27936638%)."
+evidence = ["E3107", "E3106", "E7043", "E6021"]
+
+[[claim]]
+id = "C3108"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary S1HarnessV14 execution (5-deep cumulative greedy concolic frontier walk across own_reads + callee_reads, backup.ko CX62600_UC2.bin bank-count dual-state at 0x00680010 and 0x00680000..0x0088ffff payload lane probing, cached osal_uipc.ko 0x2000 static-semaphore ceiling, std::locale::_S_initialize_once 0x63aa2cec, dirty-page .data/.bss rollback, stub_hits == []) upgrades 225 cold-verified DECOMPILED Shard 9R functions across Slot 1's VA band 0x635c6000..0x63760000 (0x635c74e8..0x6375cd08, 10,281 / 10,281 local instructions covered 100% across 958 clean runs and 457 conditional-branch sites) to SPEC_READY in docs/avcam-map/s1-band-upgrades-2.jsonl (decompiled: 15,360 -> 15,135, spec_ready: 39,827 -> 40,052, overall maturity 95.27936638% -> 95.32580281%)."
+evidence = ["E3108", "E3107", "E7043", "E6021"]
+
+[[claim]]
+id = "C3109"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary S1HarnessV15 execution (Linux current_thread_info()->task stack linkage at 0x0021e00c -> 0x00220000 eliminating osal_uipc.ko 0x001037b8 signal_pending aborts, 1.5-MiB CamCore VT/DATA sub-object arenas at 0x20240000 / 0x20440000 covering +0x0847b0..+0x0998b8 offsets, C++ std::vector triple-span arena at 0x205a0000, 640-insn CFG window, and 2-register simultaneous pairs; stub_hits == []) upgrades 62 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635f30a4..0x63730bb8, 3,056 / 3,056 local instructions covered 100% across 162 clean runs and 52 conditional-branch sites including 274-insn 0x636330b4) to SPEC_READY in docs/avcam-map/s1-band-upgrades-3.jsonl (decompiled: 15,135 -> 15,073, spec_ready: 40,052 -> 40,114, overall maturity 95.32580281% -> 95.33859863%)."
+evidence = ["E3109", "E3108", "E3107", "E7043"]
+
+[[claim]]
+id = "C3110"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "10-binary S1HarnessV16 execution (linking vmlinux.bin 0x60108000 __ksymtab + dmac.ko + dma330.ko across the final 6 unlinked ORIL slots tmonitor_write/start/stop/dump + dmac_mem_transfer_async + dma330_mem_transfer_async, .ko spinlock dirty-page rollback eliminating osal_lock 0x00100214 cross-trial deadlocks, 1,024-slot 4-polarity vtables at 0x20600010..0x20606010 for +0x7d0/+0x7d8 VDF virtual calls, AAPCS stack argument pointer seeding, and 64-bit LDRD/VLDR64 lane splitting; stub_hits == []) upgrades 66 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635c852c..0x637560a0, 2,894 / 2,894 local instructions covered 100% across 253 clean runs and 111 conditional-branch sites including 473-insn 0x6365d304) to SPEC_READY in docs/avcam-map/s1-band-upgrades-4.jsonl (decompiled: 15,073 -> 15,007, spec_ready: 40,114 -> 40,180, overall maturity 95.33859863% -> 95.35221998%)."
+evidence = ["E3110", "E3109", "E3108", "E7043"]
+
+[[claim]]
+id = "C3111"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "10-binary S1HarnessV17 execution (separating osal_uipc.ko k_uipc_init 0x00300000 and k_osal_init 0x00400000 1-MiB __get_free_pages arenas so osal_valloc_msg_wait 0x63b1ce9c and osal_snd_sync_msg 0x635dd420 exercise both live vpool allocation and OOM -1023 across ORIL/ADF/SDF/VDF/VEF IPC senders, protecting Sony's fatal-assert config byte at 0x643b66d7, and resolving relocated .data function-pointer pre-prologue witnesses up to an 864-insn CFG window; stub_hits == []) upgrades 143 cold-verified DECOMPILED Shard 9R functions in Slot 1's VA band 0x635c6000..0x63760000 (0x635dd9b0..0x63756838, 6,550 / 6,550 local instructions covered 100% across 526 clean runs and 233 conditional-branch sites including 771-insn 0x636857a0) to SPEC_READY in docs/avcam-map/s1-band-upgrades-5.jsonl (decompiled: 15,007 -> 14,864, spec_ready: 40,180 -> 40,323, overall maturity 95.35221998% -> 95.38173291%)."
+evidence = ["E3111", "E3110", "E3109", "E3108"]
+
+[[claim]]
 id = "C4022"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c the S2A tag seq_panoramaParallelStitch is closed to the gate and state-machine level with no state change (stays DECOMPILED). Function 0x638cc738 (index row 3020 B, ending at 0x638cd304 and containing the last pool literal 0x638cd300), sole caller BL 0x638c96f0 in 0x638c9404, 68 call sites over 26 callees. Entry gate 0x638c916c runs only for param_1 in {1,2} and returns 0x520000|code silently; one do/while(1) at 0x638cc784 with back edge 0x638ccf9c and no iteration counter orders list ingest (0x63d3d1cc bounds check at 0x638cc7b2, then 0x638cb8a0 at 0x638cc7e4, status 0x410000 lines 0x144/0x14c), decode submit (0x63d3cc76/0x638ca730/0x638cc1e8 at 0x638cc856/0x638cc86e/0x638cc944, 0x420000 line 0x155), SRotate for param_3<2 (0x63d3cbea, 0x63d3d198, 0x638cabf4 via thunk 0x63d3c3a8, 0x480000 line 0x160) or Stitch for param_3>=2 (0x63d3cc62/0x63d3cbea/0x63d3c3fc/0x63d3c3e8, 0x4b0000 line 0x169, fixed code 0x20 at 0x638cd134), then wai_flg 0x635dcff0 (flag 0xe, mask 0x0e000000, timeout 20000) and clr_flg 0x635dcfd4 (0x4e0000, code 0x20, lines 0x177/0x184) and the bit 25/26/27 handlers (0x430000/0x440000 line 0x18f, 0x490000/0x4a0000 line 0x19a, 0x4c0000/0x4d0000/0x400000 line 0x1a4); on byte 0x644ac6e2 the function leaves through cmp_getBackStitchParam 0x63d3c8d6 (= b.w 0x63d3d116 -> 0x638c7a28, returns 6 for a null object) line 0x1b8 with the raw code, then 7 output fields at 0x638ccfb4..0x638ccff8 and the eleven ordered writes into arg7 at 0x638cd0da..0x638cd0fe before the [OK] log at 0x638cd144 line 0x1d3. Every other exit returns 0x63d3c97a(gate status, code) at 0x638cd112, which ORs the gate class only when the code lacks it (so 0x53xxxx from 0x63d3d198 and 0x20 from 0x638cac50 pass through); the three 0x638ccfae interrupt exits and gate 11 return without a second merge; gate 11 returns the raw code. The log sink 0x638ca678 formats with 0x63ace2fc into 0x81 bytes and posts a pool-0x008f013a record (header {u16 2,u16 3,level 1,len}, pool id stamped at record-4 by 0x638ca648, 8-byte descriptor at +0x10 via 0x638ca46c/0x635dd4a8 id 0x00910042, text at +0x18, submit 0x635dd470) - one level-1 post, the record shape E4017 established for 0x6394e4e4; its consumer is not decidable because 0x635dd534/0x635dd4a8/0x635dd470 dispatch through *(0x645c1798+0x6964)+0x14 slots +0x1f0/+0x1dc/+0x1d4 installed at run time. The second report at 0x638ccf6a: 0x638ccf64 is the shared sink of nine [StitchInterrupt] paths (lines 0x602/0x60b/0x61a/0x621/0x645/0x675/0x67d/0x68a/0x6a1) that log the merged status, and since that value is always nonzero the cbz r4 at 0x638ccf68 always falls through to the tag-level 0x63f20fd8 line 0x1a4 and returns it, so the same status is reported twice by two different formats. Callers that read r0/r1/r2 in a different shape make 0x63d3cc62/0x63d3cc76, 0x63d3c97a, 0x63d3c8d6 and 0x638c7a28 mid-row index entries, and gate 1 0x63d3d1cc is a 22-byte entry inside the 74-byte row 0x63d3d198. No SPEC_READY: the flag owner, the pool allocator and the sink consumer are runtime OS objects absent here, and 0x638cb8a0 (2376 B) was read at its head only."
 evidence = ["E4022", "E4013", "E4017"]
-
 
 [[claim]]
 id = "C4023"
