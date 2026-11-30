@@ -1433,7 +1433,8 @@
         "C10",
         "C17",
         "C5003",
-        "C5006"
+        "C5006",
+        "C5007"
       ],
       "inactive_claims": []
     },
@@ -1544,7 +1545,8 @@
         "C5004",
         "C5000",
         "C5001",
-        "C5002"
+        "C5002",
+        "C5007"
       ],
       "inactive_claims": []
     },
@@ -18268,6 +18270,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5007",
+        "file": "2078-avcam-astra-distortion-entry-and-selector.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C309",
@@ -23298,6 +23307,13 @@
         "id": "C5005",
         "file": "5005-avcam-s2c-seven-binary-adj-ccnr-cmp-fill-and-minna-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5007",
+        "file": "5005-avcam-s2c-seven-binary-adj-ccnr-cmp-fill-and-minna-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E5006": [
@@ -23306,6 +23322,15 @@
         "kind": "claim",
         "id": "C5006",
         "file": "5006-avcam-s2d-seven-binary-ratecontrol-rcvmpr-seg-and-sfryc-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5007": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5007",
+        "file": "5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -30321,6 +30346,9 @@
       "imaging-pipeline"
     ],
     "5006-avcam-s2d-seven-binary-ratecontrol-rcvmpr-seg-and-sfryc-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
