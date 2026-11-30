@@ -98,34 +98,39 @@ class OverlayMakeTests(_Fixture):
         with self.assertRaises(ValueError):
             ov.make_overlay(make_backup(magic_at=0x20))
 
-    def test_cli_make_writes_a_new_file_and_never_touches_the_stock(self) -> None:
-        stock_path = self.dir / "Backup.bin"
-        stock = make_backup()
-        stock_path.write_bytes(stock)
+    def test_measured_bases_are_the_stock_and_mapb_backups(self) -> None:
+        self.assertEqual(set(ov.BASE_BACKUPS), {ov.STOCK_SHA256, ov.MAPB_SHA256})
+        self.assertEqual(ov.MAPB_SHA256, "dd90714328fc9eccadf10567c4fefef4a472c1de1774d79e5121a4b287de123e")
+        self.assertEqual(ov.DEFAULT_OUT.name, "Backup-caminit-overlay-mapB.bin")
+
+    def test_cli_make_writes_a_new_file_and_never_touches_the_base(self) -> None:
+        base_path = self.dir / "Backup.bin"
+        base = make_backup()
+        base_path.write_bytes(base)
         out = self.dir / "out" / "Backup-overlay.bin"
-        before = sha(stock_path.read_bytes())
-        with mock.patch.object(ov, "STOCK_SHA256", sha(stock)), \
+        before = sha(base_path.read_bytes())
+        with mock.patch.dict(ov.BASE_BACKUPS, {sha(base): "test base"}), \
                 contextlib.redirect_stdout(io.StringIO()) as buf:
-            self.assertEqual(ov.main(["make", "--stock", str(stock_path), "--out", str(out)]), 0)
-            self.assertEqual(stock_path.read_bytes(), stock)
-            self.assertEqual(sha(stock_path.read_bytes()), before)
+            self.assertEqual(ov.main(["make", "--base", str(base_path), "--out", str(out)]), 0)
+            self.assertEqual(base_path.read_bytes(), base)
+            self.assertEqual(sha(base_path.read_bytes()), before)
             # second make refuses to overwrite the overlay
             with self.assertRaises(SystemExit):
-                ov.main(["make", "--stock", str(stock_path), "--out", str(out)])
-            # and refuses to write over the stock
+                ov.main(["make", "--base", str(base_path), "--out", str(out)])
+            # and refuses to write over the base
             with self.assertRaises(SystemExit):
-                ov.main(["make", "--stock", str(stock_path), "--out", str(stock_path)])
+                ov.main(["make", "--base", str(base_path), "--out", str(base_path)])
         printed = buf.getvalue()
-        self.assertIn(f"stock   sha256 {sha(stock)}", printed)
+        self.assertIn(f"base    sha256 {sha(base)}  test base", printed)
         self.assertIn(f"overlay sha256 {sha(out.read_bytes())}", printed)
         self.assertIn(f"changed offset 0x{PAYLOAD_OFF:x} length 8", printed)
-        self.assertEqual(out.read_bytes(), ov.make_overlay(stock)[0])
+        self.assertEqual(out.read_bytes(), ov.make_overlay(base)[0])
 
-    def test_cli_make_refuses_a_stock_with_an_unmeasured_hash(self) -> None:
-        stock_path = self.dir / "Backup.bin"
-        stock_path.write_bytes(make_backup())
+    def test_cli_make_refuses_a_base_with_an_unmeasured_hash(self) -> None:
+        base_path = self.dir / "Backup.bin"
+        base_path.write_bytes(make_backup())
         with self.assertRaises(SystemExit):
-            ov.main(["make", "--stock", str(stock_path), "--out", str(self.dir / "o.bin")])
+            ov.main(["make", "--base", str(base_path), "--out", str(self.dir / "o.bin")])
 
 
 class OverlayCheckTests(_Fixture):
