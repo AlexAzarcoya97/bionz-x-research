@@ -70,14 +70,19 @@ routines and `USER_TSK_INIT2`'s `tsk_init` calls `0x0010..0x0094`. The stock-Bac
 control leaves the registry/cfg zero. The frontier is now the same `pbl_adc`
 entry-0x94 wait (`0xBD8FB8`/`0x571AEC`), and the AP-CP link is still unconnected.
 
-## ILCE-6700 CP technical reports as numbered evidence (E9230-E9244)
+## ILCE-6700 CP technical reports as numbered evidence (E9230-E9297)
 
-The 15 CP technical reports are now numbered evidence records E9230-E9244 under
-[docs/evidence/](evidence/) (loader stage, resource/unit-config, backup generation,
-stream-link/ADC/PL330/AIF, wait map, DMAC, AP link, protocol and harness, loader exec).
-[E9244](evidence/9244-a6700-cp-loader-exec.md) is the loader-exec contract and the current
-latest record; the navigation index remains
-[docs/a6700-cp/README.md](a6700-cp/README.md). The numbered run receipts E9218-E9229 stay
+The CP technical reports are numbered evidence records E9230-E9297 under
+[docs/evidence/](evidence/): the loader stage, resource/unit-config, backup generation,
+stream-link/ADC/PL330/AIF, wait map, DMAC, AP link, protocol and harness, loader exec
+(E9230-E9244), then the AIF/CamCore/CamTdl/TdlAif/ZPD page chain, the CP link harness,
+the AP ADF status rows, the imaging PID sets, the display scanout tap and the PCIe L0
+decode, the VFX completion source, the RdcL0 group, the ADF rows ST5-ST7, the ASPM offset
+fix, the rm2 binding mechanism, the first CP bank-A publish, the DWC3 M0/M1 probe and the
+CAM_INIT NULL-store diagnosis (E9245-E9297). The newest registered record is
+[E9297](evidence/9297-a6700-caminit-fault.md). The navigation index remains
+[docs/a6700-cp/README.md](a6700-cp/README.md); the AP and CP addresses are converted with
+[docs/A6700_ADDRESS_MAP.md](A6700_ADDRESS_MAP.md). The numbered run receipts E9218-E9229 stay
 separate; this move does not change any claim or test result.
 
 ## ILCE-6700 CP pbl_adc wait and PL330 frontier (2026-11-30 / E9224)
@@ -456,5 +461,6 @@ The approved normal Mass Storage observer verifies ILCE-6400A but feature `0x23`
 returns `05/20/00` with no data. The camera remains a reference target with no
 qualified root debugger or physical dump access. Next: review a body-specific
 nonpersistent entry and payload/live-module/cleanup contracts, not the original
-installer. The current-host full suite is not green; no missing input or guard
-was weakened. REA 6.9.0 is connected for portable inspection; Ghidra is unconfigured.
+installer. The current-host full suite is green on HEAD `a478ed92` (PR #935):
+4399 tests, OK, skipped=500 (log `artifacts/a6700-boot/analysis/full-suite-pr935-head.log`);
+no missing input or guard was weakened. REA 6.9.0 is connected for portable inspection; Ghidra is unconfigured.
