@@ -106,6 +106,7 @@ records = [
   "E5012",
   "E5013",
   "E5014",
+  "E5015",
   "E5004",
   "E5000",
   "E5001",
@@ -3562,6 +3563,13 @@ evidence = ["E5013", "E5011", "E2713", "E2865", "E1979"]
 id = "C5014"
 entities = ["img.recording-paths"]
 status = "verified-offline"
-text = "Strict full-extent UNMAPPED sweep and 4-State OSAL + 8-KiB genuine-.text wide-ops concolic Unicorn verification in Slot-3 VA band 0x63900000..0x63aa0000 maps 105 zero-evidence-overlap push-prologue UNMAPPED S9R functions in s3-band-functions-1.jsonl (4 SPEC_READY + 101 DECOMPILED, 5,610 instructions) and promotes 67 disjoint DECOMPILED -> SPEC_READY upgrades in s3-band-upgrades-1.jsonl (2,417 instructions, 115 conditional branches, 242 clean runs, stub_hits == [])."
-evidence = ["E5014", "E5013", "E6012", "E6017", "E7042"]
+text = "Strict full-extent UNMAPPED sweep and 4-State OSAL + 8-KiB genuine-.text wide-ops concolic Unicorn verification in Slot-3 VA band 0x63900000..0x63aa0000 maps 105 zero-evidence-overlap push-prologue UNMAPPED S9R functions in s3-band-functions-1.jsonl (13 genuine Thumb-2 functions: 4 SPEC_READY + 9 DECOMPILED, plus 92 LDR Rt, [PC, #disp] literal-pool pseudo-entries reclassified to LOCATED in E5015) and promotes 67 disjoint DECOMPILED -> SPEC_READY upgrades in s3-band-upgrades-1.jsonl (2,417 instructions, 115 conditional branches, 242 clean runs, stub_hits == [])."
+evidence = ["E5014", "E5015", "E5013", "E6012", "E6017", "E7042"]
+
+[[claim]]
+id = "C5015"
+entities = ["img.recording-paths"]
+status = "verified-offline"
+text = "Extending LinkedHarnessV9 with Sony 12-byte TIFF/EXIF/MakerNote IFD directory streams (0x63d1f96e..0x63d1faa2 via EXIF_CTX 0x20940000 / EXIF_HOLDER 0x20938000), all-byte-nonzero .bss seeding (0x20341104 and 0x01010101), liro.ko thread_info->cpu (0x00120000), std::locale::_S_initialize_once (0x63aa2cec), dirty_rw .data/.bss page rollback, and VT_ITA_NEG1 (0x6367439f) cold-verifies 87 DECOMPILED -> SPEC_READY upgrades in s3-band-upgrades-2.jsonl (6,420 instructions, 336 conditional branches, 235 runs, stub_hits == []), closes 7 uncited UNMAPPED entries (0x63a92a70 SPEC_READY + 4 DECOMPILED in s3-band-functions-2.jsonl + 2 LOCATED), and byte-proves 94/94 LDR Rt, [PC, #disp] literal-pool words in [0x63900000, 0x63aa0000) as LOCATED."
+evidence = ["E5015", "E5014", "E6021", "E7043"]
 
