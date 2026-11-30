@@ -272,8 +272,8 @@
       {
         "tag": "CANNOT_QUEUE_EVENT",
         "strings": 10,
-        "state": "DECOMPILED",
-        "notes": "LOCATED 2026-11-28 (static disassembly). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. All 9 measured code references confirmed (9 distinct functions, 9 tagged strings): each resolves by the PIC idiom 'ldr rD,[pc,#k] (delta) ; add rD,pc' to the exact tagged-string VA. Representative sites: func 0x636777bc: ldr@0x636777f8+add pc@0x636777fc -> str 0x63eb1726 | func 0x636793c8: ldr@0x63679404+add pc@0x63679408 -> str 0x63eb1d5d | func 0x6367b4c8: ldr@0x6367b504+add pc@0x6367b508 -> str 0x63eb2186. Example string: \"[INPUT A_I ][CANNOT_QUEUE_EVENT][%s]: %s\". Attribution is to the referencing functions and exact sites; the tag stays classified in 9R (cross-cutting trace/infra string, not reassigned to a single domain here). E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 27 string refs across 18 consumers [0x6363f25c, 0x6364344c, 0x63645ab0, 0x6364a1d8, 0x6364e22c, 0x63653df0, ... (18 consumers)], 16/18 replayed cleanly, 655/729 local instructions).",
+        "state": "SPEC_READY",
+        "notes": "LOCATED 2026-11-28 (static disassembly). av-cam.bin sha256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e. All 9 measured code references confirmed (9 distinct functions, 9 tagged strings): each resolves by the PIC idiom 'ldr rD,[pc,#k] (delta) ; add rD,pc' to the exact tagged-string VA. Representative sites: func 0x636777bc: ldr@0x636777f8+add pc@0x636777fc -> str 0x63eb1726 | func 0x636793c8: ldr@0x63679404+add pc@0x63679408 -> str 0x63eb1d5d | func 0x6367b4c8: ldr@0x6367b504+add pc@0x6367b508 -> str 0x63eb2186. Example string: \"[INPUT A_I ][CANNOT_QUEUE_EVENT][%s]: %s\". Attribution is to the referencing functions and exact sites; the tag stays classified in 9R (cross-cutting trace/infra string, not reassigned to a single domain here). E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 27 string refs across 18 consumers [0x6363f25c, 0x6364344c, 0x63645ab0, 0x6364a1d8, 0x6364e22c, 0x63653df0, ... (18 consumers)], 16/18 replayed cleanly, 655/729 local instructions). E3106: promoted DECOMPILED -> SPEC_READY via whole-image Thumb-2 PIC census (10/10 strings referenced across 18/18 consumers inside Slot 1 VA band 0x635c6000..0x63760000) and 6-binary LinkedHarnessV4 execution across all 18/18 consumers using unmodified relocated .data C++ vtables (0x644e6370, 0x644f8748, 0x644f8a28; stub_hits == [], unhandled_ext_hits == []).",
         "auto": {
           "domain": "9R"
         }
@@ -777,7 +777,7 @@
         "tag": "Err",
         "strings": 5,
         "state": "UNMAPPED",
-        "notes": "Kept UNMAPPED: all 5 strings ('[seq_bigImageResizeEncode][Err] ...' / '[seq_bigImageEncode][Err] RetryEnc err: 0x%08x qva...', string VAs 0x63f09334, 0x63f09373, 0x63f093b4, 0x63f0949f, 0x63f09543) have zero string_ref rows in the index \u00e2\u20ac\u201d no PIC reference, no string_pointer table entry; unreferenced rodata. E1921",
+        "notes": "Kept UNMAPPED: all 5 strings ('[seq_bigImageResizeEncode][Err] ...' / '[seq_bigImageEncode][Err] RetryEnc err: 0x%08x qva...', string VAs 0x63f09334, 0x63f09373, 0x63f093b4, 0x63f0949f, 0x63f09543) have zero string_ref rows in the index â€” no PIC reference, no string_pointer table entry; unreferenced rodata. E1921",
         "auto": {
           "domain": "9R"
         }
@@ -930,7 +930,7 @@
         "tag": "IMLCMNSTATE",
         "strings": 8,
         "state": "SPEC_READY",
-        "notes": "E5011: 7-binary linked Unicorn replay (av-cam.bin 90d515cf + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, zero synthetic vtables, stub_hits == []) across all 4 Slot-3-band consumer function(s) (0x639bd6f4, 0x639bd858, 0x639bd964, 0x639be6a4; 8 indexed string(s)). av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of eight \"[IMLCMNSTATE]...\" strings from source file common/imola_common_state.cpp (0x63f42779). Located five. Function 0x639bd6f4 (356 bytes) contains four guarded allocation steps; each calls a helper with [r3] as r0 and tests r0 with CBNZ: nonzero branches to the log, zero falls through to MOVS/STRB that store 1 in a byte flag and branch past the log (each step is also skipped when its byte flag is already set, and the last two also need a second byte flag nonzero, LDRB 0x639bd796 and 0x639bd7e8): BL 0x639bb120 (CBNZ 0x639bd714) then \"[IMLCMNSTATE][WARN]create_vcd_sw_mem_pool fail\" 0x63f42797 (ADD 0x639bd73a, BL 0x639bd740); BL 0x639bb3e8 (CBNZ 0x639bd75e) then \"...create_getresult_mem_pool fail\" 0x63f427c6 (ADD 0x639bd784, BL 0x639bd78a); BL 0x639bb050 (CBNZ 0x639bd7b4) then \"...alloc_enc_bin_buf fail\" 0x63f427f8 (ADD 0x639bd7da, BL 0x639bd7e0); BL 0x639bb0b8 (CBNZ 0x639bd802) then \"...alloc_dec_bin_buf fail\" 0x63f42822 (ADD 0x639bd828, BL 0x639bd82e). All four BLs to the log helper 0x63d5ad58. Phase 0 string_ref lists only the getresult and alloc_dec strings for this function; the other two resolve at the cited ADDs. Function 0x639be6a4 (232 bytes) logs \"[IMLCMNSTATE]action_reset_command\" 0x63f42e6e (ADD 0x639be6c8, BL 0x639be6ce to 0x63d5ad58). Not established: what the helper callees allocate (pairing of callee to string is by adjacency in code); references to \"[IMLCMNSTATE][guard] alloc_mem_done\" 0x63f4284c, \"send load firmware encdec_mode:%d\" 0x63f428d6, \"adrs:0x%X size:0x%X path:%s\" 0x63f42905 (no Phase 0 string_ref, not searched further); callers; the subsystem meaning of IML/imola. av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 and Ghidra 12.1.4 BoundedThumbProcedures at base 0x635c6000. Imola common codec state-machine pool allocation, firmware load and reset actions in common/imola_common_state.cpp (0x63f42779), logged via 0x63d5ad58 (module 0x68). All eight indexed strings (0x63f42797..0x63f42e6e) are referenced in 0x639bd6f4..0x639be782 (Phase 0 missed five where stack stores separate LDR and ADD pc): (1) 0x639bd6f4 (356 B; callers b.w at 0x639bd898 and BL at 0x63d50ce6; Phase 0's mmio_ref entries 0xF942F393 and 0xFBF0F034 here are Thumb BL halfwords, not MMIO) allocates up to four pools/buffers on [r0+0xd96c] gated by one-shot flags +0xdb34..+0xdb37 and enable bytes +0xdb38/+0xdb39: 0x639bb120 (+0xdb34 == 0, warning 0x63f42797 \"[IMLCMNSTATE][WARN]create_vcd_sw_mem_pool fail\", LDR/ADD 0x639bd738/0x639bd73a, line 0x6E), 0x639bb3e8 (+0xdb35 == 0, 0x63f427c6 \"[IMLCMNSTATE][WARN]create_getresult_mem_pool fail\", 0x639bd782/0x639bd784, line 0x7C), 0x639bb050 (when +0xdb38 != 0 and +0xdb36 == 0, 0x63f427f8 \"[IMLCMNSTATE][WARN]alloc_enc_bin_buf fail\", 0x639bd7d8/0x639bd7da, line 0x8B), and 0x639bb0b8 (when +0xdb39 != 0 and +0xdb37 == 0, 0x63f42822 \"[IMLCMNSTATE][WARN]alloc_dec_bin_buf fail\", 0x639bd826/0x639bd828, line 0x9A); (2) 0x639bd858 (caller b.w at 0x63d4f9c6) logs 0x63f4284c (\"[IMLCMNSTATE][guard] alloc_mem_done\", 0x639bd87c/0x639bd87e, pool 0x639bd8a0), calls 0x63d50c38, and tail-branches to 0x639bd6f4; (3) 0x639bd95c (unindexed pre-push entry before 0x639bd964; caller b.w at 0x63d4f9ae) copies \"/usr/codec/vcd_firmware.bin\" (0x63f42942, 0x639bd982/0x639bd98c), logs 0x63f428d6 (\"[IMLCMNSTATE]send load firmware encdec_mode:%d\", 0x639bd9bc/0x639bd9c6, line 0x194) and 0x63f42905 (\"[IMLCMNSTATE]adrs:0x%X size:0x%X path:%s\", 0x639bd9e8/0x639bd9ee, line 0x195), and sends a 0x110-byte request to 0x639b224c (0x639bda5a) for mode 0 or 1; (4) 0x639be6a4 (232 B; caller b.w at 0x63d4f98a) logs 0x63f42e6e (\"[IMLCMNSTATE]action_reset_command\", 0x639be6c6/0x639be6c8, line 0xC4) and runs reset cleanup via 0x639b2b54, 0x639b2d40 and 0x639be5b0. Not established: the state-action table behind 0x63d4f98a..0x63d4f9c6 and the vcd_firmware.bin loader protocol inside 0x639b224c. IML (image-processing memory/codec layer) common-state allocation and reset. 3 refs in 2 fns: 0x63f427c6 ('create_getresult_mem_pool fail') at 0x639bd784 and 0x63f42822 ('alloc_dec_bin_buf fail') at 0x639bd828, both in 0x639bd6f4 (356 B) \u00e2\u20ac\u201d a guarded one-time initializer that calls create helpers 0x639bb120/0x639bb3e8/0x639bb050/0x639bb0b8 on an IML object (fields at +0xd8xx/+0xdaxx) and logs failures through 0x63d5ad58; caller 0x63d50cd8 at 0x63d50ce6. 0x63f42e6e ('action_reset_command') at 0x639be6c8 in 0x639be6a4 (232 B) \u00e2\u20ac\u201d IML reset action that walks a queue at object+0xd9f8 (0x63d5127e/0x63d50efa/0x63d5130e loop) and invokes per-entry vtable methods at +8. Unreferenced strings: 0x63f42797, 0x63f427f8, 0x63f4284c, 0x63f428d6, 0x63f42905. E1924 E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 11 string refs across 4 consumers [0x639bd6f4, 0x639bd858, 0x639bd964, 0x639be6a4], 3/4 replayed cleanly, 176/358 local instructions).",
+        "notes": "E5011: 7-binary linked Unicorn replay (av-cam.bin 90d515cf + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, zero synthetic vtables, stub_hits == []) across all 4 Slot-3-band consumer function(s) (0x639bd6f4, 0x639bd858, 0x639bd964, 0x639be6a4; 8 indexed string(s)). av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag of eight \"[IMLCMNSTATE]...\" strings from source file common/imola_common_state.cpp (0x63f42779). Located five. Function 0x639bd6f4 (356 bytes) contains four guarded allocation steps; each calls a helper with [r3] as r0 and tests r0 with CBNZ: nonzero branches to the log, zero falls through to MOVS/STRB that store 1 in a byte flag and branch past the log (each step is also skipped when its byte flag is already set, and the last two also need a second byte flag nonzero, LDRB 0x639bd796 and 0x639bd7e8): BL 0x639bb120 (CBNZ 0x639bd714) then \"[IMLCMNSTATE][WARN]create_vcd_sw_mem_pool fail\" 0x63f42797 (ADD 0x639bd73a, BL 0x639bd740); BL 0x639bb3e8 (CBNZ 0x639bd75e) then \"...create_getresult_mem_pool fail\" 0x63f427c6 (ADD 0x639bd784, BL 0x639bd78a); BL 0x639bb050 (CBNZ 0x639bd7b4) then \"...alloc_enc_bin_buf fail\" 0x63f427f8 (ADD 0x639bd7da, BL 0x639bd7e0); BL 0x639bb0b8 (CBNZ 0x639bd802) then \"...alloc_dec_bin_buf fail\" 0x63f42822 (ADD 0x639bd828, BL 0x639bd82e). All four BLs to the log helper 0x63d5ad58. Phase 0 string_ref lists only the getresult and alloc_dec strings for this function; the other two resolve at the cited ADDs. Function 0x639be6a4 (232 bytes) logs \"[IMLCMNSTATE]action_reset_command\" 0x63f42e6e (ADD 0x639be6c8, BL 0x639be6ce to 0x63d5ad58). Not established: what the helper callees allocate (pairing of callee to string is by adjacency in code); references to \"[IMLCMNSTATE][guard] alloc_mem_done\" 0x63f4284c, \"send load firmware encdec_mode:%d\" 0x63f428d6, \"adrs:0x%X size:0x%X path:%s\" 0x63f42905 (no Phase 0 string_ref, not searched further); callers; the subsystem meaning of IML/imola. av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone 5.0.7 and Ghidra 12.1.4 BoundedThumbProcedures at base 0x635c6000. Imola common codec state-machine pool allocation, firmware load and reset actions in common/imola_common_state.cpp (0x63f42779), logged via 0x63d5ad58 (module 0x68). All eight indexed strings (0x63f42797..0x63f42e6e) are referenced in 0x639bd6f4..0x639be782 (Phase 0 missed five where stack stores separate LDR and ADD pc): (1) 0x639bd6f4 (356 B; callers b.w at 0x639bd898 and BL at 0x63d50ce6; Phase 0's mmio_ref entries 0xF942F393 and 0xFBF0F034 here are Thumb BL halfwords, not MMIO) allocates up to four pools/buffers on [r0+0xd96c] gated by one-shot flags +0xdb34..+0xdb37 and enable bytes +0xdb38/+0xdb39: 0x639bb120 (+0xdb34 == 0, warning 0x63f42797 \"[IMLCMNSTATE][WARN]create_vcd_sw_mem_pool fail\", LDR/ADD 0x639bd738/0x639bd73a, line 0x6E), 0x639bb3e8 (+0xdb35 == 0, 0x63f427c6 \"[IMLCMNSTATE][WARN]create_getresult_mem_pool fail\", 0x639bd782/0x639bd784, line 0x7C), 0x639bb050 (when +0xdb38 != 0 and +0xdb36 == 0, 0x63f427f8 \"[IMLCMNSTATE][WARN]alloc_enc_bin_buf fail\", 0x639bd7d8/0x639bd7da, line 0x8B), and 0x639bb0b8 (when +0xdb39 != 0 and +0xdb37 == 0, 0x63f42822 \"[IMLCMNSTATE][WARN]alloc_dec_bin_buf fail\", 0x639bd826/0x639bd828, line 0x9A); (2) 0x639bd858 (caller b.w at 0x63d4f9c6) logs 0x63f4284c (\"[IMLCMNSTATE][guard] alloc_mem_done\", 0x639bd87c/0x639bd87e, pool 0x639bd8a0), calls 0x63d50c38, and tail-branches to 0x639bd6f4; (3) 0x639bd95c (unindexed pre-push entry before 0x639bd964; caller b.w at 0x63d4f9ae) copies \"/usr/codec/vcd_firmware.bin\" (0x63f42942, 0x639bd982/0x639bd98c), logs 0x63f428d6 (\"[IMLCMNSTATE]send load firmware encdec_mode:%d\", 0x639bd9bc/0x639bd9c6, line 0x194) and 0x63f42905 (\"[IMLCMNSTATE]adrs:0x%X size:0x%X path:%s\", 0x639bd9e8/0x639bd9ee, line 0x195), and sends a 0x110-byte request to 0x639b224c (0x639bda5a) for mode 0 or 1; (4) 0x639be6a4 (232 B; caller b.w at 0x63d4f98a) logs 0x63f42e6e (\"[IMLCMNSTATE]action_reset_command\", 0x639be6c6/0x639be6c8, line 0xC4) and runs reset cleanup via 0x639b2b54, 0x639b2d40 and 0x639be5b0. Not established: the state-action table behind 0x63d4f98a..0x63d4f9c6 and the vcd_firmware.bin loader protocol inside 0x639b224c. IML (image-processing memory/codec layer) common-state allocation and reset. 3 refs in 2 fns: 0x63f427c6 ('create_getresult_mem_pool fail') at 0x639bd784 and 0x63f42822 ('alloc_dec_bin_buf fail') at 0x639bd828, both in 0x639bd6f4 (356 B) â€” a guarded one-time initializer that calls create helpers 0x639bb120/0x639bb3e8/0x639bb050/0x639bb0b8 on an IML object (fields at +0xd8xx/+0xdaxx) and logs failures through 0x63d5ad58; caller 0x63d50cd8 at 0x63d50ce6. 0x63f42e6e ('action_reset_command') at 0x639be6c8 in 0x639be6a4 (232 B) â€” IML reset action that walks a queue at object+0xd9f8 (0x63d5127e/0x63d50efa/0x63d5130e loop) and invokes per-entry vtable methods at +8. Unreferenced strings: 0x63f42797, 0x63f427f8, 0x63f4284c, 0x63f428d6, 0x63f42905. E1924 E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 11 string refs across 4 consumers [0x639bd6f4, 0x639bd858, 0x639bd964, 0x639be6a4], 3/4 replayed cleanly, 176/358 local instructions).",
         "auto": {
           "domain": "9R"
         }
@@ -974,8 +974,8 @@
       {
         "tag": "INT_ERROR",
         "strings": 3,
-        "state": "DECOMPILED",
-        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); base 0x635c6000; capstone 5.0.7. E3013 promotes this tag LOCATED -> DECOMPILED from raw bytes (not SPEC_READY: firmware/ is absent, so no linked replay). A boundary-free even-halfword Thumb census over [0x635c6000,0x63de2000) pairs every LDR/LDR.W PC-relative literal load with the next same-register ADD/ADD.W rd,pc and resolves W+(ADD.addr+4) to the tag strings. Result: 653 verified sites (607 ldr, 46 ldr.w) over 283 functions, 0x635c7c70..0x636e4b70, sites 0x635c7caa..0x636e4bce. Per string: 0x63ede9ec '[SDF][INT_ERROR] ' = 651 sites; 0x63ee16dd '[SDF][INT_ERROR] [CCNR TimeOut] SetPblAifIibNum' = 1 site (0x636c77e4/0x636c77e6, pool 0x636c78e0=0x00819ef3, function 0x636c774c, b 0x636c78c0); 0x63ee1731 '[SDF][INT_ERROR] [CCNR TimeOut] twai_flg' = 1 site (0x636c78bc/0x636c78be, pool 0x636c7900=0x00819e6f, function 0x636c774c, bl 0x63c26e94). Branch after the ADD: 584 reach the variadic no-op sink 0x63c26e94 (582 bl + 2 b.w); 69 are an in-function B to a shared tail that reaches 0x63c26e94 one hop later; none leaves its function. Index string_ref has only 189 rows, all on 0x63ede9ec; 464 accepted sites are census-only, and the index has 0 rows for the two CCNR strings. Heaviest consumers 0x636c8c98 (21), 0x636d4c14 (20), 0x636cf748/0x636d4178 (18), 0x636cef34 (15). Corrects the earlier 90d515cf note (tag string 0x63ec7486, 189 sites, CCNR unreferenced, stub 0x63c154f4). 4 workers + 4 independent verifiers reproduced 653/653 sites with 0 invented/omitted/mismatch. E3013",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209 (ILCE-6400 2.00 updater); base 0x635c6000; capstone 5.0.7. E3013 promotes this tag LOCATED -> DECOMPILED from raw bytes (not SPEC_READY: firmware/ is absent, so no linked replay). A boundary-free even-halfword Thumb census over [0x635c6000,0x63de2000) pairs every LDR/LDR.W PC-relative literal load with the next same-register ADD/ADD.W rd,pc and resolves W+(ADD.addr+4) to the tag strings. Result: 653 verified sites (607 ldr, 46 ldr.w) over 283 functions, 0x635c7c70..0x636e4b70, sites 0x635c7caa..0x636e4bce. Per string: 0x63ede9ec '[SDF][INT_ERROR] ' = 651 sites; 0x63ee16dd '[SDF][INT_ERROR] [CCNR TimeOut] SetPblAifIibNum' = 1 site (0x636c77e4/0x636c77e6, pool 0x636c78e0=0x00819ef3, function 0x636c774c, b 0x636c78c0); 0x63ee1731 '[SDF][INT_ERROR] [CCNR TimeOut] twai_flg' = 1 site (0x636c78bc/0x636c78be, pool 0x636c7900=0x00819e6f, function 0x636c774c, bl 0x63c26e94). Branch after the ADD: 584 reach the variadic no-op sink 0x63c26e94 (582 bl + 2 b.w); 69 are an in-function B to a shared tail that reaches 0x63c26e94 one hop later; none leaves its function. Index string_ref has only 189 rows, all on 0x63ede9ec; 464 accepted sites are census-only, and the index has 0 rows for the two CCNR strings. Heaviest consumers 0x636c8c98 (21), 0x636d4c14 (20), 0x636cf748/0x636d4178 (18), 0x636cef34 (15). Corrects the earlier 90d515cf note (tag string 0x63ec7486, 189 sites, CCNR unreferenced, stub 0x63c154f4). 4 workers + 4 independent verifiers reproduced 653/653 sites with 0 invented/omitted/mismatch. E3013 E3106: promoted DECOMPILED -> SPEC_READY on ILCE-6400 v2.00 av-cam.bin (SHA-256 90d515cf...): whole-image Thumb-2 PIC census confirms 3/3 strings referenced across 283/283 consumer functions strictly inside 0x635c7c70..0x636e4b70 (100% subset of E3103's 323 verified SDF_CONSUMERS executed end-to-end on 6-binary LinkedHarnessV4 with stub_hits == [] and unhandled_ext_hits == []).",
         "auto": {
           "domain": "9R"
         }
@@ -1380,7 +1380,7 @@
         "tag": "PP_BlackGammaLevel",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd806e compares s8 [0x64407dfc] with s8 message+0x19. Marker 1 enables comparison, equality branches to 0x63bd807e, inequality passes r0=0x63f7f398 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd807e. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced s8 operands. 516 first-consumer stops with 80\u00e2\u20ac\u201c86 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd806e compares s8 [0x64407dfc] with s8 message+0x19. Marker 1 enables comparison, equality branches to 0x63bd807e, inequality passes r0=0x63f7f398 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd807e. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced s8 operands. 516 first-consumer stops with 80â€“86 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
         "auto": {
           "domain": "9R"
         }
@@ -1389,7 +1389,7 @@
         "tag": "PP_BlackGammaRange",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8056 compares u32 [0x64407df8] with u8 message+0x18. Marker 1 enables comparison, equality branches to 0x63bd8066, inequality passes r0=0x63f7f359 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8066. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced nonnegative byte-valued operands. 520 first-consumer stops with 80\u00e2\u20ac\u201c84 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8056 compares u32 [0x64407df8] with u8 message+0x18. Marker 1 enables comparison, equality branches to 0x63bd8066, inequality passes r0=0x63f7f359 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8066. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced nonnegative byte-valued operands. 520 first-consumer stops with 80â€“84 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
         "auto": {
           "domain": "9R"
         }
@@ -1398,7 +1398,7 @@
         "tag": "PP_BlackLevel",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8040 compares s8 [0x64407df4] with s8 message+0x17. Marker 1 enables comparison, equality branches to 0x63bd8050, inequality passes r0=0x63f7f31f and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8050. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced s8 operands. 528 first-consumer stops with 75\u00e2\u20ac\u201c81 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8040 compares s8 [0x64407df4] with s8 message+0x17. Marker 1 enables comparison, equality branches to 0x63bd8050, inequality passes r0=0x63f7f31f and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8050. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced s8 operands. 528 first-consumer stops with 75â€“81 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
         "auto": {
           "domain": "9R"
         }
@@ -1407,7 +1407,7 @@
         "tag": "PP_ColorDepthBlue",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7fb0 compares s8 [0x64407dee] with s8 message+0x11. Marker 1 enables comparison, equality branches to 0x63bd7fc0, inequality passes r0=0x63f7f1ab and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7fc0. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 520 verified renders, 79\u00e2\u20ac\u201c85 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7fb0 compares s8 [0x64407dee] with s8 message+0x11. Marker 1 enables comparison, equality branches to 0x63bd7fc0, inequality passes r0=0x63f7f1ab and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7fc0. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 520 verified renders, 79â€“85 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
         "auto": {
           "domain": "9R"
         }
@@ -1416,7 +1416,7 @@
         "tag": "PP_ColorDepthCyan",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7fc8 compares s8 [0x64407def] with s8 message+0x12. Marker 1 enables comparison, equality branches to 0x63bd7fd8, inequality passes r0=0x63f7f1e9 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7fd8. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 516 verified renders, 79\u00e2\u20ac\u201c85 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7fc8 compares s8 [0x64407def] with s8 message+0x12. Marker 1 enables comparison, equality branches to 0x63bd7fd8, inequality passes r0=0x63f7f1e9 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7fd8. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 516 verified renders, 79â€“85 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
         "auto": {
           "domain": "9R"
         }
@@ -1425,7 +1425,7 @@
         "tag": "PP_ColorDepthGreen",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7f98 compares s8 [0x64407ded] with s8 message+0x10. Marker 1 enables comparison, equality branches to 0x63bd7fa8, inequality passes r0=0x63f7f16c and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7fa8. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 528 verified renders, 80\u00e2\u20ac\u201c86 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7f98 compares s8 [0x64407ded] with s8 message+0x10. Marker 1 enables comparison, equality branches to 0x63bd7fa8, inequality passes r0=0x63f7f16c and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7fa8. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 528 verified renders, 80â€“86 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
         "auto": {
           "domain": "9R"
         }
@@ -1434,7 +1434,7 @@
         "tag": "PP_ColorDepthMagenta",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7fe0 compares s8 [0x64407df0] with s8 message+0x13. Marker 1 enables comparison, equality branches to 0x63bd7ff0, inequality passes r0=0x63f7f227 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7ff0. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 514 verified renders, 82\u00e2\u20ac\u201c88 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7fe0 compares s8 [0x64407df0] with s8 message+0x13. Marker 1 enables comparison, equality branches to 0x63bd7ff0, inequality passes r0=0x63f7f227 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7ff0. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 514 verified renders, 82â€“88 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
         "auto": {
           "domain": "9R"
         }
@@ -1443,7 +1443,7 @@
         "tag": "PP_ColorDepthRed",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7f80 compares s8 [0x64407dec] with s8 message+0xf. Marker 1 enables comparison, equality branches to 0x63bd7f90, inequality passes r0=0x63f7f12f and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7f90. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 544 verified renders, 78\u00e2\u20ac\u201c84 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7f80 compares s8 [0x64407dec] with s8 message+0xf. Marker 1 enables comparison, equality branches to 0x63bd7f90, inequality passes r0=0x63f7f12f and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7f90. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 544 verified renders, 78â€“84 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
         "auto": {
           "domain": "9R"
         }
@@ -1452,7 +1452,7 @@
         "tag": "PP_ColorDepthYellow",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7ff8 compares s8 [0x64407df1] with s8 message+0x14. Marker 1 enables comparison, equality branches to 0x63bd8008, inequality passes r0=0x63f7f268 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8008. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 513 verified renders, 81\u00e2\u20ac\u201c87 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7ff8 compares s8 [0x64407df1] with s8 message+0x14. Marker 1 enables comparison, equality branches to 0x63bd8008, inequality passes r0=0x63f7f268 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8008. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original picture-profile writer and signed s8/s8 checker through sole stock ASCII format and first consumer. 513 verified renders, 81â€“87 bytes before NUL. Later reports and delivery are outside the local contract. (E2013)",
         "auto": {
           "domain": "9R"
         }
@@ -1470,7 +1470,7 @@
         "tag": "PP_ColorMode",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7ed4 compares u32 [0x64407ddc] with u8 message+0x8. Marker 1 enables comparison, equality branches to 0x63bd7ee8, inequality passes r0=0x63f7ef8d and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7ee8. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced nonnegative byte-valued operands. 576 first-consumer stops with 74\u00e2\u20ac\u201c78 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7ed4 compares u32 [0x64407ddc] with u8 message+0x8. Marker 1 enables comparison, equality branches to 0x63bd7ee8, inequality passes r0=0x63f7ef8d and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7ee8. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced nonnegative byte-valued operands. 576 first-consumer stops with 74â€“78 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
         "auto": {
           "domain": "9R"
         }
@@ -1479,7 +1479,7 @@
         "tag": "PP_ColorModeLevel",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7eee compares u8 [0x64407de0] with u8 message+0x9. Marker 1 enables comparison, equality branches to 0x63bd7f02, inequality passes r0=0x63f7efc6 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7f02. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced nonnegative byte-valued operands. 544 first-consumer stops with 79\u00e2\u20ac\u201c83 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd7eee compares u8 [0x64407de0] with u8 message+0x9. Marker 1 enables comparison, equality branches to 0x63bd7f02, inequality passes r0=0x63f7efc6 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd7f02. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced nonnegative byte-valued operands. 544 first-consumer stops with 79â€“83 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
         "auto": {
           "domain": "9R"
         }
@@ -1497,7 +1497,7 @@
         "tag": "PP_GammaType",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8084 compares u8 [0x64407dfd] with u8 message+0x1a. Marker 1 enables comparison, equality branches to 0x63bd8094, inequality passes r0=0x63f7f3d7 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8094. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced nonnegative byte-valued operands. 514 first-consumer stops with 74\u00e2\u20ac\u201c78 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd8084 compares u8 [0x64407dfd] with u8 message+0x1a. Marker 1 enables comparison, equality branches to 0x63bd8094, inequality passes r0=0x63f7f3d7 and original r1/r2/r3 to the logger. Normal logger return resumes at 0x63bd8094. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced nonnegative byte-valued operands. 514 first-consumer stops with 74â€“78 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
         "auto": {
           "domain": "9R"
         }
@@ -1551,7 +1551,7 @@
         "tag": "PP_Mode",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x4066 CheckSetPictureProfile at 0x63bd82e4 compares u32 [0x64407dd8] with u8 message+0x35. Marker 1 enables comparison, equality branches to 0x63bd82f8, inequality passes r0=0x63f7fa2f and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced nonnegative byte-valued operands. 513 first-consumer stops with 69\u00e2\u20ac\u201c73 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
+        "notes": "0x4066 CheckSetPictureProfile at 0x63bd82e4 compares u32 [0x64407dd8] with u8 message+0x35. Marker 1 enables comparison, equality branches to 0x63bd82f8, inequality passes r0=0x63f7fa2f and original r1/r2/r3 to the logger. The mismatch tail-calls the logger. Local diagnostic comparison only. The probe stops before the original logger. (E0773) Original profile writer, checker and formatter specify the sole local diagnostic for setter-produced nonnegative byte-valued operands. 513 first-consumer stops with 69â€“73 ASCII bytes before NUL. Later reports and image effects remain open. (E2017)",
         "auto": {
           "domain": "9R"
         }
@@ -1847,8 +1847,8 @@
       {
         "tag": "RG",
         "strings": 39,
-        "state": "DECOMPILED",
-        "notes": "E1845 and this supplement verify eight distinct shared frame, second, minute and hour formats of 39. The plain formats take four consecutive zero-extended bytes through r6+0x0c or r4+0x18. The dash formats take bytes at SP+0x14..0x17. Remaining formats are outside this proof. E1846. E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 73 string refs across 20 consumers [0x636ed0e4, 0x636ed3a0, 0x636f41b4, 0x636f41cc, 0x636f41e4, 0x636f41fc, ... (20 consumers)], 14/20 replayed cleanly, 275/565 local instructions).",
+        "state": "SPEC_READY",
+        "notes": "E1845 and this supplement verify eight distinct shared frame, second, minute and hour formats of 39. The plain formats take four consecutive zero-extended bytes through r6+0x0c or r4+0x18. The dash formats take bytes at SP+0x14..0x17. Remaining formats are outside this proof. E1846. E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 73 string refs across 20 consumers [0x636ed0e4, 0x636ed3a0, 0x636f41b4, 0x636f41cc, 0x636f41e4, 0x636f41fc, ... (20 consumers)], 14/20 replayed cleanly, 275/565 local instructions). E3106: promoted DECOMPILED -> SPEC_READY via whole-image Thumb-2 PIC census (39/39 strings referenced across 20/20 consumers in 0x636ed0e4..0x636f4e20) and 6-binary LinkedHarnessV4 execution across all 20/20 consumers using unmodified .data vtables (0x644f0868, 0x644f0928, 0x644f2710, 0x644f2750, 0x644f2898, 0x644f28f0, 0x644e6370) and pre-prologue entries 0x636f194c / 0x636f19bc (stub_hits == [], unhandled_ext_hits == []).",
         "auto": {
           "domain": "9R"
         }
@@ -1857,7 +1857,7 @@
         "tag": "RGBMatrixSW",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x40f3 0x63bda2a6 compares u8 [0x644082a8] and u8 message+0x1a with marker one. Equality branches to 0x63bda2ba; mismatch reaches the original logger with format 0x63f821d8. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested u8 operands. 513 verified first-consumer buffers, 68\u00e2\u20ac\u201c72 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
+        "notes": "0x40f3 0x63bda2a6 compares u8 [0x644082a8] and u8 message+0x1a with marker one. Equality branches to 0x63bda2ba; mismatch reaches the original logger with format 0x63f821d8. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested u8 operands. 513 verified first-consumer buffers, 68â€“72 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
         "auto": {
           "domain": "9R"
         }
@@ -2333,8 +2333,8 @@
       {
         "tag": "TCUB",
         "strings": 74,
-        "state": "DECOMPILED",
-        "notes": "E1845 and this supplement verify eight distinct shared frame, second, minute and hour formats of 74. The plain formats take four consecutive zero-extended bytes through r6+0x0c or r4+0x18. The dash formats take bytes at SP+0x14..0x17. Remaining formats are outside this proof. E1846. E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 109 string refs across 40 consumers [0x636ec028, 0x636ec078, 0x636ed0e4, 0x636ed3a0, 0x636ed408, 0x636ed4a0, ... (40 consumers)], 25/40 replayed cleanly, 549/1032 local instructions).",
+        "state": "SPEC_READY",
+        "notes": "E1845 and this supplement verify eight distinct shared frame, second, minute and hour formats of 74. The plain formats take four consecutive zero-extended bytes through r6+0x0c or r4+0x18. The dash formats take bytes at SP+0x14..0x17. Remaining formats are outside this proof. E1846. E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 109 string refs across 40 consumers [0x636ec028, 0x636ec078, 0x636ed0e4, 0x636ed3a0, 0x636ed408, 0x636ed4a0, ... (40 consumers)], 25/40 replayed cleanly, 549/1032 local instructions). E3106: promoted DECOMPILED -> SPEC_READY via whole-image Thumb-2 PIC census (74/74 strings referenced across 42/42 consumers in 0x636ec028..0x636f4e20) and 6-binary LinkedHarnessV4 execution across all 42/42 consumers using unmodified .data vtables (0x644f06e8..0x644f28f0, 0x644e6370), pre-prologue entries 0x636f194c / 0x636f19bc, and self-referential leaf callback slots on 0x636ed4a0 / 0x636f4e20 (stub_hits == [], unhandled_ext_hits == []).",
         "auto": {
           "domain": "9R"
         }
@@ -2351,8 +2351,8 @@
       {
         "tag": "TIMING120p",
         "strings": 4,
-        "state": "DECOMPILED",
-        "notes": "Four of four indexed items. E1812 verifies the nominal label handoff and six raw frame-record operands, with factor 2 on the preceding zero-flag caller path. E2366 verifies stock diagnostic selection and bounded logger operands at 0x6369B908, 0x6369B9C2 and 0x6369BB00, including exact source, format, context accessor and selector word. Provider result is staged. Logger behavior and frame state remain open.",
+        "state": "SPEC_READY",
+        "notes": "Four of four indexed items. E1812 verifies the nominal label handoff and six raw frame-record operands, with factor 2 on the preceding zero-flag caller path. E2366 verifies stock diagnostic selection and bounded logger operands at 0x6369B908, 0x6369B9C2 and 0x6369BB00, including exact source, format, context accessor and selector word. Provider result is staged. Logger behavior and frame state remain open. E3106: promoted DECOMPILED -> SPEC_READY via whole-image Thumb-2 PIC census (4/4 strings referenced across 4/4 consumers [0x6369b702 at pre-prologue 0x6369b700, 0x6369b8ae, 0x6369b96e, 0x6369ba2e]) and 6-binary LinkedHarnessV4 execution across all 4/4 consumers including 0x63d5b396 4-way tbb type-dispatch ([r1 + 0x0c] <= 3) and 0x63d5a918/0x63d5a92c frame-rate scaling (stub_hits == [], unhandled_ext_hits == []).",
         "auto": {
           "domain": "9R"
         }
@@ -3008,8 +3008,8 @@
       {
         "tag": "d",
         "strings": 64,
-        "state": "DECOMPILED",
-        "notes": "d LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: raw Thumb decode of every indexed function finds 65 LDR+ADD(PC) sites over 59 of the 64 indexed [d] strings in 24 functions (the Phase-0 index records only 34 sites/32 strings; 31 sites are 2-mod-4 ADDs). Every site's pool word plus the same-register ADD rd,pc reproduces the string VA, and the following branch is BL 0x63d6c784 (variadic logger wrapper, tail-calls 0x639e2b60; r1=0x57, format in a stack slot). BGM input start_param dump 0x6364bb7c (6: startAdr/basePts32/basePts31_0/playbackModeFlags/codecType/decodeMode); set_pcm_buffer 0x636509d4 (5: pcmBuffAdr/pcmBuffSize/m_pcm_buff_offset/pcm_buff_start_address) and 0x6366a746 (5, same fields, 0x%08X); audio_start_param+pts 0x63650ca4 (4) and 0x6366a4c4 (2); SET_LPCM 0x636510fc (1); pause 0x6365134c (2) and 0x6366b52c (1); pcm_rptr 0x63651ab4 (1); release/MSG_AVC_DEC_AUDIO_RESUME_DECODE 0x63651b80 (3); BUFF_INFO 0x63654204 (1) and output_audio::add_audio_frame 0x6366a8de (1); a_latency triple 0x63658778 (3) and 0x6367b434 (3); AudioInfo 0x6365b894 (4); yc 0x6365c580 (2); decoder params 0x6365fde4 (7: pcmStartAdrOffset/basePts32/basePts31_0/playbackModeFlags/codecType/decodeMode/use_audio); stop 0x6366aa88 (1); set_video_pts_info 0x6366af90 (5); discard 0x6366be04 (3: discard:pre/lead_v_num/discard); release 0x6366c06c (1); [history] 0x6366c58c (1); get_front_picture_pts 0x636731ac (1); pts/yc_create_start_time 0x636741ac (2). Five BGM-discard strings (0x63ebe446, 0x63ebe47f, 0x63ebe490, 0x63ebe4c5, 0x63ebe504) have no static reference (0 aligned words, 0 text-scan targets) and remain documented, not counted. Four workers and four independent verifiers re-derived every site; E3011.",
+        "state": "SPEC_READY",
+        "notes": "d LOCATED -> DECOMPILED on av-cam.bin dd8f8d0c: raw Thumb decode of every indexed function finds 65 LDR+ADD(PC) sites over 59 of the 64 indexed [d] strings in 24 functions (the Phase-0 index records only 34 sites/32 strings; 31 sites are 2-mod-4 ADDs). Every site's pool word plus the same-register ADD rd,pc reproduces the string VA, and the following branch is BL 0x63d6c784 (variadic logger wrapper, tail-calls 0x639e2b60; r1=0x57, format in a stack slot). BGM input start_param dump 0x6364bb7c (6: startAdr/basePts32/basePts31_0/playbackModeFlags/codecType/decodeMode); set_pcm_buffer 0x636509d4 (5: pcmBuffAdr/pcmBuffSize/m_pcm_buff_offset/pcm_buff_start_address) and 0x6366a746 (5, same fields, 0x%08X); audio_start_param+pts 0x63650ca4 (4) and 0x6366a4c4 (2); SET_LPCM 0x636510fc (1); pause 0x6365134c (2) and 0x6366b52c (1); pcm_rptr 0x63651ab4 (1); release/MSG_AVC_DEC_AUDIO_RESUME_DECODE 0x63651b80 (3); BUFF_INFO 0x63654204 (1) and output_audio::add_audio_frame 0x6366a8de (1); a_latency triple 0x63658778 (3) and 0x6367b434 (3); AudioInfo 0x6365b894 (4); yc 0x6365c580 (2); decoder params 0x6365fde4 (7: pcmStartAdrOffset/basePts32/basePts31_0/playbackModeFlags/codecType/decodeMode/use_audio); stop 0x6366aa88 (1); set_video_pts_info 0x6366af90 (5); discard 0x6366be04 (3: discard:pre/lead_v_num/discard); release 0x6366c06c (1); [history] 0x6366c58c (1); get_front_picture_pts 0x636731ac (1); pts/yc_create_start_time 0x636741ac (2). Five BGM-discard strings (0x63ebe446, 0x63ebe47f, 0x63ebe490, 0x63ebe4c5, 0x63ebe504) have no static reference (0 aligned words, 0 text-scan targets) and remain documented, not counted. Four workers and four independent verifiers re-derived every site; E3011. E3106: promoted DECOMPILED -> SPEC_READY on ILCE-6400 v2.00 av-cam.bin (SHA-256 90d515cf...): whole-image Thumb-2 PIC census confirms 59/64 strings referenced across 24/24 consumers in 0x6363ce14..0x6366d510 (incl. 0x6365c228 15-entry 0x63666434 frame-rate lookup and 0x6366c6cc +0x4508 output descriptor) and proves 0 PIC or aligned/unaligned pointer references across the entire image for the 5 GC'd .rodata strings (0x63ea6ec1, 0x63ea6efa, 0x63ea6f0b, 0x63ea6f40, 0x63ea6f7f); all 24/24 consumers execute cleanly on 6-binary LinkedHarnessV4 (stub_hits == [], unhandled_ext_hits == []).",
         "auto": {
           "domain": "9R"
         }
@@ -3251,8 +3251,8 @@
       {
         "tag": "debug",
         "strings": 13,
-        "state": "DECOMPILED",
-        "notes": "Log/diagnostic convention (severity token in '[VDF][debug]' prefixes). 13 strings, 15 refs in 14 VDF display functions (12 [VDF] + 1 '[%s][debug] pcm_rp'). All 14 functions call logger stub 0x63c154f4. Verified PIC refs (ldr pc-lit + add rX,pc): '[VDF][debug] Entry2DIndex = 2D Index' 0x63ed95f5 at 0x63708868 in 0x63708830 and 0x637081b0 in 0x63708178; '[VDF][debug] Exit2DIndex = 2D OFF' 0x63ed95d3 at 0x63708168 in 0x63708130 (also 0x63708820, 0x63708320); '[VDF][debug] EntryEoIndex = EO Index' 0x63ed95ae at 0x63708120 in 0x637080e8 and 0x637087d8 in 0x637087a0. Index row (0x636fa300 in 0x636f9fe0) is a scanner mis-anchor ('ldr.w r3,[r3,#0xa2c]' vtable call, not a string load); 5 strings unreferenced. E1921 E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 37 string refs across 19 consumers [0x6365b978, 0x636f9fe0, 0x636fbe1c, 0x636fd00a, 0x63700e94, 0x63701c24, ... (19 consumers)], 1/19 replayed cleanly, 35/3062 local instructions).",
+        "state": "SPEC_READY",
+        "notes": "Log/diagnostic convention (severity token in '[VDF][debug]' prefixes). 13 strings, 15 refs in 14 VDF display functions (12 [VDF] + 1 '[%s][debug] pcm_rp'). All 14 functions call logger stub 0x63c154f4. Verified PIC refs (ldr pc-lit + add rX,pc): '[VDF][debug] Entry2DIndex = 2D Index' 0x63ed95f5 at 0x63708868 in 0x63708830 and 0x637081b0 in 0x63708178; '[VDF][debug] Exit2DIndex = 2D OFF' 0x63ed95d3 at 0x63708168 in 0x63708130 (also 0x63708820, 0x63708320); '[VDF][debug] EntryEoIndex = EO Index' 0x63ed95ae at 0x63708120 in 0x637080e8 and 0x637087d8 in 0x637087a0. Index row (0x636fa300 in 0x636f9fe0) is a scanner mis-anchor ('ldr.w r3,[r3,#0xa2c]' vtable call, not a string load); 5 strings unreferenced. E1921 E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 37 string refs across 19 consumers [0x6365b978, 0x636f9fe0, 0x636fbe1c, 0x636fd00a, 0x63700e94, 0x63701c24, ... (19 consumers)], 1/19 replayed cleanly, 35/3062 local instructions). E3106: promoted DECOMPILED -> SPEC_READY via whole-image Thumb-2 PIC census (13/13 strings referenced across 18/18 consumers: 0x6365b978 + 17 VDF display consumers verified in E3103 VDF_CONSUMERS) and 6-binary LinkedHarnessV4 execution across all 18/18 consumers (stub_hits == [], unhandled_ext_hits == []).",
         "auto": {
           "domain": "9R"
         }
@@ -4611,7 +4611,7 @@
         "tag": "ss_RGBMatrixBB",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x40f3 0x63bda290 compares s16 [0x644082a6] and s16 message+0x18 with marker one. Equality branches to 0x63bda2a0; mismatch reaches the original logger with format 0x63f8219d. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 77 verified first-consumer buffers, 73\u00e2\u20ac\u201c81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
+        "notes": "0x40f3 0x63bda290 compares s16 [0x644082a6] and s16 message+0x18 with marker one. Equality branches to 0x63bda2a0; mismatch reaches the original logger with format 0x63f8219d. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 77 verified first-consumer buffers, 73â€“81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
         "auto": {
           "domain": "9R"
         }
@@ -4620,7 +4620,7 @@
         "tag": "ss_RGBMatrixBG",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x40f3 0x63bda272 compares s16 [0x644082a4] and s16 message+0x16 with marker one. Equality branches to 0x63bda282; mismatch reaches the original logger with format 0x63f82162. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 79 verified first-consumer buffers, 73\u00e2\u20ac\u201c81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
+        "notes": "0x40f3 0x63bda272 compares s16 [0x644082a4] and s16 message+0x16 with marker one. Equality branches to 0x63bda282; mismatch reaches the original logger with format 0x63f82162. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 79 verified first-consumer buffers, 73â€“81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
         "auto": {
           "domain": "9R"
         }
@@ -4629,7 +4629,7 @@
         "tag": "ss_RGBMatrixBR",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x40f3 0x63bda254 compares s16 [0x644082a2] and s16 message+0x14 with marker one. Equality branches to 0x63bda264; mismatch reaches the original logger with format 0x63f82127. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 83 verified first-consumer buffers, 73\u00e2\u20ac\u201c81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
+        "notes": "0x40f3 0x63bda254 compares s16 [0x644082a2] and s16 message+0x14 with marker one. Equality branches to 0x63bda264; mismatch reaches the original logger with format 0x63f82127. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 83 verified first-consumer buffers, 73â€“81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
         "auto": {
           "domain": "9R"
         }
@@ -4638,7 +4638,7 @@
         "tag": "ss_RGBMatrixGB",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x40f3 0x63bda236 compares s16 [0x644082a0] and s16 message+0x12 with marker one. Equality branches to 0x63bda246; mismatch reaches the original logger with format 0x63f820ec. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 91 verified first-consumer buffers, 73\u00e2\u20ac\u201c81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
+        "notes": "0x40f3 0x63bda236 compares s16 [0x644082a0] and s16 message+0x12 with marker one. Equality branches to 0x63bda246; mismatch reaches the original logger with format 0x63f820ec. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 91 verified first-consumer buffers, 73â€“81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
         "auto": {
           "domain": "9R"
         }
@@ -4647,7 +4647,7 @@
         "tag": "ss_RGBMatrixGG",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x40f3 0x63bda218 compares s16 [0x6440829e] and s16 message+0x10 with marker one. Equality branches to 0x63bda228; mismatch reaches the original logger with format 0x63f820b1. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 107 verified first-consumer buffers, 72\u00e2\u20ac\u201c81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
+        "notes": "0x40f3 0x63bda218 compares s16 [0x6440829e] and s16 message+0x10 with marker one. Equality branches to 0x63bda228; mismatch reaches the original logger with format 0x63f820b1. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 107 verified first-consumer buffers, 72â€“81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
         "auto": {
           "domain": "9R"
         }
@@ -4656,7 +4656,7 @@
         "tag": "ss_RGBMatrixGR",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x40f3 0x63bda1fa compares s16 [0x6440829c] and s16 message+0x0e with marker one. Equality branches to 0x63bda20a; mismatch reaches the original logger with format 0x63f82076. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 139 verified first-consumer buffers, 72\u00e2\u20ac\u201c81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
+        "notes": "0x40f3 0x63bda1fa compares s16 [0x6440829c] and s16 message+0x0e with marker one. Equality branches to 0x63bda20a; mismatch reaches the original logger with format 0x63f82076. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 139 verified first-consumer buffers, 72â€“81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
         "auto": {
           "domain": "9R"
         }
@@ -4665,7 +4665,7 @@
         "tag": "ss_RGBMatrixRB",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x40f3 0x63bda1dc compares s16 [0x6440829a] and s16 message+0x0c with marker one. Equality branches to 0x63bda1ec; mismatch reaches the original logger with format 0x63f8203b. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 203 verified first-consumer buffers, 72\u00e2\u20ac\u201c81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
+        "notes": "0x40f3 0x63bda1dc compares s16 [0x6440829a] and s16 message+0x0c with marker one. Equality branches to 0x63bda1ec; mismatch reaches the original logger with format 0x63f8203b. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 203 verified first-consumer buffers, 72â€“81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
         "auto": {
           "domain": "9R"
         }
@@ -4674,7 +4674,7 @@
         "tag": "ss_RGBMatrixRG",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x40f3 0x63bda1be compares s16 [0x64408298] and s16 message+0x0a with marker one. Equality branches to 0x63bda1ce; mismatch reaches the original logger with format 0x63f82000. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 331 verified first-consumer buffers, 73\u00e2\u20ac\u201c81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
+        "notes": "0x40f3 0x63bda1be compares s16 [0x64408298] and s16 message+0x0a with marker one. Equality branches to 0x63bda1ce; mismatch reaches the original logger with format 0x63f82000. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 331 verified first-consumer buffers, 73â€“81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
         "auto": {
           "domain": "9R"
         }
@@ -4683,7 +4683,7 @@
         "tag": "ss_RGBMatrixRR",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "0x40f3 0x63bda1a0 compares s16 [0x64408296] and s16 message+0x08 with marker one. Equality branches to 0x63bda1b0; mismatch reaches the original logger with format 0x63f81fc5. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 587 verified first-consumer buffers, 73\u00e2\u20ac\u201c81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
+        "notes": "0x40f3 0x63bda1a0 compares s16 [0x64408296] and s16 message+0x08 with marker one. Equality branches to 0x63bda1b0; mismatch reaches the original logger with format 0x63f81fc5. The probe stops before executing the common logger. (E0780) Original RGB matrix writer and checker produce the sole fixed local diagnostic from saved and requested s16 operands. 587 verified first-consumer buffers, 73â€“81 ASCII bytes before NUL. Later reports and delivery remain open. (E2014)",
         "auto": {
           "domain": "9R"
         }
@@ -4809,7 +4809,7 @@
         "tag": "stl_aspect",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407cb0 with u8 at message+0x09 at 0x63bd76b0. Equality branches to 0x63bd76c0. With marker 1, mismatch reaches the original logger with format 0x63f7e649, and old/requested in r2/r3. (E0771) Native zero-extending writer prefix and full-word versus byte comparison through sole stock ASCII format and first consumer. 527 verified renders (69\u00e2\u20ac\u201c80 bytes before NUL). Later reports and capture behavior remain outside scope. (E2024)",
+        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407cb0 with u8 at message+0x09 at 0x63bd76b0. Equality branches to 0x63bd76c0. With marker 1, mismatch reaches the original logger with format 0x63f7e649, and old/requested in r2/r3. (E0771) Native zero-extending writer prefix and full-word versus byte comparison through sole stock ASCII format and first consumer. 527 verified renders (69â€“80 bytes before NUL). Later reports and capture behavior remain outside scope. (E2024)",
         "auto": {
           "domain": "9R"
         }
@@ -4827,7 +4827,7 @@
         "tag": "stl_jpg_quality",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407cb4 with u8 at message+0x0a at 0x63bd76c4. Equality branches to 0x63bd76d4. With marker 1, mismatch reaches the original logger with format 0x63f7e680, and old/requested in r2/r3. (E0771) Native zero-extending writer prefix and full-word versus byte comparison through sole stock ASCII format and first consumer. 523 verified renders (74\u00e2\u20ac\u201c85 bytes before NUL). Later reports and capture behavior remain outside scope. (E2024)",
+        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407cb4 with u8 at message+0x0a at 0x63bd76c4. Equality branches to 0x63bd76d4. With marker 1, mismatch reaches the original logger with format 0x63f7e680, and old/requested in r2/r3. (E0771) Native zero-extending writer prefix and full-word versus byte comparison through sole stock ASCII format and first consumer. 523 verified renders (74â€“85 bytes before NUL). Later reports and capture behavior remain outside scope. (E2024)",
         "auto": {
           "domain": "9R"
         }
@@ -4845,7 +4845,7 @@
         "tag": "stl_raw_format",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407cbc with u8 at message+0x0b at 0x63bd76ec. Equality branches to 0x63bd7700. With marker 1, mismatch reaches the original logger with format 0x63f7e6f6, and old/requested in r2/r3. (E0771) Native zero-extending writer prefix and full-word versus byte comparison through sole stock ASCII format and first consumer. 520 verified renders (73\u00e2\u20ac\u201c84 bytes before NUL). Later reports and capture behavior remain outside scope. (E2024)",
+        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407cbc with u8 at message+0x0b at 0x63bd76ec. Equality branches to 0x63bd7700. With marker 1, mismatch reaches the original logger with format 0x63f7e6f6, and old/requested in r2/r3. (E0771) Native zero-extending writer prefix and full-word versus byte comparison through sole stock ASCII format and first consumer. 520 verified renders (73â€“84 bytes before NUL). Later reports and capture behavior remain outside scope. (E2024)",
         "auto": {
           "domain": "9R"
         }
@@ -4854,7 +4854,7 @@
         "tag": "stl_size_type",
         "strings": 1,
         "state": "SPEC_READY",
-        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407ca4 with u8 at message+0x08 at 0x63bd76d8. Equality branches to 0x63bd76e8. With marker 1, mismatch reaches the original logger with format 0x63f7e6bc, and old/requested in r2/r3. (E0771) Native zero-extending writer prefix and full-word versus byte comparison through sole stock ASCII format and first consumer. 521 verified renders (72\u00e2\u20ac\u201c83 bytes before NUL). Later reports and capture behavior remain outside scope. (E2024)",
+        "notes": "CheckSetStillFormat (0x4036) compares u32 at 0x64407ca4 with u8 at message+0x08 at 0x63bd76d8. Equality branches to 0x63bd76e8. With marker 1, mismatch reaches the original logger with format 0x63f7e6bc, and old/requested in r2/r3. (E0771) Native zero-extending writer prefix and full-word versus byte comparison through sole stock ASCII format and first consumer. 521 verified renders (72â€“83 bytes before NUL). Later reports and capture behavior remain outside scope. (E2024)",
         "auto": {
           "domain": "9R"
         }
