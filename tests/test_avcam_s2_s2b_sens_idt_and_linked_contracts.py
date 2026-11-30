@@ -218,7 +218,7 @@ class SyntheticS2bSensIdtAndShardAccountingTests(unittest.TestCase):
         fn = shard["functions"]
         self.assertEqual(fn["total"], 167)
         self.assertEqual(fn["unmapped"] + fn["located"] + fn["decompiled"] + fn["spec_ready"], 167)
-        self.assertEqual((fn["unmapped"], fn["located"], fn["decompiled"], fn["spec_ready"]), (33, 1, 69, 64))
+        self.assertEqual((fn["unmapped"], fn["located"], fn["decompiled"], fn["spec_ready"]), (0, 0, 88, 79))
 
     def test_s2b_promoted_sets_are_strictly_disjoint(self) -> None:
         self.assertEqual(len(PRIOR_S2B_SPEC_READY), 48)
