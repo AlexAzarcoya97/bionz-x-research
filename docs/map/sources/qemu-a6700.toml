@@ -17,15 +17,18 @@ the standalone sony-a6700-cp scaffold that runs the stock CP firmware through th
 unit-config stream and past the INIT1 abort under a constructed loader input, its opt-in
 fail-closed PCIe DMAC model and AIF/AIC port pages, the decoded CamCore IIF/SGC register
 group, the AP-side icdt handle resolve and interchip-transfer contract, the decoded ADF
-0x016a panel/EVF query and its async completion family, and the stage-1 GPE
-draw-destination scanout tap design."""
-evidence_span = "E9201-E9202, E9205-E9297"
+0x016a panel/EVF query and its async completion family, the stage-1 GPE
+draw-destination scanout tap design, the ADF status rows ST5-ST7 and the
+0x909C015B/0x909A015A/0x92840747 service rows behind cp-adf-status-reply, the counted
+cp-rdcl0-groups family measured at 0xF3820158, and the CAM_INIT item 0x6C overlay with the
+item 0x7B consumer contract."""
+evidence_span = "E9201-E9202, E9205-E9304"
 reviewed = "2026-11-30"
-# deep_reviewed lists only records read IN FULL: E9205-E9244 (earlier rounds), E9259 and
-# E9290-E9297 (the final registration round). E9245-E9258 and E9260-E9289 were registered from
+# deep_reviewed lists only records read IN FULL: E9205-E9244 (earlier rounds), E9259,
+# E9290-E9304 (later registration rounds). E9245-E9258 and E9260-E9289 were registered from
 # their opening, result and correction passages only; an earlier revision of this comment
 # claimed full reads for E9245-E9260, which was an overstatement and is withdrawn here.
-deep_reviewed = ["E9205-E9244", "E9259", "E9290-E9297"]
+deep_reviewed = ["E9205-E9244", "E9259", "E9290-E9304"]
 records = [
   "E9201",
   "E9202",
@@ -46,6 +49,7 @@ records = [
   "E9229",
   "E9230-E9244",
   "E9245-E9297",
+  "E9298-E9304",
 ]
 
 [[entity]]
@@ -207,7 +211,7 @@ id = "qemu.a6700-cp-rdcl0"
 kind = "device"
 name = "CP CamCore RdcL0 groups (0xF3410000 CAM0, 0xF3510000 CAM1)"
 aliases = ["RdcL0", "0xF3410000", "0xF3510000", "0xF3410158", "0xF3820158", "cp-rdcl0-groups", "N6Camera7CamCore5RdcL0E"]
-summary = "The CamCore L0 image-data reduction groups named by the image's own class RdcL0 (vtable 0xD34104). Their 11-entry CAM0 sequence and the identical CAM1 sequence are measured in cp-run-251 (E9291). The proposed cp-rdcl0-groups=N maps two plain 4 KiB pages per group, B and B+0x2000, and never page 1 (the AIF port page). The label 'AIF control block' used earlier is retired."
+summary = "The CamCore L0 image-data reduction groups named by the image's own class RdcL0 (vtable 0xD34104). Their 11-entry CAM0 sequence and the identical CAM1 sequence are measured in cp-run-251 (E9291). cp-rdcl0-groups=N maps two plain 4 KiB pages per group, B and B+0x2000, and never page 1 (the AIF port page); with N=1 the measured stop moves to write 0xF3820158 at PC 0x0076C0EC, the E9291 section 9 prediction (E9299). The label 'AIF control block' used earlier is retired; the word meanings stay unknown."
 
 [[entity]]
 id = "qemu.a6700-dwc3"
@@ -220,8 +224,8 @@ summary = "Opt-in derived DWC3 device (E9296 M0). Default off. With dwc3-gadget=
 id = "qemu.a6700-cp-caminit"
 kind = "process"
 name = "CP CAM_INIT task (tid 0x9a)"
-aliases = ["CAM_INIT", "tid 0x9a", "FUN_0044C4D0", "0x0044C536", "0x00FA006C", "DFSR 0x807"]
-summary = "The CP task whose init (FUN_0044C4D0) stores through a NULL pointer when the BK4 resource 0x00FA006C resolves to the all-ones sentinel, which matches no window in the CD0960 table (E9297). The fault is a store (WnR set), not a load. The fix class is a config-blob input, and the NULL write is not a window or ordering problem."
+aliases = ["CAM_INIT", "tid 0x9a", "FUN_0044C4D0", "0x0044C536", "0x00FA006C", "DFSR 0x807", "0x00FA007B", "0x002F9550", "0x002F95A6", "idt_top_check_sa_version"]
+summary = "The CP task whose init (FUN_0044C4D0) stores through a NULL pointer when the BK4 resource 0x00FA006C resolves to the all-ones sentinel, which matches no window in the CD0960 table (E9297). The fault is a store (WnR set), not a load. The mapB overlay of that one item passes both gates in the model: the translated pointer 0x80000000 is stored and the word 0x400 lands in RAM (E9300). CAM_INIT then aborts on the next sentinel resource, 0x00FA007B, whose consumer idt_top_check_sa_version needs a u16 0x003D at the translated address; no overlay value is derivable and the fix class is a runtime-written CP DRAM block (E9301)."
 
 [[entity]]
 id = "qemu.a6700-cp-camcore"
@@ -241,8 +245,8 @@ summary = "icdt.ko resolves DMM handles through 0x9061003C type 0x2a (0x802a rep
 id = "qemu.a6700-adf"
 kind = "device"
 name = "ADF/sequence RPC family on CP queue 0x92840747"
-aliases = ["0x92840747", "0x016a", "0x0118", "0x1118", "cp-adf-async", "sequence_get_panelevf_device_info"]
-summary = "The appFw/ADF request family sent to the CP-bound queue 0x92840747: 0x016a is a data-returning panel/EVF device-info query whose reply the guest publishes as panel_size_x/y, evf_size_x/y and evf_aspect (answered by the opt-in cp-adf-016a-reply with documented [A] values), and 0x0118/0x0148/0x032b/0x014e have decoded sender and completion contracts (cp-adf-async rows AS1/AS2 proposed, not implemented)."
+aliases = ["0x92840747", "0x016a", "0x0118", "0x1118", "cp-adf-async", "sequence_get_panelevf_device_info", "0x909C015B", "0x909A015A", "cp-adf-svc909c", "cp-adf-svc909a", "cp-adf-svc9284", "cp-adf-st5"]
+summary = "The appFw/ADF request family sent to the CP-bound queue 0x92840747: 0x016a is a data-returning panel/EVF device-info query whose reply the guest publishes as panel_size_x/y, evf_size_x/y and evf_aspect (answered by the opt-in cp-adf-016a-reply with documented [A] values), and 0x0118/0x0148/0x032b/0x014e have decoded sender and completion contracts (cp-adf-async rows AS1/AS2 proposed, not implemented). The status rows ST5-ST7 (0x0429/0x0500/0x0147) and the 0x909C015B cmd 0x0101, 0x909A015A cmd 0x0109 and 0x92840747 cmd 0x0161 rows are answered behind their own opt-in flags (E9298, E9302-E9304)."
 
 [[entity]]
 id = "qemu.a6700-cp-link-transport"
@@ -1083,29 +1087,85 @@ status = "open"
 text = "E9297 proposes the fix class and its gates, and rejects two others. Preferred option A is an overlay Backup (new file, stock untouched) whose item 0x6C payload is a type-8 value inside a window, candidate [A] V = 0x5_00000000, which window 0 maps to 0x80000000; the record stays type 8 at off24 0x6D8D4. Option B (a space-4 window record for the neighbours) is not recommended first. Rejected: skipping or guarding the store (a weakened guard, AGENTS section 4) and reordering the AIF windows (not on the path). The second gate is unverified: after the window match FUN_005F278C walks the guest page tables and returns 0 if the walk fails or bit 2 is set, which would NULL-fault again; the MMU state at 0x80000000 is [U] until a runtime read. Q1, whether the retail unit's map-A item 0x6C is also -1, decides between a captured-backup gap and a real NULL fault, and it is [U]."
 evidence = ["E9297"]
 
+[[claim]]
+id = "C117"
+entities = ["qemu.a6700-adf"]
+status = "verified-offline"
+text = "E9298 implements the E9292 contract as three per-row opt-ins on top of cp-adf-status-reply: ST5 0x0429 (len 10, ACK only), ST6 0x0500 (len 10, ACK only) and ST7 0x0147 (len 0x2A8, LOW ACK then a 12-byte status-0 reply to src), each off by default and each refused at start-up unless the status flag is on. In run-st567-st567-on the head walks 22 -> 23 -> 24 -> 25 with the heartbeat exactly as predicted (acks 1/1/3/1/1/1/1 replies 6 trips 0), then stops at head 25 on 0x909C015B cmd 0x0101 (dst 0x909C015B len 12 src 0x81CF61CD) refused by the allow-list, NOT on the 0x912503D0 cmd-4 row E9292 predicted; that row arrives at idx 26, and slot order is a per-boot observation, not a contract. Zero UART error markers, no tripwire, one draw (the transparent clear). The stop is a CP-side ring refusal, not a guest PC. [O] for the receipts and logs; [A] for the ST7 status 0 and the bound-8 rows; flag-off identity rests on construction plus the regression boot, because flag-off boots are not byte-deterministic."
+evidence = ["E9298"]
+
+[[claim]]
+id = "C118"
+entities = ["qemu.a6700-cp-rdcl0", "qemu.a6700-cp-camcore"]
+status = "verified-offline"
+text = "E9299 implements the E9291 census as the counted property cp-rdcl0-groups=N (N 0..2): group i maps exactly two plain 4 KiB pages at B and B+0x2000, B = 0xF3410000 (CAM0) and 0xF3510000 (CAM1), and never B+0x1000 (that page belongs to cp-aif-window/cp-aif-window2). The default N = 0 leaves the stop at write 0xF3410158 = 1 (PC 0x0076CA86); with N = 1 and the E9281 section 12 flags the measured stop is write 0xF3820158 = 1 at PC 0x0076C0EC, exactly the E9291 section 9 prediction, so the prediction of C107 is now measured; N = 2 has byte-identical stderr because the CAM1 group is built after the F382 stop; N = 1 without cp-aif-window stops at read 0xF3411008 (PC 0x00B44894), so page B+0x1000 stays fail-closed. Nothing here gives the RdcL0 word meanings, and the snapshot binary carries an uncommitted AP-side edit owned by another agent (working-tree build caveat). [O] for the four receipts; the field semantics stay [U]."
+evidence = ["E9299"]
+
+[[claim]]
+id = "C119"
+entities = ["qemu.a6700-cp-caminit", "qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9300 runs the E9297 option-A overlay (mapB base plus item 0x00FA006C payload 00 00 00 00 05 00 00 00, eight changed bytes at 0x6D8D4, pinned SHA) and the 0x6C gate now passes BOTH gates for that item: the translated pointer 0x80000000 is stored at 0x0196F0E4 and the word 0x400 lands in RAM at 0x80000000 in two runs (03 and 05), against 0 and 0x0196F0E4 = 0 in the two controls. CAM_INIT still aborts, now as a NULL READ at 0x002F95A6 in resolver 0x002F9550 for the next sentinel resource 0x00FA007B, so the acceptance row 'no CAM_INIT abort' is not met. The stock base never reaches CAM_INIT (INIT1 abort at PC 0x00C0135E), so mapB is the base of every fix claim. No value for 0x7B is chosen: an invented resource would be fabrication. [O] for the receipts and dumps; [I] for the store attribution and the walk result; the walk internals and the retail 0x6C/0x7B values are [U]."
+evidence = ["E9300"]
+
+[[claim]]
+id = "C120"
+entities = ["qemu.a6700-cp-caminit"]
+status = "open"
+text = "E9301 decodes the 0x00FA007B consumer contract and refuses to derive an overlay value. Resolver 0x002F9550 (string idt_top_check_sa_version, failure format '[IDT]: IDT : Init NG : address = %llx') translates V through the 0xCD0960 window rows, passes the result through FUN_005F278C (walk returns 0 and output bit 2 clear), then executes ldr [P] and compares ldrh [P] with u16 0x003D; a miss NULLs P and faults at 0x002F95A6, a wrong halfword takes the caller's logged fail-closed '[IDT] ... Init NG' path. 565 addresses would pass the compare (562 image 0x3D halfwords plus 3 in loader_spi.bin), so no value is chosen; reusing the 0x6C target is ruled out because 0x80000000 holds 0x0400. The opt-in TCG store-trace (plugin tools/research/qemu_plugins/cp_store_trace.c, sha256 c4e744ee...) recorded 53 in-window hits of a 0x003D low halfword: 48 on the CAM_INIT stack and 5 non-stack candidates (0x006122A4 -> 0x036109D8, and 0x00C0012E/0x00C00130/0x00C00DB4/0x00C0016C -> 0x022D66E8/0x022B4D1C/0x022CF2C0/0x022B3AF4), which makes the fix class a runtime-written CP DRAM block reached through window row 1, not a BK4 static value. Persistence, which candidate is the IDT block and the second gate for them are [U]; the overlay candidate V = 0x8_022B3AF4 is [A] and was not run. [O] for the decode, pins and store-trace receipt; [I] for the fix class."
+evidence = ["E9301"]
+
+[[claim]]
+id = "C121"
+entities = ["qemu.a6700-cp-machine"]
+status = "verified-offline"
+text = "E9301 sections 11.11 and 11.13 record a Ghidra incident and its restore. A close_program with save:false (a cleanup of round-2 debris) discarded the shared /cp/cpapp-b.bin unsaved in-memory analysis (base 0x00108000, 48731 functions, not this agent's), leaving a raw import with 0 functions; the restore was set_image_base 0x00108000 plus full auto-analysis (about 8 min) to 48721 functions, then save_program (unsaved_changes false, change token 1796054278861:ebd8071b:9158389). Spot checks match the pins: FUN_0076CA60 with str.w r5,[r4,#0x158] at 0x0076CA86, the FUN_00773C9A vptr stores at +0x1F0/+0x218, vtable slot 0xD342CC = 0x0076C0A9 and FUN_00BCCEDA. The resolver span 0x002F946C is still undefined because the shared program decodes it as ARM, and the 10-13 function difference from the pre-loss count is unreconciled. The raw-byte facts of section 11.3 do not depend on the discarded state. E9301 also corrects E9297: FUN_00AC5F58 has two raw bl call sites (0x4AB24C, 0x4AB2D2), and klog frame 0x004AB2D7 is the return address of the second CAM_INIT call, not non-code. [O] for the Ghidra state, token and spot checks."
+evidence = ["E9301"]
+
+[[claim]]
+id = "C122"
+entities = ["qemu.a6700-adf"]
+status = "verified-offline"
+text = "E9302 answers 0x909C015B cmd 0x0101 behind the new opt-in cp-adf-svc909c. Sender FUN_035b7194 sends a 12-byte request (cmd 0x0101, len 0x0C, flag at raw[8] = (*x0 == 0), outlen 0x10) and the caller reads only u32 reply +0x08 (status, mapped by mapper D) and u8 +0x0C, which must echo the request flag. The reply is 16 bytes with status 0 at +0x08 and the echoed flag at +0x0C. In run-909c-svc-on the head walks 25 -> 26 and then stops at head 26 on 0x909A015A cmd 0x0109 (len 12, src 0x81CF61CD) refused as a cp-seq tripwire, not on the cmd-4 row (idx 27); the control run without the flag reproduces E9298's head-25 stop. [O] for the decode and the receipts; the status-0 and echo values are the guest's own success condition, not observed CP fields [A], and BOUND 8 is [A]; one control only."
+evidence = ["E9302"]
+
+[[claim]]
+id = "C123"
+entities = ["qemu.a6700-adf"]
+status = "verified-offline"
+text = "E9303 answers 0x909A015A cmd 0x0109 behind cp-adf-svc909a. Sender FUN_035b41a4 sends a 12-byte request (cmd 0x0109, len 0x0C, outlen 0x0C) and reads one word: u32 +0x08 mapped by mapper B FUN_035abd44, where status 0 and 1 both map to 0 and any other value is nonzero; no echo is compared. The row is ack plus a 12-byte status-0 reply. In run-909a-svc-on the head advances 26 -> 27, then two 0x9092083F 'upm cp-comm forward' rows are acked by the pre-existing generic path (27 -> 28 -> 29), and the head freezes at 29 on the unmodelled 0x92840747 cmd 0x0161 row (len 10, w0 0x0161200D); the cmd-4 row arrives at idx 30 behind it. The control without cp-adf-svc909a reproduces the E9302 head-26 stop. Both runs were ended by the 180 s blanket --timeout, not by an end condition, and were not rerun. [O] for the decode and receipts; the status-0 reply and BOUND 8 are [A]."
+evidence = ["E9303"]
+
+[[claim]]
+id = "C124"
+entities = ["qemu.a6700-adf"]
+status = "verified-offline"
+text = "E9304 answers 0x92840747 cmd 0x0161 behind cp-adf-svc9284. Sender FUN_035b1704 sends a 10-byte request (cmd 0x0161, len 0x0A, mode byte at +0x08 from a 5-entry jump table, outlen 0x0C) and reads one reply word u32 +0x08 mapped by mapper A FUN_035aada8 (0 -> 0); on result 0 the caller sequence_set_gamma_disp_assist (FUN_03557d94) calls a str wzr stub only, so no second CP request follows. The reply is 12 bytes with status 0 at +0x08. In run-9284-svc-on the head advances 29 -> 30, then blocks at head 30 on an unmodelled 0x90040193 row (len 16, src 0x80020002, pay16 05 00 3d 40 ...) that has no named tripwire; the cmd-4 row arrives at idx 31. The control stopped on the head-freeze watcher at head 29. The opt-in run did NOT stop on an end condition: it ended by SIGKILL (exit -9) at 276.6 s wall with virtual t 105 s and no established cause, before the 600 s runner ceiling; the head-30 state is stable from virtual t 30 s to 105 s (refused 1 -> 61) and that stability is the evidence used. [O] for the decode, receipt and stop state; the SIGKILL is an open question and BOUND 8 is [A]."
+evidence = ["E9304"]
+
 [[frontier]]
 id = "F23"
 title = "CP first-touch chain after 0xF34000A0: CamTdl, TdlAif, CAMTDL0/1/2 AIC ports, group-2 pages and the W1-W25 roadmap"
 state = "open"
 entities = ["qemu.a6700-cp-tdl", "qemu.a6700-cp-camcore", "qemu.a6700-cp-zpd", "qemu.a6700-cp-aif"]
 evidence = ["E9261", "E9262", "E9263", "E9264", "E9265", "E9266", "E9268", "E9269", "E9272", "E9277", "E9278", "E9279", "E9280", "E9281"]
-next = "Update (E9291): the stop 0xF3410158 belongs to the CAM0 RdcL0 group (0xF3410000, 11 entries, pages 0 and 2), not an AIF control block; the proposed cp-rdcl0-groups=N maps it, and with the E9281 flags the predicted next stop is write 0xF3820158 (C107). Measured so far: 0xF34000A0 (E9262, cp-camtdl-window E9263), 0xF3A2E804 (E9264, cp-tdlaif-window E9265), 0xF382E008 (E9266/E9268, cp-camtdl-ports E9269), 0xF3A2F804 and 0xF382F008 (E9277/E9281, cp-tdlaif-ports coupling C100), then the group-2 0xF40A0804 (E9279). Roadmap W1-W25 (E9280): one window per census, one page per stop, [A] contracts for W15-W25 until measured. Keep every page fail-closed until its census is recorded; the field meanings stay [U]."
+next = "Update (E9299): the cp-rdcl0-groups=N family is implemented and MEASURED: with N = 1 and the E9281 section 12 flags the stop moves to write 0xF3820158 = 1 at PC 0x0076C0EC, exactly the E9291 section 9 prediction (C118), and N = 0 keeps 0xF3410158 (PC 0x0076CA86). Next: the 0xF3820000 census (entries 12..26 of cp-run-251): the vtable of FUN_0076D188 (idx 3..6) and of FUN_0076C0B2, the source of 0xF382C014, whether 0xF3823000 is its own page, and the port page 0xF3822000; 0xF3820000 is not mapped yet. Earlier history: the stop 0xF3410158 belongs to the CAM0 RdcL0 group (0xF3410000, 11 entries, pages 0 and 2), not an AIF control block; the proposed cp-rdcl0-groups=N maps it, and with the E9281 flags the predicted next stop was write 0xF3820158 (C107). Measured so far: 0xF34000A0 (E9262, cp-camtdl-window E9263), 0xF3A2E804 (E9264, cp-tdlaif-window E9265), 0xF382E008 (E9266/E9268, cp-camtdl-ports E9269), 0xF3A2F804 and 0xF382F008 (E9277/E9281, cp-tdlaif-ports coupling C100), then the group-2 0xF40A0804 (E9279). Roadmap W1-W25 (E9280): one window per census, one page per stop, [A] contracts for W15-W25 until measured. Keep every page fail-closed until its census is recorded; the field meanings stay [U]."
 
 [[frontier]]
 id = "F24"
 title = "AP display head walk after 0x011a: ST4 answered, head frozen at the 0x0429 cp-seq row"
-state = "open"
+state = "done"
 entities = ["qemu.a6700-adf", "qemu.a6700-imaging"]
-evidence = ["E9287", "E9288"]
-next = "E9288 answers ST4 and the head walks 18 -> 22, then freezes at 0x92840747 cmd 0x0429 (len 10, src 0x81cf61cd, idx 22). Behind it: 0x0500 (idx 23, len 10) and 0x0147 (idx 24, len 680). Next: decode 0x0429 and its consumed words (a status-only wait row or a send-only ack, to be decided by the decode, not by the freeze), then the 0x0147 and 0x0500 senders, each with its own receipt. Do not ack an undecoded shape (H11)."
+evidence = ["E9287", "E9288", "E9298"]
+next = "Closed by E9298: ST5 0x0429, ST6 0x0500 and ST7 0x0147 are implemented behind their own opt-ins and the head walks 22 -> 25. The chain past that point is tracked in F12 (0x909C015B, 0x909A015A, 0x92840747 cmd 0x0161, now idx 30 on 0x90040193). The E9292 prediction that idx 25 would be the cmd-4 row did not hold: slot order is a per-boot observation."
 
 [[frontier]]
 id = "F25"
-title = "CP CAM_INIT NULL store (tid 0x9a): BK4 resource 0x00FA006C is the all-ones sentinel; config-blob fix class"
+title = "CP CAM_INIT NULL store (tid 0x9a): item 0x6C fixed through both gates by an overlay; the abort moved to item 0x00FA007B"
 state = "open"
 entities = ["qemu.a6700-cp-caminit", "qemu.a6700-cp-machine"]
-evidence = ["E9297"]
-next = "E9297 decodes the fault as a store of 0x400 to address 0 at 0x0044C536 (the NULL path of FUN_0044C4D0), caused by the sentinel 0xFFFFFFFF_FFFFFFFF in the module 0xFA item 0x6C of both backups. Next: (1) Q1, the retail unit's map-A item 0x6C value, which needs the unit's own BK4 dump (not available; internal flash is excluded by AGENTS section 2); (2) the overlay Backup with the type-8 payload 0x5_00000000 as a candidate [A] (a new file, stock untouched), then the static check and an overlay run that records the write to 0x80000000 at 0x0044C536; (3) the second gate (the FUN_005F278C page walk) recorded from the run. Do not skip or guard the store."
+evidence = ["E9297", "E9300", "E9301"]
+next = "Update (E9301): the 0x6C overlay (mapB base plus item 0x6C payload 0x5_00000000, pinned SHA) passes both gates for that item in the model: pointer 0x80000000 at 0x0196F0E4 and the word 0x400 at 0x80000000, reproduced in two runs (E9300). CAM_INIT now aborts at the next sentinel resource, 0x00FA007B, as a NULL read at 0x002F95A6 (E9300). The 0x7B consumer is idt_top_check_sa_version: it needs a readable translated P in a 0xCD0960 window row, the FUN_005F278C gate and u16 0x003D at P; 565 addresses would pass, so no value is chosen (E9301 C120). The store-trace names five candidate producers and makes the fix class a runtime-written CP DRAM block, not a BK4 constant. Next: (1) the retail unit's map-A values for 0x6C and 0x7B (needs the unit's own BK4 dump; internal flash is excluded by AGENTS section 2); (2) name the producer PCs (0x006122A4, 0x00C00xxx) or resolve the candidate with a persistence check and the second gate; (3) only then an overlay for 0x7B, with its own SHA and a separate go-ahead. Do not invent a value and do not skip or guard the store."
 
 [[frontier]]
 id = "F26"
@@ -1144,8 +1204,8 @@ id = "F12"
 title = "First content frame: the ring freezes at the ADF 0x016a reply after exactly one draw (the clear)"
 state = "open"
 entities = ["qemu.a6700-cp-link", "qemu.a6700-appfw", "qemu.a6700-gpe", "qemu.a6700-adf", "qemu.a6700-pciedma"]
-evidence = ["E9216", "E9248", "E9249", "E9250", "E9251", "E9252", "E9256"]
-next = "Current head (E9288): 0x92840747 cmd 0x0429 at idx 22 (ST5). ST5 0x0429 and ST6 0x0500 are send-only ACK-only, and ST7 0x0147 is a status-only wait with an ACK plus a 12-byte status-0 reply (E9292 contract C108, not implemented). With those three, the head expects to walk to 25, then the 0x912503D0 cmd-4 row, then eleven 0x92B4086F drop-ACKs; what follows is [U]. The boot has one draw, and no pixels are claimed. The 0x0428 WAIT row is reachable only when a caller gate is true (E9292 section 3.4). History: E9216 froze at idx 59 on the osdTrans 0x2001 reply-wait (0x9281074E). E9248 answers 0x2001 and the icdt 0x2a resolve (C67), the 0x2002 notify is acked, and the head froze at idx 1 on 0x92840747 cmd 0x016a. E9250 decoded that request; E9252 then implemented the opt-in cp-adf-016a-reply with documented [A] values (C72) and the head advanced to idx 5, 0x92840747 len 22 cmd 0x0118 (send-only vdf_set_panel_out, src 0x81CF6194, 61 trips by t=80 s). Nothing after it is answered: 0x013d (len 10), 0x0159 (len 10) and 0x014c (len 40) are queued behind it. E9251 supplies the completion contract for 0x0118 (one 0x1118 to the request src, C70). E9249/E9256 resolve the icdt transfer question: the extent is now [A] 0x200000 so the guest's own size check passes (D1), but the guest BUGs in the pciedma ASPM daemon at ~31.9 s before any queue-5 issue (F21), so cp-dmatx has no receipt yet and the ADF rows are behind that crash. Draw count stays 1. Next receipts: (1) model the pciedma ASPM/L0 link state (F21) and record the first queue-5 list, copy and done bit; (2) implement cp-adf-async AS1 and record the 0x0118 ack/completion (E9251 A1-A5); (3) decode 0x013d/0x0159/0x014c; (4) repeat the a6700_fbdump capture with a recorded draw count once content appears (F20). Do not ack an unmodelled request (H11, H14), do not fabricate a link-up state (H16), and treat the documented 0x016a values as [A] until a real CP capture exists."
+evidence = ["E9216", "E9248", "E9249", "E9250", "E9251", "E9252", "E9256", "E9298", "E9302", "E9303", "E9304"]
+next = "Update (E9304): the head is now idx 30 on an unmodelled 0x90040193 row (len 16, src 0x80020002, pay16 05 00 3d 40 ...), and the 0x912503D0 cmd-4 row is at idx 31; the chain walked 22 -> 25 with ST5/ST6/ST7 (E9298), 25 -> 26 with 0x909C015B cmd 0x0101 (E9302), 26 -> 29 with 0x909A015A cmd 0x0109 plus two generic 0x9092083F acks (E9303) and 29 -> 30 with 0x92840747 cmd 0x0161 (E9304). Next: decode 0x90040193 with the Ghidra-first method and give it its own receipt; the cmd-4 row is unreachable until that row is answered. Do not ack an undecoded shape. Run discipline: stop on a generic head-freeze, never on a blanket timeout (H21). History: current head (E9288) was 0x92840747 cmd 0x0429 at idx 22 (ST5), with the E9292 contract C108 not implemented at that time. ST5 0x0429 and ST6 0x0500 are send-only ACK-only, and ST7 0x0147 is a status-only wait with an ACK plus a 12-byte status-0 reply (E9292 contract C108, not implemented). With those three, the head expects to walk to 25, then the 0x912503D0 cmd-4 row, then eleven 0x92B4086F drop-ACKs; what follows is [U]. The boot has one draw, and no pixels are claimed. The 0x0428 WAIT row is reachable only when a caller gate is true (E9292 section 3.4). History: E9216 froze at idx 59 on the osdTrans 0x2001 reply-wait (0x9281074E). E9248 answers 0x2001 and the icdt 0x2a resolve (C67), the 0x2002 notify is acked, and the head froze at idx 1 on 0x92840747 cmd 0x016a. E9250 decoded that request; E9252 then implemented the opt-in cp-adf-016a-reply with documented [A] values (C72) and the head advanced to idx 5, 0x92840747 len 22 cmd 0x0118 (send-only vdf_set_panel_out, src 0x81CF6194, 61 trips by t=80 s). Nothing after it is answered: 0x013d (len 10), 0x0159 (len 10) and 0x014c (len 40) are queued behind it. E9251 supplies the completion contract for 0x0118 (one 0x1118 to the request src, C70). E9249/E9256 resolve the icdt transfer question: the extent is now [A] 0x200000 so the guest's own size check passes (D1), but the guest BUGs in the pciedma ASPM daemon at ~31.9 s before any queue-5 issue (F21), so cp-dmatx has no receipt yet and the ADF rows are behind that crash. Draw count stays 1. Next receipts: (1) model the pciedma ASPM/L0 link state (F21) and record the first queue-5 list, copy and done bit; (2) implement cp-adf-async AS1 and record the 0x0118 ack/completion (E9251 A1-A5); (3) decode 0x013d/0x0159/0x014c; (4) repeat the a6700_fbdump capture with a recorded draw count once content appears (F20). Do not ack an unmodelled request (H11, H14), do not fabricate a link-up state (H16), and treat the documented 0x016a values as [A] until a real CP capture exists."
 
 [[frontier]]
 id = "F13"
@@ -1439,3 +1499,24 @@ title = "A WRITE frame is a link publish, not an AP-side acceptance"
 effect = "E9295's ten WRITE frames show that bank-A copies reach the link after the bell. They do not show that the AP accepted the frames into its shadow, nor their order against the CAM_INIT fault, because the klog has no timestamps."
 rule = "Count the CP publish only as the link's WRITE frames. AP acceptance needs its own receipt, and the order needs an ordering stamp (E9295 section 8) before any claim that the send threads ran past the fault."
 evidence = ["E9295"]
+
+[[hazard]]
+id = "H21"
+title = "A blanket --timeout is not an end condition, and a head-freeze watcher that needs a tripwire misses silent blocks"
+effect = "The E9303 boots ran to the 180 s blanket watchdog kill although the head freeze was stable from virtual t = 30 s. The E9304 opt-in run ended by an unexplained SIGKILL (exit -9) at 276.6 s wall because the watcher's freeze condition requires a refusal line for the frozen head, and head 30 blocked on a row with no named tripwire; its head-30 state is stable but the stop is a mechanism caveat, not an end-condition stop."
+rule = "Never use a blanket --timeout as the end condition of a head-walk run. Stop on a generic head-freeze (head unchanged for N seconds, any row, with or without a tripwire) with a watchdog-silence fallback, record which stop fired with elapsed wall time and virtual t, and do not rerun without a code or input change. Report a kill whose cause is not established as such."
+evidence = ["E9302", "E9303", "E9304"]
+
+[[hazard]]
+id = "H22"
+title = "close_program with save:false discards a shared Ghidra program's unsaved analysis"
+effect = "E9301 section 11.11: closing /cp/cpapp-b.bin without saving discarded an unsaved in-memory analysis of 48731 functions that was not the agent's own; the reopened program was a raw import with 0 functions. The restore took set_image_base 0x00108000 plus about 8 min of full auto-analysis to reach 48721 functions, and only a save made it survive the next close."
+rule = "Before close_program or set_image_base on a shared program, read get_metadata and get_change_token and treat unsaved_changes: true as someone's analysis. Do create_function, rename and retype experiments in an isolated copy; a restore by set_image_base plus full analysis is a bulk action that needs a go-ahead, and it must end with save_program."
+evidence = ["E9301"]
+
+[[hazard]]
+id = "H23"
+title = "A value-filtered store-trace hit is not the IDT block"
+effect = "E9301 section 12 logs every store whose low halfword is 0x003D inside one time window. It does not show persistence, later overwrites, or which of the five non-stack candidates the 0x7B check would read, and the check itself faulted before any candidate was read."
+rule = "Use a store-trace hit only to name candidate producers and addresses. Do not select an overlay value from it without a persistence check at check time and the FUN_005F278C gate for that address, and label any chosen candidate as an assumption [A]."
+evidence = ["E9300", "E9301"]
