@@ -545,7 +545,7 @@ mod tests {
     #[test]
     fn every_shipped_preset_packs_with_real_stock() {
         let (entries, _) = load_library(&presets());
-        assert_eq!(entries.len(), 12);
+        assert_eq!(entries.len(), 13);
         for entry in &entries {
             let table = entry.table("a6400").expect("a6400 table");
             assert!(!table.has_synthetic_stock(), "{} still has synthetic stock", entry.name);
@@ -588,7 +588,7 @@ mod tests {
     fn bundled_presets_load_with_no_files_on_disk() {
         let (entries, errors) = load_bundled_library();
         assert!(errors.is_empty(), "{errors:?}");
-        assert_eq!(entries.len(), 12);
+        assert_eq!(entries.len(), 13);
         assert_eq!(entries.len(), bundled_presets::COUNT);
         assert!(entries.iter().all(|e| e.path.is_none() && e.recipe.is_some()));
         for entry in &entries {
@@ -598,10 +598,10 @@ mod tests {
                 assert!(entry.has_movie_table(target), "{} has no {target} Movie variant", entry.name);
             }
         }
-        // A missing folder is not an error: the portable executable still gets all twelve looks.
+        // A missing folder is not an error: the portable executable still gets all thirteen looks.
         let (merged, errors) = load_library_with_bundled(Some(Path::new("no-such-preset-folder")));
         assert!(errors.is_empty(), "{errors:?}");
-        assert_eq!(merged.len(), 12);
+        assert_eq!(merged.len(), 13);
     }
 
     #[test]
@@ -617,7 +617,7 @@ mod tests {
         }
         let (merged, errors) = load_library_with_bundled(Some(&dir));
         assert!(errors.is_empty(), "{errors:?}");
-        assert_eq!(merged.len(), 12, "three disk presets plus the nine other bundled ones");
+        assert_eq!(merged.len(), 13, "three disk presets plus the ten other bundled ones");
         assert_eq!(merged.iter().filter(|e| e.name == "Classic Chrome").count(), 1);
         assert!(merged.iter().filter(|e| e.name == "Classic Chrome").all(|e| e.path.is_some()), "the disk copy wins");
     }
@@ -706,13 +706,13 @@ mod tests {
         let (mut entries, _) = load_library(&presets());
         entries[0].look.spatial.push(("dcv_psf_table_movie_bayer.bin".into(), vec![0u8; 16]));
         let (looks, skipped) = live_candidates(&entries, "a6400");
-        assert_eq!(looks.len(), 11);
+        assert_eq!(looks.len(), 12);
         assert_eq!(looks[0].0, entries[1].name);
         assert!(skipped.iter().any(|s| s.contains(&entries[0].name) && s.contains("spatial")), "{skipped:?}");
         let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/look-lab-live-skip");
         let _ = std::fs::remove_dir_all(&dir);
         let (summary, detail) = export_live_mods_report(&dir, &entries, ModTargetSelection::A6100).unwrap();
-        assert!(summary.contains("11 look(s)"), "{summary}");
+        assert!(summary.contains("12 look(s)"), "{summary}");
         assert!(summary.contains("Skipped:"), "{summary}");
         assert!(detail.ends_with("FilmSimulations.mod"), "{detail}");
         // No look at all for a body that is not in the library is an error, not an empty mod.

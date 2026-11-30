@@ -894,7 +894,7 @@ mod tests {
                 count += 1;
             }
         }
-        assert_eq!(count, 24, "12 presets x 2 bodies");
+        assert_eq!(count, 26, "13 presets x 2 bodies");
     }
 
     #[test]
@@ -973,7 +973,7 @@ mod tests {
     fn live_picker_mod_carries_every_look_for_both_bodies() {
         for target in ["a6400", "a6100"] {
             let looks = shipped_looks(target);
-            assert_eq!(looks.len(), 12);
+            assert_eq!(looks.len(), 13);
             let blob = emit_live_smod_v2(target, &looks).unwrap();
             let layout = live_template_layout().unwrap();
             let (magic, version, flags, name, code_len, checksum, bss, on_off, off_off, hooks) = header(&blob);
@@ -995,8 +995,8 @@ mod tests {
             assert_eq!(live_u32(&blob, "color_b2_pa"), profile.color_b2_pa);
             assert_eq!(live_u32(&blob, "cc_tuning_pa"), profile.cc_tuning_pa);
             assert_eq!(live_u32(&blob, "refadr0_pa"), profile.refadr0_pa);
-            assert_eq!(live_u32(&blob, "n_presets"), 13);
-            assert_eq!(live_u32(&blob, "n_looks"), 12);
+            assert_eq!(live_u32(&blob, "n_presets"), 14);
+            assert_eq!(live_u32(&blob, "n_looks"), 13);
 
             let names = live_bytes(&blob, "names", 16 * (LIVE_MAX_LOOKS + 1));
             assert_eq!(&names[..16], b"Stock (Off)\0\0\0\0\0");

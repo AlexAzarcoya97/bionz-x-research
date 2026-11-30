@@ -60,6 +60,8 @@ pub struct Recipe {
     pub monochrome: bool,
     #[serde(default = "default_bw")]
     pub bw_weights: [f64; 3],
+    #[serde(default)]
+    pub sepia: bool,
 }
 
 fn one() -> f64 { 1.0 }
@@ -104,7 +106,16 @@ pub fn evaluate_recipe(rgb: &[f64], recipe: &Recipe) -> Vec<f64> {
             let mono = recipe.bw_weights[0] * toned[0] + recipe.bw_weights[1] * toned[1] + recipe.bw_weights[2] * toned[2];
             let dy = (recipe.sky_luma * w_sky + recipe.foliage_luma * w_foliage + recipe.red_luma * w_red) * (chroma / 0.10).clamp(0.0, 1.0);
             let y = (mono + dy).clamp(0.0, 1.0);
-            out.extend([y, y, y]);
+            if recipe.sepia {
+                let taper = (4.0 * y * (1.0 - y)).clamp(0.0, 1.0);
+                out.extend([
+                    (y + 0.075 * taper).clamp(0.0, 1.0),
+                    (y + 0.018 * taper).clamp(0.0, 1.0),
+                    (y - 0.090 * taper).clamp(0.0, 1.0),
+                ]);
+            } else {
+                out.extend([y, y, y]);
+            }
             continue;
         }
         let mat = look_matrix(recipe);
@@ -1113,7 +1124,7 @@ mod tests {
             .map(|i| u32::from_le_bytes([bytes[i * 4], bytes[i * 4 + 1], bytes[i * 4 + 2], bytes[i * 4 + 3]]))
             .collect();
         let knots = ec_knot_positions(&bionz_core::EC_RECORD31_EXPONENTS).unwrap();
-        let recipe = Recipe { name: "Gold 200".into(), shadow_toe: -0.06, mid_contrast: 1.10, crossover: 0.27, highlight_rolloff: 0.36, shoulder: 0.35, black_fade: 0.006, white_ceiling: 0.995, saturation: 1.08, warmth: 0.045, red_amber: 0.14, green_olive: 0.05, blue_cyan: 0.08, highlight_desat: 0.2, sky_luma: -0.07, sky_sat: -0.06, foliage_luma: 0.04, foliage_sat: 0.03, red_luma: 0.04, red_highlight_hue: 0.1, skin_protect: 0.88, shadow_warmth: 0.015, shadow_tint: 0.0, highlight_warmth: 0.038, highlight_tint: 0.0, monochrome: false, bw_weights: [0.3, 0.59, 0.11] };
+        let recipe = Recipe { name: "Gold 200".into(), shadow_toe: -0.06, mid_contrast: 1.10, crossover: 0.27, highlight_rolloff: 0.36, shoulder: 0.35, black_fade: 0.006, white_ceiling: 0.995, saturation: 1.08, warmth: 0.045, red_amber: 0.14, green_olive: 0.05, blue_cyan: 0.08, highlight_desat: 0.2, sky_luma: -0.07, sky_sat: -0.06, foliage_luma: 0.04, foliage_sat: 0.03, red_luma: 0.04, red_highlight_hue: 0.1, skin_protect: 0.88, shadow_warmth: 0.015, shadow_tint: 0.0, highlight_warmth: 0.038, highlight_tint: 0.0, monochrome: false, bw_weights: [0.3, 0.59, 0.11], sepia: false };
         let cube = recipe_cube(&recipe, 17);
         let sample_gamma = |gamma: &[u16], x: f64| -> f64 {
             let pos = x.clamp(0.0, 1.0) * 95.0;
@@ -1168,7 +1179,7 @@ mod tests {
     #[test]
     fn filmic_curve_is_c1_monotone_and_anchored() {
         let recipes = [
-            Recipe { name: "gold".into(), shadow_toe: -0.06, mid_contrast: 1.10, crossover: 0.27, highlight_rolloff: 0.36, shoulder: 0.35, black_fade: 0.006, white_ceiling: 0.995, saturation: 1.08, warmth: 0.045, red_amber: 0.14, green_olive: 0.05, blue_cyan: 0.08, highlight_desat: 0.2, sky_luma: -0.07, sky_sat: -0.06, foliage_luma: 0.04, foliage_sat: 0.03, red_luma: 0.04, red_highlight_hue: 0.1, skin_protect: 0.88, shadow_warmth: 0.015, shadow_tint: 0.0, highlight_warmth: 0.038, highlight_tint: 0.0, monochrome: false, bw_weights: [0.3, 0.59, 0.11] },
+            Recipe { name: "gold".into(), shadow_toe: -0.06, mid_contrast: 1.10, crossover: 0.27, highlight_rolloff: 0.36, shoulder: 0.35, black_fade: 0.006, white_ceiling: 0.995, saturation: 1.08, warmth: 0.045, red_amber: 0.14, green_olive: 0.05, blue_cyan: 0.08, highlight_desat: 0.2, sky_luma: -0.07, sky_sat: -0.06, foliage_luma: 0.04, foliage_sat: 0.03, red_luma: 0.04, red_highlight_hue: 0.1, skin_protect: 0.88, shadow_warmth: 0.015, shadow_tint: 0.0, highlight_warmth: 0.038, highlight_tint: 0.0, monochrome: false, bw_weights: [0.3, 0.59, 0.11], sepia: false },
             Recipe { name: "eterna".into(), shadow_toe: 0.12, mid_contrast: 0.85, crossover: 0.28, highlight_rolloff: 0.65, shoulder: 0.55, black_fade: 0.014, white_ceiling: 0.965, ..Recipe::default_for_test() },
             Recipe { name: "chrome".into(), shadow_toe: -0.15, mid_contrast: 1.18, crossover: 0.28, highlight_rolloff: 0.44, black_fade: 0.004, white_ceiling: 0.99, ..Recipe::default_for_test() },
         ];
@@ -1233,6 +1244,30 @@ mod tests {
         let luma_out = 0.2126 * out[0] + 0.7152 * out[1] + 0.0722 * out[2];
         assert!((luma_in - luma_out).abs() < 0.02, "midtone warmth must keep luma: {luma_in} vs {luma_out}");
     }
+
+    #[test]
+    fn sepia_recipe_outputs_warm_anchored_tone() {
+        let recipe = Recipe {
+            name: "Sepia".into(),
+            shadow_toe: -0.04,
+            mid_contrast: 1.04,
+            crossover: 0.28,
+            highlight_rolloff: 0.32,
+            shoulder: 0.30,
+            black_fade: 0.008,
+            white_ceiling: 0.990,
+            saturation: 0.0,
+            skin_protect: 0.0,
+            monochrome: true,
+            bw_weights: [0.30, 0.59, 0.11],
+            sepia: true,
+            ..Recipe::default_for_test()
+        };
+        let mid = evaluate_recipe(&[0.5, 0.5, 0.5], &recipe);
+        assert!(mid[0] > mid[2], "sepia midtone must be warmer (R > B): {mid:?}");
+        let black = evaluate_recipe(&[0.0, 0.0, 0.0], &recipe);
+        assert!(black[0] <= 0.02 && black[2] <= 0.02, "sepia black anchor: {black:?}");
+    }
 }
 
 #[cfg(test)]
@@ -1243,7 +1278,7 @@ impl Recipe {
             black_fade: 0.0, white_ceiling: 1.0, saturation: 1.0, warmth: 0.0, red_amber: 0.0, green_olive: 0.0,
             blue_cyan: 0.0, highlight_desat: 0.0, sky_luma: 0.0, sky_sat: 0.0, foliage_luma: 0.0, foliage_sat: 0.0,
             red_luma: 0.0, red_highlight_hue: 0.0, skin_protect: 0.65, shadow_warmth: 0.0, shadow_tint: 0.0,
-            highlight_warmth: 0.0, highlight_tint: 0.0, monochrome: false, bw_weights: [0.30, 0.59, 0.11],
+            highlight_warmth: 0.0, highlight_tint: 0.0, monochrome: false, bw_weights: [0.30, 0.59, 0.11], sepia: false,
         }
     }
 }

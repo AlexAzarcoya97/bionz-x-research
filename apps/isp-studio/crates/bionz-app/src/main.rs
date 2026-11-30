@@ -2461,7 +2461,7 @@ mod tests {
         let a6400 = dir.join("a6400").join("mods").join("FilmSimulations.mod");
         let a6100 = dir.join("a6100").join("mods").join("FilmSimulations.mod");
         assert_eq!(detail.lines().collect::<Vec<_>>(), vec![a6400.display().to_string(), a6100.display().to_string()]);
-        assert!(summary.contains("12 look(s)"), "{summary}");
+        assert!(summary.contains("13 look(s)"), "{summary}");
         for path in [&a6400, &a6100] {
             let blob = std::fs::read(path).unwrap();
             assert_eq!(&blob[..4], b"SMOD");
