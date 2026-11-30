@@ -55,7 +55,7 @@ These sites are **static candidates (LOCATED leads)**, not runtime proof.
 | Research contracts | 20% | **21** | The questions the project must answer (`dfeout_domains.CONTRACTS`) |
 | Target MMIO pages | 10% | **29** | DfeTop, VIC, mailbox, SRAM, DrvSGC, SyncSeq, P2S, SLVS-EC, Ifmt, DFE setters, Ofmt, Mwrap, TrsSgc, RdcW0/AIF, IIF/MIF |
 | Register sites | 30% | **319** | Distinct addresses with a literal-resolved read/write (357 reads, 127 writes) |
-| Accessor functions | 25% | **44** | Scan derefs + base holders, unioned with avcam E4000 MMIO refs |
+| Accessor functions | 25% | **43** | Scan derefs + base holders, unioned with avcam E4000 MMIO refs |
 | DFE-path strings | 15% | **477** | Keyword-matched strings (address + keyword only in shards) |
 
 | Domain | Contracts | Pages | Registers | Functions | Strings |
@@ -66,9 +66,29 @@ These sites are **static candidates (LOCATED leads)**, not runtime proof.
 | `O2A` Formatter core & Ofmt_OfSgc | 2 | 6 | 168 | 5 | 23 |
 | `O2B` Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 3 | 2 | **0** | 3 | 13 |
 | `O2C` RdcW0 & AIF RAW DMA writers | 3 | 5 | **0** | 5 | 97 |
-| `O2D` IIF/MIF handoff into the ISP | 2 | 4 | 12 | 17 | 10 |
+| `O2D` IIF/MIF handoff into the ISP | 2 | 4 | 12 | 16 | 10 |
 | `O2E` Stock preview arming sequence | 3 | 0 | 0 | 0 | 60 |
 | `O9R` Residue | 0 | 0 | 0 | 0 | 0 |
+
+**Correction (2026-11-30): 44 → 43 accessor functions.** The first Phase 0 shards
+listed `0x637a5c48` (396 B) in O2D with origin `avcam-mmio-ref` only, page `0xF3123000`
+(MIF1), and no scan reads, writes or bases. [E5000](evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md)
+already proved that this `mmio_ref` row, `(0x637a5c48, 0xf312301b)`, is a literal-pool
+misdecode: it points at the `add.w r0, r4, #0x26c00` + `blx #0x63ab8098` pair at
+`0x637a5df4` in the next function, `0x637a5dd4`. E5000 also names the four functions that
+do access `0xF3123000..0xF3123FFF`.
+
+An independent rebuild agrees with E5000. With `avcam_indexer index` at `75bd1751` on
+this image, `mmio_ref` has no row for `0x637a5c48`. Capstone Thumb disassembly shows that
+the PC-relative load which reaches `0x637a5df4` is the halfword at `0x637a5dc0`
+(`ldr r6, [pc, #0x30]`). That halfword lies inside `0x637a5c48`'s own literal pool
+(`0x637a5dbc..0x637a5dd3`, read by the function's six real `ldr` instructions), so it is
+the pool word `0x00a44e0c` decoded as code.
+
+The entry was removed, and O2D went from 17 to 16 functions. The other four
+denominators and all per-domain contract, page, register and string counts are
+unchanged. E5007 lists `0x637a5c48` as a CamPig/IIF/MIF helper. That classification is
+separate from this register-accessor census and is not changed here.
 
 ### Phase 0 observations (static, ILCE-6400 2.00)
 
