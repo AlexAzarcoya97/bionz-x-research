@@ -25,7 +25,7 @@
 #define WS_MAX_RANGE        4096u        /* probe steps for the first catch-up */
 #define WS_LOG_LINES        32u          /* RAM log ring served at /log */
 #define WS_LOG_MSG          24u          /* message bytes kept per line, NUL included */
-#define WS_STATUS_MAX       1536u        /* /status body buffer (on the worker's stack) */
+#define WS_STATUS_MAX       1792u        /* /status body buffer (on the worker's stack) */
 #define WS_STATUS_MARGIN    256u         /* room the widest /status must leave for new fields */
 #define WS_REQ_DEADLINE_MS  10000u       /* a request's head and /ack body, in all */
 #define WS_CFG_MAX          2048u        /* wifisync.cfg bytes read, NUL included */
@@ -164,6 +164,8 @@ typedef struct ws_config {
     uint32_t camera_id;              /* stable identity reported by /status */
 } ws_config;
 
+#define WS_PEND_MAX 4u               /* process groups of ours tracked until they are gone */
+
 #define WS_LIVE 0x4556494Cu   /* "LIVE": set by ws_init(); 0 once the loader zeroed the state */
 typedef struct ws_server {
     uint32_t    live;                /* WS_LIVE while this server is set up */
@@ -215,7 +217,25 @@ typedef struct ws_server {
     uint32_t    standby_deep;        /* effective standby mode (the submenu overrides standby=) */
     uint32_t    weak_passphrase;     /* 1: the AP passphrase is a public one (ws_psk_is_public) */
     uint32_t    ap_health;           /* bits: 1 wlan0 exists, 2 operstate up, 4 bcmdhd loaded,
-                                      * 8 wpa_supplicant alive */
+                                      * 8 wpa_supplicant alive, 16 operstate down */
+    uint32_t    ap_lost_checks;      /* consecutive health checks that found the AP gone */
+    uint32_t    ap_attempts;         /* recoveries since the AP was last healthy */
+    uint32_t    ap_next_try_ms;      /* earliest platform time of the next recovery */
+    uint32_t    ap_recoveries;       /* recoveries attempted since ON */
+    uint32_t    last_recover_rc;     /* ap_rc of the last recovery's ap.sh up */
+    /* Suspend awareness (ws_dead_restart_step, ws_on_wake). */
+    uint32_t    chip_dead;           /* the chip may be gone: no wl, no ifconfig, no rmmod */
+    uint32_t    chip_dead_why;       /* WS_DEAD_KMSG, WS_DEAD_WAKE or WS_DEAD_MARKER */
+    uint32_t    daemons_killed;      /* wpa_supplicant and dhcpd got SIGKILL for this loss */
+    uint32_t    restart_needed;      /* 1: the chip is dead with our modules loaded; Wi-Fi
+                                      * stays off until the camera restarts */
+    uint32_t    pend_pgid[WS_PEND_MAX]; /* process groups of ours that may still be alive */
+    uint32_t    wakes;               /* wakes from a camera suspend seen since ON */
+    uint32_t    suspending;          /* the camera is suspending: only "ap.sh suspend" may run */
+    uint32_t    suspend_hook;        /* 1: im.elf's /sys/power/state open is interposed */
+    uint32_t    presuspend_done;     /* our modules were unloaded before the last suspend */
+    uint32_t    presuspends;         /* pre-suspend teardowns since ON */
+    uint32_t    last_presuspend_rc;  /* "ap.sh suspend" code, 122 dead chip, 0 nothing loaded */
     const char *last_ap_action;      /* "up", "down", "standby", "active" or 0 */
     uint32_t    last_ap_ms;          /* uptime ms when that ap.sh call started */
     uint32_t    worker_beat_ms;      /* uptime ms of the worker's last loop pass */
@@ -414,6 +434,9 @@ int ws_psk_is_public(const char *psk);
  * capped: poll the child, and past the cap kill its process group. */
 #define WS_WAIT_TIMED_OUT   124u
 #define WS_WAIT_LOST        125u     /* child reaped elsewhere and no result file: unknown */
+#define WS_WAIT_STOPPED     126u     /* stop() asked to give up (OFF): group killed */
+#define WS_AP_REFUSED       122u     /* the adapter refused an ap.sh call (dead chip, suspend) */
+#define WS_AP_BUSY          123u     /* an older ap.sh group of ours is still alive */
 typedef struct ws_child_ops {
     void *ctx;
     /* waitpid(pid, WNOHANG): > 0 exited (*status set), 0 still running, < 0 -errno.
@@ -425,6 +448,9 @@ typedef struct ws_child_ops {
     /* The exit code the child's wrapper wrote to a file: 1 and *rc when the
      * complete file is there, 0 when not (yet). May be NULL. */
     int  (*read_rc)(void *ctx, uint32_t *rc);
+    /* Non-zero to give up now (OFF while the worker waits): the group is
+     * killed and WS_WAIT_STOPPED returned. May be NULL. */
+    int  (*stop)(void *ctx);
     /* A clock (ms) for the cap. May be NULL: the cap then counts the sleeps
      * asked for, which overruns when a sleep lasts longer than asked. */
     uint32_t (*now_ms)(void *ctx);
@@ -459,6 +485,84 @@ enum ws_poll_step {
                             * poll returns at once, so sleep before the next pass */
 };
 int ws_poll_step(int poll_rc, uint32_t revents);
+
+/* ---- AP watch: detect a lost AP, pace the recoveries ------------------ */
+#define WS_AP_RECOVER  1u      /* run one recovery now */
+#define WS_AP_LOST     2u      /* the AP was just found gone (log ap_lost) */
+/* One health check (bits as in ws_server.ap_health) while the AP should be
+ * up. Gone = wlan0 missing, operstate "down", bcmdhd unloaded or
+ * wpa_supplicant dead; "unknown" or "dormant" operstate is not gone. After 2
+ * gone checks in a row it asks for a recovery, then waits 5 s, 15 s, 30 s and
+ * every 60 s between attempts. woke = 1 (the camera just left sleep) skips the
+ * second check and the wait once. A healthy check resets everything. */
+uint32_t ws_ap_watch(ws_server *s, uint32_t health, uint32_t now_ms, int woke);
+/* The AP is meant to be off (OFF, deep standby): forget a loss in progress. */
+void ws_ap_watch_reset(ws_server *s);
+uint32_t ws_ap_backoff_ms(uint32_t attempts_done);
+
+/* ---- Dead chip -----------------------------------------------------------
+ * Sony power-save suspends Linux and the Wi-Fi chip loses power. A driver
+ * left loaded then waits on the dead SDIO bus: any wl or ifconfig ioctl
+ * blocks in D state, and a task in D state makes the next suspend fail
+ * (kernel BUG at kernel/power/suspend.c:214, reboot). rmmod bcmdhd takes the
+ * same SDIO lock (dhd_bus_stop -> dhd_os_sdlock), so it would block too. Once
+ * the chip may be dead nothing of ours touches the driver: the daemons get
+ * SIGKILL (no fork), and while our modules stay loaded Wi-Fi stays off until
+ * the camera restarts (restart_needed). If the modules are already gone, the
+ * AP is cold-started. Never two of our process groups at once. */
+#define WS_DEAD_KMSG        1u       /* the kernel logged SDIO register accesses failing */
+#define WS_DEAD_WAKE        2u       /* the driver stayed loaded across a camera suspend */
+#define WS_DEAD_MARKER      3u       /* found dead before an OFF, the modules still loaded */
+typedef struct ws_wlan_ops {
+    void *ctx;
+    int  (*modules_loaded)(void *ctx);         /* bcmdhd or mmcioWrapper in /proc/modules */
+    void (*kill_daemons)(void *ctx);           /* SIGKILL wpa_supplicant and dhcpd by pidfile */
+    int  (*group_alive)(void *ctx, int pgid);  /* any process left in that group */
+} ws_wlan_ops;
+/* Remember a process group that may outlive its wait (timed out, stopped). */
+void ws_child_track(ws_server *s, uint32_t pgid);
+/* Groups of ours still alive, after forgetting the finished ones. Nothing new
+ * may be spawned while this is not 0. */
+uint32_t ws_child_busy(ws_server *s, const ws_wlan_ops *ops);
+/* Wait for those groups to go, at most timeout_ms of clk->now_ms() time: a
+ * group that was cut or timed out got SIGKILL, but an insmod, rmmod or
+ * ifconfig inside the kernel finishes its call first. Returns how many are
+ * still alive (0: all gone). */
+uint32_t ws_child_wait_gone(ws_server *s, const ws_wlan_ops *ops, uint32_t timeout_ms,
+                            uint32_t step_ms, const ws_clock_ops *clk);
+/* The tracked groups as text ("<pgid>\n" each), so they outlive the mod's
+ * state: the loader zeroes it at every ON. Returns the bytes written (0 when
+ * none is tracked or `cap` is too small for them all). */
+uint32_t ws_pend_format(const uint32_t *pgids, uint32_t n, char *out, uint32_t cap);
+/* Read that text back: at most `max` non-zero pgids into out[], in order.
+ * Anything that is not a decimal number on its own line is skipped. */
+uint32_t ws_pend_parse(const char *buf, uint32_t len, uint32_t *out, uint32_t max);
+/* May "ap.sh <action>" run now? 0 yes; WS_AP_BUSY while a group of ours is
+ * alive; WS_AP_REFUSED for every action while the chip may be dead (all of
+ * them reach the driver), and while the camera suspends (only "suspend"). */
+uint32_t ws_ap_gate(ws_server *s, const char *action, const ws_wlan_ops *ops);
+/* Enter the dead-chip state (WS_DEAD_*). Returns 1 when newly entered. */
+int ws_chip_mark_dead(ws_server *s, uint32_t why);
+#define WS_DR_KILLED   1u            /* daemons got SIGKILL */
+#define WS_DR_RESTART  2u            /* our modules stay loaded: restart_needed just set */
+#define WS_DR_COLD     8u            /* modules gone: cold-start the AP now */
+/* One worker pass in the dead-chip state; returns WS_DR_* bits. It never
+ * spawns anything: SIGKILL to the daemons once, then either the cold start
+ * (modules gone) or nothing until the camera restarts. */
+uint32_t ws_dead_restart_step(ws_server *s, uint32_t now_ms, const ws_wlan_ops *ops);
+/* ---- Camera suspend ------------------------------------------------------
+ * im.elf writes "mem" or "warm" to /sys/power/state when upm says the camera
+ * may suspend (message 0x0092014F). The mod interposes that open: before it,
+ * the AP is torn down while the chip is alive (presuspend_done); after the
+ * write returns, Linux has resumed and the worker cold-starts the AP. */
+#define WS_WAKE_COLD        1u       /* nothing of ours loaded: cold-start the AP */
+#define WS_WAKE_DEAD        2u       /* our driver stayed loaded: the chip lost power */
+/* The camera woke from a suspend; ours_loaded = our modules are loaded. */
+uint32_t ws_on_wake(ws_server *s, int ours_loaded);
+/* The newest kernel-log line that reports an SDIO register access failure
+ * ("mmcio_" ... "failed", as after Sony power-save), as kernel ms from its
+ * "[ sss.uuuuuu]" stamp; 0 when none. buf is a syslog(2) READ_ALL copy. */
+uint32_t ws_kmsg_sdio_fail_ms(const char *buf, uint32_t len);
 
 /* ap.sh `up` exit code when Sony's own Wi-Fi holds the chip (bcmdhd loaded,
  * not by ap.sh): nothing of ours was started. */

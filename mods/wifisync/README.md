@@ -19,11 +19,11 @@ separate workstream.
 
 | Item | State |
 | --- | --- |
-| Camera-side core (queue, Smart Single-Best, HTTP/Range/CRC-32, power machine) | written, host-tested (303 checks), Cortex-A5 Unicorn-tested |
+| Camera-side core (queue, Smart Single-Best, HTTP/Range/CRC-32, power machine) | written, host-tested (360 checks), Cortex-A5 Unicorn-tested |
 | `WiFiSync.mod` build (SMOD v2 + RLC1 + SMNU, 1 hook) | builds reproducibly; packaging checked offline; `8.2.5.7` target built and packaging-checked offline, **not run on a camera** |
 | Read-only Sony Fsys contract (`Open/Read/Close/Stat`) | disassembly-verified; prologue identity checks in the mod |
 | 5 GHz AP script (`bcmdhd` + `wpa_supplicant` AP mode + `dhcpd`) | written, POSIX-checked; **not yet run on a camera** |
-| Reference PC client (`tools/research/wifisync_client.py`) | end-to-end tested against the host server (158 checks, including OFF/ON, progress fields, `/preview`, per-file acks, resume with the CRC unknown) |
+| Reference PC client (`tools/research/wifisync_client.py`) | end-to-end tested against the host server (160 checks, including OFF/ON, progress fields, `/preview`, per-file acks, resume with the CRC unknown) |
 | Physical camera validation (Phase 1/2 gates) | **open** — needs one supervised session |
 
 ## Files
@@ -40,7 +40,7 @@ separate workstream.
 | `wifisync_host.c` | x86-64 reference server (same core, real sockets/files); `--state-dir` stands in for OFF/ON, `--camera-cfg` applies the camera's folder-mode values. `--cfg` parses a `wifisync.cfg` like the mod, `--print-cfg` prints the result and exits. |
 | `test_wifisync_host.py` | Protocol matrix over TCP (discovery, Smart rule, resume, ack, events, burst). |
 | `test_wifisync_unicorn.py` | Runs the core on Cortex-A5 Thumb in Unicorn + strict `.mod` packaging checks. |
-| `test_checks_host.c`, `wifisync_checks.c` | 298 portable assertions shared by both runners; `test_checks_host.c` adds 5 host-only checks with real processes. |
+| `test_checks_host.c`, `wifisync_checks.c` | 352 portable assertions shared by both runners; `test_checks_host.c` adds 8 host-only checks with real processes. |
 | `fuzz_preview.c` | Fuzz harness for the `/preview` TIFF walker under AddressSanitizer; a tool, not run by the suite (build line in its header). |
 
 ## Build
@@ -298,10 +298,116 @@ stops the `wpa_supplicant` and `dhcpd` it started, through its own pid files,
 and only while `/proc/<pid>/comm` still names that daemon; Sony's daemons are
 never stopped by name.
 
+While the AP should be up (`ACTIVE`, or `STANDBY` with `standby=low`), the
+worker reads `ap_health` every 5 s. Two checks in a row with `wlan0` missing or
+down, `bcmdhd` unloaded or `wpa_supplicant` dead log `ap_lost`, then the worker
+(never the menu thread) recovers: bounded `ap.sh down`, the same cold start as
+ON (WL_REG_ON pulse when the modules are gone), bounded `ap.sh up`, and
+`ap_recover <rc>`. Attempts are spaced 5 s, 15 s, 30 s, then every 60 s until a
+healthy check. A wake from sleep (the boot clock ahead of the monotonic one by
+more than 5 s) logs `wake_detected` and checks at once, without the second
+check or the wait. OFF stops a recovery within one 20 ms step: the `ap.sh`
+group is killed and `ap_stopped` logged. When `bcmdhd` is loaded but not by
+`ap.sh` (Sony's own Wi-Fi holds the chip), the recovery touches nothing and
+logs `ap_recover_busy` (`last_recover_rc` 3, as `ap.sh up` would return).
+
+### Dead chip
+
+Sony power-save suspends Linux, and the Wi-Fi chip loses power. A driver left
+loaded then waits on a dead SDIO bus (`request_cmd52 mmcio_read_ioreg failed!`
+in the kernel log): any `wl` or `ifconfig` blocks in D state on `rtnl_lock`
+behind bcmdhd's SDIO lock, and at the next suspend the freezer gives up on it
+(`Freezing of tasks failed`, then `kernel BUG at kernel/power/suspend.c:214`
+and a reboot). So the mod never issues an ioctl to a chip that may be dead:
+
+* The chip counts as dead when the kernel log shows a new `mmcio_... failed`
+  line (read with `syslog(2)`, no fork, nothing consumed: every 5 s and
+  before every `ap.sh` call that would ioctl), or when the camera woke from a
+  suspend with our modules still loaded. `chip_dead <why>` is logged and
+  `/tmp_bt/wifisync/chip_dead` written. Lines logged up to the end of an
+  `ap.sh up` that succeeded (it read the chip's bands) or of a teardown that
+  took the driver away are not counted: they may come from that call's own
+  `insmod` or `rmmod`. A real loss keeps logging, so it is still seen.
+* Then every `ap.sh` action is refused (122). The worker sends SIGKILL to
+  wpa_supplicant and dhcpd by pidfile (no fork; SIGTERM would make
+  wpa_supplicant deinit through the driver; only while `/proc/<pid>/comm`
+  still names the daemon, else `pidfile_stale` is logged: a pid left by a
+  daemon that died may have been reused), and stops there. No `rmmod`:
+  Sony's `bcmdhd` unload goes `dhd_bus_stop` -> `dhd_os_sdlock`, the lock a
+  stuck `wl` was seen waiting on, so it would block in D state and the next
+  suspend would reboot the camera. While our modules stay loaded Wi-Fi stays
+  off until the camera restarts (which clears `/tmp_bt`): `restart_camera`
+  is logged once and `/status` shows `restart_needed: 1`. If the modules are
+  already gone, the AP is cold-started as at ON (`dead_modules_gone`).
+* One at a time: every `ap.sh` call that timed out or was stopped is tracked
+  by process group (`kill(-pgid, 0)`); while one is alive no `ap.sh` call is
+  spawned (123). Mod Loader v2 zeroes the mod's state at every ON, so the
+  tracked groups are also kept in `/tmp_bt/wifisync/pending` (written when a
+  group is tracked and at OFF); ON is refused (`on_refused_pending <pgid>`)
+  while one of them is still alive.
+* WL_REG_ON is not pulsed while the modules are loaded (the existing rule):
+  the SDIO commands already fail within about 1.4 ms each in the kernel log;
+  what blocks is the driver's own lock, which a pulse cannot release.
+* OFF first waits up to 3 s for the group of a call it just cut, so its
+  `ap.sh down` is not refused (`off_busy` when one is still alive).
+* `ap.sh` removes `/tmp_bt/wifisync/owned` only once our modules are gone;
+  after a failed `rmmod` (`rmmod_failed` in `ap.log`) the driver still
+  loaded stays ours, so it is never mistaken for Sony's Wi-Fi (`up` would
+  refuse with 3 until a restart), and a wake with it loaded counts as a dead
+  chip.
+* OFF on a dead chip sends the SIGKILLs only. ON is refused while
+  `chip_dead` exists and the modules are still loaded (`on_refused_chip_dead`,
+  then `restart_camera 3`): restart the camera to get Wi-Fi back.
+
+### Camera suspend
+
+WiFiSync stops when the camera goes to sleep and comes back when it wakes;
+it never keeps the camera awake.
+
+* im.elf writes `mem` or `warm` to `/sys/power/state` when upm allows the
+  suspend (message `0x0092014F`, after every component has deactivated). On
+  the ILCE-6400 2.00 (8.2.5.7) im.elf this is function `0x93D8`, called from
+  the `0x0092014F` handler at `0x9C48`: it opens the file through `open@plt`,
+  writes, then `close@plt`. The write returns once Linux has resumed. This is
+  the chain of [E0799](../../docs/evidence/0799-ilce-7m3-avcam-suspend-ter-tsk-stall-and-power-lever-chain.md)
+  (ILCE-7M3 4.04), checked on this im.elf.
+* At ON the mod checks that function, both PLT stubs and the path string
+  byte for byte, then points im.elf's two GOT words for `open` (`0x14C20`)
+  and `close` (`0x14CAC`) at its own functions; OFF puts them back. The
+  hooks do not chain to libc: they are raw `open`/`close` syscalls (im.elf's
+  own code never reads errno). Any mismatch logs `suspend_hook_refused` and
+  leaves only the dead-chip handling above. After the two stores both words
+  are read back (`got_open`, `got_close` in the log); if one is not ours (a
+  first call resolved by the dynamic linker at that instant), the words that
+  are ours get their originals back and `suspend_hook_refused 3` is logged,
+  so `suspend_hook 1` is only reported for a hook that is really in place.
+* Opening `/sys/power/state` first runs the pre-suspend teardown on im.elf's
+  thread, bounded: the worker is told to stop and start nothing (its running
+  `ap.sh` call is cut), up to 1.5 s to let it finish, SIGKILL to
+  wpa_supplicant and dhcpd, up to 3 s in all for the group of that cut call
+  to be gone (an `insmod` or `ifconfig` finishes its kernel call before it
+  dies; while it lives `ap.sh suspend` would be refused with 123, logged
+  `presuspend_busy`), `ap.sh suspend` (`ifconfig wlan0 down` and rmmod
+  while the chip still answers, capped at 4 s), then WL_REG_ON low. On a
+  chip already dead only the SIGKILLs run. Logged as `presuspend` and
+  `presuspend_rc`.
+* Closing it means Linux has resumed: the worker cold-starts the AP (WL_REG_ON
+  pulse, `ap.sh up`), counted as a recovery (`wake 1`). If our modules were
+  still loaded across the suspend, the chip counts as dead instead (`wake 2`).
+  From the teardown until that wake is handled, a running request (a
+  `/events` long poll, a download, a scan) ends as at OFF, so the cold start
+  is not held back by a request on a link that is gone.
+  Each wake carries the number of the suspend it ends: one the worker has not
+  handled when im.elf begins the next suspend is dropped, and one it is
+  handling at that moment starts nothing (`wake_superseded`), so a cold start
+  never begins while the camera is going back to sleep.
+* Without the hook, a wake is seen from the boot clock running ahead of the
+  monotonic one and handled the same way.
+
 ## Tests and receipts
 
 ```bash
-# 303 core checks on x86-64 (298 shared assertions + 5 host-only process checks; real files/sockets in the matrix below)
+# 360 core checks on x86-64 (352 shared assertions + 8 host-only process checks; real files/sockets in the matrix below)
 wsl.exe --exec bash -lc "cd '/mnt/c/.../a6400 project' && \
   gcc -std=c11 -Wall -Wextra -Werror -O2 -Imods/wifisync \
   -o artifacts/tests/wifisync/host/wifisync_checks \
@@ -309,10 +415,10 @@ wsl.exe --exec bash -lc "cd '/mnt/c/.../a6400 project' && \
   mods/wifisync/test_checks_host.c && \
   ./artifacts/tests/wifisync/host/wifisync_checks"
 
-# end-to-end protocol matrix (158 checks) -> artifacts/tests/wifisync-host-matrix/receipt.json
+# end-to-end protocol matrix (160 checks) -> artifacts/tests/wifisync-host-matrix/receipt.json
 wsl.exe --exec bash -lc "cd '/mnt/c/.../a6400 project' && python3 mods/wifisync/test_wifisync_host.py"
 
-# Cortex-A5 Thumb + packaging (322 checks for 8.2.5.7; 320 + 2 skips without the live libmpr.so) -> artifacts/tests/wifisync-unicorn/receipt.json
+# Cortex-A5 Thumb + packaging (376 checks for 8.2.5.7; 374 + 2 skips without the live libmpr.so) -> artifacts/tests/wifisync-unicorn/receipt.json
 .\venv\Scripts\python.exe mods\wifisync\test_wifisync_unicorn.py artifacts\tests\wifisync-build --no-build
 # same for the 8.2.5.7 target -> artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json
 .\venv\Scripts\python.exe mods\wifisync\test_wifisync_unicorn.py artifacts\tests\wifisync-build-8257 --no-build --target ilce_6400_8257

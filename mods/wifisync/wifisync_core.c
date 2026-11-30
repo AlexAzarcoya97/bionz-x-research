@@ -1059,6 +1059,22 @@ static int send_status(ws_server *s, ws_conn *c) {
     buf_putu(w, s->last_ap_ms);
     buf_puts(w, ",\"worker_beat_ms\":");
     buf_putu(w, s->worker_beat_ms);
+    buf_puts(w, ",\"ap_recoveries\":");
+    buf_putu(w, s->ap_recoveries);
+    buf_puts(w, ",\"last_recover_rc\":");
+    buf_putu(w, s->last_recover_rc);
+    buf_puts(w, ",\"chip_dead\":");
+    buf_putu(w, s->chip_dead ? s->chip_dead_why : 0u);
+    buf_puts(w, ",\"restart_needed\":");
+    buf_putu(w, s->restart_needed);
+    buf_puts(w, ",\"wakes\":");
+    buf_putu(w, s->wakes);
+    buf_puts(w, ",\"suspend_hook\":");
+    buf_putu(w, s->suspend_hook);
+    buf_puts(w, ",\"presuspends\":");
+    buf_putu(w, s->presuspends);
+    buf_puts(w, ",\"last_presuspend_rc\":");
+    buf_putu(w, s->last_presuspend_rc);
     buf_puts(w, ",\"worker_policy\":");        /* additive: 0 = SCHED_OTHER */
     buf_putu(w, s->worker_policy);
     buf_puts(w, ",\"worker_policy_was\":");
@@ -2168,6 +2184,10 @@ uint32_t ws_wait_bounded(const ws_child_ops *ops, int pid, uint32_t cap_ms, uint
     if (wait_err) *wait_err = 0;
     if (!step_ms) step_ms = 20u;
     for (;;) {
+        if (ops->stop && ops->stop(ops->ctx)) {         /* OFF: give up at once */
+            if (!gone) ops->kill_group(ops->ctx, pid);
+            return WS_WAIT_STOPPED;
+        }
         if (!gone) {
             r = ops->poll_exit(ops->ctx, pid, &status);
             if (r > 0) return exit_code_of(status);
@@ -2208,6 +2228,207 @@ int ws_poll_step(int poll_rc, uint32_t revents) {
     if (poll_rc == 0 || poll_rc == -4 /*EINTR*/) return WS_POLL_IDLE;
     if (poll_rc > 0 && (revents & 1u /*POLLIN*/)) return WS_POLL_ACCEPT;
     return WS_POLL_BACKOFF;
+}
+
+/* ---------------------------------------------------------------- AP watch */
+
+uint32_t ws_ap_backoff_ms(uint32_t attempts_done) {
+    if (attempts_done <= 1u) return 5000u;
+    if (attempts_done == 2u) return 15000u;
+    if (attempts_done == 3u) return 30000u;
+    return 60000u;
+}
+
+void ws_ap_watch_reset(ws_server *s) {
+    s->ap_lost_checks = 0;
+    s->ap_attempts = 0;
+    s->ap_next_try_ms = 0;
+}
+
+uint32_t ws_ap_watch(ws_server *s, uint32_t health, uint32_t now_ms, int woke) {
+    uint32_t out = 0;
+    int gone = ((health & 13u) != 13u) || (health & 16u);
+    if (!gone) {
+        ws_ap_watch_reset(s);
+        return 0;
+    }
+    if (s->ap_lost_checks < 0xFFFFu) s->ap_lost_checks++;
+    if (s->ap_lost_checks < 2u && !woke) return 0;
+    if (s->ap_attempts == 0u) out |= WS_AP_LOST;           /* first recovery of this loss */
+    if (s->ap_attempts && !woke && (int32_t)(now_ms - s->ap_next_try_ms) < 0) return out;
+    s->ap_attempts++;
+    s->ap_next_try_ms = now_ms + ws_ap_backoff_ms(s->ap_attempts);
+    return out | WS_AP_RECOVER;
+}
+
+/* -------------------------------------------------------------- dead chip */
+
+void ws_child_track(ws_server *s, uint32_t pgid) {
+    uint32_t i;
+    if (!pgid) return;
+    for (i = 0; i < WS_PEND_MAX; i++) if (s->pend_pgid[i] == pgid) return;
+    for (i = 0; i < WS_PEND_MAX; i++) {
+        if (!s->pend_pgid[i]) { s->pend_pgid[i] = pgid; return; }
+    }
+    /* Full: every slot holds a live group, so spawning is refused anyway. */
+}
+
+uint32_t ws_child_busy(ws_server *s, const ws_wlan_ops *ops) {
+    uint32_t i, n = 0;
+    for (i = 0; i < WS_PEND_MAX; i++) {
+        if (!s->pend_pgid[i]) continue;
+        if (ops->group_alive(ops->ctx, (int)s->pend_pgid[i])) n++;
+        else s->pend_pgid[i] = 0;
+    }
+    return n;
+}
+
+uint32_t ws_child_wait_gone(ws_server *s, const ws_wlan_ops *ops, uint32_t timeout_ms,
+                            uint32_t step_ms, const ws_clock_ops *clk) {
+    uint32_t t0 = clk->now_ms(clk->ctx), n;
+    if (!step_ms) step_ms = 20u;
+    while ((n = ws_child_busy(s, ops)) != 0u) {
+        if ((uint32_t)(clk->now_ms(clk->ctx) - t0) >= timeout_ms) break;
+        clk->sleep_ms(clk->ctx, step_ms);
+    }
+    return n;
+}
+
+uint32_t ws_pend_format(const uint32_t *pgids, uint32_t n, char *out, uint32_t cap) {
+    uint32_t i, o = 0;
+    for (i = 0; i < n; i++) {
+        char d[10];
+        uint32_t v = pgids[i], k = 0;
+        if (!v) continue;
+        while (v) { d[k++] = (char)('0' + v % 10u); v /= 10u; }
+        if (o + k + 1u > cap) return 0;
+        while (k) out[o++] = d[--k];
+        out[o++] = '\n';
+    }
+    return o;
+}
+
+uint32_t ws_pend_parse(const char *buf, uint32_t len, uint32_t *out, uint32_t max) {
+    uint32_t i = 0, n = 0;
+    while (i < len && n < max) {
+        uint32_t v = 0, digits = 0, ok = 1;
+        while (i < len && buf[i] != '\n') {
+            char c = buf[i++];
+            if (c < '0' || c > '9' || digits >= 9u) ok = 0;
+            else { v = v * 10u + (uint32_t)(c - '0'); digits++; }
+        }
+        i++;                                    /* the newline */
+        if (ok && digits && v) out[n++] = v;
+    }
+    return n;
+}
+
+uint32_t ws_ap_gate(ws_server *s, const char *action, const ws_wlan_ops *ops) {
+    if (ws_child_busy(s, ops)) return WS_AP_BUSY;
+    if (s->chip_dead) return WS_AP_REFUSED;
+    if (s->suspending && !ws_streq(action, "suspend")) return WS_AP_REFUSED;
+    return 0;
+}
+
+uint32_t ws_on_wake(ws_server *s, int ours_loaded) {
+    s->wakes++;
+    s->suspending = 0;
+    if (s->presuspend_done || !ours_loaded) {
+        s->presuspend_done = 0;
+        return WS_WAKE_COLD;
+    }
+    (void)ws_chip_mark_dead(s, WS_DEAD_WAKE);
+    return WS_WAKE_DEAD;
+}
+
+int ws_chip_mark_dead(ws_server *s, uint32_t why) {
+    if (s->chip_dead) return 0;
+    s->chip_dead = 1;
+    s->chip_dead_why = why;
+    s->daemons_killed = 0;
+    s->restart_needed = 0;
+    s->ap_up = 0;
+    return 1;
+}
+
+uint32_t ws_dead_restart_step(ws_server *s, uint32_t now_ms, const ws_wlan_ops *ops) {
+    uint32_t out = 0;
+    (void)now_ms;
+    if (!s->chip_dead) return 0;
+    if (!s->daemons_killed) {           /* before anything: they would ioctl the dead chip */
+        ops->kill_daemons(ops->ctx);
+        s->daemons_killed = 1;
+        out |= WS_DR_KILLED;
+    }
+    if (!ops->modules_loaded(ops->ctx)) {
+        s->chip_dead = 0;
+        s->restart_needed = 0;
+        return out | WS_DR_COLD;
+    }
+    if (!s->restart_needed) {           /* no rmmod: it would block on the driver's lock */
+        s->restart_needed = 1;
+        out |= WS_DR_RESTART;
+    }
+    return out;
+}
+
+static int has_at(const char *p, const char *end, const char *lit) {
+    while (*lit) {
+        if (p >= end || *p != *lit) return 0;
+        p++;
+        lit++;
+    }
+    return 1;
+}
+
+/* "[  212.873688]" at p -> 212873 ms; 0 when p does not hold a stamp. */
+static uint32_t kmsg_stamp_ms(const char *p, const char *end) {
+    uint32_t sec = 0, ms = 0, frac = 0;
+    if (p >= end || *p != '[') return 0;
+    p++;
+    while (p < end && *p == ' ') p++;
+    if (p >= end || *p < '0' || *p > '9') return 0;
+    while (p < end && *p >= '0' && *p <= '9') {
+        if (sec > 400000000u) return 0;
+        sec = sec * 10u + (uint32_t)(*p++ - '0');
+    }
+    if (p >= end || *p != '.') return 0;
+    p++;
+    while (p < end && *p >= '0' && *p <= '9') {
+        if (frac < 3u) ms = ms * 10u + (uint32_t)(*p - '0');
+        frac++;
+        p++;
+    }
+    if (frac < 3u || p >= end || *p != ']' || sec > 4000000u) return 0;
+    return sec * 1000u + ms;
+}
+
+uint32_t ws_kmsg_sdio_fail_ms(const char *buf, uint32_t len) {
+    uint32_t i, start = 0, newest = 0;
+    int whole = 0;          /* the first line may be cut: only lines after a '\n' */
+    for (i = 0; i <= len; i++) {
+        const char *q, *stamp, *eol;
+        int mmcio = 0, failed = 0;
+        if (i < len && buf[i] != '\n') continue;
+        q = buf + start;
+        eol = buf + i;
+        start = i + 1u;
+        if (!whole) { whole = 1; continue; }
+        if (q < eol && *q == '<') {                 /* "<3>" priority prefix */
+            while (q < eol && *q != '>') q++;
+            if (q < eol) q++;
+        }
+        stamp = q;
+        for (; q < eol && !failed; q++) {
+            if (!mmcio) mmcio = has_at(q, eol, "mmcio_");
+            else failed = has_at(q, eol, "failed");
+        }
+        if (failed) {
+            uint32_t ms = kmsg_stamp_ms(stamp, eol);
+            if (ms > newest) newest = ms;
+        }
+    }
+    return newest;
 }
 
 int ws_on_refused_needs_down(uint32_t ap_rc) {

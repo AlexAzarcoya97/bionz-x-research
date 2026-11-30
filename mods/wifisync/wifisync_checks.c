@@ -18,14 +18,14 @@ typedef struct ws_check_result {
     uint32_t pass;
 } ws_check_result;
 
-#define WS_MAX_CHECKS 320u
+#define WS_MAX_CHECKS 448u
 
 ws_check_result g_checks[WS_MAX_CHECKS];
 uint32_t g_check_count;
 uint32_t g_check_fail;
 
 static void chk(const char *name, int cond) {
-    if (g_check_count >= WS_MAX_CHECKS) return;
+    if (g_check_count >= WS_MAX_CHECKS) { g_check_fail++; return; }   /* never drop one silently */
     g_checks[g_check_count].name = name;
     g_checks[g_check_count].pass = cond ? 1u : 0u;
     g_check_count++;
@@ -404,6 +404,10 @@ static void run_protocol_checks(void) {
         chk("http_status_identity", contains(c.resp, "a6400001"));
         chk("http_status_queue_len", contains(c.resp, "\"queue_len\":1"));
         chk("http_status_no_overflow", c.overflow == 0);
+        chk("http_status_ap_recovery", contains(c.resp, "\"ap_recoveries\":0,\"last_recover_rc\":0,"));
+        chk("http_status_dead_chip", contains(c.resp, "\"chip_dead\":0,\"restart_needed\":0,\"wakes\":0,"));
+        chk("http_status_suspend", contains(c.resp, "\"suspend_hook\":0,\"presuspends\":0,"
+                                                   "\"last_presuspend_rc\":0,"));
     }
 
     /* Manifest lists the queued ARW only. */
@@ -1180,6 +1184,227 @@ static void fk_sleep(void *ctx, uint32_t ms) {
     if (k->clear_after && k->sleeps >= k->clear_after) k->flag = 0;
 }
 
+static uint32_t g_stop_after;          /* fake stop(): ask to stop after N calls */
+static int fc_stop(void *ctx) {
+    (void)ctx;
+    if (!g_stop_after) return 0;
+    return --g_stop_after == 0u;
+}
+
+/* AP watch: loss after 2 checks, backoff 5/15/30/60 s, reset when healthy,
+ * a wake skips the wait once, a failing recovery stays paced. */
+static void run_ap_watch_checks(void) {
+    uint32_t t = 100000u, n = 0, k;
+    const uint32_t ok = 1u | 2u | 4u | 8u, gone = 1u | 4u;   /* wpa_supplicant dead */
+    reset_all();
+    chk("apw_healthy_nothing", ws_ap_watch(&g_srv, ok, t, 0) == 0u);
+    chk("apw_unknown_operstate_ok", ws_ap_watch(&g_srv, 1u | 4u | 8u, t, 0) == 0u);   /* not "down" */
+    chk("apw_first_gone_waits", ws_ap_watch(&g_srv, gone, t, 0) == 0u);
+    t += 5000u;
+    chk("apw_second_gone_recovers", ws_ap_watch(&g_srv, gone, t, 0) == (WS_AP_LOST | WS_AP_RECOVER));
+    t += 4000u;
+    chk("apw_backoff_5s_holds", ws_ap_watch(&g_srv, gone, t, 0) == 0u);
+    t += 1000u;
+    chk("apw_retry_after_5s", ws_ap_watch(&g_srv, gone, t, 0) == WS_AP_RECOVER);
+    t += 14000u;
+    chk("apw_backoff_15s_holds", ws_ap_watch(&g_srv, gone, t, 0) == 0u);
+    t += 1000u;
+    chk("apw_retry_after_15s", ws_ap_watch(&g_srv, gone, t, 0) == WS_AP_RECOVER);
+    t += 30000u;
+    chk("apw_retry_after_30s", ws_ap_watch(&g_srv, gone, t, 0) == WS_AP_RECOVER);
+    t += 59000u;
+    chk("apw_backoff_60s_holds", ws_ap_watch(&g_srv, gone, t, 0) == 0u);
+    t += 1000u;
+    chk("apw_retry_every_60s", ws_ap_watch(&g_srv, gone, t, 0) == WS_AP_RECOVER);
+    /* Keeps failing for 10 minutes, checked every 5 s: paced, never more. */
+    for (k = 0; k < 120u; k++) {
+        t += 5000u;
+        if (ws_ap_watch(&g_srv, gone, t, 0) & WS_AP_RECOVER) n++;
+    }
+    chk("apw_failing_recovery_paced", n == 10u);
+    chk("apw_down_operstate_is_gone", ws_ap_watch(&g_srv, ok | 16u, t + 60000u, 0) & WS_AP_RECOVER);
+    t += 60000u;
+    chk("apw_healthy_resets", ws_ap_watch(&g_srv, ok, t, 0) == 0u && g_srv.ap_attempts == 0u &&
+                              g_srv.ap_lost_checks == 0u);
+    /* Just woke from sleep with the AP gone: recover at once. */
+    chk("apw_wake_recovers_at_once", ws_ap_watch(&g_srv, gone, t + 100u, 1) == (WS_AP_LOST | WS_AP_RECOVER));
+    /* OFF or deep standby forgets the loss: no backoff carried into the next ON. */
+    ws_ap_watch_reset(&g_srv);
+    chk("apw_reset_forgets_backoff", g_srv.ap_attempts == 0u && g_srv.ap_lost_checks == 0u &&
+                                     ws_ap_watch(&g_srv, gone, t + 200u, 0) == 0u);
+}
+
+/* A fake WLAN side for the dead-chip pass: modules, daemons, our groups. */
+typedef struct fake_wlan {
+    int loaded;                     /* bcmdhd/mmcioWrapper in /proc/modules */
+    uint32_t kills;
+    uint32_t alive[8];              /* live process groups */
+} fake_wlan;
+static fake_wlan g_fw;
+static int fw_loaded(void *ctx) { return ((fake_wlan *)ctx)->loaded; }
+static void fw_kill(void *ctx) { ((fake_wlan *)ctx)->kills++; }
+static int fw_alive(void *ctx, int pgid) {
+    fake_wlan *w = (fake_wlan *)ctx;
+    uint32_t i;
+    for (i = 0; i < 8u; i++) if (w->alive[i] == (uint32_t)pgid) return 1;
+    return 0;
+}
+static void fw_finish(uint32_t pgid) {     /* that group exits */
+    uint32_t i;
+    for (i = 0; i < 8u; i++) if (g_fw.alive[i] == pgid) g_fw.alive[i] = 0;
+}
+
+/* A clock whose sleeps let a killed group finish its kernel call and go. */
+typedef struct fake_settle { uint32_t now, sleeps, gone_after, pgid; } fake_settle;
+static uint32_t fst_now(void *ctx) { return ((fake_settle *)ctx)->now; }
+static void fst_sleep(void *ctx, uint32_t ms) {
+    fake_settle *k = (fake_settle *)ctx;
+    k->now += ms;
+    k->sleeps++;
+    if (k->gone_after && k->sleeps == k->gone_after) fw_finish(k->pgid);
+}
+
+/* Dead chip: SIGKILL first, then nothing that reaches the driver (no rmmod:
+ * it takes the dead bus's lock too) until the camera restarts; a cold start
+ * only when the modules are already gone. */
+static void run_dead_chip_checks(void) {
+    ws_wlan_ops o;
+    uint32_t t = 300000u, r, i, ioctl_ok = 0;
+    const char *ioctl_actions[6] = { "up", "down", "standby", "active", "suspend", "unload" };
+    const char *kmsg =
+        "ignored partial line mmcio_read_ioreg failed!\n"
+        "<6>[  150.000100] usb 1-1: new device\n"
+        "<3>[  212.873688] request_cmd52 mmcio_write_ioreg failed!\n"
+        "<3>[  212.931535] request_cmd52 mmcio_read_ioreg failed!\n"
+        "<6>[  213.000000] mmcio_ok line without the word\n";
+    reset_all();
+    ws_memset(&g_fw, 0, sizeof(g_fw));
+    g_fw.loaded = 1;
+    o.ctx = &g_fw;
+    o.modules_loaded = fw_loaded;
+    o.kill_daemons = fw_kill;
+    o.group_alive = fw_alive;
+    g_srv.ap_up = 1;
+    chk("dead_gate_open_when_alive", ws_ap_gate(&g_srv, "up", &o) == 0u);
+    chk("dead_step_idle_when_alive", ws_dead_restart_step(&g_srv, t, &o) == 0u && g_fw.kills == 0u);
+    /* The camera woke with the driver loaded. */
+    chk("dead_mark_once", ws_chip_mark_dead(&g_srv, WS_DEAD_WAKE) == 1 && g_srv.ap_up == 0u &&
+                          ws_chip_mark_dead(&g_srv, WS_DEAD_KMSG) == 0 && g_srv.chip_dead_why == WS_DEAD_WAKE);
+    for (i = 0; i < 6u; i++) ioctl_ok |= (ws_ap_gate(&g_srv, ioctl_actions[i], &o) != WS_AP_REFUSED);
+    chk("dead_every_action_refused", ioctl_ok == 0u);
+    r = ws_dead_restart_step(&g_srv, t, &o);
+    chk("dead_first_step_kills_then_stays", r == (WS_DR_KILLED | WS_DR_RESTART) && g_fw.kills == 1u &&
+                                            g_srv.chip_dead && g_srv.restart_needed == 1u);
+    /* However long it waits: nothing more, no retry. */
+    r = 0;
+    for (i = 1; i < 200u; i++) r |= ws_dead_restart_step(&g_srv, t + i * 1000u, &o);
+    chk("dead_stays_off_until_restart", r == 0u && g_fw.kills == 1u && g_srv.chip_dead &&
+                                        g_srv.restart_needed == 1u);
+    /* The modules went away some other way: cold start, the gate opens again. */
+    g_fw.loaded = 0;
+    r = ws_dead_restart_step(&g_srv, t + 300000u, &o);
+    chk("dead_modules_gone_cold_start", r == WS_DR_COLD && !g_srv.chip_dead && !g_srv.restart_needed);
+    chk("dead_gate_open_after_cold", ws_ap_gate(&g_srv, "up", &o) == 0u);
+    /* The tracked groups go to a file at OFF (the loader zeroes the mod's
+     * state at every ON) and come back from it. */
+    {
+        uint32_t pg[WS_PEND_MAX] = { 0, 4242u, 0, 17u }, back[WS_PEND_MAX];
+        char txt[32];
+        uint32_t n = ws_pend_format(pg, WS_PEND_MAX, txt, sizeof(txt));
+        chk("pend_format", n == 8u && ws_memcmp(txt, "4242\n17\n", 8u) == 0);
+        chk("pend_round_trip", ws_pend_parse(txt, n, back, WS_PEND_MAX) == 2u &&
+                               back[0] == 4242u && back[1] == 17u);
+        chk("pend_none_empty", ws_pend_format(back, 0u, txt, sizeof(txt)) == 0u);
+        chk("pend_too_small_none", ws_pend_format(pg, WS_PEND_MAX, txt, 6u) == 0u);
+        chk("pend_parse_skips_junk", ws_pend_parse("x1\n0\n12a\n9999999999\n33", 22u, back, 4u) == 1u &&
+                                     back[0] == 33u);
+        chk("pend_parse_bounded", ws_pend_parse("1\n2\n3\n", 6u, back, 2u) == 2u && back[1] == 2u);
+    }
+    /* A timed-out call of ours still alive blocks the next one. */
+    g_fw.loaded = 1;
+    g_fw.alive[0] = 555u;
+    ws_child_track(&g_srv, 555u);
+    chk("dead_tracked_group_busy", ws_child_busy(&g_srv, &o) == 1u && ws_ap_gate(&g_srv, "up", &o) == WS_AP_BUSY);
+    g_fw.alive[0] = 0;
+    /* Modules already gone when found dead: cold start at once. */
+    reset_all();
+    ws_memset(&g_fw, 0, sizeof(g_fw));
+    (void)ws_chip_mark_dead(&g_srv, WS_DEAD_KMSG);
+    chk("dead_no_modules_cold_at_once", ws_dead_restart_step(&g_srv, t, &o) == (WS_DR_KILLED | WS_DR_COLD) &&
+                                        !g_srv.restart_needed);
+    /* A call that was cut (OFF, suspend) got SIGKILL, but its insmod finishes
+     * in the kernel first: the teardown before a suspend and OFF wait for the
+     * group by the clock instead of being refused at once. */
+    {
+        fake_settle k;
+        ws_clock_ops clk;
+        reset_all();
+        ws_memset(&g_fw, 0, sizeof(g_fw));
+        ws_memset(&k, 0, sizeof(k));
+        clk.ctx = &k; clk.now_ms = fst_now; clk.sleep_ms = fst_sleep;
+        chk("settle_nothing_tracked_no_wait", ws_child_wait_gone(&g_srv, &o, 3000u, 20u, &clk) == 0u &&
+                                              k.sleeps == 0u);
+        g_fw.alive[0] = 777u;
+        ws_child_track(&g_srv, 777u);
+        k.gone_after = 5; k.pgid = 777u;
+        chk("settle_waits_for_killed_group", ws_ap_gate(&g_srv, "down", &o) == WS_AP_BUSY &&
+                                             ws_child_wait_gone(&g_srv, &o, 3000u, 20u, &clk) == 0u &&
+                                             k.sleeps == 5u && k.now == 100u &&
+                                             ws_ap_gate(&g_srv, "down", &o) == 0u);
+        /* A group stuck in the kernel: bounded by the clock, still refused after. */
+        ws_memset(&k, 0, sizeof(k));
+        g_fw.alive[0] = 778u;
+        ws_child_track(&g_srv, 778u);
+        chk("settle_stuck_group_bounded", ws_child_wait_gone(&g_srv, &o, 3000u, 20u, &clk) == 1u &&
+                                          k.now == 3000u && k.sleeps == 150u &&
+                                          ws_ap_gate(&g_srv, "down", &o) == WS_AP_BUSY);
+        chk("settle_no_budget_no_sleep", ws_child_wait_gone(&g_srv, &o, 0u, 20u, &clk) == 1u &&
+                                         k.sleeps == 150u);
+    }
+    /* Camera suspend. While suspending only "ap.sh suspend" may run. */
+    reset_all();
+    ws_memset(&g_fw, 0, sizeof(g_fw));
+    g_fw.loaded = 1;
+    g_srv.suspending = 1;
+    chk("susp_gate_only_suspend", ws_ap_gate(&g_srv, "up", &o) == WS_AP_REFUSED &&
+                                  ws_ap_gate(&g_srv, "standby", &o) == WS_AP_REFUSED &&
+                                  ws_ap_gate(&g_srv, "unload", &o) == WS_AP_REFUSED &&
+                                  ws_ap_gate(&g_srv, "suspend", &o) == 0u);
+    /* Torn down before the suspend: the wake cold-starts. */
+    g_srv.presuspend_done = 1;
+    chk("wake_after_teardown_cold", ws_on_wake(&g_srv, 0) == WS_WAKE_COLD && !g_srv.presuspend_done &&
+                                    !g_srv.suspending && !g_srv.chip_dead && g_srv.wakes == 1u);
+    chk("wake_nothing_loaded_cold", ws_on_wake(&g_srv, 0) == WS_WAKE_COLD && g_srv.wakes == 2u);
+    /* Our driver stayed loaded across the suspend: the chip lost power. No
+     * wl, no ifconfig, no rmmod (not even "suspend") until the camera restarts. */
+    g_srv.suspending = 1;
+    chk("wake_driver_loaded_dead", ws_on_wake(&g_srv, 1) == WS_WAKE_DEAD && g_srv.chip_dead &&
+                                   g_srv.chip_dead_why == WS_DEAD_WAKE && !g_srv.suspending);
+    ioctl_ok = 0;
+    for (i = 0; i < 4u; i++) ioctl_ok |= (ws_ap_gate(&g_srv, ioctl_actions[i], &o) != WS_AP_REFUSED);
+    ioctl_ok |= (ws_ap_gate(&g_srv, "suspend", &o) != WS_AP_REFUSED);
+    chk("wake_dead_no_ioctl", ioctl_ok == 0u);
+    r = 0;
+    for (i = 0; i < 120u; i++) r |= ws_dead_restart_step(&g_srv, t + i * 1000u, &o);
+    chk("wake_dead_stays_off", r == (WS_DR_KILLED | WS_DR_RESTART) && g_fw.kills == 1u &&
+                               g_srv.chip_dead && g_srv.restart_needed == 1u &&
+                               ws_ap_gate(&g_srv, "up", &o) == WS_AP_REFUSED);
+    /* SIGKILL by pidfile only when the pid still names the daemon. */
+    chk("comm_exact_with_newline", ws_comm_is("wpa_supplicant\n", 15u, "wpa_supplicant") &&
+                                   ws_comm_is("dhcpd\n", 6u, "dhcpd") && ws_comm_is("dhcpd", 5u, "dhcpd"));
+    chk("comm_other_task_refused", !ws_comm_is("im.elf\n", 7u, "wpa_supplicant") &&
+                                   !ws_comm_is("dhcpd2\n", 7u, "dhcpd") && !ws_comm_is("dhcp\n", 5u, "dhcpd") &&
+                                   !ws_comm_is("wpa_supplican\n", 14u, "wpa_supplicant"));
+    chk("comm_empty_refused", !ws_comm_is("", 0u, "dhcpd") && !ws_comm_is("\n", 1u, "dhcpd") &&
+                              !ws_comm_is("dhcpd\n", 6u, ""));
+    /* Kernel log: newest SDIO failure stamp; the cut first line is ignored. */
+    chk("kmsg_newest_sdio_fail", ws_kmsg_sdio_fail_ms(kmsg, ws_strlen(kmsg)) == 212931u);
+    chk("kmsg_none", ws_kmsg_sdio_fail_ms("x\n<6>[ 1.000000] mmc0: ok\n", 26u) == 0u);
+    chk("kmsg_first_line_cut", ws_kmsg_sdio_fail_ms("[ 9.000000] mmcio_x failed\n", 27u) == 0u);
+    chk("kmsg_no_stamp", ws_kmsg_sdio_fail_ms("x\nmmcio_x failed\n", 17u) == 0u);
+    chk("kmsg_empty", ws_kmsg_sdio_fail_ms("", 0u) == 0u);
+}
+
 static void run_wait_checks(void) {
     fake_child f;
     ws_child_ops ops;
@@ -1188,6 +1413,7 @@ static void run_wait_checks(void) {
     ops.kill_group = fc_kill;
     ops.sleep_ms = fc_sleep;
     ops.read_rc = fc_read_rc;
+    ops.stop = 0;
     ops.now_ms = 0;
     ws_memset(&f, 0, sizeof(f));
     ops.ctx = &f;
@@ -1221,6 +1447,14 @@ static void run_wait_checks(void) {
     f.exit_after = 1; f.reaped_elsewhere = 1;
     chk("wait_echild_no_rc_file_unknown", ws_wait_bounded(&ops, 42, 1000, 20, &err) == WS_WAIT_LOST &&
                                           err == -10 && !f.killed && f.slept_ms <= 1000u);
+    /* OFF during a worker wait: stop() kills the group and returns at once. */
+    ws_memset(&f, 0, sizeof(f));
+    ops.stop = fc_stop;
+    g_stop_after = 3;
+    chk("wait_stop_gives_up_at_once", ws_wait_bounded(&ops, 42, 30000, 20, 0) == WS_WAIT_STOPPED &&
+                                      f.killed && f.slept_ms == 40u);
+    ops.stop = 0;
+    g_stop_after = 0;
 
     /* OFF waits for the worker by the clock: 4 s, not 4000 sleeps of 10 ms. */
     {
@@ -1350,6 +1584,10 @@ static void run_status_widest_checks(void) {
     g_srv.xfer_read_max_ms = g_srv.xfer_skip_ms = g_srv.xfer_precrc_ms = g_srv.tcp_sndbuf = 0xFFFFFFFFu;
     /* worker scheduling and client_gone */
     g_srv.worker_policy = g_srv.worker_policy_was = g_srv.worker_prio_was = g_srv.client_gone = 0xFFFFFFFFu;
+    /* AP recovery, dead chip and suspend */
+    g_srv.ap_recoveries = g_srv.last_recover_rc = g_srv.chip_dead_why = g_srv.restart_needed = 0xFFFFFFFFu;
+    g_srv.chip_dead = 1;
+    g_srv.wakes = g_srv.suspend_hook = g_srv.presuspends = g_srv.last_presuspend_rc = 0xFFFFFFFFu;
     conn_init(&g_conn, &g_srv, "GET /status HTTP/1.1\r\n\r\n");
     k = conn_ops(&g_conn);
     body = (ws_http_serve(&g_srv, &k) == 0) ? resp_content_length(g_conn.resp) : 0xFFFFFFFFu;
@@ -2257,6 +2495,8 @@ int ws_run_checks(void) {
     run_cfg_checks();
     run_status_progress_checks();
     run_wait_checks();
+    run_ap_watch_checks();
+    run_dead_chip_checks();
     run_log_checks();
     run_client_gone_checks();
     run_req_log_checks();

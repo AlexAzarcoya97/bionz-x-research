@@ -83,6 +83,7 @@
 #define SYS_poll        168
 #define SYS_mmap2       192
 #define SYS_clock_gettime 263
+#define SYS_syslog      103
 #define SYS_prctl       172
 #define SYS_socket      281
 #define SYS_bind        282
@@ -262,14 +263,25 @@ static int ml_clone(void (*fn)(void), uint32_t stack_top) {
 
 /* ---- clock/log ---------------------------------------------------------- */
 
-static uint32_t platform_now(void) {
+static uint32_t clock_ms(int id, int *err) {
     struct timespec_ ts;
-    register int r0 __asm__("r0") = 1;   /* CLOCK_MONOTONIC */
+    register int r0 __asm__("r0") = id;
     register int r1 __asm__("r1") = (int)&ts;
     register int r7 __asm__("r7") = SYS_clock_gettime;
     __asm__ volatile("svc #0" : "+r"(r0) : "r"(r1), "r"(r7) : "memory");
+    if (err) *err = r0;
     if (r0 != 0) return 0;
     return (uint32_t)((uint32_t)ts.tv_sec * 1000u + (uint32_t)(ts.tv_nsec / 1000000));
+}
+
+static uint32_t platform_now(void) { return clock_ms(1 /*CLOCK_MONOTONIC*/, 0); }
+
+/* Time that keeps running while the camera sleeps, unlike CLOCK_MONOTONIC:
+ * CLOCK_BOOTTIME, or CLOCK_REALTIME on a kernel without it. */
+static uint32_t platform_sleep_clock_ms(void) {
+    int err = 0;
+    uint32_t t = clock_ms(7 /*CLOCK_BOOTTIME*/, &err);
+    return err ? clock_ms(0 /*CLOCK_REALTIME*/, 0) : t;
 }
 
 static uint32_t platform_now_cb(void *ctx) { (void)ctx; return platform_now(); }
@@ -326,8 +338,13 @@ typedef int  (*fsys_findfirst_t)(const char *pattern, uint32_t attr_mask, void *
 typedef int  (*fsys_findnext_t)(void *find_info);
 
 /* Every writable byte lives in the SMOD v2 bss region mapped after the code,
- * so the mod file stays small and the loader's --bss budget is explicit. */
-extern uint8_t __smod_bss[] __attribute__((visibility("hidden")));
+ * so the mod file stays small and the loader's --bss budget is explicit.
+ * Declared as words: the region starts at code_size bytes into a page-aligned
+ * mapping, and Mod Loader v2 refuses a code_size that is not a multiple of 4,
+ * so it is word-aligned. As bytes, the compiler read and wrote every field
+ * byte by byte, and a word shared with another thread (a pgid, a stamp)
+ * could be seen half written. */
+extern uint32_t __smod_bss[] __attribute__((visibility("hidden")));
 
 struct ws_mod_state {
     uint32_t   magic;
@@ -362,6 +379,15 @@ struct ws_mod_state {
     uint32_t   last_cap_seen;
     uint32_t   last_cap_event_ms;
     uint32_t   rediscover_pending;
+    uint32_t   worker_tid;
+    uint32_t   kmsg_seen;           /* newest kernel SDIO failure stamp already handled */
+    volatile uint32_t ap_busy;      /* an ap.sh call is being waited for */
+    volatile uint32_t resumed;      /* susp_gen of the suspend im.elf just ended (it closed
+                                     * /sys/power/state), 0 none */
+    volatile uint32_t susp_gen;     /* pre-suspend teardowns begun, counted on im.elf's thread */
+    volatile uint32_t susp_fd;      /* fd + 1 of im.elf's open /sys/power/state, 0 none */
+    uint32_t   got_open_orig;       /* im.elf GOT words before our interposition */
+    uint32_t   got_close_orig;
 };
 
 #define WS_STATE ((struct ws_mod_state *)__smod_bss)
@@ -704,14 +730,30 @@ static void child_kill_group(void *ctx, int pid) {
 
 static void child_sleep_ms(void *ctx, uint32_t ms) { (void)ctx; delay_ms(ms); }
 
-#define AP_RC_PATH "/tmp_bt/wifisync/ap.rc"
+/* One result file per action (/tmp_bt/wifisync/ap.<action>.rc), so a call
+ * from the menu thread and one from the worker never share it. */
+static void ap_rc_path(char *out, uint32_t cap, const char *action) {
+    const char *pre = "/tmp_bt/wifisync/ap.", *suf = ".rc";
+    uint32_t i = 0;
+    while (*pre && i + 1u < cap) out[i++] = *pre++;
+    while (*action && i + 1u < cap) out[i++] = *action++;
+    while (*suf && i + 1u < cap) out[i++] = *suf++;
+    out[i] = 0;
+}
+
+/* The worker gives up an ap.sh wait at once when OFF is requested; the menu
+ * thread (ON/OFF themselves) never does. */
+static int child_stop(void *ctx) {
+    (void)ctx;
+    return (WS_STATE->stop_flag || WS_STATE->srv.suspending) &&
+           sc3(224 /*SYS_gettid*/, 0, 0, 0) == (int)WS_STATE->worker_tid;
+}
 
 /* The wrapper writes "<rc>\n" with a shell builtin; only a complete line counts. */
 static int child_read_rc(void *ctx, uint32_t *rc) {
     char buf[8];
     uint32_t n = 0, v = 0;
-    (void)ctx;
-    if (read_file(AP_RC_PATH, buf, sizeof(buf), &n) != 0 || n < 2u || buf[n - 1u] != '\n') return 0;
+    if (read_file((const char *)ctx, buf, sizeof(buf), &n) != 0 || n < 2u || buf[n - 1u] != '\n') return 0;
     if (ws_parse_u32(buf, &v) != 0 || v > 255u) return 0;
     *rc = v;
     return 1;
@@ -726,25 +768,68 @@ static uint32_t ap_cap_ms(const char *action) {
     return 4000u;                               /* standby, active */
 }
 
-static int run_ap(const char *action) {
+/* Fork ap.sh <action> in its own process group (pid = pgid), out of the
+ * real-time class, through a wrapper that leaves its exit code in
+ * ap.<action>.rc: im.elf's SIGCHLD handler may reap the child before wait4
+ * sees it. Builtins only (echo, exit): this BusyBox lacks some applets. */
+static int ap_spawn(const char *action, char *rc_path, uint32_t rc_cap) {
     const char *argv[6];
     char env0[] = "PATH=/usr/bin:/bin:/usr/sbin:/sbin";
     char *envp[2];
-    ws_child_ops ops;
-    int pid, wait_err = 0;
-    uint32_t rc;
-    /* Run ap.sh through a wrapper that leaves its exit code in AP_RC_PATH:
-     * im.elf's SIGCHLD handler may reap the child before wait4 sees it.
-     * Builtins only (echo, exit): this BusyBox lacks some applets. */
+    int pid;
     argv[0] = "/bin/sh";
     argv[1] = "-c";
-    argv[2] = "/bin/sh /tmp_bt/wifisync/ap.sh \"$1\"; r=$?; echo $r > " AP_RC_PATH "; exit $r";
+    argv[2] = "/bin/sh /tmp_bt/wifisync/ap.sh \"$1\"; r=$?; echo $r > /tmp_bt/wifisync/ap.$1.rc; exit $r";
     argv[3] = "sh";
     argv[4] = action;
     argv[5] = 0;
-    (void)sc3(SYS_unlink, (int)AP_RC_PATH, 0, 0);
+    ap_rc_path(rc_path, rc_cap, action);
+    (void)sc3(SYS_unlink, (int)rc_path, 0, 0);
     envp[0] = env0;
     envp[1] = 0;
+    pid = sc3(SYS_fork, 0, 0, 0);
+    if (pid == 0) {
+        int prio0 = 0;                          /* struct sched_param { int sched_priority; } */
+        /* Leave the menu thread's real-time class: ap.sh, wpa_supplicant and
+         * dhcpd run as normal tasks (SCHED_OTHER = 0, priority 0). */
+        (void)sc3(SYS_sched_setscheduler, 0, 0, (int)&prio0);
+        (void)sc3(SYS_setpgid, 0, 0, 0);        /* own group, so a timeout kills it all */
+        (void)sc3(SYS_execve, (int)argv[0], (int)argv, (int)envp);
+        ml_exit(127);
+    }
+    return pid;
+}
+
+static int wlan_mods_loaded(void);
+static void chip_check_kmsg(void);
+static void wlan_ops(ws_wlan_ops *o);
+
+/* Our process groups that may outlive their wait, kept in a file as well:
+ * the loader zeroes the mod's state at every ON, and a call of ours left in
+ * the kernel before OFF must still block the next ON. */
+#define AP_PEND_FILE "/tmp_bt/wifisync/pending"
+static void pend_save(void) {
+    char buf[48];
+    uint32_t n = ws_pend_format(WS_STATE->srv.pend_pgid, WS_PEND_MAX, buf, sizeof(buf));
+    if (n) (void)write_file(AP_PEND_FILE, buf, n, 0);
+    else (void)sc3(SYS_unlink, (int)AP_PEND_FILE, 0, 0);
+}
+
+static int run_ap(const char *action) {
+    ws_child_ops ops;
+    ws_wlan_ops wo;
+    int pid, wait_err = 0;
+    uint32_t rc;
+    char rc_path[48];
+    wlan_ops(&wo);
+    chip_check_kmsg();                          /* no fork: the kernel log */
+    /* Never stack (a timed-out rmmod or wl may sit in D state), never ioctl a
+     * chip that may be dead. */
+    rc = ws_ap_gate(&WS_STATE->srv, action, &wo);
+    if (rc) {
+        platform_log(rc == WS_AP_BUSY ? "ap_busy" : "ap_refused", WS_STATE->srv.chip_dead_why);
+        return (int)rc;
+    }
     {
         char m[16];
         const char *pre = "ap_call_";
@@ -756,33 +841,35 @@ static int run_ap(const char *action) {
         WS_STATE->srv.last_ap_ms = platform_now() - WS_STATE->srv.start_ms;
         platform_log(m, platform_now());        /* before the fork: a hung call is visible */
     }
-    pid = sc3(SYS_fork, 0, 0, 0);
-    if (pid == 0) {
-        int prio0 = 0;                          /* struct sched_param { int sched_priority; } */
-        /* Leave the menu thread's real-time class: ap.sh, wpa_supplicant and
-         * dhcpd run as normal tasks (SCHED_OTHER = 0, priority 0). */
-        (void)sc3(SYS_sched_setscheduler, 0, 0, (int)&prio0);
-        (void)sc3(SYS_setpgid, 0, 0, 0);        /* own group, so a timeout kills it all */
-        (void)sc3(SYS_execve, (int)argv[0], (int)argv, (int)envp);
-        ml_exit(127);
-    }
+    WS_STATE->ap_busy = 1;
+    pid = ap_spawn(action, rc_path, sizeof(rc_path));
     if (pid < 0) {
+        WS_STATE->ap_busy = 0;
         WS_STATE->srv.ap_rc = 255u;
-        return -1;
+        return 255;
     }
-    ops.ctx = 0;
+    ops.ctx = rc_path;
     ops.poll_exit = child_poll_exit;
     ops.kill_group = child_kill_group;
     ops.sleep_ms = child_sleep_ms;
     ops.read_rc = child_read_rc;
+    ops.stop = child_stop;
     ops.now_ms = platform_now_cb;            /* the cap is time, whatever a sleep lasts */
     rc = ws_wait_bounded(&ops, pid, ap_cap_ms(action), 20u, &wait_err);
+    /* Killed or lost: a child in D state may outlive the kill. Track the group
+     * so nothing new is spawned until it is gone. */
+    if (rc == WS_WAIT_TIMED_OUT || rc == WS_WAIT_STOPPED || rc == WS_WAIT_LOST) {
+        ws_child_track(&WS_STATE->srv, (uint32_t)pid);
+        pend_save();
+    }
+    WS_STATE->ap_busy = 0;
     WS_STATE->srv.ap_rc = rc;
+    if (rc == WS_WAIT_STOPPED) platform_log("ap_stopped", 0);
     if (wait_err) platform_log("ap_wait_err", (uint32_t)(-wait_err));   /* 10 = ECHILD */
     if (rc == WS_WAIT_TIMED_OUT) platform_log("ap_timeout", ap_cap_ms(action));
     if (rc == WS_WAIT_LOST) platform_log("ap_rc_unknown", 0);
     platform_log("ap_rc", rc);
-    return rc == 0 ? 0 : -1;
+    return (int)rc;     /* ap.sh's code, 124 timed out, 125 unknown, 126 stopped, 255 no fork */
 }
 
 static int wlan_mods_loaded(void) {
@@ -820,33 +907,137 @@ static int gpio_power_off_safe(void) {
     return gpio_mode(GPIO_MODE_OUT_LOW);
 }
 
-static int platform_set_power(void *ctx, uint32_t state) {
-    int rc;
+/* ---- dead chip (ws_dead_restart_step) ----------------------------------- */
+
+#define AP_CHIP_DEAD_MARK "/tmp_bt/wifisync/chip_dead"   /* survives OFF/ON, not a reboot */
+
+static int group_alive_cb(void *ctx, int pgid) {
     (void)ctx;
-    if (state == WS_POWER_OFF) {
-        (void)run_ap("down");
-        WS_STATE->ap_up = 0;
-        WS_STATE->srv.ap_up = 0;
-        (void)gpio_power_off_safe();
-        return 0;
+    return pgid > 0 && sc3(SYS_kill, -pgid, 0, 0) == 0;
+}
+
+static int modules_loaded_cb(void *ctx) { (void)ctx; return wlan_mods_loaded(); }
+
+/* ap.sh loaded the modules (not Sony's own Wi-Fi). */
+static int ap_owns_modules(void) {
+    int fd = ml_open("/tmp_bt/wifisync/owned", O_RDONLY);
+    if (fd < 0) return 0;
+    ml_close(fd);
+    return wlan_mods_loaded();
+}
+
+/* /proc/<pid>/comm is `name`: the pid still belongs to the daemon that wrote
+ * the pidfile. */
+static int pid_is(uint32_t pid, const char *name) {
+    char path[32], comm[20], d[10];
+    const char *pre = "/proc/", *suf = "/comm";
+    uint32_t i = 0, n = 0;
+    int k = 0;
+    while (*pre) path[i++] = *pre++;
+    do { d[k++] = (char)('0' + pid % 10u); pid /= 10u; } while (pid);
+    while (k) path[i++] = d[--k];
+    while (*suf) path[i++] = *suf++;
+    path[i] = 0;
+    return read_file(path, comm, sizeof(comm), &n) == 0 && ws_comm_is(comm, n, name);
+}
+
+/* SIGKILL, not SIGTERM: a terminating wpa_supplicant would deinit the AP
+ * through the driver, which is what must not happen on a dead chip. Only when
+ * the pid is still that daemon: a pidfile left by one that died may name a pid
+ * reused since, and kill() on a thread id of im.elf would kill the camera. */
+static void kill_pidfile_now(const char *path, const char *name) {
+    char buf[16];
+    uint32_t n = 0, pid = 0;
+    if (read_file(path, buf, sizeof(buf), &n) == 0 && ws_parse_u32(buf, &pid) == 0 && pid > 1u) {
+        if (pid_is(pid, name)) (void)sc3(SYS_kill, (int)pid, 9 /*SIGKILL*/, 0);
+        else platform_log("pidfile_stale", pid);
     }
-    if (state == WS_POWER_STANDBY) {
-        if (WS_STATE->standby_deep) {
-            (void)run_ap("down");
-            WS_STATE->ap_up = 0;
-            WS_STATE->srv.ap_up = 0;
-            (void)gpio_power_off_safe();
-        } else if (WS_STATE->ap_up) {
-            (void)run_ap("standby");
-        }
-        return 0;
-    }
-    if (WS_STATE->ap_up) {
-        /* Already associated: only leave power save. */
-        (void)run_ap("active");
-        return 0;
-    }
-    /* Cold start: reset pulse only when SDIO modules are unloaded. */
+    (void)sc3(SYS_unlink, (int)path, 0, 0);
+}
+
+static void kill_daemons_cb(void *ctx) {
+    (void)ctx;
+    kill_pidfile_now("/tmp_bt/wifisync/wpa.pid", "wpa_supplicant");
+    kill_pidfile_now("/tmp_bt/wifisync/dhcpd.pid", "dhcpd");
+}
+
+static void wlan_ops(ws_wlan_ops *o) {
+    o->ctx = 0;
+    o->modules_loaded = modules_loaded_cb;
+    o->kill_daemons = kill_daemons_cb;
+    o->group_alive = group_alive_cb;
+}
+
+/* Up to cap_ms for our cut or timed-out ap.sh groups to go (they got SIGKILL,
+ * but an insmod, rmmod or ifconfig finishes its kernel call first). While one
+ * is alive every ap.sh call is refused (123). Returns how many are left. */
+static uint32_t ap_groups_settle(uint32_t cap_ms) {
+    ws_clock_ops clk;
+    ws_wlan_ops wo;
+    clk.ctx = 0;
+    clk.now_ms = platform_now_cb;
+    clk.sleep_ms = child_sleep_ms;
+    wlan_ops(&wo);
+    return ws_child_wait_gone(&WS_STATE->srv, &wo, cap_ms, 20u, &clk);
+}
+
+/* Kernel ms of the newest "mmcio_... failed" line in the last 1 KiB of the
+ * kernel log (syslog READ_ALL copies the newest records without consuming;
+ * a storm line is about 55 bytes); 0 when none or when the log cannot be
+ * read. No fork. Not inlined: it also runs on the camera's menu thread and on
+ * im.elf's suspend path, so its buffer stays off their frames. */
+static __attribute__((noinline)) uint32_t kmsg_sdio_fail_ms(void) {
+    char buf[1024];
+    int n = sc3(SYS_syslog, 3 /*SYSLOG_ACTION_READ_ALL*/, (int)buf, (int)sizeof(buf));
+    return n > 0 ? ws_kmsg_sdio_fail_ms(buf, (uint32_t)n) : 0u;
+}
+
+static void chip_mark_dead(uint32_t why) {
+    if (!ws_chip_mark_dead(&WS_STATE->srv, why)) return;
+    WS_STATE->ap_up = 0;
+    platform_log("chip_dead", why);
+    (void)write_file(AP_CHIP_DEAD_MARK, "1\n", 2u, 0);
+}
+
+/* A call of ours just proved the chip alive ("ap.sh up" read its bands) or
+ * took the driver away: the failure lines logged so far, some of them by that
+ * call's own insmod or rmmod, are not a dead chip. A real loss keeps logging,
+ * so the next check still sees a new stamp. */
+static void kmsg_rebase(void) {
+    uint32_t k = kmsg_sdio_fail_ms();
+    if (k) WS_STATE->kmsg_seen = k;
+}
+
+/* A new failure stamp (not merely a newer one: the stamps may restart). */
+static void chip_check_kmsg(void) {
+    uint32_t k = kmsg_sdio_fail_ms();
+    if (!k || k == WS_STATE->kmsg_seen) return;
+    WS_STATE->kmsg_seen = k;
+    platform_log("kmsg_sdio_fail", k);
+    chip_mark_dead(WS_DEAD_KMSG);
+}
+
+/* One dead-chip pass: SIGKILL the daemons; then the cold start if our
+ * modules are already gone, else nothing until the camera restarts (rmmod
+ * would block on the dead driver's lock). Returns 1 for the cold start. */
+static int dead_chip_step(void) {
+    ws_wlan_ops wo;
+    uint32_t r;
+    wlan_ops(&wo);
+    r = ws_dead_restart_step(&WS_STATE->srv, platform_now(), &wo);
+    if (r & WS_DR_KILLED) platform_log("dead_daemons_killed", 0);
+    if (r & WS_DR_RESTART) platform_log("restart_camera", WS_STATE->srv.chip_dead_why);
+    if (!(r & WS_DR_COLD)) return 0;
+    (void)sc3(SYS_unlink, (int)AP_CHIP_DEAD_MARK, 0, 0);
+    kmsg_rebase();
+    platform_log("dead_modules_gone", 0);
+    return 1;
+}
+
+/* Cold start: reset pulse only when SDIO modules are unloaded, then ap.sh up.
+ * Returns ap.sh's code, or 254 when the WLAN chip could not be powered. */
+static int ap_cold_start(void) {
+    int rc;
     if (wlan_mods_loaded()) {
         platform_log("wlan_mods_present", 1);
         rc = gpio_mode(GPIO_MODE_OUT_HIGH);
@@ -855,19 +1046,54 @@ static int platform_set_power(void *ctx, uint32_t state) {
         if (rc == 0) { delay_ms(15); rc = gpio_mode(GPIO_MODE_OUT_HIGH); }
     }
     platform_log("wlan_power_on", (uint32_t)(rc == 0));
-    if (rc != 0) return -1;
+    if (rc != 0) return 254;
     delay_ms(150);
     rc = run_ap("up");
-    if (rc == 0) WS_STATE->ap_up = 1;
+    if (rc == 0) {
+        WS_STATE->ap_up = 1;
+        kmsg_rebase();
+    }
     WS_STATE->srv.ap_up = WS_STATE->ap_up;
     return rc;
 }
 
+static int platform_set_power(void *ctx, uint32_t state) {
+    (void)ctx;
+    if (state == WS_POWER_OFF || (state == WS_POWER_STANDBY && WS_STATE->standby_deep)) {
+        ws_ap_watch_reset(&WS_STATE->srv);     /* the next ON or wake starts the AP at once */
+        if (!WS_STATE->srv.chip_dead) (void)run_ap("down");    /* refused if the chip just died */
+        WS_STATE->ap_up = 0;
+        WS_STATE->srv.ap_up = 0;
+        /* Dead chip: SIGKILL the daemons, nothing else while our modules stay. */
+        if (!WS_STATE->srv.chip_dead || dead_chip_step()) (void)gpio_power_off_safe();
+        return 0;
+    }
+    /* The dead-chip pass owns the AP; while suspending nothing may start. */
+    if (WS_STATE->srv.chip_dead || WS_STATE->srv.suspending) return 0;
+    if (state == WS_POWER_STANDBY) {
+        if (WS_STATE->ap_up) (void)run_ap("standby");
+        return 0;
+    }
+    if (WS_STATE->ap_up) {
+        /* Already associated: only leave power save. */
+        (void)run_ap("active");
+        return 0;
+    }
+    /* The AP was lost: the worker's paced recovery owns the retries, so a
+     * capture does not restart it outside the backoff. */
+    if (WS_STATE->srv.ap_attempts) return 0;
+    return ap_cold_start();
+}
+
 /* ---------------------------------------------------------------- server */
 
+/* OFF, or the camera is suspending (until the worker has handled the wake):
+ * a long poll, a transfer or a scan ends at once, so the worker stops reading
+ * the card while the camera goes to sleep and is back in its loop for the wake
+ * instead of sitting out a 20 s /events poll on a link that is gone. */
 static int platform_should_stop(void *ctx) {
     (void)ctx;
-    return (WS_STATE->stop_flag || !WS_STATE->session) ? 1 : 0;
+    return (WS_STATE->stop_flag || !WS_STATE->session || WS_STATE->srv.suspending) ? 1 : 0;
 }
 
 static int is_ascii_digit(char c) { return c >= '0' && c <= '9'; }
@@ -1275,12 +1501,218 @@ static uint32_t ap_health_bits(void) {
     if (read_file("/sys/class/net/wlan0/operstate", buf, sizeof(buf), &n) == 0) {
         bits |= 1u;
         if (n >= 2u && buf[0] == 'u' && buf[1] == 'p') bits |= 2u;
+        if (n >= 4u && buf[0] == 'd' && buf[1] == 'o' && buf[2] == 'w' && buf[3] == 'n') bits |= 16u;
     }
     if (module_listed("bcmdhd ")) bits |= 4u;
     if (read_file("/tmp_bt/wifisync/wpa.pid", buf, sizeof(buf), &n) == 0 &&
         ws_parse_u32(buf, &pid) == 0 && pid > 1u && sc3(SYS_kill, (int)pid, 0, 0) == 0)
         bits |= 8u;
     return bits;
+}
+
+/* bcmdhd loaded but not by ap.sh (no owned file): Sony's own Wi-Fi holds the chip. */
+static int sony_wifi_holds_chip(void) {
+    int fd;
+    if (!(WS_STATE->srv.ap_health & 4u)) return 0;
+    fd = ml_open("/tmp_bt/wifisync/owned", O_RDONLY);
+    if (fd < 0) return 1;
+    ml_close(fd);
+    return 0;
+}
+
+/* Bring a lost AP back, from the worker only: bounded down, then the same
+ * cold start as ON (WL_REG_ON pulse when the modules are gone, then up).
+ * Every ap.sh wait gives up at once when OFF is requested. */
+static void ap_recover(void) {
+    int rc;
+    platform_log("ap_recover_start", WS_STATE->srv.ap_attempts);
+    if (sony_wifi_holds_chip()) {
+        rc = 3;                 /* leave it alone: ap.sh up would refuse with 3 too */
+        platform_log("ap_recover_busy", 3);
+    } else {
+        rc = run_ap("down");    /* refused (122) if the kernel log shows the chip dead */
+        WS_STATE->ap_up = 0;
+        WS_STATE->srv.ap_up = 0;
+        if (rc != (int)WS_AP_REFUSED && rc != (int)WS_AP_BUSY)
+            rc = WS_STATE->stop_flag ? (int)WS_WAIT_STOPPED : ap_cold_start();
+        if (rc == 0) {          /* back at full power: the idle timer takes it to standby */
+            WS_STATE->srv.power = WS_POWER_ACTIVE;
+            WS_STATE->srv.last_activity_ms = platform_now();
+        }
+    }
+    WS_STATE->srv.ap_recoveries++;
+    WS_STATE->srv.last_recover_rc = (uint32_t)rc;
+    platform_log("ap_recover", (uint32_t)rc);
+}
+
+/* ---- camera suspend: im.elf's /sys/power/state, interposed ----------------
+ * ILCE-6400 2.00 (8.2.5.7) im.elf, non-PIE at 0x8000: the 0x0092014F handler
+ * (0x9C48) calls 0x93D8, which opens "/sys/power/state" (0xBF5E) through
+ * open@plt and writes "warm" (mode 0x27) or "mem", then close@plt. The write
+ * returns once Linux has resumed. Same chain as E0799 (ILCE-7M3 4.04). Only
+ * these two im.elf GOT words change, in RAM; OFF puts them back. The hooks do
+ * not chain to libc: open and close are raw syscalls (im.elf's own code never
+ * reads errno: no __errno_location import). */
+#ifndef IM_SUSPEND_FN                    /* the host shim points these at its own copies */
+#define IM_SUSPEND_FN    0x000093D8u
+#define IM_SUSPEND_PATH  0x0000BF5Eu
+#define IM_OPEN_PLT      0x00008E6Cu
+#define IM_CLOSE_PLT     0x00009024u
+#define IM_OPEN_GOT      0x00014C20u
+#define IM_CLOSE_GOT     0x00014CACu
+#endif
+
+#define PRESUSPEND_SETTLE_MS 3000u   /* for the worker's cut ap.sh call to be gone */
+#define OFF_SETTLE_MS        3000u   /* the same at OFF, on the menu thread */
+
+static void presuspend(void);
+
+__attribute__((used)) static int im_open_hook(const char *path, int flags, int mode) {
+    int susp = path == (const char *)IM_SUSPEND_PATH;
+    int fd;
+    if (susp) presuspend();             /* before the write: the chip is still alive */
+    fd = sc3(SYS_open, (int)path, flags, mode);
+    if (fd < 0) {
+        if (susp) WS_STATE->resumed = WS_STATE->susp_gen;   /* no suspend after all */
+        return -1;
+    }
+    if (susp) WS_STATE->susp_fd = (uint32_t)fd + 1u;
+    return fd;
+}
+
+__attribute__((used)) static int im_close_hook(int fd) {
+    uint32_t s = WS_STATE->susp_fd;
+    if (s && (uint32_t)fd + 1u == s) {   /* the write returned: Linux has resumed */
+        WS_STATE->susp_fd = 0;
+        WS_STATE->resumed = WS_STATE->susp_gen;
+    }
+    return sc3(SYS_close, fd, 0, 0) < 0 ? -1 : 0;
+}
+
+static void suspend_hook_install(void) {
+    volatile uint32_t *go = (volatile uint32_t *)IM_OPEN_GOT;
+    volatile uint32_t *gc = (volatile uint32_t *)IM_CLOSE_GOT;
+    uint32_t ho = (uint32_t)im_open_hook, hc = (uint32_t)im_close_hook;
+    if (!same_code(IM_SUSPEND_FN,
+                   "\xb0\xb5\x41\xf2\x01\x01\x00\xaf\x05\x46\x11\x48\xff\xf7\x42\xed"
+                   "\x04\x1e\x19\xdb\x01\x2d\x05\xd1\x01\xf0\xdc\xfa\x20\x46\x0d\x49"
+                   "\x04\x22\x0a\xe0\x01\xf0\xf4\xfa\x10\xb1\x01\xf0\xd3\xfa\x06\xe0"
+                   "\x01\xf0\xd0\xfa\x08\x49\x20\x46\x03\x22\xff\xf7\xbe\xed\x20\x46"
+                   "\xff\xf7\x04\xee\x00\x20\xb0\xbd\x4f\xf0\xff\x30\xb0\xbd\x00\xbf"
+                   "\x5e\xbf\x00\x00\x6f\xbf\x00\x00\x74\xbf\x00\x00", 0x5Cu) ||
+        !same_code(IM_OPEN_PLT, "\x00\xc6\x8f\xe2\x0b\xca\x8c\xe2\xac\xfd\xbc\xe5", 12u) ||
+        !same_code(IM_CLOSE_PLT, "\x00\xc6\x8f\xe2\x0b\xca\x8c\xe2\x80\xfc\xbc\xe5", 12u) ||
+        !same_code(IM_SUSPEND_PATH, "/sys/power/state", 17u)) {
+        platform_log("suspend_hook_refused", 1);
+        return;
+    }
+    if (*go == ho && *gc == hc) {           /* still ours from an ON without OFF */
+        WS_STATE->srv.suspend_hook = 1;
+        platform_log("suspend_hook", 2);
+        return;
+    }
+    if (*go == ho || *gc == hc) {
+        platform_log("suspend_hook_refused", 2);
+        return;
+    }
+    WS_STATE->got_open_orig = *go;
+    WS_STATE->got_close_orig = *gc;
+    WS_STATE->susp_fd = 0;
+    WS_STATE->resumed = 0;
+    *gc = hc;                               /* close first: it only acts once open has */
+    __asm__ volatile("dmb" ::: "memory");
+    *go = ho;
+    __asm__ volatile("dmb" ::: "memory");
+    {
+        /* Read both words back. If another im.elf thread resolved `open` or
+         * `close` for the first time in between, the dynamic linker wrote
+         * its own address over ours: put back the original of any word that
+         * is still ours and do not claim the hook. */
+        uint32_t ro = *go, rc = *gc;
+        platform_log("got_open", ro);
+        platform_log("got_close", rc);
+        if (ro != ho || rc != hc) {
+            if (*go == ho) *go = WS_STATE->got_open_orig;
+            __asm__ volatile("dmb" ::: "memory");
+            if (*gc == hc) *gc = WS_STATE->got_close_orig;
+            __asm__ volatile("dmb" ::: "memory");
+            platform_log("suspend_hook_refused", 3);
+            return;
+        }
+    }
+    WS_STATE->srv.suspend_hook = 1;
+    platform_log("suspend_hook", 1);
+}
+
+static void suspend_hook_remove(void) {
+    volatile uint32_t *go = (volatile uint32_t *)IM_OPEN_GOT;
+    volatile uint32_t *gc = (volatile uint32_t *)IM_CLOSE_GOT;
+    if (*go == (uint32_t)im_open_hook && WS_STATE->got_open_orig) *go = WS_STATE->got_open_orig;
+    __asm__ volatile("dmb" ::: "memory");
+    if (*gc == (uint32_t)im_close_hook && WS_STATE->got_close_orig) *gc = WS_STATE->got_close_orig;
+    __asm__ volatile("dmb" ::: "memory");
+    WS_STATE->srv.suspend_hook = 0;
+}
+
+/* On im.elf's thread, inside its open of /sys/power/state, bounded: stop the
+ * AP and unload our modules while the chip still answers, then WL_REG_ON low.
+ * On a chip already dead: SIGKILL the daemons only, no ioctl. */
+static void presuspend(void) {
+    ws_clock_ops clk;
+    uint32_t t0 = platform_now();
+    int rc = 0;
+    if (!WS_STATE->ready) return;
+    WS_STATE->susp_gen++;                   /* first: the worker compares it after its wake pass */
+    __asm__ volatile("dmb" ::: "memory");
+    WS_STATE->srv.suspending = 1;           /* the worker stops and starts nothing */
+    WS_STATE->resumed = 0;                  /* a wake not handled yet is superseded by this suspend */
+    platform_log("presuspend", WS_STATE->srv.presuspends + 1u);
+    clk.ctx = 0;
+    clk.now_ms = platform_now_cb;
+    clk.sleep_ms = child_sleep_ms;
+    if (ws_wait_flag_clear(&WS_STATE->ap_busy, 1500u, 10u, &clk) != 0)
+        platform_log("presuspend_wait", 1500u);
+    chip_check_kmsg();
+    if (ap_owns_modules()) {
+        kill_daemons_cb(0);
+        if (WS_STATE->srv.chip_dead) {
+            rc = (int)WS_AP_REFUSED;
+        } else {
+            /* The worker's call was just cut: wait for its killed group, or
+             * "ap.sh suspend" is refused (123) and the driver stays loaded
+             * across the suspend. PRESUSPEND_SETTLE_MS in all with the wait above. */
+            uint32_t spent = platform_now() - t0;
+            uint32_t left = ap_groups_settle(spent < PRESUSPEND_SETTLE_MS ? PRESUSPEND_SETTLE_MS - spent : 0u);
+            if (left) platform_log("presuspend_busy", left);
+            rc = run_ap("suspend");
+            if (rc == 0) kmsg_rebase();
+        }
+    }
+    if (!wlan_mods_loaded()) {
+        (void)gpio_power_off_safe();
+        WS_STATE->srv.presuspend_done = 1;
+    }
+    WS_STATE->ap_up = 0;
+    WS_STATE->srv.ap_up = 0;
+    WS_STATE->srv.presuspends++;
+    WS_STATE->srv.last_presuspend_rc = (uint32_t)rc;
+    platform_log("presuspend_rc", (uint32_t)rc);
+}
+
+/* The modules are gone after a dead chip: cold start, counted as a recovery,
+ * unless the AP is meant to be down (OFF, deep standby). */
+static void dead_chip_cold_start(void) {
+    uint32_t power = WS_STATE->srv.power;
+    int rc;
+    if (!(power == WS_POWER_ACTIVE || (power == WS_POWER_STANDBY && !WS_STATE->standby_deep))) return;
+    rc = ap_cold_start();
+    if (rc == 0) {
+        WS_STATE->srv.power = WS_POWER_ACTIVE;
+        WS_STATE->srv.last_activity_ms = platform_now();
+    }
+    WS_STATE->srv.ap_recoveries++;
+    WS_STATE->srv.last_recover_rc = (uint32_t)rc;
+    platform_log("ap_recover", (uint32_t)rc);
 }
 
 /* The worker's tid in a file while it runs: Mod Loader v2 zeroes the mod
@@ -1319,7 +1751,8 @@ static void ws_worker(void) {
      * closes this one, whatever WS_STATE->listen_fd holds later. */
     int lfd = WS_STATE->listen_fd;
     uint32_t session = WS_STATE->session;
-    uint32_t last_health_ms = 0;
+    uint32_t last_health_ms = 0, last_mono = platform_now(), last_wall = platform_sleep_clock_ms();
+    WS_STATE->worker_tid = (uint32_t)sc3(224 /*SYS_gettid*/, 0, 0, 0);
     WS_STATE->worker_running = 1;
     (void)sc3(SYS_prctl, 15 /*PR_SET_NAME*/, (int)"wifisync", 0);   /* this thread only */
     worker_mark((uint32_t)sc3(224 /*SYS_gettid*/, 0, 0, 0));
@@ -1344,14 +1777,64 @@ static void ws_worker(void) {
         platform_log("worker_sched_now", WS_STATE->srv.worker_policy);
     }
     while (!WS_STATE->stop_flag && session && WS_STATE->session == session) {
-        uint32_t beat = platform_now();
+        uint32_t beat = platform_now(), wall = platform_sleep_clock_ms(), wake_gen;
+        int woke = 0;
         WS_STATE->srv.worker_beat_ms = beat - WS_STATE->srv.start_ms;
-        if ((uint32_t)(beat - last_health_ms) >= 5000u) {      /* every 5 s, no fork */
+        /* The sleep clock ran ahead of the monotonic one: the camera slept. */
+        if (last_wall && wall && (int32_t)((wall - last_wall) - (beat - last_mono)) > 5000) {
+            woke = 1;
+            platform_log("wake_detected", (wall - last_wall) - (beat - last_mono));
+        }
+        last_mono = beat;
+        last_wall = wall;
+        wake_gen = WS_STATE->resumed;       /* the suspend im.elf just ended, 0 none */
+        if (wake_gen || (woke && !WS_STATE->srv.suspend_hook)) {
+            /* Back from a camera suspend. Torn down before it: cold start.
+             * Otherwise our driver stayed loaded and the chip lost power:
+             * mark it dead before anything can issue an ioctl. */
+            uint32_t plan;
+            if (WS_STATE->resumed == wake_gen) WS_STATE->resumed = 0;
+            plan = ws_on_wake(&WS_STATE->srv, ap_owns_modules());
+            __asm__ volatile("dmb" ::: "memory");
+            if (wake_gen && WS_STATE->susp_gen != wake_gen) {
+                /* im.elf began the next suspend before this wake was handled:
+                 * its teardown owns the AP again (ws_on_wake cleared the flag). */
+                WS_STATE->srv.suspending = 1;
+                platform_log("wake_superseded", wake_gen);
+            }
+            platform_log("wake", plan);
+            if (plan == WS_WAKE_DEAD) {
+                platform_log("chip_dead", WS_DEAD_WAKE);
+                (void)write_file(AP_CHIP_DEAD_MARK, "1\n", 2u, 0);
+            } else if (!WS_STATE->stop_flag && !WS_STATE->srv.suspending) {
+                dead_chip_cold_start();
+            }
+            last_health_ms = beat;
+        } else if (WS_STATE->srv.suspending) {
+            /* Between the pre-suspend teardown and the resume: start nothing. */
+            last_health_ms = beat;
+        } else if (woke) {
+            platform_log("wake_no_suspend", 0);     /* no write seen: the kernel log decides */
+        }
+        if (woke || (uint32_t)(beat - last_health_ms) >= 5000u) chip_check_kmsg();   /* no fork */
+        if (WS_STATE->srv.suspending) {
+            /* nothing until the resume */
+        } else if (WS_STATE->srv.chip_dead) {
+            if (dead_chip_step() && !WS_STATE->stop_flag) dead_chip_cold_start();
+            last_health_ms = beat;
+        } else if (woke || (uint32_t)(beat - last_health_ms) >= 5000u) {      /* every 5 s, no fork */
             uint32_t h = ap_health_bits();
+            uint32_t power = WS_STATE->srv.power;
             last_health_ms = beat;
             ap_logs_cap();
             if (h != WS_STATE->srv.ap_health) platform_log("ap_health", h);
             WS_STATE->srv.ap_health = h;
+            /* Only while the AP should be up: not in deep standby, not OFF. */
+            if (power == WS_POWER_ACTIVE || (power == WS_POWER_STANDBY && !WS_STATE->standby_deep)) {
+                uint32_t act = ws_ap_watch(&WS_STATE->srv, h, beat, woke);
+                if (act & WS_AP_LOST) platform_log("ap_lost", h);
+                if ((act & WS_AP_RECOVER) && !WS_STATE->stop_flag) ap_recover();
+            }
         }
         struct pollfd_ p;
         p.fd = lfd;
@@ -1582,6 +2065,7 @@ __attribute__((used)) void ws_on(int on) {
 
     if (!on) {
         ws_clock_ops clk;
+        suspend_hook_remove();                 /* im.elf's open/close back to libc */
         WS_STATE->stop_flag = 1;
         clk.ctx = 0;
         clk.now_ms = platform_now_cb;
@@ -1590,8 +2074,21 @@ __attribute__((used)) void ws_on(int on) {
         if (ws_wait_flag_clear(&WS_STATE->worker_running, 4000u, 10u, &clk) != 0)
             platform_log("worker_stop_timeout", 4000u);
         if (WS_STATE->ready) {
+            /* OFF cut the worker's ap.sh call: wait for its killed group, or
+             * the "down" below is refused (123) and the driver stays loaded
+             * with nobody left to unload it. Not on a dead chip: no "down" then. */
+            if (!WS_STATE->srv.chip_dead) {
+                uint32_t left = ap_groups_settle(OFF_SETTLE_MS);
+                if (left) platform_log("off_busy", left);
+            }
             ws_power_off(&WS_STATE->srv);      /* AP down + WL_REG_ON low */
             save_state(ws_seq_floor(&WS_STATE->srv), ws_saved_floor(&WS_STATE->srv), 0);
+            {
+                ws_wlan_ops wo;
+                wlan_ops(&wo);
+                (void)ws_child_busy(&WS_STATE->srv, &wo);   /* forget the groups that are gone */
+                pend_save();
+            }
         }
         WS_STATE->ready = 0;
         platform_log("mod_off", 0);
@@ -1612,6 +2109,38 @@ __attribute__((used)) void ws_on(int on) {
         return;
     default:
         break;
+    }
+    {
+        /* A call of ours that outlived the last OFF (its group saved by
+         * pend_save): never start while it may still be in the kernel. */
+        char pb[48];
+        uint32_t pn = 0, pg[WS_PEND_MAX], k, i;
+        if (read_file(AP_PEND_FILE, pb, sizeof(pb), &pn) == 0) {
+            k = ws_pend_parse(pb, pn, pg, WS_PEND_MAX);
+            for (i = 0; i < k; i++) {
+                if (group_alive_cb(0, (int)pg[i])) {
+                    platform_log("on_refused_pending", pg[i]);
+                    return;
+                }
+            }
+            (void)sc3(SYS_unlink, (int)AP_PEND_FILE, 0, 0);
+        }
+    }
+    {
+        /* A chip found dead before the last OFF, its modules still loaded:
+         * nothing of ours may touch that driver (rmmod included) until the
+         * camera restarts, which clears /tmp_bt. */
+        int fd = ml_open(AP_CHIP_DEAD_MARK, O_RDONLY);
+        if (fd >= 0) {
+            ml_close(fd);
+            if (wlan_mods_loaded()) {
+                platform_log("on_refused_chip_dead", 0);
+                platform_log("restart_camera", WS_DEAD_MARKER);
+                return;
+            }
+            (void)sc3(SYS_unlink, (int)AP_CHIP_DEAD_MARK, 0, 0);
+        }
+        WS_STATE->kmsg_seen = kmsg_sdio_fail_ms();     /* older failures are not this ON's */
     }
     {
         /* On the camera the loader zeroed worker_running above: ask the file. */
@@ -1754,6 +2283,7 @@ __attribute__((used)) void ws_on(int on) {
         WS_STATE->ready = 0;
         return;
     }
+    suspend_hook_install();
     platform_log("mod_active", 0);
 }
 

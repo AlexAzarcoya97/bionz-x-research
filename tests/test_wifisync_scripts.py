@@ -103,6 +103,81 @@ class WifiSyncScriptTest(unittest.TestCase):
 
 
 
+class WifiSyncAdapterStateTest(unittest.TestCase):
+    def test_state_region_is_word_aligned(self) -> None:
+        # Declared as bytes, every WS_STATE field was read and written byte
+        # by byte (ldrb/strb), so a word another thread writes could be seen
+        # half written.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        self.assertIn('extern uint32_t __smod_bss[] __attribute__((visibility("hidden")));', text)
+        self.assertNotIn("extern uint8_t __smod_bss[]", text)
+
+class WifiSyncApBehaviourTest(unittest.TestCase):
+    """Runs ap.sh's own functions in a sandbox: /proc, the module list and
+    every command that would touch the system (kill, ifconfig, rmmod, sleep,
+    usleep) are replaced, and each call is recorded."""
+
+    def setUp(self) -> None:
+        self.shell = shutil.which("sh")
+        if not self.shell:
+            self.skipTest("no POSIX sh")
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "dir").mkdir()
+        (self.root / "proc").mkdir()
+        text = self.script_text()
+        cut = text.index('case "${1:-status}" in')
+        (self.root / "lib.sh").write_text(text[:cut], encoding="utf-8")
+
+    def script_text(self) -> str:
+        return SCRIPT.read_text(encoding="utf-8")
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def proc(self, pid: int, comm: str) -> None:
+        d = self.root / "proc" / str(pid)
+        d.mkdir()
+        (d / "comm").write_text(comm + "\n", encoding="utf-8")
+
+    def run_ap(self, body: str, modules: str = "", usleep: bool = True) -> list[str]:
+        (self.root / "modules").write_text(modules, encoding="utf-8")
+        nap = 'usleep() { echo "usleep $*" >> "$T/calls"; }' if usleep else "usleep() { return 127; }"
+        script = f"""
+. "$T/lib.sh"
+DIR="$T/dir"; LOG="$DIR/ap.log"; STATE="$DIR/ap.state"; PROC="$T/proc"
+loaded() {{ grep -q "^$1 " "$T/modules" 2>/dev/null; }}
+kill() {{ echo "kill $*" >> "$T/calls"; }}
+sleep() {{ echo "sleep $*" >> "$T/calls"; }}
+{nap}
+ifconfig() {{ echo "ifconfig $*" >> "$T/calls"; }}
+rmmod() {{ echo "rmmod $*" >> "$T/calls"; }}
+: > "$T/calls"
+{body}
+"""
+        env = dict(os.environ, T=str(self.root))
+        subprocess.run([self.shell, "-c", script], check=True, timeout=30, env=env)
+        return (self.root / "calls").read_text(encoding="utf-8").splitlines()
+
+    def test_owned_kept_when_rmmod_fails(self) -> None:
+        # rmmod failed: the driver still loaded is ours. Dropping `owned` would
+        # make it look like Sony's Wi-Fi, and `up` would refuse until a restart.
+        d = self.root / "dir"
+        (d / "owned").write_text("", encoding="utf-8")
+        self.run_ap("down", modules="bcmdhd 1 0 - Live 0x0\n")
+        self.assertTrue((d / "owned").exists())
+        self.assertIn("rmmod_failed", (d / "ap.log").read_text(encoding="utf-8"))
+
+    def test_owned_removed_when_modules_go(self) -> None:
+        d = self.root / "dir"
+        (d / "owned").write_text("", encoding="utf-8")
+        self.run_ap("""
+rmmod() { echo "rmmod $*" >> "$T/calls"; grep -v "^$1 " "$T/modules" > "$T/m2"; mv "$T/m2" "$T/modules"; }
+down""", modules="bcmdhd 1 0 - Live 0x0\nmmcioWrapper 1 0 - Live 0x0\n")
+        self.assertFalse((d / "owned").exists())
+
+
+
 class WifiSyncAdapterMemoryTest(unittest.TestCase):
     def test_worker_stack_is_not_executable(self) -> None:
         # ml_mmap() only maps the worker's stack: read-write, never RWX.

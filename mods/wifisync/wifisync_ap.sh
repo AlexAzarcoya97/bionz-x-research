@@ -65,6 +65,21 @@ wlan_present() { [ -d /sys/class/net/$IFACE ]; }
 ap_completed() {
   wpa_cli -p "$DIR/ctrl" -i "$IFACE" status 2>/dev/null | grep -q 'wpa_state=COMPLETED'
 }
+# Our modules only (owned), no ifconfig, no wl. `owned` goes with them only:
+# after a failed rmmod the driver still loaded is ours, not Sony's.
+unload_mods() {
+  if [ -f "$DIR/owned" ]; then
+    for m in bcmdhd mmcioWrapper mmc_core cfg80211 compat wlanIrq; do
+      loaded "$m" && rmmod "$m" 2>>"$LOG" || true
+    done
+    if loaded bcmdhd || loaded mmcioWrapper; then
+      say rmmod_failed
+    else
+      rm -f "$DIR/owned"
+    fi
+  fi
+  echo 'state=OFF' > "$STATE" 2>/dev/null
+}
 down() {
   say down
   if sony_holds_chip; then
@@ -72,13 +87,7 @@ down() {
     return 0
   fi
   stop_user
-  if [ -f "$DIR/owned" ]; then
-    for m in bcmdhd mmcioWrapper mmc_core cfg80211 compat wlanIrq; do
-      loaded "$m" && rmmod "$m" 2>>"$LOG" || true
-    done
-  fi
-  rm -f "$DIR/owned"
-  echo 'state=OFF' > "$STATE" 2>/dev/null
+  unload_mods
   return 0
 }
 # /tmp_bt is a 1 MiB tmpfs: each `up` starts a new ap.log and wpa.log and
@@ -177,7 +186,10 @@ case "${1:-status}" in
   down) down ;;
   standby) wl -i "$IFACE" pm 2 2>>"$LOG" && echo 'state=STANDBY' > "$STATE" ;;
   active) wl -i "$IFACE" pm 0 2>>"$LOG" && echo 'state=ACTIVE' > "$STATE" ;;
+  # Sony is about to suspend and the chip is still alive: the mod already
+  # killed wpa_supplicant and dhcpd; stop the interface and unload, fast.
+  suspend) say suspend; ifconfig "$IFACE" down 2>/dev/null; unload_mods; ! loaded bcmdhd ;;
   status) cat "$STATE" 2>/dev/null || echo 'state=OFF' ;;
-  *) echo 'usage: ap.sh up|down|standby|active|status' >&2; exit 2 ;;
+  *) echo 'usage: ap.sh up|down|standby|active|suspend|status' >&2; exit 2 ;;
 esac
 exit $?
