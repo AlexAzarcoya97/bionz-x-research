@@ -3289,7 +3289,8 @@
         "C3106",
         "C3107",
         "C3108",
-        "C3109"
+        "C3109",
+        "C3110"
       ],
       "inactive_claims": [
         "R06",
@@ -24012,6 +24013,13 @@
         "id": "C3109",
         "file": "3108-avcam-9r-s1-band-v14-concolic-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3110",
+        "file": "3108-avcam-9r-s1-band-v14-concolic-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E3109": [
@@ -24020,6 +24028,22 @@
         "kind": "claim",
         "id": "C3109",
         "file": "3109-avcam-9r-s1-band-v15-camcore-and-thread-info-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3110",
+        "file": "3109-avcam-9r-s1-band-v15-camcore-and-thread-info-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3110": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3110",
+        "file": "3110-avcam-9r-s1-band-v16-10bin-vmlinux-dmac-and-wide-vtables.md",
         "status": "verified-offline"
       }
     ],
@@ -26039,6 +26063,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3109",
+        "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3110",
         "file": "7043-avcam-linked-scale-engine-v9-dual-pool-rtti.md",
         "status": "verified-offline"
       }
@@ -32286,6 +32317,9 @@
       "qemu-a6400"
     ],
     "3109-avcam-9r-s1-band-v15-camcore-and-thread-info-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "3110-avcam-9r-s1-band-v16-10bin-vmlinux-dmac-and-wide-vtables.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
