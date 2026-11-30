@@ -810,7 +810,8 @@
         "C5004",
         "C2383",
         "C2385",
-        "C2386"
+        "C2386",
+        "C2388"
       ],
       "inactive_claims": []
     },
@@ -950,7 +951,8 @@
         "C442",
         "C446",
         "C450",
-        "C485"
+        "C485",
+        "C2390"
       ],
       "inactive_claims": []
     },
@@ -1266,7 +1268,8 @@
         "C283",
         "C383",
         "C381",
-        "C464"
+        "C464",
+        "C2389"
       ],
       "inactive_claims": []
     },
@@ -3173,7 +3176,10 @@
         "C613",
         "C614",
         "C615",
-        "C616"
+        "C616",
+        "C617",
+        "C618",
+        "C619"
       ],
       "inactive_claims": [
         "R06",
@@ -22811,6 +22817,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2388": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2388",
+        "file": "2388-avcam-signed-color-history-weight-wrap.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C617",
+        "file": "2388-avcam-signed-color-history-weight-wrap.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2389": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2389",
+        "file": "2389-avcam-panorama-rectangle-projection-and-clipping.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C618",
+        "file": "2389-avcam-panorama-rectangle-projection-and-clipping.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2390": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2390",
+        "file": "2390-avcam-lens-calibration-bracket-search.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C619",
+        "file": "2390-avcam-lens-calibration-bracket-search.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -30569,6 +30623,18 @@
       "qemu-a6400"
     ],
     "2386-avcam-calibration-line-and-region-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2388-avcam-signed-color-history-weight-wrap.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2389-avcam-panorama-rectangle-projection-and-clipping.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2390-avcam-lens-calibration-bracket-search.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

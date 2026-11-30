@@ -811,6 +811,9 @@ records = [
   "E2384",
   "E2385",
   "E2386",
+  "E2388",
+  "E2389",
+  "E2390",
   "E1974",
 ]
 
@@ -5989,3 +5992,24 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Three original color-calibration routines derive fixed-point lines, test points inside half-open rectangles with strict line boundaries, and choose among eight presets. Stock replay covers all 256 preset admission masks and both signs of wrapped division operands."
 evidence = ["E2386"]
+
+[[claim]]
+id = "C617"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The signed calibration history updater reduces the sum of its weights to one byte before division. Native replay verifies all 256 reduced denominators, both signs of the numerator and the stored low word of wide quotients."
+evidence = ["E2388"]
+
+[[claim]]
+id = "C618"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock panorama wrapper supplies two scale factors, a row bank and a marker to the native geometry calculation. Single-row fixtures verify the projected rectangle, clipping and ordered writes in three layouts."
+evidence = ["E2389"]
+
+[[claim]]
+id = "C619"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The lens bracket search returns a matching midpoint immediately and tests the upper endpoint when two candidates remain. Stock replay verifies every local edge, including duplicate keys, in 22,126 complete returns per extraction."
+evidence = ["E2390"]

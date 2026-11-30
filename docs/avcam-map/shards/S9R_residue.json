@@ -5712,10 +5712,10 @@
   },
   "functions": {
     "total": 56782,
-    "unmapped": 4321,
+    "unmapped": 4320,
     "located": 141,
-    "decompiled": 17830,
-    "spec_ready": 34490,
+    "decompiled": 17829,
+    "spec_ready": 34492,
     "entry_points": []
   },
   "notes": [
@@ -5754,6 +5754,9 @@
     "E2382: The S9R ExtInfo lookup at 0x63b9bd48 advances from DECOMPILED to SPEC_READY. Stock replay verifies 41 inclusive thresholds and the mode-two override across 744 complete returns on each extraction.",
     "E2383: Two S9R entries advance from UNMAPPED to SPEC_READY. Color-grid publisher 0x63d91ffc completes 2,048 returns and matrix copy 0x63d9209a (entry 0x63d92094) completes 608 returns per stock extraction.",
     "E2385: S9R keys 0x63d920d2 (signed matrix widening) and 0x63d922cc (coefficient staging) advance from UNMAPPED to SPEC_READY. Each stock extraction verifies 265 and 262 whole returns respectively.",
-    "E2386: Calibration line builder 0x63d91538 advances from UNMAPPED to SPEC_READY. Predicate 0x63ae28e4 (native entry 0x63ae28e0) and selector 0x63d9158a advance from DECOMPILED to SPEC_READY. Stock replay covers 768 line returns, 6,984 predicate returns and 873 selector returns per extraction."
+    "E2386: Calibration line builder 0x63d91538 advances from UNMAPPED to SPEC_READY. Predicate 0x63ae28e4 (native entry 0x63ae28e0) and selector 0x63d9158a advance from DECOMPILED to SPEC_READY. Stock replay covers 768 line returns, 6,984 predicate returns and 873 selector returns per extraction.",
+    "E2388: Signed color history entry 0x63d908f8 advances from DECOMPILED to SPEC_READY for its byte-weight denominator and low-word publication. Each stock extraction completed 1,028 returns.",
+    "E2389: Panorama wrapper 0x63d27d0e advances from UNMAPPED to DECOMPILED. Each extraction completed 182 native returns on empty, clipped, rejected and unclipped row fixtures.",
+    "E2390: Lens calibration bracket search 0x63d0e3b2 advances from DECOMPILED to SPEC_READY. Replays verify all 23 instructions and 101,426 ordered key reads per extraction."
   ]
 }

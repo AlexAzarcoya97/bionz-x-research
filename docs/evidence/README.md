@@ -746,6 +746,9 @@ snapshot or its recorded test count.
 | [E2384](2384-avcam-still-makernote-diagnostic-text.md) | 2026-11-30 | Still-image MakerNote diagnostic text and first output handoff |
 | [E2385](2385-avcam-matrix-widening-and-coefficient-seed.md) | 2026-11-30 | Signed matrix widening and color coefficient staging |
 | [E2386](2386-avcam-calibration-line-and-region-selection.md) | 2026-11-30 | Calibration line arithmetic, region membership and preset selection |
+| [E2388](2388-avcam-signed-color-history-weight-wrap.md) | 2026-11-30 | Signed color history with byte-weight wrap |
+| [E2389](2389-avcam-panorama-rectangle-projection-and-clipping.md) | 2026-11-30 | Panorama rectangle projection and clipping |
+| [E2390](2390-avcam-lens-calibration-bracket-search.md) | 2026-11-30 | Unsigned lens calibration bracket search |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
