@@ -103,6 +103,15 @@ class WifiSyncScriptTest(unittest.TestCase):
 
 
 
+class WifiSyncAdapterStateTest(unittest.TestCase):
+    def test_state_region_is_word_aligned(self) -> None:
+        # Declared as bytes, every WS_STATE field was read and written byte
+        # by byte (ldrb/strb), so a word another thread writes could be seen
+        # half written.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        self.assertIn('extern uint32_t __smod_bss[] __attribute__((visibility("hidden")));', text)
+        self.assertNotIn("extern uint8_t __smod_bss[]", text)
+
 class WifiSyncApBehaviourTest(unittest.TestCase):
     """Runs ap.sh's own functions in a sandbox: /proc, the module list and
     every command that would touch the system (kill, ifconfig, rmmod, sleep,
