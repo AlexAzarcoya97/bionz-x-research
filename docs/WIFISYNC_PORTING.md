@@ -709,13 +709,13 @@ whether Mod Loader v2 can load WiFiSync there.
 | --- | --- | --- | --- | --- |
 | Root `version.txt` | `38115_03.2021040601` | `37161_01.2021032401` | `39119_05.2021111501` | `30110_05.2025031501` |
 | Sony CE Linux | `8.2.6.0` | `8.2.6.0` | `8.2.6.0` | `8.2.7.6` |
-| `libInfraFsys.so` | the `8.2.6.0` file (same SHA-256) | the `8.2.6.0` file | 427,984 bytes, a newer generation | 428,492 bytes, the 7C's code |
+| `libInfraFsys.so` | the `8.2.6.0` file (same SHA-256) | the `8.2.6.0` file | 427,984 bytes, a newer generation | 428,492 bytes, the 7C's Fsys entries over a later FAT driver revision |
 | `libmpr.so` | its own file (`2a6ed00d...`), but the `8.2.6.0` size, FNV-1a of 4096 bytes and `ConPutWriteStill` (`+0x00869D24`, literal word `0x00B1B624`) | its own file; `ConPutWriteStill` `+0x0084AA04` | `+0x0089D4B4` | `+0x0089D740` |
 | `ConPutWriteStill` first 12 bytes | the replayed ones | the replayed ones | the replayed ones | the replayed ones |
 | `im.elf` | the `8.2.6.0` file | the `8.2.6.0` file | its own; one writer at `0x94CC` | its own; one writer at `0x9548` |
 | `libWlanResource.so`, the six modules, `wpa_supplicant`, `wpa_cli`, `wl`, `dhcpd`, BusyBox, the 30 nvram files | the `8.2.6.0` files | the `8.2.6.0` files, but `compat`, `cfg80211`, `mmc_core` and `bcmdhd.ko` rebuilt (same vermagic; `mmc_core` differs only in its build ID) | new; no `wpa_cli` | new; no `wpa_cli`, no `iw` |
 | WL_REG_ON, Backup `0x00F905ED` / `0x00F905EE` | 9 / 18 (`Backup.bin` and `.bak`) | 9 / 18 (`Backup.bin` and `.bak`) | no settings partition in the dump | settings removed from the image |
-| Profile | `ilce6100-fwunk-8260` | `ilce7rm3a-fwunk-8260` | not added: see below | not added: see below |
+| Profile | `ilce6100-fwunk-8260` | `ilce7rm3a-fwunk-8260` | `ilce7c-fw200-8260`, offline proof only ([Fsys family B](#fsys-family-b-offline-proof-only)) | `zve10-fw202-8276`, offline proof only |
 
 **ILCE-7RM3A and ILCE-6100.** `analyze` made `ilce7rm3a-fwunk-8260.json` and
 `ilce6100-fwunk-8260.json` (the tool reads `root/version.txt` beside the `/usr` tree); `verify`
@@ -733,39 +733,16 @@ against `38111`) tells the two profiles apart, and the suite checks that the `8.
 libraries pick the ILCE-6100 profile on body `38115` and the ILCE-6400 one on `38111`
 (`firmware_<version>:not_taken_for_<id>`).
 
-**ILCE-7C and ZV-E10: Fsys entries not accepted.** `analyze` flags `Fsys_Open`, `Fsys_Close`
-and `Fsys_FindNext` (first bytes differ). The rule is to accept new identity bytes only
-when the function is the 6400's with nothing but addresses, register allocation or
-scheduling changed. The 7C and ZV-E10 functions are the same code as each other (literal
-pools aside), but against ILCE-6400 `8.2.6.0`:
-
-- `Fsys_FindNext`: the same instruction sequence. The first instruction loads a literal
-  4 bytes further (`ldr r1, [pc, #332]` becomes `#336`: the identity bytes), and the
-  offsets inside Sony's per-drive structure moved (`+0x954` to `+0xE1C` for the device
-  mutex, `+0x1340`+`0x1C` to `+0x5700`+`0xE4`, `+0x920` to `+0xDE8`, `+0x1440`+`0x18` to
-  `+0x5800`+`0xE0`). Equivalent.
-- `Fsys_Read` (identity bytes unchanged): the same sequence with the same structure offsets
-  moved, and one table index computed differently.
-- `Fsys_Open`: 2,192 bytes on the 6400, 256 on the 7C. The 7C function keeps the argument
-  checks and the error codes (`0x80000030` null path or handle, `0x80000010` not
-  initialised), then calls an unexported helper (`+0x1C988`, 1,848 bytes, also called from
-  two other functions). Wrapper and helper make the same named calls as the 6400 function
-  (one more `fsysDepLog_FuncOut_FsysOpen`), but after normalising addresses and registers
-  only 116 of the 6400's 761 lines line up. Not equivalent under the rule.
-- `Fsys_Close`: 512 bytes on the 6400, 200 on the 7C, the body moved into an unexported
-  helper (`+0x175AC`). Not equivalent under the rule.
-- `Fsys_Stat` (identity bytes unchanged): its stack frame grows from 88 to 1,056 bytes (the
-  path work buffer) before `PrFILE_fstat` fills the caller's buffer; whether that buffer
-  still holds the size at `+0` and the time at `+0x18`, as `wfs_stat()` reads them, was not
-  checked. `Fsys_FindFirst` (444 to 492 bytes) was not compared in detail.
-- The library gains an asynchronous write queue, `Fsys_WriteFile`, `Fsys_FTruncate` and a
-  UTF-8 code page in place of the ASCII one.
-
-So no 7C or ZV-E10 profile is in the package: on those bodies the mod refuses ON
-(`camera_profile_none`), as `check` predicts. What would settle it: compare the two helpers
-with the 6400 function bodies, and the buffers `PrFILE_fstat`, `PrFILE_fsfirst` and
-`PrFILE_fsnext` fill with what the mod reads (size at `+0` and time at `+0x18` of the
-32-byte stat buffer; the name pointer at `+0` of the 2,112-byte find buffer).
+**ILCE-7C and ZV-E10: Fsys entries.** `analyze` flags `Fsys_Open`, `Fsys_Close` and
+`Fsys_FindNext` (first bytes differ). A first reading found the six 7C and ZV-E10 entries to be
+the same code as each other, `Fsys_FindNext` and `Fsys_Read` the 6400's but for addresses and
+Sony's per-drive structure offsets (`+0x954` to `+0xE1C` for the device mutex, `+0x1340`+`0x1C`
+to `+0x5700`+`0xE4`, `+0x920` to `+0xDE8`, `+0x1440`+`0x18` to `+0x5800`+`0xE0`), and
+`Fsys_Open` (2,192 bytes on the 6400, 256 on the 7C) and `Fsys_Close` (512 against 200)
+moved into unexported helpers (`+0x1C988` and `+0x175AC` on the 7C). The proof that their
+calling contract is the one the mod relies on, and the one place where it is not, is in
+[Fsys family B: offline proof only](#fsys-family-b-offline-proof-only). The profiles
+`ilce7c-fw200-8260` and `zve10-fw202-8276` are in the package on that offline proof alone.
 
 **Radio file.** Sony's `libWlanResource.so` builds the `bcmdhd` arguments from templates
 ([E0407](evidence/0407-bcm4339-insmod-args-and-zve10-diff.md)); the index comes from Backup
@@ -808,7 +785,7 @@ firmware of this dump, whose menu version is unknown, was not checked). So on an
 the package can start: its first ON drives WL_REG_ON, loads `bcmdhd` and writes the capture
 jump into `libmpr.so`, on a body WiFiSync has never run on, not even emulated. Make that
 first ON a supervised session (Part 1, step 7). `emulators/qemu-a7c` needs the settings
-partition, which the ILCE-7C dump does not have, and no 7C profile is in the package.
+partition, which the ILCE-7C dump does not have.
 
 ### ILCE-6600 1.10 from Sony's updater
 
@@ -908,3 +885,106 @@ package has no NEON instruction (built with `-mfpu=vfpv3-d16`; the same check as
 
 Not done: no ILCE-7M3 has run this package, in QEMU (`sony-a7m3`) or on a camera; Mod Loader
 v2 has run on the 7M3 only in QEMU (E0811 ran a RAM-only worker on a camera, not the loader).
+
+### Fsys family B: offline proof only
+
+The ILCE-7C 2.00 and ZV-E10 2.02 `libInfraFsys.so` (427,984 and 428,492 bytes) are one code
+generation, called family B here; the ILCE-6400 (`8.2.5.7`, `8.2.6.0`), ILCE-6100,
+ILCE-6400A, ILCE-6600, ILCE-7M3 and ILCE-7RM3A files are family A (the ILCE-6600's is the
+ILCE-6400 `8.2.6.0` file, the ILCE-7M3's a file of its own with the ILCE-6400A entries). **No camera has run WiFiSync on a family B
+body.** The profiles `ilce7c-fw200-8260` and `zve10-fw202-8276` rest on the offline proof
+below, and on nothing else. The ZV-E10 file (`8.2.7.6`) is a later revision: its six entries,
+the two moved bodies, the function that fills the find buffer, the path parser and the
+`PrFILE_*` functions are the 7C's code, but 66 of the 496 functions under them differ (FAT
+driver structure offsets, the drive looked up by index instead of by letter, more fields
+initialised, the exFAT attribute byte masked with `0x37`); 16 of those run during the mod's
+calls on FAT32, 20 on exFAT. Every run of the test gives the ZV-E10 the 7C's results.
+
+How it was checked, read-only, on the files of the dumps:
+
+1. **Call closure.** From the six entries, every function they reach (PLT calls resolved to
+   the library's own exports, local calls followed, the two moved bodies paired with the
+   6400 functions): 480 pairs. Compared with addresses masked, branches inside a function as
+   labels and the Cortex-A8 erratum veneers of the family A link resolved, 442 are the same
+   code. The other 38 differ by Sony's structure offsets, stack frames, register
+   allocation, source line numbers passed to the log, and the changes listed below. Of
+   those 38, ten are never reached by the mod's calls (the `fsysDepTNtfs` branch, remount,
+   seek, time stamps, directory execution, short-name parsing, free-cluster search, entry
+   allocation), on either family.
+2. **The six calls in Unicorn.** `mods/wifisync/test_fsys_family_unicorn.py`: Sony's own
+   `Fsys_Init` and `Fsys_Mount` mount a FAT32 card image built by the test (MBR, camera
+   tree, one variant with VFAT long names everywhere), sectors served through
+   `mcmn_drv_read`, nothing written; then the mod's calls, with its arguments and buffer
+   sizes, on every family A and family B library at hand. The same calls were also run,
+   privately, on an exFAT image formatted by macOS `newfs_exfat`.
+3. **Pure functions in Unicorn**, both families on the same inputs: `PFAPI_ParseOpenModeString`
+   on 15 mode strings (same flags; the read-only open passes `"r"`, flags `2`), the
+   registered code-page functions on every ASCII character (same characters and widths;
+   family A's `Unicode2OEM` also writes a terminating zero, B's does not), and
+   `fsys_CreatePathInfo` on 17 paths (the same result for every path the mod builds).
+
+The contract, per function, on the mod's inputs:
+
+| Function | The mod's call | Family B against family A |
+| --- | --- | --- |
+| `Fsys_Open` | `(path, &handle, 1)`; `0` = success | Same: 4 bytes written at `&handle`, `0` there on failure; handles `0x1`, `0x21`, `0x41`...; 16 open at once, then `0x80000061`; same codes for every path the mod builds. Moved body: the same named calls behind a thin wrapper. |
+| `Fsys_Read` | `(handle, buf, n)`, `n` up to 256 KiB; `> 0` bytes, `0` end | Same: the file's bytes, nothing written past the count returned, `0` at the end, `0x80000032` on a closed handle. |
+| `Fsys_Close` | `(handle)` | Same: `0`, then `0x80000032`. |
+| `Fsys_Stat` | `(path, st[32])`; size at `+0`, "mtime" at `+0x18` | Same 32 bytes, nothing written outside them; same codes. |
+| `Fsys_FindFirst` | `(pattern, 0x80, fb[2112])`; name pointer at `fb+0` | Same writes (`fb[0x000..0x828)` cleared and filled, inside the 2,112 bytes), same codes (`2` when nothing matches), same entries and fields. **Different name** for some entries, below. |
+| `Fsys_FindNext` | `(fb)`; `0` = one more | As `Fsys_FindFirst`. |
+
+Every mutex a call locks is unlocked before it returns, in both families. The device
+mutexes are created with default attributes in both, and the per-thread table Sony keys on
+`pthread_self()` has the same six slots: the mod's worker, a `clone` that shares the menu
+thread's TLS, is in the same situation as on the ILCE-6400. The asynchronous write queue new
+in family B (`Fsys_WriteFileAsync`, `Fsys_SuspendAsyncRequests`) is not reached from the six
+entries; Sony's synchronous write body takes the same device lock as they do.
+
+The differences, exactly:
+
+- **Names from `Fsys_FindFirst`/`Fsys_FindNext`.** The function that fills `fb` writes a
+  13-byte 8.3 name at `fb+0x4A2` and a long name at `fb+0x4AF` in both families. Family A
+  points `fb+0` at the 8.3 name when it is not empty, family B at the long name when it is
+  not empty. The camera's own DCF names are 8.3 and upper case: identical. A file a computer
+  wrote in lower case (`dsc00007.jpg`), with a long name (`wifisync_ap.sh`) or outside
+  ASCII comes back as `DSC00007.JPG`, `WIFISY~1.SH`, `CAF~1.TXT` from family A and as
+  written from family B. An adapter that gives family A's names on family B is small: read
+  `fb+0x4A2` first when its first byte is not zero. It is not applied: `parse_dcf_media()`
+  reads the extension in either case, and what is left is the case of the 4-character prefix
+  of a computer-written file and the order of a computer-made DCF folder.
+- **Code page.** Family A is ASCII with `#` for anything else; family B is UTF-8. Same
+  bytes for ASCII.
+- **Path parser.** On FAT, both refuse a path component longer than 12 characters
+  (`0x80000041`): `A:/mods/wifisync_ap.sh` (14) cannot be opened by name on FAT32 by either
+  family (its 8.3 alias can). On exFAT, family A refuses it as well, family B opens it; a
+  missing long name there gives `0x80000041` in A and `0x80000051` in B. A 78-character
+  path of 8.3 components is refused by family A (its parser stops at 60 characters after the
+  drive) and accepted by family B; the mod's paths are at most 72 bytes (`WS_PATH_MAX`), the
+  DCF ones 29 characters.
+- **Stack.** Family B uses up to 1,256 more bytes per call (deepest seen: 6,812 bytes on
+  FAT32, 8,288 on exFAT, for `Fsys_Open`); the mod's worker stack is 64 KiB.
+
+Seen on the way, in both families: `Fsys_Stat` puts the size at `+0` and DOS dates and times
+at `+0x08` to `+0x11`; `+0x18`, which `wfs_stat()` reads as the modification time, is `0` on
+FAT32. And a Unicorn 2.1.4 trap: a `UC_HOOK_MEM_WRITE` hook that fires on a store inside a
+Thumb IT block corrupts the IT state, so a later flag-setting instruction leaves the flags
+alone. The test above never installs one.
+
+What still stands between these profiles and a first session on a 7C or a ZV-E10, none of it
+an Fsys question:
+
+- WL_REG_ON: not in these dumps; the mod drives group 9, bit 18 on every body.
+- Radio file: the default `high/bcm4339_H_14.txt` is not on these bodies (see **Radio file**
+  above), so `ap.sh` as it stands cannot bring the access point up; `wpa_cli` is absent.
+- Mod Loader v2: an ILCE-7C target exists (not checked here); there is no ZV-E10 target.
+
+Run it (Python with `unicorn` and `pyelftools`, folders read-only):
+
+```bash
+python mods/wifisync/test_fsys_family_unicorn.py --firmware-dir PATH/ilce6400-fw200-8257/usr \
+    --firmware-dir PATH/ilce7c-fw200-8260/usr --firmware-dir PATH/zve10-fw202-8276/usr
+```
+
+It needs one family A and one family B library (matched to their profiles by SHA-256), and
+prints a `SKIP` otherwise, which fails the run unless `--allow-skip` is given.
