@@ -842,6 +842,7 @@ records = [
   "E6018",
   "E6019",
   "E6020",
+  "E6021",
   "E0804",
   "E0802",
 ]
@@ -6202,3 +6203,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v9 (tools/research/avcam_linked_v9_specs.py, docs/avcam-map/linked-v9-{upgrades-1,functions-1,decompiled-functions-1}.jsonl: boot-time std::locale::classic() 0x63aa205c, Dual-Pool 8-slab allocator 0x63bcacec @ 0x20800000 vs pre-init OOM, 8-KiB Itanium C++ ABI negative-offset RTTI BX/RET0/RET1 vtables + mandatory vt=None pure writable pImpl override, writable .ko .data/.bss & backup.ko preset 0x00680000+ probing, pairwise immediate sums, 2D multi-index grids, selective single-.bss zeroing, and strict function-crediting citation filtering, stub_hits == []) upgrades 169 DECOMPILED -> SPEC_READY (4,415 / 4,415 insns across 801 runs), promotes 17 UNMAPPED -> SPEC_READY (443 / 443 insns across 66 runs), and promotes 61 UNMAPPED -> DECOMPILED (8,499 insns decoded) across Shard 9R outside [0x63aa0000, 0x63c40000) with 0 verification diffs across 247 rows."
 evidence = ["E7043", "E7042", "E6016", "E6017", "E6018"]
+id = "C6021"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV12 (9-binary liro.ko + dmm.ko + osal_uipc.ko VM, 0x70000000 uncached MMIO aperture, Dual-Pool 0x63bcacec @ 0x644071a8/0x644089e8, 256-slot Itanium RTTI Thumb vtables, own_reads-first sub-object/lane-exact patching, PC-relative literal CMPs, CLI argv atoi, and liro.ko del_flg/del_sem E_NOEXS) plus resolve_and_decode_v6 close 147 remaining non-cited UNMAPPED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 (44 UNMAPPED -> SPEC_READY + 103 UNMAPPED -> DECOMPILED; unmapped: 1,612 -> 1,465) and upgrade 206 cold-verified DECOMPILED functions to SPEC_READY in docs/avcam-map/s4-band-functions-3.jsonl (decompiled: 15,463 -> 15,360, spec_ready: 39,566 -> 39,816, 5,697 SPEC_READY instructions, stub_hits == [])."
+evidence = ["E6021", "E6019", "E7038", "E7041"]
