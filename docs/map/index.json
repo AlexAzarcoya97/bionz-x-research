@@ -1417,7 +1417,8 @@
         "C5010",
         "C5009",
         "C493",
-        "C494"
+        "C494",
+        "C5012"
       ],
       "inactive_claims": []
     },
@@ -1558,7 +1559,8 @@
         "C5001",
         "C5002",
         "C5007",
-        "C5010"
+        "C5010",
+        "C5012"
       ],
       "inactive_claims": []
     },
@@ -23597,6 +23599,13 @@
     ],
     "E3010": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5012",
+        "file": "3010-avcam-s2c-golfshot-tag.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3010",
@@ -23632,6 +23641,13 @@
       }
     ],
     "E3015": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5012",
+        "file": "3015-avcam-s2c-trk-tag-consumers.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -24068,6 +24084,22 @@
         "kind": "claim",
         "id": "C5010",
         "file": "5010-avcam-s2c-cmp-and-154-real-functions-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5012",
+        "file": "5010-avcam-s2c-cmp-and-154-real-functions-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5012": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5012",
+        "file": "5012-avcam-s2c-golfshot-trk-complete-live-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -31627,6 +31659,9 @@
       "imaging-pipeline"
     ],
     "5010-avcam-s2c-cmp-and-154-real-functions-closure.md": [
+      "imaging-pipeline"
+    ],
+    "5012-avcam-s2c-golfshot-trk-complete-live-closure.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
