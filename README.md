@@ -89,7 +89,7 @@ python -m unittest discover -s tests -q
 
 The last recorded full offline suite had 3206 tests (2026-11-29, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=8808f7609f3f)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=fd17d98233eb)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 
