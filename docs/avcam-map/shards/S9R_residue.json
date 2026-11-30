@@ -3620,8 +3620,8 @@
       {
         "tag": "get_sa_info",
         "strings": 1,
-        "state": "SPEC_READY",
-        "notes": "SA DSP IDs read (E0532, E0533) E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 2 string refs across 1 consumers [0x639d79b4], 1/1 replayed cleanly, 59/60 local instructions). E2377: Full linked replay of the sole E7033 consumer reproduced the E7034 SPEC_READY function receipt on two stock extractions. The local reporting contract covers all decoded instructions and required conditional edges.",
+        "state": "DECOMPILED",
+        "notes": "SA DSP IDs read (E0532, E0533) E7033: promoted LOCATED -> DECOMPILED via local Thumb-2 CFG/callee/PIC-site decode and 6-binary linked Unicorn consumer replay (docs/avcam-map/s9r-tag-contracts.jsonl; 2 string refs across 1 consumers [0x639d79b4], 1/1 replayed cleanly, 59/60 local instructions).",
         "auto": {
           "domain": "9R"
         }

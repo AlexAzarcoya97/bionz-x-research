@@ -1,6 +1,6 @@
 # E2377 — Audio status labels in the av-cam getter and setter
 
-The ILCE-6400 2.00 audio driver uses separate report formats for getting SA status and setting AVCON status. Each tag has one indexed string and one resolved consumer. E7033 located the string loads and partially covered the consumers. E7034 subsequently covered every local instruction and required conditional edge of both functions. Replaying those two E7034 rows on each of two extractions reproduces both receipts. This supports S9R tag promotions from DECOMPILED to SPEC_READY under the E7033 consumer criterion. E7034 already accounts for both functions.
+The ILCE-6400 2.00 audio driver uses separate report formats for getting SA status and setting AVCON status. Each tag has one indexed string and one resolved consumer. E7033 located the string loads and partially covered the consumers. E7034 subsequently covered every local instruction and required conditional edge of both functions. Replaying those two E7034 rows on each of two extractions reproduces both receipts. This supports S9R tag promotions from DECOMPILED to SPEC_READY under the E7033 consumer criterion. E7034 already accounts for both functions. This change applies the setter grade. [PR #847](https://github.com/ivica00/bionz-x-research/pull/847) independently reproduces the getter result and carries its grade change.
 
 | Tag | Indexed start | Executed entry | Format address | Local instructions | Conditional sites |
 | --- | --- | --- | --- | ---: | ---: |
