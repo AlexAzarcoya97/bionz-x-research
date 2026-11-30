@@ -15,7 +15,7 @@ Related: [mod README](../mods/wifisync/README.md),
 
 ```text
 im.elf (ILCE-6400 2.00)
-├── WiFiSync.mod (SMOD v2, 67,392 B, 315,392 B bss, 1 hook)
+├── WiFiSync.mod (SMOD v2, 71,648 B, 315,392 B bss, no hook record, 3 camera profiles)
 │   ├── ConPutWriteStill hook ──► capture counter + timestamp (O(1))
 │   ├── HTTP :8765 ◄── worker thread (SYS_clone, 64 KiB mmap stack)
 │   │     ├── /status /events /manifest /file /ack /preview
@@ -55,13 +55,19 @@ function prologues. Any mismatch logs `*_refused` and leaves the mod OFF.
 ## 3. Capture hook
 
 `ConPutWriteStill` is a monitor callback the camera calls when a still write
-completes. The SMOD hook replaces its first 12 bytes with a Thumb jump into
-`ws_capture_hook`, which:
+completes. The package has no SMOD hook record: at ON the mod itself replaces
+its first 12 bytes, at the offset of the camera profile in use, with a Thumb
+jump into that profile's trampoline (`ws_capture_hook_<n>` in
+`wifisync_hook.S`), and OFF puts the original bytes back
+([README, Camera profiles](../mods/wifisync/README.md#camera-profiles)). The
+trampoline:
 
 1. saves `r0-r3,r12,lr`,
 2. calls `ws_hook_note()` (`capture_count++`, `last_capture_ms = now`, `events++`),
-3. replays `push.w {r4-r8,lr}` / `mov r5,r1` / `add r7,sp,#0`,
-4. resumes at `+8` (the original `mov r4,r0` and the PC-relative literal load).
+3. replays `push.w {r4-r8,lr}` / `mov r5,r1` / `add r7,sp,#0` / `mov r4,r0`, and
+   loads into `r1` the word that the PC-relative `ldr r1,[pc,#0x100]` reads, from
+   the running `libmpr.so` (through the word's address, at `+0x10C`),
+4. resumes at `+0x0C`.
 
 The hook carries no file name; discovery is driven by the counter plus the
 bounded `Fsys_Stat` probe. `Cb_WriteStill` is a monitor record of entry IDs and
@@ -168,10 +174,10 @@ hook".
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 380/380 (372 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging + suspend-hook profiles | 410/410 (`8.2.5.7`); 408 + 2 skips (live build without its `libmpr.so`) | `artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json` |
+| Core assertions (x86-64) | 384/384 (376 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 519/519 (`8.2.5.7`, `8.2.6.0`, ILCE-6400A 1.01 and ILCE-6100 files) | `artifacts/tests/wifisync-unicorn/receipt.json` |
 | Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, progress fields, cfg parsing) | 168/168 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
-| Adapter host shim (`wifisync_mod.c` itself, Linux) | 110/110 | `tests/test_wifisync_adapter_shim.py` |
+| Adapter host shim (`wifisync_mod.c` itself, Linux) | 148/148 | `tests/test_wifisync_adapter_shim.py` |
 | Phase 0 contracts (not re-run for this revision: needs the extracted firmware) | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard and `ap.sh` behaviour tests | 52/52 | `tests/test_wifisync_scripts.py` |
 | Contract unittest (needs the extracted firmware; not re-run for this revision) | 6/6 | `tests/test_wifisync_contracts.py` |
