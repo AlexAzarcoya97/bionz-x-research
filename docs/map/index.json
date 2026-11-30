@@ -4012,7 +4012,9 @@
         "C115",
         "C116",
         "C119",
-        "C120"
+        "C120",
+        "C126",
+        "C127"
       ],
       "inactive_claims": []
     },
@@ -28416,6 +28418,27 @@
         "file": "9304-a6700-adf-svc-92840747.md"
       }
     ],
+    "E9309": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C126",
+        "file": "9309-a6700-bk4-idt-top-statemachine.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9309-a6700-bk4-idt-top-statemachine.md"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "hazard",
+        "id": "H24",
+        "file": "9309-a6700-bk4-idt-top-statemachine.md"
+      }
+    ],
     "E9310": [
       {
         "area": "qemu-a6700",
@@ -28429,6 +28452,21 @@
         "kind": "frontier",
         "id": "F12",
         "file": "9310-a6700-adf-img-queue.md"
+      }
+    ],
+    "E9311": [
+      {
+        "area": "qemu-a6700",
+        "kind": "claim",
+        "id": "C127",
+        "file": "9311-a6700-bk4-retail-7b-values.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6700",
+        "kind": "frontier",
+        "id": "F25",
+        "file": "9311-a6700-bk4-retail-7b-values.md"
       }
     ],
     "README": [

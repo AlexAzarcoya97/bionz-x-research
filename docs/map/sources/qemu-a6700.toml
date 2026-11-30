@@ -20,15 +20,18 @@ group, the AP-side icdt handle resolve and interchip-transfer contract, the deco
 0x016a panel/EVF query and its async completion family, the stage-1 GPE
 draw-destination scanout tap design, the ADF status rows ST5-ST7 and the
 0x909C015B/0x909A015A/0x92840747 service rows behind cp-adf-status-reply, the counted
-cp-rdcl0-groups family measured at 0xF3820158, and the CAM_INIT item 0x6C overlay with the
-item 0x7B consumer contract."""
+cp-rdcl0-groups family measured at 0xF3820158, the CAM_INIT item 0x6C overlay with the
+item 0x7B consumer contract, the IDT TOP SA-version state machine that is gated by the
+0x003D block, and the retail BK4 volume measurement (map-A all-ones sentinel versus the
+map-B pointer `0x8_09139000`) for item 0x7B."""
 evidence_span = "E9201-E9202, E9205-E9311"
 reviewed = "2026-11-30"
 # deep_reviewed lists only records read IN FULL: E9205-E9244 (earlier rounds), E9259,
-# E9290-E9304 (later registration rounds). E9245-E9258 and E9260-E9289 were registered from
-# their opening, result and correction passages only; an earlier revision of this comment
-# claimed full reads for E9245-E9260, which was an overstatement and is withdrawn here.
-deep_reviewed = ["E9205-E9244", "E9259", "E9290-E9304"]
+# E9290-E9304 and E9308-E9311 (later registration rounds). E9245-E9258, E9260-E9289 and
+# E9305-E9307 were registered from their opening, result and correction passages only; an
+# earlier revision of this comment claimed full reads for E9245-E9260, which was an
+# overstatement and is withdrawn here.
+deep_reviewed = ["E9205-E9244", "E9259", "E9290-E9304", "E9308-E9311"]
 records = [
   "E9201",
   "E9202",
@@ -1153,6 +1156,20 @@ status = "verified-offline"
 text = "E9310 decodes and answers the five 0x90030001 TYPE_PARAM_SET rows queued behind pid 0x401c: 0x404e PID_SET_TRACKING_OFF (len 8), 0x4043 PID_SET_P_SHIFT_RESET (len 8), 0x4070 PID_SET_BRAKET_STATE_CLEAR (len 12), 0x4028 PID_SET_IRIS_DRIVE (len 16) and 0x409c PID_SET_RESET_EZOOM_MAG (len 8). Each has exactly one encoder (FUN_035ffae4, FUN_035fe3a0, FUN_035fe334, FUN_035f5f78, FUN_035ffb4c), and each calls execute_infra_cmd_i FUN_035f2360 with a NULL reply buffer, reply length 0 and no future, then writes 0 to its output: all five are send-only and get one ACK-only row each (cp-adf-img404e / 4043 / 4070 / 4028 / 409c, requiring cp-adf-status-reply=on and cp-img-set-ack=on). In run-imgqueue-on the head walks 31 -> 32 (0x401c), 32 -> 33 (0x404e), 33 -> 34 (0x4043), 34 -> 35 (0x4070), 35 -> 36 (0x4028), 36 -> 37 (0x409c) and 37 -> 38 (the existing 0x403d row), then freezes at head 38 on an unmodelled 0x90040193 pid 0x4037 PID_SET_STILL_UNLOCK row (body 05 00 37 40 0a 00 00 80 12 00 00 00 ff ff ff ff); the cmd-4 row arrived later at idx 40 behind it. The control stopped on the 0x404e refusal with the identical text. [O] for the decode and receipts; BOUND 8 and the exact body words are [A] pins of the observed configuration."
 evidence = ["E9310"]
 
+[[claim]]
+id = "C126"
+entities = ["qemu.a6700-cp-caminit"]
+status = "verified-offline"
+text = "E9309 decodes the IDT TOP span 0x002F95E0..0x002F99B1 as a four-state command dispatcher with a version gate, not an imaging path: IdtTopSetStateCommand 0x2F9634 refuses every command with '[IDT]: IDT : TOP IDT_SA_MODE_NG' unless the global gate 0x17AF0D8 == 1, and the only writer of that gate in the whole image is the 0x7B check result (str r0,[r1] at 0x2F94AC inside IdtTopSaVersionInitCaller 0x2F946C), so the 0x003D block is an input the state machine is gated by, never an output. No code path in the span computes or stores the u16 0x003D; the only compare against 0x3D in 0x270000..0x2FA000 is the resolver's own cmp r1,#0x3D at 0x2F95B6. The checked pointer P is the only use of the value: the 32-bit word read at P is cached at 0x17AF0E0 and read back only by IdtTopBuildStatus (0x85495E), which packs it as status bytes 0..3, and no decision reads it. IdtTopTranslateYcAddress 0x2F9908 walks the same 0xCD0960 window table and calls the same FUN_005F278C gate as the 0x7B resolver, so a 64-bit window value is the IDT module's normal convention. The fix class is a BK4 value inside a window plus the object it resolves to: either a mapped SA/peripheral page (0xF3590000 is reachable through row 0 with V = 0x5_73590000, programmed at 102 movt #0xF359 sites) or a CP DRAM block carrying 0x003D; which is real is [U] and no value is chosen. Ghidra writes this round: TMode context on three ranges and three function creations, then saved (function count 48721 -> 48724, change token 1796058712823:83c207be:577). Checks: item7b_consumer_check.py, 397 PASS."
+evidence = ["E9309"]
+
+[[claim]]
+id = "C127"
+entities = ["qemu.a6700-cp-caminit"]
+status = "verified-offline"
+text = "E9311 measures the retail BK4 volume for item 0x7B across every local copy. Every BK4 volume carries two blocks: block 0, installed as map A, and the chained block 1 as map B. In all nine camera-origin map-A copies (the FAT capture, the SYSTEM/Setting partition, both 4 GiB eMMC images) the six measured items including 0x7B are the all-ones sentinel, stable across four generations (+0x2C 0x10F3/0x10F4/0x111B/0x111C); in all six full map-B copies they are real values, identical in every copy: 0x6C = 0x8_09000000, 0x7B = 0x8_09139000, 0x179 = 0x8_08D80000, 0x17A = 0x200000, 0x17C = 0x8_09479000, 0x17D = 0x500000. The consumer FUN_00bcd466/FUN_00bcceda reads map A only (base loaded from 0x019CA35C, no map-B global), so the emulator's NULL read is faithful to the captured store order; the 0x8_09139000 map-B value is the page after \\bonobo.bin and 0x40000 below \\cpImg.dat. Window row 1 {src 0x8_00000000, dst 0, len 0x80000000} maps 0x8_09139000 to P = 0x09139000 in CP DRAM. The measured alternative is an 8-byte overlay at file 0x6D94C with 0x0000000809139000 (the same volume's map-B payload): it removes the NULL read but leaves the runtime producer of the u16 0x003D at P, and whether the real boot places the chained block at 0x04000000 is [U]. Checks: bk4_retail_values_check.py, 429 PASS."
+evidence = ["E9311"]
+
 [[frontier]]
 id = "F23"
 title = "CP first-touch chain after 0xF34000A0: CamTdl, TdlAif, CAMTDL0/1/2 AIC ports, group-2 pages and the W1-W25 roadmap"
@@ -1174,8 +1191,8 @@ id = "F25"
 title = "CP CAM_INIT NULL store (tid 0x9a): item 0x6C fixed through both gates by an overlay; the abort moved to item 0x00FA007B"
 state = "open"
 entities = ["qemu.a6700-cp-caminit", "qemu.a6700-cp-machine"]
-evidence = ["E9297", "E9300", "E9301"]
-next = "Update (E9301): the 0x6C overlay (mapB base plus item 0x6C payload 0x5_00000000, pinned SHA) passes both gates for that item in the model: pointer 0x80000000 at 0x0196F0E4 and the word 0x400 at 0x80000000, reproduced in two runs (E9300). CAM_INIT now aborts at the next sentinel resource, 0x00FA007B, as a NULL read at 0x002F95A6 (E9300). The 0x7B consumer is idt_top_check_sa_version: it needs a readable translated P in a 0xCD0960 window row, the FUN_005F278C gate and u16 0x003D at P; 565 addresses would pass, so no value is chosen (E9301 C120). The store-trace names five candidate producers and makes the fix class a runtime-written CP DRAM block, not a BK4 constant. Next: (1) the retail unit's map-A values for 0x6C and 0x7B (needs the unit's own BK4 dump; internal flash is excluded by AGENTS section 2); (2) name the producer PCs (0x006122A4, 0x00C00xxx) or resolve the candidate with a persistence check and the second gate; (3) only then an overlay for 0x7B, with its own SHA and a separate go-ahead. Do not invent a value and do not skip or guard the store."
+evidence = ["E9297", "E9300", "E9301", "E9309", "E9311"]
+next = "Update (E9311): the retail-values question is partly answered - every camera-origin map-A copy carries the all-ones sentinel for 0x7B (so the emulator's NULL read is faithful), and a real retail pointer 0x8_09139000 exists in the same volume's chained map B (C127). That makes the overlay value a measured alternative, but the u16 0x003D at P = 0x09139000 is still a runtime producer. Update (E9309): the IDT TOP span is a version-gated four-state dispatcher; the 0x003D block is its input and nothing in the span produces it (C126). Next: (1) name the producer of the 0x003D-headed block at 0x09139000 with a bounded observer-free store watch for 0x09139000..+0x10 at check time (E9311 section 13), not the E9301 candidates at 0x022B../0x0361.. which are different addresses; (2) the FUN_005F278C gate for a value reaching that page; (3) only then an overlay for 0x7B, with the measured 0x0000000809139000, its own SHA and a separate go-ahead. Do not invent a value and do not skip or guard the store. Earlier update (E9301): the 0x6C overlay (mapB base plus item 0x6C payload 0x5_00000000, pinned SHA) passes both gates for that item in the model: pointer 0x80000000 at 0x0196F0E4 and the word 0x400 at 0x80000000, reproduced in two runs (E9300). CAM_INIT then aborts at the next sentinel resource, 0x00FA007B, as a NULL read at 0x002F95A6 (E9300). The 0x7B consumer is idt_top_check_sa_version: it needs a readable translated P in a 0xCD0960 window row, the FUN_005F278C gate and u16 0x003D at P; 565 addresses would pass, so no value was chosen (E9301 C120). The store-trace names five candidate producers and makes the fix class a runtime-written CP DRAM block, not a BK4 constant."
 
 [[frontier]]
 id = "F26"
@@ -1530,3 +1547,10 @@ title = "A value-filtered store-trace hit is not the IDT block"
 effect = "E9301 section 12 logs every store whose low halfword is 0x003D inside one time window. It does not show persistence, later overwrites, or which of the five non-stack candidates the 0x7B check would read, and the check itself faulted before any candidate was read."
 rule = "Use a store-trace hit only to name candidate producers and addresses. Do not select an overlay value from it without a persistence check at check time and the FUN_005F278C gate for that address, and label any chosen candidate as an assumption [A]."
 evidence = ["E9300", "E9301"]
+
+[[hazard]]
+id = "H24"
+title = "A Ghidra reference-table miss is not proof that nothing writes or reads the address"
+effect = "E9309 section 0: Ghidra's reference table does not see register-indirect stores. The write of the 0x7B gate at 0x2F94AC is `str r0,[r1]` with r1 built by movw/movt, and the decision tables at 0xD578BC/0xD578FC are indexed by register, so getReferencesTo reports 0 references for 0x17AF0E8, 0xD578BC and 0xD578FC even though they are live."
+rule = "For ownership, producer/consumer and table-use claims, do not read a zero getReferencesTo result as 'no writer/no reader'. Confirm with pinned byte scans (which the E9309/E9311 records use) or decode the register-building sequences explicitly, and state which method established the claim."
+evidence = ["E9309"]
