@@ -1771,7 +1771,8 @@
       "anchor": "l3-userspace.md#lib-libmpr",
       "active_claims": [
         "C1242",
-        "C1246"
+        "C1246",
+        "C1247"
       ],
       "inactive_claims": []
     },
@@ -1874,7 +1875,8 @@
         "C53",
         "C54",
         "C56",
-        "C59"
+        "C59",
+        "C1247"
       ],
       "inactive_claims": []
     },
@@ -22563,6 +22565,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2747": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1247",
+        "file": "2747-libmpr-osal-uipc-feacore-lifecycle-wfs-fileif-abi.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -29266,6 +29277,9 @@
       "l3-userspace"
     ],
     "2746-libmpr-libobj-init-array-and-plt-abi-tables.md": [
+      "l3-userspace"
+    ],
+    "2747-libmpr-osal-uipc-feacore-lifecycle-wfs-fileif-abi.md": [
       "l3-userspace"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [

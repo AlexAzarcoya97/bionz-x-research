@@ -29,9 +29,12 @@
     },
     {
       "id": "osal-uipc-bridge",
-      "state": "UNMAPPED",
+      "state": "DECOMPILED",
       "description": "Linux user-space OSAL/UIPC message bridge to av-cam.bin",
-      "evidence": []
+      "evidence": [
+        "E2747:M1A:osal-census-replay"
+      ],
+      "notes": "DECOMPILED covers the libmpr.so side only: the 14 osal_* imports, their 128 call sites and seven wrapper families, decoded and replayed to import stops with labelled constructed OSAL results. The av-cam.bin end is not established: E2747 does not show which process or core serves any destination queue, including whether av-cam.bin serves any of them. (E2747)"
     },
     {
       "id": "plt-rel-plt-abi",
