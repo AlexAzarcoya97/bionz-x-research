@@ -30054,6 +30054,9 @@
     "2830-avcam-2d-sfryc-record-builder.md": [
       "qemu-a6400"
     ],
+    "2845-avcam-1c-static-object-accessors.md": [
+      "qemu-a6400"
+    ],
     "3000-avcam-dma-coherency-abi-closure.md": [
       "qemu-a6400"
     ],
