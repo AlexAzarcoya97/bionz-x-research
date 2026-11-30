@@ -3529,7 +3529,7 @@ evidence = ["E2385"]
 id = "C2386"
 entities = ["img.cc-lut"]
 status = "verified-offline"
-text = "Three original color-calibration routines derive fixed-point lines, test points inside half-open rectangles with strict line boundaries, and choose among eight presets. Stock replay covers all 256 preset admission masks and both signs of wrapped division operands."
+text = "Three original color-calibration routines derive fixed-point lines, test points inside half-open rectangles with strict line boundaries, and choose among eight presets. Stock replay covers all 256 preset admission masks and both signs of wrapped division operands. The packaged zero-filled bank returns fallback 10 on all 25 tested points."
 evidence = ["E2386"]
 
 [[claim]]

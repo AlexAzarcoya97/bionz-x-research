@@ -5,8 +5,8 @@ The original photographic color owner at `0x63ae2b24` calls the region selector 
 | Index key | Native entry | Indexed bytes | Returns per extraction | Local instructions | Conditional edges | Transition |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | `0x63d91538` | `0x63d91538` | 82 | 768 | 27/27 | 2/2 | `UNMAPPED -> SPEC_READY` |
-| `0x63ae28e4` | `0x63ae28e0` | 280 | 6,984 | 91/91 | 10/10 | `DECOMPILED -> SPEC_READY` |
-| `0x63d9158a` | `0x63d9158a` | 50 | 873 | 23/23 | 4/4 | `DECOMPILED -> SPEC_READY` |
+| `0x63ae28e4` | `0x63ae28e0` | 280 | 7,184 | 91/91 | 10/10 | `DECOMPILED -> SPEC_READY` |
+| `0x63d9158a` | `0x63d9158a` | 50 | 898 | 23/23 | 4/4 | `DECOMPILED -> SPEC_READY` |
 
 ## Native arithmetic
 
@@ -20,6 +20,10 @@ Both numerators are divided by `span` with truncation toward zero. The two signe
 The original predicate resolves `0x645a3cb4 -> 0x643349b8` through two original PC-relative literals. The verifier supplies a private table at that stock array address. For preset index 0–7, the table exposes unsigned y-min, y-max, x-max, and x-min at halfword indices `0x10+i`, `0x18+i`, `0x20+i`, and `0x28+i`. Two groups of four table halfwords supply the endpoints for the line builder. The predicate requires the unsigned point to lie in the half-open rectangle `xmin <= x < xmax`, `ymin <= y < ymax`. For each line it evaluates the signed slope and intercept as `u16(s32(slope*y + 256*intercept) >> 8)`. The first boundary must be strictly greater than x and the second strictly less than x. All other points return zero.
 
 The region selector checks preset 7 first and uses result 7 if admitted or 10 otherwise. It then checks presets 0 through 6 in ascending order. Each admitted preset replaces the prior result, so the highest admitted index in that group wins. The verifier checks the native predicate arguments and invocation order. The profiles cover all 256 admission masks, matching and rejected rectangle edges, positive and negative line spans, equal-span fallback and full-width coefficient words.
+
+## Packaged calibration bank
+
+Both stock extracts contain 224 zero bytes at `0x643349b8`, including all twelve halfwords for each of the eight presets. With those bytes the original predicate rejected every preset and the original selector returned 10 for all 25 tested points. The points span both unsigned endpoints and the halfword sign boundary on each axis. The half-open rectangle is empty for every zero row. This observation applies to the bytes stored in the updater. The bank contents when a physical camera runs the selector remain unverified.
 
 ## Verification and scope
 
@@ -41,12 +45,12 @@ PYTHONPATH=. python -B "$VERIFIER" "$IMAGE_B" "$INDEX" > "$RECEIPT_B"
 cmp "$RECEIPT_A" "$RECEIPT_B"
 ```
 
-The receipts are byte-identical. SHA-256 is `eb62c6528f23b95a784fd9e65c801822767f91e04f1f247cc7e3f2a5a9820c0a`. The verifier SHA-256 is `937225a59d84bff2ad5938bf8a5de36efc2c268dd2a028ec2bcdaf2d285c71eb`.
+The receipts are byte-identical. SHA-256 is `c9fef1f63456d710bfc4d9b34ff429aa55137e04cb644e8e801680dfded7e17a`. The verifier SHA-256 is `aec9195015c15c2d16b227f61ad08c1e5e6c0cf0f6cb88236e579b2b34154060`.
 
 ```python
 """Compare stock calibration-region predicates and selection against one oracle."""
 from hashlib import sha256
-from itertools import product
+from itertools import chain, product
 import json
 from pathlib import Path
 from random import Random
@@ -136,6 +140,17 @@ def corpus():
         yield rows, random.randrange(65536), random.randrange(65536)
 
 
+def packaged_points(image):
+    raw = image[BANK - BASE:BANK - BASE + 0xe0]
+    assert raw == bytes(224)
+    rows = tuple(tuple(unpack_from("<H", raw, 2 * (offset + preset))[0]
+                       for offset in OFFSETS) for preset in range(8))
+    assert make_bank(rows) == raw
+    for x, y in product((0, 1, 32767, 32768, 65535), repeat=2):
+        assert choose(rows, x, y) == 10
+        yield rows, x, y
+
+
 def make_bank(rows):
     bank = bytearray(0xe0)
     for col, offset in enumerate(OFFSETS):
@@ -182,7 +197,7 @@ def replay(image):
     vm.hook_add(uc.UC_HOOK_CODE, code)
     vm.hook_add(uc.UC_HOOK_MEM_WRITE, write)
 
-    for rows, x, y in corpus():
+    for rows, x, y in chain(corpus(), packaged_points(image)):
         table = make_bank(rows)
         vm.mem_write(BANK, bytes(table))
         point = x | y << 16
