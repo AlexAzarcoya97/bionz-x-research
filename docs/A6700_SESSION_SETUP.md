@@ -83,7 +83,8 @@ have loaded them; `check_tools` tells you whether a tool is callable now.
 | `vmlinux-kallsyms.elf` | `0xffffff8008080000` | kernel virtual address (matches `/proc/kallsyms`) |
 
 Convert before comparing with `objdump`, gdb, guest `/proc/<pid>/maps` or report addresses,
-and state which convention an address uses in every record.
+and state which convention an address uses in every record. The canonical table, per-program
+slides and drift check are in [A6700_ADDRESS_MAP.md](A6700_ADDRESS_MAP.md).
 
 ### 2.4 Programs and analysis state (2026-11-29)
 

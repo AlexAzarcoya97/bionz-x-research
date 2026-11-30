@@ -221,24 +221,23 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9244",
-        path="docs/evidence/9244-a6700-cp-loader-exec.md",
+        evidence_id="E9297",
+        path="docs/evidence/9297-a6700-caminit-fault.md",
         date="2026-11-30",
-        title="ILCE-6700 CP loader-exec: AArch64 EL3 mode, four-core release and the observer-free eret into cpapp",
+        title="ILCE-6700 CP CAM_INIT NULL store: the abort is a store of a sentinel config input (BK4 0x00FA006C), not a window or ordering fault",
         demonstrated=(
-            "The opt-in cp-loader-exec mode starts loader_spi.bin at 0xFE049000 in AArch64 EL3, passes the two "
-            "plain PCIe controller pages and the declared STBY/JUMP handshake cell, and erets to AArch32 EL1 at "
-            "0x108000 (E9222). All four cores use the loader's mailbox release; cpapp's 0x607930 boot-step barrier "
-            "reaches 5,5,5,5 / stage 0x0D, and with the constructed map-B Backup/DmmCfg input the run reaches "
-            "registry 0x025B6A68 and completes tsk_init (E9223). The technical report consolidates the EL3/EL2 "
-            "setup, the loader fixtures and the multi-core contract; the AP-CP link and the AIF/AIC frontier are "
-            "documented separately (E9225-E9229, E9240-E9244)."
+            "The CP's first bank-A publish reaches the link as ten WRITE frames after the DMAC-to-link wiring fix (E9295). "
+            "The CAM_INIT abort is decoded as a store of 0x400 to address 0 from a BK4 resource that resolves to the "
+            "all-ones sentinel, which no window matches (E9297). The AP PCIe L0 gate passes with the corrected ASPM offset "
+            "(E9293), the AP ADF rows ST5-ST7 are decoded (E9292), the rm2 mechanism is closed (E9294), and the VFX completion "
+            "source is traced (E9290). The CP RdcL0 group at 0xF3410000 is identified by its own class (E9291)."
         ),
         boundary=(
-            "The record is a technical contract around declared [A] fixtures (record table, BKSB, STBY/JUMP, PCIe "
-            "pages) and the constructed map-B Backup/DmmCfg input; the stock volume block 0 still aborts at "
-            "0xC0135E. The CP-side link endpoint, the AIF/AIC/display path and a visible UI frame remain open; "
-            "secure AArch32 EL1 and GIC security are unmodelled. No camera, USB, SD or /dev/mem access was made."
+            "Offline QEMU contracts, static analysis and host tooling, not firmware compatibility or a camera frame. The "
+            "CAM_INIT fix is an input overlay that is not yet built or run, and the second gate of the store is "
+            "unverified. The CP link publish shows WRITE frames only, not AP acceptance. The DWC3 probe fails at its PHY "
+            "poll (-110) and the gadget bind waits on a go-ahead. The AP draw count is still 1 with no visible frame. "
+            "No camera, USB, SD or /dev/mem access was made."
         ),
         tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
     ),
@@ -1078,10 +1077,12 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=3547,
+        test_count=4053,
         recorded_at="2026-11-30",
-        evidence_id="E9227",
-        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 3547 run, 411 skipped)",
+        evidence_id="E9255",
+        command=(
+            "python -m unittest discover -s tests -q (Python 3.15, macOS; 4053 run, 431 skipped)"
+        ),
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1224,10 +1225,10 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     ),
     DailyTestPoint(
         "2026-11-30",
-        3547,
-        341,
-        "E9229",
-        "a6700 CP loader, link protocol/backend/harness, ADC/PL330/AIF frontiers and fixture tests",
+        4053,
+        847,
+        "E9260",
+        "a6700 CP DMAC model, AIF/CamCore pages, ZPD decode, icdt/ADF reply chain, CP link both sides and the scanout tap design",
     ),
 )
 
