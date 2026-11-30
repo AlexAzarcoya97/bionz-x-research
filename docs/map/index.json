@@ -3285,7 +3285,8 @@
         "C3105",
         "C6022",
         "C6023",
-        "C6024"
+        "C6024",
+        "C6025"
       ],
       "inactive_claims": [
         "R06",
@@ -23532,6 +23533,13 @@
         "id": "C3101",
         "file": "3001-avcam-s1b-uipc-linked-command-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6025",
+        "file": "3001-avcam-s1b-uipc-linked-command-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E3002": [
@@ -24945,6 +24953,13 @@
         "id": "C6023",
         "file": "6022-avcam-9r-s4-band-v13-locale-classic-rw-rollback-and-retneg1-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6025",
+        "file": "6022-avcam-9r-s4-band-v13-locale-classic-rw-rollback-and-retneg1-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E6023": [
@@ -24969,6 +24984,22 @@
         "kind": "claim",
         "id": "C6024",
         "file": "6024-avcam-9r-s4-band-v15-containers-and-uncapped-greedy-concolic-upgrades.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6025",
+        "file": "6024-avcam-9r-s4-band-v15-containers-and-uncapped-greedy-concolic-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6025": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6025",
+        "file": "6025-avcam-9r-s4-band-v16-uipc-vpool-and-callee-constants-upgrades.md",
         "status": "verified-offline"
       }
     ],
@@ -32342,6 +32373,9 @@
       "qemu-a6400"
     ],
     "6024-avcam-9r-s4-band-v15-containers-and-uncapped-greedy-concolic-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "6025-avcam-9r-s4-band-v16-uipc-vpool-and-callee-constants-upgrades.md": [
       "qemu-a6400"
     ],
     "7000-avcam-leaf-function-contracts-batch-3.md": [
