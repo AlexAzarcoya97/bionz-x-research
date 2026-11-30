@@ -269,6 +269,7 @@ records = [
   "E3010",
   "E3011",
   "E3012",
+  "E3013",
   "E3006:vef-abt",
   "E3006:vef-consumers",
   "E3007",
@@ -5969,3 +5970,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v5 (tools/research/avcam_linked_v5_specs.py: S9R-scoped manual-citation filtering, 128 KiB multi-frame thread_info stack, 4-level scratch + 3-pass iterative .bss singleton discovery, register-equality + LiroSeq trace-flag + 2-variable frontier seed mutations, stub_hits == []) promotes 655 UNMAPPED -> SPEC_READY (linked-v5-functions-1.jsonl), upgrades 730 DECOMPILED -> SPEC_READY (linked-v5-upgrades-1.jsonl), and promotes 938 UNMAPPED -> DECOMPILED (linked-v5-decompiled-functions-1.jsonl) with 0 verification diffs across 2,323 rows and 0 overlap with #840, while reconciling the disjoint E6011 batch-21 merge delta (+387 SPEC_READY)."
 evidence = ["E7036", "E7035", "E6011"]
+id = "C3013"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, S9R tag INT_ERROR was promoted LOCATED -> DECOMPILED: a raw even-halfword Thumb census over [0x635c6000,0x63de2000) finds 653 LDR/LDR.W + ADD(PC) sites over all 3 indexed INT_ERROR strings in 283 functions (0x635c7c70..0x636e4b70; sites 0x635c7caa..0x636e4bce). Per string: 0x63ede9ec '[SDF][INT_ERROR] ' 651 sites, 0x63ee16dd '[SDF][INT_ERROR] [CCNR TimeOut] SetPblAifIibNum' 1 site (0x636c77e4/0x636c77e6 -> pool 0x636c78e0=0x00819ef3, function 0x636c774c, b 0x636c78c0), 0x63ee1731 '[SDF][INT_ERROR] [CCNR TimeOut] twai_flg' 1 site (0x636c78bc/0x636c78be -> pool 0x636c7900=0x00819e6f, function 0x636c774c, bl 0x63c26e94). Every accepted site's pool word plus the same-register ADD.addr+4 reproduces the string VA (0 rejected). Next direct branch after the ADD: 584 to the variadic no-op sink 0x63c26e94 (582 bl + 2 b.w) and 69 in-function B to a shared tail that reaches 0x63c26e94 one hop later; none leaves its function. The index string_ref records only 189 rows, all on 0x63ede9ec (464 census-only sites) and 0 rows for the two CCNR strings, which the census proves are referenced. Heaviest consumers: 0x636c8c98 (21), 0x636d4c14 (20), 0x636cf748/0x636d4178 (18 each), 0x636cef34 (15). This corrects the earlier 90d515cf note that placed the tag string at 0x63ec7486, reported 189 sites, called the CCNR strings unreferenced, and cited the old stub 0x63c154f4. Four workers and four independent verifiers re-derived all 653 sites with 0 invented, 0 omitted and 0 mismatches."
+evidence = ["E3013", "E1921", "E3007", "E3008"]
