@@ -838,6 +838,7 @@ records = [
   "E6016",
   "E6017",
   "E6018",
+  "E6019",
   "E0804",
   "E0802",
 ]
@@ -6172,3 +6173,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v8 (tools/research/avcam_linked_v8_specs.py, docs/avcam-map/linked-v8-upgrades-1.jsonl: lvl1/lvl2/leaf sub-object 0x20000000..0x2008ffff and full .bss live frontier discovery, post-template 1/2/4-byte lane-exact patching without clobbering adjacent pointers, 256-slot genuine-Thumb polymorphic vtables 0x00060000 / 0x00060400, PC-relative literal CMP + full TBB/TBH switch arms, 1-level CLI argv atoi(\"1\"), and genuine liro.ko del_flg/del_sem E_NOEXS replay, stub_hits == []) upgrades 509 disjoint Shard 9R functions (0x635c6cd8..0x63dca2d8) from DECOMPILED to SPEC_READY with 100% coverage across 18,687 local instructions and 3,887 clean runs (0 verification diffs)."
 evidence = ["E7042", "E7041", "E7040"]
+id = "C6019"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "7-binary dmm.ko linkage (ORIL slot +704 0x635c60d8+704 = dmm_direct_call + dmm_log_lkm_CreateArea + OSAL sync queue 0x00910042), 64-KiB non-overlapping object partitions [-16 KiB .. +48 KiB) around p0..p3 covering >16 KiB C++ controller sub-objects (+0x4288), two-hop .bss flag discovery, two-hop lvl1 byte/word-1 and small-count (ptr, 1)/(1, ptr) container layouts, TPIDRURO thread-local state, and OSAL -1021 timeout state upgrade 42 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-8.jsonl (decompiled: 15,972 -> 15,930, spec_ready: 39,057 -> 39,099, stub_hits == [])."
+evidence = ["E6019", "E6018", "E6017", "E6010", "E7034"]
