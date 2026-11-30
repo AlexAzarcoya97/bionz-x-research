@@ -3161,7 +3161,8 @@
         "C7937",
         "C7938",
         "C7939",
-        "C7940"
+        "C7940",
+        "C7941"
       ],
       "inactive_claims": [
         "R06",
@@ -22719,6 +22720,13 @@
         "id": "C1205",
         "file": "2705-avcam-rel-key-group-and-liroseq-check-tags.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7941",
+        "file": "2705-avcam-rel-key-group-and-liroseq-check-tags.md",
+        "status": "verified-offline"
       }
     ],
     "E2711": [
@@ -22726,6 +22734,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C1211",
+        "file": "2711-avcam-acquire-drvsgc0start-and-abb-tags.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7941",
         "file": "2711-avcam-acquire-drvsgc0start-and-abb-tags.md",
         "status": "verified-offline"
       }
@@ -22751,6 +22766,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C1213",
+        "file": "2713-avcam-s9r-nof-rsw-gate-and-dfm-avio-functions.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7941",
         "file": "2713-avcam-s9r-nof-rsw-gate-and-dfm-avio-functions.md",
         "status": "verified-offline"
       }
@@ -24452,6 +24474,13 @@
         "id": "C7938",
         "file": "7037-avcam-s9r-3state-osal-tag-contracts-v2.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7941",
+        "file": "7037-avcam-s9r-3state-osal-tag-contracts-v2.md",
+        "status": "verified-offline"
       }
     ],
     "E7038": [
@@ -24492,6 +24521,15 @@
         "kind": "claim",
         "id": "C7940",
         "file": "7040-avcam-linked-scale-engine-v7-polymorphic-vtables.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7041": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7941",
+        "file": "7041-avcam-s9r-cmp-guided-tag-contracts-v3.md",
         "status": "verified-offline"
       }
     ],
@@ -30824,6 +30862,9 @@
       "qemu-a6400"
     ],
     "7040-avcam-linked-scale-engine-v7-polymorphic-vtables.md": [
+      "qemu-a6400"
+    ],
+    "7041-avcam-s9r-cmp-guided-tag-contracts-v3.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
