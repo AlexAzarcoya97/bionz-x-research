@@ -103,6 +103,19 @@ class WifiSyncScriptTest(unittest.TestCase):
 
 
 
+class WifiSyncAdapterStateFileTest(unittest.TestCase):
+    def test_state_file_written_whole(self) -> None:
+        # The worker and OFF can both save after a worker_stop_timeout: each
+        # writes its own temporary and renames it over state.txt.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        save = text[text.index("static void save_state("):]
+        save = save[:save.index("\n}\n")]
+        self.assertIn('"/tmp_bt/wifisync/state.txt.w"', save)
+        self.assertIn('"/tmp_bt/wifisync/state.txt.m"', save)
+        self.assertIn("SYS_rename", save)
+        self.assertNotIn('write_file("/tmp_bt/wifisync/state.txt", line', save)
+
+
 class WifiSyncAdapterSocketTest(unittest.TestCase):
     """No suite executes wifisync_mod.c here (poc/wifisync-final has a host
     shim that runs these paths): guard the socket calls on the source."""
