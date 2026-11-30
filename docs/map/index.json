@@ -2592,6 +2592,7 @@
         "C3002",
         "C3003",
         "C3004",
+        "C3005",
         "C131",
         "C132",
         "C133",
@@ -9488,6 +9489,13 @@
         "id": "C35",
         "file": "0423-cxd90045-crcdc-clock-and-ash-shell.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3005",
+        "file": "0423-cxd90045-crcdc-clock-and-ash-shell.md",
+        "status": "verified-offline"
       }
     ],
     "E0424": [
@@ -13321,6 +13329,13 @@
       },
       {
         "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3005",
+        "file": "0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
         "kind": "frontier",
         "id": "F01",
         "file": "0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md"
@@ -14551,6 +14566,15 @@
         "status": "verified-offline"
       }
     ],
+    "E1835": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3005",
+        "file": "1835-avcam-1a-f2a-clock-group-units-and-banks.md",
+        "status": "verified-offline"
+      }
+    ],
     "E1836": [
       {
         "area": "qemu-a6400",
@@ -14595,6 +14619,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C3003",
+        "file": "1838-avcam-luminance-histogram-normalization-and-rebinning.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3005",
         "file": "1838-avcam-luminance-histogram-normalization-and-rebinning.md",
         "status": "verified-offline"
       }
@@ -20906,6 +20937,13 @@
       {
         "area": "qemu-a6400",
         "kind": "claim",
+        "id": "C3005",
+        "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
         "id": "C4002",
         "file": "2291-avcam-live-msc-vs-liveview-mmio-diff-and-pointers.md",
         "status": "verified-offline"
@@ -22513,6 +22551,13 @@
         "id": "C3003",
         "file": "3003-avcam-s1a-periph-gpio-combophy-mmio-replay.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3005",
+        "file": "3003-avcam-s1a-periph-gpio-combophy-mmio-replay.md",
+        "status": "verified-offline"
       }
     ],
     "E3004": [
@@ -22521,6 +22566,15 @@
         "kind": "claim",
         "id": "C3004",
         "file": "3004-avcam-s1b-vef-adf-tag-and-function-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E3005": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3005",
+        "file": "3005-avcam-s1a-clock-reset-mmio-complete.md",
         "status": "verified-offline"
       }
     ],
@@ -29021,6 +29075,9 @@
       "qemu-a6400"
     ],
     "3004-avcam-s1b-vef-adf-tag-and-function-contracts.md": [
+      "qemu-a6400"
+    ],
+    "3005-avcam-s1a-clock-reset-mmio-complete.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
