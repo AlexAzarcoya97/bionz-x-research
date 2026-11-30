@@ -233,6 +233,7 @@ records = [
   "E6005",
   "E6006",
   "E6007",
+  "E6008",
   "E0761",
   "E0763",
   "E0762",
@@ -5712,3 +5713,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Batch 2 of Linked Scale Engine v2 partial-branch DECOMPILED contracts records 2,250 disjoint shard-9R functions (0x635c6c58..0x63dca43e) in docs/avcam-map/linked-decompiled-functions-2.jsonl with full local CFG/field/callee decode and 76,958 / 141,994 local instructions executed across 25,285 clean runs (combined DECOMPILED ledgers: 4,500 rows)."
 evidence = ["E7024", "E7023", "E7020"]
+
+[[claim]]
+id = "C6008"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Adding the Linux task_struct->stack backpointer ([tasks + 8] = threads), ARM TPIDRURO TCB pointer, and relocated -fPIC .data C++ vtables/transition tables (0x644e5d68..0x644e5de0, 0x644e72e8, 0x644e9bd0, 0x644fc6a8, 0x64515900, 0x64550ed8) to the 5-binary linked Unicorn VM promotes 8 Shard 2F tags (BL across all 36/36 referencing functions, Glee 5/5, GleeInput 8/8, GleeOutput 8/8, GleePower 10/10, RcvINF 13/13, RcvRMC 2/2, glee_drv 16/16 -> 19/23 SPEC_READY) and 26 Shard 2F functions (56 -> 82 / 94 SPEC_READY, 12 DECOMPILED) with zero synthesized callee returns."
+evidence = ["E6008", "E6006", "E6004", "E1793", "E1969"]
