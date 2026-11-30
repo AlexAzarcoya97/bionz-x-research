@@ -219,6 +219,7 @@ records = [
   "E1978",
   "E1979",
   "E1976:sfra",
+  "E2184",
   "E1980",
   "E2030",
   "E2075",
@@ -5342,6 +5343,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, all 107 SFRA-tagged strings (0x63f76ade..0x63f78efe) resolve to real LDR Rd,[pc,#imm] + high-register ADD Rd,pc loads: 126 sites in 50 indexed function extents, all passed as the r0 format to the no-op sink 0x63c26e94. The strings cover ScalarInfraAsyncMain and the JPEG buffer pool (0x63a90c38, 0x63a915a8/0x63a9161c/0x63a9168c/0x63a91e0c/0x63a91f28/0x63a91f94), close teardown (0x63a912b0, 0x63a91ca8), the rate-control option parser and quantizer feedback (0x63a916c4, 0x63a91b28, 0x63a9242c, 0x63a92560) with allocators (0x63a918c6, 0x63a92968, 0x63a932fc, 0x63a93f00), the RC/JPEG/LiveView sequence (0x63a8d5e8, 0x63a8d674, 0x63a921c0, 0x63a92a20, 0x63a92bfc, 0x63a92cba, 0x63a92d40, 0x63a92e7c), SA notify/result/YC (0x63a93690, 0x63a937c4, 0x63a93ae8, 0x63a93b44, 0x63a93c98, 0x63a93e88, 0x63a94098, 0x63a94904, 0x63a94b00, 0x63a94bac, 0x63a976dc) and the SFR YC converters/header (0x63a94c5c, 0x63a94cb8, 0x63a94de0..0x63a9520c, 0x63a95270). The index has 71 SFRA string_ref rows in 35 functions covering 66 strings; all 71 via=base rows match a genuine pair, and the index misses 41 strings and 15 consumer functions. The NULL-path 0xEE fill is 0x63d9530c on this build, not E2830's 0x63d838b2."
 evidence = ["E1976:sfra"]
+id = "C2184"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the dd8f8d0c av-cam build, the shard-2D tag RC core [RC] Resize/Copy/Fill/Distortion driver log family is read and promoted LOCATED to DECOMPILED: 65 NUL-terminated [RC] format strings live in 0x63f73926..0x63f74442, 63 are referenced by 570 LDR/LDR.W+ADD-pc sites in 142 functions spanning 0x63a1388c..0x63a27f5c (src/api_rc.cpp 40, RcDriver.cpp 31, RcResize.cpp 23, RcCalc.cpp and RcCalcDst.cpp, RcResizeDst/Calc/List/V/H/DstV, RcCopy, RcFill, RcNormalizeDist, RcRequest, RcResourceMgr), and all reach the no-op sink 0x63c26e94 (568 direct BL, one tail B.W at 0x63a19c00, one through the join 0x63a145ec -> b 0x63a14646 -> bl); the detailed format 0x63f73938 passes the function name (r2), source file (r3), error code (r1) and line ([sp]). Two strings (0x63f73a3f, 0x63f73a6c) are unreferenced. The index drops every newline-terminated string, so 59 of the 65 are absent from it and string_tag labels only 6; the 2 [SFR][RC] and 4 [SFRA][RC] index rows belong to the SFR (E1978) and SFRA items."
+evidence = ["E2184"]
 
 [[claim]]
 id = "C917"
