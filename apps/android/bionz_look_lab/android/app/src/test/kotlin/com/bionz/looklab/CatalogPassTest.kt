@@ -3,6 +3,7 @@ package com.bionz.looklab
 import java.io.IOException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -340,6 +341,62 @@ class CatalogPassTest {
             io.steps()
         )
         assertFalse(io.row(key(1)).downloaded)
+    }
+
+    @Test
+    fun aRowWithoutItsFolderIsNeverAskedOfTheCamera() {
+        // A queue entry seen without its folder (the essai of 01/12: asked
+        // for, then "Not a DCF folder" once a second for ever).
+        val noFolder = CardRow("", "_DSC0620.ARW", 24 * MB, requestedMs = 5L, urgent = true)
+        val io = MemoryCatalogIo(card() + noFolder)
+        pass(io).run()
+        assertFalse(io.steps().any { it.contains("_DSC0620") })
+    }
+
+    @Test
+    fun aNameTheCameraCannotBeAskedForIsSetAsideNotRetriedForEver() {
+        val io = MemoryCatalogIo(card()).apply {
+            previewsFetched()
+            ask(key(1), key(3))
+        }
+        val failing = object : CatalogIo by io {
+            override fun transfer(row: CardRow, control: TransferControl): TransferEnd {
+                if (row.key == key(1)) {
+                    io.calls.add("bad name ${row.key}")
+                    throw IllegalArgumentException("Not a DCF folder")
+                }
+                return io.transfer(row, control)
+            }
+        }
+        val unreadable = UnreadableFiles()
+        val p = CatalogPass(
+            io = failing,
+            planner = CatalogPlanner({ paused }) { unreadable.isWaiting(it.key, now) },
+            queueDrained = true,
+            paused = { paused },
+            nanoTime = clock,
+            pollIntervalNanos = Long.MAX_VALUE,
+            unreadable = unreadable
+        )
+        assertEquals(CatalogPass.Outcome.DONE, p.run())
+        assertEquals(listOf("bad name ${key(1)}", "full ${key(3)}"), io.steps())
+    }
+
+    @Test
+    fun aQueueWithoutFoldersIsTheWatchedFolders() {
+        assertEquals("102MSDCF", queueFolderOf("A:/DCIM/102MSDCF", allFolders = false))
+        assertEquals("102MSDCF", queueFolderOf("A:/DCIM/102MSDCF/", allFolders = false))
+        assertNull("every folder: cannot be told", queueFolderOf("A:/DCIM/102MSDCF", allFolders = true))
+        assertNull(queueFolderOf("", allFolders = false))
+        assertNull(queueFolderOf("A:/DCIM", allFolders = false))
+        val filled = withQueueFolder(
+            listOf(
+                ManifestEntry(1, "_DSC0620.ARW", "ARW", 10L, 0L, ""),
+                ManifestEntry(2, "DSC00002.ARW", "ARW", 10L, 0L, "", "101MSDCF")
+            ),
+            "102MSDCF"
+        )
+        assertEquals(listOf("102MSDCF", "101MSDCF"), filled.map { it.folder })
     }
 
     @Test

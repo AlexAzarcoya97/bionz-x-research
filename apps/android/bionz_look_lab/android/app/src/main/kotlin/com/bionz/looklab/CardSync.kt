@@ -46,6 +46,20 @@ data class CatalogPage(val entries: List<CardEntry>, val next: String?, val done
 }
 
 /**
+ * The card folder of the camera's queue entries when the queue does not say
+ * it: the one folder WiFiSync watches ("dcim_dir" "A:/DCIM/102MSDCF"), unless
+ * it follows every folder ("all_folders"); null when it cannot be told.
+ */
+fun queueFolderOf(dcimDir: String, allFolders: Boolean): String? {
+    if (allFolders) return null
+    return dcimDir.trimEnd('/').substringAfterLast('/').takeIf { CatalogFormat.isDcfFolder(it) }
+}
+
+/** [entries] with the watched [folder] where they say none. */
+fun withQueueFolder(entries: List<ManifestEntry>, folder: String?): List<ManifestEntry> =
+    if (folder == null) entries else entries.map { if (it.folder.isEmpty()) it.copy(folder = folder) else it }
+
+/**
  * A read of the whole catalog in progress: where it is, and every file it
  * listed. Kept across busy answers and pauses for new photos, so the read
  * goes on from its cursor instead of starting over. [suspicious] once a
@@ -137,6 +151,9 @@ data class CardRow(
     val isRaw: Boolean get() = isArwName(name)
 
     val rowKey: String get() = CardLedger.rowKey(folder, name, sizeBytes)
+
+    /** The camera can serve it by name: a DCF folder and a DCF file name (a queue entry may lack its folder). */
+    val servable: Boolean get() = CatalogFormat.isDcfFolder(folder) && CatalogFormat.isDcfName(name)
 
     /** For the transfer code, which works on manifest entries: no seq, no CRC, date unknown. */
     fun asManifestEntry() = ManifestEntry(0, name, ext, sizeBytes, 0L, "", folder)
@@ -360,7 +377,7 @@ class CatalogPlanner(
 
     /** Asked for and not on the phone yet: one by one first (newest first), then the rest by name. */
     fun asked(rows: Collection<CardRow>) =
-        rows.filter { it.onCard && it.requestedMs > 0L && !it.downloaded }
+        rows.filter { it.onCard && it.servable && it.requestedMs > 0L && !it.downloaded }
             .sortedWith(
                 compareByDescending<CardRow> { it.urgent }
                     .thenByDescending { if (it.urgent) it.requestedMs else 0L }
@@ -374,7 +391,7 @@ class CatalogPlanner(
      */
     fun previewsDue(rows: Collection<CardRow>): List<CardRow> {
         val out = ArrayList<CardRow>()
-        for ((_, photo) in rows.filter { it.onCard }.groupBy { it.photoKey }.toSortedMap(reverseOrder())) {
+        for ((_, photo) in rows.filter { it.onCard && it.servable }.groupBy { it.photoKey }.toSortedMap(reverseOrder())) {
             if (photo.any { it.preview == CardRow.PREVIEW_FETCHED }) continue
             if (photo.all { it.downloaded }) continue
             val ask = photo.filter { it.preview == CardRow.PREVIEW_NONE }
@@ -541,7 +558,9 @@ class CatalogPass(
             io.transfer(row, control(row, mayResume))
         } catch (t: Throwable) {
             current = null
-            if (!UnreadableFiles.isRefusal(t)) throw t
+            // A name the camera cannot be asked for is set aside like a
+            // refusal, never retried every second by the sync loop.
+            if (!UnreadableFiles.isRefusal(t) && t !is IllegalArgumentException) throw t
             unreadable.refused(row.key, nanoTime())
             io.log("Camera refused ${row.key}: ${t.message}; trying the next files")
             publish()
@@ -673,7 +692,8 @@ class CatalogQueuePolicy(
 
     override fun wantsPreview(entry: ManifestEntry): Boolean {
         val r = rowOf(entry)
-        return r.preview == CardRow.PREVIEW_NONE && !photoHasPreview(r)
+        // Without its folder it cannot be kept as the card's: the card's read brings it.
+        return r.servable && r.preview == CardRow.PREVIEW_NONE && !photoHasPreview(r)
     }
 
     override fun shouldYield() = askedWaiting()

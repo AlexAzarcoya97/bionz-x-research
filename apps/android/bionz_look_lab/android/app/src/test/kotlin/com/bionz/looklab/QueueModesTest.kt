@@ -174,6 +174,15 @@ class QueueModesTest {
     }
 
     @Test
+    fun anEntryWithoutItsFolderGetsNoCardPreviewAndIsOnlyAcked() {
+        val noFolder = ManifestEntry(1, "_DSC0620.ARW", "ARW", 24 * MB, 0L, "")
+        rows[noFolder.key] = CardRow("", "_DSC0620.ARW", 24 * MB)
+        val io = io()
+        pass(io, listOf(noFolder), policy()).run()
+        assertEquals(listOf("skip 1"), io.calls)
+    }
+
+    @Test
     fun filesAskedForOnTheCardEndTheQueuePassBetweenSteps() {
         asked = true
         val io = io()

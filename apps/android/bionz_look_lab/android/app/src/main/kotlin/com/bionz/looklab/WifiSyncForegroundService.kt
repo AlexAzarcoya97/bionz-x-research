@@ -962,7 +962,6 @@ class WifiSyncForegroundService : Service() {
                 absence.seen()
                 noteCameraSession(status)
                 captureCameraLog(client, status)
-                backoffMs = 1000L
                 val chLabel = if (status.apChanspec > 0) {
                     "Ch ${status.apChanspec} (${status.apWidth} MHz)"
                 } else {
@@ -997,7 +996,10 @@ class WifiSyncForegroundService : Service() {
                     store.resetWatermark(status.cameraId, start)
                     watermark = start
                 }
-                val entries = client.fetchManifestAll(watermark)
+                // A queue without folders: its entries are the watched folder's.
+                val entries = client.fetchManifestAll(watermark).let {
+                    if (catalogMode) withQueueFolder(it, queueFolderOf(status.dcimDir, status.allFolders)) else it
+                }
                 val rows = if (catalogMode) QueueRows(status.cameraId) else null
                 val policy = queuePolicy(rows)
                 answerSyncNow(entries, status.cameraId, policy)
@@ -1046,6 +1048,8 @@ class WifiSyncForegroundService : Service() {
 
                 updateNotification("Idle (${cfg.ssid}) • ${stateSnapshotSynced()} synced")
                 // A "Sync now" during the pass: look again rather than wait.
+                // The iteration went through: a later failure waits from 1 s again.
+                backoffMs = 1000L
                 if (manualSyncs.get() > manualAnswered) continue
                 // Files asked for, Pause or Resume during the pass: the same.
                 if (cardWake.getAndSet(false)) continue
@@ -1075,15 +1079,19 @@ class WifiSyncForegroundService : Service() {
                 // A camera that answered late or busy may still be on that
                 // request: leave it its time, never pile up retries.
                 val waitMs = retryWaitMs(t, backoffMs)
+                // The camera answered (a refusal, a busy listing, an answer the
+                // phone could not use): it is still connected, not "waiting
+                // for its Wi-Fi".
+                val reached = cameraAnswered(t)
                 updateState {
-                    connectionState = "Waiting ($waitMs ms)"
+                    connectionState = if (reached) "Connected" else "Waiting ($waitMs ms)"
                     lastError = msg
                     activeFile = ""
                     progress = 0.0
                     speedMbps = 0.0
                 }
                 // The link's own line ("Looking for…", "Wi-Fi is off") stays.
-                if (cameraLink.status !in setOf(LinkStatus.SEARCHING, LinkStatus.WIFI_OFF)) {
+                if (!reached && cameraLink.status !in setOf(LinkStatus.SEARCHING, LinkStatus.WIFI_OFF)) {
                     updateNotification("Waiting for ${cfg.ssid}...")
                 }
                 // Same reason as last time: no new line every few seconds. The
@@ -1591,7 +1599,8 @@ class WifiSyncForegroundService : Service() {
                 }
             }
             if (st.queueHead <= afterSeq) return emptyList()
-            return client.fetchManifestAll(afterSeq)
+            val fresh = client.fetchManifestAll(afterSeq)
+            return if (rows != null) withQueueFolder(fresh, queueFolderOf(st.dcimDir, st.allFolders)) else fresh
         }
 
         override fun cameraBytesPending() = bytesPending
@@ -1747,12 +1756,21 @@ class WifiSyncForegroundService : Service() {
             }
         }
 
-        fun rowOf(e: ManifestEntry): CardRow =
-            byKey[CardLedger.rowKey(e.folder, e.name, e.sizeBytes)]
-                ?: ledger.noteQueued(cameraId, e, System.currentTimeMillis(), onPhone).also {
-                    note(it)
-                    updateState { cardVersion = CardLedger.version() }
-                }
+        fun rowOf(e: ManifestEntry): CardRow {
+            byKey[CardLedger.rowKey(e.folder, e.name, e.sizeBytes)]?.let { return it }
+            if (!CatalogFormat.isDcfFolder(e.folder)) {
+                // No folder: the card's row of that name and size, else a row
+                // kept for this pass only (never stored, never asked for).
+                val row = ledger.find(cameraId, "", e.name, e.sizeBytes)
+                    ?: CardRow(e.folder, e.name, e.sizeBytes, ext = e.ext)
+                byKey[CardLedger.rowKey(e.folder, e.name, e.sizeBytes)] = row
+                return row
+            }
+            return ledger.noteQueued(cameraId, e, System.currentTimeMillis(), onPhone).also {
+                note(it)
+                updateState { cardVersion = CardLedger.version() }
+            }
+        }
 
         fun photoHasPreview(r: CardRow) = r.photoKey in withPreview
 
@@ -1954,6 +1972,13 @@ class WifiSyncForegroundService : Service() {
                 else -> 0L
             }
         )
+
+        /**
+         * The camera answered, so it is reached: an HTTP refusal or busy, or
+         * an answer the phone could not use (not a network failure).
+         */
+        internal fun cameraAnswered(t: Throwable) =
+            (t is CameraHttpException && t.httpCode > 0) || t !is IOException
 
         internal const val LATE_ANSWER_WAIT_MS = 8_000L
         internal const val BUSY_WAIT_MS = 3_000L

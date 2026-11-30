@@ -137,6 +137,11 @@ class CardLedgerTest {
                 "INSERT INTO card_files (camera_id, folder, name, size_bytes, first_seen_ms, requested_ms) " +
                     "VALUES ('$cam', '100MSDCF', 'DSC00001.ARW', 1000, 1, 5)"
             )
+            // A queue entry stored without its folder by the first version.
+            db.execSQL(
+                "INSERT INTO card_files (camera_id, folder, name, size_bytes, first_seen_ms, requested_ms) " +
+                    "VALUES ('$cam', '', '_DSC0620.ARW', 24832768, 1, 5)"
+            )
             db.version = 1
         }
         ledger = CardLedger(context)

@@ -63,6 +63,9 @@ class CardLedger(context: Context) :
             // Version 2: a photo asked for on its own (urgent) apart from
             // "Download all files", which Pause holds.
             db.execSQL("ALTER TABLE card_files ADD COLUMN urgent INTEGER NOT NULL DEFAULT 0")
+            // Rows of a queue entry without its folder: the camera cannot
+            // serve them by name (the card's read lists them with it).
+            db.execSQL("DELETE FROM card_files WHERE folder = ''")
         }
     }
 
