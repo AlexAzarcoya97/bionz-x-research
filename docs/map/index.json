@@ -70,7 +70,7 @@
     "platform-multidevice": {
       "title": "CXD90045 multi-device platform",
       "doc": "docs/map/platform-multidevice.md",
-      "reviewed": "2026-11-28",
+      "reviewed": "2026-11-30",
       "evidence_span": "see record index"
     },
     "qemu-a6400": {
@@ -2417,6 +2417,22 @@
       ],
       "inactive_claims": []
     },
+    "platform.ilce7rm3a-qemu": {
+      "area": "platform-multidevice",
+      "name": "ILCE-7RM3A QEMU boot profile",
+      "kind": "tool",
+      "address": null,
+      "aliases": [
+        "ILCE-7RM3A",
+        "a7R IIIA",
+        "qemu-a7rm3a"
+      ],
+      "anchor": "platform-multidevice.md#platform-ilce7rm3a-qemu",
+      "active_claims": [
+        "C17"
+      ],
+      "inactive_claims": []
+    },
     "qemu.board": {
       "area": "qemu-a6400",
       "name": "QEMU sony-a6400 board",
@@ -3253,6 +3269,8 @@
         "C4014",
         "C4015",
         "C4016",
+        "C4017",
+        "C4018",
         "C6011",
         "C7935",
         "C3010",
@@ -3282,7 +3300,10 @@
         "C7943",
         "C6021",
         "C7944",
-        "C3105"
+        "C3105",
+        "C7945",
+        "C4022",
+        "C4023"
       ],
       "inactive_claims": [
         "R06",
@@ -23626,6 +23647,13 @@
         "id": "C1224",
         "file": "2724-avcam-sa-start-callback-dispatch.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7945",
+        "file": "2724-avcam-sa-start-callback-dispatch.md",
+        "status": "verified-offline"
       }
     ],
     "E2725": [
@@ -24552,6 +24580,20 @@
         "id": "C4013",
         "file": "4013-avcam-s2a-pinned-rebaseline.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4022",
+        "file": "4013-avcam-s2a-pinned-rebaseline.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4023",
+        "file": "4013-avcam-s2a-pinned-rebaseline.md",
+        "status": "verified-offline"
       }
     ],
     "E4014": [
@@ -24585,6 +24627,56 @@
         "kind": "claim",
         "id": "C4016",
         "file": "4016-avcam-s2b-nsx-opd-pinned-rebaseline.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4017": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4017",
+        "file": "4017-avcam-s2a-recpin-pinned-consumer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4022",
+        "file": "4017-avcam-s2a-recpin-pinned-consumer.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4023",
+        "file": "4017-avcam-s2a-recpin-pinned-consumer.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4018": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4018",
+        "file": "4018-avcam-s2a-zero-site-seq-tags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4022": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4022",
+        "file": "4022-avcam-s2a-parallel-stitch-state-machine.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4023": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4023",
+        "file": "4023-avcam-s2a-re-tag-consumers.md",
         "status": "verified-offline"
       }
     ],
@@ -24787,6 +24879,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7944",
+        "file": "5013-avcam-9r-s3-band-polymorphic-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7945",
         "file": "5013-avcam-9r-s3-band-polymorphic-tags-closure.md",
         "status": "verified-offline"
       }
@@ -26275,6 +26374,22 @@
         "kind": "claim",
         "id": "C7944",
         "file": "7044-avcam-s9r-7bin-tags-batch1.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7945",
+        "file": "7044-avcam-s9r-7bin-tags-batch1.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7045": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7945",
+        "file": "7045-avcam-s9r-7bin-tags-batch2.md",
         "status": "verified-offline"
       }
     ],
@@ -28735,6 +28850,15 @@
         "kind": "claim",
         "id": "C09",
         "file": "cross_model/aes-key-blocks.tsv",
+        "status": "verified-offline"
+      }
+    ],
+    "ilce-7rm3a-qemu": [
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C17",
+        "file": "notes/ilce-7rm3a-qemu.md",
         "status": "verified-offline"
       }
     ],
@@ -33647,6 +33771,30 @@
     "4016-avcam-s2b-nsx-opd-pinned-rebaseline.md": [
       "qemu-a6400"
     ],
+    "4017-avcam-s2a-recpin-pinned-consumer.md": [
+      "qemu-a6400"
+    ],
+    "4018-avcam-s2a-zero-site-seq-tags.md": [
+      "qemu-a6400"
+    ],
+    "4019-avcam-s2b-idt-string-ledger-rebaseline.md": [
+      "qemu-a6400"
+    ],
+    "4020-avcam-s2c-zero-site-cmp-closure.md": [
+      "qemu-a6400"
+    ],
+    "4021-avcam-s2f-zero-site-lens-closure.md": [
+      "qemu-a6400"
+    ],
+    "4022-avcam-s2a-parallel-stitch-state-machine.md": [
+      "qemu-a6400"
+    ],
+    "4023-avcam-s2a-re-tag-consumers.md": [
+      "qemu-a6400"
+    ],
+    "4024-avcam-s2b-idt-variadic-arguments.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -33891,6 +34039,9 @@
       "qemu-a6400"
     ],
     "7044-avcam-s9r-7bin-tags-batch1.md": [
+      "qemu-a6400"
+    ],
+    "7045-avcam-s9r-7bin-tags-batch2.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
@@ -34393,6 +34544,9 @@
     ],
     "notes/a6400-menu-inventory.md": [
       "menu-touch-ui"
+    ],
+    "notes/ilce-7rm3a-qemu.md": [
+      "platform-multidevice"
     ],
     "notes/ilce6400-fw200-8257-macos-patch-notes.md": [
       "platform-multidevice"
