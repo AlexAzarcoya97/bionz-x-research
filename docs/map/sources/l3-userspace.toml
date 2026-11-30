@@ -30,6 +30,7 @@ records = [
   "E2742",
   "E2743",
   "E2745",
+  "E2746",
   "E9001-E9006",
   "E2741",
   "E2744",
@@ -708,6 +709,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "3,359 more Thumb-2 functions of libmpr.so and libObj.so have a complete local contract replayed under Unicorn with no mismatch. 2,716 are internal (.ARM.exidx-only) leaves (777 + 1,939), each admitted only with a confirmed direct BL from a caller known to be Thumb code (an export, an R_ARM_RELATIVE pointer with bit 0 set, or a BL from such a row) and only when no address of its row is cited in the repository. 643 are call-DAG functions (105 + 538) admitted bottom-up over three levels with the unchanged E7001 engine; every executed callee is a recorded function of a lower level, and calls through the PLT block admission. With the E2743 rules on relocations and PC values, each contract is independent of the load base. 17 export items move LOCATED to SPEC_READY, and 3,359 function rows move to spec_ready (17 from located, 3,342 from unmapped)."
 evidence = ["E2745"]
+
+[[claim]]
+id = "C1246"
+entities = ["lib.libmpr", "lib.libobj", "lib.loader-libc"]
+status = "verified-offline"
+text = "tools/research/elf_abi_tables.py enumerates the init/fini and PLT/GOT tables of the updater 2.00 libraries with 38 passing cross-checks each. libmpr.so: DT_INIT .init 0x1919b9, 711 DT_INIT_ARRAY words, 1 DT_FINI_ARRAY word, 571 R_ARM_JUMP_SLOT slots and 48 Thumb bx-pc stubs. libObj.so: DT_INIT 0xfcb31, 269 init words, 2 fini words, 2,547 slots (708 on its own preemptible exports) and 404 stubs. Every array word has one R_ARM_RELATIVE relocation to a Thumb function start (an exact .ARM.exidx row start, or for 59 targets a body that starts after the decoded end of the enclosing inline-compact row's function). Slot n sits at DT_PLTGOT+12+4n, is loaded by PLT entry n and initially holds PLT0. The updater 2.00 ld-2.11.2.so (7c215cee..., the only loader file in the image; its DT_SONAME ld-linux.so.3 is the name in every PT_INTERP of nflasha7 and nflasha15) runs one object's DT_INIT then DT_INIT_ARRAY in index order (call_init 0xaf6c, replayed over both tables), DT_FINI_ARRAY backwards then DT_FINI for an object whose l_init_called bit is set (_dl_fini 0xb340; function names are role labels), sets GOT[1]=link_map and GOT[2]=_dl_runtime_resolve 0xf5c0, and adds l_addr to every lazy slot when l_mach.plt is 0. Neither library has a BIND_NOW flag; the binding mode used at run time is not established. Every PLT entry, replayed through PLT0 and that trampoline, reaches _dl_fixup with r1 = 8n. Both init-array-ctors items are SPEC_READY for the table and the in-object order; 59 targets are not map-index function rows. Both plt-rel-plt-abi items are DECOMPILED: 306 libmpr.so and 7 libObj.so slot symbols have no provider in the DT_NEEDED closure, and the process global scope is not established."
+evidence = ["E2746"]
 
 [[frontier]]
 id = "F01"

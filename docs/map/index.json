@@ -624,7 +624,8 @@
         "C1242",
         "C1243",
         "C1244",
-        "C1245"
+        "C1245",
+        "C1246"
       ],
       "inactive_claims": [
         "R01",
@@ -1754,7 +1755,8 @@
         "C43",
         "C44",
         "C45",
-        "C46"
+        "C46",
+        "C1246"
       ],
       "inactive_claims": [
         "R04"
@@ -1768,7 +1770,8 @@
       "aliases": [],
       "anchor": "l3-userspace.md#lib-libmpr",
       "active_claims": [
-        "C1242"
+        "C1242",
+        "C1246"
       ],
       "inactive_claims": []
     },
@@ -22551,6 +22554,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2746": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C1246",
+        "file": "2746-libmpr-libobj-init-array-and-plt-abi-tables.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -29251,6 +29263,9 @@
       "l3-userspace"
     ],
     "2745-libmpr-libobj-internal-leaf-and-call-dag-function-contracts.md": [
+      "l3-userspace"
+    ],
+    "2746-libmpr-libobj-init-array-and-plt-abi-tables.md": [
       "l3-userspace"
     ],
     "2810-avcam-2e-audioip-9e64-span-and-page-coverage.md": [

@@ -21,9 +21,11 @@
     },
     {
       "id": "init-array-ctors",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "description": ".init_array static C++ constructor table (711 entries) and order",
-      "evidence": []
+      "evidence": [
+        "E2746"
+      ]
     },
     {
       "id": "osal-uipc-bridge",
@@ -33,9 +35,11 @@
     },
     {
       "id": "plt-rel-plt-abi",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "description": ".rel.plt / .plt lazy-binding stubs and external symbol resolution",
-      "evidence": []
+      "evidence": [
+        "E2746"
+      ]
     }
   ],
   "exports": [

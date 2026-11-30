@@ -1,17 +1,17 @@
 {
   "image_sha256": "40a86215a4a03d30be0f12a492739898c509a5eb221586e774478c545b09bb12",
   "image_bytes": 12740352,
-  "overall_pct": 21.711359071560622,
+  "overall_pct": 23.086359071560622,
   "metrics": {
     "abi": {
       "weight": 0.15,
       "denominator": 12,
-      "maturity_pct": 53.333333333333336,
+      "maturity_pct": 62.5,
       "states": {
-        "SPEC_READY": 3,
-        "LOCATED": 4,
+        "SPEC_READY": 4,
         "UNMAPPED": 1,
-        "DECOMPILED": 4
+        "DECOMPILED": 5,
+        "LOCATED": 2
       }
     },
     "exports": {
@@ -66,7 +66,7 @@
       "imports": 61,
       "tags": 4,
       "functions": 168,
-      "maturity_pct": 26.772616136919314
+      "maturity_pct": 27.04156479217604
     },
     {
       "id": "M1B",

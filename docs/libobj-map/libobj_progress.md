@@ -3,11 +3,11 @@
 - image `libObj.so` (`20,860,436` B)
 - sha256 `60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1`
 
-**Overall maturity: 25.06 %**
+**Overall maturity: 26.71 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
-| ELF ABI & Init | 15% | 47.00 % | 10 |
+| ELF ABI & Init | 15% | 58.00 % | 10 |
 | Exported C++ API | 20% | 38.80 % | 1,853 |
 | `[TAG]` Subsystems | 15% | 24.55 % | 1,548 |
 | `.ARM.exidx` Functions | 30% | 5.29 % | 60,213 |
@@ -17,7 +17,7 @@
 
 | Domain | Phase | Functions | Exports | Imports | Tags | ABI | Maturity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| O1A ELF ABI, .init_array, OSAL/UIPC & DefRootView | 1 | 22 | 22 | 95 | 10 | 5 | 25.97 % |
+| O1A ELF ABI, .init_array, OSAL/UIPC & DefRootView | 1 | 22 | 22 | 95 | 10 | 5 | 26.69 % |
 | O1B ux, ViewBase, InputService & Layout core | 1 | 407 | 409 | 0 | 13 | 1 | 45.60 % |
 | O1C GEN_* widgets & CmnViewMenuData | 1 | 472 | 472 | 0 | 36 | 1 | 41.97 % |
 | O2A ModelCamera, M_MEDIA, M_REPAIR & InfBase | 2 | 188 | 188 | 0 | 19 | 1 | 26.52 % |

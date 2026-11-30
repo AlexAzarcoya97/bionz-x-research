@@ -27,15 +27,19 @@
     },
     {
       "id": "init-array-ctors",
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "description": ".init_array static C++ constructor table (269 entries) and init order",
-      "evidence": []
+      "evidence": [
+        "E2746"
+      ]
     },
     {
       "id": "plt-rel-plt-abi",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "description": ".rel.plt / .plt lazy-binding stubs and 1,919 external symbol imports",
-      "evidence": []
+      "evidence": [
+        "E2746"
+      ]
     }
   ],
   "exports": [
