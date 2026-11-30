@@ -1214,7 +1214,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(_ringProgress(tester, 'Mods'), 1);
     expect(_ringProgress(tester, 'Home'), 0);
-    expect(find.text('Plug in your camera'), findsOneWidget);
+    expect(find.text('Plug in the camera to install.'), findsOneWidget);
   });
 
   testWidgets('With animations off the ring moves to Mods at once',
@@ -1241,7 +1241,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Mods'));
     await tester.pumpAndSettle();
-    expect(find.text('Install 1 mod'), findsOneWidget);
+    expect(find.text('Install 1 mod on the A6400'), findsOneWidget);
     final tick = find.byKey(const ValueKey('phoneMod-open_gate_sensor'));
     await tester.ensureVisible(tick);
     await tester.pumpAndSettle();
@@ -1251,7 +1251,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Mods'));
     await tester.pumpAndSettle();
-    expect(find.text('Install 2 mods'), findsOneWidget);
+    expect(find.text('Install 2 mods on the A6400'), findsOneWidget);
     expect(mods.scans, 2);
   });
 
