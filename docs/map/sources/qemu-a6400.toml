@@ -235,6 +235,7 @@ records = [
   "E6006",
   "E6007",
   "E6008",
+  "E6009",
   "E0761",
   "E0763",
   "E0762",
@@ -5793,3 +5794,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linking unmodified av-cam.bin with dmm.ko (initialized against the 77,108-byte DmmConfig.bin defining 592 units), utimer.ko (kif counter server on 0x00910042), osal_uipc.ko, liro.ko, and backup.ko allocates real DMM unit handles 0x0403 (0x292 at PA 0xfe0a4000) and 0x0404 (0x1df at PA 0x1a000000) and closes all 3/3 (100%) S1C diagnostic tags (MemAreaMSDebug_MiniRAW 0x638dd778, MemAreaMSDebug_YC 0x638dd51c, MemAreaMSDebug_RAW 0x638dd294 including both Raw decomp inputImage and IMAGE_SIZE_INFO paths) to SPEC_READY with stub_hits == [], while LinkedHarnessV2 and call-DAG equivalence promote 93 S1C functions to SPEC_READY (10 -> 103) and 76 S1C functions to DECOMPILED (7 -> 77)."
 evidence = ["E4008", "E4002", "E2703", "E2725"]
+id = "C6009"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "5-binary linked Unicorn 2.1.4 execution ([tasks + 8] = threads, TPIDRURO TCB pointer, SRAM 0xFE000000 aperture, and relocated -fPIC .data C++ vtables) promotes the final 4 Shard 2E tags (AVIO 47/47, SYSV 8/8, SndINF 7/7, Sysv 0x636d8844 -> 10/10 = 100% SPEC_READY) and final 3 Shard 2E functions (0x6360fb9a, 0x636d8844, 0x639dc6a8 -> 50/50 = 100% SPEC_READY) with zero synthesized callee returns, completing 100.00% of S2E_display_audio.json across all 10 tags, 26 MMIO pages, and 50 functions."
+evidence = ["E6009", "E6007", "E6005", "E6003", "E6002", "E6001", "E6000", "E2701"]
