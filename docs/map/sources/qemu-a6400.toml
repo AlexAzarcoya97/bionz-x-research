@@ -245,6 +245,7 @@ records = [
   "E6012",
   "E6013",
   "E6014",
+  "E6015",
   "E0761",
   "E0763",
   "E0762",
@@ -5941,6 +5942,14 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Dual-UIPC LinkedHarnessV4 execution (completing osal_uipc.ko k_uipc_init vpool registration 0x00060197/0x011006e9 vs pre-mutex-init -1023 OOM state) combined with 5-level deep pointer scratch (0x00014000..0x00054000), distinct std::vector bounds, and TBB/TBH 0..21 switch sweeps closes 24 remaining UNMAPPED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 in docs/avcam-map/s4-band-functions-2.jsonl (12 SPEC_READY + 12 DECOMPILED; unmapped: 4,095 -> 4,071) and upgrades 112 cold-verified DECOMPILED functions in 0x63aa0000..0x63c40000 (strictly disjoint from PR #843) to SPEC_READY in docs/avcam-map/s4-band-upgrades-3.jsonl (decompiled: 17,783 -> 17,683, spec_ready: 34,763 -> 34,887, stub_hits == [])."
 evidence = ["E6014", "E6013", "E6012", "E7034"]
+
+[[claim]]
+id = "C6015"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Non-overlapping 4-State OSAL UIPC LinkedHarnessV4 execution (separating k_uipc_init vpool registry 0x00300000 from k_osal_init 0x00380000 with multi-word _find_first_zero_bit_le and dynamic osal_reg_msg_queue_cb / osal_reg_sync_msg_queue_cb / osal_sig_sem / osal_rcv_msg_tmo registration across States 0, 1, 2A, 2B) plus unfiltered __aeabi_memcpy source-read tracking and paired-u16 templates upgrades 116 cold-verified PR-#853-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-4.jsonl (decompiled: 17,683 -> 17,567, spec_ready: 34,887 -> 35,003, stub_hits == [])."
+evidence = ["E6015", "E6014", "E6013", "E7034"]
+
 
 
 
