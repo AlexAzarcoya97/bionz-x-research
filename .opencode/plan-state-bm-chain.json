@@ -1,0 +1,288 @@
+{
+  "schema": "orchestration-ledger/v1",
+  "updated": "2026-11-30",
+  "task": "BIONZ X Fujifilm film-simulation on-device port: blocked-workstream checkpoint ledger (BM-1..BM-7, CP-5..CP-13)",
+  "branch": "feat/bm-blockers-phase-a",
+  "branch_head": "376800b09c85360a600a0639561bed413ffc01a5",
+  "provenance": {
+    "implementer": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+    "implementer_session": "ses_dd991ba9fffepyr4hrzQeNb95V",
+    "reviewer": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+    "auditor": "session only; the auditor's provenance line was not supplied"
+  },
+  "note": "Every checkpoint records the exact reviewer verdict token (or a null verdict when no formal pass exists), the reviewer child session id, and the provenance line; `verdict_note` and per-review `note` fields carry the quoted context. Superseded rounds are retained. A `verdict: changes-required` or `verdict: FAIL` is never restated as a pass. The sibling plan (.opencode/plan-state.json) owns the CP-0 re-review of BM-1 Phase A. `python -m tools.research.plan_state_check --strict-blockers --repo .` currently exits 1 on the sibling plan's (.opencode/plan-state.json) declared-file drift (22 changed paths under README.md, apps/isp-studio, docs/ and mods/); that exit is a sibling-plan bookkeeping result, not a BM-chain verdict.",
+  "checkpoints": [
+    {
+      "id": "BM-1.PhaseA/E0792",
+      "title": "BM-1 Phase A: ILCE-6400 8.2.5.7 dual-firmware split (profile, schema, smod_v2, arrivederci)",
+      "status": "OPEN",
+      "reviews": [
+        {
+          "round": 1,
+          "session": "ses_dd9bcdd3effeCBukBgyZb4Z9EH",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "25-step cap exhausted, no confirmed code defect, 4 low findings, pass withheld for unread items."
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "child_session": "ses_dd9bcdd3effeCBukBgyZb4Z9EH",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/0792-bm-blockers-phase-a-8257-profile-live-picker-hardening.md",
+      "notes": [
+        "Remediation (findings 1-3 fixed, finding 4 open) is unreviewed at 7e9a3a65; no passing verdict for Phase A is recorded. The sibling plan's CP-0 covers the re-review.",
+        "Workspace cargo receipt was re-run in this remediation: 115 passed / 0 failed (E9220 addendum, 2026-11-29); the earlier figure was 108 passed."
+      ],
+      "verdict_note": "25-step cap exhausted, no confirmed code defect, 4 low findings, pass withheld for unread items."
+    },
+    {
+      "id": "E9243",
+      "title": "BM-3.5 multi-look movie emission (runtime cc_out hook; derived 8.2.5.7 Movie variant)",
+      "status": "REVIEW PENDING",
+      "reviews": [],
+      "verdict": null,
+      "child_session": "ses_dd7e821c1ffeYkmCRBLpUQztfO",
+      "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9275-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md",
+      "summary": "The runtime cc_out hook design (dispatcher 0x63d8fec6, the 12-byte prologue, resume), the multi-look movie header (20-look cap, per-look Movie variants derived from the verified S-Log3 stock, B8 baked); pack --mode movie writes a 2-look header (7,380 B); workspace cargo 118 passed rc=0. Still open: the MovieFilmSims.mod ARM container and the on-guest proof.",
+      "notes": [
+        "No reviewer round has run on this record."
+      ]
+    },
+    {
+      "id": "BM-4.1/4.2-host-wiring",
+      "title": "E0756/E0757 prologue locations, film_post target table, trampoline resume words (host wiring)",
+      "status": "PARTIAL",
+      "reviews": [],
+      "verdict": null,
+      "child_session": "ses_dd8beee01ffe9XFGkhMcSnI6up",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/0756-opengate-a1-libmpr-hook-sites-and-guarded-test-kit.md; docs/evidence/0757-opengate-a1-captured-libmpr-hooks-and-fast-loop-kit.md",
+      "pending_review": "artifacts/tests/qemu-cp12/filmpost-macos/FilmPost_ilce6400_8257.mod is built (37,268 B, SHA-256 cca86ce5495198210c12db83218d16e4a5dabfbc8ac78ebc89ad5d5ee0034483) and Unicorn-passed for --target ilce_6400_8257; reviewer verification pending. The QEMU 2c receipt is open.",
+      "host_confirmation": "ses_dd8beee01ffe9XFGkhMcSnI6up confirmed the offline prologue tests; no formal verdict line."
+    },
+    {
+      "id": "E9226",
+      "title": "QM-4 attempt: native ulogio, macOS FilmPost build, loader enable negative",
+      "status": "OPEN",
+      "reviews": [
+        {
+          "round": "review",
+          "session": "ses_dd7e821c1ffeYkmCRBLpUQztfO",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "nine-fix round"
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "corrections folded; no separate confirm pass; supersession covered by the E9227-E9232 chain",
+      "child_session": "ses_dd7e821c1ffeYkmCRBLpUQztfO",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9258-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md"
+    },
+    {
+      "id": "E9236",
+      "title": "BM-4.2 per-signature workflow probe (4 arms x 3)",
+      "status": "CORRECTIONS-APPLIED",
+      "reviews": [
+        {
+          "round": "first pass",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "3 findings: the encode workload was understated ~3x (32 batches/pass, not ten); the 2x2 mixed 20- vs 25-poll exposure; the shutter-ts wording."
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "fixes applied; the fixes landed in the E9237 round and confirmation is folded into later rounds.",
+      "review_status": "pending",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9268-bm42-per-signature-workflow-probe.md",
+      "summary": "A 1/3 nfc, B (no shutter) 0/3, C (no eject, 50 s) 3/3, D (neither) 1/3; UTIMER* 0/12 so that half is untested. All five nfc faults are one site (nfc_event.c:319, PC 0x60111104, LR 0x6012bfe8) in a 0.27 s band at ~36.1-36.4 s guest, i.e. a guest-time check rather than a workflow step; the capture and eject paths are exonerated for that class."
+    },
+    {
+      "id": "E9237",
+      "title": "BM-4.2 timed QM-4 attempt (9 runs, null)",
+      "status": "CORRECTIONS-APPLIED",
+      "reviews": [
+        {
+          "round": "first pass",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "4 findings: the variable is the EncodeStill patch rather than mod_on; only the u-runs are informative; the window-end guest-time figures; the log-noise wording."
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "fixes applied; the fixes were applied and confirmation is folded into later rounds.",
+      "review_status": "pending",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9269-bm42-timed-qm4-attempt-deadline-blocked.md",
+      "summary": "Nine timed captures with the both-hooks auto mod produced no capture (found 0; the log stops at fp_on) at shutters of 8.3-14.6 s guest; the u-runs hit the nfc deadline at 34.45/36.17/36.26. The record's 'blocked before the encode' reading was later corrected by E9238 (the shutters were too early)."
+    },
+    {
+      "id": "E9238",
+      "title": "BM-4.2 hook-dispatch discriminator (enconly vs wsonly vs wsfull)",
+      "status": "CORRECTIONS-APPLIED",
+      "reviews": [
+        {
+          "round": "first pass",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "4 findings: the E2 counter-example inside the claimed window; the APFS-collision overwrites; the marker-absence argument wrongly extended to E9228's tramplog; the dead ~14-16 s shutter lever."
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "fixes applied; the fixes were applied, the m1 follow-up refuted the dispatch break, and confirmation is folded.",
+      "review_status": "pending",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9270-bm42-hook-dispatch-discriminator.md",
+      "summary": "The EncodeStill-only build captured a JPEG at a 19.02 s shutter with fp_es_enter never firing, so that patch does not block the stock capture; the capture-valid shutter in mod-enabled boots is ~19-21 s (misses at 21.97/22.21), not the stock/loader 11.16-12.7 s. The marker-bearing both-hooks tramplog run then DISPATCHED at 21.257089 s (fp_ws_enter, no after_process, fault 35.037016), so the earlier dispatch-break reading was shutter timing, not a two-hook interaction."
+    },
+    {
+      "id": "E9239",
+      "title": "BM-4.2 single-pass endgame (FP_SINGLE_PASS)",
+      "status": "REVIEW PENDING",
+      "reviews": [],
+      "verdict": null,
+      "child_session": null,
+      "provenance": null,
+      "evidence": "docs/evidence/9271-bm42-single-pass-endgame.md",
+      "summary": "The quality ladder was capped at one try (#ifdef FP_SINGLE_PASS) and built as e0084e71 (flags 0x2C, 2 hooks). Four timed captures: p3 dispatched at 20.45 s but logged fp_skip ovfl 0009782d:00378000 and faulted at 35.43 - the single try at quality 92 exceeds the destination budget and the fitting retries are compiled out. QM-4 not satisfied.",
+      "notes": [
+        "no reviewer round ran on this record."
+      ]
+    },
+    {
+      "id": "E9240",
+      "title": "BM-4.2 quality-78 first try (FP_BASE_Q=78)",
+      "status": "REVIEW PENDING",
+      "reviews": [],
+      "verdict": null,
+      "child_session": null,
+      "provenance": null,
+      "evidence": "docs/evidence/9272-bm42-quality-78-first-try.md",
+      "summary": "FP_BASE_Q=78 removed the overflow skip (no fp_skip ovfl in any run) and the handler dispatched 3/3 at 19.04/19.34/21.38 s, but fp_ws_after_process never appeared and no fp_jpg/JPEG exists (r3 fault 34.898436, r4 faulted at its shutter, r1/r2 cut short by the window). Unicorn passed the five pipeline checks. QM-4 not satisfied.",
+      "notes": [
+        "no reviewer round ran on this record."
+      ]
+    },
+    {
+      "id": "E9241",
+      "title": "BM-4.2 batch-rate measurement (FP_BATCH_LOG)",
+      "status": "CORRECTIONS-APPLIED",
+      "reviews": [
+        {
+          "round": "first pass",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "4 findings: 63 batches rather than 47; 12M = 45 batches/15 s rather than 22/7; 6/12 = 50 %; the 30-poll window wording."
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "fixes applied; the fixes were applied and confirmation is folded into the E9242 round.",
+      "review_status": "pending",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9273-bm42-batch-rate-measurement.md",
+      "summary": "b3 logged fp_pass rows=01f4 (mcus_y=500, 4:2:2 8-px rows) and 41 batches before faulting at 35.11: ~3.0 batches/s over a 63-batch / ~20.8 s pass against 14.4 s of budget, i.e. ~6.4 s short. A 12M frame gives 354 rows / 45 batches / ~15 s with a ~2 s margin at a 19 s shutter. The chain's no-entry rate is 6/12 = 50 %, a dispatch loss that masks any budget measurement."
+    },
+    {
+      "id": "E9242",
+      "title": "BM-4.2 image-size menu discovery (File Format list; 4M-vs-500-rows conflict still open)",
+      "status": "CORRECTIONS-APPLIED",
+      "reviews": [
+        {
+          "round": "first pass",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "four findings (stale E9241 numbers, cross-boot rows=01f4 attribution, d1 boot configuration, named discriminator); fixes applied and the discriminator run executed"
+        }
+      ],
+      "verdict": "verdict: changes-required",
+      "verdict_note": "the fixes for the four findings are applied (E9241 title/conclusion de-staled; rows=01f4 attributed to cp32/b3; d1 recorded as an auto-mod boot without a guard; the stock discriminator named and run) but no confirmation review has run on them",
+      "review_status": "pending",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "docs/evidence/9274-bm42-image-size-menu-discovery.md",
+      "summary": "menu discovery: MENU opens the File Format list directly (RAW / RAW & JPEG / JPEG), which explains why the blind MENU-down x2-center navigation failed; the Camera1 page order is File Format, quality, Image Size (reads 4M), Aspect (3:2). The stock discriminator run was INCONCLUSIVE: a boot with no mod and no loader navigated to the size row and returned to liveview, but its shutter produced no capture (found 0; shutter 13.394425; nfc fault 36.621741) - the release-ignored class. The 4M-vs-500-rows conflict (cp32/b3 reports mcus_y=500) stays open and the frame lever is unproven.",
+      "next": "settle 4M-vs-mcus_y=500 with a stock capture whose shutter actually fires (release-ignored state first), then set 12M and read fp_pass rows="
+    },
+    {
+      "id": "auditor-gate-3-2026-11-29",
+      "title": "Third re-audit of the BM chain (fifth auditor run)",
+      "status": "PASS",
+      "reviews": [
+        {
+          "round": "gate-3",
+          "session": "ses_dd6ba9dafffeyEHDL0Rxa1CVW7",
+          "verdict": "verdict: PASS",
+          "provenance": "agent=auditor model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "no blocking remediation; six WARNING-level documentation items"
+        }
+      ],
+      "verdict": "verdict: PASS",
+      "verdict_note": "no blocking remediation",
+      "child_session": "ses_dd6ba9dafffeyEHDL0Rxa1CVW7",
+      "provenance": "agent=auditor model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": "BM_BLOCKERS_TODO.md and this ledger (fifth auditor run, 2026-11-29)",
+      "notes": [
+        "Six WARNING-level documentation items landed in the commit round."
+      ]
+    },
+    {
+      "id": "E9246",
+      "title": "QM-4 unblock: nfc-rfdet-idle adopted via the main merge; renumber cross-reference sweep; capture rerun",
+      "status": "PENDING",
+      "depends_on": [
+        "upstream/main:515d7a5b",
+        "feat/bm-blockers-phase-a:6ad0dc9c"
+      ],
+      "reviews": [],
+      "verdict": null,
+      "child_session": null,
+      "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+      "evidence": null,
+      "summary": "Upstream 515d7a5b root-caused the ~36 s guest nfc __bug (nfc_event.c:319): no NFC chip is modelled and RF-detect P0.6 reads low, so nfc.ko believes a reader is present, schedule_timeout(3000) at HZ=100 expires and nfc_rsrc_event_thread BUGs - the E9268 (formerly E9236) signature. The option arrived by merging origin/main into feat/bm-blockers-phase-a (6ad0dc9c), not by cherry-pick; the merge also renumbered our records 9214-9245 -> 9245-9276, so this round sweeps the stale path cross-references by slug and reruns the capture chain with -M sony-a6400,nfc-rfdet-idle=on (NFC_RFDET_IDLE=1). Plan: rebuild qemu-system-arm, run the qtest plus a default-unchanged regression, then stock x3 and loader auto-on mod x4-6 with the option on. Success: zero nfc __bug and at least one run with fp_jpg plus a re-encoded JPEG != 819,200 B."
+    }
+  ],
+  "archived_milestones": {
+    "file": ".opencode/archive/plan-state-bm-chain-2026-11-29-closed.json",
+    "count": 26,
+    "sha256": "a88887a21be015d99e93b29b5286f5ced51fd9dcbad6bbe9cc67f8b10152fe5c",
+    "checkpoint_ids": [
+      "BM-7.1/7.3/7.5-partial",
+      "BM-1.2-1.6",
+      "BM-3.1/3.4/3.5+E9220",
+      "E9244",
+      "E9214/CP-5",
+      "E9215-E9217/CP-6-7",
+      "E9218-E9219/CP-9",
+      "E9221/CP-11",
+      "E9222/CP-12 (superseded)",
+      "E9223/CP-12-resumed",
+      "E9224/CP-13",
+      "auditor-gate-2026-11-29",
+      "BM-7.4/E9225",
+      "filmpost-diagnostics/cp15-cp20",
+      "E9227",
+      "E9228",
+      "E9229",
+      "E9230",
+      "E9231",
+      "E9232",
+      "auditor-reaudit-2026-11-29",
+      "E9233",
+      "E9234",
+      "E9235",
+      "auditor-gate-2-2026-11-29",
+      "E9245"
+    ]
+  }
+}
