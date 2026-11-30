@@ -29,10 +29,10 @@
     },
     "functions": {
       "weight": 0.25,
-      "denominator": 44,
+      "denominator": 43,
       "maturity_pct": 0.0,
       "states": {
-        "UNMAPPED": 44
+        "UNMAPPED": 43
       }
     },
     "strings": {
@@ -125,7 +125,7 @@
       "contracts": 2,
       "pages": 4,
       "registers": 12,
-      "functions": 17,
+      "functions": 16,
       "strings": 10,
       "maturity_pct": 0.0
     },
