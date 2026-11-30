@@ -67,7 +67,7 @@ class TestA7CTargetWiring(unittest.TestCase):
 
     def test_header_plt_offsets_match_the_layout(self):
         header = (ROOT / 'tools/native_camera/mlv2/mlv2.h').read_text(encoding='utf-8')
-        block = header.split('#elif defined(MLV2_TARGET_A7C)', 1)[1].split('#else', 1)[0]
+        block = re.split(r'#(?:elif|else|endif)\b', header.split('#elif defined(MLV2_TARGET_A7C)', 1)[1], maxsplit=1)[0]
         values = dict(re.findall(r'#define\s+MLV2_(SET_TEXT|SET_MODE)_OFF\s+(0x[0-9a-fA-F]+)u', block))
         self.assertEqual({name: int(value, 16) for name, value in values.items()},
                          {name: row['a7c'] for name, row in layout.CONSTANTS.items()})

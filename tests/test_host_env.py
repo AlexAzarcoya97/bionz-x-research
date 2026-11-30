@@ -46,19 +46,19 @@ class HostConfigTests(unittest.TestCase):
         self.assertEqual(config["tools_root"], os.path.normpath("/opt/tools"))
 
     def test_stored_config_is_read_and_environment_still_wins(self):
-        path = host_config_path(self.root, "macos")
+        path = host_config_path(self.root, host_platform({}))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({
             "schema_version": 1, "ghidra_projects": "/stored/projects",
             "ghidra_home": "/stored/ghidra",
         }), encoding="utf-8")
         stored = host_config(self.root, env={})
-        self.assertEqual(stored["ghidra_projects"], "/stored/projects")
+        self.assertEqual(stored["ghidra_projects"], os.path.normpath("/stored/projects"))
         overridden = host_config(self.root, env={"GHIDRA_HOME": "/env/ghidra"})
-        self.assertEqual(overridden["ghidra_home"], "/env/ghidra")
+        self.assertEqual(overridden["ghidra_home"], os.path.normpath("/env/ghidra"))
 
     def test_unsupported_schema_is_rejected(self):
-        path = host_config_path(self.root, "macos")
+        path = host_config_path(self.root, host_platform({}))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"schema_version": 99}), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "host config schema"):
@@ -124,7 +124,7 @@ class GhidraMcpTests(unittest.TestCase):
     def test_classpath_joins_with_the_host_separator(self):
         with tempfile.TemporaryDirectory() as temporary:
             self.assertEqual(classpath(Path(temporary), Path("/x/j.jar")),
-                             "/x/j.jar")
+                             str(Path("/x/j.jar")))
 
     def test_project_defaults_to_the_host_ghidra_projects_root(self):
         config = {"ghidra_projects": "/somewhere/ghidra-projects"}
