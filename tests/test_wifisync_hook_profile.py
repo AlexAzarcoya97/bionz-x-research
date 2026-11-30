@@ -390,6 +390,7 @@ class TestPublicImElf(unittest.TestCase):
 
     def test_committed_profile_is_the_tool_output(self):
         committed = json.loads(PROFILE_8257.read_text(encoding="utf-8"))
+        committed.pop("also_seen_on", None)       # other builds with the same bytes, added by hand
         self.assertEqual(committed, json.loads(json.dumps(self.res.profile)))
 
     def test_check_finds_the_committed_profile(self):
