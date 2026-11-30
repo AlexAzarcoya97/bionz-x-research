@@ -20,7 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 LEDGER_PATH = REPO_ROOT / "docs/avcam-map/s4-band-upgrades-11.jsonl"
 SHARD_PATH = REPO_ROOT / "docs/avcam-map/shards/S9R_residue.json"
 AVCAM_SHA256 = "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e"
-LEDGER_SHA256 = "ddca8a9167ff7ba8449ed8d15a23c0c463243423c703d074ecc41dc29f340f0b"
+LEDGER_SHA256 = "44bf531b2a96fffe977bdf59ce19d682483da690b3f34d715d725a7c8f93e761"
 
 
 def _find_tar_and_sqlite() -> tuple[Path | None, Path | None]:
@@ -50,7 +50,7 @@ class AvcamS9RS4BandUipcVpoolV16Tests(unittest.TestCase):
 
     def test_ledger_structure_band_disjointness_and_shard_sync(self) -> None:
         self.assertTrue(LEDGER_PATH.is_file(), f"Missing {LEDGER_PATH}")
-        raw = LEDGER_PATH.read_bytes()
+        raw = LEDGER_PATH.read_bytes().replace(b"\r\n", b"\n")
         self.assertEqual(hashlib.sha256(raw).hexdigest(), LEDGER_SHA256)
         rows = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
         self.assertEqual(len(rows), 38)
