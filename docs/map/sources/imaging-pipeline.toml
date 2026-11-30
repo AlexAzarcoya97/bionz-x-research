@@ -117,6 +117,7 @@ records = [
   "E1897",
   "E1898",
   "E1899",
+  "E5008",
   "E1920",
   "E1921",
   "E1923",
@@ -3401,6 +3402,13 @@ title = "Shared prologue across RecStartXavcContent and RecStartAvcHdContent"
 effect = "In libmpr.so the XAVC S and AVCHD record-start routines begin with the identical 12 bytes f0b597b00e4605460aaf0620 (updater +0x2BCDD0 and +0x2B4F6C, captured +0x2BB9A4 and +0x2B3B24), so any 12-byte unique-pattern hook would install into both routines."
 rule = "Anchor AviSeqRec hooks on at least 16 bytes including the first bl displacement, or verify the resolved call site by the literal-pool operand before installing."
 evidence = ["E0795:a6400-libmpr"]
+
+[[claim]]
+id = "C5008"
+entities = ["img.rcraw", "img.recording-paths"]
+status = "verified-offline"
+text = "Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []) closes S2D tags SFRA (all 107 strings across all 50 functions 0x63a7d724..0x63a88758 on 90d515cf..., including ScalarInfraAsyncMain 0x63a81cb4 task initialization of all five ScalarInfra* .bss singletons + full msg_type == 2 CMD and msg_type != 2 CMP/unknown loop iterations on UIPC queue 0x0167046a) and SFR (all 32 live strings across 24 routines 0x63a7dbec..0x63a8e804 including split-vtable entries 0x63a8e4f8 and 0x63a8e758 and SDS async server loop 0x63a8e000 on 0x01670464, plus whole-image proof that 0x63f649d8 and 0x63f64a15 have zero references), and promotes all 35 remaining S2D functions (including split-prologue RCRAW entries 0x63b2c4fc, 0x63b31f44, 0x63b332d0, 0x63b3bd1c and ImolaEnc removech 0x639ce0e4 via grandparent ctor 0x639e0ce8) so S2D functions reach 95/95 = 100.00% SPEC_READY."
+evidence = ["E5008", "E5006", "E1976:sfra", "E1978"]
 
 [[claim]]
 id = "C5005"

@@ -1410,6 +1410,7 @@
         "C481",
         "C482",
         "C486",
+        "C5008",
         "C5003",
         "C5006"
       ],
@@ -1432,6 +1433,7 @@
         "C09",
         "C10",
         "C17",
+        "C5008",
         "C5003",
         "C5006",
         "C5007"
@@ -17035,6 +17037,13 @@
     ],
     "E1976": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5008",
+        "file": "1976-avcam-s2d-sfra-consumers.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7025",
@@ -17059,6 +17068,13 @@
       }
     ],
     "E1978": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5008",
+        "file": "1978-avcam-s2d-sfr-consumers.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -23451,6 +23467,13 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
+        "id": "C5008",
+        "file": "5006-avcam-s2d-seven-binary-ratecontrol-rcvmpr-seg-and-sfryc-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
         "id": "C5006",
         "file": "5006-avcam-s2d-seven-binary-ratecontrol-rcvmpr-seg-and-sfryc-contracts.md",
         "status": "verified-offline"
@@ -23462,6 +23485,15 @@
         "kind": "claim",
         "id": "C5007",
         "file": "5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5008": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5008",
+        "file": "5008-avcam-s2d-sfr-sfra-and-complete-95-functions-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -30557,6 +30589,9 @@
       "imaging-pipeline"
     ],
     "5007-avcam-s2c-staple-cmr-face-astra-and-isp-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "5008-avcam-s2d-sfr-sfra-and-complete-95-functions-closure.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [
