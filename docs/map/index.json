@@ -3269,7 +3269,8 @@
         "C6016",
         "C6017",
         "C7941",
-        "C6018"
+        "C6018",
+        "C7942"
       ],
       "inactive_claims": [
         "R06",
@@ -25440,6 +25441,13 @@
         "id": "C7940",
         "file": "7040-avcam-linked-scale-engine-v7-polymorphic-vtables.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7942",
+        "file": "7040-avcam-linked-scale-engine-v7-polymorphic-vtables.md",
+        "status": "verified-offline"
       }
     ],
     "E7041": [
@@ -25448,6 +25456,22 @@
         "kind": "claim",
         "id": "C7941",
         "file": "7041-avcam-s9r-cmp-guided-tag-contracts-v3.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7942",
+        "file": "7041-avcam-s9r-cmp-guided-tag-contracts-v3.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E7042": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7942",
+        "file": "7042-avcam-linked-scale-engine-v8-subobject-lanes.md",
         "status": "verified-offline"
       }
     ],
@@ -31915,6 +31939,9 @@
       "qemu-a6400"
     ],
     "7041-avcam-s9r-cmp-guided-tag-contracts-v3.md": [
+      "qemu-a6400"
+    ],
+    "7042-avcam-linked-scale-engine-v8-subobject-lanes.md": [
       "qemu-a6400"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

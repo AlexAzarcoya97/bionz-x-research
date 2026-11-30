@@ -5714,8 +5714,8 @@
     "total": 56782,
     "unmapped": 1612,
     "located": 141,
-    "decompiled": 15972,
-    "spec_ready": 39057,
+    "decompiled": 15463,
+    "spec_ready": 39566,
     "entry_points": []
   },
   "notes": [
@@ -5760,6 +5760,7 @@
     "E6016: Polymorphic Sony C++ base-vtable (VT_BX_35 0x644e6370 + VT_RET0_10 0x644f8748 across p0..p3, low_lvl1..2, 0x00044000..0x00054000, .bss singletons, and pre-prologue r3), boot-time std::locale::classic() (0x63aa205c) initialization, .rodata/.data pre-push Thumb function-pointer entry resolution, bit-index ctz/msb extraction, and IT/ITE-block frontier concolic search on the 4-State OSAL UIPC VM upgrades 220 cold-verified PR-#856-disjoint DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-5.jsonl (decompiled: 17,567 -> 17,347, spec_ready: 35,003 -> 35,223, stub_hits == []).",
     "E6017: 8-KiB genuine-.text vtable/ops arenas (0x20320000..0x20326000 covering virtual/callback slots up to +0x1ffc), pure writable pImpl/C-struct profiles (vp=None, poly_vt=0), .bss Thumb callback pointers, pairwise immediate sums (e.g. 0x409+0x7e=0x487), 2D multi-index grids, selective single-.bss zeroing, and schedule + guarded _find_first_zero_bit_le upgrades 89 cold-verified PR-#856-disjoint DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-6.jsonl (decompiled: 17,347 -> 17,258, spec_ready: 35,223 -> 35,312, stub_hits == []).",
     "E7041 and docs/avcam-map/s9r-tag-contracts-v3.jsonl promote 5 DECOMPILED -> SPEC_READY shard-9R tags (ABB, GetRelKeyGroup, RSW across 3 consumers, SetRswConfigExecGard, ddls_stitch_set_flg; 118 / 118 local consumer instructions covered 100% with stub_hits == [], unhandled_ext_hits == [], and 0 verification diffs via zero-struct callback/guard profiles, 1-level CLI argv atoi(\"1\") seeding, genuine liro.ko del_flg E_NOEXS replay, and exhaustive bitmask-partition dead-edge detection; functions untouched).",
-    "E6018: Dual-Pool ref-counted 8-slab allocator (0x63bcace0 -> 0x644071a8 initialized via 0x63bcacec across 192 KiB @ 0x20800000 vs pre-init OOM), writable kernel-module .data/.bss & TPIDRURO/preset probing (osal_uipc.ko, utimer.ko, backup.ko), Itanium C++ ABI negative-offset RTTI vtable prefixes ([-12..0] + __class_type_info), and std::ios_base precision/width templates upgrade 58 cold-verified PR-#856-disjoint DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-7.jsonl (decompiled: 17,258 -> 17,200, spec_ready: 35,312 -> 35,370, stub_hits == [])."
+    "E6018: Dual-Pool ref-counted 8-slab allocator (0x63bcace0 -> 0x644071a8 initialized via 0x63bcacec across 192 KiB @ 0x20800000 vs pre-init OOM), writable kernel-module .data/.bss & TPIDRURO/preset probing (osal_uipc.ko, utimer.ko, backup.ko), Itanium C++ ABI negative-offset RTTI vtable prefixes ([-12..0] + __class_type_info), and std::ios_base precision/width templates upgrade 58 cold-verified PR-#856-disjoint DECOMPILED functions in 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-7.jsonl (decompiled: 17,258 -> 17,200, spec_ready: 35,312 -> 35,370, stub_hits == []).",
+    "E7042 and docs/avcam-map/linked-v8-upgrades-1.jsonl upgrade 509 disjoint DECOMPILED -> SPEC_READY shard-9R functions (0x635c6cd8..0x63dca2d8, 18,687 / 18,687 local instructions covered 100% across 3,887 clean runs with 0 diffs outside [0x63aa0000, 0x63c40000) via Linked Scale Engine v8: sub-object lvl1/lvl2/leaf 0x20000000..0x2008ffff & full .bss live frontier discovery, post-template 1/2/4-byte lane-exact patching, 256-slot genuine-Thumb polymorphic vtables 0x00060000 / 0x00060400, PC-relative literal CMP + TBB/TBH switch arms, 1-level CLI argv atoi(\"1\"), and genuine liro.ko del_flg/del_sem E_NOEXS replay; decompiled: 15,972 -> 15,463, spec_ready: 39,057 -> 39,566, stub_hits == [])."
   ]
 }
