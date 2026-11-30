@@ -40,7 +40,7 @@ from project_paths import PROJECT_ROOT
 from src.a6400.mod_manager.smod import parse_smod
 
 MOD_PATH = PROJECT_ROOT / "mods/ilce_6400_8257/MovieNR.mod"
-MOD_SHA = "c559e9be40163bab5789b786ecd1af6c0dbf3dcb377f8630bb92a6aa1909c433"
+MOD_SHA = "bbb0f391a3e147fd64d645087e163b4c317429cab3f8c5ee4524d465c0936f92"
 BUILD_SCRIPT = PROJECT_ROOT / "mods/movie_nr/build_wsl.sh"
 AVCAM_PATH = (
     PROJECT_ROOT
