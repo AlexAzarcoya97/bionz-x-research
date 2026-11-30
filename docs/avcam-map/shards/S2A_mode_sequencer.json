@@ -6,7 +6,7 @@
   "milestone": "M3",
   "summary": "The stepping state machine observed at steps 12/26/32/42, the state cache, diagnostic commands and VD_Sequence frame sequencing.",
   "owner": "unassigned",
-  "status": "LOCATED",
+  "status": "DECOMPILED",
   "image": {
     "sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
     "base": "0x635c6000"
@@ -31,8 +31,8 @@
       {
         "tag": "CDIAG",
         "strings": 37,
-        "state": "LOCATED",
-        "notes": "JpegDiag JPEG codec diagnostic (CdCtrlCore/CdCtrlIf/CdCtrlJpgDec/CdCtrlJpgEnc), 0x639ffd68..0x63a01888; codec, not sequencer (E0764)",
+        "state": "DECOMPILED",
+        "notes": "JpegDiag JPEG codec diagnostic (CdCtrlCore/CdCtrlIf/CdCtrlJpgDec/CdCtrlJpgEnc), 0x639ffd68..0x63a01888; codec, not sequencer (E0764) E4001 replays 0x639ffd68 in Unicorn (av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e): non-null r1 natively populates the 17-byte record {8, 1, 0, u16 0, u32 0, u32 1, u8 [r0+0x2d8]} and returns 0 with zero stubs; null r1 logs [CDIAG] via 0x63c154f4, loads singleton via 0x63a01bbc, stages 0x63d691aa, and returns 2.",
         "auto": {
           "domain": "2A"
         }
@@ -40,8 +40,8 @@
       {
         "tag": "DBGCMD",
         "strings": 89,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Prefix of 89 strings of the form \"[ADF][DBGCMD]...\" (first 0x63e90a10 \"[ADF][DBGCMD]System ClearExecTime\"). Each is loaded by LDR/ADD pc-relative literal pairs (91 sites, e.g. LDR 0x6360b02c, the entry instruction of the handler whose table word 0x6360b02d is at 0x6450daf0; the Phase 0 function table lists that function at 0x6360b02e) and passed to the stub log helper 0x63c154f4 by a BL, typically the first action of a small console command handler with signature (argc, argv) that returns 0. Example: handler 0x6360d264 (148 bytes) loads 0x63e91b4d \"[ADF][DBGCMD]Input SetRecLevel\" (LDR 0x6360d268, ADD 0x6360d26e, BL 0x6360d270 to 0x63c154f4); with argc>2 it converts argv[1] and argv[2] via BL 0x63ab662c into bytes at sp+0x118/sp+0x119, otherwise it logs 0x63e91b6c \"[ADF][DBGCMD]BAR ARG!!\" at BL 0x6360d2ae. The handlers are registered in the debug command table 0x6450cf0c..0x6450daf3 (resolved by LDR r1,[pc,#0x18] at 0x6360dfd2 + ADD r1,pc at 0x6360dfd6 and passed with r0 = \"adf\" 0x63e91edb to BL 0x63633a90 at 0x6360dfd8 in function 0x6360dfc4). It consists of 105 command rows of 3 words {short name, long name, handler|1}, each optionally followed by 3-word help rows {0x63ed8aa6 (empty string), help text, 0}, so the stride varies (the slevel row 0x6450d464..0x6450d46c is followed by help rows at 0x6450d470 and 0x6450d47c, and the next command row srev starts at 0x6450d488): e.g. the word at 0x6450d46c holds 0x6360d265 and is preceded by 0x63e92d2c \"slevel\" and 0x63e92d33 \"[ IN]SetRecLevel\"; 0x6450dae4 holds 0x6360b051 (handler 0x6360b050) with \"getime\" / \"[SYSTEM]GetExecTime\"; 0x6450d124 holds 0x6360c1c9 with \"spmode\" / \"[PRC]SetProispMode\". Observed: the tag is a log prefix for debug-console command handlers (System/Input/Output/Proc/SystemSound/SoundAnalyzer wording, audio-related names). Not established: how a table registered through 0x63633a90 is dispatched, the meaning of ADF, what each handler writes to the audio pipeline, and handlers for the strings not individually traced. 89 [ADF][DBGCMD] strings across 28 functions (e.g. 0x6360b050..0x6360b784). (E1841)",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Prefix of 89 strings of the form \"[ADF][DBGCMD]...\" (first 0x63e90a10 \"[ADF][DBGCMD]System ClearExecTime\"). Each is loaded by LDR/ADD pc-relative literal pairs (91 sites, e.g. LDR 0x6360b02c, the entry instruction of the handler whose table word 0x6360b02d is at 0x6450daf0; the Phase 0 function table lists that function at 0x6360b02e) and passed to the stub log helper 0x63c154f4 by a BL, typically the first action of a small console command handler with signature (argc, argv) that returns 0. Example: handler 0x6360d264 (148 bytes) loads 0x63e91b4d \"[ADF][DBGCMD]Input SetRecLevel\" (LDR 0x6360d268, ADD 0x6360d26e, BL 0x6360d270 to 0x63c154f4); with argc>2 it converts argv[1] and argv[2] via BL 0x63ab662c into bytes at sp+0x118/sp+0x119, otherwise it logs 0x63e91b6c \"[ADF][DBGCMD]BAR ARG!!\" at BL 0x6360d2ae. The handlers are registered in the debug command table 0x6450cf0c..0x6450daf3 (resolved by LDR r1,[pc,#0x18] at 0x6360dfd2 + ADD r1,pc at 0x6360dfd6 and passed with r0 = \"adf\" 0x63e91edb to BL 0x63633a90 at 0x6360dfd8 in function 0x6360dfc4). It consists of 105 command rows of 3 words {short name, long name, handler|1}, each optionally followed by 3-word help rows {0x63ed8aa6 (empty string), help text, 0}, so the stride varies (the slevel row 0x6450d464..0x6450d46c is followed by help rows at 0x6450d470 and 0x6450d47c, and the next command row srev starts at 0x6450d488): e.g. the word at 0x6450d46c holds 0x6360d265 and is preceded by 0x63e92d2c \"slevel\" and 0x63e92d33 \"[ IN]SetRecLevel\"; 0x6450dae4 holds 0x6360b051 (handler 0x6360b050) with \"getime\" / \"[SYSTEM]GetExecTime\"; 0x6450d124 holds 0x6360c1c9 with \"spmode\" / \"[PRC]SetProispMode\". Observed: the tag is a log prefix for debug-console command handlers (System/Input/Output/Proc/SystemSound/SoundAnalyzer wording, audio-related names). Not established: how a table registered through 0x63633a90 is dispatched, the meaning of ADF, what each handler writes to the audio pipeline, and handlers for the strings not individually traced. 89 [ADF][DBGCMD] strings across 28 functions (e.g. 0x6360b050..0x6360b784). (E1841) E4001 replays console handlers 0x6360b784, 0x6360b7b8, and 0x6360b7f0 end-to-end as 100% original code with guard-set 0x635ec8e8 ([0x642e641c]=1), copying singleton fields +0x14/+0x18/+0x10 via ARM memcpy wrappers 0x63c05db4/0x63c05dd6/0x63c05d92 and logging through 0x63c154f4 returning 0 (DECOMPILED across the 28-function tag surface).",
         "auto": {
           "domain": "2A"
         }
@@ -49,8 +49,8 @@
       {
         "tag": "PMV",
         "strings": 16,
-        "state": "LOCATED",
-        "notes": "[TRK] PMV parameter checks 0x63769904, callback 0x637697e0 logging \"Pmv int\" (E0764)",
+        "state": "SPEC_READY",
+        "notes": "[TRK] PMV parameter checks 0x63769904, callback 0x637697e0 logging \"Pmv int\" (E0764) E4001 replays stop-message sender 0x637697a4 in Unicorn (90d515cf...) across 0x63763f3c==0 ('[TRK]: [PMV] Stop Message Alloc Error' via 0x63763eb4, returns 2) and nonzero allocation (writes {1, 0, 8} via 0x63cd1e5e and submits via 0x63763f6c, returns 0). E4010 resolves all 16/16 [TRK]: [PMV] strings across 0x6376975c (28/28 insns), 0x637697a4 (23/23 insns), 0x637697e0 (108/108 insns), and 0x63769904 (376/376 insns) and replays 535/535 (100.00%) instructions in the 6-binary DMM-linked VM (stub_hits == []) with real PMV singletons 0x641e2ed8/0x641e2eec, real dmm.ko unit 0x80024a67 at PA 0xfe3d0000, and genuine osal_uipc.ko 0x000b047e slab exhaustion -> SPEC_READY.",
         "auto": {
           "domain": "2A"
         }
@@ -58,8 +58,8 @@
       {
         "tag": "RE",
         "strings": 30,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag is the second bracket token of 30 log strings in three families: \"[VDF][RE]\" (0x63ed8c05 \"[VDF][RE] NeedSubOn. Send Cmd to Sub\", 0x63ed8c2a \"[VDF][RE] NOT NeedSubOn.\", loaded by LDR 0x636fbfc0/0x636fbfd6 in function 0x636fbe1c), \"[VEF][RE]\" (27 strings in functions 0x6373ad00..0x637456ba, e.g. 0x63ee5247 \"[VEF][RE] Received EFFECT_CANCEL COMP (uniqueId = %d)\" loaded by LDR 0x6373ad0e, ADD 0x6373ad12, BL 0x6373ad14 to 0x63c154f4 in function 0x6373ad00) and \"[SFR][RE]\" (0x63f6432f \"[SFR][RE] SubsystemAccessorIf::SetMode %d\", LDR 0x63a8db34 in function 0x63a8db22, tail call B.W 0x63a8db3c to 0x63c154f4). Each of the 30 strings is loaded by an LDR literal plus ADD pc pair (33 sites); every site reaches BL or B.W to the stub log helper 0x63c154f4 (the LDR/ADD pair at 0x6373bade/0x6373bae0 reaches the BL at 0x6373bafc through B 0x6373bafc at 0x6373bae2, shared with the pair at 0x6373baf8/0x6373bafa; three strings, SetStatus( COMP_SEND ), SetStatus( NOTIFY_SEND ) and Received EFFECT_READY NOTIFY, are each loaded at two sites). The [VEF] functions are named in their own strings (VefEffectCmdEffectCancel/EffectCancelComp/EffectReadyComp/SetEffect, VefPathCmdSetPath/SetPathComp, SubsystemAccessorIf). Not established: what RE stands for, whether the three prefixes belong to one mechanism, the command/status state machines behind the messages, and any link to the mode sequencer. 30 [VDF][RE] strings across 10 functions (e.g. 0x636fbe1c, 0x6373ad00). (E1841)",
+        "state": "DECOMPILED",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Tag is the second bracket token of 30 log strings in three families: \"[VDF][RE]\" (0x63ed8c05 \"[VDF][RE] NeedSubOn. Send Cmd to Sub\", 0x63ed8c2a \"[VDF][RE] NOT NeedSubOn.\", loaded by LDR 0x636fbfc0/0x636fbfd6 in function 0x636fbe1c), \"[VEF][RE]\" (27 strings in functions 0x6373ad00..0x637456ba, e.g. 0x63ee5247 \"[VEF][RE] Received EFFECT_CANCEL COMP (uniqueId = %d)\" loaded by LDR 0x6373ad0e, ADD 0x6373ad12, BL 0x6373ad14 to 0x63c154f4 in function 0x6373ad00) and \"[SFR][RE]\" (0x63f6432f \"[SFR][RE] SubsystemAccessorIf::SetMode %d\", LDR 0x63a8db34 in function 0x63a8db22, tail call B.W 0x63a8db3c to 0x63c154f4). Each of the 30 strings is loaded by an LDR literal plus ADD pc pair (33 sites); every site reaches BL or B.W to the stub log helper 0x63c154f4 (the LDR/ADD pair at 0x6373bade/0x6373bae0 reaches the BL at 0x6373bafc through B 0x6373bafc at 0x6373bae2, shared with the pair at 0x6373baf8/0x6373bafa; three strings, SetStatus( COMP_SEND ), SetStatus( NOTIFY_SEND ) and Received EFFECT_READY NOTIFY, are each loaded at two sites). The [VEF] functions are named in their own strings (VefEffectCmdEffectCancel/EffectCancelComp/EffectReadyComp/SetEffect, VefPathCmdSetPath/SetPathComp, SubsystemAccessorIf). Not established: what RE stands for, whether the three prefixes belong to one mechanism, the command/status state machines behind the messages, and any link to the mode sequencer. 30 [VDF][RE] strings across 10 functions (e.g. 0x636fbe1c, 0x6373ad00). (E1841) E4001 replays [SFR][RE] setter 0x63a8db22 (vtable+0x160 -> stores r1 at [ret+0x502c]) and [VEF][RE] setter 0x637456ba (vtable+0x174 -> stores r1 at [ret+0x4f4]) end-to-end in Unicorn through original 0x63c154f4 returning 0.",
         "auto": {
           "domain": "2A"
         }
@@ -85,8 +85,8 @@
       {
         "tag": "RecLevel",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f56760 \"[RecLevel]SetRecLevel [volume]\" is the long name in the first 3-word command row {short name, long name, handler|1} of the \"audioip\" debug command table at 0x645558a0 (27 command rows through 0x64555a4f, some followed by 3-word help rows; the srl row has none): word 0x645558a0 = 0x63f5675c \"srl\" (short name), word 0x645558a4 = 0x63f56760 (this string), word 0x645558a8 = 0x639ecd3d (Thumb handler 0x639ecd3c, 66 bytes). Handler: push {r4,r5,lr}; LDR 0x639ecd40/ADD 0x639ecd46 resolve r0 to 0x63f56609 \"RecLevel SetRecLevel\\n\" for BL 0x639ecd48 to 0x63c154f4; if argc (r0) > 1 (CMP 0x639ecd4c, BLE 0x639ecd5e) argv[1] is converted by BL 0x63ab662c and stored as a byte at [sp+8], else 0; [sp+4] = 0x118 (0x639ecd4e/0x639ecd52); BL 0x63d63d46 returns an object whose vtable slot +0x24 is called by BLX at 0x639ecd6e with r1 = sp+4; returns 0. Neighbouring entries use the same layout (0x645558ac \"siv\" / \"[MAGIC]SetiVoice [0:OFF, 1:ON]\" / 0x639eccd1, following 0x645558a0 in the same table that is preceded by a \"15AudioIpCmdQueue\" pointer at 0x6455589c). Not established: the command ID 0x118 meaning, the object returned by 0x63d63d46, what 0x63ab662c does exactly (string to number is inferred only from use), how a table registered through 0x63633a90 is dispatched (the table start 0x645558a0 is resolved by LDR r1,[pc,#0x18] at 0x639ecfda + ADD r1,pc at 0x639ecfde and passed with r0 = \"audioip\" 0x63f56754 to BL 0x63633a90 at 0x639ecfe0 in function 0x639ecfcc), and the relation to the [ADF][DBGCMD] Input SetRecLevel handler 0x6360d264. String 0x63f56760 in debug-console table 0x645558a4 paired with Thumb handler 0x639ecd3d. (E1841)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. String 0x63f56760 \"[RecLevel]SetRecLevel [volume]\" is the long name in the first 3-word command row {short name, long name, handler|1} of the \"audioip\" debug command table at 0x645558a0 (27 command rows through 0x64555a4f, some followed by 3-word help rows; the srl row has none): word 0x645558a0 = 0x63f5675c \"srl\" (short name), word 0x645558a4 = 0x63f56760 (this string), word 0x645558a8 = 0x639ecd3d (Thumb handler 0x639ecd3c, 66 bytes). Handler: push {r4,r5,lr}; LDR 0x639ecd40/ADD 0x639ecd46 resolve r0 to 0x63f56609 \"RecLevel SetRecLevel\\n\" for BL 0x639ecd48 to 0x63c154f4; if argc (r0) > 1 (CMP 0x639ecd4c, BLE 0x639ecd5e) argv[1] is converted by BL 0x63ab662c and stored as a byte at [sp+8], else 0; [sp+4] = 0x118 (0x639ecd4e/0x639ecd52); BL 0x63d63d46 returns an object whose vtable slot +0x24 is called by BLX at 0x639ecd6e with r1 = sp+4; returns 0. Neighbouring entries use the same layout (0x645558ac \"siv\" / \"[MAGIC]SetiVoice [0:OFF, 1:ON]\" / 0x639eccd1, following 0x645558a0 in the same table that is preceded by a \"15AudioIpCmdQueue\" pointer at 0x6455589c). Not established: the command ID 0x118 meaning, the object returned by 0x63d63d46, what 0x63ab662c does exactly (string to number is inferred only from use), how a table registered through 0x63633a90 is dispatched (the table start 0x645558a0 is resolved by LDR r1,[pc,#0x18] at 0x639ecfda + ADD r1,pc at 0x639ecfde and passed with r0 = \"audioip\" 0x63f56754 to BL 0x63633a90 at 0x639ecfe0 in function 0x639ecfcc), and the relation to the [ADF][DBGCMD] Input SetRecLevel handler 0x6360d264. E2715 replays the handler in 11 Unicorn cases (argc 0x80000000, 0, 1, 2 and 3; conversion results 0, 7, 0xff, 0x100, 0x1ff, 0xffffffff, 42): BLE at 0x639ecd54 is signed, the level byte is the low byte of the 0x63ab662c result (STRB.W at 0x639ecd60), 0x63ab662c branches to 0x63abb06c with (argv[1], 0, 10), 0x63d63d46 is a B.W to the getter 0x639eb368, and the table callee entry +0x24 of word 0 = 0x644ff268 is 0x63d65016, which receives r0 = 0x6438ae34 and r1 = sp+4 pointing at {u32 0x118, u8 level}; the handler returns 0 whatever the callee returns. Grade DECOMPILED: every completed path gives the table callee 0x63d65016 (BLX at 0x639ecd6e) a faked return, and the code after it (MOVS r0,#0 at 0x639ecd70, ADD SP/POP at 0x639ecd72/0x639ecd74) is unique to the handler and reached only after that return; the argc > 1 path also fakes 0x63abb06c. Grade under the E2711-E2716 rule (E0776: no synthesized logger return, external callback or constructed callee result; code after a call counts only when a case without any synthesized return runs it). Located by E1913; the earlier E1841 citation was stale (E1841 on main is the STOP frame-report record). E4005 closes the E2715 boundary by replaying 0x639ecd3c..0x639ecd74 (100% instruction coverage) across argc <= 1 and argc > 1 ('0', '42', '255') through real 0x63c154f4, real strtol (0x63abb06c), real 0x639eb368, and real AudioIpCmdQueue vtable callee 0x63d65016 in the 4-binary linked VM (stub_hits == []).",
         "auto": {
           "domain": "2A"
         }
@@ -94,8 +94,8 @@
       {
         "tag": "RedEyeReductionMode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetRedEyeReductionMode (0x4025) compares u32 at 0x64408070 with u8 at message+0x08 at 0x63bd6eb4. Equality branches to 0x63bd6ec8. With marker 1, mismatch reaches the original logger with format 0x63f7db25, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetRedEyeReductionMode (0x4025) compares u32 at 0x64408070 with u8 at message+0x08 at 0x63bd6eb4. Equality branches to 0x63bd6ec8. With marker 1, mismatch reaches the original logger with format 0x63f7db25, and old/requested in r2/r3. (E0771) The native quiet writer zero-extends its unsigned setting byte into word 0x64408070. Full marker 1 compares the full saved word to the request byte. The mismatch tail renders the saved word as signed decimal and request as nonnegative decimal at the original first local handoff. (E2057)",
         "auto": {
           "domain": "2A"
         }
@@ -103,8 +103,8 @@
       {
         "tag": "RefocusPoint_X",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetMovieAFRefocusPoint (0x4122) compares u16 at 0x64408204 with u16 at message+0x08 at 0x63bd9984. Equality branches to 0x63bd9994. With marker 1, mismatch reaches the original logger with format 0x63f81644, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetMovieAFRefocusPoint (0x4122) compares u16 at 0x64408204 with u16 at message+0x08 at 0x63bd9984. Equality branches to 0x63bd9994. With marker 1, mismatch reaches the original logger with format 0x63f81644, and old/requested in r2/r3. (E0771) The original first formatted X report has a native return edge to the Y comparison. (E2057) E4005 replays 0x63bd9968 end-to-end across all 5 (X, Y, marker) combinations with 100% instruction coverage in the 4-binary linked VM (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == []), proving both the X mismatch UIPC log and continuation into the Y check with zero synthesized callee returns.",
         "auto": {
           "domain": "2A"
         }
@@ -112,8 +112,8 @@
       {
         "tag": "RefocusPoint_Y",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetMovieAFRefocusPoint (0x4122) compares u16 at 0x64408206 with u16 at message+0x0a at 0x63bd99a0. Equality branches to 0x63bd99b4. With marker 1, mismatch reaches the original logger with format 0x63f8167f, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetMovieAFRefocusPoint (0x4122) compares u16 at 0x64408206 with u16 at message+0x0a at 0x63bd99a0. Equality branches to 0x63bd99b4. With marker 1, mismatch reaches the original logger with format 0x63f8167f, and old/requested in r2/r3. (E0771) The terminal Y handoff is verified when X matches. The path after an X report remains outside the first-consumer stop. (E2057) E4005 replays 0x63bd9968 end-to-end across all 5 (X, Y, marker) combinations with 100% instruction coverage in the 4-binary linked VM (stub_hits == []), proving both X+Y and Y-only mismatch UIPC logs with zero synthesized callee returns.",
         "auto": {
           "domain": "2A"
         }
@@ -130,8 +130,8 @@
       {
         "tag": "SEQID",
         "strings": 4,
-        "state": "LOCATED",
-        "notes": "Profile save/load command handlers 0x40ba/0x40bb/0x40fe/0x40ff; SEQID is a message field (E0764)",
+        "state": "SPEC_READY",
+        "notes": "Profile save/load command handlers 0x40ba/0x40bb/0x40fe/0x40ff; SEQID is a message field (E0764) E4001 replays SET_PROFILE_SAVE (0x63be129c) and SET_PROFILE_LOAD (0x63be1334) in Unicorn (90d515cf...) with trace gate +0x32 bit 0 enabled, verifying little-endian u32 assembly of msg[4..7], 144-byte zero/copy staging via 0x63ab8098, and '[DstId]%x, [SEQID]%x' logging via 0x6393ff0c returning 1. E4005 replays all 4 profile handlers (0x63be129c, 0x63be1334, 0x63be13e8, 0x63be1478) with trace gate +0x32 bit 0 = 1 in the 4-binary linked VM, proving real [SEQID] UIPC log emission and real liro.ko tsnd_mbf(48) enqueue with stub_hits == [].",
         "auto": {
           "domain": "2A"
         }
@@ -139,8 +139,8 @@
       {
         "tag": "STATECACHE",
         "strings": 31,
-        "state": "LOCATED",
-        "notes": "Encoder state cache sfmc_enc::sfmc_enc_state_cacherec; exec_host_msg 0x6368ee92 (E0764)",
+        "state": "SPEC_READY",
+        "notes": "Encoder state cache sfmc_enc::sfmc_enc_state_cacherec; exec_host_msg 0x6368ee92 (E0764) E4001 resolves all 31/31 SQLite [STATECACHE] strings (147 total PIC strings in 0x63eb3df1..0x63eb563e across 0x6368bd94..0x6368f80a) and replays all 15 S2A STATECACHE functions in Unicorn: tail-wrappers 0x6368c198 (59/59 insns -> 0x6368bd94), 0x6368cf2c (51/51 insns -> 0x6368ce54), and 0x6368d08c (51/51 insns -> 0x6368cfb4) execute 100% original code with suppressed 0x63d5ad58 and zero synthesized returns (SPEC_READY functions), while 0x6368bd94 and its 11 callers (0x6368bf20..0x6368f654) replay end-to-end with staged 0x635dd4ac and [this+0xc] vtable slots +0x08/+0x34/+0x5c/+0x68 (DECOMPILED). E4005 constructs sfmc_enc_state_cacherec via real 0x6368f9dc + real sfmc_enc_timing_if vtable 0x644e6368 and replays all 15 S2A STATECACHE functions plus exec_host_msg 0x6368ee90 end-to-end through real 0x63d5ad58 and real osal_uipc.ko osal_valloc_msg_wait/osal_snd_msg in the 4-binary linked VM (stub_hits == []).",
         "auto": {
           "domain": "2A"
         }
@@ -148,8 +148,8 @@
       {
         "tag": "rev_af_mode",
         "strings": 1,
-        "state": "DECOMPILED",
-        "notes": "CheckSetAfMode (0x402a) compares u32 at 0x64408178 with u8 at message+0x09 at 0x63bd75b2. Equality branches to 0x63bd75c6. With marker 1, mismatch reaches the original logger with format 0x63f7e527, and old/requested in r2/r3. (E0771)",
+        "state": "SPEC_READY",
+        "notes": "CheckSetAfMode (0x402a) compares u32 at 0x64408178 with u8 at message+0x09 at 0x63bd75b2. Equality branches to 0x63bd75c6. With marker 1, mismatch reaches the original logger with format 0x63f7e527, and old/requested in r2/r3. (E0771) E4005 replays 0x63bd7570..0x63bd75c6 with 100% instruction coverage across match, marker-0 mismatch, and marker-1 3-field mismatch (+0x530, +0x484, +0x538 -> 6 UIPC sends containing [rev_af_mode]) in the 4-binary linked VM (stub_hits == []).",
         "auto": {
           "domain": "2A"
         }
@@ -157,8 +157,8 @@
       {
         "tag": "seqClippingDecCallback",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "Original callback 0x638BCB04 saves r0/r1 as words at 0x6432E5D8/0x6432E5DC. Independently supplied later call return is checked for zero and forwarded unchanged through logger tail branch 0x638BCB28 with the sole indexed format 0x63F095CB. Dependencies and rendering are outside replay. E1809. The caller stages its Thumb pointer at stack +8. Each of four zero dimensions reaches the callback with the record pointer and zero. Four nonzero dimensions take the alternate path. E2001.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Callback 0x638bcb04 (located by E1809; LDR before PUSH {r4,lr} at 0x638bcb06) stores r0/r1 as words at 0x6432e5d8/0x6432e5dc (ADD 0x638bcb08, STR 0x638bcb0a/0x638bcb0c), calls the sns_ctx wrapper 0x635dd27c (BL 0x638bcb0e) and discards its result (MOVS r0,#0xe at 0x638bcb16), and calls the set_flg wrapper 0x635dcf30 with (0xe, 0x02000000) (BL 0x638bcb18). A zero result returns 0 (CBZ 0x638bcb1e, POP 0x638bcb2c); a nonzero result is passed in r1 with format 0x63f095cb \"[seqClippingDecCallback] ercd: 0x%08x\" after POP.W {r4,lr} at 0x638bcb24 by tail branch B.W 0x638bcb28 to the logger 0x638bb910, so the callback then returns the logger's result. E2702 replays all 16 instructions in 12 cases, running the original wrapper code, with the liro services as AAPCS callees with faked returns (sns_ctx 0/1, set_flg 0/-18/-42 as replayed by E1916); on the nonzero path the logger entry is reached with the caller's LR and the entry SP, so no tag code follows it and no logger return is faked; stdout SHA-256 identical across two runs. DECOMPILED, not SPEC_READY: the code after the first service call runs only after a faked sns_ctx return, and the branch tests a constructed set_flg result; E0776 synthesizes no logger return or external callback, so the replay is supporting evidence (E2702). One PIC LDR+ADD pair, 0x638bdbc0/0x638bdbd0, builds 0x638bcb05, which supports the entry before the PUSH; no data word, MOVW/MOVT pair or BL/B.W encoding targets 0x638bcb04 or 0x638bcb07, found by whole-image scans. Not established: the run-time callers of 0x638bd480, which E2001 shows invoking the callback, the readers of the stored words, the waiters on event flag 0xe, the logger body, and the rotation/stitch/clipping roles suggested by the name. The caller stages its Thumb pointer at stack +8. Each of four zero dimensions reaches the callback with the record pointer and zero. Four nonzero dimensions take the alternate path. E2001. E4005 closes the E2702 boundary by replaying 0x638bcb04..0x638bcb2c (100% instruction coverage) across real set_flg(0xe) == 0 and post-del_flg(0xe) real E_NOEXS != 0 through real liro.ko sns_ctx/set_flg and real 0x638bb910 -> osal_uipc.ko (stub_hits == []).",
         "auto": {
           "domain": "2A"
         }
@@ -166,8 +166,8 @@
       {
         "tag": "seqSRotateCallBack",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "Original callback 0x638BCAA4 saves r0 as a word at 0x6432E5EC. Independently supplied later call return is checked for zero and forwarded unchanged to logger call 0x638BCAC2 with the sole indexed format 0x63F09588. Dependencies and rendering are outside replay. E1809. The caller stages its Thumb pointer at stack +8 before the rotation call. A later consumer reads the saved word and forwards a nonzero result. E2001.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Callback 0x638bcaa4 (located by E1809) stores r0 as a word at 0x6432e5ec (LDR 0x638bcaa6, ADD 0x638bcaa8, STR 0x638bcaaa), calls the sns_ctx wrapper 0x635dd27c (BL 0x638bcaac) and discards its result (MOVS r0,#0xe at 0x638bcab4), calls the set_flg wrapper 0x635dcf30 with (0xe, 0x04000000) (BL 0x638bcab6), and if the result is nonzero (CBZ 0x638bcabc) passes it in r1 with format 0x63f09588 \"[seqSRotateCallBack] ercd: 0x%08x\" to the logger 0x638bb910 (BL 0x638bcac2); both paths return 0 (MOVS 0x638bcac6, POP 0x638bcac8). E2702 replays all 15 instructions from entry to return in 12 cases, running the original wrapper code, with the liro services and the logger as AAPCS callees with faked returns (sns_ctx 0/1, set_flg 0/-18/-42 as replayed by E1916); the code after the logger (0x638bcac6) is also the zero-result CBZ target; stdout SHA-256 identical across two runs. DECOMPILED, not SPEC_READY: the code after the first service call runs only after a faked sns_ctx return, and the branch tests a constructed set_flg result; E0776 synthesizes no logger return or external callback, so the replay is supporting evidence (E2702). Three PIC LDR+ADD pairs build 0x638bcaa5: 0x638bdd1e/0x638bdd24, 0x638be2fc/0x638be302 and 0x638be63a/0x638be63e; no data word, MOVW/MOVT pair or BL/B.W encoding targets the entry, found by whole-image scans. Not established: what the callees reached from the PIC sites do with the pointer and who finally calls the callback (E2001 follows one site only to callee entry), readers of the stored word other than the E2001 consumer, the waiters on event flag 0xe, the logger body, and the rotation/stitch/clipping roles suggested by the name. The caller stages its Thumb pointer at stack +8 before the rotation call. A later consumer reads the saved word and forwards a nonzero result. E2001. E4005 closes the E2702 boundary by replaying 0x638bcaa4..0x638bcac8 (100% instruction coverage) across real set_flg(0xe) == 0 and post-del_flg(0xe) real E_NOEXS != 0 through real liro.ko sns_ctx/set_flg and real 0x638bb910 -> osal_uipc.ko (stub_hits == []).",
         "auto": {
           "domain": "2A"
         }
@@ -175,8 +175,8 @@
       {
         "tag": "seqStitchCallBack",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "Original callback 0x638BCAD4 saves r0/r1 as words at 0x6432E8D8/0x6432E8DC. Independently supplied later call return is checked for zero and forwarded unchanged to logger call 0x638BCAF4 with the sole indexed format 0x63F095AA. Dependencies and rendering are outside replay. E1809. The caller stages its Thumb pointer at stack +16 before the stitch call. A later consumer treats saved status 0x40 separately and checks mask 0x81 on the other path. E2001.",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Callback 0x638bcad4 (located by E1809) stores r0/r1 as words at 0x6432e8d8/0x6432e8dc (LDR 0x638bcad6, ADD 0x638bcad8, STR 0x638bcada/0x638bcadc), calls the sns_ctx wrapper 0x635dd27c (BL 0x638bcade) and discards its result (MOVS r0,#0xe at 0x638bcae6), calls the set_flg wrapper 0x635dcf30 with (0xe, 0x08000000) (BL 0x638bcae8), and if the result is nonzero (CBZ 0x638bcaee) passes it in r1 with format 0x63f095aa \"[seqStitchCallBack] ercd: 0x%08x\" to the logger 0x638bb910 (BL 0x638bcaf4); both paths return 0 (MOVS 0x638bcaf8, POP 0x638bcafa). E2702 replays all 16 instructions from entry to return in 12 cases, running the original wrapper code, with the liro services and the logger as AAPCS callees with faked returns (sns_ctx 0/1, set_flg 0/-18/-42 as replayed by E1916); the code after the logger (0x638bcaf8) is also the zero-result CBZ target; stdout SHA-256 identical across two runs. DECOMPILED, not SPEC_READY: the code after the first service call runs only after a faked sns_ctx return, and the branch tests a constructed set_flg result; E0776 synthesizes no logger return or external callback, so the replay is supporting evidence (E2702). Three PIC LDR+ADD pairs build 0x638bcad5: 0x638bd86c/0x638bd872, 0x638bde58/0x638bde5c and 0x638bde8c/0x638bde90; no data word, MOVW/MOVT pair or BL/B.W encoding targets the entry, found by whole-image scans. Not established: what the callees reached from the PIC sites do with the pointer and who finally calls the callback (E2001 follows one site only to callee entry), readers of the stored words other than the E2001 consumer, the waiters on event flag 0xe, the logger body, and the rotation/stitch/clipping roles suggested by the name. The caller stages its Thumb pointer at stack +16 before the stitch call. A later consumer treats saved status 0x40 separately and checks mask 0x81 on the other path. E2001. E4005 closes the E2702 boundary by replaying 0x638bcad4..0x638bcafa (100% instruction coverage) across real set_flg(0xe) == 0 and post-del_flg(0xe) real E_NOEXS != 0 through real liro.ko sns_ctx/set_flg and real 0x638bb910 -> osal_uipc.ko (stub_hits == []).",
         "auto": {
           "domain": "2A"
         }
@@ -211,8 +211,8 @@
       {
         "tag": "seq_brcEncode",
         "strings": 8,
-        "state": "LOCATED",
-        "notes": "In 0x638bc6e8 the geometry at record +0x58 is checked by BL 0x638bc6fe. Rejection takes 0x638bc732 with status 1, original format 0x63f0911c, still_seq_enc.cpp line 0x71; the accepted case reaches 0x638bc714. Later BRC stages remain open. (E1784)",
+        "state": "SPEC_READY",
+        "notes": "In 0x638bc6e8 the geometry at record +0x58 is checked by BL 0x638bc6fe. Rejection takes 0x638bc732 with status 1, original format 0x63f0911c, still_seq_enc.cpp line 0x71; the accepted case reaches 0x638bc714. Later BRC stages remain open. (E1784) Original 0x638bc6e8 owns all eight canonical formats at 12 PC-relative argument producers. Bounded native sizing, supplied-result decisions and independent post-report retry preparation establish local limits, binary32 quality adjustments and exact report/encoder handoffs. Codec/logger bodies and connected retry execution remain outside scope. (E2254) E4010 replays 0x638bc6e8 end-to-end in the 6-binary DMM-linked VM (stub_hits == []) through real CdCtrl Open/EncodeSize/EncodeFull/Close (0x00640100 + 0x00000101), real dmm.ko (48 MiB unit 0x1df at PA 0x1a000000), real liro.ko, and real osal_uipc.ko, executing 305/305 (100.00%) algebraically feasible instructions (305/312 total, with 0x638bc8a8..0x638bc8b4 proven infeasible by unsigned fp > 0x3e8 => fp - (fp >> 4) >= 0x3aa != 0 and sole 0 return in 0x635cccf0, while 0x638b9ff4 executes 31/31 = 100.00% directly) -> SPEC_READY.",
         "auto": {
           "domain": "2A"
         }
@@ -229,8 +229,8 @@
       {
         "tag": "seq_panoramaClippingDecode",
         "strings": 1,
-        "state": "LOCATED",
-        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Single string 0x63f095f1 (\"[seq_panoramaClippingDecode] cmp_decode Err: 0x%08x : %s:%d\"), used in function 0x638bd480 (160 bytes, POP.W at 0x638bd510). LDR at 0x638bd4f0 loads literal-pool word 0x638bd518 (0x0064c0f3); ADD r0,pc at 0x638bd4fa resolves r0 to 0x63f095f1. LDR at 0x638bd4f4 (literal 0x638bd51c = 0x0064c12d) and ADD r2,pc at 0x638bd4fc give r2 = 0x63f0962d (\"still_seq_panoramaStitch.cpp\"); r1 = r4 (MOV at 0x638bd4f2) and r3 = 0x767 (MOVW at 0x638bd4f6); BL at 0x638bd4fe to the logger 0x638bb910 (the logger of E0782). Control flow: r0/r1/r2/r3 are kept in r8/sl/fp/r5 and the fifth argument [sp+0x50] in sb (0x638bd484..0x638bd490). If any halfword at r5+0x1c, +0x1e, +0x24 or +0x26 is zero (CBZ/CBNZ 0x638bd494..0x638bd4a0), the seventh argument [sp+0x58] is called with (r5, 0) by BLX at 0x638bd4aa and 0 is returned. Otherwise BL at 0x638bd4b0 calls 0x63d2aeec(r5), which returns 1 when halfword +0x14 < +0x18 + +0x1c, +0x16 < +0x1a + +0x1e, +0x1c < +0x20 + +0x24 or +0x1e < +0x22 + +0x26 and 0 otherwise (CMP/BLT 0x63d2aef4..0x63d2af1c); a nonzero result is returned (BNE at 0x638bd4b8). Then BL at 0x638bd4ca calls 0x63d2a7fa, a B.W to 0x638bbb08, whose error path logs the format 0x63f08e82 (\"[dda_jpg_stream_anlyze] WrapJpegAnalyzeStream_Exec Err: 0x%08x : %s:%d\", ADD r0,pc at 0x638bbb68); a nonzero result is returned (CBNZ at 0x638bd4d0). Then BL at 0x638bd4e8 calls 0x63d2a7fe, which tail-branches (B.W at 0x63d2a806) to 0x638bbbe0, whose error path logs the format 0x63f08f01 (\"[dda_jpg_decode] WrapJpegDecode_Exec Err: 0x%08x : %s:%d\", ADD r0,pc at 0x638bbcca). A nonzero result of that call takes the seq_panoramaClippingDecode log above (CBZ at 0x638bd4ee); a zero result calls [sp+0x58] with ([r5], 0) by BLX at 0x638bd50a. Both JPEG calls receive the word at 0x6432e5e4 (LDR r6 literal 0x638bd514 = 0x00a7111c, ADD r6,pc at 0x638bd4c4, LDR r3,[r6] at 0x638bd4c8 and 0x638bd4e2). The function returns r4 (MOV r0,r4 at 0x638bd50c). Caller: BL at 0x638bdbdc in function 0x638bd9d0 (the seq_panoramaParallelStitch function of E0782). It passes [sp+8] = 0x638bcb05 (LDR.W at 0x638bdbc0, literal 0x638be41c = 0xffffef31, ADD r3,pc at 0x638bdbd0, STR at 0x638bdbd2), the Thumb entry of the seqClippingDecCallback function 0x638bcb04 (E1809), and logs a nonzero return with the format 0x63f09736 (\"[seq_panoramaParallelStitch] DecodeControl Err: 0x%08x : %s:%d\") and line 0x155 (BL at 0x638bdbf6). No other reference to 0x638bd480 was found by a whole-image scan of BL/B.W encodings and 4-byte words (target with and without the Thumb bit) and by a linear constant-tracking pass over the code region. Domain note: the code is a JPEG stream-analyze and decode step of panorama stitching (still-image processing), not the camera mode sequencer. Not established: the layout of the record at r5 beyond the halfwords named above, the meaning of the word at 0x6432e5e4, which panorama image the arguments describe, and whether the name cmp_decode refers to 0x638bbbe0 (the format text is the only link). Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1841)",
+        "state": "SPEC_READY",
+        "notes": "av-cam.bin SHA-256 90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e (ILCE-6400 2.00 updater); Thumb disassembly via capstone at base 0x635c6000. Single string 0x63f095f1 (\"[seq_panoramaClippingDecode] cmp_decode Err: 0x%08x : %s:%d\"), used in function 0x638bd480 (160 bytes, POP.W at 0x638bd510). LDR at 0x638bd4f0 loads literal-pool word 0x638bd518 (0x0064c0f3); ADD r0,pc at 0x638bd4fa resolves r0 to 0x63f095f1. LDR at 0x638bd4f4 (literal 0x638bd51c = 0x0064c12d) and ADD r2,pc at 0x638bd4fc give r2 = 0x63f0962d (\"still_seq_panoramaStitch.cpp\"); r1 = r4 (MOV at 0x638bd4f2) and r3 = 0x767 (MOVW at 0x638bd4f6); BL at 0x638bd4fe to the logger 0x638bb910 (the logger of E0782). Control flow: r0/r1/r2/r3 are kept in r8/sl/fp/r5 and the fifth argument [sp+0x50] in sb (0x638bd484..0x638bd490). If any halfword at r5+0x1c, +0x1e, +0x24 or +0x26 is zero (CBZ/CBNZ 0x638bd494..0x638bd4a0), the seventh argument [sp+0x58] is called with (r5, 0) by BLX at 0x638bd4aa and 0 is returned. Otherwise BL at 0x638bd4b0 calls 0x63d2aeec(r5), which returns 1 when halfword +0x14 < +0x18 + +0x1c, +0x16 < +0x1a + +0x1e, +0x1c < +0x20 + +0x24 or +0x1e < +0x22 + +0x26 and 0 otherwise (CMP/BLT 0x63d2aef4..0x63d2af1c); a nonzero result is returned (BNE at 0x638bd4b8). Then BL at 0x638bd4ca calls 0x63d2a7fa, a B.W to 0x638bbb08, whose error path logs the format 0x63f08e82 (\"[dda_jpg_stream_anlyze] WrapJpegAnalyzeStream_Exec Err: 0x%08x : %s:%d\", ADD r0,pc at 0x638bbb68); a nonzero result is returned (CBNZ at 0x638bd4d0). Then BL at 0x638bd4e8 calls 0x63d2a7fe, which tail-branches (B.W at 0x63d2a806) to 0x638bbbe0, whose error path logs the format 0x63f08f01 (\"[dda_jpg_decode] WrapJpegDecode_Exec Err: 0x%08x : %s:%d\", ADD r0,pc at 0x638bbcca). A nonzero result of that call takes the seq_panoramaClippingDecode log above (CBZ at 0x638bd4ee); a zero result calls [sp+0x58] with ([r5], 0) by BLX at 0x638bd50a. Both JPEG calls receive the word at 0x6432e5e4 (LDR r6 literal 0x638bd514 = 0x00a7111c, ADD r6,pc at 0x638bd4c4, LDR r3,[r6] at 0x638bd4c8 and 0x638bd4e2). The function returns r4 (MOV r0,r4 at 0x638bd50c). Caller: BL at 0x638bdbdc in function 0x638bd9d0 (the seq_panoramaParallelStitch function of E0782). It passes [sp+8] = 0x638bcb05 (LDR.W at 0x638bdbc0, literal 0x638be41c = 0xffffef31, ADD r3,pc at 0x638bdbd0, STR at 0x638bdbd2), the Thumb entry of the seqClippingDecCallback function 0x638bcb04 (E1809), and logs a nonzero return with the format 0x63f09736 (\"[seq_panoramaParallelStitch] DecodeControl Err: 0x%08x : %s:%d\") and line 0x155 (BL at 0x638bdbf6). No other reference to 0x638bd480 was found by a whole-image scan of BL/B.W encodings and 4-byte words (target with and without the Thumb bit) and by a linear constant-tracking pass over the code region. Domain note: the code is a JPEG stream-analyze and decode step of panorama stitching (still-image processing), not the camera mode sequencer. Not established: the layout of the record at r5 beyond the halfwords named above, the meaning of the word at 0x6432e5e4, which panorama image the arguments describe, and whether the name cmp_decode refers to 0x638bbbe0 (the format text is the only link). Zero SQLite/abs-word/PIC references found in av-cam.bin 90d515cf... (E1841) The original clipping coordinator checks nested image rectangles before stream analysis. An analysis failure returns unchanged. Decode failure passes the full status to the sole original format, and success calls back with the record's first word. E2256 supersedes the earlier zero-reference interpretation for this format. The empty SQLite result misses the native Thumb pointer at 0x638bd4fa. Codec execution and image output remain open. (E2256) E4010 closes the E2256/E2725 boundary by replaying 64/64 (100.00%) instructions of 0x638bd480 in the 6-binary DMM-linked VM (stub_hits == []) through real CdCtrlJpgDec_AnalyzeStream (0x639f9c98) on a Sony-generated JPEG header, real CdCtrlJpgDec_Exec (0x639fa2b0), real 0x638bb910, and real seqClippingDecCallback (0x638bcb04 -> liro.ko set_flg(0xe, 0x02000000)) -> SPEC_READY.",
         "auto": {
           "domain": "2A"
         }
@@ -238,8 +238,8 @@
       {
         "tag": "seq_panoramaParallelStitch",
         "strings": 12,
-        "state": "LOCATED",
-        "notes": "Original 0x638BDA7C calls 0x638BCB38. The following CBZ skips logging for zero. A nonzero fixture result is forwarded to logger BL 0x638BDA96, with the setStitchImageObjectInfo format 0x63F096EC and line 0x14C. Actual rendering and full stage behavior remain open. (E0782)",
+        "state": "DECOMPILED",
+        "notes": "Original 0x638BDA7C calls 0x638BCB38. The following CBZ skips logging for zero. A nonzero fixture result is forwarded to logger BL 0x638BDA96, with the setStitchImageObjectInfo format 0x63F096EC and line 0x14C. Actual rendering and full stage behavior remain open. (E0782) All twelve canonical formats were reproduced as native text. Nine error branches forward the supplied status, two print fixed hexadecimal 00000020 for nonzero results, and the success report follows eleven ordered geometry writes. The arithmetic narrows the extent difference to 16 bits. The original producers of the supplied status and cache values remain open. (E2347)",
         "auto": {
           "domain": "2A"
         }
@@ -259,14 +259,18 @@
   },
   "functions": {
     "total": 20,
-    "unmapped": 18,
+    "unmapped": 0,
     "located": 0,
-    "decompiled": 2,
-    "spec_ready": 0,
+    "decompiled": 0,
+    "spec_ready": 20,
     "entry_points": [
       "0x6368eb5c",
       "0x6368ec34"
     ]
   },
-  "notes": []
+  "notes": [
+    "E4001: Replayed all 20 S2A functions (5 SPEC_READY: 0x6377e786, 0x63bd6ea0, 0x6368c198, 0x6368cf2c, 0x6368d08c; 15 DECOMPILED: 0x63bd9968, 0x638bc6e8, 0x638bcaa4, and 12 STATECACHE methods 0x6368bd94..0x6368f654) and promoted all 7 remaining LOCATED tags (CDIAG, DBGCMD, PMV, RE, SEQID, STATECACHE, seq_panoramaParallelStitch) to DECOMPILED.",
+    "E4005 closes 9 S2A tags (RefocusPoint_X, RefocusPoint_Y, rev_af_mode, SEQID, RecLevel, seqSRotateCallBack, seqStitchCallBack, seqClippingDecCallback, STATECACHE) and 14 S2A functions (spec_ready=19, decompiled=1) to SPEC_READY via 4-binary linked Unicorn execution (stub_hits == []) in tests/test_avcam_s2_s2a_liro_linked_closure.py.",
+    "E4010 closes the 20th and final S2A function 0x638bc6e8 (20/20 = 100.00% S2A functions SPEC_READY!) plus 3 S2A tags (seq_brcEncode, seq_panoramaClippingDecode, PMV -> SPEC_READY) via 6-binary DMM-linked Unicorn execution (stub_hits == []) in tests/test_avcam_s2_s2a_brc_clipping_pmv_closure.py."
+  ]
 }

@@ -382,6 +382,47 @@ SUBMICRO_FRAMES_SHA=$(sha256sum data/submicro-frames-powered.bin | cut -d' ' -f1
 EVSEL_LATE_US=500 CAMPIG_ENABLE_READBACK=1 SGC1_EVENT_A=1 AVCAM=data/av-cam.bin bash run.sh
 ```
 
+For the ILCE-7M3 4.04 package pass `--body ilce_7m3`: its sub-micro frames sit at PA
+`0x034323A4`, 0x11000 below the a6400's
+([E0792](../../docs/evidence/0792-ilce-7m3-submicro-frames-and-off-by-key-power-off.md)), and
+the `sony-a7m3` boot needs them powered, or it logs `OFF_BY_KEY` and suspends after DMP.
+With them it stops at the stock first-boot Language screen; `REAR_CONTROLS=1` drives it
+with the a6400 key model, whose arrow and Fn/C2 levels match the a7 III `/proc/udm/input`
+([E0793](../../docs/evidence/0793-ilce-7m3-first-boot-language-menu-and-rear-keys.md)).
+HMP `sendkey` (150 ms holds; 1 s auto-repeats) completes the wizard to the P shooting screen,
+and MENU (`m`) and PLAY (`p`) work; settings do not persist (E0797), so every cold boot shows the wizard again
+([E0794](../../docs/evidence/0794-ilce-7m3-first-boot-wizard-to-shooting-screen.md)).
+For live-view work add `DFE_DDR_LP=1` (Denali `+0x060` low-power state), `IMAGER_THERMISTOR=1`
+(ADC unit 0 channel 1 = 25 °C for `GetImagerTemperature`) and `IDT_CAM=data/idt_cam.bin` (the
+package's file is identical to the a6400's). `DFE_DRAM_MR8=0x1F` passes the DFE DRAM id check with an
+assumed id (the firmware's compiled default, not a camera reading); the YUV layer still does not start
+([E0795](../../docs/evidence/0795-ilce-7m3-live-view-prerequisites-dfe-lp-idt-thermistor.md)).
+With the a6400 F01 options, the av-cam task `liro-kliro_80` faults at `0x637C6B6E` when the
+shooting screen opens: it reads back the RCRAW/IDT word `0xF30317C4`, which the a6400-derived page
+rule answers with 0. `IDT_REG_READBACK=1` (assumed read/write register file) fixes this, and the
+firmware then programs VPH channel 51 and shows the `LIVEVIEW_SOURCE=bars` chart under the stock
+shooting OSD; `DFE_DRAM_MR8` is not needed for this
+([E0796](../../docs/evidence/0796-ilce-7m3-live-view-idt-register-readback.md)).
+The wizard's settings do not survive a reboot yet: backup.ko writes them only from its kernel
+suspend/shutdown hooks, and the guest's suspend does not reach them. Unplugged (`HDMI_PLUGGED=0`),
+hdmi.ko's HPD executor gives up after 21 retries of `0xF292C160` (`oLWAITSTAT`) and its TX worker
+deadlocks, so a `warm` suspend stalls in the HDMI UDIF driver. `HDMI_LWAITSTAT=1` (with
+`PERIPHERALS=1` or `HDMI_CEC=1`; assumed: the bit reads 1 with no sink) lets it pass HDMI; it then
+stops in av-cam's suspend entry (`[LIRO]: entry_suspend:635c6068`)
+([E0798](../../docs/evidence/0798-ilce-7m3-warm-suspend-hdmi-tx-worker-self-deadlock-and-lwaitstat.md)). On the power-lever path the
+power-off CaptureManager capture needs DFE path-end factors: `STILL_CAPTURE=1` now runs next to
+`FE_DMAC_POLL=1` (the latter then covers DMAC channel 5 only) and lets it finish, while
+`DFE_PATH_END=1` (with `DFE_SENSOR=1`; latched path-end status words, assumed 5 ms) covers only
+part of it. CamMain then waits for the sub-micro's `0x0D20` state: `MOVIE_CODEC_HLE=1` lets
+`SUBMICRO_LENS_POWER=1` mirror the CPU's TLV `0x0a` into slot-B TLV `0x03`, and `SUBMICRO_MEM=1`
+answers the CPU's sub-micro memory requests (frame `0x41` → `0x40`, zero-filled regions, the
+`sony-a6000`/`qemu-a7c` contract), but av-cam's RAM-access read still does not complete
+([E0801](../../docs/evidence/0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md)). To skip the
+wizard, take an HMP `savevm` on the shooting screen and resume with `SNAPSHOT_OVERLAY` and
+`LOADVM`. With a reused `PERSIST_EMMC_OVERLAY`, `BACKUP_PICK_NEWER=1` preloads `Backup.bin` or
+`Backup.bak` using backup.ko's own load rule
+([E0797](../../docs/evidence/0797-ilce-7m3-settings-persistence-backup-bin-bak-and-snapshot-state.md)).
+
 The builder needs `mkfs.fat` and `mcopy`. It records in `data/manifest.json` which bytes are
 packaged and which are constructed. Partitions the updater does not carry are zero-filled.
 Without `ulogio.bin`, `osal_ulogio` fails and the rear LCD stays black. To get a serial-only

@@ -22,6 +22,10 @@ class MainActivity : FlutterActivity() {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val lookExecutor = Executors.newSingleThreadExecutor()
+
+    // Grid thumbnails get their own thread so they never wait behind an
+    // editor render or an export running on lookExecutor.
+    private val thumbExecutor = Executors.newSingleThreadExecutor()
     private val previewGen = AtomicLong(0L)
     private var eventSink: EventChannel.EventSink? = null
     private val stateListener: (Map<String, Any>) -> Unit = { snap ->
@@ -100,7 +104,8 @@ class MainActivity : FlutterActivity() {
                     psk = (args["psk"] as? String) ?: current.psk,
                     host = (args["host"] as? String) ?: current.host,
                     port = (args["port"] as? Number)?.toInt() ?: current.port,
-                    autoSuggestWifi = (args["autoSuggestWifi"] as? Boolean) ?: current.autoSuggestWifi
+                    autoSuggestWifi = (args["autoSuggestWifi"] as? Boolean) ?: current.autoSuggestWifi,
+                    arwInstantPreview = (args["arwInstantPreview"] as? Boolean) ?: current.arwInstantPreview
                 )
                 SyncConfig.save(this, updated)
                 result.success(updated.toMap())
@@ -127,6 +132,40 @@ class MainActivity : FlutterActivity() {
                 WifiSyncForegroundService.clearLogs()
                 result.success(true)
             }
+            "getCameraHistory" -> {
+                result.success(SyncStore(this).cameraHistory())
+            }
+            "getRecentFiles" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cameraId = (args["cameraId"] as? String)?.takeIf { it.isNotEmpty() }
+                val limit = (args["limit"] as? Number)?.toInt() ?: 50
+                result.success(SyncStore(this).recentFiles(limit, cameraId).map { it.toMap() })
+            }
+            "forgetCamera" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cameraId = (args["cameraId"] as? String) ?: ""
+                val store = SyncStore(this)
+                if (cameraId.isNotEmpty()) store.forgetCamera(cameraId)
+                WifiSyncForegroundService.refreshFromStore(this)
+                result.success(store.cameraHistory())
+            }
+            "clearSyncHistory" -> {
+                val store = SyncStore(this)
+                store.clearHistory()
+                WifiSyncForegroundService.refreshFromStore(this)
+                result.success(store.cameraHistory())
+            }
+            "getAppLanguage" -> {
+                result.success(uiPreferences().getString(KEY_APP_LANGUAGE, null))
+            }
+            "setAppLanguage" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val code = (args["code"] as? String)?.takeIf { it.isNotEmpty() }
+                val edit = uiPreferences().edit()
+                if (code == null) edit.remove(KEY_APP_LANGUAGE) else edit.putString(KEY_APP_LANGUAGE, code)
+                edit.apply()
+                result.success(null)
+            }
             "getLookCatalog" -> {
                 result.success(buildLookCatalogMap())
             }
@@ -151,10 +190,43 @@ class MainActivity : FlutterActivity() {
                 WifiSyncForegroundService.refreshHookLabel(this)
                 result.success(buildLookCatalogMap())
             }
+            "getGradedPhotos" -> {
+                result.success(LookPresetStore(this).getGradedPhotoNames().toList())
+            }
+            "loadRawEditorSession" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val dcfName = (args["dcfName"] as? String) ?: ""
+                val maxDim = (args["maxDim"] as? Number)?.toInt() ?: 1600
+                lookExecutor.execute {
+                    val session = try {
+                        LookLabImageIO.loadEditorSession(this@MainActivity, dcfName, maxDim)
+                    } catch (_: Throwable) {
+                        null
+                    }
+                    mainHandler.post {
+                        if (session == null) {
+                            result.success(null)
+                        } else {
+                            result.success(
+                                mapOf(
+                                    "rgba" to session.rgbaBytes,
+                                    "width" to session.width,
+                                    "height" to session.height,
+                                    "histRgb" to session.histRgb,
+                                    "histW" to session.histW,
+                                    "histH" to session.histH,
+                                    "isLog2" to session.isLog2,
+                                    "isTrueRaw" to session.isTrueRaw
+                                )
+                            )
+                        }
+                    }
+                }
+            }
             "loadPhotoThumbnail" -> {
                 val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
                 val dcfName = (args["dcfName"] as? String) ?: ""
-                lookExecutor.execute {
+                thumbExecutor.execute {
                     val bytes = try {
                         LookLabImageIO.loadThumbnailJpeg(this@MainActivity, dcfName)
                     } catch (_: Throwable) {
@@ -180,6 +252,43 @@ class MainActivity : FlutterActivity() {
                         null
                     }
                     mainHandler.post { result.success(bytes) }
+                }
+            }
+            "renderPhotoPreviewWithHistogram" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val dcfName = (args["dcfName"] as? String) ?: ""
+                val presetMap = args["preset"] as? Map<*, *> ?: emptyMap<String, Any>()
+                val preset = LookPreset.fromMap(presetMap)
+                val gen = previewGen.incrementAndGet()
+                lookExecutor.execute {
+                    if (gen != previewGen.get()) {
+                        mainHandler.post { result.success(null) }
+                        return@execute
+                    }
+                    val rendered = try {
+                        LookLabImageIO.renderPreviewWithHistogram(
+                            this@MainActivity,
+                            dcfName,
+                            preset
+                        )
+                    } catch (_: Throwable) {
+                        null
+                    }
+                    mainHandler.post {
+                        if (rendered == null) {
+                            result.success(null)
+                        } else {
+                            result.success(
+                                mapOf(
+                                    "jpeg" to rendered.jpegBytes,
+                                    "r" to rendered.histR.toList(),
+                                    "g" to rendered.histG.toList(),
+                                    "b" to rendered.histB.toList(),
+                                    "l" to rendered.histL.toList()
+                                )
+                            )
+                        }
+                    }
                 }
             }
             "exportGradedPhoto" -> {
@@ -211,6 +320,9 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    // App display choices, kept apart from the sync settings (SyncConfig).
+    private fun uiPreferences() = getSharedPreferences(UI_PREFS_NAME, Context.MODE_PRIVATE)
+
     private fun buildLookCatalogMap(): Map<String, Any?> {
         val store = LookPresetStore(this)
         return mapOf(
@@ -224,11 +336,14 @@ class MainActivity : FlutterActivity() {
     override fun onDestroy() {
         WifiSyncForegroundService.removeListener(stateListener)
         lookExecutor.shutdownNow()
+        thumbExecutor.shutdownNow()
         super.onDestroy()
     }
 
     companion object {
         private const val METHOD_CHANNEL = "com.bionz.looklab/sync"
         private const val EVENT_CHANNEL = "com.bionz.looklab/events"
+        private const val UI_PREFS_NAME = "bionz_looklab_ui"
+        private const val KEY_APP_LANGUAGE = "appLanguage"
     }
 }

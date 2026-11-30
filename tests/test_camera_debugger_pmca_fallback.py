@@ -64,11 +64,19 @@ class FakePmca:
         return mock.patch.dict("sys.modules", modules)
 
 
-def kext_installed(value: bool):
-    return mock.patch.object(camera_debugger, "_native_msc_driver_selected", return_value=value)
+def kext_installed(value: bool, platform: str = "darwin"):
+    return contextlib.ExitStack() if platform is None else _platform_kext(value, platform)
+
+
+@contextlib.contextmanager
+def _platform_kext(value: bool, platform: str):
+    with mock.patch.object(camera_debugger.sys, "platform", platform), \
+            mock.patch.object(camera_debugger, "_native_msc_driver_selected", return_value=value):
+        yield
 
 
 FALLBACK_EVENTS = [("enter", None), ("exit", None), ("enter", "libusb"), ("exit", "libusb")]
+WIN32_FALLBACK_EVENTS = [("enter", "native"), ("exit", "native"), ("enter", "libusb"), ("exit", "libusb")]
 
 
 class NativeDriverPredicateTests(unittest.TestCase):
@@ -129,6 +137,27 @@ class PmcaFallbackTests(unittest.TestCase):
             with camera_debugger.pmca_device_with_fallback(fake.find):
                 raise ValueError("pmca failure")
         self.assertEqual(fake.events, FALLBACK_EVENTS)
+
+    def test_win32_uses_native_without_touching_libusb_when_found(self) -> None:
+        fake = FakePmca({"driver:native": "cam"})
+
+        def find_without_libusb(driver):
+            if driver == "driver:libusb":
+                raise NotImplementedError("Operation not supported or unimplemented on this platform")
+            return fake.find(driver)
+
+        with fake.patch(), kext_installed(False, platform="win32"), \
+                camera_debugger.pmca_device_with_fallback(find_without_libusb) as found:
+            self.assertEqual(found, "cam")
+        self.assertEqual(fake.events, [("enter", "native"), ("exit", "native")])
+
+    def test_win32_falls_back_to_libusb_when_native_finds_nothing(self) -> None:
+        fake = FakePmca({"driver:libusb": "cam"})
+        with fake.patch(), kext_installed(False, platform="win32"), \
+                camera_debugger.pmca_device_with_fallback(fake.find) as found:
+            self.assertEqual(found, "cam")
+            self.assertEqual(fake.open_drivers, ["libusb"])
+        self.assertEqual(fake.events, WIN32_FALLBACK_EVENTS)
 
 
 class CallSiteTests(unittest.TestCase):

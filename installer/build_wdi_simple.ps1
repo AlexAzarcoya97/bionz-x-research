@@ -64,6 +64,7 @@ try {
   <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
     <ClCompile>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <PreprocessorDefinitions>WDK_DIR="../wdk/Windows Kits/8.0";LIBUSB0_DIR="../libusb0";LIBUSBK_DIR="../libusbk/bin";%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
   </ItemDefinitionGroup>
 </Project>
@@ -77,8 +78,7 @@ try {
         $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find "MSBuild\**\Bin\MSBuild.exe" | Select-Object -First 1
     }
     if (-not $msbuild) { throw "MSBuild was not found (install Visual Studio 2022 with the C++ workload)." }
-    $macros = 'WDK_DIR="../wdk/Windows Kits/8.0";LIBUSB0_DIR="../libusb0";LIBUSBK_DIR="../libusbk/bin"'
-    Invoke-Checked $msbuild @(".\libwdi.sln", "/m", "/p:Configuration=Release", "/p:Platform=x64", "/p:BuildMacros=`"$macros`"")
+    Invoke-Checked $msbuild @(".\libwdi.sln", "/m", "/t:examples\wdi-simple", "/p:Configuration=Release", "/p:Platform=x64")
 } finally {
     Pop-Location
 }

@@ -9,10 +9,127 @@ For the full documentation index see [docs/INDEX.md](INDEX.md). For the verified
 | **L2 Full-System Kernel Boot** (`UnicornMachine`) | Both `nflasha1` updater (`E0653`) and captured `nflasha3` main firmware (`E0656`) boot natively through `DMP_2D_Initialize : 0` and `/bin/ash`. With `--qemu-peripherals`, the QEMU SYSV/VPH/evsel frame clock (`E0676`) and the oracle-backed SIO channel-3 start/done path, GPIO port-1 input `0x32`, and ADC done/`0x3FF` results (`E0677`) are on the same machine | [E0677](evidence/0677-unicorn-sio-gpio-oracle.md), [E0676](evidence/0676-unicorn-sysv-vph-frame-clock.md), [E0656](evidence/0656-unicorn-main-firmware-boot.md) | Replay captured `nflasha3` and check whether `av-cam` passes the `ObjMic` wait; CPUs 1–3 are still offline, and no Unicorn GUI frame is claimed |
 | **L3 User-Space (`im.elf`)** (`InterpreterProbe`) | Unmodified `im.elf` runs to `1.50B` instructions (`120` threads, `0` heap ownership errors, no `0x4C->0x50` padding) after fixing Unicorn 2.1.4 Thumb-2 stale-`ITSTATE` bugs; `/dev/dmpgles2` 128 KiB init (`sugilite_open` 4-byte zero + `rm_rqueue_init` 128 KiB `memset`), `62` `/dev/ldec` LZ77 DMA jobs, `24` Sugilite GPU jobs + `24` IRQ 76 completions, and double-buffered `640×480` RGBA4444 `viewRootPowerSw.uxc` OSD A/B presentation verified (`THREAD_INFRA1` complete) | [E0657](evidence/0657-unicorn-l3-allocator-gles-init-and-sugilite-gpu.md), [E0530](evidence/0530-gles-tgid-completion-and-shared-memory-boundary.md), [E0526](evidence/0526-stella-allocator-size-isolation-and-padding-trial.md), [l3-userspace-and-ipc.md](architecture/l3-userspace-and-ipc.md) | Qualify external `av-cam.bin` / sub-micro `UPM` (`0x920572`/`0x920021`) and `ObjPower` (`0x0059000E`) producers to advance `DefRootView` (`CheckerBootState`/`CheckerBootType`) past transparent `viewRootPowerSw.uxc` |
 | **Track B Physical UVC/PTP** (`054C:0322`) | Run B25 (`E0468`) proved `S1` (camera arms EP0 OUT status in ≤16.4 ms; host's single Status OUT was NAK'd in `NRDY→arm` window). `E0476` status pre-arm fix built (`dcc2f64f…`), audited (`117/8/0`), Unicorn-verified (`8/8 PASS`) | [E0476](evidence/0476-status-prearm-fix-build-audit-unicorn.md), [UVC_PTP_STATUS.md](UVC_PTP_STATUS.md) | Awaiting explicit user GO for single supervised Run B26 |
-| **QEMU `sony-a6400` machine** (`emulators/qemu-a6400/`) | Captured four-core boot and **Mod Loader v2 + 10-mod `SMOD v2` suite** on both `ILCE-6400` 2.00 and `ILCE-6400A` 1.01 ([E0678](evidence/0678-qemu-ilce-6400a-captured-firmware-boot.md)–[E0681](evidence/0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md)), 8-model virtual touchscreen & peripherals ([E0700](evidence/0700-qemu-touchscreen-peripherals-and-multimodel.md)), default-on DWC3/watchdog ([E0705](evidence/0705-qemu-dwc3-gadget-default-on-boot-score.md), [E0706](evidence/0706-qemu-watchdog-default-on-boot-score.md)), [E0715](evidence/0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md), [E0757](evidence/0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md) (opt-in `dfe-sensor=on` / `sysv-cold=on` 72 MHz `CXD90045` DFE Bayer pipeline), and **[E0786](evidence/0786-qemu-f01-packaged-fsys-media-flows.md)**: all 4 stock WBI media flows (`2a` playback `MAE=4.786`, `2b` `Setup5 -> Format`, `2c` still capture `6000x4000` + fresh-restart reopen `MAE=5.793`, `2d` `XAVC S` `C0001.MP4` + XMLs) verified offline on packaged `ILCE-6400` 2.00 inputs (`emulators/qemu-a6400/data/`, zero force probes) | [E0786](evidence/0786-qemu-f01-packaged-fsys-media-flows.md), [E0757](evidence/0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md), [E0715](evidence/0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md), [E0706](evidence/0706-qemu-watchdog-default-on-boot-score.md), [E0705](evidence/0705-qemu-dwc3-gadget-default-on-boot-score.md), [E0700](evidence/0700-qemu-touchscreen-peripherals-and-multimodel.md), [E0681](evidence/0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md), [emulators/qemu-a6400/STATUS.md](../emulators/qemu-a6400/STATUS.md) | Extend F01 to remaining camera controls/modes (`AVCHD`, RAW+JPEG), tighten the residual `1/6` pre-`CamPig1` still-capture timing edge, and couple `RdcW0` Bayer DRAM frames into live `CamCore`/`IDT_CAM` ISP runs |
+| **QEMU `sony-a6400` machine** (`emulators/qemu-a6400/`) | Captured four-core boot and **Mod Loader v2 + 10-mod `SMOD v2` suite** on both `ILCE-6400` 2.00 and `ILCE-6400A` 1.01 ([E0678](evidence/0678-qemu-ilce-6400a-captured-firmware-boot.md)–[E0681](evidence/0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md)), 8-model virtual touchscreen & peripherals ([E0700](evidence/0700-qemu-touchscreen-peripherals-and-multimodel.md)), default-on DWC3/watchdog ([E0705](evidence/0705-qemu-dwc3-gadget-default-on-boot-score.md), [E0706](evidence/0706-qemu-watchdog-default-on-boot-score.md)), [E0715](evidence/0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md), [E0757](evidence/0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md) (opt-in `dfe-sensor=on` / `sysv-cold=on` 72 MHz `CXD90045` DFE Bayer pipeline), and **[E0786](evidence/0786-qemu-f01-packaged-fsys-media-flows.md)**: all 4 stock WBI media flows (`2a` playback `MAE=4.786`, `2b` `Setup5 -> Format`, `2c` still capture `6000x4000` + fresh-restart reopen `MAE=5.793`, `2d` `XAVC S` `C0001.MP4` + XMLs) verified offline on packaged `ILCE-6400` 2.00 inputs (`emulators/qemu-a6400/data/`, zero force probes); **[E0789](evidence/0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md)** adds `RAW+JPEG` (`.ARW` 6048×4024 + `.JPG` 6000×4000) capture+reopen (`MAE=6.104`) | [E0789](evidence/0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md), [E0786](evidence/0786-qemu-f01-packaged-fsys-media-flows.md), [E0757](evidence/0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md), [E0715](evidence/0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md), [E0706](evidence/0706-qemu-watchdog-default-on-boot-score.md), [E0705](evidence/0705-qemu-dwc3-gadget-default-on-boot-score.md), [E0700](evidence/0700-qemu-touchscreen-peripherals-and-multimodel.md), [E0681](evidence/0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md), [emulators/qemu-a6400/STATUS.md](../emulators/qemu-a6400/STATUS.md) | Extend F01 to remaining camera controls/modes (`AVCHD`), tighten the residual `1/6` pre-`CamPig1` still-capture timing edge, and couple `RdcW0` Bayer DRAM frames into live `CamCore`/`IDT_CAM` ISP runs |
 | **Multi-Device Platform** (`CXD90045`) | 13 bodies / 9 kernels mapped (`E0477–E0489`); `TargetProfile` registry has `ilce_6400`, `ilce_6400a`, `zv_e10`, `ilce_6100`, `ilce_6600`, `ilce_7c`, `ilce_7m3`, `ilce_7rm4a`; read-only physical identities: `ILCE-6400A` 1.01 (`E0509`) and `ILCE-7RM4A` 1.13 (Mass Storage `054C:0D9D`, native `GetModelInfo`, `E0646`), plus host-only `ILCE-7M3` 4.04 (Mass Storage `054C:0C02`, read-only 2 MiB `PMBP` LUN 2, [E0789](evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md)); `ILCE-6100` 1.00 `PhotonBin 6MP` + MLV2 SD-boot/SMNU hardware-verified ([E9104](evidence/9104-a6100-photonbin-6mp-port.md)); the emulator Mod Loader port is offline ([E9103](evidence/9103-a6100-mod-loader-port.md)) | [PLATFORM_MODEL.md](PLATFORM_MODEL.md), [ADDING_A_BIONZX_CAMERA.md](ADDING_A_BIONZX_CAMERA.md), [E9104](evidence/9104-a6100-photonbin-6mp-port.md) | Wire `TargetProfile` directly into `UnicornMachine` and `InterpreterProbe` for universal target selection |
 
 Historical 2026-10-18 and 2026-11-06 checkpoints are preserved in [docs/archives/](archives/).
+
+## ILCE-6700 CP unit-config stream and INIT1 progress (2026-11-30 / E9218)
+
+[E9218](evidence/9218-a6700-cp-unit-config-stream-and-init1-progress.md) corrects the
+E9217 unit-config attribution. The CP resource maps are not unfilled loader data:
+`BACKUP_INIT` writes map A (`0x019CA35C/360/364 = 0x04000000/0x04000100/0x04001432`) and
+map B (`0x019CA368/36C/370 = 0x040E4000/0x040E4100/0x040E5432`) from the two BK4 blocks
+of `Backup.bin`. For id `0xFA0182`, map A carries `0x4_110C4000` and map B carries
+`0x8_09A08E00`; the shipped window table has no `0x4_...` segment, so the stock map still
+returns -1. Under a **constructed** input (map-A payload at file `0x70364` replaced by
+the map-B value, `DmmCfg.bin` preloaded at `0x09A08E00`, and plain scaffold windows at
+`0xF1040000`/`0xF483-0xF4850000`/`0xF4930000`), run `cp-run-042/043` consumes the whole
+`0xABC4`-byte `DmmCfg` stream, installs `[0x019D8070]=0x025B6A68`, and has no UNMAPPED
+line; core 0 moves through `0x005E94F8/0x00602360/0x00602F68` instead of the exception
+monitor. Controls with the stock map or without the payload leave the registry 0. The
+stock loader selection and the ADC/stream-link device boundary are [F14](map/qemu-a6700.md).
+
+[E9219](evidence/9219-a6700-cp-device-decode-and-backup-placement.md) decodes the pages
+reached after that success: `0xF1040000` is `pbl_adc` channel 0 (not a DSP UART),
+`0xF483-0xF4850000` are one 3-instance, 8-channel stream-link block and `0xF4930000` its
+write-only control page. The `boot_init_dsp_drv_uart : BACKUP READ ERROR` is a BK4
+group-`0x76` lookup whose `used_len` is 0 in the captured backup, independent of the
+E9218 patch. The volume's own placement table declares `\DmmCfg.bin` at `0x09A08E00`
+(file `0x14D3F8`), matching map B; map A's `0x4_110C4000` is inconsistent with that
+table, the AArch64 loaders never touch `Backup.bin`, and cpapp installs both maps
+unconditionally. Block 0 is a live write cycle but inconsistent with the manifest; block
+1 is the self-consistent generation (group `0x76` populated, `0xFA0191`/`0xFA0183` match
+the manifest). The stock failure is therefore a volume-generation mismatch, not a skipped
+loader step. Runs `cp-run-047/048` reproduce E9218 with the corrected `cp-adc0` region
+name; the volume parser/tests are in `tools/research/cp_volume.py`.
+
+## ILCE-6700 CP loader-exec reaches cpapp (2026-11-30 / E9222)
+
+[E9222](evidence/9222-a6700-cp-loader-exec-pcie-and-eret.md) adds the opt-in
+`cp-loader-exec` mode: `loader_spi.bin` starts at `0xFE049000` in AArch64 EL3 with one
+core and the declared record-table/BKSB fixtures. With the two plain PCIe controller
+pages `0xF6400000`/`0xF6500000` and the opt-in `STBY/JUMP` handshake cell at
+`0x00107F00`, the loader logs `LDR:PCIe matched`, `LD3:CM:wait com fin done` and
+`LDR:ldr_jump_to_kernel addr=0x108000`; the mailbox becomes `0xFE0494F8`, QEMU records
+`Exception return from AArch64 EL3 to AArch32 EL1 PC 0x108000`, and cpapp runs at
+`PC 0x00607978`. The handshake constant is `0x504D554A` (`JUMP`), not `0x554A504D`;
+the control without the cell stays at `LDR:PCIe unmatched`. cpapp is **entered, not
+progressed**: its klog/boottime stay zero and it parks in the `wfe`/lock path at
+`0x00607978`. The PCIe pages and handshake are declared `[A]`; one core only; secure
+AArch32 EL1 and the GIC security split are unmodelled. The E9221 constructed path and
+its `pbl_adc` entry-0x94 stop remain a separate frontier.
+
+[E9223](evidence/9223-a6700-cp-loader-multicore-step-barrier.md) extends the loader-exec
+mode to all four cores: the loader's own mailbox release parks cores 1..3 in
+`0xFE0494C0` and releases them to `0x108000`. cpapp's four-core step barrier at
+`0x607930` is satisfied (`steps 5,5,5,5`, stage `0x0D`, all mutexes `0xFF`, no
+UNMAPPED), and with the constructed map-B Backup/DmmCfg input the run reaches
+`[0x019D8070]=0x025B6A68`, `[0x019D8074]=0x09A08E00`/`0xABC4`, runs all 14 UIN init
+routines and `USER_TSK_INIT2`'s `tsk_init` calls `0x0010..0x0094`. The stock-Backup
+control leaves the registry/cfg zero. The frontier is now the same `pbl_adc`
+entry-0x94 wait (`0xBD8FB8`/`0x571AEC`), and the AP-CP link is still unconnected.
+
+## ILCE-6700 CP technical reports as numbered evidence (E9230-E9244)
+
+The 15 CP technical reports are now numbered evidence records E9230-E9244 under
+[docs/evidence/](evidence/) (loader stage, resource/unit-config, backup generation,
+stream-link/ADC/PL330/AIF, wait map, DMAC, AP link, protocol and harness, loader exec).
+[E9244](evidence/9244-a6700-cp-loader-exec.md) is the loader-exec contract and the current
+latest record; the navigation index remains
+[docs/a6700-cp/README.md](a6700-cp/README.md). The numbered run receipts E9218-E9229 stay
+separate; this move does not change any claim or test result.
+
+## ILCE-6700 CP pbl_adc wait and PL330 frontier (2026-11-30 / E9224)
+
+[E9224](evidence/9224-a6700-cp-adc-wait.md) resolves the entry-0x94 plateau: the
+`pbl_adc_open(0)` retry loop issues a 1-unit OSAL relative delay to queue `0x00910041`
+and blocks in the CP's own PBL-timer service; the compare-match interrupt was never
+delivered. The opt-in `cp-timer-irq=on` supplies the image's INTIDs 413..416, the loop
+takes its 999-unit timeout at `0x571C4C`, `0x0094` returns `-6`, and the boottime ring
+records `0x0095`, `0x0096` and `tsk_init end`; the default-off control stays at
+`0x0094`. The new first UNMAPPED is `0xF1056000` (PL330/DMA330) at PC `0x00BD9C8A`,
+inside the `0x0096` handler `0x572E18` (`0xF1056000 + ch<<12`). The failed INTID-445
+attempt stays as a superseded boundary.
+
+## ILCE-6700 AP-side cp-link loopback (2026-11-30 / E9225)
+
+[E9225](evidence/9225-a6700-cp-link-ap-loopback.md) implements the AP side of the typed
+link: `cp-link=<chardev>` in `sony-a6700`, an `A6700LinkOps` backend with the local
+`cp-peer` and a chardev endpoint, atomic three-part bank-A `WRITE`, `READ_REQ/RESP`,
+`BELL` and fail-closed inbound validation. Run `run-cp-link-5` sends 27 publishes
+(slots 0..26); the first is the 112-byte frame (slot/tail/flag) with descriptor
+`PA 0x4081FF8C0, len 0x60, dst 0x92A208FC, status 1`; the peer acks, the AP applies the
+LOW ack and the BELL raises P17.4/INTID 92. `bad_writes=0`, no DMA failure, `cp-peer`
+control identical; an out-of-range write returns `ERROR 1` and writes nothing. The
+builder reports 3468 tests OK. `READ_REQ/RESP` and the CP-side endpoint remain open.
+
+## ILCE-6700 CP AIF/AIC port frontier (2026-11-30 / E9228)
+
+[E9228](evidence/9228-a6700-cp-f3411008-family.md) identifies the first post-`tsk_init`
+stop `0xF3411008` as AIF/AIC port 16's `+0x8` field register (setter `0x00B4486E`, RMW,
+no status/DMA) on cpu 2, reached from `FUN_00760B70` → `0x00760C98` → `FUN_0076F654` →
+the port table `0x00D345D8`. The opt-in `cp-aif-window=on` maps exactly `0xF3411000` as
+plain storage; after the pass `+0x8 = 0x00111100` (ports 16/30/32/6), the boottime ring is
+byte-identical to E9227 (87 records through `tsk_init end`), and the fail-closed stop
+moves to `0xF3511008` at the same PC. `0xF3480000` is a separate 64 KiB line/timing-like
+group; `docs/evidence/9237-a6700-cp-display-audio.md` lists the AIF/AIC port network and that group.
+The default no-timer path is not reproducible on this host (cp-run-122 enters the
+exception monitor between `0x0030` and `0x0094` with no UNMAPPED); all timer-IRQ runs are
+stable.
+
+## ILCE-6700 co-sim link harness and bank-B pull (2026-11-30 / E9229)
+
+[E9229](evidence/9229-a6700-link-harness-and-read-request.md) adds the deterministic
+co-sim harness (`tools/research/a6700_link_harness.py`) for the AP machine and its
+`cp-link` chardev. `run-ap-fake-1` and `run-ap-protocol-1` drive the C endpoint with the
+reference `a6700_link.Peer`: 27 frames are sequence-validated, the first publish is
+byte-identical to the golden 112-byte `WRITE`, the ack is applied and `BELL` raises
+P17.4. The bank-B path completes end-to-end (`READ_REQ` id 1 space 2 PA `0x600000000`
+len 8 → `READ_RESP` id 1 status 0 → AP DRAM `0x4081fd140` len 8; bank B done bit 0;
+`reads_served 1`), closing E9225 §8.1/§8.2. The `cp-stub=off` control fails closed,
+kills its peer and removes the socket. The CP-side endpoint is still absent, so
+`--side cp|both` exits 2; visible UI therefore remains open.
 
 ## av-cam.bin Phase 0 index and research map (2026-11-28 / E0759)
 

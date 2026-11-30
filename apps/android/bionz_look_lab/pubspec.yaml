@@ -9,6 +9,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # Same range as flutter_localizations, which pins the version.
+  intl: ^0.20.3
 
 dev_dependencies:
   flutter_test:
@@ -17,3 +21,22 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # App strings live in lib/l10n/app_<lang>.arb (see l10n.yaml).
+  generate: true
+  # Optional local-only preview images (camera photo, film reference photos).
+  # Only README files are committed; see assets/local/README.md.
+  assets:
+    - assets/local/
+    - assets/local/looks/
+  shaders:
+    - shaders/spektrafilm_raw.frag
+  # Plus Jakarta Sans and JetBrains Mono (both SIL OFL 1.1, licences in
+  # assets/fonts/), bundled so text renders the same with no internet while
+  # the phone is on the camera's Wi-Fi.
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-VariableFont_wght.ttf
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-VariableFont_wght.ttf
