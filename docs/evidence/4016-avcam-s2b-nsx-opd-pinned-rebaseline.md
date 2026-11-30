@@ -115,7 +115,7 @@ use the `0xf3021c00`/`0xf3021d00`/`0xf3021e00` descriptor windows and `0xf302170
 | group | functions | local instructions | both-outcome branches | stubs |
 | --- | ---: | ---: | ---: | --- |
 | calc/LC/FC/CC-EC/RCRAW | 7 | 829/914 (90.7%) | not complete | logger and 9 hardware helpers |
-| PBL/AIF/FRM | 7 | 711/908 (78.3%) | 55/78 | logger, `0x63ce452e/4508`, `0x63d5f9f2`, `0x639bfee8/000c` |
+| PBL/AIF/FRM | 7 | 711/908 (78.3%) | 68/108 | logger, `0x63ce452e/4508`, `0x63d5f9f2`, `0x639bfee8/000c` |
 
 Key gaps: `0x63777454` reaches only 24/113 instructions and faults at `0x63c116be` with the
 current seed; `0x6378735c` reaches 81/180 with 1/25 branch outcomes and never exercises its
