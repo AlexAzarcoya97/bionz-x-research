@@ -3154,6 +3154,7 @@
         "C4009",
         "C7934",
         "C6010",
+        "C4012",
         "C4010",
         "C6011",
         "C7935"
@@ -23022,6 +23023,24 @@
         "status": "verified-offline"
       }
     ],
+    "E2845": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4012",
+        "file": "2845-avcam-1c-static-object-accessors.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2850": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4012",
+        "file": "2850-avcam-1c-paired-static-accessors.md",
+        "status": "verified-offline"
+      }
+    ],
     "E3000": [
       {
         "area": "qemu-a6400",
@@ -23249,6 +23268,13 @@
         "id": "C4008",
         "file": "4002-avcam-s1c-dmac-fill-mmio-and-leaf-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4012",
+        "file": "4002-avcam-s1c-dmac-fill-mmio-and-leaf-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E4003": [
@@ -23359,6 +23385,13 @@
         "id": "C4008",
         "file": "4008-avcam-s1c-dmm-linked-tags-and-function-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4012",
+        "file": "4008-avcam-s1c-dmm-linked-tags-and-function-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E4009": [
@@ -23376,6 +23409,15 @@
         "kind": "claim",
         "id": "C4010",
         "file": "4010-avcam-s2a-brc-clipping-pmv-and-20of20-functions.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E4012": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4012",
+        "file": "4012-avcam-s1c-zero-unmapped-and-160-spec-ready.md",
         "status": "verified-offline"
       }
     ],
@@ -24367,6 +24409,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7934",
+        "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C4012",
         "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
         "status": "verified-offline"
       },
@@ -30533,6 +30582,9 @@
       "qemu-a6400"
     ],
     "4010-avcam-s2a-brc-clipping-pmv-and-20of20-functions.md": [
+      "qemu-a6400"
+    ],
+    "4012-avcam-s1c-zero-unmapped-and-160-spec-ready.md": [
       "qemu-a6400"
     ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [

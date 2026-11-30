@@ -360,6 +360,7 @@ records = [
   "E4006",
   "E4007",
   "E4008",
+  "E4012",
   "E4009",
   "E4010",
   "E1939",
@@ -5896,6 +5897,13 @@ status = "verified-offline"
 text = "7-binary linked Unicorn 2.1.4 execution (+ utimer.ko 10bf86d6 on OSAL sync queue 0x00910042, dmm.ko c5cb6257 dmm_direct_call slot +704, cross-linked backup.ko Backup_write_async 0x001528a4, and kemco.txt memrsv=704M@0x14000000:uc -> VA 0x74080000) promotes Shard 2F tag BT (all 6/6 functions 0x6376ab44..0x6376bb20 incl. 12 sb_mode x scale_mode branches of 0x6376af98 and ROI scaler 0x63cd3424 -> 20/20 = 100% of code-referenced S2F tags SPEC_READY) and all 5 remaining non-dumper Shard 2F functions (0x6374f870, 0x639c67e4, 0x639c71f4, 0x639c72b0, 0x63a1fb54 -> 87/94 SPEC_READY, leaving only the 7 legacy console MMIO dumpers where vmlinux arch_phys_to_noncache returns NULL as DECOMPILED) with zero synthesized callee returns."
 evidence = ["E6010", "E6008", "E6006", "E1843"]
 
+
+[[claim]]
+id = "C4012"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "LinkedHarnessV4, cold/warm static-guard replays across all 12/12 E2845 single-object accessors and all 19/19 E2850 + 4 E4008 paired two-object accessors (0x63667678, 0x6367b864, 0x6367b8f0, 0x63683268, 0x636832f4, 0x639cad1c, 0x639cada8), noncache MMIO 0x70000000 replays of all 4/4 LOCATED pbl_dmac 16-channel dumpers (0x63a5a218, 0x63a5a2ac, 0x63a5a38c, 0x63a5a46c), 6-binary DMM-linked replays (incl. entry point 0x63be0f34), and complete Thumb-2 CFG/frame/field/callee decodes eliminate all remaining Shard 1C UNMAPPED (121 -> 0) and LOCATED (4 -> 0) functions (0 + 0 + 176 + 160 == 336), promoting 57 functions to SPEC_READY (103 -> 160, stub_hits == []) and 105 functions to DECOMPILED (108 -> 176)."
+evidence = ["E4012", "E4008", "E4002", "E2845", "E2850", "E7034"]
 
 [[claim]]
 id = "C4010"
