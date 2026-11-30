@@ -866,6 +866,7 @@ records = [
   "E0802",
   "E4020",
   "E4021",
+  "E2762",
 ]
 
 [[entity]]
@@ -6401,3 +6402,14 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay batch 4 with 4-KiB COW dirty-page rollback (tests/test_avcam_s9r_7bin_tags_batch4.py: av-cam.bin 90d515cf + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko + ScalarInfra/SSM/AudioIp/AedDrv/DfeMgr real firmware initializers 0x63a81cb4/0x63a7d558/0x639e8480/0x6376a67c/0x6378d490, liro.ko Cortex-A9 outer_cache/dma_ops configuration, unmodified .data code-pointer tables 0x644e33c8, 0x644e6370, 0x644f8748, 0x644fb4a0, AAPCS r4..r11 preserved, stub_hits == []) promotes 6 disjoint Shard 9R tags (67 indexed strings across 38 unique consumer functions: DFE, Debug, EDTSA, NotifyStillInfo, SMOD, Warning) from DECOMPILED to SPEC_READY (S9R tags 585 -> 591 SPEC_READY, 21 -> 15 DECOMPILED, overall maturity 95.27840647% -> 95.32653481%)."
 evidence = ["E7048", "E7046", "E7045", "E5012"]
+[[entity]]
+id = "qemu.sd-media"
+kind = "tool"
+name = "Test SD card generator (create_sdhc_fat32_image)"
+aliases = ["create_sdhc_fat32_image", "qemu_media"]
+related = ["qemu.board"]
+summary = "Host builder of sparse 4 GiB MBR + FAT32 SDHC images with given files, used for the emulator's SD slot tests and media flows."
+id = "C2762"
+entities = ["qemu.sd-media"]
+text = "create_sdhc_fat32_image gave each directory one cluster, so with 32 KiB clusters a folder kept only its first 1,022 files (1,023 entries in the root) and later entries were silently unreachable (1,100 files: mdir lists 1,022, fsck.fat reclaims 78 clusters). Directories are now cluster chains linked in the FAT: the same card lists 1,100 files and fsck.fat exits 0; cards whose folders fit in one cluster are byte-identical to before; a folder over the FAT32 limit of 65,536 entries is refused."
+evidence = ["E2762"]
