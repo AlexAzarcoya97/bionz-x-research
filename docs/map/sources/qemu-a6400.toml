@@ -849,6 +849,7 @@ records = [
   "E6021",
   "E6022",
   "E6023",
+  "E6024",
   "E0804",
   "E0802",
   "E4020",
@@ -6276,6 +6277,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "S4HarnessV14 unblocks 149 split pre-prologue pointer-table and shrinkwrap-bl entry rows across their true [ent_va, nxt_va + nxt_sz) body extents and combines 6-deep live greedy concolic frontier edge-flipping, 128-arm TBB/TBH switch CFG decoding, vtable signature deduplication, and signed/IEEE-754 boundary seeding to upgrade 203 cold-verified DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-9.jsonl (decompiled: 15,211 -> 15,008, spec_ready: 39,978 -> 40,181, 5,997 SPEC_READY instructions, 397 conditional branches, stub_hits == [])."
 evidence = ["E6023", "E6022", "E7031", "E7042"]
+
+[[claim]]
+id = "C6024"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "S4HarnessV15 combines uncapped 96-seed 6-deep greedy concolic chaining, C++ std::vector (begin, begin+stride, begin+0x100) / circular std::list / 1-node std::_Rb_tree container layouts, reverse-gradient field ordering, and 2-register simultaneous pairs to upgrade 40 cold-verified deep-branch DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-10.jsonl (decompiled: 15,008 -> 14,968, spec_ready: 40,181 -> 40,221, 3,769 SPEC_READY instructions, 276 conditional branches up to 20 branches at 0x63bb5d00 and 19 branches at 0x63b7f400, stub_hits == [])."
+evidence = ["E6024", "E6023", "E6019"]
 
 [[claim]]
 id = "C7945"
