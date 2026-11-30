@@ -52,7 +52,8 @@ class FakeDebugger:
             raise AssertionError(f"unexpected op {op}")
         command = payload.decode()
         self.exec_log.append(command)
-        return {"status": 0, "flags": 0, "payload": self.execs.get(command, "").encode(), "arg0": 0, "arg1": 0}
+        flags = 1 if command in getattr(self, "truncated_execs", ()) else 0   # daemon TRUNCATED bit
+        return {"status": 0, "flags": flags, "payload": self.execs.get(command, "").encode(), "arg0": 0, "arg1": 0}
 
     def dmesg(self):
         if self.v1:
@@ -454,6 +455,47 @@ class PmcaOptionTest(unittest.TestCase):
             self.assertEqual(wd.main(["collect", "--out", str(Path(tmp) / "d")], connect=fake), 0)
         self.assertEqual(sys.path, before)
         finder.assert_not_called()
+
+
+class ExecTruncationTest(unittest.TestCase):
+    """The camera daemon keeps the first 4064 bytes of a command's output and drops the
+    rest, so a long `dmesg | grep` loses its newest lines: the ones about the failure."""
+
+    def _collect(self, v1):
+        fake = good_debugger(v1=v1)
+        fake.truncated_execs = {wd.DMESG_GREP}
+        with tempfile.TemporaryDirectory() as tmp:
+            return wd.collect(fake, tmp)
+
+    def test_step_says_which_end_is_missing(self):
+        steps, _summary = self._collect(v1=False)
+        step = {s["name"]: s for s in steps}["dmesg-grep.txt"]
+        self.assertEqual(step["status"], "truncated")
+        self.assertIn("newest lines are missing", step["detail"])
+
+    def test_summary_points_to_the_full_log_on_a_v2_debugger(self):
+        _steps, summary = self._collect(v1=False)
+        line = [l for l in summary.splitlines() if l.strip().startswith("dmesg grep lines")][0]
+        self.assertIn("newest lines are missing", line)
+        self.assertIn("dmesg-op.txt", line)
+
+    def test_summary_does_not_point_to_a_file_a_v1_debugger_cannot_give(self):
+        _steps, summary = self._collect(v1=True)
+        line = [l for l in summary.splitlines() if l.strip().startswith("dmesg grep lines")][0]
+        self.assertIn("newest lines are missing", line)
+        self.assertNotIn("dmesg-op.txt", line)
+
+    def test_a_truncated_file_read_keeps_its_own_wording(self):
+        class Capped(FakeDebugger):
+            def read_all(self, path, limit=0):
+                data, _ = super().read_all(path, limit)
+                return data, path == "/proc/klog"
+        fake = Capped(files={"/proc/klog": KLOG})
+        with tempfile.TemporaryDirectory() as tmp:
+            steps, _summary = wd.collect(fake, tmp)
+        step = {s["name"]: s for s in steps}["klog.txt"]
+        self.assertEqual(step["status"], "truncated")
+        self.assertNotIn("newest", step["detail"])
 
 
 if __name__ == "__main__":

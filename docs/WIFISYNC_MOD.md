@@ -223,7 +223,9 @@ The output directory gets one file per artifact (`wifisync.log`, `ap.log`,
 `dmesg-op.txt`) and a `summary.txt`: `/proc/klog` split on
 `WARMBOOT`, `request_cmd52` counts, WiFiSync events, `Entering exception
 monitor` / Oops / panic / `page allocation failure` flags and `/tmp_bt` usage.
-A missing file is reported and skipped. A v1 debugger answers error -38 to the
+A missing file is reported and skipped. A command's output is cut after its
+first 4 KiB by the camera's debugger, so a long `dmesg-grep.txt` lacks its
+newest lines; the summary says so, and `dmesg-op.txt` holds the whole log. A v1 debugger answers error -38 to the
 dmesg and ring operations; that is reported and the rest is still collected.
 
 `--with-ring` also saves the debugger's raw klog ring as `klog-ring.bin`. It is

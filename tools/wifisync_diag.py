@@ -78,6 +78,7 @@ def ensure_pmca(root=ROOT, explicit=None):
 ERR_UNSUPPORTED = -38  # ENOSYS: protocol v1 debugger has no dmesg / ring ops
 KLOG_LIMIT = 256 * 1024  # the kept ring is 128 KiB; leave headroom
 
+EXEC_CUT = "the camera returns only the first 4 KiB of a command's output: the newest lines are missing"
 DMESG_GREP = "dmesg | grep -i -E 'dhd|wlan|sdio|cmd52|suspend|resume|PM:|wake'"
 # The only commands exec_readonly() will send. Exact match, no shell expansion.
 EXEC_ALLOWLIST = (
@@ -208,7 +209,8 @@ def _step(name, how, fetch, out):
     entry["bytes"] = len(data)
     if truncated:
         entry["status"] = "truncated"
-        entry["detail"] = "output hit the size cap"
+        # An exec reply is one frame: the daemon keeps the first 4064 bytes and drops the rest.
+        entry["detail"] = (EXEC_CUT if how.startswith("exec ") else "output hit the size cap")
     (out / name).write_bytes(data)
     return entry
 
@@ -326,7 +328,12 @@ def build_summary(steps):
     else:
         out.append("  /tmp_bt: usage not available")
     grep = text_of("dmesg-grep.txt")
-    out.append(f"  dmesg grep lines: {len(grep.splitlines())}" if grep else "  dmesg grep lines: not available")
+    grep_line = f"  dmesg grep lines: {len(grep.splitlines())}" if grep else "  dmesg grep lines: not available"
+    if by_name.get("dmesg-grep.txt", {}).get("status") == "truncated":
+        full = by_name.get("dmesg-op.txt", {}).get("status") in ("ok", "truncated")
+        grep_line += " (first 4 KiB only, the newest lines are missing"
+        grep_line += "; dmesg-op.txt has the whole log)" if full else ")"
+    out.append(grep_line)
     unsupported = [s["name"] for s in steps if s["status"] == "unsupported"]
     if unsupported:
         out += ["", "Not supported by this debugger (error -38, likely protocol v1): " + ", ".join(unsupported)]
