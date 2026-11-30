@@ -14,10 +14,12 @@ import org.json.JSONObject
 
 /**
  * A WiFiSync camera with a catalog, on a loopback port, for the real
- * CameraHttpClient: GET /status ("catalog":1), /catalog?after=&limit=,
- * /cpreview/<folder>/<name>, /cfile/<folder>/<name> (Range, X-File-Size,
- * X-CRC32, X-File-Name, X-File-Folder). One connection at a time, like the
- * camera. Every request line is kept in [requests].
+ * CameraHttpClient, answering as mods/wifisync does (feat/wifisync-catalog):
+ * GET /status ("catalog":1), /catalog?after=&limit= (pages that may be cut
+ * after a folder, 503 "busy"), /cpreview/<folder>/<name>, /cfile/<folder>/
+ * <name> (Range, X-File-Size, X-CRC32 "pending" until a stream read the
+ * whole file, X-File-Name), /cinfo/<folder>/<name>[?crc=1]. One connection
+ * at a time, like the camera. Every request line is kept in [requests].
  */
 class FakeCatalogCamera(
     /** "folder/name" -> the file's bytes, in card order. */
@@ -40,6 +42,23 @@ class FakeCatalogCamera(
 
     /** /cfile of these keys answers this HTTP code. */
     val refuse = HashMap<String, Int>()
+
+    /** CRC-32 the camera keeps: a /cfile stream that reached the end of the file. */
+    val crcKnown = HashSet<String>()
+
+    /** The next /cfile of these keys sends this byte changed at this offset (a bad copy). */
+    val corruptAt = HashMap<String, Int>()
+
+    /** The camera keeps a file's CRC after a whole stream (false: /cinfo must ask ?crc=1). */
+    @Volatile
+    var keepCrc = true
+
+    /** The next /catalog requests answer 503 "busy" this many times. */
+    @Volatile
+    var busy = 0
+
+    /** A page that reaches this folder is cut after the folder before it: next is that bare folder. */
+    var cutBefore: String? = null
 
     @Volatile
     var queueHead = 0
@@ -83,7 +102,12 @@ class FakeCatalogCamera(
             .associate { it.substringBefore('=') to it.substringAfter('=') }
         when {
             path == "/status" -> json(out, status())
-            path == "/catalog" && catalog -> json(out, page(query["after"], query["limit"]?.toIntOrNull() ?: 100))
+            path == "/catalog" && catalog && busy > 0 -> {
+                busy--
+                error(out, 503, "busy")
+            }
+            path == "/catalog" && catalog -> json(out, page(query["after"].orEmpty(), query["limit"]?.toIntOrNull() ?: 100))
+            path.startsWith("/cinfo/") && catalog -> cinfo(out, path.removePrefix("/cinfo/"), query["crc"] == "1")
             path.startsWith("/cpreview/") && catalog -> {
                 val key = path.removePrefix("/cpreview/")
                 val jpeg = previews[key]
@@ -105,28 +129,69 @@ class FakeCatalogCamera(
         if (catalog) put("catalog", 1)
     }
 
-    private fun page(after: String?, limit: Int): JSONObject {
+    /** The camera's page: everything strictly after [after] (a key, or a bare folder). */
+    private fun page(after: String, limit: Int): JSONObject {
         val keys = files.keys.toList()
-        val start = if (after == null) 0 else keys.indexOf(after) + 1
-        val slice = keys.drop(start).take(minOf(limit, pageLimit))
+        val rest = keys.filter {
+            when {
+                after.isEmpty() -> true
+                after.contains('/') -> it > after
+                else -> it.substringBefore('/') > after
+            }
+        }
+        var slice = rest.take(minOf(limit, pageLimit))
+        var next: String? = slice.lastOrNull()
+        val cut = cutBefore
+        val wasCut = cut != null && slice.any { it.startsWith("$cut/") }
+        if (wasCut) {
+            // The time limit ran out at this folder: the page ends with the
+            // folder before it, or, empty, says that bare folder.
+            cutBefore = null
+            slice = slice.filter { it.substringBefore('/') < cut!! }
+            next = slice.lastOrNull() ?: keys.map { it.substringBefore('/') }.last { it < cut!! }
+        }
         val arr = JSONArray()
-        for (k in slice) {
+        for ((i, k) in slice.withIndex()) {
             arr.put(
                 JSONObject().apply {
                     put("folder", k.substringBefore('/'))
                     put("name", k.substringAfter('/'))
                     put("ext", k.substringAfterLast('.'))
                     put("size", files.getValue(k).size)
-                    put("date", 1_700_000_000L + keys.indexOf(k))
+                    // Camera clock time, no zone; one file without a date.
+                    put("date", if (k.endsWith("00004.ARW")) JSONObject.NULL else "2026-11-02T12:01:%02d".format(i * 2))
                     put("protected", k in protectedKeys)
                 }
             )
         }
-        val more = start + slice.size < keys.size
+        val done = !wasCut && rest.size == slice.size
         return JSONObject().apply {
+            put("after", after.uppercase())
+            put("limit", limit)
             put("files", arr)
-            put("next", if (more) slice.last() else JSONObject.NULL)
+            put("count", slice.size)
+            put("next", next ?: after)
+            put("done", done)
+            put("seen", keys.size)
+            put("ms", 3)
         }
+    }
+
+    private fun crcOf(data: ByteArray) = "%08x".format(CRC32().apply { update(data) }.value)
+
+    private fun cinfo(out: OutputStream, key: String, compute: Boolean) {
+        val data = files[key] ?: return error(out, 404, "not_found")
+        if (compute) crcKnown.add(key)
+        json(
+            out,
+            JSONObject().apply {
+                put("folder", key.substringBefore('/'))
+                put("name", key.substringAfter('/'))
+                put("ext", key.substringAfterLast('.'))
+                put("size", data.size)
+                put("crc32", if (key in crcKnown) crcOf(data) else JSONObject.NULL)
+            }
+        )
     }
 
     private fun cfile(out: OutputStream, key: String, range: Long?) {
@@ -135,12 +200,11 @@ class FakeCatalogCamera(
         val data = files[key] ?: return error(out, 404, "not_found")
         val from = range ?: 0L
         val body = data.copyOfRange(from.toInt(), data.size)
-        val crc = CRC32().apply { update(data) }.value
+        corruptAt.remove(key)?.let { at -> body[at - from.toInt()] = (body[at - from.toInt()] + 1).toByte() }
         val headers = mapOf(
             "X-File-Size" to data.size.toString(),
-            "X-CRC32" to "%08x".format(crc),
-            "X-File-Name" to key.substringAfter('/'),
-            "X-File-Folder" to key.substringBefore('/')
+            "X-CRC32" to if (key in crcKnown) crcOf(data) else "pending",
+            "X-File-Name" to key.substringAfter('/')
         )
         val drop = dropAfter.remove(key)
         if (drop != null) {
@@ -150,6 +214,8 @@ class FakeCatalogCamera(
             return
         }
         bytes(out, if (range != null) 206 else 200, body, headers)
+        // A stream that reached the end of the file: the camera keeps its CRC.
+        if (keepCrc) crcKnown.add(key)
     }
 
     private fun json(out: OutputStream, j: JSONObject) =

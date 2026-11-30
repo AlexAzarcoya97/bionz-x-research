@@ -3,6 +3,8 @@ package com.bionz.looklab
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
+import java.time.LocalDateTime
+import java.time.ZoneOffset
 import java.util.zip.CRC32
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -15,12 +17,20 @@ import org.junit.Test
 /** The camera's catalog routes through the real CameraHttpClient, against FakeCatalogCamera. */
 class CatalogClientTest {
 
-    private fun card(n: Int, size: Int = 3000): LinkedHashMap<String, ByteArray> {
+    private fun card(n: Int, size: Int = 3000, folder: String = "100MSDCF"): LinkedHashMap<String, ByteArray> {
         val out = LinkedHashMap<String, ByteArray>()
         for (i in 1..n) {
-            out["100MSDCF/DSC%05d.ARW".format(i)] = ByteArray(size) { (it * 7 + i).toByte() }
+            out["$folder/DSC%05d.ARW".format(i)] = ByteArray(size) { (it * 7 + i).toByte() }
         }
         return out
+    }
+
+    private fun entry(name: String = "DSC00001.ARW", size: Long, folder: String = "100MSDCF") =
+        ManifestEntry(0, name, "ARW", size, 0L, "", folder)
+
+    private fun read(cam: FakeCatalogCamera, scan: CatalogScan, between: () -> Boolean = { true }): Boolean {
+        val client = cam.client()
+        return readCatalogPages({ client.fetchCatalogPage(it) }, scan, {}, between)
     }
 
     @Test
@@ -38,19 +48,76 @@ class CatalogClientTest {
         FakeCatalogCamera(card(8), pageLimit = 3).use { cam ->
             cam.protectedKeys.add("100MSDCF/DSC00002.ARW")
             val all = ArrayList<CardEntry>()
-            cam.client().fetchCatalogAll({ all.addAll(it) })
+            val client = cam.client()
+            val scan = CatalogScan("a6400test")
+            assertTrue(readCatalogPages({ client.fetchCatalogPage(it) }, scan, { all.addAll(it) }, { true }))
 
             assertEquals((1..8).map { "100MSDCF/DSC%05d.ARW".format(it) }, all.map { it.key })
+            assertEquals(8, scan.listed.size)
             assertEquals(3000L, all[0].sizeBytes)
             assertEquals("ARW", all[0].ext)
-            assertEquals(1_700_000_000L, all[0].date)
+            // The camera's clock time, counted as UTC: its day stays the camera's.
+            assertEquals(LocalDateTime.of(2026, 11, 2, 12, 1, 0).toEpochSecond(ZoneOffset.UTC), all[0].date)
+            assertEquals("no date from the camera", 0L, all[3].date)
             assertEquals(true, all[1].protected)
             assertEquals(false, all[0].protected)
-            // Three pages of three at most: the last page says there is no next one.
             val pages = cam.requests.filter { it.startsWith("GET /catalog") }
             assertEquals(3, pages.size)
             assertEquals("GET /catalog?limit=200", pages[0])
             assertEquals("GET /catalog?limit=200&after=100MSDCF/DSC00003.ARW", pages[1])
+        }
+    }
+
+    @Test
+    fun aPageCutOnTheCameraTimeLimitMovesTheCursorByAWholeFolder() {
+        val files = card(3, folder = "100MSDCF").apply { putAll(card(2, folder = "101MSDCF")) }
+        FakeCatalogCamera(files, pageLimit = 3).use { cam ->
+            cam.cutBefore = "101MSDCF"
+            val scan = CatalogScan("a6400test")
+            assertTrue(read(cam, scan))
+
+            val pages = cam.requests.filter { it.startsWith("GET /catalog") }
+            assertEquals(
+                listOf(
+                    "GET /catalog?limit=200",
+                    "GET /catalog?limit=200&after=100MSDCF/DSC00003.ARW",
+                    // The empty cut page said the bare folder: after everything in it.
+                    "GET /catalog?limit=200&after=100MSDCF"
+                ),
+                pages
+            )
+            assertEquals(5, scan.listed.size)
+        }
+    }
+
+    @Test
+    fun aBusyCameraIsAskedAgainFromWhereTheReadStopped() {
+        FakeCatalogCamera(card(8), pageLimit = 3).use { cam ->
+            val scan = CatalogScan("a6400test")
+            try {
+                read(cam, scan) { cam.busy = 1; true }
+                fail("503 busy reaches the sync loop, which waits")
+            } catch (e: CameraHttpException) {
+                assertEquals(503, e.httpCode)
+            }
+            assertEquals("100MSDCF/DSC00003.ARW", scan.cursor)
+
+            cam.requests.clear()
+            assertTrue(read(cam, scan))
+            assertEquals("GET /catalog?limit=200&after=100MSDCF/DSC00003.ARW", cam.requests.first())
+            assertEquals(8, scan.listed.size)
+        }
+    }
+
+    @Test
+    fun theReadGivesWayToNewPhotosAndGoesOnLater() {
+        FakeCatalogCamera(card(8), pageLimit = 3).use { cam ->
+            val scan = CatalogScan("a6400test")
+            assertFalse(read(cam, scan) { false })
+            assertEquals(3, scan.listed.size)
+            assertTrue(read(cam, scan))
+            assertEquals(8, scan.listed.size)
+            assertEquals(3, cam.requests.count { it.startsWith("GET /catalog") })
         }
     }
 
@@ -67,18 +134,51 @@ class CatalogClientTest {
     }
 
     @Test
-    fun aCardFileComesWholeAndVerified() {
+    fun aCardFileWhoseCrcWasPendingIsCheckedThroughCinfo() {
         FakeCatalogCamera(card(1, size = 600_000)).use { cam ->
             val dir = Files.createTempDirectory("cfile").toFile()
             val part = File(dir, "DSC00001.ARW.part")
-            val entry = ManifestEntry(0, "DSC00001.ARW", "ARW", 600_000L, 0L, "", "100MSDCF")
-            val dl = cam.client().downloadCardFile(entry, part, { _, _ -> })!!
+            val dl = cam.client().downloadCardFile(entry(size = 600_000L), part, { _, _ -> })!!
 
             val bytes = cam.files.getValue("100MSDCF/DSC00001.ARW")
             assertArrayEquals(bytes, part.readBytes())
             assertEquals("%08x".format(CRC32().apply { update(bytes) }.value), dl.crc32Hex)
-            assertEquals(0L, dl.resumedFromBytes)
-            assertEquals("GET /cfile/100MSDCF/DSC00001.ARW", cam.requests.last())
+            assertTrue(dl.crcChecked)
+            assertEquals(
+                listOf("GET /cfile/100MSDCF/DSC00001.ARW", "GET /cinfo/100MSDCF/DSC00001.ARW"),
+                cam.requests
+            )
+
+            // The camera knows the CRC now: the next download checks it at once.
+            cam.requests.clear()
+            part.delete()
+            cam.client().downloadCardFile(entry(size = 600_000L), part, { _, _ -> })!!
+            assertEquals(listOf("GET /cfile/100MSDCF/DSC00001.ARW"), cam.requests)
+        }
+    }
+
+    @Test
+    fun withoutAKeptCrcTheCameraIsAskedToReadTheFile() {
+        FakeCatalogCamera(card(1, size = 10_000)).use { cam ->
+            cam.keepCrc = false
+            val part = File(Files.createTempDirectory("cfile").toFile(), "DSC00001.ARW.part")
+            assertTrue(cam.client().downloadCardFile(entry(size = 10_000L), part, { _, _ -> })!!.crcChecked)
+            assertEquals("GET /cinfo/100MSDCF/DSC00001.ARW?crc=1", cam.requests.last())
+        }
+    }
+
+    @Test
+    fun aBadCopyIsCaughtByTheCameraCrcAndNotKept() {
+        FakeCatalogCamera(card(1, size = 10_000)).use { cam ->
+            cam.corruptAt["100MSDCF/DSC00001.ARW"] = 4_000
+            val part = File(Files.createTempDirectory("cfile").toFile(), "DSC00001.ARW.part")
+            try {
+                cam.client().downloadCardFile(entry(size = 10_000L), part, { _, _ -> })
+                fail("the copy is not the camera's file")
+            } catch (e: CameraHttpException) {
+                assertTrue(e.message!!, e.message!!.startsWith("CRC-32 mismatch"))
+            }
+            assertFalse("downloaded again from its start", part.exists())
         }
     }
 
@@ -87,22 +187,21 @@ class CatalogClientTest {
         FakeCatalogCamera(card(1, size = 600_000)).use { cam ->
             val key = "100MSDCF/DSC00001.ARW"
             cam.dropAfter[key] = 250_000
-            val dir = Files.createTempDirectory("cfile").toFile()
-            val part = File(dir, "DSC00001.ARW.part")
-            val entry = ManifestEntry(0, "DSC00001.ARW", "ARW", 600_000L, 0L, "", "100MSDCF")
+            val part = File(Files.createTempDirectory("cfile").toFile(), "DSC00001.ARW.part")
             val client = cam.client()
             try {
-                client.downloadCardFile(entry, part, { _, _ -> })
+                client.downloadCardFile(entry(size = 600_000L), part, { _, _ -> })
                 fail("the link dropped")
             } catch (_: IOException) {
             }
             val kept = part.length()
             assertTrue("bytes kept: $kept", kept in 1..250_000)
 
-            val dl = client.downloadCardFile(entry, part, { _, _ -> })!!
+            val dl = client.downloadCardFile(entry(size = 600_000L), part, { _, _ -> })!!
             assertEquals(kept, dl.resumedFromBytes)
+            assertTrue(dl.crcChecked)
             assertArrayEquals(cam.files.getValue(key), part.readBytes())
-            assertTrue(cam.requests.last(), cam.requests.last().startsWith("GET /cfile/$key"))
+            assertTrue(cam.requests.any { it == "GET /cfile/$key" })
         }
     }
 
@@ -115,39 +214,54 @@ class CatalogClientTest {
             "100MSDCF/.." to "DSC00001.ARW",
             "" to "DSC00001.ARW",
             "100MSDCF" to "DSC00001.ARW/..",
-            "100MSDCF" to "A%2F.ARW"
+            "100MSDCF" to "A%2F.ARW",
+            "000MSDCF" to "DSC00001.ARW"
         )) {
-            try {
-                client.fetchCardPreview(folder, name)
-                fail("refused before any request: $folder/$name")
-            } catch (_: IllegalArgumentException) {
+            for (call in listOf<() -> Unit>(
+                { client.fetchCardPreview(folder, name) },
+                { client.fetchCardInfo(folder, name) }
+            )) {
+                try {
+                    call()
+                    fail("refused before any request: $folder/$name")
+                } catch (_: IllegalArgumentException) {
+                }
             }
         }
-        try {
-            client.fetchCatalogPage("../DSC00001.ARW")
-            fail("a catalog key is a card file")
-        } catch (_: IllegalArgumentException) {
+        for (after in listOf("../DSC00001.ARW", "100MSDCF/", "100MSDCF/../x", "/DCIM")) {
+            try {
+                client.fetchCatalogPage(after)
+                fail("a catalog cursor is a card key or a folder: $after")
+            } catch (_: IllegalArgumentException) {
+            }
         }
     }
 
     @Test
-    fun catalogPagesOfOtherShapesAreRead() {
-        // "entries" and "mtime", no "next" (the last file is the key), "done".
+    fun thePageOfTheCameraReportIsRead() {
         val page = CatalogFormat.page(
-            """{"entries":[{"folder":"101MSDCF","name":"DSC00009.JPG","size":5,"mtime":12}],"done":false}"""
+            """{"after":"","limit":100,"files":[{"folder":"100MSDCF","name":"DSC00001.JPG","ext":"JPG",""" +
+                """"size":3746,"date":"2026-11-02T12:01:02","protected":false},{"folder":"100MSDCF",""" +
+                """"name":"_DSC0002.ARW","ext":"ARW","size":200000,"date":null,"protected":null}],""" +
+                """"count":2,"next":"100MSDCF/_DSC0002.ARW","done":false,"seen":3006,"ms":45}"""
         )
-        assertEquals(listOf("101MSDCF/DSC00009.JPG"), page.entries.map { it.key })
-        assertEquals("JPG", page.entries[0].ext)
-        assertEquals(12L, page.entries[0].date)
-        assertNull("not said", page.entries[0].protected)
-        assertEquals("101MSDCF/DSC00009.JPG", page.next)
+        assertEquals(listOf("100MSDCF/DSC00001.JPG", "100MSDCF/_DSC0002.ARW"), page.entries.map { it.key })
+        assertEquals(3746L, page.entries[0].sizeBytes)
+        assertEquals(LocalDateTime.of(2026, 11, 2, 12, 1, 2).toEpochSecond(ZoneOffset.UTC), page.entries[0].date)
+        assertEquals(false, page.entries[0].protected)
+        assertEquals(0L, page.entries[1].date)
+        assertNull(page.entries[1].protected)
+        assertEquals("100MSDCF/_DSC0002.ARW", page.next)
+        assertFalse(page.done)
 
-        val last = CatalogFormat.page("""{"files":[{"folder":"101MSDCF","name":"DSC00010.JPG","size":5}],"done":true}""")
-        assertNull(last.next)
-        assertNull(CatalogFormat.page("""{"files":[]}""").next)
-
-        // A name that is not a DCF name is never kept (it could not be asked for safely).
-        val odd = CatalogFormat.page("""{"files":[{"folder":"100MSDCF","name":"../x","size":5}],"next":null}""")
+        // The last page; a bare folder as next; a name that is not a DCF name.
+        val last = CatalogFormat.page("""{"files":[],"count":0,"next":"101MSDCF","done":true}""")
+        assertTrue(last.done)
+        assertEquals("101MSDCF", last.next)
+        val odd = CatalogFormat.page(
+            """{"files":[{"folder":"100MSDCF","name":"../x","size":5}],"next":"","done":false}"""
+        )
         assertTrue(odd.entries.isEmpty())
+        assertNull(odd.next)
     }
 }

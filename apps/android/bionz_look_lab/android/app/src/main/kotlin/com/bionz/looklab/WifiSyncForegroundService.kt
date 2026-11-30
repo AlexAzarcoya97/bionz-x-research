@@ -135,6 +135,9 @@ class WifiSyncForegroundService : Service() {
     /** The camera says "catalog":1 but its catalog failed: the modes wait for the next session. Worker only. */
     private var catalogBroken = false
 
+    /** The catalog read in progress, kept across busy answers and new photos. Worker thread only. */
+    private var cardScan: CatalogScan? = null
+
     /** Counts of the catalog pass, kept across its passes in one run. Worker thread only. */
     private val cardSession = LiveSyncSession()
 
@@ -974,9 +977,6 @@ class WifiSyncForegroundService : Service() {
                 lastRetryLogged = ""
                 if (isCurrentRun(gen)) updateNotification("Connected (${cfg.ssid}) • ${stateSnapshotSynced()} synced")
 
-                // A camera with a catalog: the card is read once per camera
-                // session (the first read is the baseline of "new photos only").
-                if (status.catalog && !catalogBroken && !catalogRead) readCatalog(client, status.cameraId)
                 val catalogMode = status.catalog && !catalogBroken
                 updateState { catalog = if (catalogMode) 1 else 0 }
 
@@ -1014,7 +1014,13 @@ class WifiSyncForegroundService : Service() {
                 if (outcome == LiveSyncPass.Outcome.CAMERA_RESTARTED) continue
                 // Stopped: no long poll, the stop is waiting for this worker.
                 if (!isCurrentRun(gen)) break
-                if (catalogMode) {
+                if (catalogMode && !catalogRead && !readCatalog(client, status.cameraId, gen)) {
+                    if (!isCurrentRun(gen)) break
+                    // New photos came in during the read: the queue first, then
+                    // the read goes on from its cursor.
+                    if (!catalogBroken) continue
+                }
+                if (catalogMode && !catalogBroken) {
                     // The card through its catalog: files asked for, then the
                     // backlog once the queue's new photos are in.
                     val drained = outcome != LiveSyncPass.Outcome.YIELDED
@@ -1300,6 +1306,7 @@ class WifiSyncForegroundService : Service() {
         cardUnreadable.clear()
         catalogRead = false
         catalogBroken = false
+        cardScan = null
         var gen = 0
         updateState {
             gen = live.open()
@@ -1324,6 +1331,7 @@ class WifiSyncForegroundService : Service() {
         // Another session may have another card, or another mod: read it again.
         catalogRead = false
         catalogBroken = false
+        cardScan = null
         if (change == CameraSessionTracker.Change.OTHER_CAMERA) {
             liveSession.reset()
             priorityRequests.clear()
@@ -1387,7 +1395,9 @@ class WifiSyncForegroundService : Service() {
                 modes = cfg.modes,
                 rowOf = rows::rowOf,
                 photoHasPreview = rows::photoHasPreview,
-                paused = { pausedNow },
+                // Until the card is read, the queue's backlog waits: the read
+                // comes right after the new photos, and the backlog follows it.
+                paused = { pausedNow || !catalogRead },
                 askedWaiting = { askedForQueue.get() }
             )
         } else {
@@ -1580,32 +1590,56 @@ class WifiSyncForegroundService : Service() {
     }
 
     /**
-     * Reads the whole card's catalog into the ledger, page by page. Files it
-     * no longer lists are marked off the card; the first full read is the
-     * baseline. A catalog that is not there (HTTP 404, 405, 501) leaves the
-     * camera on the sync before catalogs until its next session.
+     * Reads the whole card's catalog into the ledger, once per camera
+     * session, after the queue's new photos. Pages are paced (the camera's
+     * worker serves nothing while it lists one), and a later read gives way
+     * when new photos arrive; it goes on from its cursor, as it does after a
+     * "busy" answer (thrown: the loop waits, then retries). Files the full
+     * read no longer lists are marked off the card; the first full read is
+     * the baseline of "new photos only", read to its end. A catalog that is
+     * not there (HTTP 404, 405, 501) leaves the camera on the sync before
+     * catalogs until its next session. Returns true once the read is whole.
      */
-    private fun readCatalog(client: CameraHttpClient, cameraId: String) {
+    private fun readCatalog(client: CameraHttpClient, cameraId: String, gen: Int): Boolean {
         val now = System.currentTimeMillis()
         ledger.noteContact(cameraId, now)
+        val baselineDone = ledger.baselineDone(cameraId)
         val onPhone = onPhoneOf(cameraId)
-        val listed = HashSet<String>()
-        try {
-            client.fetchCatalogAll({ page ->
-                ledger.merge(cameraId, page, now, onPhone)
-                for (e in page) listed.add(CardLedger.rowKey(e.folder, e.name, e.sizeBytes))
-                updateState { cardVersion = CardLedger.version() }
-            })
+        val scan = cardScan?.takeIf { it.cameraId == cameraId } ?: CatalogScan(cameraId).also { cardScan = it }
+        val head = client.fetchStatus().queueHead
+        val whole = try {
+            readCatalogPages(
+                fetch = { after -> client.fetchCatalogPage(after) },
+                scan = scan,
+                onPage = { page ->
+                    ledger.merge(cameraId, page, now, onPhone)
+                    updateState { cardVersion = CardLedger.version() }
+                },
+                between = {
+                    sleepWithSignal(CATALOG_PAGE_PAUSE_MS)
+                    isCurrentRun(gen) && !(baselineDone && client.fetchStatus().queueHead > head)
+                }
+            )
         } catch (e: CameraHttpException) {
-            if (e.httpCode !in NO_CATALOG) throw e
-            catalogBroken = true
-            log("Camera catalog unavailable (HTTP ${e.httpCode}): every photo comes as before")
-            return
+            when (e.httpCode) {
+                in NO_CATALOG -> {
+                    catalogBroken = true
+                    cardScan = null
+                    log("Camera catalog unavailable (HTTP ${e.httpCode}): every photo comes as before")
+                    return false
+                }
+                // A cursor the camera does not take: the next read starts over.
+                400 -> cardScan = null
+            }
+            throw e
         }
-        ledger.finishScan(cameraId, listed)
+        if (!whole) return false
+        ledger.finishScan(cameraId, scan.listed)
         catalogRead = true
+        cardScan = null
         updateState { cardVersion = CardLedger.version() }
-        log("Card read: ${listed.size} files")
+        log("Card read: ${scan.listed.size} files")
+        return true
     }
 
     /** Keeps a card file's preview (capped cache) and notes it in the ledger. */
@@ -1847,6 +1881,12 @@ class WifiSyncForegroundService : Service() {
 
         /** Answers that say the camera has no catalog after all. */
         private val NO_CATALOG = setOf(404, 405, 501)
+
+        /**
+         * Pause between two catalog pages: the camera's worker serves nothing
+         * while it lists one, and pages asked back to back kept it busy.
+         */
+        private const val CATALOG_PAGE_PAUSE_MS = 300L
 
         /** A retry message without its numbers: one log line per reason, not per try. */
         internal fun retryReason(message: String) = message.replace(Regex("\\d+"), "#")

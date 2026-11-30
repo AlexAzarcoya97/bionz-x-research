@@ -26,8 +26,13 @@ class CameraHttpException(message: String, val httpCode: Int = 0) : IOException(
 data class DownloadResult(
     val sizeBytes: Long,
     val crc32Hex: String,
-    val resumedFromBytes: Long
+    val resumedFromBytes: Long,
+    /** The camera gave the file's CRC-32 and it matched; false when it said "pending". */
+    val crcChecked: Boolean = true
 )
+
+/** GET /cinfo/<folder>/<name>: the file's size now, and its CRC-32 when the camera knows it. */
+data class CardFileInfo(val sizeBytes: Long, val crc32Hex: String?)
 
 class CameraHttpClient(
     private val host: String,
@@ -225,8 +230,10 @@ class CameraHttpClient(
 
     /**
      * One page of the card's catalog (GET /catalog?after=<key>&limit=<n>):
-     * the files after [after] ("folder/name"; the first page when null).
-     * Only on a camera whose /status says "catalog":1.
+     * the files after [after] (a "folder/name" key or a bare folder, as the
+     * previous page's "next" said; the first page when null). Only on a
+     * camera whose /status says "catalog":1. 503 "busy": the camera could
+     * not list a folder in time; ask again after a pause.
      */
     fun fetchCatalogPage(after: String?, limit: Int = CATALOG_PAGE): CatalogPage {
         val query = StringBuilder("/catalog?limit=").append(limit)
@@ -242,19 +249,25 @@ class CameraHttpClient(
     }
 
     /**
-     * Every file of the card, page after page, handed to [onPage] as each
-     * page arrives. At most [maxPages] pages; a page that does not move past
-     * the last key ends the read.
+     * GET /cinfo/<folder>/<name>: the file's size now and its CRC-32 when
+     * the camera keeps it (after a /cfile stream that read the whole file).
+     * [computeCrc] (?crc=1) makes the camera read the file once when it
+     * does not: the answer then takes as long as that read.
      */
-    fun fetchCatalogAll(onPage: (List<CardEntry>) -> Unit, maxPages: Int = 400) {
-        var after: String? = null
-        for (i in 0 until maxPages) {
-            val page = fetchCatalogPage(after)
-            if (page.entries.isNotEmpty()) onPage(page.entries)
-            val next = page.next ?: return
-            if (next == after) return
-            after = next
+    fun fetchCardInfo(folder: String, name: String, computeCrc: Boolean = false): CardFileInfo {
+        val resp = requestText(
+            "GET",
+            "/cinfo/${cardPath(folder, name)}" + if (computeCrc) "?crc=1" else "",
+            readTimeoutMs = if (computeCrc) CRC_READ_TIMEOUT_MS else DEFAULT_READ_TIMEOUT_MS
+        )
+        if (resp.statusCode != 200) {
+            throw CameraHttpException("/cinfo failed with HTTP ${resp.statusCode}", resp.statusCode)
         }
+        val j = JSONObject(String(resp.bodyBytes, StandardCharsets.UTF_8))
+        return CardFileInfo(
+            sizeBytes = j.optLong("size", -1L),
+            crc32Hex = if (j.isNull("crc32")) null else j.optString("crc32", "").lowercase(Locale.US).ifEmpty { null }
+        )
     }
 
     /**
@@ -354,7 +367,23 @@ class CameraHttpClient(
         partFile: File,
         onProgress: (bytesReceived: Long, totalBytes: Long) -> Unit,
         shouldPause: () -> Boolean = { false }
-    ): DownloadResult? = download("/cfile/${cardPath(entry.folder, entry.name)}", entry, partFile, onProgress, shouldPause)
+    ): DownloadResult? {
+        val dl = download("/cfile/${cardPath(entry.folder, entry.name)}", entry, partFile, onProgress, shouldPause)
+            ?: return null
+        if (dl.crcChecked) return dl
+        // The camera said "pending": it learns the CRC as it streams the whole
+        // file, so /cinfo has it now (else it reads the file once for it).
+        val info = fetchCardInfo(entry.folder, entry.name).let {
+            if (it.crc32Hex == null) fetchCardInfo(entry.folder, entry.name, computeCrc = true) else it
+        }
+        if (info.sizeBytes != dl.sizeBytes || info.crc32Hex != dl.crc32Hex) {
+            partFile.delete()
+            throw CameraHttpException(
+                "CRC-32 mismatch: local=${dl.crc32Hex} (${dl.sizeBytes} B) camera=${info.crc32Hex} (${info.sizeBytes} B)"
+            )
+        }
+        return dl.copy(crcChecked = true)
+    }
 
     private fun download(
         path: String,
@@ -452,7 +481,8 @@ class CameraHttpClient(
             return DownloadResult(
                 sizeBytes = total,
                 crc32Hex = localCrc,
-                resumedFromBytes = offset
+                resumedFromBytes = offset,
+                crcChecked = serverCrc.isNotEmpty() && serverCrc != "pending"
             )
         }
     }
@@ -493,8 +523,14 @@ class CameraHttpClient(
         /** Files per /catalog page asked for (the camera may send fewer). */
         const val CATALOG_PAGE = 200
 
-        /** "folder/name" of a card file: the only paths sent to /catalog, /cpreview and /cfile. */
-        private val CATALOG_KEY = Regex("([0-9]{3}[A-Za-z0-9_]{0,5}/)?[A-Za-z0-9_]{1,8}\\.[A-Za-z0-9]{1,4}")
+        /**
+         * A /catalog cursor: "folder/name", or a bare folder (a page the
+         * camera cut on its time limit). Nothing else is sent.
+         */
+        private val CATALOG_KEY = Regex("[1-9][0-9]{2}[A-Za-z0-9_]{5}(/[A-Za-z0-9_]{4}[0-9]{4}\\.[A-Za-z0-9]{3})?")
+
+        /** /cinfo?crc=1 reads a whole file on the camera before it answers. */
+        private const val CRC_READ_TIMEOUT_MS = 120_000
 
         /** "folder/name" for a card route, refused unless both are DCF names (no "..", no other root). */
         internal fun cardPath(folder: String, name: String): String {

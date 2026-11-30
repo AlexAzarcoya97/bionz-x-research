@@ -1,6 +1,9 @@
 package com.bionz.looklab
 
 import java.io.File
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+import java.time.format.DateTimeParseException
 import java.util.Locale
 import org.json.JSONObject
 
@@ -51,16 +54,64 @@ data class CardEntry(
     val name: String,
     val ext: String,
     val sizeBytes: Long,
-    /** The file's date as the camera gives it; 0 when it does not say. */
+    /**
+     * The file's date: the camera's clock time (it has no zone) in seconds,
+     * counted as if it were UTC, so its day is the camera's day wherever the
+     * phone is; 0 when the camera does not say.
+     */
     val date: Long = 0L,
-    /** null when the camera does not say. */
+    /** The FAT read-only bit (Protect); null when the camera does not say. */
     val protected: Boolean? = null
 ) {
     val key: String get() = cameraFileKey(folder, name)
 }
 
-/** A page of GET /catalog: its files and the key to ask the next page after (null: the last page). */
-data class CatalogPage(val entries: List<CardEntry>, val next: String?)
+/**
+ * A page of GET /catalog: its files, what to pass as "after" for the next
+ * one (a file key, or a bare folder when the camera cut the page on its
+ * time limit), and [done] once nothing comes after it.
+ */
+data class CatalogPage(val entries: List<CardEntry>, val next: String?, val done: Boolean)
+
+/**
+ * A read of the whole catalog in progress: where it is, and every file it
+ * listed. Kept across busy answers and pauses for new photos, so the read
+ * goes on from its cursor instead of starting over.
+ */
+class CatalogScan(val cameraId: String) {
+    var cursor: String? = null
+    val listed = HashSet<String>()
+}
+
+/**
+ * Reads the catalog page by page from [scan]'s cursor, handing each page's
+ * files to [onPage]. After each page but the last, [between] runs (a pause,
+ * so the camera's worker serves the queue in between) and may stop the
+ * read (false: new photos first; it goes on later from the cursor). Returns
+ * true once the last page came. A page that does not move the cursor, or
+ * more than [maxPages] pages, throws: the sync loop retries after a pause.
+ */
+fun readCatalogPages(
+    fetch: (after: String?) -> CatalogPage,
+    scan: CatalogScan,
+    onPage: (List<CardEntry>) -> Unit,
+    between: () -> Boolean,
+    maxPages: Int = 1000
+): Boolean {
+    repeat(maxPages) {
+        val page = fetch(scan.cursor)
+        if (page.entries.isNotEmpty()) onPage(page.entries)
+        for (e in page.entries) scan.listed.add(CardLedger.rowKey(e.folder, e.name, e.sizeBytes))
+        if (page.done) return true
+        val next = page.next ?: throw CameraHttpException("/catalog gave no next page after ${scan.cursor}")
+        if (next == scan.cursor && page.entries.isEmpty()) {
+            throw CameraHttpException("/catalog did not move past $next")
+        }
+        scan.cursor = next
+        if (!between()) return false
+    }
+    throw CameraHttpException("/catalog longer than $maxPages pages")
+}
 
 /**
  * The phone's record of one file of a camera's card (see CardLedger). [preview]
@@ -123,14 +174,14 @@ data class CardRow(
 /** Reads the camera's catalog answers. Tolerant of the field names WiFiSync may use. */
 object CatalogFormat {
     /**
-     * A /catalog page: files under "files" (or "entries"), each with "folder",
-     * "name", "ext", "size", "date" (or "mtime") and "protected" when known;
-     * the next page after "next" (or the last file), none when "next" is null
-     * or empty, "done" is true, or the page is empty.
+     * A /catalog page (mods/wifisync, "catalog":1): {"after","limit",
+     * "files":[{"folder","name","ext","size","date","protected"}],"count",
+     * "next","done","seen","ms"}. "date" is "YYYY-MM-DDTHH:MM:SS" in the
+     * camera's clock time, or null; "protected" true, false or null.
      */
     fun page(json: String): CatalogPage {
         val j = JSONObject(json)
-        val files = j.optJSONArray("files") ?: j.optJSONArray("entries")
+        val files = j.optJSONArray("files")
         val out = ArrayList<CardEntry>()
         if (files != null) {
             for (i in 0 until files.length()) {
@@ -146,7 +197,7 @@ object CatalogFormat {
                         name = name,
                         ext = f.optString("ext", name.substringAfterLast('.', "")).uppercase(Locale.US),
                         sizeBytes = f.optLong("size", 0L),
-                        date = if (f.has("date")) f.optLong("date", 0L) else f.optLong("mtime", 0L),
+                        date = dateOf(f.opt("date")),
                         protected = when {
                             !f.has("protected") || f.isNull("protected") -> null
                             else -> f.optBoolean("protected", f.optInt("protected", 0) != 0)
@@ -155,23 +206,32 @@ object CatalogFormat {
                 )
             }
         }
-        val done = j.optBoolean("done", false) || (j.has("more") && !j.optBoolean("more", true))
-        val next = when {
-            done || out.isEmpty() -> null
-            j.has("next") -> if (j.isNull("next")) null else j.optString("next", "").ifEmpty { null }
-            else -> out.last().key
-        }
-        return CatalogPage(out, next)
+        val next = if (j.isNull("next")) null else j.optString("next", "").ifEmpty { null }
+        return CatalogPage(out, next, j.optBoolean("done", false))
     }
 
-    /** A DCF file name ("DSC00001.ARW"): what the camera may serve by name. */
+    /**
+     * Seconds of the camera's clock time counted as UTC (see CardEntry.date);
+     * 0 for null or a date that does not read.
+     */
+    fun dateOf(v: Any?): Long = when (v) {
+        is Number -> v.toLong()
+        is String -> try {
+            LocalDateTime.parse(v).toEpochSecond(ZoneOffset.UTC)
+        } catch (_: DateTimeParseException) {
+            0L
+        }
+        else -> 0L
+    }
+
+    /** A DCF file name ("DSC00001.ARW", "_DSC0001.ARW"): what the camera serves by name. */
     fun isDcfName(name: String) = DCF_NAME.matches(name)
 
     /** A DCF folder ("100MSDCF"). */
     fun isDcfFolder(folder: String) = DCF_FOLDER.matches(folder)
 
-    private val DCF_NAME = Regex("[A-Za-z0-9_]{1,8}\\.[A-Za-z0-9]{1,4}")
-    private val DCF_FOLDER = Regex("[0-9]{3}[A-Za-z0-9_]{0,5}")
+    private val DCF_NAME = Regex("[A-Za-z0-9_]{4}[0-9]{4}\\.[A-Za-z0-9]{3}")
+    private val DCF_FOLDER = Regex("[1-9][0-9]{2}[A-Za-z0-9_]{5}")
 }
 
 /**
