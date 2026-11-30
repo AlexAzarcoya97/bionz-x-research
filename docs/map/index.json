@@ -1411,6 +1411,7 @@
         "C482",
         "C486",
         "C5008",
+        "C5009",
         "C5003",
         "C5006"
       ],
@@ -1434,6 +1435,7 @@
         "C10",
         "C17",
         "C5008",
+        "C5009",
         "C5003",
         "C5006",
         "C5007"
@@ -17060,6 +17062,13 @@
     ],
     "E1977": [
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5009",
+        "file": "1977-avcam-s2d-imlencstat-consumers.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C1977",
@@ -17084,6 +17093,13 @@
       }
     ],
     "E1979": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5009",
+        "file": "1979-avcam-s2d-sfrs-consumers.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -19840,6 +19856,13 @@
       }
     ],
     "E2184": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5009",
+        "file": "2184-avcam-s2d-rc-error-consumers.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -23494,6 +23517,22 @@
         "kind": "claim",
         "id": "C5008",
         "file": "5008-avcam-s2d-sfr-sfra-and-complete-95-functions-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5009",
+        "file": "5008-avcam-s2d-sfr-sfra-and-complete-95-functions-closure.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E5009": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C5009",
+        "file": "5009-avcam-s2d-imlencstat-rc-sfrs-complete-live-closure.md",
         "status": "verified-offline"
       }
     ],
@@ -30592,6 +30631,9 @@
       "imaging-pipeline"
     ],
     "5008-avcam-s2d-sfr-sfra-and-complete-95-functions-closure.md": [
+      "imaging-pipeline"
+    ],
+    "5009-avcam-s2d-imlencstat-rc-sfrs-complete-live-closure.md": [
       "imaging-pipeline"
     ],
     "6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md": [

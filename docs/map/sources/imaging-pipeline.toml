@@ -118,6 +118,7 @@ records = [
   "E1898",
   "E1899",
   "E5008",
+  "E5009",
   "E1920",
   "E1921",
   "E1923",
@@ -3409,6 +3410,13 @@ entities = ["img.rcraw", "img.recording-paths"]
 status = "verified-offline"
 text = "Seven-binary linked Unicorn execution (av-cam.bin + vmlinux.bin + osal_uipc.ko + liro.ko + backup.ko + utimer.ko + dmm.ko, stub_hits == []) closes S2D tags SFRA (all 107 strings across all 50 functions 0x63a7d724..0x63a88758 on 90d515cf..., including ScalarInfraAsyncMain 0x63a81cb4 task initialization of all five ScalarInfra* .bss singletons + full msg_type == 2 CMD and msg_type != 2 CMP/unknown loop iterations on UIPC queue 0x0167046a) and SFR (all 32 live strings across 24 routines 0x63a7dbec..0x63a8e804 including split-vtable entries 0x63a8e4f8 and 0x63a8e758 and SDS async server loop 0x63a8e000 on 0x01670464, plus whole-image proof that 0x63f649d8 and 0x63f64a15 have zero references), and promotes all 35 remaining S2D functions (including split-prologue RCRAW entries 0x63b2c4fc, 0x63b31f44, 0x63b332d0, 0x63b3bd1c and ImolaEnc removech 0x639ce0e4 via grandparent ctor 0x639e0ce8) so S2D functions reach 95/95 = 100.00% SPEC_READY."
 evidence = ["E5008", "E5006", "E1976:sfra", "E1978"]
+
+[[claim]]
+id = "C5009"
+entities = ["img.rcraw", "img.recording-paths"]
+status = "verified-offline"
+text = "Seven-binary linked Unicorn execution (stub_hits == []) closes the final three live S2D tags to SPEC_READY on 90d515cf...: IMLENCSTAT (all 26/26 strings across all 22 functions 0x639cdcc4..0x639d0e20 via ImolaEnc ctor 0x639e0ce8, DMM noncache 0x10994400 -> 0x309944c0 -> 0x30995400, and Imola doorbell MMIO 0xf3000000), RC (all 10/12 live indexed + 63/65 live core [RC] strings across all 146 functions 0x63a048ac..0x63a7e6f0 + whole-image zero-ref proof for 0x63f5c555, 0x63f5c582, and RC_Acquire 0x63ee51f2), and SFRS (all 209/209 strings across all 98 functions 0x63a7dc9c..0x63a91638 including 2- and 4-byte pre-push virtual prologues), bringing 100% of live S2D items (3/3 MMIO, 16/16 live tags, 95/95 functions) to SPEC_READY."
+evidence = ["E5009", "E5008", "E1977", "E1979", "E2184"]
 
 [[claim]]
 id = "C5005"
