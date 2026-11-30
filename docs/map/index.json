@@ -2493,7 +2493,8 @@
         "C17",
         "C23",
         "C917",
-        "C930"
+        "C930",
+        "C933"
       ],
       "inactive_claims": []
     },
@@ -3353,7 +3354,9 @@
         "C925",
         "C927",
         "C929",
-        "C930"
+        "C930",
+        "C933",
+        "C934"
       ],
       "inactive_claims": [
         "C916",
@@ -9605,6 +9608,13 @@
         "id": "C31",
         "file": "0418-cxd90045-fast-exclusives-and-ttyam0-boot.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C934",
+        "file": "0418b-userspace-ld-preload-and-runtime-mounts.md",
+        "status": "verified-offline"
       }
     ],
     "E0419": [
@@ -12917,6 +12927,13 @@
       },
       {
         "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C933",
+        "file": "0650-qemu-virtual-media-gates.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
         "kind": "frontier",
         "id": "F01",
         "file": "0650-qemu-virtual-media-gates.md"
@@ -13321,6 +13338,13 @@
         "kind": "frontier",
         "id": "F01",
         "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C934",
+        "file": "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
+        "status": "verified-offline"
       }
     ],
     "E0688": [
@@ -14131,6 +14155,13 @@
       },
       {
         "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C934",
+        "file": "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
         "kind": "frontier",
         "id": "F01",
         "file": "0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md"
@@ -14178,6 +14209,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C974",
+        "file": "0791-qemu-peripherals-vmstate-five-devices.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C933",
         "file": "0791-qemu-peripherals-vmstate-five-devices.md",
         "status": "verified-offline"
       }
@@ -14409,6 +14447,13 @@
         "id": "C930",
         "file": "0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C933",
+        "file": "0801-ilce-7m3-power-off-capture-dfe-path-end-and-submicro-ram-access.md",
+        "status": "verified-offline"
       }
     ],
     "E0802": [
@@ -14463,6 +14508,31 @@
         "kind": "claim",
         "id": "C932",
         "file": "0804-qemu-xdmac-descriptor-chain-movie-p-samples.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0805": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C933",
+        "file": "0805-ilce-7m3-virtual-sd-slot1-mount-and-sd-staged-diagnostic.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C934",
+        "file": "0805-ilce-7m3-virtual-sd-slot1-mount-and-sd-staged-diagnostic.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0806": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C934",
+        "file": "0806-ilce-7m3-persistent-sd-boot-companion-in-qemu.md",
         "status": "verified-offline"
       }
     ],
@@ -29517,6 +29587,12 @@
       "imaging-pipeline"
     ],
     "0804-qemu-xdmac-descriptor-chain-movie-p-samples.md": [
+      "qemu-a6400"
+    ],
+    "0805-ilce-7m3-virtual-sd-slot1-mount-and-sd-staged-diagnostic.md": [
+      "qemu-a6400"
+    ],
+    "0806-ilce-7m3-persistent-sd-boot-companion-in-qemu.md": [
       "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

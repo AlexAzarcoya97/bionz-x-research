@@ -748,6 +748,7 @@ records = [
   "E0800",
   "E0801",
   "E0805",
+  "E0806",
   "E2311",
   "E2312",
   "E2313",
@@ -5601,6 +5602,13 @@ entities = ["qemu.a7m3-boot", "qemu.submicro"]
 status = "verified-offline"
 text = "ILCE-7M3 4.04 card detect: mcmn_drv.ko mcmnd_core_getmmccddata reads MODEREAD 0xF2915010 bit 24 for MMC0/RM1 and bit 26 for MMC1/RM2 (MMC2 always present); mmc_drv slot 1 is the PCI reader; av-cam's link-mode-1 decoder takes sub-micro slot A byte 2 bit 4 as media A and bit 5 as media B and reports media to kernel queue 0x0028017C (0x63A90B0C). With the opt-in a6400-sd slot on mmc0 (bit 24 and slot A byte 2 bit 4), a SHA-256-checked 4 GiB SDHC FAT32 image hot-attached over QMP after loadvm (qemu_media sd-attach; run.sh SD_SLOT=empty keeps savevm usable) is mounted by the stock driver (MMCD_IOCTL_MOUNT, mmca10: p1), shown as SLOT 1 instead of the blinking NO CARD (0/12 vs 7/12 screendumps), and receives the firmware's AVF_INFO image database and PRIVATE/M4ROOT and AVCHD trees (systemKind ILCE-7M3). The guest exposes the card as /dev/mmca 250:10 and /dev/mmca1 250:11, the node Mod Loader v2's card_read expects; an SD-staged read-only diagnostic copied with busybox dd into /tmp_network runs and exits 0. No /mods/ autoloader exists in the stock firmware; Mod Loader v2 (open_item hook, core structure offsets) and the IMX284-pinned Open Gate tables are not ported to 4.04 (qtest, QMP, run receipts, host read-only card inspection)."
 evidence = ["E0805", "E0650", "E0801", "E0791"]
+
+[[claim]]
+id = "C934"
+entities = ["qemu.a7m3-boot"]
+status = "verified-offline"
+text = "ILCE-7M3 4.04 persistence from the SD card needs no kernel change: the E0681 user-space design (mlv2_sd_boot_hook.so in /etc/ld.so.preload, matched to /usr/bin/im.elf, forking /setting/mlv2_sd_boot.sh; mlv2_card_read.elf on /dev/mmca1 250:11) applies to 4.04, whose init has the same /setting/env.txt, mode/dmode and bootin.elf hooks and mounts /etc (nflasha10) and /setting (nflasha2) as rw vfat while /tmp_bt is a read-only directory. Built unchanged with host clang and a single-object linker, checked in Unicorn, and run with the new worker sd_boot_ilce7m3.sh (tmpfs at /tmp_bt, SHA-256-pinned MLV2.TAR, one read-only diag member instead of the unported guard) in sony-a7m3: an install into the disposable /setting and /etc persists across cold boots, im.elf loads the hook, the detached worker verifies and runs the diagnostic (exit 0) and reports card removal; MLV2.OFF, /setting/disable_sd_boot and a missing card stop it, and uninstall restores the stock files. The physical install path (Jiritsu on the ILCE-6400A), the guard and the usb_extcmd.ko ABI of 4.04 remain unqualified; with warm.mode=2 the hook would run only on cold boots (inferred from the ILCE-6400, C38)."
+evidence = ["E0806", "E0805", "E0681", "E0418:b-userspace", "E0789:ilce-7m3"]
 
 [[claim]]
 id = "C7000"
