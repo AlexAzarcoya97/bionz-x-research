@@ -180,9 +180,11 @@ class CpAdfStatusMatcherTests(unittest.TestCase):
             ("A6700_CP_ADF_STATUS_BOUND", "8U"),
             ("A6700_CP_ADF_STATUS_REPLY_LEN", "12U"),
             ("A6700_CP_ADF_STATUS_STATUS", "0U"),
-            ("A6700_CP_ADF_STATUS_NROWS", "4U"),
+            ("A6700_CP_ADF_STATUS_NROWS", "7U"),
             ("A6700_CP_ADF_STATUS_ST3_LEN", "40U"),
             ("A6700_CP_ADF_STATUS_ST4_LEN", "14U"),
+            ("A6700_CP_ADF_STATUS_ST7_LEN", "0x2a8U"),
+            ("A6700_CP_ADF_STATUS_ST7_RAW_MIN", "12U"),
             ("A6700_CP_ADF_STATUS_RAW_MAX", "32U"),
         ):
             self.assertRegex(self.src, rf"#define {name}\s+{re.escape(value)}")
@@ -190,7 +192,9 @@ class CpAdfStatusMatcherTests(unittest.TestCase):
     def test_table_has_the_four_exact_rows_in_order(self) -> None:
         start = self.src.index("static const A6700CpAdfStatusRow")
         table = self.src[start:self.src.index("\n};", start)]
-        self.assertEqual(len(re.findall(r"\.name = ", table)), 4)
+        # E9298: seven rows; ST1..ST4 are pinned here, ST5..ST7 in
+        # tests/test_a6700_cp_adf_st567.py.
+        self.assertEqual(len(re.findall(r"\.name = ", table)), 7)
         pos = -1
         for name, length, replies, cmd, w1 in ROWS:
             nxt = table.index(f'.name = "{name}"', pos + 1)
@@ -205,9 +209,9 @@ class CpAdfStatusMatcherTests(unittest.TestCase):
             self.assertIn(f".replies = {'true' if replies else 'false'}",
                           entry, name)
             self.assertIn(".bound_why", entry, name)
-        # One ack-only row, three reply rows.
-        self.assertEqual(table.count(".replies = true"), 3)
-        self.assertEqual(table.count(".replies = false"), 1)
+        # E9298: ST1, ST5, ST6 ack-only; ST2, ST3, ST4, ST7 reply rows.
+        self.assertEqual(table.count(".replies = true"), 4)
+        self.assertEqual(table.count(".replies = false"), 3)
 
     def test_each_matcher_field_is_pinned(self) -> None:
         for check in (
@@ -387,14 +391,16 @@ class CpAdfStatusReplyTests(unittest.TestCase):
         self.assertLess(publish, self.page.index("s->adf_status_replies++;"))
 
     def test_counter_and_heartbeat_suffix(self) -> None:
-        self.assertIn("unsigned adf_status_acks[4];", self.src)
+        self.assertIn("unsigned adf_status_acks[7];", self.src)
         tick = _body(self.src, "static void a6700_cp_peer_tick(")
         guard = tick.index("if (s->adf_status_reply) {")
         self.assertLess(guard, tick.index('" adf-status acks "'))
-        # Four per-row fields, in row order, then the replies and trips.
-        self.assertIn('"%u/%u/%u/%u replies %u trips %u"', tick)
+        # Seven per-row fields (ST1..ST7), in row order, then the replies and trips.
+        self.assertIn('"%u/%u/%u/%u/%u/%u/%u replies %u trips %u"', tick)
         for field in ("s->adf_status_acks[0]", "s->adf_status_acks[1]",
                       "s->adf_status_acks[2]", "s->adf_status_acks[3]",
+                      "s->adf_status_acks[4]", "s->adf_status_acks[5]",
+                      "s->adf_status_acks[6]",
                       "s->adf_status_replies", "s->adf_status_trips"):
             self.assertIn(field, tick)
 
