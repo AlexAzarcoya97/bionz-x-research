@@ -802,6 +802,7 @@ records = [
   "E2373",
   "E2375",
   "E2376",
+  "E2377",
   "E1974",
 ]
 
@@ -5917,3 +5918,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v4 DECOMPILED ledgers (docs/avcam-map/linked-v4-decompiled-functions-1..4.jsonl) promote 6,809 disjoint shard-9R functions (0x635c8480..0x63dca648) from UNMAPPED to DECOMPILED with complete local CFG, stack-frame, register/field, and direct-callee decode plus 93,131 / 492,671 instructions executed across 9,416 clean 6-binary linked Unicorn runs (8,539 combined Linked v4 rows verified with 0 diffs)."
 evidence = ["E7035", "E7034"]
+
+[[claim]]
+id = "C608"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Each of the two SA and AVCON audio status tags has one resolved consumer. Linked replay of both consumers covers all 124 local instructions and the required edges at twelve conditional sites."
+evidence = ["E2377", "E7033", "E7034"]

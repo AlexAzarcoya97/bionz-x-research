@@ -3156,7 +3156,8 @@
         "C6010",
         "C4010",
         "C6011",
-        "C7935"
+        "C7935",
+        "C608"
       ],
       "inactive_claims": [
         "R06",
@@ -22643,6 +22644,15 @@
         "status": "verified-offline"
       }
     ],
+    "E2377": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C608",
+        "file": "2377-avcam-audio-status-tag-consumers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -24360,6 +24370,13 @@
         "id": "C7933",
         "file": "7033-avcam-s9r-linked-tag-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C608",
+        "file": "7033-avcam-s9r-linked-tag-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E7034": [
@@ -24374,6 +24391,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C7935",
+        "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C608",
         "file": "7034-avcam-linked-scale-engine-v4-and-spec-ready.md",
         "status": "verified-offline"
       }
@@ -30353,6 +30377,9 @@
     ],
     "2376-avcam-astra-image-size-presets-and-geometry-calls.md": [
       "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2377-avcam-audio-status-tag-consumers.md": [
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [
