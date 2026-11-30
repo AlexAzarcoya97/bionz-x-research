@@ -633,7 +633,11 @@
         "C1249",
         "C1251",
         "C8501",
-        "C8502"
+        "C8502",
+        "C8506",
+        "C8507",
+        "C8508",
+        "C8509"
       ],
       "inactive_claims": [
         "R01",
@@ -27412,6 +27416,42 @@
         "status": "verified-offline"
       }
     ],
+    "E8506": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8506",
+        "file": "8506-libobj-o2a-model-status.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8507": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8507",
+        "file": "8507-libobj-o2a-model-request.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8508": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8508",
+        "file": "8508-libobj-o2a-camera-mode-tags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8509": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8509",
+        "file": "8509-libobj-o2a-model-camera.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -35192,6 +35232,18 @@
       "l3-userspace"
     ],
     "8502-libobj-o2e-audio-factories.md": [
+      "l3-userspace"
+    ],
+    "8506-libobj-o2a-model-status.md": [
+      "l3-userspace"
+    ],
+    "8507-libobj-o2a-model-request.md": [
+      "l3-userspace"
+    ],
+    "8508-libobj-o2a-camera-mode-tags.md": [
+      "l3-userspace"
+    ],
+    "8509-libobj-o2a-model-camera.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
