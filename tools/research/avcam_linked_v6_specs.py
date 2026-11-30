@@ -337,8 +337,7 @@ def examine_row_v6(
         if not ins_list:
             row.update(status="rejected", reason="empty-switch-disasm")
             return row
-        last_ins = ins_list[-1]
-        if leaf_specs._range_cited(cited, min(entry_va, va), last_ins.address + last_ins.size):
+        if leaf_specs._range_cited(cited, min(entry_va, va) - 2, va + 4):
             row.update(status="rejected", reason="already-cited")
             return row
         lin_pcs = {ins.address for ins in ins_list if BASE <= ins.address <= CODE_END - 4}
@@ -378,9 +377,7 @@ def examine_row_v6(
         return row
 
     local_pcs, req_edges, callees, cmp_imms, branch_sites = cfg
-    last_pc = max(local_pcs)
-    last_sz = next(book.md_strict.disasm(harness.img[last_pc - BASE : last_pc - BASE + 4], last_pc)).size
-    if not upgrade_mode and leaf_specs._range_cited(cited, entry_va, last_pc + last_sz):
+    if not upgrade_mode and leaf_specs._range_cited(cited, min(entry_va, va) - 2, va + 4):
         row.update(status="rejected", reason="already-cited")
         return row
 
