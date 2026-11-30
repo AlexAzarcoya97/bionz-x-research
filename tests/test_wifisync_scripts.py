@@ -103,6 +103,19 @@ class WifiSyncScriptTest(unittest.TestCase):
 
 
 
+class WifiSyncAdapterConfigTest(unittest.TestCase):
+    def test_cfg_reread_keeps_folder_mode(self) -> None:
+        # ws_cfg() re-reads the cfg on the menu thread while the worker reads
+        # custom_folder: load_config() must not touch it, only ON stores it.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        load = text[text.index("static int load_config(ws_config *c) {"):]
+        load = load[:load.index("\n}\n")]
+        self.assertNotIn("custom_folder", load)
+        self.assertIn("WS_STATE->custom_folder = (uint32_t)load_config(&cfg);", text)
+        cfg = text[text.index("void ws_cfg(int reason)"):]
+        self.assertIn("(void)load_config(&cfg);", cfg[:cfg.index("\n}\n")])
+
+
 class WifiSyncApCfgTest(unittest.TestCase):
     def test_ap_cfg_replaced_whole(self) -> None:
         text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
