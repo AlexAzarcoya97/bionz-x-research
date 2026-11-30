@@ -442,8 +442,8 @@
     "total": 94,
     "unmapped": 0,
     "located": 0,
-    "decompiled": 7,
-    "spec_ready": 87,
+    "decompiled": 0,
+    "spec_ready": 94,
     "entry_points": [
       "0x6375160a",
       "0x63a5bdac",
@@ -461,6 +461,7 @@
   },
   "notes": [
     "E6008: 5-binary linked Unicorn execution with task_struct->stack backpointer, TPIDRURO TCB, and relocated .data vtables promotes 8 S2F tags (BL, Glee, GleeInput, GleeOutput, GleePower, RcvINF, RcvRMC, glee_drv -> 19/23 SPEC_READY) and 26 S2F functions (56 -> 82 / 94 SPEC_READY, 12 DECOMPILED, 0 LOCATED, 0 UNMAPPED) with stub_hits == [].",
-    "E6010: 7-binary linked Unicorn execution (+ utimer.ko 10bf86d6... and dmm.ko c5cb6257..., plus cross-linked backup.ko Backup_write_async 0x001528a4) promotes BT to SPEC_READY (20/20 = 100% of code-referenced S2F tags SPEC_READY; only zero-reference zpd_capture_sequence.cpp .rodata literals LensData0, LensData1, LensDrive remain UNMAPPED) and promotes all 5 remaining non-dumper S2F functions (0x6374f870, 0x639c67e4, 0x639c71f4, 0x639c72b0, 0x63a1fb54 -> 87/94 SPEC_READY, leaving only the 7 legacy console MMIO dumpers 0x63a5bd4c..0x63a5c0a4 and 0x639f02d0 where vmlinux.bin arch_phys_to_noncache returns NULL as DECOMPILED)."
+    "E6010: 7-binary linked Unicorn execution (+ utimer.ko 10bf86d6... and dmm.ko c5cb6257..., plus cross-linked backup.ko Backup_write_async 0x001528a4) promotes BT to SPEC_READY (20/20 = 100% of code-referenced S2F tags SPEC_READY; only zero-reference zpd_capture_sequence.cpp .rodata literals LensData0, LensData1, LensDrive remain UNMAPPED) and promotes all 5 remaining non-dumper S2F functions (0x6374f870, 0x639c67e4, 0x639c71f4, 0x639c72b0, 0x63a1fb54 -> 87/94 SPEC_READY, leaving only the 7 legacy console MMIO dumpers 0x63a5bd4c..0x63a5c0a4 and 0x639f02d0 where vmlinux.bin arch_phys_to_noncache returns NULL as DECOMPILED).",
+    "E6020: LinkedHarnessV4 execution with the 0x70000000..0x80000000 uncached MMIO aperture mapped (matching E3104 §2.4 arch_phys_to_noncache(0xFxxxxxxx) -> 0x7xxxxxxx) promotes all 7 remaining Shard 2F SIO DMAC (0xF2405000..0xF2405840: 0x63a5bd4c, 0x63a5bdac, 0x63a5bf90, 0x63a5bfc4/entry 0x63a5bfc0, 0x63a5c02c, 0x63a5c0a4) and SDIO/MS (0xF3802000: 0x639f02d0) diagnostic register-dump functions from DECOMPILED to SPEC_READY across 250/250 instructions and 14/14 conditional-branch edges (94/94 = 100.00% of Shard 2F functions SPEC_READY, stub_hits == [], unhandled_ext_hits == [])."
   ]
 }
