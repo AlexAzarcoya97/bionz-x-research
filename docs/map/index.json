@@ -2593,6 +2593,7 @@
         "C3002",
         "C3003",
         "C3004",
+        "C3006",
         "C3005",
         "C131",
         "C132",
@@ -22675,6 +22676,15 @@
         "status": "verified-offline"
       }
     ],
+    "E3006": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C3006",
+        "file": "3006-avcam-s1b-vef-consumers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E4000": [
       {
         "area": "qemu-a6400",
@@ -29278,6 +29288,9 @@
       "qemu-a6400"
     ],
     "3005-avcam-s1a-clock-reset-mmio-complete.md": [
+      "qemu-a6400"
+    ],
+    "3006-avcam-s1b-vef-consumers.md": [
       "qemu-a6400"
     ],
     "4000-avcam-mmio-scanner-in-extent-deref-hardening.md": [
