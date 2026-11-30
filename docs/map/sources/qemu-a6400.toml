@@ -218,6 +218,7 @@ records = [
   "E1975",
   "E1978",
   "E1979",
+  "E1976",
   "E1980",
   "E2030",
   "E2075",
@@ -5329,6 +5330,11 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, all 209 SFRS-tagged strings (0x63f76bc3..0x63f7bf96) resolve to real LDR Rd,[pc,#imm] + ADD Rd,pc loads: 225 sites in 98 functions (222 sites in 95 indexed extents plus 3 at the true entries 0x63a8eacc/0x63a8f024/0x63a95fdc), all passed as the r0 format to the no-op sink 0x63c26e94. The strings cover the UPM/DFS state machine, ScalarInfraFuncCmdJpeg/LiveView, PathCmd/SET_PATH, ScalarInfraAudioManager and AudioSequence, EFFECTMOVIEREC, MOTIONSHOTVIDEO, SUPERSTABLEMOVIE, PIN/Async and SA_CALC. The index has 106 SFRS string_ref rows in 62 functions covering 102 strings: 104 via=base rows are genuine, while the two via=direct rows 0x63aa1424/0x63aa14a4 -> 0x63f76e12 are interior-pointer 'ETRY' data references to 0x63ac7970/0x63aca81c, not format consumers; the index misses 107 strings and 36 consumer functions."
 evidence = ["E1979"]
+id = "C1976"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c, all 107 SFRA-tagged strings (0x63f76ade..0x63f78efe) resolve to real LDR Rd,[pc,#imm] + high-register ADD Rd,pc loads: 126 sites in 50 indexed function extents, all passed as the r0 format to the no-op sink 0x63c26e94. The strings cover ScalarInfraAsyncMain and the JPEG buffer pool (0x63a90c38, 0x63a915a8/0x63a9161c/0x63a9168c/0x63a91e0c/0x63a91f28/0x63a91f94), close teardown (0x63a912b0, 0x63a91ca8), the rate-control option parser and quantizer feedback (0x63a916c4, 0x63a91b28, 0x63a9242c, 0x63a92560) with allocators (0x63a918c6, 0x63a92968, 0x63a932fc, 0x63a93f00), the RC/JPEG/LiveView sequence (0x63a8d5e8, 0x63a8d674, 0x63a921c0, 0x63a92a20, 0x63a92bfc, 0x63a92cba, 0x63a92d40, 0x63a92e7c), SA notify/result/YC (0x63a93690, 0x63a937c4, 0x63a93ae8, 0x63a93b44, 0x63a93c98, 0x63a93e88, 0x63a94098, 0x63a94904, 0x63a94b00, 0x63a94bac, 0x63a976dc) and the SFR YC converters/header (0x63a94c5c, 0x63a94cb8, 0x63a94de0..0x63a9520c, 0x63a95270). The index has 71 SFRA string_ref rows in 35 functions covering 66 strings; all 71 via=base rows match a genuine pair, and the index misses 41 strings and 15 consumer functions. The NULL-path 0xEE fill is 0x63d9530c on this build, not E2830's 0x63d838b2."
+evidence = ["E1976"]
 
 [[claim]]
 id = "C917"
