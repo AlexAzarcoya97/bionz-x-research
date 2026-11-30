@@ -3422,7 +3422,8 @@
         "C933",
         "C934",
         "C935",
-        "C936"
+        "C936",
+        "C937"
       ],
       "inactive_claims": [
         "C916",
@@ -7403,6 +7404,13 @@
         "area": "native-debugger",
         "kind": "claim",
         "id": "C11",
+        "file": "0219-sd-journal-authorization-and-storage-preflight.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C937",
         "file": "0219-sd-journal-authorization-and-storage-preflight.md",
         "status": "verified-offline"
       },
@@ -15216,6 +15224,13 @@
         "id": "C936",
         "file": "0807-ilce-7m3-mod-loader-v2-port-loads-smod-from-sd-in-qemu.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C937",
+        "file": "0807-ilce-7m3-mod-loader-v2-port-loads-smod-from-sd-in-qemu.md",
+        "status": "verified-offline"
       }
     ],
     "E0808": [
@@ -15223,6 +15238,13 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C936",
+        "file": "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C937",
         "file": "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md",
         "status": "verified-offline"
       }
@@ -15240,6 +15262,15 @@
         "kind": "hazard",
         "id": "H01",
         "file": "0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md"
+      }
+    ],
+    "E0810": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C937",
+        "file": "0810-ilce-7m3-self-contained-ram-kit-libjit-and-persistent-state-lock-in-qemu.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -32579,6 +32610,9 @@
     ],
     "0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md": [
       "platform-multidevice"
+    ],
+    "0810-ilce-7m3-self-contained-ram-kit-libjit-and-persistent-state-lock-in-qemu.md": [
+      "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
