@@ -375,17 +375,26 @@ def main(argv=None, connect=None):
     connect = connect or cd.connect
     try:
         check_out_dir(args.out)      # before any camera request
+        Path(args.out).mkdir(parents=True, exist_ok=True)
     except OutputDirNotEmpty as exc:
         print(f"wifisync_diag: {exc}", file=sys.stderr)
+        return 2
+    except OSError as exc:
+        print(f"wifisync_diag: cannot write to {args.out}: {exc}", file=sys.stderr)
         return 2
     ensure_pmca(explicit=getattr(args, "pmca", None))
     try:
         with connect(args.transport, host=args.host, port=args.port) as debugger:
             steps, _summary = collect(debugger, args.out, with_ring=args.with_ring)
-    except (RuntimeError, OSError, ImportError, TimeoutError) as exc:
-        if "found 0" not in str(exc):
+    except (RuntimeError, OSError, ImportError, TimeoutError, ValueError) as exc:
+        # Only "found 0" means no camera. Two cameras, a busy debugger, a missing PMCA or
+        # a TCP transport without --host are other problems and are reported as such.
+        if "found 0" in str(exc):
+            print(NO_CAMERA_MESSAGE, file=sys.stderr)
+        else:
             print(f"wifisync_diag: could not talk to the camera: {exc}", file=sys.stderr)
-        print(NO_CAMERA_MESSAGE, file=sys.stderr)
+            if isinstance(exc, ImportError):
+                print("PMCA was not found; pass its checkout folder with --pmca.", file=sys.stderr)
         return 2
     print(f"Wrote {len(steps)} artifacts and summary.txt to {args.out}")
     print(f"Review before sharing: raw artifacts keep MAC addresses and the SSID. "

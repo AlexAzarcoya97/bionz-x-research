@@ -360,5 +360,56 @@ class OutputDirTest(unittest.TestCase):
             self.assertEqual((Path(tmp) / "summary.txt").read_text(), "earlier run")
 
 
+class MainErrorsTest(unittest.TestCase):
+    """Only "found 0" means no camera. Anything else is reported as what it is."""
+
+    def _run(self, exc, argv=None):
+        @contextlib.contextmanager
+        def failing(*a, **k):
+            raise exc
+            yield
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), tempfile.TemporaryDirectory() as tmp:
+            code = wd.main(argv or ["collect", "--out", tmp], connect=failing)
+        return code, err.getvalue()
+
+    def test_two_cameras_is_not_no_camera(self):
+        code, err = self._run(RuntimeError("Expected one existing MSC/MTP camera; found 2. No mode switch attempted."))
+        self.assertEqual(code, 2)
+        self.assertIn("found 2", err)
+        self.assertNotIn("No camera found", err)
+
+    def test_busy_debugger_is_not_no_camera(self):
+        code, err = self._run(TimeoutError("Another workspace client is using the camera debugger"))
+        self.assertEqual(code, 2)
+        self.assertIn("Another workspace client", err)
+        self.assertNotIn("No camera found", err)
+
+    def test_tcp_without_host_is_a_message_not_a_traceback(self):
+        code, err = self._run(ValueError("TCP transport requires --host or A6400_DEBUG_HOST"))
+        self.assertEqual(code, 2)
+        self.assertIn("--host", err)
+        self.assertNotIn("No camera found", err)
+
+    def test_found_0_still_explains_how_to_plug_the_camera(self):
+        code, err = self._run(RuntimeError("Expected one existing MSC/MTP camera; found 0."))
+        self.assertEqual(code, 2)
+        self.assertIn("No camera found", err)
+
+    def test_unwritable_output_folder_is_not_a_camera_problem(self):
+        @contextlib.contextmanager
+        def fake(*a, **k):
+            yield good_debugger()
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), tempfile.TemporaryDirectory() as tmp:
+            blocker = Path(tmp) / "file"
+            blocker.write_text("not a folder")
+            code = wd.main(["collect", "--out", str(blocker / "diag")], connect=fake)
+        self.assertEqual(code, 2)
+        self.assertIn("cannot write", err.getvalue())
+        self.assertNotIn("No camera found", err.getvalue())
+        self.assertNotIn("could not talk to the camera", err.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
