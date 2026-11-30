@@ -53,23 +53,28 @@ abstract class SyncBridge {
   Future<List<CameraHistory>> clearSyncHistory();
 }
 
-/// The camera's card through its catalog (sync modes): the phone's record
-/// of its files, downloads asked for, Pause, and the kept previews. A
-/// bridge without it (tests, older hosts) shows the sync before catalogs.
+/// The camera's card through its catalog: the phone's record of its files,
+/// full files asked for, Pause and Cancel of "Download all files", and the
+/// kept previews. A bridge without it (tests, older hosts) shows the sync
+/// before catalogs.
 abstract class CardSyncing {
   /// Every file the phone knows of [cameraId]'s card; null when the
   /// platform cannot answer.
   Future<List<CardFile>?> getCardFiles(String cameraId);
 
-  /// Asks for these card files ([CardFile.key]): they come before anything
-  /// else, even while paused, and the sync starts if it is off. Returns how
-  /// many files are now asked for.
-  Future<int> requestCardFiles(String cameraId, List<String> keys);
+  /// Asks for the full files of these card files ([CardFile.key]); the sync
+  /// starts if it is off. [urgent]: one photo (first, never paused);
+  /// otherwise "Download all files". Returns how many are now asked for.
+  Future<int> requestCardFiles(
+    String cameraId,
+    List<String> keys, {
+    bool urgent = true,
+  });
 
-  /// Drops every file asked for and not yet on the phone.
+  /// Cancel: drops every file still asked for; what came stays.
   Future<int> cancelCardRequests(String cameraId);
 
-  /// Pause (true) or Resume (false) the older photos; returns the state.
+  /// Pause (true) or Resume (false) "Download all files"; returns the state.
   Future<bool> setSyncPaused(bool paused);
 
   /// A card file's kept preview, at most [maxDim] on its long side; null
@@ -132,7 +137,10 @@ class PlatformSyncBridge
   @override
   Future<SyncConfig> saveConfig(SyncConfig config) async {
     try {
-      final raw = await _method.invokeMethod<dynamic>('saveConfig', config.toMap());
+      final raw = await _method.invokeMethod<dynamic>(
+        'saveConfig',
+        config.toMap(),
+      );
       if (raw is Map) return SyncConfig.fromMap(raw);
     } on MissingPluginException {
       // No-op in headless widget tests.
@@ -409,11 +417,16 @@ class PlatformSyncBridge
   }
 
   @override
-  Future<int> requestCardFiles(String cameraId, List<String> keys) async {
+  Future<int> requestCardFiles(
+    String cameraId,
+    List<String> keys, {
+    bool urgent = true,
+  }) async {
     try {
       return await _method.invokeMethod<int>('requestCardFiles', {
             'cameraId': cameraId,
             'keys': keys,
+            'urgent': urgent,
           }) ??
           0;
     } on MissingPluginException {

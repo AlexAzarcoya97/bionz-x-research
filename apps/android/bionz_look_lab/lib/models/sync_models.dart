@@ -19,9 +19,6 @@ class SyncConfig {
     this.port = 8765,
     this.autoSuggestWifi = true,
     this.arwInstantPreview = true,
-    this.fetchMode = FetchMode.previews,
-    this.cardScope = CardScope.newOnly,
-    this.previewCacheMb = defaultPreviewCacheMb,
   });
 
   final String ssid;
@@ -31,18 +28,6 @@ class SyncConfig {
   final bool autoSuggestWifi;
   final bool arwInstantPreview;
 
-  /// What the phone fetches of each photo, with a camera that has a
-  /// catalog: previews by default.
-  final FetchMode fetchMode;
-
-  /// Which photos, with a camera that has a catalog: new ones by default.
-  final CardScope cardScope;
-
-  /// Most the card's previews may take on the phone, in MB.
-  final int previewCacheMb;
-
-  static const defaultPreviewCacheMb = 500;
-
   factory SyncConfig.fromMap(Map<dynamic, dynamic> map) {
     return SyncConfig(
       ssid: (map['ssid'] as String?) ?? 'A6400-5G-SYNC',
@@ -51,10 +36,6 @@ class SyncConfig {
       port: (map['port'] as num?)?.toInt() ?? 8765,
       autoSuggestWifi: (map['autoSuggestWifi'] as bool?) ?? true,
       arwInstantPreview: (map['arwInstantPreview'] as bool?) ?? true,
-      fetchMode: FetchMode.of(map['fetchMode'] as String?),
-      cardScope: CardScope.of(map['cardScope'] as String?),
-      previewCacheMb:
-          (map['previewCacheMb'] as num?)?.toInt() ?? defaultPreviewCacheMb,
     );
   }
 
@@ -65,9 +46,6 @@ class SyncConfig {
     int? port,
     bool? autoSuggestWifi,
     bool? arwInstantPreview,
-    FetchMode? fetchMode,
-    CardScope? cardScope,
-    int? previewCacheMb,
   }) {
     return SyncConfig(
       ssid: ssid ?? this.ssid,
@@ -76,23 +54,17 @@ class SyncConfig {
       port: port ?? this.port,
       autoSuggestWifi: autoSuggestWifi ?? this.autoSuggestWifi,
       arwInstantPreview: arwInstantPreview ?? this.arwInstantPreview,
-      fetchMode: fetchMode ?? this.fetchMode,
-      cardScope: cardScope ?? this.cardScope,
-      previewCacheMb: previewCacheMb ?? this.previewCacheMb,
     );
   }
 
   Map<String, dynamic> toMap() => {
-    'ssid': ssid,
-    'psk': psk,
-    'host': host,
-    'port': port,
-    'autoSuggestWifi': autoSuggestWifi,
-    'arwInstantPreview': arwInstantPreview,
-    'fetchMode': fetchMode.wire,
-    'cardScope': cardScope.wire,
-    'previewCacheMb': previewCacheMb,
-  };
+        'ssid': ssid,
+        'psk': psk,
+        'host': host,
+        'port': port,
+        'autoSuggestWifi': autoSuggestWifi,
+        'arwInstantPreview': arwInstantPreview,
+      };
 
   /// The camera connection as typed in Settings or in the setup: an empty
   /// field keeps the saved value, the port is clamped to 1024..65535.
@@ -292,12 +264,12 @@ class SyncSnapshot {
   /// Progress of the current sync session.
   final LiveSession live;
 
-  /// The camera serves its card's catalog (WiFiSync "catalog":1): the sync
-  /// modes apply. false: an older WiFiSync, every photo comes as before;
-  /// null: not known yet (no camera seen in this sync).
+  /// The camera serves its card's catalog (WiFiSync "catalog":1): its
+  /// card's previews come, full files on request. false: an older
+  /// WiFiSync, every photo comes as before; null: not known yet.
   final bool? catalog;
 
-  /// Pause: older photos wait; new photos and files asked for still come.
+  /// "Download all files" is paused (photos asked for one by one still come).
   final bool syncPaused;
 
   /// Moves whenever the phone's record of the card changes: read it again.
@@ -362,8 +334,7 @@ class SyncSnapshot {
       gradedCount: (map['gradedCount'] as num?)?.toInt() ?? 0,
       lastError: (map['lastError'] as String?) ?? '',
       hookName:
-          (map['hookName'] as String?) ??
-          'NoOpPostTransferHook (Transfer-only v1)',
+          (map['hookName'] as String?) ?? 'NoOpPostTransferHook (Transfer-only v1)',
       cameraLink: (map['cameraLink'] as String?) ?? 'idle',
       cameraLinkDetail: (map['cameraLinkDetail'] as String?) ?? '',
       syncNowAsked: (map['syncNowAsked'] as num?)?.toInt() ?? 0,

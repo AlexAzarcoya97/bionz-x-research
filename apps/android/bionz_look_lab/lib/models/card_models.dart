@@ -1,31 +1,5 @@
 import 'sync_models.dart';
 
-/// What the phone fetches of each photo (Settings): the camera's preview,
-/// the full file only on request; or the full files.
-enum FetchMode {
-  previews('previews'),
-  full('full');
-
-  const FetchMode(this.wire);
-  final String wire;
-
-  static FetchMode of(String? wire) =>
-      values.firstWhere((m) => m.wire == wire, orElse: () => previews);
-}
-
-/// Which photos the sync works through by itself (Settings): those taken
-/// after the phone first met the camera, or the whole card.
-enum CardScope {
-  newOnly('new'),
-  wholeCard('card');
-
-  const CardScope(this.wire);
-  final String wire;
-
-  static CardScope of(String? wire) =>
-      values.firstWhere((s) => s.wire == wire, orElse: () => newOnly);
-}
-
 /// One file of the camera's card, as the phone's ledger knows it
 /// (CardLedger.kt): seen in the camera's catalog, its preview kept on the
 /// phone or not, its full file on the phone or not.
@@ -42,6 +16,7 @@ class CardFile {
     this.preview = false,
     this.downloaded = false,
     this.requested = false,
+    this.urgent = false,
   }) : ext = ext ?? '';
 
   final String folder;
@@ -68,8 +43,12 @@ class CardFile {
   /// The full file is on the phone.
   final bool downloaded;
 
-  /// Asked for, not on the phone yet.
+  /// Its full file is asked for, not on the phone yet.
   final bool requested;
+
+  /// Asked for on its own (a download from its sheet, an export): first,
+  /// never held by Pause. false within "Download all files".
+  final bool urgent;
 
   /// The camera file it is (see [cameraFileKey]).
   String get key => cameraFileKey(folder, name);
@@ -105,6 +84,7 @@ class CardFile {
     preview: (map['preview'] as bool?) ?? false,
     downloaded: (map['downloaded'] as bool?) ?? false,
     requested: (map['requested'] as bool?) ?? false,
+    urgent: (map['urgent'] as bool?) ?? false,
   );
 
   static List<CardFile> listFrom(dynamic raw) {
@@ -312,7 +292,8 @@ class TransferEstimate {
       seconds == null ? null : Duration(seconds: seconds!);
 }
 
-/// What the camera's catalog pass is doing (snapshot "cardSync").
+/// What the camera's card pass is doing (snapshot "cardSync"): the card's
+/// previews still to come, and the full files asked for.
 class CardSyncProgress {
   const CardSyncProgress({
     this.previewsDone = 0,
@@ -321,7 +302,6 @@ class CardSyncProgress {
     this.filesLeft = 0,
     this.bytesDone = 0,
     this.bytesLeft = 0,
-    this.askedLeft = 0,
     this.rateBytesPerSec = 0,
     this.paused = false,
     this.current = '',
@@ -329,18 +309,22 @@ class CardSyncProgress {
 
   final int previewsDone;
   final int previewsLeft;
+
+  /// Full files of this sync already on the phone, and those still asked for.
   final int filesDone;
   final int filesLeft;
   final int bytesDone;
   final int bytesLeft;
-
-  /// Files asked for in the app, still to come.
-  final int askedLeft;
   final double rateBytesPerSec;
+
+  /// The full-file downloads are paused.
   final bool paused;
 
   /// The card file arriving now; "" when none.
   final String current;
+
+  /// Full files are on their way (or paused).
+  bool get downloading => filesLeft > 0;
 
   /// Something of the card is on its way, or waits (paused).
   bool get active => filesLeft > 0 || previewsLeft > 0;
@@ -354,7 +338,6 @@ class CardSyncProgress {
       filesLeft: i('filesLeft'),
       bytesDone: i('bytesDone'),
       bytesLeft: i('bytesLeft'),
-      askedLeft: i('askedLeft'),
       rateBytesPerSec: (map['rateBytesPerSec'] as num?)?.toDouble() ?? 0,
       paused: (map['paused'] as bool?) ?? false,
       current: (map['current'] as String?) ?? '',

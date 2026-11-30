@@ -34,27 +34,11 @@ List<CardPhoto> _photos(List<Map<String, Object>> raw) =>
 
 void main() {
   group('settings', () {
-    test('previews and new photos only by default, kept as sent', () {
-      const cfg = SyncConfig();
-      expect(cfg.fetchMode, FetchMode.previews);
-      expect(cfg.cardScope, CardScope.newOnly);
-      expect(cfg.previewCacheMb, 500);
-      final back = SyncConfig.fromMap(
-        cfg
-            .copyWith(
-              fetchMode: FetchMode.full,
-              cardScope: CardScope.wholeCard,
-              previewCacheMb: 1024,
-            )
-            .toMap(),
-      );
-      expect(back.fetchMode, FetchMode.full);
-      expect(back.cardScope, CardScope.wholeCard);
-      expect(back.previewCacheMb, 1024);
-      // An app before the sync modes sends nothing: the defaults.
-      expect(SyncConfig.fromMap({}).fetchMode, FetchMode.previews);
-      expect(FetchMode.of('nonsense'), FetchMode.previews);
-      expect(CardScope.of(null), CardScope.newOnly);
+    test('no choice to make: the config carries no sync mode', () {
+      final map = const SyncConfig().toMap();
+      expect(map.keys, isNot(contains('fetchMode')));
+      expect(map.keys, isNot(contains('cardScope')));
+      expect(map.keys, isNot(contains('previewCacheMb')));
     });
   });
 
@@ -68,7 +52,6 @@ void main() {
         'cardSync': {
           'filesLeft': 3,
           'bytesLeft': 60 * _mb,
-          'askedLeft': 1,
           'previewsLeft': 2,
           'paused': true,
           'current': 'DSC00004.ARW',
@@ -79,7 +62,7 @@ void main() {
       expect(s.cardVersion, 7);
       expect(s.measuredRate, 4.5e6);
       expect(s.cardSync.filesLeft, 3);
-      expect(s.cardSync.askedLeft, 1);
+      expect(s.cardSync.downloading, isTrue);
       expect(s.cardSync.active, isTrue);
       expect(s.cardSync.current, 'DSC00004.ARW');
     });
@@ -135,41 +118,8 @@ void main() {
     });
   });
 
-  group('the four profiles, as the gallery shows them', () {
-    test('1. whole card once: everything ends on the phone', () {
-      final photos = _photos([
-        _file(1, 'ARW', downloaded: true),
-        _file(1, 'JPG', downloaded: true),
-        _file(2, 'JPG', downloaded: true),
-        _file(3, 'ARW', baseline: false, downloaded: true),
-      ]);
-      expect(photos.every((p) => p.onPhone), isTrue);
-      expect(const CardFilter(notOnPhone: true).apply(photos), isEmpty);
-    });
-
-    test('2. new photos only: the older ones stay on the camera', () {
-      final photos = _photos([
-        _file(1, 'ARW'),
-        _file(2, 'JPG'),
-        _file(3, 'ARW', baseline: false, downloaded: true),
-      ]);
-      final waiting = const CardFilter(notOnPhone: true).apply(photos);
-      expect(waiting.map((p) => p.stem), ['DSC00002', 'DSC00001']);
-      expect(photos.first.onPhone, isTrue);
-    });
-
-    test('3. paused: what waits is still counted', () {
-      final s = SyncSnapshot.fromMap({
-        'cameraCatalog': 1,
-        'syncPaused': true,
-        'cardSync': {'filesLeft': 12, 'bytesLeft': 290 * _mb, 'paused': true},
-      });
-      expect(s.syncPaused, isTrue);
-      expect(s.cardSync.filesLeft, 12);
-      expect(s.cardSync.active, isTrue);
-    });
-
-    test('4. previews of the whole card, one file on request', () {
+  group('the card, as the gallery shows it', () {
+    test('previews of the whole card, nothing on the phone by itself', () {
       final photos = _photos([
         _file(1, 'ARW', preview: true),
         _file(1, 'JPG'),
@@ -178,10 +128,47 @@ void main() {
       ]);
       expect(photos.every((p) => p.previewFile != null), isTrue);
       expect(photos.any((p) => p.onPhone), isFalse);
-      // Tap the pair, "both": the two files' keys go to the phone's ledger.
-      final keys = photos.last.filesFor(CardPick.both).map((f) => f.key);
-      expect(keys, ['100MSDCF/DSC00001.ARW', '100MSDCF/DSC00001.JPG']);
       expect(photos.last.previewFile!.isRaw, isTrue);
+    });
+
+    test('one photo: the JPG, the RAW or both of a pair', () {
+      final pair = _photos([_file(1, 'ARW'), _file(1, 'JPG')]).single;
+      expect(pair.filesFor(CardPick.both).map((f) => f.key), [
+        '100MSDCF/DSC00001.ARW',
+        '100MSDCF/DSC00001.JPG',
+      ]);
+      expect(pair.filesFor(CardPick.raw).single.isRaw, isTrue);
+    });
+
+    test('"Download all files": what is left, paused or not', () {
+      final s = SyncSnapshot.fromMap({
+        'cameraCatalog': 1,
+        'syncPaused': true,
+        'cardSync': {
+          'filesDone': 3,
+          'filesLeft': 12,
+          'bytesLeft': 290 * _mb,
+          'paused': true,
+        },
+      });
+      expect(s.syncPaused, isTrue);
+      expect(s.cardSync.downloading, isTrue);
+      expect(s.cardSync.filesDone, 3);
+      // Cancelled or done: nothing left, what came stays on the phone.
+      final done = SyncSnapshot.fromMap({
+        'cameraCatalog': 1,
+        'cardSync': {'filesDone': 3, 'filesLeft': 0},
+      });
+      expect(done.cardSync.downloading, isFalse);
+    });
+
+    test('a photo asked for on its own is marked so', () {
+      final f = CardFile.listFrom([
+        {..._file(1, 'ARW'), 'requested': true, 'urgent': true},
+      ]).single;
+      expect(f.requested, isTrue);
+      expect(f.urgent, isTrue);
+      expect(CardPhoto.group([f]).single.requested, isTrue);
     });
   });
 
