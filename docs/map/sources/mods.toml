@@ -25,6 +25,7 @@ records = [
   "mods/*",
   "external-zve10-menu/*",
   "external-open-gate-retail-200/*",
+  "external-dcv-soft-retail-200/*",
   "external-wifisync-retail-200/*",
 ]
 
@@ -77,6 +78,14 @@ name = "OpenGate32 / OpenGateSensor"
 aliases = ["OpenGate32.mod", "OpenGateSensor.mod", "open_gate_32", "open_gate_sensor"]
 related = ["mod.loader-v2"]
 summary = "RAM-only 3-tier SMOD v2 + SMNU nested-submenu mods (5.1K True 4K 5064x3376/4140x2760 default, 6K Reg01 Full 6000x4000 + reg 0x0001=0x40 + S-Ele crash guard, and Full-FOV 2K Mode 10 1996x1332) synchronizing ExlHelper, DMM, VPI, ZIMA DVENC, and libmpr.so EncOpen (.text + .rodata) for 3240x2160, 1620x1080, or Anamorphic recording on ILCE-6400 and ILCE-6400A."
+
+[[entity]]
+id = "mod.dcv-soft"
+kind = "module"
+name = "DCV Soft 50%"
+aliases = ["DcvSoft.mod", "dcv_soft", "dcv_psf_table_movie_4k.bin", "dcv_psf_table_movie_bayer.bin"]
+related = ["mod.loader-v2"]
+summary = "RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that rebuilds the three movie dcv_psf deconvolution tables at half strength with the corrected E0678 layout (data at byte 144, 63 symmetric zones; Bayer 3x63x48) and bind-mounts them from tmpfs over /usr/sabin; OFF detaches the mounts."
 
 [[claim]]
 id = "C01"
@@ -263,3 +272,10 @@ entities = ["mod.wifisync"]
 status = "verified-offline"
 text = "An ilce_6400_8257 target builds WiFiSync for the public-updater ILCE-6400 2.00 build (8.2.5.7): the libmpr.so/libInfraFsys.so size and first-4-KiB FNV pins and the ConPutWriteStill hook (libmpr.so +0x008791A4, same 12 original bytes) were re-read from the updater, and the six Fsys entry offsets and identity bytes equal the 8.2.6.0 pins. The default package is byte-identical before and after the change; the 8257 package passes the Unicorn packaging checks against the retail libmpr.so. Built offline, not run on a camera."
 evidence = ["doc:external-wifisync-retail-200/README.md"]
+
+[[claim]]
+id = "C29"
+entities = ["mod.dcv-soft"]
+status = "verified-offline"
+text = "DcvSoft.mod (1,968 B, ac736c04...) for the ILCE-6400 2.00 public-updater build (8.2.5.7) reads the retail /usr/sabin dcv_psf_table_movie.bin, _movie_4k.bin and _movie_bayer.bin (exact size and FNV-1a), scales every zone record by 1/2 with the corrected layout (rounding folded into the centre tap), checks the result against the host generator tools/research/dcv_psf_table.py and bind-mounts it from /tmp_bt; OFF detaches. In Unicorn the mod code writes tables byte-identical to the generator and restores the stock view; a 3/5-gain mutant mounts nothing. The retail loader 0x6395C414 picks movie_4k only for class 1 with flag bit 0x02 and movie_bayer only for class 2 with bit 0x04; in the E0786 emulator every call chose dcv_psf_table_movie.bin with the load flag clear, so the emulator never read any table. Host model at Q14 (assumed): half strength lowers white-noise gain 1.49 to 1.24 and MTF50 0.272 to 0.254 cy/px. No physical camera."
+evidence = ["doc:external-dcv-soft-retail-200/README.md"]

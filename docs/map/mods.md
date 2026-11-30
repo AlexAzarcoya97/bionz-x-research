@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu.
 - **Evidence span:** see record index; last reviewed 2026-11-27.
-- **Deep review:** 0 of 23 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 24 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -127,6 +127,20 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
+### <a id="mod-dcv-soft"></a>DCV Soft 50%
+
+`mod.dcv-soft` | module
+
+RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that rebuilds the three movie dcv_psf deconvolution tables at half strength with the corrected E0678 layout (data at byte 144, 63 symmetric zones; Bayer 3x63x48) and bind-mounts them from tmpfs over /usr/sabin; OFF detaches the mounts.
+
+Aliases: `DcvSoft.mod`, `dcv_soft`, `dcv_psf_table_movie_4k.bin`, `dcv_psf_table_movie_bayer.bin`
+
+Current knowledge:
+
+- **C29** `OFFLINE` DcvSoft.mod (1,968 B, ac736c04...) for the ILCE-6400 2.00 public-updater build (8.2.5.7) reads the retail /usr/sabin dcv_psf_table_movie.bin, _movie_4k.bin and _movie_bayer.bin (exact size and FNV-1a), scales every zone record by 1/2 with the corrected layout (rounding folded into the centre tap), checks the result against the host generator tools/research/dcv_psf_table.py and bind-mounts it from /tmp_bt; OFF detaches. In Unicorn the mod code writes tables byte-identical to the generator and restores the stock view; a 3/5-gain mutant mounts nothing. The retail loader 0x6395C414 picks movie_4k only for class 1 with flag bit 0x02 and movie_bayer only for class 2 with bit 0x04; in the E0786 emulator every call chose dcv_psf_table_movie.bin with the load flag clear, so the emulator never read any table. Host model at Q14 (assumed): half strength lowers white-noise gain 1.49 to 1.24 and MTF50 0.272 to 0.254 cy/px. No physical camera. ([README](../evidence/external-dcv-soft-retail-200/README.md))
+
+Related: [Mod Loader v2](#mod-loader-v2)
+
 ### <a id="mod-focus-bracket-a7c"></a>FocusBracket.mod (ILCE-7C)
 
 `mod.focus-bracket-a7c` | module
@@ -141,7 +155,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (30 files)
+## Record index (31 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -164,6 +178,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9104](../evidence/9104-a6100-photonbin-6mp-port.md) | 2026-11-24 | Porting `PhotonBin 6MP` to `ILCE-6100` (FW `1.00`) and Hardware Verification |  |  |
 | [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md) | 2026-11-26 | Sony ILCE-7C (a7C) QEMU board, hostwin transfers, and Mod Loader v2 port |  |  |
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
+| [README.md](../evidence/external-dcv-soft-retail-200/README.md) | 2026-11-30 | External receipt: DCV Soft 50% (`DcvSoft.mod`) and movie image-quality reads on ILCE-6400 retail FW 2.00 (`8.2.5.7`) — 2026-11-30 |  | ac736c0454ed57fd0ea1c41a5d8176d2efdf0620ad43bd77cf163ea0cc9ed50f`). Corrected layout per E0678; |
 | [README.md](../evidence/external-open-gate-retail-200/README.md) | 2026-11-28 | External receipt: Open Gate 3:2 on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-wifisync-retail-200/README.md) | 2026-11-29 | External receipt: WiFiSync build-specific values on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-zve10-menu/README.md) | 2026-11-21 | External ZV-E10 QEMU adapted-menu receipt |  | \| Input \| UART commands injected native function events. Vertical wire labels required correction; after-draw state was awaited after consumption. This is not physical button/ADC/FRONT emulation. \| / This comparison does not supersede the upstream a6400 results in |

@@ -2148,6 +2148,23 @@
       ],
       "inactive_claims": []
     },
+    "mod.dcv-soft": {
+      "area": "mods",
+      "name": "DCV Soft 50%",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "DcvSoft.mod",
+        "dcv_soft",
+        "dcv_psf_table_movie_4k.bin",
+        "dcv_psf_table_movie_bayer.bin"
+      ],
+      "anchor": "mods.md#mod-dcv-soft",
+      "active_claims": [
+        "C29"
+      ],
+      "inactive_claims": []
+    },
     "mod.focus-bracket-a7c": {
       "area": "mods",
       "name": "FocusBracket.mod (ILCE-7C)",
@@ -25670,6 +25687,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C29",
+        "file": "external-dcv-soft-retail-200/README.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C25",
@@ -30918,6 +30942,9 @@
     ],
     "external-a6000-emulator/README.md": [
       "a6000-emulator"
+    ],
+    "external-dcv-soft-retail-200/README.md": [
+      "mods"
     ],
     "external-ilce7c-usb-ids/README.md": [
       "platform-multidevice"
