@@ -429,6 +429,38 @@ class TestSyntheticImElf(unittest.TestCase):
                               out.getvalue())
                 self.assertEqual("Several sections fit" in out.getvalue(), not with_libs, out.getvalue())
 
+    def test_check_names_the_section_when_two_bodies_share_the_libraries(self):
+        # Without version.txt the libraries of the ILCE-6400 8.2.6.0 are those of two profiles;
+        # the mod uses the section of the camera's own one, so check answers for each.
+        data, _ = build_im_elf()
+        sec = {k: analyze_bytes(data).profile[k] for k in hp.SUSPEND_KEYS}
+        mpr, fsys = b"\x01" * 5000, b"\x02" * 4500
+        files = {"libmpr.so": hp.library_print(mpr), "libInfraFsys.so": hp.library_print(fsys)}
+        for same_section in (True, False):
+            with self.subTest(same_section=same_section), tempfile.TemporaryDirectory() as tmp:
+                fw, prof_dir = Path(tmp) / "fw", Path(tmp) / "profiles"
+                fw.mkdir()
+                prof_dir.mkdir()
+                for ident, body, log_id in (("a-6100", 38115, 111), ("b-6400", 38111, 111 if same_section else 222)):
+                    (prof_dir / f"{ident}.json").write_text(json.dumps(
+                        {"id": ident, "identity": {"system_version": f"{body}_01.2020010101"},
+                         "camera_id": "0xa6400001", "files": files, "suspend_hook": {**sec, "log_id": log_id}}))
+                (fw / "im.elf").write_bytes(data)
+                (fw / "libmpr.so").write_bytes(mpr)
+                (fw / "libInfraFsys.so").write_bytes(fsys)
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(hp.main(["check", "--firmware-dir", str(fw), "--profiles", str(prof_dir)]), 0)
+                self.assertIn("LIBRARIES MATCH a-6100, b-6400:", out.getvalue())
+                if same_section:
+                    self.assertIn("use the suspend hook of the camera's own profile (a-6100 or b-6400, the same "
+                                  "section) on this im.elf: expect 'hook_profile 111'", out.getvalue())
+                else:
+                    self.assertIn("On the body of a-6100, the mod would use the suspend hook of a-6100: expect "
+                                  "'hook_profile 111'", out.getvalue())
+                    self.assertIn("On the body of b-6400, the mod would use the suspend hook of b-6400: expect "
+                                  "'hook_profile 222'", out.getvalue())
+
 
 @unittest.skipUnless(os.environ.get("WIFISYNC_EXTRA_IM_ELF"), "set WIFISYNC_EXTRA_IM_ELF to an im.elf to try")
 class TestExtraImElf(unittest.TestCase):
@@ -635,11 +667,14 @@ class TestCameraProfilesFromFirmware(unittest.TestCase):
                 out = io.StringIO()
                 with contextlib.redirect_stdout(out):
                     self.assertEqual(hp.main(["check", "--firmware-dir", str(fw["dir"])]), 0, out.getvalue())
-                self.assertIn(f"LIBRARIES MATCH {committed['id']}", out.getvalue())
+                # Without version.txt, libraries two bodies share list every profile that has them.
+                self.assertRegex(out.getvalue(), rf"LIBRARIES MATCH ([a-z0-9-]+, )*{committed['id']}[,:]")
                 self.assertIn(f"MATCH {committed['id']} suspend hook", out.getvalue())
-                # Its own section, as the mod picks it, though another profile's may fit too.
-                self.assertIn(f"use the suspend hook of {committed['id']} on this im.elf: expect "
-                              f"'hook_profile {committed['suspend_hook']['log_id']}'", out.getvalue())
+                # Its own section, as the mod picks it, though another profile's may fit too
+                # (without version.txt, libraries two bodies share name both profiles).
+                line = next(x for x in out.getvalue().splitlines() if "would use the suspend hook of" in x)
+                self.assertIn(committed["id"], line)
+                self.assertIn(f"'hook_profile {committed['suspend_hook']['log_id']}'", line)
 
     def test_8260_suspend_section_has_the_8257_ranges(self):
         a = json.loads(PROFILE_8257.read_text(encoding="utf-8"))["suspend_hook"]

@@ -1576,6 +1576,7 @@ def _check(files: dict[str, Path | None], source: str, directory: Path) -> int:
               if files.get(lib) is not None}
     rc = 0
     match = None                  # the profile the mod would pick from these libraries
+    owners: list[str | None] = [None]   # every profile it could pick (several: the body decides)
     sv = system_version(files)
     print(f"version.txt: {sv}" if sv else "version.txt not found: the body is not checked (the mod checks it)")
     if len(prints) == 2:
@@ -1583,7 +1584,16 @@ def _check(files: dict[str, Path | None], source: str, directory: Path) -> int:
                               body_code_of(sv) if sv else None)
         for lib, v in prints.items():
             print(f"{lib}: {v['size']} bytes, FNV-1a 4096 {v['fnv1a32_first_4096']}")
-        if match:
+        # Every profile with these libraries, whatever its body.
+        shared = [p["id"] for p in profiles if library_match([p], prints["libmpr.so"], prints["libInfraFsys.so"])]
+        if not sv and len(shared) > 1:
+            # Two bodies can share these libraries (ILCE-6100 and ILCE-6400 8.2.6.0):
+            # without version.txt the tool cannot say which profile the mod picks.
+            owners = shared
+            print(f"LIBRARIES MATCH {', '.join(shared)}: the mod picks the one of the camera's body "
+                  f"(its /version.txt). Check the offsets with: verify camera_profiles/<id>.json")
+        elif match:
+            owners = [match]
             camera_id = int(next(p["camera_id"] for p in profiles if p["id"] == match), 16)
             print(f"LIBRARIES MATCH {match}: the mod would pick this profile at ON (expect "
                   f"'camera_profile {camera_id}' in its log). Check its offsets with: "
@@ -1605,28 +1615,38 @@ def _check(files: dict[str, Path | None], source: str, directory: Path) -> int:
               + (" (the same file)" if r["same_file"] else "")
               + ("" if r["match"] else f": differs at {', '.join(bad)}"))
     # The mod tries the section of the profile its libraries matched first, then the others
-    # in table order (hook_profile_find() in wifisync_mod.c).
-    chosen = mod_section(results, match)
+    # in table order (hook_profile_find() in wifisync_mod.c). Without version.txt, libraries
+    # two bodies share leave that profile open: one answer per profile it could be.
+    picks = {o: mod_section(results, o) for o in owners}
+    chosen = next(iter(picks.values()))
     if chosen:
         # The hashes say the bytes are the same; the analysis says the rest of this file
         # does not use the path elsewhere and meets the hook's requirements.
         try:
             fresh = analyze(img, "check", "check", []).profile
-            agree = fresh["ranges"] == chosen["section"]["ranges"] and fresh["got"] == chosen["section"]["got"]
-            why = "" if agree else "it finds other ranges"
+            disagree = [r["id"] for r in picks.values() if (fresh["ranges"], fresh["got"])
+                        != (r["section"]["ranges"], r["section"]["got"])]
+            why = "it finds other ranges"
         except AnalysisError as exc:
-            agree, why = False, str(exc)
-        if not agree:
-            print(f"{chosen['id']} matches by hash, but the analysis of this file does not agree "
-                  f"({why}): do not use the hook before a review (docs/WIFISYNC_PORTING.md).")
+            disagree, why = [r["id"] for r in picks.values()], str(exc)
+        if disagree:
+            print(f"{', '.join(dict.fromkeys(disagree))} matches by hash, but the analysis of this file "
+                  f"does not agree ({why}): do not use the hook before a review (docs/WIFISYNC_PORTING.md).")
             return 1
         print("The analysis of this file agrees: one function writes /sys/power/state, through "
               "these PLT stubs and GOT words.")
         if match is None and sum(r["match"] for r in results) > 1:
             print("Several sections fit: the mod tries the one of the profile its libraries match "
                   "first. Without that profile, the first in table order is named below.")
-        print(f"The mod would use the suspend hook of {chosen['id']} on this im.elf: expect "
-              f"'hook_profile {chosen['log_id']}' then 'suspend_hook 1' in its log at ON.")
+        if len({r["log_id"] for r in picks.values()}) == 1:
+            ids = list(dict.fromkeys(r["id"] for r in picks.values()))
+            who = ids[0] if len(ids) == 1 else f"the camera's own profile ({' or '.join(ids)}, the same section)"
+            print(f"The mod would use the suspend hook of {who} on this im.elf: expect "
+                  f"'hook_profile {chosen['log_id']}' then 'suspend_hook 1' in its log at ON.")
+        else:
+            for owner, r in picks.items():
+                print(f"On the body of {owner}, the mod would use the suspend hook of {r['id']}: expect "
+                      f"'hook_profile {r['log_id']}' then 'suspend_hook 1' in its log at ON.")
         return rc
     print("No camera profile's suspend hook fits this im.elf.")
     try:

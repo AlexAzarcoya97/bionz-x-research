@@ -1,9 +1,12 @@
 # WiFiSync: camera-side design and verified contracts
 
-Status: camera-side implementation complete for Phases 0–2 **offline**. The
-5 GHz AP and the on-camera WFS reads have **not** been run on a physical camera
-in this work; the Phase 1/2 gates below remain open and are the next supervised
-session. The Android application is a separate workstream.
+Status: camera-side implementation complete for Phases 0–2 **offline**. On
+hardware there are owner's observations only, on one ILCE-6400 `8.2.5.7`: test
+builds brought the AP up on 36/80, and this revision's package synced photos (a
+RAW+JPG burst in full) and resumed after a power-save sleep, without `/status`
+or log lines ([mod README](../mods/wifisync/README.md)). The measured Phase 1/2
+gates below remain open and are the next supervised session. The Android
+application is a separate workstream.
 
 Related: [mod README](../mods/wifisync/README.md),
 [evidence E0698](evidence/0698-wifisync-camera-side-mod.md),
@@ -15,7 +18,7 @@ Related: [mod README](../mods/wifisync/README.md),
 
 ```text
 im.elf (ILCE-6400 2.00)
-├── WiFiSync.mod (SMOD v2, 71,648 B, 315,392 B bss, no hook record, 3 camera profiles)
+├── WiFiSync.mod (SMOD v2, 72,452 B, 315,392 B bss, no hook record, 5 camera profiles)
 │   ├── ConPutWriteStill hook ──► capture counter + timestamp (O(1))
 │   ├── HTTP :8765 ◄── worker thread (SYS_clone, 64 KiB mmap stack)
 │   │     ├── /status /events /manifest /file /ack /preview
@@ -175,9 +178,9 @@ hook".
 | Suite | Result | Artifact |
 | --- | --- | --- |
 | Core assertions (x86-64) | 384/384 (376 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 519/519 (`8.2.5.7`, `8.2.6.0`, ILCE-6400A 1.01 and ILCE-6100 files) | `artifacts/tests/wifisync-unicorn/receipt.json` |
+| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 600/600 (the files of the five profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
 | Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, progress fields, cfg parsing) | 168/168 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
-| Adapter host shim (`wifisync_mod.c` itself, Linux) | 148/148 | `tests/test_wifisync_adapter_shim.py` |
+| Adapter host shim (`wifisync_mod.c` itself, Linux) | 150/150 | `tests/test_wifisync_adapter_shim.py` |
 | Phase 0 contracts (not re-run for this revision: needs the extracted firmware) | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard and `ap.sh` behaviour tests | 52/52 | `tests/test_wifisync_scripts.py` |
 | Contract unittest (needs the extracted firmware; not re-run for this revision) | 6/6 | `tests/test_wifisync_contracts.py` |
