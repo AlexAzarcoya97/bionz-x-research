@@ -486,6 +486,107 @@ static void run_cfg_checks(void) {
                                  c.camera_id == 0xa6400abcu);
 }
 
+/* ws_wait_bounded with a fake child: exits after N polls, or never. */
+typedef struct fake_child {
+    uint32_t polls, exit_after, killed, slept_ms;
+    int status;
+    uint32_t reaped_elsewhere;      /* 1: once exited, wait4 says ECHILD (im.elf reaped it) */
+    uint32_t rc_file, rc_value, rc_after;   /* result file: present (after N reads) and its value */
+    uint32_t rc_reads;
+} fake_child;
+
+static int fc_poll(void *ctx, int pid, int *status) {
+    fake_child *f = (fake_child *)ctx;
+    (void)pid;
+    f->polls++;
+    if (f->killed) { *status = 9; return 1; }           /* reaped after SIGKILL */
+    if (f->exit_after && f->polls >= f->exit_after) {
+        if (f->reaped_elsewhere) return -10;            /* -ECHILD */
+        *status = f->status;
+        return 1;
+    }
+    return 0;
+}
+
+static int fc_read_rc(void *ctx, uint32_t *rc) {
+    fake_child *f = (fake_child *)ctx;
+    f->rc_reads++;
+    if (!f->rc_file || f->rc_reads < f->rc_after) return 0;
+    *rc = f->rc_value;
+    return 1;
+}
+static void fc_kill(void *ctx, int pid) { (void)pid; ((fake_child *)ctx)->killed = 1; }
+static void fc_sleep(void *ctx, uint32_t ms) { ((fake_child *)ctx)->slept_ms += ms; }
+
+/* A clock that moves 10 ms per 1 ms sleep request (HZ=100 rounding). */
+typedef struct fake_clock { uint32_t now, sleeps, clear_after; volatile uint32_t flag; } fake_clock;
+static uint32_t fk_now(void *ctx) { return ((fake_clock *)ctx)->now; }
+static void fk_sleep(void *ctx, uint32_t ms) {
+    fake_clock *k = (fake_clock *)ctx;
+    (void)ms;
+    k->now += 10u;
+    k->sleeps++;
+    if (k->clear_after && k->sleeps >= k->clear_after) k->flag = 0;
+}
+
+static void run_wait_checks(void) {
+    fake_child f;
+    ws_child_ops ops;
+    int err;
+    ops.poll_exit = fc_poll;
+    ops.kill_group = fc_kill;
+    ops.sleep_ms = fc_sleep;
+    ops.read_rc = fc_read_rc;
+    ws_memset(&f, 0, sizeof(f));
+    ops.ctx = &f;
+    f.exit_after = 3;
+    f.status = 0;                                        /* exit(0) */
+    chk("wait_child_exits_rc0", ws_wait_bounded(&ops, 42, 10000, 20, &err) == 0u && !f.killed &&
+                                f.slept_ms == 40u && err == 0);
+    ws_memset(&f, 0, sizeof(f));
+    f.exit_after = 1;
+    f.status = 3 << 8;                                   /* exit(3) */
+    chk("wait_child_exit_code", ws_wait_bounded(&ops, 42, 10000, 20, 0) == 3u);
+    ws_memset(&f, 0, sizeof(f));                         /* a hung ap.sh: never exits */
+    chk("wait_hung_child_times_out", ws_wait_bounded(&ops, 42, 1000, 20, 0) == WS_WAIT_TIMED_OUT);
+    chk("wait_hung_child_killed_within_cap", f.killed && f.slept_ms <= 1000u + 20u * 10u);
+    /* im.elf reaped our child (ECHILD): the result file gives the code. */
+    ws_memset(&f, 0, sizeof(f));
+    f.exit_after = 2; f.reaped_elsewhere = 1; f.rc_file = 1; f.rc_value = 0;
+    chk("wait_echild_reads_rc_file", ws_wait_bounded(&ops, 42, 30000, 20, &err) == 0u && err == -10 &&
+                                     !f.killed);
+    ws_memset(&f, 0, sizeof(f));
+    f.exit_after = 1; f.reaped_elsewhere = 1; f.rc_file = 1; f.rc_value = 4; f.rc_after = 3;
+    chk("wait_echild_rc_file_late", ws_wait_bounded(&ops, 42, 30000, 20, 0) == 4u && f.rc_reads == 3u);
+    /* Gone and no result file: unknown at the cap, no kill (nothing to kill). */
+    ws_memset(&f, 0, sizeof(f));
+    f.exit_after = 1; f.reaped_elsewhere = 1;
+    chk("wait_echild_no_rc_file_unknown", ws_wait_bounded(&ops, 42, 1000, 20, &err) == WS_WAIT_LOST &&
+                                          err == -10 && !f.killed && f.slept_ms <= 1000u);
+
+    /* OFF waits for the worker by the clock: 4 s, not 4000 sleeps of 10 ms. */
+    {
+        fake_clock k;
+        ws_clock_ops clk;
+        ws_memset((void *)&k, 0, sizeof(k));
+        clk.ctx = &k; clk.now_ms = fk_now; clk.sleep_ms = fk_sleep;
+        k.flag = 1;
+        chk("off_wait_bounded_by_clock", ws_wait_flag_clear(&k.flag, 4000u, 1u, &clk) == -1 &&
+                                         k.now == 4000u && k.sleeps == 400u);
+        ws_memset((void *)&k, 0, sizeof(k));
+        k.flag = 1; k.clear_after = 3;
+        chk("off_wait_returns_when_worker_stops", ws_wait_flag_clear(&k.flag, 4000u, 1u, &clk) == 0 &&
+                                                  k.sleeps == 3u);
+    }
+    /* The worker sleeps on every poll result that did not wait. */
+    chk("poll_step_accept", ws_poll_step(1, 0x0001u) == WS_POLL_ACCEPT);
+    chk("poll_step_timeout_idle", ws_poll_step(0, 0) == WS_POLL_IDLE && ws_poll_step(-4, 0) == WS_POLL_IDLE);
+    chk("poll_step_err_hup_nval_backoff", ws_poll_step(1, 0x0008u) == WS_POLL_BACKOFF &&
+                                          ws_poll_step(1, 0x0010u) == WS_POLL_BACKOFF &&
+                                          ws_poll_step(1, 0x0020u) == WS_POLL_BACKOFF &&
+                                          ws_poll_step(-9, 0) == WS_POLL_BACKOFF);
+}
+
 int ws_run_checks(void);
 
 int ws_run_checks(void) {
@@ -665,6 +766,7 @@ int ws_run_checks(void) {
     chk("scan_budget_bounds_work", g_srv.cfg.scan_budget == 128u);
 
     run_cfg_checks();
+    run_wait_checks();
 
     return (int)g_check_fail;
 }

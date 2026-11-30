@@ -610,6 +610,10 @@ static int send_status(ws_server *s, ws_conn *c) {
     buf_putu(w, s->errors);
     buf_puts(w, ",\"uptime_ms\":");
     buf_putu(w, s->plat.now_ms ? (uint32_t)(s->plat.now_ms(s->plat.ctx) - s->start_ms) : 0u);
+    buf_puts(w, ",\"ap_up\":");             /* additive: AP state as the adapter sees it */
+    buf_putu(w, s->ap_up);
+    buf_puts(w, ",\"ap_rc\":");             /* last ap.sh exit code, 124 = timed out */
+    buf_putu(w, s->ap_rc);
     buf_puts(w, "}");
     if (w->over) return -1;
     if (send_str(c, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: ") != 0)
@@ -1219,6 +1223,61 @@ int ws_parse_cfg(ws_config *c, const char *text) {
     return folder;
 }
 
+
+/* ---------------------------------------------------------- child wait */
+
+static uint32_t exit_code_of(int status) {
+    return ((status & 0x7F) == 0) ? (uint32_t)((status >> 8) & 0xFF) : 128u + (uint32_t)(status & 0x7F);
+}
+
+uint32_t ws_wait_bounded(const ws_child_ops *ops, int pid, uint32_t cap_ms, uint32_t step_ms,
+                         int *wait_err) {
+    uint32_t waited = 0, i, rc;
+    int status = 0, r, gone = 0;
+    if (wait_err) *wait_err = 0;
+    if (!step_ms) step_ms = 20u;
+    for (;;) {
+        if (!gone) {
+            r = ops->poll_exit(ops->ctx, pid, &status);
+            if (r > 0) return exit_code_of(status);
+            if (r < 0) {                        /* reaped elsewhere (ECHILD) or a wait error */
+                gone = 1;
+                if (wait_err) *wait_err = r;
+            }
+        }
+        if (gone && ops->read_rc && ops->read_rc(ops->ctx, &rc)) return rc & 0xFFu;
+        if (waited >= cap_ms) break;
+        ops->sleep_ms(ops->ctx, step_ms);
+        waited += step_ms;
+    }
+    if (gone) return WS_WAIT_LOST;              /* gone, and no result file before the cap */
+    /* Outlived the cap: kill the whole group (the shell and what it started)
+     * and reap it if it goes; a child stuck in the kernel is left behind
+     * rather than waited for. */
+    ops->kill_group(ops->ctx, pid);
+    for (i = 0; i < 10u; i++) {
+        if (ops->poll_exit(ops->ctx, pid, &status) != 0) break;
+        ops->sleep_ms(ops->ctx, step_ms);
+    }
+    return WS_WAIT_TIMED_OUT;
+}
+
+int ws_wait_flag_clear(const volatile uint32_t *flag, uint32_t timeout_ms, uint32_t step_ms,
+                       const ws_clock_ops *ops) {
+    uint32_t t0 = ops->now_ms(ops->ctx);
+    if (!step_ms) step_ms = 10u;
+    while (*flag) {
+        if ((uint32_t)(ops->now_ms(ops->ctx) - t0) >= timeout_ms) return -1;
+        ops->sleep_ms(ops->ctx, step_ms);
+    }
+    return 0;
+}
+
+int ws_poll_step(int poll_rc, uint32_t revents) {
+    if (poll_rc == 0 || poll_rc == -4 /*EINTR*/) return WS_POLL_IDLE;
+    if (poll_rc > 0 && (revents & 1u /*POLLIN*/)) return WS_POLL_ACCEPT;
+    return WS_POLL_BACKOFF;
+}
 
 /* ------------------------------------------------------------- init */
 

@@ -64,6 +64,10 @@
 #define SYS_write       4
 #define SYS_open        5
 #define SYS_close       6
+#define SYS_unlink      10
+#define SYS_kill        37
+#define SYS_setpgid     57
+#define SYS_sched_setscheduler 156
 #define SYS_lseek       19
 #define SYS_ioctl       54
 #define SYS_chmod       15
@@ -542,29 +546,87 @@ static void delay_ms(uint32_t ms) {
 
 /* ---- AP control --------------------------------------------------------- */
 
+/* Bounded child wait (ws_wait_bounded) over raw syscalls. */
+static int child_poll_exit(void *ctx, int pid, int *status) {
+    (void)ctx;
+    return sc4(SYS_wait4, pid, (int)status, 1 /*WNOHANG*/, 0);
+}
+
+static void child_kill_group(void *ctx, int pid) {
+    (void)ctx;
+    (void)sc3(SYS_kill, -pid, 9 /*SIGKILL*/, 0);   /* the group: the shell and its children */
+    (void)sc3(SYS_kill, pid, 9, 0);
+}
+
+static void child_sleep_ms(void *ctx, uint32_t ms) { (void)ctx; delay_ms(ms); }
+
+#define AP_RC_PATH "/tmp_bt/wifisync/ap.rc"
+
+/* The wrapper writes "<rc>\n" with a shell builtin; only a complete line counts. */
+static int child_read_rc(void *ctx, uint32_t *rc) {
+    char buf[8];
+    uint32_t n = 0, v = 0;
+    (void)ctx;
+    if (read_file(AP_RC_PATH, buf, sizeof(buf), &n) != 0 || n < 2u || buf[n - 1u] != '\n') return 0;
+    if (ws_parse_u32(buf, &v) != 0 || v > 255u) return 0;
+    *rc = v;
+    return 1;
+}
+
+/* Caps: `up` loads modules and waits for wlan0 (3 s) and the AP (5 s);
+ * the others are a few commands. A blocked driver can make any of them hang,
+ * and ws_on() runs on the camera's real-time menu thread: never wait forever. */
+static uint32_t ap_cap_ms(const char *action) {
+    if (action[0] == 'u') return 30000u;        /* up */
+    if (action[0] == 'd') return 10000u;        /* down */
+    return 4000u;                               /* standby, active */
+}
+
 static int run_ap(const char *action) {
-    const char *argv[4];
+    const char *argv[6];
     char env0[] = "PATH=/usr/bin:/bin:/usr/sbin:/sbin";
     char *envp[2];
-    int pid, status = 0;
+    ws_child_ops ops;
+    int pid, wait_err = 0;
+    uint32_t rc;
+    /* Run ap.sh through a wrapper that leaves its exit code in AP_RC_PATH:
+     * im.elf's SIGCHLD handler may reap the child before wait4 sees it.
+     * Builtins only (echo, exit): this BusyBox lacks some applets. */
     argv[0] = "/bin/sh";
-    argv[1] = "/tmp_bt/wifisync/ap.sh";
-    argv[2] = action;
-    argv[3] = 0;
+    argv[1] = "-c";
+    argv[2] = "/bin/sh /tmp_bt/wifisync/ap.sh \"$1\"; r=$?; echo $r > " AP_RC_PATH "; exit $r";
+    argv[3] = "sh";
+    argv[4] = action;
+    argv[5] = 0;
+    (void)sc3(SYS_unlink, (int)AP_RC_PATH, 0, 0);
     envp[0] = env0;
     envp[1] = 0;
     pid = sc3(SYS_fork, 0, 0, 0);
     if (pid == 0) {
+        int prio0 = 0;                          /* struct sched_param { int sched_priority; } */
+        /* Leave the menu thread's real-time class: ap.sh, wpa_supplicant and
+         * dhcpd run as normal tasks (SCHED_OTHER = 0, priority 0). */
+        (void)sc3(SYS_sched_setscheduler, 0, 0, (int)&prio0);
+        (void)sc3(SYS_setpgid, 0, 0, 0);        /* own group, so a timeout kills it all */
         (void)sc3(SYS_execve, (int)argv[0], (int)argv, (int)envp);
         ml_exit(127);
     }
-    if (pid < 0) return -1;
-    if (sc4(SYS_wait4, pid, (int)&status, 0, 0) < 0) return -1;
-    {
-        int rc = ((status & 0x7F) == 0) ? ((status >> 8) & 0xFF) : (128 + (status & 0x7F));
-        platform_log("ap_rc", (uint32_t)rc);
-        return rc == 0 ? 0 : -1;
+    if (pid < 0) {
+        WS_STATE->srv.ap_rc = 255u;
+        return -1;
     }
+    ops.ctx = 0;
+    ops.poll_exit = child_poll_exit;
+    ops.kill_group = child_kill_group;
+    ops.sleep_ms = child_sleep_ms;
+    ops.read_rc = child_read_rc;
+    rc = ws_wait_bounded(&ops, pid, ap_cap_ms(action), 20u, &wait_err);
+    WS_STATE->srv.ap_rc = rc;
+    if (wait_err) platform_log("ap_wait_err", (uint32_t)(-wait_err));   /* 10 = ECHILD */
+    if (rc == WS_WAIT_TIMED_OUT) platform_log("ap_timeout", ap_cap_ms(action));
+    if (rc == WS_WAIT_LOST) platform_log("ap_rc_unknown", 0);
+    platform_log("ap_rc", rc);
+    return rc == 0 ? 0 : -1;
 }
 
 static int wlan_mods_loaded(void) {
@@ -608,6 +670,7 @@ static int platform_set_power(void *ctx, uint32_t state) {
     if (state == WS_POWER_OFF) {
         (void)run_ap("down");
         WS_STATE->ap_up = 0;
+        WS_STATE->srv.ap_up = 0;
         (void)gpio_power_off_safe();
         return 0;
     }
@@ -615,6 +678,7 @@ static int platform_set_power(void *ctx, uint32_t state) {
         if (WS_STATE->standby_deep) {
             (void)run_ap("down");
             WS_STATE->ap_up = 0;
+            WS_STATE->srv.ap_up = 0;
             (void)gpio_power_off_safe();
         } else if (WS_STATE->ap_up) {
             (void)run_ap("standby");
@@ -639,6 +703,7 @@ static int platform_set_power(void *ctx, uint32_t state) {
     delay_ms(150);
     rc = run_ap("up");
     if (rc == 0) WS_STATE->ap_up = 1;
+    WS_STATE->srv.ap_up = WS_STATE->ap_up;
     return rc;
 }
 
@@ -868,8 +933,9 @@ static void ws_worker(void) {
         p.events = POLLIN;
         p.revents = 0;
         int pr = sc3(SYS_poll, (int)&p, 1, 200);
-        if (pr < 0 && pr != -4 /*EINTR*/) delay_ms(100);   /* poll did not wait: do not spin */
-        if (pr > 0 && (p.revents & POLLIN)) {
+        int step = ws_poll_step(pr, (uint32_t)(uint16_t)p.revents);
+        if (step == WS_POLL_BACKOFF) delay_ms(100);   /* poll did not wait: do not spin */
+        if (step == WS_POLL_ACCEPT) {
             int fd = sc3(SYS_accept, WS_STATE->listen_fd, 0, 0);
             if (fd < 0) delay_ms(100);     /* a pending connection accept refuses would spin */
             if (fd >= 0) {
@@ -1069,8 +1135,14 @@ __attribute__((used)) void ws_on(int on) {
     (void)ml_mkdir("/tmp_bt/wifisync");
 
     if (!on) {
+        ws_clock_ops clk;
         WS_STATE->stop_flag = 1;
-        for (uint32_t i = 0; i < 4000u && WS_STATE->worker_running; i++) delay_ms(1);
+        clk.ctx = 0;
+        clk.now_ms = platform_now_cb;
+        clk.sleep_ms = child_sleep_ms;
+        /* 4 s by the clock (a sleep count is not a time bound with HZ=100). */
+        if (ws_wait_flag_clear(&WS_STATE->worker_running, 4000u, 10u, &clk) != 0)
+            platform_log("worker_stop_timeout", 4000u);
         if (WS_STATE->ready) {
             ws_power_off(&WS_STATE->srv);      /* AP down + WL_REG_ON low */
             save_state(WS_STATE->srv.q.ack, WS_STATE->srv.acked_index);
