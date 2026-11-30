@@ -35,12 +35,20 @@ class HomeTab extends StatelessWidget {
     required this.onSeeAll,
     required this.onStartService,
     required this.onSyncNow,
+    this.cameraItems = const [],
+    this.onCameraItemTap,
+    this.onCameraItemLongPress,
   });
 
   final SyncSnapshot snapshot;
 
   /// Photos of the camera shown (the connected or last one).
   final List<SyncedFile> files;
+
+  /// Files still on the connected camera, shown first (live gallery).
+  final List<CameraQueueItem> cameraItems;
+  final ValueChanged<CameraQueueItem>? onCameraItemTap;
+  final ValueChanged<CameraQueueItem>? onCameraItemLongPress;
   final int totalCount;
 
   /// How many other cameras have photos in the app (shown in Gallery).
@@ -183,10 +191,20 @@ class HomeTab extends StatelessWidget {
   }
 
   List<Widget> _photos(AppLocalizations l, int count) {
+    // Files still on the camera first, then the synced photos.
+    final cameraShown = cameraItems.take(count).toList(growable: false);
+    final filesShown = files
+        .take(count - cameraShown.length)
+        .toList(growable: false);
     return [
       SectionHeader(
-        l.syncedPhotos(_totalCount),
-        trailing: files.length > count
+        cameraItems.isEmpty
+            ? l.syncedPhotos(_totalCount)
+            : l.livePhotosHeader(
+                snapshot.live.waitingBeside(cameraItems),
+                _totalCount,
+              ),
+        trailing: files.length + cameraItems.length > count
             ? TextLink(l.seeAll, onTap: onSeeAll)
             : null,
       ),
@@ -197,7 +215,7 @@ class HomeTab extends StatelessWidget {
       const SizedBox(height: Space.sm),
       SyncActivity(snapshot: snapshot, onStartService: onStartService),
       const SizedBox(height: Space.sm),
-      if (files.isEmpty)
+      if (files.isEmpty && cameraItems.isEmpty)
         EmptyPhotosState(
           hint: l.emptyHintHome,
           serviceRunning: snapshot.serviceRunning,
@@ -206,7 +224,10 @@ class HomeTab extends StatelessWidget {
         )
       else
         MasonryGallery(
-          files: files.take(count).toList(growable: false),
+          cameraItems: cameraShown,
+          onCameraItemTap: onCameraItemTap,
+          onCameraItemLongPress: onCameraItemLongPress,
+          files: filesShown,
           thumbFor: thumbFor,
           gradedNames: gradedNames,
           onTap: onOpenPhoto,
@@ -217,7 +238,7 @@ class HomeTab extends StatelessWidget {
 }
 
 /// "Connected to a6400", "Sync stopped": the old header label as the page
-/// headline, last word in bold (the mockup's "Hey Enzo" slot).
+/// headline, last word in bold (where the mockup greets the user).
 class _StateHeadline extends StatelessWidget {
   const _StateHeadline({required this.snapshot});
 

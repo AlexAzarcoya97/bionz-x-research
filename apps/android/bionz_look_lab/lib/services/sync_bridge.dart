@@ -11,6 +11,10 @@ abstract class SyncBridge {
   Future<void> startService();
   Future<void> stopService();
   Future<void> syncNow();
+
+  /// "Get it now" on a camera tile: that photo goes first.
+  Future<void> getItNow(String dcfName);
+
   Future<bool> isIgnoringBatteryOptimizations();
   Future<void> requestBatteryOptimizationExemption();
   Future<void> openWifiSettings();
@@ -121,9 +125,20 @@ class PlatformSyncBridge implements SyncBridge {
   Future<void> syncNow() => _invokeVoid('syncNow');
 
   @override
+  Future<void> getItNow(String dcfName) async {
+    try {
+      await _method.invokeMethod<void>('getItNow', {'dcfName': dcfName});
+    } on MissingPluginException {
+      // No-op in headless widget tests without Android host bindings.
+    }
+  }
+
+  @override
   Future<bool> isIgnoringBatteryOptimizations() async {
     try {
-      return await _method.invokeMethod<bool>('isIgnoringBatteryOptimizations') ??
+      return await _method.invokeMethod<bool>(
+            'isIgnoringBatteryOptimizations',
+          ) ??
           true;
     } on MissingPluginException {
       return true;
@@ -168,10 +183,9 @@ class PlatformSyncBridge implements SyncBridge {
   @override
   Future<LookCatalog> deleteLookPreset(String id) async {
     try {
-      final raw = await _method.invokeMethod<dynamic>(
-        'deleteLookPreset',
-        {'id': id},
-      );
+      final raw = await _method.invokeMethod<dynamic>('deleteLookPreset', {
+        'id': id,
+      });
       if (raw is Map) return LookCatalog.fromMap(raw);
     } on MissingPluginException {
       // No-op in headless widget tests.
@@ -182,10 +196,9 @@ class PlatformSyncBridge implements SyncBridge {
   @override
   Future<LookCatalog> setAutoApplyPreset(String? id) async {
     try {
-      final raw = await _method.invokeMethod<dynamic>(
-        'setAutoApplyPreset',
-        {'id': id},
-      );
+      final raw = await _method.invokeMethod<dynamic>('setAutoApplyPreset', {
+        'id': id,
+      });
       if (raw is Map) return LookCatalog.fromMap(raw);
     } on MissingPluginException {
       // No-op in headless widget tests.
@@ -196,25 +209,24 @@ class PlatformSyncBridge implements SyncBridge {
   @override
   Future<Uint8List?> loadPhotoThumbnail(String dcfName) async {
     try {
-      return await _method.invokeMethod<Uint8List>(
-        'loadPhotoThumbnail',
-        {'dcfName': dcfName},
-      );
+      return await _method.invokeMethod<Uint8List>('loadPhotoThumbnail', {
+        'dcfName': dcfName,
+      });
     } on MissingPluginException {
       return null;
     }
   }
 
   @override
-  Future<Uint8List?> renderPhotoPreview(String dcfName, LookPreset preset) async {
+  Future<Uint8List?> renderPhotoPreview(
+    String dcfName,
+    LookPreset preset,
+  ) async {
     try {
-      return await _method.invokeMethod<Uint8List>(
-        'renderPhotoPreview',
-        {
-          'dcfName': dcfName,
-          'preset': preset.toMap(),
-        },
-      );
+      return await _method.invokeMethod<Uint8List>('renderPhotoPreview', {
+        'dcfName': dcfName,
+        'preset': preset.toMap(),
+      });
     } on MissingPluginException {
       return null;
     }
@@ -228,10 +240,7 @@ class PlatformSyncBridge implements SyncBridge {
     try {
       final raw = await _method.invokeMethod<dynamic>(
         'renderPhotoPreviewWithHistogram',
-        {
-          'dcfName': dcfName,
-          'preset': preset.toMap(),
-        },
+        {'dcfName': dcfName, 'preset': preset.toMap()},
       );
       if (raw is Map) {
         final jpeg = raw['jpeg'];
@@ -251,10 +260,9 @@ class PlatformSyncBridge implements SyncBridge {
   @override
   Future<RawEditorSession?> loadRawEditorSession(String dcfName) async {
     try {
-      final raw = await _method.invokeMethod<dynamic>(
-        'loadRawEditorSession',
-        {'dcfName': dcfName},
-      );
+      final raw = await _method.invokeMethod<dynamic>('loadRawEditorSession', {
+        'dcfName': dcfName,
+      });
       if (raw is Map) {
         return RawEditorSession.fromMap(raw);
       }
@@ -283,13 +291,10 @@ class PlatformSyncBridge implements SyncBridge {
     LookPreset preset,
   ) async {
     try {
-      final raw = await _method.invokeMethod<dynamic>(
-        'exportGradedPhoto',
-        {
-          'dcfName': dcfName,
-          'preset': preset.toMap(),
-        },
-      );
+      final raw = await _method.invokeMethod<dynamic>('exportGradedPhoto', {
+        'dcfName': dcfName,
+        'preset': preset.toMap(),
+      });
       if (raw is Map) return LookExportResult.fromMap(raw);
     } on MissingPluginException {
       return const LookExportResult(localPath: '', elapsedMs: 0);

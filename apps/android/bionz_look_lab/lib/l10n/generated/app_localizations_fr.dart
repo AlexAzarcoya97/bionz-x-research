@@ -565,11 +565,52 @@ class AppLocalizationsFr extends AppLocalizations {
       'Android peut suspendre les transferts pour économiser la batterie. Touchez Régler et autorisez l\'usage illimité.';
 
   @override
-  String get storageTitle => 'Dans la galerie du téléphone, album BionzLookLab';
+  String get storageNow => 'Vos photos sont enregistrées dans';
 
   @override
-  String get storageDetail =>
-      'Dossier DCIM/BionzLookLab. Les RAW sont gardés tels que l\'appareil les a créés ; les photos retouchées avec une pellicule sont enregistrées en plus, en JPEG, à côté.';
+  String get storageGalleryDetail =>
+      'La galerie du téléphone, album BionzLookLab. Les RAW sont gardés tels que l\'appareil les a créés ; les photos retouchées avec une pellicule sont enregistrées en plus, en JPEG, à côté.';
+
+  @override
+  String storageFolderDetail(String gallery) {
+    return 'Le dossier que vous avez choisi, visible aussi dans Fichiers. Les RAW sont gardés tels que l\'appareil les a créés ; les photos retouchées avec une pellicule sont enregistrées en JPEG dans $gallery.';
+  }
+
+  @override
+  String storageUnavailable(String gallery) {
+    return 'Dossier indisponible, les photos vont dans $gallery. Choisissez-le de nouveau, ou un autre dossier.';
+  }
+
+  @override
+  String get storageChoose => 'Choisir un dossier';
+
+  @override
+  String get storageOpenInFiles => 'Ouvrir dans Fichiers';
+
+  @override
+  String get storageUseGallery => 'Revenir à la galerie';
+
+  @override
+  String storageSavedIn(String place) {
+    return 'Les photos seront enregistrées dans $place.';
+  }
+
+  @override
+  String get storageRefused =>
+      'Ce dossier ne peut pas être utilisé. Choisissez-en un autre.';
+
+  @override
+  String get storageOpenFailed =>
+      'Aucune application ne peut ouvrir ce dossier.';
+
+  @override
+  String get storageSdCard => 'Carte SD';
+
+  @override
+  String get storagePhoneRoot => 'Mémoire du téléphone';
+
+  @override
+  String get storageChosenFolder => 'Dossier choisi';
 
   @override
   String get editorCancel => 'Annuler';
@@ -754,4 +795,150 @@ class AppLocalizationsFr extends AppLocalizations {
   String presetSaved(String name) {
     return 'Préréglage « $name » enregistré.';
   }
+
+  @override
+  String get liveSyncing => 'Synchronisation depuis l\'appareil';
+
+  @override
+  String get livePaused => 'En pause : en attente du Wi-Fi de l\'appareil';
+
+  @override
+  String liveCount(int done, int total) {
+    return '$done sur $total';
+  }
+
+  @override
+  String liveRemaining(String size) {
+    return '$size restants';
+  }
+
+  @override
+  String liveRemainingEta(String size, String eta) {
+    return '$size restants · $eta';
+  }
+
+  @override
+  String livePreviews(int done, int total) {
+    return 'Chargement des aperçus · $done sur $total';
+  }
+
+  @override
+  String liveOnCamera(int count) {
+    return 'Sur l\'appareil · $count';
+  }
+
+  @override
+  String liveOnPhone(int count) {
+    return 'Sur le téléphone · $count';
+  }
+
+  @override
+  String liveTileOnCamera(String name) {
+    return '$name, sur l\'appareil';
+  }
+
+  @override
+  String liveTileArriving(String name) {
+    return '$name, en cours de copie';
+  }
+
+  @override
+  String liveLaneNew(int count) {
+    return 'Nouvelles photos : $count en route';
+  }
+
+  @override
+  String liveLaneAsked(int count) {
+    return 'Demandées : $count en route';
+  }
+
+  @override
+  String liveLaneOlder(int done, int total, String size) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Photos plus anciennes : $doneString sur $totalString · $size restants';
+  }
+
+  @override
+  String get liveTileNext => 'À SUIVRE';
+
+  @override
+  String get liveTileDone => 'REÇUE';
+
+  @override
+  String liveTileUpNext(String name) {
+    return '$name, à suivre';
+  }
+
+  @override
+  String get liveGetItNow => 'Récupérer maintenant';
+
+  @override
+  String liveGetItNowQueued(String name) {
+    return 'La photo $name arrive juste après.';
+  }
+
+  @override
+  String liveInOrder(String name) {
+    return 'La photo $name arrive à son tour : cet appareil envoie les photos dans l\'ordre.';
+  }
+
+  @override
+  String liveStillOnCamera(String name) {
+    return 'La photo $name est encore sur l\'appareil. Vous pourrez l\'ouvrir dès son arrivée.';
+  }
+
+  @override
+  String get etaUnderMinute => 'moins d\'une minute';
+
+  @override
+  String etaMinutes(int minutes) {
+    return 'environ $minutes min';
+  }
+
+  @override
+  String etaHours(int hours, int minutes) {
+    return 'environ $hours h $minutes min';
+  }
+
+  @override
+  String sizeKb(String value) {
+    return '$value Ko';
+  }
+
+  @override
+  String sizeMb(String value) {
+    return '$value Mo';
+  }
+
+  @override
+  String sizeGb(String value) {
+    return '$value Go';
+  }
+
+  @override
+  String etaHoursOnly(int hours) {
+    return 'environ $hours h';
+  }
+
+  @override
+  String livePhotosHeader(int camera, int synced) {
+    String _temp0 = intl.Intl.pluralLogic(
+      synced,
+      locale: localeName,
+      other: '$synced synchronisées',
+      one: '$synced synchronisée',
+    );
+    return 'Photos ($camera sur l\'appareil, $_temp0)';
+  }
+
+  @override
+  String get exportNeedsFullPhoto =>
+      'La photo complète n\'est pas encore arrivée. Vous pourrez l\'exporter dès son arrivée.';
 }

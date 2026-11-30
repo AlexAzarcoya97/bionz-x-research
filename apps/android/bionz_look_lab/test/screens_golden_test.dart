@@ -29,6 +29,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/local_images_guard.dart';
+
 const _localPreview = bool.fromEnvironment('LOCAL_PREVIEW');
 
 // 29 Nov 2025, 12:00 UTC: the same calendar day from UTC-11 to UTC+11, so
@@ -75,9 +77,153 @@ const _samples = <String, String>{
   'DSC01837.ARW': 'snow_tree',
 };
 
-Uint8List _photo(String dcfName) =>
-    File('test/assets/sample_photos/test_asset_${_samples[dcfName]}.jpg')
-        .readAsBytesSync();
+/// Other frames (live gallery previews) reuse the sample photos in turn.
+Uint8List _photo(String dcfName) {
+  final sample =
+      _samples[dcfName] ??
+      _samples.values.elementAt(
+        int.parse(dcfName.substring(3, 8)) % _samples.length,
+      );
+  return File('test/assets/sample_photos/test_asset_$sample.jpg')
+      .readAsBytesSync();
+}
+
+/// Two lanes: a new shot arriving ahead of a long backfill (the camera acks
+/// files one by one), the next new shot "up next", one just done, and older
+/// photos that a long press can ask for now.
+SyncSnapshot _lanesSnapshot() {
+  const mb = 1024 * 1024;
+  final base = _liveSnapshot(previews: true);
+  CameraQueueItem item(
+    int n, {
+    CameraItemState state = CameraItemState.onCamera,
+    double received = 0,
+    bool preview = true,
+    bool priority = false,
+    bool canAsk = false,
+  }) => CameraQueueItem(
+    seqId: n,
+    dcfName: 'DSC0$n.ARW',
+    sizeBytes: 24 * mb,
+    hasPreview: preview,
+    state: state,
+    receivedBytes: (received * 24 * mb).round(),
+    priority: priority,
+    canAsk: canAsk,
+  );
+  return SyncSnapshot(
+    serviceRunning: true,
+    connectionState: 'Connected',
+    cameraId: base.cameraId,
+    powerState: base.powerState,
+    chanspec: base.chanspec,
+    queueLen: 651,
+    activeFile: 'DSC01853.ARW',
+    progress: 0.35,
+    speedMbps: 6.5,
+    syncedCount: 2431,
+    hookName: base.hookName,
+    recentFiles: base.recentFiles,
+    cameraQueue: [
+      item(1853, state: CameraItemState.receiving, received: 0.35),
+      item(1852, priority: true, preview: false),
+      item(1851, state: CameraItemState.saving),
+      item(1850, canAsk: true),
+      item(1849, canAsk: true),
+      item(1848, canAsk: true),
+      item(1847, canAsk: true),
+    ],
+    live: LiveSession(
+      filesDone: 2431,
+      filesTotal: 3082,
+      bytesDone: 30 * 1024 * mb,
+      bytesRemaining: (7.3 * 1024 * mb).round(),
+      rateBytesPerSec: 6.5 * mb,
+      newArriving: 2,
+      olderDone: 2431,
+      olderTotal: 3080,
+      olderBytesRemaining: (6.8 * 1024 * mb).round(),
+    ),
+  );
+}
+
+/// Live gallery: the camera's queue during a sync session. With previews,
+/// every RAW already shows as its preview (a JPG has none) while the full
+/// files arrive oldest first, the oldest at 62 %. Without previews (an older
+/// camera), frames stay empty until their file arrives, oldest first.
+SyncSnapshot _liveSnapshot({required bool previews}) {
+  const mb = 1024 * 1024;
+  CameraQueueItem item(
+    int n, {
+    bool preview = false,
+    double received = -1,
+    String ext = 'ARW',
+  }) => CameraQueueItem(
+    seqId: n,
+    dcfName: 'DSC0$n.$ext',
+    sizeBytes: ext == 'JPG' ? 9123456 : 24 * mb,
+    hasPreview: preview,
+    state: received < 0 ? CameraItemState.onCamera : CameraItemState.receiving,
+    receivedBytes: received < 0 ? 0 : (received * 24 * mb).round(),
+  );
+  final queue = previews
+      ? [
+          item(1851, preview: true),
+          item(1850, preview: true),
+          item(1849, preview: true),
+          item(1848, preview: true),
+          item(1847, ext: 'JPG'),
+          item(1846, preview: true),
+          item(1845, preview: true, received: 0.62),
+        ]
+      : [
+          item(1850),
+          item(1849),
+          item(1848),
+          item(1847, ext: 'JPG'),
+          item(1846),
+          item(1845, received: 0.40),
+        ];
+  const active = 'DSC01845.ARW';
+  final progress = previews ? 0.62 : 0.40;
+  final left = queue.fold<int>(0, (n, c) => n + c.sizeBytes - c.receivedBytes);
+  return SyncSnapshot(
+    serviceRunning: true,
+    connectionState: 'Connected',
+    cameraId: 'a6c5b626',
+    powerState: 'ACTIVE',
+    chanspec: 'Ch 36 (80 MHz)',
+    queueLen: queue.length,
+    activeFile: active,
+    progress: progress,
+    speedMbps: 1.05,
+    syncedCount: 128,
+    hookName: 'SpektraFilm Auto: Kodak Portra 400',
+    recentFiles: [
+      for (final (i, name) in _samples.keys.indexed)
+        SyncedFile(
+          cameraId: 'a6c5b626',
+          dcfName: name,
+          seqId: 1844 - i,
+          sizeBytes: name.endsWith('.JPG') ? 9123456 : 25165824,
+          crc32Hex: '9f3a61c$i',
+          localPath: 'DCIM/BionzLookLab/$name',
+          syncedAtMs: _sampleNowMs - 3600000 - i * 26000,
+        ),
+    ],
+    cameraQueue: queue,
+    live: LiveSession(
+      filesDone: 12,
+      filesTotal: 12 + queue.length,
+      bytesDone: 12 * 24 * mb + (progress * 24 * mb).round(),
+      bytesRemaining: left,
+      rateBytesPerSec: 1.05 * mb,
+      previewsDone: previews ? 6 : 0,
+      previewsTotal: previews ? 6 : 0,
+      previewsSupported: previews,
+    ),
+  );
+}
 
 /// Mirrors the native catalog (SpektraFilmEngine.STOCKS / PAPERS and the
 /// built-in presets of LookPreset.kt), plus one custom preset.
@@ -291,6 +437,10 @@ LookCatalog _nativeLikeCatalog() {
 }
 
 class _SampleBridge implements SyncBridge {
+  _SampleBridge({this.live});
+
+  /// Replaces the default snapshot (live gallery scenes).
+  final SyncSnapshot? live;
   final _ctrl = StreamController<SyncSnapshot>.broadcast();
   LookCatalog _catalog = _nativeLikeCatalog();
   SyncConfig _config = const SyncConfig(arwInstantPreview: true);
@@ -299,40 +449,42 @@ class _SampleBridge implements SyncBridge {
   Stream<SyncSnapshot> get events => _ctrl.stream;
 
   @override
-  Future<SyncSnapshot> getSnapshot() async => SyncSnapshot(
-    serviceRunning: true,
-    connectionState: 'Connected',
-    cameraId: 'a6c5b626',
-    powerState: 'ACTIVE',
-    chanspec: 'Ch 36 (80 MHz)',
-    queueLen: 3,
-    activeFile: 'DSC01844.ARW',
-    progress: 0.62,
-    speedMbps: 11.42,
-    syncedCount: 128,
-    hookName: 'SpektraFilm Auto: Kodak Portra 400',
-    recentFiles: [
-      for (final (i, name) in _samples.keys.indexed)
-        SyncedFile(
-          cameraId: 'a6c5b626',
-          dcfName: name,
-          seqId: 1844 - i,
-          sizeBytes: name.endsWith('.JPG') ? 9123456 : 25165824,
-          crc32Hex: i == 0 ? 'preview' : '9f3a61c$i',
-          localPath: 'DCIM/BionzLookLab/$name',
-          syncedAtMs: _sampleNowMs - i * 26000,
-        ),
-    ],
-    logs: const [
-      '[21:42:07] Downloading DSC01844.ARW (25165824 B, seq=1844)',
-      '[21:42:06] Saved instant preview DSC01844_preview.JPG (151204 B, 84 ms) -> DCIM/BionzLookLab/DSC01844_preview.JPG',
-      '[21:41:58] Auto-graded DSC01843.ARW [Kodak Portra 400] (912 ms) -> DCIM/BionzLookLab/Graded/DSC01843_portra.JPG',
-      '[21:41:57] Synced DSC01843.ARW [11.42 MB/s] dl=2204ms pub=61ms grade=912ms CRC=9f3a61c1',
-      '[21:41:31] Synced DSC01842.ARW [10.87 MB/s] dl=2316ms pub=58ms grade=0ms CRC=9f3a61c2',
-      '[21:40:12] Bound Wi-Fi network 101 (subnet=true validated=false)',
-      '[21:40:10] Foreground sync started (A6400-5G-SYNC -> 192.168.122.1:8765)',
-    ],
-  );
+  Future<SyncSnapshot> getSnapshot() async =>
+      live ??
+      SyncSnapshot(
+        serviceRunning: true,
+        connectionState: 'Connected',
+        cameraId: 'a6c5b626',
+        powerState: 'ACTIVE',
+        chanspec: 'Ch 36 (80 MHz)',
+        queueLen: 3,
+        activeFile: 'DSC01844.ARW',
+        progress: 0.62,
+        speedMbps: 11.42,
+        syncedCount: 128,
+        hookName: 'SpektraFilm Auto: Kodak Portra 400',
+        recentFiles: [
+          for (final (i, name) in _samples.keys.indexed)
+            SyncedFile(
+              cameraId: 'a6c5b626',
+              dcfName: name,
+              seqId: 1844 - i,
+              sizeBytes: name.endsWith('.JPG') ? 9123456 : 25165824,
+              crc32Hex: i == 0 ? 'preview' : '9f3a61c$i',
+              localPath: 'DCIM/BionzLookLab/$name',
+              syncedAtMs: _sampleNowMs - i * 26000,
+            ),
+        ],
+        logs: const [
+          '[21:42:07] Downloading DSC01844.ARW (25165824 B, seq=1844)',
+          '[21:42:06] Saved instant preview DSC01844_preview.JPG (151204 B, 84 ms) -> DCIM/BionzLookLab/DSC01844_preview.JPG',
+          '[21:41:58] Auto-graded DSC01843.ARW [Kodak Portra 400] (912 ms) -> DCIM/BionzLookLab/Graded/DSC01843_portra.JPG',
+          '[21:41:57] Synced DSC01843.ARW [11.42 MB/s] dl=2204ms pub=61ms grade=912ms CRC=9f3a61c1',
+          '[21:41:31] Synced DSC01842.ARW [10.87 MB/s] dl=2316ms pub=58ms grade=0ms CRC=9f3a61c2',
+          '[21:40:12] Bound Wi-Fi network 101 (subnet=true validated=false)',
+          '[21:40:10] Foreground sync started (A6400-5G-SYNC -> 192.168.122.1:8765)',
+        ],
+      );
 
   @override
   Future<SyncConfig> getConfig() async => _config;
@@ -348,6 +500,8 @@ class _SampleBridge implements SyncBridge {
 
   @override
   Future<void> syncNow() async {}
+  @override
+  Future<void> getItNow(String dcfName) async {}
 
   @override
   Future<bool> isIgnoringBatteryOptimizations() async => true;
@@ -532,6 +686,7 @@ Future<void> _pumpApp(
   String language = 'en',
   SyncBridge? bridge,
   bool still = false,
+  SyncSnapshot? live,
 }) async {
   // The searching dot breathes forever; capture it still.
   if (still) {
@@ -553,7 +708,7 @@ Future<void> _pumpApp(
   // The language is pinned so goldens do not depend on the machine.
   await tester.pumpWidget(
     BionzLookLabApp(
-      bridge: bridge ?? _SampleBridge(),
+      bridge: bridge ?? _SampleBridge(live: live),
       initialLanguage: language,
     ),
   );
@@ -673,6 +828,8 @@ final _searchingScenes = <String, (String, _Scene)>{
 };
 
 void main() {
+  // The local preview may show them: it writes to git-ignored goldens/local/.
+  if (!_localPreview && !committedGoldensMayRun()) return;
   setUpAll(_loadFonts);
   // "Last photo 2 min ago" whatever the day the goldens run.
   setUpAll(
@@ -723,6 +880,42 @@ void main() {
       });
     }
   }
+
+  // Live camera gallery: the phone and the unfolded foldable in landscape.
+  for (final w in [_phone, _landscape]) {
+    testWidgets('${w.name} live_home', skip: _skip, (tester) async {
+      await _pumpApp(tester, w, live: _liveSnapshot(previews: true));
+      await _expectScreen(w, 'live_home');
+    });
+    testWidgets('${w.name} live_gallery', skip: _skip, (tester) async {
+      await _pumpApp(tester, w, live: _liveSnapshot(previews: true));
+      await _openTab(tester, 'Gallery');
+      await _expectScreen(w, 'live_gallery');
+    });
+    testWidgets('${w.name} live_home_no_preview', skip: _skip, (tester) async {
+      await _pumpApp(tester, w, live: _liveSnapshot(previews: false));
+      await _expectScreen(w, 'live_home_no_preview');
+    });
+  }
+  for (final w in [_phone, _landscape]) {
+    testWidgets('${w.name} live_home_lanes', skip: _skip, (tester) async {
+      await _pumpApp(tester, w, live: _lanesSnapshot());
+      await _expectScreen(w, 'live_home_lanes');
+    });
+  }
+  testWidgets('phone fr_live_home_lanes', skip: _skip, (tester) async {
+    await _pumpApp(tester, _phone, language: 'fr', live: _lanesSnapshot());
+    await _expectScreen(_phone, 'fr_live_home_lanes');
+  });
+  testWidgets('phone fr_live_home', skip: _skip, (tester) async {
+    await _pumpApp(
+      tester,
+      _phone,
+      language: 'fr',
+      live: _liveSnapshot(previews: true),
+    );
+    await _expectScreen(_phone, 'fr_live_home');
+  });
 
   for (final w in [_phone, _landscape, _portrait]) {
     for (final entry in _scenes.entries) {

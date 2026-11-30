@@ -26,6 +26,9 @@ class MainActivity : FlutterActivity() {
     // Grid thumbnails get their own thread so they never wait behind an
     // editor render or an export running on lookExecutor.
     private val thumbExecutor = Executors.newSingleThreadExecutor()
+
+    // Settings › Storage: the folder photos are saved to (SaveFolder.kt).
+    private val saveFolder = SaveFolderChannel(this)
     private val previewGen = AtomicLong(0L)
     private var eventSink: EventChannel.EventSink? = null
     private val stateListener: (Map<String, Any>) -> Unit = { snap ->
@@ -93,6 +96,19 @@ class MainActivity : FlutterActivity() {
                 }
                 result.success(true)
             }
+            "getItNow" -> {
+                // Only a running sync can act on it: no service started for it.
+                val name = call.argument<String>("dcfName").orEmpty()
+                if (name.isNotEmpty()) {
+                    startService(
+                        Intent(this, WifiSyncForegroundService::class.java).apply {
+                            action = WifiSyncForegroundService.ACTION_GET_NOW
+                            putExtra(WifiSyncForegroundService.EXTRA_DCF_NAME, name)
+                        }
+                    )
+                }
+                result.success(true)
+            }
             "getConfig" -> {
                 result.success(SyncConfig.load(this).toMap())
             }
@@ -133,27 +149,31 @@ class MainActivity : FlutterActivity() {
                 result.success(true)
             }
             "getCameraHistory" -> {
-                result.success(SyncStore(this).cameraHistory())
+                result.success(SyncStore.open(this) { it.cameraHistory() })
             }
             "getRecentFiles" -> {
                 val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
                 val cameraId = (args["cameraId"] as? String)?.takeIf { it.isNotEmpty() }
                 val limit = (args["limit"] as? Number)?.toInt() ?: 50
-                result.success(SyncStore(this).recentFiles(limit, cameraId).map { it.toMap() })
+                result.success(SyncStore.open(this) { it.recentFiles(limit, cameraId) }.map { it.toMap() })
             }
             "forgetCamera" -> {
                 val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
                 val cameraId = (args["cameraId"] as? String) ?: ""
-                val store = SyncStore(this)
-                if (cameraId.isNotEmpty()) store.forgetCamera(cameraId)
+                val history = SyncStore.open(this) { store ->
+                    if (cameraId.isNotEmpty()) store.forgetCamera(cameraId)
+                    store.cameraHistory()
+                }
                 WifiSyncForegroundService.refreshFromStore(this)
-                result.success(store.cameraHistory())
+                result.success(history)
             }
             "clearSyncHistory" -> {
-                val store = SyncStore(this)
-                store.clearHistory()
+                val history = SyncStore.open(this) { store ->
+                    store.clearHistory()
+                    store.cameraHistory()
+                }
                 WifiSyncForegroundService.refreshFromStore(this)
-                result.success(store.cameraHistory())
+                result.success(history)
             }
             "getAppLanguage" -> {
                 result.success(uiPreferences().getString(KEY_APP_LANGUAGE, null))
@@ -316,7 +336,13 @@ class MainActivity : FlutterActivity() {
                     }
                 }
             }
-            else -> result.notImplemented()
+            else -> if (!saveFolder.handle(call, result)) result.notImplemented()
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (!saveFolder.onActivityResult(requestCode, resultCode, data)) {
+            super.onActivityResult(requestCode, resultCode, data)
         }
     }
 

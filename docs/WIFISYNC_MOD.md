@@ -18,7 +18,7 @@ im.elf (ILCE-6400 2.00)
 ├── WiFiSync.mod (SMOD v2, 29,672 B, 311,296 B bss, 1 hook)
 │   ├── ConPutWriteStill hook ──► capture counter + timestamp (O(1))
 │   ├── HTTP :8765 ◄── worker thread (SYS_clone, 64 KiB mmap stack)
-│   │     ├── /status /events /manifest /file /ack
+│   │     ├── /status /events /manifest /file /ack /preview
 │   │     └── Fsys_Open/Read/Close/Stat (read-only, identity-checked)
 │   ├── discovery: DSC0<index>.ARW/JPG probe, Smart Single-Best
 │   └── AP control: WL_REG_ON GPIO ioctl + /tmp_bt/wifisync/ap.sh
@@ -26,7 +26,8 @@ im.elf (ILCE-6400 2.00)
 ```
 
 All writable state lives in the loader-allocated bss (`struct ws_mod_state`,
-307,624 bytes: `ws_server` + 256 KiB streaming buffer + Fsys table + flags).
+311,032 bytes: `ws_server` with its 1,250-byte delivered bitmap + 256 KiB
+streaming buffer + Fsys table + flags; page-aligned for the loader).
 Nothing is allocated from `im.elf`'s heap. The worker stack is a separate
 64 KiB `mmap2`.
 
@@ -73,15 +74,38 @@ still-file types, not a path, so the mod does not interpret its layout.
   as a brief `/bin/sh` helper from the UI thread at ON (`up`) and OFF (`down`),
   and from this worker for STANDBY and ACTIVE (`standby`, `active`, or `down`
   with deep standby); every call is capped (see the mod README).
+* The worker is cloned from the camera's menu thread and would inherit its
+  real-time class. At start it logs that class (`worker_sched`,
+  `worker_sched_prio` in `/log`), then runs as a normal task (SCHED_OTHER,
+  nice 0), like the `ap.sh` child: a real-time worker in a long Fsys loop can
+  starve the Wi-Fi driver's threads (bcmdhd SDIO/DPC). A camera reboot during
+  transfers with Range resumes came with an SDIO error storm in the kernel log.
+* The stream, the Range skip and every CRC pass check between reads whether
+  the client hung up (a `poll` that does not wait, for POLLHUP, POLLERR or
+  POLLRDHUP) or OFF came, and stop at once.
 * The HTTP accept loop uses `poll(200 ms)`. Between requests, and between
   `/events` long-poll slices, the same thread runs `ws_scan` (1 s cadence),
   `ws_crc_step` and `ws_power_tick`. This keeps a single Fsys user on the hot
   path and makes `/events` wake on a real queue change without a second thread.
 * Fsys calls are read-only, one file at a time: `open → read chunks → close`.
   Range resume is implemented by reading and discarding the prefix (no
-  `Fsys_Seek`; its argument layout is not qualified).
+  `Fsys_Seek`; its argument layout is not qualified). When the CRC is not
+  known yet, that same read feeds the CRC, and the streamed bytes complete it:
+  a resume reads the file once, and answers `X-CRC32: pending`.
+* The worker keeps the real-time class of the menu thread it is cloned from.
+  Every long loop on it (a stream, a Range skip, a CRC pass, a sweep of
+  probes) pauses with a 2 ms sleep at least every 50 ms of work or 1 MiB
+  read (`WS_YIELD_MS`, `WS_YIELD_BYTES`), so lower-priority threads run.
+* `/preview/<seq>` uses the same single open/read/close pass: the first
+  64 KiB of the `.ARW` go into the streaming buffer, `ws_preview_find()` walks
+  at most 8 IFDs of at most 256 entries with every offset bounded by the
+  buffer and the file size, then the chosen JPEG (IFD0's pair first) is
+  skipped to and streamed. The choice rule and error codes are in the mod
+  README.
 * CRC-32 is slice-by-4 with four runtime-built tables in bss; it is computed
-  once per file (on `/file` if not already done) and cached in the queue record.
+  once per file (during the first `/file` stream that reaches the end of the
+  file, or by an `/ack` carrying a CRC before that) and cached in the queue
+  record.
   The camera timing target (< 80 ms for 24 MB) is **not** measured; only the
   host correctness is proven.
 
@@ -92,8 +116,28 @@ still-file types, not a path, so the mod does not interpret its layout.
   (`ready=0`); `/manifest` and `/file` skip it and `ws_queue_ack` advances the
   watermark past it.
 * A growth in an already queued file updates its size and re-arms the CRC.
-* `/ack` is idempotent; a size/CRC mismatch returns `409` and keeps the
-  watermark. The client acks only after `fsync` + atomic rename.
+* `/ack` is per file and idempotent; a size/CRC mismatch returns `409` and
+  records nothing. The client acks only after `fsync` + atomic rename. The
+  record is marked `done`; the watermark moves over the contiguous run of
+  `done` or superseded records from the bottom, so an out-of-order ack never
+  passes an older pending record, and an in-order client sees the cumulative
+  watermark of before. `/status` reports `ack_mode:"per_file"`,
+  `acked_ahead` and `ring_free`.
+* Each accepted `/ack` also sets the stem's bit in a 1,250-byte delivered
+  bitmap (DCF stems 0..9999); so does a duplicate `/ack` of a record the
+  watermark passed, when the ring still holds it and the size matches. OFF
+  saves it to `/tmp_bt/wifisync/delivered.bin` (magic, FNV-1a key of the
+  folder and the effective prefix, bitmap, CRC-32; 1,262 bytes). ON hands the
+  saved highest acknowledged seq, the highest acknowledged stem (the legacy
+  `acked_index` floor) and the record to `ws_restore()`: with
+  `folder=` a valid record replaces the `acked_index` high-water mark as the
+  skip rule, so a photo is skipped only if the phone acknowledged that photo
+  (B17); without `folder=` the "new photos only" floor still applies.
+* Photos the full queue refused during the first sweep are walked by a
+  separate backfill cursor behind the watch window, after the window has been
+  offered each free slot. The walk ignores the `acked_index` floor (the
+  delivered bitmap still applies): an ack of a newer photo raises that floor
+  above the refused stems, which passed it when they were refused.
 
 ## 6. Power state machine
 
@@ -126,9 +170,9 @@ useful once the Phase 2.5 BLE wake exists; the phone currently has to retry, so
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 107/107 | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging | 125/125 (`8.2.5.7`) | `artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json` |
-| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, cfg parsing) | 88/88 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
+| Core assertions (x86-64) | 303/303 | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging | 322/322 (`8.2.5.7`) | `artifacts/tests/wifisync-unicorn/receipt-ilce_6400_8257.json` |
+| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, per-file ack, events, burst, OFF/ON, progress fields, `/preview`, cfg parsing, ack of a file still being written) | 158/158 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
 | Phase 0 contracts | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard tests | 8/8 | `tests/test_wifisync_scripts.py` |
 | Contract unittest | 6/6 | `tests/test_wifisync_contracts.py` |
@@ -147,3 +191,48 @@ useful once the Phase 2.5 BLE wake exists; the phone currently has to retry, so
 
 Do not start Phase 1 without the user's explicit go-ahead: it changes the Wi-Fi
 mode, loads kernel modules and starts the radio.
+
+## 10. Collecting a diagnostic
+
+`tools/wifisync_diag.py` collects what is needed to diagnose a WiFiSync problem
+on a real camera. It is read-only: it only uses debugger reads, never pushes,
+never writes to the camera, and never enters Senser or updater mode.
+
+Plug the camera in over USB, set USB Connection to Mass Storage, then run (use
+the repo venv interpreter by absolute path; with `sudo` this is mandatory):
+
+```
+sudo /path/to/bionz-x-research/.venv-gui/bin/python -m tools.wifisync_diag collect --out artifacts/wifisync-diag/$(date +%Y%m%d-%H%M%S)
+```
+
+Use a new folder for each run. A folder that already holds a diagnostic is
+refused before anything is asked of the camera, so the `klog.txt` of an earlier
+run is never replaced and two runs never mix.
+
+Keep the output under `artifacts/` (ignored by Git): the raw files hold MAC
+addresses and the access point's SSID, and a directory such as `./diag` in the
+repository root is not ignored.
+
+Run it **before** any mod push, or right after an unexpected reboot: the kept
+kernel ring of the previous boot (`/proc/klog`, 128 KiB) can be overwritten by
+a push or a new boot.
+
+The output directory gets one file per artifact (`wifisync.log`, `ap.log`,
+`ap.state`, `klog.txt`, `dmesg-grep.txt`, `uptime.txt`, `modules.txt`,
+`ls-wifisync.txt`, `ls-mods.txt`, `df.txt`, and, on a protocol v2 debugger,
+`dmesg-op.txt`) and a `summary.txt`: `/proc/klog` split on
+`WARMBOOT`, `request_cmd52` counts, WiFiSync events, `Entering exception
+monitor` / Oops / panic / `page allocation failure` flags and `/tmp_bt` usage.
+A missing file is reported and skipped. A command's output is cut after its
+first 4 KiB by the camera's debugger, so a long `dmesg-grep.txt` lacks its
+newest lines; the summary says so, and `dmesg-op.txt` holds the whole log. A v1 debugger answers error -38 to the
+dmesg and ring operations; that is reported and the rest is still collected.
+
+`--with-ring` also saves the debugger's raw klog ring as `klog-ring.bin`. It is
+off by default: for each request of that readout the camera daemon reads the
+whole 128 KiB ring region from `/dev/mem`, and `/proc/klog` already gives the
+same text. An invalid or changing ring is reported and the rest is kept.
+
+MAC addresses and the SSID are redacted in `summary.txt` only. The raw
+artifacts keep them, so review them before sharing.
+

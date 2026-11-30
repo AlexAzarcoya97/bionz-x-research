@@ -562,11 +562,51 @@ class AppLocalizationsEn extends AppLocalizations {
       'Android may pause transfers to save battery. Tap Configure and allow unrestricted battery use.';
 
   @override
-  String get storageTitle => 'In your phone\'s gallery, BionzLookLab album';
+  String get storageNow => 'Photos are saved in';
 
   @override
-  String get storageDetail =>
-      'Folder DCIM/BionzLookLab. RAW files are kept exactly as the camera made them; photos you give a look are saved as extra JPEGs next to them.';
+  String get storageGalleryDetail =>
+      'Your phone\'s gallery, as the BionzLookLab album. RAW files are kept exactly as the camera made them; photos you give a look are saved as extra JPEGs next to them.';
+
+  @override
+  String storageFolderDetail(String gallery) {
+    return 'The folder you chose, also visible in Files. RAW files are kept exactly as the camera made them; photos you give a look are saved as JPEGs in $gallery.';
+  }
+
+  @override
+  String storageUnavailable(String gallery) {
+    return 'Folder not available, photos go to $gallery. Choose it again, or another folder.';
+  }
+
+  @override
+  String get storageChoose => 'Choose a folder';
+
+  @override
+  String get storageOpenInFiles => 'Open in Files';
+
+  @override
+  String get storageUseGallery => 'Use the gallery again';
+
+  @override
+  String storageSavedIn(String place) {
+    return 'Photos will be saved in $place.';
+  }
+
+  @override
+  String get storageRefused =>
+      'This folder cannot be used. Choose another one.';
+
+  @override
+  String get storageOpenFailed => 'No app can open this folder.';
+
+  @override
+  String get storageSdCard => 'SD card';
+
+  @override
+  String get storagePhoneRoot => 'Phone storage';
+
+  @override
+  String get storageChosenFolder => 'Chosen folder';
 
   @override
   String get editorCancel => 'Cancel';
@@ -750,4 +790,144 @@ class AppLocalizationsEn extends AppLocalizations {
   String presetSaved(String name) {
     return 'Saved preset \"$name\".';
   }
+
+  @override
+  String get liveSyncing => 'Syncing from the camera';
+
+  @override
+  String get livePaused => 'Paused: waiting for the camera Wi-Fi';
+
+  @override
+  String liveCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String liveRemaining(String size) {
+    return '$size left';
+  }
+
+  @override
+  String liveRemainingEta(String size, String eta) {
+    return '$size left · $eta';
+  }
+
+  @override
+  String livePreviews(int done, int total) {
+    return 'Loading previews · $done of $total';
+  }
+
+  @override
+  String liveOnCamera(int count) {
+    return 'On the camera · $count';
+  }
+
+  @override
+  String liveOnPhone(int count) {
+    return 'On the phone · $count';
+  }
+
+  @override
+  String liveTileOnCamera(String name) {
+    return '$name, on the camera';
+  }
+
+  @override
+  String liveTileArriving(String name) {
+    return '$name, arriving';
+  }
+
+  @override
+  String liveLaneNew(int count) {
+    return 'New photos: $count arriving';
+  }
+
+  @override
+  String liveLaneAsked(int count) {
+    return 'Asked for: $count arriving';
+  }
+
+  @override
+  String liveLaneOlder(int done, int total, String size) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Older photos: $doneString of $totalString · $size left';
+  }
+
+  @override
+  String get liveTileNext => 'UP NEXT';
+
+  @override
+  String get liveTileDone => 'DONE';
+
+  @override
+  String liveTileUpNext(String name) {
+    return '$name, up next';
+  }
+
+  @override
+  String get liveGetItNow => 'Get it now';
+
+  @override
+  String liveGetItNowQueued(String name) {
+    return '$name comes next.';
+  }
+
+  @override
+  String liveInOrder(String name) {
+    return '$name arrives in its turn: this camera sends photos in order.';
+  }
+
+  @override
+  String liveStillOnCamera(String name) {
+    return '$name is still on the camera. You can open it as soon as it arrives.';
+  }
+
+  @override
+  String get etaUnderMinute => 'less than a minute';
+
+  @override
+  String etaMinutes(int minutes) {
+    return 'about $minutes min';
+  }
+
+  @override
+  String etaHours(int hours, int minutes) {
+    return 'about $hours h $minutes min';
+  }
+
+  @override
+  String sizeKb(String value) {
+    return '$value KB';
+  }
+
+  @override
+  String sizeMb(String value) {
+    return '$value MB';
+  }
+
+  @override
+  String sizeGb(String value) {
+    return '$value GB';
+  }
+
+  @override
+  String etaHoursOnly(int hours) {
+    return 'about $hours h';
+  }
+
+  @override
+  String livePhotosHeader(int camera, int synced) {
+    return 'Photos ($camera on the camera, $synced synced)';
+  }
+
+  @override
+  String get exportNeedsFullPhoto =>
+      'Full photo not received yet. You can export it as soon as it arrives.';
 }
