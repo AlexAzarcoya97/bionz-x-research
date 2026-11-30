@@ -1583,7 +1583,14 @@ def _check(files: dict[str, Path | None], source: str, directory: Path) -> int:
                               body_code_of(sv) if sv else None)
         for lib, v in prints.items():
             print(f"{lib}: {v['size']} bytes, FNV-1a 4096 {v['fnv1a32_first_4096']}")
-        if match:
+        # Every profile with these libraries, whatever its body.
+        shared = [p["id"] for p in profiles if library_match([p], prints["libmpr.so"], prints["libInfraFsys.so"])]
+        if not sv and len(shared) > 1:
+            # Two bodies can share these libraries (ILCE-6100 and ILCE-6400 8.2.6.0):
+            # without version.txt the tool cannot say which profile the mod picks.
+            print(f"LIBRARIES MATCH {', '.join(shared)}: the mod picks the one of the camera's body "
+                  f"(its /version.txt). Check the offsets with: verify camera_profiles/<id>.json")
+        elif match:
             camera_id = int(next(p["camera_id"] for p in profiles if p["id"] == match), 16)
             print(f"LIBRARIES MATCH {match}: the mod would pick this profile at ON (expect "
                   f"'camera_profile {camera_id}' in its log). Check its offsets with: "

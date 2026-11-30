@@ -635,7 +635,8 @@ class TestCameraProfilesFromFirmware(unittest.TestCase):
                 out = io.StringIO()
                 with contextlib.redirect_stdout(out):
                     self.assertEqual(hp.main(["check", "--firmware-dir", str(fw["dir"])]), 0, out.getvalue())
-                self.assertIn(f"LIBRARIES MATCH {committed['id']}", out.getvalue())
+                # Without version.txt, libraries two bodies share list every profile that has them.
+                self.assertRegex(out.getvalue(), rf"LIBRARIES MATCH ([a-z0-9-]+, )*{committed['id']}[,:]")
                 self.assertIn(f"MATCH {committed['id']} suspend hook", out.getvalue())
                 # Its own section, as the mod picks it, though another profile's may fit too.
                 self.assertIn(f"use the suspend hook of {committed['id']} on this im.elf: expect "
