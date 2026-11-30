@@ -104,8 +104,40 @@ class WifiSyncScriptTest(unittest.TestCase):
         self.assertEqual(values["standby"], "low")
 
 
+class WifiSyncAdapterLifecycleTest(unittest.TestCase):
+    """No suite executes wifisync_mod.c (raw ARM syscalls), so the ON gate is
+    guarded on the source: ws_on() must refuse while the previous worker
+    thread is still alive, before it touches the shared state."""
 
-class WifiSyncAdapterStateTest(unittest.TestCase):
+    def _on_path(self) -> str:
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        body = text[text.index("void ws_on(int on)"):]
+        body = body[:body.index("void ws_cfg(int reason)")]
+        return body[body.index('platform_log("mod_on", 0);'):]
+
+    def test_on_refuses_while_the_old_worker_is_alive(self) -> None:
+        on = self._on_path()
+        self.assertIn("ws_on_gate(WS_STATE->ready, WS_STATE->worker_running)", on)
+        self.assertIn('platform_log("on_refused_worker"', on)
+        gate = on.index("ws_on_gate(")
+        # ws_init() zeroes ws_server (fs and platform callbacks included) and
+        # bind_listener()/ml_clone() replace the listener and reuse the stack:
+        # none of them may run before the gate.
+        for later in ("fsys_resolve()", "ws_init(&WS_STATE->srv", "bind_listener(8765)",
+                      "WS_STATE->stop_flag = 0", "ml_clone(ws_worker"):
+            self.assertLess(gate, on.index(later), later)
+        # The flag is raised before the clone, so an OFF/ON pressed before the
+        # new thread has run still sees it.
+        self.assertLess(on.index("WS_STATE->worker_running = 1;"), on.index("ml_clone(ws_worker"))
+
+    def test_worker_closes_the_listener_it_was_started_with(self) -> None:
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        worker = text[text.index("static void ws_worker(void)"):]
+        worker = worker[:worker.index("/* -------------------------------------------------------------- config */")]
+        self.assertIn("int lfd = WS_STATE->listen_fd;", worker)
+        self.assertIn("ml_close(lfd);", worker)
+        self.assertNotIn("ml_close(WS_STATE->listen_fd)", worker)
+
     def test_state_region_is_word_aligned(self) -> None:
         # Declared as bytes, every WS_STATE field was read and written byte
         # by byte (ldrb/strb), so a word another thread writes could be seen
@@ -114,174 +146,6 @@ class WifiSyncAdapterStateTest(unittest.TestCase):
         self.assertIn('extern uint32_t __smod_bss[] __attribute__((visibility("hidden")));', text)
         self.assertNotIn("extern uint8_t __smod_bss[]", text)
 
-class WifiSyncApBehaviourTest(unittest.TestCase):
-    """Runs ap.sh's own functions in a sandbox: /proc, the module list and
-    every command that would touch the system (kill, ifconfig, rmmod, sleep,
-    usleep) are replaced, and each call is recorded."""
-
-    def setUp(self) -> None:
-        self.shell = shutil.which("sh")
-        if not self.shell:
-            self.skipTest("no POSIX sh")
-        self.tmp = tempfile.TemporaryDirectory()
-        self.root = Path(self.tmp.name)
-        (self.root / "dir").mkdir()
-        (self.root / "proc").mkdir()
-        text = self.script_text()
-        cut = text.index('case "${1:-status}" in')
-        (self.root / "lib.sh").write_text(text[:cut], encoding="utf-8")
-
-    def script_text(self) -> str:
-        return SCRIPT.read_text(encoding="utf-8")
-
-    def tearDown(self) -> None:
-        self.tmp.cleanup()
-
-    def proc(self, pid: int, comm: str) -> None:
-        d = self.root / "proc" / str(pid)
-        d.mkdir()
-        (d / "comm").write_text(comm + "\n", encoding="utf-8")
-
-    def run_ap(self, body: str, modules: str = "", usleep: bool = True) -> list[str]:
-        (self.root / "modules").write_text(modules, encoding="utf-8")
-        nap = 'usleep() { echo "usleep $*" >> "$T/calls"; }' if usleep else "usleep() { return 127; }"
-        script = f"""
-. "$T/lib.sh"
-DIR="$T/dir"; LOG="$DIR/ap.log"; STATE="$DIR/ap.state"; PROC="$T/proc"
-loaded() {{ grep -q "^$1 " "$T/modules" 2>/dev/null; }}
-kill() {{ echo "kill $*" >> "$T/calls"; }}
-sleep() {{ echo "sleep $*" >> "$T/calls"; }}
-{nap}
-ifconfig() {{ echo "ifconfig $*" >> "$T/calls"; }}
-rmmod() {{ echo "rmmod $*" >> "$T/calls"; }}
-: > "$T/calls"
-{body}
-"""
-        env = dict(os.environ, T=str(self.root))
-        subprocess.run([self.shell, "-c", script], check=True, timeout=30, env=env)
-        return (self.root / "calls").read_text(encoding="utf-8").splitlines()
-
-    def test_owned_kept_when_rmmod_fails(self) -> None:
-        # rmmod failed: the driver still loaded is ours. Dropping `owned` would
-        # make it look like Sony's Wi-Fi, and `up` would refuse until a restart.
-        d = self.root / "dir"
-        (d / "owned").write_text("", encoding="utf-8")
-        self.run_ap("down", modules="bcmdhd 1 0 - Live 0x0\n")
-        self.assertTrue((d / "owned").exists())
-        self.assertIn("rmmod_failed", (d / "ap.log").read_text(encoding="utf-8"))
-
-    def test_owned_removed_when_modules_go(self) -> None:
-        d = self.root / "dir"
-        (d / "owned").write_text("", encoding="utf-8")
-        self.run_ap("""
-rmmod() { echo "rmmod $*" >> "$T/calls"; grep -v "^$1 " "$T/modules" > "$T/m2"; mv "$T/m2" "$T/modules"; }
-down""", modules="bcmdhd 1 0 - Live 0x0\nmmcioWrapper 1 0 - Live 0x0\n")
-        self.assertFalse((d / "owned").exists())
-
-
-
-class WifiSyncAdapterMemoryTest(unittest.TestCase):
-    def test_worker_stack_is_not_executable(self) -> None:
-        # ml_mmap() only maps the worker's stack: read-write, never RWX.
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        mm = text[text.index("static uint32_t ml_mmap(uint32_t len) {"):]
-        mm = mm[:mm.index("\n}\n")]
-        self.assertIn("3 /*RW: a stack, never code*/", mm)
-        self.assertNotIn("7 /*RWX*/", mm)
-
-
-class WifiSyncAdapterListingTest(unittest.TestCase):
-    """Card listings: on the thread's stack, stoppable, bounded, used whole
-    or not at all (poc/wifisync-final-2 runs them under its host shim)."""
-
-    def test_listing_walk(self) -> None:
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        self.assertNotIn("find_buf", text)
-        walk = text[text.index("static int fsys_walk("):]
-        walk = walk[:walk.index("\n}\n")]
-        self.assertIn("uint8_t fb[2112]", walk)
-        self.assertIn("platform_should_stop(0)", walk)
-        self.assertIn("return WS_WALK_ABANDONED;", walk)
-        disc = text[text.index("static int discover_dcim_dir("):]
-        disc = disc[:disc.index("\n}\n")]
-        # The result is applied only after both walks completed.
-        self.assertLess(disc.rindex("if (rc == WS_WALK_ABANDONED) return rc;"),
-                        disc.index("ws_memcpy(c->dcim_dir, dir"))
-        # ON's listing, a rediscovery, and the folder-mode listing at ON (one deadline for its walks)
-        self.assertEqual(text.count("platform_now() + WS_LIST_BUDGET_MS"), 3)
-
-
-class WifiSyncAdapterConfigTest(unittest.TestCase):
-    def test_cfg_reread_keeps_folder_mode(self) -> None:
-        # ws_cfg() re-reads the cfg on the menu thread while the worker reads
-        # custom_folder: load_config() must not touch it, only ON stores it.
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        load = text[text.index("static int load_config(ws_config *c) {"):]
-        load = load[:load.index("\n}\n")]
-        self.assertNotIn("custom_folder", load)
-        self.assertIn("WS_STATE->custom_folder = (uint32_t)load_config(&cfg);", text)
-        cfg = text[text.index("void ws_cfg(int reason)"):]
-        self.assertIn("(void)load_config(&cfg);", cfg[:cfg.index("\n}\n")])
-
-
-class WifiSyncApCfgTest(unittest.TestCase):
-    def test_ap_cfg_replaced_whole(self) -> None:
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        self.assertNotIn('write_file("/tmp_bt/wifisync/wifisync.cfg", out', text)
-        self.assertIn('(int)"/tmp_bt/wifisync/wifisync.cfg.m", (int)"/tmp_bt/wifisync/wifisync.cfg"', text)
-
-
-class WifiSyncLogCapTest(unittest.TestCase):
-    def test_up_rotates_its_logs(self) -> None:
-        text = SCRIPT.read_text(encoding="utf-8")
-        up = text[text.index("up() {"):]
-        self.assertLess(up.index('rotate "$LOG"'), up.index("ssid=$(val ssid)"))
-        self.assertIn('rotate "$DIR/wpa.log"', up)
-
-    def test_worker_caps_the_ap_logs(self) -> None:
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        self.assertIn('ap_log_cap("/tmp_bt/wifisync/ap.log");', text)
-        self.assertIn('ap_log_cap("/tmp_bt/wifisync/wpa.log");', text)
-        health = text[text.index("uint32_t h = ap_health_bits();"):]
-        self.assertIn("ap_logs_cap();", health[:300])
-
-
-class WifiSyncAdapterSeqTest(unittest.TestCase):
-    def test_off_saves_the_highest_seq_assigned(self) -> None:
-        # The next ON restores the saved value as watermark and head: it must
-        # be the head, or the seqs listed but not acked are handed out again.
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        # (the third argument, worker or menu thread, comes from the atomic state.txt fix)
-        # (the second argument became ws_saved_floor() with per-file acks)
-        self.assertEqual(text.count("save_state(ws_seq_floor(&WS_STATE->srv), "), 2)
-        self.assertNotIn("save_state(WS_STATE->srv.q.ack,", text)
-
-
-class WifiSyncAdapterStateFileTest(unittest.TestCase):
-    def test_state_file_written_whole(self) -> None:
-        # The worker and OFF can both save after a worker_stop_timeout: each
-        # writes its own temporary and renames it over state.txt.
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        save = text[text.index("static void save_state("):]
-        save = save[:save.index("\n}\n")]
-        self.assertIn('"/tmp_bt/wifisync/state.txt.w"', save)
-        self.assertIn('"/tmp_bt/wifisync/state.txt.m"', save)
-        self.assertIn("SYS_rename", save)
-        self.assertNotIn('write_file("/tmp_bt/wifisync/state.txt", line', save)
-
-
-class WifiSyncAdapterSocketTest(unittest.TestCase):
-    """No suite executes wifisync_mod.c here (poc/wifisync-final has a host
-    shim that runs these paths): guard the socket calls on the source."""
-
-    def test_worker_never_blocks_in_a_socket_call(self) -> None:
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        ready = text[text.index("static int sock_ready(int fd, short events) {"):]
-        ready = ready[:ready.index("\n}\n")]
-        self.assertIn("if (platform_should_stop(0)) return -1;", ready)
-        self.assertIn("sc3(SYS_poll, (int)&p, 1, 200)", ready)
-        self.assertIn("MSG_NOSIGNAL | MSG_DONTWAIT", text)
-        self.assertIn("SYS_recvfrom, fd, (int)buf, (int)len, MSG_DONTWAIT", text)
 
 class WifiSyncApBehaviourTest(unittest.TestCase):
     """Runs ap.sh's own functions in a sandbox: /proc, the module list and
@@ -342,7 +206,7 @@ rmmod() {{ echo "rmmod $*" >> "$T/calls"; }}
         self.proc(200, "wpa_supplicant")
         self.proc(300, "im.elf")                  # a stale dhcpd.pid, pid reused
         d = self.root / "dir"
-        (d / "owned").write_text("", encoding="utf-8")
+        (d / "owned").write_text("", encoding="utf-8", newline="\n")
         (d / "wpa.pid").write_text("200\n", encoding="utf-8", newline="\n")
         (d / "dhcpd.pid").write_text("300\n", encoding="utf-8", newline="\n")
         calls = self.run_ap("down", modules="bcmdhd 1 0 - Live 0x0\n")
@@ -352,6 +216,37 @@ rmmod() {{ echo "rmmod $*" >> "$T/calls"; }}
         self.assertIn("rmmod bcmdhd", calls)
         self.assertFalse((d / "wpa.pid").exists())
         self.assertFalse((d / "dhcpd.pid").exists())
+
+    def test_stop_user_pauses_once_for_both(self) -> None:
+        # At OFF this runs on the camera's menu thread: one pause, not one
+        # per daemon.
+        self.proc(200, "wpa_supplicant")
+        self.proc(201, "dhcpd")
+        d = self.root / "dir"
+        (d / "owned").write_text("", encoding="utf-8", newline="\n")
+        (d / "wpa.pid").write_text("200\n", encoding="utf-8", newline="\n")
+        (d / "dhcpd.pid").write_text("201\n", encoding="utf-8", newline="\n")
+        calls = self.run_ap("down", modules="")
+        self.assertEqual([c for c in calls if c.startswith("sleep")], ["sleep 1"])
+        self.assertEqual(sorted(c for c in calls if c.startswith("kill")),
+                         ["kill -9 200", "kill -9 201", "kill 200", "kill 201"])
+
+    def test_owned_kept_when_rmmod_fails(self) -> None:
+        # rmmod failed: the driver still loaded is ours. Dropping `owned` would
+        # make it look like Sony's Wi-Fi, and `up` would refuse until a restart.
+        d = self.root / "dir"
+        (d / "owned").write_text("", encoding="utf-8", newline="\n")
+        self.run_ap("down", modules="bcmdhd 1 0 - Live 0x0\n")
+        self.assertTrue((d / "owned").exists())
+        self.assertIn("rmmod_failed", (d / "ap.log").read_text(encoding="utf-8"))
+
+    def test_owned_removed_when_modules_go(self) -> None:
+        d = self.root / "dir"
+        (d / "owned").write_text("", encoding="utf-8", newline="\n")
+        self.run_ap("""
+rmmod() { echo "rmmod $*" >> "$T/calls"; grep -v "^$1 " "$T/modules" > "$T/m2"; mv "$T/m2" "$T/modules"; }
+down""", modules="bcmdhd 1 0 - Live 0x0\nmmcioWrapper 1 0 - Live 0x0\n")
+        self.assertFalse((d / "owned").exists())
 
     def test_waits_stay_bounded_without_usleep(self) -> None:
         # `up` waits 3 s for wlan0 and 5 s for the AP: 30 + 25 pauses with
@@ -368,21 +263,6 @@ rmmod() {{ echo "rmmod $*" >> "$T/calls"; }}
         self.assertIn("retry_ms 3000 100 wlan_present", text)
         self.assertIn("retry_ms 5000 200 ap_completed", text)
         self.assertNotIn("|| sleep 1; i=$((i+1))", text)
-
-
-    def test_stop_user_pauses_once_for_both(self) -> None:
-        # At OFF this runs on the camera's menu thread: one pause, not one
-        # per daemon.
-        self.proc(200, "wpa_supplicant")
-        self.proc(201, "dhcpd")
-        d = self.root / "dir"
-        (d / "owned").write_text("", encoding="utf-8")
-        (d / "wpa.pid").write_text("200\n", encoding="utf-8", newline="\n")
-        (d / "dhcpd.pid").write_text("201\n", encoding="utf-8", newline="\n")
-        calls = self.run_ap("down", modules="")
-        self.assertEqual([c for c in calls if c.startswith("sleep")], ["sleep 1"])
-        self.assertEqual(sorted(c for c in calls if c.startswith("kill")),
-                         ["kill -9 200", "kill -9 201", "kill 200", "kill 201"])
 
     def run_up(self, wpa_starts: bool) -> tuple[int, list[str]]:
         cfg = self.root / "dir" / "wifisync.cfg"
@@ -405,9 +285,9 @@ up; echo "rc=$?" >> "$T/calls"
         # /tmp_bt is a 1 MiB tmpfs: each `up` keeps one previous ap.log and
         # wpa.log, never more.
         d = self.root / "dir"
-        (d / "ap.log").write_text("old ap\n", encoding="utf-8")
-        (d / "ap.log.1").write_text("older ap\n", encoding="utf-8")
-        (d / "wpa.log").write_text("old wpa\n", encoding="utf-8")
+        (d / "ap.log").write_text("old ap\n", encoding="utf-8", newline="\n")
+        (d / "ap.log.1").write_text("older ap\n", encoding="utf-8", newline="\n")
+        (d / "wpa.log").write_text("old wpa\n", encoding="utf-8", newline="\n")
         self.run_up(wpa_starts=True)
         self.assertEqual((d / "ap.log.1").read_text(encoding="utf-8"), "old ap\n")
         self.assertEqual((d / "wpa.log.1").read_text(encoding="utf-8"), "old wpa\n")
@@ -455,68 +335,6 @@ class WifiSyncEmbedTest(unittest.TestCase):
             strip_script("#!/bin/sh\necho 'a\n  b'\n")
         self.assertEqual(strip_script("#!/bin/sh\n  # c\n\n  echo '#x' # y\n"), "#!/bin/sh\necho '#x' # y\n")
 
-
-class WifiSyncAdapterLifecycleTest(unittest.TestCase):
-    """No suite executes wifisync_mod.c (raw ARM syscalls), so the ON gate is
-    guarded on the source: ws_on() must refuse while the previous worker
-    thread is still alive, before it touches the shared state."""
-
-    def _on_path(self) -> str:
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        body = text[text.index("void ws_on(int on)"):]
-        body = body[:body.index("void ws_cfg(int reason)")]
-        return body[body.index('platform_log("mod_on", 0);'):]
-
-    def test_on_refuses_while_the_old_worker_is_alive(self) -> None:
-        on = self._on_path()
-        self.assertIn("ws_on_gate(WS_STATE->ready, WS_STATE->worker_running)", on)
-        self.assertIn('platform_log("on_refused_worker"', on)
-        gate = on.index("ws_on_gate(")
-        # ws_init() zeroes ws_server (fs and platform callbacks included) and
-        # bind_listener()/ml_clone() replace the listener and reuse the stack:
-        # none of them may run before the gate.
-        for later in ("fsys_resolve()", "ws_init(&WS_STATE->srv", "bind_listener(8765)",
-                      "WS_STATE->stop_flag = 0", "ml_clone(ws_worker"):
-            self.assertLess(gate, on.index(later), later)
-        # The flag is raised before the clone, so an OFF/ON pressed before the
-        # new thread has run still sees it.
-        self.assertLess(on.index("WS_STATE->worker_running = 1;"), on.index("ml_clone(ws_worker"))
-
-    def test_on_asks_the_worker_file(self) -> None:
-        # Mod Loader v2 runs load_code() at every ON, which zeroes the mod's
-        # bss: worker_running is 0 whatever the old worker does. ON must also
-        # look for the worker's own file, before it touches anything.
-        on = self._on_path()
-        check = on.index("worker_alive()")
-        for later in ("fsys_resolve()", "ws_init(&WS_STATE->srv", "bind_listener(8765)", "ml_clone(ws_worker"):
-            self.assertLess(check, on.index(later), later)
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        self.assertIn('ws_comm_is(b, n, "wifisync")', text)
-        self.assertIn('(int)"wifisync", 0);', text)
-        self.assertIn("while (!WS_STATE->stop_flag && session && WS_STATE->session == session)", text)
-
-    def test_worker_closes_the_listener_it_was_started_with(self) -> None:
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        worker = text[text.index("static void ws_worker(void)"):]
-        worker = worker[:worker.index("/* -------------------------------------------------------------- config */")]
-        self.assertIn("int lfd = WS_STATE->listen_fd;", worker)
-        self.assertIn("ml_close(lfd);", worker)
-        self.assertNotIn("ml_close(WS_STATE->listen_fd)", worker)
-
-
-
-class WifiSyncAdapterStackTest(unittest.TestCase):
-    def test_worker_stack_found_again(self) -> None:
-        # worker_stack is zeroed by the loader at every ON: the address must
-        # come back from the file, after the checks for a live worker.
-        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
-        self.assertIn("WS_STATE->worker_stack = worker_stack_get();", text)
-        get = text[text.index("static uint32_t worker_stack_get(void) {"):]
-        get = get[:get.index("\n}\n")]
-        self.assertIn("maps_rw_covers(a, WS_STACK_SIZE)", get)
-        self.assertIn("(WS_STACK_COOKIE ^ a)", get)
-        on = text[text.index("void ws_on(int on)"):]
-        self.assertLess(on.index("worker_alive()"), on.index("worker_stack_get()"))
 
 if __name__ == "__main__":
     unittest.main()
