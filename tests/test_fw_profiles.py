@@ -550,7 +550,10 @@ class TestRealBodies(unittest.TestCase):
         self.assertEqual((items["libInfraFsys.so identity"]["size"], items["libInfraFsys.so identity"]["fnv4096"]),
                          (411536, "0x70bb59f6"))
         self.assertEqual(items["ConPutWriteStill literal word (+0x10C)"]["value"], "0x00b1b8cc")
-        self.assertEqual(items["suspend hook (im.elf)"]["existing_profile"], KA)
+        # The ILCE-6400A's suspend-hook profile is matched when the repository carries one
+        # (hook or camera profiles, wherever tools/wifisync_hook_profile.py keeps them).
+        have_ka = (hp.PROFILE_DIR / f"{KA}.json").is_file()
+        self.assertEqual(items["suspend hook (im.elf)"]["existing_profile"], KA if have_ka else None)
         self.assertEqual(items["program wpa_cli"]["status"], "info")           # ap.sh no longer needs it
         self.assertEqual(items["Wi-Fi power pin (WL_REG_ON)"]["status"], "ok")    # group 9, bit 18, as the 6400
 
@@ -591,7 +594,9 @@ class TestRealBodies(unittest.TestCase):
         if "MLV2_TARGET_A7C" in checks:
             verdicts = {r["site"]: r["verdict"] for r in checks["MLV2_TARGET_A7C"]["rows"]}
             self.assertEqual(verdicts["MLV2.HOOK_SET_ROOT"], "same")
-            self.assertEqual(verdicts["MLV2.SET_TEXT"], "different")     # their PLT offset is 0x40 short
+            # E2766 corrected these two PLT offsets (they were 0x40 short); the tool found them.
+            self.assertEqual(verdicts["MLV2.SET_TEXT"], "same")
+            self.assertEqual(verdicts["MLV2.SET_MODE"], "same")
 
     def test_report_mentions_every_body(self):
         text = rep.markdown(self.cat, list(self.prof.values()), None, CACHE)
