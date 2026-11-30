@@ -806,6 +806,7 @@ records = [
   "E2378",
   "E2380",
   "E2381",
+  "E2382",
   "E1974",
 ]
 
@@ -5949,3 +5950,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The ExtInfo exposure helper selects one of eight lanes, multiplies a stock coefficient by the sample and writes the unsigned maximum of the low product word and the previous value. Each stock extract reproduced 94,074 returns."
 evidence = ["E2381"]
+
+[[claim]]
+id = "C612"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ExtInfo lookup selects among 41 inclusive threshold rows and changes the result from 180 to 170 for keys 4496 through 4559 when the mode word equals two. Each stock extraction reproduced 744 returns."
+evidence = ["E2382"]
