@@ -40,32 +40,40 @@
       "vaddr": "0x001e1b38",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ObjRenderer_UnregisterCommand",
       "vaddr": "0x001e1b44",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN8LkmGpxIF14DrawAndMuteOffEv",
       "vaddr": "0x003cbe24",
       "size": 28,
       "cpp_class": "LkmGpxIF",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN8LkmGpxIF14DrawAndMuteOffEPKc",
       "vaddr": "0x003cbe40",
       "size": 28,
       "cpp_class": "LkmGpxIF",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN16HighlightManager7suspendEv",
@@ -102,8 +110,10 @@
       "vaddr": "0x004097c4",
       "size": 64,
       "cpp_class": "HighlightManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN16HighlightManager15getHighlightPosEiPjS0_",
@@ -120,8 +130,10 @@
       "vaddr": "0x00409884",
       "size": 42,
       "cpp_class": "HighlightManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN16HighlightManager12updateTargetEi",
@@ -168,16 +180,20 @@
       "vaddr": "0x00409d10",
       "size": 90,
       "cpp_class": "HighlightManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN16HighlightManager12eventHandlerEP5Event",
       "vaddr": "0x0040a008",
       "size": 40,
       "cpp_class": "HighlightManager",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "_ZN16HighlightManager21getHighlightInfoTableEi",
@@ -298,16 +314,20 @@
       "vaddr": "0x00da4070",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     },
     {
       "symbol": "ObjDisplay_UnregisterCommand",
       "vaddr": "0x00da407c",
       "size": 12,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E2749"
+      ]
     }
   ],
   "imports": [
@@ -789,8 +809,8 @@
   "functions": {
     "total": 35,
     "unmapped": 0,
-    "located": 29,
-    "decompiled": 1,
+    "located": 19,
+    "decompiled": 11,
     "spec_ready": 5,
     "sample_entries": [
       {
