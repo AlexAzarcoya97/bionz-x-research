@@ -287,9 +287,10 @@ class LiveS9RS1BandUnmappedAndUpgradesTests(unittest.TestCase):
     """Live 7-binary Unicorn + byte verification against extracted av-cam.bin and avcam_map.sqlite."""
 
     def test_live_literal_pools_and_19_s1_band_contracts(self) -> None:
-        tar_root, db_path = _find_tar_and_db()
-        if tar_root is None or db_path is None:
+        found = _find_tar_and_db()
+        if found is None:
             self.skipTest("Local extracted firmware / avcam_map.sqlite not present")
+        tar_root, db_path = found
 
         avcam_path = tar_root / "0700_part_image/dev/nflasha3_unpacked/av-cam.bin"
         img = avcam_path.read_bytes()

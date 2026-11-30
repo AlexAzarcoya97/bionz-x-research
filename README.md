@@ -89,18 +89,7 @@ python -m unittest discover -s tests -q
 
 The last recorded full offline suite had 4399 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=238c2fb6aa5c)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=14a4178b407a)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=432aa6c6ad58)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=45cbe26314a8)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=61b849f487c3)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=e73e7d728012)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=99200c008f0b)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=1ae6496c4b9e)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=ad48367e9076)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=b716f14bed49)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=6a9ced98fd1d)
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=3c940e52c216)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=634669ff1b40)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 

@@ -322,9 +322,10 @@ class LiveS9RS1BandCamCoreV15UpgradesTests(unittest.TestCase):
     """Live 7-binary Unicorn cold-replay verification of all 62 s1-band-upgrades-3.jsonl contracts."""
 
     def test_live_all_62_s1_band_v15_upgrades(self) -> None:
-        tar_root, db_path = _find_tar_and_db()
-        if tar_root is None or db_path is None:
+        found = _find_tar_and_db()
+        if found is None:
             self.skipTest("Local extracted firmware / avcam_map.sqlite not present")
+        tar_root, db_path = found
 
         harness = S1HarnessV15(tar_root)
         self.assertEqual(
