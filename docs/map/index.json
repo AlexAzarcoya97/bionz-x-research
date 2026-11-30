@@ -32138,6 +32138,9 @@
     "4016-avcam-s2b-nsx-opd-pinned-rebaseline.md": [
       "qemu-a6400"
     ],
+    "4019-avcam-s2b-idt-string-ledger-rebaseline.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
