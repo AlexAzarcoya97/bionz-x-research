@@ -20,6 +20,7 @@ records = [
   "cross_model/a6400-scalarwebapi-*",
   "cross_model/scalarwebapi-apis.json",
   "cross_model/imaging-edge-mobile-control.json",
+  "E2763",
 ]
 
 [[entity]]
@@ -102,3 +103,25 @@ state = "open"
 entities = ["api.scalarwebapi", "dev.bcm4339"]
 evidence = ["E0662", "E0688", "E0689"]
 next = "Place a physical ILCE-6400 into Send to Smartphone mode via the camera menu, run tools.research.camera_transfer with --transcript, and determine whether avContent/getContentList exposes full 24.5 MB ARW 2.3 originals or only proxy JPEGs."
+
+[[entity]]
+id = "proc.camera-shell"
+kind = "process"
+name = "Camera shell and Wi-Fi command-line tools"
+aliases = ["BusyBox", "ash", "wpa_cli", "wl", "tee", "printf"]
+related = ["dev.bcm4339"]
+summary = "What a script running on the camera can call: BusyBox applets and ash built-ins, and Sony's Wi-Fi tools in /usr/bin and /usr/sbin, per body and build."
+
+[[claim]]
+id = "C09"
+entities = ["proc.camera-shell"]
+status = "verified-offline"
+text = "ILCE-6400 2.00 (8.2.5.7) has BusyBox v1.13.4 (90 applets) and ILCE-6400A 1.01 BusyBox v1.34.1 (200 applets). Neither has tee, head, awk, seq or stat; printf exists only as an ILCE-6400A ash built-in; neither ash has command (both have type); only the ILCE-6400 ash has source. wpa_cli and iw are in /usr/bin on the ILCE-6400 and absent on the ILCE-6400A; wl, wpa_supplicant and dhcpd are on both. So mods/wifisync/wifisync_ap.sh's printf | tee buffer settings never apply, and its wpa_cli status check cannot succeed on an ILCE-6400A."
+evidence = ["E2763"]
+
+[[claim]]
+id = "C10"
+entities = ["dev.bcm4339"]
+status = "verified-offline"
+text = "WL_REG_ON is port group 9, bit 18 on both the ILCE-6400 2.00 (Backup units 0x00F905ED = 9 and 0x00F905EE = 18 in all 11 factory presets) and the ILCE-6400A 1.01 (same values in an owner's Backup.bin and Backup.bak); Sony's initializePort_bcm4339 issues the same /dev/gpio ioctl 0xC0104702 with the same request layout and mode 17 on both, as mods/wifisync does."
+evidence = ["E2763", "E0407:bcm4339", "E0410"]

@@ -57,6 +57,8 @@ flutter {
 }
 
 dependencies {
+    // FileProvider: "Share log" hands the camera log to the share sheet.
+    implementation("androidx.core:core:1.13.1")
     // JVM tests of SyncStore: Robolectric runs the real Android SQLite.
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")
@@ -88,4 +90,23 @@ val buildNativeRawLib by tasks.registering(Exec::class) {
 
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach {
     dependsOn(buildNativeRawLib)
+}
+
+// The ARW decoder is plain C++17, so its colour test (src/test/cpp) is built with
+// this machine's compiler and runs with the JVM unit tests, no phone needed.
+val arwDecoderTestBin = layout.buildDirectory.file("arw-decoder-test/arw_decoder_test")
+val buildArwDecoderHostTest by tasks.registering(Exec::class) {
+    val src = file("src/test/cpp/arw_decoder_test.cpp")
+    val bin = arwDecoderTestBin.get().asFile
+    inputs.files(src, file("src/main/cpp/arw_decoder.cpp"))
+    outputs.file(bin)
+    doFirst { bin.parentFile.mkdirs() }
+    commandLine("c++", "-std=c++17", "-O2", "-o", bin.absolutePath, src.absolutePath)
+}
+val arwDecoderHostTest by tasks.registering(Exec::class) {
+    dependsOn(buildArwDecoderHostTest)
+    commandLine(arwDecoderTestBin.get().asFile.absolutePath)
+}
+tasks.matching { it.name.startsWith("test") && it.name.endsWith("UnitTest") }.configureEach {
+    dependsOn(arwDecoderHostTest)
 }

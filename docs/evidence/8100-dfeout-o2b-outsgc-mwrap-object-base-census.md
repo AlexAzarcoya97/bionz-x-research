@@ -222,3 +222,8 @@ denominators. The rebuild on this image gives:
 
 The new registers and functions are `LOCATED` with this record as evidence. Tests:
 [`tests/test_dfeout_objbase.py`](../../tests/test_dfeout_objbase.py).
+
+**Second addendum.** [E8101](8101-dfeout-drive-mode-header-lookup-and-script-players.md)
+identifies the header lookup `0x637899bc`. With its header starts, the Mwrap scripts are
+at `+0x38`, so the §5.2 question resolves to id 0 / sub 0. The script origin is now
+header-driven, as E8101 describes.

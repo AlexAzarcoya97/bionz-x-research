@@ -221,23 +221,25 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9297",
-        path="docs/evidence/9297-a6700-caminit-fault.md",
+        evidence_id="E9315",
+        path="docs/evidence/9315-a6700-bk4-idt-cam-preload.md",
         date="2026-11-30",
-        title="ILCE-6700 CP CAM_INIT NULL store: the abort is a store of a sentinel config input (BK4 0x00FA006C), not a window or ordering fault",
+        title="ILCE-6700 CP: preloading the sabin/idt_cam.bin block at 0x09139000 opens the IDT TOP gate 0x17AF0D8 after the 0x7B overlay",
         demonstrated=(
-            "The CP's first bank-A publish reaches the link as ten WRITE frames after the DMAC-to-link wiring fix (E9295). "
-            "The CAM_INIT abort is decoded as a store of 0x400 to address 0 from a BK4 resource that resolves to the "
-            "all-ones sentinel, which no window matches (E9297). The AP PCIe L0 gate passes with the corrected ASPM offset "
-            "(E9293), the AP ADF rows ST5-ST7 are decoded (E9292), the rm2 mechanism is closed (E9294), and the VFX completion "
-            "source is traced (E9290). The CP RdcL0 group at 0xF3410000 is identified by its own class (E9291)."
+            "The retail BK4 item 0x00FA007B points at 0x8_09139000, where E9313 places the /system "
+            "preload sabin/idt_cam.bin (167,312 B, a418791b..., first halfword 0x003D). Supplying that "
+            "block as cp-preload=0x9139000=<idt_cam.bin> together with the derived 6C+7B overlay makes "
+            "the 0x7B resolver run: the HMP dump reads the IDT TOP mode gate 0x17AF0D8 = 1 and the "
+            "cached word 0x17AF0E0 = 0xB03B003D, exactly idt_cam.bin's first word. The 0x002F95A6 NULL "
+            "read does not recur in a 20 s or a 40 s run, and the control without the preload keeps the "
+            "gate at 0 and the page zero (E9315)."
         ),
         boundary=(
-            "Offline QEMU contracts, static analysis and host tooling, not firmware compatibility or a camera frame. The "
-            "CAM_INIT fix is an input overlay that is not yet built or run, and the second gate of the store is "
-            "unverified. The CP link publish shows WRITE frames only, not AP acceptance. The DWC3 probe fails at its PHY "
-            "poll (-110) and the gadget bind waits on a go-ahead. The AP draw count is still 1 with no visible frame. "
-            "No camera, USB, SD or /dev/mem access was made."
+            "Offline QEMU contract, not firmware compatibility or a frame. The preload is a derived "
+            "input; whether real hardware places the chained block that way is [U]. The FUN_005F278C "
+            "page-table-level acceptance is inferred from the absence of the 0x2F95A6 fault, and full "
+            "CAM_INIT/Init_Biz completion, the numeric virtual time and the CP [IDT] log sink are not "
+            "established. No visible UI, no pixels and no camera, USB, SD or /dev/mem access."
         ),
         tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
     ),
@@ -1077,11 +1079,11 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=4399,
+        test_count=4616,
         recorded_at="2026-11-30",
-        evidence_id="E9255",
+        evidence_id="E9314",
         command=(
-            "python -m unittest discover -s tests -q (Python 3.15, macOS; 4399 run, 500 skipped)"
+            "python -m unittest discover -s tests -q (Python 3.15, macOS; 4616 run, 500 skipped)"
         ),
     ),
     footer=(
@@ -1225,10 +1227,10 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     ),
     DailyTestPoint(
         "2026-11-30",
-        4399,
-        1193,
-        "E9260",
-        "a6700 CP DMAC model, AIF/CamCore pages, ZPD decode, icdt/ADF reply chain, CP link both sides and the scanout tap design",
+        4616,
+        1410,
+        "E9315",
+        "a6700 CP: idt_cam.bin preload at 0x09139000 opens the IDT TOP gate after the 6C+7B overlay; retail 0x7B values, the send-only 0x4037 row and the 0x4022 stop",
     ),
 )
 

@@ -16,9 +16,10 @@ import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.Uri
 import android.net.wifi.WifiManager
-import android.net.wifi.WifiNetworkSuggestion
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.PowerManager
 import android.provider.DocumentsContract
 import java.io.File
@@ -31,7 +32,6 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
-import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
@@ -41,7 +41,8 @@ class WifiSyncForegroundService : Service() {
     private val running = AtomicBoolean(false)
     private val syncSignal = Object()
     private var workerThread: Thread? = null
-    private val postProcessExecutor = Executors.newSingleThreadExecutor { r ->
+    // Internal for SyncServiceStopTest.
+    internal val postProcessExecutor = Executors.newSingleThreadExecutor { r ->
         Thread(r, "WiFiSyncPostProc")
     }
 
@@ -61,6 +62,15 @@ class WifiSyncForegroundService : Service() {
     @Volatile
     private var destroyed = false
 
+    // Bumped by every start and every stop (main thread): a worker keeps going
+    // only while its own run is the current one (isCurrentRun).
+    @Volatile
+    private var runGen = 0
+
+    // Stop is waiting for the worker to leave before the link and the service
+    // go (finishStop). Main thread only.
+    private var stopping = false
+
     private lateinit var store: SyncStore
     private lateinit var connectivityManager: ConnectivityManager
     private lateinit var wifiManager: WifiManager
@@ -70,6 +80,10 @@ class WifiSyncForegroundService : Service() {
 
     @Volatile
     private var boundCameraNetwork: Network? = null
+        set(value) {
+            field = value
+            currentCameraNetwork = value
+        }
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
 
     // Live camera gallery (see LiveSync.kt). Worker thread only, except [landed],
@@ -82,6 +96,9 @@ class WifiSyncForegroundService : Service() {
 
     // One Range resume every 5 min at most, across runs (worker thread only).
     private val resumeBudget = ResumeBudget()
+
+    /** Files the camera refuses (/file 503, 404, 410), set aside so the others come. Worker thread only. */
+    private val unreadableFiles = UnreadableFiles()
     private var cameraSessions = CameraSessionTracker()
     private val landed: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val livePreviews by lazy { LookLabImageIO.livePreviews(this) }
@@ -91,6 +108,41 @@ class WifiSyncForegroundService : Service() {
 
     /** Highest seq seen in this camera session (0: none yet); newer previews come first. */
     private var seenMaxSeq = 0
+
+    // The camera Wi-Fi requested by the app (WifiNetworkSpecifier), held
+    // while sync runs. When set, the sync binds to it and nothing else.
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private lateinit var cameraLink: CameraLink
+
+    @Volatile
+    private var linkNetwork: Network? = null
+
+    // The camera link is the active mode: the sync binds only to the network
+    // it provides, never to another Wi-Fi (the home network would get every
+    // request). Off when the user joins the camera Wi-Fi by hand.
+    @Volatile
+    private var linkMode = false
+
+    // Last retry reason written to the log, so a long wait is one line.
+    // Written by the worker and the main thread.
+    @Volatile
+    private var lastRetryLogged = ""
+
+    // "Sync now": each request gets an id; the worker answers the latest one
+    // (how many files are coming) once it has read the camera's manifest.
+    private val manualSyncs = java.util.concurrent.atomic.AtomicInteger(0)
+
+    @Volatile
+    private var manualAnswered = 0
+
+    // The client of a long poll in progress, cut short by "Sync now".
+    @Volatile
+    private var waitingClient: CameraHttpClient? = null
+
+    // The camera's own log, kept on the phone (CameraLog.kt). Worker thread only.
+    private val cameraLog by lazy { CameraLogBook(cameraLogDir(this)) }
+    private val logSchedule = CameraLogSchedule()
+    private var cameraHasLog = true
 
     private val postTransferHook: PostTransferHook by lazy {
         object : PostTransferHook {
@@ -121,6 +173,18 @@ class WifiSyncForegroundService : Service() {
         wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
         powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         livePreviews.clear() // left by a process that was killed mid-sync
+        cameraLink = CameraLink(
+            requester = SpecifierLinkRequester(connectivityManager, mainHandler),
+            clock = HandlerLinkClock(mainHandler),
+            approvals = PrefsLinkApprovals(this),
+            visibleAccessPoints = ::visibleAccessPoints,
+            sdkInt = Build.VERSION.SDK_INT,
+            log = ::log,
+            listener = object : LinkListener {
+                override fun onNetwork(network: Network?) = onLinkNetwork(network)
+                override fun onStatus(status: LinkStatus, detail: String) = onLinkStatus(status, detail)
+            }
+        )
         ensureNotificationChannel()
         updateState {
             syncedCount = store.totalCount()
@@ -133,63 +197,81 @@ class WifiSyncForegroundService : Service() {
         when (intent?.action) {
             ACTION_STOP -> {
                 stopSyncLoop()
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    stopForeground(STOP_FOREGROUND_REMOVE)
-                } else {
-                    @Suppress("DEPRECATION")
-                    stopForeground(true)
-                }
-                stopSelf()
+                // A running sync stops the service once its worker has left.
+                if (!stopping) stopService()
                 return START_NOT_STICKY
             }
             ACTION_GET_NOW -> {
                 // Only a running sync acts on it; it never starts one.
                 if (!running.get()) {
-                    stopSelf(startId)
+                    // A Stop in progress stops the service itself, later.
+                    if (!stopping) stopSelf(startId)
                     return START_NOT_STICKY
                 }
-                val name = intent.getStringExtra(EXTRA_DCF_NAME)
-                if (!name.isNullOrEmpty()) {
-                    log("Get it now: $name")
-                    priorityRequests.ask(name)
+                // The tile's file key (folder and name, ManifestEntry.key).
+                val key = intent.getStringExtra(EXTRA_DCF_NAME)
+                if (!key.isNullOrEmpty()) {
+                    log("Get it now: $key")
+                    priorityRequests.ask(key)
                 }
                 return START_STICKY
             }
             ACTION_SYNC_NOW -> {
                 log("Manual sync trigger")
+                val asked = manualSyncs.incrementAndGet()
+                updateState { syncNowAsked = asked }
+                // An idle long poll would hold the answer for up to 20 s.
+                waitingClient?.abortWait()
                 wakeWorker()
                 if (!running.get()) {
                     // Sent with startForegroundService(): a sync it starts must be
                     // in the foreground at once, or Android stops the app.
                     startInForeground("Searching for A6400 5 GHz AP...")
-                    startSyncLoop()
+                    startSyncLoop(userAsked = true)
+                }
+                return START_STICKY
+            }
+            ACTION_JOIN_WIFI -> {
+                // "Connect to the camera's Wi-Fi": a tap in the app, so
+                // Android may show its window. Starts the sync if needed.
+                startInForeground("Looking for your camera…")
+                if (running.get()) {
+                    startLink(SyncConfig.load(this), userAsked = true)
+                } else {
+                    startSyncLoop(userAsked = true, forceLink = true)
                 }
                 return START_STICKY
             }
             else -> {
                 startInForeground("Searching for A6400 5 GHz AP...")
-                startSyncLoop()
+                // A null intent is a restart by the system: nobody is there
+                // to answer Android's window.
+                startSyncLoop(userAsked = intent?.action == ACTION_START)
                 return START_STICKY
             }
         }
     }
 
     override fun onDestroy() {
-        stopSyncLoop()
         destroyed = true
+        // Destroyed while syncing (by the system): the same stop as Stop.
+        stopSyncLoop()
+        // Not waited for here, on the main thread: records still queued run on
+        // their own thread, grades still queued see [destroyed] and are skipped,
+        // and a photo that finishes later is recorded on the worker.
         postProcessExecutor.shutdown()
         gradeExecutor.shutdown()
-        // One 5 s budget on the main thread for both executors, not 5 s each.
-        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
-        try {
-            for (executor in listOf(postProcessExecutor, gradeExecutor)) {
-                val left = deadline - System.nanoTime()
-                if (left <= 0L || !executor.awaitTermination(left, TimeUnit.NANOSECONDS)) break
-            }
-        } catch (_: InterruptedException) {
-            Thread.currentThread().interrupt()
-        }
         super.onDestroy()
+    }
+
+    private fun stopService() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+        } else {
+            @Suppress("DEPRECATION")
+            stopForeground(true)
+        }
+        stopSelf()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -257,16 +339,20 @@ class WifiSyncForegroundService : Service() {
         nm.notify(NOTIFICATION_ID, buildNotification(text))
     }
 
-    private fun startSyncLoop() {
+    private fun startSyncLoop(userAsked: Boolean, forceLink: Boolean = false) {
         if (!running.compareAndSet(false, true)) {
             wakeWorker()
             return
         }
+        val gen = ++runGen
+        stopping = false
         val cfg = SyncConfig.load(this)
         appliedCfg = cfg
         SyncConfig.preferences(this).registerOnSharedPreferenceChangeListener(prefsListener)
-        registerWifiSuggestion(cfg)
+        removeWifiSuggestions()
+        linkMode = cfg.autoSuggestWifi || forceLink
         registerNetworkCallback()
+        if (linkMode) startLink(cfg, userAsked)
         acquireWifiLock()
 
         updateState {
@@ -280,23 +366,33 @@ class WifiSyncForegroundService : Service() {
         }
         log("Foreground sync started (${cfg.ssid} -> ${cfg.host}:${cfg.port})")
 
-        workerThread = Thread({ runSyncLoop() }, "WiFiSyncWorker").apply { start() }
+        // A stopped run's worker may still be ending its file: one worker
+        // talks to the camera at a time.
+        val previous = workerThread
+        workerThread = Thread({
+            try {
+                previous?.join(STOP_GRACE_MS)
+            } catch (_: InterruptedException) {
+            }
+            runSyncLoop(gen)
+        }, "WiFiSyncWorker").apply { start() }
     }
 
+    /**
+     * Stops the sync without waiting on the main thread and without cutting a
+     * file in flight. The worker ends its current file (saved, acked and
+     * recorded) and leaves; only then do the camera link, the network binding
+     * and the locks go, and the service with them (finishStop). A file still
+     * running after [STOP_GRACE_MS] is cut, and its partial file kept.
+     */
     private fun stopSyncLoop() {
         if (!running.compareAndSet(true, false)) return
-        wakeWorker()
+        val gen = ++runGen
+        stopping = true
         SyncConfig.preferences(this).unregisterOnSharedPreferenceChangeListener(prefsListener)
-        unregisterNetworkCallback()
-        try {
-            workerThread?.join(1500)
-        } catch (_: InterruptedException) {
-        }
-        workerThread = null
-        releaseTransferWakeLock()
-        releaseWifiLock()
-        boundCameraNetwork = null
-        livePreviews.clear()
+        // An idle long poll ends now; a download does not.
+        waitingClient?.abortWait()
+        wakeWorker()
         updateState {
             serviceRunning = false
             connectionState = "Stopped"
@@ -307,7 +403,27 @@ class WifiSyncForegroundService : Service() {
             live.open()
         }
         log("Foreground sync stopped")
+        if (!destroyed) updateNotification("Stopping…")
+        runAfterWorker(workerThread, STOP_GRACE_MS, post = { mainHandler.post(it) }) { finishStop(gen) }
     }
+
+    /** The end of a stop, on the main thread, once the worker has left: see [stopSyncLoop]. */
+    private fun finishStop(gen: Int) {
+        // Started again meanwhile: the new run keeps the link.
+        if (gen != runGen) return
+        stopping = false
+        cameraLink.stop()
+        linkMode = false
+        linkNetwork = null
+        unregisterNetworkCallback()
+        releaseTransferWakeLock()
+        releaseWifiLock()
+        boundCameraNetwork = null
+        livePreviews.clear()
+        if (!destroyed) stopService()
+    }
+
+    private fun isCurrentRun(gen: Int) = runGen == gen
 
     // Applies Settings changes to a running service. Registered in startSyncLoop and removed
     // in stopSyncLoop; SharedPreferences keeps listeners weakly, hence the field.
@@ -327,7 +443,11 @@ class WifiSyncForegroundService : Service() {
         if (cfg == prev) return
         appliedCfg = cfg
         if (cfg.ssid != prev.ssid || cfg.psk != prev.psk || cfg.autoSuggestWifi != prev.autoSuggestWifi) {
-            registerWifiSuggestion(cfg)
+            // Request the camera network again with the new name or password; a
+            // link the user started stays up even without "join automatically".
+            if (cfg.autoSuggestWifi || cameraLink.status != LinkStatus.IDLE) {
+                startLink(cfg, userAsked = false)
+            }
             updateState { ssid = cfg.ssid }
         }
         if (cfg.host != prev.host || cfg.port != prev.port) {
@@ -346,6 +466,7 @@ class WifiSyncForegroundService : Service() {
     // and the file would be downloaded twice).
     @Suppress("DEPRECATION")
     private fun rebindForConfig(cfg: SyncConfig) {
+        if (linkMode) return
         val current = boundCameraNetwork
         if (current != null && isCameraWifiNetwork(current, cfg)) return
         val replacement = connectivityManager.allNetworks.firstOrNull { isCameraWifiNetwork(it, cfg) }
@@ -368,22 +489,62 @@ class WifiSyncForegroundService : Service() {
         }
     }
 
-    private fun registerWifiSuggestion(cfg: SyncConfig) {
-        if (!cfg.autoSuggestWifi || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
-        if (cfg.psk.length !in 8..63) {
-            log("Skipped WifiNetworkSuggestion: passphrase must be 8..63 chars")
-            return
-        }
+    /**
+     * Earlier versions suggested the camera network to Android. A suggested
+     * network is joined as an internet network: Android checks it, can mark
+     * it "no internet" and leave it for another Wi-Fi. The app now requests
+     * it itself (CameraLink), so it takes back any old suggestion.
+     */
+    private fun removeWifiSuggestions() {
         try {
-            val suggestion = WifiNetworkSuggestion.Builder()
-                .setSsid(cfg.ssid)
-                .setWpa2Passphrase(cfg.psk)
-                .setIsAppInteractionRequired(false)
-                .build()
-            val status = wifiManager.addNetworkSuggestions(listOf(suggestion))
-            log("WifiNetworkSuggestion(${cfg.ssid}) rc=$status")
-        } catch (t: Throwable) {
-            log("WifiNetworkSuggestion error: ${t.message}")
+            // An empty list removes every suggestion this app made.
+            wifiManager.removeNetworkSuggestions(emptyList())
+        } catch (_: Throwable) {
+        }
+    }
+
+    /**
+     * Asks Android for the camera network. "Join automatically" (the saved
+     * autoSuggestWifi setting) also makes the link come back by itself.
+     */
+    private fun startLink(cfg: SyncConfig, userAsked: Boolean) {
+        linkMode = true
+        // A network bound before the link (another Wi-Fi) is let go.
+        if (boundCameraNetwork != linkNetwork) boundCameraNetwork = linkNetwork
+        cameraLink.start(cfg.ssid, cfg.psk, userAsked, autoReconnect = cfg.autoSuggestWifi)
+    }
+
+    /** Access points of the last scan, by name; null without permission. */
+    private fun visibleAccessPoints(): Map<String, Set<String>>? = try {
+        @Suppress("DEPRECATION")
+        wifiManager.scanResults
+            .filter { !it.SSID.isNullOrEmpty() && !it.BSSID.isNullOrEmpty() }
+            .groupBy({ it.SSID }, { it.BSSID.lowercase(Locale.US) })
+            .mapValues { it.value.toSet() }
+            .takeIf { it.isNotEmpty() }
+    } catch (_: SecurityException) {
+        null
+    }
+
+    private fun onLinkNetwork(network: Network?) {
+        val previous = linkNetwork
+        linkNetwork = network
+        if (network != null) {
+            boundCameraNetwork = network
+            lastRetryLogged = ""
+            wakeWorker()
+        } else if (previous != null && boundCameraNetwork == previous) {
+            boundCameraNetwork = null
+        }
+    }
+
+    private fun onLinkStatus(status: LinkStatus, detail: String) {
+        updateState {
+            cameraLink = status.wire
+            cameraLinkDetail = detail
+        }
+        if (status == LinkStatus.SEARCHING && running.get()) {
+            updateNotification("Looking for your camera…")
         }
     }
 
@@ -424,6 +585,8 @@ class WifiSyncForegroundService : Service() {
         lp: LinkProperties? = connectivityManager.getLinkProperties(network),
         caps: NetworkCapabilities? = connectivityManager.getNetworkCapabilities(network)
     ) {
+        // With the camera link on, only the network it provides is bound.
+        if (linkMode && network != linkNetwork) return
         // Read the config at call time: the host can change in Settings while the service runs.
         val cfg = SyncConfig.load(this)
         if (!isCameraWifiNetwork(network, cfg, lp, caps)) return
@@ -464,7 +627,7 @@ class WifiSyncForegroundService : Service() {
             }
 
             override fun onLost(network: Network) {
-                if (boundCameraNetwork == network) {
+                if (boundCameraNetwork == network && linkNetwork != network) {
                     boundCameraNetwork = null
                     log("Wi-Fi network lost")
                 }
@@ -564,7 +727,7 @@ class WifiSyncForegroundService : Service() {
                             recentFiles = store.recentFiles()
                             hookName = postTransferHook.name
                         }
-                        liveFileLanded(vf.name, record.sizeBytes)
+                        liveFileLanded(cameraFileKey(folder, vf.name), record.sizeBytes)
                         log("Recovered ${vf.name} (pub=${pubMs}ms) -> $savedPath")
                     }
                 } catch (t: Throwable) {
@@ -579,16 +742,30 @@ class WifiSyncForegroundService : Service() {
         }
     }
 
-    private fun runSyncLoop() {
+    private fun runSyncLoop(gen: Int) {
         val liveGen = resetLiveSync()
         drainVerifiedStaging()
         var backoffMs = 1000L
-        while (running.get()) {
+        while (isCurrentRun(gen)) {
+            // The camera link has no network yet: wait for its callback
+            // (onLinkNetwork wakes the worker) instead of trying the camera,
+            // with no retry line in the log.
+            if (linkMode && linkNetwork == null) {
+                updateState {
+                    connectionState = "Searching"
+                    activeFile = ""
+                    progress = 0.0
+                    speedMbps = 0.0
+                }
+                sleepWithSignal(LINK_WAIT_MS)
+                continue
+            }
             val cfg = SyncConfig.load(this)
             val client = CameraHttpClient(cfg.host, cfg.port, requireBoundNetwork = true) { boundCameraNetwork }
             try {
                 val status = client.fetchStatus()
                 noteCameraSession(status)
+                captureCameraLog(client, status)
                 backoffMs = 1000L
                 val chLabel = if (status.apChanspec > 0) {
                     "Ch ${status.apChanspec} (${status.apWidth} MHz)"
@@ -599,12 +776,14 @@ class WifiSyncForegroundService : Service() {
                     connectionState = "Connected"
                     ssid = cfg.ssid
                     cameraId = status.cameraId
+                    cameraFacts = status.factsMap()
                     powerState = status.powerStateLabel()
                     chanspec = chLabel
                     queueLen = status.waitingCount
                     lastError = ""
                 }
-                updateNotification("Connected (${cfg.ssid}) • ${stateSnapshotSynced()} synced")
+                lastRetryLogged = ""
+                if (isCurrentRun(gen)) updateNotification("Connected (${cfg.ssid}) • ${stateSnapshotSynced()} synced")
 
                 var watermark = store.getWatermark(status.cameraId)
                 val start = manifestStart(watermark, status)
@@ -614,11 +793,12 @@ class WifiSyncForegroundService : Service() {
                     watermark = start
                 }
                 val entries = client.fetchManifestAll(watermark)
+                answerSyncNow(entries, status.cameraId)
                 var outcome = LiveSyncPass.Outcome.DONE
                 if (entries.isNotEmpty()) {
                     acquireTransferWakeLock()
                     try {
-                        outcome = runLivePass(client, status, cfg, entries, liveGen)
+                        outcome = runLivePass(client, status, cfg, entries, liveGen, gen)
                     } finally {
                         releaseTransferWakeLock()
                     }
@@ -635,12 +815,24 @@ class WifiSyncForegroundService : Service() {
                 // The camera started a new session during the pass: read it again
                 // now rather than waiting on the long poll.
                 if (outcome == LiveSyncPass.Outcome.CAMERA_RESTARTED) continue
+                // Stopped: no long poll, the stop is waiting for this worker.
+                if (!isCurrentRun(gen)) break
 
                 updateNotification("Idle (${cfg.ssid}) • ${stateSnapshotSynced()} synced")
-                client.waitEvent(status.queueHead)
+                // A "Sync now" during the pass: look again rather than wait.
+                if (manualSyncs.get() > manualAnswered) continue
+                waitingClient = client
+                try {
+                    client.waitEvent(status.queueHead)
+                } catch (e: IOException) {
+                    // Cut short by "Sync now": not a connection problem.
+                    if (manualSyncs.get() <= manualAnswered) throw e
+                } finally {
+                    waitingClient = null
+                }
             } catch (t: Throwable) {
                 releaseTransferWakeLock()
-                if (!running.get()) break
+                if (!isCurrentRun(gen)) break
                 val msg = t.message ?: t.javaClass.simpleName
                 updateState {
                     connectionState = "Waiting ($backoffMs ms)"
@@ -649,8 +841,18 @@ class WifiSyncForegroundService : Service() {
                     progress = 0.0
                     speedMbps = 0.0
                 }
-                updateNotification("Waiting for ${cfg.ssid}...")
-                log("Retry in ${backoffMs}ms: $msg")
+                if (cameraLink.status != LinkStatus.SEARCHING) {
+                    updateNotification("Waiting for ${cfg.ssid}...")
+                }
+                // Same reason as last time: no new line every few seconds. The
+                // message carries ports and timings that change on every try
+                // ("from /192.0.2.34 (port 41234) after 3007ms"), so the
+                // reason is compared without its numbers.
+                val reason = retryReason(msg)
+                if (reason != lastRetryLogged) {
+                    lastRetryLogged = reason
+                    log("Retry in ${backoffMs}ms: $msg")
+                }
                 sleepWithSignal(backoffMs)
                 backoffMs = minOf(backoffMs * 2L, 10_000L)
             }
@@ -787,7 +989,7 @@ class WifiSyncForegroundService : Service() {
                     recentFiles = store.recentFiles()
                     speedMbps = finalMbs
                 }
-                liveFileLanded(entry.name, entry.sizeBytes)
+                liveFileLanded(entry.key, entry.sizeBytes)
                 val shownMs = (System.nanoTime() - receivedNs) / 1_000_000L
                 try {
                     gradeExecutor.execute {
@@ -845,6 +1047,18 @@ class WifiSyncForegroundService : Service() {
         }
     }
 
+    /** Answers the latest "Sync now" with the number of files the camera will send. */
+    private fun answerSyncNow(entries: List<ManifestEntry>, cameraId: String) {
+        val asked = manualSyncs.get()
+        if (asked <= manualAnswered) return
+        manualAnswered = asked
+        val coming = entries.count { !store.isSynced(cameraId, it) }
+        updateState {
+            syncNowAnswered = asked
+            syncNowComing = coming
+        }
+    }
+
     // ---- Live camera gallery glue (the rules live in LiveSync.kt) ----
 
     /** A new sync run: fresh state, and the view generation this run may write. */
@@ -853,6 +1067,7 @@ class WifiSyncForegroundService : Service() {
         previewPolicy.forgetAnswer()
         cameraSessions = CameraSessionTracker()
         priorityRequests.clear()
+        unreadableFiles.clear()
         landed.clear()
         seenMaxSeq = 0
         livePreviews.clear()
@@ -870,6 +1085,7 @@ class WifiSyncForegroundService : Service() {
     private fun noteCameraSession(st: CameraStatus): Boolean {
         val change = cameraSessions.note(st)
         if (change == CameraSessionTracker.Change.SAME) return false
+        cameraHasLog = true
         previewPolicy.forgetAnswer()
         seenMaxSeq = 0
         if (change == CameraSessionTracker.Change.OTHER_CAMERA) {
@@ -884,22 +1100,25 @@ class WifiSyncForegroundService : Service() {
         status: CameraStatus,
         cfg: SyncConfig,
         entries: List<ManifestEntry>,
-        liveGen: Int
+        liveGen: Int,
+        gen: Int
     ): LiveSyncPass.Outcome {
         previewPolicy.enabled = cfg.arwInstantPreview
         // A preview, or a partial file, only lives while its photo is still
         // listed by the camera.
-        livePreviews.retainOnly(entries.map { it.name })
+        livePreviews.retainOnly(entries.map { it.key })
         incoming.retainParts(status.cameraId, entries)
+        unreadableFiles.retainOnly(entries.map { it.key })
         val pass = LiveSyncPass(
-            io = ServiceLiveIo(client, status, liveGen),
+            io = ServiceLiveIo(client, status, liveGen, gen),
             entries = entries,
             session = liveSession,
             previews = previewPolicy,
             freshAfterSeq = if (seenMaxSeq > 0) seenMaxSeq else Int.MAX_VALUE,
             perFileAcks = status.perFileAcks,
             requests = priorityRequests,
-            resumes = resumeBudget
+            resumes = resumeBudget,
+            unreadable = unreadableFiles
         )
         var outcome = LiveSyncPass.Outcome.STOPPED
         try {
@@ -912,14 +1131,31 @@ class WifiSyncForegroundService : Service() {
         }
     }
 
-    /** The full file is saved and listed: its preview and its camera tile go. */
-    private fun liveFileLanded(name: String, sizeBytes: Long) {
-        livePreviews.remove(name)
-        landed.add(landedKey(name, sizeBytes))
-        updateState { live.drop(name) }
+    /**
+     * Keeps the camera's own log on the phone: its status at every check, its
+     * last lines at most every 10 s. Only called between files (status checks),
+     * never during a download.
+     */
+    private fun captureCameraLog(client: CameraHttpClient, st: CameraStatus) {
+        try {
+            cameraLog.noteStatus(st.cameraId, st.uptimeMs)
+            if (!cameraHasLog || !logSchedule.due(System.nanoTime())) return
+            val text = client.fetchLog()
+            if (text == null) cameraHasLog = false else cameraLog.addLines(text)
+        } catch (_: IOException) {
+            // A help, not the sync: the next status check reports the link.
+        }
     }
 
-    private fun landedKey(name: String, sizeBytes: Long) = "$name:$sizeBytes"
+    /** The full file [key] (ManifestEntry.key) is saved and listed: its preview and its camera tile go. */
+    private fun liveFileLanded(key: String, sizeBytes: Long) {
+        livePreviews.remove(key)
+        landed.add(landedKey(key, sizeBytes))
+        updateState { live.drop(key) }
+    }
+
+    /** [key]: ManifestEntry.key, so another folder's photo of the same name is not taken for it. */
+    private fun landedKey(key: String, sizeBytes: Long) = "$key:$sizeBytes"
 
     /**
      * The pass's link to the camera and the phone, for one sync run. Every write
@@ -929,7 +1165,8 @@ class WifiSyncForegroundService : Service() {
     private inner class ServiceLiveIo(
         private val client: CameraHttpClient,
         status: CameraStatus,
-        private val liveGen: Int
+        private val liveGen: Int,
+        private val gen: Int
     ) : LiveSyncIo {
         private val cameraId = status.cameraId
         private var bytesPending = status.bytesPending
@@ -937,12 +1174,12 @@ class WifiSyncForegroundService : Service() {
 
         override fun isSynced(entry: ManifestEntry) = store.isSynced(cameraId, entry)
 
-        override fun hasCachedPreview(entry: ManifestEntry) = livePreviews.has(entry.name)
+        override fun hasCachedPreview(entry: ManifestEntry) = livePreviews.has(entry.key)
 
         override fun fetchPreview(entry: ManifestEntry) = client.fetchPreview(entry.seqId)
 
         override fun onPreview(entry: ManifestEntry, jpeg: ByteArray) {
-            if (running.get()) livePreviews.put(entry.name, jpeg)
+            if (isCurrentRun(gen)) livePreviews.put(entry.key, jpeg)
         }
 
         override fun keptBytes(entry: ManifestEntry) =
@@ -1000,6 +1237,7 @@ class WifiSyncForegroundService : Service() {
 
         override fun pollNew(afterSeq: Int): List<ManifestEntry>? {
             val st = client.fetchStatus()
+            captureCameraLog(client, st)
             if (noteCameraSession(st)) return null
             bytesPending = st.bytesPending
             ringFree = st.ringFree
@@ -1018,9 +1256,9 @@ class WifiSyncForegroundService : Service() {
         override fun cameraRingFree() = ringFree
 
         override fun hasLanded(entry: ManifestEntry) =
-            landed.contains(landedKey(entry.name, entry.sizeBytes))
+            landed.contains(landedKey(entry.key, entry.sizeBytes))
 
-        override fun keepGoing() = running.get()
+        override fun keepGoing() = isCurrentRun(gen)
 
         override fun publish(view: LiveSyncView) {
             updateState { live.write(liveGen, view) }
@@ -1056,12 +1294,38 @@ class WifiSyncForegroundService : Service() {
         const val ACTION_SYNC_NOW = "com.bionz.looklab.SYNC_NOW"
         const val ACTION_GET_NOW = "com.bionz.looklab.GET_NOW"
         const val EXTRA_DCF_NAME = "dcfName"
+        const val ACTION_JOIN_WIFI = "com.bionz.looklab.JOIN_WIFI"
+
+        /** A retry message without its numbers: one log line per reason, not per try. */
+        internal fun retryReason(message: String) = message.replace(Regex("\\d+"), "#")
+
+        /**
+         * Longest a stop waits for the file in flight before it lets go of the
+         * camera link anyway: room for a raw file over a slow link, while a link
+         * that died ends the download sooner (CameraHttpClient's 15 s read timeout).
+         */
+        private const val STOP_GRACE_MS = 60_000L
+
+        /** Longest wait for the camera link before looking again (it wakes the worker). */
+        private const val LINK_WAIT_MS = 30_000L
+        /** The camera log's folder, the only one "Share log" can hand out. */
+        fun cameraLogDir(context: Context) = File(context.filesDir, "camera-log")
+
         private const val CHANNEL_ID = "bionz_wifisync_channel"
         internal const val NOTIFICATION_ID = 4339
         private val CONFIG_KEYS = setOf("host", "port", "ssid", "psk", "autoSuggestWifi")
 
         private val stateLock = ReentrantLock()
         private val listeners = CopyOnWriteArraySet<(Map<String, Any>) -> Unit>()
+
+        /**
+         * The camera network the sync is bound to (the one CameraLink
+         * requested, when there is one), null while sync is off. Read by
+         * "Test connection" so it probes the camera on the same network.
+         */
+        @Volatile
+        var currentCameraNetwork: Network? = null
+            private set
 
         private class MutableLiveState {
             var serviceRunning: Boolean = false
@@ -1070,6 +1334,9 @@ class WifiSyncForegroundService : Service() {
             var host: String = SyncConfig.DEFAULT_HOST
             var port: Int = SyncConfig.DEFAULT_PORT
             var cameraId: String = ""
+
+            /** CameraStatus.factsMap() of the last /status. */
+            var cameraFacts: Map<String, Any> = emptyMap()
             var powerState: String = "OFF"
             var chanspec: String = "-"
             var queueLen: Int = 0
@@ -1080,6 +1347,11 @@ class WifiSyncForegroundService : Service() {
             var gradedCount: Int = 0
             var lastError: String = ""
             var hookName: String = "NoOpPostTransferHook (Transfer-only v1)"
+            var cameraLink: String = LinkStatus.IDLE.wire
+            var cameraLinkDetail: String = ""
+            var syncNowAsked: Int = 0
+            var syncNowAnswered: Int = 0
+            var syncNowComing: Int = 0
             var recentFiles: List<SyncedFileRecord> = emptyList()
 
             /** Camera tiles and session progress of the live gallery. */
@@ -1103,11 +1375,16 @@ class WifiSyncForegroundService : Service() {
                 "gradedCount" to gradedCount,
                 "lastError" to lastError,
                 "hookName" to hookName,
+                "cameraLink" to cameraLink,
+                "cameraLinkDetail" to cameraLinkDetail,
+                "syncNowAsked" to syncNowAsked,
+                "syncNowAnswered" to syncNowAnswered,
+                "syncNowComing" to syncNowComing,
                 "recentFiles" to recentFiles.map { it.toMap() },
                 "cameraQueue" to live.view.items.map { it.toMap() },
                 "liveSession" to live.view.sessionMap(),
                 "logs" to logs.toList()
-            )
+            ) + cameraFacts
         }
 
         private val liveState = MutableLiveState()

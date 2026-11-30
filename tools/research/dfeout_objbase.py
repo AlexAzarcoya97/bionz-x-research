@@ -22,18 +22,20 @@ adds those sites with two separate origins:
     the sites are leads (``LOCATED`` at most from this origin), not replay proofs.
 
 ``objbase-script``
-    Terminated arrays of 8-byte ``(address, value)`` pairs that are referenced by
-    at least one 4-aligned pointer word in the image and touch a page owned by a
-    class in ``CLASSES``. For those classes E8100 shows the player ``0x63789740``
-    writes each pair in order, so each pair on that page becomes a ``write`` site
-    with ``function_va = 0x63789740``, ``site_va`` = the pair's VA and its value.
-    Arrays nothing points at (for example a constructor's literal pool) are
-    ignored. Referenced scripts on other target pages are only counted per page
-    (``script_leads``): which code plays them is not established, so they add no
-    sites.
+    Per-drive-mode DFE header records are obtained by replaying the original
+    header lookup ``0x637899bc(_, drive)`` for drive IDs 0..255 (E8101). Each
+    declared header slot in ``HEADER_SLOTS`` holds a pointer to a terminated
+    array of 8-byte ``(address, value)`` pairs that a replay-verified method plays
+    through ``0x63789740`` (E4004, E8100, E8101). Every pair on a target page
+    becomes a ``write`` site with ``function_va = 0x63789740``, ``site_va`` = the
+    pair's VA and its value. Other pointer-referenced scripts that touch a target
+    page are only counted per page (``script_leads``): which code plays them is
+    not established, so they add no sites.
 
-Evidence: E4003 (classes, constructors, vtables), E8100 (replayed contract,
-scripts). Nothing here claims a register is written at runtime in a given mode.
+Evidence: E4003 (classes, constructors, vtables), E4004 (header scripts of
+``Ifmt_LnkSgc`` / ``Img_imgSgc``), E8100 (Mwrap/OutSgc contract and scripts),
+E8101 (header lookup, slot players). Nothing here claims a register is written at
+runtime in a given mode.
 """
 from __future__ import annotations
 
@@ -51,6 +53,8 @@ LOGGER = 0x6393FF0C
 LIRO_LOCK = 0x635DCFA4
 LIRO_UNLOCK = 0x635DCFC0
 SCRIPT_PLAYER = 0x63789740
+HEADER_LOOKUP = 0x637899BC  # (r0 unused, r1 = drive ID) -> header record
+HEADER_IDS = range(256)
 
 _STOP = 0x62000000
 _STACK = 0x62100000
@@ -78,7 +82,6 @@ class ObjectClass:
     vtable: int
     instances: tuple[tuple[int, ...], ...]  # constructor args after ``this``
     calls: tuple[MethodCall, ...]
-    pages: tuple[int, ...]  # register pages the class owns (base values' pages)
     stubs: tuple[tuple[int, int], ...] = ()  # extra (VA, return value) interceptions
     evidence: tuple[str, ...] = ()
 
@@ -92,7 +95,6 @@ CLASSES: tuple[ObjectClass, ...] = (
         # [0] start, [2] enable, [4] route (dest id 1), [5]/[6] status, [7] dump, [1] stop.
         calls=(MethodCall(slot=0), MethodCall(slot=2), MethodCall(slot=4, arg_id=1),
                MethodCall(slot=5), MethodCall(slot=6), MethodCall(slot=7), MethodCall(slot=1)),
-        pages=(0xFC0A7000,),
         evidence=("E4003", "E8100"),
     ),
     ObjectClass(
@@ -103,10 +105,31 @@ CLASSES: tuple[ObjectClass, ...] = (
         # [0] start, [10] start (no lock), [6] status, [7] dump, then stop 0x63785ddc.
         calls=(MethodCall(slot=0), MethodCall(slot=10), MethodCall(slot=6), MethodCall(slot=7),
                MethodCall(va=0x63785DDC)),
-        pages=(0xFC0A7000,),
         stubs=((0x637856C8, 1),),
         evidence=("E4003", "E8100"),
     ),
+)
+
+
+@dataclass(frozen=True)
+class HeaderSlot:
+    """A header word holding a register script, and the method that plays it."""
+
+    offset: int
+    player_method: int
+    owner: str
+    evidence: tuple[str, ...]
+
+
+# Slots whose player was replayed against all lookup headers (E8101; Mwrap in E8100).
+HEADER_SLOTS: tuple[HeaderSlot, ...] = (
+    HeaderSlot(0x08, 0x63783CA4, "Ifmt_LnkSgc[3] unit 0", ("E4004", "E8101")),
+    HeaderSlot(0x0C, 0x63783CA4, "Ifmt_LnkSgc[3] unit 1", ("E4004", "E8101")),
+    HeaderSlot(0x18, 0x63784C9C, "Img_imgSgc[3] unit 0", ("E4004", "E8101")),
+    HeaderSlot(0x1C, 0x63784C9C, "Img_imgSgc[3] unit 1", ("E4004", "E8101")),
+    HeaderSlot(0x38, 0x63CD9906, "Ofmt_Mwrap[3] id 0 sub 0", ("E8100", "E8101")),
+    HeaderSlot(0x3C, 0x63CD9906, "Ofmt_Mwrap[3] id 0 sub 1", ("E8100", "E8101")),
+    HeaderSlot(0x44, 0x63CD9906, "Ofmt_Mwrap[3] id 1", ("E8100", "E8101")),
 )
 
 
@@ -116,8 +139,11 @@ class ObjbaseStats:
     replayed_calls: int = 0
     incomplete_calls: list[str] = field(default_factory=list)
     stub_hits: dict[str, int] = field(default_factory=dict)
+    headers: list[str] = field(default_factory=list)
+    lookup_failed_ids: list[int] = field(default_factory=list)
     scripts: int = 0
     script_pairs_on_target: int = 0
+    script_slots: dict[str, int] = field(default_factory=dict)  # "+0x08" -> distinct scripts
     script_leads: dict[str, int] = field(default_factory=dict)  # page -> referenced scripts
 
 
@@ -151,7 +177,7 @@ def _replay_class(data: bytes, base: int, cls: ObjectClass, fill: int, stats: Ob
         state = {"fn": cls.ctor}
 
         def on_mem(uc, access, address, size, value, _ud):
-            if not domains.page_of(address) in domains.PAGE_BY_ADDR:
+            if domains.page_of(address) not in domains.PAGE_BY_ADDR:
                 return
             pc = uc.reg_read(UC_ARM_REG_PC) & ~1
             kind = "write" if access == UC_MEM_WRITE else "read"
@@ -197,7 +223,7 @@ def _replay_class(data: bytes, base: int, cls: ObjectClass, fill: int, stats: Ob
                 r1 = _ARG
             stats.replayed_calls += 1
             if not call(fn, _OBJ, r1):
-                # A bounded poll that never sees its exit bit (all-ones fill) ends here.
+                # A poll that never sees its exit bit (all-ones fill) ends here.
                 stats.incomplete_calls.append(f"{cls.name} {fn:#x} {inst} fill={fill:#x}")
     return out
 
@@ -208,8 +234,7 @@ def replay_sites(data: bytes, base: int = ORIL_BASE,
     sites: list[AccessSite] = []
     for cls in classes:
         runs = [_replay_class(data, base, cls, fill, stats) for fill in (0, 0xFFFFFFFF)]
-        keys = sorted(set(runs[0]) | set(runs[1]))
-        for key in keys:
+        for key in sorted(set(runs[0]) | set(runs[1])):
             fn, site, addr, kind, width = key
             value = None
             if kind == "write" and key in runs[0] and key in runs[1] and runs[0][key] == runs[1][key]:
@@ -218,56 +243,126 @@ def replay_sites(data: bytes, base: int = ORIL_BASE,
     return sites, stats
 
 
+# --------------------------------------------------------------------------- headers
+def header_records(data: bytes, base: int = ORIL_BASE, lookup: int = HEADER_LOOKUP,
+                   ids=HEADER_IDS) -> tuple[list[int], list[int]]:
+    """Replay the header lookup for every ID; return (distinct headers, failed IDs).
+
+    An ID fails if the call faults, does not return, returns a value outside the
+    image, or touches device memory (a pure table lookup must not).
+    """
+    from unicorn import UC_ARCH_ARM, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MODE_THUMB, Uc, UcError
+    from unicorn.arm_const import (UC_ARM_REG_CPSR, UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0,
+                                   UC_ARM_REG_R1, UC_ARM_REG_SP, UC_CPU_ARM_CORTEX_A9)
+
+    mu = Uc(UC_ARCH_ARM, UC_MODE_THUMB)
+    mu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_A9)
+    mu.mem_map(_STOP, 0x1000)
+    mu.mem_write(_STOP, b"\x00\xbf" * 8)
+    mu.mem_map(_STACK, 0x20000)
+    mu.mem_map(base, (len(data) + 0xFFFFFF) & ~0xFFFFFF)
+    mu.mem_write(base, data)
+    mu.mem_map(_DFE_LO, _DFE_HI - _DFE_LO)
+    touched: list[int] = []
+    mu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE,
+                lambda uc, acc, addr, size, val, ud: touched.append(addr), begin=_DFE_LO, end=_DFE_HI - 1)
+    headers: set[int] = set()
+    failed: list[int] = []
+    for i in ids:
+        touched.clear()
+        mu.reg_write(UC_ARM_REG_CPSR, mu.reg_read(UC_ARM_REG_CPSR) & ~((3 << 25) | (0x3F << 10)))
+        mu.reg_write(UC_ARM_REG_R0, 0)
+        mu.reg_write(UC_ARM_REG_R1, i)
+        mu.reg_write(UC_ARM_REG_SP, _STACK + 0x1F000)
+        mu.reg_write(UC_ARM_REG_LR, _STOP | 1)
+        try:
+            mu.emu_start(lookup | 1, _STOP, count=_MAX_INSNS)
+        except UcError:
+            failed.append(i)
+            continue
+        ret = mu.reg_read(UC_ARM_REG_R0)
+        if (mu.reg_read(UC_ARM_REG_PC) & ~1 != _STOP or touched
+                or not base <= ret < base + len(data)):
+            failed.append(i)
+            continue
+        headers.add(ret)
+    return sorted(headers), failed
+
+
 # --------------------------------------------------------------------------- scripts
-def script_sites(data: bytes, base: int = ORIL_BASE, classes: tuple[ObjectClass, ...] = CLASSES
-                 ) -> tuple[list[AccessSite], int, int, dict[str, int]]:
-    """Return (sites, scripts used, their pairs on owned pages, leads per other page)."""
-    owned = {p for cls in classes for p in cls.pages}
+def _is_dev(a: int) -> bool:
+    return a >= 0xF0000000
+
+
+def _script_at(words, base: int, va: int) -> list[tuple[int, int, int]] | None:
+    """Return the (pair VA, address, value) list of a terminated script at ``va``, or None."""
+    k = (va - base) // 4
+    if va % 4 or not 0 <= k < len(words):
+        return None
+    pairs = []
+    while k + 1 < len(words) and _is_dev(words[k]) and len(pairs) < _MAX_SCRIPT_PAIRS:
+        pairs.append((base + 4 * k, words[k], words[k + 1]))
+        k += 2
+    return pairs if pairs and k < len(words) and words[k] == 0 else None
+
+
+def script_sites(data: bytes, base: int, headers: list[int],
+                 slots: tuple[HeaderSlot, ...] = HEADER_SLOTS) -> tuple[list[AccessSite], ObjbaseStats]:
+    """Sites of scripts in declared header slots; other referenced scripts become leads."""
+    stats = ObjbaseStats()
     n = len(data) // 4
     words = struct.unpack_from(f"<{n}I", data, 0)
-
-    def is_dev(a: int) -> bool:
-        return a >= 0xF0000000
-
+    used: dict[int, list[tuple[int, int, int]]] = {}
+    per_slot: dict[str, set[int]] = {}
+    for h in headers:
+        for slot in slots:
+            k = (h + slot.offset - base) // 4
+            if not 0 <= k < n:
+                continue
+            ptr = words[k]
+            pairs = _script_at(words, base, ptr)
+            if pairs is None:
+                continue
+            used[ptr] = pairs
+            per_slot.setdefault(f"+{slot.offset:#04x}", set()).add(ptr)
+    sites: list[AccessSite] = []
+    for start in sorted(used):
+        for pair_va, addr, value in used[start]:
+            if domains.page_of(addr) in domains.PAGE_BY_ADDR:
+                sites.append(AccessSite(SCRIPT_PLAYER, pair_va, addr, "write", 4, value, False))
+    # Leads: every other pointer-referenced terminated script that touches a target page.
     starts: set[int] = set()
     for i, w in enumerate(words):
         if domains.page_of(w) in domains.PAGE_BY_ADDR and i + 1 < n:
             j = i
-            while j - 2 >= 0 and is_dev(words[j - 2]):
+            while j - 2 >= 0 and _is_dev(words[j - 2]):
                 j -= 2
-            starts.add(j)
-    candidates: dict[int, list[tuple[int, int, int]]] = {}
-    for s in sorted(starts):
-        pairs = []
-        k = s
-        while k + 1 < n and is_dev(words[k]) and len(pairs) < _MAX_SCRIPT_PAIRS:
-            pairs.append((base + 4 * k, words[k], words[k + 1]))
-            k += 2
-        if k < n and words[k] == 0 and pairs:
-            candidates[base + 4 * s] = pairs
-    referenced = {w for w in words if w in candidates}
-    sites: list[AccessSite] = []
-    used = 0
-    on_owned = 0
+            starts.add(base + 4 * j)
+    candidates = {}
+    for s in starts:
+        pairs = _script_at(words, base, s)
+        if pairs is not None:
+            candidates[s] = pairs
     leads: dict[str, int] = {}
-    for start in sorted(referenced):
-        pages = {domains.page_of(a) for _va, a, _v in candidates[start]}
-        if pages & owned:
-            used += 1
-            for pair_va, addr, value in candidates[start]:
-                if domains.page_of(addr) in owned:
-                    sites.append(AccessSite(SCRIPT_PLAYER, pair_va, addr, "write", 4, value, False))
-                    on_owned += 1
-        else:
-            for page in sorted(p for p in pages if p in domains.PAGE_BY_ADDR):
+    for start in sorted({w for w in words if w in candidates} - set(used)):
+        for page in sorted({domains.page_of(a) for _va, a, _v in candidates[start]}):
+            if page in domains.PAGE_BY_ADDR:
                 key = f"{page:#x}"
                 leads[key] = leads.get(key, 0) + 1
-    return sites, used, on_owned, leads
+    stats.scripts = len(used)
+    stats.script_pairs_on_target = len(sites)
+    stats.script_slots = {k: len(v) for k, v in sorted(per_slot.items())}
+    stats.script_leads = leads
+    return sites, stats
 
 
 def object_base_sites(data: bytes, base: int = ORIL_BASE) -> tuple[list[AccessSite], list[AccessSite], ObjbaseStats]:
     """Return (replay sites, script sites, stats)."""
     replay, stats = replay_sites(data, base)
-    scripts, count, pairs, leads = script_sites(data, base)
-    stats.scripts, stats.script_pairs_on_target, stats.script_leads = count, pairs, leads
+    headers, failed = header_records(data, base)
+    scripts, sstats = script_sites(data, base, headers)
+    stats.headers = [f"{h:#x}" for h in headers]
+    stats.lookup_failed_ids = failed
+    stats.scripts, stats.script_pairs_on_target = sstats.scripts, sstats.script_pairs_on_target
+    stats.script_slots, stats.script_leads = sstats.script_slots, sstats.script_leads
     return replay, scripts, stats

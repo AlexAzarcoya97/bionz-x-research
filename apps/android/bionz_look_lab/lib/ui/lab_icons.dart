@@ -11,6 +11,7 @@ enum LabGlyph {
   home,
   canister,
   gallery,
+  mods,
   settings,
   sun,
   undo,
@@ -33,6 +34,9 @@ enum LabGlyph {
 
   /// A photo still on the camera (live gallery).
   camera,
+
+  /// A document with a plus: add a file (custom .mod).
+  filePlus,
 }
 
 class LabIcon extends StatelessWidget {
@@ -145,6 +149,17 @@ class _GlyphPainter extends CustomPainter {
             ..lineTo(20, 17),
           stroke,
         );
+      case LabGlyph.mods:
+        // A chip: what the mods change is the camera's firmware. Two pins
+        // a side keep it readable at nav size.
+        rrect(6, 6, 12, 12, 2);
+        rrect(10, 10, 4, 4, 0.8);
+        for (final v in [10.0, 14.0]) {
+          line(v, 3, v, 6);
+          line(v, 18, v, 21);
+          line(3, v, 6, v);
+          line(18, v, 21, v);
+        }
       case LabGlyph.settings:
         // A gear: six flat-topped teeth on a solid ring, centre hole. Teeth
         // are wide and joined to the ring so it never reads as a sun.
@@ -381,6 +396,39 @@ class _GlyphPainter extends CustomPainter {
           stroke,
         );
         circle(12, 13, 3.6);
+      case LabGlyph.filePlus:
+        // Page with a folded corner, a plus in the middle.
+        canvas.drawPath(
+          Path()
+            ..moveTo(14, 3.5)
+            ..lineTo(7, 3.5)
+            ..arcToPoint(
+              const Offset(5.5, 5),
+              radius: const Radius.circular(1.5),
+            )
+            ..lineTo(5.5, 19)
+            ..arcToPoint(
+              const Offset(7, 20.5),
+              radius: const Radius.circular(1.5),
+            )
+            ..lineTo(17, 20.5)
+            ..arcToPoint(
+              const Offset(18.5, 19),
+              radius: const Radius.circular(1.5),
+            )
+            ..lineTo(18.5, 8)
+            ..close(),
+          stroke,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(14, 3.5)
+            ..lineTo(14, 8)
+            ..lineTo(18.5, 8),
+          stroke,
+        );
+        line(12, 11, 12, 17);
+        line(9, 14, 15, 14);
     }
     canvas.restore();
   }

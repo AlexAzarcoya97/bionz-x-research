@@ -425,7 +425,7 @@ to do with it; the destinations behind it are all undecoded except where noted.
 
 These carry the claims of this record for the committed source. Binary
 `f533d3010076811a1052eb24fb213a9e8cd086ab62a386c8c39a19478460ddd5` (same binary for all
-three runs; the build tree at `/Users/simon/qemu-a6700-build/qemu-10.0.0` is byte-identical to
+three runs; the build tree at `$HOME/qemu-a6700-build/qemu-10.0.0` is byte-identical to
 the committed `hw/arm/sony-a6700.c` and the binary postdates the last source edit).
 
 - `run-cp-peer-s1` (`cp-peer=on,cp-peer-stage=1`): observed, matching section 7.1 —

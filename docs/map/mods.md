@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu.
 - **Evidence span:** see record index; last reviewed 2026-11-27.
-- **Deep review:** 0 of 28 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 29 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -43,6 +43,7 @@ Current knowledge:
 - **C19** `OFFLINE` Mod Loader v2 was ported to the ILCE-7C (mlv2 --target a7c) and verified in the ILCE-7C QEMU emulator (qemu-a7c) with slot-B lens-reply and 16 MiB hostwin shared-memory transfer (MLV2_RESULT=0 changed=1). ([E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md))
 - **C20** `OFFLINE` In the ILCE-7C QEMU emulator MENU and Fn work after live-view start via the emulator-side A7C_CAKEY_POKE write of CAkey1 into six av-cam copies; av-cam stops fetching sub-micro slot A at live-view start (link word 0x6427E2CC 0x100->0x118) and the real trigger is unknown. ([E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md))
 - **C22** `OFFLINE` For DSC-RX100M7 1.00 build 29110_03.2021050601, the MLV2 build CLI selects the 18,424-byte menu core from the pinned Phase B release and verifies both archive and output digests offline. ([rx100m7-phase-b-core](../evidence/mods/rx100m7-phase-b-core.md))
+- **C31** `OFFLINE` The mlv2 a7c target called setTextDirect and setMode at viewUnified2.so +0x181c44 and +0x188b3c, 0x40 below their PLT entries (+0x181c84, +0x188b7c) in the pinned ILCE-7C 2.00 file: the old offsets are 8 bytes inside the entries of WidgetBase::setAnimate and ACT_LabelCaptureTime::cast, and the repository's own a7c_layout.verify() rejects them on that file. mlv2.h and a7c_layout.py now use the PLT entries, and verify() also checks the imported symbol. Corrects E9203 section 2; not run on an ILCE-7C or in qemu-a7c. ([E2766](../evidence/2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md), [E9203](../evidence/9203-ilce-7c-qemu-and-mlv2-port.md))
 
 ### <a id="mod-a6100-picture-profile"></a>ILCE-6100 Picture Profile unlock
 
@@ -199,7 +200,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (35 files)
+## Record index (36 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -217,6 +218,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0740](../evidence/0740-rear-lcd-60fps-high-quality-mod.md) | 2026-11-27 | Rear LCD 59.94 Hz Hardware Ceiling and `RearLcd60fps` (`Display Quality = High` 60 fps Live-View Mod) |  |  |
 | [E0741](../evidence/0741-open-gate-32-mode10-smod-v2.md) | 2026-11-27 | 3-Tier 4K & HD 3:2 Open Gate (`5.1K True 4K`, `6K Reg01 Full`, `Full-FOV 2K`) and `OpenGate32` / `OpenGateSensor` (`SMOD v2` + `SMNU`) |  |  |
 | [E0807](../evidence/0807-ilce-7m3-mod-loader-v2-port-loads-smod-from-sd-in-qemu.md) | 2026-11-30 | ILCE-7M3 4.04 in QEMU `sony-a7m3`: Mod Loader v2 ported to 4.04 (guard, shim, core); the SD worker installs it on cold boot and SMOD v2 switch, action and submenu items from the virtual card work in a seventh "Mods" tab and stop when the card leaves |  |  |
+| [E2766](../evidence/2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md) | 2026-11-30 | Mod Loader v2 `a7c` target: the `setTextDirect` and `setMode` PLT offsets were 0x40 too low |  | Corrects the two `SET_TEXT` / `SET_MODE` rows of |
 | [E9101](../evidence/9101-a6100-picture-profile-gate.md) | 2026-11-21 | Where Picture Profile is gated on an ILCE-6100 (a6100), and the opt-in unlock |  | Date:** 2026-11-21 (supersedes the same-day first pass, see §8) / confirmation in this record, and it also corrects the first pass's assumption that the |
 | [E9102](../evidence/9102-a6100-picture-profile-camera-apply.md) | 2026-11-21 | Applying the Picture Profile redirect to a physical ILCE-6100 |  |  |
 | [E9103](../evidence/9103-a6100-mod-loader-port.md) | 2026-11-21 | Porting Mod Loader v2 to the ILCE-6100: first milestone |  |  |
