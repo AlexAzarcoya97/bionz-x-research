@@ -130,7 +130,8 @@ class WifiSyncAdapterListingTest(unittest.TestCase):
         # The result is applied only after both walks completed.
         self.assertLess(disc.rindex("if (rc == WS_WALK_ABANDONED) return rc;"),
                         disc.index("ws_memcpy(c->dcim_dir, dir"))
-        self.assertEqual(text.count("platform_now() + WS_LIST_BUDGET_MS"), 2)
+        # ON's listing, a rediscovery, and the folder-mode listing at ON (one deadline for its walks)
+        self.assertEqual(text.count("platform_now() + WS_LIST_BUDGET_MS"), 3)
 
 
 class WifiSyncAdapterConfigTest(unittest.TestCase):
