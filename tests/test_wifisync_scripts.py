@@ -100,5 +100,67 @@ class WifiSyncScriptTest(unittest.TestCase):
         self.assertEqual(values["standby"], "low")
 
 
+class WifiSyncAdapterLifecycleTest(unittest.TestCase):
+    """No suite executes wifisync_mod.c (raw ARM syscalls), so the ON gate is
+    guarded on the source: ws_on() must refuse while the previous worker
+    thread is still alive, before it touches the shared state."""
+
+    def _on_path(self) -> str:
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        body = text[text.index("void ws_on(int on)"):]
+        body = body[:body.index("void ws_cfg(int reason)")]
+        return body[body.index('platform_log("mod_on", 0);'):]
+
+    def test_on_refuses_while_the_old_worker_is_alive(self) -> None:
+        on = self._on_path()
+        self.assertIn("ws_on_gate(WS_STATE->ready, WS_STATE->worker_running)", on)
+        self.assertIn('platform_log("on_refused_worker"', on)
+        gate = on.index("ws_on_gate(")
+        # ws_init() zeroes ws_server (fs and platform callbacks included) and
+        # bind_listener()/ml_clone() replace the listener and reuse the stack:
+        # none of them may run before the gate.
+        for later in ("fsys_resolve()", "ws_init(&WS_STATE->srv", "bind_listener(8765)",
+                      "WS_STATE->stop_flag = 0", "ml_clone(ws_worker"):
+            self.assertLess(gate, on.index(later), later)
+        # The flag is raised before the clone, so an OFF/ON pressed before the
+        # new thread has run still sees it.
+        self.assertLess(on.index("WS_STATE->worker_running = 1;"), on.index("ml_clone(ws_worker"))
+
+    def test_on_asks_the_worker_file(self) -> None:
+        # Mod Loader v2 runs load_code() at every ON, which zeroes the mod's
+        # bss: worker_running is 0 whatever the old worker does. ON must also
+        # look for the worker's own file, before it touches anything.
+        on = self._on_path()
+        check = on.index("worker_alive()")
+        for later in ("fsys_resolve()", "ws_init(&WS_STATE->srv", "bind_listener(8765)", "ml_clone(ws_worker"):
+            self.assertLess(check, on.index(later), later)
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        self.assertIn('ws_comm_is(b, n, "wifisync")', text)
+        self.assertIn('(int)"wifisync", 0);', text)
+        self.assertIn("while (!WS_STATE->stop_flag && session && WS_STATE->session == session)", text)
+
+    def test_worker_closes_the_listener_it_was_started_with(self) -> None:
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        worker = text[text.index("static void ws_worker(void)"):]
+        worker = worker[:worker.index("/* -------------------------------------------------------------- config */")]
+        self.assertIn("int lfd = WS_STATE->listen_fd;", worker)
+        self.assertIn("ml_close(lfd);", worker)
+        self.assertNotIn("ml_close(WS_STATE->listen_fd)", worker)
+
+
+
+class WifiSyncAdapterStackTest(unittest.TestCase):
+    def test_worker_stack_found_again(self) -> None:
+        # worker_stack is zeroed by the loader at every ON: the address must
+        # come back from the file, after the checks for a live worker.
+        text = (MOD / "wifisync_mod.c").read_text(encoding="utf-8")
+        self.assertIn("WS_STATE->worker_stack = worker_stack_get();", text)
+        get = text[text.index("static uint32_t worker_stack_get(void) {"):]
+        get = get[:get.index("\n}\n")]
+        self.assertIn("maps_rw_covers(a, WS_STACK_SIZE)", get)
+        self.assertIn("(WS_STACK_COOKIE ^ a)", get)
+        on = text[text.index("void ws_on(int on)"):]
+        self.assertLess(on.index("worker_alive()"), on.index("worker_stack_get()"))
+
 if __name__ == "__main__":
     unittest.main()
