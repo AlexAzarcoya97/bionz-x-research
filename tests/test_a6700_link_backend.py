@@ -568,7 +568,10 @@ class CpLinkGuardSourcePins(unittest.TestCase):
                               occurrence=1)
         write = resp.index(
             "address_space_rw(&address_space_memory, s->link_pull.dst")
-        latch = resp.index("s->status[1] |= BIT(q);")
+        # E9259 split the completion latch from the interrupt line: the
+        # status bit and the pending bit are latched and the IRQ is raised by
+        # one helper, so the done bit is pinned through that call.
+        latch = resp.index("a6700_pciedma_complete(s, 1, BIT(q));")
         self.assertLess(write, latch,
                         "the READ_RESP bytes must be in AP DRAM before the "
                         "bank-B done bit is latched")
@@ -576,9 +579,11 @@ class CpLinkGuardSourcePins(unittest.TestCase):
         self.assertNotIn("a6700_pciedma_update_irq", between,
                           "INTID 198 may not be raised before the payload "
                           "exists")
-        self.assertIn("a6700_pciedma_update_irq(s);", resp[latch:],
-                      "the completion must raise the DMA IRQ after the "
-                      "latch")
+        complete = _function_body(self.src,
+                                  "static void a6700_pciedma_complete(")
+        self.assertIn("s->status[bank] |= bits;", complete)
+        self.assertIn("a6700_pciedma_update_irq(s);", complete,
+                      "the completion must raise the DMA IRQ with the latch")
 
     def test_read_resp_refuse_path_latches_only_the_error_bit(self):
         resp = _function_body(self.src,
@@ -586,9 +591,10 @@ class CpLinkGuardSourcePins(unittest.TestCase):
                               occurrence=1)
         refuse = resp[resp.index("refuse:"):]
         self.assertIn("s->link_pull.used = false;", refuse)
-        self.assertIn("s->status[1] |= BIT(16 + q);", refuse)
-        self.assertIn("a6700_pciedma_update_irq(s);", refuse)
-        self.assertNotIn("s->status[1] |= BIT(q);", refuse,
+        # E9259: the error bit goes through the shared completion helper,
+        # which also latches the pending bit and raises the line.
+        self.assertIn("a6700_pciedma_complete(s, 1, BIT(16 + q));", refuse)
+        self.assertNotIn("a6700_pciedma_complete(s, 1, BIT(q));", refuse,
                          "a refused READ_RESP must never latch the done bit")
         # The two mismatch guards precede the byte write.
         write = resp.index(
