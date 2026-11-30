@@ -343,6 +343,7 @@ records = [
   "E4005",
   "E4006",
   "E4007",
+  "E4008",
   "E1939",
   "E1940",
   "E1941",
@@ -5787,3 +5788,8 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Scale Engine v3 DECOMPILED ledger (docs/avcam-map/linked-v3-decompiled-functions-1.jsonl) records 1,265 disjoint shard-9R functions (0x635c6b02..0x63dc9778) with full local CFG/field/callee decode and 39,412 / 81,120 local instructions executed across 14,536 clean 6-binary linked Unicorn runs (stub_hits == [])."
 evidence = ["E7030", "E7027"]
+id = "C4008"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Linking unmodified av-cam.bin with dmm.ko (initialized against the 77,108-byte DmmConfig.bin defining 592 units), utimer.ko (kif counter server on 0x00910042), osal_uipc.ko, liro.ko, and backup.ko allocates real DMM unit handles 0x0403 (0x292 at PA 0xfe0a4000) and 0x0404 (0x1df at PA 0x1a000000) and closes all 3/3 (100%) S1C diagnostic tags (MemAreaMSDebug_MiniRAW 0x638dd778, MemAreaMSDebug_YC 0x638dd51c, MemAreaMSDebug_RAW 0x638dd294 including both Raw decomp inputImage and IMAGE_SIZE_INFO paths) to SPEC_READY with stub_hits == [], while LinkedHarnessV2 and call-DAG equivalence promote 93 S1C functions to SPEC_READY (10 -> 103) and 76 S1C functions to DECOMPILED (7 -> 77)."
+evidence = ["E4008", "E4002", "E2703", "E2725"]
