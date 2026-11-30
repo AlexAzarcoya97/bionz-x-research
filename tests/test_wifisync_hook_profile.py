@@ -375,6 +375,60 @@ class TestSyntheticImElf(unittest.TestCase):
             self.assertIn("PASS suspend_analysis_reproduces_profile", out.getvalue())
             self.assertIn("FAIL libmpr.so_present", out.getvalue())
 
+    def test_check_names_the_section_the_mod_uses(self):
+        # When several suspend-hook sections fit one im.elf, the mod uses the one of the profile
+        # its libraries matched, else the first that fits in table order (hook_profile_find).
+        # check used to name the first in table order: the 8.2.6.0 files were told the 8.2.5.7
+        # section (hook_profile 2254907883, the mod logs 2877222145), and, once an ILCE-6100
+        # profile sorts first, the 8.2.5.7 files were told the ILCE-6100 one.
+        data, _ = build_im_elf()
+        sec = {k: analyze_bytes(data).profile[k] for k in hp.SUSPEND_KEYS}
+        mpr, fsys = b"\x01" * 5000, b"\x02" * 4500
+        mine = {"libmpr.so": hp.library_print(mpr), "libInfraFsys.so": hp.library_print(fsys)}
+        other = {"libmpr.so": hp.library_print(mpr + b"\x00"), "libInfraFsys.so": hp.library_print(fsys)}
+
+        def profile(ident: str, body: int, files: dict, log_id: int, fits: bool = True) -> dict:
+            s = json.loads(json.dumps(sec))
+            s["log_id"] = log_id
+            if not fits:
+                s["ranges"][0]["fnv1a32"] = "0x00000000"
+            return {"id": ident, "identity": {"system_version": f"{body}_01.2020010101"},
+                    "camera_id": "0xa6400001", "files": files, "suspend_hook": s}
+
+        cases = (   # name, profiles in table order, libraries given, expected profile and log id
+            ("another body sorts first", [profile("a-other-body", 38115, other, 111),
+                                          profile("b-own", 38111, mine, 222)], True, "b-own", 222),
+            ("another build sorts first", [profile("a-other-build", 38111, other, 111),
+                                           profile("b-own", 38111, mine, 222)], True, "b-own", 222),
+            ("same libraries on another body first", [profile("a-twin", 38115, mine, 111),
+                                                      profile("b-own", 38111, mine, 222)], True, "b-own", 222),
+            ("own section does not fit", [profile("a-other", 38111, other, 111),
+                                          profile("b-own", 38111, mine, 222, fits=False)], True, "a-other", 111),
+            ("libraries not given", [profile("a-other", 38111, other, 111),
+                                     profile("b-own", 38111, mine, 222)], False, "a-other", 111),
+        )
+        for name, profiles, with_libs, want, log_id in cases:
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as tmp:
+                fw, prof_dir = Path(tmp) / "fw", Path(tmp) / "profiles"
+                fw.mkdir()
+                prof_dir.mkdir()
+                for p in profiles:
+                    (prof_dir / f"{p['id']}.json").write_text(json.dumps(p), encoding="utf-8")
+                (fw / "im.elf").write_bytes(data)
+                if with_libs:
+                    (fw / "libmpr.so").write_bytes(mpr)
+                    (fw / "libInfraFsys.so").write_bytes(fsys)
+                    (fw / "version.txt").write_text("38111_01.2020010101\n", encoding="ascii")
+                    argv = ["check", "--firmware-dir", str(fw), "--profiles", str(prof_dir)]
+                else:
+                    argv = ["check", str(fw / "im.elf"), "--profiles", str(prof_dir)]
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(hp.main(argv), 0, out.getvalue())
+                self.assertIn(f"use the suspend hook of {want} on this im.elf: expect 'hook_profile {log_id}'",
+                              out.getvalue())
+                self.assertEqual("Several sections fit" in out.getvalue(), not with_libs, out.getvalue())
+
 
 @unittest.skipUnless(os.environ.get("WIFISYNC_EXTRA_IM_ELF"), "set WIFISYNC_EXTRA_IM_ELF to an im.elf to try")
 class TestExtraImElf(unittest.TestCase):
@@ -583,6 +637,9 @@ class TestCameraProfilesFromFirmware(unittest.TestCase):
                     self.assertEqual(hp.main(["check", "--firmware-dir", str(fw["dir"])]), 0, out.getvalue())
                 self.assertIn(f"LIBRARIES MATCH {committed['id']}", out.getvalue())
                 self.assertIn(f"MATCH {committed['id']} suspend hook", out.getvalue())
+                # Its own section, as the mod picks it, though another profile's may fit too.
+                self.assertIn(f"use the suspend hook of {committed['id']} on this im.elf: expect "
+                              f"'hook_profile {committed['suspend_hook']['log_id']}'", out.getvalue())
 
     def test_8260_suspend_section_has_the_8257_ranges(self):
         a = json.loads(PROFILE_8257.read_text(encoding="utf-8"))["suspend_hook"]

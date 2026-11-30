@@ -986,6 +986,14 @@ def check_existing(img: Image, directory: Path = PROFILE_DIR) -> list[dict]:
     return out
 
 
+def mod_section(results: list[dict], own: str | None) -> dict | None:
+    """The check_existing() result whose section the mod uses, as hook_profile_find() in
+    wifisync_mod.c picks it: the section of ``own`` (the profile the libraries matched) when it
+    fits, else the first that fits in table order; None when none fits."""
+    fits = [r for r in results if r["match"]]
+    return next((r for r in fits if r["id"] == own), fits[0] if fits else None)
+
+
 # ----------------------------------------------------------- inputs
 
 DEBUGFS_CANDIDATES = ("/opt/homebrew/opt/e2fsprogs/sbin/debugfs", "/usr/local/opt/e2fsprogs/sbin/debugfs",
@@ -1561,6 +1569,7 @@ def _check(files: dict[str, Path | None], source: str, directory: Path) -> int:
     prints = {lib: library_print(files[lib].read_bytes()) for lib in ("libmpr.so", "libInfraFsys.so")
               if files.get(lib) is not None}
     rc = 0
+    match = None                  # the profile the mod would pick from these libraries
     sv = system_version(files)
     print(f"version.txt: {sv}" if sv else "version.txt not found: the body is not checked (the mod checks it)")
     if len(prints) == 2:
@@ -1589,24 +1598,29 @@ def _check(files: dict[str, Path | None], source: str, directory: Path) -> int:
         print(f"{'MATCH' if r['match'] else 'no   '} {r['id']} suspend hook"
               + (" (the same file)" if r["same_file"] else "")
               + ("" if r["match"] else f": differs at {', '.join(bad)}"))
-    first = next((r for r in results if r["match"]), None)
-    if first:
+    # The mod tries the section of the profile its libraries matched first, then the others
+    # in table order (hook_profile_find() in wifisync_mod.c).
+    chosen = mod_section(results, match)
+    if chosen:
         # The hashes say the bytes are the same; the analysis says the rest of this file
         # does not use the path elsewhere and meets the hook's requirements.
         try:
             fresh = analyze(img, "check", "check", []).profile
-            agree = fresh["ranges"] == first["section"]["ranges"] and fresh["got"] == first["section"]["got"]
+            agree = fresh["ranges"] == chosen["section"]["ranges"] and fresh["got"] == chosen["section"]["got"]
             why = "" if agree else "it finds other ranges"
         except AnalysisError as exc:
             agree, why = False, str(exc)
         if not agree:
-            print(f"{first['id']} matches by hash, but the analysis of this file does not agree "
+            print(f"{chosen['id']} matches by hash, but the analysis of this file does not agree "
                   f"({why}): do not use the hook before a review (docs/WIFISYNC_PORTING.md).")
             return 1
         print("The analysis of this file agrees: one function writes /sys/power/state, through "
               "these PLT stubs and GOT words.")
-        print(f"The mod would use the suspend hook of {first['id']} on this im.elf: expect "
-              f"'hook_profile {first['log_id']}' then 'suspend_hook 1' in its log at ON.")
+        if match is None and sum(r["match"] for r in results) > 1:
+            print("Several sections fit: the mod tries the one of the profile its libraries match "
+                  "first. Without that profile, the first in table order is named below.")
+        print(f"The mod would use the suspend hook of {chosen['id']} on this im.elf: expect "
+              f"'hook_profile {chosen['log_id']}' then 'suspend_hook 1' in its log at ON.")
         return rc
     print("No camera profile's suspend hook fits this im.elf.")
     try:
