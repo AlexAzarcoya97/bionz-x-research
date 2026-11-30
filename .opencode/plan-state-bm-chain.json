@@ -3,14 +3,14 @@
   "updated": "2026-11-30",
   "task": "BIONZ X Fujifilm film-simulation on-device port: blocked-workstream checkpoint ledger (BM-1..BM-7, CP-5..CP-13)",
   "branch": "feat/bm-blockers-phase-a",
-  "branch_head": "376800b09c85360a600a0639561bed413ffc01a5",
+  "branch_head": "8f206cecdfc951b9b60171c723538fd1f6f23907",
   "provenance": {
     "implementer": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
     "implementer_session": "ses_dd991ba9fffepyr4hrzQeNb95V",
     "reviewer": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
     "auditor": "session only; the auditor's provenance line was not supplied"
   },
-  "note": "Every checkpoint records the exact reviewer verdict token (or a null verdict when no formal pass exists), the reviewer child session id, and the provenance line; `verdict_note` and per-review `note` fields carry the quoted context. Superseded rounds are retained. A `verdict: changes-required` or `verdict: FAIL` is never restated as a pass. The sibling plan (.opencode/plan-state.json) owns the CP-0 re-review of BM-1 Phase A. `python -m tools.research.plan_state_check --strict-blockers --repo .` currently exits 1 on the sibling plan's (.opencode/plan-state.json) declared-file drift (22 changed paths under README.md, apps/isp-studio, docs/ and mods/); that exit is a sibling-plan bookkeeping result, not a BM-chain verdict.",
+  "note": "Every checkpoint records the exact reviewer verdict token (or a null verdict when no formal pass exists), the reviewer child session id, and the provenance line; `verdict_note` and per-review `note` fields carry the quoted context. Superseded rounds are retained. A `verdict: changes-required` or `verdict: FAIL` is never restated as a pass. The sibling plan (.opencode/plan-state.json) owns the CP-0 re-review of BM-1 Phase A. `python -m tools.research.plan_state_check --strict-blockers --repo .` currently exits 1 on the sibling plan's (.opencode/plan-state.json) declared-file drift (14 changed paths under README.md, apps/isp-studio, docs/ and mods/); that exit is a sibling-plan bookkeeping result, not a BM-chain verdict. Id-collision debt: main's a6700 records 9240-9244 collide with ledger checkpoint ids E9240-E9243, and ledger E9246 collides with our own renumbered record 9246-cp5-8257-live-cc-tuning; citation rule: ledger E-id != evidence record number (ledger E9241 = record 9273).",
   "checkpoints": [
     {
       "id": "BM-1.PhaseA/E0792",
@@ -38,16 +38,25 @@
     {
       "id": "E9243",
       "title": "BM-3.5 multi-look movie emission (runtime cc_out hook; derived 8.2.5.7 Movie variant)",
-      "status": "REVIEW PENDING",
-      "reviews": [],
-      "verdict": null,
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "review",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "full verification of movie_addresses/the runtime cc_out hook/the multi-look header/the derived Movie variant; one non-blocking suite-label nit fixed"
+        }
+      ],
+      "verdict": "verdict: pass",
       "child_session": "ses_dd7e821c1ffeYkmCRBLpUQztfO",
       "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
       "evidence": "docs/evidence/9275-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md",
       "summary": "The runtime cc_out hook design (dispatcher 0x63d8fec6, the 12-byte prologue, resume), the multi-look movie header (20-look cap, per-look Movie variants derived from the verified S-Log3 stock, B8 baked); pack --mode movie writes a 2-look header (7,380 B); workspace cargo 118 passed rc=0. Still open: the MovieFilmSims.mod ARM container and the on-guest proof.",
       "notes": [
         "No reviewer round has run on this record."
-      ]
+      ],
+      "review_status": "confirmed"
     },
     {
       "id": "BM-4.1/4.2-host-wiring",
@@ -146,30 +155,49 @@
     {
       "id": "E9239",
       "title": "BM-4.2 single-pass endgame (FP_SINGLE_PASS)",
-      "status": "REVIEW PENDING",
-      "reviews": [],
-      "verdict": null,
+      "status": "DONE",
+      "reviews": [
+        {
+          "round": "review",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "record accurate for its receipts; dated supersession notes applied (E9273 measurement, E9277/E9278 closure, nfc-rfdet-idle)"
+        }
+      ],
+      "verdict": "verdict: pass",
       "child_session": null,
       "provenance": null,
       "evidence": "docs/evidence/9271-bm42-single-pass-endgame.md",
       "summary": "The quality ladder was capped at one try (#ifdef FP_SINGLE_PASS) and built as e0084e71 (flags 0x2C, 2 hooks). Four timed captures: p3 dispatched at 20.45 s but logged fp_skip ovfl 0009782d:00378000 and faulted at 35.43 - the single try at quality 92 exceeds the destination budget and the fitting retries are compiled out. QM-4 not satisfied.",
       "notes": [
         "no reviewer round ran on this record."
-      ]
+      ],
+      "review_status": "confirmed"
     },
     {
       "id": "E9240",
       "title": "BM-4.2 quality-78 first try (FP_BASE_Q=78)",
-      "status": "REVIEW PENDING",
-      "reviews": [],
-      "verdict": null,
+      "status": "CORRECTIONS-APPLIED",
+      "reviews": [
+        {
+          "round": "review",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "claim 4 FALSIFIED - the q78 family still overflows (E9278 cp38: fp_skip ovfl after 56 batches, build a0b0bac3...); 9272's runs died before the check"
+        }
+      ],
+      "verdict": "verdict: changes-required",
       "child_session": null,
       "provenance": null,
       "evidence": "docs/evidence/9272-bm42-quality-78-first-try.md",
       "summary": "FP_BASE_Q=78 removed the overflow skip (no fp_skip ovfl in any run) and the handler dispatched 3/3 at 19.04/19.34/21.38 s, but fp_ws_after_process never appeared and no fp_jpg/JPEG exists (r3 fault 34.898436, r4 faulted at its shutter, r1/r2 cut short by the window). Unicorn passed the five pipeline checks. QM-4 not satisfied.",
       "notes": [
         "no reviewer round ran on this record."
-      ]
+      ],
+      "review_status": "pending",
+      "verdict_note": "corrections applied (record + title + README); confirm owed"
     },
     {
       "id": "E9241",
@@ -261,35 +289,44 @@
         }
       ],
       "verdict": "verdict: pass",
-      "child_session": "ses_5a9b0c73bffeR6TNy2qY3bW0lT",
-      "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+      "child_session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+      "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
       "evidence": "docs/evidence/9278-qm4-nfc-rfdet-idle-confirmation-and-q78-overflow.md",
-      "summary": "Adopted via the user's merge of origin/main (6ad0dc9c) rather than a cherry-pick; the merge renumbered our records 9214-9245 -> 9245-9276 and phase 1 swept 41 stale path cross-references by unique slug (zero stale refs remain; spot-checks 9226->9258, 9241->9273, 9242->9274, 9243->9275, 9244->9276). Phase 2 rebuilt qemu-system-arm from the merged overlay (33,639,656 B, 3c9bff6e3e96e3c526b5c85398c40760e5ca17f6ff83d2efe669328fa2daa55b), ran the nfc qtest 4/4 and a default P0.6=0 read, then: control without the option faults at 36.219241 s (nfc_event.c:319); three stock runs with NFC_RFDET_IDLE=1 show no fault; the full auto mod logs fp_jpg #0001 wh=1770x0fa0 sz=0009782d->0008eb07 mm=00378000 nw=3 (620,589 -> 584,455 B, three passes, decodable 6000x4000 JPEG, no fault). The q78 single-pass diagnostic still overflows (fp_skip ovfl) and 2 of 5 mod runs no-dispatched, so dispatch reliability remains open. Receipts: artifacts/tests/qemu-cp38/ (c0, s1-s3, m1-m5, t1, u1-u3); map claim C7937; E9277 is an independent confirmation.",
+      "summary": "Adopted via the user's merge of origin/main (6ad0dc9c) rather than a cherry-pick; the merge renumbered our records 9214-9244 -> 9246-9276, E9245 kept at 9245 and phase 1 swept 41 stale path cross-references by unique slug (zero stale refs remain; spot-checks 9226->9258, 9241->9273, 9242->9274, 9243->9275, 9244->9276). Phase 2 rebuilt qemu-system-arm from the merged overlay (33,639,656 B, 3c9bff6e3e96e3c526b5c85398c40760e5ca17f6ff83d2efe669328fa2daa55b), ran the nfc qtest 4/4 and a default P0.6=0 read, then: control without the option faults at 36.219241 s (nfc_event.c:319); three stock runs with NFC_RFDET_IDLE=1 show no fault; the full auto mod logs fp_jpg #0001 wh=1770x0fa0 sz=0009782d->0008eb07 mm=00378000 nw=3 (620,589 -> 584,455 B, three passes, decodable 6000x4000 JPEG, no fault). The q78 single-pass diagnostic still overflows (fp_skip ovfl) and 2 of 5 mod runs no-dispatched, so dispatch reliability remains open. Receipts: artifacts/tests/qemu-cp38/ (c0, s1-s3, m1-m5, t1, u1-u3); map claim C7937; E9277 is an independent confirmation. The t-arm (three runs) used the logging build by mistake: t2 faulted with liro-kliro_70 at 20.450085, the known class from E9264 arm B (not nfc-class); across 14 option-on runs 13 were fault-free.",
       "next": "dispatch reliability (menu open/close before the shutter; hook-site read at shutter time); BM-2.2 flush-ordering probe on the now-stable guest",
       "review_status": "confirmed",
       "verdict_note": "confirm round ses_dd7635c4affeUvb5a1YPvXyQ4k: all five fixes verified; EOI 720,939 (end 720,941) confirms the numbers; t1 dispatch count corrected to 1"
     },
     {
-      "id": "E9247",
+      "id": "E9279",
       "title": "BM-2.2 flush-ordering probe on the clean guest",
-      "status": "DONE",
+      "status": "CORRECTIONS-APPLIED",
       "depends_on": [
         "E9246",
         "merged nfc-rfdet-idle"
       ],
-      "reviews": [],
-      "verdict": null,
+      "reviews": [
+        {
+          "round": "review",
+          "session": "ses_dd7635c4affeUvb5a1YPvXyQ4k",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "five findings: uncited cp6 positive control (same dylib 2246eedb...), b2 capture mis-stated, c2 receipt exists (six zero-hit runs), map staleness, id/status"
+        }
+      ],
+      "verdict": "verdict: changes-required",
       "child_session": null,
       "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
       "evidence": "docs/evidence/9279-bm22-flush-ordering-probe-on-stable-guest.md",
-      "summary": "Flush-site watch (probes flush1 0x638FFBFC, flush2 0x639004F4, flush3 0x638FF564 via libtcg_trace.dylib) on the stable guest (nfc-rfdet-idle=1, QEMU 3c9bff6e...): five completed runs across stock+power-off (a1, a2), loader-only+power-off (b1, b2) and loader+FilmPost auto-on+capture+power-off (c1) all recorded ZERO flush hits and no 0x30001 traffic; no nfc fault occurred and the 120 s OFF windows completed, so the old unstable-guest caveat is removed. b2 (UTIMER2, 18.760073) and c1 (UTIMER1, 23.796761) faulted at the OFF instant - the known UTIMER class. Judgment: the flush does not execute in any reachable configuration here, so BM-2.2 is bounded as an environment boundary, not an instrumentation gap; no ordering is claimed. c2 did not complete. Receipts: artifacts/tests/qemu-cp39/.",
-      "review_status": "pending"
+      "summary": "Flush-site watch (probes flush1 0x638FFBFC, flush2 0x639004F4, flush3 0x638FF564 via libtcg_trace.dylib) on the stable guest (nfc-rfdet-idle=1, QEMU 3c9bff6e...): six completed runs - stock + power-off (a1, a2), loader-only + power-off (b1, b2) and loader + FilmPost auto-on + capture + power-off (c1, c2) - all recorded ZERO hits at all three flush sites and no 0x30001 traffic. c2 has a receipt (off_at == shutter_ts 18.335438, empty capture window, full 120 s OFF window, no fault). Observer liveness is established twice: the cp6 positive control (same dylib, SHA-256 2246eedb..., byte-identical) and the in-harness ctrl1 run (probe=push:0x0601e598, 4,825 probe_hit lines, no fault). b2 (UTIMER2, 18.760073, and it captured 6ad2dbab...) and c1 (UTIMER1, 23.796761) faulted at the OFF instant - the known UTIMER class. Judgment: the flush does not execute in any reachable configuration here, so BM-2.2 is bounded as an environment boundary, not an instrumentation gap; no ordering is claimed. Receipts: artifacts/tests/qemu-cp39/ (including ctrl1/).",
+      "review_status": "pending",
+      "verdict_note": "fixes this round; confirm owed"
     }
   ],
   "archived_milestones": {
     "file": ".opencode/archive/plan-state-bm-chain-2026-11-29-closed.json",
     "count": 26,
-    "sha256": "a88887a21be015d99e93b29b5286f5ced51fd9dcbad6bbe9cc67f8b10152fe5c",
+    "sha256": "2b91602753cc9f060c79aa49671db413ec273ea4fc4c13204c5c62f23b93076a",
     "checkpoint_ids": [
       "BM-7.1/7.3/7.5-partial",
       "BM-1.2-1.6",
@@ -318,5 +355,12 @@
       "auditor-gate-2-2026-11-29",
       "E9245"
     ]
-  }
+  },
+  "cross_references": [
+    {
+      "record": "docs/evidence/9277-qm4-filmpost-2c-and-2d-movie-pass-with-nfc-rfdet-idle.md",
+      "sibling_commit": "7cd08e98",
+      "reconciliation": "Independent QM-4 2c+2d confirmation. Its qemu-system-arm e9434e66... was built from the same overlay with upstream 515d7a5b + 0c70dea6, so both builds implement the same merged overlay (the hash differs from E9246's 3c9bff6e... only by the build); same auto mod, same 620,589 -> 584,455 signature with nw=3. Its 2d movie pass (C0001.MP4, 4,197,977 B) has no E9278 counterpart."
+    }
+  ]
 }
