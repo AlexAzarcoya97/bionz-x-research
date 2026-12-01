@@ -50,8 +50,8 @@
 <text x="876" y="534" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 25.95%</text>
 <text x="44" y="569" fill="#c9d1d9" font-size="12" class="sans">O2C  ObjEffect, InfAVEFCT, InfDecoder &amp;...</text>
 <text x="360" y="569" fill="#8b949e" font-size="11" class="mono">fn=21 exp=21</text>
-<rect x="520" y="559" width="260" height="10" rx="4" fill="#21262d"/><rect x="520" y="559" width="85.4" height="10" rx="4" fill="#58a6ff"/>
-<text x="876" y="569" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 32.86%</text>
+<rect x="520" y="559" width="260" height="10" rx="4" fill="#21262d"/><rect x="520" y="559" width="106.7" height="10" rx="4" fill="#58a6ff"/>
+<text x="876" y="569" text-anchor="end" fill="#f0f6fc" font-size="12" class="mono"> 41.02%</text>
 <text x="44" y="604" fill="#c9d1d9" font-size="12" class="sans">O2D  ObjRenderer, ObjDisplay &amp; Highligh...</text>
 <text x="360" y="604" fill="#8b949e" font-size="11" class="mono">fn=35 exp=35</text>
 <rect x="520" y="594" width="260" height="10" rx="4" fill="#21262d"/><rect x="520" y="594" width="109.1" height="10" rx="4" fill="#58a6ff"/>
