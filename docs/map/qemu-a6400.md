@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 895 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 896 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -950,7 +950,7 @@ Current knowledge:
 
 Related: [QEMU sony-a6400 board](#qemu-board)
 
-## Record index (895 files)
+## Record index (896 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1771,6 +1771,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E4028](../evidence/4028-avcam-s9r-err-site-ledger.md) | 2026-11-30 | S9R `ERR` tag: per-site ledger and consumer contracts on `dd8f8d0c` |  | disassembly, and checked the consumer contracts. Refuted prose was corrected / Index extents also over-cover cold blocks and pools. Corrected sizes used here: |
 | [E4029](../evidence/4029-avcam-s9r-small-residue-tags.md) | 2026-11-30 | S9R small residue tags (`HS`, `WARNING`, `TOP`, the two `ddl_jpeg` tags, `AFMAP`) re-baselined on `dd8f8d0c` |  | correction was needed in this slice. / else (addresses, extents, sinks, gate addresses) is corrected above. |
 | [E4030](../evidence/4030-avcam-s9r-error-untagged-band.md) | 2026-11-30 | S9R `ERROR`: the untagged `[ERROR]`-severity band below the `[RC]` family on `dd8f8d0c` |  | words, the sink chains and the extent claims. Refuted prose was corrected / Extent correction: index row `0x636d808c` (280 B) covers two routines — |
+| [E4032](../evidence/4032-avcam-s2d-iml-handler-nl-bands.md) | 2026-12-01 | S2D: the newline-terminated IMOLA handler log bands (`ENCHANDLER`, `DECHANDLER`) on `dd8f8d0c` |  | (the `0x639c4434` row carries the corrected 572, not the index row's 578). |
 | [E6000](../evidence/6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of SA DSP, ABB RSW and `PNLEVF` spans |  |  |
 | [E6001](../evidence/6001-avcam-2e-subblocks-actuator-sndrmc-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of `0xF3480000`/`0xF3580000`, `0xF3C04000`, `0xF3C08000`, `[SndRMC]` loggers and `[EVF]` PS setter |  |  |
 | [E6002](../evidence/6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of AudioIp (`0xF3420000..0xF3423000`), `0xF3405000`, `0xF3408000` and `0x63856aa0` |  | Correction 1 (`0x639e4e44` at `0x639e5350..0x639e5358`, refining `E2030` §3.2): / Correction 2 (`0x639e4428` at `0x639e449c`, refining `E2075` §3.3):** `E2075 |
