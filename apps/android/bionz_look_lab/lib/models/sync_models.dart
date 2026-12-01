@@ -191,6 +191,7 @@ class SyncSnapshot {
     this.cardSync = const CardSyncProgress(),
     this.measuredRate = 0,
     this.cardFailed = const [],
+    this.movedAtMs,
     this.logs = const [],
   });
 
@@ -286,6 +287,23 @@ class SyncSnapshot {
   /// no longer asked for, and the app says so.
   final List<String> cardFailed;
 
+  /// When the sync last moved something (a byte, a preview, an ack, a page
+  /// of the card), in epoch milliseconds; 0: nothing yet in this run; null:
+  /// not said (an older service).
+  final int? movedAtMs;
+
+  /// How long after the last move the sync still counts as moving.
+  static const movingWindow = Duration(seconds: 10);
+
+  /// "Syncing" is true at [now]: a file in flight, or something moved in the
+  /// last [movingWindow]. Not said: as before, files waiting count.
+  bool movingAt(DateTime now) {
+    final moved = movedAtMs;
+    if (activeFile.isNotEmpty || moved == null) return true;
+    return moved > 0 &&
+        now.millisecondsSinceEpoch - moved < movingWindow.inMilliseconds;
+  }
+
   final List<String> logs;
 
   /// Camera tiles to show next to [files]: those of the connected camera that
@@ -360,6 +378,7 @@ class SyncSnapshot {
           ? CardSyncProgress.fromMap(map['cardSync'] as Map)
           : const CardSyncProgress(),
       measuredRate: (map['measuredRate'] as num?)?.toDouble() ?? 0,
+      movedAtMs: (map['movedAtMs'] as num?)?.toInt(),
       cardFailed: (map['cardFailed'] as List<dynamic>? ?? const [])
           .map((e) => e.toString())
           .toList(growable: false),

@@ -347,6 +347,71 @@ class UnreadableFiles(
 }
 
 /**
+ * The camera's queue as last read, kept between turns of the sync loop so a
+ * turn that starts again soon after does not read every manifest page again
+ * (91 photos waiting made 4 reads a turn). The list is read again whole when
+ * the camera's head moved (a new photo, which may also replace a queued
+ * JPG), when the watermark went back (the camera's queue started over), when
+ * it is [maxAgeNanos] old (a file still being written may have grown), and
+ * after [forget] (another camera session, "Sync now"). Files acked by the
+ * phone leave it at once. Worker thread only.
+ */
+class QueueListing(
+    private val maxAgeNanos: Long = MAX_AGE_MS * 1_000_000L,
+    private val nanoTime: () -> Long = System::nanoTime
+) {
+    private val bySeq = TreeMap<Int, ManifestEntry>()
+    private var cameraId: String? = null
+    private var head = -1
+    private var from = 0
+    private var readAt = 0L
+
+    /** Whole reads of the list so far. */
+    var reads = 0
+        private set
+
+    /**
+     * The queue after [watermark] of [cameraId] whose head is [head]: the
+     * list kept, or [fetch]ed again (entries after a seq, every page).
+     */
+    fun entries(cameraId: String, watermark: Int, head: Int, fetch: (afterSeq: Int) -> List<ManifestEntry>): List<ManifestEntry> {
+        val now = nanoTime()
+        val kept = cameraId == this.cameraId && head == this.head && watermark >= from && now - readAt < maxAgeNanos
+        if (kept) {
+            bySeq.headMap(watermark, true).clear()
+            // What is gone below it is not kept: a watermark lower again reads the list.
+            from = watermark
+            return ArrayList(bySeq.values)
+        }
+        val list = fetch(watermark)
+        bySeq.clear()
+        for (e in list) bySeq[e.seqId] = e
+        this.cameraId = cameraId
+        this.head = head
+        from = watermark
+        readAt = now
+        reads++
+        return ArrayList(bySeq.values)
+    }
+
+    /** [seq] was acked, downloaded or not: it is no longer in the camera's queue. */
+    fun acked(seq: Int) {
+        bySeq.remove(seq)
+    }
+
+    /** The next turn reads the list again whole. */
+    fun forget() {
+        cameraId = null
+        bySeq.clear()
+    }
+
+    companion object {
+        /** A list read this long ago is read again, even with nothing new. */
+        const val MAX_AGE_MS = 30_000L
+    }
+}
+
+/**
  * How rarely the sync resumes a file with a Range request. Bytes are only
  * kept after a genuine link loss (the sync never pauses a download itself),
  * and even then at most one resume every five minutes: a Range resume of a

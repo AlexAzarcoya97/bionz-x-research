@@ -8,6 +8,7 @@ import java.net.ServerSocket
 import java.net.Socket
 import java.nio.charset.StandardCharsets
 import java.util.Collections
+import java.util.concurrent.ConcurrentSkipListMap
 import java.util.zip.CRC32
 import org.json.JSONArray
 import org.json.JSONObject
@@ -83,6 +84,21 @@ class FakeCatalogCamera(
     @Volatile
     var queueHead = 0
 
+    /**
+     * The camera's queue, seq -> "folder/name" of [files], not acked yet:
+     * GET /manifest?since= (pages of [manifestPage]), /file/<seq> (Range),
+     * /preview/<seq> (RAWs), POST /ack/<seq> (per-file acks). Empty: the
+     * queue routes list nothing, as before.
+     */
+    val queue = ConcurrentSkipListMap<Int, String>()
+
+    /** Entries per /manifest page (the camera stops a page at about 3.8 kB). */
+    var manifestPage = 3
+
+    /** How long GET /events holds before it answers "nothing new" (the camera's is 20 s). */
+    @Volatile
+    var eventsHoldMs = 200L
+
     private val thread = Thread({ serve() }, "FakeCatalogCamera").apply {
         isDaemon = true
         start()
@@ -134,6 +150,17 @@ class FakeCatalogCamera(
                 out.write(body, 0, body.size / 2)
             }
             path == "/status" -> json(out, status())
+            path == "/manifest" -> json(out, manifest(query["since"]?.toIntOrNull() ?: 0))
+            path.startsWith("/file/") -> queueFile(out, path.removePrefix("/file/").toIntOrNull() ?: 0, range)
+            path.startsWith("/preview/") -> queuePreview(out, path.removePrefix("/preview/").toIntOrNull() ?: 0)
+            path.startsWith("/ack/") && method == "POST" -> {
+                queue.remove(path.removePrefix("/ack/").toIntOrNull() ?: 0)
+                json(out, JSONObject().put("ack", cumulativeAck()))
+            }
+            path == "/events" -> {
+                Thread.sleep(eventsHoldMs)
+                json(out, JSONObject().put("woke", false))
+            }
             refuseCard && catalog && CARD_ROUTES.any { path.startsWith(it) } -> error(out, 403, "weak_passphrase")
             path == "/catalog" && catalog && busy > 0 -> {
                 busy--
@@ -156,11 +183,17 @@ class FakeCatalogCamera(
         out.flush()
     }
 
+    private fun head() = maxOf(queueHead, queue.lastEntry()?.key ?: 0)
+
+    /** The highest seq below which everything was acked. */
+    private fun cumulativeAck() = queue.firstEntry()?.key?.minus(1) ?: head()
+
     private fun status() = JSONObject().apply {
         put("camera_id", "a6400test")
-        put("queue_head", queueHead)
-        put("queue_len", 0)
-        put("ack", queueHead)
+        put("queue_head", head())
+        put("queue_len", queue.size)
+        put("queue_ready", queue.size)
+        put("ack", cumulativeAck())
         put("power_state", 2)
         put("ack_mode", "per_file")
         if (catalog) put("catalog", 1)
@@ -212,6 +245,44 @@ class FakeCatalogCamera(
             put("seen", keys.size)
             put("ms", 3)
         }
+    }
+
+    private fun manifest(since: Int): JSONObject {
+        val arr = JSONArray()
+        val page = queue.tailMap(since, false).entries.take(manifestPage)
+        for ((seq, key) in page) {
+            val data = files.getValue(key)
+            arr.put(
+                JSONObject().apply {
+                    put("seq_id", seq)
+                    put("name", key.substringAfter('/'))
+                    put("ext", key.substringAfterLast('.'))
+                    put("size", data.size)
+                    put("mtime", 1_700_000_000L + seq)
+                    put("crc32", crcOf(data))
+                    put("folder", key.substringBefore('/'))
+                }
+            )
+        }
+        return JSONObject().put("since", since).put("head", head()).put("files", arr)
+    }
+
+    private fun queueFile(out: OutputStream, seq: Int, range: Long?) {
+        val key = queue[seq] ?: return error(out, 404, "unknown_seq")
+        val data = files.getValue(key)
+        val from = range ?: 0L
+        bytes(
+            out,
+            if (range != null) 206 else 200,
+            data.copyOfRange(from.toInt(), data.size),
+            mapOf("X-File-Size" to data.size.toString(), "X-CRC32" to crcOf(data), "X-File-Name" to key.substringAfter('/'))
+        )
+    }
+
+    private fun queuePreview(out: OutputStream, seq: Int) {
+        val key = queue[seq] ?: return error(out, 404, "unknown_seq")
+        if (!key.endsWith(".ARW")) return error(out, 404, "not_arw")
+        bytes(out, 200, previews[key] ?: TINY_JPEG, emptyMap())
     }
 
     private fun crcOf(data: ByteArray) = "%08x".format(CRC32().apply { update(data) }.value)
@@ -281,6 +352,7 @@ class FakeCatalogCamera(
 
     private companion object {
         val CARD_ROUTES = listOf("/catalog", "/cpreview/", "/cfile/", "/cinfo/")
+        val TINY_JPEG = byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte(), 0xD9.toByte())
     }
 
     override fun close() {

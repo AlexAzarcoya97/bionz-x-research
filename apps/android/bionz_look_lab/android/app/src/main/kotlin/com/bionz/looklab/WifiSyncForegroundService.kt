@@ -131,6 +131,12 @@ class WifiSyncForegroundService : Service() {
     /** Turns that started again at once without moving anything (IdleTurns). Worker thread only. */
     private val idleTurns = IdleTurns()
 
+    /** When something last moved, as shown to the app (at most once a second). Worker thread only. */
+    private var movedShownMs = 0L
+
+    /** The camera's queue as last read, kept between turns (camera with a catalog). Worker thread only. */
+    private val queueListing = QueueListing()
+
     /** Files asked for in the app: the catalog pass reads the ledger again. */
     private val askedForCatalog = AtomicBoolean(false)
 
@@ -987,7 +993,7 @@ class WifiSyncForegroundService : Service() {
                 continue
             }
             val cfg = SyncConfig.load(this)
-            val client = CameraHttpClient(cfg.host, cfg.port, requireBoundNetwork = true) { boundCameraNetwork }
+            val client = CameraHttpClient(cfg.host, cfg.port, requireBoundNetwork = cameraNetworkRequired) { boundCameraNetwork }
             val workAtStart = workDone.get()
             try {
                 val status = client.fetchStatus()
@@ -1030,9 +1036,17 @@ class WifiSyncForegroundService : Service() {
                     store.resetWatermark(status.cameraId, start)
                     watermark = start
                 }
-                // A queue without folders: its entries are the watched folder's.
-                val entries = client.fetchManifestAll(watermark).let {
-                    if (cardMode) withQueueFolder(it, queueFolderOf(status.dcimDir, status.allFolders)) else it
+                // "Sync now" reads the whole queue again.
+                if (manualSyncs.get() > manualAnswered) queueListing.forget()
+                // With a catalog, the list read lately is kept while nothing
+                // new came (QueueListing); a queue without folders: its
+                // entries are the watched folder's.
+                val entries = if (cardMode) {
+                    queueListing.entries(status.cameraId, watermark, status.queueHead) { since ->
+                        withQueueFolder(client.fetchManifestAll(since), queueFolderOf(status.dcimDir, status.allFolders))
+                    }
+                } else {
+                    client.fetchManifestAll(watermark)
                 }
                 // The rows are read now: a change made before this point is in them.
                 queueRowsStale.set(false)
@@ -1413,6 +1427,8 @@ class WifiSyncForegroundService : Service() {
         cardRefusedUntil = 0L
         cardProven = false
         queueRowsStale.set(false)
+        queueListing.forget()
+        movedShownMs = 0L
         failedNames.clear()
         lastFailureReached = false
         var gen = 0
@@ -1421,6 +1437,7 @@ class WifiSyncForegroundService : Service() {
             cardSync = CardSyncView.EMPTY
             catalog = -1
             cardFailed = emptyList()
+            movedAtMs = 0L
         }
         return gen
     }
@@ -1443,6 +1460,7 @@ class WifiSyncForegroundService : Service() {
         cardScan = null
         cardRefusedUntil = 0L
         cardProven = false
+        queueListing.forget()
         if (change == CameraSessionTracker.Change.OTHER_CAMERA) {
             liveSession.reset()
             priorityRequests.clear()
@@ -1595,6 +1613,7 @@ class WifiSyncForegroundService : Service() {
             // Its size only: the camera reads no file to check a CRC.
             val nextAck = client.postAck(entry.seqId, entry.sizeBytes, "")
             store.updateWatermark(cameraId, minOf(nextAck, watermarkCap))
+            queueListing.acked(entry.seqId)
             noteWork()
             // Paced: hundreds of these at a camera's first contact must not
             // keep its one worker busy back to back.
@@ -1668,6 +1687,7 @@ class WifiSyncForegroundService : Service() {
         override fun ack(entry: ManifestEntry, sizeBytes: Long, crc32Hex: String, watermarkCap: Int) {
             val nextAck = client.postAck(entry.seqId, sizeBytes, crc32Hex)
             store.updateWatermark(cameraId, minOf(nextAck, watermarkCap))
+            queueListing.acked(entry.seqId)
             noteWork()
             noteOnPhone(entry)
         }
@@ -1802,9 +1822,18 @@ class WifiSyncForegroundService : Service() {
         if (waitMs > 0L && isCurrentRun(gen)) sleepWithSignal(waitMs)
     }
 
-    /** Something moved: the loop guard sees the turn did work. */
+    /**
+     * Something moved (a byte, a preview, an ack, a catalog page): the loop
+     * guard sees the turn did work, and the app says "syncing" only while
+     * this happens (movedAtMs).
+     */
     private fun noteWork() {
         workDone.incrementAndGet()
+        val now = System.currentTimeMillis()
+        if (now - movedShownMs >= MOVED_SHOWN_EVERY_MS) {
+            movedShownMs = now
+            updateState { movedAtMs = now }
+        }
     }
 
     /** Keeps a card file's preview (capped cache) and notes it in the ledger. */
@@ -2084,6 +2113,13 @@ class WifiSyncForegroundService : Service() {
         /** How long the card waits after the camera refused it (403) before it is asked again. */
         private const val CARD_RETRY_MS = 120_000L
 
+        /** movedAtMs is written at most this often (a download reports progress 10 times a second). */
+        private const val MOVED_SHOWN_EVERY_MS = 1_000L
+
+        /** The sync talks to the camera only over its Wi-Fi network; false in tests (a camera on loopback). */
+        @Volatile
+        internal var cameraNetworkRequired = true
+
         /** A retry message without its numbers: one log line per reason, not per try. */
         internal fun retryReason(message: String) = message.replace(Regex("\\d+"), "#")
 
@@ -2210,6 +2246,9 @@ class WifiSyncForegroundService : Service() {
             /** Card files that could not be downloaded in this run (their names). */
             var cardFailed: List<String> = emptyList()
 
+            /** When something last moved in this run (epoch ms; 0: nothing yet). */
+            var movedAtMs: Long = 0L
+
             /** Camera tiles and session progress of the live gallery. */
             val live = LiveViewSlot()
             val logs: ArrayList<String> = ArrayList()
@@ -2246,6 +2285,7 @@ class WifiSyncForegroundService : Service() {
                 "cardSync" to cardSync.toMap(),
                 "measuredRate" to measuredRate,
                 "cardFailed" to cardFailed,
+                "movedAtMs" to movedAtMs,
                 "logs" to logs.toList()
             ) + cameraFacts
         }

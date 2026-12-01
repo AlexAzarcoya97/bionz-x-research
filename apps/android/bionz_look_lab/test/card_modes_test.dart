@@ -75,6 +75,25 @@ void main() {
       expect(const SyncSnapshot().cardFailed, isEmpty);
     });
 
+    test('syncing only while something moved in the last 10 s', () {
+      final now = DateTime.fromMillisecondsSinceEpoch(1000000);
+      SyncSnapshot at(int? moved, {String file = ''}) =>
+          SyncSnapshot.fromMap({'movedAtMs': moved, 'activeFile': file});
+      expect(at(1000000 - 3000).movingAt(now), isTrue);
+      expect(at(1000000 - 12000).movingAt(now), isFalse);
+      expect(at(0).movingAt(now), isFalse, reason: 'nothing moved yet');
+      expect(
+        at(1000000 - 60000, file: 'DSC00001.ARW').movingAt(now),
+        isTrue,
+        reason: 'a file in flight',
+      );
+      expect(
+        const SyncSnapshot().movingAt(now),
+        isTrue,
+        reason: 'an older service does not say',
+      );
+    });
+
     test('an older WiFiSync, and no camera yet', () {
       expect(SyncSnapshot.fromMap({'cameraCatalog': 0}).catalog, isFalse);
       expect(SyncSnapshot.fromMap({'cameraCatalog': -1}).catalog, isNull);
