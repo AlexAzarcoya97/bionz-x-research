@@ -1130,10 +1130,12 @@ STATUS_SNAPSHOT = StatusSnapshot(
         ),
     ),
     suite=SuiteRecord(
-        test_count=3547,
+        test_count=4616,
         recorded_at="2026-11-30",
-        evidence_id="E9227",
-        command="python -m unittest discover -s tests -q (Python 3.15, macOS; 3547 run, 411 skipped)",
+        evidence_id="E9314",
+        command=(
+            "python -m unittest discover -s tests -q (Python 3.15, macOS; 4616 run, 500 skipped)"
+        ),
     ),
     footer=(
         "Independent results, not a compatibility percentage. "
@@ -1276,10 +1278,10 @@ DAILY_TEST_HISTORY: tuple[DailyTestPoint, ...] = (
     ),
     DailyTestPoint(
         "2026-11-30",
-        3547,
-        341,
-        "E9229",
-        "a6700 CP loader, link protocol/backend/harness, ADC/PL330/AIF frontiers and fixture tests",
+        4616,
+        1410,
+        "E9315",
+        "a6700 CP: idt_cam.bin preload at 0x09139000 opens the IDT TOP gate after the 6C+7B overlay; retail 0x7B values, the send-only 0x4037 row and the 0x4022 stop",
     ),
 )
 

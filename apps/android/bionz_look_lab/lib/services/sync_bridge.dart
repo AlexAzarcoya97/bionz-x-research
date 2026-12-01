@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 
 import '../models/look_models.dart';
 import '../models/sync_models.dart';
+import 'camera_wifi.dart';
+import 'connection_test.dart';
 
 abstract class SyncBridge {
   Stream<SyncSnapshot> get events;
@@ -11,6 +13,11 @@ abstract class SyncBridge {
   Future<void> startService();
   Future<void> stopService();
   Future<void> syncNow();
+
+  /// "Get it now" on a camera tile: that photo goes first. [fileKey] is
+  /// the tile's [CameraQueueItem.key] (folder and name).
+  Future<void> getItNow(String fileKey);
+
   Future<bool> isIgnoringBatteryOptimizations();
   Future<void> requestBatteryOptimizationExemption();
   Future<void> openWifiSettings();
@@ -45,7 +52,8 @@ abstract class SyncBridge {
   Future<List<CameraHistory>> clearSyncHistory();
 }
 
-class PlatformSyncBridge implements SyncBridge {
+class PlatformSyncBridge
+    implements SyncBridge, CameraWifiJoining, ConnectionTesting {
   static const MethodChannel _method = MethodChannel('com.bionz.looklab/sync');
   static const EventChannel _event = EventChannel('com.bionz.looklab/events');
 
@@ -121,9 +129,20 @@ class PlatformSyncBridge implements SyncBridge {
   Future<void> syncNow() => _invokeVoid('syncNow');
 
   @override
+  Future<void> getItNow(String fileKey) async {
+    try {
+      await _method.invokeMethod<void>('getItNow', {'dcfName': fileKey});
+    } on MissingPluginException {
+      // No-op in headless widget tests without Android host bindings.
+    }
+  }
+
+  @override
   Future<bool> isIgnoringBatteryOptimizations() async {
     try {
-      return await _method.invokeMethod<bool>('isIgnoringBatteryOptimizations') ??
+      return await _method.invokeMethod<bool>(
+            'isIgnoringBatteryOptimizations',
+          ) ??
           true;
     } on MissingPluginException {
       return true;
@@ -136,6 +155,9 @@ class PlatformSyncBridge implements SyncBridge {
 
   @override
   Future<void> openWifiSettings() => _invokeVoid('openWifiSettings');
+
+  @override
+  Future<void> joinCameraWifi() => _invokeVoid('joinCameraWifi');
 
   @override
   Future<void> clearLogs() => _invokeVoid('clearLogs');
@@ -168,10 +190,9 @@ class PlatformSyncBridge implements SyncBridge {
   @override
   Future<LookCatalog> deleteLookPreset(String id) async {
     try {
-      final raw = await _method.invokeMethod<dynamic>(
-        'deleteLookPreset',
-        {'id': id},
-      );
+      final raw = await _method.invokeMethod<dynamic>('deleteLookPreset', {
+        'id': id,
+      });
       if (raw is Map) return LookCatalog.fromMap(raw);
     } on MissingPluginException {
       // No-op in headless widget tests.
@@ -182,10 +203,9 @@ class PlatformSyncBridge implements SyncBridge {
   @override
   Future<LookCatalog> setAutoApplyPreset(String? id) async {
     try {
-      final raw = await _method.invokeMethod<dynamic>(
-        'setAutoApplyPreset',
-        {'id': id},
-      );
+      final raw = await _method.invokeMethod<dynamic>('setAutoApplyPreset', {
+        'id': id,
+      });
       if (raw is Map) return LookCatalog.fromMap(raw);
     } on MissingPluginException {
       // No-op in headless widget tests.
@@ -196,25 +216,24 @@ class PlatformSyncBridge implements SyncBridge {
   @override
   Future<Uint8List?> loadPhotoThumbnail(String dcfName) async {
     try {
-      return await _method.invokeMethod<Uint8List>(
-        'loadPhotoThumbnail',
-        {'dcfName': dcfName},
-      );
+      return await _method.invokeMethod<Uint8List>('loadPhotoThumbnail', {
+        'dcfName': dcfName,
+      });
     } on MissingPluginException {
       return null;
     }
   }
 
   @override
-  Future<Uint8List?> renderPhotoPreview(String dcfName, LookPreset preset) async {
+  Future<Uint8List?> renderPhotoPreview(
+    String dcfName,
+    LookPreset preset,
+  ) async {
     try {
-      return await _method.invokeMethod<Uint8List>(
-        'renderPhotoPreview',
-        {
-          'dcfName': dcfName,
-          'preset': preset.toMap(),
-        },
-      );
+      return await _method.invokeMethod<Uint8List>('renderPhotoPreview', {
+        'dcfName': dcfName,
+        'preset': preset.toMap(),
+      });
     } on MissingPluginException {
       return null;
     }
@@ -228,10 +247,7 @@ class PlatformSyncBridge implements SyncBridge {
     try {
       final raw = await _method.invokeMethod<dynamic>(
         'renderPhotoPreviewWithHistogram',
-        {
-          'dcfName': dcfName,
-          'preset': preset.toMap(),
-        },
+        {'dcfName': dcfName, 'preset': preset.toMap()},
       );
       if (raw is Map) {
         final jpeg = raw['jpeg'];
@@ -251,10 +267,9 @@ class PlatformSyncBridge implements SyncBridge {
   @override
   Future<RawEditorSession?> loadRawEditorSession(String dcfName) async {
     try {
-      final raw = await _method.invokeMethod<dynamic>(
-        'loadRawEditorSession',
-        {'dcfName': dcfName},
-      );
+      final raw = await _method.invokeMethod<dynamic>('loadRawEditorSession', {
+        'dcfName': dcfName,
+      });
       if (raw is Map) {
         return RawEditorSession.fromMap(raw);
       }
@@ -283,13 +298,10 @@ class PlatformSyncBridge implements SyncBridge {
     LookPreset preset,
   ) async {
     try {
-      final raw = await _method.invokeMethod<dynamic>(
-        'exportGradedPhoto',
-        {
-          'dcfName': dcfName,
-          'preset': preset.toMap(),
-        },
-      );
+      final raw = await _method.invokeMethod<dynamic>('exportGradedPhoto', {
+        'dcfName': dcfName,
+        'preset': preset.toMap(),
+      });
       if (raw is Map) return LookExportResult.fromMap(raw);
     } on MissingPluginException {
       return const LookExportResult(localPath: '', elapsedMs: 0);
@@ -348,6 +360,26 @@ class PlatformSyncBridge implements SyncBridge {
       );
     } on MissingPluginException {
       return const [];
+    }
+  }
+
+  @override
+  Future<ConnectionTestResult> testConnection({
+    required String host,
+    required int port,
+  }) async {
+    try {
+      final raw = await _method.invokeMethod<Map<dynamic, dynamic>>(
+        'testConnection',
+        {'host': host, 'port': port},
+      );
+      return raw == null
+          ? const ConnectionTestResult.failure(ConnectionProblem.unknown)
+          : ConnectionTestResult.fromMap(raw);
+    } on MissingPluginException {
+      return const ConnectionTestResult.failure(ConnectionProblem.unknown);
+    } on PlatformException {
+      return const ConnectionTestResult.failure(ConnectionProblem.unknown);
     }
   }
 }

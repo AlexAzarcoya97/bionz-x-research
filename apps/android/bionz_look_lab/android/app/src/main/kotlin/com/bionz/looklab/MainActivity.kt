@@ -10,11 +10,15 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
+import androidx.core.content.FileProvider
+import com.bionz.looklab.mods.ModsCatalogChannel
+import com.bionz.looklab.mods.ModsChannel
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicLong
 
@@ -26,8 +30,19 @@ class MainActivity : FlutterActivity() {
     // Grid thumbnails get their own thread so they never wait behind an
     // editor render or an export running on lookExecutor.
     private val thumbExecutor = Executors.newSingleThreadExecutor()
+
+    // Settings › Storage: the folder photos are saved to (SaveFolder.kt).
+    private val saveFolder = SaveFolderChannel(this)
+
+    // "Test connection" waits on the network (about 3 s at most).
+    private val connectionTestExecutor = Executors.newSingleThreadExecutor()
     private val previewGen = AtomicLong(0L)
+
+    // First-run setup: its saved answers and the runtime permissions.
+    private val setup = OnboardingChannel(this) { uiPreferences() }
     private var eventSink: EventChannel.EventSink? = null
+    private var modsChannel: ModsChannel? = null
+    private var modsCatalogChannel: ModsCatalogChannel? = null
     private val stateListener: (Map<String, Any>) -> Unit = { snap ->
         mainHandler.post {
             eventSink?.success(snap)
@@ -41,6 +56,14 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 handleMethod(call, result)
             }
+
+        // Mods (lab): read-only camera scan over USB.
+        modsChannel = ModsChannel(this, flutterEngine.dartExecutor.binaryMessenger).also {
+            // Opened by plugging the camera in: claim its interface at once.
+            it.handleIntent(intent)
+        }
+        // Mods: catalog files, custom .mod import (file picker) and the install preview.
+        modsCatalogChannel = ModsCatalogChannel(this, flutterEngine.dartExecutor.binaryMessenger)
 
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, EVENT_CHANNEL)
             .setStreamHandler(object : EventChannel.StreamHandler {
@@ -60,11 +83,7 @@ class MainActivity : FlutterActivity() {
     private fun handleMethod(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "startService" -> {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                    checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-                ) {
-                    requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1001)
-                }
+                requestNotificationPermissionIfNeeded()
                 val intent = Intent(this, WifiSyncForegroundService::class.java).apply {
                     action = WifiSyncForegroundService.ACTION_START
                 }
@@ -73,6 +92,17 @@ class MainActivity : FlutterActivity() {
                 } else {
                     startService(intent)
                 }
+                result.success(true)
+            }
+            "joinCameraWifi" -> {
+                // Asks Android for the camera network (CameraLink) inside the
+                // sync service, which holds it while sync runs. The outcome
+                // comes back in the snapshot ("cameraLink").
+                requestNotificationPermissionIfNeeded()
+                val intent = Intent(this, WifiSyncForegroundService::class.java).apply {
+                    action = WifiSyncForegroundService.ACTION_JOIN_WIFI
+                }
+                startForegroundService(intent)
                 result.success(true)
             }
             "stopService" -> {
@@ -92,6 +122,40 @@ class MainActivity : FlutterActivity() {
                     startService(intent)
                 }
                 result.success(true)
+            }
+            "getItNow" -> {
+                // Only a running sync can act on it: no service started for it.
+                val name = call.argument<String>("dcfName").orEmpty()
+                if (name.isNotEmpty()) {
+                    startService(
+                        Intent(this, WifiSyncForegroundService::class.java).apply {
+                            action = WifiSyncForegroundService.ACTION_GET_NOW
+                            putExtra(WifiSyncForegroundService.EXTRA_DCF_NAME, name)
+                        }
+                    )
+                }
+                result.success(true)
+            }
+            "getCameraLog" -> {
+                val lines = call.argument<Int>("lines") ?: 50
+                val file = File(WifiSyncForegroundService.cameraLogDir(this), CameraLogBook.FILE_NAME)
+                result.success(CameraLogBook.tailOf(file, lines))
+            }
+            "shareCameraLog" -> {
+                val file = File(WifiSyncForegroundService.cameraLogDir(this), CameraLogBook.FILE_NAME)
+                if (!file.isFile) {
+                    result.success(false)
+                } else {
+                    val uri = FileProvider.getUriForFile(this, "$packageName.cameralog", file)
+                    val send = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_STREAM, uri)
+                        putExtra(Intent.EXTRA_SUBJECT, "BIONZ Look Lab camera log")
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                    startActivity(Intent.createChooser(send, null))
+                    result.success(true)
+                }
             }
             "getConfig" -> {
                 result.success(SyncConfig.load(this).toMap())
@@ -113,6 +177,27 @@ class MainActivity : FlutterActivity() {
             "getSnapshot" -> {
                 result.success(WifiSyncForegroundService.getSnapshot(this))
             }
+            "testConnection" -> {
+                val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                val cfg = SyncConfig.load(this)
+                val host = (args["host"] as? String)?.takeIf { it.isNotBlank() } ?: cfg.host
+                val port = (args["port"] as? Number)?.toInt() ?: cfg.port
+                val appContext = applicationContext
+                connectionTestExecutor.execute {
+                    val outcome = try {
+                        ConnectionCheck.run(appContext, host, port)
+                    } catch (t: Throwable) {
+                        ConnectionCheck.failure(ConnectionCheck.Reason.UNKNOWN)
+                    }
+                    mainHandler.post {
+                        // The activity may be gone by now; nobody waits then.
+                        try {
+                            result.success(outcome)
+                        } catch (_: Throwable) {
+                        }
+                    }
+                }
+            }
             "isIgnoringBatteryOptimizations" -> {
                 val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
                 result.success(pm.isIgnoringBatteryOptimizations(packageName))
@@ -133,27 +218,31 @@ class MainActivity : FlutterActivity() {
                 result.success(true)
             }
             "getCameraHistory" -> {
-                result.success(SyncStore(this).cameraHistory())
+                result.success(SyncStore.open(this) { it.cameraHistory() })
             }
             "getRecentFiles" -> {
                 val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
                 val cameraId = (args["cameraId"] as? String)?.takeIf { it.isNotEmpty() }
                 val limit = (args["limit"] as? Number)?.toInt() ?: 50
-                result.success(SyncStore(this).recentFiles(limit, cameraId).map { it.toMap() })
+                result.success(SyncStore.open(this) { it.recentFiles(limit, cameraId) }.map { it.toMap() })
             }
             "forgetCamera" -> {
                 val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
                 val cameraId = (args["cameraId"] as? String) ?: ""
-                val store = SyncStore(this)
-                if (cameraId.isNotEmpty()) store.forgetCamera(cameraId)
+                val history = SyncStore.open(this) { store ->
+                    if (cameraId.isNotEmpty()) store.forgetCamera(cameraId)
+                    store.cameraHistory()
+                }
                 WifiSyncForegroundService.refreshFromStore(this)
-                result.success(store.cameraHistory())
+                result.success(history)
             }
             "clearSyncHistory" -> {
-                val store = SyncStore(this)
-                store.clearHistory()
+                val history = SyncStore.open(this) { store ->
+                    store.clearHistory()
+                    store.cameraHistory()
+                }
                 WifiSyncForegroundService.refreshFromStore(this)
-                result.success(store.cameraHistory())
+                result.success(history)
             }
             "getAppLanguage" -> {
                 result.success(uiPreferences().getString(KEY_APP_LANGUAGE, null))
@@ -165,6 +254,10 @@ class MainActivity : FlutterActivity() {
                 if (code == null) edit.remove(KEY_APP_LANGUAGE) else edit.putString(KEY_APP_LANGUAGE, code)
                 edit.apply()
                 result.success(null)
+            }
+            "getSetupState", "setOnboardingCompleted", "setCameraModel", "setWifiPending", "setDetectedCamera",
+            "getPermissionStates", "requestPermission", "openPermissionSettings", "openUrl" -> {
+                setup.handle(call, result)
             }
             "getLookCatalog" -> {
                 result.success(buildLookCatalogMap())
@@ -316,7 +409,24 @@ class MainActivity : FlutterActivity() {
                     }
                 }
             }
-            else -> result.notImplemented()
+            else -> if (!saveFolder.handle(call, result)) result.notImplemented()
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (!saveFolder.onActivityResult(requestCode, resultCode, data) &&
+            modsCatalogChannel?.onActivityResult(requestCode, resultCode, data) != true
+        ) {
+            super.onActivityResult(requestCode, resultCode, data)
+        }
+    }
+
+    /** The sync's notification needs this from Android 13; asked on start. */
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1001)
         }
     }
 
@@ -333,10 +443,30 @@ class MainActivity : FlutterActivity() {
         )
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        modsChannel?.handleIntent(intent)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        setup.onRequestPermissionsResult(requestCode)
+    }
+
     override fun onDestroy() {
+        // Recreated (rotation, folding): an install keeps running and the camera stays claimed.
+        modsChannel?.dispose(finishing = !isChangingConfigurations)
+        modsChannel = null
+        modsCatalogChannel?.dispose()
+        modsCatalogChannel = null
         WifiSyncForegroundService.removeListener(stateListener)
         lookExecutor.shutdownNow()
         thumbExecutor.shutdownNow()
+        connectionTestExecutor.shutdownNow()
         super.onDestroy()
     }
 

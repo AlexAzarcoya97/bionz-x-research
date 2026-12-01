@@ -137,6 +137,7 @@ def build_wbi_env(
     submicro_frames: Path | None = None,
     submicro_sha256: str | None = None,
     icount: bool = True,
+    extra_env: dict[str, str] | None = None,
 ) -> dict[str, str]:
     """Build opt-in QEMU environment for F01 WBI capture/playback/movie flows."""
     qdir = qemu_dir or Path(os.environ.get('A6400_QEMU_DIR', str(Path.home() / 'sony-a6400-qemu-11.1.3')))
@@ -199,6 +200,8 @@ def build_wbi_env(
         env.pop('IDT_CAM', None)
     for forbidden in ('GATE_FORCE_PROBE', 'ENTRY_FORCE_PROBE'):
         env.pop(forbidden, None)
+    if extra_env:
+        env.update(extra_env)
     return env
 
 
@@ -297,8 +300,10 @@ class WbiQemuSession:
         *,
         data_dir: Path | None = None,
         idt_cam: Path | None = None,
+        extra_env: dict[str, str] | None = None,
     ):
         self.out_dir = out_dir.resolve()
+        self.extra_env = dict(extra_env or {})
         self.out_dir.mkdir(parents=True, exist_ok=True)
         self.sd_image = sd_image.resolve()
         self.sd_sha256 = sd_sha256
@@ -336,6 +341,7 @@ class WbiQemuSession:
             ulogio=self.ulogio,
             data_dir=self.data_dir,
             idt_cam=self.idt_cam,
+            extra_env=self.extra_env,
         )
         try:
             self._stdout_f = open(self.out_dir / 'stdout.log', 'wb')
@@ -868,15 +874,26 @@ def run_movie_flow(
     stop_settle_s: float = 20.0,
     data_dir: Path | None = None,
     idt_cam: Path | None = None,
+    codec_limits: bool = False,
 ) -> dict:
-    """Verify stock WBI movie start/stop recording on UHS-I U3 SDHC."""
+    """Verify stock WBI movie start/stop recording on UHS-I U3 SDHC.
+
+    codec_limits=True opts in to the IMOLA codec-limits measurement layer (CODEC_LIMITS=1):
+    the report is written to OUT/codec-report.jsonl and every clip is checked against it.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     sd_img = out_dir / 'sd_movie.img'
     sd_img.unlink(missing_ok=True)
     create_sdhc_fat32_image(sd_img, size_gib=4)
     export_dir = out_dir / 'export_movie'
 
-    with WbiQemuSession(out_dir / 'run', sd_img, digest(sd_img), ulogio, data_dir=data_dir, idt_cam=idt_cam) as sess:
+    report_path = (out_dir / 'codec-report.jsonl').resolve()
+    extra_env = None
+    if codec_limits:
+        report_path.unlink(missing_ok=True)
+        extra_env = {'CODEC_LIMITS': '1', 'CODEC_REPORT': str(report_path)}
+    with WbiQemuSession(out_dir / 'run', sd_img, digest(sd_img), ulogio, data_dir=data_dir, idt_cam=idt_cam,
+                        extra_env=extra_env) as sess:
         boot = sess.wait_liveview()
         sess.insert_sd(settle_s=0.0)
         sess.wait_model_repair(timeout_s=60.0)
@@ -907,6 +924,18 @@ def run_movie_flow(
         'files': files,
         'clips': clips,
     }
+    if codec_limits:
+        from tools.research import qemu_codec_report as ccr
+        events = ccr.load_report(report_path) if report_path.is_file() else []
+        recs = ccr.recordings(events)
+        receipt['codec_limits'] = {
+            'report': str(report_path),
+            'recordings': ccr.summarize(events),
+            'clip_checks': [
+                {'path': c['path'], **ccr.check_clip(recs[-1], (export_dir / c['path']).read_bytes())}
+                for c in clips if recs and c['path'].lower().endswith('.mp4')
+            ],
+        }
     (out_dir / 'receipt.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
     return receipt
 
@@ -924,6 +953,8 @@ def main() -> int:
     parser.add_argument('--idt-cam', type=Path, default=None)
     parser.add_argument('--verify-reopen', action='store_true')
     parser.add_argument('--file-format', choices=('jpeg', 'raw+jpeg'), default='jpeg')
+    parser.add_argument('--codec-limits', action='store_true',
+                        help='movie: opt-in IMOLA codec-limits measurement layer (CODEC_LIMITS=1)')
     args = parser.parse_args()
 
     kw = {'data_dir': args.data_dir, 'idt_cam': args.idt_cam}
@@ -937,7 +968,7 @@ def main() -> int:
             args.out_dir, args.ulogio, verify_reopen=args.verify_reopen, file_format=fmt, **kw
         )
     elif args.flow == 'movie':
-        res = run_movie_flow(args.out_dir, args.ulogio, **kw)
+        res = run_movie_flow(args.out_dir, args.ulogio, codec_limits=args.codec_limits, **kw)
     else:
         res = {
             'playback': run_playback_flow(args.out_dir / 'playback', args.ulogio, **kw),

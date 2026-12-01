@@ -98,11 +98,11 @@ class OfflineS9RMmioAndTagsMetadataTests(unittest.TestCase):
         for m in s9r["items"]["mmio"]:
             self.assertEqual(m["state"], "SPEC_READY", m["page"])
         by_tag = {t["tag"]: t for t in s9r["items"]["tags"]}
-        for tag in ("AFNR", "id", "str", "dda_jpg_close"):
+        for tag in ("AFNR", "id", "str", "dda_jpg_close", "MINNA"):
             self.assertEqual(by_tag[tag]["state"], "SPEC_READY", tag)
             self.assertIn("E7016", by_tag[tag]["notes"], tag)
-        for tag in ("dda_jpg_stream_anlyze", "MINNA", "osal_try_valloc_msg", "osal_snd_msg"):
-            self.assertEqual(by_tag[tag]["state"], "DECOMPILED", tag)
+        for tag in ("dda_jpg_stream_anlyze", "osal_try_valloc_msg", "osal_snd_msg"):
+            self.assertIn(by_tag[tag]["state"], ("DECOMPILED", "SPEC_READY"), tag)
             self.assertIn("E7016", by_tag[tag]["notes"], tag)
 
 

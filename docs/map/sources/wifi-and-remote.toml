@@ -8,7 +8,7 @@ title = "Wi-Fi and remote control"
 scope = """
 BCM4339 Wi-Fi/Bluetooth, SDIO and the WLAN baseline, ScalarWebAPI over Wi-Fi, Imaging Edge Mobile behavior and the Wi-Fi shutter."""
 evidence_span = "see record index"
-reviewed = "2026-11-24"
+reviewed = "2026-12-01"
 records = [
   "E0406-E0412",
   "-E0407:a-three",
@@ -20,6 +20,9 @@ records = [
   "cross_model/a6400-scalarwebapi-*",
   "cross_model/scalarwebapi-apis.json",
   "cross_model/imaging-edge-mobile-control.json",
+  "E2763",
+  "E2760",
+  "E0812",
 ]
 
 [[entity]]
@@ -102,3 +105,60 @@ state = "open"
 entities = ["api.scalarwebapi", "dev.bcm4339"]
 evidence = ["E0662", "E0688", "E0689"]
 next = "Place a physical ILCE-6400 into Send to Smartphone mode via the camera menu, run tools.research.camera_transfer with --transcript, and determine whether avContent/getContentList exposes full 24.5 MB ARW 2.3 originals or only proxy JPEGs."
+
+[[entity]]
+id = "proc.camera-shell"
+kind = "process"
+name = "Camera shell and Wi-Fi command-line tools"
+aliases = ["BusyBox", "ash", "wpa_cli", "wl", "tee", "printf"]
+related = ["dev.bcm4339"]
+summary = "What a script running on the camera can call: BusyBox applets and ash built-ins, and Sony's Wi-Fi tools in /usr/bin and /usr/sbin, per body and build."
+
+[[claim]]
+id = "C09"
+entities = ["proc.camera-shell"]
+status = "verified-offline"
+text = "ILCE-6400 2.00 (8.2.5.7) has BusyBox v1.13.4 (90 applets) and ILCE-6400A 1.01 BusyBox v1.34.1 (200 applets). Neither has tee, head, awk, seq or stat; printf exists only as an ILCE-6400A ash built-in; neither ash has command (both have type); only the ILCE-6400 ash has source. wpa_cli and iw are in /usr/bin on the ILCE-6400 and absent on the ILCE-6400A; wl, wpa_supplicant and dhcpd are on both. So mods/wifisync/wifisync_ap.sh's printf | tee buffer settings never apply, and its wpa_cli status check cannot succeed on an ILCE-6400A."
+evidence = ["E2763"]
+
+[[claim]]
+id = "C10"
+entities = ["dev.bcm4339"]
+status = "verified-offline"
+text = "WL_REG_ON is port group 9, bit 18 on both the ILCE-6400 2.00 (Backup units 0x00F905ED = 9 and 0x00F905EE = 18 in all 11 factory presets) and the ILCE-6400A 1.01 (same values in an owner's Backup.bin and Backup.bak); Sony's initializePort_bcm4339 issues the same /dev/gpio ioctl 0xC0104702 with the same request layout and mode 17 on both, as mods/wifisync does."
+evidence = ["E2763", "E0407:bcm4339", "E0410"]
+
+[[claim]]
+id = "C07"
+entities = ["dev.bcm4339"]
+status = "verified-physical"
+text = "On an ILCE-6400 2.00 (8.2.5.7) with WiFiSync's own bcmdhd/AP up, the BCM4339 no longer answers after a power-save suspend and wake (endless request_cmd52 mmcio_read_ioreg/write_ioreg failed lines) while wlan0, bcmdhd and wpa_supplicant stay present. Any ioctl to it then blocks in D state (wl in dhd_os_sdlock from dhd_bus_txctl; wpa_supplicant, wl and ifconfig on rtnl_lock), and the next suspend fails: Freezing of tasks failed after 5.01 seconds, kernel BUG at kernel/power/suspend.c:214 in im.elf (enter_state from state_store), exception monitor, WARMBOOT."
+evidence = ["E2760"]
+
+[[claim]]
+id = "C08"
+entities = ["dev.bcm4339"]
+status = "verified-offline"
+text = "im.elf suspends Linux itself: in the 8.2.5.7 file one function (0x93D8) opens /sys/power/state, writes warm or mem and closes it through open@plt (GOT 0x14C20) and close@plt (GOT 0x14CAC); its only caller handles upm message 0x0092014F (as E0799 on the ILCE-7M3), and no other file of the updater's /usr, / or /system trees contains power/state. The 8.2.6.0 im.elf of an owner's dump is byte-identical at every one of these ranges. In bcmdhd.ko the unload path dhd_detach -> dhd_bus_detach -> dhd_bus_stop also calls dhd_os_sdlock."
+evidence = ["E2760", "E0799"]
+
+[[hazard]]
+id = "H02"
+title = "A command to the Wi-Fi chip after a power-save wake"
+effect = "A chip probe (wl) and an AP restart (ifconfig) on the chip that had lost power during the suspend blocked in D state; the next suspend failed to freeze them and the camera hit kernel BUG suspend.c:214 and restarted."
+rule = "After a camera wake, send no ioctl to a chip whose driver stayed loaded and do not rmmod it; tear the AP down before the suspend instead (im.elf's /sys/power/state writer is the hook point), and cold-start it after the wake."
+evidence = ["E2760"]
+
+[[entity]]
+id = "wifi.netservice-5ghz-gate"
+kind = "function"
+name = "libNetService.so isValidWifi5GHz and CautionConfig 5 GHz gate"
+aliases = ["isValidWifi5GHz", "libNetService.so", "CautionConfig.so", "0x013E0061", "0x013E003A", "0x00A5000B", "0x00A5000C", "0x01071C54"]
+summary = "ZV-E10 5 GHz Wi-Fi regulatory gate in libNetService.so / CautionConfig.so and its absence in ILCE-6400 / ILCE-6400A."
+
+[[claim]]
+id = "C11"
+entities = ["wifi.netservice-5ghz-gate"]
+status = "verified-offline"
+text = "ZV-E10 2.03 libNetService.so exports isValidWifi5GHz at 0x00065AB9 (68 B, prefix 90b595b00e4900af) and CautionConfig.so holds 0x20 at 0x00D778E4, matching ZVE10-Plugin's 5 GHz gate. Neither ILCE-6400 2.00 nor ILCE-6400A 1.01 libNetService.so exports any symbol matching wifi5g/5ghz/isvalidwifi, and ZV-E10 Backup IDs (0x013E003A, 0x013E0061, 0x00A5000B, 0x00A5000C, 0x01071C54) are unverified on ILCE-6400."
+evidence = ["E0812"]

@@ -10,7 +10,7 @@ For the full documentation index see [docs/INDEX.md](INDEX.md). For the verified
 | **L3 User-Space (`im.elf`)** (`InterpreterProbe`) | Unmodified `im.elf` runs to `1.50B` instructions (`120` threads, `0` heap ownership errors, no `0x4C->0x50` padding) after fixing Unicorn 2.1.4 Thumb-2 stale-`ITSTATE` bugs; `/dev/dmpgles2` 128 KiB init (`sugilite_open` 4-byte zero + `rm_rqueue_init` 128 KiB `memset`), `62` `/dev/ldec` LZ77 DMA jobs, `24` Sugilite GPU jobs + `24` IRQ 76 completions, and double-buffered `640×480` RGBA4444 `viewRootPowerSw.uxc` OSD A/B presentation verified (`THREAD_INFRA1` complete) | [E0657](evidence/0657-unicorn-l3-allocator-gles-init-and-sugilite-gpu.md), [E0530](evidence/0530-gles-tgid-completion-and-shared-memory-boundary.md), [E0526](evidence/0526-stella-allocator-size-isolation-and-padding-trial.md), [l3-userspace-and-ipc.md](architecture/l3-userspace-and-ipc.md) | Qualify external `av-cam.bin` / sub-micro `UPM` (`0x920572`/`0x920021`) and `ObjPower` (`0x0059000E`) producers to advance `DefRootView` (`CheckerBootState`/`CheckerBootType`) past transparent `viewRootPowerSw.uxc` |
 | **Track B Physical UVC/PTP** (`054C:0322`) | Run B25 (`E0468`) proved `S1` (camera arms EP0 OUT status in ≤16.4 ms; host's single Status OUT was NAK'd in `NRDY→arm` window). `E0476` status pre-arm fix built (`dcc2f64f…`), audited (`117/8/0`), Unicorn-verified (`8/8 PASS`) | [E0476](evidence/0476-status-prearm-fix-build-audit-unicorn.md), [UVC_PTP_STATUS.md](UVC_PTP_STATUS.md) | Awaiting explicit user GO for single supervised Run B26 |
 | **QEMU `sony-a6400` machine** (`emulators/qemu-a6400/`) | Captured four-core boot and **Mod Loader v2 + 10-mod `SMOD v2` suite** on both `ILCE-6400` 2.00 and `ILCE-6400A` 1.01 ([E0678](evidence/0678-qemu-ilce-6400a-captured-firmware-boot.md)–[E0681](evidence/0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md)), 8-model virtual touchscreen & peripherals ([E0700](evidence/0700-qemu-touchscreen-peripherals-and-multimodel.md)), default-on DWC3/watchdog ([E0705](evidence/0705-qemu-dwc3-gadget-default-on-boot-score.md), [E0706](evidence/0706-qemu-watchdog-default-on-boot-score.md)), [E0715](evidence/0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md), [E0757](evidence/0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md) (opt-in `dfe-sensor=on` / `sysv-cold=on` 72 MHz `CXD90045` DFE Bayer pipeline), and **[E0786](evidence/0786-qemu-f01-packaged-fsys-media-flows.md)**: all 4 stock WBI media flows (`2a` playback `MAE=4.786`, `2b` `Setup5 -> Format`, `2c` still capture `6000x4000` + fresh-restart reopen `MAE=5.793`, `2d` `XAVC S` `C0001.MP4` + XMLs) verified offline on packaged `ILCE-6400` 2.00 inputs (`emulators/qemu-a6400/data/`, zero force probes); **[E0789](evidence/0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md)** adds `RAW+JPEG` (`.ARW` 6048×4024 + `.JPG` 6000×4000) capture+reopen (`MAE=6.104`) | [E0789](evidence/0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md), [E0786](evidence/0786-qemu-f01-packaged-fsys-media-flows.md), [E0757](evidence/0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md), [E0715](evidence/0715-qemu-f01-playback-capture-uhs-mmio-and-kexec-prereqs.md), [E0706](evidence/0706-qemu-watchdog-default-on-boot-score.md), [E0705](evidence/0705-qemu-dwc3-gadget-default-on-boot-score.md), [E0700](evidence/0700-qemu-touchscreen-peripherals-and-multimodel.md), [E0681](evidence/0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md), [emulators/qemu-a6400/STATUS.md](../emulators/qemu-a6400/STATUS.md) | Extend F01 to remaining camera controls/modes (`AVCHD`), tighten the residual `1/6` pre-`CamPig1` still-capture timing edge, and couple `RdcW0` Bayer DRAM frames into live `CamCore`/`IDT_CAM` ISP runs |
-| **Multi-Device Platform** (`CXD90045`) | 13 bodies / 9 kernels mapped (`E0477–E0489`); `TargetProfile` registry has `ilce_6400`, `ilce_6400a`, `zv_e10`, `ilce_6100`, `ilce_6600`, `ilce_7c`, `ilce_7m3`, `ilce_7rm4a`; read-only physical identities: `ILCE-6400A` 1.01 (`E0509`) and `ILCE-7RM4A` 1.13 (Mass Storage `054C:0D9D`, native `GetModelInfo`, `E0646`), plus host-only `ILCE-7M3` 4.04 (Mass Storage `054C:0C02`, read-only 2 MiB `PMBP` LUN 2, [E0789](evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md)); `ILCE-6100` 1.00 `PhotonBin 6MP` + MLV2 SD-boot/SMNU hardware-verified ([E9104](evidence/9104-a6100-photonbin-6mp-port.md)); the emulator Mod Loader port is offline ([E9103](evidence/9103-a6100-mod-loader-port.md)) | [PLATFORM_MODEL.md](PLATFORM_MODEL.md), [ADDING_A_BIONZX_CAMERA.md](ADDING_A_BIONZX_CAMERA.md), [E9104](evidence/9104-a6100-photonbin-6mp-port.md) | Wire `TargetProfile` directly into `UnicornMachine` and `InterpreterProbe` for universal target selection |
+| **Multi-Device Platform** (`CXD90045`) | 13 bodies / 9 kernels mapped (`E0477–E0489`); `TargetProfile` registry has `ilce_6400`, `ilce_6400a`, `zv_e10`, `ilce_6100`, `ilce_6600`, `ilce_7c`, `ilce_7m3`, `ilce_7rm4a`; read-only physical identities: `ILCE-6400A` 1.01 (`E0509`) and `ILCE-7RM4A` 1.13 (Mass Storage `054C:0D9D`, native `GetModelInfo`, `E0646`), plus host-only `ILCE-7M3` 4.04 (Mass Storage `054C:0C02`, read-only 2 MiB `PMBP` LUN 2, [E0789](evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md); in-camera read-only Jiritsu RAM capture, partitions equal to the 4.04 updater, [E0811](evidence/0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md)); `ILCE-6100` 1.00 `PhotonBin 6MP` + MLV2 SD-boot/SMNU hardware-verified ([E9104](evidence/9104-a6100-photonbin-6mp-port.md)); the emulator Mod Loader port is offline ([E9103](evidence/9103-a6100-mod-loader-port.md)) | [PLATFORM_MODEL.md](PLATFORM_MODEL.md), [ADDING_A_BIONZX_CAMERA.md](ADDING_A_BIONZX_CAMERA.md), [E9104](evidence/9104-a6100-photonbin-6mp-port.md) | Wire `TargetProfile` directly into `UnicornMachine` and `InterpreterProbe` for universal target selection |
 
 Historical 2026-10-18 and 2026-11-06 checkpoints are preserved in [docs/archives/](archives/).
 
@@ -70,14 +70,22 @@ routines and `USER_TSK_INIT2`'s `tsk_init` calls `0x0010..0x0094`. The stock-Bac
 control leaves the registry/cfg zero. The frontier is now the same `pbl_adc`
 entry-0x94 wait (`0xBD8FB8`/`0x571AEC`), and the AP-CP link is still unconnected.
 
-## ILCE-6700 CP technical reports as numbered evidence (E9230-E9244)
+## ILCE-6700 CP technical reports as numbered evidence (E9230-E9304)
 
-The 15 CP technical reports are now numbered evidence records E9230-E9244 under
-[docs/evidence/](evidence/) (loader stage, resource/unit-config, backup generation,
-stream-link/ADC/PL330/AIF, wait map, DMAC, AP link, protocol and harness, loader exec).
-[E9244](evidence/9244-a6700-cp-loader-exec.md) is the loader-exec contract and the current
-latest record; the navigation index remains
-[docs/a6700-cp/README.md](a6700-cp/README.md). The numbered run receipts E9218-E9229 stay
+The CP technical reports are numbered evidence records E9230-E9304 under
+[docs/evidence/](evidence/): the loader stage, resource/unit-config, backup generation,
+stream-link/ADC/PL330/AIF, wait map, DMAC, AP link, protocol and harness, loader exec
+(E9230-E9244), then the AIF/CamCore/CamTdl/TdlAif/ZPD page chain, the CP link harness,
+the AP ADF status rows, the imaging PID sets, the display scanout tap and the PCIe L0
+decode, the VFX completion source, the RdcL0 group, the ADF rows ST5-ST7, the ASPM offset
+fix, the rm2 binding mechanism, the first CP bank-A publish, the DWC3 M0/M1 probe, the
+CAM_INIT NULL-store diagnosis (E9245-E9297), the counted `cp-rdcl0-groups` measurement at
+`0xF3820158`, the `0x6C` overlay and the `0x7B` consumer contract, and the ADF service rows
+`0x909C015B` `0x0101`, `0x909A015A` `0x0109` and `0x92840747` `0x0161` that carry the AP
+display head to idx 30 (E9298-E9304). The newest registered record is
+[E9304](evidence/9304-a6700-adf-svc-92840747.md). The navigation index remains
+[docs/a6700-cp/README.md](a6700-cp/README.md); the AP and CP addresses are converted with
+[docs/A6700_ADDRESS_MAP.md](A6700_ADDRESS_MAP.md). The numbered run receipts E9218-E9229 stay
 separate; this move does not change any claim or test result.
 
 ## ILCE-6700 CP pbl_adc wait and PL330 frontier (2026-11-30 / E9224)
@@ -456,5 +464,6 @@ The approved normal Mass Storage observer verifies ILCE-6400A but feature `0x23`
 returns `05/20/00` with no data. The camera remains a reference target with no
 qualified root debugger or physical dump access. Next: review a body-specific
 nonpersistent entry and payload/live-module/cleanup contracts, not the original
-installer. The current-host full suite is not green; no missing input or guard
-was weakened. REA 6.9.0 is connected for portable inspection; Ghidra is unconfigured.
+installer. The current-host full suite is green on HEAD `a478ed92` (PR #935):
+4399 tests, OK, skipped=500 (log `artifacts/a6700-boot/analysis/full-suite-pr935-head.log`);
+no missing input or guard was weakened. REA 6.9.0 is connected for portable inspection; Ghidra is unconfigured.

@@ -44,6 +44,7 @@ ALLOWED_ROOT_FILES = (
     ".gitattributes",
     ".gitignore",
     ".mcp.json.example",
+    ".stignore",
     "AGENTS.MD",
     "BM_BLOCKERS_TODO.md",
     "CONTRIBUTING.MD",

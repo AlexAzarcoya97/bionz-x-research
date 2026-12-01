@@ -13,32 +13,40 @@
       "vaddr": "0x001c44bc",
       "size": 42,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
     },
     {
       "symbol": "ObjMixer_Destroy",
       "vaddr": "0x001c44e6",
       "size": 14,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
     },
     {
       "symbol": "ObjSpeaker_Create",
       "vaddr": "0x002610b8",
       "size": 44,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
     },
     {
       "symbol": "ObjSpeaker_Destroy",
       "vaddr": "0x002610e4",
       "size": 14,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
     },
     {
       "symbol": "ObjSpeaker_RegisterCommand",
@@ -65,48 +73,60 @@
       "vaddr": "0x002941b4",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
     },
     {
       "symbol": "ObjSystemSound_Destroy",
       "vaddr": "0x002941e4",
       "size": 14,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
     },
     {
       "symbol": "ModelAudioLevelMeterToInstance",
       "vaddr": "0x003af6e4",
       "size": 46,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
     },
     {
       "symbol": "ModelSpeakerToInstance",
       "vaddr": "0x006c8a44",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
     },
     {
       "symbol": "ObjAudioProcessor_Create",
       "vaddr": "0x00d87c58",
       "size": 42,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
     },
     {
       "symbol": "ObjAudioProcessor_Destroy",
       "vaddr": "0x00d87c82",
       "size": 14,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8502"
+      ]
     },
     {
       "symbol": "ObjAudioProcessor_RegisterCommand",
@@ -150,18 +170,20 @@
       "tag": "AudioProcessor",
       "occurrences": 1,
       "sample_vaddr": "0x00fa8f39",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8502"
       ]
     },
     {
       "tag": "ExecCmdStartSystemSound",
       "occurrences": 15,
       "sample_vaddr": "0x00eddacf",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8502"
       ]
     },
     {
@@ -189,18 +211,20 @@
       "tag": "ObjSpeakerRsrcMgrFactory",
       "occurrences": 3,
       "sample_vaddr": "0x00ec3226",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8502"
       ]
     },
     {
       "tag": "ObjSpeakerThread",
       "occurrences": 3,
       "sample_vaddr": "0x00ec3477",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8502"
       ]
     },
     {
@@ -214,44 +238,48 @@
       "tag": "ObjSystemSoundCallback",
       "occurrences": 1,
       "sample_vaddr": "0x00eda0c1",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8502"
       ]
     },
     {
       "tag": "ObjSystemSoundDebugIf",
       "occurrences": 3,
       "sample_vaddr": "0x00ed8bf2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8502"
       ]
     },
     {
       "tag": "ObjSystemSoundThread",
       "occurrences": 3,
       "sample_vaddr": "0x00ed926d",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8502"
       ]
     },
     {
       "tag": "SeqSetSystemSoundVolInt",
       "occurrences": 13,
       "sample_vaddr": "0x00eddf66",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8502"
       ]
     }
   ],
   "functions": {
     "total": 14,
     "unmapped": 0,
-    "located": 10,
-    "decompiled": 4,
+    "located": 0,
+    "decompiled": 14,
     "spec_ready": 0,
     "sample_entries": [
       {

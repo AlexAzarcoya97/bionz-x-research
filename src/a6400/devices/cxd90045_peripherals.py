@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import struct
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -472,8 +473,20 @@ class CxdLdec:
                 self.set_irq(self.irq, True)
 
 
+XDMAC_CHAIN_MAX = 4096
+XDMAC_SEG_MAX = 16 * 1024 * 1024
+
+
 class CxdXdmac:
-    """CXD90045 4-channel XDMAC DMA engine."""
+    """CXD90045 4-channel XDMAC DMA engine.
+
+    Same model as ``cxd90045_xdmac_*`` in the QEMU overlay (``sony_a6400.c``,
+    E0804): the channel registers hold the first segment (+0x00 TBC = count - 1,
+    +0x04 SSA, +0x08 DSA); +0x14 links a 32-byte descriptor (address | 1) that
+    repeats TBC, SSA, DSA, SAC, DAC and the next link, link 0 ending the chain.
+    A short or unreadable descriptor, or more than ``XDMAC_CHAIN_MAX``
+    descriptors, stops the job there.
+    """
 
     def __init__(
         self,
@@ -497,6 +510,26 @@ class CxdXdmac:
         idx = offset >> 2
         return self.regs[idx] if 0 <= idx < len(self.regs) else 0
 
+    def _segment(self, ssa: int, dsa: int, count: int) -> None:
+        if self.ldec is not None and LDEC_IN_BASE <= dsa < LDEC_IN_BASE + LDEC_IN_SIZE:
+            self.ldec.feed(dsa - LDEC_IN_BASE, ssa, count, self.mem_read, self.mem_write)
+        elif 0 < count <= XDMAC_SEG_MAX:
+            self.mem_write(dsa, self.mem_read(ssa, count))
+
+    def _run(self, ch_base: int) -> None:
+        """The register segment, then every descriptor linked from +0x14."""
+        r = lambda off: self.regs[(ch_base + off) >> 2]  # noqa: E731
+        self._segment(r(0x04), r(0x08), (r(0x00) + 1) & 0xFFFFFFFF)
+        link = r(0x14)
+        for _ in range(XDMAC_CHAIN_MAX):
+            if not link & 1:
+                return
+            d = self.mem_read(link & ~0x1F, 32)
+            if len(d) < 32:
+                return
+            tbc, ssa, dsa, _sac, _dac, link = struct.unpack_from("<6I", d)
+            self._segment(ssa, dsa, (tbc + 1) & 0xFFFFFFFF)
+
     def write(self, offset: int, value: int) -> None:
         val32 = value & 0xFFFFFFFF
         idx = offset >> 2
@@ -507,17 +540,7 @@ class CxdXdmac:
             ch_off = (offset - 0x10) % 0x30
             ch_base = 0x10 + ch * 0x30
             if ch_off == 0x18 and val32 != 0:
-                tbc = self.regs[(ch_base + 0x00) >> 2] + 1
-                ssa = self.regs[(ch_base + 0x04) >> 2]
-                dsa = self.regs[(ch_base + 0x08) >> 2]
-                if (
-                    self.ldec is not None
-                    and LDEC_IN_BASE <= dsa < LDEC_IN_BASE + LDEC_IN_SIZE
-                ):
-                    self.ldec.feed(dsa - LDEC_IN_BASE, ssa, tbc, self.mem_read, self.mem_write)
-                elif 0 < tbc <= 16 * 1024 * 1024:
-                    data = self.mem_read(ssa, tbc)
-                    self.mem_write(dsa, data)
+                self._run(ch_base)
                 self.regs[(ch_base + 0x20) >> 2] = 0x8
                 self.set_irq(self.irq_base + ch, True)
             elif ch_off == 0x20 and val32 == 0:

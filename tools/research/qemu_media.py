@@ -76,6 +76,22 @@ def sd_event(qmp: 'Qmp', action: str) -> None:
         qmp.request('blockdev-remove-medium', {'id': device})
 
 
+def sd_attach(qmp: 'Qmp', image: Path, sha256: str, inputs: Path, run_dir: Path) -> dict:
+    """Create the checked card node after start-up, then insert it into the empty slot.
+
+    A run started with only ``-drive if=none,id=a6400-sd`` has the removable slot but no
+    raw block node, so ``savevm``/``loadvm`` keep working (a writable raw node cannot be
+    snapshotted). This adds the same validated node ``sd_blockdev`` would have declared.
+    """
+    node = sd_blockdev(image, sha256, inputs, run_dir)
+    known = {entry.get('node-name') for entry in qmp.request('query-named-block-nodes')}
+    if SD_NODE in known:
+        raise ValueError('The SD image node already exists; use sd-event instead')
+    qmp.request('blockdev-add', node)
+    sd_event(qmp, 'insert')
+    return {'node-name': SD_NODE, 'image': node['file']['filename'], 'sha256': sha256}
+
+
 def verify_photo(before: Path, after: Path, *, reopened: Path | None = None) -> dict:
     """Require one new, independently decodable JPEG in an exported DCIM tree."""
     from PIL import Image
@@ -269,6 +285,7 @@ def verify_playback(fixture: Path, empty: Path, inserted: Path,
 SDSC_MAX_BYTES = 2 * 1024 ** 3
 SDHC_MAX_BYTES = 32 * 1024 ** 3
 SDHC_ALIGN_BYTES = 512 * 1024
+FAT32_MAX_DIR_ENTRIES = 65536
 
 
 def validate_uhs_sdhc_size(size_bytes: int) -> None:
@@ -291,7 +308,11 @@ def create_sdhc_fat32_image(
     volume_label: str = 'SONY_SDHC',
     files: dict[str, bytes] | None = None,
 ) -> dict:
-    """Create a deterministic sparse MBR + FAT32 SDHC image (>2 GiB) for UHS-I / XAVC S."""
+    """Create a deterministic sparse MBR + FAT32 SDHC image (>2 GiB) for UHS-I / XAVC S.
+
+    `files` maps card paths to contents. A directory grows past one cluster by chaining
+    clusters in the FAT, so a folder can hold up to the FAT32 limit of 65,536 entries.
+    """
     size_bytes = int(size_gib) * (1024 ** 3)
     validate_uhs_sdhc_size(size_bytes)
     if cluster_kib not in (16, 32, 64):
@@ -370,38 +391,67 @@ def create_sdhc_fat32_image(
         return stem[:8].ljust(8).encode('ascii') + ext[:3].ljust(3).encode('ascii')
 
     if files:
-        # Build single-cluster directories + contiguous file cluster chains
-        dir_clusters: dict[tuple[str, ...], int] = {(): 2}
+        # FAT32 allows at most 65,536 32-byte entries (2 MiB) per directory. Checked before
+        # any cluster is allocated; the root's volume label and a subdirectory's "." and ".."
+        # take entries too.
+        children: dict[tuple[str, ...], set[str]] = {}
+        for rel_path in files:
+            parts = [p.upper() for p in rel_path.strip('/').split('/') if p]
+            for depth in range(len(parts)):
+                children.setdefault(tuple(parts[:depth]), set()).add(parts[depth])
+        for key, names in children.items():
+            entries = len(names) + (2 if key else 1)
+            if entries > FAT32_MAX_DIR_ENTRIES:
+                raise ValueError(f'{"/".join(key) or "root directory"}: {entries} entries exceed '
+                                 f'the FAT32 limit of {FAT32_MAX_DIR_ENTRIES} per directory')
+
+        # Each directory is a cluster chain: when its last cluster is full, a new cluster is
+        # linked to it in the FAT. A directory that fits in one cluster gets exactly the
+        # layout of a single-cluster build. Files are contiguous cluster chains.
+        dir_first: dict[tuple[str, ...], int] = {(): 2}
+        dir_tail: dict[tuple[str, ...], int] = {(): 2}
+        dir_used: dict[tuple[str, ...], int] = {(): 32}
         dir_buffers: dict[int, bytearray] = {2: root_cluster}
-        dir_slots: dict[int, int] = {2: 32}
 
         def _ensure_fat_cap(c: int) -> None:
             need = (c + 1) * 4
             if need > len(fat_head):
                 fat_head.extend(b'\x00' * (((need - len(fat_head) + sector_size - 1) // sector_size) * sector_size))
 
+        def _new_dir_cluster() -> tuple[int, bytearray]:
+            nonlocal next_cluster
+            c = next_cluster
+            next_cluster += 1
+            _ensure_fat_cap(c)
+            struct.pack_into('<I', fat_head, c * 4, 0x0FFFFFFF)
+            buf = bytearray(cluster_bytes)
+            dir_buffers[c] = buf
+            extra_clusters[c] = buf
+            return c, buf
+
+        def _append_entry(key: tuple[str, ...], entry: bytes) -> None:
+            off = dir_used[key]
+            if off == cluster_bytes:
+                c, _ = _new_dir_cluster()
+                struct.pack_into('<I', fat_head, dir_tail[key] * 4, c)
+                dir_tail[key] = c
+                off = 0
+            dir_buffers[dir_tail[key]][off : off + 32] = entry
+            dir_used[key] = off + 32
+
         for rel_path, payload in sorted(files.items()):
             parts = [p for p in rel_path.strip('/').split('/') if p]
             parent_key: tuple[str, ...] = ()
             for depth in range(len(parts) - 1):
                 cur_key = tuple(p.upper() for p in parts[: depth + 1])
-                if cur_key not in dir_clusters:
-                    d_clus = next_cluster
-                    next_cluster += 1
-                    _ensure_fat_cap(d_clus)
-                    struct.pack_into('<I', fat_head, d_clus * 4, 0x0FFFFFFF)
-                    p_clus = dir_clusters[parent_key]
-                    p_buf = dir_buffers[p_clus]
-                    off = dir_slots[p_clus]
-                    p_buf[off : off + 32] = _dir_entry(_short83(parts[depth]), 0x10, d_clus, 0)
-                    dir_slots[p_clus] = off + 32
-                    d_buf = bytearray(cluster_bytes)
+                if cur_key not in dir_first:
+                    d_clus, d_buf = _new_dir_cluster()
+                    _append_entry(parent_key, _dir_entry(_short83(parts[depth]), 0x10, d_clus, 0))
+                    p_clus = dir_first[parent_key]
                     d_buf[0:32] = _dir_entry(b'.          ', 0x10, d_clus, 0)
                     d_buf[32:64] = _dir_entry(b'..         ', 0x10, 0 if p_clus == 2 else p_clus, 0)
-                    dir_clusters[cur_key] = d_clus
-                    dir_buffers[d_clus] = d_buf
-                    dir_slots[d_clus] = 64
-                    extra_clusters[d_clus] = d_buf
+                    dir_first[cur_key] = dir_tail[cur_key] = d_clus
+                    dir_used[cur_key] = 64
                 parent_key = cur_key
 
             n_clus = max(1, (len(payload) + cluster_bytes - 1) // cluster_bytes)
@@ -414,11 +464,7 @@ def create_sdhc_fat32_image(
                 chunk = payload[idx_c * cluster_bytes : (idx_c + 1) * cluster_bytes]
                 extra_clusters[c] = chunk.ljust(cluster_bytes, b'\x00')
             next_cluster += n_clus
-            p_clus = dir_clusters[parent_key]
-            p_buf = dir_buffers[p_clus]
-            off = dir_slots[p_clus]
-            p_buf[off : off + 32] = _dir_entry(_short83(parts[-1]), 0x20, first_c, len(payload))
-            dir_slots[p_clus] = off + 32
+            _append_entry(parent_key, _dir_entry(_short83(parts[-1]), 0x20, first_c, len(payload)))
 
     struct.pack_into('<II', fsinfo, 0x1E8, max(0, clusters + 2 - next_cluster), next_cluster)
 
@@ -655,7 +701,14 @@ def main() -> None:
     media = commands.add_parser('sd-event', help='Insert or eject the predeclared card')
     media.add_argument('action', choices=('insert', 'eject'))
     media.add_argument('--qmp', type=Path, required=True)
-    playback = commands.add_parser('verify-playback', help='Compare empty and inserted QEMU PPMs')
+    attach = commands.add_parser(
+        'sd-attach', help='Validate a raw card, add its node over QMP and insert it into the empty slot')
+    attach.add_argument('--qmp', type=Path, required=True)
+    attach.add_argument('--image', type=Path, required=True)
+    attach.add_argument('--sha256', required=True)
+    attach.add_argument('--inputs', type=Path, required=True)
+    attach.add_argument('--run-dir', type=Path, required=True)
+    playback =commands.add_parser('verify-playback', help='Compare empty and inserted QEMU PPMs')
     playback.add_argument('--fixture', type=Path, required=True)
     playback.add_argument('--empty', type=Path, required=True)
     playback.add_argument('--inserted', type=Path, required=True)
@@ -682,6 +735,14 @@ def main() -> None:
             qmp = Qmp(args.qmp, time.monotonic() + 10)
             try:
                 sd_event(qmp, args.action)
+            finally:
+                qmp.close()
+        elif args.command == 'sd-attach':
+            from tools.research.qemu_boot_probe import Qmp
+
+            qmp = Qmp(args.qmp, time.monotonic() + 60)
+            try:
+                print(json.dumps(sd_attach(qmp, args.image, args.sha256, args.inputs, args.run_dir)))
             finally:
                 qmp.close()
         elif args.command == 'verify-playback':

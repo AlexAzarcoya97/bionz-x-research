@@ -1,103 +1,86 @@
-# ILCE-6700 CP simulator — next-session handoff
+# ILCE-6700 CP simulator — next-session handoff (post-registration backlog)
 
-Status at the end of the E9244 work. This is a handoff, not a new result.
-The run receipts are E9218–E9229; the technical contracts are numbered evidence
-E9230–E9244. [`README.md`](README.md) is the navigation index.
+This is a handoff, not a result. The technical contracts are numbered evidence
+E9230–E9297 (E9297 is the newest record on disk). The run receipts are E9218–E9229
+and the boot lines cited inside E9245–E9297. [`README.md`](README.md) is the
+navigation index.
 
 ## Repository state
 
 | Item | Value |
 | --- | --- |
-| Branch | `feat/a6700-cp-sim-e9229` |
-| Commit | PR [#798](https://github.com/ivica00/bionz-x-research/pull/798) head (work `77984a37` plus the handoff/evidence-layout commits) |
-| Base | `origin/main` `f7ca7607` (rebased; the E9217 commit is included) |
-| Full suite | **3547 tests OK, 411 skipped** (`~/qemu-a6700-build/venv/bin/python -m unittest discover -s tests -q`) |
-| QEMU snapshots | `artifacts/a6700-boot/qemu-snapshots/` (`f435bee3…` E9227, `6193ca73…` E9228, `a5902a17…` E9226, `b0acf69a…` E9229) |
+| Branch | `feat/a6700-cp-sim-e9245` |
+| Commit | the E9245–E9297 work is committed on `feat/a6700-cp-sim-e9245` as thematic commits (`git log origin/main..HEAD`), rebased onto `origin/main`; it is the PR head |
+| Map | `knowledge_map build` and `check` pass; newest registered record E9297 |
+| Full suite | **green.** The receipted run is `artifacts/a6700-boot/analysis/full-suite-e9297-green.log`: `Ran 4053 tests`, `OK (skipped=431)`. The earlier red run `full-suite-e9297.log` (`FAILED (failures=8, skipped=431)`) is kept as history; its seven generated-doc drift failures were fixed by `render_research_status --write`, and the stale `adfstatus` pin below was corrected. The status count is updated from the last green value (3794) to 4053 |
+| QEMU snapshots | `artifacts/a6700-boot/qemu-snapshots/`. Each receipt pins its binary hash in its own record |
 
-`artifacts/` is git-ignored; the run directories and snapshots on this host are
-the receipts. Never cite a short hash without the record that pins it.
+`artifacts/` is git-ignored. The run directories and snapshots on this host are the
+receipts.
 
-## What works now
+## Resolved: stale heartbeat pin
 
-- **Real loader:** `cp-loader-exec` starts `loader_spi.bin` at `0xFE049000` in
-  AArch64 EL3; all four cores pass the loader mailbox release, cpapp's four-core
-  step barrier (`0x607930`) reaches `steps 5,5,5,5` / stage `0x0D`, and the
-  recorded `eret` enters AArch32 EL1 at `0x108000`.
-- **Unit config / init:** with the constructed map-B `Backup` and
-  `DmmCfg@0x09A08E00`, the registry is `0x025B6A68`, the whole `tsk_init`
-  sequence runs through `0x00f0`/`tsk_init end` (with `cp-timer-irq` and
-  `cp-dma-window`), and cpapp continues to the AIF/AIC port family.
-- **AP side of the link:** `cp-link=<chardev>` publishes 27 bank-A frames, acks
-  the first, raises P17.4/INTID 92, completes the bank-B `READ_REQ`/`READ_RESP`
-  pull (`reads_served 1`), fails closed on wrong id/len, and no longer blocks
-  the VM on a stalled peer. The co-sim harness validates the protocol against
-  the C endpoint.
+- `tests/test_a6700_cp_dmatx.py:339` (`test_heartbeat_suffix_is_flag_gated`) asserted
+  the heartbeat format ends `imgset, dmatx);`, which predated E9275's `adfstatus`
+  field in `emulators/qemu-a6700/hw/arm/sony-a6700.c:7282`. The pin now reads
+  `imgset, adfstatus, dmatx);`. The green run above includes it.
 
-## Current frontiers (map F12/F14/F17/F18/F19)
+## Post-PR backlog (ordered)
 
-| Frontier | State | Next concrete step |
-| --- | --- | --- |
-| **F18** AIF/AIC ports | open | Decode/model `0xF3511008` (port 17), then `0xF3C11008`, `0xF3822008`, `0xF3580000` one measured page at a time; keep `cp-aif-window` default-off |
-| **F19** `0xF3480000` | open | Decode the 64 KiB line/timing-like group at `0x7744BC`; do not map it as one blanket page |
-| **F17** CP-side link endpoint | open | Implement ring/DMAC/doorbells/INTID 289/290/403 against `9239-a6700-cp-dmac.md`; `a6700_link_harness.py --side cp|both` is ready and fails closed until it exists |
-| **F14** stock Backup generation | open | Implement the specified `cp-backup-slot=a|b|ring`/`cp-placement`; block 0 is live/inconsistent, block 1 self-consistent; stock still aborts at `0xC0135E` |
-| **F12** first content frame | open | After the CP link/display path, answer `osdTrans 0x2001` and capture a non-zero framebuffer with a recorded draw count |
-| **UI** | **not working** | No visible frame; AP first draw is all-zero, CP display/OSD is early |
+1. **ST5–ST7 implementation (F24, C108).** Implement the three rows from E9292
+   (`0x0429` ACK-only, `0x0500` ACK-only, `0x0147` ACK + 12-byte status-0 reply) in
+   the `cp-adf-status-reply` gate, with the matchers and tripwires of E9292 section 6.
+   Acceptance is the E9292 section 7 head walk (22 → 25, then the `0x912503D0` row).
+2. **`cp-rdcl0-groups=N` (F23, C107).** Implement the counted family from E9291
+   section 8 (two pages per group, never the AIF page `B+0x1000`). Expected stops are
+   recorded in E9291 section 9; the flag set must include `--cp-camtdl-window`.
+3. **CAM_INIT overlay (F25, C116).** Build the overlay Backup with the type-8 payload
+   for item `0x6C` (candidate `0x5_00000000`, stock file untouched), run the static
+   check, then one overlay run that records the store to `0x80000000`. Open question
+   Q1 (the retail map-A value) needs the unit's own BK4 dump, which is not available.
+4. **CID patch and rm2 binding (F27, C111).** Decode `Backup_read_multi` and the
+   `0xF968` default (E9294 M1c), write the root-`0x20` stand-in record as a documented
+   `[A]` record, then the eMMC CID patch of E9289 section 3 with its acceptance rows.
+5. **W-family roadmap (F23, C101).** Continue the windows W1–W25 of E9280 one page per
+   stop. W12, W18 and W24 need their `+0x810` contract first; W22 needs a census.
+6. **DWC3 M2 (F26, C114) — needs a go-ahead.** The identity stage passes and A-04 fails
+   at `setup_cxd_uphy` (-110). Identifying the PHY poll needs either the Sony
+   disassembly or one diagnostic run with `-d unimp` and a read trace, which changes the
+   observer. Do not start M2 before that call.
+7. **VFX completion (F28, C104–C105) — needs a control run.** E9290's TB trace is
+   inconclusive. A control run with a PC known to execute at boot must show that
+   `-dfilter` emits lines before any reading of the comp handler can be trusted.
+8. **F17 ordering stamp (H20, C113).** The first bank-A publish is observed. Add an
+   ordering stamp to decide whether the send threads run past the CAM_INIT fault, and
+   record AP-side acceptance separately.
 
-## Reproduce the current success
+## Known limits to keep visible
 
-Use a fresh run directory; never reuse one. The exact commands and hashes are in
-E9227/E9228. Shape:
+- E9261–E9289 were registered from their opening, result and correction passages. Only
+  E9259, E9290–E9297 and E9205–E9244 are in `deep_reviewed`. An earlier revision of the
+  map comment claimed full reads for E9245–E9260; that claim is withdrawn.
+- The E9295 WRITE frames show that the link received them. They do not show AP
+  acceptance or ordering (H20).
+- The E9293 bit-5 set and clear writes are not logged, so bit 5 latching is `[U]`.
+- The eMMC CID value and the rm2 root binding are simulator stand-ins `[A]`, not
+  hardware evidence.
+- The VFX completion source has no receipt; the earlier 'blocked on VFX' claim
+  (E9286) is not backed by a run (E9290 section 3.3).
 
-```sh
-python3 -m tools.research.a6700_cp_run artifacts/a6700-boot/cp-run-<new> \
-  --loader-exec --pcie-ep-respond --cp-timer-irq --cp-dma-window --cp-aif-window \
-  --cores 4 --timeout 40 --no-hmp-sample \
-  --backup artifacts/a6700-boot/analysis/cp-preload-smoke/Backup-mapB.bin \
-  --preload 0x9a08e00=artifacts/a6700-boot/cp-fw/DmmCfg.bin \
-  --preload 0xfe040050=artifacts/a6700-boot/analysis/cp-loader-exec/rec-table.bin \
-  --preload 0xfe048800=artifacts/a6700-boot/analysis/cp-loader-exec/bksb.bin \
-  --preload 0xfe049000=artifacts/a6700-boot/cp-fw/loader_spi.bin \
-  --preload 0xfe080000=artifacts/a6700-boot/cp-fw/MIS.bin \
-  --dump-klog --dump-after 20
-```
+## Reproduce the current CP state
 
-The expected tail is `tsk_init end`; with `--cp-aif-window` the first stop is
-`0xF3511008` (otherwise `0xF3411008`). Keep `mmio-stop=on` for real receipts.
-
-## Open issues to keep visible
-
-- **Constructed inputs:** the map-B `Backup` patch and `DmmCfg` preload are
-  `[A]`; the stock volume block 0 is live but inconsistent with the manifest.
-- **Declared stand-ins:** `cp-pcie-ep=respond` (`STBY/JUMP`), the two PCIe
-  controller pages, `cp-timer-irq` and the plain AIF/DMA windows. No status or
-  completion bit is invented without a record.
-- **Default no-timer path** is not reproducible on this host: `cp-run-122`
-  enters the exception monitor between `0x0030` and `0x0094` with no UNMAPPED;
-  all timer-IRQ runs are stable. Do not treat a timeout as success.
-- **Link:** CP endpoint absent; `READ_REQ/RESP` is one pull per run; steady-state
-  acking, guest-side `pmemsave` consumption proofs and non-blocking behaviour
-  under long runs remain open.
-- **Security/ISA:** the eret enters secure AArch32 EL1; QEMU's GIC has no
-  security extensions. Secure/non-secure behaviour is unmodelled.
-- **No visible UI:** do not claim one; the first AP GPE draw is all-zero.
-
-## First five tasks for the next session
-
-1. Add `cp-aif-window` for `0xF3511000` and record the next stop (F18).
-2. Decode `0x7744BC` / `0xF3480000` as a 64 KiB group with a measured contract (F19).
-3. Implement the CP-side link endpoint from `9239-a6700-cp-dmac.md` and run
-   `a6700_link_harness.py --side both` (F17).
-4. Implement `cp-backup-slot=b|ring`/`cp-placement` and run the five acceptance
-   rows without the manual Backup patch (F14).
-5. Once the link and display path exist, drive `osdTrans 0x2001` and capture a
-   non-zero frame with a draw count; only then revisit the UI claim (F12).
+Use a fresh run directory. Exact flags and hashes are in each record: E9295 (the link
+bell run with `--cp-link`), E9291 (the RdcL0 census order), E9297 (the CAM_INIT static
+check). The expected fail-closed stop with the E9281 flag set is `0xF3410158` at PC
+`0x0076CA86` (the RdcL0 group, not an AIF block).
 
 ## Session hygiene
 
 - One QEMU-owning agent per gdb port; the CP runner uses no gdbstub.
-- Read `docs/A6700_SESSION_SETUP.md` §2.7/§3 before Ghidra or QEMU work.
+- Read `docs/A6700_SESSION_SETUP.md` §2.7/§3 before Ghidra or QEMU work, and
+  `docs/A6700_ADDRESS_MAP.md` for address conversions.
 - Ghidra: shared `/cp/cpapp-b.bin` on 8089 (`ARM:LE:32:v7`, base `0x108000`);
-  AArch64 loaders on 8092 (`AARCH64:LE:64:v8A`).
-- Preserve failed receipts; no camera, USB, SD or host `/dev/mem` access in
-  ordinary simulator work.
+  AArch64 loaders on 8092; the appFw bridge on 8090; the av-cam v2 program has its own
+  read-only bridge.
+- Preserve failed receipts. No camera, USB, SD or host `/dev/mem` access in ordinary
+  simulator work.

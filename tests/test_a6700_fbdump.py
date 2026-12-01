@@ -129,19 +129,30 @@ class PngTests(unittest.TestCase):
 class PmemsaveCommandTests(unittest.TestCase):
     def test_low_alias_address_and_size(self):
         # low DRAM alias: RAM_BASE 0x4_0000_0000 + PA (gpe-draw-contract-verify.md 5.2)
-        cmd = fb.pmemsave_command(0x12340000, 640 * 2 * 480,
-                                  Path("/tmp/x/osd-0.raw"))
-        self.assertEqual(cmd, "pmemsave 0x412340000 614400 /tmp/x/osd-0.raw")
+        cmd = fb.pmemsave_command(0x12340000, 640 * 2 * 480, Path("osd-0.raw"))
+        self.assertEqual(cmd, "pmemsave 0x412340000 614400 osd-0.raw")
+
+    def test_absolute_path_is_refused(self):
+        # E9271 section 6: HMP reads the '/' as division, so the command must
+        # never carry a slash in the file argument.
+        with self.assertRaises(ValueError) as cm:
+            fb.pmemsave_command(0x12340000, 614400,
+                                Path("/Users/x/capture/osd-0.raw"))
+        self.assertIn("bare file name", str(cm.exception))
+
+    def test_relative_subdirectory_is_refused(self):
+        with self.assertRaises(ValueError):
+            fb.pmemsave_command(0, 4, Path("sub/x.raw"))
 
     def test_rejects_space_in_path(self):
         with self.assertRaises(ValueError):
-            fb.pmemsave_command(0, 4, Path("/tmp/has space/raw"))
+            fb.pmemsave_command(0, 4, Path("has space.raw"))
 
     def test_rejects_bad_window(self):
         with self.assertRaises(ValueError):
-            fb.pmemsave_command(-1, 4, Path("/tmp/x"))
+            fb.pmemsave_command(-1, 4, Path("x"))
         with self.assertRaises(ValueError):
-            fb.pmemsave_command(0, 0, Path("/tmp/x"))
+            fb.pmemsave_command(0, 0, Path("x"))
 
 
 class FakeSocket:
@@ -150,10 +161,13 @@ class FakeSocket:
     Serves the banner, answers each ``pmemsave <addr> <size> <file>`` by
     writing ``fill(size)`` bytes to the file (a monitor does the same against
     guest RAM), and always returns the ``(qemu)`` prompt so the client drains.
+    A relative file argument resolves against ``cwd`` (the QEMU process's
+    working directory), as in QEMU; absolute arguments are used as-is.
     """
 
-    def __init__(self, fill=None):
+    def __init__(self, fill=None, cwd=None):
         self.sent = []
+        self.cwd = Path(cwd) if cwd is not None else Path.cwd()
         self.pending = [b"QEMU 10.0.0 monitor - type 'help' for more "
                         b"information\n(qemu) "]
         self.fill = fill or (lambda n: bytes(range(256)) * (n // 256 + 1))
@@ -169,7 +183,7 @@ class FakeSocket:
         parts = cmd.split()
         if parts[0] != "pmemsave" or len(parts) != 4:
             raise AssertionError(f"unexpected HMP command: {cmd!r}")
-        size, path = int(parts[2]), Path(parts[3])
+        size, path = int(parts[2]), self.cwd / parts[3]
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(self.fill(size)[:size])
         self.pending.append(cmd.encode() + b"\n(qemu) ")
@@ -197,13 +211,12 @@ class HmpClientTests(unittest.TestCase):
         self.assertEqual(client.sock.sent, [])
 
     def test_pmemsave_roundtrip_and_drain(self):
-        fake = FakeSocket()
-        client = self._client(fake)
         with tempfile.TemporaryDirectory() as d:
-            raw = Path(d) / "osd.raw"
-            client.command(fb.pmemsave_command(0x12340000, 8, raw))
+            fake = FakeSocket(cwd=d)
+            client = self._client(fake)
+            client.command(fb.pmemsave_command(0x12340000, 8, Path("osd.raw")))
             self.assertEqual(len(fake.sent), 1)
-            self.assertTrue(raw.exists())
+            self.assertTrue((Path(d) / "osd.raw").exists())
             # banner + one command echo, both drained into the transcript
             self.assertEqual(len(client.transcript), 2)
             self.assertIn("(qemu)", client.transcript[0])
@@ -218,12 +231,15 @@ class CaptureTests(unittest.TestCase):
         return client
 
     def _capture(self, fill=None, regions=None):
-        fake = FakeSocket(fill)
+        # QEMU's cwd is the run directory (self._d); the output directory is a
+        # subdirectory, the layout that used to fail with an absolute path.
+        fake = FakeSocket(fill, cwd=self._d)
         client = self._client(fake)
-        out_dir = Path(self._d)
+        out_dir = Path(self._d) / "fb"
         regions = regions or [fb.region_from_preset(
             "a6700-ui-osd:0x12340000")]
-        results = fb.capture(client, regions, out_dir, guest_time=9.5)
+        results = fb.capture(client, regions, out_dir, guest_time=9.5,
+                             qemu_cwd=Path(self._d))
         return client, out_dir, results
 
     def setUp(self):
@@ -234,10 +250,16 @@ class CaptureTests(unittest.TestCase):
     def test_capture_preset_end_to_end(self):
         client, out_dir, results = self._capture()
         r = results[0]
-        # one pmemsave per region, at the low-alias address
+        # one pmemsave per region, at the low-alias address, bare file name
         self.assertEqual(len(client.sock.sent), 1)
         self.assertTrue(client.sock.sent[0].startswith("pmemsave 0x412340000"))
+        self.assertNotIn("/", client.sock.sent[0].split()[-1])
+        self.assertEqual(client.sock.sent[0].split()[-1],
+                         "fbdump-stage-a6700-ui-osd.raw")
+        # the requested location holds the file; the staged copy is gone
+        self.assertEqual(out_dir.resolve(), Path(self._d, "fb").resolve())
         self.assertTrue((out_dir / "a6700-ui-osd.raw").exists())
+        self.assertFalse((Path(self._d) / "fbdump-stage-a6700-ui-osd.raw").exists())
         self.assertTrue((out_dir / "a6700-ui-osd.png").exists())
         receipt = json.loads((out_dir / "a6700-ui-osd.receipt.json").read_text())
         self.assertEqual(receipt["pa"], "0x12340000")
@@ -245,6 +267,9 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(receipt["format"], "rgba4444")
         self.assertEqual(receipt["width"], 640)
         self.assertEqual(receipt["guest_time_s"], 9.5)
+        self.assertEqual(receipt["hmp_file"], "fbdump-stage-a6700-ui-osd.raw")
+        self.assertEqual(Path(receipt["staged_from"]).name,
+                         "fbdump-stage-a6700-ui-osd.raw")
         self.assertIn("display-output-path.md", receipt["source"])
         self.assertIn("pmemsave", receipt["hmp_transcript"][1])
         # the fake writes a varied pattern: non-uniform, no zero byte
@@ -255,20 +280,79 @@ class CaptureTests(unittest.TestCase):
         back, w, h = fb.read_png_rgba(out_dir / "a6700-ui-osd.png")
         self.assertEqual((w, h), (640, 480))
 
+    def test_capture_direct_when_out_dir_is_qemu_cwd(self):
+        # E9271 workaround case: the output directory is QEMU's cwd, so the
+        # bare target name is sent and nothing is staged or moved.
+        fake = FakeSocket(cwd=self._d)
+        client = self._client(fake)
+        results = fb.capture(client, [fb.region_from_preset(
+            "a6700-ui-osd:0x12340000")], Path(self._d), guest_time=9.5,
+            qemu_cwd=Path(self._d))
+        self.assertEqual(client.sock.sent[0].split()[-1], "a6700-ui-osd.raw")
+        self.assertTrue((Path(self._d) / "a6700-ui-osd.raw").exists())
+        self.assertFalse(results[0].analysis["all_zero"])
+        receipt = json.loads(
+            (Path(self._d) / "a6700-ui-osd.receipt.json").read_text())
+        self.assertIsNone(receipt["staged_from"])
+
     def test_capture_reports_all_zero(self):
         client, out_dir, results = self._capture(fill=lambda n: b"\x00" * n)
         self.assertTrue(results[0].analysis["all_zero"])
         self.assertTrue(results[0].analysis["uniform"])
 
+    def test_refuses_existing_staging_file(self):
+        # pmemsave must never overwrite an unrelated file in QEMU's cwd
+        Path(self._d, "fbdump-stage-a6700-ui-osd.raw").write_bytes(b"keep")
+        client = self._client(FakeSocket(cwd=self._d))
+        with self.assertRaises(RuntimeError):
+            fb.capture(client, [fb.region_from_preset(
+                "a6700-ui-osd:0x12340000")], Path(self._d) / "fb",
+                guest_time=9.5, qemu_cwd=Path(self._d))
+        self.assertEqual(client.sock.sent, [])
+        self.assertEqual(
+            Path(self._d, "fbdump-stage-a6700-ui-osd.raw").read_bytes(), b"keep")
+
+    def test_missing_output_fails_closed_with_qemu_cwd_hint(self):
+        # QEMU writes into a different directory than --qemu-cwd claims:
+        # the tool must fail, not look elsewhere for the file.
+        class Elsewhere(FakeSocket):
+            def sendall(self, data):
+                self.cwd = Path(self.cwd, "not-qemu-cwd")
+                super().sendall(data)
+        Path(self._d, "not-qemu-cwd").mkdir()
+        client = self._client(Elsewhere(cwd=self._d))
+        with self.assertRaises(RuntimeError) as cm:
+            fb.capture(client, [fb.region_from_preset(
+                "a6700-ui-osd:0x12340000")], Path(self._d) / "fb",
+                guest_time=9.5, qemu_cwd=Path(self._d))
+        self.assertIn("--qemu-cwd", str(cm.exception))
+
+    def test_requires_qemu_cwd_and_valid_names(self):
+        client = self._client(FakeSocket(cwd=self._d))
+        region = fb.region_from_preset("a6700-ui-osd:0x12340000")
+        with self.assertRaises(ValueError):
+            fb.capture(client, [region], Path(self._d), None)  # no qemu_cwd
+        with self.assertRaises(ValueError):
+            fb.capture(client, [region], Path(self._d), None,
+                       qemu_cwd=Path(self._d, "missing"))
+        for bad in ("../escape", "a/b", "-x", "has space", ""):
+            r = fb.Region(name=bad, pa=0x1000, fmt="rgba4444", width=4,
+                          height=2, stride_px=4, source="test")
+            with self.assertRaises(ValueError):
+                fb.capture(client, [r], Path(self._d), None,
+                           qemu_cwd=Path(self._d))
+        self.assertEqual(client.sock.sent, [])
+
     def test_capture_refuses_cross_body_preset(self):
         with self.assertRaises(ValueError):
             fb.region_from_preset("a6400-hw-osd-a")
         # and inside capture(), even if a Region object is forged
-        client = self._client(FakeSocket())
+        client = self._client(FakeSocket(cwd=self._d))
         region = fb.parse_region_spec("fake:0x23A80000:rgba4444:640x480:640")
         region.cross_body = True
         with self.assertRaises(ValueError):
-            fb.capture(client, [region], Path(self._d), None)
+            fb.capture(client, [region], Path(self._d), None,
+                       qemu_cwd=Path(self._d))
 
     def test_preset_without_pa_is_refused(self):
         with self.assertRaises(ValueError):
@@ -290,13 +374,13 @@ class CaptureTests(unittest.TestCase):
             def sendall(self, data):
                 cmd = data.decode().strip()
                 parts = cmd.split()
-                Path(parts[3]).write_bytes(b"\x00" * (int(parts[2]) - 1))
+                (self.cwd / parts[3]).write_bytes(b"\x00" * (int(parts[2]) - 1))
                 self.sent.append(cmd)
                 self.pending.append(b"(qemu) ")
-        client = self._client(ShortFake())
+        client = self._client(ShortFake(cwd=self._d))
         with self.assertRaises(RuntimeError):
             fb.capture(client, [fb.region_from_preset("a6700-ui-osd:0x1000")],
-                       Path(self._d), 9.5)
+                       Path(self._d) / "fb", 9.5, qemu_cwd=Path(self._d))
 
 
 class GuestTimeGuardTests(unittest.TestCase):
@@ -393,6 +477,46 @@ class CliTests(unittest.TestCase):
         self.assertIn("display-output-path.md 2.2", out)  # provenance cited
         self.assertIn("a6400-hw-osd-a", out)
         self.assertIn("cross-body", out)
+
+    def test_capture_cli_absolute_out_dir(self):
+        # The E9271 failure: an absolute --out-dir must work. The HMP line
+        # carries a bare name, the file lands exactly in --out-dir, and the
+        # run directory (QEMU cwd) is left clean.
+        from unittest import mock
+        run = self._d / "run"
+        run.mkdir()
+        (run / "hmp.sock").write_text("placeholder: exists() is all capture checks")
+        out = self._d / "fb-out"
+        fake = FakeSocket(cwd=run)
+        client = fb.HmpClient(fake)
+        client.transcript.append(client._recv_until_prompt())
+        with mock.patch.object(fb.HmpClient, "connect",
+                               classmethod(lambda cls, p, timeout=30.0: client)):
+            rc, out_text = self._stdout(lambda: fb.main([
+                "capture", str(run / "hmp.sock"),
+                "--out-dir", str(out),
+                "--preset", "a6700-ui-osd:0x12340000",
+                "--qemu-cwd", str(run),
+                "--assume-guest-past-6s"]))
+        self.assertEqual(rc, 0)
+        self.assertEqual(len(fake.sent), 1)
+        self.assertNotIn("/", fake.sent[0].split()[-1])
+        self.assertTrue((out / "a6700-ui-osd.raw").exists())
+        self.assertTrue((out / "a6700-ui-osd.png").exists())
+        self.assertFalse((run / "fbdump-stage-a6700-ui-osd.raw").exists())
+        self.assertIn("captured 1 region(s)", out_text)
+
+    def test_capture_cli_rejects_missing_qemu_cwd(self):
+        run = self._d / "run"
+        run.mkdir()
+        (run / "hmp.sock").write_text("placeholder")
+        with self.assertRaises(SystemExit) as cm:
+            fb.main(["capture", str(run / "hmp.sock"),
+                     "--out-dir", str(self._d / "out"),
+                     "--preset", "a6700-ui-osd:0x12340000",
+                     "--qemu-cwd", str(self._d / "absent"),
+                     "--assume-guest-past-6s"])
+        self.assertIn("not a directory", str(cm.exception.code))
 
     def test_capture_cli_requires_guard(self):
         buf = io.StringIO()

@@ -1,0 +1,558 @@
+{
+  "source": "src/a6400/mod_manager/catalog.py",
+  "generator": "apps/android/bionz_look_lab/tool/gen_mods_catalog.py",
+  "translations_source": "apps/android/bionz_look_lab/tool/mods_catalog_fr.json",
+  "mod_manager_ui": {
+    "source": [
+      "tools/mod_manager_ui/index.html",
+      "tools/mod_manager_ui/app.js"
+    ],
+    "labels": {
+      "guided_setup": "Guided Setup",
+      "connect_step": "Connect your camera",
+      "choose_step": "Choose what to install",
+      "install_step": "Install",
+      "wizard_install": "Install on my camera",
+      "undo_section": "What changed & undo",
+      "undo_last": "Undo last install",
+      "restore_stock": "Restore camera to stock",
+      "safe_title": "Safe by default",
+      "advanced_toggle": "Show advanced options",
+      "mods_tab": "Mods & Tweaks",
+      "runtime_section": "Runtime Camera Mods",
+      "runtime_pill": "RAM-Only",
+      "add_custom": "+ Add Custom .mod",
+      "tweaks_section": "Permanent Firmware Tweaks",
+      "tweaks_pill": "PMCA Flash",
+      "install_bar": "1-Click Install to Camera",
+      "confirm_title": "Before we start",
+      "confirm_check": "I understand. Go ahead.",
+      "confirm_button": "Install",
+      "preset_recommended": "Recommended",
+      "preset_recording": "Recommended + unlimited recording",
+      "first_time_setup": "First-time camera setup"
+    },
+    "preset_recording_tweaks": [
+      "recLimit"
+    ],
+    "status_labels": {
+      "verified": "Verified",
+      "usable": "Usable",
+      "experimental": "Experimental",
+      "custom": "Custom"
+    },
+    "persistence_ram": "RAM-only (cleared on reboot)",
+    "permanent_message": "This setting stays after the camera turns off. \"Restore camera to stock\" in this app undoes it.",
+    "translations": {
+      "fr": {
+        "status_labels": {
+          "verified": "Vérifié",
+          "usable": "Utilisable",
+          "experimental": "Expérimental",
+          "custom": "Perso"
+        },
+        "persistence_ram": "Mémoire vive seulement (effacé au redémarrage)",
+        "permanent_message": "Ce réglage reste après l'extinction de l'appareil. « Restore camera to stock » dans cette app l'annule."
+      }
+    }
+  },
+  "targets": [
+    {
+      "target_id": "ilce_6400",
+      "target_model": "ILCE-6400",
+      "firmware_version": "2.00",
+      "max_active_runtime_mods": 12,
+      "runtime_mods": [
+        {
+          "id": "menu_touch_full",
+          "title": "Menu Touch Full (MTF2)",
+          "filename": "MenuTouchFull.mod",
+          "summary": "Full touch navigation across Sony's menu tabs, page dots, popups, and swipe paging.",
+          "details": "Adds tab taps, page-dot taps, horizontal swipe paging, 1st-tap row select / 2nd-tap popup open, popup option taps, vertical swipe scrolling, and outside-tap close.",
+          "status": "verified",
+          "target_note": "ILCE-6400 (FW 2.00)",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": false,
+          "warning": null,
+          "unavailable_reason": "Missing MenuTouchFull.mod",
+          "default_enabled": true,
+          "translations": {
+            "fr": {
+              "summary": "Navigation tactile complète dans les onglets du menu Sony, les points de page, les fenêtres et le changement de page par balayage.",
+              "details": "Ajoute l'appui sur les onglets, l'appui sur les points de page, le changement de page par balayage horizontal, 1er appui pour choisir une ligne / 2e appui pour ouvrir sa fenêtre, l'appui sur les options des fenêtres, le défilement par balayage vertical et la fermeture par un appui à l'extérieur.",
+              "target_note": "ILCE-6400 (FW 2.00)",
+              "unavailable_reason": "Fichier MenuTouchFull.mod manquant"
+            }
+          }
+        },
+        {
+          "id": "arrivederci",
+          "title": "Arrivederci (ARRI Classic Look)",
+          "filename": "Arrivederci.mod",
+          "summary": "ARRI LogC3 Classic tone curve (EC record 31) and fitted Q10 color matrix for S-Log3 / S-Gamut3.Cine.",
+          "details": "Replaces S-Log3 tone curve and Movie S-Gamut3.Cine matrix (entry B8) when toggled ON in the camera Mods tab. Applies on menu exit under Mod Loader v2.",
+          "status": "usable",
+          "target_note": "ILCE-6400 (FW 2.00) · Movie PP S-Log3",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": true,
+          "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
+          "unavailable_reason": "Missing Arrivederci.mod",
+          "default_enabled": false,
+          "translations": {
+            "fr": {
+              "summary": "Courbe de tons ARRI LogC3 Classic (enregistrement EC 31) et matrice de couleurs Q10 ajustée, pour S-Log3 / S-Gamut3.Cine.",
+              "details": "Remplace la courbe de tons S-Log3 et la matrice Movie S-Gamut3.Cine (entrée B8) quand il est activé dans l'onglet Mods de l'appareil. S'applique à la sortie du menu, sous Mod Loader v2.",
+              "target_note": "ILCE-6400 (FW 2.00) · Movie PP S-Log3",
+              "warning": "Désactivez Arrivederci dans MENU -> Mods de l'appareil avant de l'éteindre (la matrice de couleurs reste enregistrée dans Backup.bin).",
+              "unavailable_reason": "Fichier Arrivederci.mod manquant"
+            }
+          }
+        },
+        {
+          "id": "rear_lcd_60fps",
+          "title": "Rear LCD 60fps (High Quality)",
+          "filename": "RearLcd60fps.mod",
+          "summary": "Unlocks 59.94 fps (60 fps) Live-View on the rear LCD while keeping Display Quality = High on EVF.",
+          "details": "Hooks Backup_read (libbackup.so+0x1204) to override BK4 0x01071489 (NoAdapter High Rear LCD EE FrameRate) from 30 fps (0x02) to 60 fps (0x01) in RAM without touching Backup.bin, EVF High Quality (1996x800), or LA-EA mount-adapter paths, and applies live on ON/OFF when Rear LCD is active.",
+          "status": "usable",
+          "target_note": "ILCE-6400 (FW 2.00) · Unicorn Verified",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": false,
+          "warning": null,
+          "unavailable_reason": "Missing RearLcd60fps.mod",
+          "default_enabled": false,
+          "translations": {
+            "fr": {
+              "summary": "Débloque la visée en direct à 59,94 i/s (60 i/s) sur l'écran arrière, en gardant Display Quality = High (qualité d'affichage élevée) dans le viseur.",
+              "details": "Intercepte Backup_read (libbackup.so+0x1204) pour passer BK4 0x01071489 (NoAdapter High Rear LCD EE FrameRate) de 30 i/s (0x02) à 60 i/s (0x01) en mémoire vive, sans toucher à Backup.bin, à la haute qualité du viseur (1996x800) ni aux chemins des adaptateurs de monture LA-EA, et s'applique en direct à l'activation ou la désactivation quand l'écran arrière est actif.",
+              "target_note": "ILCE-6400 (FW 2.00) · vérifié sous Unicorn",
+              "unavailable_reason": "Fichier RearLcd60fps.mod manquant"
+            }
+          }
+        },
+        {
+          "id": "mods_tab_look",
+          "title": "Mods Tab Icon (ModsTabLook)",
+          "filename": "ModsTabLook.mod",
+          "summary": "Renders the custom MODS tab icon artwork instead of reusing the 6th tab star icon.",
+          "details": "Relocatable SMOD v2 module with AUTO_ON flag. Automatically enables once listed by Mod Loader v2.",
+          "status": "usable",
+          "target_note": "ILCE-6400 (FW 2.00)",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": false,
+          "warning": null,
+          "unavailable_reason": "ModsTabLook.mod is not built on disk yet (build via WSL: mods/mods_tab_look/build_mtl_v2_wsl.sh).",
+          "default_enabled": false,
+          "translations": {
+            "fr": {
+              "summary": "Affiche l'icône dessinée pour l'onglet MODS au lieu de réutiliser l'étoile du 6e onglet.",
+              "details": "Module SMOD v2 relogeable avec l'indicateur AUTO_ON. S'active tout seul dès que Mod Loader v2 le liste.",
+              "target_note": "ILCE-6400 (FW 2.00)",
+              "unavailable_reason": "ModsTabLook.mod n'est pas encore compilé sur le disque (compilation via WSL : mods/mods_tab_look/build_mtl_v2_wsl.sh)."
+            }
+          }
+        },
+        {
+          "id": "open_gate_sensor",
+          "title": "Open Gate 3:2 (Sensor Stage)",
+          "filename": "OpenGateSensor.mod",
+          "summary": "3-tier 3:2 sensor gate (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, or Full-FOV 1996x1332) into stock 3840x2160 / 1920x1080.",
+          "details": "SMOD v2 + SMNU submenu sensor stage: defaults to 5.1K True 4K (unbinned Mode 16/17 5064x3376 @ 24p/25p & Mode 15 4140x2760 @ 30p with FE <= 3445), plus experimental 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + S-Ele crash guard) and Full-FOV 2K (Mode 10 1996x1332), leaving DMM/VPI/DVENC/libmpr stock.",
+          "status": "experimental",
+          "target_note": "ILCE-6400 (FW 2.00) · QEMU/Unicorn Verified",
+          "persistence": "ram_only",
+          "exclusive_group": "open_gate",
+          "requires_ack": true,
+          "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 unbinned 3:2 in stock 16:9 container). Test this stage before Full.",
+          "unavailable_reason": "Missing OpenGateSensor.mod",
+          "default_enabled": false,
+          "translations": {
+            "fr": {
+              "summary": "Fenêtre capteur 3:2 à trois niveaux (5.1K True 4K 5064x3376, 6K Reg01 6000x4000 ou Full-FOV 1996x1332) dans les formats d'origine 3840x2160 / 1920x1080.",
+              "details": "Étape capteur SMOD v2 avec sous-menu SMNU : 5.1K True 4K par défaut (Mode 16/17 sans binning 5064x3376 en 24p/25p et Mode 15 4140x2760 en 30p avec FE <= 3445), plus 6K Reg01 Full expérimental (reg 0x0001=0x40 + 6000x4000 + protection anti-plantage S-Ele) et Full-FOV 2K (Mode 10 1996x1332), en laissant DMM/VPI/DVENC/libmpr d'origine.",
+              "target_note": "ILCE-6400 (FW 2.00) · vérifié sous QEMU/Unicorn",
+              "warning": "Vérifié en émulateur (Unicorn + QEMU sony-a6400 en direct). 5.1K True 4K par défaut (5064x3376 3:2 sans binning dans le conteneur 16:9 d'origine). Testez cette étape avant Full.",
+              "unavailable_reason": "Fichier OpenGateSensor.mod manquant"
+            }
+          }
+        },
+        {
+          "id": "open_gate_32",
+          "title": "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu)",
+          "filename": "OpenGate32.mod",
+          "summary": "3-tier 3:2 Open Gate Movie recording (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, Full-FOV 2K) -> 3240x2160 / 1620x1080.",
+          "details": "SMOD v2 + 4-row SMNU submenu mod: defaults to 5.1K True 4K (17.1 MP 5064x3376 @ 24p/25p & 11.4 MP 4140x2760 @ 30p supersampled into 3240x2160 with stock FE <= 3445), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + S-Ele crash guard) and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr.",
+          "status": "experimental",
+          "target_note": "ILCE-6400 (FW 2.00) · QEMU/Unicorn Verified",
+          "persistence": "ram_only",
+          "exclusive_group": "open_gate",
+          "requires_ack": true,
+          "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
+          "unavailable_reason": "Missing OpenGate32.mod",
+          "default_enabled": false,
+          "translations": {
+            "fr": {
+              "summary": "Enregistrement vidéo Open Gate 3:2 à trois niveaux (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, Full-FOV 2K) -> 3240x2160 / 1620x1080.",
+              "details": "Mod SMOD v2 avec sous-menu SMNU de 4 lignes : 5.1K True 4K par défaut (17,1 MP 5064x3376 en 24p/25p et 11,4 MP 4140x2760 en 30p suréchantillonnés en 3240x2160 avec le FE <= 3445 d'origine), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + protection anti-plantage S-Ele) et Full-FOV 2K (Mode 10 1996x1332), synchronisés entre DMM/VPI/DVENC/libmpr.",
+              "target_note": "ILCE-6400 (FW 2.00) · vérifié sous QEMU/Unicorn",
+              "warning": "Vérifié en émulateur (Unicorn + QEMU sony-a6400 en direct). 5.1K True 4K par défaut (5064x3376 -> 3240x2160 3:2). Vérifiez d'abord l'étape capteur (Sensor Stage).",
+              "unavailable_reason": "Fichier OpenGate32.mod manquant"
+            }
+          }
+        },
+        {
+          "id": "wifisync",
+          "title": "WiFiSync (Wi-Fi Photo Transfer)",
+          "filename": "WiFiSync.mod",
+          "summary": "Sends your photos to the phone over Wi-Fi: a 5 GHz access point on the camera serves new .JPG / .ARW files in the background (port 8765).",
+          "details": "One SMOD v2 package for the ILCE-6400 2.00 (builds 8.2.5.7 and 8.2.6.0), ILCE-6400A 1.01, ILCE-6100 and ILCE-7RM3A: at ON it picks the camera profile that matches the body and its libraries, and refuses ON on any other. Reads the card read-only; E:\\mods\\wifisync.cfg sets the network name, password and channel.",
+          "status": "usable",
+          "target_note": "ILCE-6400 (FW 2.00) · Tried on a real ILCE-6400 (8.2.5.7)",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": true,
+          "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+          "unavailable_reason": "Missing WiFiSync.mod",
+          "default_enabled": false,
+          "translations": {
+            "fr": {
+              "summary": "Envoie vos photos au téléphone par Wi-Fi : un point d'accès 5 GHz sur l'appareil sert les nouveaux fichiers .JPG / .ARW en arrière-plan (port 8765).",
+              "details": "Un seul paquet SMOD v2 pour l'ILCE-6400 2.00 (builds 8.2.5.7 et 8.2.6.0), l'ILCE-6400A 1.01, l'ILCE-6100 et l'ILCE-7RM3A : à ON, il choisit le profil d'appareil qui correspond au boîtier et à ses bibliothèques, et refuse ON sur tout autre boîtier. Lit la carte en lecture seule ; E:\\mods\\wifisync.cfg règle le nom du réseau, le mot de passe et le canal.",
+              "target_note": "ILCE-6400 (FW 2.00) · essayé sur un vrai ILCE-6400 (8.2.5.7)",
+              "warning": "Désactivez WiFiSync dans MENU -> Mods de l'appareil avant de l'éteindre. Sans E:\\mods\\wifisync.cfg sur la carte, son Wi-Fi utilise un mot de passe publié : n'importe qui à proximité peut s'y connecter et récupérer vos photos.",
+              "unavailable_reason": "Fichier WiFiSync.mod manquant"
+            }
+          }
+        }
+      ],
+      "pmca_tweaks": [
+        {
+          "id": "recLimit",
+          "title": "Unlimited Video Recording",
+          "summary": "Removes the 29m50s continuous movie recording cap.",
+          "details": "Updates Sony backup property 0x003c0373..75 via per-property PMCA Senser access and saves to flash.",
+          "persistence": "permanent_flash",
+          "requires_ack": true,
+          "translations": {
+            "fr": {
+              "summary": "Supprime la limite de 29 min 50 s d'enregistrement vidéo continu.",
+              "details": "Modifie la propriété de sauvegarde Sony 0x003c0373..75 par l'accès PMCA Senser propriété par propriété, puis l'enregistre en mémoire flash."
+            }
+          }
+        },
+        {
+          "id": "recLimit4k",
+          "title": "Unlimited 4K Recording",
+          "summary": "Extends the 4K movie recording time cap on legacy 5-minute-capped bodies.",
+          "details": "Updates 2-byte Sony backup property 0x003c04b6 via per-property PMCA Senser access on bodies that define it.",
+          "persistence": "permanent_flash",
+          "requires_ack": true,
+          "translations": {
+            "fr": {
+              "summary": "Allonge la limite de durée d'enregistrement vidéo 4K sur les anciens boîtiers limités à 5 minutes.",
+              "details": "Modifie la propriété de sauvegarde Sony de 2 octets 0x003c04b6 par l'accès PMCA Senser propriété par propriété, sur les boîtiers qui la définissent."
+            }
+          }
+        },
+        {
+          "id": "language",
+          "title": "Unlock All 35 Languages",
+          "summary": "Enables all 35 Sony menu languages on region-locked camera bodies.",
+          "details": "Enables all 35 language flags (0x010d008f..b1) in Sony backup storage via per-property PMCA Senser access.",
+          "persistence": "permanent_flash",
+          "requires_ack": true,
+          "translations": {
+            "fr": {
+              "summary": "Active les 35 langues du menu Sony sur les boîtiers bridés par région.",
+              "details": "Active les 35 indicateurs de langue (0x010d008f..b1) dans la mémoire de sauvegarde Sony par l'accès PMCA Senser propriété par propriété."
+            }
+          }
+        },
+        {
+          "id": "palNtscSelector",
+          "title": "PAL / NTSC Selector",
+          "summary": "Exposes the PAL / NTSC video standard selector in the Sony Setup menu.",
+          "details": "Enables the PAL/NTSC selector backup property (0x01070148) via per-property PMCA Senser access.",
+          "persistence": "permanent_flash",
+          "requires_ack": true,
+          "translations": {
+            "fr": {
+              "summary": "Affiche le sélecteur de norme vidéo PAL / NTSC dans le menu Réglage de Sony.",
+              "details": "Active la propriété de sauvegarde du sélecteur PAL/NTSC (0x01070148) par l'accès PMCA Senser propriété par propriété."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "target_id": "ilce_6400a",
+      "target_model": "ILCE-6400A",
+      "firmware_version": "1.01",
+      "max_active_runtime_mods": 12,
+      "runtime_mods": [
+        {
+          "id": "menu_touch_full",
+          "title": "Menu Touch Full (MTF2)",
+          "filename": "MenuTouchFull.mod",
+          "summary": "Full touch navigation across Sony's menu tabs, page dots, popups, and swipe paging.",
+          "details": "Relocatable SMOD v2 port for ILCE-6400A (FW 1.01): tab taps, page-dot taps, horizontal swipe paging, 1st-tap row select / 2nd-tap popup open, popup option taps, vertical swipe scrolling, and outside-tap close.",
+          "status": "usable",
+          "target_note": "ILCE-6400A (FW 1.01) · QEMU/Unicorn Verified",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": false,
+          "warning": null,
+          "unavailable_reason": "Missing MenuTouchFull.mod",
+          "default_enabled": true,
+          "translations": {}
+        },
+        {
+          "id": "arrivederci",
+          "title": "Arrivederci v5 (ARRI Classic Look)",
+          "filename": "Arrivederci.mod",
+          "summary": "ARRI LogC3 Classic tone curve, Q10 matrix, SABIN filters, and 3D LUT for ILCE-6400A S-Log3.",
+          "details": "Port of Arrivederci v5 to ILCE-6400A (FW 1.01): swaps S-Log3 EC gamma (0x03e560c4), B8 S-Gamut3.Cine matrix (0x0444fdc8), SABIN 4K tap tables, and 3D LUT (0x044b191b / 0x0444ed96).",
+          "status": "usable",
+          "target_note": "ILCE-6400A (FW 1.01) · Movie PP S-Log3",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": true,
+          "warning": "Turn Arrivederci OFF in camera MENU -> Mods before power-off (color matrix persists in Backup.bin).",
+          "unavailable_reason": "Missing Arrivederci.mod",
+          "default_enabled": false,
+          "translations": {}
+        },
+        {
+          "id": "mods_tab_look",
+          "title": "Mods Tab Icon (ModsTabLook)",
+          "filename": "ModsTabLook.mod",
+          "summary": "Renders the custom MODS tab icon artwork instead of reusing the 6th tab star icon.",
+          "details": "Relocatable SMOD v2 module with AUTO_ON flag targeting ILCE-6400A libObj.so (+0x7e662e). Automatically enables once listed by Mod Loader v2.",
+          "status": "usable",
+          "target_note": "ILCE-6400A (FW 1.01) · QEMU/Unicorn Verified",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": false,
+          "warning": null,
+          "unavailable_reason": "Missing ModsTabLook.mod",
+          "default_enabled": false,
+          "translations": {}
+        },
+        {
+          "id": "rear_lcd_60fps",
+          "title": "Rear LCD 60fps (High Quality)",
+          "filename": "RearLcd60fps.mod",
+          "summary": "Unlocks 59.94 fps (60 fps) Live-View on the rear LCD while keeping Display Quality = High on EVF.",
+          "details": "Relocatable SMOD v2 port for ILCE-6400A (FW 1.01): hooks Backup_read (libbackup.so+0x1204) to override BK4 0x01071489 (NoAdapter High Rear LCD EE FrameRate) from 30 fps (0x02) to 60 fps (0x01) in RAM without touching Backup.bin, EVF High Quality, or LA-EA adapter paths, and applies live on ON/OFF when Rear LCD is active.",
+          "status": "usable",
+          "target_note": "ILCE-6400A (FW 1.01) · Unicorn Verified",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": false,
+          "warning": null,
+          "unavailable_reason": "Missing RearLcd60fps.mod",
+          "default_enabled": false,
+          "translations": {}
+        },
+        {
+          "id": "open_gate_sensor",
+          "title": "Open Gate 3:2 (Sensor Stage)",
+          "filename": "OpenGateSensor.mod",
+          "summary": "3-tier 3:2 sensor gate (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, or Full-FOV 1996x1332) into stock 3840x2160 / 1920x1080.",
+          "details": "ILCE-6400A 1.01 SMOD v2 + SMNU sensor stage: defaults to 5.1K True 4K (unbinned Mode 16/17 5064x3376 @ 24p/25p & Mode 15 4140x2760 @ 30p with FE <= 3445), plus experimental 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + S-Ele crash guard) and Full-FOV 2K (Mode 10 1996x1332), leaving DMM/VPI/DVENC/libmpr stock.",
+          "status": "experimental",
+          "target_note": "ILCE-6400A (FW 1.01) · Unicorn Verified",
+          "persistence": "ram_only",
+          "exclusive_group": "open_gate",
+          "requires_ack": true,
+          "warning": "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 unbinned 3:2 in stock 16:9 container, avoiding E0728 Lost CAMOUT_V). Test first.",
+          "unavailable_reason": "Missing OpenGateSensor.mod",
+          "default_enabled": false,
+          "translations": {}
+        },
+        {
+          "id": "open_gate_32",
+          "title": "Open Gate 3:2 (5.1K / 6K / Full-FOV -> 3240x2160 + Submenu)",
+          "filename": "OpenGate32.mod",
+          "summary": "3-tier 3:2 Open Gate Movie recording (5.1K True 4K 5064x3376, 6K Reg01 6000x4000, Full-FOV 2K) -> 3240x2160 / 1620x1080.",
+          "details": "Full SMOD v2 + 4-row SMNU submenu port for ILCE-6400A 1.01: defaults to 5.1K True 4K (5064x3376 @ 24p/25p & 4140x2760 @ 30p -> 3240x2160), plus 6K Reg01 Full (reg 0x0001=0x40 + 6000x4000 + S-Ele crash guard) and Full-FOV 2K (Mode 10 1996x1332), synchronized across DMM/VPI/DVENC/libmpr.",
+          "status": "experimental",
+          "target_note": "ILCE-6400A (FW 1.01) · Unicorn Verified",
+          "persistence": "ram_only",
+          "exclusive_group": "open_gate",
+          "requires_ack": true,
+          "warning": "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2) and restores stock on OFF. Verify Sensor Stage first.",
+          "unavailable_reason": "Missing OpenGate32.mod",
+          "default_enabled": false,
+          "translations": {}
+        },
+        {
+          "id": "wifisync",
+          "title": "WiFiSync (Wi-Fi Photo Transfer)",
+          "filename": "WiFiSync.mod",
+          "summary": "Sends your photos to the phone over Wi-Fi: a 5 GHz access point on the camera serves new .JPG / .ARW files in the background (port 8765).",
+          "details": "One SMOD v2 package for the ILCE-6400 2.00 (builds 8.2.5.7 and 8.2.6.0), ILCE-6400A 1.01, ILCE-6100 and ILCE-7RM3A: at ON it picks the camera profile that matches the body and its libraries, and refuses ON on any other. Reads the card read-only; E:\\mods\\wifisync.cfg sets the network name, password and channel.",
+          "status": "usable",
+          "target_note": "ILCE-6400A (FW 1.01) · QEMU/Unicorn Verified",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": true,
+          "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+          "unavailable_reason": "Missing WiFiSync.mod",
+          "default_enabled": false,
+          "translations": {
+            "fr": {
+              "summary": "Envoie vos photos au téléphone par Wi-Fi : un point d'accès 5 GHz sur l'appareil sert les nouveaux fichiers .JPG / .ARW en arrière-plan (port 8765).",
+              "details": "Un seul paquet SMOD v2 pour l'ILCE-6400 2.00 (builds 8.2.5.7 et 8.2.6.0), l'ILCE-6400A 1.01, l'ILCE-6100 et l'ILCE-7RM3A : à ON, il choisit le profil d'appareil qui correspond au boîtier et à ses bibliothèques, et refuse ON sur tout autre boîtier. Lit la carte en lecture seule ; E:\\mods\\wifisync.cfg règle le nom du réseau, le mot de passe et le canal.",
+              "target_note": "ILCE-6400A (FW 1.01) · vérifié sous QEMU/Unicorn",
+              "warning": "Désactivez WiFiSync dans MENU -> Mods de l'appareil avant de l'éteindre. Sans E:\\mods\\wifisync.cfg sur la carte, son Wi-Fi utilise un mot de passe publié : n'importe qui à proximité peut s'y connecter et récupérer vos photos.",
+              "unavailable_reason": "Fichier WiFiSync.mod manquant"
+            }
+          }
+        },
+        {
+          "id": "open_gate_5400_test",
+          "title": "Open Gate 5400 Test (LIRO Only)",
+          "filename": "OpenGate_5400_Test.mod",
+          "summary": "Experimental 5400x3600 sensor + DMM/VPI/VENC LIRO RAM test leaving libmpr.so untouched.",
+          "details": "Applies the 27 u32 + 14 u16 av-cam.bin 1.01 OpenGate swaps in LIRO RAM with m=skip.",
+          "status": "experimental",
+          "target_note": "ILCE-6400A (FW 1.01) · Diagnostic",
+          "persistence": "ram_only",
+          "exclusive_group": "open_gate",
+          "requires_ack": true,
+          "warning": "Diagnostic LIRO-only OpenGate test; mutually exclusive with other OpenGate stages.",
+          "unavailable_reason": "Missing OpenGate_5400_Test.mod",
+          "default_enabled": false,
+          "translations": {}
+        },
+        {
+          "id": "rcraw_enable_test",
+          "title": "RCRAW Enable Test",
+          "filename": "RCRAW_Enable_Test.mod",
+          "summary": "Guarded >8-bit RCRAW global enable toggle (0x043f2b04) and AIF0 W1/W2 diagnostic logger.",
+          "details": "Swaps RCRAW_EN (0x043f2b04) 0 <-> 1 on ILCE-6400A 1.01 and logs RDRAW (0x043f2ec0), D1534 (0x043f2828), AIF0 W1/W2, and 0xF30317C8 to /tmp_bt/mods/rcraw_enable_test.log.",
+          "status": "experimental",
+          "target_note": "ILCE-6400A (FW 1.01) · Diagnostic",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": true,
+          "warning": "Diagnostic >8-bit RCRAW gate probe; logs state transitions under /tmp_bt/mods/.",
+          "unavailable_reason": "Missing RCRAW_Enable_Test.mod",
+          "default_enabled": false,
+          "translations": {}
+        },
+        {
+          "id": "rcraw_w2_probe",
+          "title": "RCRAW W2 Read-Only Probe",
+          "filename": "RCRAW_W2_Probe.mod",
+          "summary": "Strictly read-only AIF0/AIF1 W1/W2 and SET_RAW_EXTERNAL_OUTPUT (0x044295bc) snapshot.",
+          "details": "Opens /dev/mem O_RDONLY and records AIF0/AIF1 DMA channel registers plus RAW_EXT state.",
+          "status": "usable",
+          "target_note": "ILCE-6400A (FW 1.01) · Read-Only Diagnostic",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": false,
+          "warning": null,
+          "unavailable_reason": "Missing RCRAW_W2_Probe.mod",
+          "default_enabled": false,
+          "translations": {}
+        },
+        {
+          "id": "photon_bin_6mp",
+          "title": "PhotonBin 6MP (Low-Light RAW Convergence)",
+          "filename": "PhotonBin6MP.mod",
+          "summary": "Pre-demosaic 4x4->2x2 Bayer / 2x2 Mono RAW photon convergence into 6 MP .ARW plus IMX284 Mconv HCG and 14-bit 1H2H analog overrides via nested menu.",
+          "details": "Combines Option 3 IMX284 floating-diffusion conversion gain (Force HCG +9.8 dB / Auto / LCG) and Bulb/Silent 14-bit 1H2H readout overrides in av-cam.bin with Option 1 pre-demosaic 4-photosite convergence (3008x2008 / 3000x2000 active) into 16-bit Uncompressed, 14-bit Uncompressed, or 14-bit Sony cRAW .ARW files. Configurable live via a 6-item nested submenu.",
+          "status": "experimental",
+          "target_note": "ILCE-6400A (FW 1.01) · QEMU/Unicorn Verified",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": false,
+          "warning": null,
+          "unavailable_reason": "Missing PhotonBin6MP.mod",
+          "default_enabled": false,
+          "translations": {}
+        },
+        {
+          "id": "usb_streaming_test",
+          "title": "USB Streaming Test (QEMU Action)",
+          "filename": "UsbStreamingTest.mod",
+          "summary": "QEMU-guarded command-item mod triggering UsbControl configure/start on ILCE-6400A 1.01.",
+          "details": "Verifies ILCE-6400A 1.01 libUsbControl.so, libMWF.so, and libc-2.11.2.so FNV-1a and prologue bytes before dispatching UsbControl events. Refuses execution outside QEMU by default.",
+          "status": "experimental",
+          "target_note": "ILCE-6400A (FW 1.01) · QEMU Only",
+          "persistence": "ram_only",
+          "exclusive_group": null,
+          "requires_ack": true,
+          "warning": "QEMU-only action item; refuses real-camera execution unless explicitly compiled with override.",
+          "unavailable_reason": "Missing UsbStreamingTest.mod",
+          "default_enabled": false,
+          "translations": {}
+        }
+      ],
+      "pmca_tweaks": [
+        {
+          "id": "recLimit",
+          "title": "Unlimited Video Recording",
+          "summary": "Removes the 29m50s continuous movie recording cap.",
+          "details": "Updates Sony backup property 0x003c0373..75 via per-property PMCA Senser access and saves to flash.",
+          "persistence": "permanent_flash",
+          "requires_ack": true,
+          "translations": {
+            "fr": {
+              "summary": "Supprime la limite de 29 min 50 s d'enregistrement vidéo continu.",
+              "details": "Modifie la propriété de sauvegarde Sony 0x003c0373..75 par l'accès PMCA Senser propriété par propriété, puis l'enregistre en mémoire flash."
+            }
+          }
+        },
+        {
+          "id": "recLimit4k",
+          "title": "Unlimited 4K Recording",
+          "summary": "Extends the 4K movie recording time cap on legacy 5-minute-capped bodies.",
+          "details": "Updates 2-byte Sony backup property 0x003c04b6 via per-property PMCA Senser access on bodies that define it.",
+          "persistence": "permanent_flash",
+          "requires_ack": true,
+          "translations": {
+            "fr": {
+              "summary": "Allonge la limite de durée d'enregistrement vidéo 4K sur les anciens boîtiers limités à 5 minutes.",
+              "details": "Modifie la propriété de sauvegarde Sony de 2 octets 0x003c04b6 par l'accès PMCA Senser propriété par propriété, sur les boîtiers qui la définissent."
+            }
+          }
+        },
+        {
+          "id": "language",
+          "title": "Unlock All 35 Languages",
+          "summary": "Enables all 35 Sony menu languages on region-locked camera bodies.",
+          "details": "Enables all 35 language flags (0x010d008f..b1) in Sony backup storage via per-property PMCA Senser access.",
+          "persistence": "permanent_flash",
+          "requires_ack": true,
+          "translations": {
+            "fr": {
+              "summary": "Active les 35 langues du menu Sony sur les boîtiers bridés par région.",
+              "details": "Active les 35 indicateurs de langue (0x010d008f..b1) dans la mémoire de sauvegarde Sony par l'accès PMCA Senser propriété par propriété."
+            }
+          }
+        },
+        {
+          "id": "palNtscSelector",
+          "title": "PAL / NTSC Selector",
+          "summary": "Exposes the PAL / NTSC video standard selector in the Sony Setup menu.",
+          "details": "Enables the PAL/NTSC selector backup property (0x01070148) via per-property PMCA Senser access.",
+          "persistence": "permanent_flash",
+          "requires_ack": true,
+          "translations": {
+            "fr": {
+              "summary": "Affiche le sélecteur de norme vidéo PAL / NTSC dans le menu Réglage de Sony.",
+              "details": "Active la propriété de sauvegarde du sélecteur PAL/NTSC (0x01070148) par l'accès PMCA Senser propriété par propriété."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
