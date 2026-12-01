@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import shlex
 import struct
+import sys
 import threading
 import time
 from typing import Any, Callable, Iterator
@@ -29,6 +30,7 @@ from . import driver_broker, usb_driver
 from .ledger import KIND_DEBUGGER, KIND_TWEAK, CameraLedger, b64, unb64
 from .smod import parse_smod, validate_mod_filename
 from .tools_bundle import (
+    configure_libusb_backend,
     ensure_pmca,
     repo_root,
     resolve_debugger_payload_root,
@@ -56,6 +58,15 @@ TARGET_MLV2_LAYOUTS: dict[str, dict[str, Any]] = {
             "set_root": (0x134F58A4, 16),
             "refresh": (0x134F5CD0, 16),
             "open_item": (0x134F6294, 12),
+        },
+    },
+    "ilce_6100": {
+        "ref_view_base": REF_VIEW_BASE,
+        "ref_testcmd_base": REF_TESTCMD_BASE,
+        "hooks": {
+            "set_root": (0x15B92C0C, 16),
+            "refresh": (0x15B93038, 16),
+            "open_item": (0x15B935FC, 12),
         },
     },
 }
@@ -252,6 +263,12 @@ class LiveCameraTransport:
 
     @contextmanager
     def debugger_session(self) -> Iterator[Any]:
+        ensure_pmca(root=self.root, data_dir=self.data_dir)
+        configure_libusb_backend()
+        os.environ.setdefault(
+            "BIONZX_DEBUGGER_LOCK_PATH",
+            str(self.data_dir / "native-usb-debugger.host.lock"),
+        )
         with cd.connect("auto") as dbg:
             yield dbg
 
@@ -261,6 +278,7 @@ class LiveCameraTransport:
 
     def run_senser(self, callback: Callable[[Any], None]) -> None:
         ensure_pmca(root=self.root, data_dir=self.data_dir)
+        configure_libusb_backend()
         from pmca.commands.usb import senserShellCommand
 
         completed: dict[str, bool] = {"ran": False}
@@ -526,6 +544,11 @@ class CameraService:
         log_tail = self._exec(
             dbg, "tail -n 20 /tmp_bt/mods/mod_loader.log 2>/dev/null"
         ).strip()
+        caution_md5 = None
+        if target_id == "ilce_6100":
+            md5_out = self._exec(dbg, "md5sum /usr/lib/CautionConfig.so 2>/dev/null").strip().split()
+            if md5_out and len(md5_out[0]) == 32:
+                caution_md5 = md5_out[0].lower()
         return {
             "debugger_info": info,
             "uptime": uptime,
@@ -537,6 +560,7 @@ class CameraService:
             "core_present": core_present,
             "staged_mods": staged_mods,
             "log_tail": log_tail,
+            "caution_md5": caution_md5,
         }
 
     def detect_camera(self, *, mlv2_status: dict[str, object] | None = None) -> dict[str, object]:
@@ -568,10 +592,16 @@ class CameraService:
             dbg_error = f"{type(exc).__name__}: {exc}"
 
         if dbg_details is not None:
-            default_model = "ILCE-6400A" if target_id == "ilce_6400a" else "ILCE-6400"
+            default_model = {
+                "ilce_6400a": "ILCE-6400A",
+                "ilce_6100": "ILCE-6100",
+            }.get(target_id, "ILCE-6400")
             model_name = msc_model or default_model
             model_code = (msc_identity or {}).get("model_code") or ""
+            caution_md5 = dbg_details.get("caution_md5")
             firmware_version = msc_fw
+            if not firmware_version and inspect_target_id == "ilce_6100" and caution_md5 == "a19110bd3d3dc7c45b4437a0cbba4839":
+                firmware_version = "1.00"
             spec = msc_spec if msc_model else find_debugger_target_by_model(model_name, firmware_version or None)
             hook_state = "unknown"
             hooks = dbg_details.get("hooks", {})
@@ -604,6 +634,7 @@ class CameraService:
                 "model_name": model_name,
                 "model_code": model_code,
                 "firmware_version": firmware_version,
+                "caution_md5": caution_md5,
                 "qualification": spec.qualification if spec else "verified",
                 "bootstrap_mode": spec.bootstrap_mode if spec else "senser_ff01",
                 "mlv2_hook_state": hook_state,
@@ -833,6 +864,14 @@ class CameraService:
                 }
             )
 
+        if tweak_changes and camera.get("connected"):
+            cam_bootstrap = str(camera.get("bootstrap_mode") or "senser_ff01")
+            if cam_bootstrap not in ("senser_ff01", "senser"):
+                blocking_errors.append(
+                    f"PMCA Senser flash tweaks are blocked on {camera.get('model_name') or 'this camera'} "
+                    f"(bootstrap_mode={cam_bootstrap!r}). Clear PMCA tweak changes to proceed."
+                )
+
         wants_runtime_ops = bool(mods_to_add or mods_to_update or mods_to_remove or enabled_mods)
         hook_state = camera.get("mlv2_hook_state")
         needs_runtime_sync = bool(
@@ -850,12 +889,29 @@ class CameraService:
             and camera.get("state") not in ("msc_blocked", "msc_unsupported")
             and (wants_runtime_ops or needs_runtime_sync)
         ):
+            cam_fw = str(camera.get("firmware_version") or "").strip()
             cam_spec = find_debugger_target_by_model(
                 str(camera.get("model_name") or ""),
-                str(camera.get("firmware_version") or "") or None,
+                cam_fw or None,
             )
             cat_target = str(catalog.get("target_id") or "ilce_6400")
-            if cam_spec is not None and cam_spec.target_id != cat_target:
+            caution_md5 = camera.get("caution_md5")
+            if (
+                cam_spec is not None
+                and cam_spec.target_id == "ilce_6100"
+                and caution_md5
+                and caution_md5 not in ("a19110bd3d3dc7c45b4437a0cbba4839", "a91f2f2871b5abf6d468cfa9661fc0f0")
+            ):
+                blocking_errors.append(
+                    f"Connected ILCE-6100 /usr/lib/CautionConfig.so MD5 ({caution_md5}) does not match "
+                    "qualified Ver.1.00 build (a19110bd...); refusing runtime mod deployment."
+                )
+            elif cam_spec is not None and cam_fw and cam_fw not in cam_spec.firmware_versions:
+                blocking_errors.append(
+                    f"Connected {cam_spec.model_name} firmware {cam_fw!r} is not in qualified "
+                    f"firmware list {cam_spec.firmware_versions}; refusing runtime mod deployment."
+                )
+            elif cam_spec is not None and cam_spec.target_id != cat_target:
                 if cam_spec.target_id in TARGET_MLV2_LAYOUTS:
                     blocking_errors.append(
                         f"Catalog target {cat_target!r} does not match connected camera {cam_spec.model_name} "
@@ -918,6 +974,7 @@ class CameraService:
             "tweak_changes": tweak_changes,
             "camera_model": camera.get("model_name"),
             "camera_state": camera.get("state"),
+            "camera_bootstrap_mode": camera.get("bootstrap_mode"),
         }
 
     def _wait_for_debugger_reconnect(
@@ -1200,11 +1257,13 @@ class CameraService:
                 # Delete ~678 KiB mlv2_guard + mlv2.req before staging .mod files into /tmp_bt.
                 self._exec(dbg, f"rm -f {GUARD_REMOTE} {REQ_REMOTE}")
 
-            # Push newly added mods (and updated mods when loader is not yet active).
+            # Push newly added mods (and updated mods when loader is not yet active or SMOD v1).
             to_push = list(plan["mods_to_add"])
             reload_queue: list[dict[str, object]] = []
             for item in plan["mods_to_update"]:
-                if guard_op == "already" and verified_mlv2["reload_capable"]:
+                fname_chk = validate_mod_filename(str(item["filename"]))
+                chk_info = parse_smod(Path(str(item["path"])).read_bytes(), filename=fname_chk)
+                if guard_op == "already" and verified_mlv2["reload_capable"] and chk_info.version == 2:
                     reload_queue.append(item)
                 else:
                     to_push.append(item)
@@ -1232,7 +1291,7 @@ class CameraService:
                 smod_info = parse_smod(mod_bytes, filename=fname)
                 part = f"/tmp_bt/mods/.{fname}.part"
                 dst = f"/tmp_bt/mods/{fname}"
-                emit("mlv2_sync", "running", f"Hot-reloading {fname} (open camera MENU if prompted)...")
+                emit("mlv2_sync", "running", f"Hot-reloading {fname} (open camera MENU now so Mod Loader v2 processes reload)...")
                 dbg.push(part, mod_bytes)
                 self._exec(dbg, f"mv -f {shlex.quote(part)} {shlex.quote(dst)}", check=True)
                 self._exec(dbg, f"rm -f {RELOAD_RESULT}", check=True)
@@ -1247,8 +1306,12 @@ class CameraService:
                     if result:
                         break
                     time.sleep(0.5)
-                if result is None or result[0] != "reload_ok":
+                if result is None or result[0] not in ("reload_ok", "reload_scan"):
                     raise RuntimeError(f"Hot-reload failed or timed out for {fname}: {result}")
+                if result[0] == "reload_scan":
+                    # Mod is currently OFF in MENU -> Mods; updated binary is staged on disk for next scan.
+                    receipt["mods_reloaded"].append({"filename": fname, "base": "staged_off"})
+                    continue
                 base = result[1]
                 if base == 0:
                     raise RuntimeError(f"Hot-reload returned invalid base 0x0 for {fname}")
@@ -1327,6 +1390,12 @@ class CameraService:
 
         tweak_changes = list(plan.get("tweak_changes") or [])
         needs_bootstrap = bool(plan.get("needs_debugger_bootstrap"))
+        if tweak_changes:
+            cam_bootstrap = str(plan.get("camera_bootstrap_mode") or "senser_ff01")
+            if cam_bootstrap not in ("senser_ff01", "senser"):
+                raise RuntimeError(
+                    f"Refusing Senser PMCA tweaks on camera with bootstrap_mode={cam_bootstrap!r}."
+                )
         desired_map = {str(t["id"]): bool(t["enabled"]) for t in tweak_changes}
         tweak_result: dict[str, object] = {}
         msc_identity: dict[str, str] | None = None

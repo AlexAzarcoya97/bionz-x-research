@@ -105,13 +105,29 @@ class WebViewRuntimeTests(unittest.TestCase):
         self.assertTrue(status["bundled"])
         self.assertEqual(status["version"], "131.0.2903.112")
 
+    def test_prepare_webview_uses_native_backend_off_windows(self) -> None:
+        for plat in ("darwin", "linux"):
+            with mock.patch.object(webview_runtime.sys, "platform", plat):
+                prepared = webview_runtime.prepare_webview(mock.Mock(), self.tmp / "data", base=self.tmp / "none")
+            self.assertNotIn("gui", prepared["start_kwargs"], plat)
+
+    def test_desktop_runtime_available_off_windows(self) -> None:
+        with mock.patch.object(webview_runtime.sys, "platform", "darwin"):
+            self.assertTrue(webview_runtime.desktop_runtime_available(self.tmp / "none"))
+        with mock.patch.object(webview_runtime.sys, "platform", "linux"):
+            with mock.patch.dict(webview_runtime.os.environ, {}, clear=True):
+                self.assertFalse(webview_runtime.desktop_runtime_available(self.tmp / "none"))
+            with mock.patch.dict(webview_runtime.os.environ, {"DISPLAY": ":0"}, clear=True):
+                self.assertTrue(webview_runtime.desktop_runtime_available(self.tmp / "none"))
+
     def test_prepare_webview_points_pywebview_at_bundle(self) -> None:
         fake_webview = mock.Mock()
         fake_webview.settings = {"WEBVIEW2_RUNTIME_PATH": None}
         calls: list[list[str]] = []
-        prepared = webview_runtime.prepare_webview(
-            fake_webview, self.tmp / "data", base=self.tmp, runner=lambda cmd: calls.append(cmd) or 0
-        )
+        with mock.patch.object(webview_runtime.sys, "platform", "win32"):
+            prepared = webview_runtime.prepare_webview(
+                fake_webview, self.tmp / "data", base=self.tmp, runner=lambda cmd: calls.append(cmd) or 0
+            )
         self.assertEqual(fake_webview.settings["WEBVIEW2_RUNTIME_PATH"], str(self.runtime.resolve()))
         kwargs = prepared["start_kwargs"]
         self.assertEqual(kwargs["gui"], "edgechromium")
