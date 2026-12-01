@@ -80,6 +80,7 @@ If you have the camera:
 About 90 % of the work runs offline: a QEMU machine family that boots captured firmware to the real
 Sony menu ([`emulators/qemu-a6400/`](emulators/qemu-a6400/README.md)) and a fast Unicorn engine
 that checks mods and OS contracts in CI ([`src/a6400/`](src/a6400/README.md)). Start with
+the **[Interactive Contributor Portal](https://ivica00.github.io/bionz-x-research/)** or
 [docs/DEVELOPERS.md](docs/DEVELOPERS.md); USB video work is in [UVC / PTP](docs/CONTRIBUTING_UVC_PTP.md).
 
 ```bash
@@ -89,7 +90,7 @@ python -m unittest discover -s tests -q
 
 The last recorded full offline suite had 4616 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=d670c0536394)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=8dda3a91b037)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 
