@@ -35543,6 +35543,12 @@
     "4036-avcam-s1b-vdf-abt-nl-band.md": [
       "qemu-a6400"
     ],
+    "4043-avcam-s2d-imlencstat-nl-band.md": [
+      "qemu-a6400"
+    ],
+    "4044-avcam-s2d-imldecstat-nl-band.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
