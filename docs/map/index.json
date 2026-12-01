@@ -34,7 +34,7 @@
     "imaging-pipeline": {
       "title": "Imaging pipeline: color, RAW, RCRAW and recording paths",
       "doc": "docs/map/imaging-pipeline.md",
-      "reviewed": "2026-11-28",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "l2-kernel-boot": {
@@ -46,13 +46,13 @@
     "l3-userspace": {
       "title": "L3 user space: original im.elf under InterpreterProbe",
       "doc": "docs/map/l3-userspace.md",
-      "reviewed": "2026-11-26",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "menu-touch-ui": {
       "title": "Menu model and touch UI",
       "doc": "docs/map/menu-touch-ui.md",
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "mods": {
@@ -112,7 +112,7 @@
     "wifi-and-remote": {
       "title": "Wi-Fi and remote control",
       "doc": "docs/map/wifi-and-remote.md",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     }
   },
@@ -1465,7 +1465,8 @@
         "C5017",
         "C5018",
         "C5019",
-        "C5020"
+        "C5020",
+        "C0813"
       ],
       "inactive_claims": []
     },
@@ -1559,7 +1560,7 @@
         "C8103",
         "C8104",
         "C8105",
-        "C8106",
+        "C0814",
         "C8107"
       ],
       "inactive_claims": []
@@ -1588,7 +1589,9 @@
         "C429",
         "C430",
         "C491",
-        "C492"
+        "C492",
+        "C0813-2",
+        "C8106"
       ],
       "inactive_claims": []
     },
@@ -1616,6 +1619,44 @@
         "C5007",
         "C5010",
         "C5012"
+      ],
+      "inactive_claims": []
+    },
+    "img.vph-lcd-cal": {
+      "area": "imaging-pipeline",
+      "name": "VPH 11-bit LCD calibration (3x3 CCM and 3x33 1D LUT)",
+      "kind": "device",
+      "address": null,
+      "aliases": [
+        "VPH CCM",
+        "VPH 1D LUT",
+        "PanelOut",
+        "zvp_color_cal"
+      ],
+      "anchor": "imaging-pipeline.md#img-vph-lcd-cal",
+      "active_claims": [
+        "C0812"
+      ],
+      "inactive_claims": []
+    },
+    "img.avcam-liro-craw-vtables": {
+      "area": "imaging-pipeline",
+      "name": "av-cam.bin LIRO / DFE / CamCore vtable slots and strings",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "SplitEEController",
+        "EEController",
+        "SplitCapController",
+        "CamRdc",
+        "CamAif",
+        "RdcW1",
+        "Sequence_Movie.cpp",
+        "hsMovieRec"
+      ],
+      "anchor": "imaging-pipeline.md#img-avcam-liro-craw-vtables",
+      "active_claims": [
+        "C0812-2"
       ],
       "inactive_claims": []
     },
@@ -2028,6 +2069,39 @@
       ],
       "inactive_claims": []
     },
+    "l3.avsystemsound-f0": {
+      "area": "l3-userspace",
+      "name": "avsystemsound 32-byte F0 system sound assets",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "avsystemsound",
+        "F0 audio",
+        "Dslr_Emnt_10FPS_Kasha.bin"
+      ],
+      "anchor": "l3-userspace.md#l3-avsystemsound-f0",
+      "active_claims": [
+        "C0812"
+      ],
+      "inactive_claims": []
+    },
+    "l3.elf-abi-softfloat": {
+      "area": "l3-userspace",
+      "name": "im.elf ARM EABI5 soft-float ABI and glibc baseline",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "EABI5 soft-float",
+        "GLIBC_2.4",
+        "GLIBC_2.11.2",
+        "im.elf ABI"
+      ],
+      "anchor": "l3-userspace.md#l3-elf-abi-softfloat",
+      "active_claims": [
+        "C0812-2"
+      ],
+      "inactive_claims": []
+    },
     "ui.widget-system": {
       "area": "menu-touch-ui",
       "name": "WidgetSystem, menu model and selection",
@@ -2093,6 +2167,25 @@
         "C08",
         "C10",
         "C15"
+      ],
+      "inactive_claims": []
+    },
+    "ui.libobj-osd-overlay": {
+      "area": "menu-touch-ui",
+      "name": "libObj.so GEN_CacheInsImg / GraphicsImage / WidgetBase OSD contract",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "GEN_CacheInsImg",
+        "GraphicsImage::sys_getInternalObject",
+        "WidgetBase::onAnimate",
+        "PAS_MenuListTab",
+        "PAS_MenuListPopup",
+        "viewUnified2.so"
+      ],
+      "anchor": "menu-touch-ui.md#ui-libobj-osd-overlay",
+      "active_claims": [
+        "C16"
       ],
       "inactive_claims": []
     },
@@ -2529,6 +2622,21 @@
       "anchor": "platform-multidevice.md#platform-ilce7rm3a-qemu",
       "active_claims": [
         "C17"
+      ],
+      "inactive_claims": []
+    },
+    "platform.zve10-plugin-matrix": {
+      "area": "platform-multidevice",
+      "name": "ZVE10-Plugin CXD90045 cross-body parity matrix",
+      "kind": "source",
+      "address": null,
+      "aliases": [
+        "ZVE10-Plugin",
+        "CXD90045 cross-body parity"
+      ],
+      "anchor": "platform-multidevice.md#platform-zve10-plugin-matrix",
+      "active_claims": [
+        "C21"
       ],
       "inactive_claims": []
     },
@@ -4950,6 +5058,27 @@
       "anchor": "wifi-and-remote.md#proc-camera-shell",
       "active_claims": [
         "C09"
+      ],
+      "inactive_claims": []
+    },
+    "wifi.netservice-5ghz-gate": {
+      "area": "wifi-and-remote",
+      "name": "libNetService.so isValidWifi5GHz and CautionConfig 5 GHz gate",
+      "kind": "function",
+      "address": null,
+      "aliases": [
+        "isValidWifi5GHz",
+        "libNetService.so",
+        "CautionConfig.so",
+        "0x013E0061",
+        "0x013E003A",
+        "0x00A5000B",
+        "0x00A5000C",
+        "0x01071C54"
+      ],
+      "anchor": "wifi-and-remote.md#wifi-netservice-5ghz-gate",
+      "active_claims": [
+        "C11"
       ],
       "inactive_claims": []
     }
@@ -7536,6 +7665,12 @@
         "area": "native-debugger",
         "kind": "hazard",
         "id": "H02",
+        "file": "0222-physical-sd-volume-device-association.md"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "hazard",
+        "id": "H03",
         "file": "0222-physical-sd-volume-device-association.md"
       }
     ],
@@ -14452,6 +14587,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0753": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8106",
+        "file": "0753-a6400-open-gate-rec-format-id-contract-and-a12.md",
+        "status": "verified-offline"
+      }
+    ],
     "E0754": [
       {
         "area": "hardware-live",
@@ -15259,6 +15403,13 @@
         "id": "C495",
         "file": "0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C0813-2",
+        "file": "0803-a6400-frame-size-gates-capability-gate-sgc0-timing.md",
+        "status": "verified-offline"
       }
     ],
     "E0804": [
@@ -15420,6 +15571,94 @@
         "kind": "hazard",
         "id": "H02",
         "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md"
+      }
+    ],
+    "E0812": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C0812",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C0812-2",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "frontier",
+        "id": "F04",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C0812",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C0812-2",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "menu-touch-ui",
+        "kind": "claim",
+        "id": "C16",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C21",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "hazard",
+        "id": "H03",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md"
+      },
+      {
+        "area": "wifi-and-remote",
+        "kind": "claim",
+        "id": "C11",
+        "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0813": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C0813",
+        "file": "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C0813-2",
+        "file": "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0814": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8106",
+        "file": "0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -25343,7 +25582,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C8106",
+        "id": "C0814",
         "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
         "status": "verified-offline"
       },
@@ -25380,7 +25619,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C8106",
+        "id": "C0814",
         "file": "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md",
         "status": "verified-offline"
       },
@@ -27895,7 +28134,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C8106",
+        "id": "C0814",
         "file": "8105-dfeout-o1a-dfetop-isr-and-status.md",
         "status": "verified-offline"
       }
@@ -27904,7 +28143,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C8106",
+        "id": "C0814",
         "file": "8106-dfeout-o1a-mailbox-protocol.md",
         "status": "verified-offline"
       }
@@ -33317,6 +33556,19 @@
     "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md": [
       "mods",
       "platform-multidevice"
+    ],
+    "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md": [
+      "imaging-pipeline",
+      "l3-userspace",
+      "menu-touch-ui",
+      "platform-multidevice",
+      "wifi-and-remote"
+    ],
+    "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md": [
+      "imaging-pipeline"
+    ],
+    "0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md": [
+      "imaging-pipeline"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
