@@ -10,20 +10,26 @@
     {
       "id": "rdcw0-arm-sequence",
       "description": "RdcW0 base, stride, size, trigger and start bits in stock order for both writers",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104"
+      ]
     },
     {
       "id": "rdcw0-wp-advance-condition",
       "description": "Static preconditions for the RdcW0 write pointer to leave the buffer base (busy-but-idle diagnosis)",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104"
+      ]
     },
     {
       "id": "rdcw0-writer-select",
       "description": "What selects the standalone (0xFC0E1100) versus DFE AIF (0xFC0A9200) RdcW0 writer",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104"
+      ]
     }
   ],
   "pages": [
@@ -539,8 +545,10 @@
       "referencing_functions": [
         "0x63786568"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8104"
+      ]
     },
     {
       "va": "0x63ef42b0",
@@ -548,8 +556,10 @@
       "referencing_functions": [
         "0x63786588"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8104"
+      ]
     },
     {
       "va": "0x63ef4c82",
