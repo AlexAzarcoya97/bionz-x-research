@@ -895,6 +895,7 @@ records = [
   "E6028",
   "E6029",
   "E0804",
+  "E0815",
   "E0802",
   "E4020",
   "E4021",
@@ -6239,6 +6240,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Non-overlapping 4-State OSAL UIPC LinkedHarnessV4 execution (separating k_uipc_init vpool registry 0x00300000 from k_osal_init 0x00380000 with multi-word _find_first_zero_bit_le and dynamic osal_reg_msg_queue_cb / osal_reg_sync_msg_queue_cb / osal_sig_sem / osal_rcv_msg_tmo registration across States 0, 1, 2A, 2B) plus unfiltered __aeabi_memcpy source-read tracking and paired-u16 templates upgrades 116 cold-verified PR-#853-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-4.jsonl (decompiled: 17,683 -> 17,567, spec_ready: 34,887 -> 35,003, stub_hits == [])."
 evidence = ["E6015", "E6014", "E6013", "E7034"]
+
+[[claim]]
+id = "C939"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "The opt-in cxd90045-imola gop-fidelity=on layer (needs codec-limits=on) writes the model stream with the structure of the av-cam AVC start message: I/P/B types with M, N and Nd (IDR every Nd), POC type 0 with 2 refs / 1 reorder / DPB 4, SliceNum slices, flat-12 scaling lists with the 8x8 transform, the tuning block's deblocking offsets (-6) and the message's VUI/HRD; av-cam's muxer then writes ctts. A 4K 29.97p start matches a real ILCE-6400 XAVC S 4K clip field for field (type string, POC, 8 slices, matrices, HRD 99,999,744 / 104,000,000). The stock HD 59.94p message asks for N 30, Nd 60, 4 slices, level 4.2, PictureQualityMode 3 and tuning table 0; a recording with the layer closes with 60 pictures (40 B) and 0 decode errors. CABAC, PPS 1-3 and rate-control QP are not modelled."
+evidence = ["E0815"]
 
 [[claim]]
 id = "C932"
