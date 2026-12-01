@@ -1048,6 +1048,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get cameraLinkWifiOff =>
+      'The phone\'s Wi-Fi is off. Turn it on to join the camera: the app connects by itself as soon as Wi-Fi is back.';
+
+  @override
+  String get cameraLinkTurnOnWifi => 'Turn on Wi-Fi';
+
+  @override
   String cameraLinkNotFound(String ssid) {
     return '$ssid was not found. Is the camera on, with WiFiSync switched on in MENU → Mods?';
   }

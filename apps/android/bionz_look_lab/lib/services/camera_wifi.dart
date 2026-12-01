@@ -9,6 +9,10 @@ abstract interface class CameraWifiJoining {
   /// Starts the request (and the sync, if it is off). The outcome arrives
   /// in the sync snapshot, as [CameraLinkState].
   Future<void> joinCameraWifi();
+
+  /// "Turn on Wi-Fi": Android's Wi-Fi panel over the app (apps cannot turn
+  /// Wi-Fi on themselves since Android 10), for [CameraLinkState.wifiOff].
+  Future<void> openWifiPanel();
 }
 
 /// Where the request stands. Android does not say why a request failed;
@@ -25,6 +29,10 @@ enum CameraLinkState {
   /// The camera went away (asleep, WiFiSync OFF, out of range); the app asks
   /// again by itself, without Android's window.
   searching,
+
+  /// The phone's own Wi-Fi is off. Android turns every request down then,
+  /// so the app asks nothing, and asks again by itself once it is back.
+  wifiOff,
 
   /// The camera's network was not in the last scan.
   notFound,

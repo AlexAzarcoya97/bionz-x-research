@@ -356,6 +356,8 @@
   "@cameraLinkConnected": {"placeholders": {"ssid": {"type": "String"}}},
   "cameraLinkSearching": "Looking for your camera… The phone rejoins {ssid} by itself when the camera is back.",
   "@cameraLinkSearching": {"placeholders": {"ssid": {"type": "String"}}},
+  "cameraLinkWifiOff": "The phone's Wi-Fi is off. Turn it on to join the camera: the app connects by itself as soon as Wi-Fi is back.",
+  "cameraLinkTurnOnWifi": "Turn on Wi-Fi",
   "cameraLinkNotFound": "{ssid} was not found. Is the camera on, with WiFiSync switched on in MENU → Mods?",
   "@cameraLinkNotFound": {"placeholders": {"ssid": {"type": "String"}}},
   "cameraLinkNotJoined": "The phone did not join {ssid}: Android's window was closed, or the password does not match wifisync.cfg. Check the password, then tap Connect again.",

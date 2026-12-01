@@ -1061,6 +1061,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get cameraLinkWifiOff =>
+      'Le Wi-Fi du téléphone est coupé. Activez-le pour rejoindre l\'appareil : l\'app s\'y connecte toute seule dès que le Wi-Fi revient.';
+
+  @override
+  String get cameraLinkTurnOnWifi => 'Activer le Wi-Fi';
+
+  @override
   String cameraLinkNotFound(String ssid) {
     return '$ssid est introuvable. L\'appareil est-il allumé, avec WiFiSync activé dans MENU → Mods ?';
   }

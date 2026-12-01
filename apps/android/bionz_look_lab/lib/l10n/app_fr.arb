@@ -289,6 +289,8 @@
   "cameraLinkJoining": "Demande de {ssid} à Android. La première fois, Android vous demande de confirmer dans sa propre fenêtre.",
   "cameraLinkConnected": "Connecté à {ssid}, pour les photos seulement. Internet reste sur les données mobiles.",
   "cameraLinkSearching": "Recherche de votre appareil… Le téléphone rejoint {ssid} tout seul dès que l'appareil revient.",
+  "cameraLinkWifiOff": "Le Wi-Fi du téléphone est coupé. Activez-le pour rejoindre l'appareil\u00a0: l'app s'y connecte toute seule dès que le Wi-Fi revient.",
+  "cameraLinkTurnOnWifi": "Activer le Wi-Fi",
   "cameraLinkNotFound": "{ssid} est introuvable. L'appareil est-il allumé, avec WiFiSync activé dans MENU → Mods\u00a0?",
   "cameraLinkNotJoined": "Le téléphone n'a pas rejoint {ssid}\u00a0: la fenêtre d'Android a été fermée, ou le mot de passe ne correspond pas à wifisync.cfg. Vérifiez le mot de passe, puis touchez Se connecter.",
   "cameraLinkRefused": "Android a redemandé et la demande a été refusée, ou le mot de passe est faux. Touchez Se connecter, puis choisissez {ssid} dans la fenêtre d'Android.",

@@ -593,6 +593,7 @@ class _SettingsTabState extends State<SettingsTab> {
               pendingFiles: widget.snapshot.queueLen,
               ssid: _cfg.ssid,
               onJoin: () => _joinCameraWifi(joiner),
+              onTurnOnWifi: joiner.openWifiPanel,
             ),
             const SizedBox(height: Space.xs),
           ],

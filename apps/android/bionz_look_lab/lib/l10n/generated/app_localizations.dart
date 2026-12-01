@@ -1772,6 +1772,18 @@ abstract class AppLocalizations {
   /// **'Looking for your camera… The phone rejoins {ssid} by itself when the camera is back.'**
   String cameraLinkSearching(String ssid);
 
+  /// No description provided for @cameraLinkWifiOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone\'s Wi-Fi is off. Turn it on to join the camera: the app connects by itself as soon as Wi-Fi is back.'**
+  String get cameraLinkWifiOff;
+
+  /// No description provided for @cameraLinkTurnOnWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Wi-Fi'**
+  String get cameraLinkTurnOnWifi;
+
   /// No description provided for @cameraLinkNotFound.
   ///
   /// In en, this message translates to:

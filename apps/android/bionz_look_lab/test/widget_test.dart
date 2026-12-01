@@ -288,6 +288,18 @@ class _AsleepBridge extends _FakeSyncBridge {
       );
 }
 
+/// The phone's own Wi-Fi is off: the camera link waits for it.
+class _WifiOffBridge extends _FakeSyncBridge {
+  @override
+  Future<SyncSnapshot> getSnapshot() async => const SyncSnapshot(
+        serviceRunning: true,
+        connectionState: 'Waiting (10000 ms)',
+        lastError: 'Camera network not bound',
+        cameraLink: 'wifiOff',
+        queueLen: 12,
+      );
+}
+
 /// The camera answered, then saving the photo failed: phone full.
 class _StorageFullBridge extends _FakeSyncBridge {
   @override
@@ -345,9 +357,13 @@ class _TestingJoinBridge extends _TestingBridge implements CameraWifiJoining {
   _TestingJoinBridge(super.answer);
 
   int joins = 0;
+  int wifiPanels = 0;
 
   @override
   Future<void> joinCameraWifi() async => joins++;
+
+  @override
+  Future<void> openWifiPanel() async => wifiPanels++;
 }
 
 Future<void> _openConnectionTest(WidgetTester tester, SyncBridge bridge) async {
@@ -779,6 +795,26 @@ void main() {
     await tester.tap(find.text('ILCE-6400'));
     await tester.pumpAndSettle();
     expect(find.text(hint), findsOneWidget);
+    expect(find.text('Check that the camera is on and WiFiSync is running.'),
+        findsNothing);
+  });
+
+  testWidgets("With the phone's Wi-Fi off, Home and the camera page say so",
+      (WidgetTester tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    const wifiOff = "The phone's Wi-Fi is off. Turn it on to join the camera: "
+        'the app connects by itself as soon as Wi-Fi is back.';
+    await tester.pumpWidget(BionzLookLabApp(bridge: _WifiOffBridge()));
+    await tester.pumpAndSettle();
+    expect(find.text(wifiOff), findsOneWidget);
+    // Not a sleeping camera, even with photos still to come.
+    expect(find.textContaining('Camera asleep?'), findsNothing);
+
+    await tester.tap(find.text('ILCE-6400'));
+    await tester.pumpAndSettle();
+    expect(find.text(wifiOff), findsOneWidget);
     expect(find.text('Check that the camera is on and WiFiSync is running.'),
         findsNothing);
   });
