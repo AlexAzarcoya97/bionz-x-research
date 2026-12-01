@@ -638,6 +638,7 @@
         "C8512",
         "C8515",
         "C8511",
+        "C8526",
         "C8517",
         "C8519",
         "C8520",
@@ -27950,6 +27951,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8526": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8526",
+        "file": "8526-libobj-o2a-model-factories.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -35857,6 +35867,9 @@
       "l3-userspace"
     ],
     "8522-libobj-o2c-still-effect.md": [
+      "l3-userspace"
+    ],
+    "8526-libobj-o2a-model-factories.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
