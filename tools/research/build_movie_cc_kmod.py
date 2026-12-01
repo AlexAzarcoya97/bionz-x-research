@@ -1,7 +1,7 @@
 """Build the kernel-space movie CC hook module (BM-3.5, E9281).
 
 The module is assembled from ``tools/native_camera/movie_cc_hook.S`` (the
-trampoline and the 12-byte dispatcher patch template) and
+trampoline and the dispatcher redirect template) and
 ``tools/native_camera/movie_cc_kmod.c`` (fail-closed install/restore), then
 linked with the redirected ``usbg_video.ko`` carrier exactly as the E0403/
 E0407 helper modules: the carrier contributes its vermagic and its 316-byte
@@ -56,7 +56,11 @@ ARM = ['-marm']
 
 DISPATCH_VA = 0x63D8FEC6
 CALLEE_VA = 0x63AD4418
-RESUME_VA = DISPATCH_VA + 12
+# The redirect replaces the stock `bl 0x63ad4418` at dispatch + 6 and the two
+# `mov r0,r5; mov r1,r4` halfwords at dispatch + 10 with the PC-relative literal
+# load and its word; the trampoline resumes at the stock `bl 0x63ad2178`.
+PATCH_VA = DISPATCH_VA + 6
+RESUME_VA = DISPATCH_VA + 14
 
 
 def digest(path: Path) -> str:
@@ -134,6 +138,7 @@ def main() -> int:
         'identity': str(args.identity), 'identity_sha256': digest(args.identity),
         'name': args.name,
         'dispatch_va': f'0x{DISPATCH_VA:08x}',
+        'patch_va': f'0x{PATCH_VA:08x}',
         'callee_va': f'0x{CALLEE_VA:08x}',
         'resume_thumb': f'0x{RESUME_VA | 1:08x}',
         'diag_expect_word': args.diag_expect_word,

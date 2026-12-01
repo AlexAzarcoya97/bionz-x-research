@@ -219,26 +219,30 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-11-30",
+    as_of="2026-12-01",
     latest=EvidenceRef(
-        evidence_id="E9284",
-        path="docs/evidence/9284-qm1-packaged-runner-and-qm3-pp8-pp9.md",
-        date="2026-11-30",
-        title="QM-1 headless packaged runner and QM-3 PP8/PP9 bridged-LUT capture flow",
+        evidence_id="E9285",
+        path="docs/evidence/9285-m3-continuation-gate-0x63ad2178.md",
+        date="2026-12-01",
+        title="M3 continuation gate: the 0x63ad2178 fault is the dispatcher's saved link word, fixed by redirecting only the inner BL",
         demonstrated=(
-            "The headless packaged runner boots the ILCE-6400 2.00 inputs observer-free, refuses every writable "
-            "destination inside the packaged data directory (receipt, savevm copy, loadvm overlay and the SD image), "
-            "validates a supplied SD image as a regular file before hashing, and fingerprints the data tree with a "
-            "recursive SHA-256 before/after. The uptime-triggered PP8/PP9 capture matrix is 7 runs = 2 pass / 3 clean "
-            "no-dispatch / 2 UTIMER (2/7 successful dispatches); both passes wrote the mod's 584,455-byte core "
-            "(6000x4000, decoded from the exported card) against a 620,589-byte stock core."
+            "Paired stock/hooked TCG register captures at the same early dispatch show the stock continuation contract "
+            "(0x63d8fed2 and 0x63ad2178 receive the dispatcher entry r0 at sp = entry-16, lr 0x63d8fed9) and the old "
+            "build's arrival at the popped frame with r0 = the tail call's return 0. The old 12-byte patch had replaced "
+            "the stock push and entered through a patched BLX, so the trampoline saved 0x63d8fed1 as the frame's link "
+            "and the tail pop restored it. The fix keeps the stock prologue, writes only 8 bytes at 0x63d8fecc "
+            "(ldr.w pc,[pc,#0] plus the trampoline literal at 0x63d8fed0) and resumes at 0x63d8fed4; observer-free "
+            "runs log five hooked dispatches with the module Live and no fault, a probe boot records 57 trampoline "
+            "entries with zero hits at the two clobbered PCs, the refusal control stays rc=22, and TestKernelRoute "
+            "is 36/36."
         ),
         boundary=(
-            "QEMU-only, no camera/USB/physical SD. The PP8/PP9 cubes are host artifacts the FilmPost mod does not "
-            "consume, so no in-guest picture-profile switch is claimed. The UTIMER2/3 faults cannot be attributed "
-            "because environment, mod and shutter band were held constant; QM-2 was not attempted."
+            "QEMU-only, no camera/USB/physical SD. The look tables are still not applied (BM-3.2/3.3), the observed "
+            "cc_out at ~3.4 s is the early-boot word 0xffff0000, and a task preempted between the stock BL return and "
+            "0x63d8fed0 would resume on the literal (stop_machine does not retire saved PCs): not observed, not "
+            "claimed safe. SMP and rmmod are untested."
         ),
-        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin, observer-free)",
+        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin, kernel module + TCG observer + observer-free runs)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(

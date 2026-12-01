@@ -810,9 +810,11 @@
         "C5004",
         "C995",
         "C7939",
-        "C7940"
+        "C7941"
       ],
-      "inactive_claims": []
+      "inactive_claims": [
+        "C7940"
+      ]
     },
     "mod.arrivederci": {
       "area": "imaging-pipeline",
@@ -25877,6 +25879,15 @@
         "kind": "claim",
         "id": "C7940",
         "file": "9281-bm35-kernel-module-cc-hook-route.md",
+        "status": "retracted"
+      }
+    ],
+    "E9285": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C7941",
+        "file": "9285-m3-continuation-gate-0x63ad2178.md",
         "status": "verified-offline"
       }
     ],
@@ -31333,6 +31344,9 @@
     ],
     "9284-qm1-packaged-runner-and-qm3-pp8-pp9.md": [
       "qemu-a6400"
+    ],
+    "9285-m3-continuation-gate-0x63ad2178.md": [
+      "imaging-pipeline"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
