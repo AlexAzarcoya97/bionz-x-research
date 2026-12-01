@@ -907,6 +907,12 @@ void main() {
           .problem,
       ConnectionProblem.wifiSyncOff,
     );
+    // ConnectionCheck.Reason.PHONE_WIFI_OFF's wire name.
+    expect(
+      ConnectionTestResult.fromMap({'ok': false, 'reason': 'phoneWifiOff'})
+          .problem,
+      ConnectionProblem.phoneWifiOff,
+    );
     expect(
       ConnectionTestResult.fromMap({'ok': false, 'reason': 'later'}).problem,
       ConnectionProblem.unknown,
@@ -1155,6 +1161,50 @@ void main() {
     await tester.pumpAndSettle();
     expect(bridge.joins, 1);
     expect(bridge.wifiSettingsOpened, 0);
+  });
+
+  testWidgets("With the phone's Wi-Fi off, the test blames neither the name "
+      'nor the password', (WidgetTester tester) async {
+    final bridge = _TestingJoinBridge(
+      () async =>
+          const ConnectionTestResult.failure(ConnectionProblem.phoneWifiOff),
+    );
+    await _openConnectionTest(tester, bridge);
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    const answer = "The phone's Wi-Fi is off, so it cannot reach the camera. "
+        'Turn it on, then test again.';
+    expect(find.text(answer), findsOneWidget);
+    expect(find.textContaining('Check the network name'), findsNothing);
+    final link = find.descendant(
+      of: find.ancestor(of: find.text(answer), matching: find.byType(Column))
+          .first,
+      matching: find.text('Turn on Wi-Fi'),
+    );
+    expect(link, findsOneWidget);
+    await tester.ensureVisible(link);
+    await tester.pumpAndSettle();
+    await tester.tap(link);
+    await tester.pumpAndSettle();
+    expect(bridge.wifiPanels, 1);
+    expect(bridge.joins, 0);
+    expect(bridge.wifiSettingsOpened, 0);
+  });
+
+  testWidgets("Phone's Wi-Fi off, without the panel: Android's Wi-Fi settings",
+      (WidgetTester tester) async {
+    final bridge = _TestingBridge(
+      () async =>
+          const ConnectionTestResult.failure(ConnectionProblem.phoneWifiOff),
+    );
+    await _openConnectionTest(tester, bridge);
+    await tester.tap(find.text('Test connection'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Turn on Wi-Fi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Turn on Wi-Fi'));
+    await tester.pumpAndSettle();
+    expect(bridge.wifiSettingsOpened, 1);
   });
 
   testWidgets('Found with sync off: the answer offers to start syncing',

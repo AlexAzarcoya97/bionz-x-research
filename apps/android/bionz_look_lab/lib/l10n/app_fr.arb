@@ -154,6 +154,7 @@
   "testBusy": "L'appareil est là mais occupé à envoyer des photos. Réessayez dans un instant.",
   "testCameraError": "L'appareil a répondu par une erreur. Éteignez puis rallumez WiFiSync sur l'appareil.",
   "testNotOnCameraWifiJoin": "Votre téléphone n'est pas encore sur le Wi-Fi de l'appareil. Vérifiez le nom et le mot de passe du réseau, puis connectez-vous d'ici.",
+  "testPhoneWifiOff": "Le Wi-Fi du téléphone est coupé\u00a0: il ne peut pas joindre l'appareil. Activez-le, puis refaites le test.",
   "addressCustomNotice": "L'app utilise une autre adresse que celle de l'appareil.",
   "useDefaultAddress": "Utiliser l'adresse de l'appareil",
   "defaultAddressRestored": "Adresse de l'appareil rétablie.",

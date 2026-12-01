@@ -550,6 +550,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre téléphone n\'est pas encore sur le Wi-Fi de l\'appareil. Vérifiez le nom et le mot de passe du réseau, puis connectez-vous d\'ici.';
 
   @override
+  String get testPhoneWifiOff =>
+      'Le Wi-Fi du téléphone est coupé : il ne peut pas joindre l\'appareil. Activez-le, puis refaites le test.';
+
+  @override
   String get addressCustomNotice =>
       'L\'app utilise une autre adresse que celle de l\'appareil.';
 

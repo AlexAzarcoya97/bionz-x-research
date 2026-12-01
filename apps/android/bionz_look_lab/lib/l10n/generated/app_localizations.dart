@@ -974,6 +974,12 @@ abstract class AppLocalizations {
   /// **'Your phone is not on the camera\'s Wi-Fi yet. Check the network name and password, then connect from here.'**
   String get testNotOnCameraWifiJoin;
 
+  /// No description provided for @testPhoneWifiOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone\'s Wi-Fi is off, so it cannot reach the camera. Turn it on, then test again.'**
+  String get testPhoneWifiOff;
+
   /// No description provided for @addressCustomNotice.
   ///
   /// In en, this message translates to:

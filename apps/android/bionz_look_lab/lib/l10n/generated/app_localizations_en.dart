@@ -545,6 +545,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your phone is not on the camera\'s Wi-Fi yet. Check the network name and password, then connect from here.';
 
   @override
+  String get testPhoneWifiOff =>
+      'The phone\'s Wi-Fi is off, so it cannot reach the camera. Turn it on, then test again.';
+
+  @override
   String get addressCustomNotice =>
       'This app uses a different address from the camera\'s own.';
 

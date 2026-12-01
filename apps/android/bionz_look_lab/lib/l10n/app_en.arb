@@ -181,6 +181,7 @@
   "testBusy": "The camera is there but busy sending photos. Try again in a moment.",
   "testCameraError": "The camera answered with an error. Turn WiFiSync off and on again on the camera.",
   "testNotOnCameraWifiJoin": "Your phone is not on the camera's Wi-Fi yet. Check the network name and password, then connect from here.",
+  "testPhoneWifiOff": "The phone's Wi-Fi is off, so it cannot reach the camera. Turn it on, then test again.",
   "addressCustomNotice": "This app uses a different address from the camera's own.",
   "useDefaultAddress": "Use the camera's default address",
   "defaultAddressRestored": "Back to the camera's default address.",
