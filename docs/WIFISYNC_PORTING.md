@@ -895,7 +895,7 @@ ILCE-6400A. `high/bcm4339_H_14.txt` is the ILCE-6400 file (`ccode=XR`, `regrev=8
 word differ): it reads Backup `0x00F905ED`/`0x00F905EE` and calls ioctl `0xC0104702`. Those
 two units, and no other, were read in the updater's 30 factory presets
 (`0110_backup/SYSASTRA-DSLR/TI` and `TI_HIBIKI2`, 15 regions each): 9 and 18 in all 30, the
-group and bit the mod drives on every body. A camera's own `Backup.bin` was not read.
+pin this profile's `wl_reg_on` states. A camera's own `Backup.bin` was not read.
 
 Mod Loader v2: the `ilce_7m3` target hooks only `viewUnified2.so` (three sites) and keeps its
 shim in the zero tail of `libtestcmd.so`; WiFiSync writes 12 bytes in `libmpr.so` and two
@@ -998,6 +998,13 @@ an Fsys question:
 
 - WL_REG_ON: group 7, bit 5 on the ILCE-7C, read in its 2.00 updater's factory presets (the
   dump has no settings partition); not known on the ZV-E10, where the mod refuses ON.
+- **First session on an ILCE-7C, before the first ON:** its 7 and 5 come from Sony's factory
+  presets and its `initializePort_bcm4339` code, not from a real 7C. On that camera, read
+  units `0x00F905ED` and `0x00F905EE`, read-only (a copy of its `/setting/Backup.bin` and
+  `Backup.bak`, those two units only, read with `BK4PresetState` of
+  `src/a6400/execution/backup_service.py`), and compare them with 7 and 5. The same: ON may
+  follow. Different: do not switch ON with this package; put the camera's values in the
+  profile's `wl_reg_on`, regenerate the header and rebuild first.
 - Radio file: both profiles name `2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt` (see **Radio
   file** above); which index Sony itself picks on a given camera was not read on one.
   `wpa_cli` is absent; `ap.sh` checks the access point without it (see **AP programs**).
