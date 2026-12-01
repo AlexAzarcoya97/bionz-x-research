@@ -8,12 +8,12 @@ title = "QEMU sony-a6400 machine"
 scope = """
 The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines."""
 evidence_span = "see record index"
-reviewed = "2026-11-28"
+reviewed = "2026-12-01"
 # Reviewed from each record's short-answer / result sections.
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -478,6 +478,7 @@ records = [
   "E1998",
   "E2001",
   "E0790",
+  "E0812",
   "E2005",
   "E2006",
   "E2007",
@@ -6528,3 +6529,31 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v11 (tools/research/avcam_linked_v11_specs.py, docs/avcam-map/linked-v11-{upgrades-1,located-1}.jsonl: 3-level vtable-equipped pImpl object graphs PIMPL_L1/PIMPL_L2 + 6-MiB COW MEGA_PIMPL arena 0x24000000, non-overlapping live osal_uipc.ko vpool arenas 0x22000000/0x22100000 + current_thread_info()->task + ARM ELF TLS DTV + RX/COW .text guard, +4/+8 polymorphic array & std::vector container modes, AAPCS stack-argument [sp_init + 0..0x40] seeding, 1-hop callee immediate extraction, relocated .data vtable discovery, tail-call/TBB/TBH CFG decoder, and 8-deep CMP-first greedy concolic hill-climber, stub_hits == []) cold-verifies 433 Slot-5-band (0x63c40000..0x63dd6000) Shard 9R contracts with 0 diffs: 427 DECOMPILED -> SPEC_READY (10,563 / 10,563 insns and 698 branches across 2,293 clean runs) and all 6 remaining strictly-uncited >=0x63dc7280 .rodata false-prologue rows UNMAPPED -> LOCATED, advancing S9R spec_ready 41,806 -> 42,233, unmapped 1,274 -> 1,268, and overall maturity 95.80845505% -> 95.89735502%."
 evidence = ["E7049", "E7047", "E7043", "E6019"]
+
+[[entity]]
+id = "qemu.a7rm4a-boot"
+kind = "process"
+name = "ILCE-7RM4A 1.13 packaged boot on sony-a7rm4a"
+aliases = ["sony-a7rm4a", "ilce_7rm4a", "a7R IVA", "0x637A3328", "0x637A3368", "0x637A33A8", "0x637A4070", "0x034433A4", "pcie_slot_ctrl", "There is the latest software version"]
+summary = "First boot of the packaged ILCE-7RM4A 1.13 firmware on the sony-a7rm4a machine: four per-body confirmed opt-in models (crcdc-model, pcie-linkup, dfe-ddr-ready, dfe-ddr-lp), the body's own sub-micro frames and its first firmware-drawn OSD screen."
+
+[[claim]]
+id = "C812"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "With no options the packaged ILCE-7RM4A 1.13 boot on sony-a7rm4a BUG()s at pcie_ctl.c:428 (PCIe1 link poll, 2/2) after a CRCDC timeout. Its own kernel (8d028964) polls CRCDC 0xF2A31030 bit 0 and PCIe ctrl DBI+0x20000 (0xF0160000/0xF01A0000) bit 30; its own av-cam (44e0c17b) reads Denali 0xFC01C0E8 directly (no FE-DMAC), waits for 0xFC02CF20 bit 0 clear and for 0xFC01C060 state 0x24/0x33 after 0x066/0x16E. With crcdc-model, pcie-linkup, dfe-ddr-ready and dfe-ddr-lp, 3/3 observer-free boots reach DMP_2D_Initialize at about 0.81 s of guest time with no BUG or Oops and stay up past 65.9 s; without dfe-ddr-lp pollingWait_Denali_060 0x637A33A8 times out once and DMP moves to about 2.8 s."
+evidence = ["E0812"]
+
+[[claim]]
+id = "C813"
+entities = ["qemu.a7rm4a-boot", "qemu.submicro"]
+status = "verified-offline"
+text = "The ILCE-7RM4A 1.13 sub-micro A/C/B frames are in its own packaged nflasha5 at PA 0x034433A4..0x03443524 (the only CRC-valid A/C/B cluster of 187 CRC hits; slot B TLV 0x03 hibernate), the same PA as the ILCE-6400 2.00 block by scan, not by copy; qemu_packaged_inputs --body ilce_7rm4a pins it. Replayed powered with pcie-rootport, the stock firmware draws 'There is the latest software version. Body: ILCE-7RM4A Ver. 0.00' on the OSD (3/3 identical 640x480 frames); without pcie-rootport the powered boot BUG()s at pcie.c:841 because /sys/bus/pci/slots/2/power is absent (1 boot)."
+evidence = ["E0812"]
+
+[[claim]]
+id = "C814"
+entities = ["qemu.a7rm4a-boot"]
+status = "open"
+text = "This body's mmc_drv (2db1e4a8; 1217:8520/8750/8751, Slot 0 and Slot 1 on the PCI bus) does not bind the qemu-a7c/a7 III O2 Micro endpoint (mmc_pci_sd_probe: Not found a corresponding slot), and pcie_slot_ctrl slot 2 power writes return -22; the PCIe SD slot placement this body expects is not known."
+evidence = ["E0812"]

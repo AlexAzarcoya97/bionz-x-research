@@ -4,7 +4,7 @@
 
 - **Scope:** Thirteen official updaters, nine kernels, command tables, IPC and call graphs, update-chain integrity, firmware signatures, additional bodies (ILCE-7RM4A, ILCE-7M3, ILCE-7RM3A QEMU profile) and the project checkpoint inventory.
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 28 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 29 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -94,6 +94,7 @@ Aliases: `054C:0D9D`
 Current knowledge:
 
 - **C12** `PHYSICAL` The ILCE-7RM4A GetModelInfo extcmd chain is byte-identical to the a6400A; physically, firmware 1.13 enumerates as Mass Storage 054C:0D9D and answers native GetModelInfo. ([E0645](../evidence/0645-ilce-7rm4a-getmodelinfo-extcmd-chain-identical.md), [E0646](../evidence/0646-ilce-7rm4a-physical-usb-identity-and-getmodelinfo.md))
+- **C815** `OFFLINE` The ILCE-7RM4A 1.13 packaged firmware boots in QEMU sony-a7rm4a past DMP_2D_Initialize (3/3) with four opt-in models whose register contracts were each read from this body's own kernel and av-cam, and with its own sub-micro frames draws its first stock OSD screen; no address was taken from another body. ([E0812](../evidence/0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md))
 
 ### <a id="platform-ilce7m3"></a>ILCE-7M3 (a7 III) reference body
 
@@ -123,7 +124,7 @@ Current knowledge:
 
 - **C17** `OFFLINE` The ILCE-7RM3A 2021 firmware capture boots on the related sony-a7c QEMU machine through Linux root mount, eMMC partition enumeration, raw filesystem fallbacks and AV-CAM startup; CRC-valid power-micro frames extracted from nflasha5.bin pass the liro-kliro_66 fault and the guest logs AIF-LV live-view DMA, while full camera UI behavior remains unverified. ([ilce-7rm3a-qemu](../evidence/notes/ilce-7rm3a-qemu.md))
 
-## Record index (39 files)
+## Record index (40 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -152,6 +153,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0789](../evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md) | 2026-11-28 | ILCE-7M3 4.04: macOS package qualification, host USB identity and the 2 MiB PMBP LUN |  | decoded, which corrects E0482's recorded build date: the banner reads **2026-02-09**, not 2026-05-02. / 2.3 Correction to E0482: build date |
 | [E0809](../evidence/0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md) | 2026-11-30 | ILCE-7M3 4.04: USB Connection "Auto" enumerates as `054C:0C01`, "Mass Storage" as `054C:0C02` |  | menu and corrected it to Mass Storage; it is a repeat of run B and is kept as such. Run D is the |
 | [E0811](../evidence/0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md) | 2026-12-01 | ILCE-7M3 4.04 on the camera: a Jiritsu `SET_FILE2` libJit.so constructor runs a RAM-only worker, the four updater partitions are byte-identical, and the Mod Loader v2 reference layout holds |  |  |
+| [E0812](../evidence/0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md) | 2026-12-01 | ILCE-7RM4A 1.13 in QEMU `sony-a7rm4a`: first boot, four per-body poll contracts, `DMP_2D_Initialize`, and the body's own sub-micro frames |  |  |
 | [aes-key-blocks.tsv](../evidence/cross_model/aes-key-blocks.tsv) |  | attachment |  |  |
 | [command-delta.tsv](../evidence/cross_model/command-delta.tsv) |  | attachment |  |  |
 | [ipc-callgraph-bodies-e0663.tsv](../evidence/cross_model/ipc-callgraph-bodies-e0663.tsv) |  | attachment |  |  |
