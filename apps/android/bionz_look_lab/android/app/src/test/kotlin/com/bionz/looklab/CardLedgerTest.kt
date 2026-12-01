@@ -176,6 +176,51 @@ class CardLedgerTest {
         SyncConfig.setPaused(context, false)
     }
 
+    /**
+     * The owner's test of 01/12: "Download all files" taken by a build that
+     * looped and downloaded nothing came back hours later through the next
+     * build, which kept the app's data. A request never outlives its install.
+     */
+    @Test
+    fun theFilesAskedForByAnEarlierInstallAreDroppedOnceAndWhatCameStays() {
+        readCard(e(1), e(2), e(3))
+        ledger.request(cam, listOf("100MSDCF/DSC00001.ARW"), 10L, urgent = true)
+        ledger.request(cam, listOf("100MSDCF/DSC00002.ARW", "100MSDCF/DSC00003.ARW"), 10L, urgent = false)
+        ledger.setDownloaded(cam, ledger.rows(cam).first { it.name == "DSC00003.ARW" })
+        ledger.merge("other", listOf(e(1)), 1L) { false }
+        assertEquals(1, ledger.request("other", listOf("100MSDCF/DSC00001.ARW"), 10L))
+        SyncConfig.setPaused(context, true)
+
+        // The build before this one kept no install stamp: its requests go.
+        SyncConfig.migrateCardState(context, install = "1:1000")
+        val rows = ledger.rows(cam).associateBy { it.name }
+        assertTrue("nothing asked for", rows.values.all { it.requestedMs == 0L && !it.urgent })
+        assertEquals("on every camera's card", 0L, ledger.rows("other").single().requestedMs)
+        assertTrue("the file that came stays", rows.getValue("DSC00003.ARW").downloaded)
+        assertFalse("Pause goes with them", SyncConfig.isPaused(context))
+
+        // A restart of the same install keeps what was asked since, and Pause.
+        ledger.request(cam, listOf("100MSDCF/DSC00001.ARW", "100MSDCF/DSC00002.ARW"), 20L, urgent = false)
+        SyncConfig.setPaused(context, true)
+        SyncConfig.migrateCardState(context, install = "1:1000")
+        assertEquals(2, ledger.rows(cam).count { it.requestedMs > 0L })
+        assertTrue(SyncConfig.isPaused(context))
+
+        // Another APK over it (the same version code): dropped once.
+        SyncConfig.migrateCardState(context, install = "1:2000")
+        assertEquals(0, ledger.rows(cam).count { it.requestedMs > 0L })
+        assertFalse(SyncConfig.isPaused(context))
+        ledger.request(cam, listOf("100MSDCF/DSC00002.ARW"), 30L, urgent = false)
+        SyncConfig.migrateCardState(context, install = "1:2000")
+        assertEquals(1, ledger.rows(cam).count { it.requestedMs > 0L })
+    }
+
+    @Test
+    fun theInstallStampIsTheLastInstallTimeWithTheVersionCode() {
+        val info = context.packageManager.getPackageInfo(context.packageName, 0)
+        assertEquals("${info.longVersionCode}:${info.lastUpdateTime}", SyncConfig.installStamp(context))
+    }
+
     @Test
     fun requestsAreKeptUntilTheFileIsOnThePhone() {
         readCard(e(1), e(1, "JPG"), e(2))

@@ -59,17 +59,51 @@ data class SyncConfig(
         }
 
         /**
-         * The card state of an earlier version is not carried over: its
-         * Pause meant something else. Called once the app or the sync starts.
+         * The card state of an earlier version is not carried over. Its
+         * Pause meant something else (revision 2). And a request for full
+         * files never outlives the app that took it: at the first start of
+         * another install ([install] changed: any APK put over this one),
+         * every file still asked for is dropped once, and Pause with them;
+         * the files that came stay. Called when the app or the sync starts
+         * (both on the main thread, so one of them does it).
          */
-        fun migrateCardState(context: Context) {
+        fun migrateCardState(context: Context, install: String = installStamp(context)) {
             val prefs = preferences(context)
-            if (prefs.getInt(KEY_CARD_REVISION, 0) >= CARD_REVISION) return
-            prefs.edit().remove(KEY_PAUSED).putInt(KEY_CARD_REVISION, CARD_REVISION).apply()
+            val edit = prefs.edit()
+            var changed = false
+            if (prefs.getInt(KEY_CARD_REVISION, 0) < CARD_REVISION) {
+                edit.remove(KEY_PAUSED).putInt(KEY_CARD_REVISION, CARD_REVISION)
+                changed = true
+            }
+            if (prefs.getString(KEY_INSTALL, null) != install) {
+                val dropped = CardLedger.open(context) { it.dropAllRequests() }
+                if (dropped > 0) {
+                    android.util.Log.i("BionzSync", "New install ($install): $dropped files asked for by the earlier one dropped")
+                }
+                edit.remove(KEY_PAUSED).putString(KEY_INSTALL, install)
+                changed = true
+            }
+            // On disk before the sync reads the ledger.
+            if (changed) edit.commit()
+        }
+
+        /**
+         * What changes with every APK installed, the same build again
+         * included: when Android last installed or updated the app, with its
+         * version code (1 for every build of this app, so never enough
+         * alone). "" when Android does not say (requests are then dropped
+         * at the first start only).
+         */
+        fun installStamp(context: Context): String = try {
+            val info = context.packageManager.getPackageInfo(context.packageName, 0)
+            "${info.longVersionCode}:${info.lastUpdateTime}"
+        } catch (_: Exception) {
+            ""
         }
 
         private const val KEY_CARD_REVISION = "cardRevision"
         private const val CARD_REVISION = 2
+        private const val KEY_INSTALL = "cardInstall"
 
         /** The full-file downloads are paused (Pause): kept across restarts until Resume or Cancel. */
         fun isPaused(context: Context) = preferences(context).getBoolean(KEY_PAUSED, false)

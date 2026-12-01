@@ -309,6 +309,22 @@ class CardLedger(context: Context) :
         return n
     }
 
+    /**
+     * A new install of the app: every file still asked for, on every
+     * camera's card, is dropped (see SyncConfig.migrateCardState); the files
+     * that came stay. Returns how many were asked for.
+     */
+    @Synchronized
+    fun dropAllRequests(): Int {
+        val cv = ContentValues().apply {
+            put("requested_ms", 0)
+            put("urgent", 0)
+        }
+        val n = writableDatabase.update("card_files", cv, "requested_ms > 0 OR urgent != 0", null)
+        bump()
+        return n
+    }
+
     private fun set(cameraId: String, row: CardRow, column: String, value: Int) {
         val cv = ContentValues().apply { put(column, value) }
         writableDatabase.update("card_files", cv, ROW_WHERE, argsOf(cameraId, row))

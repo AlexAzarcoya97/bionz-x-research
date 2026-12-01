@@ -81,6 +81,22 @@ class SyncLoopServiceTest {
         cardChanged()
     }
 
+    /**
+     * The card as an earlier run left it in the phone's ledger: every file
+     * listed, [keys] asked for with "Download all files".
+     */
+    private fun askedBefore(cam: FakeCatalogCamera, keys: List<String>) {
+        CardLedger.open(context) { l ->
+            l.noteContact(cameraId, 1L)
+            val entries = cam.files.map { (k, v) -> CardEntry(k.substringBefore('/'), k.substringAfter('/'), "ARW", v.size.toLong()) }
+            l.merge(cameraId, entries, 1L) { false }
+            l.finishScan(cameraId, entries.mapTo(HashSet()) { CardLedger.rowKey(it.folder, it.name, it.sizeBytes) })
+            assertEquals(keys.size, l.request(cameraId, keys, 1L, urgent = false))
+        }
+    }
+
+    private fun askedInLedger() = CardLedger.open(context) { l -> l.rows(cameraId).count { it.requestedMs > 0L } }
+
     private fun cancel() {
         CardLedger.open(context) { it.cancelRequests(cameraId) }
         cardChanged()
@@ -161,6 +177,23 @@ class SyncLoopServiceTest {
             assertTrue(cam.idle())
             val idle = cam.requestsDuring(4_000L)
             assertTrue("a resting loop: ${idle.size} requests in 4 s: $idle", idle.size <= 16)
+        }
+    }
+
+    /**
+     * The owner's test of 01/12: "Download all files" taken by an earlier
+     * build stayed in the ledger, and the next build served it hours later.
+     * An app put over another starts with nothing asked for.
+     */
+    @Test
+    fun filesAskedForByAnEarlierInstallNeverComeAtTheNextStart() {
+        camera().use { cam ->
+            // The build before this one kept no install stamp.
+            askedBefore(cam, cam.files.keys.toList())
+            start(cam)
+            assertTrue(cam.idle())
+            assertEquals("no full file", 0, cam.count("GET /file/") + cam.count("GET /cfile/"))
+            assertEquals(0, askedInLedger())
         }
     }
 
