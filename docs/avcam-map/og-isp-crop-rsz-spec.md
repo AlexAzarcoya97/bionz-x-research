@@ -6,9 +6,11 @@
 - **Clean-room model:** [`src/a6400/avcam/og_isp_crop_rsz.py`](../../src/a6400/avcam/og_isp_crop_rsz.py)
 - **Map ledger:** [`docs/avcam-map/og-isp-crop-rsz-map.jsonl`](og-isp-crop-rsz-map.jsonl)
 
+- **Verification scope (`[OFFLINE]`):** Static disassembly, byte-level table checks, and Cortex-A5 Thumb-2 Unicorn execution against `av-cam.bin` (`90d515cf...`). No live camera hardware was accessed.
+
 ---
 
-## 1. End-to-End Pipeline Overview
+## 1. End-to-End Pipeline Overview (`[OFFLINE]`)
 
 In `av-cam.bin`, sensor-to-output geometry flows through five coupled components:
 
@@ -95,9 +97,9 @@ The `0x424`-byte shadow struct built by `0x63CD0EF0` / `0x63CD1002` is committed
 
 ---
 
-## 5. Solving 3:2 Sensor Geometry into `1920x1080` (Anamorphic 3:2)
+## 5. Solving 3:2 Sensor Geometry into `1920x1080` (Anamorphic 3:2) (`[OFFLINE]` / `[INFERENCE]`)
 
-Because `0x635C8518` and `0x6375F740` parameterize horizontal and vertical `Q14` steps **independently**, a full-gate `3:2` sensor image maps into a stock `1920x1080` (`16:9`) container in two ways:
+`[OFFLINE]` Because `0x635C8518` and `0x6375F740` parameterize horizontal and vertical `Q14` steps **independently**, a full-gate `3:2` sensor image maps into a stock `1920x1080` (`16:9`) container in two ways (`[INFERENCE]` `pre_bin_h` and `PAR 27:32` solver derived from the observed `hsiz_nr <= 2240` gate and independent `Q14` H/V step formulas):
 
 1. **Anamorphic 3:2 in `1920x1080` (`PAR = 27:32 = 0.84375`, `DAR = 3:2`):**
    - Full `3:2` FOV is retained (`6000x4000` or `1996x1332` uncropped; or `5064x3376` / `4140x2760` horizontal 3:2 crop from 16:9 readout).
