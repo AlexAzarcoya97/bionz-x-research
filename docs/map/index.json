@@ -2400,7 +2400,8 @@
         "C984",
         "C7936",
         "C7937",
-        "C7938"
+        "C7938",
+        "C7942"
       ],
       "inactive_claims": []
     },
@@ -25891,6 +25892,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9286": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C7942",
+        "file": "9286-qm4-dispatch-rate-and-q78-overflow.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -31347,6 +31357,9 @@
     ],
     "9285-m3-continuation-gate-0x63ad2178.md": [
       "imaging-pipeline"
+    ],
+    "9286-qm4-dispatch-rate-and-q78-overflow.md": [
+      "qemu-a6400"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"

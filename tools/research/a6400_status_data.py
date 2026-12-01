@@ -221,28 +221,27 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-12-01",
     latest=EvidenceRef(
-        evidence_id="E9285",
-        path="docs/evidence/9285-m3-continuation-gate-0x63ad2178.md",
+        evidence_id="E9286",
+        path="docs/evidence/9286-qm4-dispatch-rate-and-q78-overflow.md",
         date="2026-12-01",
-        title="M3 continuation gate: the 0x63ad2178 fault is the dispatcher's saved link word, fixed by redirecting only the inner BL",
+        title="QM-4 dispatch rate arms and the q78 destination budget: the WriteStill patch is live in every no-entry run, and a single q65 pass fits the 620,589-byte slot",
         demonstrated=(
-            "Paired stock/hooked TCG register captures at the same early dispatch show the stock continuation contract "
-            "(0x63d8fed2 and 0x63ad2178 receive the dispatcher entry r0 at sp = entry-16, lr 0x63d8fed9) and the old "
-            "build's arrival at the popped frame with r0 = the tail call's return 0. The old 12-byte patch had replaced "
-            "the stock push and entered through a patched BLX, so the trampoline saved 0x63d8fed1 as the frame's link "
-            "and the tail pop restored it. The fix keeps the stock prologue, writes only 8 bytes at 0x63d8fecc "
-            "(ldr.w pc,[pc,#0] plus the trampoline literal at 0x63d8fed0) and resumes at 0x63d8fed4; observer-free "
-            "runs log five hooked dispatches with the module Live and no fault, a probe boot records 57 trampoline "
-            "entries with zero hits at the two clobbered PCs, the refusal control stays rc=22, and TestKernelRoute "
-            "is 36/36."
+            "Twelve packaged capture boots split 2/6 (no extra panel input) and 4/6 (one MENU open+close before the "
+            "window), so the menu hypothesis is not supported at this N; a /proc/<pid>/mem read of the rebased "
+            "WriteStill prologue in every sample returns the patched bytes with entry = mod_on|1, including all six "
+            "arm no-entry runs, so the skip is downstream of an installed hook. The q78 overflow is the original JPEG "
+            "slot (0x9782d = 620,589 B), not the 3,637,248-byte working mmap, which is reproduced exactly from the "
+            "struct sizes; the q78 pass reaches the cap at <=448 of 500 MCU rows. A single FP_BASE_Q=65 pass writes "
+            "587,871 B in 10,331 ms with a decodable 6000x4000 export, the same size as the production ladder's "
+            "accepted rung."
         ),
         boundary=(
-            "QEMU-only, no camera/USB/physical SD. The look tables are still not applied (BM-3.2/3.3), the observed "
-            "cc_out at ~3.4 s is the early-boot word 0xffff0000, and a task preempted between the stock BL return and "
-            "0x63d8fed0 would resume on the literal (stop_machine does not retire saved PCs): not observed, not "
-            "claimed safe. SMP and rmmod are untested."
+            "QEMU-only, no camera/USB/physical SD, observer-free (no gdbstub, no TCG plugin). The single-pass q65 "
+            "build is a diagnostic configuration and the tracked default build is unchanged; the no-entry mode is "
+            "bounded, not solved (6 of 12 arm samples did not dispatch), and 4 of 20 boots carried a known "
+            "UTIMER/liro fault recorded but not chased."
         ),
-        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin, kernel module + TCG observer + observer-free runs)",
+        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin, observer-free)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(

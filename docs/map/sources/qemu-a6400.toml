@@ -805,6 +805,7 @@ records = [
   "E1974",
   "E9276",
   "E9279",
+  "E9286",
   "E9278",
   "E9277",
   "E9274",
@@ -6115,3 +6116,10 @@ entities = ["qemu.board"]
 status = "verified-offline"
 text = "BM-2.2 flush-ordering probe on the stable guest (nfc-rfdet-idle=1, QEMU 3c9bff6e...): the three av-cam.bin flush sites (0x638FFBFC, 0x639004F4, 0x638FF564) recorded zero hits in five completed runs - stock + power-off (a1/a2), loader-only + power-off (b1/b2) and loader + FilmPost auto-on + capture + power-off (c1) - with no 0x30001 traffic and no nfc fault; b2 (UTIMER2 at 18.760073) and c1 (UTIMER1 at 23.796761) faulted at the OFF instant, the known UTIMER class. The 120 s OFF windows completed, so the earlier unstable-guest caveat is removed: the flush path is not reached in any configuration tested here, which bounds BM-2.2 as an environment boundary rather than an instrumentation gap, and no ordering is claimed. Next: a backup/export trigger and an OFF-instant fault separation arm. Correction (2026-11-30): the run count is six, not five - c2 has a receipt (off_at == shutter_ts 18.335438, empty capture window, full 120 s OFF window, no fault) - b2 captured 6ad2dbab..., and observer liveness is cited twice: the cp6 control (dylib 2246eedb..., byte-identical) and the in-harness ctrl1 run (probe=push:0x0601e598, 4,825 probe_hit lines, no fault)."
 evidence = ["E9279"]
+
+[[claim]]
+id = "C7942"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "Dispatch-rate arms on the packaged guest (2026-12-01, 12 boots, marker-bearing tramplog build d977d235...): a1 (no panel input after the mandatory MENU open that loads the core and the MENU close that follows) dispatches 2/6 and a2b (one extra MENU open+close at 16.3-16.8 s guest after the card mount) 4/6, Fisher p = 0.57, so the menu-interaction hypothesis is not supported at this N; the historical aggregate over the same flow is 12/33 (36 percent). In every sample a live /proc/<pid>/mem read of the rebased WriteStill VA returns the patched prologue 00bfdff800f001<entry>0000 with entry = mod_on|1 - including all six arm no-entry runs - so no-entry is a dispatch skip downstream of an installed hook, not a missing patch. The q78 single-pass overflow is the original JPEG slot, not the working mmap: log_skip(s, ovfl, orig_size, total_mmap) and the encoder's dst_cap = orig_size make the budget 0x9782d (620,589 B), while 0x378000 (3,637,248 B) is total_mmap, reproduced exactly from the 32-bit struct and buffer sizes; the q78 pass reaches the cap at <=448 of 500 MCU rows (>=692,621 B extrapolated). A single FP_BASE_Q=65 pass fits: 620,589 -> 587,871 B (0x8f85f) in 10,331 ms with a decodable 6000x4000 export (DQT 100,352 / EOI 688,221), the same output byte count as the production ladder's accepted rung (23,999 ms) at cfg=4000. E9278's '3,780,000 B destination budget' reading is corrected."
+evidence = ["E9286"]
