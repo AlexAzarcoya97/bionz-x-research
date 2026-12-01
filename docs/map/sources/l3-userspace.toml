@@ -48,6 +48,7 @@ records = [
   "E8508",
   "E8509",
   "E8511",
+  "E8518",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -826,6 +827,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Shard O2A `model-camera-state` stays LOCATED after three upheld reads of the updater 2.00 image (E8506, E8507, E8508; aggregated in E8509): the ModelManager readiness/status module 0x0084826c..0x00848a1c is read in full (counters [this+0x14] indexed by status id, -1-terminated member lists [this+0x1c], 0x7fffffff acquire clamp and positive-only release, Event 0x11004009/0x11004018, the 0x008484c8 mode/sub-state dispatch), the View request path is read (0x00840d64 view-vs-manager compare, Event 0x11004002 and 0x11004003 with parameter ids 7/8, the ModelTree/ModelIdSoTable getInstance singletons), and the CAMERA_MODE enum is read (tbb 0x008b1aec: 0 STILL, 1 PANORAMA, 2 BIGIMAGE, 3 MOVIE, 4 GOLFSHOT, 5 PBCAP; ObjMsg 0x1000 dump consumers 0x0099d280 and 0x00df0614 print StillSizeInfo.cameraMode from struct param 0x1005). The item is not promoted because the ModelCameraToInstance 0x004d32e0 state-machine bodies and the [M_MEDIA] testmode_debugPrint bodies 0x005d2778/0x005d2a14/0x005d2c70 are still unread; the 15 export items and 5 tags are graded in E8506-E8508."
 evidence = ["E8509"]
+
+[[claim]]
+id = "C8518"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "libObj.so (60ffd2b0...) O1A `plt-rel-plt-abi` closes to SPEC_READY (E8518): E2741's DT_NEEDED provider search, re-run unchanged over its own search set, reproduces 1,911 of 1,919 import providers with 0 mismatches, and a new per-slot ledger `docs/libobj-map/plt-slot-providers.jsonl` attributes all 2,547 .rel.plt slots (i, r_offset = DT_PLTGOT 0x0136a320 + 12 + 4n, symbol, bind/type, .gnu.version, provider, provider-defines, in-closure, and a site record for the seven E2746 left open). 708 slots bind libObj.so's own definitions, 1,832 a provider in its DT_NEEDED closure, 5 a definition outside the closure (InfraRemoteUsb::InfraRemoteUsb 0x9ca9/460 B and ~InfraRemoteUsb 0x9f19/288 B in libInfraRemote.so, InfraCameraProfile::ReleaseInstance 0x672d/128 B in libInfraCameraProfile.so, kikilog_clear_notify_cb 0x0be5/36 B and kikilog_set_notify_cb 0x0bb5/48 B in libInfraKikiLogGenerator.so; all five GLOBAL FUNC STV_DEFAULT unversioned, st_shndx 10, and none of those three libraries among libObj.so's 20 direct DT_NEEDED entries (its breadth-first closure is 41 names), so they bind only from the consumer's global scope). `__gmon_start__` is weak and defined nowhere: its GLOB_DAT 0x013713a4 is read only by .init callee 0x00104910 (`ldr r3,[pc,#0xc]; ldr r2,[pc,#0x10]; add r3,pc; ldr r3,[r3,r2]; cbz r3,#0x10491e; b.w 0x101d00`), so with the loader's 0 it never enters the Thumb stub 0x00101d00. `arch_phys_to_cache` is strong and defined by no ELF with a .dynsym among the 465 under 0700_part_image/dev (the .ko files import it too); its only call site is `b.w 0x00101c7c` at 0x0030ce86 from the 10-byte thunk 0x0030ce7c (`push {r7,lr}; add r7,sp,#0; ldr r0,[r0,#0x18]; pop.w {r7,lr}`), which restores lr and so returns to the thunk's caller; it is a kernel-side symbol (vmlinux.bin 0x6011f07c). Every ledger row equals abi-tables.json on symbol, slot, defined and relocation (the five out-of-closure rows differ only in provider, where E2746 has null). The updater 2.00 loader's original _dl_fixup (0xa6f4) replayed over the library's real tables matches 2,547/2,547 slots (kinds self 708, closure 1832, global 5, weak-null 1, strong-null 1; receipt e4b22ff34fb8531382faa2ea4f916360735507b134287bfeeb3d52bd258a1e0e, one non-executable mrc p15,c13 at 0xa758 given a constructed thread pointer). New tool tools/research/elf_plt_providers.py (build/verify/replay) runs 14 checks, all passing, and `verify` rebuilds the ledger byte-for-byte (SHA-256 a09ad1fd027fbffc344227b9f9b416d650828ff5da926b32f9e1ebd429cd9cc0). Not established: whether the camera process's global scope contains the three out-of-closure provider libraries, a property of the consumer executable rather than of this ABI."
+evidence = ["E8518"]
 
 [[frontier]]
 id = "F01"
