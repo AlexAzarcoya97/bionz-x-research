@@ -653,10 +653,12 @@
         "C8514",
         "C8516",
         "C8518",
+        "C8527",
         "C8528",
         "C8529",
-        "C8527",
-        "C8530"
+        "C8530",
+        "C8532",
+        "C8533"
       ],
       "inactive_claims": [
         "R01",
@@ -28000,6 +28002,24 @@
         "status": "verified-offline"
       }
     ],
+    "E8532": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8532",
+        "file": "8532-libobj-o1b-appwidget.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8533": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8533",
+        "file": "8533-libobj-o1b-layoutwidget.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -35934,6 +35954,12 @@
       "l3-userspace"
     ],
     "8530-libobj-o2b-blog-objmovierec.md": [
+      "l3-userspace"
+    ],
+    "8532-libobj-o1b-appwidget.md": [
+      "l3-userspace"
+    ],
+    "8533-libobj-o1b-layoutwidget.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

@@ -1068,8 +1068,10 @@
       "vaddr": "0x003fe860",
       "size": 14,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase14widgetUserTestEP5Event",
@@ -1096,8 +1098,10 @@
       "vaddr": "0x003fe87a",
       "size": 14,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase29__onDumpElementPropertyCustomERN2ux4core16TDoubleEndedListINS_21PropertyListContainerENS1_13TLinkAccessorIS3_EEEE",
@@ -1124,16 +1128,20 @@
       "vaddr": "0x003fe97c",
       "size": 14,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase9pushEventEmP9ParamList",
       "vaddr": "0x003fe98c",
       "size": 132,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase9getViewIdEv",
@@ -1180,8 +1188,10 @@
       "vaddr": "0x003feb9c",
       "size": 96,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase14widgetUserTestEPK9ParamList",
@@ -1198,8 +1208,10 @@
       "vaddr": "0x003fedea",
       "size": 94,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase9setViewIdEi",
@@ -1226,8 +1238,10 @@
       "vaddr": "0x003fef92",
       "size": 38,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase13getWidgetTypeEv",
@@ -1284,8 +1298,10 @@
       "vaddr": "0x004123e0",
       "size": 24,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase12updateManageEv",
@@ -1432,24 +1448,30 @@
       "vaddr": "0x004124d2",
       "size": 42,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase20checkRGBA8888byResIDEj",
       "vaddr": "0x004124fc",
       "size": 18,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase16setDefWidgetModeEN2ux6wgtsys6Widget10WidgetModeE",
       "vaddr": "0x0041250e",
       "size": 34,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase19userPushOwnListItemEP13AppWidgetBase",
@@ -1476,56 +1498,70 @@
       "vaddr": "0x004125ac",
       "size": 94,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase14getChildWidgetERKN2ux4core2IDE",
       "vaddr": "0x0041260a",
       "size": 46,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase15onLayoutChangedEN21AbstractAppWidgetBase12LayoutStatusE",
       "vaddr": "0x00412638",
       "size": 48,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase12widgetUpdateEv",
       "vaddr": "0x00412668",
       "size": 24,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase13attachEventIdEi",
       "vaddr": "0x00412680",
       "size": 38,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase13attachEventIdEPKcii",
       "vaddr": "0x004126a6",
       "size": 50,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase15AttachInfoEventEPKcmim",
       "vaddr": "0x004127c8",
       "size": 38,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase17GetEventParameterEmm",
@@ -1542,8 +1578,10 @@
       "vaddr": "0x004128c0",
       "size": 76,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase12getDispStateEv",
@@ -1580,32 +1618,40 @@
       "vaddr": "0x004129ae",
       "size": 42,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase16registResourceIDEv",
       "vaddr": "0x00412a2a",
       "size": 68,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase12setDispStateEb",
       "vaddr": "0x00412ad2",
       "size": 48,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase21activeWidgetUpdateAllERSt3mapImP5EventSt4lessImESaISt4pairIKmS2_EEE",
       "vaddr": "0x00412d84",
       "size": 276,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase16handleDirtyEventEv",
@@ -1622,8 +1668,10 @@
       "vaddr": "0x0041309c",
       "size": 56,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBaseD2Ev",
@@ -1646,24 +1694,30 @@
       "vaddr": "0x00413684",
       "size": 60,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase16sendInitialEventEv",
       "vaddr": "0x004136c0",
       "size": 96,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase13onWidgetEventEP5Event",
       "vaddr": "0x004138a0",
       "size": 100,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8533"
+      ]
     },
     {
       "symbol": "_ZN2ux6wgtlay18AnimationClassInfoC1Ej",
