@@ -1531,7 +1531,8 @@
         "C24",
         "C495",
         "C8100",
-        "C8101"
+        "C8101",
+        "C8102"
       ],
       "inactive_claims": []
     },
@@ -25085,6 +25086,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8102",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4003",
@@ -25157,6 +25165,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8100",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8102",
         "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
         "status": "verified-offline"
       },
@@ -27616,6 +27631,22 @@
         "kind": "claim",
         "id": "C8101",
         "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8102",
+        "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8102": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8102",
+        "file": "8102-dfeout-o2b-trssgc-object-base-census.md",
         "status": "verified-offline"
       }
     ],
@@ -35525,6 +35556,9 @@
       "imaging-pipeline"
     ],
     "8101-dfeout-drive-mode-header-lookup-and-script-players.md": [
+      "imaging-pipeline"
+    ],
+    "8102-dfeout-o2b-trssgc-object-base-census.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

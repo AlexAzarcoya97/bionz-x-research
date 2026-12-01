@@ -157,6 +157,13 @@ separate from this register-accessor census and is not changed here.
      (`+0x08`) and `Img_imgSgc` (`+0x18`) header scripts add 144 registers on
      `0xFC0A1000` (`O1B` by page). The Mwrap script is at `+0x38` (sub 0). The `+0x00`
      and `+0x54` (sync) slot players are not verified yet.
+   - **`TrsSgc` ([E8102](evidence/8102-dfeout-o2b-trssgc-object-base-census.md)).**
+     `0xFC00A000` is only the id 2 *bias*: the constructor `0x63787264` stores
+     `0xFC000000`/`0xFC001000`/`0xFC00A000` and every helper adds `0xA1500`, so the
+     registers are `0xFC0A1500`, `0xFC0A2500` and `0xFC0AB500` `+0x00..+0x2C`. Start/stop
+     gate `0xFC021024` bits 8..10 and DfeTop bits `0x0A`/`0x0B`/`0x17`. The constructor is
+     `SPEC_READY`; the page is `DECOMPILED`. These registers are not yet denominators
+     (`dfeout_objbase.CLASSES` has no `TrsSgc` entry).
 2. **Status bits (`formatter-bof-semantics`, `dfetop-isr-source-map`).** Decode the
    17-code DFE top ISR `0x6377dc08` and the dumpers `0x63951742`/`0x63951bf6`. For each
    bit, record where it is read and which source it clears, and which strings name it
