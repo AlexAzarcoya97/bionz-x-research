@@ -35,14 +35,14 @@ Labels: [C] confirmed in the 2.02 binaries or by a Unicorn receipt, [I] inferenc
   draw, same offsets with `r5` for `r4`. The `PAS_BtnPopup` labels `+0x7c8`/`+0xb60` and the GEN_Icon at
   `+0x644 + 0x338` (`0x97c`) align the same way. The `CmnViewSettingNode` vtable of `CautionConfig.so`
   has the same 65 methods in the same slots as on the ILCE-6400.
-- [C] **Unicorn**: the gcc-built guard passes 24/24 checks against a model `im.elf` with the 2.02
-  libraries at moved bases, and the guards of the five other targets refuse those libraries with
-  nothing written. The shim and core pass 51/51 checks executing the real 2.02 hook sites, including
+- [C] **Unicorn**: the gcc-built guard passes 26/26 checks against a model `im.elf` with the 2.02
+  libraries at moved bases, and the guards of the six other targets (`ilce_7rm3a` included) refuse
+  those libraries with nothing written. The shim and core pass 51/51 checks executing the real 2.02 hook sites, including
   the Mods rows, a submenu opened through the real native menu refresh, and the universal WiFiSync
   package (`291add7a…`): parsed, relocated against `libmpr.so`, its `on()`/`off()` entries reached.
 - [C] **Nothing else changed**: `shim.bin`, `core.bin`, `mlv2.req`, `mlv2_guard_arm` and `TestMod.mod`
   of the `ilce_6400`, `ilce_6400a`, `a6100`, `a7c` and `ilce_7m3` targets are byte-identical before and
-  after this change.
+  after this change, and so are those of `ilce_7rm3a` (the ILCE-7RM3A change this one is stacked on).
 - [I] **Not run on a ZV-E10.** No emulator in the repository boots the stock 2.02 firmware (section 7).
 
 ## 1. Inputs
@@ -197,14 +197,15 @@ Build (`build_wsl.sh --target zv_e10`, `CI_SKIP_SYSROOT=1`):
 
 ## 6. Unicorn
 
-- `test_mlv2_zve10_guard_unicorn.py BUILD LIB [OTHER_BUILD…]` (24 checks): the real static guard against
+- `test_mlv2_zve10_guard_unicorn.py BUILD LIB [OTHER_BUILD…]` (20 checks, plus one per other build: 26
+  with the six others): the real static guard against
   a model `im.elf` (viewUnified2.so at `0x15f00000`, libtestcmd.so at `0x05800000`): `check` reports
   `stock`/`zero` and the biases; `install` writes exactly the three branches, both slot-6 rectangles and
   the relocated shim, and nothing else in `viewUnified2.so`; a second install is a no-op; a changed byte
   at any of the three sites, the ILCE-7C refresh prologue at `0x862320`, a non-zero slot 6 (`-14`) and a
   corrupted request are refused with nothing written; the guards of `a7c`, `ilce_6400`, `ilce_6400a`,
-  `a6100` and `ilce_7m3` refuse the 2.02 libraries (`-13`).
-- `test_mlv2_zve10_unicorn.py BUILD LIB [WIFISYNC_MOD]` (40 checks, 51 with the WiFiSync package): the
+  `a6100`, `ilce_7m3` and `ilce_7rm3a` refuse the 2.02 libraries (`-13`).
+- `test_mlv2_zve10_unicorn.py BUILD LIB [WIFISYNC_MOD]` (39 checks, 51 with the WiFiSync package): the
   shim and core with the 2.02 RX image patched as the guard does. Each replay is checked at its resume
   point (registers and stack) and each function leaves through its own epilogue; the Mods tab is
   built; title and rows land on `menu + 0x5470` and `0x9350 + 0x7c8/0xb60`; OK on a hooked mod applies
