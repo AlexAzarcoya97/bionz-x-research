@@ -36061,6 +36061,24 @@
     "4050-avcam-s2d-cmnhandler-nl-band-c.md": [
       "qemu-a6400"
     ],
+    "4051-avcam-s2d-imola-nl-opa-a.md": [
+      "qemu-a6400"
+    ],
+    "4052-avcam-s2d-imola-nl-opa-b.md": [
+      "qemu-a6400"
+    ],
+    "4053-avcam-s2d-imola-nl-opa-c.md": [
+      "qemu-a6400"
+    ],
+    "4054-avcam-s2d-imola-nl-prm.md": [
+      "qemu-a6400"
+    ],
+    "4055-avcam-s2d-imola-nl-state.md": [
+      "qemu-a6400"
+    ],
+    "4056-avcam-s2d-imola-nl-encstate.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
