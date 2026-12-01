@@ -14,7 +14,7 @@ pub const BZLK_MAGIC: &[u8; 4] = b"BZLK";
 /// Pure-Rust `SMOD v2` emitter: turns compiled tables into a `.mod` for `<SD>:\mods\` without a
 /// compiler, WSL or Python on the user's machine.
 pub mod smod_v2;
-pub use smod_v2::{emit_live_smod_v2, emit_smod_v2, live_template_layout, mod_filename, template_layout};
+pub use smod_v2::{emit_live_smod_v2, emit_smod_v2, emit_universal_live_smod_v2, live_template_layout, mod_filename, template_layout, UniversalTargetLooks};
 /// redlamp `RecipeChart` v2 five-gate look linter (see `look_lint.rs`).
 pub mod look_lint;
 /// Stock tables extracted from the hash-verified ILCE-6400 2.00 `av-cam.bin`
@@ -606,9 +606,9 @@ pub fn known_target(key: &str) -> Option<TargetAddrs> {
             event_push_va: 0x0655A528,
             event_push_orig_bytes: "2de9f04184b0044602af0846",
             event_push_resume_va: 0x0655A535,
-            // Not verified for this image yet: leaving them zero skips the ORIL preflight.
-            oril_b8: 0,
-            oril_bc: 0,
+            // Verified ORIL header words at PA 0x035C6000 + 0xB8 / 0xBC (open_gate.c:159-160).
+            oril_b8: 0x644F1000,
+            oril_bc: 0x000D0798,
             osd_a_pa: 0x23A80000,
             osd_b_pa: 0x23B16000,
             // Movie addresses are not recorded in the bundled a6400 profile yet.

@@ -48,6 +48,9 @@ enum Command {
         presets: PathBuf,
         #[arg(long, default_value = "a6400")]
         target: String,
+        /// Comma-separated targets for a universal TGT1/LVT1 `.mod` (e.g. a6400,a6400_8257).
+        #[arg(long)]
+        targets: Option<String>,
         #[arg(short, long)]
         output: PathBuf,
     },
@@ -530,7 +533,7 @@ fn main() -> anyhow::Result<()> {
             });
             println!("{}", serde_json::to_string_pretty(&info)?);
         }
-        Command::LiveMod { presets, target, output } => {
+        Command::LiveMod { presets, target, targets, output } => {
             anyhow::ensure!(presets.is_dir(), "{} is not a folder", presets.display());
             let mut paths: Vec<PathBuf> = std::fs::read_dir(&presets)?
                 .flatten()
@@ -539,33 +542,64 @@ fn main() -> anyhow::Result<()> {
                 .collect();
             paths.sort();
             anyhow::ensure!(!paths.is_empty(), "no .bzlook presets in {}", presets.display());
-            let mut looks = Vec::new();
-            let mut skipped = Vec::new();
+            let target_list: Vec<String> = if let Some(ts) = &targets {
+                ts.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect()
+            } else {
+                vec![target.clone()]
+            };
+            anyhow::ensure!(!target_list.is_empty(), "at least one target is required");
+            let mut loaded_looks = Vec::new();
             for path in &paths {
-                let look = load_bzlook(path)?;
-                let table = match resolve_live_table_for_target(&look, &target) {
-                    Ok(t) => t,
-                    Err(reason) => {
-                        skipped.push(format!("{} ({reason})", look.meta.name));
+                loaded_looks.push(load_bzlook(path)?);
+            }
+            let mut skipped = Vec::new();
+            let mut per_target = Vec::with_capacity(target_list.len());
+            for tgt in &target_list {
+                let mut looks = Vec::new();
+                for look in &loaded_looks {
+                    if tgt == &target_list[0] {
+                        if !look.spatial.is_empty() {
+                            skipped.push(format!("{} (spatial tables)", look.meta.name));
+                            continue;
+                        }
+                    } else if !look.spatial.is_empty() {
                         continue;
                     }
-                };
-                if !look.spatial.is_empty() {
-                    skipped.push(format!("{} (spatial tables)", look.meta.name));
-                    continue;
+                    let table = match resolve_live_table_for_target(look, tgt) {
+                        Ok(t) => t,
+                        Err(reason) => {
+                            if tgt == &target_list[0] {
+                                skipped.push(format!("{} ({reason})", look.meta.name));
+                            }
+                            continue;
+                        }
+                    };
+                    if let Some(reason) = bionz_preset::smod_v2::live_picker_skip_reason(&look.meta.name, &table) {
+                        if tgt == &target_list[0] {
+                            skipped.push(format!("{} ({reason})", look.meta.name));
+                        }
+                        continue;
+                    }
+                    if looks.len() >= bionz_preset::smod_v2::LIVE_MAX_LOOKS {
+                        if tgt == &target_list[0] {
+                            skipped.push(format!("{} (the picker carries at most {} looks)", look.meta.name, bionz_preset::smod_v2::LIVE_MAX_LOOKS));
+                        }
+                        continue;
+                    }
+                    looks.push((look.meta.name.clone(), table));
                 }
-                if let Some(reason) = bionz_preset::smod_v2::live_picker_skip_reason(&look.meta.name, &table) {
-                    skipped.push(format!("{} ({reason})", look.meta.name));
-                    continue;
-                }
-                if looks.len() >= bionz_preset::smod_v2::LIVE_MAX_LOOKS {
-                    skipped.push(format!("{} (the picker carries at most {} looks)", look.meta.name, bionz_preset::smod_v2::LIVE_MAX_LOOKS));
-                    continue;
-                }
-                looks.push((look.meta.name.clone(), table.clone()));
+                anyhow::ensure!(!looks.is_empty(), "no look in {} can go into the {tgt} Live Picker: {}", presets.display(), skipped.join(", "));
+                per_target.push((tgt.clone(), looks));
             }
-            anyhow::ensure!(!looks.is_empty(), "no look in {} can go into the {target} Live Picker: {}", presets.display(), skipped.join(", "));
-            let blob = bionz_preset::emit_live_smod_v2(&target, &looks)?;
+            let blob = if targets.is_some() {
+                let u: Vec<bionz_preset::UniversalTargetLooks<'_>> = per_target
+                    .iter()
+                    .map(|(tgt, looks)| bionz_preset::UniversalTargetLooks { target: tgt, looks: looks.clone() })
+                    .collect();
+                bionz_preset::emit_universal_live_smod_v2(&u)?
+            } else {
+                bionz_preset::emit_live_smod_v2(&target_list[0], &per_target[0].1)?
+            };
             if let Some(parent) = output.parent() {
                 if !parent.as_os_str().is_empty() {
                     std::fs::create_dir_all(parent)?;
@@ -573,11 +607,12 @@ fn main() -> anyhow::Result<()> {
             }
             std::fs::write(&output, &blob)?;
             let info = serde_json::json!({
-                "kind": "live",
-                "target": target,
+                "kind": if targets.is_some() { "live-universal" } else { "live" },
+                "target": target_list[0],
+                "targets": target_list,
                 "output": output.display().to_string(),
                 "bytes": blob.len(),
-                "looks": looks.iter().map(|(name, _)| name.clone()).collect::<Vec<_>>(),
+                "looks": per_target[0].1.iter().map(|(name, _)| name.clone()).collect::<Vec<_>>(),
                 "skipped": skipped,
                 "sha256": bionz_compare::file_sha256(&output).unwrap_or_default(),
             });

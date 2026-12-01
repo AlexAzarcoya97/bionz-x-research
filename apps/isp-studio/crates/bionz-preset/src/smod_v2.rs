@@ -32,6 +32,12 @@ pub const HEADER_LEN: usize = 68;
 pub const HOOK_LEN: usize = 40;
 /// `SMOD v2` rejects names longer than 31 ASCII bytes.
 const MAX_NAME: usize = 31;
+/// Multi-target descriptor table (`TGT1`) flag bit in `SMOD v2`.
+pub const FLAG_TARGETS: u32 = 64;
+const TARGET_MAGIC: u32 = 0x3154_4754; // "TGT1"
+const LVT1_MAGIC: u32 = 0x4C56_5431;   // "LVT1"
+const REF_LIBOBJ_BASE: u32 = 0x05D1_8000;
+const LIVE_TARGET_IDX_BSS_OFF: u32 = 48;
 /// Looks the Live Picker payload can carry (slot 0 is "Stock (Off)"). Twenty looks are 40,999
 /// payload bytes, far inside the Mod Loader v2 1 MiB mod cap (`mlv2/core.c`,
 /// `code_size + bss_size <= 1024 * 1024`).
@@ -330,6 +336,8 @@ struct LiveTemplateRecord {
     code_offset: usize,
     code_len: usize,
     code_fnv1a_32: String,
+    event_push_offset: String,
+    resume_event_push_offset: String,
     payload: TemplatePayloadRecord,
 }
 
@@ -359,6 +367,8 @@ pub struct LiveTemplateLayout {
     pub hook_orig_bytes: [u8; 12],
     /// Code offsets the RLC1 table relocates (one word: the trampoline resume address).
     pub reloc_words: Vec<u32>,
+    pub event_push_offset: u32,
+    pub resume_event_push_offset: usize,
     fields: BTreeMap<String, usize>,
 }
 
@@ -446,6 +456,8 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
     let reloc_words = (0..nrel)
         .map(|i| u32::from_le_bytes(trailer[reloc_at + i * 4..reloc_at + i * 4 + 4].try_into().unwrap()))
         .collect::<Vec<u32>>();
+    let event_push_offset = parse_hex(&record.event_push_offset).map_err(|e| e.to_string())?;
+    let resume_event_push_offset = parse_hex(&record.resume_event_push_offset).map_err(|e| e.to_string())? as usize;
     let layout = LiveTemplateLayout {
         mod_bytes: record.mod_bytes,
         name: record.name,
@@ -462,6 +474,8 @@ fn load_live_layout() -> std::result::Result<LiveTemplateLayout, String> {
         hook_target_va,
         hook_orig_bytes,
         reloc_words,
+        event_push_offset,
+        resume_event_push_offset,
         fields: payload.fields.clone(),
     };
     for name in [
@@ -717,6 +731,284 @@ pub fn emit_live_smod_v2(target: &str, looks: &[(String, CompiledTables)]) -> Re
     Ok(out)
 }
 
+/// One camera/firmware target's compiled look list for [`emit_universal_live_smod_v2`].
+pub struct UniversalTargetLooks<'a> {
+    pub target: &'a str,
+    pub looks: Vec<(String, CompiledTables)>,
+}
+
+fn thumb_abs_template(lib_off: u32, entry_off: u32, length: usize) -> Result<([u8; 16], u8)> {
+    let mut tmpl = [0u8; 16];
+    let fix: u8;
+    if lib_off % 4 == 0 {
+        tmpl[..8].copy_from_slice(&[0xdf, 0xf8, 0x04, 0xf0, 0x00, 0xbf, 0x00, 0xbf]);
+        tmpl[8..12].copy_from_slice(&entry_off.to_le_bytes());
+        fix = 8;
+    } else if lib_off % 4 == 2 {
+        tmpl[..6].copy_from_slice(&[0x00, 0xbf, 0xdf, 0xf8, 0x00, 0xf0]);
+        tmpl[6..10].copy_from_slice(&entry_off.to_le_bytes());
+        fix = 6;
+    } else {
+        return Err(err("hook offset must be halfword aligned"));
+    }
+    if length < 10 || length > 16 {
+        return Err(err(format!("invalid hook length {length}")));
+    }
+    Ok((tmpl, fix))
+}
+
+fn write_bank_tables(buf: &mut [u8], base: usize, looks: &[(String, CompiledTables)]) -> Result<()> {
+    let stock = &looks[0].1;
+    let mut off = base;
+    write_u32s(buf, off, &stock.stock_ec);
+    off += 96 * 4;
+    write_u16s(buf, off, &stock.stock_fc);
+    off += 96 * 2;
+    write_i16s(buf, off, &stock.stock_a0);
+    off += 9 * 2;
+    write_i16s(buf, off, &stock.stock_a1);
+    off += 9 * 2;
+    write_i16s(buf, off, &stock.stock_b2);
+    off += 9 * 2;
+    // Align to 4 for uint32_t ec[20][96]
+    off = (off + 3) & !3;
+    for (slot, (_, t)) in looks.iter().enumerate() {
+        write_u32s(buf, off + slot * 96 * 4, &t.ec);
+    }
+    off += LIVE_MAX_LOOKS * 96 * 4;
+    for (slot, (_, t)) in looks.iter().enumerate() {
+        write_u16s(buf, off + slot * 96 * 2, &t.fc);
+    }
+    off += LIVE_MAX_LOOKS * 96 * 2;
+    for (slot, (_, t)) in looks.iter().enumerate() {
+        write_i16s(buf, off + slot * 9 * 2, &t.a0);
+    }
+    off += LIVE_MAX_LOOKS * 9 * 2;
+    for (slot, (_, t)) in looks.iter().enumerate() {
+        write_i16s(buf, off + slot * 9 * 2, &t.a1);
+    }
+    off += LIVE_MAX_LOOKS * 9 * 2;
+    for (slot, (_, t)) in looks.iter().enumerate() {
+        write_i16s(buf, off + slot * 9 * 2, &t.b2);
+    }
+    off += LIVE_MAX_LOOKS * 9 * 2;
+    for (slot, (_, t)) in looks.iter().enumerate() {
+        put_bytes(buf, off + slot * 1215, 1215, &t.refadr)?;
+    }
+    Ok(())
+}
+
+/// Emit one universal `FilmSimulations.mod` carrying `LVT1` + `TGT1` for multiple camera targets.
+pub fn emit_universal_live_smod_v2(targets: &[UniversalTargetLooks<'_>]) -> Result<Vec<u8>> {
+    if targets.is_empty() || targets.len() > 16 {
+        return Err(err(format!("universal live mod supports 1..16 targets, got {}", targets.len())));
+    }
+    let layout = live_template_layout()?;
+    if LIVE_LOG_PATH.len() > 63 {
+        return Err(err("the Live Picker log path exceeds 63 bytes"));
+    }
+
+    let first_looks = &targets[0].looks;
+    if first_looks.is_empty() || first_looks.len() > LIVE_MAX_LOOKS {
+        return Err(err(format!("Live Picker takes 1..={LIVE_MAX_LOOKS} looks, got {}", first_looks.len())));
+    }
+
+    let mut profiles = Vec::with_capacity(targets.len());
+    let mut bank_indices = Vec::with_capacity(targets.len());
+    let mut banks: Vec<&Vec<(String, CompiledTables)>> = Vec::new();
+
+    for t in targets {
+        let profile = known_target(t.target).ok_or_else(|| err(format!("unknown target {:?}", t.target)))?;
+        profile.require_known()?;
+        if profile.oril_b8 == 0 && profile.oril_bc == 0 {
+            return Err(err(format!("target {:?} has (0, 0) ORIL signature", t.target)));
+        }
+        if profile.event_push_orig_bytes.is_empty() {
+            return Err(err(format!("target {:?} has no 12-byte EventManager::push prologue", t.target)));
+        }
+        let orig_bytes = decode_hex_bytes(profile.event_push_orig_bytes, 12)?;
+        if orig_bytes != layout.hook_orig_bytes {
+            return Err(err(format!("target {:?} prologue differs from committed skeleton", t.target)));
+        }
+        if profile.event_push_va < REF_LIBOBJ_BASE || profile.event_push_resume_va < REF_LIBOBJ_BASE {
+            return Err(err(format!("target {:?} EventManager::push VA below REF_LIBOBJ_BASE", t.target)));
+        }
+        if t.looks.len() != first_looks.len() {
+            return Err(err(format!("target {:?} look count differs from {}", t.target, targets[0].target)));
+        }
+        for (idx, (name, table)) in t.looks.iter().enumerate() {
+            if name != &first_looks[idx].0 {
+                return Err(err(format!("target {:?} look[{idx}] name differs from {}", t.target, targets[0].target)));
+            }
+            if let Some(reason) = live_picker_skip_reason(name, table) {
+                return Err(err(format!("{name}: {reason}")));
+            }
+            let st = &t.looks[0].1;
+            if table.stock_ec != st.stock_ec || table.stock_fc != st.stock_fc
+                || table.stock_a0 != st.stock_a0 || table.stock_a1 != st.stock_a1
+                || table.stock_b2 != st.stock_b2
+            {
+                return Err(err(format!("{name}: stock tables differ within target {:?}", t.target)));
+            }
+        }
+        let bank_idx = banks
+            .iter()
+            .position(|b| {
+                b.iter().zip(t.looks.iter()).all(|((_, a), (_, c))| {
+                    a.stock_ec == c.stock_ec && a.stock_fc == c.stock_fc
+                        && a.stock_a0 == c.stock_a0 && a.stock_a1 == c.stock_a1
+                        && a.stock_b2 == c.stock_b2 && a.ec == c.ec && a.fc == c.fc
+                        && a.a0 == c.a0 && a.a1 == c.a1 && a.b2 == c.b2 && a.refadr == c.refadr
+                })
+            })
+            .unwrap_or_else(|| {
+                banks.push(&t.looks);
+                banks.len() - 1
+            });
+        if banks.len() > 4 {
+            return Err(err("universal live mod supports at most 4 distinct sensor banks"));
+        }
+        profiles.push(profile);
+        bank_indices.push(bank_idx as u32);
+    }
+
+    // Start from the skeleton's .text slice only (no header hook record, no RLC1 trailer).
+    let mut code = LIVE_TEMPLATE_MOD[layout.code_offset..layout.code_offset + layout.code_len].to_vec();
+    let payload_off = layout.payload_offset;
+    let pf = |field: &str| -> Result<usize> {
+        let off = layout.code_field(field)?;
+        Ok(off - layout.code_offset)
+    };
+
+    put_u32(&mut code, pf("n_presets")?, first_looks.len() as u32 + 1);
+    put_u32(&mut code, pf("n_looks")?, first_looks.len() as u32);
+    put_bytes(&mut code, pf("log_path")?, 64, LIVE_LOG_PATH.as_bytes())?;
+
+    let names = pf("names")?;
+    for slot in 0..=first_looks.len() {
+        let text = if slot == 0 { "Stock (Off)" } else { first_looks[slot - 1].0.as_str() };
+        let text: String = text.chars().take(15).collect();
+        put_bytes(&mut code, names + slot * 16, 16, text.as_bytes())?;
+    }
+    let lut_idx = pf("lut_idx")?;
+    code[lut_idx..lut_idx + LIVE_MAX_LOOKS + 1].fill(0);
+    code[lut_idx] = 0xFF;
+    for slot in 1..=first_looks.len() {
+        code[lut_idx + slot] = (slot - 1) as u8;
+    }
+
+    // Bank 0 into inline LVL1 arrays; any extra distinct sensor banks appended to code.
+    let bank0 = banks[0];
+    let st0 = &bank0[0].1;
+    write_u32s(&mut code, pf("ec_stock")?, &st0.stock_ec);
+    write_u16s(&mut code, pf("fc_stock")?, &st0.stock_fc);
+    write_i16s(&mut code, pf("a0_stock")?, &st0.stock_a0);
+    write_i16s(&mut code, pf("a1_stock")?, &st0.stock_a1);
+    write_i16s(&mut code, pf("b2_stock")?, &st0.stock_b2);
+    let (ec, fc, a0, a1, b2, refadr) = (pf("ec")?, pf("fc")?, pf("a0")?, pf("a1")?, pf("b2")?, pf("refadr")?);
+    for (slot, (_, table)) in bank0.iter().enumerate() {
+        write_u32s(&mut code, ec + slot * 96 * 4, &table.ec);
+        write_u16s(&mut code, fc + slot * 96 * 2, &table.fc);
+        write_i16s(&mut code, a0 + slot * 9 * 2, &table.a0);
+        write_i16s(&mut code, a1 + slot * 9 * 2, &table.a1);
+        write_i16s(&mut code, b2 + slot * 9 * 2, &table.b2);
+        put_bytes(&mut code, refadr + slot * 1215, 1215, &table.refadr)?;
+    }
+
+    // Extra banks (bank_idx >= 1), 4-byte aligned, sized as struct live_sensor_bank.
+    let stock_aligned = (96 * 4 + 96 * 2 + 27 * 2 + 3) & !3;
+    let bank_byte_size = (stock_aligned + LIVE_MAX_LOOKS * (96 * 4 + 96 * 2 + 27 * 2 + 1215) + 3) & !3;
+    let mut bank_offs = [0u32; 4];
+    for (bi, bank) in banks.iter().enumerate().skip(1) {
+        while code.len() % 4 != 0 {
+            code.push(0);
+        }
+        let start = code.len();
+        code.resize(start + bank_byte_size, 0);
+        write_bank_tables(&mut code, start, bank)?;
+        bank_offs[bi] = (start - payload_off) as u32;
+    }
+    while code.len() % 4 != 0 {
+        code.push(0);
+    }
+    if code.len() + layout.bss_size as usize > 1024 * 1024 {
+        return Err(err("universal live mod exceeds 1 MiB MLV2 cap"));
+    }
+
+    // Populate LVT1 tail inside live_payload.
+    put_u32(&mut code, pf("tgt_magic")?, LVT1_MAGIC);
+    put_u32(&mut code, pf("n_targets")?, profiles.len() as u32);
+    put_u32(&mut code, pf("n_banks")?, banks.len() as u32);
+    let boff = pf("bank_off")?;
+    for i in 0..4 {
+        put_u32(&mut code, boff + i * 4, bank_offs[i]);
+    }
+    let tbase = pf("targets")?;
+    for (ti, p) in profiles.iter().enumerate() {
+        let row = tbase + ti * 48;
+        for (j, w) in [
+            p.oril_b8, p.oril_bc, p.ec_gamma_pa, p.fc_gamma_pa,
+            p.color_a0_pa, p.color_a1_pa, p.color_b2_pa, p.cc_tuning_pa,
+            p.refadr0_pa, p.osd_a_pa, p.osd_b_pa, bank_indices[ti],
+        ].iter().enumerate() {
+            put_u32(&mut code, row + j * 4, *w);
+        }
+    }
+
+    // Build 68-byte SMOD v2 header (hook_count = 0, FLAG_ACTION | FLAG_TARGETS).
+    let mut out = Vec::with_capacity(HEADER_LEN + code.len() + 512);
+    out.extend_from_slice(&SMOD_MAGIC.to_le_bytes());
+    out.extend_from_slice(&SMOD_VERSION.to_le_bytes());
+    out.extend_from_slice(&(FLAG_ACTION | FLAG_TARGETS).to_le_bytes());
+    let mut menu_name = [0u8; 32];
+    let ascii = &layout.name.as_bytes()[..layout.name.len().min(MAX_NAME)];
+    menu_name[..ascii.len()].copy_from_slice(ascii);
+    out.extend_from_slice(&menu_name);
+    out.extend_from_slice(&(code.len() as u32).to_le_bytes());
+    out.extend_from_slice(&fnv1a_32(&code).to_le_bytes());
+    out.extend_from_slice(&layout.bss_size.to_le_bytes());
+    out.extend_from_slice(&layout.on_off.to_le_bytes());
+    out.extend_from_slice(&layout.off_off.to_le_bytes());
+    out.extend_from_slice(&0u32.to_le_bytes()); // hook_count = 0
+    out.extend_from_slice(&code);
+
+    // Build TGT1 trailer.
+    let mut tgt = Vec::new();
+    tgt.extend_from_slice(&TARGET_MAGIC.to_le_bytes());
+    tgt.extend_from_slice(&(profiles.len() as u16).to_le_bytes());
+    tgt.extend_from_slice(&0u16.to_le_bytes());
+    tgt.extend_from_slice(&LIVE_TARGET_IDX_BSS_OFF.to_le_bytes());
+    tgt.extend_from_slice(&0u32.to_le_bytes());
+    let mut lib_name = [0u8; 24];
+    lib_name[..9].copy_from_slice(b"libObj.so");
+    for p in &profiles {
+        let lib_off = p.event_push_va - REF_LIBOBJ_BASE;
+        let resume_off = p.event_push_resume_va - REF_LIBOBJ_BASE;
+        let (tmpl, fix) = thumb_abs_template(lib_off, layout.event_push_offset, 12)?;
+        tgt.extend_from_slice(&p.oril_b8.to_le_bytes());
+        tgt.extend_from_slice(&p.oril_bc.to_le_bytes());
+        tgt.push(1); // hook_count
+        tgt.push(1); // patch_count
+        tgt.extend_from_slice(&0u16.to_le_bytes());
+        // SmodTargetHook (64 B)
+        tgt.extend_from_slice(&lib_name);
+        tgt.extend_from_slice(&lib_off.to_le_bytes());
+        tgt.push(12);
+        tgt.push(fix);
+        tgt.extend_from_slice(&0u16.to_le_bytes());
+        tgt.extend_from_slice(&layout.hook_orig_bytes);
+        tgt.extend_from_slice(&[0u8; 4]);
+        tgt.extend_from_slice(&tmpl);
+        // SmodTargetWord (32 B): patch live_resume_event_push
+        tgt.extend_from_slice(&(layout.resume_event_push_offset as u32).to_le_bytes());
+        tgt.extend_from_slice(&lib_name);
+        tgt.extend_from_slice(&resume_off.to_le_bytes());
+    }
+    tgt.extend_from_slice(&fnv1a_32(&tgt).to_le_bytes());
+    out.extend_from_slice(&tgt);
+    Ok(out)
+}
+
 /// The `.mod` file name Mod Loader v2 accepts: `CamelCaseLook.mod` (ASCII, at most 47 characters).
 pub fn mod_filename(name: &str) -> String {
     let mut out = String::new();
@@ -952,7 +1244,7 @@ mod tests {
         let blob = live_template_mod();
         assert_eq!(layout.mod_bytes, blob.len());
         assert_eq!(layout.hook_count, 1);
-        assert_eq!(layout.bss_size, 48);
+        assert_eq!(layout.bss_size, 56);
         assert_eq!(layout.smod_flags, FLAG_ACTION | FLAG_RELOC);
         assert_eq!(layout.off_off, 0, "the picker only runs on ON");
         assert_eq!(layout.on_off & 1, 1);
@@ -981,7 +1273,7 @@ mod tests {
             assert_eq!(flags, FLAG_ACTION | FLAG_RELOC);
             assert_eq!(&name[..16], b"Film Simulations");
             assert_eq!(code_len as usize, layout.code_len);
-            assert_eq!(bss, 48);
+            assert_eq!(bss, 56);
             assert_eq!(hooks, 1);
             assert_eq!((on_off, off_off), (layout.on_off, 0));
             assert_eq!(blob.len(), layout.mod_bytes);
@@ -1161,5 +1453,77 @@ mod tests {
         assert_eq!(crate::stock_a6400_8257::STOCK_A1_PA, 0x0442_D97A);
         assert_eq!(crate::stock_a6400_8257::STOCK_B8[..3], [1181, -188, 31]);
         assert_eq!(crate::stock_a6400_8257::STOCK_B8_PA, 0x0442_E8F8);
+    }
+
+    #[test]
+    fn universal_live_mod_packs_shared_and_multi_sensor_banks() {
+        let looks = shipped_looks("a6400");
+        let u = [
+            UniversalTargetLooks { target: "a6400", looks: looks.clone() },
+            UniversalTargetLooks { target: "a6400_8257", looks: looks.clone() },
+        ];
+        let blob = emit_universal_live_smod_v2(&u).unwrap();
+        let (magic, ver, flags, _, code_size, checksum, bss_size, _, _, hook_count) = header(&blob);
+        assert_eq!(magic, SMOD_MAGIC);
+        assert_eq!(ver, SMOD_VERSION);
+        assert_eq!(flags, FLAG_ACTION | FLAG_TARGETS);
+        assert_eq!(bss_size, 56);
+        assert_eq!(hook_count, 0);
+
+        let layout = live_template_layout().unwrap();
+        assert_eq!(code_size as usize, layout.code_len);
+        let code = &blob[HEADER_LEN..HEADER_LEN + code_size as usize];
+        assert_eq!(fnv1a_32(code), checksum);
+
+        let payload_start = HEADER_LEN + layout.payload_offset;
+        let read_u32 = |off: usize| u32::from_le_bytes(blob[off..off + 4].try_into().unwrap());
+        let field = |name: &str| layout.code_field(name).unwrap() - layout.code_offset + HEADER_LEN;
+        assert_eq!(read_u32(field("tgt_magic")), LVT1_MAGIC);
+        assert_eq!(read_u32(field("n_targets")), 2);
+        assert_eq!(read_u32(field("n_banks")), 1);
+        let targets_base = field("targets");
+        // Target 0 = a6400 (0x644F1000, ec_gamma_pa 0x03E55330, bank 0)
+        assert_eq!(read_u32(targets_base), 0x644F_1000);
+        assert_eq!(read_u32(targets_base + 8), 0x03E5_5330);
+        assert_eq!(read_u32(targets_base + 44), 0);
+        // Target 1 = a6400_8257 (0x644D3380, ec_gamma_pa 0x03E3E6CC, bank 0)
+        assert_eq!(read_u32(targets_base + 48), 0x644D_3380);
+        assert_eq!(read_u32(targets_base + 48 + 8), 0x03E3_E6CC);
+        assert_eq!(read_u32(targets_base + 48 + 44), 0);
+
+        // TGT1 trailer verification
+        let tgt = &blob[HEADER_LEN + code_size as usize..];
+        assert_eq!(u32::from_le_bytes(tgt[0..4].try_into().unwrap()), TARGET_MAGIC);
+        assert_eq!(u16::from_le_bytes(tgt[4..6].try_into().unwrap()), 2);
+        assert_eq!(u32::from_le_bytes(tgt[8..12].try_into().unwrap()), 48);
+        let tgt_fnv = u32::from_le_bytes(tgt[tgt.len() - 4..].try_into().unwrap());
+        assert_eq!(fnv1a_32(&tgt[..tgt.len() - 4]), tgt_fnv);
+
+        // Multi-sensor bank test: differing stock matrix creates bank 1 of 37,532 B
+        let mut alt_looks = looks.clone();
+        for (_, t) in &mut alt_looks {
+            t.stock_a0[0] += 1;
+        }
+        let u2 = [
+            UniversalTargetLooks { target: "a6400", looks },
+            UniversalTargetLooks { target: "a6400_8257", looks: alt_looks },
+        ];
+        let blob2 = emit_universal_live_smod_v2(&u2).unwrap();
+        let (_, _, _, _, code_size2, _, _, _, _, _) = header(&blob2);
+        assert_eq!((code_size2 - code_size) as usize, 37_532);
+        assert_eq!(
+            u32::from_le_bytes(blob2[field("n_banks")..field("n_banks") + 4].try_into().unwrap()),
+            2
+        );
+        let bank1_off = u32::from_le_bytes(blob2[field("bank_off") + 4..field("bank_off") + 8].try_into().unwrap()) as usize;
+        assert_ne!(bank1_off, 0);
+        assert_eq!(
+            u32::from_le_bytes(blob2[payload_start + targets_base - HEADER_LEN - layout.payload_offset + 48 + 44..payload_start + targets_base - HEADER_LEN - layout.payload_offset + 48 + 48].try_into().unwrap()),
+            1
+        );
+
+        // Refuses target without ORIL signature
+        let bad = [UniversalTargetLooks { target: "a6100", looks: shipped_looks("a6400") }];
+        assert!(emit_universal_live_smod_v2(&bad).is_err());
     }
 }
