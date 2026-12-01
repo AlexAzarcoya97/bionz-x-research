@@ -35543,6 +35543,15 @@
     "4036-avcam-s1b-vdf-abt-nl-band.md": [
       "qemu-a6400"
     ],
+    "4045-avcam-s2a-cdiag-comp-core-band.md": [
+      "qemu-a6400"
+    ],
+    "4046-avcam-s2a-cdiag-comp-seq-band.md": [
+      "qemu-a6400"
+    ],
+    "4047-avcam-s2a-cdiag-comp-mem-io-band.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
