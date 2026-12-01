@@ -176,7 +176,7 @@ class TestSelectionRules(WriteRootCase):
             "ETERNA_F-Log2_to_HLG_33grid.cube": "hlg",
             "ETERNA_F-Log2_to_WDR_33grid.cube": "wdr",
             "ETERNA_F-Log2_to_BT709.cube": "no-grid-marker",
-            "ETERNA_F-Log2_to_sRGB_33grid.cube": "no-709-marker",
+            "F-Log2_to_sRGB_33grid.cube": "no-709-marker",
             "readme.txt": "non-cube-member",
             "folder/": "directory-entry",
             "../../escape_33grid_BT709.cube": "path-traversal",
@@ -232,6 +232,168 @@ class TestSelectionRules(WriteRootCase):
         decision = v.select_member("65grid/ETERNA_F-Log2_to_BT709.cube")
         self.assertFalse(decision.keep)
         self.assertEqual(decision.reason, "no-grid-marker")
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestSimulationLookRule(WriteRootCase):
+    """D-015: the simulation-look rescue, pinned to the retained inventory.
+
+    ``INVENTORY_SIMULATION_TOKENS`` is the enumeration a reviewer can check
+    against ``artifacts/tests/fuji-cp2/inventory.txt`` (the ``no-709-marker``
+    members of the five packs); the test asserts the module constant against
+    this fixture list instead of reading the repository file at test time.
+    """
+
+    INVENTORY_SIMULATION_TOKENS = (
+        "classic-chrome",
+        "classic-neg",
+        "eterna-bb",
+        "reala-ace",
+        "eterna",
+        "pro-neg",
+        "provia",
+        "velvia",
+        "acros",
+        "astia",
+    )
+
+    # One real member per token, copied verbatim from the inventory receipt.
+    INVENTORY_SIMULATION_MEMBERS = {
+        "gfx-eterna-55-3d-lut-v110/33Grid/F-Log/FLog_to_ETERNA-BB_33grid_V.1.00.cube":
+            "eterna-bb",
+        "gfx-eterna-55-3d-lut-v110/33Grid/F-Log/FLog_to_ETERNA_33grid_V.1.00.cube":
+            "eterna",
+        "gfx-eterna-55-3d-lut-v110/33Grid/F-Log2/FLog2_to_ACROS_33grid_V.1.00.cube":
+            "acros",
+        "gfx-eterna-55-3d-lut-v110/33Grid/F-Log2/FLog2_to_ASTIA_33grid_V.1.00.cube":
+            "astia",
+        "gfx-eterna-55-3d-lut-v110/33Grid/F-Log2/"
+        "FLog2_to_CLASSIC-CHROME_33grid_V.1.00.cube": "classic-chrome",
+        "gfx-eterna-55-3d-lut-v110/33Grid/F-Log2/"
+        "FLog2_to_CLASSIC-Neg._33grid_V.1.00.cube": "classic-neg",
+        "gfx-eterna-55-3d-lut-v110/33Grid/F-Log2/"
+        "FLog2_to_PRO-Neg.Std_33grid_V.1.00.cube": "pro-neg",
+        "gfx-eterna-55-3d-lut-v110/33Grid/F-Log2/FLog2_to_PROVIA_33grid_V.1.00.cube":
+            "provia",
+        "gfx-eterna-55-3d-lut-v110/33Grid/F-Log2/"
+        "FLog2_to_REALA-ACE_33grid_V.1.00.cube": "reala-ace",
+        "gfx-eterna-55-3d-lut-v110/65Grid/F-Log2C/"
+        "FLog2C_to_Velvia_65grid_V.1.00.cube": "velvia",
+    }
+
+    def test_enumeration_matches_the_inventory_receipt(self):
+        self.assertEqual(v.SIMULATION_TOKENS, self.INVENTORY_SIMULATION_TOKENS)
+        # Most specific token first: a longer normalized token must never sit
+        # behind one it contains, or "eterna" would name an ETERNA-BB member.
+        keys = [v.normalize_name(token) for token in v.SIMULATION_TOKENS]
+        self.assertEqual(keys, sorted(keys, key=lambda key: (-len(key), key)))
+
+    def test_inventory_simulation_members_are_kept(self):
+        self.assertEqual(set(self.INVENTORY_SIMULATION_MEMBERS.values()),
+                         set(self.INVENTORY_SIMULATION_TOKENS))
+        for name, token in self.INVENTORY_SIMULATION_MEMBERS.items():
+            with self.subTest(name=name):
+                decision = v.select_member(name)
+                self.assertTrue(decision.keep)
+                self.assertEqual(decision.reason, "simulation-look")
+                self.assertIn(repr(token), decision.detail)
+
+    def test_grid_variant_is_reported_for_simulation_looks(self):
+        for grid in ("33grid", "65grid"):
+            with self.subTest(grid=grid):
+                decision = v.select_member(f"pack/FLog2_to_ETERNA_{grid}_V.1.00.cube")
+                self.assertEqual(decision.reason, "simulation-look")
+                self.assertTrue(decision.detail.startswith(grid))
+                self.assertEqual(v.grid_marker(f"pack/x_{grid}_y.cube"), grid)
+
+    def test_709_marker_still_wins_over_the_simulation_token(self):
+        cases = {
+            # ETERNA is both a simulation token and a log-passthrough target.
+            "gfx100II-3d-lut-v100/F-Log/"
+            "GFX100II_FLog_FGamut_to_ETERNA-BB_BT.709_33grid_V.1.00.cube":
+                "33grid-bt709",
+            "gfx100II-3d-lut-v100/F-Log/"
+            "GFX100II_FLog_FGamut_to_ETERNA_BT.709_33grid_V.1.00.cube":
+                "33grid-bt709",
+            "x-pro3-3d-lut-v101/F-Log/"
+            "XPro3_FLog_FGamut_to_ETERNA_BT.709_33grid_V.1.01.cube": "33grid-bt709",
+            "gfx-eterna-55-3d-lut-v110/65Grid/F-Log/"
+            "FLog_to_FLog-709_65grid_V.1.00.cube": "65grid-bt709",
+        }
+        for name, reason in cases.items():
+            with self.subTest(name=name):
+                decision = v.select_member(name)
+                self.assertTrue(decision.keep)
+                self.assertEqual(decision.reason, reason)
+
+    def test_17grid_hlg_wdr_skip_even_with_a_simulation_token(self):
+        cases = {
+            "pack/FLog2_to_ETERNA_17grid_V.1.00.cube": "17grid",
+            "pack/FLog2_to_ETERNA_HLG_33grid_V.1.00.cube": "hlg",
+            "pack/FLog2_to_ETERNA-BB_WDR_33grid_V.1.00.cube": "wdr",
+            "pack/FLog2C_to_Velvia_WDR-709_65grid_V.1.10.cube": "wdr",
+        }
+        for name, reason in cases.items():
+            with self.subTest(name=name):
+                decision = v.select_member(name)
+                self.assertFalse(decision.keep)
+                self.assertEqual(decision.reason, reason)
+
+    def test_unenumerated_look_names_are_not_rescued(self):
+        # D-015's example list mentions these; no pack ships one, so the
+        # enumeration (not the example) decides and they keep the old skip.
+        for token in ("Nostalgic-Neg", "Monochrome", "Sepia"):
+            with self.subTest(token=token):
+                decision = v.select_member(f"pack/FLog2_to_{token}_33grid_V.1.00.cube")
+                self.assertFalse(decision.keep)
+                self.assertEqual(decision.reason, "no-709-marker")
+
+    def test_separators_and_case_are_normalized(self):
+        for name in ("pack/FLog2_to_CLASSIC_NEG_33grid.cube",
+                     "pack/FLog2_to_classic neg_33grid.cube",
+                     "pack/FLog2_to_ClassicNeg_33grid.cube",
+                     "pack/FLog2_to_eterna.bb_65grid.cube"):
+            with self.subTest(name=name):
+                decision = v.select_member(name)
+                self.assertTrue(decision.keep)
+                self.assertEqual(decision.reason, "simulation-look")
+
+    def test_report_records_per_rule_counts_and_look_provenance(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            with zipfile.ZipFile(drop / "pack.zip", "w") as archive:
+                archive.writestr("a_F-Log2_to_ETERNA_33grid.cube",
+                                 _cube_text("F-Log2 to ETERNA",
+                                            "F-Gamut to ITU-R BT.709"))
+                archive.writestr("b_F-Log2_to_BT709_33grid.cube",
+                                 _cube_text("F-Log2 to PROVIA",
+                                            "F-Gamut to ITU-R BT.709"))
+                archive.writestr("c_FLog2_to_ETERNA_17grid.cube",
+                                 _cube_text("F-Log2 to ETERNA",
+                                            "F-Gamut to ITU-R BT.709"))
+            report = _report(v.scan_inputs(drop), drop,
+                             avcam_path=drop / "absent-av-cam.pin")
+            counts = report["inputs"]["selection_counts"]
+            self.assertEqual(counts["keep"], {"33grid-bt709": 1,
+                                              "simulation-look": 1})
+            self.assertEqual(counts["skip"], {"17grid": 1})
+            self.assertEqual(report["inputs"]["simulation_tokens"],
+                             list(self.INVENTORY_SIMULATION_TOKENS))
+            looks = [entry for entry in report["cubes"]
+                     if entry["source"]["selection_reason"] == "simulation-look"]
+            self.assertEqual(len(looks), 1)
+            source = looks[0]["source"]
+            self.assertEqual(source["member"], "a_F-Log2_to_ETERNA_33grid.cube")
+            self.assertEqual(source["grid"], "33grid")
+            self.assertEqual(len(source["zip_sha256"]), 64)
+            self.assertEqual(len(source["sha256"]), 64)
+            matrix = report["preset_mapping_matrix"]
+            self.assertEqual([row["member"] for row in matrix["simulation_luts"]],
+                             ["a_F-Log2_to_ETERNA_33grid.cube"])
+            self.assertEqual(matrix["simulation_luts"][0]["presets"], ["eterna"])
+            self.assertIn("nostalgic-neg",
+                          matrix["shipped_presets_without_official_lut"])
+            self.assertEqual(matrix["status"], "report only")
 
 
 @unittest.skipIf(np is None, "numpy required for the official-LUT harness")

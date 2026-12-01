@@ -47,13 +47,53 @@ the first match wins:
 | 5 | skip | `hlg` | HLG variant: not a BT.709 display transform |
 | 6 | skip | `wdr` | WDR variant: not a BT.709 display transform |
 | 7 | skip | `no-grid-marker` | basename carries no `33grid`/`65grid` marker |
-| 8 | skip | `no-709-marker` | basename carries no BT.709 marker (`709`) |
-| 9 | keep | `33grid-bt709` / `65grid-bt709` | basename carries a grid marker and a BT.709 marker |
+| 8 | skip | `no-709-marker` | basename carries no BT.709 marker (`709`) **and** no known simulation token |
+| 9 | keep | `simulation-look` | no BT.709 marker, but the basename names a Fujifilm simulation look (`SIMULATION_TOKENS`) |
+| 10 | keep | `33grid-bt709` / `65grid-bt709` | basename carries a grid marker and a BT.709 marker |
 
 A basename that names both grids (`..._65grid_and_33grid_...`) is kept as
 `65grid-bt709`; the `65grid` marker is tested first. Steps 4-6 are tested before
 the grid markers, so `..._to_HLG_33grid.cube` is an `hlg` skip even inside a
-`65grid/` directory.
+`65grid/` directory, and step 8 always precedes step 9, so a 33^3 BT.709
+passthrough whose name also carries a simulation token (`..._to_ETERNA_BT.709_...`)
+keeps its `33grid-bt709` reason.
+
+### Simulation-look rescue (decision D-015)
+
+The packs name their **simulation looks** without a BT.709 marker
+(`FLog2_to_ETERNA_33grid_V.1.00.cube`) and reserve `-709` for the log
+passthroughs, so a BT.709-only ladder skipped exactly the members the preset
+cross-check needs. Step 9 keeps them with reason `simulation-look`.
+
+The token list is **enumerated from the packs, never guessed**: every
+`no-709-marker` member of the five user-downloaded packs reduces to one of these
+ten names (`artifacts/tests/fuji-cp2/inventory.txt`), and the module constant
+`SIMULATION_TOKENS` carries that enumeration plus the receipt line numbers:
+
+| Token | Official member names it matches |
+| :--- | :--- |
+| `classic-chrome` | `..._to_CLASSIC-CHROME_...` |
+| `classic-neg` | `..._to_CLASSIC-Neg._...` |
+| `eterna-bb` | `..._to_ETERNA-BB_...` |
+| `reala-ace` | `..._to_REALA-ACE_...` |
+| `eterna` | `..._to_ETERNA_...` |
+| `pro-neg` | `..._to_PRO-Neg.Std_...` |
+| `provia` | `..._to_PROVIA_...` |
+| `velvia` | `..._to_Velvia_...` |
+| `acros` | `..._to_ACROS_...` |
+| `astia` | `..._to_ASTIA_...` |
+
+Matching folds case and separators (`-`, `_`, space, `.`), so `CLASSIC-Neg.`,
+`CLASSIC_NEG` and `ClassicNeg` are the same token, and it looks at the basename
+only. Tokens are ordered most-specific-first, so `ETERNA-BB` is named `eterna-bb`
+and not `eterna`. D-015's example list also mentions `NOSTALGIC-NEG`,
+`MONOCHROME` and `SEPIA`, but **no pack ships one** (`body_coverage.md`), so
+they are deliberately absent: the enumeration follows the receipt, not the
+example. Adding a token is a one-line change plus its inventory citation.
+
+The report records the outcome of both rules: `inputs.selection_counts` holds
+the keep **and** skip count per reason, and `inputs.simulation_tokens` echoes the
+enumeration the run used.
 
 Selection is deliberately filename based: a 17^3 BT.709 build and a 33^3 one
 carry identical headers, so the content cannot decide.
@@ -130,6 +170,14 @@ Fujifilm `.bzlook` presets and `film_recipes_3d.RECIPES_3D` keys are matched by
 normalised name substring. No preset-vs-LUT delta E is computed here, because
 the input-domain equivalence of a photographic recipe and an official log LUT is
 unproven.
+
+The report's `preset_mapping_matrix` carries one row per `simulation-look` cube
+(cube sha256, source ZIP + ZIP sha256, space, grid, matched presets, matched
+recipes) and, explicitly, the four gaps: LUTs with no name match at all, LUTs
+with no shipped preset, shipped presets with no official LUT, and `RECIPES_3D`
+keys with no official LUT. A LUT and a preset that both exist but do not match
+by name (for example `ETERNA-BB` vs `eterna-bleach-bypass`) stay listed as
+unmatched rather than being force-fitted.
 
 ## Stock tables: identity first, offsets second
 
@@ -218,10 +266,14 @@ python3 -m unittest tests.test_verify_official_luts -v
 ## Output
 
 - `artifacts/analysis/fuji-official-luts/report-<UTC>.json` - every stage, every
-  member decision, interpreter identity (`sys.executable`, Python, NumPy),
-  `errors_summary`, `stock_tables.matrix_source` and the recorded git
-  branch/HEAD.
-- `artifacts/analysis/fuji-official-luts/summary-<UTC>.md` - the compact table.
+  member decision, `inputs.selection_counts` (keeps and skips per rule),
+  `inputs.simulation_tokens`, the per-file provenance of every selected cube
+  (source ZIP + its SHA-256, member path, extracted cube SHA-256, detected space,
+  selection reason, 33/65 grid) in `cubes[].source`, `preset_mapping_matrix`,
+  interpreter identity (`sys.executable`, Python, NumPy), `errors_summary`,
+  `stock_tables.matrix_source` and the recorded git branch/HEAD.
+- `artifacts/analysis/fuji-official-luts/summary-<UTC>.md` - the compact table,
+  the per-file provenance table and the preset-mapping matrix.
 - `<drop>/extracted/<zip-stem>/...` - read-only copies of the kept members.
 
 ## Boundaries
