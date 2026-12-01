@@ -107,8 +107,9 @@ reference at `0x00606bbc` belong to that neighbouring initializer, **not** to
 
 ## 3. Vtable placement of `onDrawNotice`
 
-`libobj.py refs 0x00606ba4` lists 25 `.data.rel.ro` words carrying an `R_ARM_ABS32`
-relocation to this export. The twelve named in the slice brief are
+`libobj.py refs 0x00606ba4` prints the first 25 `.data.rel.ro` words carrying an
+`R_ARM_ABS32` relocation to this export (its default output limit, so the list is a
+sample and not the full relocation set). The twelve named in the slice brief are
 `0x0133a53c`, `0x0133a7ec`, `0x0133a8a4`, `0x0133a9c4`, `0x0133aa94`, `0x0133adb4`,
 `0x0133aedc`, `0x0133b264`, `0x0133b59c`, `0x0133b6ec`, `0x0133b8dc`, `0x0133b9ec`;
 `refs` additionally finds `0x0133bb54`, `0x0133bd04`, `0x0133c004`, `0x0133c0fc`,
@@ -137,5 +138,5 @@ Open: the semantic meaning of the `index` argument of `setMouseCapture` and of t
 `this+0x21` mode byte; the concrete implementations and callers of the 0x005f* helpers;
 the meaning of the `*(int*)(*g+0x510)`/`*(int*)(*g+0x514)` counters and of the
 `*(uint32*)(*g+0x520)` bits outside the fields written here; the full contract of `addTimer`/`removeTimer`'s 288/160-byte helpers;
-which derived classes override the 25 vtable slots. No byte was executed, so none of the
+which derived classes override these vtable slots. No byte was executed, so none of the
 five rises above `DECOMPILED`.
