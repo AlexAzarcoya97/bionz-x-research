@@ -820,4 +820,105 @@ mod tests {
             assert_eq!(result.gate.thresholds(), result.gate.thresholds());
         }
     }
+
+    // -----------------------------------------------------------------------
+    // One shared known-answer fixture with the Python twin
+    // (`tests/test_look_lint_gates.py`): the same synthetic mutations must read
+    // the same metric and status on both hosts, so the two implementations can
+    // never silently disagree about a gate.
+    // -----------------------------------------------------------------------
+
+    fn fixture_path() -> std::path::PathBuf {
+        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../../mods/film_sims/fixtures/look_lint_gates.json")
+    }
+
+    /// One declarative mutation from the fixture, applied to this host's own chart.
+    fn apply_fixture_mutation(render: &mut [[f64; 3]], mutation: &serde_json::Value) {
+        if let Some(added) = mutation.get("tint_greys_chroma").and_then(|value| value.as_f64()) {
+            let (y, x) = (ramp_y(), CHART_WIDTH / 2);
+            let mut values = lch(srgb_to_oklab(render[y * CHART_WIDTH + x]));
+            values[1] += added;
+            render[y * CHART_WIDTH + x] = oklab_to_srgb(lch_to_lab(values));
+        }
+        if let Some(degrees) = mutation.get("rotate_skin_degrees").and_then(|value| value.as_f64()) {
+            let (y, x) = (skin_y(), 3 * SKIN_PATCH_WIDTH + SKIN_PATCH_WIDTH / 2);
+            let mut values = lch(srgb_to_oklab(render[y * CHART_WIDTH + x]));
+            values[2] = (values[2] + degrees).rem_euclid(360.0);
+            render[y * CHART_WIDTH + x] = oklab_to_srgb(lch_to_lab(values));
+        }
+        if let Some(amount) = mutation.get("dip_ramp_lightness").and_then(|value| value.as_f64()) {
+            let (y, x) = (ramp_y(), 800);
+            let mut values = lch(srgb_to_oklab(render[y * CHART_WIDTH + x]));
+            values[0] -= amount;
+            render[y * CHART_WIDTH + x] = oklab_to_srgb(lch_to_lab(values));
+        }
+        if let Some(steps) = mutation.get("posterize_steps").and_then(|value| value.as_f64()) {
+            let mut rows = vec![ramp_y()];
+            rows.extend(gradient_rows());
+            for y in rows {
+                for x in 0..CHART_WIDTH {
+                    let px = render[y * CHART_WIDTH + x];
+                    render[y * CHART_WIDTH + x] = [
+                        (px[0] * steps).round() / steps,
+                        (px[1] * steps).round() / steps,
+                        (px[2] * steps).round() / steps,
+                    ];
+                }
+            }
+        }
+        if let Some(rows) = mutation.get("clip_rows") {
+            let first = rows["first"].as_u64().unwrap_or(0) as usize;
+            let count = rows["count"].as_u64().unwrap_or(0) as usize;
+            for y in first..first + count {
+                for x in 0..CHART_WIDTH {
+                    render[y * CHART_WIDTH + x] = [1.0, 1.0, 1.0];
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn shared_gate_fixture_matches_the_python_twin() {
+        let text = std::fs::read_to_string(fixture_path())
+            .expect("mods/film_sims/fixtures/look_lint_gates.json");
+        let fixture: serde_json::Value = serde_json::from_str(&text).expect("fixture json");
+        assert_eq!(fixture["schema"], "bionz-look-gate-fixture/1");
+        assert_eq!(fixture["chart_version"].as_u64(), Some(CHART_VERSION as u64));
+        let cases = fixture["cases"].as_array().expect("fixture cases");
+        assert!(cases.len() >= 20, "only {} fixture cases", cases.len());
+        let baseline = chart();
+        for case in cases {
+            let name = case["name"].as_str().expect("case name");
+            let gate = Gate::parse(case["gate"].as_str().expect("case gate")).expect("known gate");
+            let mut render = baseline.clone();
+            if let Some(mutation) = case.get("mutation") {
+                apply_fixture_mutation(&mut render, mutation);
+            }
+            let waiver_names: Vec<String> = case
+                .get("waivers")
+                .and_then(|value| value.as_array())
+                .map(|items| items.iter().filter_map(|item| item.as_str()).map(str::to_string).collect())
+                .unwrap_or_default();
+            let waivers = parse_waivers(&waiver_names).expect("fixture waivers are gates");
+            let (value, _) = match gate {
+                Gate::NeutralAxis => measure_neutral_axis(&baseline, &render),
+                Gate::SkinHue => measure_skin_hue(&baseline, &render),
+                Gate::MonotonicLuminance => measure_monotonic(&render),
+                Gate::Banding => measure_banding(&baseline, &render),
+                Gate::Clipping => measure_clipping(&baseline, &render),
+            };
+            let expected = case["expected_value"].as_f64().expect("expected_value");
+            let tolerance = case["tolerance"].as_f64().expect("tolerance");
+            assert!(
+                (value - expected).abs() <= tolerance,
+                "{name}: read {value} but the fixture expects {expected} +/- {tolerance}"
+            );
+            assert_eq!(
+                status_for(gate, value, &waivers).name(),
+                case["expected_status"].as_str().expect("expected_status"),
+                "{name}"
+            );
+        }
+    }
 }

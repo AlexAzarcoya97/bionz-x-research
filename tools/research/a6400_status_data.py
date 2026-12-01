@@ -221,29 +221,25 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9281",
-        path="docs/evidence/9281-bm35-kernel-module-cc-hook-route.md",
+        evidence_id="E9282",
+        path="docs/evidence/9282-m2-look-lint-five-gates-waivers-and-bridge-glue.md",
         date="2026-11-30",
-        title="BM-3.5: a module_alloc kernel-module route installs the movie CC hook and reaches a dispatch, which then faults",
+        title="M2 close-out: five RecipeChart v2 look gates, shared cross-host fixture and the lut_bridge conversion glue",
         demonstrated=(
-            "User-space insmod enters sys_init_module and the loader places the module .text in the boot module "
-            "region 0x5f000000-0x60000000 (observed trampolines 0x5f5582a4..0x5f55849c). init_module rewrites the "
-            "12 stock dispatcher bytes at 0x63d8fec6 with MOVW/MOVT + BLX to the module trampoline under "
-            "stop_machine and verifies the readback (48f2...). On the stable QEMU guest the trampoline runs on a "
-            "real SVC dispatch, replays 0x63ad4418 (r0=0xff) and reads cc_out = *(ctx+0x0c) = 0xffff0000 at 3.4 s. "
-            "Offline TestKernelRoute is 34/34 (27 photo/movie + 7 kernel-route, including the unaligned-"
-            "literal regression guard)."
+            "The five Redlamp gates carry identical (warn, fail) constants in Swift, Rust and Python; "
+            "preset-eval --lint-only lints the 52 real-stock Photo/Movie tables of the 13 shipped presets "
+            "(50 pass, 2 warn, 0 fail) and exits 1 on an unwaived failure. A 21-case synthetic fixture "
+            "(mods/film_sims/fixtures/look_lint_gates.json) is read by both hosts, and lut_bridge.convert_fuji_look "
+            "gates the M1 aces_fuji conversion: an unwaived fail raises LookLintError, a warn is disclosed. "
+            "Cargo is 131/131, the Python look-lint suite 32/32 and the M1 bridge suite 18/18."
         ),
         boundary=(
-            "The hook is installed and dispatched but not working: the stock continuation 0x63d8fed4 bl "
-            "0x63ad2178 faults with r0=0 (page domain fault 0x01b at 0, PC 0x63ad2178, LR 0x63d8fed9, "
-            "liro-kliro_81 pid 232) and the guest enters the exception monitor, so no success is claimed. The "
-            "trail is bounded by the loader's missing R_ARM_THM_MOVW_ABS_NC (unknown relocation 47), an unaligned "
-            "Thumb ldr.w pc literal in the first trampoline (guest PC 0xfed3f000), and the unknown r0=0 "
-            "continuation state; rmmod and SMP retirement are unverified. No camera, USB or physical SD card was "
-            "used."
+            "Host-only: no camera, USB, /dev/mem, QEMU or physical SD card. The fixture guards synthetic gate "
+            "measurements, not the two renderers on real presets (they intentionally differ); the lint stays opt-in "
+            "for direct fit_cube_to_isp callers. Reviewer LOW-2..LOW-5 folds (Sepia pin, waiver round-trip, waiver "
+            "count, README qualification) remain open, and the 13-vs-12 shipped-preset test failure is pre-existing."
         ),
-        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin, no loader, kernel module via insmod)",
+        tier="HOST-ONLY (Rust integer chain + Python continuous model, no QEMU/camera)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(

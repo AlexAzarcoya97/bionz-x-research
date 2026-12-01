@@ -11,6 +11,7 @@ The model-render tests need numpy (the same optional dependency the M1 bridge te
 """
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -200,6 +201,51 @@ class TestGates(unittest.TestCase):
             ll.lint(self.chart[:-1], self.chart)
 
 
+FIXTURE = ROOT / "mods/film_sims/fixtures/look_lint_gates.json"
+
+
+def _apply_mutation(pixels, mutation):
+    """Apply one declarative fixture mutation to this host's own chart."""
+    out = [tuple(px) for px in pixels]
+    if "tint_greys_chroma" in mutation:
+        out = _tint_greys(out, mutation["tint_greys_chroma"])
+    if "rotate_skin_degrees" in mutation:
+        out = _rotate_skin(out, mutation["rotate_skin_degrees"])
+    if "dip_ramp_lightness" in mutation:
+        out = _dip_ramp(out, mutation["dip_ramp_lightness"])
+    if "posterize_steps" in mutation:
+        out = _posterize_gate_rows(out, mutation["posterize_steps"])
+    if "clip_rows" in mutation:
+        rows = mutation["clip_rows"]
+        out = _clip_rows(out, rows["first"], rows["count"])
+    return out
+
+
+class TestSharedGateFixture(unittest.TestCase):
+    """The Rust and Python linters read one synthetic fixture; the numbers must agree."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.chart = _chart()
+        cls.fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
+
+    def test_schema_is_the_shared_contract(self):
+        self.assertEqual(self.fixture["schema"], "bionz-look-gate-fixture/1")
+        self.assertEqual(self.fixture["chart_version"], ll.CHART_VERSION)
+        self.assertEqual(self.fixture["chart"], {"width": ll.WIDTH, "height": ll.HEIGHT})
+        self.assertGreaterEqual(len(self.fixture["cases"]), 20)
+
+    def test_every_case_reads_the_expected_metric_and_status(self):
+        for case in self.fixture["cases"]:
+            with self.subTest(case=case["name"]):
+                render = _apply_mutation(self.chart, case.get("mutation", {}))
+                value, _ = ll.MEASUREMENTS[case["gate"]](self.chart, render)
+                self.assertAlmostEqual(value, case["expected_value"], delta=case["tolerance"])
+                waivers = ll.parse_waivers(case.get("waivers", ()))
+                status = ll.status_for(ll.GATE_BY_NAME[case["gate"]], value, waivers)
+                self.assertEqual(status, case["expected_status"])
+
+
 class TestWaiverModel(unittest.TestCase):
     def test_parse_accepts_known_gates_and_deduplicates(self):
         self.assertEqual(ll.parse_waivers(["neutral-axis"]), ("neutral-axis",))
@@ -363,6 +409,68 @@ class TestModelLint(unittest.TestCase):
         movie = ll.lint_container(PRESETS / "acros.bzlook", self.profile, domain="movie")
         self.assertEqual(movie["domain"], "movie")
         self.assertNotEqual(movie["lint"]["verdict"], ll.FAIL)
+
+
+@unittest.skipIf(np is None, "numpy required for the conversion glue")
+class TestBridgeGlue(unittest.TestCase):
+    """M2 gates the M1 `aces_fuji` conversion: an unwaived fail closes, warn is disclosed."""
+
+    @classmethod
+    def setUpClass(cls):
+        from lut_core import aces_fuji as af
+        from mods.film_sims import lut_bridge as lb
+
+        cls.af, cls.lb = af, lb
+        cls.stock = {
+            "ec_stock": [((38 + i * 9) << 6) for i in range(96)],
+            "fc_stock": [min(1023, 9 + i * 11) for i in range(96)],
+            "a0_stock": [1241, -205, -12, 62, 1116, -154, 30, -251, 1245],
+            "a1_stock": [0] * 9,
+            "b2_stock": [0] * 9,
+        }
+
+    def _cube(self, scale=(1.0, 1.0, 1.0)):
+        from lut_core.cube import Cube
+
+        # 33^3 matches a published Fujifilm .cube; a coarse cube aliases the log
+        # curves inside the fit and reads residual chroma on the neutral axis.
+        n = 33
+        axis = np.linspace(0.0, 1.0, n)
+        grid = np.stack(np.meshgrid(axis, axis, axis, indexing="ij"), -1)
+        table = np.clip(grid * np.asarray(scale, dtype=np.float64), 0.0, 1.0)
+        return Cube(n, np.zeros(3), np.ones(3), table, title="glue")
+
+    def _source(self):
+        return self.af.FUJI_SPACES["flog2-rec2020"]
+
+    def test_unwaived_failure_refuses_the_conversion(self):
+        from mods.film_sims.look_lint import LookLintError
+
+        with self.assertRaises(LookLintError) as caught:
+            self.lb.convert_fuji_look(
+                self._cube((0.0, 0.0, 0.0)), self.stock, source=self._source()
+            )
+        self.assertIsInstance(caught.exception, ValueError)
+        self.assertIn("unwaived", str(caught.exception))
+
+    def test_waived_failure_proceeds_with_disclosure(self):
+        fitted = self.lb.convert_fuji_look(
+            self._cube((0.0, 0.0, 0.0)), self.stock, source=self._source(),
+            waivers=("clipping",),
+        )
+        self.assertEqual(len(fitted.ec_sim), 96)
+        self.assertEqual(fitted.report["fuji_bridge"]["source"], "flog2-rec2020")
+        self.assertNotEqual(fitted.report["lint"]["verdict"], ll.FAIL)
+        gates = {row["gate"]: row for row in fitted.report["lint"]["results"]}
+        self.assertEqual(gates["clipping"]["status"], ll.WAIVED)
+
+    def test_warning_proceeds_and_is_disclosed(self):
+        fitted = self.lb.convert_fuji_look(
+            self._cube((1.09, 1.0, 0.91)), self.stock, source=self._source()
+        )
+        self.assertEqual(fitted.report["lint"]["verdict"], ll.WARN)
+        gates = {row["gate"]: row for row in fitted.report["lint"]["results"]}
+        self.assertEqual(gates["neutral-axis"]["status"], ll.WARN)
 
 
 def _ensure_cli():
