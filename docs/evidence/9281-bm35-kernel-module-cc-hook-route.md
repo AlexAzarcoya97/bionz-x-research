@@ -76,7 +76,8 @@
     trace-build serial (its `analysis.json` was not written), `run5` is a preliminary install (its module
     identity was not preserved in an `analysis.json`, so it is not used for a claim).
   - Offline receipt: `artifacts/tests/qemu-cp41/logs/live_picker_unicorn_34.log` (34 tests, OK);
-    `logs/knowledge_map_check.log` and `logs/ci_check.log` for the workspace gates.
+    `logs/knowledge_map_check_remediation.log` and `logs/ci_check_remediation.log` for the post-remediation
+    workspace gates (identical reruns of the original pair).
   - `artifacts/tests/qemu-cp41/guest-kallsyms.txt` at the `qemu-cp41` root (the `__ksymtab_*` export capture used
     for the module build, 4,047 lines; `run1/analysis.json:34` records that path) and
     `artifacts/tests/qemu-cp41/kallsyms-smoke.txt`.
@@ -104,15 +105,18 @@
      `MOVW/MOVT` constant; publication is `stop_machine(publish_patch)` (exported, GPL-only; design-document
      address `0x60173074`) with a data barrier between the second and third words, then data clean/invalidate and
      I-cache/branch-predictor maintenance **inlined in the module** (`movie_cc_kmod.c:72-85`, modeled on
-     `v7_coherent_kern_range` at `0x60119de4`; the module does not call that exported function). Readback is
+     `v7_coherent_kern_range` at `0x60119de4` — kallsyms presence only; no `__ksymtab_*` entry in
+     `guest-kallsyms.txt` — and the module does not call it). Readback is
      verified.
      `stop_machine` quiesces other CPUs but does not retire a task preempted inside the window (E0201); on this
      guest CPUs 1..3 are offline, and the SMP case remains **UNKNOWN**.
-  4. **Fail-closed behaviour.** Any precheck mismatch refuses before a write (`-EINVAL`); that path is
-     **live-proven** (run 15 below). Two `-EIO` paths are implemented but **UNTESTED** — neither was exercised live
-     or offline: a `stop_machine` failure returns `-EIO` with **no** restoration (`movie_cc_kmod.c:188-192`), and a
-     readback mismatch attempts `restore_stock` under `stop_machine` and returns `-EIO`
-     (`movie_cc_kmod.c:194-197`). There is no fallback to the user-space loader or to a fixed address.
+  4. **Fail-closed behaviour.** Any precheck mismatch refuses before a write (`-EINVAL`); the dispatcher-not-stock
+     branch is **live-proven** (run 15 below); the trampoline-range and patch-constant prechecks
+     (`movie_cc_kmod.c:170-186`) have source support only. Two `-EIO` paths are implemented but **UNTESTED** —
+     neither was exercised live or offline: a `stop_machine` failure returns `-EIO` with **no** restoration
+     (`movie_cc_kmod.c:188-192`), and a readback mismatch attempts `restore_stock` under `stop_machine` and
+     returns `-EIO` (`movie_cc_kmod.c:194-197`). There is no fallback to the user-space loader or to a fixed
+     address.
      **Verified control:** the refusal build (`kmod-diag`, expected first word `0x4605b571`) leaves the dispatcher
      stock; run 15 logs `FILMCC refuse: dispatcher is not stock` (twice), `init failed rc=-22`, `insmod_rc=22`,
      readback stock before/after/late (`70b505460c4644f5a4fa2846`), no module listed and no fault
@@ -162,7 +166,7 @@
 - **Next (reviewer-defined gate order):**
   1. **Gate now:** a clean, fault-free continuation through `0x63ad2178`, established with **paired stock and
      non-trace-hook register captures at the same early dispatch instant** (without gdbstub for the behaviour
-     claim). Hook success for *this* checkpoint — install + real dispatch + observed `cc_out` (run 13) — is
+     claim). The checkpoint's dispatch observation — install + real dispatch + observed `cc_out` (run 13) — is
      already reached; it is not the open gate.
   2. **Later gate:** movie-time pointers (`0x643AFB84`/`0x643AE994`, unlike the ~3.4 s dispatch's `cc=0xffff0000`)
      and only then a real movie encode with the look tables, confirming the `cc_out` record and image bytes; keep
