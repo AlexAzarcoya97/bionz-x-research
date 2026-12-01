@@ -389,14 +389,14 @@ text = "The mlv2 a7c target called setTextDirect and setMode at viewUnified2.so 
 evidence = ["E2766", "E9203"]
 
 [[claim]]
-id = "C32"
+id = "C35"
 entities = ["mod.loader-v2", "mod.rear-lcd-60fps"]
 status = "verified-physical"
 text = "The Mod Loader v2 ILCE-7M3 4.04 reference layout (reference_layout_ilce7m3.txt, a QEMU capture) is valid on the owner's camera: the live im.elf maps all 90 of its libraries from the same files (device and inode) with the same segments, the ELF bss of the 15 libraries that have one is covered in both captures, and only the bases differ, which the core relocates from /proc/self/maps. libObj.so, viewUnified2.so, libtestcmd.so, libSysDef.so and libbackup.so are identical including their anonymous mappings, and the single relocated word of the 4.04 RearLcd60fps build (libbackup.so +0x1213) stays inside libbackup.so. 16 USB and network service libraries are mapped only on the camera in service mode."
 evidence = ["E0811", "E0808"]
 
 [[claim]]
-id = "C33"
+id = "C36"
 entities = ["mod.loader-v2"]
 status = "verified-offline"
 text = "The anonymous mapping that follows a library in a maps capture is not always its bss: for 27 of the 90 ILCE-7M3 reference libraries it differs between QEMU and the camera because the kernel merges a neighbour into it (libInfraHdmi.so: none vs 200,704 bytes). pack_mod_v2.read_layout now caps that extension at the library's own ELF bss (page_up(p_vaddr+p_memsz) - page_up(p_vaddr+p_filesz) of the last PT_LOAD) from a <layout>.bss.json sidecar pinned to the layout's SHA-256 (tools/research/layout_bss_caps.py); in the ILCE-7M3 reference this removes 520,192 bytes from 12 library ranges, leaves libObj.so and RearLcd60fps's relocation unchanged, and layouts without a sidecar behave as before. The core uses a library's reference end only to classify hook targets."

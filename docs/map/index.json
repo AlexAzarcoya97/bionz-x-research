@@ -636,13 +636,22 @@
         "C8501",
         "C8502",
         "C8512",
+        "C8515",
         "C8511",
+        "C8517",
+        "C8519",
+        "C8520",
+        "C8521",
         "C8504",
         "C8505",
+        "C8522",
         "C8506",
         "C8507",
         "C8508",
-        "C8509"
+        "C8509",
+        "C8514",
+        "C8516",
+        "C8518"
       ],
       "inactive_claims": [
         "R01",
@@ -2094,8 +2103,8 @@
         "C20",
         "C22",
         "C31",
-        "C32",
-        "C33"
+        "C35",
+        "C36"
       ],
       "inactive_claims": []
     },
@@ -2173,7 +2182,7 @@
       "anchor": "mods.md#mod-rear-lcd-60fps",
       "active_claims": [
         "C17",
-        "C32"
+        "C35"
       ],
       "inactive_claims": []
     },
@@ -3396,6 +3405,7 @@
         "C7946",
         "C7948",
         "C7947",
+        "C6029",
         "C7949"
       ],
       "inactive_claims": [
@@ -15293,7 +15303,7 @@
       {
         "area": "mods",
         "kind": "claim",
-        "id": "C32",
+        "id": "C35",
         "file": "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md",
         "status": "verified-physical"
       },
@@ -15347,14 +15357,14 @@
       {
         "area": "mods",
         "kind": "claim",
-        "id": "C32",
+        "id": "C35",
         "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
         "status": "verified-physical"
       },
       {
         "area": "mods",
         "kind": "claim",
-        "id": "C33",
+        "id": "C36",
         "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
         "status": "verified-offline"
       },
@@ -26558,6 +26568,22 @@
         "id": "C6028",
         "file": "6028-avcam-9r-s4-band-v19-209-oril-exif-ifd-and-nzgraph-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6029",
+        "file": "6028-avcam-9r-s4-band-v19-209-oril-exif-ifd-and-nzgraph-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6029": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6029",
+        "file": "6029-avcam-9r-s4-band-v20-depko-kuser-abs32-and-tailcall-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E7000": [
@@ -27840,6 +27866,87 @@
         "kind": "claim",
         "id": "C8512",
         "file": "8512-libobj-o1b-input-callbacks.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8514": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8514",
+        "file": "8514-libobj-o2f-net.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8515": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8515",
+        "file": "8515-libobj-o2d-display.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8516": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8516",
+        "file": "8516-libobj-o1b-wrppr-input.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8517": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8517",
+        "file": "8517-libobj-o2f-model-toinstance.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8518": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8518",
+        "file": "8518-libobj-o1a-plt-slot-providers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8519": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8519",
+        "file": "8519-libobj-o1a-defroot-exports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8520": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8520",
+        "file": "8520-libobj-o1b-widget-lifecycle.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8521": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8521",
+        "file": "8521-libobj-o1c-gen-lifecycle.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8522": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8522",
+        "file": "8522-libobj-o2c-still-effect.md",
         "status": "verified-offline"
       }
     ],
@@ -35371,6 +35478,15 @@
     "4031-avcam-s2a-cdiag-untagged-ledger.md": [
       "qemu-a6400"
     ],
+    "4032-avcam-s2d-iml-handler-nl-bands.md": [
+      "qemu-a6400"
+    ],
+    "4033-avcam-s1b-sdf-int-error-nl-band.md": [
+      "qemu-a6400"
+    ],
+    "4034-avcam-s1b-sdf-nl-remainder.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -35714,6 +35830,33 @@
       "l3-userspace"
     ],
     "8512-libobj-o1b-input-callbacks.md": [
+      "l3-userspace"
+    ],
+    "8514-libobj-o2f-net.md": [
+      "l3-userspace"
+    ],
+    "8515-libobj-o2d-display.md": [
+      "l3-userspace"
+    ],
+    "8516-libobj-o1b-wrppr-input.md": [
+      "l3-userspace"
+    ],
+    "8517-libobj-o2f-model-toinstance.md": [
+      "l3-userspace"
+    ],
+    "8518-libobj-o1a-plt-slot-providers.md": [
+      "l3-userspace"
+    ],
+    "8519-libobj-o1a-defroot-exports.md": [
+      "l3-userspace"
+    ],
+    "8520-libobj-o1b-widget-lifecycle.md": [
+      "l3-userspace"
+    ],
+    "8521-libobj-o1c-gen-lifecycle.md": [
+      "l3-userspace"
+    ],
+    "8522-libobj-o2c-still-effect.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
