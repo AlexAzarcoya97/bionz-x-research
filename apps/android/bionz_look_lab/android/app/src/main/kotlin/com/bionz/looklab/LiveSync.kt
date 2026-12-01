@@ -662,9 +662,11 @@ class LiveSyncPass(
     /**
      * May its full file (or its ack without download) go now: the backlog's
      * downloads wait while paused; acks without download free queue slots
-     * and still go.
+     * and still go, unless the policy leaves such files in the queue.
      */
-    private fun fullAllowed(i: Item) = rank(i) > 0 || !policy.backlogPaused() || !downloads(i)
+    private fun fullAllowed(i: Item) =
+        (rank(i) > 0 || !policy.backlogPaused() || !downloads(i)) &&
+            (downloads(i) || i.alreadySynced || !policy.leavesUnwanted())
 
     /** 2: asked for by the user, 1: a new arrival, 0: the backlog. */
     private fun rank(i: Item) = when {
@@ -704,11 +706,11 @@ class LiveSyncPass(
         // 1. Asked for, newest request first: its preview, then its full file.
         val asked = pending.filter { it.askedAt > 0L }.sortedBy { it.askedAt }
         previewOf(asked)?.let { return Step.Preview(it) }
-        if (fullsMayJump()) asked.lastOrNull { fullDue(it) }?.let { return Step.Full(it) }
+        if (fullsMayJump()) asked.lastOrNull { fullDue(it) && fullAllowed(it) }?.let { return Step.Full(it) }
         // 2. New arrivals: previews newest first, then full files oldest first.
         val (fresh, backlog) = pending.filter { it.askedAt == 0L }.partition { it.fresh }
         previewOf(fresh)?.let { return Step.Preview(it) }
-        if (fullsMayJump()) fresh.firstOrNull { fullDue(it) }?.let { return Step.Full(it) }
+        if (fullsMayJump()) fresh.firstOrNull { fullDue(it) && fullAllowed(it) }?.let { return Step.Full(it) }
         // 3. The backlog: previews newest first, then full files strictly in seq order
         // (past a file the camera refuses, with per-file acks). Paused: no
         // download of the backlog, and with a cumulative ack nothing may pass it.

@@ -722,6 +722,13 @@ interface QueuePolicy {
     /** Work of higher rank waits outside the queue (files asked for on the card): end the pass between steps. */
     fun shouldYield(): Boolean = false
 
+    /**
+     * A file not downloaded now is left in the camera's queue instead of
+     * acked without download: the queue is then the only way to fetch it
+     * later (/file/<seq>), as when the card routes are off.
+     */
+    fun leavesUnwanted(): Boolean = false
+
     companion object {
         val DEFAULT = object : QueuePolicy {}
     }
@@ -740,8 +747,17 @@ class CatalogQueuePolicy(
     private val photoHasPreview: (CardRow) -> Boolean,
     /** "Download all files" is paused. */
     private val paused: () -> Boolean,
-    private val askedWaiting: () -> Boolean
+    private val askedWaiting: () -> Boolean,
+    /**
+     * The card routes are off (a published Wi-Fi password): the same rules
+     * through the queue alone. Previews by /preview/<seq> (RAWs only), a
+     * full file by /file/<seq> when asked for, and nothing acked without a
+     * download, so it can still be asked for later.
+     */
+    private val queueOnly: Boolean = false
 ) : QueuePolicy {
+    override fun leavesUnwanted() = queueOnly
+
     override fun isNew(entry: ManifestEntry) = !rowOf(entry).baseline
 
     override fun wantsFull(entry: ManifestEntry): Boolean {

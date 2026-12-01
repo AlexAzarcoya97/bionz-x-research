@@ -992,7 +992,11 @@ class WifiSyncForegroundService : Service() {
                 // A published Wi-Fi passphrase: the camera refuses its card
                 // routes (403), so the sync stays the one before catalogs.
                 if (status.catalog && status.weakPassphrase) blockCatalog(CameraHttpClient.WEAK_PASSPHRASE)
-                val catalogMode = status.catalog && !catalogBroken
+                // A camera with a catalog: previews, full files only when asked.
+                // Its card routes may be off (catalogBroken: a published Wi-Fi
+                // password): the same rules then go through the queue alone.
+                val cardMode = status.catalog
+                val catalogMode = cardMode && !catalogBroken
                 updateState {
                     catalog = if (catalogMode) 1 else 0
                     catalogBlocked = catalogBlock
@@ -1007,16 +1011,16 @@ class WifiSyncForegroundService : Service() {
                 }
                 // A queue without folders: its entries are the watched folder's.
                 val entries = client.fetchManifestAll(watermark).let {
-                    if (catalogMode) withQueueFolder(it, queueFolderOf(status.dcimDir, status.allFolders)) else it
+                    if (cardMode) withQueueFolder(it, queueFolderOf(status.dcimDir, status.allFolders)) else it
                 }
-                val rows = if (catalogMode) QueueRows(status.cameraId) else null
-                val policy = queuePolicy(rows)
+                val rows = if (cardMode) QueueRows(status.cameraId) else null
+                val policy = queuePolicy(rows, queueOnly = !catalogMode)
                 answerSyncNow(entries, status.cameraId, policy)
                 var outcome = LiveSyncPass.Outcome.DONE
                 if (entries.isNotEmpty()) {
                     acquireTransferWakeLock()
                     try {
-                        outcome = runLivePass(client, status, cfg, entries, liveGen, gen, rows, policy)
+                        outcome = runLivePass(client, status, cfg, entries, liveGen, gen, rows, policy, catalogMode)
                     } finally {
                         releaseTransferWakeLock()
                     }
@@ -1409,20 +1413,23 @@ class WifiSyncForegroundService : Service() {
         liveGen: Int,
         gen: Int,
         rows: QueueRows?,
-        policy: QueuePolicy
+        policy: QueuePolicy,
+        /** The card routes answer (/cpreview, /cfile): any file's preview by name. */
+        cardRoutes: Boolean
     ): LiveSyncPass.Outcome {
-        val catalogMode = rows != null
-        // With a catalog every file gets its preview (any file, /cpreview);
-        // before, the instant preview setting asks the RAWs' only.
-        previewPolicy.enabled = catalogMode || cfg.arwInstantPreview
-        previewPolicy.anyFile = catalogMode
+        val cardMode = rows != null
+        // With a catalog every file gets its preview (any file by /cpreview,
+        // the RAWs' by /preview/<seq> when the card routes are off); before,
+        // the instant preview setting asks the RAWs' only.
+        previewPolicy.enabled = cardMode || cfg.arwInstantPreview
+        previewPolicy.anyFile = cardMode && cardRoutes
         // A preview, or a partial file, only lives while its photo is still
         // listed by the camera (its queue, or with a catalog its card).
-        if (!catalogMode) livePreviews.retainOnly(entries.map { it.key })
+        if (!cardMode) livePreviews.retainOnly(entries.map { it.key })
         incoming.retainParts(status.cameraId, entries + (rows?.partsToKeep() ?: emptyList()))
         unreadableFiles.retainOnly(entries.map { it.key })
         val pass = LiveSyncPass(
-            io = ServiceLiveIo(client, status, liveGen, gen, rows),
+            io = ServiceLiveIo(client, status, liveGen, gen, rows, cardRoutes),
             entries = entries,
             session = liveSession,
             previews = previewPolicy,
@@ -1446,16 +1453,18 @@ class WifiSyncForegroundService : Service() {
 
     /**
      * How the live pass treats the queue: with a catalog ([rows] is the
-     * card), previews, and a full file only when asked for; before catalogs,
-     * every file comes, as it always did.
+     * card), previews, and a full file only when asked for, through the
+     * queue alone when the card routes are off ([queueOnly]); before
+     * catalogs, every file comes, as it always did.
      */
-    private fun queuePolicy(rows: QueueRows?): QueuePolicy =
+    private fun queuePolicy(rows: QueueRows?, queueOnly: Boolean): QueuePolicy =
         if (rows != null) {
             CatalogQueuePolicy(
                 rowOf = rows::rowOf,
                 photoHasPreview = rows::photoHasPreview,
                 paused = { pausedNow },
-                askedWaiting = { askedForQueue.get() }
+                askedWaiting = { askedForQueue.get() },
+                queueOnly = queueOnly
             )
         } else {
             QueuePolicy.DEFAULT
@@ -1498,7 +1507,9 @@ class WifiSyncForegroundService : Service() {
         private val liveGen: Int,
         private val gen: Int,
         /** The card's rows, with a camera that has a catalog; null before catalogs. */
-        private val rows: QueueRows? = null
+        private val rows: QueueRows? = null,
+        /** The card routes answer; false: previews by /preview/<seq> only. */
+        private val cardRoutes: Boolean = true
     ) : LiveSyncIo {
         private val cameraId = status.cameraId
         private var bytesPending = status.bytesPending
@@ -1512,7 +1523,7 @@ class WifiSyncForegroundService : Service() {
         }
 
         override fun fetchPreview(entry: ManifestEntry) =
-            if (rows != null && entry.folder.isNotEmpty()) {
+            if (rows != null && cardRoutes && entry.folder.isNotEmpty()) {
                 client.fetchCardPreview(entry.folder, entry.name)
             } else {
                 client.fetchPreview(entry.seqId)

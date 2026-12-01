@@ -82,11 +82,12 @@ class QueueModesTest {
     /** As the service: a preview fetched counts for its whole photo (RAW+JPG pair). */
     private fun io() = QueueIo { withPreview.add(rowOf(it).photoKey) }
 
-    private fun policy() = CatalogQueuePolicy(
+    private fun policy(queueOnly: Boolean = false) = CatalogQueuePolicy(
         rowOf = ::rowOf,
         photoHasPreview = { it.photoKey in withPreview },
         paused = { paused },
-        askedWaiting = { asked }
+        askedWaiting = { asked },
+        queueOnly = queueOnly
     )
 
     private fun pass(
@@ -97,7 +98,7 @@ class QueueModesTest {
         pollEveryStep: Boolean = false
     ) = LiveSyncPass(
         io, entries, LiveSyncSession(),
-        PreviewPolicy().apply { anyFile = policy is CatalogQueuePolicy },
+        PreviewPolicy().apply { anyFile = policy is CatalogQueuePolicy && !policy.leavesUnwanted() },
         Int.MAX_VALUE, clock,
         pollIntervalNanos = if (pollEveryStep) 0L else Long.MAX_VALUE,
         perFileAcks = perFileAcks,
@@ -189,6 +190,37 @@ class QueueModesTest {
         val io = io()
         assertEquals(LiveSyncPass.Outcome.YIELDED, pass(io, queue(), policy()).run())
         assertTrue(io.calls.isEmpty())
+    }
+
+    @Test
+    fun cardRoutesOffPreviewsOfRawsOnlyAndNothingAckedUnasked() {
+        // A published Wi-Fi password: /catalog, /cpreview, /cfile refused.
+        val io = io()
+        val outcome = pass(io, queue(), policy(queueOnly = true)).run()
+        assertEquals(LiveSyncPass.Outcome.DONE, outcome)
+        // The RAWs' previews (/preview/<seq>), new photo first; no JPEG
+        // preview, no full file, no ack: each file stays in the camera's
+        // queue, the only way to ask for it later.
+        assertEquals(listOf("preview 3", "preview 1"), io.calls)
+    }
+
+    @Test
+    fun cardRoutesOffAFileAskedForComesThroughTheQueue() {
+        ask(entry(4, 5, "JPG", 9 * MB), urgent = true)
+        ask(entry(1, 1), urgent = false)
+        withPreview.add("100MSDCF/DSC00005")
+        withPreview.add("100MSDCF/DSC00001")
+        val io = io()
+        pass(io, queue(), policy(queueOnly = true)).run()
+        assertEquals(listOf("full 4", "ack 4", "full 1", "ack 1"), io.calls)
+
+        // Paused: what is asked for waits in the queue, neither downloaded nor acked.
+        rows.clear()
+        ask(entry(1, 1), urgent = false)
+        paused = true
+        val io2 = io()
+        pass(io2, queue(), policy(queueOnly = true)).run()
+        assertFalse(io2.calls.any { it.startsWith("full") || it.startsWith("skip") || it.startsWith("ack") })
     }
 
     @Test
