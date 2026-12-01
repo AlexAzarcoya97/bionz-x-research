@@ -17,9 +17,10 @@ Labels: [C] confirmed in the 2.02 binaries or by a Unicorn receipt, [I] inferenc
   by any method". The port uses the tool's value for the 11 others (now checked by a `repo_targets`
   entry) and resolves the two by hand:
   - `HOOK_REFRESH` = `viewUnified2.so + 0x862320`, the `PAS_MenuListTab` row draw. It is the ILCE-7C
-    `0x7fa718` and ILCE-6400A `0x5afcd0` function: on all four bodies checked its only caller is the
-    menu refresh, at the same place (8th call, `+0x44`, second argument forwarded), and the four menu
-    refresh functions are instruction-identical apart from call targets. The 2.02 build of the row draw
+    `0x7fa718` and ILCE-6400A `0x5afcd0` function: on all four bodies checked the menu refresh is its
+    only direct caller, at the same place (8th call, `+0x44`, second argument forwarded; on 2.02 and the
+    7C nothing else refers to it), and the 2.02, 7C and 6400A menu refresh functions are
+    instruction-identical apart from call targets. The 2.02 build of the row draw
     has a larger frame (`0x74/0x18`, ILCE-7C `0x6c/0x18`) and keeps the menu in `r5`, so its first 14
     bytes differ and the tool's 16-byte signature, learned from the ILCE-6400 and 6400A, found nothing.
     The guard now expects the 2.02 bytes and the trampoline replays them.
@@ -84,11 +85,13 @@ tab-bar icon `0x97c`.
 <details>
 <summary>3.1 <code>HOOK_REFRESH</code> = <code>0x862320</code></summary>
 
-Call graph (direct `bl`/`blx` and data words scanned over the whole file):
+References, by an exhaustive scan of each file: direct `bl`/`blx` in `.text`, every aligned 32-bit word
+of the file, relocation targets, and addresses built by `ldr rX, [pc, #i]` or `ldr.w rX, [pc, #i]`
+followed within 64 bytes by `add rX, pc` (ZV-E10 and 7C; direct calls only for the 6400A and 6400):
 
 | Body | Row draw | Its callers | Menu refresh | Call site | Data words pointing at the row draw |
 | --- | --- | --- | --- | --- | --- |
-| ZV-E10 2.02 | `0x862320` | 1 | `0x8629f8` | `0x862a3c` (`+0x44`) | none |
+| ZV-E10 2.02 | `0x862320` | 1 | `0x8629f8` | `0x862a3c` (`+0x44`) | none (the menu refresh itself: one, its vtable word) |
 | ILCE-7C 2.00 | `0x7fa718` | 1 | `0x7fada8` | `0x7fadec` (`+0x44`) | none |
 | ILCE-6400A 1.01 | `0x5afcd0` | 1 | `0x5b0360` | `0x5b03a4` (`+0x44`) | |
 | ILCE-6400 8.2.6.0 | `0x5aba80` | 1 | `0x5ac110` | `0x5ac154` (`+0x44`) | |
@@ -146,7 +149,9 @@ References (`ldr rX, [pc, #i]` … `add rX, pc` pairs in `.text` that form an ad
 `0x861314..0x86134e` of the tab bar draw `0x861218` (the menu refresh's third call). It reads
 `table + (tab << 3)` for each tab index below the count at `menu + 0x1e4` (getter `0x860c20`) and is
 aligned instruction for instruction with the 7C and 6400 loops. The other references are to `+0x38`, `+0x48`,
-`+0x6c` of table 1 and to `0xa8b300`/`0xa8b324`; none points into either slot 6. With a seventh tab
+`+0x6c` of table 1 and to `0xa8b300`/`0xa8b324`. The exhaustive scan of section 3.1 (calls, every word
+of the file, relocations, 16- and 32-bit `ldr` + `add pc`) finds no reference into either slot 6 on
+2.02 or on the 7C. With a seventh tab
 the loop reads slot 6, which is why the guard writes `(0x215, 0, 0x5b, 0x42)` there.
 
 The 4-byte constant after table 2 on the older builds is read by the per-row draw (7C `0x7fa550` →
@@ -241,10 +246,11 @@ python -m tools.fw_profiles resolve zve10-fw202-8276 --no-publish   # the two fl
 ## 10. Not established
 
 - Any run on a ZV-E10: install, the Mods tab, the MENU key, WiFiSync. A read-only first step settles the
-  live side: `mlv2_guard check` on the camera writes nothing and prints `TARGET … view_bias testcmd_bias`
-  and `STATE hooks=stock v1_build=-1 shim=zero` only if the 2.02 bytes are at all three sites, both
-  slots are zero and the cave is empty; one `/proc/<im.elf>/maps` capture gives the bases.
-- Other firmware: ZV-E10 2.03 splits the view code over `viewUnified2/3/4.so`
-  (E0812, on `main`); the guard refuses
-  any build whose bytes differ.
+  live side: `mlv2_guard check` (guard and request copied into the RAM folder `/tmp_bt`) only reads
+  `im.elf` through `/proc/<pid>/mem`, attaches to no thread, and prints `TARGET … view_bias testcmd_bias`
+  and `STATE hooks=stock v1_build=-1 shim=zero` only if the 2.02 bytes are at all three sites and the
+  cave is empty (`install` also requires both rectangle slots to be zero); one `/proc/<im.elf>/maps`
+  capture gives the bases.
+- Other firmware: ZV-E10 2.03 splits the view code over `viewUnified2/3/4.so` (E0812, on `main`); the
+  guard refuses any build whose bytes differ.
 - An install route for this body (SD boot companion, debugger session) is not qualified here.
