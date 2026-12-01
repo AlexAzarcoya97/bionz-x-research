@@ -94,8 +94,21 @@
           "files": [
             {
               "build": "8.2.5.7",
-              "available": false,
-              "reason": "No RearLcd60fps.mod is published for build 8.2.5.7: the repository's mods/rear_lcd_60fps/RearLcd60fps.mod is the captured 8.2.6.0 build."
+              "available": true,
+              "asset": "ilce_6400-8.2.5.7/RearLcd60fps.mod",
+              "size": 768,
+              "sha256": "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af",
+              "smod_version": 2,
+              "version": "captured 2.00 build 8.2.6.0, same code in 8.2.5.7, repository f958fd4e (the file the Mod Manager bundles)",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "f958fd4ea2e209de7961766b2bf3f1b6cbf07c28",
+                "path": "mods/rear_lcd_60fps/RearLcd60fps.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/f958fd4ea2e209de7961766b2bf3f1b6cbf07c28/mods/rear_lcd_60fps/RearLcd60fps.mod"
+              },
+              "note": "The same file as for build 8.2.6.0: its hook (Backup_read, libbackup.so + 0x1204) and the three viewUnified2.so functions it calls sit at the same offsets with the same code in 8.2.5.7. Not run from the phone on an 8.2.5.7 camera yet.",
+              "reason": null
             },
             {
               "build": "8.2.6.0",

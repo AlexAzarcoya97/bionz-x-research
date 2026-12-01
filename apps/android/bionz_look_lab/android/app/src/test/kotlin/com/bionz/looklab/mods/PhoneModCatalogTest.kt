@@ -53,7 +53,15 @@ class PhoneModCatalogTest {
             listOf("menu_touch_full", "arrivederci", "rear_lcd_60fps", "mods_tab_look", "open_gate_sensor", "open_gate_32", "wifisync"),
             catalog.mods.map { it.id },
         )
-        assertEquals(setOf("menu_touch_full", "open_gate_sensor", "open_gate_32", "wifisync"), catalog.mods.filter { it.available }.map { it.id }.toSet())
+        assertEquals(
+            setOf("menu_touch_full", "rear_lcd_60fps", "open_gate_sensor", "open_gate_32", "wifisync"),
+            catalog.mods.filter { it.available }.map { it.id }.toSet(),
+        )
+        // RearLcd60fps: the 8.2.6.0 file, its hook and calls checked on 8.2.5.7 (same offsets and code).
+        assertEquals(
+            Artifact("ilce_6400-8.2.5.7/RearLcd60fps.mod", 768, "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"),
+            catalog.byId("rear_lcd_60fps")!!.artifact,
+        )
         // The touch mod is the loader release's own file.
         val touch = catalog.byId("menu_touch_full")!!.artifact!!
         assertEquals("ilce_6400-8.2.5.7/MenuTouchFull.mod", touch.name)

@@ -39,10 +39,12 @@
      "exclusive_group": null,
      "requires_ack": false,
      "warning": null,
-     "available": false,
-     "unavailable_reason": "No RearLcd60fps.mod is published for build 8.2.5.7: the repository's mods/rear_lcd_60fps/RearLcd60fps.mod is the captured 8.2.6.0 build.",
-     "path": null,
-     "smod": null
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/RearLcd60fps.mod",
+     "smod": {
+      "sha256": "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"
+     }
     },
     {
      "id": "mods_tab_look",
@@ -138,10 +140,12 @@
      "exclusive_group": null,
      "requires_ack": false,
      "warning": null,
-     "available": false,
-     "unavailable_reason": "No RearLcd60fps.mod is published for build 8.2.5.7: the repository's mods/rear_lcd_60fps/RearLcd60fps.mod is the captured 8.2.6.0 build.",
-     "path": null,
-     "smod": null
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/RearLcd60fps.mod",
+     "smod": {
+      "sha256": "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"
+     }
     },
     {
      "id": "mods_tab_look",
@@ -265,10 +269,12 @@
      "exclusive_group": null,
      "requires_ack": false,
      "warning": null,
-     "available": false,
-     "unavailable_reason": "No RearLcd60fps.mod is published for build 8.2.5.7: the repository's mods/rear_lcd_60fps/RearLcd60fps.mod is the captured 8.2.6.0 build.",
-     "path": null,
-     "smod": null
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/RearLcd60fps.mod",
+     "smod": {
+      "sha256": "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"
+     }
     },
     {
      "id": "mods_tab_look",
@@ -1369,7 +1375,6 @@
    "mac_plan": {
     "has_changes": true,
     "blocking_errors": [
-     "No RearLcd60fps.mod is published for build 8.2.5.7: the repository's mods/rear_lcd_60fps/RearLcd60fps.mod is the captured 8.2.6.0 build.",
      "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none."
     ],
     "warnings": [],
@@ -1384,6 +1389,13 @@
       "filename": "MenuTouchFull.mod",
       "path": "mods/ilce_6400-8.2.5.7/MenuTouchFull.mod",
       "sha256": "6abfd294cbd72f36cfda4e6ad4e02ece3754886b145128f823e6593c0b796ad5"
+     },
+     {
+      "id": "rear_lcd_60fps",
+      "title": "Rear LCD 60fps (High Quality)",
+      "filename": "RearLcd60fps.mod",
+      "path": "mods/ilce_6400-8.2.5.7/RearLcd60fps.mod",
+      "sha256": "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"
      }
     ],
     "mods_to_update": [],
