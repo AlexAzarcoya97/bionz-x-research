@@ -472,24 +472,24 @@
       "vaddr": "0x003ebb80",
       "size": 20,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
     },
     {
       "symbol": "_ZN8ViewBase20transformToFuncEventEmR9ParamList",
       "vaddr": "0x003ebb94",
       "size": 30,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
     },
     {
       "symbol": "_ZN8ViewBase20transformToFuncEventEm",
       "vaddr": "0x003ebbb2",
       "size": 28,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
     },
     {
       "symbol": "_ZN8ViewBase9setConfigEP11AppConfigIF",
@@ -630,40 +630,40 @@
       "vaddr": "0x003ec1a6",
       "size": 70,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
     },
     {
       "symbol": "_ZN8ViewBase17setCautionTriggerEttb",
       "vaddr": "0x003ec1ec",
       "size": 18,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
     },
     {
       "symbol": "_ZN8ViewBase16setCautionFactorEtb",
       "vaddr": "0x003ec1fe",
       "size": 16,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
     },
     {
       "symbol": "_ZN8ViewBase13enableCautionEtb",
       "vaddr": "0x003ec230",
       "size": 16,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
     },
     {
       "symbol": "_ZN8ViewBase23attachCautionCloseEventEm",
       "vaddr": "0x003ec2a8",
       "size": 16,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8529"]
     },
     {
       "symbol": "_ZN8ViewBase6onLoadEv",
