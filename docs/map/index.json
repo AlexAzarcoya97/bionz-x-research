@@ -58,7 +58,7 @@
     "mods": {
       "title": "Mod Loader and firmware mods",
       "doc": "docs/map/mods.md",
-      "reviewed": "2026-11-27",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "native-debugger": {
@@ -70,7 +70,7 @@
     "platform-multidevice": {
       "title": "CXD90045 multi-device platform",
       "doc": "docs/map/platform-multidevice.md",
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "qemu-a6400": {
@@ -2091,7 +2091,9 @@
         "C19",
         "C20",
         "C22",
-        "C31"
+        "C31",
+        "C32",
+        "C33"
       ],
       "inactive_claims": []
     },
@@ -2168,7 +2170,8 @@
       ],
       "anchor": "mods.md#mod-rear-lcd-60fps",
       "active_claims": [
-        "C17"
+        "C17",
+        "C32"
       ],
       "inactive_claims": []
     },
@@ -2438,7 +2441,9 @@
       "active_claims": [
         "C15",
         "C16",
-        "C18"
+        "C18",
+        "C19",
+        "C20"
       ],
       "inactive_claims": []
     },
@@ -15245,6 +15250,20 @@
     ],
     "E0808": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C32",
+        "file": "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C19",
+        "file": "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C936",
@@ -15281,6 +15300,42 @@
         "id": "C937",
         "file": "0810-ilce-7m3-self-contained-ram-kit-libjit-and-persistent-state-lock-in-qemu.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0811": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C32",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C33",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C19",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C20",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "hazard",
+        "id": "H02",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md"
       }
     ],
     "E1777": [
@@ -32776,6 +32831,10 @@
     ],
     "0810-ilce-7m3-self-contained-ram-kit-libjit-and-persistent-state-lock-in-qemu.md": [
       "qemu-a6400"
+    ],
+    "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md": [
+      "mods",
+      "platform-multidevice"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
