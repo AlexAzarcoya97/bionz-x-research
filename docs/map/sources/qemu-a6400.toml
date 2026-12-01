@@ -342,6 +342,7 @@ records = [
   "E7048",
   "E7047",
   "E7049",
+  "E7050",
   "E1888",
   "E1889",
   "E1890",
@@ -6528,3 +6529,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v11 (tools/research/avcam_linked_v11_specs.py, docs/avcam-map/linked-v11-{upgrades-1,located-1}.jsonl: 3-level vtable-equipped pImpl object graphs PIMPL_L1/PIMPL_L2 + 6-MiB COW MEGA_PIMPL arena 0x24000000, non-overlapping live osal_uipc.ko vpool arenas 0x22000000/0x22100000 + current_thread_info()->task + ARM ELF TLS DTV + RX/COW .text guard, +4/+8 polymorphic array & std::vector container modes, AAPCS stack-argument [sp_init + 0..0x40] seeding, 1-hop callee immediate extraction, relocated .data vtable discovery, tail-call/TBB/TBH CFG decoder, and 8-deep CMP-first greedy concolic hill-climber, stub_hits == []) cold-verifies 433 Slot-5-band (0x63c40000..0x63dd6000) Shard 9R contracts with 0 diffs: 427 DECOMPILED -> SPEC_READY (10,563 / 10,563 insns and 698 branches across 2,293 clean runs) and all 6 remaining strictly-uncited >=0x63dc7280 .rodata false-prologue rows UNMAPPED -> LOCATED, advancing S9R spec_ready 41,806 -> 42,233, unmapped 1,274 -> 1,268, and overall maturity 95.80845505% -> 95.89735502%."
 evidence = ["E7049", "E7047", "E7043", "E6019"]
+
+[[claim]]
+id = "C7950"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay batch 5 on av-cam.bin 90d515cf from the unpacked ILCE-6400 Ver. 2.00 updater (tests/test_avcam_s9r_7bin_tags_batch5.py: the E7048 VM with COW rollback extended to Python-service writes; eight plain consumers replayed to return with AAPCS r4..r11 preserved and stub_hits == []; the endless task loops 0x636d8348 and 0x6376400c replayed one iteration at a time with messages delivered through genuine OSAL calls; 0x63a84f7c replayed on the live SFRA state machine 0x643a64b0 with the DMM pool of block 0x273 genuinely exhausted, retry loop executing load site 0x63a84fe8 2501 times) promotes 3 Shard 9R tags (14 strings, 16 load sites, 11 consumer functions: HS, TOP, WARNING) from DECOMPILED to SPEC_READY (S9R tags 598 -> 601 SPEC_READY, 8 -> 5 DECOMPILED, overall maturity 95.97970229% -> 96.00376646%). 5 of the 16 load sites execute (0x636d8476, 0x636d84d8, 0x636d850e, 0x63764020, 0x63a84fe8); the other 11 are decoded statically and not forced. ddl_jpeg_analyze_stream_info and ddl_jpeg_decode stay DECOMPILED: their only consumer 0x639f5ab4 converts the immediate PA 0xb6000000 through arch_phys_to_noncache 0x6011f130, which rejects it (cmnls r2, #0x70000001 at 0x6011f160), so memcpy faults at 0x63ab8134 in all 48 argument combinations."
+evidence = ["E7050", "E7048", "E7046", "E7045", "E5011"]
