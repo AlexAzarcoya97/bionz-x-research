@@ -2491,7 +2491,8 @@
       "anchor": "platform-multidevice.md#platform-ilce7rm4a",
       "active_claims": [
         "C12",
-        "C815"
+        "C815",
+        "C819"
       ],
       "inactive_claims": []
     },
@@ -3550,13 +3551,22 @@
         "0x637A4070",
         "0x034433A4",
         "pcie_slot_ctrl",
-        "There is the latest software version"
+        "There is the latest software version",
+        "pcie-card-reader-device",
+        "1217:8750",
+        "1217:8751",
+        "pcie-sd0",
+        "mmc_pci_sd_probe",
+        "Not found a corresponding slot"
       ],
       "anchor": "qemu-a6400.md#qemu-a7rm4a-boot",
       "active_claims": [
         "C812",
         "C813",
-        "C814"
+        "C814",
+        "C816",
+        "C817",
+        "C818"
       ],
       "inactive_claims": []
     },
@@ -15476,6 +15486,43 @@
         "kind": "claim",
         "id": "C814",
         "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0813": [
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C819",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C814",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C816",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C817",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
         "status": "open"
       }
     ],
@@ -33376,6 +33423,10 @@
       "platform-multidevice"
     ],
     "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md": [
+      "platform-multidevice",
+      "qemu-a6400"
+    ],
+    "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md": [
       "platform-multidevice",
       "qemu-a6400"
     ],
