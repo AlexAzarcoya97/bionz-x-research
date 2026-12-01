@@ -279,6 +279,7 @@ void main() {
       ];
       expect(files('8.2.5.7'), [
         'MenuTouchFull.mod',
+        'RearLcd60fps.mod',
         'OpenGateSensor.mod',
         'OpenGate32.mod',
         'WiFiSync.mod',
@@ -305,7 +306,12 @@ void main() {
       expect(t.pin('menu_touch_full', null)!.available, isFalse);
       // Before a read, the screen shows the builds that have a file.
       expect(t.pin('rear_lcd_60fps', null, anyBuild: true)!.available, isTrue);
-      expect(t.entry('rear_lcd_60fps')!.builds, ['8.2.6.0']);
+      expect(t.entry('rear_lcd_60fps')!.builds, ['8.2.5.7', '8.2.6.0']);
+      // One file serves both builds (same offsets and code, checked offline).
+      expect(
+        t.pin('rear_lcd_60fps', '8.2.5.7')!.sha256,
+        t.pin('rear_lcd_60fps', '8.2.6.0')!.sha256,
+      );
       // Controller ruling: Arrivederci stays on the computer, on every target.
       for (final target in m.targets) {
         final arri = target.pin('arrivederci', target.builds.first)!;
@@ -584,21 +590,17 @@ void main() {
         );
         expect(
           _inRow(
-            'rear_lcd_60fps',
-            find.text(
-              'Exists for version 8.2.6.0, not yet for your version 8.2.5.7.',
-            ),
+            'mods_tab_look',
+            find.text('Exists for the A6400A, not yet for the A6400.'),
           ),
           findsOneWidget,
         );
         // Its sheet says why first; the computer's own words folded.
-        await _openSheet(tester, 'rear_lcd_60fps');
+        await _openSheet(tester, 'mods_tab_look');
         expect(
           _inSheet(
-            'rear_lcd_60fps',
-            find.text(
-              'Exists for version 8.2.6.0, not yet for your version 8.2.5.7.',
-            ),
+            'mods_tab_look',
+            find.text('Exists for the A6400A, not yet for the A6400.'),
           ),
           findsOneWidget,
         );

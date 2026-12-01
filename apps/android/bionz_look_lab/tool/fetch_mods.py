@@ -33,7 +33,10 @@ source, size and SHA-256, or the reason there is none:
 
 - ILCE-6400 2.00, build 8.2.5.7: ``MenuTouchFull.mod`` from release ``mlv2-layout-build-5``
   (its notes: "MenuTouchFull SMOD v2 for 8.2.5.7"); ``OpenGateSensor.mod`` and
-  ``OpenGate32.mod`` from ``mods/ilce_6400_8257/`` (its README: emulator only).
+  ``OpenGate32.mod`` from ``mods/ilce_6400_8257/`` (its README: emulator only);
+  ``RearLcd60fps.mod``, the same file as for 8.2.6.0: its hook and the three functions it
+  calls sit at the same offsets with the same code in both builds
+  (``tools/research/check_mod_across_builds.py``, ``mods/rear_lcd_60fps/README.md``).
 - ILCE-6400 2.00, build 8.2.6.0: the files the Mod Manager itself bundles,
   ``mods/menu_touch_full/MenuTouchFull.mod`` (SMOD v1), ``mods/rear_lcd_60fps/`` and
   ``mods/open_gate/``. None has been run from the phone on an 8.2.6.0 camera yet.
@@ -184,6 +187,16 @@ def _bundled(path: str, size: int, sha256: str, smod_version: int, layout: str, 
 
 NOT_RUN_8260 = f"Not run from the phone on an {BUILD_8260} camera yet."
 
+# One file for both builds: RearLcd60fps.mod, checked offline on both firmware images
+# (tools/research/check_mod_across_builds.py; mods/rear_lcd_60fps/README.md, "FW 2.00 builds").
+REAR_LCD_60FPS = ("mods/rear_lcd_60fps/RearLcd60fps.mod", 768,
+                  "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af")
+SAME_FILE_8257 = (
+    f"The same file as for build {BUILD_8260}: its hook (Backup_read, libbackup.so + 0x1204) and the "
+    f"three viewUnified2.so functions it calls sit at the same offsets with the same code in {BUILD_8257}. "
+    f"Not run from the phone on an {BUILD_8257} camera yet."
+)
+
 
 def build_probe() -> dict[str, object]:
     """The fingerprint table: FNV-1a 32 of libInfraFsys.so's first 4096 bytes -> build."""
@@ -248,6 +261,10 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
             f"{BUILD_8257} port, emulator only, repository {REPO_COMMIT[:8]}",
             _repo("mods/ilce_6400_8257/OpenGate32.mod"),
         ),
+        "rear_lcd_60fps": _bundled(
+            *REAR_LCD_60FPS, 2, f"captured 2.00 build {BUILD_8260}, same code in {BUILD_8257}",
+            note=SAME_FILE_8257,
+        ),
     },
     ("ilce_6400", BUILD_8260): {
         "menu_touch_full": _bundled(
@@ -255,11 +272,7 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
             "334a3dd491d04a87e5318694ac652fca65dfe7cd2575e7e6886620bc282b1b80", 1, f"captured 2.00 build {BUILD_8260}",
             note=f"SMOD v1, as the Mod Manager bundles it. {NOT_RUN_8260}",
         ),
-        "rear_lcd_60fps": _bundled(
-            "mods/rear_lcd_60fps/RearLcd60fps.mod", 768,
-            "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af", 2, f"captured 2.00 build {BUILD_8260}",
-            note=NOT_RUN_8260,
-        ),
+        "rear_lcd_60fps": _bundled(*REAR_LCD_60FPS, 2, f"captured 2.00 build {BUILD_8260}", note=NOT_RUN_8260),
         "open_gate_sensor": _bundled(
             "mods/open_gate/OpenGateSensor.mod", 6_672,
             "f6cfed5215cfa69b160b9a2ca9fafecb2f97edd4f60ff9210a7ced492170839f", 2, f"captured 2.00 build {BUILD_8260}",
@@ -312,10 +325,6 @@ for _key, _note in WIFISYNC_NOTES.items():
 # (target, build) -> catalog id -> why there is no file for that build.
 NOT_PUBLISHED: dict[tuple[str, str], dict[str, str]] = {
     ("ilce_6400", BUILD_8257): {
-        "rear_lcd_60fps": (
-            f"No RearLcd60fps.mod is published for build {BUILD_8257}: the repository's "
-            f"mods/rear_lcd_60fps/RearLcd60fps.mod is the captured {BUILD_8260} build."
-        ),
         "mods_tab_look": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
     },
     ("ilce_6400", BUILD_8260): {

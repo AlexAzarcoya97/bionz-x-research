@@ -1105,7 +1105,7 @@ final _modsPhoneScenes =
         _GoldenPhone.new,
         (t) async {
           await _openMods(t);
-          await _tapMods(t, find.text('Écran arrière plus fluide'));
+          await _tapMods(t, find.text("Icône de l'onglet Mods"));
         },
         FakeModsBridge.ready,
       ),
