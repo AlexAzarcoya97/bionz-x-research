@@ -34,6 +34,7 @@ records = [
   "external-wifisync-retail-200/*",
   "external-a6000-mods/*",
   "E2766",
+  "E2768",
 ]
 
 [[entity]]
@@ -387,6 +388,13 @@ entities = ["mod.loader-v2"]
 status = "verified-offline"
 text = "The mlv2 a7c target called setTextDirect and setMode at viewUnified2.so +0x181c44 and +0x188b3c, 0x40 below their PLT entries (+0x181c84, +0x188b7c) in the pinned ILCE-7C 2.00 file: the old offsets are 8 bytes inside the entries of WidgetBase::setAnimate and ACT_LabelCaptureTime::cast, and the repository's own a7c_layout.verify() rejects them on that file. mlv2.h and a7c_layout.py now use the PLT entries, and verify() also checks the imported symbol. Corrects E9203 section 2; not run on an ILCE-7C or in qemu-a7c."
 evidence = ["E2766", "E9203"]
+
+[[claim]]
+id = "C38"
+entities = ["mod.loader-v2"]
+status = "verified-offline"
+text = "Mod Loader v2 has an ilce_7rm3a target. The ILCE-7RM3A 8.2.6.0 viewUnified2.so carries the ILCE-7M3 4.04 PAS_MenuListTab code 0x14020 lower (4.04 hook signals unique, root at menu + 0x181ac, exported openLevel2Popup), and the five sites tools/fw_profiles left to a person are set_root 0x56e8aa, refresh 0x56ea00, open_item 0x56efb0, menu refresh 0x56f06c (slot 107 of the PAS_MenuListTab vtable, as 0x5ac110 on the ILCE-6400) and tab rectangle table 2 slot 6 0x77c77c; the other eight sites equal the tool's values. In Unicorn on the owner's dump the build_wsl.sh guard passes 15/15 checks and shim + core 46/46, including WiFiSync.mod listed with its submenu, its RLC1 words moved to the live libmpr.so and no loader write in libmpr.so. Not run on an ILCE-7RM3A or in qemu-a7rm3a."
+evidence = ["E2768", "E0807"]
 
 [[claim]]
 id = "C35"
