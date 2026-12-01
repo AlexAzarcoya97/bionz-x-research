@@ -597,7 +597,8 @@ void main() {
       await _pumpMods(tester, bridge: FakeModsBridge.ready(), language: 'fr');
       expect(find.text('Disponibles pour votre A6400'), findsOneWidget);
       expect(find.text('Pas encore pour votre A6400'), findsOneWidget);
-      expect(find.text('Essayé sur un vrai A6400'), findsOneWidget);
+      // Menu Touch Full and WiFiSync.
+      expect(find.text('Essayé sur un vrai A6400'), findsNWidgets(2));
       expect(find.text('Essayé en simulation seulement'), findsNWidgets(2));
       expect(
         find.text(
@@ -687,7 +688,17 @@ void main() {
           reason: '$targetId $build $id',
         );
         if (trial == ModTrial.camera) {
-          expect(mod.status, ModStatus.verified, reason: id);
+          // "verified", or a target note naming a real-camera trial on
+          // this build ("Tried on a real ILCE-6400 (8.2.5.7)").
+          final noteSaysCamera =
+              mod.targetNote.contains('Tried on a real') &&
+              build.isNotEmpty &&
+              mod.targetNote.contains('($build)');
+          expect(
+            mod.status == ModStatus.verified || noteSaysCamera,
+            isTrue,
+            reason: '$targetId $build $id',
+          );
         }
       }
       // Without a line, never "tried on a real camera".

@@ -2697,6 +2697,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Essayé en simulation seulement pour l\'instant. Vérifiez d\'abord l\'étape 1. Un seul mod Open Gate à la fois.';
 
   @override
+  String get modTitleWifiSync => 'Photos vers le téléphone par Wi-Fi';
+
+  @override
+  String get modPlainWifiSync =>
+      'Envoie vos photos au téléphone par Wi-Fi. L\'appareil crée son propre réseau Wi-Fi et le téléphone récupère les nouvelles photos en arrière-plan.';
+
+  @override
+  String get modWarnWifiSync =>
+      'Coupez-le dans MENU → Mods avant d\'éteindre l\'appareil. Mettez votre propre mot de passe Wi-Fi dans wifisync.cfg sur la carte mémoire : sans lui, n\'importe qui à proximité qui connaît le mot de passe par défaut peut prendre vos photos.';
+
+  @override
   String get modTitleOpenGate5400Test => 'Test Open Gate 5400 (diagnostic)';
 
   @override

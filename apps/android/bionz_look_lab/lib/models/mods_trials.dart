@@ -16,7 +16,8 @@ enum ModTrial {
 /// Nothing here is new: each line restates fields already committed.
 /// - assets/mods/catalog.json, `runtime_mods[]`: `status` ("verified"),
 ///   `target_note` ("QEMU/Unicorn Verified", "Unicorn Verified",
-///   "QEMU Only") and `warning` ("Emulator-verified ...").
+///   "QEMU Only", or "Tried on a real ILCE-6400 (8.2.5.7)" for a camera
+///   line on that build) and `warning` ("Emulator-verified ...").
 /// - assets/mods/phone_mods.json, `targets[].mods[].files[]`: `version`
 ///   ("8.2.5.7 port, emulator only") and `note` ("Not run from the phone
 ///   on an 8.2.6.0 camera yet": run from the computer, so still a real
@@ -36,6 +37,11 @@ const Map<(String, String, String), ModTrial> modTrials = {
   // Catalog target_note "QEMU/Unicorn Verified", warning "Emulator-verified".
   ('ilce_6400', '8.2.6.0', 'open_gate_sensor'): ModTrial.simulation,
   ('ilce_6400', '8.2.6.0', 'open_gate_32'): ModTrial.simulation,
+  // WiFiSync, one file for every body. 8.2.5.7: catalog target_note "Tried
+  // on a real ILCE-6400 (8.2.5.7)", phone note "Ran on one ILCE-6400
+  // 8.2.5.7". 8.2.6.0: phone note "checked offline in Unicorn".
+  ('ilce_6400', '8.2.5.7', 'wifisync'): ModTrial.camera,
+  ('ilce_6400', '8.2.6.0', 'wifisync'): ModTrial.simulation,
   // ILCE-6400A: catalog target_note "QEMU/Unicorn Verified",
   // "Unicorn Verified" or "QEMU Only".
   ('ilce_6400a', '', 'menu_touch_full'): ModTrial.simulation,
@@ -45,6 +51,7 @@ const Map<(String, String, String), ModTrial> modTrials = {
   ('ilce_6400a', '', 'open_gate_32'): ModTrial.simulation,
   ('ilce_6400a', '', 'photon_bin_6mp'): ModTrial.simulation,
   ('ilce_6400a', '', 'usb_streaming_test'): ModTrial.simulation,
+  ('ilce_6400a', '', 'wifisync'): ModTrial.simulation,
 };
 
 /// How [mod] was tried on [targetId] at [build]: the table first, else

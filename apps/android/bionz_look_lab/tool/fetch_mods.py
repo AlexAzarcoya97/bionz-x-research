@@ -42,9 +42,12 @@ source, size and SHA-256, or the reason there is none:
   phone cannot install them yet.
 - Arrivederci, on every target: computer only (``COMPUTER_ONLY``): it can leave its
   colour matrix saved in Backup.bin, and a phone install must be undone by a restart.
+- WiFiSync, on every target and build: ``mods/wifisync/WiFiSync.mod``, one package with a
+  camera profile per body and build (its README), the file the Mod Manager bundles.
 
 Repository files come from ivica00/bionz-x-research at commit ``f958fd4e`` (MIT licensed,
-LICENSE at its root). The binaries are never committed: ``--from DIR``, the local checkout
+LICENSE at its root), WiFiSync's at the commit that added it (``WIFISYNC_COMMIT``).
+The binaries are never committed: ``--from DIR``, the local checkout
 or ``--download`` put them under ``android/app/src/main/assets/mods/<target>[-<build>]/``
 (git-ignored), and every file must match its size and SHA-256 and parse with the Mac's
 own ``smod.py`` at the pinned SMOD version. The phone checks size and SHA-256 again before
@@ -90,7 +93,7 @@ RELEASE_URL = f"https://github.com/{REPOSITORY}/releases/download/{RELEASE_TAG}"
 # Commit of ivica00/bionz-x-research main that added mods/ilce_6400_8257/ (2026-11-28);
 # every other pinned repository file is the same at this commit and on main (2026-11-30).
 REPO_COMMIT = "f958fd4ea2e209de7961766b2bf3f1b6cbf07c28"
-RAW_URL = f"https://raw.githubusercontent.com/{REPOSITORY}/{REPO_COMMIT}"
+RAW_URL = f"https://raw.githubusercontent.com/{REPOSITORY}"
 
 BUILD_8257 = "8.2.5.7"
 BUILD_8260 = "8.2.6.0"
@@ -147,13 +150,13 @@ def _release(asset: str) -> dict[str, str]:
     }
 
 
-def _repo(path: str) -> dict[str, str]:
+def _repo(path: str, commit: str = REPO_COMMIT) -> dict[str, str]:
     return {
         "kind": "repository",
         "repository": REPOSITORY,
-        "commit": REPO_COMMIT,
+        "commit": commit,
         "path": path,
-        "url": f"{RAW_URL}/{path}",
+        "url": f"{RAW_URL}/{commit}/{path}",
     }
 
 
@@ -169,10 +172,11 @@ def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str,
     }
 
 
-def _bundled(path: str, size: int, sha256: str, smod_version: int, layout: str, note: str | None = None):
+def _bundled(path: str, size: int, sha256: str, smod_version: int, layout: str, note: str | None = None,
+             commit: str = REPO_COMMIT):
     pin = _pin(
         path.rsplit("/", 1)[1], size, sha256, smod_version,
-        f"{layout}, repository {REPO_COMMIT[:8]} (the file the Mod Manager bundles)", _repo(path),
+        f"{layout}, repository {commit[:8]} (the file the Mod Manager bundles)", _repo(path, commit),
     )
     pin["note"] = note
     return pin
@@ -283,6 +287,27 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
         )
     },
 }
+
+# WiFiSync: one package for every body and build it has a camera profile for, pinned at
+# the commit that added it. Upstream merges pull requests with merge commits (#1034 and
+# #1035 kept their commits), so this one is on the upstream branch once merged.
+WIFISYNC_COMMIT = "0c0248f5ccbd932125f7893d59aef81aa76cf439"
+WIFISYNC = ("mods/wifisync/WiFiSync.mod", 72_452, "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d")
+WIFISYNC_LAYOUT = "one package, a camera profile per body and build"
+WIFISYNC_NOTES = {
+    ("ilce_6400", BUILD_8257): (
+        f"Ran on one ILCE-6400 {BUILD_8257} on 2026-11-30 (owner's observation): Wi-Fi up after ON, "
+        "a RAW+JPG burst arrived in full, the sync resumed after a power-save sleep. "
+        "Switching it OFF was not seen on a camera yet."
+    ),
+    ("ilce_6400", BUILD_8260): (
+        f"Not run on an {BUILD_8260} camera yet: its camera profile is checked offline in "
+        "Unicorn against that build's files."
+    ),
+    ("ilce_6400a", ""): "Not run on a physical ILCE-6400A yet: ran in the ILCE-6400A 1.01 emulator.",
+}
+for _key, _note in WIFISYNC_NOTES.items():
+    PINS[_key]["wifisync"] = _bundled(*WIFISYNC, 2, WIFISYNC_LAYOUT, note=_note, commit=WIFISYNC_COMMIT)
 
 # (target, build) -> catalog id -> why there is no file for that build.
 NOT_PUBLISHED: dict[tuple[str, str], dict[str, str]] = {
