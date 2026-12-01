@@ -20,6 +20,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 from tools import wifisync_hook_profile as hp
@@ -759,8 +760,7 @@ class TestFsysFamilyBFromFirmware(unittest.TestCase):
                 given = {k: ident[k] for k in ("target", "body", "firmware", "build")}
                 given["system_version"] = None if fw.get("version.txt") else ident["system_version"]
                 given["nvram"] = committed["radio"]["nvram"]
-                if "wl_reg_on" in committed:
-                    given["wl_reg_on"] = committed["wl_reg_on"]
+                given["wl_reg_on"] = committed["wl_reg_on"]
                 res = hp.analyze_camera(fw, committed["id"], committed["label"], given)
                 made = json.loads(json.dumps(res.profile))
                 self.assertEqual({k: v for k, v in made.items() if k != "notes"},
@@ -817,7 +817,13 @@ class TestCameraProfilesFromFirmware(unittest.TestCase):
                 # A folder without the root file system's version.txt gives it as the option.
                 given = dict(status, system_version=None if fw.get("version.txt") else
                              committed["identity"]["system_version"])
+                # The pin is not in these files: without it analyze writes null and says so.
                 res = hp.analyze_camera(fw, committed["id"], committed["label"], given)
+                self.assertIsNone(res.profile["wl_reg_on"])
+                self.assertEqual([r for r in res.report if r.startswith("REVIEW")],
+                                 [f"REVIEW: {hp.WL_REG_ON_REVIEW}"])
+                res = hp.analyze_camera(fw, committed["id"], committed["label"],
+                                        dict(given, wl_reg_on=committed["wl_reg_on"]))
                 made = json.loads(json.dumps(res.profile))
                 self.assertEqual({k: v for k, v in made.items() if k != "notes"},
                                  {k: v for k, v in committed.items() if k != "notes"})
@@ -1065,43 +1071,85 @@ class TestHeaderGenerator(unittest.TestCase):
             self.assertEqual(hh.load_profiles(Path(tmp))[0]["nvram"], "high/bcm4339_H_14.txt")
 
     def test_wl_reg_on_checked(self):
-        # Absent: the ILCE-6400's pin; null: not known (0xFF, the mod refuses ON); else in range.
+        # Required: no body's pin is assumed for another. null: not known (0xFF, the mod refuses
+        # ON); else in range.
+        self.assertIn("wl_reg_on is required", self._bad(lambda p: p.pop("wl_reg_on")))
         for bad in ({"group": 255, "bit": 18}, {"group": 9, "bit": 32}, {"group": -1, "bit": 5},
                     {"group": "9", "bit": 18}, {"group": True, "bit": 5}, {"group": 9}, {"group": 9, "bit": 18, "x": 1},
                     [9, 18]):
             with self.subTest(wl_reg_on=bad):
                 self.assertIn("wl_reg_on", self._bad(lambda p, bad=bad: p.update(wl_reg_on=bad)))
         q = json.loads(PROFILE_8257.read_text(encoding="utf-8"))
-        q.pop("wl_reg_on", None)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / f"{q['id']}.json"
-            for value, want in (("absent", (9, 18)), (None, (0xFF, 0xFF)), ({"group": 7, "bit": 5}, (7, 5))):
-                r = dict(q)
-                if value != "absent":
-                    r["wl_reg_on"] = value
-                path.write_text(json.dumps(r))
+            for value, want in (({"group": 9, "bit": 18}, (9, 18)), (None, (0xFF, 0xFF)),
+                                ({"group": 7, "bit": 5}, (7, 5))):
+                path.write_text(json.dumps(dict(q, wl_reg_on=value)))
                 with self.subTest(wl_reg_on=value):
                     v = hh.load_profiles(Path(tmp))[0]
                     self.assertEqual(v["wl_reg"], want)
                     self.assertIn(f"38111u, {want[0]}u, {want[1]}u,", hh.render([v]))
 
     def test_committed_wl_reg_on(self):
-        # The ILCE-7C's pin from its updater's factory presets; the ZV-E10's not known; every other
-        # profile leaves it out (the ILCE-6400's, read on each of those bodies or its presets).
+        # Every profile states its pin. The ILCE-7C's from its updater's factory presets; the
+        # ZV-E10's not known; the seven others 9 and 18, read on each of those bodies (settings
+        # or updater presets).
         got = {v["id"]: v["wl_reg"] for v in hh.load_profiles()}
         self.assertEqual(got.pop("ilce7c-fw200-8260"), (7, 5))
         self.assertEqual(got.pop("zve10-fw202-8276"), (0xFF, 0xFF))
+        self.assertEqual(len(got), 7)
         self.assertEqual(set(got.values()), {(9, 18)})
         for f in sorted(PROFILES.glob("*.json")):
             if f not in (PROFILE_7C, PROFILE_ZVE10):
-                self.assertNotIn("wl_reg_on", json.loads(f.read_text(encoding="utf-8")), f.name)
+                self.assertEqual(json.loads(f.read_text(encoding="utf-8"))["wl_reg_on"], {"group": 9, "bit": 18},
+                                 f.name)
 
-    def test_analyze_writes_wl_reg_on_only_when_given(self):
+    def test_parse_wl_reg_on(self):
         self.assertEqual(hp.parse_wl_reg_on("7,5"), {"group": 7, "bit": 5})
         self.assertIsNone(hp.parse_wl_reg_on("unknown"))
         for bad in ("7", "7,", "7/5", "255,5", "7,32", "-1,5", "a,b", " 7,5", "7,5\n"):
             with self.subTest(text=bad), self.assertRaises(hp.AnalysisError):
                 hp.parse_wl_reg_on(bad)
+
+    def test_analyze_without_wl_reg_on_writes_null_and_a_review_line(self):
+        # The libraries' analysis is replaced by the committed values (no firmware needed here):
+        # what is checked is the pin. Not given: null (ON refused) and one REVIEW line naming
+        # --wl-reg-on; given (a pin or unknown): that value and no such line. Never 9 and 18 by
+        # default.
+        committed = json.loads(PROFILE_8257.read_text(encoding="utf-8"))
+        capture = committed["sites"][hp.CON_PUT_SITE]
+        fsys = {k: v for k, v in committed["sites"].items() if k != hp.CON_PUT_SITE}
+        given = {"target": "ilce_6400_8257", "body": "ILCE-6400", "firmware": "2.00", "build": "8.2.5.7",
+                 "system_version": committed["identity"]["system_version"]}
+        with tempfile.TemporaryDirectory() as tmp:
+            files = {"im.elf": None, "version.txt": None}
+            for lib in ("libmpr.so", "libInfraFsys.so"):
+                files[lib] = Path(tmp) / lib
+                files[lib].write_bytes(lib.encode() * 1024)
+            with unittest.mock.patch.object(hp, "capture_hook_of", side_effect=lambda _: (capture, [])), \
+                    unittest.mock.patch.object(hp, "fsys_of", side_effect=lambda _: (fsys, [])):
+                for extra, want, review in (({}, None, True), ({"wl_reg_on": None}, None, False),
+                                            ({"wl_reg_on": {"group": 7, "bit": 5}}, {"group": 7, "bit": 5}, False)):
+                    with self.subTest(given=extra):
+                        res = hp.analyze_camera(files, committed["id"], committed["label"], {**given, **extra})
+                        self.assertIn("wl_reg_on", res.profile)
+                        self.assertEqual(res.profile["wl_reg_on"], want)
+                        lines = [r for r in res.report if r.startswith("REVIEW")]
+                        self.assertEqual(lines, [f"REVIEW: {hp.WL_REG_ON_REVIEW}"] if review else [])
+                        # The generator takes it (the stand-in libraries' sizes aside).
+                        made = dict(res.profile, files=committed["files"])
+                        self.assertEqual(hh.validate(made, f"{committed['id']}.json")["wl_reg"],
+                                         (want["group"], want["bit"]) if want else (0xFF, 0xFF))
+                # The command line: without --wl-reg-on, the same null and REVIEW line.
+                argv = ["analyze", "--firmware-dir", tmp, "--id", committed["id"], "--label", committed["label"],
+                        "--body", "ILCE-6400", "--firmware", "2.00", "--build", "8.2.5.7", "--target",
+                        "ilce_6400_8257", "--system-version", committed["identity"]["system_version"],
+                        "--out", str(Path(tmp) / "out.json")]
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(hp.main(argv), 0)
+                self.assertIn(f"REVIEW: {hp.WL_REG_ON_REVIEW}", out.getvalue())
+                self.assertIsNone(json.loads((Path(tmp) / "out.json").read_text(encoding="utf-8"))["wl_reg_on"])
 
     def test_system_version_is_required_and_parsed(self):
         self.assertIn("system_version", self._bad(lambda p: p["identity"].pop("system_version")))

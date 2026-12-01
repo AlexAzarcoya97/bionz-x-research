@@ -67,10 +67,9 @@ STRINGS = (("id", 24), ("target", 16), ("build", 8), ("model", 12), ("firmware",
 DEFAULT_NVRAM = "high/bcm4339_H_14.txt"
 NVRAM_RE = re.compile(r"^(?!/)(?!.*\.\.)[A-Za-z0-9._/-]{1,47}$")
 # WL_REG_ON, the Wi-Fi chip's power pin: its /dev/gpio port group and bit, which Sony's
-# initializePort_bcm4339 reads from Backup 0x00F905ED and 0x00F905EE. The ILCE-6400's when a
-# profile does not say; null when the body's values are not known, and the mod then refuses ON
-# on that body rather than drive another body's pin.
-DEFAULT_WL_REG_ON = {"group": 9, "bit": 18}
+# initializePort_bcm4339 reads from Backup 0x00F905ED and 0x00F905EE. Every profile states it:
+# no body's pin is assumed for another (the ILCE-7C's is not the ILCE-6400's). null when the
+# body's values are not known, and the mod then refuses ON on that body.
 WL_REG_GROUP_MAX = 254
 WL_REG_BIT_MAX = 31
 WL_REG_UNKNOWN = 0xFF
@@ -87,7 +86,7 @@ SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 LONG_HEX_RE = re.compile(r"[0-9a-fA-F]{24,}")
 TOP_KEYS = {"schema", "id", "label", "identity", "camera_id", "radio", "wl_reg_on", "files", "sites",
             "suspend_hook", "notes", "also_seen_on", "tool", "method"}
-OPTIONAL_KEYS = {"notes", "also_seen_on", "radio", "wl_reg_on"}
+OPTIONAL_KEYS = {"notes", "also_seen_on", "radio"}
 SUSPEND_KEYS = {"im_elf", "log_id", "ranges", "got", "evidence"}
 
 
@@ -195,6 +194,10 @@ def validate_suspend(s, name: str) -> dict:
 
 def validate(p: dict, name: str) -> dict:
     """Check one camera profile; return the values the header needs."""
+    if isinstance(p, dict) and "wl_reg_on" not in p:
+        raise ProfileError(f"{name}: wl_reg_on is required: {{\"group\": G, \"bit\": B}}, the body's Backup "
+                           "0x00F905ED and 0x00F905EE (its settings or its updater's factory presets), "
+                           "or null when they are not known (the mod then refuses ON on that body)")
     p = _dict(p, name, TOP_KEYS - OPTIONAL_KEYS, OPTIONAL_KEYS)
     if p["schema"] != SCHEMA:
         raise ProfileError(f"{name}: schema must be {SCHEMA!r}")
@@ -226,7 +229,7 @@ def validate(p: dict, name: str) -> dict:
     if not isinstance(radio["nvram"], str) or not NVRAM_RE.match(radio["nvram"]):
         raise ProfileError(f"{name} radio.nvram: a relative path under /usr/share/network/nvram, letters, digits, "
                            "'.', '_', '-', '/', 47 at most, no '..'")
-    wl = p.get("wl_reg_on", DEFAULT_WL_REG_ON)
+    wl = p["wl_reg_on"]
     if wl is None:
         wl_reg = (WL_REG_UNKNOWN, WL_REG_UNKNOWN)
     else:

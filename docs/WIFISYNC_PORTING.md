@@ -226,7 +226,7 @@ it is.
 ```bash
 python tools/wifisync_hook_profile.py analyze --firmware-dir artifacts/private/fw-8260 \
     --id ilce6400-fw200-8260 --label "ILCE-6400 FW 2.00, Sony CE Linux 8.2.6.0 (camera dump)" \
-    --body ILCE-6400 --firmware 2.00 --build 8.2.6.0 --target ilce_6400 \
+    --body ILCE-6400 --firmware 2.00 --build 8.2.6.0 --target ilce_6400 --wl-reg-on 9,18 \
     --out mods/wifisync/camera_profiles/ilce6400-fw200-8260.json
 ```
 
@@ -246,6 +246,12 @@ libraries.
   the body its digits before `_` name, so two bodies with the same libraries (the ILCE-6100
   and ILCE-6400 `8.2.6.0`) need two profiles. For a covered body keep the existing names: target
   `ilce_6400` for `8.2.6.0`, `ilce_6400_8257` for `8.2.5.7`.
+- `--wl-reg-on GROUP,BIT` is the body's Wi-Fi power pin (WL_REG_ON), Backup `0x00F905ED` and
+  `0x00F905EE`: not in the files `analyze` reads, so read them in that body's settings
+  (`Backup.bin`) or its updater's factory presets, never take another body's. Every profile
+  states it. `--wl-reg-on unknown` writes `null`, and the mod then refuses ON on that body;
+  without the option the profile gets `null` too, and the report has a `REVIEW: wl_reg_on: not
+  given ...` line.
 
 The tool prints a report and the method it used, and writes the JSON (without `--out` it
 prints it). It refuses (prints `NO PROFILE:` and why, exit code 1) when a library is missing
@@ -555,7 +561,7 @@ tool never picks one candidate among several.
 | Suspend hook: function, path, PLT stubs, GOT words | `suspend_hook`, or `null` | Part 1 | hashes the four ranges, then redirects the two GOT words |
 | `camera_id` in `/status` | `camera_id` | `0xA6400000` OR the low 24 bits of `libInfraFsys.so`'s FNV-1a, as before camera profiles, on the ILCE-6400; on another body those 24 bits XOR the FNV-1a of its body code, so that bodies sharing the library differ | reports it (`/status` in hex, the log in decimal) |
 | The body's radio file | `radio.nvram` (default `high/bcm4339_H_14.txt`) | `--nvram` | passes it to `ap.sh` as `nvram=` unless `wifisync.cfg` sets one |
-| The Wi-Fi chip's power pin, WL_REG_ON: `/dev/gpio` port group and bit, Backup `0x00F905ED`/`0x00F905EE` | `wl_reg_on` (`group`, `bit`; left out: the ILCE-6400's 9 and 18; `null`: not known) | not in the files it reads: `--wl-reg-on GROUP,BIT` or `unknown`, from the body's settings or its updater's factory presets | drives that pin at a cold start and at OFF (ioctl `0xC0104702`), logs `wl_reg_on` (group times 256 plus bit); `null` refuses ON (`on_refused_wl_reg_on`) before anything is written |
+| The Wi-Fi chip's power pin, WL_REG_ON: `/dev/gpio` port group and bit, Backup `0x00F905ED`/`0x00F905EE` | `wl_reg_on` (`group`, `bit`, required; `null`: not known) | not in the files it reads: `--wl-reg-on GROUP,BIT` or `unknown`, from the body's settings or its updater's factory presets (not given: `null` and a `REVIEW` line) | drives that pin at a cold start and at OFF (ioctl `0xC0104702`), logs `wl_reg_on` (group times 256 plus bit); `null` refuses ON (`on_refused_wl_reg_on`) before any GPIO, module load or hook write (only its `/tmp_bt` folder and log lines are written by then) |
 | `target`, `model` (the body), `firmware`, `build` in `/status` | `identity` (`body`, `firmware`, `build`, `target`) | the options of `analyze` | reports them |
 | The body: `/version.txt`, digits before `_` | `identity.system_version` | `version.txt` of the root file system | reads `/version.txt` at ON; a profile is used only on its body |
 
@@ -683,8 +689,8 @@ On those files, `check --firmware-dir` prints `LIBRARIES MATCH ilce6400a-fw101-8
 holds this profile. Still unverified on a real ILCE-6400A:
 
 - the WL_REG_ON pin: the 6400A's two configuration values (Backup IDs `0x00F905ED` = 9,
-  `0x00F905EE` = 18), read in a separate study, are the ILCE-6400's, so its profile leaves
-  `wl_reg_on` out (group 9, bit 18); WiFiSync has not driven the pin on a real 6400A yet;
+  `0x00F905EE` = 18), read in a separate study, are the ILCE-6400's, so its profile's
+  `wl_reg_on` is group 9, bit 18; WiFiSync has not driven the pin on a real 6400A yet;
 - `wpa_cli`: that build's root and `/usr` trees have no `wpa_cli` (`libs` reports it when
   given both trees, with `--root`), so `ap.sh` checks the AP with its fallback
   (`ap_seen()`: `wpa.log` and `wlan0`'s operstate, `no_wpa_cli` lines in `ap.log`), not
