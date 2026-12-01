@@ -448,6 +448,7 @@ records = [
   "E8104",
   "E8105",
   "E8106",
+  "E8107",
 ]
 
 [[entity]]
@@ -3669,3 +3670,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn Cortex-A9 replays with stub_hits == [] (tests.test_dfeout_o1a_mailbox_replay) verify the DFE ARM mailbox protocol across 0xFC0300EC..0xFC0300FC and doorbell 0xFC01E018 = 0x08000000: 0x63d48ebc (descriptor setup via 0x639ad62c/0x639ad64c), 0x63d48dba (0xFC030000 binding), 0x63d4c0ae (0xFC0300FC init + 0xFC0300F4 read-clear), 0x63d4c162 (0xFC0300F8 poll + 0xFC0300F4 timeout read-clear), 0x63d4c1ba (bit 16 + doorbell + ack 0x00), 0x63d4c1de (mode 0/1 gate clearing 0xFC0300FC bit 0 via 0x63d4ca38 returning 1 or falling back to 0x63d4c1ba returning 0), 0x63d4c258/0x63d4c2de (bits 20/28 + doorbell + ack 0xFE/0xFF), and 0x63d4c360/0x63d4c39a/0x63d4c3b2 (0xFC0300F8/0xFC0300F0/0xFC0300EC readers), promoting dfe-mailbox-protocol (UNMAPPED -> SPEC_READY) and 0xfc030000 (DECOMPILED -> SPEC_READY, keeping E8105 and adding E8106) in O1A_dfetop_irq_status.json while formatter-bof-semantics remains DECOMPILED and 156 O1A strings remain UNMAPPED."
 evidence = ["E8106", "E8105", "E4006", "E4007"]
+
+[[claim]]
+id = "C8107"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn Cortex-A9 replays with stub_hits == [] (tests.test_dfeout_o1b_syncseq_replay) verify SyncSeq_Setup 0x635c85f0 across [r1+4] == 1 (single-frame [r0+0xa4] == 1 with 0xFC080038 = 0x00125430 and 0xFC0800F4 = 0x00012B58, multi-burst [r0+0xa4] == 3 with 0xFC080040..0x0FC, and [sb+0x14] != 0 with 0xFC08006C/084/09C) and [r1+4] != 1 (ext-trig disabled), pure-MMIO helpers (0x63787104 init, 0x63787180 +0x024, 0x63cda80e pulse +0x014/+0x028, 0x63cda826 +0x104 W1C, 0x63cda83a +0x110 W1C), RdcW1 ctor 0x63786fd0..0x63786fe6 + all 23 SyncSeq leaf accessors 0x63786ff0..0x63787100 (0xFC080014..0xFC080114), and 4-binary linked diagnostic ring capture 0x639a79c8 (reading 0xFC080100..0xFC080114, 0xFC01E000..0xFC01E018, 0xFC020028 across ring-enabled and ring-disabled branches), promoting syncseq-frame-boundary, 0xfc080000, 0x63786fd0, 0x639a79c8, and all 23 0xfc080014..0xFC080114 registers in O1B_sensor_timing.json to SPEC_READY."
+evidence = ["E8107", "E8104", "E4006", "E0757:dfe"]

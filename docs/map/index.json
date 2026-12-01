@@ -1552,7 +1552,8 @@
         "C8103",
         "C8104",
         "C8105",
-        "C8106"
+        "C8106",
+        "C8107"
       ],
       "inactive_claims": []
     },
@@ -14500,6 +14501,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8107",
+        "file": "0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C28",
@@ -25333,6 +25341,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8107",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4006",
@@ -27853,6 +27868,13 @@
         "id": "C8104",
         "file": "8104-dfeout-o2c-rdcw0-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8107",
+        "file": "8104-dfeout-o2c-rdcw0-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E8105": [
@@ -27877,6 +27899,15 @@
         "kind": "claim",
         "id": "C8106",
         "file": "8106-dfeout-o1a-mailbox-protocol.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8107": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8107",
+        "file": "8107-dfeout-o1b-syncseq.md",
         "status": "verified-offline"
       }
     ],
@@ -35994,6 +36025,9 @@
       "imaging-pipeline"
     ],
     "8106-dfeout-o1a-mailbox-protocol.md": [
+      "imaging-pipeline"
+    ],
+    "8107-dfeout-o1b-syncseq.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
