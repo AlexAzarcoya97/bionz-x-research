@@ -166,11 +166,11 @@ Each string is asserted as the logger's `r0`, or as the typeinfo name word. The
   replays only. The page therefore stays `DECOMPILED`.
 - **MMIO** is RAM, and read values are fixtures. No reset value, side effect, or
   self-clearing behaviour of any register is observed.
-- **The `TrsSgc` registers are not dfeout denominators.** `dfeout_objbase.CLASSES`
-  covers only `Ofmt_OutSgc` and `Ofmt_Mwrap`, so no register on `0xFC0A15xx`,
-  `0xFC0A25xx` or `0xFC0AB5xx` is in any shard. `0xFC0AB000` is not a target page.
-  Adding `TrsSgc` to the indexer would change the denominators and is left to a
-  separate change.
+- **Superseded by the addendum: the `TrsSgc` registers were not dfeout denominators.**
+  `dfeout_objbase.CLASSES` covered only `Ofmt_OutSgc` and `Ofmt_Mwrap`, so no
+  register on `0xFC0A15xx`, `0xFC0A25xx` or `0xFC0AB5xx` was in any shard. `0xFC0AB000`
+  is not a target page. Adding `TrsSgc` to the indexer changes the denominators and was
+  left to a separate change.
 - **Not established:** the physical meaning of `0xFC021024` bits 8..10 and of DfeTop
   bits `0x0A`/`0x0B`/`0x17`; the units of `+0x20`/`+0x24`; who calls slots [0], [1],
   [3] and [4] (only reached through the vtable); what the
@@ -186,3 +186,78 @@ Each string is asserted as the logger's `r0`, or as the typeinfo name word. The
    root, so the `TrsSgc` size and start writes can be placed in the `O2E` arming order.
 3. Find the code that references `0x63ef28ad`/`0x63ef2ad1`, and map DfeTop bits
    `0x0A`/`0x0B`/`0x17` in the top ISR `0x6377dc08` (`O1A`).
+
+## Addendum (2026-11-30): `TrsSgc` registers as dfeout denominators
+
+§4 and §5 above describe the state when this record was written. A follow-up change adds
+a `Camera::DFECore::TrsSgc` entry to `dfeout_objbase.CLASSES`, so the §3.2 sites are
+dfeout register denominators. No new firmware observation is made: the indexer replays
+the same constructor and methods with the §2 harness and the same interceptions.
+
+**Declared replay.** Instances: ids 0, 1 and 2. Calls in order: slot [0] start;
+`0x63cdaae6(this, 1125, 2000)` and `0x63cdab18(this, 1125)`; guarded start
+`0x637872b4`; slot [2]; slots [5], [6] and [7]; slot [4] with a source object of id 1;
+slot [1] stop. `0x637872b4` runs before slot [2] because slot [2] sets `+0x10` bit 0,
+after which the guarded start returns before it reads `+0x08`. Slot [4] runs late
+because it copies a byte of the source object (0 here) into `[this+9]`, which gates
+slot [2] and `0x637872b4`. Slot [3] is not replayed: it plays header `+0x48`/`+0x4c`,
+which is 0 in all 13 headers (§3.2), and touches no device memory.
+
+**Harness changes** in `dfeout_objbase` (they leave every `Ofmt_OutSgc`/`Ofmt_Mwrap` site
+unchanged; checked by diffing the replay site lists before and after):
+
+- A call can pass plain argument values (`MethodCall.args`). When the written values come
+  from those fixture arguments (`fixture_values`), no value is kept. This applies to the
+  `+0x24` and `+0x20` writes of the size setters and the `+0x2c` write of slot [4].
+- Accesses are keyed per instance. Start writes DfeTop `0xFC0A0000` from the same
+  instruction for all three ids, so all three values (`0x400`, `0x800`, `0x800000`) are
+  now kept, where one would have overwritten the others.
+- The slot [1] stop with the all-ones fill does not return for any id (the bit-16 wait
+  of §3.2 has no bound). The build report lists these three calls, next to the two
+  `Ofmt_OutSgc` stop calls.
+
+**Domain choice: all three windows belong to `O2B`.** The registers are owned by the
+code that addresses them, not by the page they sit on:
+
+- The only accessors of `0xFC0A1500..0xFC0A152C`, `0xFC0A2500..0xFC0A252C` and
+  `0xFC0AB500..0xFC0AB52C` in the rebuild are `TrsSgc` methods (§3.2). The three blocks
+  share one register layout at `+0x500` of three pages, so they are one contract with
+  three instances. `O2B` is the domain whose definition names `TrsSgc`.
+- By page alone, id 0 would fall in `O1B` (`0xFC0A1000`, DrvSGC) and ids 1 and 2 in the
+  residue `O9R` (`0xFC0A2000` and `0xFC0AB000` are not target pages). One contract would
+  then be split over two domains for an accidental reason.
+- The window does not take anything from `O1B`. Before this change `O1B` had no register
+  in `0xFC0A1500..0xFC0A152F` (its 144 script registers on the page lie in
+  `0xFC0A1304..0xFC0A1478` and `0xFC0A1C00..0xFC0A1ED0`), and after it every `O1B`
+  register is unchanged. The page `0xFC0A1000` stays an `O1B` page.
+  `C23`'s DrvSgc span `0xFC0A1100..0xFC0A1BE0` lists no register in the window.
+- `0xFC0A2000` and `0xFC0AB000` are not made target pages. Only the 48 bytes that
+  `TrsSgc` uses are claimed; the rest of those pages is not known to belong to the
+  DFE output path.
+
+So `dfeout_domains` gets `REGISTER_WINDOWS`: three `O2B` windows that are target ranges
+of their own and override the page domain. The literal scan, the object-base replay,
+the script origin and the avcam MMIO references all use the same test
+(`dfeout_domains.is_target`). The `pages` metric is unchanged (29). An accessor
+function's domain is now the majority over the distinct registers it touches. This
+changes no existing function; it keeps start `0x63cda932` in `O2B`, which writes three
+DfeTop values at one `O1A` register and one `O2B` register per id.
+
+**Rebuild** (`dfeout_indexer build` on this image, same command as §2):
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Registers | 515 | 545 (`O2B` 50 → 80) |
+| Accessor functions | 56 | 66 (`O2B` 15 → 25) |
+| Pages, contracts, strings | 29, 21, 477 | unchanged |
+| Overall maturity | 6.48 % | 7.31 % |
+
+The 30 new registers (offsets `+0x00`, `+0x08`, `+0x10`, `+0x14`, `+0x18`, `+0x1c`,
+`+0x20`, `+0x24`, `+0x28`, `+0x2c` for each id; `+0x04` and `+0x0c` are never accessed)
+and the 10 new functions (`0x637871d8`, `0x637872b4`, `0x63787310`, `0x63cda932`,
+`0x63cda97e`, `0x63cda992`, `0x63cda9e6`, `0x63cdaa10`, `0x63cdaae6`, `0x63cdab18`) are
+`LOCATED` with this record. They stay leads: the method replays intercept the logger and
+the lock. DfeTop `0xFC0A0000`/`0xFC0A0004` gain `TrsSgc` writers but keep their state,
+since they were already in `O1A`. No page `0xFC0AB000` or `0xFC00A000` site is added.
+Tests: [`tests/test_dfeout_objbase.py`](../../tests/test_dfeout_objbase.py) and
+[`tests/test_dfeout_phase0.py`](../../tests/test_dfeout_phase0.py).
