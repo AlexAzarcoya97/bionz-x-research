@@ -3524,7 +3524,7 @@ evidence = ["E5009", "E5008", "E1977", "E1979", "E2184"]
 id = "C491"
 entities = ["img.opengate-user-space-gates"]
 status = "verified-offline"
-text = "On the retail ILCE-6400 2.00 libmpr.so the first point that rejects a 2560x1440 or 2880x1620 XAVC S recording is the AviSeqCommon size lookup (gate B, +0x272570): Unicorn on the pinned bytes returns 0x32000002 for both flags with the out word untouched, and in QEMU the same miss on the live path showed 'Recovering data' and wrote no clip. With the stack copy of row 4 re-keyed to 2560x1440 the recording runs, but only size_id 12 travels on: CS_FlashAcsr::MarkDcfContentRecStart receives width 0, height 0, size_id 12, and the clip says 1920x1080 in tkhd, avc1, SPS and the NonRealTimeMeta XML; a 2560x1440 GetPictureSize answer and a missing av-cam rec_fmt_tbl row change neither the file nor REC start. The source of the container size is not located."
+text = "On the retail ILCE-6400 2.00 libmpr.so the first rejection downstream of the XAVC S start parameter (the injection point; menu and record-setting checks upstream were not exercised) is the AviSeqCommon size lookup (gate B, +0x272570): Unicorn on the pinned bytes returns 0x32000002 for 2560x1440 and 2880x1620 with both flags and the out word untouched, and in QEMU the same miss for 2560x1440 on the live path showed 'Recovering data' and wrote no clip (n = 1). With the stack copy of row 4 re-keyed to 2560x1440 the recording runs (n = 1), but only size_id 12 travels on: CS_FlashAcsr::MarkDcfContentRecStart receives width 0, height 0, size_id 12, and the clip says 1920x1080 in tkhd, avc1, SPS and the NonRealTimeMeta XML; a 2560x1440 GetPictureSize answer (n = 1) and a missing av-cam rec_fmt_tbl row change neither the file nor REC start. The source of the container size is not located."
 evidence = ["E0803", "E0795:a6400-libmpr"]
 
 [[claim]]
@@ -3552,7 +3552,7 @@ evidence = ["E0803"]
 id = "C495"
 entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
-text = "At REC in QEMU the ILCE-6400 2.00 firmware programs the DrvSGC0 frame register 0xFC0A1120 (V-1 in bits 0-13, H-1 in bits 16-29) with 840 x 1430 at 59.94p and 546 x 1100 at 119.88p (59.940 and 119.880 frames/s at the 72 MHz of the static timing table, the Mode 11 and Mode 13 NTSC rows); in live view before REC it holds 129 x 129. In a stock 60p recording the only stores to it are 0x63CD7258 (V-1) and 0x63CD726A (H-1), helpers of DrvSgc::SetTiming 0x63CD7510. These are programmed values, not a measured readout. Emulator limits on the same path: the IMOLA HLE encoder writes a fixed 1920x1080 SPS and 90 video samples per clip, and a 119.88p recording never reaches libmpr."
+text = "At REC in QEMU the ILCE-6400 2.00 firmware programs the DrvSGC0 frame register 0xFC0A1120 (V-1 in bits 0-13, H-1 in bits 16-29) with 840 x 1430 at 59.94p and 546 x 1100 at 119.88p (59.940 and 119.880 frames/s at the 72 MHz of the static timing table, the Mode 11 and Mode 13 NTSC rows); in live view before REC it holds 129 x 129. In a stock 60p recording the only stores to it are 0x63CD7258 (V-1) and 0x63CD726A (H-1), helpers of DrvSgc::SetTiming 0x63CD7510. These are programmed values, not a measured readout. Emulator limits on the same path: the IMOLA HLE encoder writes a fixed 1920x1080 SPS and each of the three closed clips held 90 video samples (dependence on recording length not established), and a 119.88p recording never reaches libmpr."
 evidence = ["E0803"]
 
 [[claim]]
