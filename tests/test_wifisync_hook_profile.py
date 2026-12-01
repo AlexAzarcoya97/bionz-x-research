@@ -709,6 +709,37 @@ class TestFsysFamilyBProfiles(unittest.TestCase):
                 self.assertTrue(notes[0].startswith("OFFLINE PROOF ONLY"), notes[0])
                 self.assertTrue(any("Not ready for a camera" in n for n in notes))
 
+    def test_radio_file_is_the_per_band_high_one(self):
+        # No high/ folder on these bodies: their 2.4+5 GHz high-power file at the ILCE-6400's index.
+        for path in sorted(PROFILES.glob("*.json")):
+            radio = self._load(path).get("radio", {"nvram": hh.DEFAULT_NVRAM})["nvram"]
+            with self.subTest(profile=path.name):
+                self.assertEqual(radio, "2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt"
+                                 if path in (PROFILE_7C, PROFILE_ZVE10) else hh.DEFAULT_NVRAM)
+
+
+class TestRadioFileOnItsBody(unittest.TestCase):
+    """Each profile's radio file is in its body's /usr/share/network/nvram, when the firmware
+    folder holds that whole tree (a flat folder or a folder of chosen files is skipped)."""
+
+    def test_radio_file_present(self):
+        seen = 0
+        for path in sorted(PROFILES.glob("*.json")):
+            fw = firmware_of(path)
+            if fw is None:
+                continue
+            nv = fw["libmpr.so"].parent.parent / "share/network/nvram"
+            if len(list(nv.rglob("*.txt"))) < 2:
+                continue
+            radio = json.loads(path.read_text(encoding="utf-8")).get("radio", {"nvram": hh.DEFAULT_NVRAM})["nvram"]
+            with self.subTest(profile=path.name):
+                self.assertTrue((nv / radio).is_file(), nv / radio)
+                if radio != hh.DEFAULT_NVRAM:
+                    self.assertFalse((nv / hh.DEFAULT_NVRAM).exists())
+            seen += 1
+        if not seen:
+            self.skipTest("no firmware folder with a whole /usr/share/network/nvram tree")
+
 
 @unittest.skipUnless(FW_7C or FW_ZVE10, "no ILCE-7C or ZV-E10 firmware folder (WIFISYNC_FIRMWARE_DIRS)")
 class TestFsysFamilyBFromFirmware(unittest.TestCase):
