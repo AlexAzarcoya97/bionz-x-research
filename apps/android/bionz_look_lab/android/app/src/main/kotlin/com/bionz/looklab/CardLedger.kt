@@ -234,6 +234,22 @@ class CardLedger(context: Context) :
     }
 
     /**
+     * The saved copy of a file came back to the phone ([onPhone]) or left it
+     * (deleted in the gallery): the card's mark follows. [folder] "" (a copy
+     * saved before folders) matches the name and size in any folder.
+     */
+    @Synchronized
+    fun setOnPhone(cameraId: String, folder: String, name: String, sizeBytes: Long, onPhone: Boolean): Int {
+        val cv = ContentValues().apply { put("downloaded", if (onPhone) 1 else 0) }
+        val where = "camera_id = ? AND name = ? AND size_bytes = ? AND downloaded = ?" +
+            if (folder.isEmpty()) "" else " AND folder = ?"
+        val args = listOfNotNull(cameraId, name, sizeBytes.toString(), if (onPhone) "0" else "1", folder.ifEmpty { null })
+        val n = writableDatabase.update("card_files", cv, where, args.toTypedArray())
+        if (n > 0) bump()
+        return n
+    }
+
+    /**
      * The user asks for these files ("folder/name" keys) of [cameraId]'s card.
      * [urgent]: one photo (its sheet, an export), first and never held by
      * Pause; otherwise "Download all files". A file asked for one by one

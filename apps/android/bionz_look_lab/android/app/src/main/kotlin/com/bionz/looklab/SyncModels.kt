@@ -143,12 +143,7 @@ data class CameraStatus(
      * /cpreview/<folder>/<name>, /cfile/<folder>/<name>. Without it the
      * sync modes do not apply: every queued photo is downloaded, as before.
      */
-    val catalog: Boolean = false,
-    /**
-     * The camera's Wi-Fi uses a published passphrase ("weak_passphrase":1):
-     * anyone nearby who knows it could join. The card routes then answer 403.
-     */
-    val weakPassphrase: Boolean = false
+    val catalog: Boolean = false
 ) {
     /** What the app shows of the camera besides its id, by its snapshot keys. */
     fun factsMap(): Map<String, Any> = mapOf(

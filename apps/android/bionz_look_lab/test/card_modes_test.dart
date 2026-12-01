@@ -75,16 +75,6 @@ void main() {
       expect(const SyncSnapshot().cardFailed, isEmpty);
     });
 
-    test('a published Wi-Fi passphrase turns the card off', () {
-      final s = SyncSnapshot.fromMap({
-        'cameraCatalog': 0,
-        'catalogBlocked': 'weak_passphrase',
-      });
-      expect(s.catalogLocked, isTrue);
-      expect(s.catalog, isFalse);
-      expect(const SyncSnapshot().catalogLocked, isFalse);
-    });
-
     test('an older WiFiSync, and no camera yet', () {
       expect(SyncSnapshot.fromMap({'cameraCatalog': 0}).catalog, isFalse);
       expect(SyncSnapshot.fromMap({'cameraCatalog': -1}).catalog, isNull);

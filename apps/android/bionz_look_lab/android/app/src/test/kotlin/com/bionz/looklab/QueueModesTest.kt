@@ -86,7 +86,7 @@ class QueueModesTest {
         rowOf = ::rowOf,
         photoHasPreview = { it.photoKey in withPreview },
         paused = { paused },
-        askedWaiting = { asked },
+        rowsChanged = { asked },
         queueOnly = queueOnly
     )
 
@@ -185,7 +185,7 @@ class QueueModesTest {
     }
 
     @Test
-    fun filesAskedForOnTheCardEndTheQueuePassBetweenSteps() {
+    fun aChangeOfTheRowsEndsTheQueuePassBetweenSteps() {
         asked = true
         val io = io()
         assertEquals(LiveSyncPass.Outcome.YIELDED, pass(io, queue(), policy()).run())
@@ -194,7 +194,7 @@ class QueueModesTest {
 
     @Test
     fun cardRoutesOffPreviewsOfRawsOnlyAndNothingAckedUnasked() {
-        // A published Wi-Fi password: /catalog, /cpreview, /cfile refused.
+        // The camera refuses its card for now: /catalog, /cpreview, /cfile answer 403.
         val io = io()
         val outcome = pass(io, queue(), policy(queueOnly = true)).run()
         assertEquals(LiveSyncPass.Outcome.DONE, outcome)

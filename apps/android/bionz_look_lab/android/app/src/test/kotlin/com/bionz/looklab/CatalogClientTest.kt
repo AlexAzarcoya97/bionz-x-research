@@ -44,11 +44,10 @@ class CatalogClientTest {
     }
 
     @Test
-    fun aPublishedPassphraseTurnsTheCardRoutesOffAndSaysWhy() {
+    fun aRefusedCardIsToldApartFromTheFileAndTheLink() {
         FakeCatalogCamera(card(1)).use { cam ->
-            cam.weakPassphrase = true
+            cam.refuseCard = true
             val client = cam.client()
-            assertTrue(client.fetchStatus().weakPassphrase)
             val part = File(Files.createTempDirectory("cfile").toFile(), "DSC00001.ARW.part")
             for (call in listOf<() -> Unit>(
                 { client.fetchCatalogPage(null) },
@@ -58,15 +57,15 @@ class CatalogClientTest {
             )) {
                 try {
                     call()
-                    fail("refused while the passphrase is the published one")
+                    fail("a refused card answers no card route")
                 } catch (e: CameraHttpException) {
-                    assertTrue(e.message, CameraHttpClient.isWeakPassphrase(e))
+                    assertTrue(e.message, CameraHttpClient.isCardRefused(e))
+                    // Not the file's own error: the loop asks the card again later.
+                    assertEquals(FileError.LINK, FileError.of(e))
                 }
             }
             assertFalse("nothing written", part.exists() && part.length() > 0)
-        }
-        FakeCatalogCamera(card(1)).use { cam ->
-            assertFalse(cam.client().fetchStatus().weakPassphrase)
+            assertFalse(CameraHttpClient.isCardRefused(CameraHttpException("/cfile HTTP 404", 404)))
         }
     }
 

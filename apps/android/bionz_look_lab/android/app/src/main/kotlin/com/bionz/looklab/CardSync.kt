@@ -428,7 +428,8 @@ enum class FileError {
 
     companion object {
         fun of(t: Throwable): FileError = when {
-            CameraHttpClient.isWeakPassphrase(t) -> LINK
+            // The card refused as a whole (403): the sync loop asks again later.
+            CameraHttpClient.isCardRefused(t) -> LINK
             // The file changed while the camera computed its CRC: checked again later.
             t is CameraHttpException && t.httpCode == 409 && t.errorCode == "file_changed" -> RETRY
             t is IllegalArgumentException -> PERMANENT
@@ -749,12 +750,13 @@ class CatalogQueuePolicy(
     private val photoHasPreview: (CardRow) -> Boolean,
     /** "Download all files" is paused. */
     private val paused: () -> Boolean,
-    private val askedWaiting: () -> Boolean,
+    /** The app changed the rows since [rowOf] read them (files asked for, Cancel): end the pass. */
+    private val rowsChanged: () -> Boolean,
     /**
-     * The card routes are off (a published Wi-Fi password): the same rules
-     * through the queue alone. Previews by /preview/<seq> (RAWs only), a
-     * full file by /file/<seq> when asked for, and nothing acked without a
-     * download, so it can still be asked for later.
+     * The card routes do not answer for now (the camera refused its card):
+     * the same rules through the queue alone. Previews by /preview/<seq>
+     * (RAWs only), a full file by /file/<seq> when asked for, and nothing
+     * acked without a download, so it can still be asked for later.
      */
     private val queueOnly: Boolean = false
 ) : QueuePolicy {
@@ -774,5 +776,36 @@ class CatalogQueuePolicy(
         return r.servable && r.preview == CardRow.PREVIEW_NONE && !photoHasPreview(r)
     }
 
-    override fun shouldYield() = askedWaiting()
+    override fun shouldYield() = rowsChanged()
+}
+
+/**
+ * Turns of the sync loop that start again at once instead of waiting for the
+ * camera (files asked for, new photos, a camera restart). One that moved
+ * nothing waits [pauseMs] first, so a pass that keeps giving way can never
+ * ask the camera again and again; after [logAfter] such turns in a row the
+ * loop says so once.
+ */
+class IdleTurns(private val pauseMs: Long = 1_000L, private val logAfter: Int = 3) {
+    /** Turns in a row that moved nothing. */
+    var count = 0
+        private set
+
+    /** The next turn starts at once; [moved]: this one moved something. Returns the wait before it, in ms. */
+    fun again(moved: Boolean): Long {
+        if (moved) {
+            count = 0
+            return 0L
+        }
+        count++
+        return pauseMs
+    }
+
+    /** True once, at the turn that reaches [logAfter]. */
+    fun shouldLog() = count == logAfter
+
+    /** The loop waits for the camera (its long poll): the count starts over. */
+    fun reset() {
+        count = 0
+    }
 }

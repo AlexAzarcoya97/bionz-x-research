@@ -233,7 +233,6 @@ class CameraHttpClient(
             target = j.optString("target", ""),
             dcimDir = j.optString("dcim_dir", ""),
             allFolders = j.optInt("all_folders", 0) != 0,
-            weakPassphrase = j.optInt("weak_passphrase", 0) != 0,
             suspendProtection = when {
                 j.has("suspend_protection") -> j.optString("suspend_protection", "")
                 j.has("suspend_hook") -> if (j.optInt("suspend_hook", 0) == 1) "hook" else "none"
@@ -307,7 +306,7 @@ class CameraHttpClient(
             maxBodyBytes = MAX_PREVIEW_BYTES
         )
         return when (resp.statusCode) {
-            // The camera's Wi-Fi uses a published passphrase: no card routes.
+            // The camera does not serve its card right now: asked again later.
             403 -> throw CameraHttpException("/cpreview refused (HTTP 403)", 403, errorCodeOf(resp.bodyBytes))
             // The route exists (catalog): a 404 is "no preview in this file".
             404, 422 -> PreviewFetch.NotAvailable
@@ -593,14 +592,12 @@ class CameraHttpClient(
             ERROR_CODE.find(String(body, StandardCharsets.UTF_8))?.groupValues?.get(1)
 
         /**
-         * The card routes are refused while the camera's Wi-Fi uses a
-         * published passphrase (403 "weak_passphrase"): the sync before
-         * catalogs still works.
+         * A card route (/catalog, /cpreview, /cfile, /cinfo) answered 403: the
+         * camera does not serve its card right now. Not the file's fault and
+         * not a lost link: the card waits and is asked again later, while the
+         * camera's queue still works.
          */
-        fun isWeakPassphrase(t: Throwable) =
-            t is CameraHttpException && t.httpCode == 403 && t.errorCode == WEAK_PASSPHRASE
-
-        const val WEAK_PASSPHRASE = "weak_passphrase"
+        fun isCardRefused(t: Throwable) = t is CameraHttpException && t.httpCode == 403
 
         /** /cinfo?crc=1 reads a whole file on the camera before it answers. */
         private const val CRC_READ_TIMEOUT_MS = 120_000

@@ -54,6 +54,8 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         // Requests and Pause of an earlier version are not carried over.
         SyncConfig.migrateCardState(this)
+        // A photo deleted in the phone's gallery is "on the camera" again.
+        PhoneCopies.watch(this)
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, METHOD_CHANNEL)
             .setMethodCallHandler { call, result ->
@@ -170,7 +172,7 @@ class MainActivity : FlutterActivity() {
                 }
                 if (asked > 0) {
                     WifiSyncForegroundService.refreshCard(this)
-                    startForegroundService(cardChanged(asked = true, start = true))
+                    startForegroundService(cardChanged(start = true))
                 }
                 result.success(asked)
             }
@@ -181,7 +183,7 @@ class MainActivity : FlutterActivity() {
                 // Cancel ends the downloads: the next "Download all files" is not paused.
                 SyncConfig.setPaused(this, false)
                 WifiSyncForegroundService.refreshCard(this)
-                startService(cardChanged(asked = true, start = false))
+                startService(cardChanged(start = false))
                 result.success(n)
             }
             "setSyncPaused" -> {
@@ -189,7 +191,7 @@ class MainActivity : FlutterActivity() {
                 val args = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
                 SyncConfig.setPaused(this, (args["paused"] as? Boolean) ?: false)
                 WifiSyncForegroundService.refreshCard(this)
-                startService(cardChanged(asked = false, start = false))
+                startService(cardChanged(start = false))
                 result.success(SyncConfig.isPaused(this))
             }
             "loadCardPreview" -> {
@@ -504,10 +506,9 @@ class MainActivity : FlutterActivity() {
     }
 
     /** Tells the sync the card's work changed (see WifiSyncForegroundService.ACTION_CARD_CHANGED). */
-    private fun cardChanged(asked: Boolean, start: Boolean) =
+    private fun cardChanged(start: Boolean) =
         Intent(this, WifiSyncForegroundService::class.java).apply {
             action = WifiSyncForegroundService.ACTION_CARD_CHANGED
-            putExtra(WifiSyncForegroundService.EXTRA_ASKED, asked)
             putExtra(WifiSyncForegroundService.EXTRA_START, start)
         }
 
@@ -545,6 +546,12 @@ class MainActivity : FlutterActivity() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         setup.onRequestPermissionsResult(requestCode)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back from the gallery, where photos may have been deleted.
+        PhoneCopies.checkSoon(this)
     }
 
     override fun onDestroy() {

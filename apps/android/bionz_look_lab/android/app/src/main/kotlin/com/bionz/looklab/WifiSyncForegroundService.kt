@@ -37,6 +37,7 @@ import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
 
@@ -116,8 +117,19 @@ class WifiSyncForegroundService : Service() {
     private val cardPreviews by lazy { LookLabImageIO.cardPreviews(this) }
     private val throughput by lazy { SyncConfig.throughput(this) }
 
-    /** Files asked for in the app: the live pass gives way between steps (QueuePolicy.shouldYield). */
-    private val askedForQueue = AtomicBoolean(false)
+    /**
+     * The app changed the card's rows (files asked for, Cancel, Pause): the
+     * live pass ends between steps (QueuePolicy.shouldYield) and the next
+     * turn reads the rows again. Cleared each time the rows are read, so it
+     * ends at most one pass per change.
+     */
+    private val queueRowsStale = AtomicBoolean(false)
+
+    /** Bumped by everything that moved (a byte, a preview, an ack, a catalog page): the loop guard reads it. */
+    private val workDone = AtomicLong(0L)
+
+    /** Turns that started again at once without moving anything (IdleTurns). Worker thread only. */
+    private val idleTurns = IdleTurns()
 
     /** Files asked for in the app: the catalog pass reads the ledger again. */
     private val askedForCatalog = AtomicBoolean(false)
@@ -145,8 +157,19 @@ class WifiSyncForegroundService : Service() {
     /** The catalog read in progress, kept across busy answers and new photos. Worker thread only. */
     private var cardScan: CatalogScan? = null
 
-    /** Why the card routes are off in this camera session ("weak_passphrase"); "" when they are not. Worker only. */
-    private var catalogBlock = ""
+    /**
+     * The camera refused its card (403 on a card route): until this
+     * System.nanoTime() the card waits and the queue works alone; 0 when
+     * no refusal is pending. Worker thread only.
+     */
+    private var cardRefusedUntil = 0L
+
+    /**
+     * A catalog page answered in this camera session, since its last
+     * refusal: only then are queue files acked without a download (the card
+     * serves them later). Until then the queue works alone. Worker only.
+     */
+    private var cardProven = false
 
     /** Counts of the catalog pass, kept across its passes in one run. Worker thread only. */
     private val cardSession = LiveSyncSession()
@@ -268,6 +291,7 @@ class WifiSyncForegroundService : Service() {
             registerReceiver(wifiStateReceiver, wifiState)
         }
         ensureNotificationChannel()
+        PhoneCopies.watch(this)
         updateState {
             syncedCount = store.totalCount()
             recentFiles = store.recentFiles()
@@ -300,12 +324,11 @@ class WifiSyncForegroundService : Service() {
                 return START_STICKY
             }
             ACTION_CARD_CHANGED -> {
-                // Files asked for, Pause or Resume, or a sync mode changed in the app.
+                // Files asked for, Cancel, Pause or Resume in the app: the
+                // rows are read again (each pass once), nothing more.
                 pausedNow = SyncConfig.isPaused(this)
-                if (intent.getBooleanExtra(EXTRA_ASKED, false)) {
-                    askedForQueue.set(true)
-                    askedForCatalog.set(true)
-                }
+                queueRowsStale.set(true)
+                askedForCatalog.set(true)
                 updateState {
                     paused = pausedNow
                     cardVersion = CardLedger.version()
@@ -944,6 +967,7 @@ class WifiSyncForegroundService : Service() {
         var backoffMs = 1000L
         // Searching for ever would spend Android's daily time for the service.
         val absence = CameraAbsence(SystemClock::elapsedRealtime, cameraGiveUpMs)
+        idleTurns.reset()
         while (isCurrentRun(gen)) {
             // The camera link has no network yet: wait for its callback
             // (onLinkNetwork wakes the worker) instead of trying the camera,
@@ -964,6 +988,7 @@ class WifiSyncForegroundService : Service() {
             }
             val cfg = SyncConfig.load(this)
             val client = CameraHttpClient(cfg.host, cfg.port, requireBoundNetwork = true) { boundCameraNetwork }
+            val workAtStart = workDone.get()
             try {
                 val status = client.fetchStatus()
                 absence.seen()
@@ -989,18 +1014,14 @@ class WifiSyncForegroundService : Service() {
                 if (!lastFailureReached) lastRetryLogged = ""
                 if (isCurrentRun(gen)) updateNotification("Connected (${cfg.ssid}) • ${stateSnapshotSynced()} synced")
 
-                // A published Wi-Fi passphrase: the camera refuses its card
-                // routes (403), so the sync stays the one before catalogs.
-                if (status.catalog && status.weakPassphrase) blockCatalog(CameraHttpClient.WEAK_PASSPHRASE)
                 // A camera with a catalog: previews, full files only when asked.
-                // Its card routes may be off (catalogBroken: a published Wi-Fi
-                // password): the same rules then go through the queue alone.
+                // Until its card has answered in this session, or while it
+                // refuses it for a while, the same rules go through the queue
+                // alone: nothing leaves the queue that the card may not serve.
                 val cardMode = status.catalog
-                val catalogMode = cardMode && !catalogBroken
-                updateState {
-                    catalog = if (catalogMode) 1 else 0
-                    catalogBlocked = catalogBlock
-                }
+                val catalogMode = cardMode && !catalogBroken && !cardRefusedNow()
+                val liveCard = catalogMode && cardProven
+                updateState { catalog = if (cardMode && !catalogBroken) 1 else 0 }
 
                 var watermark = store.getWatermark(status.cameraId)
                 val start = manifestStart(watermark, status)
@@ -1013,14 +1034,16 @@ class WifiSyncForegroundService : Service() {
                 val entries = client.fetchManifestAll(watermark).let {
                     if (cardMode) withQueueFolder(it, queueFolderOf(status.dcimDir, status.allFolders)) else it
                 }
+                // The rows are read now: a change made before this point is in them.
+                queueRowsStale.set(false)
                 val rows = if (cardMode) QueueRows(status.cameraId) else null
-                val policy = queuePolicy(rows, queueOnly = !catalogMode)
+                val policy = queuePolicy(rows, queueOnly = !liveCard)
                 answerSyncNow(entries, status.cameraId, policy)
                 var outcome = LiveSyncPass.Outcome.DONE
                 if (entries.isNotEmpty()) {
                     acquireTransferWakeLock()
                     try {
-                        outcome = runLivePass(client, status, cfg, entries, liveGen, gen, rows, policy, catalogMode)
+                        outcome = runLivePass(client, status, cfg, entries, liveGen, gen, rows, policy, liveCard)
                     } finally {
                         releaseTransferWakeLock()
                     }
@@ -1036,26 +1059,38 @@ class WifiSyncForegroundService : Service() {
                 }
                 // The camera started a new session during the pass: read it again
                 // now rather than waiting on the long poll.
-                if (outcome == LiveSyncPass.Outcome.CAMERA_RESTARTED) continue
+                if (outcome == LiveSyncPass.Outcome.CAMERA_RESTARTED) {
+                    againAfter(workAtStart, gen)
+                    continue
+                }
                 // Stopped: no long poll, the stop is waiting for this worker.
                 if (!isCurrentRun(gen)) break
                 if (catalogMode && !catalogRead && !readCatalog(client, status.cameraId, gen)) {
                     if (!isCurrentRun(gen)) break
                     // New photos came in during the read: the queue first, then
                     // the read goes on from its cursor.
-                    if (!catalogBroken) continue
+                    if (!catalogBroken) {
+                        againAfter(workAtStart, gen)
+                        continue
+                    }
                 }
                 if (catalogMode && !catalogBroken) {
                     // The card through its catalog: files asked for, then the
                     // backlog once the queue's new photos are in.
                     val drained = outcome != LiveSyncPass.Outcome.YIELDED
-                    when (runCatalogPass(client, status, cfg, drained, gen)) {
+                    val again = when (runCatalogPass(client, status, cfg, drained, gen)) {
                         CatalogPass.Outcome.STOPPED -> break
-                        CatalogPass.Outcome.CAMERA_RESTARTED, CatalogPass.Outcome.NEW_ARRIVALS -> continue
-                        CatalogPass.Outcome.DONE -> if (!drained) continue
+                        CatalogPass.Outcome.CAMERA_RESTARTED, CatalogPass.Outcome.NEW_ARRIVALS -> true
+                        CatalogPass.Outcome.DONE -> !drained
+                    }
+                    if (again) {
+                        againAfter(workAtStart, gen)
+                        continue
                     }
                     if (!isCurrentRun(gen)) break
                 } else if (outcome == LiveSyncPass.Outcome.YIELDED) {
+                    // The rows changed: the next turn reads them again.
+                    againAfter(workAtStart, gen)
                     continue
                 }
 
@@ -1069,9 +1104,16 @@ class WifiSyncForegroundService : Service() {
                     lastRetryLogged = ""
                     updateState { lastError = "" }
                 }
-                if (manualSyncs.get() > manualAnswered) continue
+                if (manualSyncs.get() > manualAnswered) {
+                    againAfter(workAtStart, gen)
+                    continue
+                }
                 // Files asked for, Pause or Resume during the pass: the same.
-                if (cardWake.getAndSet(false)) continue
+                if (cardWake.getAndSet(false)) {
+                    againAfter(workAtStart, gen)
+                    continue
+                }
+                idleTurns.reset()
                 // The long poll holds the camera's one worker: it is only ever
                 // open here, after the card's work, and a tap in the app cuts
                 // it before anything else is asked of the camera.
@@ -1089,9 +1131,12 @@ class WifiSyncForegroundService : Service() {
             } catch (t: Throwable) {
                 releaseTransferWakeLock()
                 if (!isCurrentRun(gen)) break
-                // Refused for the passphrase: no retry, the sync goes on without the card routes.
-                if (CameraHttpClient.isWeakPassphrase(t)) {
-                    blockCatalog(CameraHttpClient.WEAK_PASSPHRASE)
+                // The camera refused its card (403): the card waits a while,
+                // the queue goes on alone from the next turn. A refusal while
+                // the card already waits is an error like any other.
+                if (CameraHttpClient.isCardRefused(t) && !cardRefusedNow()) {
+                    cardRefused()
+                    againAfter(workAtStart, gen)
                     continue
                 }
                 val msg = t.message ?: t.javaClass.simpleName
@@ -1365,7 +1410,9 @@ class WifiSyncForegroundService : Service() {
         catalogRead = false
         catalogBroken = false
         cardScan = null
-        catalogBlock = ""
+        cardRefusedUntil = 0L
+        cardProven = false
+        queueRowsStale.set(false)
         failedNames.clear()
         lastFailureReached = false
         var gen = 0
@@ -1373,7 +1420,6 @@ class WifiSyncForegroundService : Service() {
             gen = live.open()
             cardSync = CardSyncView.EMPTY
             catalog = -1
-            catalogBlocked = ""
             cardFailed = emptyList()
         }
         return gen
@@ -1391,11 +1437,12 @@ class WifiSyncForegroundService : Service() {
         cameraHasLog = true
         previewPolicy.forgetAnswer()
         seenMaxSeq = 0
-        // Another session may have another card, another mod or passphrase: read it again.
+        // Another session may have another card or another mod: read it again.
         catalogRead = false
         catalogBroken = false
         cardScan = null
-        catalogBlock = ""
+        cardRefusedUntil = 0L
+        cardProven = false
         if (change == CameraSessionTracker.Change.OTHER_CAMERA) {
             liveSession.reset()
             priorityRequests.clear()
@@ -1463,7 +1510,7 @@ class WifiSyncForegroundService : Service() {
                 rowOf = rows::rowOf,
                 photoHasPreview = rows::photoHasPreview,
                 paused = { pausedNow },
-                askedWaiting = { askedForQueue.get() },
+                rowsChanged = queueRowsStale::get,
                 queueOnly = queueOnly
             )
         } else {
@@ -1515,7 +1562,9 @@ class WifiSyncForegroundService : Service() {
         private var bytesPending = status.bytesPending
         private var ringFree = status.ringFree
 
-        override fun isSynced(entry: ManifestEntry) = store.isSynced(cameraId, entry)
+        // With a catalog, a copy deleted from the phone may be asked for again;
+        // before catalogs, the queue never sends it again on its own.
+        override fun isSynced(entry: ManifestEntry) = store.isSynced(cameraId, entry, includeGone = rows == null)
 
         override fun hasCachedPreview(entry: ManifestEntry): Boolean {
             val r = rows?.rowOf(entry) ?: return livePreviews.has(entry.key)
@@ -1531,6 +1580,7 @@ class WifiSyncForegroundService : Service() {
 
         override fun onPreview(entry: ManifestEntry, jpeg: ByteArray) {
             if (!isCurrentRun(gen)) return
+            noteWork()
             val r = rows?.rowOf(entry)
             if (r == null) {
                 livePreviews.put(entry.key, jpeg)
@@ -1545,6 +1595,7 @@ class WifiSyncForegroundService : Service() {
             // Its size only: the camera reads no file to check a CRC.
             val nextAck = client.postAck(entry.seqId, entry.sizeBytes, "")
             store.updateWatermark(cameraId, minOf(nextAck, watermarkCap))
+            noteWork()
             // Paced: hundreds of these at a camera's first contact must not
             // keep its one worker busy back to back.
             sleepWithSignal(SKIP_PACE_MS)
@@ -1575,6 +1626,7 @@ class WifiSyncForegroundService : Service() {
             val dl = transferOneFile(
                 client, cameraId, entry,
                 onProgress = { rx, pct, mbs ->
+                    noteWork()
                     val view = control.progress(rx)
                     updateState {
                         if (live.write(liveGen, view)) {
@@ -1616,6 +1668,7 @@ class WifiSyncForegroundService : Service() {
         override fun ack(entry: ManifestEntry, sizeBytes: Long, crc32Hex: String, watermarkCap: Int) {
             val nextAck = client.postAck(entry.seqId, sizeBytes, crc32Hex)
             store.updateWatermark(cameraId, minOf(nextAck, watermarkCap))
+            noteWork()
             noteOnPhone(entry)
         }
 
@@ -1656,7 +1709,8 @@ class WifiSyncForegroundService : Service() {
 
     /** [cameraId]'s rule for a file the phone already keeps (SyncStore), by folder, name and size. */
     private fun onPhoneOf(cameraId: String): (CardEntry) -> Boolean = { e ->
-        store.isSynced(cameraId, ManifestEntry(0, e.name, e.ext, e.sizeBytes, 0L, "", e.folder))
+        // A copy deleted from the phone since is not on it: the card offers it again.
+        store.isSynced(cameraId, ManifestEntry(0, e.name, e.ext, e.sizeBytes, 0L, "", e.folder), includeGone = false)
     }
 
     /**
@@ -1682,6 +1736,10 @@ class WifiSyncForegroundService : Service() {
                 fetch = { after -> client.fetchCatalogPage(after) },
                 scan = scan,
                 onPage = { page ->
+                    noteWork()
+                    // The card answers: a refusal of earlier is over.
+                    cardProven = true
+                    cardRefusedUntil = 0L
                     ledger.merge(cameraId, page, now, onPhone)
                     updateState { cardVersion = CardLedger.version() }
                 },
@@ -1705,7 +1763,6 @@ class WifiSyncForegroundService : Service() {
             throw e
         }
         if (!whole) return false
-        catalogBlock = ""
         // A read that met a page it could not trust marks nothing gone.
         ledger.finishScan(cameraId, scan.listed, markGone = !scan.suspicious)
         catalogRead = true
@@ -1716,20 +1773,38 @@ class WifiSyncForegroundService : Service() {
     }
 
     /**
-     * Turns the card routes off for this camera session, saying why: the
-     * sync before catalogs goes on, and the app explains what to change.
+     * The camera refused its card (403): for [CARD_RETRY_MS] the card waits
+     * and the queue works alone (previews by seq, files asked for by seq);
+     * then the card's catalog is read again, and only once a page answers
+     * does the card take its files back. Nothing is shown: it is the
+     * camera's passing state.
      */
-    private fun blockCatalog(reason: String) {
-        catalogBroken = true
-        cardScan = null
-        if (catalogBlock != reason) {
-            log("Card browser off ($reason): the camera's Wi-Fi uses the published default passphrase; new photos still come")
+    private fun cardRefused() {
+        if (cardRefusedUntil == 0L) {
+            log("Camera refused its card (HTTP 403): asked again in ${CARD_RETRY_MS / 1000} s; new photos still come")
         }
-        catalogBlock = reason
-        updateState {
-            catalog = 0
-            catalogBlocked = reason
-        }
+        cardRefusedUntil = System.nanoTime() + CARD_RETRY_MS * 1_000_000L
+        cardProven = false
+        // The read is the test of the card: it goes on from its cursor, or starts over.
+        catalogRead = false
+    }
+
+    private fun cardRefusedNow() = cardRefusedUntil != 0L && System.nanoTime() - cardRefusedUntil < 0L
+
+    /**
+     * The loop starts its next turn at once. A turn that moved nothing (no
+     * byte, preview, ack or catalog page) first waits [IdleTurns], so a
+     * pass that keeps giving way can never ask the camera again and again.
+     */
+    private fun againAfter(workAtStart: Long, gen: Int) {
+        val waitMs = idleTurns.again(moved = workDone.get() != workAtStart)
+        if (idleTurns.shouldLog()) log("The sync started again ${idleTurns.count} times with nothing to do: waiting between turns")
+        if (waitMs > 0L && isCurrentRun(gen)) sleepWithSignal(waitMs)
+    }
+
+    /** Something moved: the loop guard sees the turn did work. */
+    private fun noteWork() {
+        workDone.incrementAndGet()
     }
 
     /** Keeps a card file's preview (capped cache) and notes it in the ledger. */
@@ -1746,7 +1821,6 @@ class WifiSyncForegroundService : Service() {
         queueDrained: Boolean,
         gen: Int
     ): CatalogPass.Outcome {
-        askedForQueue.set(false)
         askedForCatalog.set(false)
         val planner = CatalogPlanner({ pausedNow }) {
             cardUnreadable.isWaiting(it.key, System.nanoTime())
@@ -1830,14 +1904,17 @@ class WifiSyncForegroundService : Service() {
         override fun fetchPreview(row: CardRow) = client.fetchCardPreview(row.folder, row.name)
 
         override fun onPreview(row: CardRow, jpeg: ByteArray) {
+            noteWork()
             if (isCurrentRun(gen)) putCardPreview(cameraId, row, jpeg)
         }
 
         override fun noPreview(row: CardRow) {
+            noteWork()
             ledger.setPreview(cameraId, row, CardRow.PREVIEW_UNAVAILABLE)
         }
 
         override fun fileFailed(row: CardRow, reason: String) {
+            noteWork()
             ledger.dropRequest(cameraId, row)
             failedNames.remove(row.name)
             failedNames.add(row.name)
@@ -1857,6 +1934,7 @@ class WifiSyncForegroundService : Service() {
             val entry = row.asManifestEntry()
             if (!control.mayResume) incoming.partOf(cameraId, entry).delete()
             val dl = transferCardFile(client, cameraId, entry) { rx, pct, mbs ->
+                noteWork()
                 control.progress(rx)
                 updateState {
                     if (isCurrentRun(gen)) {
@@ -1988,9 +2066,8 @@ class WifiSyncForegroundService : Service() {
         const val EXTRA_DCF_NAME = "dcfName"
         const val ACTION_JOIN_WIFI = "com.bionz.looklab.JOIN_WIFI"
 
-        /** The app changed the card's work: files asked for (EXTRA_ASKED), Pause or Resume, a mode. */
+        /** The app changed the card's work: files asked for, Cancel, Pause or Resume. */
         const val ACTION_CARD_CHANGED = "com.bionz.looklab.CARD_CHANGED"
-        const val EXTRA_ASKED = "asked"
 
         /** With ACTION_CARD_CHANGED: start the sync when it is off (sent with startForegroundService). */
         const val EXTRA_START = "start"
@@ -2003,6 +2080,9 @@ class WifiSyncForegroundService : Service() {
          * while it lists one, and pages asked back to back kept it busy.
          */
         private const val CATALOG_PAGE_PAUSE_MS = 300L
+
+        /** How long the card waits after the camera refused it (403) before it is asked again. */
+        private const val CARD_RETRY_MS = 120_000L
 
         /** A retry message without its numbers: one log line per reason, not per try. */
         internal fun retryReason(message: String) = message.replace(Regex("\\d+"), "#")
@@ -2126,8 +2206,6 @@ class WifiSyncForegroundService : Service() {
             /** The phone's measured download speed, kept between syncs (ThroughputMeter); 0 unknown. */
             var measuredRate: Double = 0.0
 
-            /** Why the camera's card routes are off ("weak_passphrase"); "" when they are not. */
-            var catalogBlocked: String = ""
 
             /** Card files that could not be downloaded in this run (their names). */
             var cardFailed: List<String> = emptyList()
@@ -2167,7 +2245,6 @@ class WifiSyncForegroundService : Service() {
                 "cardVersion" to cardVersion,
                 "cardSync" to cardSync.toMap(),
                 "measuredRate" to measuredRate,
-                "catalogBlocked" to catalogBlocked,
                 "cardFailed" to cardFailed,
                 "logs" to logs.toList()
             ) + cameraFacts
