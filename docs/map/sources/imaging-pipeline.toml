@@ -454,6 +454,7 @@ records = [
   "E8107",
   "E8108",
   "E8109",
+  "E8110",
 ]
 
 [[entity]]
@@ -3755,3 +3756,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn replays on the DFE object graph built by the original static initializer 0x63780ed4 show the DFE driver API Start 0x63d1fc4e reaching the channel start routine 0x6377f1d0 (via 0x63d20078 -> 0x63cd65b0), which calls method [2] of every unit enabled in the channel mask ch+0x28 in a fixed order: Ofmt_Swrap/OutSgc 0xFC0A7C10/0xFC0A7D10, Ofmt/OfSgc 0xFC0AD610/0xFC0AE610/0xFC0AF610, the CamAif RdcW0 AIF channels 0xFC0A9200/0xFC0A9280, Nr 0xFC0A1810, Img 0xFC0A1410/0xFC0A2410, IfmtSub 0xFC0A1910/0xFC0A2910, Ifmt (Ifmt_LnkSgc 0xFC0A1310 then Ifmt_RcvSgc 0xFC0A1210; unit 1 0xFC0A2310/0xFC0A2210), Aif type 4 0xFC0AC300/0xFC0AC380 and TrsSgc 0xFC0A1510/0xFC0A2510/0xFC0AB510, each setting bit 0; so the output side and the RdcW0 AIF channel are started before the input formatter, and neither Ofmt_Mwrap nor the DFE header scripts are started on this path. The per-mode channel mask is a fixture."
 evidence = ["E8109", "E2865", "E8104", "E8100"]
+
+[[claim]]
+id = "C8110"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn replays show 0x6377fce8 constructing the 26 DFE resources (each with a type id and a fixed unit mask at +0x20/+0x28) and the default lookup 0x637898ac(drive) mapping 19 drive IDs to resources 0x36/0x37/0x38/0x39/0x48 with the same mapping and masks as the ZV-E10 lookup 0x637a6d78; the static table 0x6452c134 pairs every mask bit with its unit (13..16 Ofmt_Mwrap, 20 ZpdPre, 21/22 the RdcW0 AIF channels), matching all 11 emulated mask getters. Through the driver API Start, every default resource arms OfSgc0 0xFC0AD610, then Img0 0xFC0A1410 for 0x38/0x39, then Ifmt0 (0xFC0A1310, 0xFC0A1210), enables Ofmt_Mwrap (0,0) outside that routine, and never arms the RdcW0 AIF channel 0xFC0A9200, which only the non-default resource 0x2f does."
+evidence = ["E8110", "E8109"]

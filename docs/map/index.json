@@ -1565,7 +1565,8 @@
         "C0814",
         "C8107",
         "C8108",
-        "C8109"
+        "C8109",
+        "C8110"
       ],
       "inactive_claims": []
     },
@@ -28361,6 +28362,22 @@
         "id": "C8109",
         "file": "8109-dfeout-o2e-channel-start-order.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8110",
+        "file": "8109-dfeout-o2e-channel-start-order.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8110": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8110",
+        "file": "8110-dfeout-o2e-resources-and-default-start-order.md",
+        "status": "verified-offline"
       }
     ],
     "E8501": [
@@ -36646,6 +36663,9 @@
       "imaging-pipeline"
     ],
     "8109-dfeout-o2e-channel-start-order.md": [
+      "imaging-pipeline"
+    ],
+    "8110-dfeout-o2e-resources-and-default-start-order.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
