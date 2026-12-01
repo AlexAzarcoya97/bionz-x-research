@@ -255,6 +255,37 @@ void main() {
     expect(bridge.cancels, 1);
   });
 
+  testWidgets('the camera card says what moves, never the camera\'s queue', (
+    tester,
+  ) async {
+    // Previews only, 329 photos in the camera's queue.
+    final bridge = ModesSyncBridge(snapshot: modesSnapshot(queueLen: 329));
+    await _pump(tester, bridge);
+    expect(find.text('Connected · getting previews'), findsOneWidget);
+    expect(find.text('Connected · receiving 329 photos'), findsNothing);
+    expect(find.text('329 files waiting on the camera'), findsNothing);
+
+    // Files asked for, one arriving.
+    bridge.emit(
+      modesSnapshot(
+        queueLen: 329,
+        activeFile: '_DSC0579.ARW',
+        progress: 0.61,
+        cardSync: const CardSyncProgress(filesDone: 62, filesLeft: 29),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Connected · downloading 29 files'), findsOneWidget);
+
+    // Nothing to do.
+    bridge.emit(
+      modesSnapshot(queueLen: 329, cardSync: const CardSyncProgress()),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Connected'), findsOneWidget);
+    expect(find.text('329 files waiting on the camera'), findsNothing);
+  });
+
   testWidgets('a step that failed with the camera connected: the error, '
       'not "waiting for the camera"', (tester) async {
     final bridge = ModesSyncBridge(

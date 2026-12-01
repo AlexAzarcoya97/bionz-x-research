@@ -320,6 +320,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String cameraStateDownloading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Connected · downloading $count files',
+      one: 'Connected · downloading 1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cameraStatePreviews => 'Connected · getting previews';
+
+  @override
+  String get cameraStateDownloadsPaused => 'Connected · downloads paused';
+
+  @override
   String get searchingHint =>
       'Check that the camera is on and WiFiSync is running.';
 

@@ -566,6 +566,24 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Connected · receiving {count} photo} other{Connected · receiving {count} photos}}'**
   String cameraStateReceiving(int count);
 
+  /// No description provided for @cameraStateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Connected · downloading 1 file} other{Connected · downloading {count} files}}'**
+  String cameraStateDownloading(int count);
+
+  /// No description provided for @cameraStatePreviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected · getting previews'**
+  String get cameraStatePreviews;
+
+  /// No description provided for @cameraStateDownloadsPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected · downloads paused'**
+  String get cameraStateDownloadsPaused;
+
   /// No description provided for @searchingHint.
   ///
   /// In en, this message translates to:

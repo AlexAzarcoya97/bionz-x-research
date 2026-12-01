@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bionz_look_lab/l10n/l10n.dart';
+import 'package:bionz_look_lab/models/card_models.dart';
 import 'package:bionz_look_lab/models/sync_models.dart';
 import 'package:bionz_look_lab/ui/camera_status.dart';
 import 'package:bionz_look_lab/ui/mods_labels.dart' show vowelOf;
@@ -84,6 +85,64 @@ void main() {
     );
     expect(fr.powerState('STANDBY'), 'en veille');
     expect(fr.powerState('UNKNOWN(7)'), 'UNKNOWN(7)');
+  });
+
+  test('with a card catalog, the state says what moves, never the camera '
+      'queue', () {
+    // The owner's test of 01/12: "Connected · receiving 329 photos" (the
+    // camera's queue), when only previews were coming.
+    SyncSnapshot card({
+      String file = '',
+      bool paused = false,
+      CardSyncProgress sync = const CardSyncProgress(),
+    }) => SyncSnapshot(
+      serviceRunning: true,
+      connectionState: 'Connected',
+      catalog: true,
+      queueLen: 329,
+      activeFile: file,
+      syncPaused: paused,
+      cardSync: sync,
+    );
+    const asked = CardSyncProgress(filesDone: 62, filesLeft: 29);
+    expect(
+      en.cameraState(card(file: '_DSC0579.ARW', sync: asked)),
+      'Connected · downloading 29 files',
+    );
+    expect(
+      fr.cameraState(card(file: '_DSC0579.ARW', sync: asked)),
+      'Connecté · 29 fichiers en téléchargement',
+    );
+    // Between two files of the batch: still downloading.
+    expect(
+      en.cameraState(card(sync: asked)),
+      'Connected · downloading 29 files',
+    );
+    expect(
+      en.cameraState(
+        card(sync: const CardSyncProgress(filesLeft: 1, previewsLeft: 4)),
+      ),
+      'Connected · downloading 1 file',
+    );
+    expect(
+      en.cameraState(card(sync: const CardSyncProgress(previewsLeft: 120))),
+      'Connected · getting previews',
+    );
+    expect(
+      fr.cameraState(card(sync: const CardSyncProgress(previewsLeft: 120))),
+      'Connecté · récupération des aperçus',
+    );
+    expect(
+      en.cameraState(card(paused: true, sync: asked)),
+      'Connected · downloads paused',
+    );
+    expect(
+      fr.cameraState(card(paused: true, sync: asked)),
+      'Connecté · téléchargements en pause',
+    );
+    expect(en.cameraState(card()), 'Connected');
+    expect(card().filesWaiting, 0, reason: 'the queue is not what comes');
+    expect(card(sync: asked).filesWaiting, 29);
   });
 
   test('a real failure once the camera is reached is said plainly', () {

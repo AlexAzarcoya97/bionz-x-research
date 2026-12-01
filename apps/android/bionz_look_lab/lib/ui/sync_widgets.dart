@@ -63,10 +63,10 @@ class SyncActivity extends StatelessWidget {
       body = _CardProgress(snapshot: s, downloads: downloads);
     } else if (receiving) {
       body = _Receiving(snapshot: s);
-    } else if (s.queueLen > 0) {
+    } else if (s.filesWaiting > 0) {
       body = _Line(
         dot: LabColors.warning,
-        text: l.syncFilesWaiting(s.queueLen),
+        text: l.syncFilesWaiting(s.filesWaiting),
       );
     } else if (connected) {
       body = _Line(dot: LabColors.live, halo: true, text: l.syncUpToDate);
@@ -99,7 +99,7 @@ class SyncActivity extends StatelessWidget {
                       : card
                       ? 'card'
                       : '${s.serviceRunning}-$receiving-${s.trouble}-'
-                            '${s.queueLen > 0}-$connected',
+                            '${s.filesWaiting > 0}-$connected',
                 ),
                 child: body,
               ),
@@ -145,7 +145,11 @@ class SyncActivity extends StatelessWidget {
             ] else if (s.cameraMayBeAsleep) ...[
               const SizedBox(height: Space.xs),
               Text(l.cameraLinkAsleepHint, style: LabType.caption),
-            ] else if (s.serviceRunning && s.queueLen > 0 && !live) ...[
+            ] else if (s.serviceRunning &&
+                s.catalog != true &&
+                s.queueLen > 0 &&
+                !live) ...[
+              // The queue sends the RAW of a pair (not so with a catalog).
               const SizedBox(height: Space.xs),
               Text(l.syncRawJpegNote, style: LabType.caption),
             ],
@@ -463,10 +467,10 @@ class _Receiving extends StatelessWidget {
               ),
               const SizedBox(height: 5),
               Text(
-                s.queueLen > 0 && !compact
+                s.filesWaiting > 0 && !compact
                     ? context.l10n.syncMoreWaiting(
                         LabFormat.speed(context, s.speedMbps),
-                        s.queueLen,
+                        s.filesWaiting,
                       )
                     : LabFormat.speed(context, s.speedMbps),
                 style: LabType.code.copyWith(

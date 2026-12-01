@@ -402,7 +402,7 @@ class _Facts extends StatelessWidget {
           l.factWaiting,
           snapshot.phase == CameraPhase.connected ||
                   snapshot.phase == CameraPhase.receiving
-              ? l.photoCount(snapshot.queueLen)
+              ? l.photoCount(snapshot.filesWaiting)
               : '—',
         ),
         const Divider(height: 1),
@@ -503,7 +503,7 @@ class _PrimaryAction extends StatelessWidget {
           ),
         ],
         CameraPhase.connected || CameraPhase.receiving => [
-          if (phase == CameraPhase.connected && snapshot.queueLen == 0)
+          if (phase == CameraPhase.connected && snapshot.filesWaiting == 0)
             Text(
               l.syncUpToDate,
               textAlign: TextAlign.center,
