@@ -219,83 +219,32 @@ class StatusSnapshot:
 
 STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
-    as_of="2026-12-01",
+    as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9287",
-        path="docs/evidence/9287-m3-subgates-lutmode-b8-live-verify.md",
-        date="2026-12-01",
-        title="M3 sub-gates: the movie CC-row LutMode selects RefAdr and the kernel route makes the dispatcher consume it; live Level/ConvSD/YCbCr capture; the camera B8 is baked into the movie header",
+        evidence_id="E9315",
+        path="docs/evidence/9315-a6700-bk4-idt-cam-preload.md",
+        date="2026-11-30",
+        title="ILCE-6700 CP: preloading the sabin/idt_cam.bin block at 0x09139000 opens the IDT TOP gate 0x17AF0D8 after the 0x7B overlay",
         demonstrated=(
-            "The row byte that drives the movie CC LutMode is decoded (FUN_63ad396c reads +0x150/+0x152 of the "
-            "tuning object at GOT 0x645a6d1c = 0x6442d768 for MOV/MON; FUN_63ad4418 stores it at cc_out+4 and "
-            "FUN_63ad0fc8 maps it to RefAdr[0..2] at cc_out+0x64). The packaged QEMU boot runs the row at 0x02 and "
-            "packs the live RefAdr[2] (679 nonzero bytes) byte-exactly to the SRAM bank; a kernel-route activation to "
-            "0x00 with a staged RefAdr[0] packs the staged table exactly as the image's 405-node permutation predicts "
-            "(1ff51661..., observed and observer-free), 0xFF selects nothing (cc_out+0x64 = 0, bank stays stock), and "
-            "0x10 sets ConvSD=1 and runs the E0505 Q14 BT.601<->709 conversion for all 405 nodes per pack. Level = 8 "
-            "is captured on every pack; pack --mode movie bakes the E9246 B8 matrix (COLOR_B8_PA 0x0442e8f8). "
-            "38/38 Unicorn, bionz-cli 9/9, knowledge map OK, ci 6/6."
+            "The retail BK4 item 0x00FA007B points at 0x8_09139000, where E9313 places the /system "
+            "preload sabin/idt_cam.bin (167,312 B, a418791b..., first halfword 0x003D). Supplying that "
+            "block as cp-preload=0x9139000=<idt_cam.bin> together with the derived 6C+7B overlay makes "
+            "the 0x7B resolver run: the HMP dump reads the IDT TOP mode gate 0x17AF0D8 = 1 and the "
+            "cached word 0x17AF0E0 = 0xB03B003D, exactly idt_cam.bin's first word. The 0x002F95A6 NULL "
+            "read does not recur in a 20 s or a 40 s run, and the control without the preload keeps the "
+            "gate at 0 and the page zero (E9315)."
         ),
         boundary=(
-            "QEMU-only, no camera/USB/physical SD. The guest runs the MOV/MON monitor row, not the 4K S-Log3 "
-            "recording row (0xFF is the module control write); the Level <= 7 scaling branch is unexercised; the "
-            "live B8 block reads zero in this boot, so the constant rests on E9246's retained capture. The "
-            "publication race, SMP and rmmod boundaries of E9285 are unchanged."
+            "Offline QEMU contract, not firmware compatibility or a frame. The preload is a derived "
+            "input; whether real hardware places the chained block that way is [U]. The FUN_005F278C "
+            "page-table-level acceptance is inferred from the absence of the 0x2F95A6 fault, and full "
+            "CAM_INIT/Init_Biz completion, the numeric virtual time and the CP [IDT] log sink are not "
+            "established. No visible UI, no pixels and no camera, USB, SD or /dev/mem access."
         ),
-        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin, TCG observer + observer-free controls)",
+        tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
-        EvidenceRef(
-            evidence_id="E9276",
-            path="docs/evidence/9276-bm74-playback-ids-and-mode-dial-input-limit.md",
-            date="2026-11-30",
-            title="BM-7.4: Playback pushes repeatable 0x150100E2/E1 and 0x150702A2; Mode Dial is emulator-input-blocked",
-            demonstrated=(
-                "In the packaged ILCE-6400 2.00 (8.2.5.7) E0785 media boot, the front Playback key pushes "
-                "0x150100E2/0x150100E1 in all 12 windows across 3 boots, produces a 63-id entry intersection (5,680 "
-                "non-black pixels, VPH +0x144=0x01000232), and returns with exit-exclusive 0x150702A2. Mode Dial "
-                "(0x644D1351) has no QMP keycode, machine property, or sub-micro input surface."
-            ),
-            boundary=(
-                "Single-cycle empty-SD Playback transitions on packaged 8.2.5.7 only; Mode Dial transitions remain "
-                "emulator-input-blocked without a new host input surface. No camera, USB, or physical SD was used."
-            ),
-            tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin + TCG observer)",
-        ),
-        EvidenceRef(
-            evidence_id="E9245",
-            path="docs/evidence/9245-bm74-playback-disarm-and-rearm.md",
-            date="2026-11-30",
-            title="BM-7.4: Live Picker disarms on Playback (0x150100E2) without stock restore and re-arms on 0x150702A2",
-            demonstrated=(
-                "live_event_push disarms on 0x150100E2 (preserving ISP RAM look, clearing banner) and re-arms on "
-                "0x150702A2 with apply_preset(s->idx); 41,908 B skeleton passes 21/21 thumbv7 Unicorn checks."
-            ),
-            boundary=(
-                "Offline ARM Unicorn emulation of the template only; live QEMU on-guest Playback cycling and "
-                "Mode Dial remain open."
-            ),
-            tier="OFFLINE EMULATION (Unicorn, thumbv7 template suite)",
-        ),
-        EvidenceRef(
-            evidence_id="E9244",
-            path="docs/evidence/9244-a6700-cp-loader-exec.md",
-            date="2026-11-30",
-            title="ILCE-6700 CP loader-exec: AArch64 EL3 mode, four-core release and the observer-free eret into cpapp",
-            demonstrated=(
-                "The opt-in cp-loader-exec mode starts loader_spi.bin at 0xFE049000 in AArch64 EL3, passes the two "
-                "plain PCIe controller pages and the declared STBY/JUMP handshake cell, and erets to AArch32 EL1 at "
-                "0x108000 (E9222). All four cores use the loader's mailbox release; cpapp's 0x607930 boot-step barrier "
-                "reaches 5,5,5,5 / stage 0x0D, and with the constructed map-B Backup/DmmCfg input the run reaches "
-                "registry 0x025B6A68 and completes tsk_init (E9223)."
-            ),
-            boundary=(
-                "Technical contract around declared [A] fixtures and constructed map-B Backup/DmmCfg input; stock "
-                "volume block 0 aborts at 0xC0135E. CP-side link endpoint, AIF/AIC/display path and UI remain open."
-            ),
-            tier="OFFLINE QEMU + STATIC ANALYSIS (TECHNICAL CONTRACT)",
-        ),
         EvidenceRef(
             evidence_id="E9201",
             path="docs/evidence/9201-a6700-camera-partition-capture-via-jiritsu.md",
