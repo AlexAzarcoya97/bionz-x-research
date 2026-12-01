@@ -5,17 +5,22 @@
 - **Claim:**
   1. **A user-space process can reach the owned executable allocation through the ordinary module loader.** `insmod`
      (`/sbin/insmod` → busybox) calls `sys_init_module`; the loader allocates the module's `.text` from the boot's
-     module region `0x5f000000 - 0x60000000`. The live guest exports `module_alloc` at `0x60111e38` and
-     `v7_coherent_kern_range` at `0x60119de4` (`/proc/kallsyms`, run 1), matching the `MOD_LOADER_V2_DESIGN.md`
-     "Arrivederci kernel placement" disassembly of the hash-checked `vmlinux.bin`. The route does **not** call
-     `module_alloc` directly; it uses the supported loader path, which is the exported allocator's only contract.
+     module region `0x5f000000 - 0x60000000`. The live guest's `/proc/kallsyms` lists `module_alloc` at
+     `0x60111e38` and `v7_coherent_kern_range` at `0x60119de4` (run 1), matching the `MOD_LOADER_V2_DESIGN.md`
+     "Arrivederci kernel placement" disassembly of the hash-checked `vmlinux.bin`. That capture proves **presence
+     only**: `module_alloc` is present in kallsyms but **unexported** — `MOD_LOADER_V2_DESIGN.md:523-525` records
+     that neither allocator appears in the retained export-symbol list, and the 4,047-line `__ksymtab_*` capture
+     (`artifacts/tests/qemu-cp41/guest-kallsyms.txt`) contains no `module_alloc` entry. The route does **not** call
+     `module_alloc` directly; the ordinary loader (`/sbin/insmod` → `sys_init_module`) supplies the supported
+     allocation contract.
   2. **The module's text is the owned hook site, and the movie hook lands by rewriting the dispatcher entry from
      kernel context.** `movie_cc_trampoline` is placed in module text (observed C)
      `tramp=0x5f5582a4` run 6, `0x5f55839c` run 9, `0x5f558400` run 10, `0x5f55832c` run 11, `0x5f55849c` run 13;
      all inside `0x5f000000-0x60000000`). `init_module` runs in SVC and replaces the 12 stock dispatcher bytes at
      `0x63d8fec6` (`70b5 0546 0c46 44f5a4fa 2846`) with `MOVW r12,#lo; MOVT r12,#hi; BLX r12; NOP` pointing at the
      module trampoline; the QMP physical readback changes from `70b505460c4644f5a4fa2846` to
-     `48f22d3cc5f6557ce04700bf` (run 11) and `48f29d4cc5f6557ce04700bf` (run 13) on every successful install.
+     `48f22d3cc5f6557ce04700bf` (run 11) and `48f29d4cc5f6557ce04700bf` (run 13) on every install that reached
+     the verified readback.
      The arm-to-arm distance (`0x63d8fec6` to `0x5f558…` ≈ 68 MB) rules out a Thumb `BL`; the branch is absolute.
   3. **The trampoline executes on a real dispatch, reads `cc_out`, and then the stock continuation faults.** In
      run 13 the first dispatch entered the trampoline (`r0=60ba9efc`, `r1=60ba9d84`, `lr=63d8fed1`), the replayed
@@ -61,49 +66,64 @@
   - Build receipts (git-ignored): `artifacts/tests/qemu-cp41/kmod*/manifest.json`; the reception run used
     `kmod-bx/final/movie_cc_hook.ko` (9,736 B, `98a8356d…`) and `kmod-bx-trace3/final/movie_cc_hook.ko`
     (12,588 B, `420265e3…`). The pre-fix modules are retained: `kmod/` (9,720 B, `10d15ce3…`),
-    `kmod-trace/` (run-10 build), `kmod-diag/` (refusal build, `39f67bea…`).
+    `kmod-trace/` (run-10 build), `kmod-diag-ldrbug/` (run-14 refusal build, 9,548 B, `39f67bea…` at
+    `kmod-diag-ldrbug/manifest.json:16`). Run 14's `analysis.json:15` still names
+    `kmod-diag/final/movie_cc_hook.ko` because that directory was later rebuilt for run 15
+    (`kmod-diag/manifest.json:16` = `35894159…`): `kmod-diag/` now aliases run 15's build, and the run-14
+    artifacts survive under `kmod-diag-ldrbug/`.
   - Guest receipts (git-ignored): `artifacts/tests/qemu-cp41/run{1..15}/analysis.json` where written and
     `run*/run1/serial.log`; `run1` is the invocation-path probe, `run10/run1/serial.log` is the only full
     trace-build serial (its `analysis.json` was not written), `run5` is a preliminary install (its module
     identity was not preserved in an `analysis.json`, so it is not used for a claim).
   - Offline receipt: `artifacts/tests/qemu-cp41/logs/live_picker_unicorn_34.log` (34 tests, OK);
     `logs/knowledge_map_check.log` and `logs/ci_check.log` for the workspace gates.
-  - `run1/guest-kallsyms.txt` (the exported-symbol capture used for the module build, 4,047 lines) and
-    `kallsyms-smoke.txt`.
+  - `artifacts/tests/qemu-cp41/guest-kallsyms.txt` at the `qemu-cp41` root (the `__ksymtab_*` export capture used
+    for the module build, 4,047 lines; `run1/analysis.json:34` records that path) and
+    `artifacts/tests/qemu-cp41/kallsyms-smoke.txt`.
 - **Method / route design (each step cited):**
   1. **How user space reaches `module_alloc`.** `insmod /tmp_bt/movie_cc_hook.ko` (busybox; `/sbin/insmod`
      symlink observed in run 1) enters the kernel through `sys_init_module` (ARM syscall 128). The loader — not
-     the mod — calls the executable allocator; the guest exports `module_alloc` at `0x60111e38` and the module
-     text lands in `0x5f000000-0x60000000` (run 1 kallsyms; run programs at `0x5f558…`). Direct calling of
-     `module_alloc` is not used and would be unsupported: the allocator is not part of the module-visible export
-     set under its own name (MOD_LOADER_V2_DESIGN.md), while the loader path is the supported contract
-     (E0403's carrier-module route; E0032's `im.elf l` load).
+     the mod — calls the executable allocator; `module_alloc` is present in kallsyms at `0x60111e38` and the
+     module text lands in `0x5f000000-0x60000000` (run 1; module programs at `0x5f558…`). Direct calling of
+     `module_alloc` is not used and would be unsupported: the allocator is **unexported** — not part of the
+     module-visible export set under its own name (`MOD_LOADER_V2_DESIGN.md:523-525`) — while the loader path is
+     the supported contract (E0403's carrier-module route; E0032's `im.elf l` load).
   2. **What is allocated and where the hook lands.** The module `.text` holds `movie_cc_trampoline` (Thumb).
      `init_module` rewrites the 12 bytes at `0x63d8fec6` (stock `70b505460c4644f5a4fa2846`, E9275/E9280) with
      `MOVW/MOVT r12 → trampoline`, `BLX r12`, `NOP`; the module trampoline replays `push {r4,r5,r6,lr}`,
      `mov r5,r0`, `mov r4,r1`, the original `bl 0x63ad4418` (replayed absolutely, as in E9280's user-space
      container), `mov r0,r5`, then resumes at `0x63d8fed3` (`BX`, Thumb bit) into `mov r1,r4; bl 0x63ad2178; …`.
-     The look tables are carried but not applied (BM-3.2).
+     The resume address is not inferred from a fault LR: E9275
+     (`docs/evidence/9275-bm35-multilook-movie-header-runtime-cc-out-and-derived-8257-movie-variant.md:36-38,58-59`)
+     read the continuation halfword `2146` (`mov r1,r4`) directly from `av-cam.bin` at ORIL offset `0x7C9EC6`,
+     i.e. `0x63D8FED2` — the same address as `0x63d8fed3` with the Thumb bit set. The look tables are carried but
+     not applied (BM-3.2).
   3. **How the dispatcher is patched from kernel context.** `init_module` runs in SVC on the loader path, so it
      can write the LIRO linear-map page that the user-space loader cannot (E9280's section permission fault).
      It verifies the 12 stock bytes, the trampoline's module-region range and Thumb bit, and reconstructs the
      `MOVW/MOVT` constant; publication is `stop_machine(publish_patch)` (exported, GPL-only; design-document
      address `0x60173074`) with a data barrier between the second and third words, then data clean/invalidate and
-     I-cache/branch-predictor maintenance (`v7_coherent_kern_range` at `0x60119de4`). Readback is verified.
+     I-cache/branch-predictor maintenance **inlined in the module** (`movie_cc_kmod.c:72-85`, modeled on
+     `v7_coherent_kern_range` at `0x60119de4`; the module does not call that exported function). Readback is
+     verified.
      `stop_machine` quiesces other CPUs but does not retire a task preempted inside the window (E0201); on this
      guest CPUs 1..3 are offline, and the SMP case remains **UNKNOWN**.
-  4. **Fail-closed behaviour.** Any precheck mismatch refuses before a write (`-EINVAL`); a publish/readback
-     mismatch restores the three stock words under `stop_machine` and returns `-EIO`; there is no fallback to the
-     user-space loader or to a fixed address. **Verified control:** the refusal build (`kmod-diag`, expected first
-     word `0x4605b571`) leaves the dispatcher stock; run 15 logs `FILMCC refuse: dispatcher is not stock`
-     (twice), `init failed rc=-22`, `insmod_rc=22`, readback stock before/after/late
-     (`70b505460c4644f5a4fa2846`), no module listed and no fault (uptime `5.89 17.49`).
+  4. **Fail-closed behaviour.** Any precheck mismatch refuses before a write (`-EINVAL`); that path is
+     **live-proven** (run 15 below). Two `-EIO` paths are implemented but **UNTESTED** — neither was exercised live
+     or offline: a `stop_machine` failure returns `-EIO` with **no** restoration (`movie_cc_kmod.c:188-192`), and a
+     readback mismatch attempts `restore_stock` under `stop_machine` and returns `-EIO`
+     (`movie_cc_kmod.c:194-197`). There is no fallback to the user-space loader or to a fixed address.
+     **Verified control:** the refusal build (`kmod-diag`, expected first word `0x4605b571`) leaves the dispatcher
+     stock; run 15 logs `FILMCC refuse: dispatcher is not stock` (twice), `init failed rc=-22`, `insmod_rc=22`,
+     readback stock before/after/late (`70b505460c4644f5a4fa2846`), no module listed and no fault
+     (uptime `5.89 17.49`).
   5. **Failure modes observed.** (a) The loader's relocation set: `unknown relocation: 47` (run 4) and
      `unknown relocation: 10` (run 8) are build/loader limits, not route failures; the shipped build passes the
      loader's relocation check. (b) The Thumb LDR-literal alignment fault (runs 9/10, `0xfed3f000`). (c) The
      stock-continuation fault at `0x63ad2178` (runs 6/7/11/13). (d) A diagnostic build that loaded the
-     `movie_cc_trace_resume` function address instead of the `…_hook` variable (run 12, `PC 0xe92d4830`), fixed
-     for run 13. The diagnostic runs are labelled and are not used for behaviour claims.
+     `movie_cc_trace_resume` function address instead of the `…_hook` variable (run 12, `PC 0xe92d4830`,
+     receipted at `run12/run1/serial.log:3624`), fixed for run 13. The diagnostic runs are labelled and are not
+     used for behaviour claims.
 - **Observations (per-run table; guest time is the serial timestamp):**
 
   | run | mode / module | bytes / SHA-256 | `insmod` | dispatcher readback | outcome |
@@ -118,28 +138,35 @@
   | 9 | install, `kmod-trace` | 10,640 `47266957…` | rc 0 | `48f29d3c…` | trampoline hit; `PC 0xfed3f000` at `3.595038 s` (literal alignment) |
   | 10 | install, `kmod-trace` | 11,468 (manifest `fa554dc7…`) | rc 0 | `48f29d3c…` | hit + ret (`r0=0xff`); `PC 0xfed3f000` at `3.530982 s`; `movie_cc_hook` listed at `0x5f558000` |
   | 11 | install, `kmod-bx` (fixed) | 9,736 `98a8356d…` | rc 0 | `48f22d3c…` | patched; fault `0x63ad2178` at `3.558178 s`, `r0=0` |
-  | 12 | install, `kmod-bx-trace2` (diagnostic) | 12,588 `eb052006…` | rc 0 | `48f29d4c…` | hit/ret; diagnostic Oops `PC 0xe92d4830` (wrong hook symbol) |
+  | 12 | install, `kmod-bx-trace2` (diagnostic) | 12,588 `eb052006…` | rc 0 | `48f29d4c…` | hit/ret; diagnostic Oops `PC 0xe92d4830` (wrong hook symbol; `run12/run1/serial.log:3624`) |
   | 13 | install, `kmod-bx-trace3` (fixed trace) | 12,588 `420265e3…` | rc 0 | `48f29d4c…` | hit/ret/resume; `cc=0xffff0000`; fault `0x63ad2178` at `3.427465 s`, `r0=0` |
   | 14 | install, `kmod-diag-ldrbug` (pre-fix refusal) | 9,548 `39f67bea…` | rc 8 | stock | `unknown relocation: 47`; unusable as a refusal control (build limit) |
   | 15 | install, `kmod-diag` (current refusal) | 9,800 `35894159…` | rc 22 | stock before/after/late | `FILMCC refuse: dispatcher is not stock` ×2, `init failed rc=-22`, no module, no fault, guest uptime 5.89 |
 
 - **Boundaries / unknowns:**
-  - The continuation call at `0x63d8fed4` reaches `0x63ad2178` with `r0=0` in every successful install, while the
-    trampoline has just executed `mov r0,r5` with `r5` = the entry `r0` (run 13: `r5=60ba9efc`). The register
-    mapping at the fault (`r4` = entry `r0`, `r5` = a third pointer, `ip=0xff`) is **not** the mapping the same
-    trampoline set at its resume; the exact path is **UNKNOWN** and is the next boundary. This may mean the stock
-    dispatcher has a second continuation entry or that the caller's frame/register contract is not reproduced;
-    no claim is made.
+  - The continuation call at `0x63d8fed4` reaches `0x63ad2178` with `r0=0` in every run that reaches this
+    continuation (6/7/11/13). Runs 9/10/12 also completed the install (`rc 0`) but faulted earlier (the
+    `0xfed3f000` literal) or elsewhere (the run-12 diagnostic), so they do not bear on this observation. The
+    trampoline has just executed `mov r0,r5` with `r5` = the entry `r0` (run 13: `r5=60ba9efc`), yet the fault
+    shows `r0=0`. Any register-path explanation is **HYPOTHETICAL**: `r4`/`r5` are callee-saved across the
+    replayed call and the fault is inside `0x63ad2178`, so the fault-time registers (`r5` does not read back as
+    the entry `r0`, `ip=0xff`) prove nothing about the mapping the caller handed to it. The exact path is
+    **UNKNOWN** and is the next boundary. This may mean the stock dispatcher has a second continuation entry or
+    that the caller's frame/register contract is not reproduced; no claim is made.
   - `stop_machine` does not retire a preempted saved PC (E0201); with CPUs 1..3 offline this guest is single-core,
     but the SMP case and `rmmod` while a dispatch is live are **UNVERIFIED**; no `rmmod` was run.
   - The module is loaded after boot at `~3.5 s`; it is not a cold/early publication point, and no claim is made
     about a pre-start install.
   - No movie look is applied; BM-3.2 (per-look tuning) and BM-3.3 remain open. The user-space route's negative
     (E9280) is unchanged.
-- **Next:**
-  1. Resolve the `0x63ad2178` continuation contract: instrument the dispatcher's *caller* path (without gdbstub
-     for the behaviour claim), or compare the stock continuation's register state at a later, application-time
-     dispatch; the ~3.4 s dispatch has `cc=0xffff0000`, unlike E9280's movie-time `0x643AFB84`/`0x643AE994`.
-  2. Only after a clean dispatch, test a movie encode with the look tables and confirm the `cc_out` record and
-     image bytes; keep the fail-closed refusal control in the same receipt set.
+- **Next (reviewer-defined gate order):**
+  1. **Gate now:** a clean, fault-free continuation through `0x63ad2178`, established with **paired stock and
+     non-trace-hook register captures at the same early dispatch instant** (without gdbstub for the behaviour
+     claim). Hook success for *this* checkpoint — install + real dispatch + observed `cc_out` (run 13) — is
+     already reached; it is not the open gate.
+  2. **Later gate:** movie-time pointers (`0x643AFB84`/`0x643AE994`, unlike the ~3.4 s dispatch's `cc=0xffff0000`)
+     and only then a real movie encode with the look tables, confirming the `cc_out` record and image bytes; keep
+     the fail-closed refusal control in the same receipt set.
   3. Keep the user-space loader route closed (E9280) and do not claim deployment safety.
+
+provenance: agent=implementer model=opencode-go/deepseek-v4.1-flash#default
