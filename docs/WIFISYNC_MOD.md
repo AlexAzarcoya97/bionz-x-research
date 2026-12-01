@@ -18,7 +18,7 @@ Related: [mod README](../mods/wifisync/README.md),
 
 ```text
 im.elf (ILCE-6400 2.00)
-├── WiFiSync.mod (SMOD v2, 83,388 B, 323,584 B bss, no hook record, 5 camera profiles)
+├── WiFiSync.mod (SMOD v2, 83,292 B, 323,584 B bss, no hook record, 5 camera profiles)
 │   ├── ConPutWriteStill hook ──► capture counter + timestamp (O(1))
 │   ├── HTTP :8765 ◄── worker thread (SYS_clone, 64 KiB mmap stack)
 │   │     ├── /status /events /manifest /file /ack /preview
@@ -158,10 +158,11 @@ has the routes, their JSON and their limits. Design choices:
   size and a change stamp (its creation and write dates and times from
   `Fsys_Stat`, which hands its buffer to `PrFILE_fstat`), taken before the
   read and checked again after it; `?crc=1` always reads the file.
-* **The catalog needs the owner's passphrase.** With a published one
-  (`weak_passphrase`) anyone nearby can join the AP; the queue then exposes the
-  new photos, the catalog would expose the whole card, so its routes answer
-  `403 weak_passphrase`.
+* **No passphrase lock on the catalog (the owner's choice).** With a published
+  passphrase (`weak_passphrase` in `/status`, logged at ON) anyone nearby can
+  join the AP, then list and fetch every photo of the card, as they can fetch
+  and acknowledge the queue's. Nothing is refused; a `psk` of the owner's keeps
+  others off the AP.
 
 ## 5. Smart Single-Best and dedup
 
@@ -229,9 +230,9 @@ hook".
 
 | Suite | Result | Artifact |
 | --- | --- | --- |
-| Core assertions (x86-64) | 475/475 (467 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
-| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 691/691 (the files of the five profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
-| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, the card catalog and its guards, progress fields, cfg parsing) | 207/207 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
+| Core assertions (x86-64) | 474/474 (466 portable + 8 host-only) | `mods/wifisync/test_checks_host.c` output |
+| Unicorn Cortex-A5 Thumb + packaging + every camera profile against its firmware files | 690/690 (the files of the five profiles) | `artifacts/tests/wifisync-unicorn/receipt.json` |
+| Host protocol matrix (TCP, Range, CRC, SHA-256, ack, events, burst, OFF/ON, `/preview`, the card catalog and its guards, progress fields, cfg parsing) | 205/205 | `artifacts/tests/wifisync-host-matrix/receipt.json` |
 | Adapter host shim (`wifisync_mod.c` itself, Linux) | 176/176 | `tests/test_wifisync_adapter_shim.py` |
 | Phase 0 contracts (not re-run for this revision: needs the extracted firmware) | 22/22 | `artifacts/analysis/wifisync-contracts/manifest.json` |
 | Script/config guard and `ap.sh` behaviour tests | 52/52 | `tests/test_wifisync_scripts.py` |
