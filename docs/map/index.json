@@ -35487,6 +35487,12 @@
     "4034-avcam-s1b-sdf-nl-remainder.md": [
       "qemu-a6400"
     ],
+    "4037-avcam-s1b-jpg-nl-a.md": [
+      "qemu-a6400"
+    ],
+    "4038-avcam-s1b-jpg-nl-b.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
