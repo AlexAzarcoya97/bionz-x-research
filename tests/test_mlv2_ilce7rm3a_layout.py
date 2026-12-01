@@ -4,11 +4,13 @@ mlv2.h, mlv2_guard.c, mlv2_trampoline.S, core.c, package.py and build_wsl.sh to 
 The firmware files are never committed: the binary checks run when A7RM3A_LIB_DIR names the body's
 /usr/lib (viewUnified2.so, libtestcmd.so, libObj.so) and are skipped otherwise.
 """
+import json
 import os
 import re
 import unittest
 from pathlib import Path
 
+from tools.fw_profiles import catalog as catmod
 from tools.native_camera.mlv2 import ilce7m3_layout as l7m3
 from tools.native_camera.mlv2 import ilce7rm3a_layout as layout
 
@@ -139,6 +141,18 @@ class TestIlce7rm3aWiring(unittest.TestCase):
         self.assertIn('if [[ "$TARGET" == "ilce_7m3" || "$TARGET" == "ilce_7rm3a" ]]; then', build)
         ci = (ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8')
         self.assertIn('MLV2_TARGET=ilce_7rm3a bash tools/native_camera/mlv2/build_wsl.sh', ci)
+
+    def test_profile_tool_agrees_where_it_found_a_value(self):
+        # tools/fw_profiles resolved 8 of the loader's 13 sites on this body by itself and flagged 5 for a
+        # person; the target supplies those 5 and matches the other 8 (committed profile, no firmware needed).
+        prof = json.loads((ROOT / 'tools/fw_profiles/profiles/ilce7rm3a-fwunknown-8260.json').read_text(encoding='utf-8'))
+        rows = {c['target']: c for c in catmod.check_repo_targets(catmod.load(), [prof])}['MLV2_TARGET_ILCE7RM3A']['rows']
+        verdicts = {r['site']: r['verdict'] for r in rows}
+        flagged = {'MLV2.HOOK_SET_ROOT', 'MLV2.HOOK_REFRESH', 'MLV2.HOOK_OPEN_ITEM', 'MLV2.MENU_REFRESH',
+                   'MLV2.RECT_TBL2_SLOT6'}
+        self.assertEqual({s for s, v in verdicts.items() if v == 'not found'}, flagged)
+        self.assertTrue(all(v == 'same' for s, v in verdicts.items() if s not in flagged), verdicts)
+        self.assertEqual(len(verdicts), 13)
 
     def test_layout_tables_are_consistent(self):
         for row in layout.RECT_TABLES.values():
