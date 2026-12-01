@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 901 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 905 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -951,7 +951,7 @@ Current knowledge:
 
 Related: [QEMU sony-a6400 board](#qemu-board)
 
-## Record index (901 files)
+## Record index (905 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1778,6 +1778,10 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E4034](../evidence/4034-avcam-s1b-sdf-nl-remainder.md) | 2026-12-01 | Shard S1B `SDF`: the remaining newline-terminated `[SDF]` bands on `dd8f8d0c` |  | own decoder and re-read every consumer row against the disassembly. Refuted / prose was corrected before commit (section 6); no site or consumer row was |
 | [E4035](../evidence/4035-avcam-s1b-adf-nl-band.md) | 2026-12-01 | Shard S1B `ADF`: the newline-terminated `[ADF]` log band on `dd8f8d0c` |  | the consumer rows against the disassembly; the refuted prose is listed in section 6. / Of the 718 functions, 518 use the index extent unchanged. The other 200 are corrected, |
 | [E4036](../evidence/4036-avcam-s1b-vdf-abt-nl-band.md) | 2026-12-01 | Shard S1B `VDF`: the newline-terminated `[VDF-ABT]` band on `dd8f8d0c` |  | Correction:** 45 of the 161 index rows start 2 or 4 B after the true entry, 43 extents end at the next routine's lead-in, and 129 site rows plus 68 consumer rows were re-keyed. / \| Correction \| Band a \| Band b \| Total \| |
+| [E4039](../evidence/4039-avcam-s2a-statecache-nl-band-a.md) | 2026-12-01 | Shard S2A `STATECACHE`: the newline-terminated `[STATECACHE]` avsc_open_param band (`statecache-nl-a`) on `dd8f8d0c` |  | No correction to this row.** The true entry is `0x6369bf28` and the index row is exact: / no row boundary of this band needs a correction. |
+| [E4040](../evidence/4040-avcam-s2a-statecache-nl-band-b.md) | 2026-12-01 | Shard S2A `STATECACHE`: the newline-terminated `[STATECACHE]` `avsc_start_param` dump, band b, on `dd8f8d0c` |  | entry/extent and the single gate were upheld and no ledger row was reverted. Refuted and / corrected before commit: the "header copy" at `0x639e2bb6` (that call clears the |
+| [E4041](../evidence/4041-avcam-s2a-statecache-nl-band-c.md) | 2026-12-01 | Shard S2A `[STATECACHE]`: newline-terminated band c (`avsc_*_param` dumps + wp/rp ring) on `dd8f8d0c` |  | 5. Sink: live formatter, and the shim-extent correction / Correction:** the map DB row for `0x63d6c784` says **50 B**; the true extent is **40 B |
+| [E4042](../evidence/4042-avcam-s2a-statecache-nl-band-d.md) | 2026-12-01 | Shard S2A `STATECACHE`: the newline-terminated band `d` on `dd8f8d0c` |  | No correction.** All 21 index rows have an exact entry (the prologue) and an exact extent (the end equals the next / extents and all 22 consumer rows were upheld. Refuted and corrected before commit: two |
 | [E6000](../evidence/6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of SA DSP, ABB RSW and `PNLEVF` spans |  |  |
 | [E6001](../evidence/6001-avcam-2e-subblocks-actuator-sndrmc-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of `0xF3480000`/`0xF3580000`, `0xF3C04000`, `0xF3C08000`, `[SndRMC]` loggers and `[EVF]` PS setter |  |  |
 | [E6002](../evidence/6002-avcam-2e-audioip-pages-f3405-f3408-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of AudioIp (`0xF3420000..0xF3423000`), `0xF3405000`, `0xF3408000` and `0x63856aa0` |  | Correction 1 (`0x639e4e44` at `0x639e5350..0x639e5358`, refining `E2030` §3.2): / Correction 2 (`0x639e4428` at `0x639e449c`, refining `E2075` §3.3):** `E2075 |
