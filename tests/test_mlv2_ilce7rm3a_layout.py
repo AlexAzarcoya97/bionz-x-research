@@ -58,8 +58,8 @@ class TestIlce7rm3aBinaries(unittest.TestCase):
             layout.verify(bytes(data), expect_sha256=None)
 
     def test_the_4_04_bytes_sit_0x14020_lower(self):
-        # The hook sites carry the ILCE-7M3 4.04 originals; inside PAS_MenuListTab every 4.04 address the
-        # repository records (E0807) is 0x14020 higher than the 7RM3A one.
+        # The hook sites carry the ILCE-7M3 4.04 originals; every address the loader uses inside
+        # PAS_MenuListTab is 0x14020 higher on 4.04 (E2768; five helpers it does not use are reordered).
         for name, row in layout.HOOKS.items():
             self.assertEqual(row['original'], l7m3.HOOKS[name]['original'], name)
             self.assertEqual(row['a7m3'] - row['a7rm3a'], 0x14020, name)

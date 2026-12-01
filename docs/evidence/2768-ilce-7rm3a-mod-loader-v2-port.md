@@ -1,7 +1,8 @@
 # E2768 — ILCE-7RM3A 8.2.6.0: Mod Loader v2 `ilce_7rm3a` target; the five sites `tools/fw_profiles` left to a person, proved from the 7RM3A files; guard, shim, core and WiFiSync load checked in Unicorn
 
 Date: 2026-12-01. Offline only: an owner's read-only ILCE-7RM3A dump, the ILCE-6400 2.00 files, the
-ILCE-7M3 4.04 values the repository records (E0807), capstone, the repository's ELF helpers and Unicorn.
+ILCE-7M3 4.04 values the repository records (E0807) and the 4.04 `viewUnified2.so` they come from,
+capstone, the repository's ELF helpers and Unicorn.
 No camera, no USB device, no emulator run. Not run on an ILCE-7RM3A.
 
 Labels: [C] confirmed in the 7RM3A files (disassembly, `.dynsym`, `.rel.plt`, RTTI, call graph) or by a
@@ -14,9 +15,15 @@ Unicorn receipt, [I] inference, [A] assumption.
   `0x56E8A8` (`set_root`), `0x56EA00` (`refresh`) and `0x56EFB0` (`open_item`); none of the ILCE-6400
   signals occurs. The root pointer is at `menu + 0x181AC`, there is no `enterSelectedItem`, and the
   exported `PAS_MenuListTab::openLevel2Popup(CmnViewSettingNode*)` is what the ViewSettingMenu enter
-  action calls. Inside `PAS_MenuListTab` (`0x56CB2C..0x56F0BA`) every 4.04 address E0807 records
-  (sites, resume points, epilogues, binding, tab bar, page dots, getters, row draw, widget list, tab
-  draw, row registration, menu refresh) is `0x14020` higher than its match here.
+  action calls. Every address the loader uses inside `PAS_MenuListTab` (`0x56CB2C..0x56F0BA`), that
+  is every 4.04 address E0807 records there (sites, resume points, epilogues, binding, tab bar, page
+  dots, getters, row draw, widget list, tab draw, row registration, menu refresh), is `0x14020` higher
+  on 4.04, with the same instructions apart from call targets outside the class. The shift does not
+  hold for the whole class: five small helpers at `0x56E494..0x56E556` are in another order than on
+  4.04 (the one at `0x56E494` is the 4.04 one at `0x58255A`; the other four are `0x14000` higher on
+  4.04), and `openLevel2Popup` calls `PAS_MenuListPopup::setScrollMode` directly (`bl 0x53B636`, after
+  the resume point) where 4.04 goes through its PLT entry (`blx 0x157F68`). The loader uses none of
+  these.
 - [C] **The five sites the profile tool left to a person** (`python -m tools.fw_profiles resolve`
   on this body: Mod Loader v2, 13 sites, 8 automatic):
 
@@ -75,7 +82,8 @@ Unicorn receipt, [I] inference, [A] assumption.
 | ILCE-7RM3A `im.elf` (the ILCE-6400 8.2.6.0 file) | 21,820 | `ab7eed01e7ac204f555298bdfd13c0ffa89b34d1f1cd399bd74ad734ede8d93e` |
 | Control: ILCE-6400 2.00 `viewUnified2.so`, 8.2.6.0 dump / 8.2.5.7 updater | | `fa534aa2…` / `1e2867b6…` |
 | Control: ILCE-6400 2.00 `libObj.so` / `CautionConfig.so` (8.2.6.0) | | `e88b7e0f…` / `4f928698…` |
-| ILCE-7M3 4.04 values | | `tools/native_camera/mlv2/ilce7m3_layout.py`, E0807 (the 4.04 files are not on this host) |
+| ILCE-7M3 4.04 values | | `tools/native_camera/mlv2/ilce7m3_layout.py`, E0807 |
+| ILCE-7M3 4.04 `viewUnified2.so` (the file `ilce7m3_layout.py` pins; used for the class comparison in section 2, step 5) | | `f561a1e5fa0d10d55727dd4a10ced97c9613b698a40b489ff9317634485e5129` |
 
 The 7RM3A files come from the owner's dump through `tools/fw_profiles` (`/usr` from `nflasha15`);
 they are not in the repository. `tools/native_camera/mlv2/ilce7rm3a_layout.py` pins them and
@@ -94,6 +102,12 @@ they are not in the repository. `tools/native_camera/mlv2/ilce7rm3a_layout.py` p
    loads (`ldr rX, [pc]` then `add rX, pc`). Compare with the 4.04 addresses E0807 records.
 4. Write the target, build all six targets in the `mlv2-build:24.04` container (no network, source
    mounted read-only), run the Unicorn harnesses on the 7RM3A files, and the existing tests.
+5. Compare `PAS_MenuListTab` (`0x56CB2C..0x56F0BA`) with the 4.04 file at `+0x14020`, instruction by
+   instruction, by recursive descent from the 73 function entries in the class (its `.dynsym`
+   functions and every `bl` target inside it; 2,459 instructions; jump-table cases not followed).
+   Calls into the class are compared at the same shift, PLT calls by imported symbol, literal loads by
+   instruction only. The only differences are the five helpers and the `setScrollMode` call named in
+   the short answer.
 
 ## 3. The five sites
 
