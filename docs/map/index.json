@@ -35543,6 +35543,15 @@
     "4036-avcam-s1b-vdf-abt-nl-band.md": [
       "qemu-a6400"
     ],
+    "4048-avcam-s2d-cmnhandler-nl-band-a.md": [
+      "qemu-a6400"
+    ],
+    "4049-avcam-s2d-cmnhandler-nl-band-b.md": [
+      "qemu-a6400"
+    ],
+    "4050-avcam-s2d-cmnhandler-nl-band-c.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
