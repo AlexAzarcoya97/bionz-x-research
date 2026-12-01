@@ -3,7 +3,7 @@
   "updated": "2026-12-01",
   "task": "BIONZ X Fujifilm film-simulation on-device port: blocked-workstream checkpoint ledger (BM-1..BM-7, CP-5..CP-13)",
   "branch": "feat/bm-blockers-phase-a",
-  "branch_head": "d8b408cd",
+  "branch_head": "c3ce4c94",
   "provenance": {
     "implementer": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
     "implementer_session": "ses_dd991ba9fffepyr4hrzQeNb95V",
@@ -737,40 +737,196 @@
     {
       "id": "HK-1-archives-and-d003",
       "title": "Housekeeping: materialize the two pending phase-close archive snapshots (kernel-route E9280-E9281 @ d6b0d210; M-phase M0-M5 @ d8b408cd) and recover D-003 from git history",
-      "status": "PENDING",
+      "status": "DONE",
       "depends_on": [],
-      "verdict": null,
-      "review_status": "pending",
-      "child_session": null,
-      "provenance": null,
-      "note": "User-directed queue order 1 (2026-12-01 resume from .agent/CONTINUITY.md). Fulfills the archived_milestones pending note and the M-phase audit WARNING on the D-003 gap. Snapshots are verbatim copies of the phase's ledger entries + gate entries + HEAD + gate verdicts; entries are NOT removed from the active checkpoints array in this round. Implementer round in flight."
+      "verdict": "verdict: pass",
+      "review_status": "confirmed",
+      "child_session": "ses_dcf847a2bffeUCE7IELZS3O6Zc",
+      "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+      "reviews": [
+        {
+          "round": "review pass 1",
+          "session": "ses_dcf893611ffe1Tb5xwGc0Dl7z0",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+          "note": "2 MED verification gaps (digests only self-receipted; M5 oracle-note tail unscanned), LOW disclosure nit ('11 checkpoints' omits the E9281/top-level folds — legitimate, not scope creep); B-E findings explicitly resolved as fine (E9281 DONE state correct per the re-audit, D-003 retire line auditable, DECISIONS.md re-track compatible with D-005, in-commit PENDING acceptable)."
+        },
+        {
+          "round": "check-only remediation (strike-1 fixes)",
+          "session": "ses_dcf864dfaffeklYf9SxoaspQcg",
+          "verdict": null,
+          "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "No tracked file touched. MED-1: shasum/wc independently MATCH the ledger strings — kernel-route 13817 B / 6f6eb417…061298, m-phase 53039 B / e4bc0c25…fee5f45a. MED-2: recursive walk of every ledger string field (incl. the full M5 oracle tail), DECISIONS.md, both snapshots: 234 non-ASCII chars, all punctuation/symbol, 0 human-language script, rc=0. Receipt artifacts/tests/hk1/verification-remediation.log (untracked, gitignored)."
+        },
+        {
+          "round": "review pass 2 (confirmation gate)",
+          "session": "ses_dcf847a2bffeUCE7IELZS3O6Zc",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+          "note": "No findings; receipts verified (log :13-35 shasum/wc, :39-175 scan source + rc=0 + HK-1-MED-CHECK: PASS, diff.patch empty tracked diff); ledger snapshots strings independently matched (:808-815); M5 oracle region (:701-705) confirmed English via raw read + independent Unicode Letter/Mark/Number search (zero matches); all four committed files spot-read, no scope creep. Pre-gather skipped as vacuous (check-only round, delta = one untracked receipt; reviewer read the receipt directly)."
+        }
+      ],
+      "note": "User-directed queue order 1 (2026-12-01 resume from .agent/CONTINUITY.md) — CLOSED. Commit bfb82151 (parent d8b408cd, 4 tracked files, all under .opencode/): kernel-route snapshot .opencode/archive/plan-state-bm-chain-2026-11-30-kernel-route-closed.json (13,817 B / 6f6eb417…061298; head_at_close d6b0d210; gate ses_dd038476affeKABhMpUUbZTa20 PASS) and M-phase snapshot .opencode/archive/plan-state-bm-chain-2026-12-01-m-phase-closed.json (53,039 B / e4bc0c25…fee5f45a; head_at_close d8b408cd; gate ses_dcfd2c845ffeSsV7jkRixqiI6z PASS 0.76); entries copied VERBATIM (10/10 spot-checks), none removed from the active array (27 entries). D-003: UNRECOVERABLE — never written (commits 3cf1189c/157f0753/69138b28 inspected; git log --all -S'D-003' empty); number retired with an explicit auditable retire line, nothing invented. Disclosed wrinkle: the commit also re-tracks .opencode/DECISIONS.md (untracked since 157f0753) and lands 11 pre-existing uncommitted M-phase ledger entries + the E9281 post-remediation state — all verified legitimate by review pass 1 findings B-E. Receipts artifacts/tests/hk1/ (diff.patch, commit-stat.txt, self-checks.log, verification-remediation.log; untracked per gitignore)."
     },
     {
       "id": "M3-remainder-continuation-gate",
       "title": "M3 remainder behind E9281's continuation gate: clean fault-free continuation through 0x63ad2178, then Movie LutMode activation (E0612), B8 base-matrix bake, live Level/ConvSD/YCbCr verification",
-      "status": "PENDING",
+      "status": "DONE",
       "depends_on": [
         "E9281"
       ],
-      "verdict": null,
-      "review_status": "pending",
-      "child_session": null,
-      "provenance": null,
-      "note": "User-directed queue order 2 (2026-12-01 resume). Supersedes the OUT-OF-SCOPE-PHASE-CLOSED M3-movie-lutmode-remainder entry for this phase (that entry stays as the historical record). This round targets the reviewer-defined continuation gate only (E9281): root-cause the 0x01b page domain fault at the stock continuation (PC 0x63ad2178, LR 0x63d8fed9, r0=0, liro-kliro_81 pid 232) via paired stock/non-trace-hook register captures at the same early dispatch instant. Movie LutMode activation (E0612), B8 base-matrix bake, and Level/ConvSD/YCbCr (E0505) verification are later sub-gates of this checkpoint, only after a clean continuation is proven. M6 (physical camera) out of scope."
+      "verdict": "verdict: pass",
+      "review_status": "confirmed",
+      "child_session": "ses_dcf26853dffeZ91Fasm0Q9PQnB",
+      "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+      "reviews": [
+        {
+          "round": "pre-gather",
+          "session": "ses_dcf6aaa57ffeqagKY7SXFDHoKU + ses_dcf683c41ffe6tnihuPHLVFEYu (part 2)",
+          "verdict": "packet ready",
+          "provenance": "agent=reader model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "Part 1 (step-capped): 12-file scope exact; code-shape settled — kmod verifies halfwords b570/4605/460c then window_matches dst=0x63d8fecc {0xfaa4f544, 0x46214628}, patch region inside verified region, prologue never written, old BLX gone, trampoline restores r0=r5/r1=r4, resume 0x63d8fed4; regression test asserts sp==entry-16 and [sp+12]==entry LR. Part 2: run1 98 hits / lr=0x63d8f539 / r0=0xff; run3 tramp lr=0x63d8fed1, fault sp=entry r0=0; Oops 0x01b + 6803 + pid 232 + monitor:false; run4 insmod_rc=0 uptime 5.72; run5 five trc/trr/trs records trc lr=63d8f539; run6 rc=-22 with disp before==after; run7 57 entries, 83 calls, 0 post-install hits; 36/36 + map OK + ci 6/6 log lines; on-disk sources match diff; no sub-gate claims; literal precedence fine. Soft spots: hits wording (9285:51), 'no plugin' gloss, truncated disp_after literal."
+        },
+        {
+          "round": "review pass 1",
+          "session": "ses_dcf65e861ffegdTbLVXUlh7e31",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+          "note": "Root-cause chain CONFIRMED SOUND (stock push preserves entry LR; redirect replays the overwritten BL + both moves; resume 0x63d8fed4 matches stock flow; no logical hole). No hook-success overclaim (publication race, SMP/rmmod, unapplied-look boundaries retained). Scope/quarantine clean; C7940 supersession/reason verified; run receipts verified. ONE MED: D-010 — 9285:93-103 lacks file:line cites for knowledge_map + CI logs. LOW wording: 9285:51 trc hits=0..4 vs 1..5. (b) no-defect: gate_probe.py exports the plugin only when probes are enabled, so --no-probes supports the E9211 control. (c) non-blocking: 12-byte host readback truncates the literal; movie_cc_kmod.c:181-185 verifies all 8 bytes."
+        },
+        {
+          "round": "docs-only remediation (strike-1 fixes)",
+          "session": "ses_dcf62ea06ffenfBRUC4YL9CSal",
+          "verdict": null,
+          "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "Commit 9ffb97a8 (parent 029f1b31, 1 file E9285, +10/-6): receipts block :104-106 adds logs/knowledge_map_check_final.log:1 + logs/ci_check_final.log:19 (lines verified before citing); :51-56 reworded to 'n=1..5, with trr/trs hit counts 1..5' (grep-clean phrasing) + optional readback-width sentence (12-byte host readback cuts the 8-byte literal; in-kernel window_matches compares both words, movie_cc_kmod.c:181-185). knowledge_map OK x2 + ci 6/6 x2 incl. post-commit; no map re-render needed; diff-remediation.patch 34 lines, prior diff.patch untouched (88020 B / 3003906f...)."
+        },
+        {
+          "round": "review pass 2 (confirmation gate)",
+          "session": "ses_dcf5fde54ffezlZ9wG1sXWzPSU",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+          "note": "No findings. Typo alert (implementer's transcribed 'no / fault') cleared — file reads 'with no fault'; no malformed text in the 34-line patch. Wording fold accurate vs run5/analysis.json:39-53 (trc 0..4, trr/trs 1..5). Readback clarification accurate (run4:30, kmod:110-119,181-185). D-010 satisfied (:104-105 both cites verbatim-correct; Unicorn already at :71). Scope clean (remediation patch = E9285 only; original diff.patch intact, pre-remediation blob d5e57f50)."
+        },
+        {
+          "round": "ROUND 2 pre-gather (sub-gates)",
+          "session": "ses_dcf36767effezvNWIt1Jn2blKV",
+          "verdict": "packet ready",
+          "provenance": "agent=reader model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "Step-capped. CONFIRMED DEFECT: map claim C7942/E9287 (imaging-pipeline.toml:3509, rendered :125) collides with C7942/E9286 (qemu-a6400.toml:6121, intact) — duplicate invisible to knowledge_map check because per-area seen (knowledge_map.py:279-288); should be C7943. Scope CONFIRMED: 11 files in 60fdda3e, no QM-4-owned files, host pack wiring untouched (B8 constants prose-only). Receipts PARTIAL (verification.json:1-120: permutation va 0x63e69238 / 405 nodes; banks 1ff51661…/d0b9b04b…/3aa296c1…; run1 stock row; run2 staged head). Soft spots: a6400_status_data.py latest repoint E9286->E9287 (demotes sibling headline); 0x10 bank no independent oracle."
+        },
+        {
+          "round": "ROUND 2 review pass 1",
+          "session": "ses_dcf345634ffeCTF4NdWNur6bx4",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+          "note": "Substance ALL PASS: sub-gate 1 no overclaim (monitor-row-only, no PP8/PP9 state, pixel-colorimetry boundaries explicit 9287:81-86,145-158); sub-gate 3's 405/405 receipted (verification.json:242-254 + run6 pathA/convA/pack traces; run7/analysis.json:43 observer-free reproduction); sub-gate 2 content-receipted (movie_payload_generated.h:7,26,29 + bionz-cli None->matrix test main.rs:1497-1505); E9211 sufficient (run4/5/7/8/9/10 probes=null/trace=null, probe.py:150-151 withholds QM4_EXTRA_PROBES); refusal insmod_rc=22 (verification.json:306-317); scope clean; boundaries/English-only pass. ONE HIGH: C7942->C7943 rename + rebuild. ONE LOW: 9287:73-75,112-113 wildcard suite citation sweeps superseded FAILED default log, omits final passing logs. Non-blocking: latest repoint (no fold required)."
+        },
+        {
+          "round": "ROUND 2 docs+map remediation (strike-1 fixes)",
+          "session": "ses_dcf2fd45effe5UbylCikFkFNQB",
+          "verdict": null,
+          "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "Commit 0ce2d43c (parent 60fdda3e, 4 files). C7942->C7943 in imaging-pipeline.toml:3509 (grep: toml C7942=0/C7943=1; qemu-a6400 C7942 intact; index.json C7942=2/C7943=2; rendered :125 C7943 [E9287]); knowledge_map build regenerated only imaging-pipeline.md + index.json (+3/-1 each). 9287:73-75 cites the three final passing logs with verified line numbers (each :45 'Ran 38 tests'/:47 'OK') + superseded default clause (:100-102 FAILED); :112-113 receipt list updated. knowledge_map check OK, ci 6/6; no status refresh forced. Cross-area uniqueness enforcement deferred (separate follow-up)."
+        },
+        {
+          "round": "ROUND 2 review pass 2",
+          "session": "ses_dcf2cb427ffe8hLjNIRRP0yQj4",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+          "note": "Both strike-1 items confirmed resolved (claim-ID state, suite receipts verified); boundaries retained, no overclaims. ONE remaining LOW: imaging-pipeline.md:1236 — the newly generated E9287 correction-note cell is truncated mid-code-span (unmatched backtick)."
+        },
+        {
+          "round": "ROUND 2 oracle escalation (2-strike)",
+          "session": "ses_dcf2aa566ffegRTAVng2FEXAN0",
+          "verdict": "root-caused; Plan assumption broken: no",
+          "provenance": "agent=oracle model=opencode-go/qwen4-max#default",
+          "note": "Root cause: knowledge_map.py:230 strip charset ('#*->` ') eats the closing backtick of the `live_picker_unicorn_default.log` code span on 9287:76; per-line extraction (:228-236) drops the :77 continuation; toml not involved (C7943 has no note field). 220-char cap (:535) is NOT the trigger here but is a second latent defect slicing mid-code-span (E5006 :1225, E9275 :1231). Fix spec option (a): join 9287:76-77 into one line, rebuild, verify balanced Markdown; generator untouched this checkpoint. Consolidated follow-up: knowledge_map hardening (cross-area ID uniqueness, Markdown-safe extraction/truncation, odd-backtick lint) — distinct mechanisms, one owner."
+        },
+        {
+          "round": "ROUND 2 post-oracle remediation",
+          "session": "ses_dcf289bb3ffe7KSWc9OMwaIPpf",
+          "verdict": null,
+          "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "Commit c3ce4c94 (parent 0ce2d43c, 2 changed lines: 9287:76 join + imaging-pipeline.md:1236 regeneration). Joined line verbatim with all four backticks ending in ').'; map cell :1236 balanced and complete ('...(`FAILED` at `:100-102`). |'). Oracle check assertion passed; residual odd-backtick list = 76 pre-existing truncation artifacts in OTHER rows (oracle under-specified [1225,1231] to its region); provenance in remediation2_knowledge_map.log:30-32: base 77 -> new 76, base_only=[1236], new_only=[] — no regression. knowledge_map build/check OK exit 0, ci 6/6; index.json/toml/knowledge_map.py untouched."
+        },
+        {
+          "round": "ROUND 2 review pass 3 (confirmation gate)",
+          "session": "ses_dcf26853dffeZ91Fasm0Q9PQnB",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+          "note": "No findings. Diff-remediation2.patch = exactly two targeted replacements, no malformed text; 9287:73-78 list structure + D-010 citations intact (three :45-47 suite receipts + superseded default :100-102 clause); :1236 balanced with complete FAILED clause; :1225/:1231 confirmed pre-existing and untouched; oracle deviation ruled acceptable under-specification (77->76, base_only=[1236], new_only=[] — no regression); claims/behavior unchanged (38/38 x3, 9/9, boundaries untouched); receipts sufficient."
+        }
+      ],
+      "note": "User-directed queue order 2 (2026-12-01 resume) — CLOSED (both rounds). ROUND 1 (continuation gate): implementer ses_dcf909dcfffdeARjWtkCji6ma6, commits 029f1b31 + 9ffb97a8, record E9285, receipts qemu-cp43. Root cause of the 0x01b fault at 0x63ad2178: the old 12-byte patch replaced the stock push{r4,r5,r6,lr} prologue and entered via patched BLX, so the trampoline saved 0x63d8fed1 (BLX return) as the frame link word instead of the entry LR 0x63d8f539; the tail pop restored it and the continuation returned to mov r0,r5 with r0 = the tail call's return (0); ldr r3,[r0] faults. Fix: keep the stock prologue; 8 bytes at 0x63d8fecc (ldr.w pc,[pc,#0] + trampoline literal at 0x63d8fed0); trampoline replays 0x63ad4418, restores r0=r5/r1=r4, resumes 0x63d8fed4. Verified fault-free: run4 observer-free insmod_rc=0, run5 TCG-observed 5 hooked dispatches, run7 57 entries / 0 post-install hits at fed0/fed2; refusal intact (run6 rc=22); live-picker 36/36, map OK, ci 6/6. Boundaries retained: publication race unobserved (0/57) not claimed safe; SMP/rmmod untested. Map C7941 added, C7940 retracted. ROUND 2 (sub-gates): implementer ses_dcf5c550cffeDjjQAu6fPF8CNZ, commits 60fdda3e (round, 9ffb97a8..60fdda3e incl. sibling QM-4 base advance) + 0ce2d43c (strike-1 remediation) + c3ce4c94 (post-oracle remediation), record E9287, receipts qemu-cp45. Sub-gate 1 ACTIVATED: MOV/MON LutMode = +0x150/+0x152 of the tuning object at GOT 0x645a6d1c (0x6442d768); --cc-row 0x00 packs the staged RefAdr[0] byte-exact to the offline 405-node permutation model (bank 1ff51661...), observed AND observer-free; 0xFF selects nothing (stock RefAdr[2] bank d0b9b04b...); boundary: guest runs the monitor row (0x02), not 4K S-Log3 recording; PP8/PP9 recording row not reached in QEMU. Sub-gate 2 VERIFIED: pack --mode movie --target a6400_8257 bakes the E9246 B8 (COLOR_B8_PA 0x0442e8f8, {1181,-188,31,51,1024,-51,118,-356,1263}), host wiring pre-existing and verified; boundary: live B8 block reads zero in this boot (guest write belongs to the blocked user-space container). Sub-gate 3 VERIFIED: per-pack capture Level=8 (unscaled branch), ConvSD=0 for LutMode 0x00/0xFF, LutMode 0x10 -> cc_out+0x69=1 with E0505 Q14 BT.601<->709 conversion executing 405/405 nodes (bank 3aa296c1..., observer-free identical); boundary: Level<=7 scaling branch unexercised; colorimetric direction remains E0505-derived (QEMU has no ISP model). Per-dispatch evidence: stock 02/64490cf9/1/0; act 00/64490025/1/0; bypass ff/0/0/0; ConvSD 10/64490025/1/1. Runs run1..run10 + 7 superseded; observer-free controls run4,5,7,8,9,10; refusal insmod_rc=22. Suites: Unicorn 38/38 (three final logs), cargo 9/9, map OK, ci 6/6. Map claim C7943 (renamed from the C7942 collision, both review rounds closed via oracle escalation; oracle ruled Plan assumption broken: no; knowledge_map hardening queued as a consolidated follow-up: cross-area claim-ID uniqueness, Markdown-safe note extraction/truncation, odd-backtick lint)."
     },
     {
       "id": "QM4-dispatch-reliability-and-q78",
       "title": "QM-4 residuals: shutter-dispatch no-entry rate (~2/5-2/7) root-cause + q78 single-pass overflow investigation",
-      "status": "PENDING",
+      "status": "DONE",
       "depends_on": [
         "E9246",
         "M5-qemu-integration"
       ],
-      "verdict": null,
-      "review_status": "pending",
-      "child_session": null,
-      "provenance": null,
-      "note": "User-directed queue order 3 (2026-12-01 resume). No-entry rate: E9241 6/12, E9246 2/5, M5 2/7; known valid dispatch window ~19-21 s guest (E9238, amended); E9246 next-note levers: menu open/close before shutter, hook-site read at shutter time; E9242 stock release-ignored class after menu navigation is the named candidate cause. q78 overflow: FP_BASE_Q=78 + FP_SINGLE_PASS still logs fp_skip ovfl 0009782d:00378000 after 56 batches (E9240 falsified by E9278 cp38). QM-2 (upstream backup_suspend) and BM-6 out of scope."
+      "verdict": "verdict: pass",
+      "review_status": "confirmed",
+      "child_session": "ses_dcf4ad145ffeBwDyFWjfQYXNPi",
+      "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+      "reviews": [
+        {
+          "round": "pre-gather",
+          "session": "ses_dcf53f3ecffeNEv25bNMzg4b8U",
+          "verdict": "packet ready",
+          "provenance": "agent=reader model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "7-file scope exact (README, 9286 new, status SVG, map index/qemu-a6400.md/sources toml, a6400_status_data.py); FP_BASE_Q pre-existing #ifdef-only knob (film_post_mod.c:1370-1376), overflow guard intact (:1387 dst_cap=orig_size, :1439); dispatch-summary.tsv a1 2/6, a2b 4/6, pilots 0/2, a3 prefix_match on all 12 arm rows; q78_accounting.log:26-28 total_mmap 3637248=0x00378000; suite logs 6/6 + map OK + 34 OK + Unicorn 5/5; D-010 citations present; pilots disclosed separately; C7942 map claim; E9211 not triggered (negative logging + positive controls, inference labeled in-record :147-149). Soft spots: q65 host-model overflow row omitted, C7942 12-vs-20 boot populations, extrapolation labeling, marker-build disclosure."
+        },
+        {
+          "round": "review pass 1",
+          "session": "ses_dcf51881cffe0esSm02t8bziP7",
+          "verdict": "verdict: changes-required",
+          "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+          "note": "Acceptance A substantively met (N=6/arm honest counts; installed-hook exclusion gives the downstream direction); B met via the permitted root-cause route (620,589 B slot vs 3,637,248 B mmap accounting + q65-r3 decodable 587,871 B JPEG; q78 itself remains structurally unfit, NOT fixed). (b) map C7942 12-vs-20 populations non-blocking; (c) extrapolation labeling PASS; (d) marker-build disclosure adequate. 3 MED docs folds: byte-identity unreceipted; 'neither removes it nor makes it worse' overclaim contradicting :166-167; q65 host-model overflow (q78_accounting.log:5) omitted. LOW: 'B is fixed' + q65-r2 clean no-dispatch omitted (q65 1/3 in B-arm). Guards intact, scope clean, English-only."
+        },
+        {
+          "round": "docs-only remediation (strike-1 fixes)",
+          "session": "ses_dcf4fb632ffeAkxXe6GkfgsPtf",
+          "verdict": null,
+          "provenance": "agent=implementer model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "Commit 7f4b3bcb (parent 6d3188f5, 1 tracked file 9286). MED-1 UPGRADED with receipt: core SHA-256 b40727561fb3b7c8bfb78a74ca4d22918dcdb3cf5b045a7a1a8eabeaefd8fb73 identical for BOTH exports over [DQT 100352, EOI+2 688223) = 587,871 B; whole-file digests differ outside the core, disclosed at :80-84 (receipt q65-core-hash.txt). MED-2: :156-163 benefit and harm UNRESOLVED at N=6/arm. MED-3: :55-65 cites q78_accounting.log:5 (host q65 overflow row 468/500 fits=0), subordinated to the guest core. LOW: :113-121 'q78 is root-caused, not fixed'; :152-160 B-arm 6 boots / 2 dispatched / 1/3 per build incl. q65-r2 clean no-dispatch. knowledge_map OK + ci 6/6 pre+post; diff-remediation.patch saved."
+        },
+        {
+          "round": "review pass 2 (confirmation gate)",
+          "session": "ses_dcf4ad145ffeBwDyFWjfQYXNPi",
+          "verdict": "verdict: pass",
+          "provenance": "agent=reviewer model=opencode-go/kimi-k3.1-pro#default",
+          "note": "No findings. All four remediated passages accurate and well-formed; 'byte for byte'/'neither removes it'/'bounded out' absent; both q78 mentions explicitly deny a fix. Core-hash receipt sufficient (script/method + both digests + range = 587,871 B, cross-checked against both runs' analysis.json); q78_accounting.log:5 confirmed (q65 host overflow 468/500 fits=0) with proper subordination; B-arm counts confirmed (6 boots, 2 dispatched, 1/3 per build, q65-r2 clean no-dispatch, fault classes/timestamps); remediation diff touches only 9286; checks 6/6 + map OK pre+post."
+        }
+      ],
+      "note": "User-directed queue order 3 (2026-12-01 resume) — CLOSED. Implementer ses_dcf909dcfffcU47Eh8fSPQ3OGS, commits 6d3188f5 (round, d8b408cd..6d3188f5 incl. base advance 9ffb97a8) + 7f4b3bcb (docs-only strike-1 remediation), record E9286, receipts artifacts/tests/qemu-cp44/. ARM A (dispatch rate, bounded not solved): a1 no-panel-input 2/6; a2b MENU open+close after mount 4/6 (Fisher p=0.57 — menu hypothesis not supported, benefit and harm UNRESOLVED at N=6/arm); a2 pilots 0/2 disclosed separately, not pooled; a3: WriteStill site holds 00bfdff800f001<entry>0000 (entry=mod_on|1) in ALL 12 arm samples incl. all six no-entry runs => dispatch skipped DOWNSTREAM of an installed hook, not a missing patch (labeled inference in-record; negative logging + positive controls, observer-free). Rates measured on the marker/tramplog non-encoding build (disclosed). Open: no-entry mechanism (shutter decision vs release path) still unobserved. ARM B (q78 overflow, root-caused + q65 diagnostic fix): destination budget = original slot 0x9782d = 620,589 B inside the 3,637,248 B (0x378000) working mmap (32-bit struct accounting reproduced); single-pass q78 needs >=692,621 B (linear extrapolation, labeled) and caps at <=448/500 MCU rows => structurally unfit for the slot, NOT fixed; FP_BASE_Q=65 diagnostic single pass fits: fp_jpg 0009782d->0008f85f, on-disk core 587,871 B, decodes 6000x4000, core SHA-256 b4072756... IDENTICAL to the production ladder's accepted rung; overflow guards intact (film_post_mod.c:1387/1439). No qemu-system-arm rebuild. Out of scope held: QM-2, BM-6."
+    },
+    {
+      "id": "auditor-gate-2026-12-01-third-completion",
+      "title": "Auditor gate: 3rd checkpoint completion since the M-phase boundary gate; bounds the user-directed 2026-12-01 queue (HK-1 + M3 remainder + QM-4)",
+      "status": "DONE",
+      "depends_on": [
+        "HK-1-archives-and-d003",
+        "M3-remainder-continuation-gate",
+        "QM4-dispatch-reliability-and-q78"
+      ],
+      "verdict": "verdict: PASS",
+      "review_status": "confirmed",
+      "child_session": "ses_dcf231e5effeHSfekhb43up8Mw",
+      "provenance": "agent=auditor model=opencode-go/deepseek-v4.1-flash#default",
+      "reviews": [
+        {
+          "round": "auditor gate (3rd completion)",
+          "session": "ses_dcf231e5effeHSfekhb43up8Mw",
+          "verdict": "verdict: PASS",
+          "provenance": "agent=auditor model=opencode-go/deepseek-v4.1-flash#default",
+          "note": "PASS, confidence 0.78 (two rounds: full audit + gap-closure continuation). Mechanical pre-check: plan_state_check rc=1 observed ONCE — output is the SIBLING plan's drift (no --path passed); a second run (sibling) and the BM-chain --path run were shell-denied; the auditor then inspected tools/research/plan_state_check.py source and ruled the BM-chain rc MEANINGLESS under the sibling-only schema (^CP-[0-9]+ id regex, owner/verification/gate required keys, PENDING|DONE|BLOCKED statuses) and replaced it with equivalent by-inspection checks (valid JSON; branch_head c3ce4c94 == HEAD; all 13 DONE entries carry verdict+child_session+provenance+evidence; zero BLOCKED entries so --strict-blockers has nothing to test; _check_declared_files no-ops without diff_base) — standing gap A3, non-blocking. GAP 1 closed: snapshot digests verified-by-receipt (artifacts/tests/hk1/verification-remediation.log:13-35 shasum/wc -> MATCH rc=0 for 13817/6f6eb417...061298 and 53039/e4bc0c25...fee5f45a; git diff bfb82151 HEAD --stat -- .opencode/archive/ EMPTY = unchanged since hashing; D-010 standard). GAP 3: q65-core-hash.txt (core_sha256 b4072756... both exports, whole-file digests differ, core range [100352,688223)=587,871 B), dispatch-summary.tsv (a1 2/6, a2b 4/6, pilots 0/2), hk1/diff.patch exist and match ledger claims. GAP 4: English-only clean (only permitted typography). GAP 5: uncommitted ledger/CONTINUITY = orchestrator-owned live state, non-blocking; untracked set predates the gate (recorded in hk1/diff.patch:17-26 at 07:21Z). Confirmed green (prior round): ledger schema/branch_head; commit chain with parent links and file counts for bfb82151, 6d3188f5, 7f4b3bcb, 029f1b31, 9ffb97a8, 60fdda3e, 0ce2d43c, c3ce4c94; review-chain coherence incl. round-2 strike-1 -> strike-2 -> oracle (ses_dcf2aa566ffegRTAVng2FEXAN0, 'Plan assumption broken: no') -> pass-3, with the oracle fix spec (9287:76 join + imaging-pipeline.md:1236 cell) matching c3ce4c94; E9285/E9286/E9287 spot-checks + D-010; map C7943/E9287 vs C7942/E9286 non-colliding, :1236 balanced; Unicorn 38/38 x3 with the superseded FAILED default disclosed; B8 constants + dispatch numbers in verification.json/movie_payload_generated.h; out-of-scope discipline (no camera/BM-6/QM-2/backup_suspend leakage). NON-BLOCKING findings recorded: (1) BM-chain plan_state_check rc unobserved (A3) — recommend a schema/profile switch so BM-chain ledgers can be machine-checked; (2) sibling .opencode/plan-state.json untracked with stale diff_base 1e4f82ca (pre-existing rc=1 source); (3) code_structure.md untracked at repo root (AGENTS.md requires maintaining it) — orchestrator hygiene follow-up; (4) carried LOWs already queued in the records (E9282 fold items, E9284 :165-166/:186-187 citation folds) + the consolidated knowledge_map hardening follow-up (cross-area claim-ID uniqueness, Markdown-safe note extraction/truncation at knowledge_map.py:230/:535, odd-backtick lint) confirmed recorded in the M3 entry."
+        }
+      ],
+      "note": "Dual-trigger gate (Rule 5c): 3rd checkpoint completion since ses_dcfd2c845ffeSsV7jkRixqiI6z AND the close of the user-directed 2026-12-01 queue. Phase boundary reached 2026-12-01; next phase opens on user rotation (/new) per the orchestrator continuation protocol. Queued follow-ups for the next phase (not decisions, not blockers): knowledge_map hardening (consolidated), plan_state_check BM-chain schema/profile switch (A3), code_structure.md creation/maintenance, the carried LOW citation folds (E9282, E9284), E9279 C7938 wording nit, BM-4.1/4.2-host-wiring reviewer-session binding WARNING, E9242 fp_pass rows= reading, and the still-open research boundaries recorded in E9285/E9286/E9287 (publication race unobserved not claimed safe; SMP/rmmod untested; PP8/PP9 recording row not reached in QEMU; Level<=7 branch unexercised; B8 live zero in this boot; QM-4 no-entry mechanism unobserved; q78 structurally unfit for the 620,589 B slot)."
     }
   ],
   "archived_milestones": {
