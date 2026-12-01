@@ -1294,6 +1294,22 @@ def fsys_of(path: Path) -> tuple[dict, list[str]]:
 
 ILCE_6400_BODY = 38111
 DEFAULT_NVRAM = "high/bcm4339_H_14.txt"
+# WL_REG_ON (the Wi-Fi chip's power pin, Backup 0x00F905ED/0x00F905EE): written only when given,
+# because the files analyze reads do not hold it (a camera's settings or an updater's factory
+# presets do). Absent, the header uses the ILCE-6400's group 9, bit 18; null means not known.
+WL_REG_ON_RE = re.compile(r"(\d{1,3}),(\d{1,2})")
+
+
+def parse_wl_reg_on(text: str) -> dict | None:
+    """--wl-reg-on: 'GROUP,BIT' (e.g. 7,5) or 'unknown' (the mod then refuses ON on that body)."""
+    from tools.research.wifisync_camera_header import WL_REG_BIT_MAX, WL_REG_GROUP_MAX
+    if text == "unknown":
+        return None
+    m = WL_REG_ON_RE.fullmatch(text)
+    if not m or int(m.group(1)) > WL_REG_GROUP_MAX or int(m.group(2)) > WL_REG_BIT_MAX:
+        raise AnalysisError(f"--wl-reg-on {text!r}: GROUP,BIT (group 0 to {WL_REG_GROUP_MAX}, "
+                            f"bit 0 to {WL_REG_BIT_MAX}) or unknown")
+    return {"group": int(m.group(1)), "bit": int(m.group(2))}
 
 
 def camera_id_of(fsys_fnv: int, body_code: int = ILCE_6400_BODY) -> int:
@@ -1400,6 +1416,7 @@ def analyze_camera(files: dict[str, Path | None], ident: str, label: str, identi
         "identity": {**{k: identity[k] for k in ("body", "firmware", "build", "target")}, "system_version": sv},
         "camera_id": hx(camera_id_of(fsys_fnv, body_code_of(sv))),
         "radio": {"nvram": nvram},
+        **({"wl_reg_on": identity["wl_reg_on"]} if "wl_reg_on" in identity else {}),
         "files": prints,
         "sites": {CON_PUT_SITE: capture, **fsys},
         "suspend_hook": suspend,
@@ -1687,6 +1704,9 @@ def main(argv: list[str] | None = None) -> int:
                            "(e.g. 38111_03.2019052701: its digits before '_' name the body)")
             p.add_argument("--nvram", help=f"the body's radio file under /usr/share/network/nvram "
                            f"(default {DEFAULT_NVRAM}, the ILCE-6400's)")
+            p.add_argument("--wl-reg-on", metavar="GROUP,BIT", help="the body's WL_REG_ON pin, Backup "
+                           "0x00F905ED,0x00F905EE (e.g. 7,5), or unknown (ON is then refused); "
+                           "left out of the profile when not given (the ILCE-6400's 9,18 then)")
             p.add_argument("--build", help="/status build (Sony CE Linux), e.g. 8.2.7.6")
             p.add_argument("--target", help="/status target name, e.g. ilce_6400a")
             p.add_argument("--out", type=Path, help="write the profile JSON here")
@@ -1736,6 +1756,8 @@ def _run(args, files: dict[str, Path | None], source: str) -> int:
     identity = {"body": args.body, "firmware": args.firmware, "build": args.build, "target": args.target,
                 "system_version": args.system_version, "nvram": args.nvram}
     try:
+        if args.wl_reg_on is not None:
+            identity["wl_reg_on"] = parse_wl_reg_on(args.wl_reg_on)
         res = analyze_camera(files, args.id, args.label, identity)
     except AnalysisError as exc:
         print(f"input: {source}")

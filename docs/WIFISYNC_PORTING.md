@@ -555,6 +555,7 @@ tool never picks one candidate among several.
 | Suspend hook: function, path, PLT stubs, GOT words | `suspend_hook`, or `null` | Part 1 | hashes the four ranges, then redirects the two GOT words |
 | `camera_id` in `/status` | `camera_id` | `0xA6400000` OR the low 24 bits of `libInfraFsys.so`'s FNV-1a, as before camera profiles, on the ILCE-6400; on another body those 24 bits XOR the FNV-1a of its body code, so that bodies sharing the library differ | reports it (`/status` in hex, the log in decimal) |
 | The body's radio file | `radio.nvram` (default `high/bcm4339_H_14.txt`) | `--nvram` | passes it to `ap.sh` as `nvram=` unless `wifisync.cfg` sets one |
+| The Wi-Fi chip's power pin, WL_REG_ON: `/dev/gpio` port group and bit, Backup `0x00F905ED`/`0x00F905EE` | `wl_reg_on` (`group`, `bit`; left out: the ILCE-6400's 9 and 18; `null`: not known) | not in the files it reads: `--wl-reg-on GROUP,BIT` or `unknown`, from the body's settings or its updater's factory presets | drives that pin at a cold start and at OFF (ioctl `0xC0104702`), logs `wl_reg_on` (group times 256 plus bit); `null` refuses ON (`on_refused_wl_reg_on`) before anything is written |
 | `target`, `model` (the body), `firmware`, `build` in `/status` | `identity` (`body`, `firmware`, `build`, `target`) | the options of `analyze` | reports them |
 | The body: `/version.txt`, digits before `_` | `identity.system_version` | `version.txt` of the root file system | reads `/version.txt` at ON; a profile is used only on its body |
 
@@ -583,7 +584,7 @@ for every profile: WiFiSync needs no reference layout of the new body.
 
 | Piece | Where in the code | How it is found |
 | --- | --- | --- |
-| WL_REG_ON GPIO (group 9, bit 18 on the ILCE-6400) | `wifisync_mod.c`, `WLAN_GPIO_GROUP`, `WLAN_GPIO_BIT`, `SONY_GPIO_CMD_SET_MODE`: one value for every body, not in a profile | Backup IDs `0x00F905ED`/`0x00F905EE` (`tools/native_camera/wifi_5ghz_bootstrap.sh`) |
+| WL_REG_ON GPIO (group 9, bit 18 on the ILCE-6400, group 7, bit 5 on the ILCE-7C) | the profile's `wl_reg_on` (`--wl-reg-on`); `wifisync_mod.c` `SONY_GPIO_CMD_SET_MODE` | Backup IDs `0x00F905ED`/`0x00F905EE`: a camera's settings (`Backup.bin`), or the factory presets of its updater (`0110_backup/.../*.bin`, BK4, read with `BK4PresetState`); never another body's |
 | Wi-Fi modules, firmware, nvram | `wifisync_ap.sh` (`/usr/kmod/*.ko`, `/usr/wlan/bcm/bcm4339.bin`, `/usr/share/network/nvram/<radio.nvram>`) | files in `/usr`; presence, size and SHA-256: `libs` on an `/usr` tree |
 | Programs the AP script runs: `wpa_supplicant`, `wpa_cli` (AP readiness, `ap_completed()`; without it the script falls back to `ap_seen()`), `wl`, `dhcpd` | `wifisync_ap.sh` | presence: `libs` (with `--root` for `/bin` and `/sbin`); a missing one is a `REVIEW:` line, its replacement is manual (in the script, or an SD override `A:/mods/wifisync_ap.sh`), not for `wpa_cli` |
 | Driver behaviour: module names in `/proc/modules`, kernel log lines of an SDIO failure | `wifisync_ap.sh`, `ws_kmsg_sdio_fail_ms()` in `wifisync_core.c` | strings of the body's `bcmdhd.ko`, `/proc/modules` on the camera |
@@ -681,10 +682,9 @@ On those files, `check --firmware-dir` prints `LIBRARIES MATCH ilce6400a-fw101-8
 `MATCH ilce6400a-fw101-8276 suspend hook`, and the package built in Part 1, step 5 already
 holds this profile. Still unverified on a real ILCE-6400A:
 
-- the WL_REG_ON pin: the mod drives group 9, bit 18 on every body. The 6400A's two
-  configuration values (Backup IDs `0x00F905ED` = 9, `0x00F905EE` = 18), read in a separate
-  study, are the ILCE-6400's, so no per-body value is needed; WiFiSync has not driven the
-  pin on a real 6400A yet;
+- the WL_REG_ON pin: the 6400A's two configuration values (Backup IDs `0x00F905ED` = 9,
+  `0x00F905EE` = 18), read in a separate study, are the ILCE-6400's, so its profile leaves
+  `wl_reg_on` out (group 9, bit 18); WiFiSync has not driven the pin on a real 6400A yet;
 - `wpa_cli`: that build's root and `/usr` trees have no `wpa_cli` (`libs` reports it when
   given both trees, with `--root`), so `ap.sh` checks the AP with its fallback
   (`ap_seen()`: `wpa.log` and `wlan0`'s operstate, `no_wpa_cli` lines in `ap.log`), not
@@ -773,7 +773,9 @@ ZV-E10. Every Wi-Fi module has the vermagic `3.0.27_nl-rt106+ SMP preempt mod_un
 **WL_REG_ON.** The ILCE-6100 and ILCE-7RM3A `libWlanResource.so` is the ILCE-6400 `8.2.6.0`
 file. `initializePort_bcm4339` on the ILCE-7C is the 6400's but for its trace line number,
 and on the ZV-E10 the 6400A's; all read Backup `0x00F905ED`/`0x00F905EE` and call ioctl
-`0xC0104702`, as the mod does with its fixed group 9, bit 18.
+`0xC0104702`, as the mod does with the profile's pin (`wl_reg_on`): 9 and 18 on the ILCE-6100
+and ILCE-7RM3A (their dumps' settings), 7 and 5 on the ILCE-7C (its updater's factory
+presets), not known on the ZV-E10, where the mod refuses ON.
 
 **Emulators.** None was tried. `emulators/qemu-a6400` defines a `sony-a6100` machine, never
 booted with real ILCE-6100 firmware; booting this dump there and building Mod Loader v2 for
@@ -974,7 +976,8 @@ alone. The test above never installs one.
 What still stands between these profiles and a first session on a 7C or a ZV-E10, none of it
 an Fsys question:
 
-- WL_REG_ON: not in these dumps; the mod drives group 9, bit 18 on every body.
+- WL_REG_ON: group 7, bit 5 on the ILCE-7C, read in its 2.00 updater's factory presets (the
+  dump has no settings partition); not known on the ZV-E10, where the mod refuses ON.
 - Radio file: the default `high/bcm4339_H_14.txt` is not on these bodies (see **Radio file**
   above), so `ap.sh` as it stands cannot bring the access point up; `wpa_cli` is absent.
 - Mod Loader v2: an ILCE-7C target exists (not checked here); there is no ZV-E10 target.
