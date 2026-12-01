@@ -103,11 +103,15 @@ PATCH_B_TIMING_HV = {
 
 # dd8f8d0c VAs for Patch A (Anamorphic 3:2 in 1920x1080 via Mode 10 drive_key=0x44)
 PATCH_A_DRIVE_KEY_SITES: Tuple[Tuple[int, int, str], ...] = (
-    (0x63909E1C, 0x2007, "GetInfo_MainLsi 24p HD drive_key 0x07 -> 0x44"),
+    (0x63909E1C, 0x2007, "GetInfo_MainLsi 24p HD drive_key A 0x07 -> 0x44"),
+    (0x63909E30, 0x2007, "GetInfo_MainLsi 24p HD drive_key B 0x07 -> 0x44"),
+    (0x63909E74, 0x2007, "GetInfo_MainLsi 24p HD drive_key fallback 0x07 -> 0x44"),
     (0x63909F10, 0x2005, "GetInfo_MainLsi 25p HD drive_key A 0x05 -> 0x44"),
     (0x63909F24, 0x2005, "GetInfo_MainLsi 25p HD drive_key B 0x05 -> 0x44"),
     (0x63909FA6, 0x2005, "GetInfo_MainLsi 25p HD drive_key C 0x05 -> 0x44"),
-    (0x63D4DA98, 0x2005, "GetInfo_MainLsi 30p/60p HD drive_key 0x05 -> 0x44"),
+    (0x63D4DA98, 0x2005, "GetInfo_MainLsi 30p/60p HD drive_key A 0x05 -> 0x44"),
+    (0x63D4DAAC, 0x2005, "GetInfo_MainLsi 30p/60p HD drive_key B 0x05 -> 0x44"),
+    (0x63D4DAC8, 0x2005, "GetInfo_MainLsi 30p/60p HD drive_key fallback 0x05 -> 0x44"),
 )
 PATCH_A_ASPECT_CALLER_SITES: Tuple[Tuple[int, str], ...] = (
     (0x6376F4F2, "0x6376F30C -> ExlHelper_CalcCrop movs r1, #1 -> #0 (3:2)"),
@@ -416,7 +420,7 @@ def build_patch_b_spec(image: bytes, *, include_bss: bool = True) -> PatchSpec:
     return spec
 
 
-def build_patch_a_spec(image: bytes) -> PatchSpec:
+def build_patch_a_spec(image: bytes, *, include_bss: bool = True) -> PatchSpec:
     """Build Patch A (Anamorphic 3:2 in ``1920x1080`` via Mode 10) ``ram_patch_ctl`` spec."""
     verify_oril_dd8f8d0c(image)
     sites: List[PatchSite] = []
@@ -487,6 +491,85 @@ def build_patch_a_spec(image: bytes) -> PatchSpec:
             note="CamCore 0x44 +0x108+0x1E8 default output_aspect 1 (16:9) -> 0 (3:2)",
         )
     )
+    for off, stock_u16, patched_u16, label in (
+        (0x208, 1616, 2008, "+0x208 tail w 1616 -> 2008"),
+        (0x20A, 1192, 1336, "+0x20A tail h 1192 -> 1336"),
+        (0x230, 1195, 1339, "+0x230 tail h 1195 -> 1339"),
+        (0x242, 1192, 1336, "+0x242 tail h 1192 -> 1336"),
+        (0x25A, 1616, 2008, "+0x25A tail w 1616 -> 2008"),
+        (0x288, 1196, 1340, "+0x288 tail h 1196 -> 1340"),
+        (0x28C, 1195, 1339, "+0x28C tail h 1195 -> 1339"),
+        (0x2A2, 1188, 1332, "+0x2A2 tail h 1188 -> 1332"),
+        (0x2B8, 1616, 2008, "+0x2B8 tail w 1616 -> 2008"),
+        (0x2BA, 1192, 1336, "+0x2BA tail h 1192 -> 1336"),
+    ):
+        sites.append(
+            PatchSite(
+                group="camcore_mode10_uncrop_tail",
+                kind="U16",
+                va=CAMCORE_0X44_BASE_VA + off,
+                stock=struct.pack("<H", stock_u16),
+                patched=struct.pack("<H", patched_u16),
+                note=f"CamCore 0x44 {label}",
+            )
+        )
+
+    # 4. Mode 10 24p lockstep NTSC timing (VMAX 1820 -> 2275, 29.97p -> 23.976p)
+    mode10_ntsc_va = TIMING_NTSC_VA + 10 * TIMING_ROM_STRIDE
+    for off, label in ((0x04, "v1"), (0x10, "v2")):
+        sites.append(
+            PatchSite(
+                group="mode10_24p_timing_ntsc",
+                kind="U32",
+                va=mode10_ntsc_va + off,
+                stock=struct.pack("<I", 1820),
+                patched=struct.pack("<I", 2275),
+                note=f"TIMING_NTSC[10] {label} 1820 -> 2275 (24p)",
+            )
+        )
+    if include_bss:
+        mode10_t14_va = RT_T14_VA + 10 * RT_T14_STRIDE
+        for off, label in ((RT_T14_V1_OFF, "v1"), (RT_T14_V2_OFF, "v2")):
+            sites.append(
+                PatchSite(
+                    group="mode10_24p_rt_t14_bss",
+                    kind="U32",
+                    va=mode10_t14_va + off,
+                    stock=struct.pack("<I", 1820),
+                    patched=struct.pack("<I", 2275),
+                    is_bss=True,
+                    note=f"live .bss rt_t14[10] {label} 1820 -> 2275 (24p)",
+                )
+            )
+
+    # 5. S-Ele crash guard (0x63907870: str r7, [r7] -> nop)
+    sites.append(
+        PatchSite(
+            group="s_ele_guard",
+            kind="U16",
+            va=SELE_GUARD_VA,
+            stock=struct.pack("<H", 0x603F),
+            patched=struct.pack("<H", 0xBF00),
+            note="NOP S-Ele deliberate null-deref at 0x63907870",
+        )
+    )
+
+    # 6. IMX284 REGLIST_1 col 12 (Mode 10): Y_START 106 -> 30, Y_SIZE 1132 -> 1348
+    for row, stock_b, patched_b, label in (
+        (10, 0x6A, 0x1E, "Y_START_LO 106 -> 30"),
+        (12, 0x6C, 0x44, "Y_SIZE_LO 1132 -> 1348"),
+        (13, 0x04, 0x05, "Y_SIZE_HI 1132 -> 1348"),
+    ):
+        sites.append(
+            PatchSite(
+                group="imx284_reglist_col12",
+                kind="U8",
+                va=REGLIST_VA + row * REGLIST_ROW_STRIDE + 4 + 12,
+                stock=bytes([stock_b]),
+                patched=bytes([patched_b]),
+                note=f"IMX284 col 12 row {row} {label}",
+            )
+        )
 
     spec = PatchSpec(
         name="patch_a_anamorphic_hd_3to2",

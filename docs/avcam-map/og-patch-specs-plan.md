@@ -43,9 +43,9 @@ Targets HD movie recording using `IMX284` Mode 10 (`drive_key = 0x44`, `buf_sel 
 
 | Group | Sites | `dd8f8d0c` PA | Stock -> Patched | Notes |
 |---|---:|---|---|---|
-| `hd_drive_key_mode10` (`24p`) | 1 | `0x03909e1c` | `0x2007` (`0720`) -> `0x2044` (`4420`) | `GetInfo_MainLsi` 24p HD `drive_key` -> Mode 10 (`0x44`) |
+| `hd_drive_key_mode10` (`24p` A/B/fallback) | 3 | `0x03909e1c`, `0x03909e30`, `0x03909e74` | `0x2007` (`0720`) -> `0x2044` (`4420`) | `GetInfo_MainLsi` 24p HD `drive_key` -> Mode 10 (`0x44`) |
 | `hd_drive_key_mode10` (`25p` A/B/C) | 3 | `0x03909f10`, `0x03909f24`, `0x03909fa6` | `0x2005` (`0520`) -> `0x2044` (`4420`) | `GetInfo_MainLsi` 25p HD `drive_key` -> Mode 10 (`0x44`) |
-| `hd_drive_key_mode10` (`30p/60p`) | 1 | `0x03d4da98` | `0x2005` (`0520`) -> `0x2044` (`4420`) | `GetInfo_MainLsi` 30p/60p HD `drive_key` -> Mode 10 (`0x44`) |
+| `hd_drive_key_mode10` (`30p/60p` A/B/fallback) | 3 | `0x03d4da98`, `0x03d4daac`, `0x03d4dac8` | `0x2005` (`0520`) -> `0x2044` (`4420`) | `GetInfo_MainLsi` 30p/60p HD `drive_key` -> Mode 10 (`0x44`) |
 | `exl_calc_crop_aspect` (`0x6376F30C`) | 1 | `0x0376f4f2` | `0x2101` (`0121`) -> `0x2100` (`0021`) | `movs r1, #1` (16:9) -> `movs r1, #0` (3:2) |
 | `exl_calc_crop_aspect` (`0x63CE279A`) | 1 | `0x03ce28ae` | `0x2101` (`0121`) -> `0x2100` (`0021`) | `movs r1, #1` (16:9) -> `movs r1, #0` (3:2) |
 | `camcore_mode10_uncrop` (`+0x3C`, `+0x50`) | 2 | `0x03e14450`, `0x03e14464` | `1600x1188` -> `(2008,1336,0,0,2008,1336,4,2,1996,1332)` | Uncrop `CamCore` `0x44` blocks (20 B each) |
@@ -53,7 +53,12 @@ Targets HD movie recording using `IMX284` Mode 10 (`drive_key = 0x44`, `buf_sel 
 | `camcore_mode10_uncrop` (`+0xD0..+0xDC`) | 1 | `0x03e144e4` | `4006a404900129010000000090012901` -> `(1996,1332,499,333,0,0,499,333)` | Uncrop `CamCore` `0x44` summary (16 B) |
 | `camcore_mode10_uncrop` (`max_in`) | 1 | `0x03e146a4` | `0x063704ab` `(1195, 1591)` -> `0x07bf053b` `(1339, 1983)` | `CamCore` `0x44` `+0x108+0x164+0x24` |
 | `camcore_mode10_uncrop` (`output_aspect`) | 1 | `0x03e14704` | `0x00000001` (16:9) -> `0x00000000` (3:2) | `CamCore` `0x44` `+0x108+0x1E8` |
-| **Total** | **15** | — | — | Within `ram_patch_ctl` limits (`<= 512` sites, `< 64 KiB`) |
+| `camcore_mode10_uncrop_tail` (`+0x208..+0x2BA`) | 10 | `0x03e1461c`..`0x03e146ce` | `1616/1188..1196` -> `2008/1332..1340` | Lift downstream `CamCore` `0x44` vertical/width tail clamps |
+| `mode10_24p_timing_ntsc` (`[10]`) | 2 | `0x03e25900`, `0x03e2590c` | `1820` (`0x071c`) -> `2275` (`0x08e3`) | Lockstep `v1`/`v2` for 24p (`29.97p -> 23.976p`) |
+| `mode10_24p_rt_t14_bss` (`[10]`) | 2 | `0x04201748`, `0x042017a8` | `1820` (`0x071c`) -> `2275` (`0x08e3`) | Live `.bss rt_t14[10]` `v1`/`v2` |
+| `s_ele_guard` | 1 | `0x03907870` | `0x603f` (`str r7, [r7]`) -> `0xbf00` (`nop`) | Prevents deliberate null-deref reboot on `S-Ele` |
+| `imx284_reglist_col12` (`Y_START`/`Y_SIZE`) | 3 | `0x0454c55c`, `0x0454c584`, `0x0454c598` | `106 / 1132` -> `30 / 1348` | Col 12 rows 10, 12, 13 (`0x006A/0x046C` -> `0x001E/0x0544`) |
+| **Total** | **37** | — | — | Within `ram_patch_ctl` limits (`<= 512` sites, `< 64 KiB`) |
 
 ### Unicorn Verification (Offline)
 

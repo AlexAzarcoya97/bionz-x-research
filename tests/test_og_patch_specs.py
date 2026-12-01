@@ -125,19 +125,19 @@ class TestOgPatchSpecs(unittest.TestCase):
         self.assertEqual(uc.reg_read(UC_ARM_REG_PC), ops.SELE_GUARD_VA + 2)
 
     def test_patch_a_stock_bytes_and_spec_roundtrip(self) -> None:
-        spec = ops.build_patch_a_spec(self.image)
+        spec = ops.build_patch_a_spec(self.image, include_bss=True)
         ops.verify_spec_against_image(spec, self.image)
-        self.assertEqual(len(spec.sites), 15)
+        self.assertEqual(len(spec.sites), 37)
 
         text = ops.render_spec(spec)
         oril, parsed = ops.parse_spec_text(text)
         self.assertEqual(oril, (ops.AVCAM_PHYS_BASE, ops.ORIL_DATA_VA, ops.ORIL_DATA_SZ))
-        self.assertEqual(len(parsed), 15)
+        self.assertEqual(len(parsed), 37)
 
     def test_patch_a_unicorn_verification(self) -> None:
-        spec = ops.build_patch_a_spec(self.image)
+        spec = ops.build_patch_a_spec(self.image, include_bss=True)
         patched = bytearray(self.image)
-        ops.apply_spec_to_image(patched, spec)
+        ops.apply_spec_to_image(patched, spec, include_bss=False)
 
         uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB)
         map_size = (len(patched) + 0xFFF) & ~0xFFF
@@ -165,7 +165,17 @@ class TestOgPatchSpecs(unittest.TestCase):
         self.assertEqual(struct.unpack("<I", uc.mem_read(desc_va + 0x108 + 0x1E8, 4))[0], 0)
 
         # 2. Verify patched Thumb instructions execute expected r0=0x44 / r1=0
-        for va in (0x63909E1C, 0x63909F10, 0x63909F24, 0x63909FA6, 0x63D4DA98):
+        for va in (
+            0x63909E1C,
+            0x63909E30,
+            0x63909E74,
+            0x63909F10,
+            0x63909F24,
+            0x63909FA6,
+            0x63D4DA98,
+            0x63D4DAAC,
+            0x63D4DAC8,
+        ):
             uc.reg_write(UC_ARM_REG_R0, 0)
             uc.emu_start(va | 1, va + 2, timeout=10_000, count=1)
             self.assertEqual(uc.reg_read(UC_ARM_REG_R0), 0x44, f"r0 != 0x44 at 0x{va:08x}")
