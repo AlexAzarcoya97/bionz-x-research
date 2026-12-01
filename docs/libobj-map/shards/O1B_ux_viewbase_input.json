@@ -9,9 +9,9 @@
   "abi_items": [
     {
       "id": "ux-viewbase-abi",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "description": "ux / ViewBase / InputService event dispatch and widget lifecycle",
-      "evidence": []
+      "evidence": ["E8537"]
     }
   ],
   "exports": [
@@ -392,8 +392,8 @@
       "vaddr": "0x003d3930",
       "size": 12,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8537"]
     },
     {
       "symbol": "_ZN12InputService8activateEbjm",
@@ -410,16 +410,16 @@
       "vaddr": "0x003d545c",
       "size": 608,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8537"]
     },
     {
       "symbol": "_ZN12InputService19getInputEventStatusEP9ParamListPKS0_",
       "vaddr": "0x003d56bc",
       "size": 26,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8537"]
     },
     {
       "symbol": "_ZN12InputService17setPhysicalKeyInhEib",
