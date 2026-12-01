@@ -281,13 +281,25 @@ void main() {
         'MenuTouchFull.mod',
         'OpenGateSensor.mod',
         'OpenGate32.mod',
+        'WiFiSync.mod',
       ]);
       expect(files('8.2.6.0'), [
         'MenuTouchFull.mod',
         'RearLcd60fps.mod',
         'OpenGateSensor.mod',
         'OpenGate32.mod',
+        'WiFiSync.mod',
       ]);
+      // WiFiSync: one package for both builds, the file the repository commits.
+      expect(t.entry('wifisync')!.builds, ['8.2.5.7', '8.2.6.0']);
+      expect(
+        t.pin('wifisync', '8.2.5.7')!.sha256,
+        t.pin('wifisync', '8.2.6.0')!.sha256,
+      );
+      expect(
+        t.pin('wifisync', '8.2.5.7')!.source!.label,
+        'mods/wifisync/WiFiSync.mod @ 0c0248f5',
+      );
       // An unknown build: no file made for one build (controller ruling).
       expect(files('9.9.9.9'), isEmpty);
       expect(t.pin('menu_touch_full', null)!.available, isFalse);
@@ -663,6 +675,48 @@ void main() {
       // The Mac's touch mod: run on a real camera from the computer.
       expect(
         _inRow('menu_touch_full', find.text('Tried on a real A6400')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('WiFiSync on build 8.2.5.7: tried on a real camera', (
+      tester,
+    ) async {
+      await _open(tester, scan: _read(build: '8.2.5.7'));
+      final row = find.byKey(const ValueKey('phoneMod-wifisync'));
+      await tester.ensureVisible(row);
+      expect(tester.widget<Checkbox>(row).onChanged, isNotNull);
+      expect(
+        _inRow('wifisync', find.text('Photos to your phone over Wi-Fi')),
+        findsOneWidget,
+      );
+      expect(
+        _inRow('wifisync', find.text('Tried on a real A6400')),
+        findsOneWidget,
+      );
+      await _openSheet(tester, 'wifisync');
+      expect(
+        _inSheet(
+          'wifisync',
+          find.text(
+            'Sends your photos to the phone over Wi-Fi. The camera '
+            'makes its own Wi-Fi network and the phone picks up new photos '
+            'in the background.',
+          ),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('WiFiSync on build 8.2.6.0: tried in simulation only', (
+      tester,
+    ) async {
+      await _open(tester, scan: _read(build: '8.2.6.0'));
+      final row = find.byKey(const ValueKey('phoneMod-wifisync'));
+      await tester.ensureVisible(row);
+      expect(tester.widget<Checkbox>(row).onChanged, isNotNull);
+      expect(
+        _inRow('wifisync', find.text('Only tried in simulation')),
         findsOneWidget,
       );
     });

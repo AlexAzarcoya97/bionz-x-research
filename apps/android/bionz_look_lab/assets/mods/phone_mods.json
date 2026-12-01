@@ -234,6 +234,54 @@
               "reason": null
             }
           ]
+        },
+        {
+          "id": "wifisync",
+          "filename": "WiFiSync.mod",
+          "title": "WiFiSync (Wi-Fi Photo Transfer)",
+          "exclusive_group": null,
+          "requires_ack": true,
+          "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+          "computer_only": false,
+          "reason": null,
+          "files": [
+            {
+              "build": "8.2.5.7",
+              "available": true,
+              "asset": "ilce_6400-8.2.5.7/WiFiSync.mod",
+              "size": 72452,
+              "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d",
+              "smod_version": 2,
+              "version": "one package, a camera profile per body and build, repository 0c0248f5 (the file the Mod Manager bundles)",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "0c0248f5ccbd932125f7893d59aef81aa76cf439",
+                "path": "mods/wifisync/WiFiSync.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/0c0248f5ccbd932125f7893d59aef81aa76cf439/mods/wifisync/WiFiSync.mod"
+              },
+              "note": "Ran on one ILCE-6400 8.2.5.7 on 2026-11-30 (owner's observation): Wi-Fi up after ON, a RAW+JPG burst arrived in full, the sync resumed after a power-save sleep. Switching it OFF was not seen on a camera yet.",
+              "reason": null
+            },
+            {
+              "build": "8.2.6.0",
+              "available": true,
+              "asset": "ilce_6400-8.2.6.0/WiFiSync.mod",
+              "size": 72452,
+              "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d",
+              "smod_version": 2,
+              "version": "one package, a camera profile per body and build, repository 0c0248f5 (the file the Mod Manager bundles)",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "0c0248f5ccbd932125f7893d59aef81aa76cf439",
+                "path": "mods/wifisync/WiFiSync.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/0c0248f5ccbd932125f7893d59aef81aa76cf439/mods/wifisync/WiFiSync.mod"
+              },
+              "note": "Not run on an 8.2.6.0 camera yet: its camera profile is checked offline in Unicorn against that build's files.",
+              "reason": null
+            }
+          ]
         }
       ]
     },
@@ -405,6 +453,36 @@
                 "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/f958fd4ea2e209de7961766b2bf3f1b6cbf07c28/mods/ilce_6400a/OpenGate32.mod"
               },
               "note": null,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": "wifisync",
+          "filename": "WiFiSync.mod",
+          "title": "WiFiSync (Wi-Fi Photo Transfer)",
+          "exclusive_group": null,
+          "requires_ack": true,
+          "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+          "computer_only": false,
+          "reason": null,
+          "files": [
+            {
+              "build": "",
+              "available": true,
+              "asset": "ilce_6400a/WiFiSync.mod",
+              "size": 72452,
+              "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d",
+              "smod_version": 2,
+              "version": "one package, a camera profile per body and build, repository 0c0248f5 (the file the Mod Manager bundles)",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "0c0248f5ccbd932125f7893d59aef81aa76cf439",
+                "path": "mods/wifisync/WiFiSync.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/0c0248f5ccbd932125f7893d59aef81aa76cf439/mods/wifisync/WiFiSync.mod"
+              },
+              "note": "Not run on a physical ILCE-6400A yet: ran in the ILCE-6400A 1.01 emulator.",
               "reason": null
             }
           ]

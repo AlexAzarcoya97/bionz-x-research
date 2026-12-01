@@ -83,6 +83,20 @@
      "smod": {
       "sha256": "dd06fa2671da5d7b1c4693f9d18e4b12a659aeee40b514f54a26f33b46af2de4"
      }
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/WiFiSync.mod",
+     "smod": {
+      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
+     }
     }
    ],
    "pmca_tweaks": []
@@ -167,6 +181,20 @@
      "path": "mods/ilce_6400-8.2.5.7/OpenGate32.mod",
      "smod": {
       "sha256": "dd06fa2671da5d7b1c4693f9d18e4b12a659aeee40b514f54a26f33b46af2de4"
+     }
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/WiFiSync.mod",
+     "smod": {
+      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
      }
     },
     {
@@ -281,6 +309,20 @@
      "smod": {
       "sha256": "dd06fa2671da5d7b1c4693f9d18e4b12a659aeee40b514f54a26f33b46af2de4"
      }
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/WiFiSync.mod",
+     "smod": {
+      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
+     }
     }
    ],
    "pmca_tweaks": []
@@ -368,6 +410,20 @@
      "smod": {
       "sha256": "cf782455097396083362a4b1a6dc876bd44af4633b167ea2376ed924e6384c1d"
      }
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.6.0/WiFiSync.mod",
+     "smod": {
+      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
+     }
     }
    ],
    "pmca_tweaks": []
@@ -443,6 +499,18 @@
      "exclusive_group": "open_gate",
      "requires_ack": true,
      "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
+     "available": false,
+     "unavailable_reason": "The camera's build was not read, or its fingerprint is not one of the builds the phone has files for: no file made for one build is sent (the phone never guesses).",
+     "path": null,
+     "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
      "available": false,
      "unavailable_reason": "The camera's build was not read, or its fingerprint is not one of the builds the phone has files for: no file made for one build is sent (the phone never guesses).",
      "path": null,
@@ -535,6 +603,20 @@
      "path": "mods/ilce_6400a/OpenGate32.mod",
      "smod": {
       "sha256": "bfc03026fec4f1cac951017d5f909721bdf81c8f0b31f788b244fc18ee7414dd"
+     }
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400a/WiFiSync.mod",
+     "smod": {
+      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
      }
     },
     {
