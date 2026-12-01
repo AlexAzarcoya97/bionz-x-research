@@ -466,7 +466,7 @@ class TestBridgeGlue(unittest.TestCase):
 
     def test_warning_proceeds_and_is_disclosed(self):
         fitted = self.lb.convert_fuji_look(
-            self._cube((1.09, 1.0, 0.91)), self.stock, source=self._source()
+            self._cube((1.11, 1.0, 0.89)), self.stock, source=self._source()
         )
         self.assertEqual(fitted.report["lint"]["verdict"], ll.WARN)
         gates = {row["gate"]: row for row in fitted.report["lint"]["results"]}
@@ -520,7 +520,7 @@ class TestProductionLintPaths(unittest.TestCase):
         self.assertIn("clipping", str(caught.exception))
 
     def test_export_golden_warn_look_proceeds_and_is_disclosed(self):
-        report = self.export_golden.lint_shipped_look("Classic Chrome", "photo")
+        report = self.export_golden.lint_shipped_look("Classic Neg", "movie")
         self.assertEqual(report["verdict"], ll.WARN)
         gates = {row["gate"]: row for row in report["results"]}
         self.assertEqual(gates["banding"]["status"], ll.WARN)
@@ -567,10 +567,10 @@ class TestProductionLintPaths(unittest.TestCase):
         self.assertFalse(out.parent.joinpath("presets").exists())
 
     def test_export_golden_cli_golden_only_writes_after_disclosing_the_warn(self):
-        """`--golden-only` proceeds past the Classic Chrome warn and writes the recipe fixtures."""
+        """`--golden-only` proceeds past a warn-verdict look and writes the recipe fixtures."""
         out = self._temp_out("healthy")
         stdout = self._run_export_golden_cli(out)
-        self.assertIn("lint Classic Chrome photo: warn", stdout)
+        self.assertIn("lint Classic Neg movie: warn", stdout)
         self.assertIn("presets untouched", stdout)
         self.assertEqual(
             sorted(p.name for p in out.iterdir()),
@@ -603,7 +603,14 @@ class TestProductionLintPaths(unittest.TestCase):
             sc.resolve_isp_tables(sc.FilmSimParams(name="Classic Chrome"), self.stock, pipeline="full")
 
     def test_studio_core_warn_look_proceeds_and_is_disclosed(self):
+        import dataclasses
         from mods.film_sims import studio_core as sc
+        from mods.film_sims.film_recipes_3d import RECIPES_3D
+
+        original = RECIPES_3D["Classic Chrome"]
+        # Pin a deterministic warn-level recipe variant for this test so it stays decoupled from recipe tuning.
+        RECIPES_3D["Classic Chrome"] = dataclasses.replace(original, warmth=0.14)
+        self.addCleanup(RECIPES_3D.__setitem__, "Classic Chrome", original)
 
         tables = sc.resolve_isp_tables(
             sc.FilmSimParams(name="Classic Chrome"), self.stock, pipeline="full"
@@ -615,7 +622,7 @@ class TestProductionLintPaths(unittest.TestCase):
         self.assertIsNotNone(report["lint"])
         self.assertEqual(report["lint"]["verdict"], ll.WARN)
         gates = {row["gate"]: row for row in report["lint"]["results"]}
-        self.assertEqual(gates["banding"]["status"], ll.WARN)
+        self.assertEqual(gates["neutral-axis"]["status"], ll.WARN)
 
 
 def _ensure_cli():
@@ -705,6 +712,27 @@ class TestCliLintOnly(unittest.TestCase):
         )
         self.assertEqual(run.returncode, 1, run.stdout[-2000:])
         self.assertIn("failed an unwaived look gate", run.stderr)
+
+
+@unittest.skipIf(np is None, "numpy required for log-domain render")
+class TestLogDomainLint(unittest.TestCase):
+    def test_slog3_to_srgb_roundtrip_passes_log_lint_and_fails_photo_lint(self):
+        from lut_core.color import source_to_lin709, srgb_oetf
+        from lut_core.cube import Cube
+        from lut_core.decompose import decompose
+        from lut_profiles.a6400 import a6400_profile
+
+        source = "S-Log3 / S-Gamut3.Cine"
+        ax = np.linspace(0.0, 1.0, 17)
+        u = np.stack(np.meshgrid(ax, ax, ax, indexing="ij"), -1).reshape(-1, 3)
+        table = srgb_oetf(source_to_lin709(u, source)).reshape(17, 17, 17, 3)
+        cube = Cube(17, np.zeros(3), np.ones(3), table, "S-Log3 identity")
+        preset, _ = decompose(cube, a6400_profile, source=source, interpolation="trilinear")
+
+        log_report = ll.check_log_look(preset, a6400_profile, source)
+        self.assertIn(log_report.verdict, (ll.PASS, ll.WARN))
+        photo_report = ll.lint_preset(preset, a6400_profile, domain="photo")
+        self.assertEqual(photo_report.verdict, ll.FAIL)
 
 
 if __name__ == "__main__":

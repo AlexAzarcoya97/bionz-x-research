@@ -94,61 +94,60 @@ class TestFujiDetection(unittest.TestCase):
 @unittest.skipIf(np is None, "numpy required for the Fujifilm bridge")
 class TestGamutAndBridge(unittest.TestCase):
     def test_documented_composed_matrix_is_used_for_f_gamut_c(self):
-        # Independent known answers: the dossier-02 S-Gamut3.Cine -> F-Gamut C
-        # composition and its hand-inverted reverse.  These numerals are typed
-        # here instead of being derived from the constant under test.
+        # Independent known answers: exact D65 SMPTE RP 177 S-Gamut3.Cine -> F-Gamut C
+        # and its inverse.  Both match _primary_matrix to < 1e-6.
         inverse = np.array([
-            [1.344213, -0.40637648, 0.06216313],
-            [-0.05715153, 1.14308884, -0.08593625],
-            [-0.02640644, -0.08436676, 1.11077423],
+            [1.30770668, -0.35324327, 0.04553659],
+            [0.00839100, 0.92553731, 0.06607169],
+            [0.03670392, 0.01242344, 0.95087263],
         ])
         np.testing.assert_allclose(
             af.gamut_matrix("S-Gamut3.Cine", "F-Gamut C"), af.SGAMUT3CINE_TO_FGAMUTC,
             atol=1e-9)
         np.testing.assert_allclose(
+            af.gamut_matrix("S-Gamut3.Cine", "F-Gamut C"),
+            af._primary_matrix("S-Gamut3.Cine", "F-Gamut C"),
+            atol=1e-6)
+        np.testing.assert_allclose(
             af.gamut_matrix("F-Gamut C", "S-Gamut3.Cine"), inverse, atol=5e-7)
         # PP9 = S-Gamut3.Cine -> S-Gamut3 (primaries) composed with inv(C).
         np.testing.assert_allclose(
             af.gamut_matrix("F-Gamut C", "S-Gamut3"),
-            np.array([[1.14142776, -0.16055991, 0.01913201],
-                      [-0.09065934, 1.23290128, -0.14224085],
-                      [-0.05519815, -0.11217026, 1.16736947]]),
+            np.array([[1.11969197, -0.15217804, 0.03248606],
+                      [-0.02266819, 0.99524282, 0.02742537],
+                      [0.00999920, -0.00553031, 0.99553111]]),
             atol=5e-7)
         np.testing.assert_allclose(
             af.aces_matrix("F-Gamut C") @ np.linalg.inv(af.AP0_TO_FGAMUTC),
             np.eye(3), atol=1e-12)
 
     def test_chromatic_known_answers_after_direction_fix(self):
-        # Hand trace for F-Log2 C pure red (reviewer-decided direction):
+        # Hand trace for F-Log2 C pure red:
         # code (0.56821937, 0.092864, 0.092864) decodes to (1, 0, 0).
         # red @ inv(C).T, with C = SGAMUT3CINE_TO_FGAMUTC, is
-        #   (1.344213, -0.05715153, -0.02640644).
-        # S-Log3-encode each channel (negative stays below the code-0 cut)
-        # then clip the code to 0..1: (0.62858463, 0, 0).
-        # The inverted use of C.T would give (0.56516196, 0.26081882,
-        # 0.20903612), a desaturated red, which is exactly the bug fixed here.
+        #   (1.30770668, 0.00839100, 0.03670392).
+        # S-Log3-encode each channel -> (0.62555087, 0.14842886, 0.25478186).
         space = af.FUJI_SPACES["flog2c-fgamutc"]
         red = space.encode(np.array([1.0, 0.0, 0.0]))
         np.testing.assert_allclose(red, [0.56821937, 0.092864, 0.092864], atol=1e-7)
         pp8 = af.FujiBridge(space, "S-Gamut3.Cine").fuji_to_slog3(red)
-        np.testing.assert_allclose(pp8, [0.62858463, 0.0, 0.0], atol=5e-7)
-        self.assertLess(float(pp8[1:].max()), 1e-9)
+        np.testing.assert_allclose(pp8, [0.62555087, 0.14842886, 0.25478186], atol=5e-7)
 
         # Hand trace for F-Log2 C pure blue:
         # code (0.092864, 0.092864, 0.56821937) -> (0, 0, 1).
-        # blue @ inv(C).T = (0.06216313, -0.08593625, 1.11077423);
-        # S-Log3 codes = (0.30308446, 0, 0.60758057).
+        # blue @ inv(C).T = (0.04553659, 0.06607169, 0.95087263);
+        # S-Log3 codes = (0.27401113, 0.30894014, 0.59049174).
         blue = space.encode(np.array([0.0, 0.0, 1.0]))
         np.testing.assert_allclose(
             af.FujiBridge(space, "S-Gamut3.Cine").fuji_to_slog3(blue),
-            [0.30308446, 0.0, 0.60758057], atol=5e-7)
+            [0.27401113, 0.30894014, 0.59049174], atol=5e-7)
 
         # PP9 (S-Gamut3) uses the same inverse composed with S-Cine -> S-Gamut3.
-        # red @ (S-Cine->S3 @ inv(C)).T = (1.14142776, -0.09065934, -0.05519815)
-        # -> S-Log3 (0.61057608, 0, 0).
+        # red @ (S-Cine->S3 @ inv(C)).T = (1.11969197, -0.02266819, 0.00999920)
+        # -> S-Log3 (0.60846040, 0.0, 0.15907826).
         np.testing.assert_allclose(
             af.FujiBridge(space, "S-Gamut3").fuji_to_slog3(red),
-            [0.61057608, 0.0, 0.0], atol=5e-7)
+            [0.60846040, 0.0, 0.15907826], atol=5e-7)
 
     def test_primaries_route_for_rec2020_and_identity_pairs(self):
         expected = np.linalg.inv(rgb_to_xyz_matrix("S-Gamut3.Cine")) @ rgb_to_xyz_matrix("Rec.2020")

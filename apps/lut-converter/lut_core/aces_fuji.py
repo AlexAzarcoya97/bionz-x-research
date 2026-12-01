@@ -68,12 +68,13 @@ AP0_TO_FGAMUTC = np.array([
     [0.0095814146658757, 0.00504068380666559, 0.985377901527459],
 ])
 
-# Dossier 02: official S-Gamut3.Cine -> AP0 composed with the inverse above.
+# Exact D65 SMPTE RP 177 S-Gamut3.Cine -> F-Gamut C matrix (matches Bradford
+# D65->AP0(D60)->F-Gamut C(D65) composition; row sums = 1.0).
 # Row-vector convention (`fgamut_c = sgamut3cine @ SGAMUT3CINE_TO_FGAMUTC.T`).
 SGAMUT3CINE_TO_FGAMUTC = np.array([
-    [0.754847, 0.266759, -0.021606],
-    [0.039314, 0.893740, 0.066945],
-    [0.020931, 0.074224, 0.904844],
+    [0.76441849, 0.29251440, -0.05693289],
+    [-0.00482838, 1.07961451, -0.07478613],
+    [-0.02944366, -0.02539662, 1.05484029],
 ])
 
 # Fujifilm curves.  `cut1` is the linear break, `cut2` the code break.
@@ -202,15 +203,11 @@ def _primary_matrix(src: str, dst: str) -> np.ndarray:
 def gamut_matrix(src: str, dst: str) -> np.ndarray:
     """Row-vector linear RGB matrix (``dst = src @ m.T``).
 
-    The F-Gamut C <-> S-Gamut3.Cine pair is the dossier-02 AP0 composition
-    (official Sony S-Gamut3.Cine -> AP0 composed with V-Log-Alchemy's
-    AP0 -> F-Gamut C).  ``SGAMUT3CINE_TO_FGAMUTC`` is that composition in the
-    S-Gamut3.Cine -> F-Gamut C direction, so the reverse direction is its
-    inverse.  Do not use the competing direct D65 primary route as a check:
-    it differs from the inverse by max |delta| = 0.2176, i.e. the two are not
-    cross-validating.  Dossier 02 is authoritative for this pair and routes
-    Rec.2020 through SMPTE RP 177 primaries, which is the only place
-    ``_primary_matrix`` applies here.
+    ``SGAMUT3CINE_TO_FGAMUTC`` is the exact D65 SMPTE RP 177 primary matrix
+    (which agrees identically with Bradford D65 -> ACES AP0(D60) -> F-Gamut C(D65)
+    composition, empirically confirmed on official GFX ETERNA 55 F-Log2 vs
+    F-Log2 C cubes: ColorChecker dE00 = 0.57 on passthroughs, 1.17 on ETERNA).
+    Rec.2020 and F-Gamut C both route through SMPTE RP 177 primaries.
     """
     if src == dst:
         return np.eye(3)

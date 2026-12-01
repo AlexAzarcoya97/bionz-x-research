@@ -477,7 +477,11 @@ class TestFitAndMetrics(WriteRootCase):
             metrics = v.measure(task)
             self.assertEqual(metrics["status"], "ok")
             self.assertEqual(metrics["grid"], 33)
-            self.assertEqual(metrics["samples"], 33 ** 3)
+            self.assertEqual(metrics["grid_samples"], 33 ** 3)
+            self.assertGreater(metrics["samples"], 0)
+            self.assertLessEqual(metrics["samples"], 33 ** 3)
+            self.assertEqual(metrics["colorchecker"]["patches"], 24)
+            self.assertEqual(metrics["skin_tones"]["patches"], 45)
             for name in ("mean", "p95", "max"):
                 self.assertTrue(np.isfinite(metrics["de76"][name]))
             self.assertLessEqual(metrics["de76"]["mean"], metrics["de76"]["p95"])
@@ -698,8 +702,8 @@ class TestCliAndReports(WriteRootCase):
             self.assertEqual(loaded["schema"], v.SCHEMA)
             self.assertEqual(loaded["interpreter"]["executable"], sys.executable)
             self.assertEqual(set(loaded["git"]), {"branch", "head"})
-            self.assertEqual(loaded["preset_comparison"]["status"],
-                             "not computed in this checkpoint")
+            self.assertEqual(loaded["preset_comparison"]["status"], "unavailable")
+            self.assertIn("PROVIA", loaded["preset_comparison"]["reason"])
             markdown = md_path.read_text(encoding="utf-8")
             self.assertIn("# Official Fujifilm LUT verification", markdown)
             self.assertIn("flog2-rec2020", markdown)
@@ -727,7 +731,10 @@ class TestPresetMapping(WriteRootCase):
             "GFX100II_CLASSIC_CHROME_F-Log2C_to_BT709_65grid": (["classic-chrome"],
                                                                 ["Classic Chrome"]),
             "X-T5_Eterna_Bleach_Bypass_F-Log2_to_BT709_33grid": (
-                ["eterna-bleach-bypass", "eterna"], ["ETERNA", "Eterna Bleach Bypass"]),
+                ["eterna-bleach-bypass"], ["Eterna Bleach Bypass"]),
+            "GFX100II_FLog2_FGamut_to_ETERNA-BB_BT.709_33grid_V.1.00": (
+                ["eterna-bleach-bypass"], ["Eterna Bleach Bypass"]),
+            "FLog2_to_PRO-Neg.Std_33grid_V.1.00": ([], []),
             "no_simulation_in_this_name_33grid_709": ([], []),
         }
         for name, (presets, recipes) in cases.items():
@@ -735,6 +742,26 @@ class TestPresetMapping(WriteRootCase):
                 mapping = v.map_presets(name)
                 self.assertEqual(sorted(mapping["presets"]), sorted(presets))
                 self.assertEqual(sorted(mapping["recipes_3d"]), sorted(recipes))
+
+    def test_preset_comparison_computes_metrics_with_provia_baseline(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp) / "drop"
+            drop.mkdir()
+            _write_cube(drop / "FLog2_to_PROVIA_33grid_V.1.00.cube",
+                        gamma="F-Log2 to PROVIA", gamut="F-Gamut to ITU-R BT.709")
+            _write_cube(drop / "FLog2_to_ETERNA_33grid_V.1.00.cube",
+                        gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            report = _report(v.scan_inputs(drop), drop,
+                             avcam_path=drop / "absent-av-cam.bin")
+            comp = report["preset_comparison"]
+            self.assertEqual(comp["status"], "ok")
+            self.assertEqual(comp["baseline_cube"], "FLog2_to_PROVIA_33grid_V.1.00.cube")
+            recipes = {row["recipe"]: row for row in comp["presets"]}
+            self.assertIn("PROVIA", recipes)
+            self.assertIn("ETERNA", recipes)
+            self.assertTrue(np.isfinite(recipes["ETERNA"]["recipe_colorchecker_de00"]["mean"]))
+            self.assertTrue(np.isfinite(recipes["ETERNA"]["isp_colorchecker_de00"]["mean"]))
+            self.assertEqual(len(recipes["ETERNA"]["top_3_worst_patches"]), 3)
 
     def test_preset_mapping_is_resolved_by_the_bridge(self):
         with self.tmpdir() as tmp:

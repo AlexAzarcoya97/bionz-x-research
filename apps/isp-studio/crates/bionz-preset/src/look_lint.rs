@@ -799,7 +799,7 @@ mod tests {
     }
 
     /// Movie presets go through the same five gates on the Movie EC chain, and that chain is
-    /// measurably different from the Photo one (ETerna: 6.6 deg Photo vs 10.0 deg Movie).
+    /// measurably different from the Photo one (ETERNA: 1.01 deg Photo vs 6.04 deg Movie).
     #[test]
     fn movie_tables_lint_through_the_movie_chain() {
         let path = presets_dir().join("eterna.bzlook");
@@ -813,8 +813,8 @@ mod tests {
         let skin = |results: &[GateResult]| {
             results.iter().find(|r| r.gate == Gate::SkinHue).unwrap().value
         };
-        assert!((skin(&photo) - 6.609).abs() < 0.01, "{}", skin(&photo));
-        assert!((skin(&movie) - 10.003).abs() < 0.01, "{}", skin(&movie));
+        assert!((skin(&photo) - 1.005).abs() < 0.01, "{}", skin(&photo));
+        assert!((skin(&movie) - 6.039).abs() < 0.01, "{}", skin(&movie));
         // Identical thresholds: a gate's (warn, fail) pair carries no mode input.
         for result in &photo {
             assert_eq!(result.gate.thresholds(), result.gate.thresholds());
