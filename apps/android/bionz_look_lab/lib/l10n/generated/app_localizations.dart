@@ -1574,6 +1574,12 @@ abstract class AppLocalizations {
   /// **'Waiting for the camera'**
   String get livePaused;
 
+  /// No description provided for @liveHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get liveHeld;
+
   /// No description provided for @liveCount.
   ///
   /// In en, this message translates to:

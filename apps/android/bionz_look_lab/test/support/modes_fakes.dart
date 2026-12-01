@@ -95,6 +95,7 @@ SyncSnapshot modesSnapshot({
   bool downloading = false,
   String lastError = '',
   List<String> failed = const [],
+  int? movedAtMs,
 }) => SyncSnapshot(
   serviceRunning: true,
   connectionState: connected ? 'Connected' : 'Waiting (4000 ms)',
@@ -108,6 +109,7 @@ SyncSnapshot modesSnapshot({
   measuredRate: 2.7 * mb,
   lastError: lastError,
   cardFailed: failed,
+  movedAtMs: movedAtMs,
   cardSync: CardSyncProgress(
     previewsLeft: downloading ? 0 : 3,
     filesLeft: downloading ? 6 : 0,

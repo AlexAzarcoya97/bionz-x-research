@@ -299,6 +299,7 @@
   "@presetSaved": {"placeholders": {"name": {"type": "String"}}},
   "liveSyncing": "Syncing from the camera",
   "livePaused": "Waiting for the camera",
+  "liveHeld": "Paused",
   "liveCount": "{done} of {total}",
   "@liveCount": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "liveRemaining": "{size} left",

@@ -904,6 +904,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get livePaused => 'En attente de l\'appareil';
 
   @override
+  String get liveHeld => 'En pause';
+
+  @override
   String liveCount(int done, int total) {
     return '$done sur $total';
   }

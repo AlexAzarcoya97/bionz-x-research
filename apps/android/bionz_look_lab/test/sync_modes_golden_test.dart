@@ -1,7 +1,7 @@
 // Golden screenshots of the camera's card in the app, for design review:
 // its previews in the gallery, the hold sheet, "Download all files" with
 // Pause and Cancel, the editor on a preview, and the plain lines (camera
-// off, failed step). Synthetic photos only
+// off, waiting for the camera, failed step). Synthetic photos only
 // (test/assets/sample_photos, TEST ASSET). macOS only, like the others.
 //
 // Regenerate:  flutter test --update-goldens test/sync_modes_golden_test.dart
@@ -133,6 +133,17 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
   'modes_gallery_paused': (
     () => ModesSyncBridge(
       snapshot: modesSnapshot(downloading: true, paused: true),
+    ),
+    _galleryOf,
+  ),
+  // Files asked for, nothing moved for a minute: no "syncing", the line
+  // says the sync waits for the camera.
+  'modes_gallery_waiting': (
+    () => ModesSyncBridge(
+      snapshot: modesSnapshot(
+        downloading: true,
+        movedAtMs: DateTime.now().millisecondsSinceEpoch - 60000,
+      ),
     ),
     _galleryOf,
   ),

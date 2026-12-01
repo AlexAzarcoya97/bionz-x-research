@@ -240,6 +240,62 @@ void main() {
     );
   });
 
+  Finder sessionLine(String text) => find.descendant(
+    of: find.byKey(const ValueKey('sessionLine')),
+    matching: find.text(text),
+  );
+
+  testWidgets('"Syncing" only while something moves, else what it waits for', (
+    tester,
+  ) async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(downloading: true, movedAtMs: now - 1000),
+    );
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    expect(sessionLine('Syncing from the camera'), findsOneWidget);
+
+    // Files wait, nothing moved for a minute: no "syncing".
+    bridge.emit(modesSnapshot(downloading: true, movedAtMs: now - 60000));
+    await tester.pumpAndSettle();
+    expect(sessionLine('Syncing from the camera'), findsNothing);
+    expect(sessionLine('Waiting for the camera'), findsOneWidget);
+
+    // Paused with nothing coming: it says so.
+    bridge.emit(
+      modesSnapshot(downloading: true, paused: true, movedAtMs: now - 60000),
+    );
+    await tester.pumpAndSettle();
+    expect(sessionLine('Paused'), findsOneWidget);
+
+    // Nothing moved yet in this sync.
+    bridge.emit(modesSnapshot(downloading: true, movedAtMs: 0));
+    await tester.pumpAndSettle();
+    expect(sessionLine('Waiting for the camera'), findsOneWidget);
+  });
+
+  testWidgets('the line turns by itself when nothing more comes', (
+    tester,
+  ) async {
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(
+        downloading: true,
+        movedAtMs: DateTime.now().millisecondsSinceEpoch - 9000,
+      ),
+    );
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    expect(sessionLine('Syncing from the camera'), findsOneWidget);
+
+    // No new snapshot: 10 s after the last move, the line turns.
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 1300)),
+    );
+    await tester.pump(const Duration(seconds: 2));
+    expect(sessionLine('Waiting for the camera'), findsOneWidget);
+  });
+
   testWidgets('an older WiFiSync is said in one line', (tester) async {
     await _pump(
       tester,

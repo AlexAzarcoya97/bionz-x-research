@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
@@ -190,6 +192,81 @@ class _Line extends StatelessWidget {
   }
 }
 
+/// The first line of a session, true to what moves: "Syncing from the
+/// camera" only while something moved in the last few seconds (a byte, a
+/// preview, an ack); otherwise what the sync waits for: the camera, or
+/// Pause. It turns by itself when that time runs out, with no new snapshot.
+class _SessionLine extends StatefulWidget {
+  const _SessionLine({required this.snapshot, this.trailing});
+
+  final SyncSnapshot snapshot;
+  final Widget? trailing;
+
+  @override
+  State<_SessionLine> createState() => _SessionLineState();
+}
+
+class _SessionLineState extends State<_SessionLine> {
+  Timer? _turn;
+
+  @override
+  void initState() {
+    super.initState();
+    _schedule();
+  }
+
+  @override
+  void didUpdateWidget(_SessionLine old) {
+    super.didUpdateWidget(old);
+    _schedule();
+  }
+
+  @override
+  void dispose() {
+    _turn?.cancel();
+    super.dispose();
+  }
+
+  /// A rebuild once the last move is [SyncSnapshot.movingWindow] old.
+  void _schedule() {
+    _turn?.cancel();
+    _turn = null;
+    final s = widget.snapshot;
+    final moved = s.movedAtMs;
+    if (moved == null || moved <= 0 || s.activeFile.isNotEmpty) return;
+    final left =
+        SyncSnapshot.movingWindow.inMilliseconds -
+        (DateTime.now().millisecondsSinceEpoch - moved);
+    if (left < 0) return;
+    _turn = Timer(Duration(milliseconds: left + 50), () {
+      if (!mounted) return;
+      setState(() {});
+      _schedule();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.snapshot;
+    final l = context.l10n;
+    final connected = s.connectionState == 'Connected';
+    final syncing = connected && s.movingAt(DateTime.now());
+    return KeyedSubtree(
+      key: const ValueKey('sessionLine'),
+      child: _Line(
+        dot: syncing ? LabColors.live : LabColors.warning,
+        halo: syncing,
+        text: syncing
+            ? l.liveSyncing
+            : connected && s.syncPaused
+            ? l.liveHeld
+            : l.livePaused,
+        trailing: widget.trailing,
+      ),
+    );
+  }
+}
+
 /// The session: done / total, one bar for the whole batch, bytes and time
 /// left, then the file in flight (or the preview pass) underneath.
 class _LiveProgress extends StatelessWidget {
@@ -202,17 +279,14 @@ class _LiveProgress extends StatelessWidget {
     final s = snapshot;
     final live = s.live;
     final l = context.l10n;
-    final connected = s.connectionState == 'Connected';
     final left = LabFormat.bytes(context, live.bytesRemaining);
     final eta = live.eta;
     final code = LabType.code.copyWith(fontSize: 11, color: LabColors.muted);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Line(
-          dot: connected ? LabColors.live : LabColors.warning,
-          halo: connected,
-          text: connected ? l.liveSyncing : l.livePaused,
+        _SessionLine(
+          snapshot: s,
           // With two lanes, each lane line carries its own count.
           trailing: live.twoLanes
               ? null
@@ -273,16 +347,11 @@ class _CardProgress extends StatelessWidget {
     final s = snapshot;
     final c = s.cardSync;
     final l = context.l10n;
-    final connected = s.connectionState == 'Connected';
     final code = LabType.code.copyWith(fontSize: 11, color: LabColors.muted);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Line(
-          dot: connected ? LabColors.live : LabColors.warning,
-          halo: connected,
-          text: connected ? l.liveSyncing : l.livePaused,
-        ),
+        _SessionLine(snapshot: s),
         if (c.previewsLeft > 0) ...[
           const SizedBox(height: 6),
           Text(l.previewsComing(c.previewsLeft), style: code),

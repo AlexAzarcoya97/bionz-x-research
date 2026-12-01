@@ -255,6 +255,7 @@
   "presetSaved": "Préréglage «\u00a0{name}\u00a0» enregistré.",
   "liveSyncing": "Synchronisation depuis l'appareil",
   "livePaused": "En attente de l'appareil",
+  "liveHeld": "En pause",
   "liveCount": "{done} sur {total}",
   "liveRemaining": "{size} restants",
   "liveRemainingEta": "{size} restants · {eta}",

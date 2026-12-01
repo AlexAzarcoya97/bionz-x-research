@@ -894,6 +894,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get livePaused => 'Waiting for the camera';
 
   @override
+  String get liveHeld => 'Paused';
+
+  @override
   String liveCount(int done, int total) {
     return '$done of $total';
   }
