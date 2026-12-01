@@ -1409,6 +1409,13 @@ class WifiSyncForegroundService : Service() {
         override fun log(message: String) = this@WifiSyncForegroundService.log(message)
     }
 
+    /** A Wi-Fi network's own WifiInfo (Android 12 and later), or null. */
+    private fun wifiInfoOf(network: Network): WifiInfo? {
+        val caps = connectivityManager.getNetworkCapabilities(network) ?: return null
+        if (!caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return null
+        return caps.transportInfo as? WifiInfo
+    }
+
     /**
      * Android's view of the link to the camera (WifiLinkReport), or null
      * without a bound camera network. From the network's own WifiInfo
@@ -1416,30 +1423,23 @@ class WifiSyncForegroundService : Service() {
      * it); before Android 12 the phone has one Wi-Fi link, the camera's.
      */
     @Suppress("DEPRECATION")
-    private fun cameraLinkFacts(): WifiLinkFacts? = try {
-        val net = boundCameraNetwork
-        val info = net?.let { connectivityManager.getNetworkCapabilities(it)?.transportInfo as? WifiInfo }
-            ?: if (net != null && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) wifiManager.connectionInfo else null
-        info?.let {
-            val others = connectivityManager.allNetworks.filter { n -> n != net }.mapNotNull { n ->
-                val caps = connectivityManager.getNetworkCapabilities(n)
-                if (caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true) {
-                    (caps.transportInfo as? WifiInfo)?.frequency
-                } else {
-                    null
-                }
-            }
+    private fun cameraLinkFacts(): WifiLinkFacts? {
+        val net = boundCameraNetwork ?: return null
+        return try {
+            val info = wifiInfoOf(net)
+                ?: (if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) wifiManager.connectionInfo else null)
+                ?: return null
             WifiLinkFacts(
-                frequencyMhz = it.frequency,
-                rxMbps = it.rxLinkSpeedMbps,
-                txMbps = it.txLinkSpeedMbps,
-                rssiDbm = it.rssi,
-                standard = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) it.wifiStandard else 0,
-                otherWifiMhz = others
+                frequencyMhz = info.frequency,
+                rxMbps = info.rxLinkSpeedMbps,
+                txMbps = info.txLinkSpeedMbps,
+                rssiDbm = info.rssi,
+                standard = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) info.wifiStandard else 0,
+                otherWifiMhz = connectivityManager.allNetworks.filter { it != net }.mapNotNull { wifiInfoOf(it)?.frequency }
             )
+        } catch (_: Throwable) {
+            null // Only a measurement: never in the way of the sync.
         }
-    } catch (_: Throwable) {
-        null // Only a measurement: never in the way of the sync.
     }
 
     /** One "Wi-Fi link" line per minute at most, and whenever the channels change. */
