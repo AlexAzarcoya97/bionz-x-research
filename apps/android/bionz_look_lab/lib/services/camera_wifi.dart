@@ -37,10 +37,13 @@ enum CameraLinkState {
   /// The camera's network was not in the last scan.
   notFound,
 
-  /// The network was there: the window was cancelled or the password is wrong.
+  /// Android said no, with the camera's network in the last scan (or no
+  /// scan to read). It does not say why: the window was closed, the
+  /// password differs, or the camera went to sleep or out of reach.
   notJoined,
 
-  /// Android showed its window again and it was refused twice.
+  /// Android said no twice in a row within seconds, while asking again
+  /// without its window: most often its window came back and was closed.
   refused,
 
   timeout,

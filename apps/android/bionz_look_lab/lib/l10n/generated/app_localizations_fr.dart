@@ -1074,12 +1074,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String cameraLinkNotJoined(String ssid) {
-    return 'Le téléphone n\'a pas rejoint $ssid : la fenêtre d\'Android a été fermée, ou le mot de passe ne correspond pas à wifisync.cfg. Vérifiez le mot de passe, puis touchez Se connecter.';
+    return 'Le téléphone n\'a pas rejoint $ssid. Android ne dit pas pourquoi. Le plus souvent, la fenêtre d\'Android a été fermée, le mot de passe n\'est pas celui de wifisync.cfg, ou l\'appareil s\'est mis en veille ou est trop loin. Touchez Se connecter pour réessayer.';
   }
 
   @override
   String cameraLinkRefused(String ssid) {
-    return 'Android a redemandé et la demande a été refusée, ou le mot de passe est faux. Touchez Se connecter, puis choisissez $ssid dans la fenêtre d\'Android.';
+    return 'Android a refusé $ssid deux fois de suite, en quelques secondes. Le plus souvent, sa fenêtre est revenue et a été fermée. Touchez Se connecter, puis choisissez $ssid dans la fenêtre d\'Android. Si cela se reproduit, vérifiez le mot de passe dans wifisync.cfg.';
   }
 
   @override
