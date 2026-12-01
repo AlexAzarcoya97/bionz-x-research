@@ -14,6 +14,8 @@ from tools.fw_profiles import catalog as catmod
 from tools.native_camera.mlv2 import ilce7m3_layout as l7m3
 from tools.native_camera.mlv2 import ilce7rm3a_layout as layout
 
+from tests import test_mlv2_target_wiring as wiring
+
 ROOT = Path(__file__).resolve().parents[1]
 MLV2 = ROOT / 'tools/native_camera/mlv2'
 LIB_DIR = Path(os.environ['A7RM3A_LIB_DIR']) if os.environ.get('A7RM3A_LIB_DIR') else None
@@ -126,9 +128,13 @@ class TestIlce7rm3aWiring(unittest.TestCase):
             m = re.search(rf'#define {name}\s+\(REF_LIBOBJ_BASE \+ 0x([0-9a-f]+)u\)', block)
             self.assertIsNotNone(m, name)
             self.assertEqual(int(m.group(1), 16), layout.LIBOBJ_EVENTS[row]['a7rm3a'], name)
-        # No ILCE-6400 CTX v2 migration and no ModsTabLook; MENU key through the direct g_pEvtMgr.
-        self.assertEqual(code.count('!defined(MLV2_TARGET_ILCE7M3) && !defined(MLV2_TARGET_ILCE7RM3A)'), 2)
-        self.assertEqual(code.count('defined(MLV2_TARGET_ILCE7M3) || \\\n    defined(MLV2_TARGET_ILCE7RM3A)'), 2)
+        # No ILCE-6400 CTX v2 migration and no ModsTabLook; MENU key through the direct g_pEvtMgr. Read from
+        # what the preprocessor keeps for this target, whatever form the shared conditions take.
+        kept = {src for src, _, _ in wiring.compiled(code, 'ilce_7rm3a')[0]}
+        self.assertNotIn('#define V2_MAX_MODS  12u', kept)
+        self.assertNotIn('if (c->magic == CTX_MAGIC && c->version == 2u) {', kept)
+        self.assertIn("return 0;   /* a6100/a7c have no v1 ModsTabLook hook; always use the sixth tab's icon */", kept)
+        self.assertIn('uint32_t mgr = *(volatile uint32_t *)(REF_EVMGR_DIRECT + b);', kept)
         header = (MLV2 / 'mlv2.h').read_text(encoding='utf-8')
         no_refresh = re.search(r'#if ([^\n]*)\n#define MLV2_NO_MENU_REFRESH', header)
         self.assertIsNotNone(no_refresh)
