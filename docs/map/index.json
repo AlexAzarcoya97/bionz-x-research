@@ -641,7 +641,8 @@
         "C8506",
         "C8507",
         "C8508",
-        "C8509"
+        "C8509",
+        "C8514"
       ],
       "inactive_claims": [
         "R01",
@@ -27708,6 +27709,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8514": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8514",
+        "file": "8514-libobj-o2f-net.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -35545,6 +35555,9 @@
       "l3-userspace"
     ],
     "8511-libobj-o1b-input-ctrl.md": [
+      "l3-userspace"
+    ],
+    "8514-libobj-o2f-net.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
