@@ -44,13 +44,18 @@ matches the `libobj.py disasm` annotations at `0x00606918`, `0x006069e4`, `0x006
 starts from `mode = *(uint8*)(this+0x21)` and loops over `0x00606830` (30 B: `0x00606810`
 walks the `this+4` link via `0x007aea76`, then `0x005fd978`/`0x005fd95c` return the node at
 `[this+4+0x18]`), keeping the maximum `*(uint8*)(node+0x21)`; a non-zero result vetoes the
-capture (`0x00606912` -> `0x00606948`, return). Otherwise `0x005f0ff4(g,index)` returns
-`*(WidgetBase**)(g + index*0x14 + 0x4b8)` (36 B, `mla r3,r2,r1,r3` with `r2=0x14`);
-control only proceeds when `this` is the current owner (`cmp r6,r0; beq return` on the
-acquire path, `bne return` on the release path). The tail `0x005f1488` (64 B) writes
-`g[index*0x14+0x4b8] = this` when acquiring or `0` when releasing, then sets/clears
-bit `1 << index` in `*(uint32*)(g+0x520)` (`r4=0x14-0x13=1`, `lsls r1,r4,index`,
-`orr`/`bic`). No vtable call, no update when the caller is not the owner.
+capture (`0x00606912` -> `0x00606948`, return). Otherwise `0x005f0ff4(*g,index)` returns
+`*(WidgetBase**)(*g + index*0x14 + 0x4b8)` (36 B, `mla r3,r2,r1,r3` with `r2=0x14`).
+The owner gate is asymmetric: on the *acquire* path `cmp r6,r0; beq 0x00606948`
+(`0x00606920..0x00606922`) skips the store when `this` already equals the current
+owner, so the acquire store at that word runs only when `this` is **not** the owner;
+only the *release* path is owner-gated, `cmp r6,r0; bne 0x00606948`
+(`0x00606936..0x00606938`), so only the current owner may release. Both surviving
+paths converge on `0x00606944 b.w 0x005f1488`. That tail (64 B) writes
+`*(*g + index*0x14 + 0x4b8) = this` when acquiring or `0` when releasing, then
+sets/clears bit `1 << index` in `*(uint32*)(*g+0x520)` (`r4=0x14-0x13=1`,
+`lsls r1,r4,index`, `orr`/`bic`). No vtable call; a release by a non-owner and an
+acquire that finds `this` already the owner both return early.
 
 ### `setAnimate(bool enable)` - `0x006069c8`
 
@@ -58,9 +63,9 @@ bit `1 << index` in `*(uint32*)(g+0x520)` (`r4=0x14-0x13=1`, `lsls r1,r4,index`,
 `ldrb [this+0x20]; ubfx r0,r0,#2,#1`), so bit 2 of the flag byte at `this+0x20` is the
 animate state. If `enable` already equals that bit the function returns at `0x00606a0c`.
 Enable sets bit 2 (`orr #4`, `strb [this+0x20]`) at `0x006069e8..0x006069ec` and tail-calls
-`0x005f14e4` (16 B inside the indexed row starting at `0x005f14e4`): `++*(int*)(g+0x510)`.
-Disable clears bit 2 (`bic #4`) at `0x006069fa..0x006069fe` and tail-calls `0x005f14f4`
-(16 B): `--*(int*)(g+0x510)`. Both tails load `r0=[g]` first; no other field changes.
+`0x005f14e4` (16 B inside the indexed row starting at `0x005f14e4`):
+`++*(int*)(*g+0x510)`. Disable clears bit 2 (`bic #4`) at `0x006069fa..0x006069fe` and
+tail-calls `0x005f14f4` (16 B): `--*(int*)(*g+0x510)`. Both tails load `r0=[g]` first; no other field changes.
 (The index row `0x005f14e4..0x005f153c` also contains the `+0x514` increment at
 `0x005f1504`, the decrement at `0x005f1514` and an unrelated `0x007aef60` thunk; those
 are separate bodies.)
@@ -90,7 +95,7 @@ the disassembly above is the evidence.
 The 12-byte export is a pure tail thunk (`push {r7,lr}; add r7,sp,#0; pop.w {r7,lr};
 b.w 0x00606b70`). `0x00606af8` returns `1 - (flag&8)` clamped to 0, i.e. 1 only while
 bit 3 (`0x8`) of `*(uint8*)(this+0x20)` is clear. On that first call `0x00606b80..0x00606b88`
-sets bit 3, `0x00606b8e` loads `g`, and the tail `0x005f1514` decrements `*(int*)(g+0x514)`
+sets bit 3, `0x00606b8e` loads `g`, and the tail `0x005f1514` decrements `*(int*)(*g+0x514)`
 (`ldr [r0,#0x514]; subs r3,#1; str [r0,#0x514]`).
 Later calls return at `0x00606b9a` with no change.
 
@@ -109,12 +114,15 @@ relocation to this export. The twelve named in the slice brief are
 `refs` additionally finds `0x0133bb54`, `0x0133bd04`, `0x0133c004`, `0x0133c0fc`,
 `0x0133c4c4`, `0x0133c5d4`, `0x0133c72c`, `0x0133c84c`, `0x0133c98c`, `0x0133cce4`,
 `0x0133ce4c`, `0x0133d00c`, `0x0133d194`. The file words are zero; only `.rel.dyn`
-identifies the symbol. Every one of these words sits in the same run of six consecutive
-slots: `onReset(bool)`, `onTimer(ID const&, unsigned long)`, `onAnimate()`,
-`onDrawNotice()`, `Widget::onDump(libra::Dictionary&)`. For the table based at
-`0x0133a4b8` (header words `0x0133a4b8`=RELATIVE `0x003c5d59`, `0x0133a4bc`=RELATIVE
-`0x003c5d8d`, address point `0x0133a4c0`, typeinfo `0x0133a5c0`), the word `0x0133a53c`
-is virtual slot `+0x7c` (index 31), between `onAnimate` at `+0x78` and `onDump` at `+0x80`.
+identifies the symbol. Every one of these words sits in the same run of consecutive
+slots: `onReset(bool)` at `+0x78` (word `0x0133a530`), `onTimer(ID const&, unsigned long)`
+at `+0x7c` (`0x0133a534`), `onAnimate()` at `+0x80` (`0x0133a538`), `onDrawNotice()` at
+`+0x84` (`0x0133a53c`) and `Widget::onDump(libra::Dictionary&)` at `+0x88` (`0x0133a540`).
+The table's address point is `0x0133a4b8`, with typeinfo word `0x0133a4b4`=`0x0133a5c0`
+and offset-to-top `0` at `0x0133a4b0`, so the word `0x0133a53c` is virtual slot `+0x84`
+(index 33), between `onAnimate` at `+0x80` and `onDump` at `+0x88`. The two words
+`0x0133a4b8`/`0x0133a4bc`, previously read as table header, are slots at byte offsets
+`+0x0`/`+0x4` (code `0x003c5d58`/`0x003c5d8c`; file values `0x003c5d59`/`0x003c5d8d`).
 That placement, not the name alone, identifies the virtual method.
 
 ## 4. Map changes and limitations
@@ -127,7 +135,7 @@ move `LOCATED -> DECOMPILED` with `evidence: ["E8542"]`; `vaddr`, `size`, names 
 
 Open: the semantic meaning of the `index` argument of `setMouseCapture` and of the
 `this+0x21` mode byte; the concrete implementations and callers of the 0x005f* helpers;
-the meaning of the `g+0x510`/`g+0x514` counters and of `g+0x520` bits outside the two
-fields written here; the full contract of `addTimer`/`removeTimer`'s 288/160-byte helpers;
+the meaning of the `*(int*)(*g+0x510)`/`*(int*)(*g+0x514)` counters and of the
+`*(uint32*)(*g+0x520)` bits outside the fields written here; the full contract of `addTimer`/`removeTimer`'s 288/160-byte helpers;
 which derived classes override the 25 vtable slots. No byte was executed, so none of the
 five rises above `DECOMPILED`.
