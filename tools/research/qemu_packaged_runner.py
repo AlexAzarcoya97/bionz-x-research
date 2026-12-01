@@ -60,6 +60,7 @@ from tools.research.qemu_media import (
     SD_DRIVE,
     SD_NODE,
     create_sdhc_fat32_image,
+    sd_image_file,
     verify_photo,
 )
 from tools.research.qemu_wbi_media_flows import (
@@ -112,16 +113,83 @@ def sha256_file(path: Path) -> str | None:
 
 
 def fingerprint_tree(root: Path) -> dict[str, dict[str, Any]]:
-    """Small immutable fingerprint of a directory's direct files (no recursion)."""
+    """Recursive SHA-256 fingerprint of every regular file under ``root``.
+
+    The earlier version recorded only the direct children's ``mtime_ns``/``size``
+    yet the receipt reported a depth-2 whole-directory "unchanged" claim, which
+    the packaged tree does not support (the files that matter, ``emmc.img`` and
+    ``av-cam.bin``, sit at the top level but a nested write would have escaped
+    the check).  Content digests are the only fingerprint that supports the
+    claim.  Measured cost on the packaged tree (9 files, 2,173,560,643 B):
+    1.1-1.3 s per call on the 2026-11-30 host.
+    """
     out: dict[str, dict[str, Any]] = {}
     if not root.is_dir():
         return out
-    for path in sorted(root.iterdir()):
-        if not path.is_file():
+    for path in sorted(root.rglob("*")):
+        if not path.is_file() or path.is_symlink():
             continue
         stat = path.stat()
-        out[path.name] = {"size": stat.st_size, "mtime_ns": stat.st_mtime_ns}
+        out[path.relative_to(root).as_posix()] = {
+            "size": stat.st_size,
+            "sha256": sha256_file(path),
+        }
     return out
+
+
+def fingerprint_summary(tree: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Whole-tree digest plus the honest scope metadata recorded in the receipt."""
+    tree_hash = hashlib.sha256()
+    for name in sorted(tree):
+        tree_hash.update(name.encode("utf-8") + b"\0")
+        tree_hash.update(str(tree[name].get("sha256") or "").encode("utf-8") + b"\0")
+    return {
+        "algorithm": "sha256",
+        "depth": "recursive",
+        "files": len(tree),
+        "bytes": sum(int(entry.get("size") or 0) for entry in tree.values()),
+        "sha256": tree_hash.hexdigest(),
+    }
+
+
+def refuse_inside_data_dir(path: Path, data_dir: Path, label: str) -> Path:
+    """Resolve a writable path and refuse one inside the packaged data dir.
+
+    Every destination this runner or QEMU can write goes through here: the
+    receipt directory, the ``savevm`` copy, the ``loadvm`` overlay and the SD
+    image (the guest writes it in capture mode).
+    """
+    resolved = Path(path).resolve()
+    if resolved == data_dir or data_dir in resolved.parents:
+        raise SystemExit(f"refusing to write {label} inside the packaged data dir: {resolved}")
+    return resolved
+
+
+def resolve_output_paths(args: argparse.Namespace, data_dir: Path) -> dict[str, Path | None]:
+    """Resolve every writable destination and refuse any inside ``data_dir``.
+
+    The SD image is validated as a regular file first (``sd_image_file``), so a
+    device node is rejected before anything can digest or open it.
+    """
+    paths: dict[str, Path | None] = {
+        "out": refuse_inside_data_dir(args.out_dir, data_dir, "--out-dir"),
+        "snapshot_out": None,
+        "overlay": None,
+        "sd": None,
+    }
+    if args.snapshot_out is not None:
+        paths["snapshot_out"] = refuse_inside_data_dir(
+            args.snapshot_out, data_dir, "--snapshot-out")
+    if args.snapshot_overlay is not None:
+        paths["overlay"] = refuse_inside_data_dir(
+            args.snapshot_overlay, data_dir, "--snapshot-overlay")
+    if args.sd_image is not None:
+        try:
+            sd = sd_image_file(args.sd_image)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
+        paths["sd"] = refuse_inside_data_dir(sd, data_dir, "--sd-image")
+    return paths
 
 
 def resolve_packaged_data_dir(data_dir: Path | None) -> Path:
@@ -193,12 +261,17 @@ class PackagedSession:
                  timeout_s: float = 600.0):
         self.out = out.resolve()
         self.data_dir = data_dir.resolve()
-        self.sd = sd_image
+        if sd_image is not None:
+            refuse_inside_data_dir(sd_image, self.data_dir, "--sd-image")
+        self.sd = sd_image_file(sd_image) if sd_image is not None else None
         self.loader = loader
         self.mod = mod
         self.norandmaps = norandmaps
         self.nfc_rfdet_idle = nfc_rfdet_idle
         self.attach_sd = attach_sd
+        if snapshot_overlay is not None:
+            refuse_inside_data_dir(snapshot_overlay, self.data_dir, "--snapshot-overlay")
+            snapshot_overlay = Path(snapshot_overlay).resolve()
         self.snapshot_overlay = snapshot_overlay
         self.loadvm = loadvm
         self.timeout_s = timeout_s
@@ -394,6 +467,7 @@ class PackagedSession:
         return find_sequencer_in_ram(dump.read_bytes(), self.table_va)
 
     def save_snapshot(self, tag: str, dest: Path) -> dict[str, Any]:
+        dest = refuse_inside_data_dir(dest, self.data_dir, "--snapshot-out")
         result = self.qmp.command("human-monitor-command", **{"command-line": f"savevm {tag}"})
         if isinstance(result, str) and "error" in result.lower():
             raise RuntimeError(f"savevm {tag} failed: {result.strip()}")
@@ -638,11 +712,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    out = args.out_dir.resolve()
     data_dir = resolve_packaged_data_dir(args.data_dir)
-    if out == data_dir or data_dir in out.parents:
-        raise SystemExit(f"refusing to write the receipt inside the packaged data dir: {out}")
-    if args.loadvm and not args.snapshot_overlay:
+    paths = resolve_output_paths(args, data_dir)
+    out = paths["out"]
+    snapshot_out = paths["snapshot_out"]
+    snapshot_overlay = paths["overlay"]
+    sd_image = paths["sd"]
+    if args.loadvm and snapshot_overlay is None:
         raise SystemExit("--loadvm needs --snapshot-overlay")
     loader = None
     if not args.no_loader and (args.mod is not None or args.mode == "capture"):
@@ -672,7 +748,7 @@ def main(argv: list[str] | None = None) -> int:
     analysis: dict[str, Any] = {
         "schema": SCHEMA, "started_at": started, "mode": args.mode,
         "variant": args.variant, "packaged": args.data_dir is None,
-        "data_dir": str(data_dir), "data_dir_depth": 2,
+        "data_dir": str(data_dir), "data_dir_fingerprint": fingerprint_summary(data_before),
         "lut": {"path": str(args.lut.resolve()), "sha256": sha256_file(args.lut)} if args.lut else None,
         "qemu": {"binary": str(qemu_bin), "sha256": sha256_file(qemu_bin)},
         "machine": "sony-a6400",
@@ -688,16 +764,15 @@ def main(argv: list[str] | None = None) -> int:
     }
     if args.loadvm:
         analysis["snapshot"] = {"loadvm": args.loadvm,
-                                "overlay": str(args.snapshot_overlay.resolve()),
-                                "overlay_sha256": sha256_file(args.snapshot_overlay)}
+                                "overlay": str(snapshot_overlay),
+                                "overlay_sha256": sha256_file(snapshot_overlay)}
     rc = 0
     try:
-        with PackagedSession(out, data_dir, sd_image=args.sd_image.resolve() if args.sd_image else None,
+        with PackagedSession(out, data_dir, sd_image=sd_image,
                              loader=loader, mod=mod, norandmaps=args.norandmaps,
                              nfc_rfdet_idle=args.nfc_rfdet_idle,
-                             attach_sd=(args.mode == "capture" or args.sd_image is not None),
-                             snapshot_overlay=args.snapshot_overlay.resolve()
-                             if args.snapshot_overlay else None,
+                             attach_sd=(args.mode == "capture" or sd_image is not None),
+                             snapshot_overlay=snapshot_overlay,
                              loadvm=args.loadvm, timeout_s=args.timeout) as session:
             analysis["run_dir"] = str(out / "qemu-run")
             analysis["serial"] = str(out / "serial.log")
@@ -710,7 +785,7 @@ def main(argv: list[str] | None = None) -> int:
             analysis["guest_uptime"] = session.sh("cat /proc/uptime", 20).strip()
             analysis["sequencer"] = session.read_sequencer()
             if args.savevm:
-                dest = args.snapshot_out or (out / f"snapshot-{args.savevm}.qcow2")
+                dest = snapshot_out or (out / f"snapshot-{args.savevm}.qcow2")
                 analysis["snapshot"] = session.save_snapshot(args.savevm, dest)
             if mod is not None:
                 analysis["loader"] = session.load_mod(out)
@@ -724,6 +799,7 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         data_after = fingerprint_tree(data_dir)
         analysis["data_dir_unchanged"] = data_before == data_after
+        analysis["data_dir_fingerprint_after"] = fingerprint_summary(data_after)
         if data_before != data_after:
             analysis["data_dir_diff"] = {
                 name: {"before": data_before.get(name), "after": data_after.get(name)}

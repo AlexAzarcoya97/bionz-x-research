@@ -221,27 +221,24 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9282",
-        path="docs/evidence/9282-m2-look-lint-five-gates-waivers-and-bridge-glue.md",
+        evidence_id="E9284",
+        path="docs/evidence/9284-qm1-packaged-runner-and-qm3-pp8-pp9.md",
         date="2026-11-30",
-        title="M2 close-out: five RecipeChart v2 look gates, shared cross-host fixture and the lut_bridge conversion glue",
+        title="QM-1 headless packaged runner and QM-3 PP8/PP9 bridged-LUT capture flow",
         demonstrated=(
-            "The five Redlamp gates carry identical (warn, fail) constants in Swift, Rust and Python; "
-            "preset-eval --lint-only lints the 52 real-stock Photo/Movie tables of the 13 shipped presets "
-            "(50 pass, 2 warn, 0 fail) and exits 1 on an unwaived failure. A 22-case synthetic fixture "
-            "(mods/film_sims/fixtures/look_lint_gates.json) is read by both hosts, and lut_bridge.convert_fuji_look "
-            "gates the M1 aces_fuji conversion: an unwaived fail raises LookLintError, a warn is disclosed. "
-            "export_golden and studio_core gate every production recipe fit through the same wrapper. "
-            "Cargo is 131/131, the Python look-lint suite 36/36 and the M1 bridge suite 18/18."
+            "The headless packaged runner boots the ILCE-6400 2.00 inputs observer-free, refuses every writable "
+            "destination inside the packaged data directory (receipt, savevm copy, loadvm overlay and the SD image), "
+            "validates a supplied SD image as a regular file before hashing, and fingerprints the data tree with a "
+            "recursive SHA-256 before/after. The uptime-triggered PP8/PP9 capture matrix is 7 runs = 2 pass / 3 clean "
+            "no-dispatch / 2 UTIMER (2/7 successful dispatches); both passes wrote the mod's 584,455-byte core "
+            "(6000x4000, decoded from the exported card) against a 620,589-byte stock core."
         ),
         boundary=(
-            "Host-only: no camera, USB, /dev/mem, QEMU or physical SD card. The fixture guards synthetic gate "
-            "measurements, not the two renderers on real presets (they intentionally differ); the direct "
-            "fit_cube_to_isp default stays opt-in, while export_golden, studio_core and convert_fuji_look are "
-            "fail-closed. Reviewer LOW-2..LOW-5 folds (Sepia pin, waiver round-trip, waiver "
-            "count, README qualification) remain open, and the 13-vs-12 shipped-preset test failure is pre-existing."
+            "QEMU-only, no camera/USB/physical SD. The PP8/PP9 cubes are host artifacts the FilmPost mod does not "
+            "consume, so no in-guest picture-profile switch is claimed. The UTIMER2/3 faults cannot be attributed "
+            "because environment, mod and shutter band were held constant; QM-2 was not attempted."
         ),
-        tier="HOST-ONLY (Rust integer chain + Python continuous model, no QEMU/camera)",
+        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin, observer-free)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
