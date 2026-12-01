@@ -1,52 +1,58 @@
 {
   "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
   "image_bytes": 16674456,
-  "overall_pct": 7.312427278977899,
+  "overall_pct": 24.71033284894211,
   "metrics": {
     "contracts": {
       "weight": 0.2,
       "denominator": 21,
-      "maturity_pct": 3.5714285714285716,
+      "maturity_pct": 35.0,
       "states": {
-        "UNMAPPED": 18,
+        "SPEC_READY": 6,
+        "DECOMPILED": 1,
+        "UNMAPPED": 11,
         "LOCATED": 3
       }
     },
     "pages": {
       "weight": 0.1,
       "denominator": 29,
-      "maturity_pct": 4.137931034482759,
+      "maturity_pct": 38.62068965517241,
       "states": {
-        "UNMAPPED": 27,
+        "SPEC_READY": 10,
+        "UNMAPPED": 17,
         "DECOMPILED": 2
       }
     },
     "registers": {
       "weight": 0.3,
       "denominator": 545,
-      "maturity_pct": 10.36697247706422,
+      "maturity_pct": 20.825688073394502,
       "states": {
-        "UNMAPPED": 319,
-        "LOCATED": 226
+        "SPEC_READY": 45,
+        "DECOMPILED": 20,
+        "LOCATED": 226,
+        "UNMAPPED": 254
       }
     },
     "functions": {
       "weight": 0.25,
       "denominator": 66,
-      "maturity_pct": 12.045454545454545,
+      "maturity_pct": 29.924242424242426,
       "states": {
-        "UNMAPPED": 40,
-        "LOCATED": 23,
-        "DECOMPILED": 2,
-        "SPEC_READY": 1
+        "DECOMPILED": 5,
+        "SPEC_READY": 11,
+        "UNMAPPED": 27,
+        "LOCATED": 23
       }
     },
     "strings": {
       "weight": 0.15,
       "denominator": 477,
-      "maturity_pct": 0.4192872117400419,
+      "maturity_pct": 0.7966457023060797,
       "states": {
-        "UNMAPPED": 469,
+        "UNMAPPED": 466,
+        "DECOMPILED": 3,
         "LOCATED": 8
       }
     }
@@ -62,7 +68,7 @@
       "registers": 44,
       "functions": 6,
       "strings": 157,
-      "maturity_pct": 0.23255813953488372
+      "maturity_pct": 22.09302325581397
     },
     {
       "id": "O1B",
@@ -74,7 +80,7 @@
       "registers": 168,
       "functions": 5,
       "strings": 39,
-      "maturity_pct": 16.477272727272727
+      "maturity_pct": 28.75
     },
     {
       "id": "O1C",
@@ -122,7 +128,7 @@
       "registers": 0,
       "functions": 5,
       "strings": 97,
-      "maturity_pct": 0.0
+      "maturity_pct": 12.0
     },
     {
       "id": "O2D",

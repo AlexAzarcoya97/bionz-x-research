@@ -653,10 +653,19 @@
         "C8514",
         "C8516",
         "C8518",
+        "C8527",
         "C8528",
         "C8529",
-        "C8527",
-        "C8530"
+        "C8537",
+        "C8530",
+        "C8532",
+        "C8533",
+        "C8534",
+        "C8536",
+        "C8535",
+        "C8538",
+        "C8540",
+        "C8542"
       ],
       "inactive_claims": [
         "R01",
@@ -1546,7 +1555,12 @@
         "C495",
         "C8100",
         "C8101",
-        "C8102"
+        "C8102",
+        "C8103",
+        "C8104",
+        "C8105",
+        "C8106",
+        "C8107"
       ],
       "inactive_claims": []
     },
@@ -14487,6 +14501,20 @@
         "status": "inference"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8105",
+        "file": "0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8107",
+        "file": "0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C28",
@@ -25202,6 +25230,20 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8103",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8104",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4003",
@@ -25285,6 +25327,34 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8103",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8105",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8106",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8107",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4006",
@@ -25307,6 +25377,13 @@
       }
     ],
     "E4007": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8106",
+        "file": "4007-avcam-s2b-complete-mmio-closure-and-genlock-tags.md",
+        "status": "verified-offline"
+      },
       {
         "area": "qemu-a6400",
         "kind": "claim",
@@ -27775,6 +27852,72 @@
         "status": "verified-offline"
       }
     ],
+    "E8103": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8103",
+        "file": "8103-dfeout-o2c-aif-constructors-and-dispatchers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8104",
+        "file": "8103-dfeout-o2c-aif-constructors-and-dispatchers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8104": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8104",
+        "file": "8104-dfeout-o2c-rdcw0-contracts.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8107",
+        "file": "8104-dfeout-o2c-rdcw0-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8105": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8105",
+        "file": "8105-dfeout-o1a-dfetop-isr-and-status.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8106",
+        "file": "8105-dfeout-o1a-dfetop-isr-and-status.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8106": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8106",
+        "file": "8106-dfeout-o1a-mailbox-protocol.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8107": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8107",
+        "file": "8107-dfeout-o1b-syncseq.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -27997,6 +28140,87 @@
         "kind": "claim",
         "id": "C8530",
         "file": "8530-libobj-o2b-blog-objmovierec.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8532": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8532",
+        "file": "8532-libobj-o1b-appwidget.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8533": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8533",
+        "file": "8533-libobj-o1b-layoutwidget.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8534": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8534",
+        "file": "8534-libobj-o1b-widgetlayouter-open.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8535": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8535",
+        "file": "8535-libobj-o1b-widgetlayouter-move.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8536": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8536",
+        "file": "8536-libobj-o1b-widgetlayouter-register.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8537": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8537",
+        "file": "8537-libobj-o1b-viewbase-abi.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8538": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8538",
+        "file": "8538-libobj-o1b-wgtsys-widget.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8540": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8540",
+        "file": "8540-libobj-wgtsys-layer-mouse.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8542": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8542",
+        "file": "8542-libobj-o1b-widgetbase.md",
         "status": "verified-offline"
       }
     ],
@@ -35543,6 +35767,48 @@
     "4036-avcam-s1b-vdf-abt-nl-band.md": [
       "qemu-a6400"
     ],
+    "4037-avcam-s1b-jpg-nl-a.md": [
+      "qemu-a6400"
+    ],
+    "4038-avcam-s1b-jpg-nl-b.md": [
+      "qemu-a6400"
+    ],
+    "4039-avcam-s2a-statecache-nl-band-a.md": [
+      "qemu-a6400"
+    ],
+    "4040-avcam-s2a-statecache-nl-band-b.md": [
+      "qemu-a6400"
+    ],
+    "4041-avcam-s2a-statecache-nl-band-c.md": [
+      "qemu-a6400"
+    ],
+    "4042-avcam-s2a-statecache-nl-band-d.md": [
+      "qemu-a6400"
+    ],
+    "4043-avcam-s2d-imlencstat-nl-band.md": [
+      "qemu-a6400"
+    ],
+    "4044-avcam-s2d-imldecstat-nl-band.md": [
+      "qemu-a6400"
+    ],
+    "4045-avcam-s2a-cdiag-comp-core-band.md": [
+      "qemu-a6400"
+    ],
+    "4046-avcam-s2a-cdiag-comp-seq-band.md": [
+      "qemu-a6400"
+    ],
+    "4047-avcam-s2a-cdiag-comp-mem-io-band.md": [
+      "qemu-a6400"
+    ],
+    "4048-avcam-s2d-cmnhandler-nl-band-a.md": [
+      "qemu-a6400"
+    ],
+    "4049-avcam-s2d-cmnhandler-nl-band-b.md": [
+      "qemu-a6400"
+    ],
+    "4050-avcam-s2d-cmnhandler-nl-band-c.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -35855,6 +36121,21 @@
     "8102-dfeout-o2b-trssgc-object-base-census.md": [
       "imaging-pipeline"
     ],
+    "8103-dfeout-o2c-aif-constructors-and-dispatchers.md": [
+      "imaging-pipeline"
+    ],
+    "8104-dfeout-o2c-rdcw0-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "8105-dfeout-o1a-dfetop-isr-and-status.md": [
+      "imaging-pipeline"
+    ],
+    "8106-dfeout-o1a-mailbox-protocol.md": [
+      "imaging-pipeline"
+    ],
+    "8107-dfeout-o1b-syncseq.md": [
+      "imaging-pipeline"
+    ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
       "l3-userspace"
     ],
@@ -35928,6 +36209,33 @@
       "l3-userspace"
     ],
     "8530-libobj-o2b-blog-objmovierec.md": [
+      "l3-userspace"
+    ],
+    "8532-libobj-o1b-appwidget.md": [
+      "l3-userspace"
+    ],
+    "8533-libobj-o1b-layoutwidget.md": [
+      "l3-userspace"
+    ],
+    "8534-libobj-o1b-widgetlayouter-open.md": [
+      "l3-userspace"
+    ],
+    "8535-libobj-o1b-widgetlayouter-move.md": [
+      "l3-userspace"
+    ],
+    "8536-libobj-o1b-widgetlayouter-register.md": [
+      "l3-userspace"
+    ],
+    "8537-libobj-o1b-viewbase-abi.md": [
+      "l3-userspace"
+    ],
+    "8538-libobj-o1b-wgtsys-widget.md": [
+      "l3-userspace"
+    ],
+    "8540-libobj-wgtsys-layer-mouse.md": [
+      "l3-userspace"
+    ],
+    "8542-libobj-o1b-widgetbase.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

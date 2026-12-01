@@ -10,20 +10,26 @@
     {
       "id": "rdcw0-arm-sequence",
       "description": "RdcW0 base, stride, size, trigger and start bits in stock order for both writers",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104"
+      ]
     },
     {
       "id": "rdcw0-wp-advance-condition",
       "description": "Static preconditions for the RdcW0 write pointer to leave the buffer base (busy-but-idle diagnosis)",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104"
+      ]
     },
     {
       "id": "rdcw0-writer-select",
       "description": "What selects the standalone (0xFC0E1100) versus DFE AIF (0xFC0A9200) RdcW0 writer",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8104"
+      ]
     }
   ],
   "pages": [
@@ -33,8 +39,11 @@
       "prior_evidence": [
         "E4006"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     },
     {
       "page": "0xfc098000",
@@ -42,8 +51,11 @@
       "prior_evidence": [
         "E4006"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     },
     {
       "page": "0xfc0a9000",
@@ -52,8 +64,11 @@
         "E0757:dfe",
         "E4003"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4003",
+        "E8103"
+      ]
     },
     {
       "page": "0xfc0ac000",
@@ -61,8 +76,11 @@
       "prior_evidence": [
         "E4003"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4003",
+        "E8103"
+      ]
     },
     {
       "page": "0xfc0e1000",
@@ -94,8 +112,11 @@
       "bases": 4,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4003",
+        "E8103"
+      ]
     },
     {
       "va": "0x63780bd8",
@@ -112,8 +133,11 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     },
     {
       "va": "0x63780cd4",
@@ -131,8 +155,11 @@
       "bases": 2,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     },
     {
       "va": "0x63780d54",
@@ -149,8 +176,11 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     },
     {
       "va": "0x63780dc8",
@@ -167,8 +197,11 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     }
   ],
   "strings": [
@@ -512,8 +545,10 @@
       "referencing_functions": [
         "0x63786568"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8104"
+      ]
     },
     {
       "va": "0x63ef42b0",
@@ -521,8 +556,10 @@
       "referencing_functions": [
         "0x63786588"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8104"
+      ]
     },
     {
       "va": "0x63ef4c82",
