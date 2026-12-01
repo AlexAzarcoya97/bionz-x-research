@@ -1,0 +1,524 @@
+"""FUJI-CP-1 tests: offline harness for user-downloaded official Fujifilm LUTs.
+
+Everything here is synthetic: no network, no camera, no ``av-cam.bin`` and no
+proprietary input.  The tests cover the selection rules with their recorded
+reasons, fail-closed space classification, the ``unavailable`` fit stage when
+the stock tables are absent, extraction path-traversal rejection, and the
+metrics/preset-mapping code paths that do not need the real stock tables.
+"""
+from __future__ import annotations
+
+import contextlib
+import dataclasses
+import io
+import json
+import struct
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover - exercised by stdlib-only interpreters
+    np = None
+
+ROOT = Path(__file__).resolve().parents[1]
+CONVERTER = ROOT / "apps/lut-converter"
+if np is not None and str(CONVERTER) not in sys.path:
+    sys.path.insert(0, str(CONVERTER))
+
+if np is not None:
+    from lut_core.aces_fuji import FujiSpaceError, bridge_cube, detect_fuji_space
+    from lut_core.cube import parse_cube
+    from lut_core.decompose import decompose
+    from lut_profiles.a6400 import a6400_profile
+    from mods.film_sims import verify_official_luts as v
+    from mods.film_sims.studio_core import get_target
+else:  # pragma: no cover
+    v = None
+
+
+def _cube_text(gamma: str | None = None, gamut: str | None = None, size: int = 3,
+               title: str | None = None, headers: bool = True) -> str:
+    """A synthetic non-identity cube in official-style header form."""
+    ax = np.linspace(0.0, 1.0, size)
+    grid = np.stack(np.meshgrid(ax, ax, ax, indexing="ij"), -1).reshape(-1, 3)
+    table = np.clip(grid * np.array([1.05, 0.97, 0.92]) + 0.01, 0.0, 1.0)
+    lines = []
+    if headers:
+        lines.append("#FUJIFILM Corporation")
+        lines.append(f"#Gamma:{gamma}")
+        lines.append(f"#Gamut:{gamut}")
+    if title:
+        lines.append(f'TITLE "{title}"')
+    lines.append(f"LUT_3D_SIZE {size}")
+    lines.extend("%.6f %.6f %.6f" % tuple(row) for row in table)
+    return "\n".join(lines) + "\n"
+
+
+def _write_cube(path: Path, **kwargs) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(_cube_text(**kwargs), encoding="utf-8")
+    return path
+
+
+def _fake_avcam(path: Path, *, profile: str = "a6400-8257", reverse_ec: bool = False,
+                ramp: bool = True) -> Path:
+    """A stand-in image whose EC/FC tables sit at one profile's own offsets.
+
+    The buffer is not Sony stock data; it only exercises the identity and
+    offset-sanity plumbing, so nothing derived from it is reported as a
+    measurement.  ``reverse_ec`` breaks monotonicity on purpose (a wrong-offset
+    read looks like that); ``ramp=False`` gives a flat, span-less curve.
+    """
+    entry = next(item for item in v.OFFSET_PROFILES if item.key == profile)
+    # Cover every profile's offsets so ``load_stock_tables`` can also read its
+    # own (discarded) addresses without running past the fixture.
+    extent = max(item.ec_pa for item in v.OFFSET_PROFILES)
+    extent = max(extent, max(item.fc_pa for item in v.OFFSET_PROFILES))
+    extent = extent - v.IMAGE_BASE_PA + 4096
+    buffer = bytearray(extent)
+    values = np.linspace(0.0, 1023.0, 96)
+    if reverse_ec:
+        values = values[::-1].copy()
+    if not ramp:
+        values = np.full(96, 512.0)
+    struct.pack_into("<96I", buffer, entry.ec_pa - v.IMAGE_BASE_PA,
+                     *[int(round(value)) << 6 for value in values])
+    struct.pack_into("<96H", buffer, entry.fc_pa - v.IMAGE_BASE_PA,
+                     *[int(round(value)) for value in values])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(bytes(buffer))
+    return path
+
+
+def _sha256(path: Path) -> str:
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _register_identity(case: unittest.TestCase, image: Path) -> str:
+    """Bind a synthetic image's digest to the real 8.2.5.7 offset profile.
+
+    Production accepts only pinned digests, so a fixture image can never be
+    trusted by accident; the test explicitly registers its own digest on a copy
+    of the real profile and removes it again afterwards.
+    """
+    digest = _sha256(image)
+    real = v.PROFILE_BY_SHA[v.PACKAGED_AVCAM_SHA256]
+    v.PROFILE_BY_SHA[digest] = dataclasses.replace(real, image_sha256=digest)
+    case.addCleanup(v.PROFILE_BY_SHA.pop, digest, None)
+    return digest
+
+
+def _report(sources, drop: Path, **kwargs):
+    return v.build_report(sources, drop=drop, **kwargs)
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestSelectionRules(unittest.TestCase):
+    def test_keeps_33grid_and_65grid_bt709(self):
+        for name in ("ETERNA_F-Log2_to_BT709_33grid.cube",
+                     "GFX100II/ETERNA_F-Log2C_to_Rec.709_65grid.cube"):
+            with self.subTest(name=name):
+                decision = v.select_member(name)
+                self.assertTrue(decision.keep)
+                self.assertIn(decision.reason, ("33grid-bt709", "65grid-bt709"))
+
+    def test_skips_with_explicit_reasons(self):
+        cases = {
+            "ETERNA_F-Log2_to_BT709_17grid.cube": "17grid",
+            "ETERNA_F-Log2_to_HLG_33grid.cube": "hlg",
+            "ETERNA_F-Log2_to_WDR_33grid.cube": "wdr",
+            "ETERNA_F-Log2_to_BT709.cube": "no-grid-marker",
+            "ETERNA_F-Log2_to_sRGB_33grid.cube": "no-709-marker",
+            "readme.txt": "non-cube-member",
+            "folder/": "directory-entry",
+            "../../escape_33grid_BT709.cube": "path-traversal",
+            "/abs_33grid_BT709.cube": "path-traversal",
+        }
+        for name, reason in cases.items():
+            with self.subTest(name=name):
+                decision = v.select_member(name)
+                self.assertFalse(decision.keep)
+                self.assertEqual(decision.reason, reason)
+                self.assertTrue(decision.detail)
+
+    def test_skips_are_reported_not_dropped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            drop = Path(tmp)
+            with zipfile.ZipFile(drop / "pack.zip", "w") as archive:
+                archive.writestr("a_F-Log2_to_BT709_33grid.cube",
+                                 _cube_text("F-Log2 to PROVIA", "F-Gamut to ITU-R BT.709"))
+                archive.writestr("a_F-Log2_to_HLG_33grid.cube",
+                                 _cube_text("F-Log2 to PROVIA", "F-Gamut to ITU-R BT.709"))
+            report = _report(v.scan_inputs(drop), drop,
+                             avcam_path=drop / "absent-av-cam.bin")
+            decisions = {row.get("member") or row.get("file"): row
+                         for row in report["inputs"]["members"]}
+            self.assertEqual(decisions["a_F-Log2_to_BT709_33grid.cube"]["decision"], "keep")
+            self.assertEqual(decisions["a_F-Log2_to_HLG_33grid.cube"]["reason"], "hlg")
+            self.assertEqual([item["reason"] for item in report["inputs"]["skipped"]], ["hlg"])
+
+    def test_scan_ignores_own_extraction_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            drop = Path(tmp)
+            _write_cube(drop / v.EXTRACTED_DIRNAME / "cached" / "x_33grid_709.cube",
+                        gamma="F-Log2 to PROVIA", gamut="F-Gamut to ITU-R BT.709")
+            self.assertEqual(v.scan_inputs(drop), [])
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestClassification(unittest.TestCase):
+    def test_three_spaces_detected_from_synthetic_headers(self):
+        cases = {
+            ("F-Log to PROVIA", "F-Gamut to ITU-R BT.709"): "flog-rec2020",
+            ("F-Log2 to PROVIA", "F-Gamut to ITU-R BT.709"): "flog2-rec2020",
+            ("F-Log2 C to PROVIA", "F-GamutC to ITU-R BT.709"): "flog2c-fgamutc",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for index, ((gamma, gamut), key) in enumerate(cases.items()):
+                with self.subTest(key=key):
+                    path = _write_cube(Path(tmp) / f"cube{index}_33grid_709.cube",
+                                       gamma=gamma, gamut=gamut)
+                    task = v.load_and_classify(path)
+                    self.assertEqual(task.stage_classify["status"], "ok")
+                    self.assertEqual(task.stage_classify["space"], key)
+                    self.assertIsNotNone(task.space)
+                    self.assertEqual(task.cube.size, 3)
+                    # The M1 bridge runs offline and exposes its evidence.
+                    stage = v.run_bridge(task)
+                    self.assertEqual(stage["status"], "ok")
+                    self.assertEqual(stage["report"]["target"], "S-Gamut3.Cine")
+                    self.assertEqual(stage["report"]["source"], key)
+                    self.assertTrue(stage["report"]["route"])
+                    self.assertIsNotNone(task.bridged)
+
+    def test_missing_headers_is_an_error_not_a_guess(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = _write_cube(Path(tmp) / "no_headers_33grid_709.cube",
+                               headers=False, title="ETERNA conversion")
+            task = v.load_and_classify(path)
+            self.assertEqual(task.stage_classify["status"], "error")
+            self.assertIn("FujiSpaceError", task.stage_classify["error"])
+            self.assertIsNone(task.space)
+            self.assertNotIn("space", task.stage_classify)
+
+            report = _report(v.scan_inputs(Path(tmp)), Path(tmp),
+                             avcam_path=Path(tmp) / "absent-av-cam.bin")
+            entry = report["cubes"][0]
+            self.assertEqual(entry["classify"]["status"], "error")
+            self.assertNotIn("space", entry["classify"])
+            self.assertEqual(entry["bridge"]["status"], "unavailable")
+            self.assertIn("classification failed", entry["bridge"]["reason"])
+
+    def test_detect_fuji_space_still_fails_closed(self):
+        text = _cube_text(headers=False)
+        with self.assertRaises(FujiSpaceError):
+            detect_fuji_space(parse_cube(text), text)
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestFitAndMetrics(unittest.TestCase):
+    def test_fit_is_unavailable_without_avcam_and_bridge_still_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            drop = Path(tmp)
+            absent = drop / "nowhere" / "av-cam.bin"
+            _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                        gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            report = _report(v.scan_inputs(drop), drop, avcam_path=absent)
+            self.assertEqual(report["stock_tables"]["status"], "unavailable")
+            self.assertIn("av-cam.bin missing", report["stock_tables"]["reason"])
+            entry = report["cubes"][0]
+            self.assertEqual(entry["classify"]["space"], "flog2-rec2020")
+            self.assertEqual(entry["bridge"]["status"], "ok")
+            self.assertEqual(entry["fit"]["status"], "unavailable")
+            self.assertEqual(entry["fit"]["checked_path"], str(absent))
+            self.assertIn("av-cam.bin missing", entry["fit"]["reason"])
+            self.assertEqual(entry["metrics"]["status"], "unavailable")
+            self.assertIsNone(entry["metrics"].get("de76"))
+
+    def test_metrics_compare_bridged_cube_against_fitted_pipeline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = _write_cube(Path(tmp) / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                               gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            task = v.load_and_classify(path)
+            self.assertEqual(task.stage_classify["status"], "ok")
+            self.assertEqual(v.run_bridge(task)["status"], "ok")
+            task.preset, _ = decompose(task.bridged, a6400_profile)
+            metrics = v.measure(task)
+            self.assertEqual(metrics["status"], "ok")
+            self.assertEqual(metrics["grid"], 33)
+            self.assertEqual(metrics["samples"], 33 ** 3)
+            for name in ("mean", "p95", "max"):
+                self.assertTrue(np.isfinite(metrics["de76"][name]))
+            self.assertLessEqual(metrics["de76"]["mean"], metrics["de76"]["p95"])
+            self.assertLessEqual(metrics["de76"]["p95"], metrics["de76"]["max"])
+            for name in ("mean", "p95"):
+                self.assertTrue(np.isfinite(metrics["de00"][name]))
+            self.assertTrue(np.isfinite(metrics["skin_hue"]["mean_abs_deg"]))
+            self.assertLessEqual(metrics["skin_hue"]["mean_abs_deg"], 180.0)
+            self.assertTrue(np.isfinite(metrics["neutral_chroma"]["app_mean"]))
+            self.assertEqual(metrics["skin_hue"]["patches"], 45)
+            self.assertEqual(metrics["neutral_chroma"]["ramp"], 512)
+
+    def test_metrics_refuse_a_missing_fit(self):
+        task = v.CubeWork(path=Path("unused.cube"), source={}, stage_classify={})
+        metrics = v.measure(task)
+        self.assertEqual(metrics["status"], "unavailable")
+        self.assertIsNone(metrics.get("de76"))
+
+    def test_fit_stage_records_lint_failure_with_full_gate_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            drop = Path(tmp)
+            _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                        gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            fake = _fake_avcam(drop / "fixture-av-cam.bin")
+            digest = _register_identity(self, fake)
+            report = _report(v.scan_inputs(drop), drop, avcam_path=fake,
+                             avcam_sha256=digest)
+            self.assertEqual(report["stock_tables"]["status"], "available")
+            self.assertEqual(report["stock_tables"]["identity"]["offset_profile"],
+                             "a6400-8257")
+            self.assertTrue(report["stock_tables"]["sanity"]["ok"])
+            self.assertEqual(report["stock_tables"]["identity"]["sha256"], digest)
+            entry = report["cubes"][0]
+            self.assertIn(entry["fit"]["status"], ("ok", "lint-fail"))
+            if entry["fit"]["status"] == "lint-fail":
+                gate = entry["fit"]["report"]
+                self.assertEqual(gate["verdict"], "fail")
+                self.assertEqual(len(gate["results"]), 5)
+                self.assertEqual(gate["waivers"], [])
+                self.assertEqual(entry["metrics"]["status"], "unavailable")
+            else:
+                self.assertEqual(entry["fit"]["report"]["lint"]["waivers"], [])
+                self.assertEqual(entry["metrics"]["status"], "ok")
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestStockIdentityAndOffsets(unittest.TestCase):
+    """The stock tables are only trusted after identity and offset checks."""
+
+    def test_verified_identity_is_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = _fake_avcam(Path(tmp) / "av-cam.bin")
+            digest = _register_identity(self, image)
+            state = v.resolve_stock(avcam_path=image, avcam_sha256=digest)
+            self.assertTrue(state.available)
+            self.assertIsNone(state.reason)
+            self.assertEqual(state.target, "a6400")
+            self.assertEqual(state.identity["offset_profile"], "a6400-8257")
+            self.assertEqual(state.identity["sha256"], digest)
+            self.assertTrue(state.sanity["ok"])
+            self.assertEqual(state.sanity["profile"]["ec_pa"], "0x03e3e6cc")
+            self.assertEqual(state.sanity["profile"]["fc_pa"], "0x03e784f0")
+            self.assertEqual(len(state.stock["ec_stock"]), 96)
+            self.assertEqual(len(state.stock["fc_stock"]), 96)
+
+    def test_hash_mismatch_is_refused_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = _fake_avcam(Path(tmp) / "av-cam.bin")
+            _register_identity(self, image)
+            state = v.resolve_stock(avcam_path=image, avcam_sha256="00" * 32)
+            self.assertFalse(state.available)
+            self.assertIsNone(state.stock)
+            self.assertIn("does not match the expected", state.reason)
+            self.assertEqual(state.candidates[-1]["status"], "hash-mismatch")
+            self.assertEqual(state.candidates[-1]["sha256"], _sha256(image))
+
+    def test_unknown_path_without_expected_hash_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = _fake_avcam(Path(tmp) / "copied.bin")
+            state = v.resolve_stock(avcam_path=image)
+            self.assertFalse(state.available)
+            self.assertIn("no evidenced sha256", state.reason)
+            self.assertEqual(state.candidates[-1]["status"], "unverified")
+
+    def test_matching_hash_without_offset_profile_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = _fake_avcam(Path(tmp) / "av-cam.bin")
+            foreign = "ab" * 32
+            state = v.resolve_stock(avcam_path=image, avcam_sha256=foreign)
+            self.assertFalse(state.available)
+            self.assertEqual(state.candidates[-1]["status"], "hash-mismatch")
+
+    def test_offset_sanity_refuses_a_non_monotone_curve(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = _fake_avcam(Path(tmp) / "av-cam.bin", reverse_ec=True)
+            digest = _register_identity(self, image)
+            state = v.resolve_stock(avcam_path=image, avcam_sha256=digest)
+            self.assertFalse(state.available)
+            self.assertIn("offset sanity failed", state.reason)
+            row = state.candidates[-1]
+            self.assertEqual(row["status"], "sanity-fail")
+            self.assertFalse(row["sanity"]["checks"]["ec_monotone"])
+            self.assertEqual(row["sanity"]["numbers"]["ec"]["first_decrease_index"], 0)
+
+    def test_offset_sanity_refuses_a_flat_curve(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = _fake_avcam(Path(tmp) / "av-cam.bin", ramp=False)
+            digest = _register_identity(self, image)
+            state = v.resolve_stock(avcam_path=image, avcam_sha256=digest)
+            self.assertFalse(state.available)
+            row = state.candidates[-1]
+            self.assertFalse(row["sanity"]["checks"]["ec_span"])
+            self.assertFalse(row["sanity"]["checks"]["fc_span"])
+
+    def test_cross_checks_record_the_rejected_release_offsets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image = _fake_avcam(Path(tmp) / "av-cam.bin")
+            digest = _register_identity(self, image)
+            state = v.resolve_stock(avcam_path=image, avcam_sha256=digest)
+            cross = state.sanity["cross_checks"]
+            self.assertEqual({item["profile"] for item in cross},
+                             {"a6400-8260", "a6100-8260"})
+            for item in cross:
+                self.assertFalse(item["applies"])
+                self.assertIsNone(item["checks"].get("a0_row_sums_q10"))
+
+    def test_packaged_image_matches_its_manifest_identity(self):
+        if not v.PACKAGED_AVCAM.is_file():  # pragma: no cover - gitignored input
+            self.skipTest("packaged av-cam.bin is not present in this checkout")
+        state = v.resolve_stock()
+        self.assertTrue(state.available, state.reason)
+        manifest_sha, _ = v.packaged_avcam_sha256()
+        self.assertEqual(state.identity["sha256"], manifest_sha)
+        self.assertEqual(state.identity["offset_profile"], "a6400-8257")
+        self.assertTrue(state.sanity["ok"])
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestExtraction(unittest.TestCase):
+    def test_path_traversal_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "extracted"
+            root.mkdir()
+            archive_path = Path(tmp) / "evil.zip"
+            with zipfile.ZipFile(archive_path, "w") as archive:
+                archive.writestr("../../escape.cube", "x")
+                archive.writestr("/absolute.cube", "x")
+                archive.writestr("nested/ok.cube", "x")
+            with zipfile.ZipFile(archive_path) as archive:
+                for member in ("../../escape.cube", "/absolute.cube"):
+                    with self.subTest(member=member):
+                        with self.assertRaises(v.ExtractionPathError):
+                            v.extract_member(archive, member, root)
+                written = v.extract_member(archive, "nested/ok.cube", root)
+            self.assertEqual(written.read_text(), "x")
+            self.assertTrue(written.is_relative_to(root.resolve()))
+            self.assertFalse((Path(tmp) / "escape.cube").exists())
+            self.assertFalse((Path(Path(tmp).anchor) / "absolute.cube").exists())
+
+    def test_traversal_member_is_recorded_as_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            drop = Path(tmp)
+            with zipfile.ZipFile(drop / "pack.zip", "w") as archive:
+                archive.writestr("../escape_33grid_BT709.cube",
+                                 _cube_text("F-Log2 to PROVIA", "F-Gamut to ITU-R BT.709"))
+            report = _report(v.scan_inputs(drop), drop,
+                             avcam_path=drop / "absent-av-cam.bin")
+            row = report["inputs"]["members"][0]
+            self.assertEqual(row["decision"], "skip")
+            self.assertEqual(row["reason"], "path-traversal")
+            self.assertEqual(report["inputs"]["kept_cubes"], 0)
+            self.assertFalse((drop.parent / "escape_33grid_BT709.cube").exists())
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestCliAndReports(unittest.TestCase):
+    def test_missing_and_empty_drop_exit_2_without_a_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            missing = Path(tmp) / "missing"
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(v.run(drop=missing, out_dir=out), 2)
+            self.assertIn("--init", stderr.getvalue())
+            empty = Path(tmp) / "empty"
+            empty.mkdir()
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(v.run(drop=empty, out_dir=out), 2)
+            self.assertIn("no .zip or .cube", stderr.getvalue())
+            self.assertFalse(out.exists())
+
+    def test_init_writes_readme_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            drop = Path(tmp) / "drop"
+            readme = v.init_drop(drop)
+            self.assertTrue(readme.is_file())
+            text = readme.read_text(encoding="utf-8")
+            self.assertIn("noncommercial", text)
+            self.assertIn("33grid", text)
+            self.assertIn("https://fujifilm-x.com/global/support/download/lut/", text)
+            readme.write_text("sentinel", encoding="utf-8")
+            v.init_drop(drop)
+            self.assertEqual(readme.read_text(encoding="utf-8"), "sentinel")
+
+    def test_report_files_carry_interpreter_and_git_identity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            drop = Path(tmp) / "drop"
+            drop.mkdir()
+            _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                        gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            report = _report(v.scan_inputs(drop), drop,
+                             avcam_path=drop / "absent-av-cam.bin")
+            out = Path(tmp) / "out"
+            json_path, md_path = v.write_reports(report, out_dir=out)
+            self.assertTrue(json_path.is_file() and md_path.is_file())
+            loaded = json.loads(json_path.read_text(encoding="utf-8"))
+            self.assertEqual(loaded["schema"], v.SCHEMA)
+            self.assertEqual(loaded["interpreter"]["executable"], sys.executable)
+            self.assertEqual(set(loaded["git"]), {"branch", "head"})
+            self.assertEqual(loaded["preset_comparison"]["status"],
+                             "not computed in this checkpoint")
+            markdown = md_path.read_text(encoding="utf-8")
+            self.assertIn("# Official Fujifilm LUT verification", markdown)
+            self.assertIn("flog2-rec2020", markdown)
+
+    def test_cli_reports_zero_on_a_populated_drop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            drop = Path(tmp) / "drop"
+            drop.mkdir()
+            _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                        gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            out = Path(tmp) / "out"
+            argv = ["--drop", str(drop), "--out-dir", str(out)]
+            with contextlib.redirect_stdout(io.StringIO()) as stdout:
+                self.assertEqual(v.main(argv), 0)
+            self.assertIn("report:", stdout.getvalue())
+            self.assertEqual(len(list(out.glob("report-*.json"))), 1)
+            self.assertEqual(len(list(out.glob("summary-*.md"))), 1)
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestPresetMapping(unittest.TestCase):
+    def test_maps_official_names_to_shipped_presets(self):
+        cases = {
+            "ETERNA_F-Log2_to_BT709_33grid": (["eterna"], ["ETERNA"]),
+            "GFX100II_CLASSIC_CHROME_F-Log2C_to_BT709_65grid": (["classic-chrome"],
+                                                                ["Classic Chrome"]),
+            "X-T5_Eterna_Bleach_Bypass_F-Log2_to_BT709_33grid": (
+                ["eterna-bleach-bypass", "eterna"], ["ETERNA", "Eterna Bleach Bypass"]),
+            "no_simulation_in_this_name_33grid_709": ([], []),
+        }
+        for name, (presets, recipes) in cases.items():
+            with self.subTest(name=name):
+                mapping = v.map_presets(name)
+                self.assertEqual(sorted(mapping["presets"]), sorted(presets))
+                self.assertEqual(sorted(mapping["recipes_3d"]), sorted(recipes))
+
+    def test_preset_mapping_is_resolved_by_the_bridge(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = _write_cube(Path(tmp) / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                               gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            task = v.load_and_classify(path)
+            bridged = v.run_bridge(task)
+            self.assertEqual(bridged["status"], "ok")
+            self.assertEqual(v.map_presets(path.stem)["presets"], ["eterna"])
+
+
+if __name__ == "__main__":
+    unittest.main()
