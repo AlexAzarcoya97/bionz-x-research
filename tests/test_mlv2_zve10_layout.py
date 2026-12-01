@@ -9,6 +9,7 @@ import os
 import re
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.native_camera.mlv2 import zve10_layout as layout
 
@@ -60,14 +61,11 @@ class TestZve10Binaries(unittest.TestCase):
                 layout.verify(bytes(data), expect_sha256=None)
 
     def test_plt_entry_of_another_import_is_refused(self):
+        # 0x10 below setTextDirect: the veneer of another import (same 4 bytes, wrong symbol).
         wrong = {**layout.CONSTANTS, 'SET_TEXT': {**layout.CONSTANTS['SET_TEXT'], 'zve10': 0x1871D0 - 0x10}}
-        saved = layout.CONSTANTS
-        try:
-            layout.CONSTANTS = wrong
+        with mock.patch.object(layout, 'CONSTANTS', wrong):
             with self.assertRaises(layout.LayoutMismatch):
                 layout.verify(self.view, expect_sha256=None)
-        finally:
-            layout.CONSTANTS = saved
 
     def test_resume_points_follow_the_replayed_bytes(self):
         self.assertEqual(layout.HOOKS['set_root']['resume'], (0x861EE8 + 16, 0x861EE8 + 0x1C))
