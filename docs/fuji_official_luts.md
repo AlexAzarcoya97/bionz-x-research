@@ -33,17 +33,27 @@ ships or re-hosts them.
 Every `.cube` member is either kept or skipped **with a reason string** in the
 report; the full member list is written out even when nothing is kept.
 
-| Decision | Reason | Rule |
-| :--- | :--- | :--- |
-| keep | `33grid-bt709` / `65grid-bt709` | file name carries `33grid` or `65grid` **and** a BT.709 marker (`709`) |
-| skip | `17grid` | 17^3 grid: too coarse for accuracy measurement |
-| skip | `hlg` | HLG variant: not a BT.709 display transform |
-| skip | `wdr` | WDR variant: not a BT.709 display transform |
-| skip | `no-grid-marker` | file name carries no `33grid`/`65grid` marker |
-| skip | `no-709-marker` | file name carries no BT.709 marker |
-| skip | `non-cube-member` | not a `.cube` file |
-| skip | `directory-entry` | ZIP directory entry |
-| skip | `path-traversal` | member path is absolute or escapes the drop folder |
+Markers are matched against the member **basename** only (casefolded), never the
+parent directory path, so a pack that files its cubes under `65Grid/` cannot turn
+a `33grid` file into a `65grid` one. The ladder is evaluated top to bottom and
+the first match wins:
+
+| # | Decision | Reason | Rule (basename only) |
+| ---: | :--- | :--- | :--- |
+| 1 | skip | `path-traversal` | member path is absolute or holds a `..` component |
+| 2 | skip | `directory-entry` | ZIP directory entry (name ends with `/`) |
+| 3 | skip | `non-cube-member` | basename does not end in `.cube` |
+| 4 | skip | `17grid` | 17^3 grid: too coarse for accuracy measurement |
+| 5 | skip | `hlg` | HLG variant: not a BT.709 display transform |
+| 6 | skip | `wdr` | WDR variant: not a BT.709 display transform |
+| 7 | skip | `no-grid-marker` | basename carries no `33grid`/`65grid` marker |
+| 8 | skip | `no-709-marker` | basename carries no BT.709 marker (`709`) |
+| 9 | keep | `33grid-bt709` / `65grid-bt709` | basename carries a grid marker and a BT.709 marker |
+
+A basename that names both grids (`..._65grid_and_33grid_...`) is kept as
+`65grid-bt709`; the `65grid` marker is tested first. Steps 4-6 are tested before
+the grid markers, so `..._to_HLG_33grid.cube` is an `hlg` skip even inside a
+`65grid/` directory.
 
 Selection is deliberately filename based: a 17^3 BT.709 build and a 33^3 one
 carry identical headers, so the content cannot decide.
@@ -55,7 +65,62 @@ carry identical headers, so the content cannot decide.
 | `classify` | `lut_core.aces_fuji.detect_fuji_space` on the `#FUJIFILM` / `#Gamma:` / `#Gamut:` header only; a missing or contradictory header is a recorded `FujiSpaceError`, never a guessed space | no |
 | `bridge` | `lut_core.aces_fuji.bridge_cube` to S-Gamut3.Cine, `ev = 0.0`, no Kelvin map, with the full route/matrix evidence | no |
 | `fit+lint` | `mods.film_sims.lut_bridge.convert_fuji_look` with `waivers=()`: ISP fit plus the M2 five-gate look lint. An unwaived gate failure is recorded with its complete per-gate report | identity-verified `av-cam.bin` |
-| `metrics` | 33^3 lattice: reference = bridged cube, application = `simulate_8bit(apply_ycc(...))`; reports `dE76` mean/p95/max, `dE00` mean/p95/max, skin-patch hue error and neutral-axis chroma on the grey ramp | the fitted look |
+| `metrics` | 33^3 lattice: reference = bridged cube, application = `simulate_8bit(apply_ycc(...))`; reports `dE76` mean/p95/max, `dE00` mean/p95/max, skin-patch hue error and neutral-axis chroma on the grey ramp | a fit whose status is exactly `ok` |
+
+`metrics` runs only when the fit stage returned exactly `ok`; any other fit
+status (`unavailable`, `lint-fail`, `error`) records `metrics` as `unavailable`
+with the fit status and its reason, never a number. The fit additionally clears
+`task.preset` on every failure path, so there is no partially fitted look left
+for the metrics stage to measure.
+
+### Stage statuses
+
+| Status | Meaning |
+| :--- | :--- |
+| `ok` | the stage ran and produced its output |
+| `lint-fail` | the M2 gate refused this look: a finding, recorded with all five gates, never waived |
+| `unavailable` | an input is missing or unverified (no stock tables, no bridge, declined live-matrix override), or the conversion refused this input (`ValueError`/`TypeError`/`KeyError`/`IndexError`/`OSError` inside the stage) |
+| `error` | the stage ran and failed. `internal: true` marks an unexpected exception, i.e. a harness regression rather than an input problem |
+
+`errors_summary` in the report counts every `error` (stage and member rows,
+split into `internal` and input-driven). A run that records any error still
+writes its report and exits `0` - the report is the receipt - and prints a
+`WARNING: ... recorded harness error(s)` line on stderr naming the count.
+
+## Preset parity: the gate and the metrics must measure the same look
+
+`lut_bridge.fit_cube_to_isp` fits and lints a **Rust** preset when the
+`bionz_isp` module is importable (`lut_bridge.py:163`, `_rust_preset`), while
+this harness measures the **Python** `lut_core.decompose` preset. Those are two
+different fits, so a gate pass would not describe the tables the delta E was
+computed from.
+
+The harness therefore records, per fit:
+
+- `gate_preset_source`: `bionz_isp` when that module is importable, otherwise
+  `lut_core.decompose`;
+- `measured_preset_source`: always `lut_core.decompose`;
+- `metrics_allowed`: `false` when the two differ, with `metrics_reason`;
+- `matrix_source`: see the next section.
+
+When `bionz_isp` is importable the fit still runs and is reported, but `metrics`
+is `unavailable` with the parity reason. In the current repository virtualenv
+`bionz_isp` is **not** importable (`./venv/bin/python -c "import bionz_isp"` →
+`ModuleNotFoundError`), so gate and metrics use the same preset and metrics are
+reported. `lut_bridge.py` is deliberately not modified in this checkpoint.
+
+## Matrix provenance
+
+`studio_core.load_stock_tables` overrides the A0/A1/B2 stock matrices with
+`data["live"]` / `matrix_table` rows when the target's `live_json_path` exists
+(`studio_core.py:388-392`), so a live JSON file can outvote the image the
+harness just hash-verified. The report records `matrix_source` (source name,
+`active`, the replaced tables, the live JSON path, and the exact override code
+location). When an override is active the fit stage **fails closed** to
+`unavailable` with that path and asks for `--allow-live-matrices`; passing that
+flag explicitly fits against the overridden tables and keeps the override in the
+report. The evidence for the pinned rows is `studio_core.py STOCK_A0/A1/B2
+(E0505)`.
 
 Preset matching is **report only**: candidate names among the ten shipped
 Fujifilm `.bzlook` presets and `film_recipes_3d.RECIPES_3D` keys are matched by
@@ -102,11 +167,24 @@ python3 -m mods.film_sims.verify_official_luts --avcam emulators/qemu-a6400/data
 ```
 
 Options: `--drop DIR`, `--out-dir DIR`, `--json PATH`, `--markdown PATH`,
-`--target KEY`, `--avcam PATH`, `--avcam-sha256 HEX`.
+`--target KEY`, `--avcam PATH`, `--avcam-sha256 HEX`, `--allow-live-matrices`.
 
-Exit codes: `0` report written (per-file errors live inside it), `2` the drop
-folder is missing or holds no `.zip` / `.cube` input - nothing is written and no
-report is fabricated.
+Exit codes: `0` report written (per-file errors live inside it, and a recorded
+`error` status still exits `0` while shouting on stderr), `2` the drop folder is
+missing or holds no `.zip` / `.cube` input, **or** a requested write path
+resolves outside `artifacts/` - nothing is written and no report is fabricated
+in either case.
+
+### Write confinement
+
+Every write the harness performs - the drop folder, `<drop>/extracted/`, the
+report directory/JSON/Markdown paths and the `--init` target - must resolve
+inside the module constant `WRITE_ROOT` (default `<repo>/artifacts`, which is
+gitignored). Resolution follows symlinks, so a link pointing out of the root is
+refused too. A refused path produces an honest `refusing ... outside the write
+root ...` message on stderr, exit code `2`, and no files or directories.
+`emulators/` is never written. Tests monkeypatch `WRITE_ROOT` to a temporary
+directory, which is the same boundary rather than a bypass.
 
 Verification:
 
@@ -117,16 +195,24 @@ python3 -m unittest tests.test_verify_official_luts -v
 ## Output
 
 - `artifacts/analysis/fuji-official-luts/report-<UTC>.json` - every stage, every
-  member decision, interpreter identity (`sys.executable`, Python, NumPy) and
-  the recorded git branch/HEAD.
+  member decision, interpreter identity (`sys.executable`, Python, NumPy),
+  `errors_summary`, `stock_tables.matrix_source` and the recorded git
+  branch/HEAD.
 - `artifacts/analysis/fuji-official-luts/summary-<UTC>.md` - the compact table.
 - `<drop>/extracted/<zip-stem>/...` - read-only copies of the kept members.
 
 ## Boundaries
 
-- No network access, no camera access, no writes outside `artifacts/`.
+- No network access, no camera access, no writes outside `artifacts/`
+  (`WRITE_ROOT`); a path outside it is refused with exit `2`.
 - Official LUTs and everything derived from them stay local and gitignored.
 - A LUT that fails an M2 gate is a finding: it is reported with its gate report,
   never waived, suppressed or rewritten.
 - Missing stock tables are an explicit `unavailable` boundary, never a
   substituted or synthetic table.
+- No metric is reported for a look whose fit stage did not return exactly `ok`,
+  nor for a look whose gate and metrics presets differ (`bionz_isp` present),
+  nor when the stock matrices came from a live JSON override without
+  `--allow-live-matrices`.
+- Stage `error` means the stage ran and failed; `internal: true` marks an
+  unexpected exception and is a harness defect to fix, not an input limitation.

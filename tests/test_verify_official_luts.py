@@ -3,8 +3,10 @@
 Everything here is synthetic: no network, no camera, no ``av-cam.bin`` and no
 proprietary input.  The tests cover the selection rules with their recorded
 reasons, fail-closed space classification, the ``unavailable`` fit stage when
-the stock tables are absent, extraction path-traversal rejection, and the
-metrics/preset-mapping code paths that do not need the real stock tables.
+the stock tables are absent, extraction path-traversal rejection, write
+confinement, the deterministic fit-failure paths (lint refusal, input error,
+internal error) and the metrics/preset-mapping code paths that do not need the
+real stock tables.
 """
 from __future__ import annotations
 
@@ -16,6 +18,7 @@ import struct
 import sys
 import tempfile
 import unittest
+import unittest.mock as mock
 import zipfile
 from pathlib import Path
 
@@ -117,8 +120,47 @@ def _report(sources, drop: Path, **kwargs):
     return v.build_report(sources, drop=drop, **kwargs)
 
 
+def _staged_task(drop: Path, name: str = "ETERNA_F-Log2_to_BT709_33grid.cube"):
+    """A classified and bridged cube task, ready for the fit stage."""
+    path = _write_cube(drop / name, gamma="F-Log2 to ETERNA",
+                       gamut="F-Gamut to ITU-R BT.709")
+    task = v.load_and_classify(path)
+    if v.run_bridge(task)["status"] != "ok":  # pragma: no cover - fixture guard
+        raise AssertionError("fixture cube did not bridge")
+    return task
+
+
+def _outside_write_root(label: str) -> Path:
+    """A path beside the patched write root: production must refuse it."""
+    return Path(tempfile.gettempdir()) / f"fuji-cp1-{label}-outside"
+
+
 @unittest.skipIf(np is None, "numpy required for the official-LUT harness")
-class TestSelectionRules(unittest.TestCase):
+class WriteRootCase(unittest.TestCase):
+    """A test case whose harness write root is its own temporary directory.
+
+    Production confines every write to ``artifacts/`` (``WRITE_ROOT``); the
+    harness reads the module attribute at call time, so patching it here is the
+    same boundary rather than a bypass.  ``tmpdir()`` hands out child
+    directories *inside* that root, so a test can never accidentally exercise a
+    path production would refuse.
+    """
+
+    def setUp(self):
+        super().setUp()
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        self._write_root = Path(root.name)
+        patcher = mock.patch.object(v, "WRITE_ROOT", self._write_root)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def tmpdir(self):
+        return tempfile.TemporaryDirectory(dir=self._write_root)
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestSelectionRules(WriteRootCase):
     def test_keeps_33grid_and_65grid_bt709(self):
         for name in ("ETERNA_F-Log2_to_BT709_33grid.cube",
                      "GFX100II/ETERNA_F-Log2C_to_Rec.709_65grid.cube"):
@@ -147,7 +189,7 @@ class TestSelectionRules(unittest.TestCase):
                 self.assertTrue(decision.detail)
 
     def test_skips_are_reported_not_dropped(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             drop = Path(tmp)
             with zipfile.ZipFile(drop / "pack.zip", "w") as archive:
                 archive.writestr("a_F-Log2_to_BT709_33grid.cube",
@@ -163,22 +205,43 @@ class TestSelectionRules(unittest.TestCase):
             self.assertEqual([item["reason"] for item in report["inputs"]["skipped"]], ["hlg"])
 
     def test_scan_ignores_own_extraction_output(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             drop = Path(tmp)
             _write_cube(drop / v.EXTRACTED_DIRNAME / "cached" / "x_33grid_709.cube",
                         gamma="F-Log2 to PROVIA", gamut="F-Gamut to ITU-R BT.709")
             self.assertEqual(v.scan_inputs(drop), [])
 
+    def test_markers_are_matched_against_the_basename_only(self):
+        keep = v.select_member("65grid/ETERNA_F-Log2_to_BT709_33grid.cube")
+        self.assertTrue(keep.keep)
+        self.assertEqual(keep.reason, "33grid-bt709")
+        keep = v.select_member("33grid/ETERNA_F-Log2_to_BT709_65grid.cube")
+        self.assertTrue(keep.keep)
+        self.assertEqual(keep.reason, "65grid-bt709")
+
+    def test_a_basename_with_both_grids_prefers_65grid(self):
+        decision = v.select_member("pack/ETERNA_65grid_and_33grid_BT709.cube")
+        self.assertTrue(decision.keep)
+        self.assertEqual(decision.reason, "65grid-bt709")
+
+    def test_a_parent_grid_directory_never_decides_the_variant(self):
+        decision = v.select_member("65grid/ETERNA_F-Log2_to_HLG_33grid.cube")
+        self.assertFalse(decision.keep)
+        self.assertEqual(decision.reason, "hlg")
+        decision = v.select_member("65grid/ETERNA_F-Log2_to_BT709.cube")
+        self.assertFalse(decision.keep)
+        self.assertEqual(decision.reason, "no-grid-marker")
+
 
 @unittest.skipIf(np is None, "numpy required for the official-LUT harness")
-class TestClassification(unittest.TestCase):
+class TestClassification(WriteRootCase):
     def test_three_spaces_detected_from_synthetic_headers(self):
         cases = {
             ("F-Log to PROVIA", "F-Gamut to ITU-R BT.709"): "flog-rec2020",
             ("F-Log2 to PROVIA", "F-Gamut to ITU-R BT.709"): "flog2-rec2020",
             ("F-Log2 C to PROVIA", "F-GamutC to ITU-R BT.709"): "flog2c-fgamutc",
         }
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             for index, ((gamma, gamut), key) in enumerate(cases.items()):
                 with self.subTest(key=key):
                     path = _write_cube(Path(tmp) / f"cube{index}_33grid_709.cube",
@@ -197,7 +260,7 @@ class TestClassification(unittest.TestCase):
                     self.assertIsNotNone(task.bridged)
 
     def test_missing_headers_is_an_error_not_a_guess(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             path = _write_cube(Path(tmp) / "no_headers_33grid_709.cube",
                                headers=False, title="ETERNA conversion")
             task = v.load_and_classify(path)
@@ -221,9 +284,9 @@ class TestClassification(unittest.TestCase):
 
 
 @unittest.skipIf(np is None, "numpy required for the official-LUT harness")
-class TestFitAndMetrics(unittest.TestCase):
+class TestFitAndMetrics(WriteRootCase):
     def test_fit_is_unavailable_without_avcam_and_bridge_still_runs(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             drop = Path(tmp)
             absent = drop / "nowhere" / "av-cam.bin"
             _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
@@ -241,7 +304,7 @@ class TestFitAndMetrics(unittest.TestCase):
             self.assertIsNone(entry["metrics"].get("de76"))
 
     def test_metrics_compare_bridged_cube_against_fitted_pipeline(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             path = _write_cube(Path(tmp) / "ETERNA_F-Log2_to_BT709_33grid.cube",
                                gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
             task = v.load_and_classify(path)
@@ -271,7 +334,7 @@ class TestFitAndMetrics(unittest.TestCase):
         self.assertIsNone(metrics.get("de76"))
 
     def test_fit_stage_records_lint_failure_with_full_gate_report(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             drop = Path(tmp)
             _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
                         gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
@@ -298,11 +361,11 @@ class TestFitAndMetrics(unittest.TestCase):
 
 
 @unittest.skipIf(np is None, "numpy required for the official-LUT harness")
-class TestStockIdentityAndOffsets(unittest.TestCase):
+class TestStockIdentityAndOffsets(WriteRootCase):
     """The stock tables are only trusted after identity and offset checks."""
 
     def test_verified_identity_is_accepted(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             image = _fake_avcam(Path(tmp) / "av-cam.bin")
             digest = _register_identity(self, image)
             state = v.resolve_stock(avcam_path=image, avcam_sha256=digest)
@@ -318,7 +381,7 @@ class TestStockIdentityAndOffsets(unittest.TestCase):
             self.assertEqual(len(state.stock["fc_stock"]), 96)
 
     def test_hash_mismatch_is_refused_fail_closed(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             image = _fake_avcam(Path(tmp) / "av-cam.bin")
             _register_identity(self, image)
             state = v.resolve_stock(avcam_path=image, avcam_sha256="00" * 32)
@@ -329,7 +392,7 @@ class TestStockIdentityAndOffsets(unittest.TestCase):
             self.assertEqual(state.candidates[-1]["sha256"], _sha256(image))
 
     def test_unknown_path_without_expected_hash_is_refused(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             image = _fake_avcam(Path(tmp) / "copied.bin")
             state = v.resolve_stock(avcam_path=image)
             self.assertFalse(state.available)
@@ -337,7 +400,7 @@ class TestStockIdentityAndOffsets(unittest.TestCase):
             self.assertEqual(state.candidates[-1]["status"], "unverified")
 
     def test_matching_hash_without_offset_profile_is_refused(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             image = _fake_avcam(Path(tmp) / "av-cam.bin")
             foreign = "ab" * 32
             state = v.resolve_stock(avcam_path=image, avcam_sha256=foreign)
@@ -345,7 +408,7 @@ class TestStockIdentityAndOffsets(unittest.TestCase):
             self.assertEqual(state.candidates[-1]["status"], "hash-mismatch")
 
     def test_offset_sanity_refuses_a_non_monotone_curve(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             image = _fake_avcam(Path(tmp) / "av-cam.bin", reverse_ec=True)
             digest = _register_identity(self, image)
             state = v.resolve_stock(avcam_path=image, avcam_sha256=digest)
@@ -357,7 +420,7 @@ class TestStockIdentityAndOffsets(unittest.TestCase):
             self.assertEqual(row["sanity"]["numbers"]["ec"]["first_decrease_index"], 0)
 
     def test_offset_sanity_refuses_a_flat_curve(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             image = _fake_avcam(Path(tmp) / "av-cam.bin", ramp=False)
             digest = _register_identity(self, image)
             state = v.resolve_stock(avcam_path=image, avcam_sha256=digest)
@@ -367,7 +430,7 @@ class TestStockIdentityAndOffsets(unittest.TestCase):
             self.assertFalse(row["sanity"]["checks"]["fc_span"])
 
     def test_cross_checks_record_the_rejected_release_offsets(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             image = _fake_avcam(Path(tmp) / "av-cam.bin")
             digest = _register_identity(self, image)
             state = v.resolve_stock(avcam_path=image, avcam_sha256=digest)
@@ -390,9 +453,9 @@ class TestStockIdentityAndOffsets(unittest.TestCase):
 
 
 @unittest.skipIf(np is None, "numpy required for the official-LUT harness")
-class TestExtraction(unittest.TestCase):
+class TestExtraction(WriteRootCase):
     def test_path_traversal_is_rejected(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             root = Path(tmp) / "extracted"
             root.mkdir()
             archive_path = Path(tmp) / "evil.zip"
@@ -412,7 +475,7 @@ class TestExtraction(unittest.TestCase):
             self.assertFalse((Path(Path(tmp).anchor) / "absolute.cube").exists())
 
     def test_traversal_member_is_recorded_as_skipped(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             drop = Path(tmp)
             with zipfile.ZipFile(drop / "pack.zip", "w") as archive:
                 archive.writestr("../escape_33grid_BT709.cube",
@@ -427,9 +490,9 @@ class TestExtraction(unittest.TestCase):
 
 
 @unittest.skipIf(np is None, "numpy required for the official-LUT harness")
-class TestCliAndReports(unittest.TestCase):
+class TestCliAndReports(WriteRootCase):
     def test_missing_and_empty_drop_exit_2_without_a_report(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             out = Path(tmp) / "out"
             missing = Path(tmp) / "missing"
             stderr = io.StringIO()
@@ -445,7 +508,7 @@ class TestCliAndReports(unittest.TestCase):
             self.assertFalse(out.exists())
 
     def test_init_writes_readme_once(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             drop = Path(tmp) / "drop"
             readme = v.init_drop(drop)
             self.assertTrue(readme.is_file())
@@ -458,7 +521,7 @@ class TestCliAndReports(unittest.TestCase):
             self.assertEqual(readme.read_text(encoding="utf-8"), "sentinel")
 
     def test_report_files_carry_interpreter_and_git_identity(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             drop = Path(tmp) / "drop"
             drop.mkdir()
             _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
@@ -479,7 +542,7 @@ class TestCliAndReports(unittest.TestCase):
             self.assertIn("flog2-rec2020", markdown)
 
     def test_cli_reports_zero_on_a_populated_drop(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             drop = Path(tmp) / "drop"
             drop.mkdir()
             _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
@@ -494,7 +557,7 @@ class TestCliAndReports(unittest.TestCase):
 
 
 @unittest.skipIf(np is None, "numpy required for the official-LUT harness")
-class TestPresetMapping(unittest.TestCase):
+class TestPresetMapping(WriteRootCase):
     def test_maps_official_names_to_shipped_presets(self):
         cases = {
             "ETERNA_F-Log2_to_BT709_33grid": (["eterna"], ["ETERNA"]),
@@ -511,13 +574,282 @@ class TestPresetMapping(unittest.TestCase):
                 self.assertEqual(sorted(mapping["recipes_3d"]), sorted(recipes))
 
     def test_preset_mapping_is_resolved_by_the_bridge(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with self.tmpdir() as tmp:
             path = _write_cube(Path(tmp) / "ETERNA_F-Log2_to_BT709_33grid.cube",
                                gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
             task = v.load_and_classify(path)
             bridged = v.run_bridge(task)
             self.assertEqual(bridged["status"], "ok")
             self.assertEqual(v.map_presets(path.stem)["presets"], ["eterna"])
+
+
+GATE_NAMES = {"neutral-axis", "skin-hue", "monotonic-luminance", "banding", "clipping"}
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestFitFailurePaths(WriteRootCase):
+    """F1/F2/F9: a failed or mis-gated fit never leaves metrics behind."""
+
+    def _stock(self, drop: Path) -> "v.StockState":
+        image = _fake_avcam(drop / "fixture-av-cam.bin")
+        digest = _register_identity(self, image)
+        state = v.resolve_stock(avcam_path=image, avcam_sha256=digest)
+        self.assertTrue(state.available, state.reason)
+        return state
+
+    def test_lint_refusal_is_deterministic_and_keeps_the_full_gate_report(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            task = _staged_task(drop)
+            stock = self._stock(drop)
+            with mock.patch.object(
+                    v, "convert_fuji_look",
+                    side_effect=v.LookLintError(
+                        "look failed an unwaived look gate: skin-hue=25.4")):
+                stage = v.run_fit(task, stock)
+            self.assertEqual(stage["status"], "lint-fail")
+            self.assertIn("skin-hue=25.4", stage["error"])
+            gate = stage["report"]
+            self.assertIn("verdict", gate)
+            self.assertEqual(gate["waivers"], [])
+            self.assertEqual(len(gate["results"]), 5)
+            self.assertEqual({result["gate"] for result in gate["results"]}, GATE_NAMES)
+            for result in gate["results"]:
+                self.assertIn(result["status"], {"pass", "warn", "fail", "waived"})
+                self.assertTrue(np.isfinite(result["value"]))
+                self.assertTrue(result["detail"])
+            self.assertIsNone(task.preset)
+            metrics = v.measure(task)
+            self.assertEqual(metrics["status"], "unavailable")
+            self.assertIsNone(metrics.get("de76"))
+
+    def test_lint_refusal_withholds_metrics_in_the_report(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            image = _fake_avcam(drop / "fixture-av-cam.bin")
+            digest = _register_identity(self, image)
+            _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                        gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            with mock.patch.object(v, "convert_fuji_look",
+                                   side_effect=v.LookLintError("refused by mock")):
+                report = _report(v.scan_inputs(drop), drop, avcam_path=image,
+                                 avcam_sha256=digest)
+            entry = report["cubes"][0]
+            self.assertEqual(entry["fit"]["status"], "lint-fail")
+            self.assertEqual(len(entry["fit"]["report"]["results"]), 5)
+            self.assertEqual(entry["metrics"]["status"], "unavailable")
+            self.assertEqual(entry["metrics"]["fit_status"], "lint-fail")
+            self.assertIsNone(entry["metrics"].get("de76"))
+            # A refused look is a finding, not a harness error.
+            self.assertEqual(report["errors_summary"]["count"], 0)
+
+    def test_generic_exception_clears_the_preset_and_counts_as_an_error(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            task = _staged_task(drop)
+            stock = self._stock(drop)
+            with mock.patch.object(v, "convert_fuji_look",
+                                   side_effect=RuntimeError("boom")):
+                stage = v.run_fit(task, stock)
+            self.assertEqual(stage["status"], "error")
+            self.assertTrue(stage["internal"])
+            self.assertIn("RuntimeError: boom", stage["error"])
+            self.assertIsNone(task.preset)
+            self.assertEqual(v.measure(task)["status"], "unavailable")
+
+    def test_generic_exception_is_counted_and_shouts_on_stderr(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            image = _fake_avcam(drop / "fixture-av-cam.bin")
+            digest = _register_identity(self, image)
+            _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                        gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            with mock.patch.object(v, "convert_fuji_look",
+                                   side_effect=RuntimeError("boom")):
+                report = _report(v.scan_inputs(drop), drop, avcam_path=image,
+                                 avcam_sha256=digest)
+            entry = report["cubes"][0]
+            self.assertEqual(entry["fit"]["status"], "error")
+            self.assertTrue(entry["fit"]["internal"])
+            self.assertEqual(entry["metrics"]["status"], "unavailable")
+            self.assertEqual(report["errors_summary"]["count"], 1)
+            self.assertEqual(report["errors_summary"]["internal"], 1)
+            self.assertEqual(report["errors_summary"]["member_errors"], 0)
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr):
+                self.assertTrue(v.warn_on_errors(report))
+            self.assertIn("WARNING", stderr.getvalue())
+            self.assertIn("1 recorded harness error(s)", stderr.getvalue())
+
+    def test_input_error_is_unavailable_not_an_internal_error(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            task = _staged_task(drop)
+            stock = self._stock(drop)
+            with mock.patch.object(v, "convert_fuji_look",
+                                   side_effect=ValueError("bad cube")):
+                stage = v.run_fit(task, stock)
+            self.assertEqual(stage["status"], "unavailable")
+            self.assertFalse(stage["internal"])
+            self.assertIsNone(task.preset)
+            self.assertEqual(v.measure(task)["status"], "unavailable")
+
+    def test_metrics_are_withheld_when_the_gate_uses_the_rust_preset(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            task = _staged_task(drop)
+            stock = self._stock(drop)
+            stub = mock.Mock(report={"stub": True})
+            with mock.patch.object(v, "gate_preset_source", return_value=v.GATE_PRESET_RUST), \
+                    mock.patch.object(v, "convert_fuji_look", return_value=stub):
+                stage = v.run_fit(task, stock)
+            self.assertEqual(stage["status"], "ok")
+            self.assertEqual(stage["gate_preset_source"], "bionz_isp")
+            self.assertEqual(stage["measured_preset_source"], v.MEASURED_PRESET_SOURCE)
+            self.assertFalse(stage["metrics_allowed"])
+            self.assertIn("metrics_parity", stage["metrics_reason"])
+            metrics = v.measure(task)
+            self.assertEqual(metrics["status"], "unavailable")
+            self.assertIn("bionz_isp", metrics["reason"])
+            self.assertIsNone(metrics.get("de76"))
+
+    def test_metrics_are_allowed_when_gate_and_measurement_agree(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            task = _staged_task(drop)
+            stock = self._stock(drop)
+            stub = mock.Mock(report={"stub": True})
+            with mock.patch.object(v, "gate_preset_source",
+                                   return_value=v.MEASURED_PRESET_SOURCE), \
+                    mock.patch.object(v, "convert_fuji_look", return_value=stub):
+                stage = v.run_fit(task, stock)
+            self.assertEqual(stage["status"], "ok")
+            self.assertTrue(stage["metrics_allowed"])
+            self.assertNotIn("metrics_reason", stage)
+            self.assertEqual(v.measure(task)["status"], "ok")
+
+    def _override_matrices(self):
+        """A live-JSON style override: a valid A0 that is not the pinned rows."""
+        identity = [1024, 0, 0, 0, 1024, 0, 0, 0, 1024]
+        real = v.load_stock_tables
+
+        def fake(target, avcam_path=None):
+            tables = dict(real(target, avcam_path=avcam_path))
+            tables["a0_stock"] = list(identity)
+            return tables
+
+        return mock.patch.object(v, "load_stock_tables", side_effect=fake)
+
+    def test_live_matrix_override_fails_closed_by_default(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            image = _fake_avcam(drop / "fixture-av-cam.bin")
+            digest = _register_identity(self, image)
+            _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                        gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            with self._override_matrices():
+                report = _report(v.scan_inputs(drop), drop, avcam_path=image,
+                                 avcam_sha256=digest)
+            entry = report["cubes"][0]
+            self.assertEqual(entry["fit"]["status"], "unavailable")
+            self.assertIn("--allow-live-matrices", entry["fit"]["reason"])
+            matrix = entry["fit"]["matrix_source"]
+            self.assertTrue(matrix["active"])
+            self.assertEqual(matrix["replaced"], ["a0"])
+            self.assertEqual(matrix["source"], "live-json-override")
+            self.assertEqual(matrix["evidence"], v.STOCK_MATRIX_EVIDENCE)
+            self.assertEqual(report["stock_tables"]["matrix_source"]["active"], True)
+            self.assertEqual(entry["metrics"]["status"], "unavailable")
+
+    def test_live_matrix_override_is_allowed_explicitly(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            image = _fake_avcam(drop / "fixture-av-cam.bin")
+            digest = _register_identity(self, image)
+            _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                        gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            with self._override_matrices():
+                report = _report(v.scan_inputs(drop), drop, avcam_path=image,
+                                 avcam_sha256=digest, allow_live_matrices=True)
+            entry = report["cubes"][0]
+            self.assertIn(entry["fit"]["status"], ("ok", "lint-fail"))
+            self.assertTrue(entry["fit"]["matrix_source"]["active"])
+            self.assertEqual(entry["fit"]["matrix_source"]["replaced"], ["a0"])
+
+    def test_default_matrix_source_is_the_verified_image(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp)
+            stock = self._stock(drop)
+            self.assertEqual(stock.matrix_source["source"], "av-cam-stock-constants")
+            self.assertFalse(stock.matrix_source["active"])
+            self.assertEqual(stock.matrix_source["replaced"], [])
+            self.assertIn("studio_core.py", stock.matrix_source["override_code"])
+
+
+@unittest.skipIf(np is None, "numpy required for the official-LUT harness")
+class TestWriteConfinement(WriteRootCase):
+    """F5: no harness write path may resolve outside ``WRITE_ROOT``."""
+
+    def test_drop_folder_outside_the_write_root_is_refused(self):
+        outside = _outside_write_root("drop")
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(v.run(drop=outside), 2)
+        self.assertIn("outside the write root", stderr.getvalue())
+        self.assertIn("nothing was written", stderr.getvalue())
+        self.assertFalse(outside.exists())
+
+    def test_init_target_outside_the_write_root_is_refused(self):
+        outside = _outside_write_root("init")
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(v.main(["--init", "--drop", str(outside)]), 2)
+        self.assertIn("refusing", stderr.getvalue())
+        self.assertFalse(outside.exists())
+
+    def test_report_directory_outside_the_write_root_is_refused(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp) / "drop"
+            _write_cube(drop / "ETERNA_F-Log2_to_BT709_33grid.cube",
+                        gamma="F-Log2 to ETERNA", gamut="F-Gamut to ITU-R BT.709")
+            outside = _outside_write_root("out")
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(v.run(drop=drop, out_dir=outside), 2)
+            self.assertIn("outside the write root", stderr.getvalue())
+            self.assertFalse(outside.exists())
+            self.assertFalse((drop / v.EXTRACTED_DIRNAME).exists())
+
+    def test_explicit_report_path_outside_the_write_root_is_refused(self):
+        with self.tmpdir() as tmp:
+            drop = Path(tmp) / "drop"
+            drop.mkdir()
+            outside = _outside_write_root("json")
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(v.run(drop=drop, json_path=outside / "r.json"), 2)
+            self.assertIn("outside the write root", stderr.getvalue())
+            self.assertFalse(outside.exists())
+
+    def test_build_report_refuses_an_extraction_root_outside_the_write_root(self):
+        outside = _outside_write_root("extract-report")
+        with self.assertRaises(v.WriteConfinementError):
+            v.build_report([], drop=outside)
+        self.assertFalse(outside.exists())
+
+    def test_member_extraction_outside_the_write_root_is_refused(self):
+        with self.tmpdir() as tmp:
+            archive_path = Path(tmp) / "pack.zip"
+            with zipfile.ZipFile(archive_path, "w") as archive:
+                archive.writestr("nested/ok.cube", "x")
+            outside = _outside_write_root("extract")
+            with zipfile.ZipFile(archive_path) as archive:
+                with self.assertRaises(v.WriteConfinementError):
+                    v.extract_member(archive, "nested/ok.cube", outside / "extracted")
+                # A traversal member is refused before the root is even resolved.
+                with self.assertRaises(v.ExtractionPathError):
+                    v.extract_member(archive, "../../escape.cube", outside / "extracted")
+            self.assertFalse(outside.exists())
 
 
 if __name__ == "__main__":
