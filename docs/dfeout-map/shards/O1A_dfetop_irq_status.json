@@ -10,8 +10,10 @@
     {
       "id": "dfe-mailbox-protocol",
       "description": "DFE ARM mailbox (0xFC0300F4..FC) command/ack words used during preview start",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8106"
+      ]
     },
     {
       "id": "dfetop-isr-source-map",
@@ -48,9 +50,10 @@
       "prior_evidence": [
         "E0757:dfe"
       ],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8106"
       ]
     },
     {
