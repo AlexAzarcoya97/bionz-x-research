@@ -24,6 +24,8 @@ import io
 import json
 from pathlib import Path
 
+from tools.research.pack_mod_v2 import layout_sha256
+
 PAGE = 4096
 
 
@@ -80,7 +82,7 @@ def build(layout: Path, roots: list[tuple[str, Path]]) -> dict:
                          "elf_sha256": hashlib.sha256(raw).hexdigest()}
     if missing:
         raise SystemExit(f"library files not found under the roots: {missing}")
-    return {"layout": layout.name, "layout_sha256": hashlib.sha256(layout.read_bytes()).hexdigest(),
+    return {"layout": layout.name, "layout_sha256": layout_sha256(layout),
             "method": "anonymous bss of the last PT_LOAD: page_up(p_vaddr+p_memsz) - page_up(p_vaddr+p_filesz)",
             "libraries": entries}
 

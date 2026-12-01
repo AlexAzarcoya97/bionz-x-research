@@ -1,12 +1,11 @@
 """bss caps for Mod Loader v2 reference layouts: an anonymous neighbour of a library is not its bss."""
-import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from tools.research.layout_bss_caps import anon_bss_bytes, layout_libraries, resolve
-from tools.research.pack_mod_v2 import bss_caps_path, load_bss_caps, read_layout
+from tools.research.pack_mod_v2 import bss_caps_path, layout_sha256, load_bss_caps, read_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 MLV2 = ROOT / "tools/native_camera/mlv2"
@@ -26,7 +25,7 @@ class BssCapsTests(unittest.TestCase):
         layout = folder / "layout.txt"
         layout.write_text(SYNTHETIC)
         if caps is not None:
-            doc = {"layout_sha256": hashlib.sha256(layout.read_bytes()).hexdigest(),
+            doc = {"layout_sha256": layout_sha256(layout),
                    "libraries": {k: {"anon_bss": v} for k, v in caps.items()}}
             bss_caps_path(layout).write_text(json.dumps(doc))
         return layout
@@ -60,6 +59,16 @@ class BssCapsTests(unittest.TestCase):
             layout.write_text(SYNTHETIC + "# edited\n")
             with self.assertRaises(ValueError):
                 read_layout(layout)
+
+    def test_crlf_checkout_keeps_the_sidecar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name in ("reference_layout_ilce7m3.txt", "reference_layout_ilce7m3.bss.json"):
+                (folder / name).write_bytes((MLV2 / name).read_bytes())
+            layout = folder / "reference_layout_ilce7m3.txt"
+            layout.write_bytes(layout.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+            self.assertEqual(load_bss_caps(layout), load_bss_caps(MLV2 / "reference_layout_ilce7m3.txt"))
+            self.assertEqual(read_layout(layout), read_layout(MLV2 / "reference_layout_ilce7m3.txt"))
 
     def test_resolve_longest_prefix(self):
         roots = [("/", Path("/r7")), ("/usr", Path("/r15"))]

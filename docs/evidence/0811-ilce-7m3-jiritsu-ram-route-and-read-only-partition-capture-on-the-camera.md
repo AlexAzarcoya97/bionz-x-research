@@ -157,7 +157,8 @@ example `libInfraHdmi.so` has none after it in QEMU and 200,704 bytes on the cam
 
 - `tools/research/layout_bss_caps.py` (new) writes `<layout stem>.bss.json`: for each library of a reference
   layout, the anonymous bss bytes of its last `PT_LOAD`, `page_up(p_vaddr + p_memsz) - page_up(p_vaddr +
-  p_filesz)`, and the ELF's SHA-256; the file is pinned to the layout's SHA-256.
+  p_filesz)`, and the ELF's SHA-256; the file is pinned to the layout's SHA-256, computed over LF line endings so
+  a CRLF checkout (Windows) gives the same digest.
 - `tools/native_camera/mlv2/reference_layout_ilce7m3.bss.json` (new): 90 libraries, 15 with anonymous bss,
   built from the 4.04 updater `nflasha7`/`nflasha15` trees (byte-identical to the camera, section 3.2).
   `libObj.so` (`1117453a…`, the E0808 hash) has 258,048 bytes.
@@ -166,7 +167,7 @@ example `libInfraHdmi.so` has none after it in QEMU and 200,704 bytes on the cam
   520,192 bytes of foreign memory from 12 library ranges (`libInfraBluetooth.so` 200,704). `libObj.so`'s range,
   hook classification and RearLcd60fps's relocation are unchanged. Layouts without a sidecar (ILCE-6400,
   ILCE-6400A) behave as before. The core uses `ref_hi` only to classify hook targets, which are code.
-- `tests/test_pack_mod_v2_bss_caps.py` (6 tests).
+- `tests/test_pack_mod_v2_bss_caps.py` (7 tests, including a CRLF copy of the layout).
 
 ## 6. Privacy
 
