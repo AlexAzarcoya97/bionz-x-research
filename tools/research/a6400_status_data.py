@@ -221,26 +221,29 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-11-30",
     latest=EvidenceRef(
-        evidence_id="E9280",
-        path="docs/evidence/9280-bm35-movie-mod-container-and-kernel-space-cc-hook-boundary.md",
+        evidence_id="E9281",
+        path="docs/evidence/9281-bm35-kernel-module-cc-hook-route.md",
         date="2026-11-30",
-        title="BM-3.5: an offline MovieFilmSims channel container (27/27 Unicorn) and the kernel-space CC-dispatcher hook boundary",
+        title="BM-3.5: a module_alloc kernel-module route installs the movie CC hook and reaches a dispatch, which then faults",
         demonstrated=(
-            "The shared Live Picker source now compiles a LIVE_MOVIE branch that consumes the E9275 multi-look movie "
-            "header, validates the look count, embeds the EC/B8 tables and installs a movie_cc_hook which calls the "
-            "dispatcher's PC-relative bl at +6 at its decoded absolute target 0x63ad4418 and resumes at 0x63d8fed2. "
-            "The 2-look container is 9,336 B (ef469701...) and the 21 photo + 6 movie Unicorn cases pass. In the "
-            "stable QEMU guest a TCG probe records 232 dispatcher hits, all cpsr mode SVC, dereferencing the E9256 "
-            "cc_out pointers 0x643afb84/0x643ae994 (116/116)."
+            "User-space insmod enters sys_init_module and the loader places the module .text in the boot module "
+            "region 0x5f000000-0x60000000 (observed trampolines 0x5f5582a4..0x5f55849c). init_module rewrites the "
+            "12 stock dispatcher bytes at 0x63d8fec6 with MOVW/MOVT + BLX to the module trampoline under "
+            "stop_machine and verifies the readback (48f2...). On the stable QEMU guest the trampoline runs on a "
+            "real SVC dispatch, replays 0x63ad4418 (r0=0xff) and reads cc_out = *(ctx+0x0c) = 0xffff0000 at 3.4 s. "
+            "Offline TestKernelRoute is 34/34 (27 photo/movie + 7 kernel-route, including the unaligned-"
+            "literal regression guard)."
         ),
         boundary=(
-            "The CC dispatcher is kernel LIRO code, so the user-space SMOD v2 loader cannot install the hook: its "
-            "ml_memcmp faults on the supervisor-only page before any write and the guest enters the exception "
-            "monitor, while loader-only and payload-only controls are clean and the payload-only mod auto-ONs. A "
-            "kernel-space installation route is required; the look tables are carried but not applied (BM-3.2). No "
-            "camera, USB or physical SD card was used."
+            "The hook is installed and dispatched but not working: the stock continuation 0x63d8fed4 bl "
+            "0x63ad2178 faults with r0=0 (page domain fault 0x01b at 0, PC 0x63ad2178, LR 0x63d8fed9, "
+            "liro-kliro_81 pid 232) and the guest enters the exception monitor, so no success is claimed. The "
+            "trail is bounded by the loader's missing R_ARM_THM_MOVW_ABS_NC (unknown relocation 47), an unaligned "
+            "Thumb ldr.w pc literal in the first trampoline (guest PC 0xfed3f000), and the unknown r0=0 "
+            "continuation state; rmmod and SMP retirement are unverified. No camera, USB or physical SD card was "
+            "used."
         ),
-        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin + MLV2 loader + TCG observer)",
+        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin, no loader, kernel module via insmod)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(

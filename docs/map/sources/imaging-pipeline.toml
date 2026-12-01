@@ -433,6 +433,7 @@ records = [
   "E2376",
   "E9275",
   "E9280",
+  "E9281",
   "E9252",
   "E9249",
   "E9246",
@@ -3484,3 +3485,10 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "A MovieFilmSims container is built from the multi-look movie header: the shared Live Picker source compiles a LIVE_MOVIE branch that validates MOVIE_N_LOOKS, embeds the EC/B8 tables and installs a movie_cc_hook which replays the 12-byte dispatcher prologue, calls the PC-relative bl at +6 at its decoded absolute target 0x63ad4418 and resumes at 0x63d8fed2, logging cc_out = *(r1 + 0x0c) for the first 8 calls. The container is 9,336 B (ef469701...) and 27/27 Unicorn cases pass. The dispatcher executes in kernel LIRO context (TCG probe: 232 hits, cpsr SVC, cc_out 0x643afb84/0x643ae994), so the user-space SMOD v2 loader cannot install the hook: its ml_memcmp faults on the supervisor-only page before any write, while loader-only and payload-only boots are clean. A kernel-space installation route is required."
 evidence = ["E9280"]
+
+[[claim]]
+id = "C7940"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "A kernel-space route installs the movie CC hook from a loadable module: user-space insmod enters sys_init_module, the loader allocates the module .text from the boot module region 0x5f000000-0x60000000 (observed trampoline 0x5f5582a4..0x5f55849c), and init_module rewrites the 12 stock bytes at 0x63d8fec6 (70b505460c4644f5a4fa2846) with MOVW/MOVT r12 + BLX r12 + NOP to the module trampoline under stop_machine, verifying the readback (48f2...). On the stable QEMU guest the trampoline runs on a real SVC dispatch, replays the stock callee 0x63ad4418 (returns r0=0xff), reads cc_out = *(ctx+0x0c) = 0xffff0000 at ~3.4 s, then the stock continuation 0x63d8fed4 bl 0x63ad2178 faults (page domain fault 0x01b at 0, PC 0x63ad2178, LR 0x63d8fed9, r0=0, liro-kliro_81 pid 232) and the guest enters the exception monitor; no working hook is claimed. The first trampoline resumed with an unaligned Thumb ldr.w pc literal (guest PC 0xfed3f000), fixed with MOVW/MOVT+BX; the 3.0.27 loader lacks R_ARM_THM_MOVW_ABS_NC (unknown relocation 47), so the patch constants are built from a supported ABS32 relocation."
+evidence = ["E9281"]

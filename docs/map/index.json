@@ -809,7 +809,8 @@
         "C436",
         "C5004",
         "C995",
-        "C7939"
+        "C7939",
+        "C7940"
       ],
       "inactive_claims": []
     },
@@ -25870,6 +25871,15 @@
         "status": "verified-offline"
       }
     ],
+    "E9281": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C7940",
+        "file": "9281-bm35-kernel-module-cc-hook-route.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -31310,6 +31320,9 @@
       "qemu-a6400"
     ],
     "9280-bm35-movie-mod-container-and-kernel-space-cc-hook-boundary.md": [
+      "imaging-pipeline"
+    ],
+    "9281-bm35-kernel-module-cc-hook-route.md": [
       "imaging-pipeline"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
