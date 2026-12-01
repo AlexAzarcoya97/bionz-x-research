@@ -1549,7 +1549,8 @@
         "C8100",
         "C8101",
         "C8102",
-        "C8103"
+        "C8103",
+        "C8104"
       ],
       "inactive_claims": []
     },
@@ -25212,6 +25213,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8104",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4003",
@@ -27798,6 +27806,22 @@
         "kind": "claim",
         "id": "C8103",
         "file": "8103-dfeout-o2c-aif-constructors-and-dispatchers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8104",
+        "file": "8103-dfeout-o2c-aif-constructors-and-dispatchers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8104": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8104",
+        "file": "8104-dfeout-o2c-rdcw0-contracts.md",
         "status": "verified-offline"
       }
     ],
@@ -35906,6 +35930,9 @@
       "imaging-pipeline"
     ],
     "8103-dfeout-o2c-aif-constructors-and-dispatchers.md": [
+      "imaging-pipeline"
+    ],
+    "8104-dfeout-o2c-rdcw0-contracts.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

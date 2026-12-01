@@ -1,15 +1,16 @@
 {
   "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
   "image_bytes": 16674456,
-  "overall_pct": 10.58567701774488,
+  "overall_pct": 13.480555723944342,
   "metrics": {
     "contracts": {
       "weight": 0.2,
       "denominator": 21,
-      "maturity_pct": 3.5714285714285716,
+      "maturity_pct": 17.857142857142858,
       "states": {
-        "UNMAPPED": 18,
-        "LOCATED": 3
+        "UNMAPPED": 15,
+        "LOCATED": 3,
+        "SPEC_READY": 3
       }
     },
     "pages": {
@@ -45,10 +46,11 @@
     "strings": {
       "weight": 0.15,
       "denominator": 477,
-      "maturity_pct": 0.4192872117400419,
+      "maturity_pct": 0.6708595387840671,
       "states": {
-        "UNMAPPED": 469,
-        "LOCATED": 8
+        "UNMAPPED": 467,
+        "LOCATED": 8,
+        "DECOMPILED": 2
       }
     }
   },
@@ -123,7 +125,7 @@
       "registers": 0,
       "functions": 5,
       "strings": 97,
-      "maturity_pct": 8.181818181818182
+      "maturity_pct": 12.0
     },
     {
       "id": "O2D",
