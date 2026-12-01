@@ -3546,40 +3546,50 @@
       "vaddr": "0x006068fc",
       "size": 88,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8542"
+      ]
     },
     {
       "symbol": "_ZN2ux6wgtsys10WidgetBase10setAnimateEb",
       "vaddr": "0x006069c8",
       "size": 80,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8542"
+      ]
     },
     {
       "symbol": "_ZN2ux6wgtsys10WidgetBase8addTimerENS0_9TimerTypeEjRKNS_4core2IDE",
       "vaddr": "0x00606a18",
       "size": 52,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8542"
+      ]
     },
     {
       "symbol": "_ZN2ux6wgtsys10WidgetBase11removeTimerERKNS_4core2IDE",
       "vaddr": "0x00606a4c",
       "size": 36,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8542"
+      ]
     },
     {
       "symbol": "_ZN2ux6wgtsys10WidgetBase12onDrawNoticeEv",
       "vaddr": "0x00606ba4",
       "size": 12,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8542"
+      ]
     },
     {
       "symbol": "_ZN2ux4core2IDC1Ev",
