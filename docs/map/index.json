@@ -657,7 +657,9 @@
         "C8529",
         "C8527",
         "C8530",
-        "C8536"
+        "C8534",
+        "C8536",
+        "C8535"
       ],
       "inactive_claims": [
         "R01",
@@ -28001,6 +28003,24 @@
         "status": "verified-offline"
       }
     ],
+    "E8534": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8534",
+        "file": "8534-libobj-o1b-widgetlayouter-open.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8535": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8535",
+        "file": "8535-libobj-o1b-widgetlayouter-move.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8536": [
       {
         "area": "l3-userspace",
@@ -35938,6 +35958,12 @@
       "l3-userspace"
     ],
     "8530-libobj-o2b-blog-objmovierec.md": [
+      "l3-userspace"
+    ],
+    "8534-libobj-o1b-widgetlayouter-open.md": [
+      "l3-userspace"
+    ],
+    "8535-libobj-o1b-widgetlayouter-move.md": [
       "l3-userspace"
     ],
     "8536-libobj-o1b-widgetlayouter-register.md": [
