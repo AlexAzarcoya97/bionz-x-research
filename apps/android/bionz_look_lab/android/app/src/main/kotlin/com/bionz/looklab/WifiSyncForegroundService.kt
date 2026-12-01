@@ -21,6 +21,7 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.provider.DocumentsContract
 import java.io.File
 import java.io.IOException
@@ -143,6 +144,10 @@ class WifiSyncForegroundService : Service() {
     internal var goForeground: (Int, Notification, Int) -> Unit = { id, notification, types ->
         startForeground(id, notification, types)
     }
+
+    // How long the camera may be missing before the sync stops (CameraAbsence).
+    // Internal for SyncPauseServiceTest.
+    internal var cameraGiveUpMs = CameraAbsence.GIVE_UP_MS
 
     // The camera's own log, kept on the phone (CameraLog.kt). Worker thread only.
     private val cameraLog by lazy { CameraLogBook(cameraLogDir(this)) }
@@ -323,6 +328,14 @@ class WifiSyncForegroundService : Service() {
         stopService()
         // Once Android has taken the foreground away, the line may outlive it.
         getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
+    }
+
+    /** The worker found no camera for [cameraGiveUpMs]: the sync stops the usual way. Main thread. */
+    private fun pauseForNoCamera(gen: Int) {
+        // Stopped or started again meanwhile.
+        if (gen != runGen || !running.get()) return
+        notePause(SyncPause.NO_CAMERA)
+        stopSyncLoop()
     }
 
     /** Keeps [pause] for the app, even in a later process, and says it in a notification. */
@@ -818,6 +831,8 @@ class WifiSyncForegroundService : Service() {
         val liveGen = resetLiveSync()
         drainVerifiedStaging()
         var backoffMs = 1000L
+        // Searching for ever would spend Android's daily time for the service.
+        val absence = CameraAbsence(SystemClock::elapsedRealtime, cameraGiveUpMs)
         while (isCurrentRun(gen)) {
             // The camera link has no network yet: wait for its callback
             // (onLinkNetwork wakes the worker) instead of trying the camera,
@@ -829,6 +844,10 @@ class WifiSyncForegroundService : Service() {
                     progress = 0.0
                     speedMbps = 0.0
                 }
+                if (absence.missing()) {
+                    giveUp(gen)
+                    return
+                }
                 sleepWithSignal(LINK_WAIT_MS)
                 continue
             }
@@ -836,6 +855,7 @@ class WifiSyncForegroundService : Service() {
             val client = CameraHttpClient(cfg.host, cfg.port, requireBoundNetwork = true) { boundCameraNetwork }
             try {
                 val status = client.fetchStatus()
+                absence.seen()
                 noteCameraSession(status)
                 captureCameraLog(client, status)
                 backoffMs = 1000L
@@ -925,10 +945,20 @@ class WifiSyncForegroundService : Service() {
                     lastRetryLogged = reason
                     log("Retry in ${backoffMs}ms: $msg")
                 }
+                if (absence.missing()) {
+                    giveUp(gen)
+                    return
+                }
                 sleepWithSignal(backoffMs)
                 backoffMs = minOf(backoffMs * 2L, 10_000L)
             }
         }
+    }
+
+    /** No camera for [cameraGiveUpMs]: this worker leaves, and the main thread stops the sync. */
+    private fun giveUp(gen: Int) {
+        log("No camera for ${cameraGiveUpMs / 60_000L} min: sync stops")
+        mainHandler.post { pauseForNoCamera(gen) }
     }
 
     /**

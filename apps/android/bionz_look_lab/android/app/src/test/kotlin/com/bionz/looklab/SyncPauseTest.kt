@@ -9,6 +9,39 @@ import org.junit.Test
 /** When the sync stops by itself, and what it says (SyncPause.kt). */
 class SyncPauseTest {
 
+    private class FakeClock(var ms: Long = 1_000L) {
+        fun now() = ms
+    }
+
+    @Test
+    fun theSyncGivesUpOnlyAfterTenMinutesWithoutTheCamera() {
+        val clock = FakeClock()
+        val absence = CameraAbsence(clock::now)
+
+        assertFalse("the first miss starts the count", absence.missing())
+        clock.ms += CameraAbsence.GIVE_UP_MS - 1
+        assertFalse(absence.missing())
+        clock.ms += 1
+        assertTrue("ten minutes after the first miss", absence.missing())
+        assertEquals(10 * 60_000L, CameraAbsence.GIVE_UP_MS)
+    }
+
+    @Test
+    fun anAnswerFromTheCameraStartsTheCountAgain() {
+        val clock = FakeClock()
+        val absence = CameraAbsence(clock::now, giveUpMs = 1_000L)
+
+        absence.missing()
+        clock.ms += 900L
+        absence.seen()
+        clock.ms += 900L
+        assertFalse("missing again since only now", absence.missing())
+        clock.ms += 999L
+        assertFalse(absence.missing())
+        clock.ms += 1L
+        assertTrue(absence.missing())
+    }
+
     @Test
     fun androidsTimeLimitMessageIsTheDailyLimit() {
         // As logged on the phone (a service of two types) and as in Android's guide.
@@ -34,7 +67,7 @@ class SyncPauseTest {
     @Test
     fun wireNamesAreTheOnesTheAppReads() {
         assertEquals(
-            listOf("androidLimit", "androidRefused"),
+            listOf("androidLimit", "androidRefused", "noCamera"),
             SyncPause.entries.map { it.wire }
         )
         for (pause in SyncPause.entries) assertEquals(pause, SyncPause.fromWire(pause.wire))

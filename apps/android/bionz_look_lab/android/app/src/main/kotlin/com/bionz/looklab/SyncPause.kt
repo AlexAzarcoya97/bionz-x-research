@@ -17,7 +17,10 @@ enum class SyncPause(val wire: String) {
     ANDROID_LIMIT("androidLimit"),
 
     /** Android refused the foreground for another reason (a start from the background). */
-    ANDROID_REFUSED("androidRefused");
+    ANDROID_REFUSED("androidRefused"),
+
+    /** No camera for [CameraAbsence.GIVE_UP_MS]: the sync stopped rather than search on. */
+    NO_CAMERA("noCamera");
 
     /** The notification's text, in the app's language. */
     fun notice(french: Boolean): String = when (this) {
@@ -30,6 +33,12 @@ enum class SyncPause(val wire: String) {
             "Android n'a pas laissé la synchro tourner en arrière-plan. Ouvrez l'app pour la relancer."
         } else {
             "Android did not let the sync run in the background. Open the app to start it again."
+        }
+        NO_CAMERA -> if (french) {
+            "Aucun appareil depuis 10 minutes\u00a0: la synchro s'est arrêtée pour économiser la batterie. " +
+                "Ouvrez l'app pour la relancer."
+        } else {
+            "No camera for 10 minutes, so the sync stopped to save battery. Open the app to start it again."
         }
     }
 
@@ -47,6 +56,36 @@ enum class SyncPause(val wire: String) {
          */
         fun ofRefusal(message: String?): SyncPause =
             if (message?.contains("time limit", ignoreCase = true) == true) ANDROID_LIMIT else ANDROID_REFUSED
+    }
+}
+
+/**
+ * How long the camera has been missing in one sync run. The worker calls
+ * [missing] each time it finds no camera (no camera network, or no answer)
+ * and [seen] each time the camera answers. Worker thread only.
+ */
+class CameraAbsence(private val now: () -> Long, private val giveUpMs: Long = GIVE_UP_MS) {
+    private var since = NEVER
+
+    fun seen() {
+        since = NEVER
+    }
+
+    /** Notes that the camera is missing; true once it has been missing for [giveUpMs]. */
+    fun missing(): Boolean {
+        val t = now()
+        if (since == NEVER) since = t
+        return t - since >= giveUpMs
+    }
+
+    companion object {
+        /**
+         * Ten minutes: about ten requests for the camera network (the link
+         * asks again about once a minute), and under 3 % of Android's
+         * 6 hours a day for the service.
+         */
+        const val GIVE_UP_MS = 10 * 60_000L
+        private const val NEVER = Long.MIN_VALUE
     }
 }
 

@@ -26,7 +26,8 @@ import org.robolectric.annotation.Config
 
 /**
  * Android's daily time limit for the service (onTimeout, then refused
- * starts), on the real service. The real limit cannot be waited for: Android's calls are made
+ * starts) and the stop after ten minutes without a camera, on the real
+ * service. The real limit cannot be waited for: Android's calls are made
  * directly (onTimeout) or played by a refusing [WifiSyncForegroundService.goForeground].
  */
 @RunWith(RobolectricTestRunner::class)
@@ -174,6 +175,41 @@ class SyncPauseServiceTest {
             "Android did not let the sync run in the background. Open the app to start it again.",
             pauseNotice()!!.text()
         )
+    }
+
+    @Test
+    fun noCameraForTheWholeDelayStopsTheSync() {
+        val service = newService()
+        // No wait: the first miss is the last.
+        service.cameraGiveUpMs = 0L
+        service.onStartCommand(intent(WifiSyncForegroundService.ACTION_START), 0, 1)
+
+        val shadow = shadowOf(service)
+        idleUntil { shadow.isStoppedBySelf }
+
+        assertTrue("the service stopped itself", shadow.isStoppedBySelf)
+        assertTrue("out of the foreground", shadow.isForegroundStopped)
+        assertFalse(snapshot()["serviceRunning"] as Boolean)
+        assertEquals("noCamera", snapshot()["syncPaused"])
+        assertEquals(
+            "No camera for 10 minutes, so the sync stopped to save battery. Open the app to start it again.",
+            pauseNotice()!!.text()
+        )
+    }
+
+    @Test
+    fun theCameraMissingForLessThanTheDelayKeepsTheSync() {
+        val service = newService()
+        service.onStartCommand(intent(WifiSyncForegroundService.ACTION_START), 0, 1)
+
+        // The worker looks for the camera and finds none (no network here).
+        Thread.sleep(300)
+        shadowOf(Looper.getMainLooper()).idle()
+
+        assertFalse(shadowOf(service).isStoppedBySelf)
+        assertTrue(snapshot()["serviceRunning"] as Boolean)
+        assertEquals("", snapshot()["syncPaused"])
+        assertNull(pauseNotice())
     }
 
     @Test
