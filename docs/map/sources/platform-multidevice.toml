@@ -23,6 +23,7 @@ records = [
   "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md",
   "E0809",
   "E0811",
+  "E0812",
   "E0663",
   "E0666",
   "cross_model/aes-key-blocks.tsv",
@@ -261,3 +262,24 @@ doc = "docs/PLATFORM_MODEL.md"
 section = "4. The update chain: what is checked, and what is not"
 observed = "Says whether a modified image is accepted is unknown and that none of the updater tree's files verifies a signature."
 current = "E0666 (physical) finds the camera-side sauu RSA-2048/SHA-256 FDAT signature check and a verified bypass procedure; section 4 should cite it."
+
+[[entity]]
+id = "platform.zve10-plugin-matrix"
+kind = "source"
+name = "ZVE10-Plugin CXD90045 cross-body parity matrix"
+aliases = ["ZVE10-Plugin", "CXD90045 cross-body parity"]
+summary = "Offline cross-body verification of nolan2628/ZVE10-Plugin (44d74f5b) contracts across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01."
+
+[[claim]]
+id = "C21"
+entities = ["platform.zve10-plugin-matrix"]
+status = "verified-offline"
+text = "Offline verification of ZVE10-Plugin (44d74f5b, GPL-3.0) across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01 confirms shared CXD90045 VPH 0xF3445300/0xF3445400 register counts (54 and 3), shared libObj.so GEN_CacheInsImg/sys_getInternalObject/onAnimate encodings, 32-byte avsystemsound .bin alignment, and EABI5 soft-float im.elf ABI, while proving body-specific VMAs, single-library viewUnified2.so menu layout on ILCE-6400/ILCE-6400A, and absence of isValidWifi5GHz on ILCE-6400/ILCE-6400A."
+evidence = ["E0812"]
+
+[[hazard]]
+id = "H03"
+title = "PrFILE2 drive-letter reversal (ZV-E10 B: SD vs ILCE-6400 B: internal flash)"
+effect = "ZVE10-Plugin targets B: as the physical SD card, whereas on ILCE-6400 (E0222) A:/dev/mmca is SD and B:/dev/nflasha23 is excluded internal flash; its camtool/Jiritsu staging, dmode=3p/preload, warm.mode=0, zvc_fl4.ko, /dev/mem writes, and LIRO code injection also violate local camera safety boundaries."
+rule = "Never transfer ZV-E10 B: drive paths or ZVE10-Plugin write-path/preload/LIRO-injection procedures to ILCE-6400."
+evidence = ["E0812", "E0222"]

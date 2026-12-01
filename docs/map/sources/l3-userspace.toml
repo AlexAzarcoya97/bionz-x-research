@@ -8,7 +8,7 @@ title = "L3 user space: original im.elf under InterpreterProbe"
 scope = """
 Original Sony user-space processes (interpreter, linker, libc/NPTL, UIPC/OSAL, DMM, timers, GRM, GLES/Sugilite) executed under InterpreterProbe with explicit guest contracts."""
 evidence_span = "see record index"
-reviewed = "2026-11-26"
+reviewed = "2026-12-01"
 records = [
   "notes/2026-11-21-l3-osd-progress.md",
   "E0001-E0008",
@@ -72,6 +72,7 @@ records = [
   "E8538",
   "E8540",
   "E8542",
+  "E0812",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1027,3 +1028,31 @@ state = "open"
 entities = ["problem.l3-display", "process.im-elf"]
 evidence = ["E0657"]
 next = "Qualify the external av-cam.bin / sub-micro UPM (0x920572 / 0x920021) and ObjPower (0x0059000E) producers so CheckerBootState / CheckerBootType can advance, without injecting replies."
+
+[[entity]]
+id = "l3.avsystemsound-f0"
+kind = "source"
+name = "avsystemsound 32-byte F0 system sound assets"
+aliases = ["avsystemsound", "F0 audio", "Dslr_Emnt_10FPS_Kasha.bin"]
+summary = "System sound .bin assets under share/avsystemsound across ZV-E10, ILCE-6400, and ILCE-6400A."
+
+[[claim]]
+id = "C0812"
+entities = ["l3.avsystemsound-f0"]
+status = "verified-offline"
+text = "All share/avsystemsound/*.bin assets across ZV-E10 2.03 (36/36), ILCE-6400 2.00 (29/29), and ILCE-6400A 1.01 (29/29) are non-empty multiples of 32 bytes, consistent with the Sony 24 kHz F0 32-byte block format (31 samples/block). Dslr_Emnt_10FPS_Kasha.bin is byte-identical between ILCE-6400 2.00 and ILCE-6400A 1.01 (49b002a4...) and distinct on ZV-E10 2.03 (957ae893...)."
+evidence = ["E0812"]
+
+[[entity]]
+id = "l3.elf-abi-softfloat"
+kind = "source"
+name = "im.elf ARM EABI5 soft-float ABI and glibc baseline"
+aliases = ["EABI5 soft-float", "GLIBC_2.4", "GLIBC_2.11.2", "im.elf ABI"]
+summary = "ELF ABI flags and DT_NEEDED symbol-version baseline for im.elf across ZV-E10, ILCE-6400, and ILCE-6400A."
+
+[[claim]]
+id = "C0812-2"
+entities = ["l3.elf-abi-softfloat"]
+status = "verified-offline"
+text = "Across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01, im.elf is ET_EXEC EM_ARM with e_flags = 0x05000002 (EABI5, EF_ARM_ABI_FLOAT_HARD clear) and .gnu.version_r requiring only GLIBC_2.4 and GCC_3.5 (plus OPENSSL_3.0.0 on ZV-E10 2.03 and ILCE-6400A 1.01)."
+evidence = ["E0812"]

@@ -4,7 +4,7 @@
 
 - **Scope:** Thirteen official updaters, nine kernels, command tables, IPC and call graphs, update-chain integrity, firmware signatures, additional bodies (ILCE-7RM4A, ILCE-7M3, ILCE-7RM3A QEMU profile) and the project checkpoint inventory.
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 28 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 29 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -23,6 +23,7 @@ The evidence records are authoritative; follow the links before acting on a clai
 | --- | --- | --- | --- | --- |
 | <a id="h01"></a>H01 | macOS automounts a camera's SD LUNs read-write | On connection in Mass Storage or Auto, macOS mounted both ILCE-7M3 exFAT SD LUNs read-write before any command ran; only the read-only PMBP LUN was mounted read-only. | For host-side read-only sessions remove the SD cards before connecting, or unmount their partitions first, and check partitions (diskN s1), not only whole disks. | [E0809](../evidence/0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md) |
 | <a id="h02"></a>H02 | The USB-debugger preload route does not apply to the ILCE-7M3 | tools/setup_usb_debugger.py --check-only entered Senser on an ILCE-7M3 4.04, then readFile('/etc/ld.so.preload') failed with Senser file-control error 128; the camera answered the debugger's vendor SCSI command with sense 0x5/0x20/0x00 (no native debugger), and the body is not a qualified debugger target. | Do not install a preload or debugger module on the ILCE-7M3; for in-camera reads use the Jiritsu SET_FILE2 RAM route of E0811 with per-command owner approval. | [E0811](../evidence/0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md) |
+| <a id="h03"></a>H03 | PrFILE2 drive-letter reversal (ZV-E10 B: SD vs ILCE-6400 B: internal flash) | ZVE10-Plugin targets B: as the physical SD card, whereas on ILCE-6400 (E0222) A:/dev/mmca is SD and B:/dev/nflasha23 is excluded internal flash; its camtool/Jiritsu staging, dmode=3p/preload, warm.mode=0, zvc_fl4.ko, /dev/mem writes, and LIRO code injection also violate local camera safety boundaries. | Never transfer ZV-E10 B: drive paths or ZVE10-Plugin write-path/preload/LIRO-injection procedures to ILCE-6400. | [E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md), [E0222](../evidence/0222-physical-sd-volume-device-association.md) |
 
 ## Entities
 
@@ -123,7 +124,19 @@ Current knowledge:
 
 - **C17** `OFFLINE` The ILCE-7RM3A 2021 firmware capture boots on the related sony-a7c QEMU machine through Linux root mount, eMMC partition enumeration, raw filesystem fallbacks and AV-CAM startup; CRC-valid power-micro frames extracted from nflasha5.bin pass the liro-kliro_66 fault and the guest logs AIF-LV live-view DMA, while full camera UI behavior remains unverified. ([ilce-7rm3a-qemu](../evidence/notes/ilce-7rm3a-qemu.md))
 
-## Record index (39 files)
+### <a id="platform-zve10-plugin-matrix"></a>ZVE10-Plugin CXD90045 cross-body parity matrix
+
+`platform.zve10-plugin-matrix` | source
+
+Offline cross-body verification of nolan2628/ZVE10-Plugin (44d74f5b) contracts across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01.
+
+Aliases: `ZVE10-Plugin`, `CXD90045 cross-body parity`
+
+Current knowledge:
+
+- **C21** `OFFLINE` Offline verification of ZVE10-Plugin (44d74f5b, GPL-3.0) across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01 confirms shared CXD90045 VPH 0xF3445300/0xF3445400 register counts (54 and 3), shared libObj.so GEN_CacheInsImg/sys_getInternalObject/onAnimate encodings, 32-byte avsystemsound .bin alignment, and EABI5 soft-float im.elf ABI, while proving body-specific VMAs, single-library viewUnified2.so menu layout on ILCE-6400/ILCE-6400A, and absence of isValidWifi5GHz on ILCE-6400/ILCE-6400A. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
+
+## Record index (40 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -152,6 +165,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0789](../evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md) | 2026-11-28 | ILCE-7M3 4.04: macOS package qualification, host USB identity and the 2 MiB PMBP LUN |  | decoded, which corrects E0482's recorded build date: the banner reads **2026-02-09**, not 2026-05-02. / 2.3 Correction to E0482: build date |
 | [E0809](../evidence/0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md) | 2026-11-30 | ILCE-7M3 4.04: USB Connection "Auto" enumerates as `054C:0C01`, "Mass Storage" as `054C:0C02` |  | menu and corrected it to Mass Storage; it is a repeat of run B and is kept as such. Run D is the |
 | [E0811](../evidence/0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md) | 2026-12-01 | ILCE-7M3 4.04 on the camera: a Jiritsu `SET_FILE2` libJit.so constructor runs a RAM-only worker, the four updater partitions are byte-identical, and the Mod Loader v2 reference layout holds |  |  |
+| [E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md) | 2026-12-01 | `nolan2628/ZVE10-Plugin` (`44d74f5b`): offline cross-body verification across `ILCE-ZV-E10` 2.03, `ILCE-6400` 2.00, and `ILCE-6400A` 1.01 |  |  |
 | [aes-key-blocks.tsv](../evidence/cross_model/aes-key-blocks.tsv) |  | attachment |  |  |
 | [command-delta.tsv](../evidence/cross_model/command-delta.tsv) |  | attachment |  |  |
 | [ipc-callgraph-bodies-e0663.tsv](../evidence/cross_model/ipc-callgraph-bodies-e0663.tsv) |  | attachment |  |  |
