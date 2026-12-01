@@ -974,6 +974,12 @@ abstract class AppLocalizations {
   /// **'Your phone is not on the camera\'s Wi-Fi yet. Check the network name and password, then connect from here.'**
   String get testNotOnCameraWifiJoin;
 
+  /// No description provided for @testPhoneWifiOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone\'s Wi-Fi is off, so it cannot reach the camera. Turn it on, then test again.'**
+  String get testPhoneWifiOff;
+
   /// No description provided for @addressCustomNotice.
   ///
   /// In en, this message translates to:
@@ -1772,6 +1778,18 @@ abstract class AppLocalizations {
   /// **'Looking for your camera… The phone rejoins {ssid} by itself when the camera is back.'**
   String cameraLinkSearching(String ssid);
 
+  /// No description provided for @cameraLinkWifiOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone\'s Wi-Fi is off. Turn it on to join the camera: the app connects by itself as soon as Wi-Fi is back.'**
+  String get cameraLinkWifiOff;
+
+  /// No description provided for @cameraLinkTurnOnWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Wi-Fi'**
+  String get cameraLinkTurnOnWifi;
+
   /// No description provided for @cameraLinkNotFound.
   ///
   /// In en, this message translates to:
@@ -1781,13 +1799,13 @@ abstract class AppLocalizations {
   /// No description provided for @cameraLinkNotJoined.
   ///
   /// In en, this message translates to:
-  /// **'The phone did not join {ssid}: Android\'s window was closed, or the password does not match wifisync.cfg. Check the password, then tap Connect again.'**
+  /// **'The phone did not join {ssid}. Android does not say why. Most often, Android\'s window was closed, the password is not the one in wifisync.cfg, or the camera went to sleep or out of reach. Tap Connect to try again.'**
   String cameraLinkNotJoined(String ssid);
 
   /// No description provided for @cameraLinkRefused.
   ///
   /// In en, this message translates to:
-  /// **'Android asked again and the request was refused, or the password is wrong. Tap Connect, then choose {ssid} in Android\'s window.'**
+  /// **'Android said no to {ssid} twice in a row, within seconds. Most often, its window came back and was closed. Tap Connect, then choose {ssid} in Android\'s window. If it happens again, check the password in wifisync.cfg.'**
   String cameraLinkRefused(String ssid);
 
   /// No description provided for @cameraLinkTimeout.

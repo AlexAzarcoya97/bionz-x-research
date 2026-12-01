@@ -76,7 +76,7 @@
     "qemu-a6400": {
       "title": "QEMU sony-a6400 machine",
       "doc": "docs/map/qemu-a6400.md",
-      "reviewed": "2026-11-28",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "qemu-a6700": {
@@ -665,7 +665,9 @@
         "C8535",
         "C8538",
         "C8540",
-        "C8542"
+        "C8542",
+        "C8543",
+        "C8544"
       ],
       "inactive_claims": [
         "R01",
@@ -1561,7 +1563,8 @@
         "C8104",
         "C8105",
         "C0814",
-        "C8107"
+        "C8107",
+        "C8108"
       ],
       "inactive_claims": []
     },
@@ -2583,7 +2586,10 @@
       ],
       "anchor": "platform-multidevice.md#platform-ilce7rm4a",
       "active_claims": [
-        "C12"
+        "C12",
+        "C815",
+        "C819",
+        "C823"
       ],
       "inactive_claims": []
     },
@@ -2719,7 +2725,9 @@
         "C23",
         "C917",
         "C930",
-        "C933"
+        "C933",
+        "C813",
+        "C822"
       ],
       "inactive_claims": []
     },
@@ -3638,6 +3646,43 @@
       "anchor": "qemu-a6400.md#qemu-sd-media",
       "active_claims": [
         "C2762"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a7rm4a-boot": {
+      "area": "qemu-a6400",
+      "name": "ILCE-7RM4A 1.13 packaged boot on sony-a7rm4a",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "sony-a7rm4a",
+        "ilce_7rm4a",
+        "a7R IVA",
+        "0x637A3328",
+        "0x637A3368",
+        "0x637A33A8",
+        "0x637A4070",
+        "0x034433A4",
+        "pcie_slot_ctrl",
+        "There is the latest software version",
+        "pcie-card-reader-device",
+        "1217:8750",
+        "1217:8751",
+        "pcie-sd0",
+        "mmc_pci_sd_probe",
+        "Not found a corresponding slot"
+      ],
+      "anchor": "qemu-a6400.md#qemu-a7rm4a-boot",
+      "active_claims": [
+        "C812",
+        "C813",
+        "C814",
+        "C816",
+        "C817",
+        "C818",
+        "C820",
+        "C821",
+        "C822"
       ],
       "inactive_claims": []
     },
@@ -15624,9 +15669,37 @@
       },
       {
         "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C815",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
         "kind": "hazard",
         "id": "H03",
         "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C812",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C813",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C814",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
       },
       {
         "area": "wifi-and-remote",
@@ -15650,6 +15723,41 @@
         "id": "C0813-2",
         "file": "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C819",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C814",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C816",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C817",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "open"
       }
     ],
     "E0814": [
@@ -15658,6 +15766,43 @@
         "kind": "claim",
         "id": "C8106",
         "file": "0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0816": [
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C823",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C820",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C821",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C822",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
         "status": "verified-offline"
       }
     ],
@@ -25594,6 +25739,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4006",
@@ -28064,6 +28216,13 @@
         "id": "C8101",
         "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
       }
     ],
     "E8101": [
@@ -28078,6 +28237,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8102",
+        "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
         "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
         "status": "verified-offline"
       }
@@ -28154,6 +28320,15 @@
         "kind": "claim",
         "id": "C8107",
         "file": "8107-dfeout-o1b-syncseq.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8108": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "8108-dfeout-header-slot-players.md",
         "status": "verified-offline"
       }
     ],
@@ -28460,6 +28635,24 @@
         "kind": "claim",
         "id": "C8542",
         "file": "8542-libobj-o1b-widgetbase.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8543": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8543",
+        "file": "8543-libobj-o1c-gen-label-balloon.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8544": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8544",
+        "file": "8544-libobj-o1c-gen-label.md",
         "status": "verified-offline"
       }
     ],
@@ -33557,6 +33750,10 @@
       "mods",
       "platform-multidevice"
     ],
+    "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md": [
+      "platform-multidevice",
+      "qemu-a6400"
+    ],
     "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md": [
       "imaging-pipeline",
       "l3-userspace",
@@ -33567,8 +33764,16 @@
     "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md": [
       "imaging-pipeline"
     ],
+    "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md": [
+      "platform-multidevice",
+      "qemu-a6400"
+    ],
     "0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md": [
       "imaging-pipeline"
+    ],
+    "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md": [
+      "platform-multidevice",
+      "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
@@ -36061,6 +36266,24 @@
     "4050-avcam-s2d-cmnhandler-nl-band-c.md": [
       "qemu-a6400"
     ],
+    "4051-avcam-s2d-imola-nl-opa-a.md": [
+      "qemu-a6400"
+    ],
+    "4052-avcam-s2d-imola-nl-opa-b.md": [
+      "qemu-a6400"
+    ],
+    "4053-avcam-s2d-imola-nl-opa-c.md": [
+      "qemu-a6400"
+    ],
+    "4054-avcam-s2d-imola-nl-prm.md": [
+      "qemu-a6400"
+    ],
+    "4055-avcam-s2d-imola-nl-state.md": [
+      "qemu-a6400"
+    ],
+    "4056-avcam-s2d-imola-nl-encstate.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -36388,6 +36611,9 @@
     "8107-dfeout-o1b-syncseq.md": [
       "imaging-pipeline"
     ],
+    "8108-dfeout-header-slot-players.md": [
+      "imaging-pipeline"
+    ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
       "l3-userspace"
     ],
@@ -36488,6 +36714,12 @@
       "l3-userspace"
     ],
     "8542-libobj-o1b-widgetbase.md": [
+      "l3-userspace"
+    ],
+    "8543-libobj-o1c-gen-label-balloon.md": [
+      "l3-userspace"
+    ],
+    "8544-libobj-o1c-gen-label.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

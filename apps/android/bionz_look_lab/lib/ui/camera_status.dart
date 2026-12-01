@@ -99,6 +99,10 @@ extension CameraPhaseOf on SyncSnapshot {
       (cameraLink == 'searching' || cameraLink == 'lost') &&
       (queueLen > 0 || live.active);
 
+  /// The phone's own Wi-Fi is off: the camera link waits for it and asks
+  /// Android nothing (CameraLink.kt). Said instead of the usual hints.
+  bool get phoneWifiOff => serviceRunning && cameraLink == 'wifiOff';
+
   /// Photos still to come from the camera while receiving.
   int get photosToReceive => queueLen > 0 ? queueLen : 1;
 }
