@@ -151,6 +151,8 @@ class TestZve10Wiring(unittest.TestCase):
         self.assertIn('"zv_e10"', (MLV2 / 'package.py').read_text(encoding='utf-8'))
         build = (MLV2 / 'build_wsl.sh').read_text(encoding='utf-8')
         self.assertIn('target_defs=(-DMLV2_TARGET_ZVE10=1)', build)
+        ci = (ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8')
+        self.assertIn('MLV2_TARGET=zv_e10 bash tools/native_camera/mlv2/build_wsl.sh', ci)
 
     def test_zve10_offsets_differ_from_the_other_targets(self):
         for row in layout.HOOKS.values():
