@@ -432,6 +432,35 @@ fn pack_movie(target: &str, output: &Path, allow_synthetic_stock: bool, presets:
     Ok(())
 }
 
+fn resolve_live_table_for_target(
+    look: &bionz_preset::Bzlook,
+    target: &str,
+) -> Result<bionz_preset::CompiledTables, String> {
+    if let Some((_, table)) = look.compiled.iter().find(|(k, _)| k == target) {
+        return Ok(table.clone());
+    }
+    if target == "a6400_8257" {
+        if let Some((_, base)) = look.compiled.iter().find(|(k, _)| k == "a6400") {
+            let mut derived = base.clone();
+            let matches_stock = derived.stock_ec.as_slice() == bionz_preset::stock_a6400_8257::EC_REC28_V1.as_slice()
+                && derived.stock_fc.as_slice() == bionz_preset::stock_a6400_8257::FC_TBL0.as_slice()
+                && derived.stock_a0.as_slice() == bionz_preset::stock_a6400_8257::STOCK_A0.as_slice()
+                && derived.stock_a1.as_slice() == bionz_preset::stock_a6400_8257::STOCK_A1.as_slice()
+                && derived.stock_b2.as_slice() == bionz_preset::stock_a6400_8257::STOCK_B2.as_slice();
+            if !matches_stock {
+                return Err("a6400 stock tables do not match a6400_8257".to_string());
+            }
+            let profile = bionz_preset::known_target("a6400_8257")
+                .ok_or_else(|| "unknown target a6400_8257".to_string())?;
+            derived.avcam_sha256 = profile
+                .avcam_sha256_bytes()
+                .ok_or_else(|| "missing avcam_sha256 for a6400_8257".to_string())?;
+            return Ok(derived);
+        }
+    }
+    Err(format!("no {target} table"))
+}
+
 fn main() -> anyhow::Result<()> {
     match Cli::parse().command {
         Command::Pack { target, mode, output, allow_synthetic_stock, presets } => {
@@ -514,15 +543,18 @@ fn main() -> anyhow::Result<()> {
             let mut skipped = Vec::new();
             for path in &paths {
                 let look = load_bzlook(path)?;
-                let Some((_, table)) = look.compiled.iter().find(|(k, _)| k == &target) else {
-                    skipped.push(format!("{} (no {target} table)", look.meta.name));
-                    continue;
+                let table = match resolve_live_table_for_target(&look, &target) {
+                    Ok(t) => t,
+                    Err(reason) => {
+                        skipped.push(format!("{} ({reason})", look.meta.name));
+                        continue;
+                    }
                 };
                 if !look.spatial.is_empty() {
                     skipped.push(format!("{} (spatial tables)", look.meta.name));
                     continue;
                 }
-                if let Some(reason) = bionz_preset::smod_v2::live_picker_skip_reason(&look.meta.name, table) {
+                if let Some(reason) = bionz_preset::smod_v2::live_picker_skip_reason(&look.meta.name, &table) {
                     skipped.push(format!("{} ({reason})", look.meta.name));
                     continue;
                 }
@@ -1568,5 +1600,25 @@ mod tests {
         assert!(profile.addresses_known, "the packing addresses are verified (E0802)");
         assert_eq!(profile.color_a0_pa, 0x0442_D968);
         assert_eq!(profile.pp_mode_pa, Some(0x0440_7DD8));
+    }
+
+    #[test]
+    fn live_mod_derives_a6400_8257_only_when_stock_matches() {
+        let look = load_bzlook(&PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../mods/film_sims/presets/classic-chrome.bzlook")).unwrap();
+        let derived = resolve_live_table_for_target(&look, "a6400_8257").unwrap();
+        let expected_sha = bionz_preset::known_target("a6400_8257")
+            .unwrap()
+            .avcam_sha256_bytes()
+            .unwrap();
+        assert_eq!(derived.avcam_sha256, expected_sha);
+
+        let mut bad_look = look;
+        for (k, t) in &mut bad_look.compiled {
+            if k == "a6400" {
+                t.stock_ec[0] ^= 1;
+            }
+        }
+        let err = resolve_live_table_for_target(&bad_look, "a6400_8257").unwrap_err();
+        assert!(err.contains("do not match a6400_8257"), "{err}");
     }
 }
