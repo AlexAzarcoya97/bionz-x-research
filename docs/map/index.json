@@ -656,9 +656,16 @@
         "C8527",
         "C8528",
         "C8529",
+        "C8537",
         "C8530",
         "C8532",
-        "C8533"
+        "C8533",
+        "C8534",
+        "C8536",
+        "C8535",
+        "C8538",
+        "C8540",
+        "C8542"
       ],
       "inactive_claims": [
         "R01",
@@ -28154,6 +28161,69 @@
         "status": "verified-offline"
       }
     ],
+    "E8534": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8534",
+        "file": "8534-libobj-o1b-widgetlayouter-open.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8535": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8535",
+        "file": "8535-libobj-o1b-widgetlayouter-move.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8536": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8536",
+        "file": "8536-libobj-o1b-widgetlayouter-register.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8537": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8537",
+        "file": "8537-libobj-o1b-viewbase-abi.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8538": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8538",
+        "file": "8538-libobj-o1b-wgtsys-widget.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8540": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8540",
+        "file": "8540-libobj-wgtsys-layer-mouse.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8542": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8542",
+        "file": "8542-libobj-o1b-widgetbase.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -35703,6 +35773,42 @@
     "4038-avcam-s1b-jpg-nl-b.md": [
       "qemu-a6400"
     ],
+    "4039-avcam-s2a-statecache-nl-band-a.md": [
+      "qemu-a6400"
+    ],
+    "4040-avcam-s2a-statecache-nl-band-b.md": [
+      "qemu-a6400"
+    ],
+    "4041-avcam-s2a-statecache-nl-band-c.md": [
+      "qemu-a6400"
+    ],
+    "4042-avcam-s2a-statecache-nl-band-d.md": [
+      "qemu-a6400"
+    ],
+    "4043-avcam-s2d-imlencstat-nl-band.md": [
+      "qemu-a6400"
+    ],
+    "4044-avcam-s2d-imldecstat-nl-band.md": [
+      "qemu-a6400"
+    ],
+    "4045-avcam-s2a-cdiag-comp-core-band.md": [
+      "qemu-a6400"
+    ],
+    "4046-avcam-s2a-cdiag-comp-seq-band.md": [
+      "qemu-a6400"
+    ],
+    "4047-avcam-s2a-cdiag-comp-mem-io-band.md": [
+      "qemu-a6400"
+    ],
+    "4048-avcam-s2d-cmnhandler-nl-band-a.md": [
+      "qemu-a6400"
+    ],
+    "4049-avcam-s2d-cmnhandler-nl-band-b.md": [
+      "qemu-a6400"
+    ],
+    "4050-avcam-s2d-cmnhandler-nl-band-c.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -36109,6 +36215,27 @@
       "l3-userspace"
     ],
     "8533-libobj-o1b-layoutwidget.md": [
+      "l3-userspace"
+    ],
+    "8534-libobj-o1b-widgetlayouter-open.md": [
+      "l3-userspace"
+    ],
+    "8535-libobj-o1b-widgetlayouter-move.md": [
+      "l3-userspace"
+    ],
+    "8536-libobj-o1b-widgetlayouter-register.md": [
+      "l3-userspace"
+    ],
+    "8537-libobj-o1b-viewbase-abi.md": [
+      "l3-userspace"
+    ],
+    "8538-libobj-o1b-wgtsys-widget.md": [
+      "l3-userspace"
+    ],
+    "8540-libobj-wgtsys-layer-mouse.md": [
+      "l3-userspace"
+    ],
+    "8542-libobj-o1b-widgetbase.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
