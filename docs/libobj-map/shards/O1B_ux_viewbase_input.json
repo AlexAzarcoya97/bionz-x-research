@@ -1750,16 +1750,16 @@
       "vaddr": "0x005c4538",
       "size": 24,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
     },
     {
       "symbol": "_ZN2ux6wgtlay23AnimationPartsConverter4initEv",
       "vaddr": "0x005c4550",
       "size": 26,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
     },
     {
       "symbol": "_ZN2ux6wgtlay5ValueD2Ev",
@@ -2206,16 +2206,16 @@
       "vaddr": "0x005c8f20",
       "size": 46,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
     },
     {
       "symbol": "_ZN2ux6wgtlay15LayoutConverter23getLayoutMasterWidgetIDEjRj",
       "vaddr": "0x005c8f4e",
       "size": 38,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
     },
     {
       "symbol": "_ZN2ux6wgtlay15LayoutConverterC2Ev",
@@ -2546,8 +2546,8 @@
       "vaddr": "0x005cada8",
       "size": 188,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
     },
     {
       "symbol": "_ZN2ux6wgtlay14WidgetLayouter19getWidgetList_debugEjjRNS_4core16TDoubleEndedListINS0_10WidgetInfoENS2_13TLinkAccessorIS4_EEEE",
@@ -2586,32 +2586,32 @@
       "vaddr": "0x005cb28c",
       "size": 136,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
     },
     {
       "symbol": "_ZN2ux6wgtlay14WidgetLayouter29createAnimationPartsConverterEjj",
       "vaddr": "0x005cb43e",
       "size": 24,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
     },
     {
       "symbol": "_ZN2ux6wgtlay14WidgetLayouter26registerAnimationClassInfoEPNS0_18AnimationClassInfoE",
       "vaddr": "0x005cb63c",
       "size": 140,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
     },
     {
       "symbol": "_ZN2ux6wgtlay14WidgetLayouter14sys_initializeEv",
       "vaddr": "0x005cb700",
       "size": 68,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8536"]
     },
     {
       "symbol": "_ZN2ux6wgtlay14WidgetLayouter12sys_finalizeEv",
