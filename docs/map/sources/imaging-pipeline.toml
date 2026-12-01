@@ -446,6 +446,7 @@ records = [
   "E8102",
   "E8103",
   "E8104",
+  "E8105",
 ]
 
 [[entity]]
@@ -3653,4 +3654,11 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), page 0xfc0e1000..0xfc0e1fff (0xfc0e1100) has zero references in av-cam.bin and kmod/*.ko (remains UNMAPPED); instead Camera::DFECore::RdcW0 (0x63786fb0, vtable 0x644fb0d8) and RdcW1 (0x63786fd0, vtable 0x644fb148) store [this+4] = 0xFC000000 and program 0xFC0A8000..0xFC0A8C10 plus DfeTop crossbar 0xFC0A0500..0xFC0A0564. Original-code Unicorn Cortex-A9 replays with stub_hits == [] (tests.test_dfeout_o2c_rdcw0_replay) across vtable[11] (0x63cda33e), vtable[10] (0x63786b80 modes 0..8), vtable[0] (0x63cda2d4), vtable[1] (0x63cd9cba), RdcW1 (0x63786d70, 0x63cda314), and Aif type 3 (0x637801cc(3,0) -> 0xFC0A9200) promote rdcw0-arm-sequence, rdcw0-wp-advance-condition, and rdcw0-writer-select to SPEC_READY; vtable[7] (0x63786568/0x63786588, stopped at logger 0x6393ff0c) promotes strings 0x63ef42a3/0x63ef42b0 to DECOMPILED."
 evidence = ["E8104", "E8103", "E4003"]
+
+[[claim]]
+id = "C8105"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn Cortex-A9 replays with stub_hits == [] (tests.test_dfeout_o1a_dfetop_replay) verify the 17-code DFE top ISR 0x6377dc08 (GIC 0x85) across all 16 tbb codes (0xFC01FF00 = 0..15, ack = 1), 0x6377d9f0/0x6377daae across all 19 VIC registers (0xfc01f010/014/01c/110..17c), 0x63788cf0 (DFE SRAM 0xfc040000/0xfc060000), 0x639ad62c/0x639ad64c, 0x6378236c/0x63cd84b2 (0xfc0a0014/020/02c), and bof bit-0 readers 0x6378059c/0x6378621c (0xFC0A112C/0xFC0AD64C), promoting dfetop-isr-source-map, 4 pages, 3 functions, and 22 registers in O1A_dfetop_irq_status.json to SPEC_READY; stopped replays (0x63782130 at 0x635dcfa4/0x6393ff0c, 0x63780ed4 at 0x635dd340, 0x63780910 at blx r3, 0x6377dc08 code 16 at 0x6393ff0c) promote formatter-bof-semantics, 0xfc030000, 3 functions, 20 0xfc0a0000 registers, and O1A shard string 0x63ef2287 to DECOMPILED (156 UNMAPPED; 0x63ef2ef3 observed in 0x63782130 and 0x63ef2d1d in 0x63780910 literal pool are not in any shard)."
+evidence = ["E8105", "E4006", "E0757:dfe"]
 

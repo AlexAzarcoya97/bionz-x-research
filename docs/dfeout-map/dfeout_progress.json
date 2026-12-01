@@ -1,56 +1,59 @@
 {
   "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
   "image_bytes": 16674456,
-  "overall_pct": 13.480555723944342,
+  "overall_pct": 20.29918152004323,
   "metrics": {
     "contracts": {
       "weight": 0.2,
       "denominator": 21,
-      "maturity_pct": 17.857142857142858,
+      "maturity_pct": 25.476190476190474,
       "states": {
-        "UNMAPPED": 15,
-        "LOCATED": 3,
-        "SPEC_READY": 3
+        "UNMAPPED": 13,
+        "SPEC_READY": 4,
+        "DECOMPILED": 1,
+        "LOCATED": 3
       }
     },
     "pages": {
       "weight": 0.1,
       "denominator": 29,
-      "maturity_pct": 17.93103448275862,
+      "maturity_pct": 33.79310344827586,
       "states": {
-        "UNMAPPED": 23,
-        "DECOMPILED": 2,
-        "SPEC_READY": 4
+        "SPEC_READY": 8,
+        "DECOMPILED": 3,
+        "UNMAPPED": 18
       }
     },
     "registers": {
       "weight": 0.3,
       "denominator": 545,
-      "maturity_pct": 10.36697247706422,
+      "maturity_pct": 16.60550458715597,
       "states": {
-        "UNMAPPED": 319,
-        "LOCATED": 226
+        "SPEC_READY": 22,
+        "DECOMPILED": 20,
+        "LOCATED": 226,
+        "UNMAPPED": 277
       }
     },
     "functions": {
       "weight": 0.25,
       "denominator": 66,
-      "maturity_pct": 19.62121212121212,
+      "maturity_pct": 26.893939393939394,
       "states": {
-        "UNMAPPED": 35,
-        "LOCATED": 23,
-        "DECOMPILED": 2,
-        "SPEC_READY": 6
+        "DECOMPILED": 5,
+        "SPEC_READY": 9,
+        "UNMAPPED": 29,
+        "LOCATED": 23
       }
     },
     "strings": {
       "weight": 0.15,
       "denominator": 477,
-      "maturity_pct": 0.6708595387840671,
+      "maturity_pct": 0.7966457023060797,
       "states": {
-        "UNMAPPED": 467,
-        "LOCATED": 8,
-        "DECOMPILED": 2
+        "UNMAPPED": 466,
+        "DECOMPILED": 3,
+        "LOCATED": 8
       }
     }
   },
@@ -65,7 +68,7 @@
       "registers": 44,
       "functions": 6,
       "strings": 157,
-      "maturity_pct": 0.23255813953488372
+      "maturity_pct": 21.441860465116292
     },
     {
       "id": "O1B",

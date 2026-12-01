@@ -1550,7 +1550,8 @@
         "C8101",
         "C8102",
         "C8103",
-        "C8104"
+        "C8104",
+        "C8105"
       ],
       "inactive_claims": []
     },
@@ -14491,6 +14492,13 @@
         "status": "inference"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8105",
+        "file": "0757-qemu-dfe-sgc0-syncseq-slvsec-rdcw0-pipeline.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C28",
@@ -25310,6 +25318,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8105",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4006",
@@ -27822,6 +27837,15 @@
         "kind": "claim",
         "id": "C8104",
         "file": "8104-dfeout-o2c-rdcw0-contracts.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8105": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8105",
+        "file": "8105-dfeout-o1a-dfetop-isr-and-status.md",
         "status": "verified-offline"
       }
     ],
@@ -35933,6 +35957,9 @@
       "imaging-pipeline"
     ],
     "8104-dfeout-o2c-rdcw0-contracts.md": [
+      "imaging-pipeline"
+    ],
+    "8105-dfeout-o1a-dfetop-isr-and-status.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
