@@ -638,6 +638,7 @@
         "C8512",
         "C8515",
         "C8511",
+        "C8526",
         "C8517",
         "C8519",
         "C8520",
@@ -651,7 +652,11 @@
         "C8509",
         "C8514",
         "C8516",
-        "C8518"
+        "C8518",
+        "C8528",
+        "C8529",
+        "C8527",
+        "C8530"
       ],
       "inactive_claims": [
         "R01",
@@ -27950,6 +27955,51 @@
         "status": "verified-offline"
       }
     ],
+    "E8526": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8526",
+        "file": "8526-libobj-o2a-model-factories.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8527": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8527",
+        "file": "8527-libobj-o1b-viewbase-lifecycle.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8528": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8528",
+        "file": "8528-libobj-o1b-viewbase-layout-timer.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8529": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8529",
+        "file": "8529-libobj-o1b-viewbase-caution-funcevent.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8530": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8530",
+        "file": "8530-libobj-o2b-blog-objmovierec.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -35487,6 +35537,12 @@
     "4034-avcam-s1b-sdf-nl-remainder.md": [
       "qemu-a6400"
     ],
+    "4035-avcam-s1b-adf-nl-band.md": [
+      "qemu-a6400"
+    ],
+    "4036-avcam-s1b-vdf-abt-nl-band.md": [
+      "qemu-a6400"
+    ],
     "4037-avcam-s1b-jpg-nl-a.md": [
       "qemu-a6400"
     ],
@@ -35863,6 +35919,21 @@
       "l3-userspace"
     ],
     "8522-libobj-o2c-still-effect.md": [
+      "l3-userspace"
+    ],
+    "8526-libobj-o2a-model-factories.md": [
+      "l3-userspace"
+    ],
+    "8527-libobj-o1b-viewbase-lifecycle.md": [
+      "l3-userspace"
+    ],
+    "8528-libobj-o1b-viewbase-layout-timer.md": [
+      "l3-userspace"
+    ],
+    "8529-libobj-o1b-viewbase-caution-funcevent.md": [
+      "l3-userspace"
+    ],
+    "8530-libobj-o2b-blog-objmovierec.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
@@ -36290,6 +36361,36 @@
     ],
     "cross_model/uvc-modules.tsv": [
       "platform-multidevice"
+    ],
+    "external-a5100-kernel-bringup/README.md": [
+      "a6000-emulator"
+    ],
+    "external-a5100-kernel-bringup/kemco_cmdline.txt": [
+      "a6000-emulator"
+    ],
+    "external-a5100-kernel-bringup/proc_bus_input_devices.txt": [
+      "a6000-emulator"
+    ],
+    "external-a5100-kernel-bringup/proc_cpuinfo.txt": [
+      "a6000-emulator"
+    ],
+    "external-a5100-kernel-bringup/proc_interrupts.txt": [
+      "a6000-emulator"
+    ],
+    "external-a5100-kernel-bringup/proc_iomem.txt": [
+      "a6000-emulator"
+    ],
+    "external-a5100-kernel-bringup/proc_meminfo.txt": [
+      "a6000-emulator"
+    ],
+    "external-a5100-kernel-bringup/proc_modules.txt": [
+      "a6000-emulator"
+    ],
+    "external-a5100-kernel-bringup/proc_partitions.txt": [
+      "a6000-emulator"
+    ],
+    "external-a5100-kernel-bringup/proc_version.txt": [
+      "a6000-emulator"
     ],
     "external-a6000-emulator/README.md": [
       "a6000-emulator"

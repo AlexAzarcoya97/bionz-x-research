@@ -4,7 +4,7 @@
 
 - **Scope:** The QEMU sony-a6400 board: captured four-core boot, av-cam and CamCore sequencing, CXD90045 DFE/DrvSGC0/SyncSeq/SLVS-EC/RdcW0 sensor front-end, SIO/sub-micro, display/rear panel, Ydet/CamPig, live-view frame, contributor scores, Custom OS handover guards and DMA engines.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 69 of 901 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 69 of 903 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -951,7 +951,7 @@ Current knowledge:
 
 Related: [QEMU sony-a6400 board](#qemu-board)
 
-## Record index (901 files)
+## Record index (903 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1776,6 +1776,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E4032](../evidence/4032-avcam-s2d-iml-handler-nl-bands.md) | 2026-12-01 | S2D: the newline-terminated IMOLA handler log bands (`ENCHANDLER`, `DECHANDLER`) on `dd8f8d0c` |  | (the `0x639c4434` row carries the corrected 572, not the index row's 578). |
 | [E4033](../evidence/4033-avcam-s1b-sdf-int-error-nl-band.md) | 2026-12-01 | Shard S1B `SDF`: the newline-terminated `[SDF][INT_ERROR]` band on `dd8f8d0c` |  |  |
 | [E4034](../evidence/4034-avcam-s1b-sdf-nl-remainder.md) | 2026-12-01 | Shard S1B `SDF`: the remaining newline-terminated `[SDF]` bands on `dd8f8d0c` |  | own decoder and re-read every consumer row against the disassembly. Refuted / prose was corrected before commit (section 6); no site or consumer row was |
+| [E4035](../evidence/4035-avcam-s1b-adf-nl-band.md) | 2026-12-01 | Shard S1B `ADF`: the newline-terminated `[ADF]` log band on `dd8f8d0c` |  | the consumer rows against the disassembly; the refuted prose is listed in section 6. / Of the 718 functions, 518 use the index extent unchanged. The other 200 are corrected, |
+| [E4036](../evidence/4036-avcam-s1b-vdf-abt-nl-band.md) | 2026-12-01 | Shard S1B `VDF`: the newline-terminated `[VDF-ABT]` band on `dd8f8d0c` |  | Correction:** 45 of the 161 index rows start 2 or 4 B after the true entry, 43 extents end at the next routine's lead-in, and 129 site rows plus 68 consumer rows were re-keyed. / \| Correction \| Band a \| Band b \| Total \| |
 | [E4037](../evidence/4037-avcam-s1b-jpg-nl-a.md) | 2026-12-01 | Shard S1B `jpg`: the newline-terminated `[jpg]` band (lower half) on `dd8f8d0c` |  | consumers, and each affected row states the old index row and the correction. |
 | [E4038](../evidence/4038-avcam-s1b-jpg-nl-b.md) | 2026-12-01 | Shard S1B `jpg`: the newline-terminated `[jpg]` band, band b, on `dd8f8d0c` |  | 5. Scope correction: pointer reuse, and the five invocations without their own pair / Address correction:** the Ghidra list gives `0x63a0a8aa` for row 8, but the branch instruction begins at |
 | [E6000](../evidence/6000-avcam-2e-sadsp-rsw-pnlevf-original-replay.md) | 2026-11-29 | `av-cam.bin` shard 2E: bounded original-code Unicorn replay of SA DSP, ABB RSW and `PNLEVF` spans |  |  |
