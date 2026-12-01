@@ -1042,8 +1042,10 @@
       "vaddr": "0x003fe860",
       "size": 14,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase14widgetUserTestEP5Event",
@@ -1070,8 +1072,10 @@
       "vaddr": "0x003fe87a",
       "size": 14,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase29__onDumpElementPropertyCustomERN2ux4core16TDoubleEndedListINS_21PropertyListContainerENS1_13TLinkAccessorIS3_EEEE",
@@ -1098,16 +1102,20 @@
       "vaddr": "0x003fe97c",
       "size": 14,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase9pushEventEmP9ParamList",
       "vaddr": "0x003fe98c",
       "size": 132,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase9getViewIdEv",
@@ -1154,8 +1162,10 @@
       "vaddr": "0x003feb9c",
       "size": 96,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase14widgetUserTestEPK9ParamList",
@@ -1172,8 +1182,10 @@
       "vaddr": "0x003fedea",
       "size": 94,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN13AppWidgetBase9setViewIdEi",
@@ -1200,8 +1212,10 @@
       "vaddr": "0x003fef92",
       "size": 38,
       "cpp_class": "AppWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8532"
+      ]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase13getWidgetTypeEv",
