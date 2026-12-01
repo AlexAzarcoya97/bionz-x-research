@@ -71,7 +71,10 @@
      (`bake_camera_b8` called from `pack_movie`) predates this round and was verified here,
      not reimplemented.
   9. **Offline suites stay green.** `test_mod_v2_unicorn.py` 38/38 (two new E9287 cases) with
-     the fixed, baseline and activation modules (`logs/live_picker_unicorn_*.log`);
+     the fixed, baseline and activation modules (`logs/live_picker_unicorn_cp43fix.log:45-47`,
+     `logs/live_picker_unicorn_base.log:45-47`, `logs/live_picker_unicorn_activate_final.log:45-47`).
+     Superseded default run retained in receipts as `logs/live_picker_unicorn_default.log`
+     (`FAILED` at `:100-102`).
      `cargo test -p bionz-cli` 9/9; `knowledge_map check` OK; `ci_check --summary` 6/6 PASS.
 - **Status:** **SUB-GATES 1 AND 3 ACTIVATED/VERIFIED (QEMU MOV/MON row); SUB-GATE 2 VERIFIED
   (host emission).** The row byte that drives `LutMode` is identified and the kernel route
@@ -109,8 +112,10 @@
     `run8/` refusal with the activation code compiled in; `run9/` stock observer-free
     (RefAdr[1]/[2] + bank); `run10/` stock observer-free (live B8 block).
   - `verification.json` + `verify.py` (offline model, comparisons, per-run trace statistics);
-    `logs/verify.log`, `logs/live_picker_unicorn_{default,base,activate,cp43fix}.log`,
-    `logs/knowledge_map_check.log`, `logs/ci_check.log`;
+    `logs/verify.log`, `logs/live_picker_unicorn_base.log`,
+    `logs/live_picker_unicorn_activate_final.log`, `logs/live_picker_unicorn_cp43fix.log`,
+    plus the earlier `logs/live_picker_unicorn_default.log`; `logs/knowledge_map_check.log`,
+    `logs/ci_check.log`, `logs/remediation_knowledge_map.log`, `logs/remediation_ci_check.log`;
     `analysis/` (Capstone disassembly of `FUN_63ad396c`, `FUN_63ad4418`, `FUN_63ad0fc8`,
     `FUN_63ad0930`, `FUN_63ad04dc`, `FUN_63d8fec6`); `movie_payload_generated.h`;
     `probe.py`, `diff.patch`.

@@ -3506,7 +3506,7 @@ text = "The E9281 continuation fault is the dispatcher frame's saved link word, 
 evidence = ["E9285"]
 
 [[claim]]
-id = "C7942"
+id = "C7943"
 entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The movie CC-row LutMode is selected by FUN_63ad396c from the CC tuning object at GOT 0x645a6d1c (0x6442d768): MOV/MON reads +0x150 (or +0x152 when ctx[0x2e] == 1), CAP +0x154/+0x156 and SA +0x158/+0x15c; FUN_63ad4418 stores it at cc_out+4 (0x63ad4aa8) and FUN_63ad0fc8 maps (LutMode & 0xf) to RefAdr[0..2] (0x64490025/0x64490659/0x64490cf9) at cc_out+0x64, writes the LUT type at +0x68 and ConvSD = bit 4 at +0x69 (FUN_63ad08c8; only when LutMode != 0xFF and (LutMode & 0x60) == 0). The packaged QEMU boot runs the MOV/MON row at 0x02: 51 dispatches read cc_out+0x64 = RefAdr[2] and the live RefAdr[2] (679 nonzero bytes) packs byte-exactly to the SRAM bank (d0b9b04b...). A kernel-route write of +0x150/+0x152 = 0x00 with a staged 3-plane RefAdr[0] makes the dispatcher pack that table exactly as the image's 405-node permutation predicts (1ff51661..., observed and observer-free) at Level = 8 on the unscaled path; 0xFF selects nothing (cc_out+0x64 = 0, bank stays stock) while 0x10 sets ConvSD = 1 and runs the E0505 Q14 BT.601<->709 conversion for all 405 nodes per pack (3aa296c1...). Boundaries: the guest runs the monitor row, not 4K S-Log3 recording; the Level <= 7 scaling branch is unexercised; the live B8 block reads zero in this boot."

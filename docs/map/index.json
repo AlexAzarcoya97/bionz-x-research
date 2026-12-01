@@ -811,7 +811,7 @@
         "C995",
         "C7939",
         "C7941",
-        "C7942"
+        "C7943"
       ],
       "inactive_claims": [
         "C7940"
@@ -25906,7 +25906,7 @@
       {
         "area": "imaging-pipeline",
         "kind": "claim",
-        "id": "C7942",
+        "id": "C7943",
         "file": "9287-m3-subgates-lutmode-b8-live-verify.md",
         "status": "verified-offline"
       }
