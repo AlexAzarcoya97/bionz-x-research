@@ -35,6 +35,7 @@ records = [
   "external-a6000-mods/*",
   "E2766",
   "E2768",
+  "E2770",
 ]
 
 [[entity]]
@@ -409,6 +410,13 @@ entities = ["mod.loader-v2"]
 status = "verified-offline"
 text = "The anonymous mapping that follows a library in a maps capture is not always its bss: for 27 of the 90 ILCE-7M3 reference libraries it differs between QEMU and the camera because the kernel merges a neighbour into it (libInfraHdmi.so: none vs 200,704 bytes). pack_mod_v2.read_layout now caps that extension at the library's own ELF bss (page_up(p_vaddr+p_memsz) - page_up(p_vaddr+p_filesz) of the last PT_LOAD) from a <layout>.bss.json sidecar pinned to the layout's SHA-256 (tools/research/layout_bss_caps.py); in the ILCE-7M3 reference this removes 520,192 bytes from 12 library ranges, leaves libObj.so and RearLcd60fps's relocation unchanged, and layouts without a sidecar behave as before. The core uses a library's reference end only to classify hook targets."
 evidence = ["E0811"]
+
+[[claim]]
+id = "C37"
+entities = ["mod.loader-v2"]
+status = "verified-offline"
+text = "Mod Loader v2 has a target zv_e10 for the ZV-E10 2.02 (build 8.2.7.6). tools.fw_profiles resolves 11 of the loader's 13 sites; the two it flags were resolved by hand: the refresh hook is the PAS_MenuListTab row draw at viewUnified2.so +0x862320, whose only caller is the menu refresh +0x8629f8 (8th call, as on the ILCE-7C and 6400A), rebuilt with a 0x74/0x18 frame and the menu in r5, so the guard checks and the trampoline replays the 2.02 bytes; slot 6 of the second tab-rectangle table is +0xa8b2f8, read by the tab layout loop like table 1, with no other reference. Menu and row members are the ILCE-6400 ones. In Unicorn the gcc guard passes 24 checks against the 2.02 libraries and the shim and core pass 51 on the real hook sites, including a WiFiSync package relocated against libmpr.so; the five other targets build byte-identical. Not run on a ZV-E10; no emulator boots 2.02."
+evidence = ["E2770"]
 
 [[frontier]]
 id = "F02"

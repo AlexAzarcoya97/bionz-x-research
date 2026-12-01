@@ -32,7 +32,7 @@ More mods, formats and per-build notes: [mods/README.md](mods/README.md).
 | `ILCE-6400A` | Mods and SD auto-boot verified in QEMU ([`mods/ilce_6400a/`](mods/ilce_6400a/README.md)) |
 | `ILCE-6100` | PhotonBin 6MP and Mod Loader v2 SD boot verified on camera |
 | `DSC-RX100M7` | Firmware 1.00, build `29110_03.2021050601`. The build CLI selects the original Phase B menu core. Verified offline against the owner's release. [Target guide](docs/evidence/mods/rx100m7-phase-b-core.md) |
-| `ZV-E10` | Touch menu by direct RAM injection verified on camera; Mod Loader untested |
+| `ZV-E10` | Touch menu by direct RAM injection verified on camera; `mlv2 --target zv_e10` port for firmware 2.02 checked offline only, not run on a camera ([E2770](docs/evidence/2770-zve10-202-mod-loader-v2-target-and-two-hand-resolved-sites.md)) |
 | `ILCE-7C` | Experimental `sony-a7c` QEMU machine and `mlv2 --target a7c` port ([E9203](docs/evidence/9203-ilce-7c-qemu-and-mlv2-port.md), [E9204](docs/evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md)) |
 | `ILCE-6600` · `ILCE-7M3` · `ILCE-7RM4A` | Reference profiles: symbols and USB IDs mapped offline, waiting for testers |
 | `ILCE-7RM3A` | `mlv2 --target ilce_7rm3a` (build `8.2.6.0`): Mod Loader v2 and WiFiSync loading checked offline in Unicorn against an owner's dump; never run on a camera ([E2768](docs/evidence/2768-ilce-7rm3a-mod-loader-v2-port.md)) |
@@ -91,7 +91,7 @@ python -m unittest discover -s tests -q
 
 The last recorded full offline suite had 4616 tests (2026-11-30, [`docs/TOOLCHAIN.md`](docs/TOOLCHAIN.md)); skips are never counted as passes.
 
-![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=ef228399616f)
+![Research status: demonstrated results and remaining boundaries](docs/images/research-status.svg?v=e08eed288393)
 
 [Test suite growth over time](docs/images/test-growth.svg) · [av-cam.bin deep-analysis progress](docs/images/avcam-status.svg) · [DFE output-path progress](docs/DFEOUT_RESEARCH_MAP.md) · [Current technical state](docs/CURRENT_STATE.md) · [Knowledge map](docs/map/README.md)
 
