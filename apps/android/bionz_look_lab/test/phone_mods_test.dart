@@ -287,6 +287,7 @@ void main() {
       expect(files('8.2.6.0'), [
         'MenuTouchFull.mod',
         'RearLcd60fps.mod',
+        'ModsTabLook.mod',
         'OpenGateSensor.mod',
         'OpenGate32.mod',
         'WiFiSync.mod',
@@ -334,9 +335,15 @@ void main() {
         v1.note,
         contains('Not run from the phone on an 8.2.6.0 camera yet'),
       );
-      final tabLook = t.pin('mods_tab_look', '8.2.6.0')!;
+      // ModsTabLook: the 8.2.6.0 file; the 8.2.5.7 port waits for a Mod Loader
+      // release that looks for its hook there.
+      expect(t.pin('mods_tab_look', '8.2.6.0')!.available, isTrue);
+      final tabLook = t.pin('mods_tab_look', '8.2.5.7')!;
       expect(tabLook.available, isFalse);
-      expect(tabLook.reason, contains('published'));
+      expect(
+        tabLook.reason,
+        contains('looks for its hook at the 8.2.6.0 address only'),
+      );
     });
 
     test('the ILCE-6400A has its catalog and no Mod Loader yet', () {
@@ -591,7 +598,9 @@ void main() {
         expect(
           _inRow(
             'mods_tab_look',
-            find.text('Exists for the A6400A, not yet for the A6400.'),
+            find.text(
+              'Exists for version 8.2.6.0, not yet for your version 8.2.5.7.',
+            ),
           ),
           findsOneWidget,
         );
@@ -600,7 +609,9 @@ void main() {
         expect(
           _inSheet(
             'mods_tab_look',
-            find.text('Exists for the A6400A, not yet for the A6400.'),
+            find.text(
+              'Exists for version 8.2.6.0, not yet for your version 8.2.5.7.',
+            ),
           ),
           findsOneWidget,
         );

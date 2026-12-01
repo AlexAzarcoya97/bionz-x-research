@@ -68,8 +68,10 @@ class PhoneModCatalogTest {
         assertEquals(ReleaseBuild5.TOUCH_MOD.size to ReleaseBuild5.TOUCH_MOD.sha256, touch.size to touch.sha256)
         for (m in catalog.mods.filter { !it.available }) {
             assertNull(m.artifact)
-            assertTrue(m.id, m.reason!!.contains("published") || m.reason!!.startsWith("Computer only for now"))
+            assertTrue(m.id, m.id == "mods_tab_look" || m.reason!!.startsWith("Computer only for now"))
         }
+        // ModsTabLook's 8.2.5.7 port waits for a Mod Loader release that looks for its hook there.
+        assertTrue(catalog.byId("mods_tab_look")!!.reason!!.contains("looks for its hook at the 8.2.6.0 address only"))
         // Controller ruling: Arrivederci stays on the computer (it can leave a colour matrix in Backup.bin).
         assertTrue(catalog.byId("arrivederci")!!.reason!!.startsWith("Computer only for now"))
         assertEquals("ILCE-6400 firmware 2.00, build 8.2.5.7", catalog.cameraWords)
@@ -79,13 +81,19 @@ class PhoneModCatalogTest {
     fun build8260GetsTheFilesTheModManagerBundles() {
         val c = a6400.catalog("8.2.6.0")
         assertEquals("8.2.6.0", c.build)
-        assertEquals(setOf("menu_touch_full", "rear_lcd_60fps", "open_gate_sensor", "open_gate_32", "wifisync"), c.mods.filter { it.available }.map { it.id }.toSet())
+        assertEquals(
+            setOf("menu_touch_full", "rear_lcd_60fps", "mods_tab_look", "open_gate_sensor", "open_gate_32", "wifisync"),
+            c.mods.filter { it.available }.map { it.id }.toSet(),
+        )
         assertEquals(
             Artifact("ilce_6400-8.2.6.0/RearLcd60fps.mod", 768, "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"),
             c.byId("rear_lcd_60fps")!!.artifact,
         )
         assertFalse(c.byId("arrivederci")!!.available)
-        assertFalse(c.byId("mods_tab_look")!!.available)
+        assertEquals(
+            Artifact("ilce_6400-8.2.6.0/ModsTabLook.mod", 2000, "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15"),
+            c.byId("mods_tab_look")!!.artifact,
+        )
     }
 
     @Test

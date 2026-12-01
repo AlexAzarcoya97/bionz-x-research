@@ -54,7 +54,7 @@
      "requires_ack": false,
      "warning": null,
      "available": false,
-     "unavailable_reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
+     "unavailable_reason": "ModsTabLook.mod for build 8.2.5.7 is in the repository (mods/ilce_6400_8257/), but the Mod Loader v2 core the phone installs (release mlv2-layout-build-5) looks for its hook at the 8.2.6.0 address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present()).",
      "path": null,
      "smod": null
     },
@@ -155,7 +155,7 @@
      "requires_ack": false,
      "warning": null,
      "available": false,
-     "unavailable_reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
+     "unavailable_reason": "ModsTabLook.mod for build 8.2.5.7 is in the repository (mods/ilce_6400_8257/), but the Mod Loader v2 core the phone installs (release mlv2-layout-build-5) looks for its hook at the 8.2.6.0 address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present()).",
      "path": null,
      "smod": null
     },
@@ -284,7 +284,7 @@
      "requires_ack": false,
      "warning": null,
      "available": false,
-     "unavailable_reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
+     "unavailable_reason": "ModsTabLook.mod for build 8.2.5.7 is in the repository (mods/ilce_6400_8257/), but the Mod Loader v2 core the phone installs (release mlv2-layout-build-5) looks for its hook at the 8.2.6.0 address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present()).",
      "path": null,
      "smod": null
     },
@@ -384,10 +384,12 @@
      "exclusive_group": null,
      "requires_ack": false,
      "warning": null,
-     "available": false,
-     "unavailable_reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
-     "path": null,
-     "smod": null
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.6.0/ModsTabLook.mod",
+     "smod": {
+      "sha256": "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15"
+     }
     },
     {
      "id": "open_gate_sensor",
@@ -1375,7 +1377,7 @@
    "mac_plan": {
     "has_changes": true,
     "blocking_errors": [
-     "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none."
+     "ModsTabLook.mod for build 8.2.5.7 is in the repository (mods/ilce_6400_8257/), but the Mod Loader v2 core the phone installs (release mlv2-layout-build-5) looks for its hook at the 8.2.6.0 address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present())."
     ],
     "warnings": [],
     "requires_confirmation": false,
