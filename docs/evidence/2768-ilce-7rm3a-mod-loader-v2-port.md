@@ -52,7 +52,7 @@ Unicorn receipt, [I] inference, [A] assumption.
   `core.bin` only in address constants (v1 anchor, the four libObj entries, the menu refresh, two
   `setTextDirect` literals, header hash). The five existing targets give byte-identical outputs before
   and after the change (38 files: shim, core, request, guard and test mods).
-- [C] **Unicorn.** The reference guard (`build_wsl.sh` output, a glibc static executable) passes 15/15
+- [C] **Unicorn.** The reference guard (`build_wsl.sh` output, a glibc static executable) passes 24/24
   checks against a model `im.elf` mapping the real 7RM3A libraries at other bases; shim + core pass
   46/46 checks executing the real patched 7RM3A hook sites: the E0807 scenarios (Mods tab, rows, ON/OFF,
   native leaf, other tab, SD disable, bad core, bad mod, action item with the MENU key at the 7RM3A
@@ -191,10 +191,13 @@ The other two members the tool does not cover:
 | `mlv2.req` (ML2Q v2) | 1,144 | `0950c1dd9acad05da8dc3673d21bd7627b0dbd835eac5db6b153c1bfd4bfb29f` |
 | `mlv2_guard_arm` | 620,616 | `3754986b8f1cadd8b7db3fd98cacfefed58c291a528ab66527d553385206014f` |
 
-Unicorn on the 7RM3A files: guard 15/15 (`check` stock, biases from `/proc/<pid>/maps`, install at
-the three sites and both slots, relocated shim, `check` after install, second install a no-op, a
-changed `open_item` byte refused with nothing written, a corrupted request refused); shim + core
-46/46. A control run of the shim + core harness with the `ilce_7m3` build faults (wrong addresses).
+Unicorn on the 7RM3A files: guard 24/24 (`check` stock, biases from `/proc/<pid>/maps`, install at
+the three sites and both slots, relocated shim, nothing else in `viewUnified2.so` changed, `check`
+after install, second install a no-op, one changed byte at `set_root`, at `refresh` and at
+`open_item` each refused with nothing written, a non-zero rectangle slot 6 refused (`-14`), a
+corrupted request refused, and the guards built for `ilce_6400`, `ilce_6400a`, `a6100`, `a7c` and
+`ilce_7m3` each refuse these libraries with nothing written); shim + core 46/46. A control run of
+the shim + core harness with the `ilce_7m3` build faults (wrong addresses).
 Existing targets: `test_mlv2_unicorn.py` passes on the `ilce_6400` (72 checks) and `ilce_6400a`
 (70 checks) builds; the layout tests of the 7M3 and 7C targets pass (7C with its file).
 
@@ -203,7 +206,7 @@ Existing targets: `test_mlv2_unicorn.py` passes on the `ilce_6400` (72 checks) a
 ```sh
 # LIB = the body's /usr/lib (never commit it); container: Ubuntu 24.04, arm-linux-gnueabi-gcc, libc6-dev-armel-cross
 CI_SKIP_SYSROOT=1 bash tools/native_camera/mlv2/build_wsl.sh OUT --target ilce_7rm3a
-python tools/native_camera/mlv2/test_mlv2_ilce7rm3a_guard_unicorn.py OUT "$LIB"
+python tools/native_camera/mlv2/test_mlv2_ilce7rm3a_guard_unicorn.py OUT "$LIB" OTHER_OUT...   # builds of the other targets
 python tools/native_camera/mlv2/test_mlv2_ilce7rm3a_unicorn.py OUT "$LIB"      # WiFiSync: mods/wifisync/WiFiSync.mod
 A7RM3A_LIB_DIR="$LIB" python -m unittest tests.test_mlv2_ilce7rm3a_layout -v
 ```
