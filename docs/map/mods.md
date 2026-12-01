@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu.
 - **Evidence span:** see record index; last reviewed 2026-11-27.
-- **Deep review:** 0 of 26 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 27 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -156,7 +156,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (33 files)
+## Record index (34 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -182,6 +182,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E9204](../evidence/9204-ilce-7c-menu-after-liveview-and-focus-bracket.md) | 2026-11-27 | ILCE-7C QEMU: MENU after live view, S-Ele panel crash, black-LCD cause, and FocusBracket.mod |  |  |
 | [E9245](../evidence/9245-bm74-playback-disarm-and-rearm.md) | 2026-11-30 | BM-7.4: the Live Picker disarms on Playback without a stock restore and re-arms on the shooting return, inside the 48-byte state |  | Forward-vs-swallow is **asserted** by the resume-address counter (the harness stub is `bx lr`, so a call there is the trampoline's tail-call) together with `test_forward_counter_calibrates`; code inspection (the handler  / Review closure (supersedes the "Reviewer pass" item):** two reviewer passes recorded — `ses_dd80199c3ffe9SP1QbUhc6n0z4` (four low findings) and `ses_dd7635c4affeUvb5a1YPvXyQ4k` (fix-confirm), both `verdict: pass`. |
 | [E9257](../evidence/9257-bm74-live-picker-power-off-disarm-and-stock-restore.md) | 2026-11-29 | BM-7.4 power-off half: the Live Picker disarms on the measured lever id `0x15010012`, restores Stock, and the handler tail-calls the original push |  |  |
+| [E9283](../evidence/9283-m4-recipe-state-ipc-publish-contract-and-grain-modes.md) | 2026-12-01 | M4 checkpoint retrofit: 32-byte Fuji recipe IPC record, atomic publish contract and the five grain modes |  |  |
 | [README.md](../evidence/external-open-gate-retail-200/README.md) | 2026-11-28 | External receipt: Open Gate 3:2 on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-wifisync-retail-200/README.md) | 2026-11-29 | External receipt: WiFiSync build-specific values on ILCE-6400 retail FW 2.00 (`8.2.5.7`) |  |  |
 | [README.md](../evidence/external-zve10-menu/README.md) | 2026-11-21 | External ZV-E10 QEMU adapted-menu receipt |  | \| Input \| UART commands injected native function events. Vertical wire labels required correction; after-draw state was awaited after consumption. This is not physical button/ADC/FRONT emulation. \| / This comparison does not supersede the upstream a6400 results in |
