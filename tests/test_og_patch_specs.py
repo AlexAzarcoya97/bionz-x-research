@@ -6,6 +6,8 @@ import unittest
 
 from unicorn import UC_ARCH_ARM, UC_MODE_THUMB, UC_PROT_ALL, Uc
 from unicorn.arm_const import (
+    UC_ARM_REG_C1_C0_2,
+    UC_ARM_REG_FPEXC,
     UC_ARM_REG_LR,
     UC_ARM_REG_PC,
     UC_ARM_REG_R0,
@@ -18,6 +20,7 @@ from unicorn.arm_const import (
 
 from src.a6400.avcam import og_patch_specs as ops
 
+Q14_STEP_PHASE_VA = 0x635C8518
 REGLIST_APPLY_FN = 0x6379D618
 FE_SELECTOR_MAIN_FN = 0x63771D78
 FE_SELECTOR_AUX_FN = 0x63771DE4
@@ -200,6 +203,74 @@ class TestOgPatchSpecs(unittest.TestCase):
             return struct.unpack("<8I", uc.mem_read(out_buf, 32))
 
         self.assertNotEqual(run_calc_crop(0)[0], run_calc_crop(1)[0])
+
+    def test_patch_b_v2_stock_bytes_and_spec_roundtrip(self) -> None:
+        spec = ops.build_patch_b_v2_spec(self.image, include_bss=True)
+        ops.verify_spec_against_image(spec, self.image)
+
+        # 172 (Patch B v1) + 2 (ExlHelper_CalcCrop) + 2 (FE +0x2F0 output_aspect) = 176
+        self.assertEqual(len(spec.sites), 176)
+
+        text = ops.render_spec(spec)
+        oril, parsed = ops.parse_spec_text(text)
+        self.assertEqual(oril, (ops.AVCAM_PHYS_BASE, ops.ORIL_DATA_VA, ops.ORIL_DATA_SZ))
+        self.assertEqual(len(parsed), 176)
+
+    def test_patch_b_v2_unicorn_vstep_and_aspect(self) -> None:
+        spec = ops.build_patch_b_v2_spec(self.image, include_bss=True)
+        patched = bytearray(self.image)
+        ops.apply_spec_to_image(patched, spec, include_bss=False)
+
+        uc = Uc(UC_ARCH_ARM, UC_MODE_THUMB)
+        map_size = (len(patched) + 0xFFF) & ~0xFFF
+        uc.mem_map(ops.AVCAM_ORIL_BASE, map_size, UC_PROT_ALL)
+        uc.mem_write(ops.AVCAM_ORIL_BASE, bytes(patched))
+        uc.reg_write(UC_ARM_REG_C1_C0_2, uc.reg_read(UC_ARM_REG_C1_C0_2) | (0xF << 20))
+        uc.reg_write(UC_ARM_REG_FPEXC, 0x40000000)
+
+        scratch_va = 0x70000000
+        uc.mem_map(scratch_va, 0x4000, UC_PROT_ALL)
+        stop_sentinel = scratch_va + 0x3F00
+        uc.mem_write(stop_sentinel, b"\x00\xbf\x00\xbf")
+
+        # 1. Verify patched ExlHelper_CalcCrop callers set r1 = 0 (3:2)
+        for va, _note in ops.EXL_CALC_CROP_ASPECT_CALLER_SITES:
+            uc.reg_write(UC_ARM_REG_R1, 1)
+            uc.emu_start(va | 1, va + 2, timeout=10_000, count=1)
+            self.assertEqual(uc.reg_read(UC_ARM_REG_R1), 0, f"r1 != 0 at 0x{va:08x}")
+
+        # 2. Verify FE selectors return records with output_aspect == 0 (3:2) at +0x2F0
+        obj_va = scratch_va + 0x100
+        for fn_va in (FE_SELECTOR_MAIN_FN, FE_SELECTOR_AUX_FN):
+            for variant in (10, 25):
+                uc.mem_write(obj_va + 8, struct.pack("<I", variant))
+                uc.reg_write(UC_ARM_REG_SP, scratch_va + 0x2000)
+                uc.reg_write(UC_ARM_REG_LR, stop_sentinel | 1)
+                uc.reg_write(UC_ARM_REG_R0, obj_va)
+                uc.emu_start(fn_va | 1, stop_sentinel, timeout=100_000, count=5_000)
+                ret_va = uc.reg_read(UC_ARM_REG_R0)
+                aspect = struct.unpack("<I", uc.mem_read(ret_va + ops.CAMCORE_OUTPUT_ASPECT_OFF, 4))[0]
+                self.assertEqual(aspect, 0)
+
+        # 3. Verify Q14StepPhase (0x635C8518) v_step ratio ~= 4000 / 3376 (~1.185x)
+        def run_q14(in_w: int, in_h: int) -> tuple[int, int, int, int]:
+            out_ptr = scratch_va + 0x400
+            sp = scratch_va + 0x2000
+            uc.mem_write(sp, struct.pack("<IIII", out_ptr, out_ptr + 4, out_ptr + 8, out_ptr + 12))
+            uc.reg_write(UC_ARM_REG_SP, sp)
+            uc.reg_write(UC_ARM_REG_LR, stop_sentinel | 1)
+            uc.reg_write(UC_ARM_REG_R0, 3840)
+            uc.reg_write(UC_ARM_REG_R1, 2160)
+            uc.reg_write(UC_ARM_REG_R2, struct.unpack("<I", struct.pack("<f", 1.0 / in_w))[0])
+            uc.reg_write(UC_ARM_REG_R3, struct.unpack("<I", struct.pack("<f", 1.0 / in_h))[0])
+            uc.emu_start(Q14_STEP_PHASE_VA | 1, stop_sentinel, timeout=100_000, count=5_000)
+            return struct.unpack("<IIii", uc.mem_read(out_ptr, 16))
+
+        h_st, v_st, hp_st, vp_st = run_q14(6000, 3376)
+        h_pt, v_pt, hp_pt, vp_pt = run_q14(6000, 4000)
+        self.assertEqual((h_st, v_st, hp_st, vp_st), (25600, 25607, 4608, 4611))
+        self.assertEqual((h_pt, v_pt, hp_pt, vp_pt), (25600, 30340, 4608, 6978))
+        self.assertAlmostEqual(v_pt / v_st, 4000 / 3376, places=4)
 
 
 if __name__ == "__main__":

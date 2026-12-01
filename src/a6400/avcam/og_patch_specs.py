@@ -126,6 +126,8 @@ CAMCORE_0X44_UNCROP_6C_80_94 = struct.pack("<10H", 2024, 1336, 8, 0, 2008, 1336,
 CAMCORE_0X44_UNCROP_D0 = struct.pack("<8H", 1996, 1332, 499, 333, 0, 0, 499, 333)
 CAMCORE_0X44_MAX_IN_VA = 0x63E146A4
 CAMCORE_0X44_ASPECT_VA = 0x63E14704
+CAMCORE_OUTPUT_ASPECT_OFF = 0x2F0
+EXL_CALC_CROP_ASPECT_CALLER_SITES = PATCH_A_ASPECT_CALLER_SITES
 
 SiteKind = Literal["U16", "U32", "BYTES"]
 
@@ -411,6 +413,52 @@ def build_patch_b_spec(image: bytes, *, include_bss: bool = True) -> PatchSpec:
     spec = PatchSpec(
         name="patch_b_6k_full_gate",
         description="Patch B: 6K Full-Gate 6000x4000 (reg 0x0001 0x41->0x40, Y_START=30, Y_SIZE=4020, FE+624, rcv_desc+624, lockstep timing, S-Ele guard)",
+        oril_pa=AVCAM_PHYS_BASE,
+        oril_data_va=ORIL_DATA_VA,
+        oril_data_sz=ORIL_DATA_SZ,
+        sites=tuple(sites),
+    )
+    verify_spec_against_image(spec, image)
+    return spec
+
+
+def build_patch_b_v2_spec(image: bytes, *, include_bss: bool = True) -> PatchSpec:
+    """Build Patch B v2 (6K Full-Gate ``6000x4000`` with ``3:2`` ``v_step`` aspect unlock)."""
+    v1_spec = build_patch_b_spec(image, include_bss=include_bss)
+    sites: List[PatchSite] = list(v1_spec.sites)
+
+    # 9. ExlHelper_CalcCrop callers: movs r1, #1 (16:9) -> movs r1, #0 (3:2)
+    for va, note in EXL_CALC_CROP_ASPECT_CALLER_SITES:
+        sites.append(
+            PatchSite(
+                group="exl_calc_crop_aspect",
+                kind="U16",
+                va=va,
+                stock=struct.pack("<H", 0x2101),
+                patched=struct.pack("<H", 0x2100),
+                note=note,
+            )
+        )
+
+    # 10. FE[6] (fe_rec_0a) and FE[9] (fe_rec_19) +0x2F0 (+0x108+0x1E8) output_aspect: 1 -> 0 (3:2)
+    for rec_name, rec_va in (("fe_rec_0a", FE_REC_0A_VA), ("fe_rec_19", FE_REC_19_VA)):
+        sites.append(
+            PatchSite(
+                group="camcore_4k_output_aspect",
+                kind="U32",
+                va=rec_va + CAMCORE_OUTPUT_ASPECT_OFF,
+                stock=struct.pack("<I", 1),
+                patched=struct.pack("<I", 0),
+                note=f"{rec_name}+0x2F0 output_aspect: 1 (16:9) -> 0 (3:2)",
+            )
+        )
+
+    spec = PatchSpec(
+        name="patch_b_v2_6k_full_gate",
+        description=(
+            "Patch B v2: 6K Full-Gate 6000x4000 -> 3840x2160 with 3:2 output_aspect "
+            "(172 v1 sites + 4 ExlHelper_CalcCrop/FE output_aspect sites for ~1.185x v_step)"
+        ),
         oril_pa=AVCAM_PHYS_BASE,
         oril_data_va=ORIL_DATA_VA,
         oril_data_sz=ORIL_DATA_SZ,

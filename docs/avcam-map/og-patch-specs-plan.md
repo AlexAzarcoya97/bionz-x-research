@@ -37,6 +37,30 @@ Targets `IMX284` Modes 16 (`0x1F`, 4K 24p) and 17 (`0x89`, 4K 25p) on `reglist` 
 3. `RT_T14_POPULATE_FN` (`0x63CF0018`) populates `(731, 2052)` / `v_active=4000` (mode 16) and `(701, 2052)` / `v_active=4000` (mode 17).
 4. `S-Ele` guard (`0x63907870`) executes `NOP` (`0xBF00`) with `r7=0` without faulting.
 
+## 2.1 Patch B v2: `3:2` `v_step` Scaling (`build_patch_b_v2_spec`, 176 Sites)
+
+Patch B v1 (`172` sites) left `output_aspect = 1` (`16:9`) in `ExlHelper_CalcCrop` callers and `FE[6]`/`FE[9]` `+0x2F0`, keeping the `CamCore`/`CamPig` vertical resizer at `16:9` (`3376` active lines, `v_step = 25607`) and wrapping the extra `624` lines (`4000 - 3376`) into the bottom ~10%. Patch B v2 adds 4 sites (`176` total) to switch `output_aspect` to `0` (`3:2`):
+
+| Group | Sites | `dd8f8d0c` PA | Stock -> Patched | Notes |
+|---|---:|---|---|---|
+| `exl_calc_crop_aspect` (`0x6376F30C`) | 1 | `0x0376f4f2` | `0x2101` (`0121`) -> `0x2100` (`0021`) | `movs r1, #1` (16:9) -> `movs r1, #0` (3:2) |
+| `exl_calc_crop_aspect` (`0x63CE279A`) | 1 | `0x03ce28ae` | `0x2101` (`0121`) -> `0x2100` (`0021`) | `movs r1, #1` (16:9) -> `movs r1, #0` (3:2) |
+| `camcore_4k_output_aspect` (`fe_rec_0a+0x2F0`) | 1 | `0x03e15184` | `0x00000001` -> `0x00000000` | `fe_rec_0a` default `output_aspect` 16:9 -> 3:2 |
+| `camcore_4k_output_aspect` (`fe_rec_19+0x2F0`) | 1 | `0x03e16144` | `0x00000001` -> `0x00000000` | `fe_rec_19` default `output_aspect` 16:9 -> 3:2 |
+| **Total (v2)** | **176** | — | — | `172` v1 sites + `4` `3:2` `output_aspect` sites |
+
+Unicorn verification on `dd8f8d0c` (`0x635C8518` `Q14StepPhase`):
+- Stock 4K (`6000x3376 -> 3840x2160`): `v_step = 25607`, `v_phase = 4611`.
+- Full-gate 4K (`6000x4000 -> 3840x2160`): `v_step = 30340`, `v_phase = 6978` (`30340 / 25607 = 1.184832 ~= 4000/3376 = 1.184834`).
+
+## 2.2 Untouched Table & Cross-Body Audit (`dd8f8d0c` vs A7 III)
+
+1. **`DMM` / `AIF` 4K buffer height & stride:** `AIF_out_memsize` (`0x637680F8`) computes extent dynamically from caller parameters; `3840x2160` tables (`ZIMA_AVC` `0x63DF19FC..0x63DF1ECC`, `rec_fmt_tbl` `0x63E11750/60`, `0x63E369F4..0x63E3C41C`) are output encoder tables that must remain `3840x2160`. Exhaustive scan of `0x63DF0000..0x63E40000` (and `0x63DF0000..EOF` for `u32 == 3376`) found zero unpatched `3376`/`3392`/`3396`/`3442`/`3445`/`3447` geometry constants outside `FE_REC_0A`/`FE_REC_19`, `SIZE_ROWS`, and `RCV_DESC`.
+2. **`CamPig` / `RSZ` / `CamCore` tables:** `0x63771C78` (`drive_key = 0x1F/0x89`) returns `fe_rec_0a` (`0x63E14E94`) and `fe_rec_19` (`0x63E15E54`), whose `+0x2F0` `output_aspect` and `ExlHelper_CalcCrop` callers (`0x6376F4F2`, `0x63CE28AE`) were the missing `16:9 -> 3:2` gates in Patch B v1.
+3. **`FE` fields outside the 66x2 set:** Confirmed `E0727` on `dd8f8d0c` — all vertical end/line counts are inside the 66-offset set; band starts (`+0x006=50`, `+0x00E=58`, `+0x19C/+0x1A4/+0x1AC/+0x1B4/+0x1C8=50`) must stay stock; `+0x258=4752`, `+0x268=4094`, `+0x2CE=1668` are non-height fields; `+0x052..+0x0D2` (`2388..2376`) and `+0x0D6/+0x0DE` (`396`) belong to the half-scale path.
+4. **`IMX284` 2-channel 4K readout:** `REGLIST_APPLY_FN` (`0x6379D618`) checks `[r0, #0x254]` (`ntpal_flag`) for `REGLIST_2` (`0x64200EB4`, GOT `0x3268`), which is all-zero in `.bss` (`0` rows) with no writer in `.text`. No secondary reglist or vertical register exists outside `REGLIST_1` (`0x6454C484`) col 11 `reg 0x0001` and rows `10..13`.
+5. **`ArcaneLantern/a7iii-open-gate-test` comparison:** A7 III (`IMX410`, FW `4.04`) had 3 OB/extra reglist bytes (absent on `IMX284`), 65 FE vertical offsets (vs 66 on `ILCE-6400`), and `h1 != h2` timing (vs `h1 == h2` on `ILCE-6400`).
+
 ## 3. Patch A: Anamorphic 3:2 in `1920x1080` (`Mode 10`)
 
 Targets HD movie recording using `IMX284` Mode 10 (`drive_key = 0x44`, `buf_sel = 0x44`, `1996x1332` full-gate 3:2 readout with `reg 0x0001 = 0x40`) squeezed/mapped into the stock `1920x1080` H.264 encoder canvas (`PAR = 27:32`, `DAR = 3:2`, no `libmpr.so` changes).
