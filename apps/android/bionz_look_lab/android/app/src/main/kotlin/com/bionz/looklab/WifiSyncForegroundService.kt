@@ -139,6 +139,11 @@ class WifiSyncForegroundService : Service() {
     @Volatile
     private var waitingClient: CameraHttpClient? = null
 
+    // Goes to the foreground; SyncPauseServiceTest replaces it to play Android's refusal.
+    internal var goForeground: (Int, Notification, Int) -> Unit = { id, notification, types ->
+        startForeground(id, notification, types)
+    }
+
     // The camera's own log, kept on the phone (CameraLog.kt). Worker thread only.
     private val cameraLog by lazy { CameraLogBook(cameraLogDir(this)) }
     private val logSchedule = CameraLogSchedule()
@@ -226,7 +231,7 @@ class WifiSyncForegroundService : Service() {
                 if (!running.get()) {
                     // Sent with startForegroundService(): a sync it starts must be
                     // in the foreground at once, or Android stops the app.
-                    startInForeground("Searching for A6400 5 GHz AP...")
+                    if (!startInForeground("Searching for A6400 5 GHz AP...")) return START_NOT_STICKY
                     startSyncLoop(userAsked = true)
                 }
                 return START_STICKY
@@ -234,7 +239,7 @@ class WifiSyncForegroundService : Service() {
             ACTION_JOIN_WIFI -> {
                 // "Connect to the camera's Wi-Fi": a tap in the app, so
                 // Android may show its window. Starts the sync if needed.
-                startInForeground("Looking for your camera…")
+                if (!startInForeground("Looking for your camera…")) return START_NOT_STICKY
                 if (running.get()) {
                     startLink(SyncConfig.load(this), userAsked = true)
                 } else {
@@ -243,9 +248,10 @@ class WifiSyncForegroundService : Service() {
                 return START_STICKY
             }
             else -> {
-                startInForeground("Searching for A6400 5 GHz AP...")
-                // A null intent is a restart by the system: nobody is there
-                // to answer Android's window.
+                // A null intent is a restart by the system (START_STICKY):
+                // after Android's daily limit, it refuses the foreground.
+                if (!startInForeground("Searching for A6400 5 GHz AP...")) return START_NOT_STICKY
+                // Nobody is there to answer Android's window.
                 startSyncLoop(userAsked = intent?.action == ACTION_START)
                 return START_STICKY
             }
@@ -276,18 +282,64 @@ class WifiSyncForegroundService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
-    private fun startInForeground(contentText: String) {
-        val notif = buildNotification(contentText)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(
-                NOTIFICATION_ID,
-                notif,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE or
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
-            )
-        } else {
-            startForeground(NOTIFICATION_ID, notif)
+    /**
+     * Android 15 and later: the dataSync type has used its time, 6 hours in
+     * 24 while the app is in the background (reset when the app is opened).
+     * The service must stop within seconds, or Android stops the app
+     * (ForegroundServiceDidNotStopInTimeException); and until the app is
+     * opened, Android refuses it the foreground again.
+     */
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        log("Android's time limit for the sync reached (type $fgsType)")
+        pauseForAndroid(SyncPause.ANDROID_LIMIT)
+    }
+
+    /**
+     * Puts the service in the foreground. False when Android refuses (its
+     * daily limit for the service type is used up, or a start from the
+     * background): the sync has then stopped and the user is told.
+     */
+    private fun startInForeground(contentText: String): Boolean {
+        try {
+            goForeground(NOTIFICATION_ID, buildNotification(contentText), FOREGROUND_TYPES)
+            return true
+        } catch (e: IllegalStateException) {
+            // ForegroundServiceStartNotAllowedException (Android 12 and later).
+            log("Android refused the foreground: ${e.message}")
+            pauseForAndroid(SyncPause.ofRefusal(e.message))
+            return false
         }
+    }
+
+    /**
+     * Android took the foreground away (onTimeout) or refused it: the sync
+     * stops now, within the few seconds Android allows. The camera link and
+     * the locks go at once, not after the file in flight: a file cut here
+     * keeps its partial file and resumes at the next start.
+     */
+    private fun pauseForAndroid(pause: SyncPause) {
+        notePause(pause)
+        stopSyncLoop(graceMs = 0L)
+        stopService()
+        // Once Android has taken the foreground away, the line may outlive it.
+        getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
+    }
+
+    /** Keeps [pause] for the app, even in a later process, and says it in a notification. */
+    private fun notePause(pause: SyncPause) {
+        log("Sync paused: ${pause.wire}")
+        SyncPauseStore.save(this, pause)
+        updateState { syncPaused = pause.wire }
+        val appLanguage = getSharedPreferences(MainActivity.UI_PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(MainActivity.KEY_APP_LANGUAGE, null)
+        val text = pause.notice(SyncPause.french(appLanguage, Locale.getDefault().language))
+        getSystemService(NotificationManager::class.java).notify(PAUSE_NOTIFICATION_ID, buildPauseNotice(text))
+    }
+
+    /** A new run: the last pause is no longer news. */
+    private fun clearPause() {
+        SyncPauseStore.clear(this)
+        getSystemService(NotificationManager::class.java).cancel(PAUSE_NOTIFICATION_ID)
     }
 
     private fun ensureNotificationChannel() {
@@ -334,6 +386,24 @@ class WifiSyncForegroundService : Service() {
             .build()
     }
 
+    /** Said once the sync has stopped by itself: a tap opens the app, a swipe clears it. */
+    private fun buildPauseNotice(text: String): Notification {
+        val open = PendingIntent.getActivity(
+            this,
+            0,
+            Intent(this, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return Notification.Builder(this, CHANNEL_ID)
+            .setContentTitle("BIONZ Look Lab • WiFiSync")
+            .setContentText(text)
+            .setStyle(Notification.BigTextStyle().bigText(text))
+            .setSmallIcon(android.R.drawable.stat_sys_download_done)
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+    }
+
     private fun updateNotification(text: String) {
         val nm = getSystemService(NotificationManager::class.java)
         nm.notify(NOTIFICATION_ID, buildNotification(text))
@@ -346,6 +416,7 @@ class WifiSyncForegroundService : Service() {
         }
         val gen = ++runGen
         stopping = false
+        clearPause()
         val cfg = SyncConfig.load(this)
         appliedCfg = cfg
         SyncConfig.preferences(this).registerOnSharedPreferenceChangeListener(prefsListener)
@@ -357,6 +428,7 @@ class WifiSyncForegroundService : Service() {
 
         updateState {
             serviceRunning = true
+            syncPaused = ""
             connectionState = "Connecting"
             ssid = cfg.ssid
             host = cfg.host
@@ -383,9 +455,9 @@ class WifiSyncForegroundService : Service() {
      * file in flight. The worker ends its current file (saved, acked and
      * recorded) and leaves; only then do the camera link, the network binding
      * and the locks go, and the service with them (finishStop). A file still
-     * running after [STOP_GRACE_MS] is cut, and its partial file kept.
+     * running after [graceMs] is cut, and its partial file kept.
      */
-    private fun stopSyncLoop() {
+    private fun stopSyncLoop(graceMs: Long = STOP_GRACE_MS) {
         if (!running.compareAndSet(true, false)) return
         val gen = ++runGen
         stopping = true
@@ -404,7 +476,7 @@ class WifiSyncForegroundService : Service() {
         }
         log("Foreground sync stopped")
         if (!destroyed) updateNotification("Stopping…")
-        runAfterWorker(workerThread, STOP_GRACE_MS, post = { mainHandler.post(it) }) { finishStop(gen) }
+        runAfterWorker(workerThread, graceMs, post = { mainHandler.post(it) }) { finishStop(gen) }
     }
 
     /** The end of a stop, on the main thread, once the worker has left: see [stopSyncLoop]. */
@@ -1313,6 +1385,14 @@ class WifiSyncForegroundService : Service() {
 
         private const val CHANNEL_ID = "bionz_wifisync_channel"
         internal const val NOTIFICATION_ID = 4339
+
+        /** "Sync paused": kept after the service's own line is gone. */
+        internal const val PAUSE_NOTIFICATION_ID = 4340
+
+        // As declared in the manifest. Android 15 and later limit dataSync to
+        // 6 hours in 24 in the background (onTimeout).
+        private const val FOREGROUND_TYPES =
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE or ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
         private val CONFIG_KEYS = setOf("host", "port", "ssid", "psk", "autoSuggestWifi")
 
         private val stateLock = ReentrantLock()
@@ -1352,6 +1432,9 @@ class WifiSyncForegroundService : Service() {
             var syncNowAsked: Int = 0
             var syncNowAnswered: Int = 0
             var syncNowComing: Int = 0
+
+            /** SyncPause.wire of the last pause, "" when none (or sync running). */
+            var syncPaused: String = ""
             var recentFiles: List<SyncedFileRecord> = emptyList()
 
             /** Camera tiles and session progress of the live gallery. */
@@ -1380,6 +1463,7 @@ class WifiSyncForegroundService : Service() {
                 "syncNowAsked" to syncNowAsked,
                 "syncNowAnswered" to syncNowAnswered,
                 "syncNowComing" to syncNowComing,
+                "syncPaused" to syncPaused,
                 "recentFiles" to recentFiles.map { it.toMap() },
                 "cameraQueue" to live.view.items.map { it.toMap() },
                 "liveSession" to live.view.sessionMap(),
@@ -1414,6 +1498,8 @@ class WifiSyncForegroundService : Service() {
                     liveState.ssid = cfg.ssid
                     liveState.host = cfg.host
                     liveState.port = cfg.port
+                    // Paused in an earlier process: still said when the app opens.
+                    liveState.syncPaused = SyncPauseStore.load(context)?.wire ?: ""
                 }
                 liveState.hookName = currentHookLabel(context)
                 liveState.toMap()
