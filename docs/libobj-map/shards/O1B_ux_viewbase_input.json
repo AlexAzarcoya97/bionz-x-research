@@ -540,8 +540,8 @@
       "vaddr": "0x003ebdc8",
       "size": 244,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase4ExitEv",
@@ -588,24 +588,24 @@
       "vaddr": "0x003ebfe6",
       "size": 70,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase11ConstructorEPi",
       "vaddr": "0x003ec098",
       "size": 48,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase10DestructorEv",
       "vaddr": "0x003ec104",
       "size": 24,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase14setCautionModeEt",
@@ -692,8 +692,8 @@
       "vaddr": "0x003ec398",
       "size": 72,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase7suspendEv",
@@ -720,24 +720,24 @@
       "vaddr": "0x003ec448",
       "size": 72,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase22timerScheduleRepeatingEP10TimerEventmj",
       "vaddr": "0x003ec490",
       "size": 72,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase11timerCancelEP10TimerEvent",
       "vaddr": "0x003ec4d8",
       "size": 14,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase19requestModelExecuteEPKcmP9ParamList",
@@ -784,16 +784,16 @@
       "vaddr": "0x003ec67c",
       "size": 312,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase12layoutChangeEv",
       "vaddr": "0x003ecf44",
       "size": 260,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase17GetEventParameterEmm",
@@ -810,32 +810,32 @@
       "vaddr": "0x003ed25e",
       "size": 52,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase15DetachInfoEventEPKcmim",
       "vaddr": "0x003ed292",
       "size": 52,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase15setNoBatchEventEPKcmi",
       "vaddr": "0x003ed32e",
       "size": 26,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase15onLayoutChangedEN3AFW18ChangeLayoutStatusE",
       "vaddr": "0x003ed510",
       "size": 44,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8528"]
     },
     {
       "symbol": "_ZN8ViewBase20ActivateModelPrepareEbi",
