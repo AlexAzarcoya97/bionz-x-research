@@ -54,7 +54,7 @@
       btn.textContent = "Copied";
       setTimeout(() => { btn.textContent = old; }, 1400);
     } catch {
-      btn.textContent = "Select & Ctrl+C";
+      btn.textContent = "Press Ctrl+C";
     }
   }
 
@@ -71,7 +71,8 @@
     const item = (DATA.paths || []).find((p) => p.id === pathId);
     const backdrop = $("#path-drawer-backdrop");
     if (!item || !backdrop) return;
-    $("#drawer-icon").textContent = item.icon;
+    const idx = (DATA.paths || []).indexOf(item);
+    $("#drawer-icon").textContent = `Path ${String(idx + 1).padStart(2, "0")}`;
     $("#drawer-title").textContent = item.title;
     $("#drawer-tagline").textContent = item.tagline;
     $("#drawer-what").textContent = item.what;
@@ -90,11 +91,12 @@
   function renderPaths() {
     const grid = $("#paths-grid");
     if (!grid) return;
-    grid.innerHTML = (DATA.paths || []).map((p) => `
+    grid.innerHTML = (DATA.paths || []).map((p, i) => `
       <button type="button" class="path-card" data-path-id="${esc(p.id)}">
-        <span class="path-emoji" aria-hidden="true">${esc(p.icon)}</span>
+        <span class="path-tag" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.tagline)}</p>
+        <span class="path-go" aria-hidden="true">First step &rarr;</span>
       </button>
     `).join("");
 
@@ -107,6 +109,23 @@
       if (e.target.id === "path-drawer-backdrop") closePathDrawer();
     });
     bindCopyButtons($("#path-drawer"));
+  }
+
+  /* ---- Shared chrome: theme toggle + shortcut label ---- */
+  function initChrome() {
+    const root = document.documentElement;
+    const toggle = $("#theme-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        const current = root.getAttribute("data-theme")
+          || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        const next = current === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("bx-theme", next); } catch { /* storage unavailable */ }
+      });
+    }
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
+    $$("[data-kbd]").forEach((k) => { k.textContent = isMac ? "⌘K" : "Ctrl K"; });
   }
 
   /* ---- Home: Start in 2 minutes + Scroll Reveal ---- */
@@ -148,7 +167,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
     reveals.forEach((el) => io.observe(el));
   }
 
@@ -292,16 +311,16 @@
         <div class="bar-track" title="Maturity: ${m.maturity_pct.toFixed(2)}%">
           <div class="bar-fill bar-spec" style="width:${Math.min(100, m.maturity_pct)}%"></div>
         </div>
-        <div class="muted small mono" style="margin-top:4px;">n=${m.denominator.toLocaleString()}</div>
+        <div class="metric-n mono">n = ${m.denominator.toLocaleString()}</div>
       </div>
     `).join("");
 
     $("#shard-overview").innerHTML = `
       <div class="shard-overview-head">
         <div>
-          <h3 style="margin:0; color:var(--text);">${esc(target.name)}</h3>
-          <p class="muted small" style="margin:4px 0 0;">${esc(target.subtitle)}</p>
-          <p class="mono muted small" style="margin:4px 0 0;">sha256:${esc(target.image_sha256.slice(0, 16))}... &middot; ${target.image_bytes.toLocaleString()} B &middot; <a href="${esc(ghBlob(target.research_map_doc))}" target="_blank" rel="noopener">${esc(target.research_map_doc)}</a></p>
+          <h3>${esc(target.name)}</h3>
+          <p class="muted small">${esc(target.subtitle)}</p>
+          <p class="mono muted small">sha256:${esc(target.image_sha256.slice(0, 16))}&hellip; &middot; ${target.image_bytes.toLocaleString()} B &middot; <a href="${esc(ghBlob(target.research_map_doc))}" target="_blank" rel="noopener">${esc(target.research_map_doc)}</a></p>
         </div>
         <div class="shard-big-pct">${target.overall_pct.toFixed(2)}%</div>
       </div>
@@ -328,7 +347,7 @@
             <span class="bar-fill bar-dec" style="width:${decW}%"></span>
             <span class="bar-fill bar-loc" style="width:${locW}%"></span>
           </span>
-          <span class="mono" style="text-align:right;">${d.maturity_pct.toFixed(1)}%</span>
+          <span class="pct">${d.maturity_pct.toFixed(1)}%</span>
         </button>
       `;
     }).join("");
@@ -343,25 +362,25 @@
     const dom = target.domains.find((d) => d.id === state.activeShardDomain) || target.domains[0];
     if (dom) {
       const counts = Object.entries(dom.summary_counts || {})
-        .map(([k, v]) => `<div class="tag-row" style="justify-content:space-between;"><span>${esc(k)}</span><strong class="mono">${Number(v).toLocaleString()}</strong></div>`)
+        .map(([k, v]) => `<div><span>${esc(k)}</span><strong>${Number(v).toLocaleString()}</strong></div>`)
         .join("");
       const fnHtml = Object.keys(dom.function_states || {}).length
-        ? `<div style="margin-top:12px;">
-            <strong class="small">Function Breakdown</strong>
-            ${Object.entries(dom.function_states).map(([k, v]) => `<div class="tag-row" style="justify-content:space-between;"><span class="mono small">${esc(k)}</span><span class="mono small">${Number(v).toLocaleString()}</span></div>`).join("")}
+        ? `<div class="inspector-block">
+            <strong>Function states</strong>
+            <div class="inspector-list">
+              ${Object.entries(dom.function_states).map(([k, v]) => `<div><span class="mono">${esc(k)}</span><strong>${Number(v).toLocaleString()}</strong></div>`).join("")}
+            </div>
           </div>`
         : "";
       $("#shard-inspector").innerHTML = `
         <span class="badge badge-cyan">Domain ${esc(dom.id)} &middot; Phase ${esc(dom.phase)} (${esc(dom.milestone)})</span>
-        <h3 style="margin:10px 0 6px; color:var(--text);">${esc(dom.title)}</h3>
-        <p class="mono" style="font-size:1.35rem; margin:0 0 12px; color:var(--cyan);">${dom.maturity_pct.toFixed(2)}% maturity</p>
-        <div style="display:flex; flex-direction:column; gap:6px; border-top:1px solid var(--border); padding-top:10px;">
-          ${counts}
-        </div>
+        <h3 class="inspector-title">${esc(dom.title)}</h3>
+        <p class="inspector-big">${dom.maturity_pct.toFixed(2)}% <span class="muted small">maturity</span></p>
+        <div class="inspector-list">${counts}</div>
         ${fnHtml}
-        <div class="file-links" style="margin-top:14px;">
+        <div class="file-links inspector-block">
           <a class="file-chip" href="${esc(ghBlob(dom.shard_path))}" target="_blank" rel="noopener">${esc(dom.shard_path)}</a>
-          <a class="file-chip" href="${esc(ghBlob(target.research_map_doc))}" target="_blank" rel="noopener">Research Map Guide</a>
+          <a class="file-chip" href="${esc(ghBlob(target.research_map_doc))}" target="_blank" rel="noopener">Research map guide</a>
         </div>
       `;
     }
@@ -377,24 +396,24 @@
     const paths = layer.paths.map((p) => `<a class="file-chip" href="${esc(ghBlob(p))}" target="_blank" rel="noopener">${esc(p)}</a>`).join("");
     const areas = layer.linked_areas.map((a) => `<a class="badge badge-info" href="${esc(ghBlob(`docs/map/${a}.md`))}" target="_blank" rel="noopener">${esc(a)}</a>`).join("");
     $("#arch-inspector").innerHTML = `
-      <span class="badge badge-accent">Stack Layer</span>
-      <h3 style="margin:10px 0 4px; color:var(--text);">${esc(layer.title)}</h3>
-      <p class="mono muted small" style="margin:0 0 14px;">${esc(layer.subtitle)}</p>
-      <div style="margin-bottom:12px;">
-        <strong class="small text-cyan">QEMU Machine Status</strong>
-        <p class="small" style="margin:4px 0 0;">${esc(layer.qemu_status)}</p>
+      <span class="badge badge-accent">Stack layer</span>
+      <h3 class="inspector-title">${esc(layer.title)}</h3>
+      <p class="mono muted small">${esc(layer.subtitle)}</p>
+      <div class="inspector-block">
+        <strong>QEMU machine</strong>
+        <p>${esc(layer.qemu_status)}</p>
       </div>
-      <div style="margin-bottom:12px;">
-        <strong class="small text-green">Unicorn Engine Status</strong>
-        <p class="small" style="margin:4px 0 0;">${esc(layer.unicorn_status)}</p>
+      <div class="inspector-block">
+        <strong>Unicorn engine</strong>
+        <p>${esc(layer.unicorn_status)}</p>
       </div>
-      <div style="margin-bottom:12px;">
-        <strong class="small">Source &amp; Documentation</strong>
-        <div class="file-links" style="margin-top:6px;">${paths}</div>
+      <div class="inspector-block">
+        <strong>Source &amp; documentation</strong>
+        <div class="file-links">${paths}</div>
       </div>
-      <div>
-        <strong class="small">Knowledge Map Areas</strong>
-        <div class="tag-row" style="margin-top:6px;">${areas}</div>
+      <div class="inspector-block">
+        <strong>Knowledge map areas</strong>
+        <div class="tag-row">${areas}</div>
       </div>
     `;
   }
@@ -446,7 +465,7 @@
           <a href="${esc(ghBlob(a.doc))}" target="_blank" rel="noopener"><strong>${esc(a.name)}</strong></a>
           <span class="mono muted small">${a.evidence_records} E-IDs</span>
         </div>
-        <p class="small" style="margin:0;">${esc(a.title)}</p>
+        <p>${esc(a.title)}</p>
         <div class="tag-row">
           <span class="badge badge-info">${a.entities} entities</span>
           <span class="badge badge-green">${a.active_claims} claims</span>
@@ -462,8 +481,8 @@
           <strong><span class="mono text-red">${esc(h.area)}:${esc(h.id)}</span> &mdash; ${esc(h.title)}</strong>
           <a class="file-chip" href="${esc(ghBlob(`docs/map/${h.area}.md`))}" target="_blank" rel="noopener">${esc(h.area)}</a>
         </div>
-        <p class="small" style="margin:6px 0;"><strong>Observed effect:</strong> ${esc(h.effect)}</p>
-        <p class="small" style="margin:0; color:var(--text);"><strong>Mandatory rule:</strong> ${esc(h.rule)}</p>
+        <p><strong>Observed effect:</strong> ${esc(h.effect)}</p>
+        <p class="rule"><strong>Mandatory rule:</strong> ${esc(h.rule)}</p>
       </article>
     `).join("")}</div>`;
 
@@ -473,7 +492,7 @@
           <span class="mono">${esc(c.area)}:${esc(c.id)}</span>
           <span class="badge badge-red">${esc(c.status)}</span>
         </div>
-        <p class="small retracted-text" style="margin:6px 0;">${esc(c.text)}</p>
+        <p class="retracted-text">${esc(c.text)}</p>
         ${c.superseded_by ? `<div class="small">Superseded by: <strong class="mono">${esc(c.superseded_by)}</strong></div>` : ""}
       </article>
     `).join("")}</div>`;
@@ -485,15 +504,15 @@
     $("#targets-grid").innerHTML = filtered.map((t) => `
       <article class="target-card">
         <div class="task-card-top">
-          <h3 style="margin:0; font-size:1rem; color:var(--text);">${esc(t.model_name)}</h3>
+          <h3>${esc(t.model_name)}</h3>
           <span class="badge ${stateBadgeClass(t.status)}">${esc(t.status)}</span>
         </div>
         <div class="tag-row">
-          <span class="badge badge-cyan">${esc(t.soc)}</span>
+          <span class="badge">${esc(t.soc)}</span>
           <span class="mono muted small">FW ${esc(t.firmware_version)}</span>
         </div>
-        <div class="small muted"><strong>Kernel:</strong> <span class="mono">${esc(t.kernel_version)}</span></div>
-        <div class="small muted"><strong>USB:</strong> <span class="mono">${esc(t.usb_summary)}</span></div>
+        <div class="kv"><strong>Kernel</strong> <span class="mono">${esc(t.kernel_version)}</span></div>
+        <div class="kv"><strong>USB</strong> <span class="mono">${esc(t.usb_summary)}</span></div>
         ${t.boundaries.length ? `<div class="task-boundary">${esc(t.boundaries[0])}</div>` : ""}
         <div class="file-links">
           <a class="file-chip" href="${esc(ghBlob(t.profile_source))}" target="_blank" rel="noopener">${esc(t.profile_source)}</a>
@@ -509,25 +528,30 @@
       const yAt = (v) => h - padB - (v / maxT) * (h - padT - padB);
       const poly = pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.total).toFixed(1)}`).join(" ");
       const dots = pts.map((p, i) => `
-        <circle class="chart-dot" cx="${xAt(i).toFixed(1)}" cy="${yAt(p.total).toFixed(1)}" r="4"
-          fill="#39c5cf" stroke="#0d1117" stroke-width="1.5" data-idx="${i}" style="cursor:pointer;" />
+        <circle class="chart-dot" cx="${xAt(i).toFixed(1)}" cy="${yAt(p.total).toFixed(1)}" r="3.5" data-idx="${i}" />
       `).join("");
+      const base = h - padB;
+      const area = `${xAt(0).toFixed(1)},${base} ${poly} ${xAt(pts.length - 1).toFixed(1)},${base}`;
+      const midY = yAt(maxT / 2).toFixed(1);
       $("#test-chart-wrap").innerHTML = `
         <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Offline test suite growth chart">
-          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="#30363d" />
-          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${h - padB}" stroke="#30363d" />
-          <text x="${padL - 6}" y="${padT + 8}" text-anchor="end" fill="#8b949e" font-size="10" font-family="monospace">${maxT}</text>
-          <text x="${padL - 6}" y="${h - padB}" text-anchor="end" fill="#8b949e" font-size="10" font-family="monospace">0</text>
-          <text x="${padL}" y="${h - 8}" fill="#8b949e" font-size="10" font-family="monospace">${esc(pts[0].date)}</text>
-          <text x="${w - padR}" y="${h - 8}" text-anchor="end" fill="#8b949e" font-size="10" font-family="monospace">${esc(pts[pts.length - 1].date)}</text>
-          <polyline fill="none" stroke="#39c5cf" stroke-width="2.4" points="${poly}" />
+          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" class="chart-grid" />
+          <line x1="${padL}" y1="${midY}" x2="${w - padR}" y2="${midY}" class="chart-grid" />
+          <line x1="${padL}" y1="${base}" x2="${w - padR}" y2="${base}" class="chart-axis" />
+          <text x="${padL - 6}" y="${padT + 3}" text-anchor="end" class="chart-label">${maxT.toLocaleString()}</text>
+          <text x="${padL - 6}" y="${base + 3}" text-anchor="end" class="chart-label">0</text>
+          <text x="${padL}" y="${h - 8}" class="chart-label">${esc(pts[0].date)}</text>
+          <text x="${w - padR}" y="${h - 8}" text-anchor="end" class="chart-label">${esc(pts[pts.length - 1].date)}</text>
+          <polygon class="chart-area" points="${area}" />
+          <polyline class="chart-line" points="${poly}" />
           ${dots}
         </svg>
       `;
       $$("#test-chart-wrap .chart-dot").forEach((dot) => {
         const show = () => {
           const p = pts[Number(dot.getAttribute("data-idx"))];
-          $("#test-chart-tooltip").innerHTML = `<strong class="mono text-cyan">${esc(p.date)}</strong>: <strong class="mono">${p.total.toLocaleString()}</strong> tests (+${p.delta}) &middot; <span class="mono">${esc(p.evidence_id)}</span> &mdash; ${esc(p.milestone)}`;
+          $$("#test-chart-wrap .chart-dot").forEach((d) => d.classList.toggle("active", d === dot));
+          $("#test-chart-tooltip").innerHTML = `<strong class="mono">${esc(p.date)}</strong> &middot; <strong class="mono">${p.total.toLocaleString()}</strong> tests (+${p.delta}) &middot; <span class="mono">${esc(p.evidence_id)}</span> &mdash; ${esc(p.milestone)}`;
         };
         dot.addEventListener("mouseenter", show);
         dot.addEventListener("click", show);
@@ -565,7 +589,7 @@
             <h3>${esc(r.title)}</h3>
             <button type="button" class="copy-btn" data-copy="${esc(code)}">Copy</button>
           </div>
-          <p class="small muted" style="margin:0;">${esc(r.description)}</p>
+          <p class="small muted">${esc(r.description)}</p>
           <pre class="recipe-pre"><code>${esc(code)}</code></pre>
         </article>
       `;
@@ -586,13 +610,13 @@
     state.modalItems = items;
     state.modalSelectedIdx = 0;
     if (!items.length) {
-      box.innerHTML = `<p class="muted small" style="padding:12px;">No matching entities, addresses, frontiers, hazards, or evidence records.</p>`;
+      box.innerHTML = `<p class="empty-note">No matching entities, addresses, frontiers, hazards, or evidence records.</p>`;
       return;
     }
     box.innerHTML = items.map((it, idx) => `
       <a class="search-hit ${idx === 0 ? "selected" : ""}" href="${esc(it.url)}" target="_blank" rel="noopener">
-        <div class="tag-row" style="justify-content:space-between;">
-          <strong style="color:var(--text);">${esc(it.title)}</strong>
+        <div class="hit-top">
+          <strong>${esc(it.title)}</strong>
           <span class="badge ${it.badge}">${esc(it.type)}</span>
         </div>
         <span class="small muted">${esc(it.sub)}</span>
@@ -709,8 +733,8 @@
       }
       out.innerHTML = items.length ? items.map((it) => `
         <a class="search-hit" href="${esc(it.url)}" target="_blank" rel="noopener">
-          <div class="tag-row" style="justify-content:space-between;">
-            <strong style="color:var(--text);">${esc(it.title)}</strong>
+          <div class="hit-top">
+            <strong>${esc(it.title)}</strong>
             <span class="badge ${it.badge}">${esc(it.type)}</span>
           </div>
           <span class="small muted">${esc(it.sub)}</span>
@@ -769,6 +793,7 @@
   }
 
   async function init() {
+    initChrome();
     initHomeExtras();
     try {
       const res = await fetch("./site-data.json");

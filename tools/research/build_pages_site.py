@@ -21,7 +21,6 @@ import functools
 import html
 import http.server
 import json
-import math
 import os
 import shutil
 import socketserver
@@ -345,6 +344,15 @@ def _collect_targets(root: Path, a6700_area_summary: dict[str, Any] | None) -> l
     return targets
 
 
+# Home feature states, from strongest to weakest evidence. "camera" means the
+# mod's README records a run on a physical body; the others never imply that.
+FEATURE_STATES = {
+    "camera": "Working on a real camera",
+    "testing": "Early camera tests",
+    "emulator": "Emulator only",
+}
+
+
 def _load_and_validate_tracks(root: Path) -> dict[str, Any]:
     tracks_path = SITE_SOURCE_DIR / "contributor_tracks.json"
     if not tracks_path.is_file():
@@ -366,6 +374,8 @@ def _load_and_validate_tracks(root: Path) -> dict[str, Any]:
                 raise ValueError(f"Architecture layer {layer.get('id')!r} references missing path: {rel}")
 
     for ms in payload.get("home_milestones", []):
+        if ms.get("state") not in FEATURE_STATES:
+            raise ValueError(f"Home feature {ms.get('id')!r} has unknown state: {ms.get('state')!r}")
         proof = ms.get("proof", "")
         if not proof or not (root / proof).exists():
             raise ValueError(f"Home milestone {ms.get('id')!r} references missing proof path: {proof}")
@@ -566,7 +576,6 @@ def collect_site_data(
         "onboarding_recipes": tracks_cfg["onboarding_recipes"],
         "home_milestones": tracks_cfg.get("home_milestones", []),
         "paths": tracks_cfg.get("paths", []),
-        "ring_labels": tracks_cfg.get("ring_labels", {}),
         "shard_targets": shard_targets,
         "areas": areas_out,
         "frontiers": frontiers_out,
@@ -580,53 +589,44 @@ def collect_site_data(
     }
 
 
-def _render_home_milestones(data: dict[str, Any]) -> str:
-    repo = data["meta"]["repo_url"].rstrip("/")
-    items = []
-    for ms in data.get("home_milestones", []):
-        state = ms.get("state", "progress")
-        cls = "ms-done" if state == "done" else "ms-progress"
-        glyph = "&#x2713;" if state == "done" else "&#x23F3;"
-        proof = html.escape(ms.get("proof", ""), quote=True)
-        label = html.escape(ms.get("label", ""))
-        items.append(
-            f'<li class="ms {cls}">'
-            f'<span class="ms-glyph" aria-hidden="true">{glyph}</span>'
-            f'<span class="ms-label">{label}</span>'
-            f'<a class="proof" href="{html.escape(repo, quote=True)}/blob/main/{proof}" target="_blank" rel="noopener">proof</a>'
-            f"</li>"
-        )
-    return "\n            ".join(items)
+def _render_feature_card(ms: dict[str, Any], repo: str, show_state: bool) -> str:
+    state = ms["state"]
+    proof = html.escape(ms.get("proof", ""), quote=True)
+    chip = f'<span class="feature-chip chip-{state}">{FEATURE_STATES[state]}</span>' if show_state else ""
+    return (
+        f'<li class="feature feature-{state}">'
+        f'<h3>{html.escape(ms.get("label", ""))}</h3>'
+        f'<p>{html.escape(ms.get("summary", ""))}</p>'
+        f'<div class="feature-meta">'
+        f'<span class="feature-bodies">{html.escape(ms.get("bodies", ""))}</span>'
+        f"{chip}"
+        f'<a class="proof" href="{repo}/blob/main/{proof}" target="_blank" rel="noopener">Details</a>'
+        f"</div></li>"
+    )
 
 
-def _render_home_rings(data: dict[str, Any]) -> str:
-    labels = data.get("ring_labels", {})
-    circumference = 2.0 * math.pi * 42.0
-    ordered = sorted(data["shard_targets"], key=lambda t: t["overall_pct"])
-    cards = []
-    for t in ordered:
-        pct = float(t["overall_pct"])
-        pct_int = round(pct)
-        dash = (pct / 100.0) * circumference
-        tid = html.escape(t["id"], quote=True)
-        human = html.escape(labels.get(t["id"], t["name"]))
-        tech = html.escape(t["name"])
-        badge = '<span class="ring-badge">Great first project</span>' if pct < 10.0 else ""
-        cards.append(
-            f'<a class="ring-card" href="./lab.html#shard={tid}">'
-            f'<div class="ring-svg-wrap">'
-            f'<svg viewBox="0 0 100 100" class="ring-svg" aria-hidden="true">'
-            f'<circle cx="50" cy="50" r="42" class="ring-track" />'
-            f'<circle cx="50" cy="50" r="42" class="ring-fill" stroke-dasharray="{dash:.1f} {circumference:.1f}" />'
-            f"</svg>"
-            f'<span class="ring-pct">{pct_int}%</span>'
-            f"</div>"
-            f'<strong class="ring-human">{human}</strong>'
-            f'<span class="ring-tech mono">{tech}</span>'
-            f"{badge}"
-            f"</a>"
+def _render_home_features(data: dict[str, Any]) -> str:
+    """Render photographer-facing features, split by the strength of their evidence."""
+    repo = html.escape(data["meta"]["repo_url"].rstrip("/"), quote=True)
+    items = data.get("home_milestones", [])
+    verified = [ms for ms in items if ms.get("state") == "camera"]
+    pending = [ms for ms in items if ms.get("state") != "camera"]
+    groups = []
+    if verified:
+        cards = "".join(_render_feature_card(ms, repo, show_state=False) for ms in verified)
+        groups.append(
+            '<div class="feature-group">'
+            '<h3 class="feature-group-title"><i class="dot dot-camera"></i>Working on a real camera</h3>'
+            f'<ul class="features">{cards}</ul></div>'
         )
-    return "\n          ".join(cards)
+    if pending:
+        cards = "".join(_render_feature_card(ms, repo, show_state=True) for ms in pending)
+        groups.append(
+            '<div class="feature-group">'
+            '<h3 class="feature-group-title"><i class="dot dot-next"></i>Next up</h3>'
+            f'<ul class="features">{cards}</ul></div>'
+        )
+    return "\n          ".join(groups)
 
 
 def _render_noscript_summary(data: dict[str, Any]) -> str:
@@ -669,8 +669,8 @@ def render_html_template(template: str, data: dict[str, Any], template_name: str
         "{{PCT_LIBMPR}}": f"{shard_by_id['libmpr']['overall_pct']:.2f}%",
         "{{PCT_LIBOBJ}}": f"{shard_by_id['libobj']['overall_pct']:.2f}%",
         "{{PCT_AVCAM}}": f"{shard_by_id['avcam']['overall_pct']:.2f}%",
-        "{{HOME_MILESTONES}}": _render_home_milestones(data),
-        "{{HOME_RINGS}}": _render_home_rings(data),
+        "{{HOME_FEATURES}}": _render_home_features(data),
+        "{{FEATURES_ON_CAMERA}}": str(sum(1 for ms in data.get("home_milestones", []) if ms.get("state") == "camera")),
         "{{NOSCRIPT_SHARDS}}": _render_noscript_summary(data),
     }
     rendered = template
