@@ -545,6 +545,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your phone is not on the camera\'s Wi-Fi yet. Check the network name and password, then connect from here.';
 
   @override
+  String get testPhoneWifiOff =>
+      'The phone\'s Wi-Fi is off, so it cannot reach the camera. Turn it on, then test again.';
+
+  @override
   String get addressCustomNotice =>
       'This app uses a different address from the camera\'s own.';
 
@@ -1048,18 +1052,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get cameraLinkWifiOff =>
+      'The phone\'s Wi-Fi is off. Turn it on to join the camera: the app connects by itself as soon as Wi-Fi is back.';
+
+  @override
+  String get cameraLinkTurnOnWifi => 'Turn on Wi-Fi';
+
+  @override
   String cameraLinkNotFound(String ssid) {
     return '$ssid was not found. Is the camera on, with WiFiSync switched on in MENU → Mods?';
   }
 
   @override
   String cameraLinkNotJoined(String ssid) {
-    return 'The phone did not join $ssid: Android\'s window was closed, or the password does not match wifisync.cfg. Check the password, then tap Connect again.';
+    return 'The phone did not join $ssid. Android does not say why. Most often, Android\'s window was closed, the password is not the one in wifisync.cfg, or the camera went to sleep or out of reach. Tap Connect to try again.';
   }
 
   @override
   String cameraLinkRefused(String ssid) {
-    return 'Android asked again and the request was refused, or the password is wrong. Tap Connect, then choose $ssid in Android\'s window.';
+    return 'Android said no to $ssid twice in a row, within seconds. Most often, its window came back and was closed. Tap Connect, then choose $ssid in Android\'s window. If it happens again, check the password in wifisync.cfg.';
   }
 
   @override

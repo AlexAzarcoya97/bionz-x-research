@@ -108,8 +108,8 @@ records = [
   "E5018",
   "E5019",
   "E5020",
-  "E0812",
-  "E0813",
+  "E0812:zve10",
+  "E0813:a6400",
   "E0814",
   "E5004",
   "E5000",
@@ -3526,7 +3526,7 @@ evidence = ["E5009", "E5008", "E1977", "E1979", "E2184"]
 id = "C491"
 entities = ["img.opengate-user-space-gates"]
 status = "verified-offline"
-text = "On the retail ILCE-6400 2.00 libmpr.so the first point that rejects a 2560x1440 or 2880x1620 XAVC S recording is the AviSeqCommon size lookup (gate B, +0x272570): Unicorn on the pinned bytes returns 0x32000002 for both flags with the out word untouched, and in QEMU the same miss on the live path showed 'Recovering data' and wrote no clip. With the stack copy of row 4 re-keyed to 2560x1440 the recording runs, but only size_id 12 travels on: CS_FlashAcsr::MarkDcfContentRecStart receives width 0, height 0, size_id 12, and the clip says 1920x1080 in tkhd, avc1, SPS and the NonRealTimeMeta XML; a 2560x1440 GetPictureSize answer and a missing av-cam rec_fmt_tbl row change neither the file nor REC start. The source of the container size is not located."
+text = "On the retail ILCE-6400 2.00 libmpr.so the first rejection downstream of the XAVC S start parameter (the injection point; menu and record-setting checks upstream were not exercised) is the AviSeqCommon size lookup (gate B, +0x272570): Unicorn on the pinned bytes returns 0x32000002 for 2560x1440 and 2880x1620 with both flags and the out word untouched, and in QEMU the same miss for 2560x1440 on the live path showed 'Recovering data' and wrote no clip (n = 1). With the stack copy of row 4 re-keyed to 2560x1440 the recording runs (n = 1), but only size_id 12 travels on: CS_FlashAcsr::MarkDcfContentRecStart receives width 0, height 0, size_id 12, and the clip says 1920x1080 in tkhd, avc1, SPS and the NonRealTimeMeta XML; a 2560x1440 GetPictureSize answer (n = 1) and a missing av-cam rec_fmt_tbl row change neither the file nor REC start. The source of the container size is not located."
 evidence = ["E0803", "E0795:a6400-libmpr"]
 
 [[claim]]
@@ -3554,7 +3554,7 @@ evidence = ["E0803"]
 id = "C495"
 entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
-text = "At REC in QEMU the ILCE-6400 2.00 firmware programs the DrvSGC0 frame register 0xFC0A1120 (V-1 in bits 0-13, H-1 in bits 16-29) with 840 x 1430 at 59.94p and 546 x 1100 at 119.88p (59.940 and 119.880 frames/s at the 72 MHz of the static timing table, the Mode 11 and Mode 13 NTSC rows); in live view before REC it holds 129 x 129. In a stock 60p recording the only stores to it are 0x63CD7258 (V-1) and 0x63CD726A (H-1), helpers of DrvSgc::SetTiming 0x63CD7510. These are programmed values, not a measured readout. Emulator limits on the same path: the IMOLA HLE encoder writes a fixed 1920x1080 SPS and 90 video samples per clip, and a 119.88p recording never reaches libmpr."
+text = "At REC in QEMU the ILCE-6400 2.00 firmware programs the DrvSGC0 frame register 0xFC0A1120 (V-1 in bits 0-13, H-1 in bits 16-29) with 840 x 1430 at 59.94p and 546 x 1100 at 119.88p (59.940 and 119.880 frames/s at the 72 MHz of the static timing table, the Mode 11 and Mode 13 NTSC rows); in live view before REC it holds 129 x 129. In a stock 60p recording the only stores to it are 0x63CD7258 (V-1) and 0x63CD726A (H-1), helpers of DrvSgc::SetTiming 0x63CD7510. These are programmed values, not a measured readout. Emulator limits on the same path: the IMOLA HLE encoder writes a fixed 1920x1080 SPS and each of the three closed clips held 90 video samples (dependence on recording length not established), and a 119.88p recording never reaches libmpr."
 evidence = ["E0803"]
 
 [[claim]]
@@ -3682,7 +3682,7 @@ id = "C0812"
 entities = ["img.vph-lcd-cal"]
 status = "verified-offline"
 text = "Literal-pool scans of av-cam.bin (0x635C6000) across ZV-E10 2.03 (bc6cba98...), ILCE-6400 2.00 (90d515cf...), and ILCE-6400A 1.01 (3029a174...) find the exact same VPH calibration register references: 54 occurrences of 0xF3445300 (stride 0x10, starting at 0x63A5AA70 / 0x63A27374 / 0x63A38620) and 3 occurrences of 0xF3445400 (0x63A5AE20.. / 0x63A27724.. / 0x63A389D0..), plus the same 8 base literals 0xF3445000..0xF3445600 and 0xF3445218. Upstream ZVE10-Plugin (44d74f5b, GPL-3.0) reports 0xF3445300 as a 3x3 Q2.9 CCM and 0xF3445400 as a 3x33 11-bit [R, G, B] 1D LUT (LCD-only PanelOut) persisted across playback/AF via 16 .data source templates and a dirty flag; ILCE-6400 .data slot addresses are not yet derived."
-evidence = ["E0812"]
+evidence = ["E0812:zve10"]
 
 [[entity]]
 id = "img.avcam-liro-craw-vtables"
@@ -3696,21 +3696,21 @@ id = "C0812-2"
 entities = ["img.avcam-liro-craw-vtables"]
 status = "verified-offline"
 text = "All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs."
-evidence = ["E0812"]
+evidence = ["E0812:zve10"]
 
 [[claim]]
 id = "C0813"
 entities = ["img.recording-paths"]
 status = "verified-physical"
 text = "The RAM-only camera_lab kit (sd_clip_read_arm 6,424 B on /dev/mmca1 O_RDONLY, ram_patch_ctl_arm 5,496 B, ptp_cli.py 0xD2C8 MovieRec + 1024x576 liveview JPEG over USB PC Remote + Wi-Fi tcp_debugd) was verified on live ILCE-6400 2.00 (C0075.MP4 8,392,334 B probe pull and C0079.MP4 4,197,995 B full pull, 148 SD files listed without MSC, 5 dd8f8d0c specs including 19-site hd_comp0.spec checked STATE=STOCK). Applying og_hd_m10_only.spec (HD Mode 10 0x44 + PA_T10_NTSC 1820->2275 without ExlHelper) produced a 1024x576 liveview JPEG with top ~35% black + 1 px green tear and bottom ~65% stock 16:9 framing, followed by a WPD shutdown and TCP timeout during b_rec."
-evidence = ["E0813"]
+evidence = ["E0813:a6400"]
 
 [[claim]]
 id = "C0813-2"
 entities = ["img.opengate-user-space-gates"]
 status = "verified-offline"
 text = "Capstone disassembly and cross-build translation of all 7 tkhd (0x746b6864) literal sites in ILCE-6400 2.00 libmpr.so (updater 40a86215... -> captured bb31351c..., -0xF480) shows E0803's active writers +0x7F4FF4 (+0x7E5B74) and +0x82F258 (+0x81FDD8) belong to the 0x7Fxxxx..0x83xxxx MP4 box module, where +0x837238 (+0x827DB8, callers 0x7F9736 and 0x8306E0) builds the 0x54/0x60-byte tkhd box and calls +0x836FA4 (+0x827B24, unique 16-byte PIC prologue 2de9f04fb7b004af4ff000084ff00009), which serializes 16.16 width [r5+0x5C] and height [r5+0x60] into big-endian offsets +0x24 and +0x28."
-evidence = ["E0813", "E0803"]
+evidence = ["E0813:a6400", "E0803"]
 
 [[claim]]
 id = "C8106"
@@ -3724,7 +3724,7 @@ id = "F04"
 title = "Derive ILCE-6400 VPH LCD calibration .data slots and observe in QEMU"
 state = "open"
 entities = ["img.vph-lcd-cal"]
-evidence = ["E0812"]
+evidence = ["E0812:zve10"]
 next = "Disassemble ILCE-6400 av-cam.bin around 0x63A27374 (0xF3445300) and 0x63A27724 (0xF3445400) to map the ILCE-6400 .data template/dirty-flag addresses and add VPH CCM/1D-LUT register observability to qemu-a6400."
 
 

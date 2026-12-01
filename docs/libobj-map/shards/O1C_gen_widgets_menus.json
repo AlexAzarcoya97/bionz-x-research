@@ -22,16 +22,20 @@
       "vaddr": "0x003c7812",
       "size": 12,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8543"
+      ]
     },
     {
       "symbol": "_ZN15GEN_IconBalloonD1Ev",
       "vaddr": "0x003c7820",
       "size": 52,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8543"
+      ]
     },
     {
       "symbol": "_ZN15GEN_IconBalloon23getBalloonPointWorldPosEv",
@@ -88,8 +92,10 @@
       "vaddr": "0x003c7b70",
       "size": 240,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8543"
+      ]
     },
     {
       "symbol": "_ZN15GEN_IconBalloon21setBalloonAnimeEnableEb",
@@ -126,8 +132,10 @@
       "vaddr": "0x003c7ef0",
       "size": 206,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8543"
+      ]
     },
     {
       "symbol": "_ZN15GEN_IconBalloon20actionCloseWithAnimeEv",
@@ -144,24 +152,30 @@
       "vaddr": "0x003c81d6",
       "size": 126,
       "cpp_class": "GEN_IconBalloon",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8543"
+      ]
     },
     {
       "symbol": "_ZN25GEN_PanoramaSweepPositionD1Ev",
       "vaddr": "0x003c82c4",
       "size": 124,
       "cpp_class": "GEN_PanoramaSweepPosition",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8543"
+      ]
     },
     {
       "symbol": "_ZN25GEN_PanoramaSweepPositionC1Ev",
       "vaddr": "0x003c835c",
       "size": 180,
       "cpp_class": "GEN_PanoramaSweepPosition",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8543"
+      ]
     },
     {
       "symbol": "_ZN25GEN_PanoramaSweepPosition11setProgressEt",
@@ -198,24 +212,30 @@
       "vaddr": "0x003c8770",
       "size": 68,
       "cpp_class": "GEN_Label",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8544"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Label14changeClipSizeEff",
       "vaddr": "0x003c87b4",
       "size": 40,
       "cpp_class": "GEN_Label",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8544"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Label14setVariantInfoE16VariantInfoArray",
       "vaddr": "0x003c88ec",
       "size": 62,
       "cpp_class": "GEN_Label",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8544"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Label7getTextEv",
@@ -232,8 +252,10 @@
       "vaddr": "0x003c8946",
       "size": 50,
       "cpp_class": "GEN_Label",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8544"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Label9setScrollEb",
@@ -250,32 +272,40 @@
       "vaddr": "0x003c898e",
       "size": 38,
       "cpp_class": "GEN_Label",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8544"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Label18setHorizontalAlignEj",
       "vaddr": "0x003c89b4",
       "size": 38,
       "cpp_class": "GEN_Label",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8544"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Label12setFontStyleEj",
       "vaddr": "0x003c89da",
       "size": 38,
       "cpp_class": "GEN_Label",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8544"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Label11setFontSizeEj",
       "vaddr": "0x003c8a00",
       "size": 38,
       "cpp_class": "GEN_Label",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8544"
+      ]
     },
     {
       "symbol": "_ZN9GEN_Label7setFontEj",
@@ -4682,8 +4712,8 @@
   "functions": {
     "total": 472,
     "unmapped": 0,
-    "located": 201,
-    "decompiled": 154,
+    "located": 186,
+    "decompiled": 169,
     "spec_ready": 117,
     "sample_entries": [
       {
