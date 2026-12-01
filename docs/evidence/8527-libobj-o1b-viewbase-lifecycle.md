@@ -11,9 +11,9 @@
   evidence list. Every body was read to its last byte (code, landing pad and literal pool)
   and cross-checked against the project's `libobj.py decompile` reading aid, never cited
   alone. Nothing is `SPEC_READY`: no original byte was executed here.
-- **Measurement:** shard O1B `functions` moves `located 213 -> 200`, `decompiled 75 -> 88`
-  (`total` 407, `unmapped` 0, `spec_ready` 119 unchanged). Ledger
-  `docs/libobj-map/O1B-viewbase-lifecycle.jsonl`, 13 rows.
+- **Measurement:** the shard O1B `exports` entries move `LOCATED -> DECOMPILED`; the
+  `functions` summary block is the shard indexer's and stays `407 / 0 / 213 / 75 / 119` (unchanged
+  here, as in E8511/E8520). Ledger `docs/libobj-map/O1B-viewbase-lifecycle.jsonl`, 13 rows.
 - **Related:** E8520 (the `ViewBase` constructor/destructor and the vtable group
   0x0133cb48/0x0133cb50 this record re-uses, not re-graded), E8501 (the `ViewBase` model
   bridge, which identifies `+0x7c` as the model-manager slot and `+0x100` as the model
