@@ -22,6 +22,11 @@ snapshot or its recorded test count.
   boot, UI, USB, NFC, Wi-Fi, HDMI and SD compared against the source build. Boots
   from the contributor's own NAND dump and, since the 2026-11-28 update, from a NAND
   built from Sony's updater alone; no CXD90045 claim.
+- [ILCE-6000 Mods menu receipt, 2026-11-30/12-01](external-a6000-mods/README.md):
+  RAM-only Mods menu rows on the ILCE-6000 3.21 Setup menu. Look (LogC3, S-Log2, Black & White,
+  Classic Chrome in the ISP gamma/matrix) and PhotonBin 6MP (RAW binning hook in libmpr
+  `dcf_Lib::WriteRawFile`) were verified in the `sony-a6000` emulator and on one physical body.
+  LogC3 and PhotonBin output were checked on the camera; no CXD90045 claim.
 - [ILCE-6400 retail FW 2.00 Open Gate receipt, 2026-11-28](external-open-gate-retail-200/README.md):
   `ilce_6400_8257` target for `mods/open_gate/` on the public-updater build (`8.2.5.7`);
   addresses located from content, four QEMU receipts equal to E0741, Unicorn e2e on
