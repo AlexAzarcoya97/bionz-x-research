@@ -4217,6 +4217,24 @@ abstract class AppLocalizations {
   /// **'Only tried in simulation so far. Check step 1 first. Only one Open Gate mod at a time.'**
   String get modWarnOpenGate32;
 
+  /// No description provided for @modTitleWifiSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos to your phone over Wi-Fi'**
+  String get modTitleWifiSync;
+
+  /// No description provided for @modPlainWifiSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends your photos to the phone over Wi-Fi. The camera makes its own Wi-Fi network and the phone picks up new photos in the background.'**
+  String get modPlainWifiSync;
+
+  /// No description provided for @modWarnWifiSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch it off in MENU → Mods before you power off the camera. Put your own Wi-Fi password in wifisync.cfg on the memory card: without it, anyone nearby who knows the default password can take your photos.'**
+  String get modWarnWifiSync;
+
   /// No description provided for @modTitleOpenGate5400Test.
   ///
   /// In en, this message translates to:
