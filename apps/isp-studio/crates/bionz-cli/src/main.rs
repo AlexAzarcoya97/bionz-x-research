@@ -182,7 +182,7 @@ enum Command {
         /// RAW demosaic: directional, bilinear or superpixel.
         #[arg(long, default_value = "superpixel")]
         demosaic: String,
-        /// Gamma path: still-jpeg (default), movie-ec, still-fc.
+        /// Gamma path: still-jpeg (default), movie-ec, still-fc, linear-srgb.
         #[arg(long, default_value = "still-jpeg")]
         gamma_path: String,
         /// High-level mode: photo (Still JPEG + Photo variant) or movie (Movie EC + legal range + Movie variant).
@@ -734,6 +734,27 @@ fn main() -> anyhow::Result<()> {
             }
             let image = bionz_raw::downscale(image, max_side);
             let decoded_ms = started.elapsed().as_secs_f64() * 1000.0;
+            if gamma_path == "linear-srgb" {
+                let gain = 2.0_f32.powf(ev);
+                let mut out_f32 = Vec::with_capacity(image.rgb.len());
+                let m = cam_to_srgb.map(|q| q.map(|v| v as f32 / 1024.0));
+                for px in image.rgb.chunks_exact(3) {
+                    let (r, g, b) = (px[0] * gain, px[1] * gain, px[2] * gain);
+                    if let Some(mat) = m {
+                        out_f32.push(mat[0] * r + mat[1] * g + mat[2] * b);
+                        out_f32.push(mat[3] * r + mat[4] * g + mat[5] * b);
+                        out_f32.push(mat[6] * r + mat[7] * g + mat[8] * b);
+                    } else {
+                        out_f32.extend_from_slice(&[r, g, b]);
+                    }
+                }
+                write_npy_f32(&output, image.width, image.height, &out_f32)?;
+                println!(
+                    "{}x{} decode {:.0} ms, linear-srgb npy; {}",
+                    image.width, image.height, decoded_ms, image.note
+                );
+                return Ok(());
+            }
             let table = match &preset {
                 Some(path) => {
                     let look = load_bzlook(path)?;
@@ -1458,6 +1479,44 @@ fn slug(name: &str) -> String {
     s.split('-').filter(|p| !p.is_empty()).collect::<Vec<_>>().join("-")
 }
 
+/// Write a standard NumPy `.npy` v1.0 float32 array with shape `(height, width, 3)`.
+fn write_npy_f32(path: &Path, width: usize, height: usize, data: &[f32]) -> anyhow::Result<()> {
+    use std::io::Write;
+
+    anyhow::ensure!(
+        data.len() == width * height * 3,
+        "npy data len {} != {}*{}*3",
+        data.len(),
+        height,
+        width
+    );
+    if let Some(parent) = path.parent() {
+        if !parent.as_os_str().is_empty() {
+            std::fs::create_dir_all(parent)?;
+        }
+    }
+    let descr = format!(
+        "{{'descr': '<f4', 'fortran_order': False, 'shape': ({height}, {width}, 3), }}"
+    );
+    let preamble = 10usize;
+    let total_unpadded = preamble + descr.len() + 1;
+    let pad = (64 - (total_unpadded % 64)) % 64;
+    let header_len = descr.len() + pad + 1;
+    let mut file = std::io::BufWriter::new(std::fs::File::create(path)?);
+    file.write_all(b"\x93NUMPY\x01\x00")?;
+    file.write_all(&(header_len as u16).to_le_bytes())?;
+    file.write_all(descr.as_bytes())?;
+    for _ in 0..pad {
+        file.write_all(b" ")?;
+    }
+    file.write_all(b"\n")?;
+    for &v in data {
+        file.write_all(&v.to_le_bytes())?;
+    }
+    file.flush()?;
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1472,6 +1531,29 @@ mod tests {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../mods/film_sims/presets");
         let look = load_bzlook(&root.join(format!("{name}.bzlook"))).unwrap();
         look.compiled_movie.iter().find(|(k, _)| k == target).unwrap().1.clone()
+    }
+
+    #[test]
+    fn write_npy_f32_writes_valid_v1_header_and_payload() {
+        let dir = std::env::temp_dir().join("bionz-cli-npy-test");
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("sample.npy");
+        let data = [0.25_f32, 0.5, 1.25, -0.1, 0.0, 2.0];
+        write_npy_f32(&path, 2, 1, &data).unwrap();
+        let bytes = std::fs::read(&path).unwrap();
+        assert_eq!(&bytes[0..8], b"\x93NUMPY\x01\x00");
+        let hlen = u16::from_le_bytes([bytes[8], bytes[9]]) as usize;
+        assert_eq!((10 + hlen) % 64, 0);
+        let hdr = std::str::from_utf8(&bytes[10..10 + hlen]).unwrap();
+        assert!(hdr.contains("'descr': '<f4'"));
+        assert!(hdr.contains("'shape': (1, 2, 3)"));
+        let payload = &bytes[10 + hlen..];
+        assert_eq!(payload.len(), data.len() * 4);
+        for (i, expected) in data.iter().enumerate() {
+            let got = f32::from_le_bytes(payload[i * 4..i * 4 + 4].try_into().unwrap());
+            assert_eq!(got, *expected);
+        }
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
