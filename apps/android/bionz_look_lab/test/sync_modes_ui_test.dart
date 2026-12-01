@@ -286,6 +286,34 @@ void main() {
     expect(find.text('329 files waiting on the camera'), findsNothing);
   });
 
+  testWidgets('while the card is read: the photos found, then the previews '
+      'out of the card\'s photos', (tester) async {
+    // The owner's test of 01/12: the gallery grew (90, then 140...) with
+    // nothing saying the card was still being read.
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(
+        queueLen: 329,
+        cardSync: const CardSyncProgress(reading: true, found: 140),
+      ),
+    );
+    await _pump(tester, bridge);
+    expect(find.text('Connected · reading the card'), findsOneWidget);
+    await _gallery(tester);
+    expect(
+      find.text('Reading the card in your camera: 140 photos found'),
+      findsOneWidget,
+    );
+
+    bridge.emit(
+      modesSnapshot(
+        cardSync: const CardSyncProgress(previewsLeft: 80, previewsTotal: 140),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('cardReading')), findsNothing);
+    expect(find.text('Loading previews · 60 of 140'), findsOneWidget);
+  });
+
   testWidgets('a step that failed with the camera connected: the error, '
       'not "waiting for the camera"', (tester) async {
     final bridge = ModesSyncBridge(

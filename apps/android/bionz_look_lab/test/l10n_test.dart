@@ -111,7 +111,7 @@ void main() {
     );
     expect(
       fr.cameraState(card(file: '_DSC0579.ARW', sync: asked)),
-      'Connecté · 29 fichiers en téléchargement',
+      'Connecté · 29 fichiers arrivent',
     );
     // Between two files of the batch: still downloading.
     expect(
@@ -130,7 +130,7 @@ void main() {
     );
     expect(
       fr.cameraState(card(sync: const CardSyncProgress(previewsLeft: 120))),
-      'Connecté · récupération des aperçus',
+      'Connecté · aperçus en cours',
     );
     expect(
       en.cameraState(card(paused: true, sync: asked)),
@@ -138,9 +138,22 @@ void main() {
     );
     expect(
       fr.cameraState(card(paused: true, sync: asked)),
-      'Connecté · téléchargements en pause',
+      'Connecté · fichiers en pause',
     );
     expect(en.cameraState(card()), 'Connected');
+    expect(
+      fr.cameraState(card(sync: const CardSyncProgress(reading: true))),
+      'Connecté · lecture de la carte',
+    );
+    expect(
+      fr.cardReading(140),
+      'Lecture de la carte de l\'appareil\u00a0: 140 photos trouvées',
+    );
+    expect(
+      fr.cardReading(1),
+      'Lecture de la carte de l\'appareil\u00a0: 1 photo trouvée',
+    );
+    expect(fr.livePreviews(60, 140), 'Chargement des aperçus · 60 sur 140');
     expect(card().filesWaiting, 0, reason: 'the queue is not what comes');
     expect(card(sync: asked).filesWaiting, 29);
   });

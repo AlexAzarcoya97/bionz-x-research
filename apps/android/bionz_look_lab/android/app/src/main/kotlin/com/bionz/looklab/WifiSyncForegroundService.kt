@@ -1441,6 +1441,8 @@ class WifiSyncForegroundService : Service() {
             gen = live.open()
             cardSync = CardSyncView.EMPTY
             requested.reset()
+            cardReading = false
+            cardFound = 0
             catalog = -1
             cardFailed = emptyList()
             movedAtMs = 0L
@@ -1467,6 +1469,7 @@ class WifiSyncForegroundService : Service() {
         cardRefusedUntil = 0L
         cardProven = false
         queueListing.forget()
+        showReading()
         if (change == CameraSessionTracker.Change.OTHER_CAMERA) {
             liveSession.reset()
             priorityRequests.clear()
@@ -1761,6 +1764,7 @@ class WifiSyncForegroundService : Service() {
         val baselineDone = ledger.baselineDone(cameraId)
         val onPhone = onPhoneOf(cameraId)
         val scan = cardScan?.takeIf { it.cameraId == cameraId } ?: CatalogScan(cameraId).also { cardScan = it }
+        showReading()
         val head = client.fetchStatus().queueHead
         val whole = try {
             readCatalogPages(
@@ -1774,6 +1778,7 @@ class WifiSyncForegroundService : Service() {
                     ledger.merge(cameraId, page, now, onPhone)
                     updateState { cardVersion = CardLedger.version() }
                 },
+                onListed = ::showReading,
                 between = {
                     sleepWithSignal(CATALOG_PAGE_PAUSE_MS)
                     isCurrentRun(gen) && !(baselineDone && client.fetchStatus().queueHead > head)
@@ -1785,11 +1790,15 @@ class WifiSyncForegroundService : Service() {
                 in NO_CATALOG -> {
                     catalogBroken = true
                     cardScan = null
+                    showReading()
                     log("Camera catalog unavailable (HTTP ${e.httpCode}): every photo comes as before")
                     return false
                 }
                 // A cursor the camera does not take: the next read starts over.
-                400 -> cardScan = null
+                400 -> {
+                    cardScan = null
+                    showReading()
+                }
             }
             throw e
         }
@@ -1798,6 +1807,7 @@ class WifiSyncForegroundService : Service() {
         ledger.finishScan(cameraId, scan.listed, markGone = !scan.suspicious)
         catalogRead = true
         cardScan = null
+        showReading()
         updateState { cardVersion = CardLedger.version() }
         log("Card read: ${scan.listed.size} files")
         return true
@@ -1818,9 +1828,25 @@ class WifiSyncForegroundService : Service() {
         cardProven = false
         // The read is the test of the card: it goes on from its cursor, or starts over.
         catalogRead = false
+        showReading()
     }
 
     private fun cardRefusedNow() = cardRefusedUntil != 0L && System.nanoTime() - cardRefusedUntil < 0L
+
+    /**
+     * Tells the app whether the card's catalog is being read, and the photos
+     * found so far ("Reading the card: 140 photos found"): from its first
+     * page until the read is whole, through the pauses for new photos and a
+     * busy camera; not while the camera refuses its card.
+     */
+    private fun showReading() {
+        val scan = cardScan?.takeIf { !cardRefusedNow() }
+        val found = scan?.photos?.size ?: 0
+        updateState {
+            cardReading = scan != null
+            cardFound = found
+        }
+    }
 
     /**
      * The loop starts its next turn at once. A turn that moved nothing (no
@@ -2269,6 +2295,10 @@ class WifiSyncForegroundService : Service() {
             /** The full files asked for, whichever pass serves them: the counts of files in "cardSync". */
             val requested = RequestTally()
 
+            /** The card's catalog is being read, and the photos it found so far (in "cardSync"). */
+            var cardReading: Boolean = false
+            var cardFound: Int = 0
+
             /** The phone's measured download speed, kept between syncs (ThroughputMeter); 0 unknown. */
             var measuredRate: Double = 0.0
 
@@ -2312,7 +2342,7 @@ class WifiSyncForegroundService : Service() {
                 "cameraCatalog" to catalog,
                 "downloadsPaused" to paused,
                 "cardVersion" to cardVersion,
-                "cardSync" to requested.applyTo(cardSync).toMap(),
+                "cardSync" to requested.applyTo(cardSync).copy(reading = cardReading, found = cardFound).toMap(),
                 "measuredRate" to measuredRate,
                 "cardFailed" to cardFailed,
                 "movedAtMs" to movedAtMs,

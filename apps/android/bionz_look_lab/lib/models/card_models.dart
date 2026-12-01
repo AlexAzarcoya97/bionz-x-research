@@ -305,10 +305,24 @@ class CardSyncProgress {
     this.rateBytesPerSec = 0,
     this.paused = false,
     this.current = '',
+    this.previewsTotal = 0,
+    this.reading = false,
+    this.found = 0,
   });
 
   final int previewsDone;
   final int previewsLeft;
+
+  /// The card's photos (a RAW+JPG pair is one); 0 when the service does
+  /// not say. Previews done: [previewsTotal] - [previewsLeft].
+  final int previewsTotal;
+
+  /// The card's list of photos is being read from the camera, page by
+  /// page: the gallery still grows.
+  final bool reading;
+
+  /// Photos the read in progress has found so far.
+  final int found;
 
   /// Full files of this sync already on the phone, and those still asked for.
   final int filesDone;
@@ -327,7 +341,7 @@ class CardSyncProgress {
   bool get downloading => filesLeft > 0;
 
   /// Something of the card is on its way, or waits (paused).
-  bool get active => filesLeft > 0 || previewsLeft > 0;
+  bool get active => filesLeft > 0 || previewsLeft > 0 || reading;
 
   factory CardSyncProgress.fromMap(Map<dynamic, dynamic> map) {
     int i(String k) => (map[k] as num?)?.toInt() ?? 0;
@@ -341,6 +355,9 @@ class CardSyncProgress {
       rateBytesPerSec: (map['rateBytesPerSec'] as num?)?.toDouble() ?? 0,
       paused: (map['paused'] as bool?) ?? false,
       current: (map['current'] as String?) ?? '',
+      previewsTotal: i('previewsTotal'),
+      reading: (map['reading'] as bool?) ?? false,
+      found: i('found'),
     );
   }
 }

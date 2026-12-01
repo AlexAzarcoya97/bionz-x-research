@@ -12,6 +12,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:bionz_look_lab/main.dart';
+import 'package:bionz_look_lab/models/card_models.dart';
+import 'package:bionz_look_lab/models/sync_models.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -157,6 +159,27 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
     ),
     _galleryOf,
   ),
+  // The card's list still being read: the photos found so far.
+  'modes_gallery_reading': (
+    () => ModesSyncBridge(
+      snapshot: modesSnapshot(
+        queueLen: 329,
+        cardSync: const CardSyncProgress(reading: true, found: 140),
+      ),
+    ),
+    _galleryOf,
+  ),
+  // Files asked for that come through the camera's queue (the owner's
+  // test of 01/12): the same bar, with Pause and Cancel.
+  'modes_gallery_queue_downloads': (
+    () => ModesSyncBridge(snapshot: _queueDownloads()),
+    _galleryOf,
+  ),
+  // Home's camera card: what moves, never the camera's queue (329 here).
+  'modes_home_queue_downloads': (
+    () => ModesSyncBridge(snapshot: _queueDownloads()),
+    (t, lang) async {},
+  ),
   // A RAW+JPEG pair held: Edit, then the JPEG, the RAW or both.
   'modes_photo_sheet': (
     ModesSyncBridge.new,
@@ -202,8 +225,27 @@ final _scenes = <String, (ModesSyncBridge Function(), _Scene)>{
   ),
 };
 
+/// 91 files asked for, served by the camera's queue, the 62nd arriving.
+SyncSnapshot _queueDownloads() => modesSnapshot(
+  live: const LiveSession(filesDone: 62, filesTotal: 91),
+  activeFile: '_DSC0579.ARW',
+  progress: 0.61,
+  queueLen: 329,
+  cardSync: const CardSyncProgress(
+    filesDone: 62,
+    filesLeft: 29,
+    bytesDone: 62 * 24 * mb,
+    bytesLeft: 29 * 24 * mb,
+    previewsLeft: 4,
+    previewsTotal: 9,
+  ),
+);
+
 const _french = {
   'modes_gallery',
+  'modes_gallery_reading',
+  'modes_gallery_queue_downloads',
+  'modes_home_queue_downloads',
   'modes_gallery_downloading',
   'modes_gallery_paused',
   'modes_photo_sheet_camera_off',

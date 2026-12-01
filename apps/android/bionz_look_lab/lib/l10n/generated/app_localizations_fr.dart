@@ -329,18 +329,20 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Connecté · $count fichiers en téléchargement',
-      one: 'Connecté · 1 fichier en téléchargement',
+      other: 'Connecté · $count fichiers arrivent',
+      one: 'Connecté · 1 fichier arrive',
     );
     return '$_temp0';
   }
 
   @override
-  String get cameraStatePreviews => 'Connecté · récupération des aperçus';
+  String get cameraStatePreviews => 'Connecté · aperçus en cours';
 
   @override
-  String get cameraStateDownloadsPaused =>
-      'Connecté · téléchargements en pause';
+  String get cameraStateDownloadsPaused => 'Connecté · fichiers en pause';
+
+  @override
+  String get cameraStateReadingCard => 'Connecté · lecture de la carte';
 
   @override
   String get searchingHint =>
@@ -2997,6 +2999,18 @@ class AppLocalizationsFr extends AppLocalizations {
       other: 'Récupération des aperçus : encore $count',
       one: 'Récupération des aperçus : encore 1',
       zero: 'Récupération des aperçus : c\'est fini',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cardReading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lecture de la carte de l\'appareil : $count photos trouvées',
+      one: 'Lecture de la carte de l\'appareil : 1 photo trouvée',
+      zero: 'Lecture de la carte de l\'appareil…',
     );
     return '$_temp0';
   }

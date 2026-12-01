@@ -584,6 +584,12 @@ abstract class AppLocalizations {
   /// **'Connected · downloads paused'**
   String get cameraStateDownloadsPaused;
 
+  /// No description provided for @cameraStateReadingCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected · reading the card'**
+  String get cameraStateReadingCard;
+
   /// No description provided for @searchingHint.
   ///
   /// In en, this message translates to:
@@ -4642,6 +4648,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Getting previews from the camera: 1 left} other{Getting previews from the camera: {count} left}}'**
   String previewsComing(int count);
+
+  /// No description provided for @cardReading.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Reading the card in your camera…} =1{Reading the card in your camera: 1 photo found} other{Reading the card in your camera: {count} photos found}}'**
+  String cardReading(int count);
 
   /// No description provided for @cardOldWifiSync.
   ///

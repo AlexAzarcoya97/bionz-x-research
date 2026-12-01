@@ -100,8 +100,10 @@ class SyncLoopServiceTest {
     /** The bar's "Downloading files: done of done + left", as the app gets it. */
     private data class Bar(val done: Int, val left: Int)
 
+    private fun cardSync() = WifiSyncForegroundService.getSnapshot(context)["cardSync"] as Map<*, *>
+
     private fun bar(): Bar {
-        val m = WifiSyncForegroundService.getSnapshot(context)["cardSync"] as Map<*, *>
+        val m = cardSync()
         return Bar((m["filesDone"] as Number).toInt(), (m["filesLeft"] as Number).toInt())
     }
 
@@ -241,6 +243,33 @@ class SyncLoopServiceTest {
             )
             assertTrue("fewer than asked for", cam.count("GET /file/") < 6)
             assertEquals(0, askedInLedger())
+        }
+    }
+
+    /**
+     * The owner's test of 01/12: the gallery grew (90, then 140...) with
+     * nothing saying the card was still being read. The snapshot says it,
+     * with the photos found so far, until the read is whole.
+     */
+    @Test
+    fun theSnapshotSaysTheCardIsBeingReadAndThePhotosFoundSoFar() {
+        camera().use { cam ->
+            start(cam)
+            // Two pages of three, 300 ms apart.
+            var found = -1
+            assertTrue(
+                "the read shows with its first page: $found",
+                waitFor(20_000L) {
+                    val m = cardSync()
+                    if (m["reading"] == true) found = maxOf(found, (m["found"] as Number).toInt())
+                    found == 3
+                }
+            )
+            assertTrue(cam.idle())
+            val m = cardSync()
+            assertEquals("the read is whole", false, m["reading"])
+            assertEquals(0, (m["found"] as Number).toInt())
+            assertEquals("the card's photos, for \"previews: N of 6\"", 6, (m["previewsTotal"] as Number).toInt())
         }
     }
 

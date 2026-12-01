@@ -135,6 +135,7 @@ extension CameraStatusText on AppLocalizations {
     if (s.activeFile.isNotEmpty || downloading) {
       return cameraStateDownloading(s.photosToReceive);
     }
+    if (c.reading) return cameraStateReadingCard;
     if (c.previewsLeft > 0) return cameraStatePreviews;
     if (c.downloading) return cameraStateDownloadsPaused;
     return stateConnected;

@@ -340,9 +340,11 @@ class _LiveProgress extends StatelessWidget {
   }
 }
 
-/// The card through its catalog: the previews still to come, then "Download
-/// all files" (how many, what is left, Pause / Resume and Cancel); the file
-/// arriving now underneath.
+/// The card through its catalog: its list of photos while it is read
+/// ("Reading the card in your camera: 140 photos found"), the previews
+/// ("Loading previews · 60 of 140"), then "Download all files" (how many,
+/// what is left, Pause / Resume and Cancel); the file arriving now
+/// underneath.
 class _CardProgress extends StatelessWidget {
   const _CardProgress({required this.snapshot, this.downloads});
 
@@ -359,9 +361,27 @@ class _CardProgress extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _SessionLine(snapshot: s),
+        if (c.reading) ...[
+          const SizedBox(height: 6),
+          Text(
+            l.cardReading(c.found),
+            key: const ValueKey('cardReading'),
+            style: code,
+          ),
+        ],
         if (c.previewsLeft > 0) ...[
           const SizedBox(height: 6),
-          Text(l.previewsComing(c.previewsLeft), style: code),
+          Text(
+            // The card's photo count when the service says it.
+            c.previewsTotal >= c.previewsLeft
+                ? l.livePreviews(
+                    c.previewsTotal - c.previewsLeft,
+                    c.previewsTotal,
+                  )
+                : l.previewsComing(c.previewsLeft),
+            key: const ValueKey('cardPreviews'),
+            style: code,
+          ),
         ],
         if (c.downloading) ...[
           const SizedBox(height: Space.sm),

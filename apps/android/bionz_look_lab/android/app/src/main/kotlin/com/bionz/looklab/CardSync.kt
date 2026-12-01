@@ -68,6 +68,9 @@ fun withQueueFolder(entries: List<ManifestEntry>, folder: String?): List<Manifes
 class CatalogScan(val cameraId: String) {
     var cursor: String? = null
     val listed = HashSet<String>()
+
+    /** The photos listed so far ("folder/stem": a RAW+JPG pair is one), as the app counts them. */
+    val photos = HashSet<String>()
     var suspicious = false
 }
 
@@ -90,7 +93,9 @@ fun readCatalogPages(
     onPage: (List<CardEntry>) -> Unit,
     between: () -> Boolean,
     log: (String) -> Unit = {},
-    maxPages: Int = 1000
+    maxPages: Int = 1000,
+    /** After each page's files are in [scan] (its photos counted). */
+    onListed: () -> Unit = {}
 ): Boolean {
     repeat(maxPages) {
         val page = fetch(scan.cursor)
@@ -102,7 +107,11 @@ fun readCatalogPages(
             throw CameraHttpException("/catalog page empty with seen=${page.seen}", 503, "suspicious_page")
         }
         if (page.entries.isNotEmpty()) onPage(page.entries)
-        for (e in page.entries) scan.listed.add(CardLedger.rowKey(e.folder, e.name, e.sizeBytes))
+        for (e in page.entries) {
+            scan.listed.add(CardLedger.rowKey(e.folder, e.name, e.sizeBytes))
+            scan.photos.add(cameraFileKey(e.folder, e.name.substringBeforeLast('.')))
+        }
+        onListed()
         if (page.done) return true
         val next = page.next ?: throw CameraHttpException("/catalog gave no next page after ${scan.cursor}")
         if (next == scan.cursor && page.entries.isEmpty()) {
@@ -341,11 +350,20 @@ data class CardSyncView(
     /** The full-file downloads are paused (photos asked for one by one still come). */
     val paused: Boolean = false,
     /** Card name of the file arriving now; "" when none. */
-    val current: String = ""
+    val current: String = "",
+    /** The card's photos (a RAW+JPG pair is one): "previews: total - left of total". */
+    val previewsTotal: Int = 0,
+    /** The card's catalog is being read (set by the service, not the pass). */
+    val reading: Boolean = false,
+    /** Photos the read in progress has found so far. */
+    val found: Int = 0
 ) {
     fun toMap(): Map<String, Any> = mapOf(
         "previewsDone" to previewsDone,
         "previewsLeft" to previewsLeft,
+        "previewsTotal" to previewsTotal,
+        "reading" to reading,
+        "found" to found,
         "filesDone" to filesDone,
         "filesLeft" to filesLeft,
         "bytesDone" to bytesDone,
@@ -739,6 +757,7 @@ class CatalogPass(
     private var filesLeft = 0
     private var bytesLeft = 0L
     private var previewsLeft = 0
+    private var previewsTotal = 0
 
     /** What is left, paused or not: Pause holds it, the counts still say it. */
     private fun recount() {
@@ -747,6 +766,7 @@ class CatalogPass(
         filesLeft = asked.size
         bytesLeft = asked.sumOf { it.sizeBytes }
         previewsLeft = planner.previewsDue(all).size
+        previewsTotal = all.filter { it.onCard && it.servable }.mapTo(HashSet()) { it.photoKey }.size
     }
 
     fun view(): CardSyncView {
@@ -756,6 +776,7 @@ class CatalogPass(
         return CardSyncView(
             previewsDone = previewsDone,
             previewsLeft = previewsLeft,
+            previewsTotal = previewsTotal,
             filesDone = session.filesDone,
             filesLeft = filesLeft,
             bytesDone = session.bytesDone + inflight,

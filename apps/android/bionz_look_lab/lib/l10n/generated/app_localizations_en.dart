@@ -337,6 +337,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cameraStateDownloadsPaused => 'Connected · downloads paused';
 
   @override
+  String get cameraStateReadingCard => 'Connected · reading the card';
+
+  @override
   String get searchingHint =>
       'Check that the camera is on and WiFiSync is running.';
 
@@ -2953,6 +2956,18 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Getting previews from the camera: $count left',
       one: 'Getting previews from the camera: 1 left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cardReading(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reading the card in your camera: $count photos found',
+      one: 'Reading the card in your camera: 1 photo found',
+      zero: 'Reading the card in your camera…',
     );
     return '$_temp0';
   }

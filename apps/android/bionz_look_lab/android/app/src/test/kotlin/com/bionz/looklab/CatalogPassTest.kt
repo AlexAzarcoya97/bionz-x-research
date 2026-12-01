@@ -495,5 +495,16 @@ class CatalogPassTest {
         assertEquals(1, v.filesLeft)
         assertEquals(9 * MB, v.bytesLeft)
         assertEquals(3, v.previewsLeft)
+        assertEquals("three photos, the RAW+JPG pair one of them", 3, v.previewsTotal)
+    }
+
+    @Test
+    fun thePreviewsAreCountedOutOfTheCardsPhotos() {
+        val io = MemoryCatalogIo(card())
+        assertEquals(CatalogPass.Outcome.DONE, pass(io).run())
+        val v = io.views.last()
+        // "Loading previews · 3 of 3": every photo has its preview now.
+        assertEquals(3, v.previewsTotal)
+        assertEquals(0, v.previewsLeft)
     }
 }

@@ -69,6 +69,26 @@ class CatalogClientTest {
         }
     }
 
+    /** "Reading the card: N photos found": a RAW+JPG pair is one photo, counted as the pages come. */
+    @Test
+    fun theReadCountsThePhotosItFoundPageByPage() {
+        val files = LinkedHashMap<String, ByteArray>()
+        for (n in 1..4) {
+            files["100MSDCF/DSC%05d.ARW".format(n)] = ByteArray(3000)
+            files["100MSDCF/DSC%05d.JPG".format(n)] = ByteArray(3000)
+        }
+        FakeCatalogCamera(files, pageLimit = 3).use { cam ->
+            val client = cam.client()
+            val scan = CatalogScan("a6400test")
+            val found = ArrayList<Int>()
+            assertTrue(
+                readCatalogPages({ client.fetchCatalogPage(it) }, scan, {}, { true }, onListed = { found.add(scan.photos.size) })
+            )
+            assertEquals(listOf(2, 3, 4), found)
+            assertEquals(8, scan.listed.size)
+        }
+    }
+
     @Test
     fun theWholeCatalogIsReadPageAfterPage() {
         FakeCatalogCamera(card(8), pageLimit = 3).use { cam ->
@@ -80,6 +100,7 @@ class CatalogClientTest {
 
             assertEquals((1..8).map { "100MSDCF/DSC%05d.ARW".format(it) }, all.map { it.key })
             assertEquals(8, scan.listed.size)
+            assertEquals(8, scan.photos.size)
             assertEquals(3000L, all[0].sizeBytes)
             assertEquals("ARW", all[0].ext)
             // The camera's clock time, counted as UTC: its day stays the camera's.
