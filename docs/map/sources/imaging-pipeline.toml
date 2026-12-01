@@ -452,6 +452,7 @@ records = [
   "E8105",
   "E8106",
   "E8107",
+  "E8108",
 ]
 
 [[entity]]
@@ -3739,3 +3740,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn Cortex-A9 replays with stub_hits == [] (tests.test_dfeout_o1b_syncseq_replay) verify SyncSeq_Setup 0x635c85f0 across [r1+4] == 1 (single-frame [r0+0xa4] == 1 with 0xFC080038 = 0x00125430 and 0xFC0800F4 = 0x00012B58, multi-burst [r0+0xa4] == 3 with 0xFC080040..0x0FC, and [sb+0x14] != 0 with 0xFC08006C/084/09C) and [r1+4] != 1 (ext-trig disabled), pure-MMIO helpers (0x63787104 init, 0x63787180 +0x024, 0x63cda80e pulse +0x014/+0x028, 0x63cda826 +0x104 W1C, 0x63cda83a +0x110 W1C), RdcW1 ctor 0x63786fd0..0x63786fe6 + all 23 SyncSeq leaf accessors 0x63786ff0..0x63787100 (0xFC080014..0xFC080114), and 4-binary linked diagnostic ring capture 0x639a79c8 (reading 0xFC080100..0xFC080114, 0xFC01E000..0xFC01E018, 0xFC020028 across ring-enabled and ring-disabled branches), promoting syncseq-frame-boundary, 0xfc080000, 0x63786fd0, 0x639a79c8, and all 23 0xfc080014..0xFC080114 registers in O1B_sensor_timing.json to SPEC_READY."
 evidence = ["E8107", "E8104", "E4006", "E0757:dfe"]
+
+[[claim]]
+id = "C8108"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), every word of the 13 DFE drive-mode headers returned by 0x637899bc is played through 0x63789740 by vtable slot [3] of one Camera::DFECore class, selected by the instance byte this+8. Original-code replays against all 13 headers show Ifmt_RcvSgc [3] 0x63cd90ce playing +0x00 (35 pairs on 0xFC0A1208..0xFC0A12C0, 13/13) and +0x04 (1 header), Ofmt_OfSgc [3] 0x63cd9ae2 playing +0x24 (19 pairs on 0xFC0AD000..0xFC0AD654, 13/13) and ZpdPre_PreSgc [3] 0x63cd7c56 playing +0x54 (12 pairs on 0xFC099100..0xFC09913C, 10/13), each writing exactly its script in table order; the Ifmt_LnkSgcSub, Nr_nrSgc, Ofmt_OutSgc, TrsSgc and Ofmt_OfSgc id 1/2 slots are 0 in every header and their players write nothing."
+evidence = ["E8108", "E8101", "E8100", "E4006"]

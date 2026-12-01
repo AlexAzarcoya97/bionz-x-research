@@ -1561,7 +1561,8 @@
         "C8104",
         "C8105",
         "C0814",
-        "C8107"
+        "C8107",
+        "C8108"
       ],
       "inactive_claims": []
     },
@@ -25594,6 +25595,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4006",
@@ -28064,6 +28072,13 @@
         "id": "C8101",
         "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
       }
     ],
     "E8101": [
@@ -28078,6 +28093,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8102",
+        "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
         "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
         "status": "verified-offline"
       }
@@ -28154,6 +28176,15 @@
         "kind": "claim",
         "id": "C8107",
         "file": "8107-dfeout-o1b-syncseq.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8108": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "8108-dfeout-header-slot-players.md",
         "status": "verified-offline"
       }
     ],
@@ -36404,6 +36435,9 @@
       "imaging-pipeline"
     ],
     "8107-dfeout-o1b-syncseq.md": [
+      "imaging-pipeline"
+    ],
+    "8108-dfeout-header-slot-players.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
