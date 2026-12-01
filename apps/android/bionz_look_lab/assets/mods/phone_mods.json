@@ -143,12 +143,25 @@
             {
               "build": "8.2.5.7",
               "available": false,
-              "reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none."
+              "reason": "ModsTabLook.mod for build 8.2.5.7 is in the repository (mods/ilce_6400_8257/), but the Mod Loader v2 core the phone installs (release mlv2-layout-build-5) looks for its hook at the 8.2.6.0 address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present())."
             },
             {
               "build": "8.2.6.0",
-              "available": false,
-              "reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none."
+              "available": true,
+              "asset": "ilce_6400-8.2.6.0/ModsTabLook.mod",
+              "size": 2000,
+              "sha256": "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15",
+              "smod_version": 2,
+              "version": "captured 2.00 build 8.2.6.0, repository 8e0bcb7a",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "8e0bcb7ad3a048482def77028033360c99b387ed",
+                "path": "mods/mods_tab_look/ModsTabLook.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/8e0bcb7ad3a048482def77028033360c99b387ed/mods/mods_tab_look/ModsTabLook.mod"
+              },
+              "note": "Built with mods/mods_tab_look/build_mtl_v2_wsl.sh --target ilce_6400, checked in Unicorn with the Mod Loader v2 core. Not run from the phone on an 8.2.6.0 camera yet.",
+              "reason": null
             }
           ]
         },

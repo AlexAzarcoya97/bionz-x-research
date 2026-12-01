@@ -179,8 +179,18 @@ void main() {
         ),
         findsOneWidget,
       );
-      // The build is not known yet: the smoother screen has a file for both
-      // versions, so no "for one version only" line.
+      // The build is not known yet: a mod made for one version says so.
+      expect(
+        _in(
+          'mod-mods_tab_look',
+          find.text(
+            "For version 8.2.6.0 only. The phone checks your camera's version "
+            'before sending it.',
+          ),
+        ),
+        findsOneWidget,
+      );
+      // The smoother screen has a file for both versions.
       expect(
         _in('mod-rear_lcd_60fps', find.textContaining('For version')),
         findsNothing,
@@ -316,7 +326,10 @@ void main() {
           'Keeps a setting in the camera after it is switched off: not '
               'offered on the phone yet.',
         ),
-        ('mods_tab_look', 'Exists for the A6400A, not yet for the A6400.'),
+        (
+          'mods_tab_look',
+          'Exists for version 8.2.6.0, not yet for your version 8.2.5.7.',
+        ),
       ]) {
         expect(_in('mod-$id', find.text(why)), findsOneWidget, reason: id);
         expect(_key('phoneMod-$id'), findsNothing, reason: id);
@@ -429,8 +442,9 @@ void main() {
       await _tap(tester, _key('modsChoice-ILCE-6400 8.2.6.0'));
       expect(c.choice, const ModsChoice('ILCE-6400', '8.2.6.0'));
       expect(_in('modsCameraChip', find.text('A6400 · 8.2.6.0')), findsOne);
-      // 8.2.6.0 has the smoother screen.
+      // 8.2.6.0 has the smoother screen, and the Mods tab icon.
       expect(_key('phoneMod-rear_lcd_60fps'), findsOneWidget);
+      expect(_key('phoneMod-mods_tab_look'), findsOneWidget);
       expect(
         _in('mod-rear_lcd_60fps', find.text('Only tried in simulation')),
         findsOneWidget,
@@ -566,7 +580,9 @@ void main() {
       expect(
         find.descendant(
           of: _key('modSheet-mods_tab_look'),
-          matching: find.text('Exists for the A6400A, not yet for the A6400.'),
+          matching: find.text(
+            'Exists for version 8.2.6.0, not yet for your version 8.2.5.7.',
+          ),
         ),
         findsOneWidget,
       );
@@ -597,7 +613,10 @@ void main() {
       // Rear LCD 60fps and the two Open Gate steps.
       expect(find.text('Essayé en simulation seulement'), findsNWidgets(3));
       expect(
-        find.text("Existe pour l'A6400A, pas encore pour l'A6400."),
+        find.text(
+          'Existe pour la version 8.2.6.0, pas encore pour votre '
+          'version 8.2.5.7.',
+        ),
         findsOneWidget,
       );
       expect(

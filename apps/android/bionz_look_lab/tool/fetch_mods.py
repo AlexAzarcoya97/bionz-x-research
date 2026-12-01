@@ -39,7 +39,10 @@ source, size and SHA-256, or the reason there is none:
   (``tools/research/check_mod_across_builds.py``, ``mods/rear_lcd_60fps/README.md``).
 - ILCE-6400 2.00, build 8.2.6.0: the files the Mod Manager itself bundles,
   ``mods/menu_touch_full/MenuTouchFull.mod`` (SMOD v1), ``mods/rear_lcd_60fps/`` and
-  ``mods/open_gate/``. None has been run from the phone on an 8.2.6.0 camera yet.
+  ``mods/open_gate/``, and ``mods/mods_tab_look/ModsTabLook.mod``. None has been run from the
+  phone on an 8.2.6.0 camera yet.
+- ModsTabLook on build 8.2.5.7: its port (``mods/ilce_6400_8257/ModsTabLook.mod``) is not
+  offered until a Mod Loader v2 release looks for its hook there (``MTL_8257_WAITS``).
 - ILCE-6400A 1.01: ``mods/ilce_6400a/*.mod``, as the Mod Manager bundles them. No Mod
   Loader v2 build is published for this body (the Mac needs one built locally), so the
   phone cannot install them yet.
@@ -97,6 +100,9 @@ RELEASE_URL = f"https://github.com/{REPOSITORY}/releases/download/{RELEASE_TAG}"
 # every other pinned repository file is the same at this commit and on main (2026-11-30).
 REPO_COMMIT = "f958fd4ea2e209de7961766b2bf3f1b6cbf07c28"
 RAW_URL = f"https://raw.githubusercontent.com/{REPOSITORY}"
+# Commit that added the ILCE-6400 ModsTabLook files (branch feat/mods-tab-look-6400; update it
+# if that branch is rebased before it is merged).
+MTL_COMMIT = "8e0bcb7ad3a048482def77028033360c99b387ed"
 
 BUILD_8257 = "8.2.5.7"
 BUILD_8260 = "8.2.6.0"
@@ -163,7 +169,8 @@ def _repo(path: str, commit: str = REPO_COMMIT) -> dict[str, str]:
     }
 
 
-def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str, source: dict[str, str]):
+def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str, source: dict[str, str],
+         note: str | None = None):
     return {
         "filename": filename,
         "size": size,
@@ -171,18 +178,16 @@ def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str,
         "smod_version": smod_version,
         "version": version,
         "source": source,
-        "note": None,
+        "note": note,
     }
 
 
 def _bundled(path: str, size: int, sha256: str, smod_version: int, layout: str, note: str | None = None,
              commit: str = REPO_COMMIT):
-    pin = _pin(
+    return _pin(
         path.rsplit("/", 1)[1], size, sha256, smod_version,
-        f"{layout}, repository {commit[:8]} (the file the Mod Manager bundles)", _repo(path, commit),
+        f"{layout}, repository {commit[:8]} (the file the Mod Manager bundles)", _repo(path, commit), note,
     )
-    pin["note"] = note
-    return pin
 
 
 NOT_RUN_8260 = f"Not run from the phone on an {BUILD_8260} camera yet."
@@ -273,6 +278,15 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
             note=f"SMOD v1, as the Mod Manager bundles it. {NOT_RUN_8260}",
         ),
         "rear_lcd_60fps": _bundled(*REAR_LCD_60FPS, 2, f"captured 2.00 build {BUILD_8260}", note=NOT_RUN_8260),
+        "mods_tab_look": _pin(
+            "ModsTabLook.mod", 2_000, "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15", 2,
+            f"captured 2.00 build {BUILD_8260}, repository {MTL_COMMIT[:8]}",
+            _repo("mods/mods_tab_look/ModsTabLook.mod", MTL_COMMIT),
+            note=(
+                "Built with mods/mods_tab_look/build_mtl_v2_wsl.sh --target ilce_6400, checked in Unicorn "
+                f"with the Mod Loader v2 core. {NOT_RUN_8260}"
+            ),
+        ),
         "open_gate_sensor": _bundled(
             "mods/open_gate/OpenGateSensor.mod", 6_672,
             "f6cfed5215cfa69b160b9a2ca9fafecb2f97edd4f60ff9210a7ced492170839f", 2, f"captured 2.00 build {BUILD_8260}",
@@ -322,14 +336,18 @@ WIFISYNC_NOTES = {
 for _key, _note in WIFISYNC_NOTES.items():
     PINS[_key]["wifisync"] = _bundled(*WIFISYNC, 2, WIFISYNC_LAYOUT, note=_note, commit=WIFISYNC_COMMIT)
 
+# ModsTabLook's 8.2.5.7 port exists, but the core the phone installs could not show it.
+MTL_8257_WAITS = (
+    f"ModsTabLook.mod for build {BUILD_8257} is in the repository (mods/ilce_6400_8257/), but the Mod "
+    f"Loader v2 core the phone installs (release {RELEASE_TAG}) looks for its hook at the {BUILD_8260} "
+    "address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is "
+    "offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present())."
+)
+
 # (target, build) -> catalog id -> why there is no file for that build.
 NOT_PUBLISHED: dict[tuple[str, str], dict[str, str]] = {
-    ("ilce_6400", BUILD_8257): {
-        "mods_tab_look": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
-    },
-    ("ilce_6400", BUILD_8260): {
-        "mods_tab_look": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
-    },
+    ("ilce_6400", BUILD_8257): {"mods_tab_look": MTL_8257_WAITS},
+    ("ilce_6400", BUILD_8260): {},
     ("ilce_6400a", ""): {},
 }
 
