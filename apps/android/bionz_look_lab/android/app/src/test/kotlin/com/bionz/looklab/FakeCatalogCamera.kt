@@ -95,6 +95,10 @@ class FakeCatalogCamera(
     /** Entries per /manifest page (the camera stops a page at about 3.8 kB). */
     var manifestPage = 3
 
+    /** How long GET /file/<seq> takes before it sends its file (a RAW over the camera's Wi-Fi). */
+    @Volatile
+    var fileDelayMs = 0L
+
     /** How long GET /events holds before it answers "nothing new" (the camera's is 20 s). */
     @Volatile
     var eventsHoldMs = 200L
@@ -270,6 +274,7 @@ class FakeCatalogCamera(
     private fun queueFile(out: OutputStream, seq: Int, range: Long?) {
         val key = queue[seq] ?: return error(out, 404, "unknown_seq")
         val data = files.getValue(key)
+        if (fileDelayMs > 0L) Thread.sleep(fileDelayMs)
         val from = range ?: 0L
         bytes(
             out,

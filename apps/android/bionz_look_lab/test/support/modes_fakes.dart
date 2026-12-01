@@ -96,6 +96,11 @@ SyncSnapshot modesSnapshot({
   String lastError = '',
   List<String> failed = const [],
   int? movedAtMs,
+  LiveSession live = const LiveSession(),
+  String activeFile = '',
+  double progress = 0,
+  int queueLen = 0,
+  CardSyncProgress? cardSync,
 }) => SyncSnapshot(
   serviceRunning: true,
   connectionState: connected ? 'Connected' : 'Waiting (4000 ms)',
@@ -110,14 +115,20 @@ SyncSnapshot modesSnapshot({
   lastError: lastError,
   cardFailed: failed,
   movedAtMs: movedAtMs,
-  cardSync: CardSyncProgress(
-    previewsLeft: downloading ? 0 : 3,
-    filesLeft: downloading ? 6 : 0,
-    bytesLeft: downloading ? 105 * mb : 0,
-    filesDone: downloading ? 3 : 0,
-    bytesDone: downloading ? 72 * mb : 0,
-    paused: paused,
-  ),
+  live: live,
+  activeFile: activeFile,
+  progress: progress,
+  queueLen: queueLen,
+  cardSync:
+      cardSync ??
+      CardSyncProgress(
+        previewsLeft: downloading ? 0 : 3,
+        filesLeft: downloading ? 6 : 0,
+        bytesLeft: downloading ? 105 * mb : 0,
+        filesDone: downloading ? 3 : 0,
+        bytesDone: downloading ? 72 * mb : 0,
+        paused: paused,
+      ),
 );
 
 class ModesSyncBridge extends SetupSyncBridge implements CardSyncing {

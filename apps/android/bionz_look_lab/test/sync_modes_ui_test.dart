@@ -3,6 +3,8 @@
 // with Pause, Resume and Cancel, and the plain lines for a camera off,
 // an older WiFiSync, a failed step or file.
 import 'package:bionz_look_lab/main.dart';
+import 'package:bionz_look_lab/models/card_models.dart';
+import 'package:bionz_look_lab/models/sync_models.dart';
 import 'package:bionz_look_lab/screens/snapseed_editor_screen.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -211,6 +213,46 @@ void main() {
       find.text('Stopped. The files already downloaded stay on your phone.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('files asked for that come through the camera\'s queue: the '
+      'same bar, with Pause and Cancel', (tester) async {
+    // The owner's test of 01/12: 91 files asked for, served by the camera's
+    // queue (its live pass), the 62nd arriving. The bar followed the card's
+    // downloads only, so nothing could stop them.
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(
+        live: const LiveSession(
+          filesDone: 62,
+          filesTotal: 91,
+          bytesDone: 62 * 24 * mb,
+          bytesRemaining: 29 * 24 * mb,
+        ),
+        activeFile: '_DSC0579.ARW',
+        progress: 0.61,
+        queueLen: 329,
+        cardSync: const CardSyncProgress(
+          filesDone: 62,
+          filesLeft: 29,
+          bytesDone: 62 * 24 * mb,
+          bytesLeft: 29 * 24 * mb,
+        ),
+      ),
+    );
+    await _pump(tester, bridge);
+    for (final tab in ['Home', 'Gallery']) {
+      if (tab == 'Gallery') await _gallery(tester);
+      final title = find.text('Downloading files: 62 of 91');
+      await _show(tester, title);
+      expect(title, findsOneWidget, reason: tab);
+      expect(find.byKey(const ValueKey('downloadsPause')), findsOneWidget);
+      expect(find.byKey(const ValueKey('downloadsCancel')), findsOneWidget);
+      expect(find.text('Receiving _DSC0579.ARW'), findsOneWidget);
+    }
+    await _show(tester, find.byKey(const ValueKey('downloadsCancel')));
+    await tester.tap(find.byKey(const ValueKey('downloadsCancel')));
+    await tester.pumpAndSettle();
+    expect(bridge.cancels, 1);
   });
 
   testWidgets('a step that failed with the camera connected: the error, '

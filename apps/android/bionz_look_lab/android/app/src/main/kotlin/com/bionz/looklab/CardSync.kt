@@ -326,7 +326,9 @@ class ThroughputMeter(private val load: () -> Double, private val save: (Double)
 
 /**
  * What the catalog pass shows: the card's previews still to come, and the
- * full files asked for (done, left, their bytes), paused or not.
+ * full files asked for (done, left, their bytes), paused or not. The app
+ * gets the counts of files from [RequestTally], which the queue's
+ * downloads move too.
  */
 data class CardSyncView(
     val previewsDone: Int = 0,
@@ -355,6 +357,75 @@ data class CardSyncView(
 
     companion object {
         val EMPTY = CardSyncView()
+    }
+}
+
+/**
+ * The full files asked for, counted the same whichever way they come (the
+ * camera's queue by seq, or its card by name), so the bar with Pause and
+ * Cancel shows while any of them is on its way. What is left is the
+ * ledger's files still asked for (CardLedger.requestedTotals); what is
+ * done, the files asked for that came since the batch began. A batch ends
+ * when nothing is left (everything came, or Cancel), and the next one
+ * counts from 0; so does another camera's.
+ */
+class RequestTally {
+    private var cameraId = ""
+    private var filesDone = 0
+    private var bytesDone = 0L
+    private var filesLeft = 0
+    private var bytesLeft = 0L
+
+    /** Bytes received of the file in flight (still counted as left). */
+    private var inflight = 0L
+
+    /**
+     * [cameraId]'s card has [files] files ([bytes]) still asked for;
+     * [landedBytes]: a file asked for has just come, of that size.
+     */
+    fun update(cameraId: String, files: Int, bytes: Long, landedBytes: Long? = null) {
+        if (cameraId != this.cameraId) {
+            this.cameraId = cameraId
+            clearBatch()
+        }
+        if (landedBytes != null) {
+            filesDone++
+            bytesDone += landedBytes
+            inflight = 0L
+        }
+        filesLeft = files
+        bytesLeft = bytes
+        if (files == 0) clearBatch()
+    }
+
+    /** Bytes received of the file in flight; 0 once it ended. */
+    fun inflight(bytes: Long) {
+        inflight = maxOf(0L, bytes)
+    }
+
+    /** A new sync run: nothing known until the ledger is read. */
+    fun reset() {
+        cameraId = ""
+        filesLeft = 0
+        bytesLeft = 0L
+        clearBatch()
+    }
+
+    private fun clearBatch() {
+        filesDone = 0
+        bytesDone = 0L
+        inflight = 0L
+    }
+
+    /** [view] with these counts of files: the ones the app shows, whichever pass published it. */
+    fun applyTo(view: CardSyncView): CardSyncView {
+        val moving = minOf(inflight, bytesLeft)
+        return view.copy(
+            filesDone = filesDone,
+            filesLeft = filesLeft,
+            bytesDone = bytesDone + moving,
+            bytesLeft = bytesLeft - moving
+        )
     }
 }
 

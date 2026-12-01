@@ -216,6 +216,22 @@ class CardLedgerTest {
     }
 
     @Test
+    fun theFilesStillAskedForAreCountedFromTheLedger() {
+        readCard(e(1, size = 100L), e(2, size = 200L), e(3, size = 400L), e(4, size = 800L))
+        assertEquals(0 to 0L, ledger.requestedTotals(cam))
+        ledger.request(cam, listOf("100MSDCF/DSC00001.ARW", "100MSDCF/DSC00002.ARW", "100MSDCF/DSC00003.ARW"), 5L, urgent = false)
+        ledger.request(cam, listOf("100MSDCF/DSC00004.ARW"), 6L, urgent = true)
+        assertEquals(4 to 1500L, ledger.requestedTotals(cam))
+        // Came, gone from the card, or set aside: no longer counted.
+        val rows = ledger.rows(cam).associateBy { it.name }
+        ledger.setDownloaded(cam, rows.getValue("DSC00001.ARW"))
+        ledger.dropRequest(cam, rows.getValue("DSC00004.ARW"))
+        ledger.finishScan(cam, setOf(CardLedger.rowKey("100MSDCF", "DSC00002.ARW", 200L)))
+        assertEquals(1 to 200L, ledger.requestedTotals(cam))
+        assertEquals(0 to 0L, ledger.requestedTotals("other"))
+    }
+
+    @Test
     fun theInstallStampIsTheLastInstallTimeWithTheVersionCode() {
         val info = context.packageManager.getPackageInfo(context.packageName, 0)
         assertEquals("${info.longVersionCode}:${info.lastUpdateTime}", SyncConfig.installStamp(context))

@@ -97,6 +97,14 @@ class SyncLoopServiceTest {
 
     private fun askedInLedger() = CardLedger.open(context) { l -> l.rows(cameraId).count { it.requestedMs > 0L } }
 
+    /** The bar's "Downloading files: done of done + left", as the app gets it. */
+    private data class Bar(val done: Int, val left: Int)
+
+    private fun bar(): Bar {
+        val m = WifiSyncForegroundService.getSnapshot(context)["cardSync"] as Map<*, *>
+        return Bar((m["filesDone"] as Number).toInt(), (m["filesLeft"] as Number).toInt())
+    }
+
     private fun cancel() {
         CardLedger.open(context) { it.cancelRequests(cameraId) }
         cardChanged()
@@ -193,6 +201,45 @@ class SyncLoopServiceTest {
             start(cam)
             assertTrue(cam.idle())
             assertEquals("no full file", 0, cam.count("GET /file/") + cam.count("GET /cfile/"))
+            assertEquals(0, askedInLedger())
+        }
+    }
+
+    /**
+     * The owner's test of 01/12: files asked for came through the camera's
+     * queue (/file/<seq>) while the app showed no bar with Pause and Cancel,
+     * which followed the card's downloads only. The bar counts them from the
+     * ledger whichever way they come, and Cancel stops the queue's
+     * downloads after the file in flight, for good.
+     */
+    @Test
+    fun filesAskedForThatComeThroughTheQueueShowInTheBarAndCancelStopsThem() {
+        camera().use { cam ->
+            cam.fileDelayMs = 700L
+            // Asked for by this install (its stamp is kept): before the card
+            // has answered, the queue serves them by seq.
+            SyncConfig.migrateCardState(context)
+            askedBefore(cam, cam.files.keys.toList())
+            start(cam)
+            assertTrue("a first file came: ${bar()}", waitFor(20_000L) { bar().done >= 1 })
+            assertTrue("by the queue", cam.count("GET /file/") >= 1)
+            assertEquals("the bar counts every file asked for", 6, bar().let { it.done + it.left })
+
+            cancel()
+            val atCancel = cam.count("GET /file/")
+            assertEquals("the bar goes at once", Bar(0, 0), bar())
+            assertTrue(cam.idle())
+            val later = cam.requestsDuring(3_000L)
+            assertEquals(
+                "no full file after Cancel: $later",
+                0,
+                later.count { it.startsWith("GET /file/") || it.startsWith("GET /cfile/") }
+            )
+            assertTrue(
+                "the file in flight finished, no other: ${cam.count("GET /file/")} after $atCancel",
+                cam.count("GET /file/") <= atCancel + 1
+            )
+            assertTrue("fewer than asked for", cam.count("GET /file/") < 6)
             assertEquals(0, askedInLedger())
         }
     }

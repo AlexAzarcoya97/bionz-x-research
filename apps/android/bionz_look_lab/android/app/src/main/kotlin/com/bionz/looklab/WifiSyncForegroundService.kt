@@ -339,6 +339,8 @@ class WifiSyncForegroundService : Service() {
                     paused = pausedNow
                     cardVersion = CardLedger.version()
                 }
+                // The bar follows at once: files asked for, or none after Cancel.
+                noteRequested(stateLock.withLock { liveState.cameraId })
                 if (running.get()) {
                     cardWake.set(true)
                     // An idle long poll would hold the change for up to 20 s.
@@ -1051,6 +1053,7 @@ class WifiSyncForegroundService : Service() {
                 // The rows are read now: a change made before this point is in them.
                 queueRowsStale.set(false)
                 val rows = if (cardMode) QueueRows(status.cameraId) else null
+                if (cardMode) noteRequested(status.cameraId)
                 val policy = queuePolicy(rows, queueOnly = !liveCard)
                 answerSyncNow(entries, status.cameraId, policy)
                 var outcome = LiveSyncPass.Outcome.DONE
@@ -1065,6 +1068,7 @@ class WifiSyncForegroundService : Service() {
                         activeFile = ""
                         progress = 0.0
                         speedMbps = 0.0
+                        requested.inflight(0L)
                     }
                 } else {
                     // Nothing waits on the camera: no tiles, no session bar.
@@ -1168,6 +1172,7 @@ class WifiSyncForegroundService : Service() {
                     activeFile = ""
                     progress = 0.0
                     speedMbps = 0.0
+                    requested.inflight(0L)
                 }
                 // The link's own line ("Looking for…", "Wi-Fi is off") stays.
                 if (!reached && cameraLink.status !in setOf(LinkStatus.SEARCHING, LinkStatus.WIFI_OFF)) {
@@ -1435,6 +1440,7 @@ class WifiSyncForegroundService : Service() {
         updateState {
             gen = live.open()
             cardSync = CardSyncView.EMPTY
+            requested.reset()
             catalog = -1
             cardFailed = emptyList()
             movedAtMs = 0L
@@ -1624,7 +1630,7 @@ class WifiSyncForegroundService : Service() {
             updateState { cardVersion = CardLedger.version() }
         }
 
-        /** The full file is on the phone: noted in the card's ledger. */
+        /** The full file is on the phone: noted in the card's ledger, and in the bar when it was asked for. */
         private fun noteOnPhone(entry: ManifestEntry) {
             val r = rows ?: return
             val row = r.rowOf(entry)
@@ -1632,6 +1638,7 @@ class WifiSyncForegroundService : Service() {
             ledger.setAcked(cameraId, row)
             r.update(row.copy(downloaded = true, acked = true, requestedMs = 0L))
             updateState { cardVersion = CardLedger.version() }
+            noteRequested(cameraId, landed = row.takeIf { it.requestedMs > 0L })
         }
 
         override fun keptBytes(entry: ManifestEntry) =
@@ -1642,6 +1649,8 @@ class WifiSyncForegroundService : Service() {
             acquireTransferWakeLock()
             // Over the resume budget: the file comes again from its start.
             if (!control.mayResume) incoming.partOf(cameraId, entry).delete()
+            // A file asked for (with a catalog, the only ones the queue sends in full): the bar moves too.
+            val asked = (rows?.rowOf(entry)?.requestedMs ?: 0L) > 0L
             val dl = transferOneFile(
                 client, cameraId, entry,
                 onProgress = { rx, pct, mbs ->
@@ -1652,6 +1661,7 @@ class WifiSyncForegroundService : Service() {
                             activeFile = entry.name
                             this.progress = pct
                             speedMbps = mbs
+                            if (asked) requested.inflight(rx)
                         }
                     }
                 },
@@ -1663,6 +1673,7 @@ class WifiSyncForegroundService : Service() {
                 if (live.isCurrent(liveGen)) {
                     activeFile = ""
                     this.progress = 0.0
+                    requested.inflight(0L)
                 }
             }
             if (dl != null && dl.resumedFromBytes > 0L) logResumeCost(entry)
@@ -1836,6 +1847,18 @@ class WifiSyncForegroundService : Service() {
         }
     }
 
+    /**
+     * The bar's count of full files asked for on [cameraId]'s card, read
+     * from the ledger: the same whichever way they come (the queue's /file,
+     * the card's /cfile), so Pause and Cancel show for both. [landed]: a
+     * file asked for has just come.
+     */
+    private fun noteRequested(cameraId: String, landed: CardRow? = null) {
+        if (cameraId.isEmpty()) return
+        val (files, bytes) = ledger.requestedTotals(cameraId)
+        updateState { requested.update(cameraId, files, bytes, landed?.sizeBytes) }
+    }
+
     /** Keeps a card file's preview (capped cache) and notes it in the ledger. */
     private fun putCardPreview(cameraId: String, row: CardRow, jpeg: ByteArray) {
         cardPreviews.put(cameraId, row.folder, row.name, jpeg)
@@ -1945,6 +1968,7 @@ class WifiSyncForegroundService : Service() {
         override fun fileFailed(row: CardRow, reason: String) {
             noteWork()
             ledger.dropRequest(cameraId, row)
+            noteRequested(cameraId)
             failedNames.remove(row.name)
             failedNames.add(row.name)
             while (failedNames.size > MAX_FAILED_SHOWN) failedNames.remove(failedNames.first())
@@ -1970,15 +1994,18 @@ class WifiSyncForegroundService : Service() {
                         activeFile = entry.name
                         progress = pct
                         speedMbps = mbs
+                        requested.inflight(rx)
                     }
                 }
             }
             updateState {
                 activeFile = ""
                 progress = 0.0
+                requested.inflight(0L)
             }
             ledger.setDownloaded(cameraId, row)
             updateState { cardVersion = CardLedger.version() }
+            noteRequested(cameraId, landed = row)
             return TransferEnd.Done(dl)
         }
 
@@ -2239,6 +2266,9 @@ class WifiSyncForegroundService : Service() {
             /** The catalog pass's counts. */
             var cardSync: CardSyncView = CardSyncView.EMPTY
 
+            /** The full files asked for, whichever pass serves them: the counts of files in "cardSync". */
+            val requested = RequestTally()
+
             /** The phone's measured download speed, kept between syncs (ThroughputMeter); 0 unknown. */
             var measuredRate: Double = 0.0
 
@@ -2282,7 +2312,7 @@ class WifiSyncForegroundService : Service() {
                 "cameraCatalog" to catalog,
                 "downloadsPaused" to paused,
                 "cardVersion" to cardVersion,
-                "cardSync" to cardSync.toMap(),
+                "cardSync" to requested.applyTo(cardSync).toMap(),
                 "measuredRate" to measuredRate,
                 "cardFailed" to cardFailed,
                 "movedAtMs" to movedAtMs,

@@ -35,9 +35,12 @@ class SyncActivity extends StatelessWidget {
     final l = context.l10n;
     final connected = s.connectionState == 'Connected';
     final receiving = s.activeFile.isNotEmpty;
-    final live = s.serviceRunning && s.live.active;
     // The card through its catalog: its previews, and full files asked for.
+    // Every full file then is one the user asked for, whichever way it
+    // comes (the camera's queue or its card): one bar, with Pause and
+    // Cancel, counted from the phone's list of files asked for.
     final card = s.serviceRunning && s.catalog == true && s.cardSync.active;
+    final live = s.serviceRunning && s.live.active && !card;
     final Widget body;
     if (!s.serviceRunning) {
       // Stopped by itself (Android's limit, no camera): says why.
