@@ -52,7 +52,7 @@ class CardLedgerTest {
         assertTrue(ledger.baselineDone(cam))
 
         // A shot taken since: listed by the queue, then by the next read.
-        val shot = ledger.noteQueued(cam, ManifestEntry(9, "DSC00003.ARW", "ARW", 1000L, 0L, "", "100MSDCF"), 2L) { false }
+        val shot = ledger.noteQueued(cam, ManifestEntry(9, "DSC00003.ARW", "ARW", 1000L, 0L, "", "100MSDCF"), 2L) { false }!!
         readCard(e(1), e(2), e(3))
 
         val rows = ledger.rows(cam).associateBy { it.name }
@@ -146,8 +146,34 @@ class CardLedgerTest {
         }
         ledger = CardLedger(context)
         val row = ledger.rows(cam).single()
-        assertEquals(5L, row.requestedMs)
+        assertEquals("the folder-less row is gone", "100MSDCF", row.folder)
+        assertEquals("old requests are not resumed", 0L, row.requestedMs)
         assertFalse(row.urgent)
+    }
+
+    @Test
+    fun aFileWithoutItsFolderIsNeverStoredNorAskedFor() {
+        readCard(e(1))
+        ledger.merge(cam, listOf(CardEntry("", "_DSC0620.ARW", "ARW", 1000L)), 2L) { false }
+        assertNull(ledger.noteQueued(cam, ManifestEntry(9, "_DSC0620.ARW", "ARW", 1000L, 0L, ""), 2L) { false })
+        assertEquals(listOf("DSC00001.ARW"), ledger.rows(cam).map { it.name })
+        assertEquals(0, ledger.request(cam, listOf("_DSC0620.ARW", "DSC00001.ARW"), 5L))
+        assertEquals(1, ledger.request(cam, listOf("100MSDCF/DSC00001.ARW"), 5L))
+        ledger.dropRequest(cam, ledger.rows(cam).single())
+        assertEquals(0L, ledger.rows(cam).single().requestedMs)
+    }
+
+    @Test
+    fun thePauseOfAnEarlierVersionIsNotCarriedOver() {
+        SyncConfig.setPaused(context, true)
+        SyncConfig.preferences(context).edit().remove("cardRevision").commit()
+        SyncConfig.migrateCardState(context)
+        assertFalse(SyncConfig.isPaused(context))
+        // Once only: a Pause of this version stays.
+        SyncConfig.setPaused(context, true)
+        SyncConfig.migrateCardState(context)
+        assertTrue(SyncConfig.isPaused(context))
+        SyncConfig.setPaused(context, false)
     }
 
     @Test

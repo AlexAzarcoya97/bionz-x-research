@@ -191,6 +191,7 @@ class SyncSnapshot {
     this.cardSync = const CardSyncProgress(),
     this.measuredRate = 0,
     this.catalogBlocked = '',
+    this.cardFailed = const [],
     this.logs = const [],
   });
 
@@ -285,6 +286,10 @@ class SyncSnapshot {
   /// Why the camera's card routes are off ("weak_passphrase"); "" when not.
   final String catalogBlocked;
 
+  /// Card files that could not be downloaded in this sync (their names):
+  /// no longer asked for, and the app says so.
+  final List<String> cardFailed;
+
   /// The camera refuses its card while its Wi-Fi uses the published default
   /// passphrase: new photos still come, the card browser waits for a new one.
   bool get catalogLocked => catalogBlocked == 'weak_passphrase';
@@ -363,6 +368,9 @@ class SyncSnapshot {
           : const CardSyncProgress(),
       measuredRate: (map['measuredRate'] as num?)?.toDouble() ?? 0,
       catalogBlocked: (map['catalogBlocked'] as String?) ?? '',
+      cardFailed: (map['cardFailed'] as List<dynamic>? ?? const [])
+          .map((e) => e.toString())
+          .toList(growable: false),
       logs: rawLogs.map((e) => e.toString()).toList(growable: false),
     );
   }

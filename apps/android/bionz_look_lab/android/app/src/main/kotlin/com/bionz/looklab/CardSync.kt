@@ -362,8 +362,9 @@ data class CardSyncView(
  * What the catalog pass works on next. Order: a photo asked for on its own
  * (newest request first); then, once the queue's new photos are in, the
  * previews of the whole card (newest photo first, one per photo, the RAW's
- * for a RAW+JPG pair); then the files of "Download all files", oldest first,
- * unless paused. Never a full file nobody asked for.
+ * for a RAW+JPG pair); then the files of "Download all files", oldest first.
+ * Pause holds every full file; the previews still come. Never a full file
+ * nobody asked for.
  */
 class CatalogPlanner(
     private val paused: () -> Boolean,
@@ -404,12 +405,39 @@ class CatalogPlanner(
 
     fun next(rows: Collection<CardRow>, queueDrained: Boolean): Step? {
         val asked = asked(rows).filter { !waiting(it) }
-        asked.firstOrNull { it.urgent }?.let { return Step.Full(it) }
+        // Pause holds every full file, the ones asked for on their own too.
+        if (!paused()) asked.firstOrNull { it.urgent }?.let { return Step.Full(it) }
         // New photos in the camera's queue come before the card's work.
         if (!queueDrained) return null
         previewsDue(rows).firstOrNull()?.let { return Step.Preview(it) }
         if (paused()) return null
         return asked.firstOrNull()?.let { Step.Full(it) }
+    }
+}
+
+/** What an error in a card file's step means. */
+enum class FileError {
+    /** The file's own and lasting (a name the camera cannot be asked for, a 4xx): it is set aside now. */
+    PERMANENT,
+
+    /** The file's own, maybe passing (busy, a bad copy): tried again later, set aside after a few tries. */
+    RETRY,
+
+    /** The link or the camera as a whole: the sync loop retries the connection. */
+    LINK;
+
+    companion object {
+        fun of(t: Throwable): FileError = when {
+            CameraHttpClient.isWeakPassphrase(t) -> LINK
+            t is IllegalArgumentException -> PERMANENT
+            t is CameraHttpException && t.httpCode in 400..499 -> PERMANENT
+            t is CameraHttpException && t.httpCode >= 500 -> RETRY
+            t is CameraHttpException && t.httpCode == 0 && BAD_COPY.any { t.message.orEmpty().contains(it) } -> RETRY
+            t !is java.io.IOException -> RETRY
+            else -> LINK
+        }
+
+        private val BAD_COPY = listOf("CRC-32 mismatch", "Size mismatch", " is now ")
     }
 }
 
@@ -426,6 +454,12 @@ interface CatalogIo {
 
     /** The camera has no preview for this file: noted, not asked again. */
     fun noPreview(row: CardRow)
+
+    /**
+     * [row] cannot be downloaded ([reason]): no longer asked for, and the
+     * app says so; the pass moves on to the next file.
+     */
+    fun fileFailed(row: CardRow, reason: String) {}
 
     /**
      * GET /cfile/<folder>/<name> into its partial file, verified, saved to the
@@ -524,8 +558,17 @@ class CatalogPass(
 
     private fun preview(row: CardRow) {
         val t0 = nanoTime()
-        // A network failure throws: the sync loop retries the connection.
-        when (val answer = io.fetchPreview(row)) {
+        // A network failure throws: the sync loop retries the connection. A
+        // failure of this file's own (a name the camera cannot be asked for)
+        // leaves it without a preview, and the pass goes on.
+        val answer = try {
+            io.fetchPreview(row)
+        } catch (t: Throwable) {
+            if (FileError.of(t) == FileError.LINK) throw t
+            io.log("No preview for ${row.key}: ${t.message}")
+            PreviewFetch.NotAvailable
+        }
+        when (answer) {
             is PreviewFetch.Jpeg -> {
                 session.previewDone(answer.bytes.size.toLong(), nanoTime() - t0)
                 io.onPreview(row, answer.bytes)
@@ -558,11 +601,21 @@ class CatalogPass(
             io.transfer(row, control(row, mayResume))
         } catch (t: Throwable) {
             current = null
-            // A name the camera cannot be asked for is set aside like a
-            // refusal, never retried every second by the sync loop.
-            if (!UnreadableFiles.isRefusal(t) && t !is IllegalArgumentException) throw t
-            unreadable.refused(row.key, nanoTime())
-            io.log("Camera refused ${row.key}: ${t.message}; trying the next files")
+            // An error of this file's own stays with it: set aside now when
+            // it lasts, after a few tries when it may pass; never the whole
+            // sync retried every second.
+            when (FileError.of(t)) {
+                FileError.LINK -> throw t
+                FileError.PERMANENT -> failed(row, t)
+                FileError.RETRY -> {
+                    unreadable.refused(row.key, nanoTime())
+                    if (unreadable.isUnreadable(row.key)) {
+                        failed(row, t)
+                    } else {
+                        io.log("${row.key} not downloaded (${t.message}); trying the next files")
+                    }
+                }
+            }
             publish()
             return
         }
@@ -581,6 +634,12 @@ class CatalogPass(
             }
         }
         publish()
+    }
+
+    private fun failed(row: CardRow, t: Throwable) {
+        unreadable.served(row.key)
+        update(row.copy(requestedMs = 0L, urgent = false))
+        io.fileFailed(row, t.message ?: t.javaClass.simpleName)
     }
 
     private fun control(row: CardRow, mayResume: Boolean) = object : TransferControl {
@@ -687,7 +746,8 @@ class CatalogQueuePolicy(
 
     override fun wantsFull(entry: ManifestEntry): Boolean {
         val r = rowOf(entry)
-        return !r.downloaded && r.requestedMs > 0L && (r.urgent || !paused())
+        // Pause holds every full file, the ones asked for on their own too.
+        return !r.downloaded && r.requestedMs > 0L && !paused()
     }
 
     override fun wantsPreview(entry: ManifestEntry): Boolean {

@@ -67,6 +67,14 @@ void main() {
       expect(s.cardSync.current, 'DSC00004.ARW');
     });
 
+    test('files that could not be downloaded are named', () {
+      final s = SyncSnapshot.fromMap({
+        'cardFailed': ['_DSC0620.ARW'],
+      });
+      expect(s.cardFailed, ['_DSC0620.ARW']);
+      expect(const SyncSnapshot().cardFailed, isEmpty);
+    });
+
     test('a published Wi-Fi passphrase turns the card off', () {
       final s = SyncSnapshot.fromMap({
         'cameraCatalog': 0,

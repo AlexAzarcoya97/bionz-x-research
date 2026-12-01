@@ -66,6 +66,9 @@ class CardLedger(context: Context) :
             // Rows of a queue entry without its folder: the camera cannot
             // serve them by name (the card's read lists them with it).
             db.execSQL("DELETE FROM card_files WHERE folder = ''")
+            // Requests of the first version (a stuck one, an old batch):
+            // nothing downloads again unless asked for again.
+            db.execSQL("UPDATE card_files SET requested_ms = 0, urgent = 0")
         }
     }
 
@@ -94,13 +97,15 @@ class CardLedger(context: Context) :
      */
     @Synchronized
     fun merge(cameraId: String, entries: List<CardEntry>, nowMs: Long, onPhone: (CardEntry) -> Boolean): Int {
-        if (entries.isEmpty()) return 0
+        // Only files the camera can serve by name: never a row without its folder.
+        val servable = entries.filter { CatalogFormat.isDcfFolder(it.folder) && CatalogFormat.isDcfName(it.name) }
+        if (servable.isEmpty()) return 0
         val baseline = if (baselineDone(cameraId)) 0 else 1
         var added = 0
         val db = writableDatabase
         db.beginTransaction()
         try {
-            for (e in entries) {
+            for (e in servable) {
                 val args = arrayOf(cameraId, e.folder, e.name, e.sizeBytes.toString())
                 val exists = db.rawQuery(
                     "SELECT 1 FROM card_files WHERE $ROW_WHERE",
@@ -172,14 +177,15 @@ class CardLedger(context: Context) :
 
     /**
      * The row of a file the camera's queue lists, added when the catalog has
-     * not listed it yet (a new shot): new unless the baseline is still being read.
+     * not listed it yet (a new shot): new unless the baseline is still being
+     * read. null for an entry without a DCF folder: never stored.
      */
     @Synchronized
-    fun noteQueued(cameraId: String, entry: ManifestEntry, nowMs: Long, onPhone: (CardEntry) -> Boolean): CardRow {
+    fun noteQueued(cameraId: String, entry: ManifestEntry, nowMs: Long, onPhone: (CardEntry) -> Boolean): CardRow? {
         find(cameraId, entry.folder, entry.name, entry.sizeBytes)?.let { return it }
         val card = CardEntry(entry.folder, entry.name, entry.ext, entry.sizeBytes)
-        merge(cameraId, listOf(card), nowMs, onPhone)
-        return find(cameraId, entry.folder, entry.name, entry.sizeBytes)!!
+        if (merge(cameraId, listOf(card), nowMs, onPhone) == 0) return null
+        return find(cameraId, entry.folder, entry.name, entry.sizeBytes)
     }
 
     /**
@@ -243,6 +249,8 @@ class CardLedger(context: Context) :
                 val slash = key.lastIndexOf('/')
                 val folder = if (slash < 0) "" else key.substring(0, slash)
                 val name = key.substring(slash + 1)
+                // Never asked of the camera without its folder.
+                if (!CatalogFormat.isDcfFolder(folder) || !CatalogFormat.isDcfName(name)) continue
                 val cv = ContentValues().apply {
                     put("requested_ms", nowMs)
                     if (urgent) put("urgent", 1)
@@ -260,6 +268,17 @@ class CardLedger(context: Context) :
         }
         bump()
         return n
+    }
+
+    /** A file that cannot be downloaded: no longer asked for (the app says so). */
+    @Synchronized
+    fun dropRequest(cameraId: String, row: CardRow) {
+        val cv = ContentValues().apply {
+            put("requested_ms", 0)
+            put("urgent", 0)
+        }
+        writableDatabase.update("card_files", cv, ROW_WHERE, argsOf(cameraId, row))
+        bump()
     }
 
     /** Cancel: every file still asked for on [cameraId]'s card is dropped; what came stays. */

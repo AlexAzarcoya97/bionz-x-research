@@ -165,12 +165,13 @@ class QueueModesTest {
     }
 
     @Test
-    fun aPhotoAskedOnItsOwnIsNotHeldByPause() {
+    fun pauseHoldsEvenAPhotoAskedOnItsOwn() {
         ask(entry(3, 5), urgent = true)
         paused = true
         val io = io()
         pass(io, queue(), policy()).run()
-        assertTrue(io.calls.contains("full 3"))
+        assertFalse(io.calls.contains("full 3"))
+        assertTrue("its slot freed; the card serves it after Resume", io.calls.contains("skip 3"))
     }
 
     @Test

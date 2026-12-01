@@ -26,6 +26,15 @@ private class MemoryCatalogIo(rows: List<CardRow>) : CatalogIo {
     val views = ArrayList<CardSyncView>()
     val logs = ArrayList<String>()
     val previewAnswers = HashMap<String, PreviewFetch>()
+
+    /** /cpreview of these keys fails on the phone or the link with this error. */
+    val previewErrors = HashMap<String, Throwable>()
+
+    /** /cfile of these keys fails with this error (a bad copy, a name the camera cannot take). */
+    val fileErrors = HashMap<String, Throwable>()
+
+    /** Files set aside for good, with why: no longer asked for. */
+    val failed = ArrayList<String>()
     val parts = HashMap<String, Long>()
 
     /** Times each file was saved to the phone: once, never twice. */
@@ -73,7 +82,13 @@ private class MemoryCatalogIo(rows: List<CardRow>) : CatalogIo {
 
     override fun fetchPreview(row: CardRow): PreviewFetch {
         calls.add("preview ${row.key}")
+        previewErrors[row.key]?.let { throw it }
         return previewAnswers[row.key] ?: PreviewFetch.Jpeg(byteArrayOf(-1, -40, 1))
+    }
+
+    override fun fileFailed(row: CardRow, reason: String) {
+        failed.add(row.key)
+        rows[row.rowKey] = rows.getValue(row.rowKey).copy(requestedMs = 0L, urgent = false)
     }
 
     override fun onPreview(row: CardRow, jpeg: ByteArray) {
@@ -90,6 +105,10 @@ private class MemoryCatalogIo(rows: List<CardRow>) : CatalogIo {
         refused[row.key]?.let {
             calls.add("refused ${row.key}")
             throw CameraHttpException("/cfile/${row.key} HTTP $it", it)
+        }
+        fileErrors[row.key]?.let {
+            calls.add("failed ${row.key}")
+            throw it
         }
         if (!control.mayResume) parts.remove(row.key)
         val from = parts[row.key] ?: 0L
@@ -209,7 +228,7 @@ class CatalogPassTest {
     }
 
     @Test
-    fun pauseHoldsDownloadAllAfterTheFileInFlightWhilePhotosAskedOnTheirOwnStillCome() {
+    fun pauseHoldsEveryFullFileAfterTheFileInFlight() {
         val io = MemoryCatalogIo(card()).apply {
             previewsFetched()
             downloadAll()
@@ -223,17 +242,17 @@ class CatalogPassTest {
         assertTrue(io.views.last().paused)
         assertEquals("what waits is still counted", 3, io.views.last().filesLeft)
 
-        // Paused: a photo asked for on its own (to edit it) still comes.
+        // Paused: a photo asked for on its own waits too.
         io.calls.clear()
         io.ask(key(3), at = 9L)
         pass(io).run()
-        assertEquals(listOf("full ${key(3)}"), io.steps())
+        assertTrue(io.steps().isEmpty())
 
-        // Resume: the rest goes on where it was.
+        // Resume: that photo first, then the rest where it was.
         paused = false
         io.calls.clear()
         pass(io).run()
-        assertEquals(listOf("full ${key(1, "JPG")}", "full ${key(2, "JPG")}"), io.steps())
+        assertEquals(listOf("full ${key(3)}", "full ${key(1, "JPG")}", "full ${key(2, "JPG")}"), io.steps())
         assertTrue(io.saved.values.all { it == 1 })
     }
 
@@ -380,6 +399,53 @@ class CatalogPassTest {
         )
         assertEquals(CatalogPass.Outcome.DONE, p.run())
         assertEquals(listOf("bad name ${key(1)}", "full ${key(3)}"), io.steps())
+        assertEquals("set aside for good, and said", listOf(key(1)), io.failed)
+        assertEquals(0L, io.row(key(1)).requestedMs)
+    }
+
+    @Test
+    fun aFileThatKeepsFailingIsSetAsideAfterThreeTriesAndTheOthersCome() {
+        val io = MemoryCatalogIo(card()).apply {
+            previewsFetched()
+            fileErrors[key(1)] = CameraHttpException("CRC-32 mismatch: local=1 camera=2")
+            downloadAll()
+        }
+        // No wait between tries here: the third failure gives up.
+        val unreadable = UnreadableFiles(firstWaitNanos = 0L, maxWaitNanos = 0L)
+        assertEquals(CatalogPass.Outcome.DONE, pass(io, unreadable = unreadable).run())
+        assertEquals(3, io.steps().count { it == "failed ${key(1)}" })
+        assertEquals(listOf(key(1)), io.failed)
+        assertTrue(io.row(key(1, "JPG")).downloaded)
+        assertTrue(io.row(key(3)).downloaded)
+    }
+
+    @Test
+    fun aLinkFailureIsTheLoopsNotTheFiles() {
+        val io = MemoryCatalogIo(card()).apply {
+            previewsFetched()
+            fileErrors[key(1)] = java.net.SocketException("Connection reset")
+            ask(key(1))
+        }
+        try {
+            pass(io).run()
+            fail("the sync loop retries the connection")
+        } catch (_: java.net.SocketException) {
+        }
+        assertTrue(io.failed.isEmpty())
+        assertTrue(io.row(key(1)).requestedMs > 0L)
+    }
+
+    @Test
+    fun aPreviewThatCannotBeAskedForIsLeftOutAndThePassGoesOn() {
+        val io = MemoryCatalogIo(card()).apply {
+            previewErrors[key(3)] = IllegalArgumentException("Not a DCF folder")
+        }
+        assertEquals(CatalogPass.Outcome.DONE, pass(io).run())
+        assertEquals(
+            listOf("preview ${key(3)}", "preview ${key(2, "JPG")}", "preview ${key(1)}"),
+            io.steps()
+        )
+        assertEquals(CardRow.PREVIEW_UNAVAILABLE, io.row(key(3)).preview)
     }
 
     @Test

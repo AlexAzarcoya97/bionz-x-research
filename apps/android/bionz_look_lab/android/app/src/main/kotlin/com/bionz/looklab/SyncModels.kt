@@ -58,7 +58,20 @@ data class SyncConfig(
                 .apply()
         }
 
-        /** "Download all files" is paused (Pause): kept across restarts until Resume or Cancel. */
+        /**
+         * The card state of an earlier version is not carried over: its
+         * Pause meant something else. Called once the app or the sync starts.
+         */
+        fun migrateCardState(context: Context) {
+            val prefs = preferences(context)
+            if (prefs.getInt(KEY_CARD_REVISION, 0) >= CARD_REVISION) return
+            prefs.edit().remove(KEY_PAUSED).putInt(KEY_CARD_REVISION, CARD_REVISION).apply()
+        }
+
+        private const val KEY_CARD_REVISION = "cardRevision"
+        private const val CARD_REVISION = 2
+
+        /** The full-file downloads are paused (Pause): kept across restarts until Resume or Cancel. */
         fun isPaused(context: Context) = preferences(context).getBoolean(KEY_PAUSED, false)
 
         fun setPaused(context: Context, paused: Boolean) {

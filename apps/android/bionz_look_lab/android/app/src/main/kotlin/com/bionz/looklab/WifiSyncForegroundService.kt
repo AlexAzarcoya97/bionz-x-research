@@ -136,6 +136,12 @@ class WifiSyncForegroundService : Service() {
     /** The camera says "catalog":1 but its card routes are off (see [catalogBlock]) or missing. Worker only. */
     private var catalogBroken = false
 
+    /** The last failure came from a camera that answered (shown until a step goes through). Worker only. */
+    private var lastFailureReached = false
+
+    /** Card files that could not be downloaded in this run, newest last (the app says so). Worker only. */
+    private val failedNames = LinkedHashSet<String>()
+
     /** The catalog read in progress, kept across busy answers and new photos. Worker thread only. */
     private var cardScan: CatalogScan? = null
 
@@ -233,6 +239,7 @@ class WifiSyncForegroundService : Service() {
         super.onCreate()
         store = SyncStore(this)
         ledger = CardLedger(this)
+        SyncConfig.migrateCardState(this)
         pausedNow = SyncConfig.isPaused(this)
         connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
@@ -975,9 +982,11 @@ class WifiSyncForegroundService : Service() {
                     powerState = status.powerStateLabel()
                     chanspec = chLabel
                     queueLen = status.waitingCount
-                    lastError = ""
+                    // A link failure is over now; a failure of a step the
+                    // camera answered stays shown until a step goes through.
+                    if (!lastFailureReached) lastError = ""
                 }
-                lastRetryLogged = ""
+                if (!lastFailureReached) lastRetryLogged = ""
                 if (isCurrentRun(gen)) updateNotification("Connected (${cfg.ssid}) • ${stateSnapshotSynced()} synced")
 
                 // A published Wi-Fi passphrase: the camera refuses its card
@@ -1048,8 +1057,14 @@ class WifiSyncForegroundService : Service() {
 
                 updateNotification("Idle (${cfg.ssid}) • ${stateSnapshotSynced()} synced")
                 // A "Sync now" during the pass: look again rather than wait.
-                // The iteration went through: a later failure waits from 1 s again.
+                // The iteration went through: a later failure waits from 1 s
+                // again, and its error is no longer the last one.
                 backoffMs = 1000L
+                if (lastFailureReached) {
+                    lastFailureReached = false
+                    lastRetryLogged = ""
+                    updateState { lastError = "" }
+                }
                 if (manualSyncs.get() > manualAnswered) continue
                 // Files asked for, Pause or Resume during the pass: the same.
                 if (cardWake.getAndSet(false)) continue
@@ -1083,6 +1098,7 @@ class WifiSyncForegroundService : Service() {
                 // phone could not use): it is still connected, not "waiting
                 // for its Wi-Fi".
                 val reached = cameraAnswered(t)
+                lastFailureReached = reached
                 updateState {
                     connectionState = if (reached) "Connected" else "Waiting ($waitMs ms)"
                     lastError = msg
@@ -1346,12 +1362,15 @@ class WifiSyncForegroundService : Service() {
         catalogBroken = false
         cardScan = null
         catalogBlock = ""
+        failedNames.clear()
+        lastFailureReached = false
         var gen = 0
         updateState {
             gen = live.open()
             cardSync = CardSyncView.EMPTY
             catalog = -1
             catalogBlocked = ""
+            cardFailed = emptyList()
         }
         return gen
     }
@@ -1515,6 +1534,9 @@ class WifiSyncForegroundService : Service() {
             // Its size only: the camera reads no file to check a CRC.
             val nextAck = client.postAck(entry.seqId, entry.sizeBytes, "")
             store.updateWatermark(cameraId, minOf(nextAck, watermarkCap))
+            // Paced: hundreds of these at a camera's first contact must not
+            // keep its one worker busy back to back.
+            sleepWithSignal(SKIP_PACE_MS)
             val row = card.rowOf(entry)
             ledger.setAcked(cameraId, row)
             card.update(row.copy(acked = true))
@@ -1766,10 +1788,13 @@ class WifiSyncForegroundService : Service() {
                 byKey[CardLedger.rowKey(e.folder, e.name, e.sizeBytes)] = row
                 return row
             }
-            return ledger.noteQueued(cameraId, e, System.currentTimeMillis(), onPhone).also {
-                note(it)
-                updateState { cardVersion = CardLedger.version() }
-            }
+            val row = ledger.noteQueued(cameraId, e, System.currentTimeMillis(), onPhone)
+                ?: return CardRow(e.folder, e.name, e.sizeBytes, ext = e.ext).also {
+                    byKey[CardLedger.rowKey(e.folder, e.name, e.sizeBytes)] = it
+                }
+            note(row)
+            updateState { cardVersion = CardLedger.version() }
+            return row
         }
 
         fun photoHasPreview(r: CardRow) = r.photoKey in withPreview
@@ -1799,6 +1824,18 @@ class WifiSyncForegroundService : Service() {
 
         override fun noPreview(row: CardRow) {
             ledger.setPreview(cameraId, row, CardRow.PREVIEW_UNAVAILABLE)
+        }
+
+        override fun fileFailed(row: CardRow, reason: String) {
+            ledger.dropRequest(cameraId, row)
+            failedNames.remove(row.name)
+            failedNames.add(row.name)
+            while (failedNames.size > MAX_FAILED_SHOWN) failedNames.remove(failedNames.first())
+            this@WifiSyncForegroundService.log("${row.key} cannot be downloaded ($reason): no longer asked for")
+            updateState {
+                cardFailed = failedNames.toList()
+                cardVersion = CardLedger.version()
+            }
         }
 
         override fun keptBytes(row: CardRow) =
@@ -1922,6 +1959,8 @@ class WifiSyncForegroundService : Service() {
     }
 
     private fun log(message: String) {
+        // Also in logcat, so a field test can be read from the phone's logs.
+        android.util.Log.i(LOG_TAG, message)
         val ts = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
         val line = "[$ts] $message"
         updateState {
@@ -1985,6 +2024,15 @@ class WifiSyncForegroundService : Service() {
 
         /** After cutting the long poll short, before the next request. */
         private const val LONG_POLL_CUT_PAUSE_MS = 300L
+
+        /** Between two acks without download (a camera's whole queue at first contact). */
+        private const val SKIP_PACE_MS = 40L
+
+        /** Card files that could not be downloaded, named in the app at most. */
+        private const val MAX_FAILED_SHOWN = 5
+
+        /** The sync's log lines in logcat. */
+        private const val LOG_TAG = "BionzSync"
 
         /**
          * Longest a stop waits for the file in flight before it lets go of the
@@ -2070,6 +2118,9 @@ class WifiSyncForegroundService : Service() {
             /** Why the camera's card routes are off ("weak_passphrase"); "" when they are not. */
             var catalogBlocked: String = ""
 
+            /** Card files that could not be downloaded in this run (their names). */
+            var cardFailed: List<String> = emptyList()
+
             /** Camera tiles and session progress of the live gallery. */
             val live = LiveViewSlot()
             val logs: ArrayList<String> = ArrayList()
@@ -2106,6 +2157,7 @@ class WifiSyncForegroundService : Service() {
                 "cardSync" to cardSync.toMap(),
                 "measuredRate" to measuredRate,
                 "catalogBlocked" to catalogBlocked,
+                "cardFailed" to cardFailed,
                 "logs" to logs.toList()
             ) + cameraFacts
         }
