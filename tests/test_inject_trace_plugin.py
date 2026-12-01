@@ -45,9 +45,14 @@ def _plugin_include() -> Path | None:
 
 
 def _glib_flags() -> list[str] | None:
-    if not shutil.which("pkg-config"):
+    pkg_config = shutil.which("pkg-config")
+    if not pkg_config:
         return None
-    r = subprocess.run(["pkg-config", "--cflags", "--libs", "glib-2.0"], capture_output=True, text=True)
+    try:
+        r = subprocess.run([pkg_config, "--cflags", "--libs", "glib-2.0"], capture_output=True, text=True)
+    except OSError:
+        # e.g. a pkg-config wrapper that Windows cannot start directly
+        return None
     return r.stdout.split() if r.returncode == 0 else None
 
 
@@ -56,7 +61,7 @@ class TestInjectTracePlugin(unittest.TestCase):
     def setUpClass(cls) -> None:
         cc = shutil.which("cc") or shutil.which("gcc")
         inc = _plugin_include()
-        glib = _glib_flags()
+        glib = _glib_flags() if cc and inc is not None else None
         if not cc or inc is None or glib is None:
             raise unittest.SkipTest("needs cc, glib-2.0 and qemu-plugin.h (QEMU_PLUGIN_INCLUDE or A6400_QEMU_DIR)")
         cls.tmp = tempfile.TemporaryDirectory()
