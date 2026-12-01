@@ -73,8 +73,7 @@
   9. **Offline suites stay green.** `test_mod_v2_unicorn.py` 38/38 (two new E9287 cases) with
      the fixed, baseline and activation modules (`logs/live_picker_unicorn_cp43fix.log:45-47`,
      `logs/live_picker_unicorn_base.log:45-47`, `logs/live_picker_unicorn_activate_final.log:45-47`).
-     Superseded default run retained in receipts as `logs/live_picker_unicorn_default.log`
-     (`FAILED` at `:100-102`).
+     Superseded default run retained in receipts as `logs/live_picker_unicorn_default.log` (`FAILED` at `:100-102`).
      `cargo test -p bionz-cli` 9/9; `knowledge_map check` OK; `ci_check --summary` 6/6 PASS.
 - **Status:** **SUB-GATES 1 AND 3 ACTIVATED/VERIFIED (QEMU MOV/MON row); SUB-GATE 2 VERIFIED
   (host emission).** The row byte that drives `LutMode` is identified and the kernel route
