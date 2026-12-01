@@ -13,7 +13,7 @@ reviewed = "2026-12-01"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812", "E0813", "E0816"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -484,8 +484,8 @@ records = [
   "E1998",
   "E2001",
   "E0790",
-  "E0812",
-  "E0813",
+  "E0812:ilce-7rm4a",
+  "E0813:ilce-7rm4a",
   "E0816",
   "E2005",
   "E2006",
@@ -6550,42 +6550,42 @@ id = "C812"
 entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
 text = "With no options the packaged ILCE-7RM4A 1.13 boot on sony-a7rm4a BUG()s at pcie_ctl.c:428 (PCIe1 link poll, 2/2) after a CRCDC timeout. Its own kernel (8d028964) polls CRCDC 0xF2A31030 bit 0 and PCIe ctrl DBI+0x20000 (0xF0160000/0xF01A0000) bit 30; its own av-cam (44e0c17b) reads Denali 0xFC01C0E8 directly (no FE-DMAC), waits for 0xFC02CF20 bit 0 clear and for 0xFC01C060 state 0x24/0x33 after 0x066/0x16E. With crcdc-model, pcie-linkup, dfe-ddr-ready and dfe-ddr-lp, 3/3 observer-free boots reach DMP_2D_Initialize at about 0.81 s of guest time with no BUG or Oops and stay up past 65.9 s; without dfe-ddr-lp pollingWait_Denali_060 0x637A33A8 times out once and DMP moves to about 2.8 s."
-evidence = ["E0812"]
+evidence = ["E0812:ilce-7rm4a"]
 
 [[claim]]
 id = "C813"
 entities = ["qemu.a7rm4a-boot", "qemu.submicro"]
 status = "verified-offline"
 text = "The ILCE-7RM4A 1.13 sub-micro A/C/B frames are in its own packaged nflasha5 at PA 0x034433A4..0x03443524 (the only CRC-valid A/C/B cluster of 187 CRC hits; slot B TLV 0x03 hibernate), the same PA as the ILCE-6400 2.00 block by scan, not by copy; qemu_packaged_inputs --body ilce_7rm4a pins it. Replayed powered with pcie-rootport, the stock firmware draws 'There is the latest software version. Body: ILCE-7RM4A Ver. 0.00' on the OSD (3/3 identical 640x480 frames); without pcie-rootport the powered boot BUG()s at pcie.c:841 because /sys/bus/pci/slots/2/power is absent (1 boot)."
-evidence = ["E0812"]
+evidence = ["E0812:ilce-7rm4a"]
 
 [[claim]]
 id = "C814"
 entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
 text = "This body's mmc_drv (2db1e4a8) does not bind the qemu-a7c/a7 III 1217:8520 endpoint (mmc_pci_sd_probe: Not found a corresponding slot): its slot table (.rodata+0xCE) maps only 1217:8750 to the first PCI-bus slot and 1217:8751 to the second, both on PCIe channel 1. With pcie-card-reader-device=0x8750+0x8751 (one two-function device behind RC1) both functions bind without driver errors, and with no card the firmware removes both at about 0.99 s."
-evidence = ["E0812", "E0813"]
+evidence = ["E0812:ilce-7rm4a", "E0813:ilce-7rm4a"]
 
 [[claim]]
 id = "C816"
 entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
 text = "On sony-a7rm4a with the powered frames and rear-controls=on, down then enter on the stock software-version notice reach the shooting screen (P, blinking NO CARD, SteadyShot OFF). The guest's /proc/udm/input port 0x0F ladder matches the rear-control levels, and MENU is FRONT(CA) port 0x6000 bit 2. With 100-200 ms host holds each key moves the stock menu one row or page; 1 s holds auto-repeat at this host's speed."
-evidence = ["E0813"]
+evidence = ["E0813:ilce-7rm4a"]
 
 [[claim]]
 id = "C817"
 entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
 text = "With the two-function reader and a card hot-inserted in drive pcie-sd0 (MODEREAD 0xF2915010 bit 24 low, sub-micro slot A byte 2 bit 4 set), the stock firmware re-enumerates bus 0000:81, initialises the card in High Speed mode, reads its partition table (mmca10: p1) and shows the SLOT 1 icon; ejecting removes both functions and NO CARD returns (4/4). Without slot A byte 2 bit 4 the insert is not seen (3/3)."
-evidence = ["E0813"]
+evidence = ["E0813:ilce-7rm4a"]
 
 [[claim]]
 id = "C818"
 entities = ["qemu.a7rm4a-boot"]
 status = "open"
 text = "Still open after E0816: a shutter press records no picture, a card present at cold boot was not re-tested with the live-view prerequisites, and the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6)."
-evidence = ["E0813", "E0816"]
+evidence = ["E0813:ilce-7rm4a", "E0816"]
 
 [[claim]]
 id = "C820"
