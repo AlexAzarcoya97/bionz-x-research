@@ -3818,9 +3818,10 @@
       "tag": "WRPPR_INPUT",
       "occurrences": 15,
       "sample_vaddr": "0x00faec89",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8516"
       ]
     },
     {
