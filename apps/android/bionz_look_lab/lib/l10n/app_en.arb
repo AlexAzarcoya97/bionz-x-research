@@ -43,6 +43,10 @@
   "tooltipSyncDetails": "Sync Details & Logs",
 
   "syncOff": "Background sync is off.",
+  "syncPausedAndroidLimit": "Android paused the sync for today: it had run in the background for too long. Tap Start to run it again.",
+  "@syncPausedAndroidLimit": {"description": "Android's daily limit for the sync service (6 hours in 24 in the background) stopped the sync; with the app open, it may run again."},
+  "syncPausedAndroidRefused": "Android did not let the sync run in the background. Tap Start to run it again.",
+  "syncPausedNoCamera": "No camera for 10 minutes, so the sync stopped to save battery. Tap Start when the camera is on.",
   "syncFilesWaiting": "{count, plural, one{{count} file waiting on the camera} other{{count} files waiting on the camera}}",
   "@syncFilesWaiting": {"placeholders": {"count": {"type": "int"}}},
   "syncUpToDate": "Up to date. New shots appear here within seconds.",

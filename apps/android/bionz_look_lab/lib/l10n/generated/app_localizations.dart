@@ -296,6 +296,24 @@ abstract class AppLocalizations {
   /// **'Background sync is off.'**
   String get syncOff;
 
+  /// Android's daily limit for the sync service (6 hours in 24 in the background) stopped the sync; with the app open, it may run again.
+  ///
+  /// In en, this message translates to:
+  /// **'Android paused the sync for today: it had run in the background for too long. Tap Start to run it again.'**
+  String get syncPausedAndroidLimit;
+
+  /// No description provided for @syncPausedAndroidRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Android did not let the sync run in the background. Tap Start to run it again.'**
+  String get syncPausedAndroidRefused;
+
+  /// No description provided for @syncPausedNoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera for 10 minutes, so the sync stopped to save battery. Tap Start when the camera is on.'**
+  String get syncPausedNoCamera;
+
   /// No description provided for @syncFilesWaiting.
   ///
   /// In en, this message translates to:

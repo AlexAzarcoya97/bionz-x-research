@@ -131,6 +131,18 @@ extension CameraStatusText on AppLocalizations {
     SyncTrouble.other => troubleOtherHint,
   };
 
+  /// Why the sync stopped by itself, while it is off (SyncPause.kt), or
+  /// null: Android's daily limit, Android's refusal, or no camera for
+  /// 10 minutes. Gone at the next start.
+  String? syncPausedText(SyncSnapshot s) => s.serviceRunning
+      ? null
+      : switch (s.syncPaused) {
+          'androidLimit' => syncPausedAndroidLimit,
+          'androidRefused' => syncPausedAndroidRefused,
+          'noCamera' => syncPausedNoCamera,
+          _ => null,
+        };
+
   /// "just now", "4 min ago", "2 h ago", else the date.
   String sinceLabel(BuildContext context, int ms) {
     final minutes = labClock()

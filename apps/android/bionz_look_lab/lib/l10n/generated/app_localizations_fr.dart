@@ -124,6 +124,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncOff => 'La synchro en arrière-plan est arrêtée.';
 
   @override
+  String get syncPausedAndroidLimit =>
+      'Android a mis la synchro en pause pour aujourd\'hui : elle avait tourné trop longtemps en arrière-plan. Touchez Démarrer pour la relancer.';
+
+  @override
+  String get syncPausedAndroidRefused =>
+      'Android n\'a pas laissé la synchro tourner en arrière-plan. Touchez Démarrer pour la relancer.';
+
+  @override
+  String get syncPausedNoCamera =>
+      'Aucun appareil depuis 10 minutes : la synchro s\'est arrêtée pour économiser la batterie. Touchez Démarrer quand l\'appareil est allumé.';
+
+  @override
   String syncFilesWaiting(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

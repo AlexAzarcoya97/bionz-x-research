@@ -37,6 +37,9 @@
   "tooltipSyncDetails": "Détails de la synchro",
 
   "syncOff": "La synchro en arrière-plan est arrêtée.",
+  "syncPausedAndroidLimit": "Android a mis la synchro en pause pour aujourd'hui\u00a0: elle avait tourné trop longtemps en arrière-plan. Touchez Démarrer pour la relancer.",
+  "syncPausedAndroidRefused": "Android n'a pas laissé la synchro tourner en arrière-plan. Touchez Démarrer pour la relancer.",
+  "syncPausedNoCamera": "Aucun appareil depuis 10 minutes\u00a0: la synchro s'est arrêtée pour économiser la batterie. Touchez Démarrer quand l'appareil est allumé.",
   "syncFilesWaiting": "{count, plural, one{{count} fichier en attente sur l'appareil} other{{count} fichiers en attente sur l'appareil}}",
   "syncUpToDate": "Tout est à jour. Vos nouvelles photos arrivent ici en quelques secondes.",
   "syncWaitingWifi": "Recherche de {ssid}. Vérifiez que l'appareil est allumé et que WiFiSync est lancé.",
