@@ -526,6 +526,74 @@ class TestProductionLintPaths(unittest.TestCase):
         self.assertEqual(gates["banding"]["status"], ll.WARN)
         self.assertGreater(gates["banding"]["value"], ll.GATE_BY_NAME["banding"].warn)
 
+    def _run_export_golden_cli(self, out: Path) -> str:
+        """Run `main()` as `--golden-only` with OUT/PRESET_DIR redirected; always restores them."""
+        import contextlib
+        import io
+
+        module = self.export_golden
+        original_out, original_preset_dir = module.OUT, module.PRESET_DIR
+        original_argv = sys.argv
+        module.OUT = out
+        module.PRESET_DIR = out.parent / "presets"
+        sys.argv = ["export_golden.py", "--golden-only"]
+        buffer = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buffer):
+                module.main()
+        finally:
+            module.OUT = original_out
+            module.PRESET_DIR = original_preset_dir
+            sys.argv = original_argv
+        return buffer.getvalue()
+
+    def _temp_out(self, label: str) -> Path:
+        """A not-yet-created output dir under a tempdir; the command must create it itself."""
+        import shutil
+        import tempfile
+
+        tmp = Path(tempfile.mkdtemp(prefix=f"golden-cli-{label}-"))
+        self.addCleanup(shutil.rmtree, tmp, True)
+        return tmp / "out"
+
+    def test_export_golden_cli_golden_only_refuses_a_broken_look_before_any_write(self):
+        """`--golden-only` lints all 24 look/domain reports before OUT.mkdir can create anything."""
+        out = self._temp_out("broken")
+        self._break_recipe()
+        with self.assertRaises(ll.LookLintError) as caught:
+            self._run_export_golden_cli(out)
+        self.assertIn("clipping", str(caught.exception))
+        self.assertFalse(out.exists(), "the gate must refuse before OUT.mkdir")
+        self.assertFalse(out.parent.joinpath("presets").exists())
+
+    def test_export_golden_cli_golden_only_writes_after_disclosing_the_warn(self):
+        """`--golden-only` proceeds past the Classic Chrome warn and writes the recipe fixtures."""
+        out = self._temp_out("healthy")
+        stdout = self._run_export_golden_cli(out)
+        self.assertIn("lint Classic Chrome photo: warn", stdout)
+        self.assertIn("presets untouched", stdout)
+        self.assertEqual(
+            sorted(p.name for p in out.iterdir()),
+            sorted([
+                "arri_rec709_fit.json",
+                "arri_wide_fit.json",
+                "decompose_tiny.json",
+                "profile.json",
+                "recipe_fits.json",
+                "recipes.json",
+                "stages.json",
+                "stock.json",
+                "tiny_probe.json",
+            ]),
+        )
+        self.assertEqual(
+            json.loads((out / "recipes.json").read_text())["Classic Chrome"]["fields"]["name"],
+            "Classic Chrome",
+        )
+        self.assertFalse(
+            out.parent.joinpath("presets").exists(), "`--golden-only` must not write presets"
+        )
+
     def test_studio_core_refuses_a_broken_look(self):
         from mods.film_sims import studio_core as sc
         from mods.film_sims.look_lint import LookLintError

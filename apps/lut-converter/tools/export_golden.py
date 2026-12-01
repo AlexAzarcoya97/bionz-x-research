@@ -482,27 +482,27 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--golden-only", action="store_true", help="regenerate the golden fixtures without re-fitting presets")
     args = parser.parse_args()
-    if not args.golden_only:
-        # Gate every shipped look before a single golden file or preset is rewritten: an
-        # unwaived gate failure raises from look_lint.check_look (fail closed), so a refusal
-        # cannot leave half-written outputs behind.
-        lint_rows = lint_all_looks()
-        for name, domain, report in lint_rows:
-            if report["verdict"] == look_lint.PASS:
-                continue
-            disclosed = ", ".join(
-                f"{row['gate']}={row['value']:.4g}({row['status']})"
-                for row in report["results"]
-                if row["status"] in (look_lint.WARN, look_lint.FAIL)
-            )
-            print(f"lint {name} {domain}: {report['verdict']} [{disclosed}]", flush=True)
-        verdicts = [report["verdict"] for _, _, report in lint_rows]
-        print(
-            f"look lint: {len(lint_rows)} look/domain reports over {len(LIVE_PICKER_ORDER)} looks, "
-            f"{verdicts.count(look_lint.PASS)} pass, {verdicts.count(look_lint.WARN)} warn, "
-            f"{verdicts.count(look_lint.FAIL)} fail",
-            flush=True,
+    # Gate every shipped look before a single golden file or preset is rewritten, in both the
+    # default and the ``--golden-only`` modes: an unwaived gate failure raises from
+    # look_lint.check_look (fail closed) before ``OUT.mkdir``, so a refusal cannot leave
+    # half-written outputs behind.
+    lint_rows = lint_all_looks()
+    for name, domain, report in lint_rows:
+        if report["verdict"] == look_lint.PASS:
+            continue
+        disclosed = ", ".join(
+            f"{row['gate']}={row['value']:.4g}({row['status']})"
+            for row in report["results"]
+            if row["status"] in (look_lint.WARN, look_lint.FAIL)
         )
+        print(f"lint {name} {domain}: {report['verdict']} [{disclosed}]", flush=True)
+    verdicts = [report["verdict"] for _, _, report in lint_rows]
+    print(
+        f"look lint: {len(lint_rows)} look/domain reports over {len(LIVE_PICKER_ORDER)} looks, "
+        f"{verdicts.count(look_lint.PASS)} pass, {verdicts.count(look_lint.WARN)} warn, "
+        f"{verdicts.count(look_lint.FAIL)} fail",
+        flush=True,
+    )
     OUT.mkdir(parents=True, exist_ok=True)
     stock = synthetic_stock()
     (OUT / "profile.json").write_text(json.dumps(_profile_json(), indent=2), encoding="utf-8")

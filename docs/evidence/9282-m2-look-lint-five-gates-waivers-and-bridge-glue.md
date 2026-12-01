@@ -69,9 +69,12 @@
      is recorded in `report["lint"]`; the direct API default (`lint_waivers=None`) preserves every
      earlier caller, while `convert_fuji_look` defaults to an empty waiver list, i.e. fail closed.
      The two production recipe paths are gated as well: `export_golden.lint_all_looks()` runs
-     before any golden or preset is written and `studio_core.resolve_isp_tables` gates the recipe
-     it emits, both through `look_lint.lint_recipe` (65³ intermediate,
-     `look_lint.waivers_for_recipe`), so an unwaived failure raises `LookLintError`.
+     before any golden or preset is written, in both the default and `--golden-only` modes, and
+     `studio_core.resolve_isp_tables` gates the recipe it emits; both go through
+     `look_lint.lint_recipe` (65³ intermediate, `look_lint.waivers_for_recipe`), so an unwaived
+     failure raises `LookLintError`. The 65³ choice is receipted in
+     `artifacts/tests/m2-glue/banding-33_remediation.log`: Classic Chrome photo reads
+     `banding=11` (refused) at 33³ and `banding=4.0` (`warn`) at 65³.
 - **Status:** **PASS (host-only).** All five gates, the waiver model, the CLI, the shared fixture
   and the conversion glue are implemented and verified. No camera, USB, `/dev/mem`, QEMU or
   physical SD card was used. Findings MED Q1 is taken; LOW-2…LOW-5 are recorded as future folds
@@ -98,6 +101,13 @@
     `cli-table-summary.txt`, `ci-check.log` (PASS 6/6), `knowledge-map-check.log` (rc 0),
     `knowledge-map-build.log`, `status-write.log`, `status-check.log`, `status-tests.log`
     (29 tests, OK), `diff.patch` (round diff), `cargo-build-cli.log`.
+  - Strike-2 receipts (`artifacts/tests/m2-glue/`, suffixed `_remediation2`):
+    `banding-33_remediation.log` (33³ Classic Chrome photo `banding=11`, refused by
+    `look_lint.lint_recipe`; 65³ `banding=4.0`, `warn`), `python-look-lint_remediation2.log`
+    (38 tests, OK), `m1-fuji-bridge_remediation2.log` (18 tests, OK),
+    `cargo-test-workspace_remediation2.log`, `ci-check_remediation2.log` (PASS 6/6),
+    `knowledge-map-check_remediation2.log` (rc 0), the `presets-*_remediation2.sha256` and
+    `golden-*_remediation2.sha256` pairs (identical) and `diff-glue-remediation2.patch`.
   - Earlier M2 receipts retained under `artifacts/tests/m2-look-lint/` (README, gate table,
     broken-table control, clean-HEAD baseline).
 - **Method / implementation:**
@@ -161,7 +171,9 @@
     65³ recipe rebuild) still read different numbers on real looks by design; a claim that they
     agree on a real preset would need a separately specified renderer, which is out of scope.
   - The lint is opted in at every production recipe fit: `export_golden.lint_all_looks()` gates all
-    shipped Photo/Movie recipes at 65³ before any golden or preset is written, and
+    shipped Photo/Movie recipes at 65³ before any golden or preset is written in both the default
+    and `--golden-only` modes (the 33³/65³ `banding` pair is receipted in
+    `artifacts/tests/m2-glue/banding-33_remediation.log`), and
     `studio_core.resolve_isp_tables` gates the recipe it emits (a caller-supplied cube is gated on
     the fitted preset). `warn` proceeds and stays in `report["lint"]`; the direct
     `fit_cube_to_isp` default (`lint_waivers=None`) still skips, so a new caller must opt in.
@@ -178,12 +190,15 @@
     neither host's `>= 20` assertion could catch it; the Rust fixture test asserted `chart_version`
     but not the 1024×400 chart geometry. (README carried no case count; verification of the
     reviewer's README line found only the unrelated Unicorn `21/21`.)
-  - Remediation (this addendum): `export_golden.py` runs `lint_all_looks()` before any write and
-    `studio_core.resolve_isp_tables` gates every recipe look (all through
-    `look_lint.check_look`/`LookLintError`, no duplicated gate logic); both hosts assert exactly 22
-    cases; the Rust fixture test pins `chart.width`/`chart.height`; four production-path
-    fail/warn tests cover both paths. An attempted full `export_golden.py` run lints 24 look/domain
-    reports (18 pass, 6 warn, 0 fail) and then stops at the pre-existing missing hash-verified
-    `av-cam.bin` inputs without changing any preset or golden fixture. Confirmation review pending.
+  - Remediation (this addendum): `export_golden.py` runs `lint_all_looks()` before any write in
+    both the default and `--golden-only` modes, and `studio_core.resolve_isp_tables` gates every
+    recipe look (all through `look_lint.check_look`/`LookLintError`, no duplicated gate logic);
+    both hosts assert exactly 22 cases; the Rust fixture test pins `chart.width`/`chart.height`;
+    six production-path fail/warn tests cover both paths, including two `--golden-only` CLI-level
+    tests in `tests/test_look_lint_gates.py::TestProductionLintPaths` that pin the refusal before
+    `OUT.mkdir` and the Classic Chrome warn disclosure. An attempted full `export_golden.py` run
+    lints 24 look/domain reports (18 pass, 6 warn, 0 fail) and then stops at the pre-existing
+    missing hash-verified `av-cam.bin` inputs without changing any preset or golden fixture.
+    Confirmation review pending.
 
 provenance: agent=implementer model=opencode-go/deepseek-v4.1-flash#default
