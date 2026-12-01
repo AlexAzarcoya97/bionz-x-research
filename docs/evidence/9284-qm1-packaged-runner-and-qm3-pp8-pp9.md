@@ -10,9 +10,10 @@
      in capture mode). A supplied `--sd-image` is validated as a regular file first: symlinks are
      resolved and a block/character device, FIFO, directory or missing path is refused **before any
      digest or open**. The data directory is fingerprinted with a **recursive SHA-256 of every
-     file** before and after the run (9 files, 2,173,560,643 B, 1.1-1.3 s per pass; receipt fields
-     `algorithm: sha256`, `depth: recursive`, `files`, `bytes`, `sha256`), and `data_dir_unchanged`
-     is computed over that whole-tree digest. The runner keeps `NFC_RFDET_IDLE=1` on by default,
+     regular file** (symlinks are skipped — see limits) before and after the run (9 files,
+     2,173,560,643 B, 1.104-1.193 s per pass; receipt fields `algorithm: sha256`,
+     `depth: recursive`, `files`, `bytes`, `sha256`), and `data_dir_unchanged` is computed over
+     that whole-tree digest. The runner keeps `NFC_RFDET_IDLE=1` on by default,
      runs observer-free (no gdbstub, no TCG plugin) and writes `analysis.json` (`receipt.json` is
      the same document), `serial.log`, `driver.log` and, in capture mode, `polls.json`,
      `export_before/`, `export_after/`. It supports `--savevm TAG [--snapshot-out PATH]` and
@@ -64,9 +65,23 @@
   uptime-triggered flow (PP8 and PP9 each have one clean mod-encode capture with the 584,455 B
   core; the other five runs are three clean no-dispatch and two UTIMER monitor faults, preserved
   and not chased); QM-2 open upstream (not attempted).
-- **Firmware hash / configuration:** packaged `emulators/qemu-a6400/data`, `manifest.json`, tree
-  SHA-256 `a71badf7a96a68b22d3e55a07f28292ec11cb5d0a21b15ca9dda11a4e82e4325` (9 files,
-  2,173,560,643 B, recursive, unchanged before/after the recorded runs); `av-cam.bin` `90d515cf…`;
+- **Firmware hash / configuration:** packaged `emulators/qemu-a6400/data` with `manifest.json`.
+  The fingerprint attribution has three separate parts that must not be conflated:
+  (i) **the recorded runs are pre-hardening** (runner as committed in `395ca6dc`). Its
+  `fingerprint_tree` walked only the **direct children** of the data dir and recorded
+  `mtime_ns`/`size` with no content digest, while the receipt field says `data_dir_depth: 2` — the
+  label was wrong for those receipts (`smoke-boot/analysis.json:8,46`,
+  `snapshot-save/analysis.json:8,53`). Those receipts carry no `algorithm`/`files`/`bytes`/`sha256`
+  fields. Their `data_dir_unchanged: true` is a **metadata-level result only**: a same-size,
+  mtime-preserving content change would not have been detected.
+  (ii) the recursive SHA-256 tree fingerprint is **post-hardening** (`ea4b8dc7`) and therefore
+  **postdates every recorded boot**; it describes the runner's current code, not the code that
+  produced the recorded receipts.
+  (iii) `a71badf7a96a68b22d3e55a07f28292ec11cb5d0a21b15ca9dda11a4e82e4325` (9 files,
+  2,173,560,643 B, 1.104-1.193 s per pass) is a **standalone post-hardening measurement** of the
+  packaged tree (`fingerprint_cost_remediation.log:1-2`), not a before/after pair taken around a
+  boot. **No content-level before/after comparison exists for the recorded runs.**
+  `av-cam.bin` `90d515cf…`;
   `qemu-system-arm`
   `3c9bff6e3e96e3c526b5c85398c40760e5ca17f6ff83d2efe669328fa2daa55b`; native ulogio `a7b1aa19…`;
   MLV2 build `artifacts/tests/mlv2-fw200-build-1`; mod `e0b8d481…8c25`. `libmpr.so` live base
@@ -78,9 +93,13 @@
   `pp8-ev0-run1`, `pp8-ev-1-run1`, `pp8-ev0-run2`, `pp9-ev0-run1`, `pp9-ev-1-run1`,
   `pp9-ev-1-run2`, `calib3-uptime` (the uptime-trigger PP8-ev0 success), `smoke-boot`,
   `smoke-stock-capture`, `snapshot-save`/`snapshot-resume`, and the preserved fixed-settle
-  attempts in `attempt-nomaps/` and `attempt-maps-settle34/`. Round receipts:
+  attempts in `attempt-nomaps/` and `attempt-maps-settle34/`. Round receipts (strike 1):
   `diff-remediation.patch`, `run_log.md`, `ci_check_summary_remediation.log`,
-  `knowledge_map_check_remediation.log`, `tests_remediation.log`.
+  `knowledge_map_check_remediation.log`, `tests_remediation.log`. Round receipts (pass 3):
+  `diff-remediation2.patch`, `cross_suite_remediation.log`, `ci_check_tests_remediation.log`,
+  `env_classification_remediation2.log`, `tests_final_remediation2.log`,
+  `ci_check_summary_remediation2.log`, `knowledge_map_check_remediation2.log`;
+  `full_suite_remediation.log` and `fingerprint_cost_remediation.log` are cited above.
 - **Method:** runner `python -m tools.research.qemu_packaged_runner --packaged --mode capture
   --mod … --shutter-uptime 19.6:21.2 --polls 90 --poll-s 2.0 --variant <pp8|pp9>-ev<0|-1>
   --lut <bridged cube>`; bridge `python -m lut_cli --fuji-bridge both --fuji-ev both`.
@@ -117,10 +136,10 @@
   of the export. No QEMU boot was re-run for the remediation; the descriptive receipts stand.
 - **Conclusion and its limits:**
   - The runner is reusable and its packaged boot/capture receipt is complete (`smoke-boot`:
-    liveview at 3.4 s guest, 393,818-byte serial, recursive data-directory fingerprint unchanged
-    before/after; `snapshot-save` / `snapshot-resume` exercise the savevm/loadvm path, with the
-    empty HMP reply noted above as weak and the qcow2 size, `-loadvm` success, zero banners and
-    the 9.80 s shell as the independent positives).
+    liveview at 3.4 s guest, 393,818-byte serial, pre-hardening metadata fingerprint reported
+    unchanged (see limits); `snapshot-save` / `snapshot-resume` exercise the savevm/loadvm path,
+    with the empty HMP reply noted above as weak and the qcow2 size, `-loadvm` success, zero
+    banners and the 9.80 s shell as the independent positives).
   - **2/7 successful dispatches** on the uptime-triggered flow. PP8 and PP9 each flow through the
     mod-enabled capture at least once without the nfc/fp fault classes, and the core size matches
     the mod reference (584,455 B) and not the stock core (620,589 B).
@@ -133,10 +152,66 @@
   - The runner's guarantees are host-side: refusing outputs inside the packaged inputs, refusing
     to hash a device node, and a content fingerprint of the inputs. They are not proof that the
     guest cannot write elsewhere, and the emulated boot is not camera behaviour.
+  - **Fingerprint limits (no content-level before/after for the recorded runs).** See the
+    firmware/configuration entry: the recorded receipts (`395ca6dc`) hold a direct-children
+    `mtime_ns`/`size` comparison labelled `data_dir_depth: 2`
+    (`smoke-boot/analysis.json:8,46`; `snapshot-save/analysis.json:8,53`), so
+    `data_dir_unchanged: true` in them is a metadata-level result; the recursive SHA-256
+    (`ea4b8dc7`) is newer than every recorded boot, and its `a71badf7…4325` value
+    (`fingerprint_cost_remediation.log:1-2`) is a standalone measurement, not a run bracket.
+  - **Symlink residual (disclosed, not guarded).** `fingerprint_tree` skips symlinks
+    (`tools/research/qemu_packaged_runner.py:129-131`), so a change that only replaced a regular
+    file with a symlink, or retargeted one, would escape the whole-tree digest. The
+    manifest-controlled packaged tree held **9 regular files and no symlinks** at measurement
+    (9 files, 2,173,560,643 B; `fingerprint_cost_remediation.log:1-2`), so nothing was skipped for
+    these receipts; the gap is a residual for future trees, not a silent omission in the recorded
+    numbers, and it is not fixed here.
+  - **Full suite does not pass.** `full_suite_remediation.log:838-840` records "Ran 3980, FAILED
+    (29 failures / 6 errors / 251 skipped)". **No full-suite pass is claimed and no clean baseline
+    is proven.** All 35 are scoped below; every bare `:NNN` line number in this bullet is in
+    `full_suite_remediation.log`. The same 35 test ids (set-equal, same counts) also fail
+    on the M2 clean-HEAD control (`artifacts/tests/m2-look-lint/full-suite-numpy.log:588-590`
+    for the preset count, `:815-817` for 3958 tests / 29 / 6 / 251), so the set predates this
+    round.
+    - **18 host-build failures.** The installed macOS build
+      `~/sony-a6400-qemu-11.1.3/build/qemu-system-arm` (2026-11-29 23:28) does not carry the
+      models under test — this is the Sony build, not a vanilla QEMU, and no `qemu-system-arm` is
+      on `PATH` on this host (build identity and token checks:
+      `env_classification_remediation2.log`). 9 `test_qemu_a6000_machine` (`:616`, `:627`, `:636`,
+      `:645`, `:656`, `:665`, `:674`, `:685`, `:694`): the binary's `-M help` lists eight `sony-*`
+      machines and **not** `sony-a6000` (`:642`; "unsupported machine type" at `:622`, `:651`,
+      `:662`, `:671`, `:680`). 1 `test_qemu_dwc3_composite` (`:703`): "qtest socket did not
+      appear"; the installed binary has no `strict-composite` token. 5 `test_qemu_sdio_card`
+      (`:733`, `:748`, `:764`, `:779`, `:794`) and 3 `test_qemu_sdio_warm` (`:810`, `:819`, `:828`):
+      the mmc1 SDHCI model does not answer — qtest exits on the first `0xf0301029` write and
+      `PRESENT_STATE` reads 0; the installed binary has no `sdio-wifi` token.
+    - **6 errors.** 3 from the git-ignored `artifacts/inventory/{elf-inventory,baseline}.json`
+      (`:393` for `elf-inventory.json`; `:444` and `:462` for `baseline.json`); 1
+      `_tkinter` `ModuleNotFoundError` on Homebrew Python 3.15 (`:410`, **not** PyQt6); 1 gcc
+      TCG-plugin link failure (`:430`, undefined plugin symbols in `tcg_trace-f395c3.o`); 1 WSL
+      Ghidra path `/home/administrator` on macOS (`:480`).
+    - **5** `test_skip_cleanly_when_firmware_absent` (`:505`, `:514`, `:523`, `:532`, `:541`):
+      `AssertionError: SkipTest not raised` — the firmware **is** present. Under
+      `unittest discover -s tests` the module imports top-level, so the mock target
+      `tests.test_avcam_…` (e.g. `tests/test_avcam_s1a_clock_reset_mmio_complete.py:167`) patches a
+      second module instance and the real lookup returns
+      `firmware/extracted_a6400/firmware.tar_unpacked`; the same test passes when imported as
+      `tests.test_…` (host-only check, `env_classification_remediation2.log`). A
+      test-expectation/firmware-presence interaction, not a code regression.
+    - **5** `test_look_lab_*` (`:550`, `:565`, `:579`, `:593`, `:607`): `13 != 12`, because the
+      shipped preset set includes `vision3-800t`; the identical failure is on the M2 clean-HEAD
+      control (`m2-look-lint/full-suite-numpy.log:588-590`).
+    - **1** `test_qemu_moddev.test_icon_blob_needs_data_symbol` (`:717`): the icon-blob report came
+      back empty (`[] != [105600135, 105600195]`); **cause UNCONFIRMED from the log.**
+    - **None of the 35 is in a changed module** (runner/media/status_data and their tests absent
+      from the failure list).
 - **Next experiment:** wire the bridged ISP tables into a live look mod (studio_core / bionz-cli)
   so the PP8/PP9 gamut is carried by the guest table rather than the run label; add a
   fresh-restart reopen of the captured card (the current column is a decode of the export); add a
   perturbation-varying arm (e.g. no QMP input loop or no ptrace read) to test the UTIMER
   attribution; and quantify the dispatch rate on the uptime-triggered flow (record, do not chase).
+  Before any of those is cited as evidence, the next live use must exercise the recursive
+  before/after fingerprint in an actual boot/capture run and retain the new-schema
+  `analysis.json` (`algorithm`, `depth`, `files`, `bytes`, `sha256`).
 
 provenance: agent=implementer model=opencode-go/deepseek-v4.1-flash#default
