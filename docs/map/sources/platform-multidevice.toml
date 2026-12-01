@@ -283,3 +283,9 @@ title = "PrFILE2 drive-letter reversal (ZV-E10 B: SD vs ILCE-6400 B: internal fl
 effect = "ZVE10-Plugin targets B: as the physical SD card, whereas on ILCE-6400 (E0222) A:/dev/mmca is SD and B:/dev/nflasha23 is excluded internal flash; its camtool/Jiritsu staging, dmode=3p/preload, warm.mode=0, zvc_fl4.ko, /dev/mem writes, and LIRO code injection also violate local camera safety boundaries."
 rule = "Never transfer ZV-E10 B: drive paths or ZVE10-Plugin write-path/preload/LIRO-injection procedures to ILCE-6400."
 evidence = ["E0812", "E0222"]
+[[claim]]
+id = "C815"
+entities = ["platform.ilce7rm4a"]
+status = "verified-offline"
+text = "The ILCE-7RM4A 1.13 packaged firmware boots in QEMU sony-a7rm4a past DMP_2D_Initialize (3/3) with four opt-in models whose register contracts were each read from this body's own kernel and av-cam, and with its own sub-micro frames draws its first stock OSD screen; no address was taken from another body."
+evidence = ["E0812"]
