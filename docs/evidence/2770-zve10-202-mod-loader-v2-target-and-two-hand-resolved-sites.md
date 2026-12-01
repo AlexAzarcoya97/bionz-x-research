@@ -251,6 +251,8 @@ python -m tools.fw_profiles resolve zve10-fw202-8276 --no-publish   # the two fl
   and `STATE hooks=stock v1_build=-1 shim=zero` only if the 2.02 bytes are at all three sites and the
   cave is empty (`install` also requires both rectangle slots to be zero); one `/proc/<im.elf>/maps`
   capture gives the bases.
-- Other firmware: ZV-E10 2.03 splits the view code over `viewUnified2/3/4.so` (E0812, on `main`); the
-  guard refuses any build whose bytes differ.
+- Other firmware: ZV-E10 2.03 splits the view code over `viewUnified2/3/4.so`
+  ([E0812](0812-zve10-plugin-cxd90045-cross-body-contract-verification.md)). No other ZV-E10 firmware
+  was checked. On a build whose bytes at the three hook sites differ from the 2.02 ones the guard
+  writes nothing (one changed byte at each site is refused in Unicorn, section 6).
 - An install route for this body (SD boot companion, debugger session) is not qualified here.
