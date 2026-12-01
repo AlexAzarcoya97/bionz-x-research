@@ -13,7 +13,7 @@ reviewed = "2026-12-01"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812", "E0813"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812", "E0813", "E0816"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -480,6 +480,7 @@ records = [
   "E0790",
   "E0812",
   "E0813",
+  "E0816",
   "E2005",
   "E2006",
   "E2007",
@@ -6577,5 +6578,26 @@ evidence = ["E0813"]
 id = "C818"
 entities = ["qemu.a7rm4a-boot"]
 status = "open"
-text = "An admitted card is never written (no image database; remaining-shot count stays ----), a card present at cold boot leaves the shooting screen black, and a card in slot 2 (pcie-sd1) is never powered up. The code that reads slot A byte 2 bit 4 on this body is not identified: the link-mode-1 decoder 0x63AAD9F0 is idle (mode 0 at run time)."
-evidence = ["E0813"]
+text = "Still open after E0816: a shutter press records no picture, a card present at cold boot was not re-tested with the live-view prerequisites, and the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6)."
+evidence = ["E0813", "E0816"]
+
+[[claim]]
+id = "C820"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On an admitted card without live-view prerequisites, menu Format sends no SD command and no kernel task is blocked in mmc_drv/mcmn_drv; av-cam waits in EntryStMediaChgWait / PrepareOff / GuardIsWaitSetStatus (M_CLOCK), i.e. for the capture pipeline. With IDT_CAM (this body's own idt_cam.bin 45ffdff1, loaded at PA 0x20152000 as its av-cam log names), LIVEVIEW_SOURCE=bars and EVSEL_LATE_US=500 the firmware programs VPH channel 51 and writes the stock PRIVATE/M4ROOT (systemKind ILCE-7RM4A), PRIVATE/AVCHD and AVF_INFO tree to a hot-inserted slot 1 card, showing SLOT 1 with 177 shots (3/3)."
+evidence = ["E0816"]
+
+[[claim]]
+id = "C821"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "Of the 16 options of the a6400 F01 set plus IDT_CAM, IMAGER_THERMISTOR and IDT_REG_READBACK (19 in all), leave-one-out runs show that exactly LIVEVIEW_SOURCE, EVSEL_LATE_US and IDT_CAM are needed for the card to be written; their front-end register contracts were not re-derived for this body."
+evidence = ["E0816"]
+
+[[claim]]
+id = "C822"
+entities = ["qemu.a7rm4a-boot", "qemu.submicro"]
+status = "verified-offline"
+text = "The sub-micro slot A presence bit for the second PCIe SD slot (function 1, 1217:8751) is byte 2 bit 6: a sweep of byte 2 bits 0-4, 6 and 7 powered the reader only for bit 6, and bit 5 had no effect in two runs. With it the card is initialised as hw_id 1 and written (3/3), and slot 1 + slot 2 together both work."
+evidence = ["E0816"]
