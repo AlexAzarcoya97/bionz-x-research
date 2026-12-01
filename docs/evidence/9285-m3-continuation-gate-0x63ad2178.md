@@ -47,11 +47,13 @@
   5. **The hooked dispatch now continues cleanly and repeatedly.** Observer-free runs (no gdbstub,
      no plugin): the fixed module installs (`insmod_rc=0`), the dispatcher readback is stock
      prologue + redirect (`70b505460c46dff800f0cd82`, literal `0x5f5582cd`), the module is
-     `Live`, and the guest stays up for the whole window (`run4/analysis.json:29-32`). The trace
-     build logs **five** consecutive hooked dispatches (`n=1..5`, `trc/trr/trs`, `hits=1..5`,
-     `ctx=60badd84 cc=ffff0000`) at 3.75-3.89 s with no fault (`run5/analysis.json:39-53`), and
-     its `trc` line reports the trampoline entry LR as `0x63d8f539` — the real dispatcher entry
-     LR, not `0x63d8fed1` (`run5/analysis.json:39`).
+     `Live`, and the guest stays up for the whole window (`run4/analysis.json:29-32`). That
+     readback is a 12-byte host read, so it cuts the 8-byte patch mid-literal (two of the four
+     literal bytes); the in-kernel readback compares both patched words before the module returns
+     0 (`movie_cc_kmod.c:181-185`). The trace build logs **five** consecutive hooked dispatches
+     (`n=1..5`, with `trr/trs` hit counts `1..5`, `ctx=60badd84 cc=ffff0000`) at 3.75-3.89 s with no
+     fault (`run5/analysis.json:39-53`), and its `trc` line reports the trampoline entry LR as
+     `0x63d8f539` — the real dispatcher entry LR, not `0x63d8fed1` (`run5/analysis.json:39`).
   6. **The probe trace confirms the mechanism and the absence of the old path.** With the fixed
      build, 57 trampoline entries are followed by `0x63d8fed4` and `0x63ad2178` every time with
      `r0=0x60b93efc` (the dispatcher argument) and no fault; after the first trampoline hit, the
@@ -99,7 +101,9 @@
   - `run4/` fixed non-trace, observer-free (`--no-probes`); `run5/` fixed trace build,
     observer-free; `run6/` fixed refusal build; `run7/` fixed non-trace with the five probe sites
     plus `tramp`.
-  - `logs/live_picker_unicorn_36.log`; `logs/` also holds the build outputs' manifests.
+  - `logs/live_picker_unicorn_36.log`; `logs/knowledge_map_check_final.log:1` (knowledge map OK);
+    `logs/ci_check_final.log:19` (ci_check 6/6 PASS); `logs/` also holds the build outputs'
+    manifests.
   - `diff.patch` (round commit diff), `summarize.py`, `gate_probe.py`.
 - **Method:**
   1. Map-first: `python -m tools.research.knowledge_map query 0x63ad2178` / `E9281` (claim
