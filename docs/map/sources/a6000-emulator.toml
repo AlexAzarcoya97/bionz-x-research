@@ -11,6 +11,7 @@ evidence_span = "see record index"
 reviewed = "2026-11-28"
 records = [
   "external-a6000-emulator/*",
+  "external-a5100-kernel-bringup/*",
 ]
 
 [[entity]]
