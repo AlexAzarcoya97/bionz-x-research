@@ -104,8 +104,8 @@ carry identical headers, so the content cannot decide.
 | :--- | :--- | :--- |
 | `classify` | `lut_core.aces_fuji.detect_fuji_space` on the `#FUJIFILM` / `#Gamma:` / `#Gamut:` header only; a missing or contradictory header is a recorded `FujiSpaceError`, never a guessed space | no |
 | `bridge` | `lut_core.aces_fuji.bridge_cube` to S-Gamut3.Cine, `ev = 0.0`, no Kelvin map, with the full route/matrix evidence | no |
-| `fit+lint` | `mods.film_sims.lut_bridge.convert_fuji_look` with `waivers=()`: ISP fit plus the M2 five-gate look lint. An unwaived gate failure is recorded with its complete per-gate report | identity-verified `av-cam.bin` |
-| `metrics` | 33^3 lattice: reference = bridged cube, application = `simulate_8bit(apply_ycc(...))`; reports `dE76` mean/p95/max, `dE00` mean/p95/max, skin-patch hue error and neutral-axis chroma on the grey ramp | a fit whose status is exactly `ok` |
+| `fit+lint` | `mods.film_sims.lut_bridge.convert_fuji_look` with `waivers=()`: ISP fit (`source="S-Log3 / S-Gamut3.Cine"`) plus the log-domain M2 five-gate look lint (`check_log_look`). An unwaived gate failure is recorded with its complete per-gate report | identity-verified `av-cam.bin` |
+| `metrics` | `typical_mask(u, source)` scene-valid subset (`dE76`/`dE00` mean/p95/max), `colorchecker` (24 patches), `skin_tones` (45 patches + hue error), `neutral_chroma` on the grey ramp, plus full-grid `grid_de76`/`grid_de00`; reference = bridged cube, application = `simulate_8bit(apply_ycc(...))` | a fit whose status is exactly `ok` |
 
 `metrics` runs only when the fit stage returned exactly `ok`; any other fit
 status (`unavailable`, `lint-fail`, `error`) records `metrics` as `unavailable`
@@ -165,19 +165,22 @@ flag explicitly fits against the overridden tables and keeps the override in the
 report. The evidence for the pinned rows is `studio_core.py STOCK_A0/A1/B2
 (E0505)`.
 
-Preset matching is **report only**: candidate names among the ten shipped
-Fujifilm `.bzlook` presets and `film_recipes_3d.RECIPES_3D` keys are matched by
-normalised name substring. No preset-vs-LUT delta E is computed here, because
-the input-domain equivalence of a photographic recipe and an official log LUT is
-unproven.
+## Preset mapping and domain-matched comparison (`FUJI-CP-3`)
 
-The report's `preset_mapping_matrix` carries one row per `simulation-look` cube
-(cube sha256, source ZIP + ZIP sha256, space, grid, matched presets, matched
-recipes) and, explicitly, the four gaps: LUTs with no name match at all, LUTs
-with no shipped preset, shipped presets with no official LUT, and `RECIPES_3D`
-keys with no official LUT. A LUT and a preset that both exist but do not match
-by name (for example `ETERNA-BB` vs `eterna-bleach-bypass`) stay listed as
-unmatched rather than being force-fitted.
+`map_presets` matches normalized names plus official aliases (`ETERNA-BB` → `eterna-bleach-bypass` / `Eterna Bleach Bypass`, `PRO-Neg.Std` kept distinct from `pro-negative` / `PRO Neg. Hi`).
+
+## Dynamic scene-referred verification (Layers 1–3)
+
+Every check and report section is explicitly tagged by provenance so model self-consistency is never confused with Fujifilm LUT ground truth or physical camera captures:
+
+- **`lut-ground-truth` (`mods/film_sims/dynamic_eval.py`, `verify_official_luts.py --dynamic`):** Evaluates the **compiled `.bzlook` presets** (`compiled/a6400.bin` Photo `Standard` path via `STILL_STANDARD_FC` + relative A0/FC/`5×9×9` and `compiled/a6400_movie.bin` Movie `S-Log3` path) against the official 65³ Fujifilm LUTs across 4 linear-light probe banks:
+  1. **Exposure sweep:** ColorChecker 24 + 5 skin tones + 18% grey across `-2..+3 EV`.
+  2. **Highlight shoulder & chroma roll-off:** Neutral ramp `0.18..16×` + 6 saturated hues `1.1..15×`, split at **Sony Record-31 S-Log3 ceiling (`10-bit code 803`, `+4.94 EV` — PR #865)** vs **`SLog3Ext` knots `88..95` (`816..882`, `+5.94 EV`)**.
+  3. **WB / illuminant & wide-gamut sweep:** `3200K / 5500K / 7500K` + tint shifts + out-of-Rec.709 `Rec.2020` / `F-Gamut C` patches.
+  4. **Continuity ramps & hardware health:** `512`-step neutral ramp, `3×360°` OKLCh hue rings, `int8` rail counts, and full/legal `look_lint` verdicts, guarded by pinned per-profile regression budgets (`--check-budgets`).
+- **`model-consistency` (`tests/test_dynamic_recipe_suite.py`):** Offline CI suite (zero proprietary LUTs) checking `DR100→DR200→DR400`, `Highlight -2..+4`, `Shadow -2..+4`, and `WB Shift R/B` monotonicity plus 12 extreme stacked Fuji X Weekly-style recipes through `decompose` + `look_lint`.
+
+When an official `PROVIA` baseline cube is present in the drop folder, `compare_shipped_presets` computes a domain-matched comparison on `COLORCHECKER_SRGB`, `skin_tones`, and `gray_gradient`: each display-referred recipe in `RECIPES_3D` and its BIONZ X ISP-fitted preset (`decompose(..., source=None)`) are evaluated on the official `PROVIA` output (`Recipe(Official_PROVIA(S-Log3))`) and compared against `Official_Sim(S-Log3)` in CIELAB (`dE00`, `dE76`, `dL`, `dC`, worst patches), alongside `.bzlook` parity checks and `F-Log2` vs `F-Log2 C` / cross-body consistency tables. When no `PROVIA` baseline cube is present, `preset_comparison.status` stays `unavailable`.
 
 ## Stock tables: identity first, offsets second
 
