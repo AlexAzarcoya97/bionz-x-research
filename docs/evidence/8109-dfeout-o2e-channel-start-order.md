@@ -21,6 +21,10 @@ Prior work used here:
 - `E8104` replays `Aif` type 3 vtable[2] `0x637800bc` writing `0xFC0A9200 = 1`.
   `E8100` gives the `Ofmt_OutSgc` `+0x10` bit 0 enable. Both are unit starts that
   this record places in order.
+- On the ZV-E10 image, [SENSOR_PIPELINE.md](../../research/zve10/docs/hardware/SENSOR_PIPELINE.md)
+  §2.17 already observed that the forced RAW resource `0x2f` "starts RdcW0 before the
+  link and receive formatters". This record adds the a6400 routine that produces
+  that order, and the order for every unit.
 
 ## 2. Inputs and provenance
 
@@ -97,7 +101,8 @@ Replay results:
   then the input formatter (`IfmtSub`, `Ifmt_LnkSgc` `0xFC0A1310`, `Ifmt_RcvSgc`
   `0xFC0A1210`). The ZV-E10 audit names bit 0 of `0xFC0A13DC` `bof`, and that register
   sits in the same `Ifmt_LnkSgc` block. So in the stock start path, the receiving DMA
-  channel is started before the formatter whose block holds `bof`.
+  channel is started before the formatter whose block holds `bof`. This agrees with the
+  ZV-E10 resource `0x2f` observation in SENSOR_PIPELINE.md §2.17.
 - **Mwrap is not started here.** Neither the `Ofmt_Mwrap` start (DfeTop
   `0xFC0A0200 = 1 << (4 + id)` and Mwrap `+0x00`, `E8100`) nor the header register
   scripts (`E8101`, `E8108`) are written by `0x6377f1d0`. They must run on another
