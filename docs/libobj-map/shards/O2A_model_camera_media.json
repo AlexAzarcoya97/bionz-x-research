@@ -179,40 +179,50 @@
       "vaddr": "0x003aa958",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelAccyInfoToInstance",
       "vaddr": "0x003ae284",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelAutoPowerOffToInstance",
       "vaddr": "0x003b28ac",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelAxisCalibrationToInstance",
       "vaddr": "0x003b41f4",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelBeepToInstance",
       "vaddr": "0x003b9ca8",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "_ZN22CameraProfileServiceIf8activateEbh",
@@ -315,56 +325,70 @@
       "vaddr": "0x0041f19c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelBootToInstance",
       "vaddr": "0x00422c68",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelBootEEToInstance",
       "vaddr": "0x0042319c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelBootEE3DToInstance",
       "vaddr": "0x00423960",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelBrowseLineoutToInstance",
       "vaddr": "0x00423c38",
       "size": 46,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelBrowseRepairToInstance",
       "vaddr": "0x00424908",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelBrowserToInstance",
       "vaddr": "0x00429b5c",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8526"
+      ]
     },
     {
       "symbol": "ModelCalendarToInstance",
@@ -1779,8 +1803,8 @@
   "functions": {
     "total": 188,
     "unmapped": 0,
-    "located": 148,
-    "decompiled": 36,
+    "located": 136,
+    "decompiled": 48,
     "spec_ready": 4,
     "sample_entries": [
       {

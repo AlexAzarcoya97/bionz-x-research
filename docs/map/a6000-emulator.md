@@ -4,7 +4,7 @@
 
 - **Scope:** The sony-a6000 QEMU machine for the ILCE-6000 (CXD90014, firmware 3.21): boot from the owner's NAND dump or from a NAND built from Sony's updater alone, what such a NAND lacks, and the factory calibration paths. Not a CXD90045 body; nothing here is an a6400 claim.
 - **Evidence span:** see record index; last reviewed 2026-11-28.
-- **Deep review:** 0 of 1 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 2 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -87,10 +87,20 @@ Current knowledge:
 
 - **C03** `OFFLINE` Per-unit calibration lives in Backup.bin props with attribute bit 0x02, kept across updates by Backup_rewrite(BK_PROTECT_ADJ) and unset in the updater template: image adjustment (subsystems 0x0003, 0x005f, 0x0060, 0x00bc, 0x0132), USB serial 0x00e70031, Wi-Fi Direct credentials 0x013e0016-0x013e0018 and WLAN channel range 0x0147*. The firmware boots with them unset. ([README](../evidence/external-a6000-emulator/README.md))
 
-## Record index (1 files)
+## Record index (11 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
 | Record | Date | Title | Deep | Correction notes |
 | --- | --- | --- | --- | --- |
+| [README.md](../evidence/external-a5100-kernel-bringup/README.md) |  | ILCE-5100 (CXD90014, firmware 3.10): data for a custom kernel bring-up |  |  |
+| [kemco_cmdline.txt](../evidence/external-a5100-kernel-bringup/kemco_cmdline.txt) |  | attachment |  |  |
+| [proc_bus_input_devices.txt](../evidence/external-a5100-kernel-bringup/proc_bus_input_devices.txt) |  | attachment |  |  |
+| [proc_cpuinfo.txt](../evidence/external-a5100-kernel-bringup/proc_cpuinfo.txt) |  | attachment |  |  |
+| [proc_interrupts.txt](../evidence/external-a5100-kernel-bringup/proc_interrupts.txt) |  | attachment |  |  |
+| [proc_iomem.txt](../evidence/external-a5100-kernel-bringup/proc_iomem.txt) |  | attachment |  |  |
+| [proc_meminfo.txt](../evidence/external-a5100-kernel-bringup/proc_meminfo.txt) |  | attachment |  |  |
+| [proc_modules.txt](../evidence/external-a5100-kernel-bringup/proc_modules.txt) |  | attachment |  |  |
+| [proc_partitions.txt](../evidence/external-a5100-kernel-bringup/proc_partitions.txt) |  | attachment |  |  |
+| [proc_version.txt](../evidence/external-a5100-kernel-bringup/proc_version.txt) |  | attachment |  |  |
 | [README.md](../evidence/external-a6000-emulator/README.md) | 2026-11-27 | External ILCE-6000 emulator receipt |  |  |
