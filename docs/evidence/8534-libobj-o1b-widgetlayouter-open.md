@@ -37,8 +37,9 @@ All eight bodies are the same three steps, in this order:
    written only by `WidgetLayouter::sys_initialize` 0x005cb700 (`ldr r2,[0x013ef5f8]` refcount; when
    zero: `malloc 0xe0` 0x000feea8, ctor 0x005cabc4 which builds sub-objects at +0x44/+0x88/+0xcc and
    zeroes +0xd4/+0xd8/+0xdc, store into 0x013ef5f4) and cleared by `sys_finalize` 0x005cb80c. The same
-   getter has 19 call sites in this region - the fifteen named `WidgetLayouter` members below plus four
-   in the unnamed 0x005ca3d6 (`refs 0x005ca2a0`: 0x005ca2c8, 0x005ca308, 0x005ca34e, 0x005ca39c,
+   getter has 25 call sites in this block and 54 library-wide - the fifteen named `WidgetLayouter` members
+   below plus ten others, four of them in the unnamed 0x005ca3d6 (the `refs` list also stops at
+   0x005ca866, so 0x005ca88e/0x005ca8be/0x005ca8ea/0x005ca928/0x005ca962/0x005ca992 are not shown here) (`refs 0x005ca2a0`: 0x005ca2c8, 0x005ca308, 0x005ca34e, 0x005ca39c,
    0x005ca3f2, 0x005ca45c, 0x005ca4c8, 0x005ca534, 0x005ca5a0, 0x005ca60e, 0x005ca67c, 0x005ca6ea,
    0x005ca74a, 0x005ca772, 0x005ca7a0, 0x005ca7cc, 0x005ca808, 0x005ca844, 0x005ca866), so it is the
    library's manager singleton accessor, not an argument of the request.
@@ -168,8 +169,12 @@ Not claimed: the real meaning of the `ux::core::ID` first argument (it is forwar
 0x005c6340 on the switch path), the meanings of the status codes 0x25,
 0x26, 0x27, 0x29, the `Layout`/`LayoutGroup` virtual slots other than the three listed, whether the
 report dispatcher logs, counts or aborts, the semantics of the 4th/5th arguments of the before/after
-forms beyond "forwarded to `move`", and who calls the eight exports: none has a `.rel.plt` slot and no
-relocated data word points at them, so every consumer is outside `libObj.so`. No original byte was
+forms beyond "forwarded to `move`"; who calls the eight exports *is* known: each carries an
+R_ARM_JUMP_SLOT (`openFirst` 0x0136c13c, `openLast` 0x0136bc4c, `openBefore` 0x0136bf94, `openAfter`
+0x0136a9f8, `switchFirst` 0x0136b13c, `switchLast` 0x0136a9a4, `switchBefore` 0x0136aab0, `switchAfter`
+0x0136b634) and each has exactly one internal caller through its PLT stub (0x003ce5c6, 0x003ce51a in
+fn 0x003ce4d0, 0x003ce44a, 0x003ce354 in fn 0x003ce2e4, 0x003cdf26, 0x003cddb4, 0x003cdc42,
+0x003cdad0 in fn 0x003cda44), so the shim at 0x003cd9xx..0x003ce628 is the in-library consumer. No original byte was
 executed, so nothing here is `SPEC_READY`.
 
 ## Ledger

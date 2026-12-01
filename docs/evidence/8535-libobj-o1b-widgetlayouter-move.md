@@ -104,21 +104,21 @@ layoutID, extra1, extra2)`:
 | `moveAfter` | 2 | `r0` | `r1` | `r2` | `r3` | caller `sp0` |
 
 `moveFirst`/`moveLast` zero both extras on the stack (`str r3,[sp,#4]`,
-`str r3,[sp,#8]` with `r3 = 0`). `moveBefore`/`moveAfter` fill `sp0 = r2 (4th
-parameter)`, `sp1 = r3 (5th parameter)` and `sp2 = [entry sp0]` (the lone stack
-word of the 5-parameter demangled signature), so the forwarders really do pass
-the 4th/5th arguments through.
+`str r3,[sp,#8]` with `r3 = 0`). `moveBefore`/`moveAfter` pass their incoming 4th argument (`r3`, stored at
+0x005ca7a4) and their incoming 5th argument (the caller's `sp0` word, loaded
+0x005ca7aa..0x005ca7ae) as the two extras, so the forwarders really do pass the
+4th/5th arguments through.
 
 `0x005c6eb0` (100 B) calls `0x005c6b50(manager, layoutGroupID)`. On a null group
 it logs the level-`0x40000000` literal `0x00f9b576`
 `ux::wgtlay::LayoutGroupManager::move(): invalid layout_group_id found. <%lu> <UX_LOG_ERROR>`
-(with `layoutGroupID`), emits the trace `(2, 6, 0x15a, layoutGroupID, extra1)`
+(with `layoutGroupID`), emits the trace `(2, 6, 0x15a, layoutGroupID, layoutID)`
 and returns 2. Otherwise it tail-branches to `0x005c628c(group, id, ...)`, which
 looks the layout up with `0x005c6126(group+0x14, layoutID)`; on a miss it logs
 `0x00f9af13` (level `0x20000000`)
 `ux::wgtlay::LayoutGroup::move(): unknown layout ID detected. <%lu> <UX_LOG_WARNING>`,
 emits `(3, 5, 0xf5, group->[0x10], layoutID)` and returns 3; on a hit it calls
-the layout vtable slot **`+0x2c`** with `(id, mode, extra1, extra2)` and returns
+the layout vtable slot **`+0x2c`** with `(mode, id, extra1, extra2)` and returns
 the callee's value.
 
 ### 3.2 `close` (`0x005ca7e8`, 80 B) and `closeAll` (`0x005ca838`, 30 B)
@@ -160,7 +160,7 @@ No log or trace is emitted.
 
 Tail wrapper: `accessor -> 0x005c6c7c(manager, layoutGroupID, layoutID,
 widgetID, ErrorCode*)` with the `ErrorCode*` as the stack word. `0x005c6c7c`
-first presets `*ErrorCode = 2`, then looks the group up. On a miss it logs the
+looks the group up and stores `*ErrorCode = 2` on the miss path. On a miss it logs the
 level-`0x10000000` literal `0x00f9b381`
 `ux::wgtlay::LayoutGroupManager::getWidget(): invalid layout_group_id found. <%lu> <UX_LOG_DEBUG>`
 (trace `(2, 6, 0x1c3, layoutGroupID, layoutGroupID)`) and returns 0. On a hit it
@@ -188,7 +188,7 @@ literal at `0x005c6ea8`). Otherwise it looks the group up and, on a miss, logs
 tail-branches to `0x005c623c(group, layoutID, widgetID, parts, 0)`, which looks
 the layout up on `group+0x14`, logs `0x00f9aeb5` (level `0x20000000`)
 `ux::wgtlay::LayoutGroup::startAnimation(): unknown layout ID detected. ...`
-(trace `(3, 5, 0x102, group->[0x10], layoutID)`) and returns 3 on a miss, or
+(trace `(3, 5, 0x102, layoutID, widgetID)`) and returns 3 on a miss, or
 calls the layout vtable slot **`+0x50`** with `(widgetID, parts, 0)`.
 
 `stopAnimationTrigger(layoutGroupID, layoutID, widgetID, StopType)` calls
@@ -200,7 +200,7 @@ group up; on a miss it logs `0x00f9b4ab` (level `0x40000000`)
 tail-branches to `0x005c61f0(group, layoutID, widgetID, StopType)`, which looks
 the layout up on `group+0x14`, logs `0x00f9ae58` (level `0x20000000`)
 `ux::wgtlay::LayoutGroup::stopAnimation(): unknown layout ID detected. ...`
-(trace `(3, 5, 0x10f, group->[0x10], layoutID)`) and returns 3 on a miss, or
+(trace `(3, 5, 0x10f, layoutID, widgetID)`) and returns 3 on a miss, or
 calls the layout vtable slot **`+0x54`** with `(widgetID, StopType)`.
 
 ### 3.5 `getAnimation` (`0x005ca952`, 40 B)
@@ -209,12 +209,13 @@ Tail wrapper: `accessor -> 0x005c6d88(manager, layoutGroupID, layoutID,
 widgetID, ErrorCode*)`. `0x005c6d88` presets `*ErrorCode = 0x22`, looks the group
 up, logs `0x00f9b447` (level `0x40000000`)
 `ux::wgtlay::LayoutGroupManager::getAnimation(): invalid layout_group_id found. ...`
-with the trace `(2, 6, 0x189, layoutID, widgetID)` and returns 0 on a miss; on a
+with the trace `(2, 6, 0x189, groupID, layoutID)` and returns 0 on a miss; on a
 hit it tail-branches to `0x005c6198(group, layoutID, widgetID, ErrorCode*)`,
 which repeats `*ErrorCode = 0x22`, looks the layout up, logs `0x00f9adfc`
 (level `0x20000000`)
 `ux::wgtlay::LayoutGroup::getAnimation(): unknown layout ID detected. ...`
-(trace `(3, 5, 0x11e, group->[0x10], layoutID)`) and returns 0 on a miss, or
+(trace `(3, 5, 0x11e, layoutID, widgetID)`, and the miss also overwrites `*ErrorCode`
+with 3 at 0x005c61c8) and returns 0 on a miss, or
 calls the layout vtable slot **`+0x58`** with `(widgetID, ErrorCode*)`.
 
 ### 3.6 `getWidgetList_debug` (`0x005cae9c`, 68 B) and `getWidgetList` (`0x005caee0`, 68 B)
@@ -228,7 +229,7 @@ the helper's value; they do not emit a trace themselves.
 
 `0x005c6d38` (80 B) looks the group up, logs `0x00f9b3e2` (level `0x40000000`)
 `ux::wgtlay::LayoutGroupManager::getWidgetList(): invalid layout_group_id found. ...`
-(trace `(2, 6, 0x196, layoutID, list)`) and returns 2 on a miss; otherwise it
+(trace `(2, 6, 0x196, groupID, layoutID)`) and returns 2 on a miss; otherwise it
 tail-branches to `0x005c653c(group, layoutID, list, debug)`, which looks the
 layout up on `group+0x14`, logs `0x00f9b124` (level `0x20000000`)
 `ux::wgtlay::LayoutGroup::getWidgetList(): unknown layout_id detected. ...`

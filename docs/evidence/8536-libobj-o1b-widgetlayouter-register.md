@@ -55,7 +55,7 @@ All addresses are the odd `.dynsym` `st_value`; the Thumb bit is already set.
 | `0x005ca9c4` | node constructor: `[p]=0, [p+4]=0, [p+8]=factory`, i.e. a 12-byte `{next, prev, factory_method}` node |
 | `0x005cad78` | list append: `0x5cac08`/`0x5cac9e` link accessors, `[head+4]` keeps the tail, no second duplicate check |
 | `0x005c7734` | `ldr r0,[r0,#8]` - the 32-bit class-id of a `WidgetClassInfo`/`AnimationClassInfo` |
-| `0x005cb0aa` / `0x005cb456` | bucket lookup: bucket index `id & 0xf`, `map + (id&0xf)*4`, then walk the bucket list comparing `[node+8]` (via `0x5c773c` / `0x5cafaa`) |
+| `0x005cb0aa` / `0x005cb456` | bucket lookup: bucket index `id & 0xf`, `map + (id&0xf)*4`, then walk the bucket list comparing `[node+8]` via `0x5c7734` + `cmp` (`0x005cb0d6` / `0x005cb482`) and `0x5c773c`; `0x5cafaa` is only the animation bucket's non-empty test (`0x005cb3ba` / `0x005cb472`) |
 | `0x005cb266` / `0x005cb616` | insert: re-check the bucket, then `0x005cb246` / `0x005cb5f6` push, `[map+0x40]++`, return 1 (0 when a duplicate appeared meanwhile) |
 | `0x005cab48` / `0x005cab5c` | `ldr r3,[r0]; ldr r3,[r3]; blx r3` - call the record's `vptr[0]` (its destructor) |
 | `0x005c7d10` | diagnostic report: packs `0x29000000 | code | layer<<16`, zeroes four spare argument words and tail-branches `0x006414fc` -> `0x00641464`, which forwards the record plus `(line, arg, arg)` to the handler registered at `.data 0x01381ff8` (fallback `.bss 0x013ef80c`) |
