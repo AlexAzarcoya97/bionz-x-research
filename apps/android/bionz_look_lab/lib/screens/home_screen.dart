@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
+import '../models/card_models.dart';
 import '../models/look_models.dart';
 import '../models/mods_models.dart';
 import '../models/sync_models.dart';
@@ -20,6 +21,7 @@ import '../ui/lab_icons.dart';
 import '../ui/lab_widgets.dart';
 import '../ui/motion.dart';
 import '../ui/photo_widgets.dart';
+import '../ui/sync_mode_widgets.dart';
 import '../ui/tokens.dart';
 import 'device_screen.dart';
 import 'gallery_tab.dart';
@@ -91,6 +93,19 @@ class _HomeScreenState extends State<HomeScreen> {
   List<SyncedFile>? _cameraFiles;
   String? _cameraFilesId;
 
+  /// The card of the camera shown, through its catalog (sync modes): its
+  /// photos newest first, and the gallery's filters for them.
+  List<CardPhoto> _cardPhotos = const [];
+  String? _cardCameraId;
+  CardFilter _cardFilter = const CardFilter();
+  Timer? _cardRefresh;
+  bool _cardLoading = false;
+
+  CardSyncing? get _card => switch (widget.bridge) {
+    final CardSyncing card => card,
+    _ => null,
+  };
+
   final Map<String, Uint8List> _thumbCache = {};
   final Map<String, String> _thumbSig = {};
   final Set<String> _thumbLoading = {};
@@ -119,11 +134,16 @@ class _HomeScreenState extends State<HomeScreen> {
       } else if (_newestKey(snap) != _newestKey(prev)) {
         _refreshCameraFiles();
       }
+      if (snap.cardVersion != prev.cardVersion ||
+          snap.cameraId != prev.cameraId) {
+        _scheduleCardRefresh();
+      }
     });
   }
 
   @override
   void dispose() {
+    _cardRefresh?.cancel();
     _sub?.cancel();
     _mods.removeListener(_noteUsbRead);
     _mods.dispose();
@@ -183,6 +203,208 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted) return;
     setState(() => _history = history);
     _refreshCameraFiles();
+    _refreshCard();
+  }
+
+  /// The card changes often while previews arrive: read it again at most
+  /// about once a second.
+  void _scheduleCardRefresh() {
+    if (_cardRefresh?.isActive ?? false) return;
+    _cardRefresh = Timer(const Duration(milliseconds: 900), _refreshCard);
+  }
+
+  /// Reads the shown camera's card from the phone's ledger (works with the
+  /// camera off: the kept previews stay).
+  Future<void> _refreshCard() async {
+    final card = _card;
+    final id = _currentCameraId;
+    if (card == null || id == null || _cardLoading) return;
+    _cardLoading = true;
+    try {
+      final files = await card.getCardFiles(id);
+      if (!mounted || files == null) return;
+      setState(() {
+        _cardCameraId = id;
+        _cardPhotos = CardPhoto.group(files.where((f) => f.onCard));
+      });
+    } finally {
+      _cardLoading = false;
+    }
+  }
+
+  /// The card's photos to show beside [_shownFiles]: those of the camera
+  /// shown (or of every camera, which shows the current one's card).
+  List<CardPhoto> get _shownCardPhotos {
+    final id = _cameraFilter == '*' ? _currentCameraId : _shownCameraId;
+    return id != null && id == _cardCameraId ? _cardPhotos : const [];
+  }
+
+  /// The phone's copy of a card photo, among the photos listed.
+  SyncedFile? _syncedOf(CardPhoto p) {
+    for (final f in _shownFiles) {
+      if (f.cameraId != _cardCameraId) continue;
+      for (final c in p.files) {
+        if (c.downloaded && c.name == f.cardName && c.folder == f.folder) {
+          return f;
+        }
+      }
+    }
+    return null;
+  }
+
+  /// A card photo's thumbnail: its kept preview, else the phone's copy.
+  Uint8List? _cardThumbFor(CardPhoto p) {
+    final preview = p.previewFile;
+    final card = _card;
+    final id = _cardCameraId;
+    if (preview != null && card != null && id != null) {
+      final slot = 'card:$id:${preview.key}';
+      _loadThumb(
+        slot,
+        'card:${preview.sizeBytes}',
+        load: () => card.loadCardPreview(id, preview),
+      );
+      return _thumbCache[slot];
+    }
+    final synced = _syncedOf(p);
+    if (synced == null) return null;
+    _loadThumb(synced.dcfName, '${synced.crc32Hex}:${synced.sizeBytes}');
+    return _thumbCache[synced.dcfName];
+  }
+
+  bool get _cameraReachable =>
+      _snapshot.serviceRunning && _snapshot.connectionState == 'Connected';
+
+  /// What the editor opens for a card photo: the phone's copy when it is
+  /// there, else the kept preview (the full file then comes for the
+  /// export); null when there is nothing to open yet.
+  SyncedFile? _editableOf(CardPhoto photo) {
+    final synced = _syncedOf(photo);
+    if (synced != null) return synced;
+    final preview = photo.previewFile;
+    final id = _cardCameraId;
+    if (preview == null || id == null) return null;
+    return SyncedFile(
+      cameraId: id,
+      dcfName: preview.key,
+      seqId: 0,
+      sizeBytes: preview.sizeBytes,
+      crc32Hex: 'preview',
+      localPath: '',
+      syncedAtMs: 0,
+      folder: preview.folder,
+      cardName: preview.name,
+    );
+  }
+
+  /// A card photo, tapped: the editor opens at once (on its preview when
+  /// the photo is still on the camera). A JPEG-only photo has only a tiny
+  /// preview on the camera: its JPEG is asked for at once, and the editor
+  /// moves to it when it lands. Without anything to show yet, its sheet.
+  void _openCardPhoto(CardPhoto photo) {
+    final jpegOnly = photo.raw == null && !photo.onPhone;
+    if (jpegOnly) _needFullFiles(photo.filesFor(CardPick.jpeg));
+    final file = _editableOf(photo);
+    if (file == null) {
+      if (!jpegOnly) _cardPhotoActions(photo);
+      return;
+    }
+    _openEditor(file, placeholder: _cardThumbFor(photo));
+  }
+
+  void _needFullFiles(List<CardFile> files) {
+    final card = _card;
+    final id = _cardCameraId;
+    if (card == null || id == null || files.isEmpty) return;
+    card.requestCardFiles(id, [for (final f in files) f.key]);
+  }
+
+  /// A card photo, held: its preview, Edit, and what to download.
+  Future<void> _cardPhotoActions(CardPhoto photo) async {
+    final card = _card;
+    final id = _cardCameraId;
+    if (card == null || id == null) return;
+    final editable = _editableOf(photo);
+    final preview = photo.previewFile;
+    final pick = await showFloatingSheet<CardPick>(
+      context,
+      builder: (ctx) => CardPhotoSheet(
+        photo: photo,
+        preview: preview == null
+            ? Future.value(_cardThumbFor(photo))
+            : card.loadCardPreview(id, preview, maxDim: 1080),
+        cameraReachable: _cameraReachable,
+        bytesPerSec: _snapshot.measuredRate,
+        onDownload: (p) => Navigator.of(ctx).pop(p),
+        onEdit: editable == null
+            ? null
+            : () {
+                Navigator.of(ctx).pop();
+                _openEditor(editable, placeholder: _cardThumbFor(photo));
+              },
+      ),
+    );
+    if (pick == null || !mounted) return;
+    await _askForFiles(photo.filesFor(pick), urgent: true);
+  }
+
+  /// "Download all files": size and time first, then the files asked for
+  /// (Pause holds them, Cancel drops what is left).
+  Future<void> _downloadCardPhotos(List<CardPhoto> photos) async {
+    final pick = await showFloatingSheet<CardPick>(
+      context,
+      builder: (ctx) => BatchDownloadSheet(
+        photos: photos,
+        bytesPerSec: _snapshot.measuredRate,
+      ),
+    );
+    if (pick == null || !mounted) return;
+    await _askForFiles([
+      for (final p in photos) ...p.filesFor(pick),
+    ], urgent: false);
+  }
+
+  /// [urgent]: one photo (first, never paused); else "Download all files".
+  Future<void> _askForFiles(
+    List<CardFile> files, {
+    required bool urgent,
+  }) async {
+    final card = _card;
+    final id = _cardCameraId;
+    if (card == null || id == null || files.isEmpty) return;
+    final reachable = _cameraReachable;
+    final n = await card.requestCardFiles(id, [
+      for (final f in files) f.key,
+    ], urgent: urgent);
+    if (!mounted) return;
+    final l = context.l10n;
+    _showMessage(reachable ? l.cardQueued(n) : l.cardQueuedCameraOff);
+    _refreshCard();
+  }
+
+  /// Pause / Resume and Cancel of "Download all files" (null without a card).
+  DownloadControls? get _downloads {
+    final card = _card;
+    if (card == null) return null;
+    return DownloadControls(
+      onPauseResume: () => card.setSyncPaused(!_snapshot.syncPaused),
+      onCancel: () async {
+        final id = _cardCameraId;
+        if (id == null) return;
+        await card.cancelCardRequests(id);
+        if (!mounted) return;
+        _showMessage(context.l10n.dlCancelled);
+        _refreshCard();
+      },
+    );
+  }
+
+  /// The editor, on a camera photo's preview, wants its full file for the
+  /// export: asked for on its own (first, never paused).
+  void _needFullFile(SyncedFile file) {
+    final card = _card;
+    if (card == null || file.cameraId.isEmpty) return;
+    card.requestCardFiles(file.cameraId, [file.cardKey]);
   }
 
   /// Changes when a photo arrives or the newest one is replaced (instant
@@ -317,7 +539,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   /// [slot]: where the thumbnail is kept; [request]: what the phone is asked
   /// for (the slot itself when null).
-  void _loadThumb(String slot, String sig, {String? request}) {
+  void _loadThumb(
+    String slot,
+    String sig, {
+    String? request,
+    Future<Uint8List?> Function()? load,
+  }) {
     final stale = _thumbSig[slot] != sig;
     if (stale) _thumbSig[slot] = sig;
     final loadKey = '$slot|$sig';
@@ -326,7 +553,9 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
     _thumbLoading.add(loadKey);
-    widget.bridge.loadPhotoThumbnail(request ?? slot).then((bytes) {
+    final loading =
+        load?.call() ?? widget.bridge.loadPhotoThumbnail(request ?? slot);
+    loading.then((bytes) {
       _thumbLoading.remove(loadKey);
       if (!mounted || bytes == null) return;
       // Ignore a late answer for a version that has since been replaced.
@@ -427,7 +656,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Future<void> _openEditor(SyncedFile file) async {
+  Future<void> _openEditor(SyncedFile file, {Uint8List? placeholder}) async {
     final activePreset = _catalog.findPreset(_catalog.autoApplyPresetId);
     final exported = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
@@ -440,8 +669,12 @@ class _HomeScreenState extends State<HomeScreen> {
           // A preview opened from a camera tile keeps its thumbnail in the
           // camera's slot (CameraQueueItem.thumbKey).
           placeholder:
-              _thumbFor(file.dcfName) ?? _thumbFor('camera:${file.dcfName}'),
+              placeholder ??
+              _thumbFor(file.dcfName) ??
+              _thumbFor('camera:${file.dcfName}'),
           heroTag: photoHeroTag(file.dcfName),
+          // A camera photo's preview: its full file comes for the export.
+          onNeedFullFile: _card == null ? null : _needFullFile,
         ),
       ),
     );
@@ -670,6 +903,15 @@ class _HomeScreenState extends State<HomeScreen> {
           onPhotoActions: _showPhotoActions,
           onStartService: _startSync,
           onSyncNow: _syncNow,
+          cardCameraId: _cardCameraId,
+          cardPhotos: _shownCardPhotos,
+          cardFilter: _cardFilter,
+          onCardFilter: (f) => setState(() => _cardFilter = f),
+          cardThumbFor: _cardThumbFor,
+          onCardPhotoTap: _openCardPhoto,
+          onCardPhotoLongPress: _cardPhotoActions,
+          onDownloadCardPhotos: _downloadCardPhotos,
+          downloads: _downloads,
         );
       case 3:
         return ModsTab(controller: _mods);
@@ -708,6 +950,7 @@ class _HomeScreenState extends State<HomeScreen> {
           onConnectCamera: () => setState(() => _tab = 4),
           onStartService: _startSync,
           onSyncNow: _syncNow,
+          downloads: _downloads,
         );
     }
   }

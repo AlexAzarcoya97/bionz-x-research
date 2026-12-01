@@ -58,10 +58,15 @@ class SnapseedEditorScreen extends StatefulWidget {
     this.onCatalogChanged,
     this.placeholder,
     this.heroTag,
+    this.onNeedFullFile,
   });
 
   final SyncBridge bridge;
   final SyncedFile file;
+
+  /// Opened on a camera photo's preview: asks for its full file, which the
+  /// export needs; the editor keeps working on the preview meanwhile.
+  final ValueChanged<SyncedFile>? onNeedFullFile;
   final LookCatalog initialCatalog;
   final LookPreset? initialPreset;
   final ValueChanged<LookCatalog>? onCatalogChanged;
@@ -99,6 +104,12 @@ class _SnapseedEditorScreenState extends State<SnapseedEditorScreen> {
 
   bool _loading = true;
   bool _exporting = false;
+
+  /// Export asked on a preview: it runs once the full file has arrived.
+  bool _exportWhenFull = false;
+
+  /// The full-file downloads are paused: the export's file waits too.
+  bool _downloadsPaused = false;
   bool _comparingOriginal = false;
   bool _splitCompare = false;
   double _splitPos = 0.5;
@@ -135,6 +146,7 @@ class _SnapseedEditorScreenState extends State<SnapseedEditorScreen> {
     _pushHistory(_preset);
 
     _eventSub = widget.bridge.events.listen((snap) {
+      _downloadsPaused = snap.syncPaused;
       for (final f in snap.recentFiles) {
         // The same camera file: a preview opened from a camera tile is
         // named by folder and card name, its full file by its shown name.
@@ -145,6 +157,10 @@ class _SnapseedEditorScreenState extends State<SnapseedEditorScreen> {
             setState(() => _liveFile = f);
             if (upgraded) {
               _loadInitialFrames();
+              if (_exportWhenFull) {
+                _exportWhenFull = false;
+                _exportPhoto();
+              }
             }
           }
           break;
@@ -409,12 +425,26 @@ class _SnapseedEditorScreenState extends State<SnapseedEditorScreen> {
   Future<void> _exportPhoto() async {
     if (_exporting) return;
     // Opened on the camera's preview: the full photo is not on the phone yet,
-    // and a low-resolution export must not pass for the final one.
+    // and a low-resolution export must not pass for the final one. It is
+    // asked for now, and the export runs when it arrives.
     if (_liveFile.isPreview) {
+      final need = widget.onNeedFullFile;
+      if (need != null && !_exportWhenFull) {
+        need(_liveFile);
+        _exportWhenFull = true;
+      }
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(
-          SnackBar(content: Text(context.l10n.exportNeedsFullPhoto)),
+          SnackBar(
+            content: Text(
+              need == null
+                  ? context.l10n.exportNeedsFullPhoto
+                  : _downloadsPaused
+                  ? context.l10n.editorPausedFull
+                  : context.l10n.editorFetchingFull,
+            ),
+          ),
         );
       return;
     }
@@ -979,8 +1009,12 @@ class _SnapseedEditorScreenState extends State<SnapseedEditorScreen> {
 
   Widget _buildInfoRow() {
     final bool trueRaw = _rawSession?.isTrueRaw ?? false;
+    // A preview from the camera's queue says its RAW is on its way; one of
+    // the card (seq 0) does not: its full file comes only when asked for.
     final badgeText = _liveFile.isPreview
-        ? context.l10n.badgePreviewRaw
+        ? (_liveFile.seqId == 0
+              ? context.l10n.badgePreview
+              : context.l10n.badgePreviewRaw)
         : (_liveFile.isRaw ? (trueRaw ? '14-BIT RAW' : 'RAW') : 'JPG');
 
     return Padding(
@@ -998,7 +1032,9 @@ class _SnapseedEditorScreenState extends State<SnapseedEditorScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  _liveFile.dcfName,
+                  // A camera photo's preview is named by its card name,
+                  // not by its folder key.
+                  _liveFile.isPreview ? _liveFile.cardName : _liveFile.dcfName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: LabType.code.copyWith(

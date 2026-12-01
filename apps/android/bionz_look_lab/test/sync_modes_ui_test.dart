@@ -1,0 +1,266 @@
+// The camera's card in the app: its previews in the gallery, a tap that
+// opens the editor, a hold for the download sheet, "Download all files"
+// with Pause, Resume and Cancel, and the plain lines for a camera off,
+// an older WiFiSync, a failed step or file.
+import 'package:bionz_look_lab/main.dart';
+import 'package:bionz_look_lab/screens/snapseed_editor_screen.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support/modes_fakes.dart';
+
+Future<void> _pump(WidgetTester tester, ModesSyncBridge bridge) async {
+  // The searching dot (camera out of reach) breathes forever: hold it still.
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  tester.view.physicalSize = const Size(393, 852) * 2;
+  tester.view.devicePixelRatio = 2;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    BionzLookLabApp(bridge: bridge, initialLanguage: 'en'),
+  );
+  await tester.pumpAndSettle();
+}
+
+Future<void> _gallery(WidgetTester tester) async {
+  await tester.tap(find.byTooltip('Gallery'));
+  await tester.pumpAndSettle();
+}
+
+Finder _photo(int n) => find.byKey(ValueKey('card:100MSDCF/DSC0$n'));
+
+void _expectAsked(
+  ModesSyncBridge bridge,
+  List<String> keys, {
+  required bool urgent,
+}) {
+  expect(bridge.asked, hasLength(1));
+  expect(bridge.asked.single.$1, keys);
+  expect(bridge.asked.single.$2, urgent);
+}
+
+Future<void> _show(WidgetTester tester, Finder f) async {
+  await tester.ensureVisible(f);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('the card shows as previews, each marked, the editing hint '
+      'and one download action', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final bridge = ModesSyncBridge();
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    expect(find.text('ON YOUR CAMERA · 9'), findsOneWidget);
+    expect(
+      find.text('Tap a photo to edit it. Hold it to download it.'),
+      findsOneWidget,
+    );
+    expect(find.text('Download all files'), findsOneWidget);
+    expect(
+      find.text('Getting previews from the camera: 3 left'),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel('DSC01850, on the camera'), findsOneWidget);
+    // The phone's photos stay in their own grid, downloaded ones too.
+    await tester.scrollUntilVisible(
+      find.text('ON THE PHONE · 3'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('ON THE PHONE · 3'), findsOneWidget);
+    expect(bridge.asked, isEmpty, reason: 'nothing downloads by itself');
+    semantics.dispose();
+  });
+
+  testWidgets('a tap opens the editor on the preview, nothing downloads', (
+    tester,
+  ) async {
+    final bridge = ModesSyncBridge();
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await tester.tap(_photo(1850));
+    await tester.pumpAndSettle();
+    expect(find.byType(SnapseedEditorScreen), findsOneWidget);
+    expect(bridge.asked, isEmpty);
+
+    // Export from the preview: its full file is asked for, on its own.
+    await tester.tap(find.text('Export'));
+    await tester.pumpAndSettle();
+    _expectAsked(bridge, ['100MSDCF/DSC01850.ARW'], urgent: true);
+    expect(
+      find.text(
+        'Getting the full photo from the camera. '
+        'The export starts as soon as it arrives.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a JPEG-only photo: its JPEG is asked for as the editor opens', (
+    tester,
+  ) async {
+    final bridge = ModesSyncBridge();
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    expect(find.text('SMALL PREVIEW'), findsOneWidget);
+    await tester.tap(_photo(1848));
+    await tester.pumpAndSettle();
+    _expectAsked(bridge, ['100MSDCF/DSC01848.JPG'], urgent: true);
+    expect(find.byType(SnapseedEditorScreen), findsOneWidget);
+  });
+
+  testWidgets('a hold: Edit, then the JPEG, the RAW or both with sizes', (
+    tester,
+  ) async {
+    final bridge = ModesSyncBridge();
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await tester.longPress(_photo(1850));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit'), findsOneWidget);
+    expect(find.text('Download the JPEG'), findsOneWidget);
+    expect(find.text('Download the RAW'), findsOneWidget);
+    // 33 MB at 2.7 MB/s: about 13 s.
+    expect(find.text('33 MB · less than a minute'), findsOneWidget);
+    await tester.tap(find.text('Download both'));
+    await tester.pumpAndSettle();
+    _expectAsked(bridge, [
+      '100MSDCF/DSC01850.ARW',
+      '100MSDCF/DSC01850.JPG',
+    ], urgent: true);
+    expect(find.text('Downloading 2 files.'), findsOneWidget);
+  });
+
+  testWidgets('camera off: the line to turn it on, the request is kept', (
+    tester,
+  ) async {
+    final bridge = ModesSyncBridge(snapshot: modesSnapshot(connected: false));
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await _show(tester, _photo(1845));
+    await tester.longPress(_photo(1845));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Turn your camera back on to see it full size or download it.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Download the photo'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('It will download when your camera is back on.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('"Download all files": size, time and RAW or JPEG first', (
+    tester,
+  ) async {
+    final bridge = ModesSyncBridge();
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    await tester.tap(find.byKey(const ValueKey('cardDownloadAll')));
+    await tester.pumpAndSettle();
+    expect(bridge.asked, isEmpty, reason: 'never without the second tap');
+    // Every photo not on the phone, the one already asked for left out.
+    expect(find.text('Download 5 photos?'), findsOneWidget);
+    // 108 MB at 2.7 MB/s.
+    expect(find.text('108 MB in all, less than a minute.'), findsOneWidget);
+    await tester.tap(find.text('RAW').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Download'));
+    await tester.pumpAndSettle();
+    final (keys, urgent) = bridge.asked.single;
+    expect(urgent, isFalse);
+    expect(keys, [
+      '100MSDCF/DSC01850.ARW',
+      '100MSDCF/DSC01848.JPG',
+      '100MSDCF/DSC01847.ARW',
+      '100MSDCF/DSC01846.JPG',
+      '100MSDCF/DSC01845.ARW',
+    ]);
+  });
+
+  testWidgets('downloads: Pause, Resume and Cancel', (tester) async {
+    final bridge = ModesSyncBridge(snapshot: modesSnapshot(downloading: true));
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    expect(find.text('Downloading files: 3 of 9'), findsOneWidget);
+    expect(find.byKey(const ValueKey('cardDownloadAll')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('downloadsPause')));
+    await tester.pumpAndSettle();
+    expect(bridge.pauses, [true]);
+
+    bridge.emit(modesSnapshot(downloading: true, paused: true));
+    await tester.pumpAndSettle();
+    expect(find.text('Paused: 3 of 9 files'), findsOneWidget);
+    expect(
+      find.text('Full files wait. Previews still arrive.'),
+      findsOneWidget,
+    );
+    expect(find.text('Resume'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('downloadsPause')));
+    await tester.pumpAndSettle();
+    expect(bridge.pauses, [true, false]);
+
+    await tester.tap(find.byKey(const ValueKey('downloadsCancel')));
+    await tester.pumpAndSettle();
+    expect(bridge.cancels, 1);
+    expect(
+      find.text('Stopped. The files already downloaded stay on your phone.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a step that failed with the camera connected: the error, '
+      'not "waiting for the camera"', (tester) async {
+    final bridge = ModesSyncBridge(
+      snapshot: modesSnapshot(
+        lastError: '/cfile/102MSDCF/_DSC0620.ARW HTTP 404',
+        failed: ['_DSC0620.ARW'],
+      ),
+    );
+    await _pump(tester, bridge);
+    await _gallery(tester);
+    expect(find.text('Waiting for the camera'), findsNothing);
+    expect(find.text('Syncing from the camera'), findsOneWidget);
+    expect(
+      find.text(
+        'Something failed: /cfile/102MSDCF/_DSC0620.ARW HTTP 404. '
+        'The app tries again.',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.text(
+        'Could not download: _DSC0620.ARW. Hold the photo to try again.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('an older WiFiSync is said in one line', (tester) async {
+    await _pump(
+      tester,
+      ModesSyncBridge(snapshot: modesSnapshot(catalog: false), card: const []),
+    );
+    await _gallery(tester);
+    expect(
+      find.text(
+        'Your camera has an older WiFiSync: photos come in full, as before.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('no sync setting to understand, no setup question', (
+    tester,
+  ) async {
+    await _pump(tester, ModesSyncBridge());
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('What the phone gets'), findsNothing);
+    expect(find.text('Space for previews'), findsNothing);
+  });
+}

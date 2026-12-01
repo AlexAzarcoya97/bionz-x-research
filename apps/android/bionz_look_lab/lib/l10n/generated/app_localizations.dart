@@ -1571,7 +1571,7 @@ abstract class AppLocalizations {
   /// No description provided for @livePaused.
   ///
   /// In en, this message translates to:
-  /// **'Paused: waiting for the camera Wi-Fi'**
+  /// **'Waiting for the camera'**
   String get livePaused;
 
   /// No description provided for @liveCount.
@@ -4378,6 +4378,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Diagnostic only.'**
   String get modKnowUsbStreamingTest;
+
+  /// No description provided for @cardOnCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'On your camera · {count}'**
+  String cardOnCamera(int count);
+
+  /// No description provided for @cardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a photo to edit it. Hold it to download it.'**
+  String get cardHint;
+
+  /// No description provided for @badgeOnCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'ON CAMERA'**
+  String get badgeOnCamera;
+
+  /// No description provided for @badgeOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'ON PHONE'**
+  String get badgeOnPhone;
+
+  /// No description provided for @cardTileOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, on the phone'**
+  String cardTileOnPhone(String name);
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterNotOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on phone yet'**
+  String get filterNotOnPhone;
+
+  /// No description provided for @filterRaw.
+  ///
+  /// In en, this message translates to:
+  /// **'RAW'**
+  String get filterRaw;
+
+  /// No description provided for @filterJpeg.
+  ///
+  /// In en, this message translates to:
+  /// **'JPEG'**
+  String get filterJpeg;
+
+  /// No description provided for @filterProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected'**
+  String get filterProtected;
+
+  /// No description provided for @filterAllDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get filterAllDays;
+
+  /// No description provided for @cardNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo here.'**
+  String get cardNoMatch;
+
+  /// No description provided for @downloadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all files'**
+  String get downloadAll;
+
+  /// No description provided for @cardEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get cardEdit;
+
+  /// No description provided for @cardDownloadJpeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the JPEG'**
+  String get cardDownloadJpeg;
+
+  /// No description provided for @cardDownloadRaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the RAW'**
+  String get cardDownloadRaw;
+
+  /// No description provided for @cardDownloadBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Download both'**
+  String get cardDownloadBoth;
+
+  /// No description provided for @cardDownloadPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the photo'**
+  String get cardDownloadPhoto;
+
+  /// No description provided for @cardSizeEta.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · {eta}'**
+  String cardSizeEta(String size, String eta);
+
+  /// No description provided for @cardOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is on your phone.'**
+  String get cardOnPhone;
+
+  /// No description provided for @cardAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Download asked. It comes as soon as it can.'**
+  String get cardAsked;
+
+  /// No description provided for @cardCameraOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your camera back on to see it full size or download it.'**
+  String get cardCameraOff;
+
+  /// No description provided for @cardQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Downloading 1 file.} other{Downloading {count} files.}}'**
+  String cardQueued(int count);
+
+  /// No description provided for @cardQueuedCameraOff.
+  ///
+  /// In en, this message translates to:
+  /// **'It will download when your camera is back on.'**
+  String get cardQueuedCameraOff;
+
+  /// No description provided for @badgeSmallPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'SMALL PREVIEW'**
+  String get badgeSmallPreview;
+
+  /// No description provided for @cardSmallPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera only has a small preview of this JPEG. Download it to see it full size.'**
+  String get cardSmallPreview;
+
+  /// No description provided for @batchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Download 1 photo?} other{Download {count} photos?}}'**
+  String batchTitle(int count);
+
+  /// No description provided for @batchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} in all, {eta}.'**
+  String batchBody(String size, String eta);
+
+  /// No description provided for @batchBodyNoSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} in all.'**
+  String batchBodyNoSpeed(String size);
+
+  /// No description provided for @batchNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Each preview is replaced by the real file. You can pause or cancel at any time.'**
+  String get batchNote;
+
+  /// No description provided for @batchPairs.
+  ///
+  /// In en, this message translates to:
+  /// **'For photos shot in RAW+JPEG'**
+  String get batchPairs;
+
+  /// No description provided for @pickBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get pickBoth;
+
+  /// No description provided for @batchAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get batchAction;
+
+  /// No description provided for @dlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading files: {done} of {total}'**
+  String dlTitle(int done, int total);
+
+  /// No description provided for @dlPausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: {done} of {total} files'**
+  String dlPausedTitle(int done, int total);
+
+  /// No description provided for @dlPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get dlPause;
+
+  /// No description provided for @dlResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get dlResume;
+
+  /// No description provided for @dlCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dlCancel;
+
+  /// No description provided for @dlCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. The files already downloaded stay on your phone.'**
+  String get dlCancelled;
+
+  /// No description provided for @previewsComing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Getting previews from the camera: 1 left} other{Getting previews from the camera: {count} left}}'**
+  String previewsComing(int count);
+
+  /// No description provided for @cardOldWifiSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Your camera has an older WiFiSync: photos come in full, as before.'**
+  String get cardOldWifiSync;
+
+  /// No description provided for @editorFetchingFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the full photo from the camera. The export starts as soon as it arrives.'**
+  String get editorFetchingFull;
+
+  /// No description provided for @dlPausedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Full files wait. Previews still arrive.'**
+  String get dlPausedNote;
+
+  /// No description provided for @syncStepFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something failed: {error}. The app tries again.'**
+  String syncStepFailed(String error);
+
+  /// No description provided for @cardFailedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not download: {names}. Hold the photo to try again.'**
+  String cardFailedLine(String names);
+
+  /// No description provided for @editorPausedFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads are paused. Resume them to get the full photo for the export.'**
+  String get editorPausedFull;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import 'camera_status.dart';
 import 'lab_icons.dart';
 import 'lab_widgets.dart';
 import 'motion.dart';
+import 'sync_mode_widgets.dart';
 import 'tokens.dart';
 
 /// What the sync is doing right now, shown above the photos (Home, Gallery).
@@ -17,10 +18,14 @@ class SyncActivity extends StatelessWidget {
     super.key,
     required this.snapshot,
     required this.onStartService,
+    this.downloads,
   });
 
   final SyncSnapshot snapshot;
   final VoidCallback onStartService;
+
+  /// Pause / Resume and Cancel of "Download all files"; null: no buttons.
+  final DownloadControls? downloads;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +34,8 @@ class SyncActivity extends StatelessWidget {
     final connected = s.connectionState == 'Connected';
     final receiving = s.activeFile.isNotEmpty;
     final live = s.serviceRunning && s.live.active;
+    // The card through its catalog: its previews, and full files asked for.
+    final card = s.serviceRunning && s.catalog == true && s.cardSync.active;
     final Widget body;
     if (!s.serviceRunning) {
       // Stopped by itself (Android's limit, no camera): says why.
@@ -38,16 +45,19 @@ class SyncActivity extends StatelessWidget {
         text: paused ?? l.syncOff,
         trailing: TextLink(l.start, onTap: onStartService),
       );
-    } else if (live) {
-      body = _LiveProgress(snapshot: s);
-    } else if (receiving) {
-      body = _Receiving(snapshot: s);
     } else if (s.trouble case final trouble?) {
-      // Reached, but photos are blocked: say what and what to do.
+      // Photos are blocked (a full phone, a refused save): say what and
+      // what to do, before any progress.
       body = _Line(
         dot: LabColors.danger,
         text: '${l.troubleTitle(trouble)}. ${l.troubleHint(trouble)}',
       );
+    } else if (live) {
+      body = _LiveProgress(snapshot: s);
+    } else if (card) {
+      body = _CardProgress(snapshot: s, downloads: downloads);
+    } else if (receiving) {
+      body = _Receiving(snapshot: s);
     } else if (s.queueLen > 0) {
       body = _Line(
         dot: LabColors.warning,
@@ -81,12 +91,33 @@ class SyncActivity extends StatelessWidget {
                 key: ValueKey(
                   live
                       ? 'live'
+                      : card
+                      ? 'card'
                       : '${s.serviceRunning}-$receiving-${s.trouble}-'
-                          '${s.queueLen > 0}-$connected',
+                            '${s.queueLen > 0}-$connected',
                 ),
                 child: body,
               ),
             ),
+            // The camera answered but a step failed: the real error, and
+            // that the app tries again (not "waiting for the Wi-Fi").
+            if (s.serviceRunning && connected && s.lastError.isNotEmpty) ...[
+              const SizedBox(height: Space.xs),
+              Text(
+                l.syncStepFailed(s.lastError),
+                key: const ValueKey('syncStepFailed'),
+                style: LabType.caption.copyWith(color: LabColors.warning),
+              ),
+            ],
+            // Card files set aside for good: named.
+            if (s.cardFailed.isNotEmpty) ...[
+              const SizedBox(height: Space.xs),
+              Text(
+                l.cardFailedLine(s.cardFailed.join(', ')),
+                key: const ValueKey('cardFailed'),
+                style: LabType.caption.copyWith(color: LabColors.warning),
+              ),
+            ],
             // WiFiSync runs without its sleep protection on this build.
             if (s.serviceRunning && connected && s.suspendUnprotected) ...[
               const SizedBox(height: Space.xs),
@@ -222,6 +253,52 @@ class _LiveProgress extends StatelessWidget {
               ),
             ],
           ),
+        ],
+      ],
+    );
+  }
+}
+
+/// The card through its catalog: the previews still to come, then "Download
+/// all files" (how many, what is left, Pause / Resume and Cancel); the file
+/// arriving now underneath.
+class _CardProgress extends StatelessWidget {
+  const _CardProgress({required this.snapshot, this.downloads});
+
+  final SyncSnapshot snapshot;
+  final DownloadControls? downloads;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = snapshot;
+    final c = s.cardSync;
+    final l = context.l10n;
+    final connected = s.connectionState == 'Connected';
+    final code = LabType.code.copyWith(fontSize: 11, color: LabColors.muted);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Line(
+          dot: connected ? LabColors.live : LabColors.warning,
+          halo: connected,
+          text: connected ? l.liveSyncing : l.livePaused,
+        ),
+        if (c.previewsLeft > 0) ...[
+          const SizedBox(height: 6),
+          Text(l.previewsComing(c.previewsLeft), style: code),
+        ],
+        if (c.downloading) ...[
+          const SizedBox(height: Space.sm),
+          DownloadsPanel(
+            progress: c,
+            paused: s.syncPaused,
+            bytesPerSec: s.measuredRate,
+            controls: downloads,
+          ),
+        ],
+        if (s.activeFile.isNotEmpty) ...[
+          const SizedBox(height: Space.sm),
+          _Receiving(snapshot: s, compact: true),
         ],
       ],
     );
