@@ -895,6 +895,7 @@ records = [
   "E6028",
   "E6029",
   "E0804",
+  "E0814",
   "E0802",
   "E4020",
   "E4021",
@@ -6239,6 +6240,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Non-overlapping 4-State OSAL UIPC LinkedHarnessV4 execution (separating k_uipc_init vpool registry 0x00300000 from k_osal_init 0x00380000 with multi-word _find_first_zero_bit_le and dynamic osal_reg_msg_queue_cb / osal_reg_sync_msg_queue_cb / osal_sig_sem / osal_rcv_msg_tmo registration across States 0, 1, 2A, 2B) plus unfiltered __aeabi_memcpy source-read tracking and paired-u16 templates upgrades 116 cold-verified PR-#853-disjoint DECOMPILED Shard 9R functions in Slot 4's VA band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-4.jsonl (decompiled: 17,683 -> 17,567, spec_ready: 34,887 -> 35,003, stub_hits == [])."
 evidence = ["E6015", "E6014", "E6013", "E7034"]
+
+[[claim]]
+id = "C938"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "4K XAVC S REC on sony-a6400 stopped at start because the CamCore start (blx r3 0x63CBA9D6 -> 0x63CBC83A -> 0x63CBB498) polls IIF1 (0xF3121000) SGC3 run bit +0x410 and QEMU modelled IIF0 only, so av-cam's per-frame one-shot start stayed set: CamCore Start Error 0x8208, S-Ele Refresh NG, assert 0x638F8B20. The opt-in cxd90045-campig.iif1-model=on clears IIF1 one-shot starts after one raster; stock 4K 24p/30p and BitrateBoost 4K tier 150 (145.5 Mbit/s) then record and close clips (n = 1 each, matched off controls fail). ENC_START for 4K 30p 100M matches a real ILCE-6400 4K clip (M 3, N 15, IDR every 30, 8 slices, L5.1, HRD 99,999,744 / CPB 104,000,000). 120p passes the CamCore check but still sends no ENC_START."
+evidence = ["E0814"]
 
 [[claim]]
 id = "C932"

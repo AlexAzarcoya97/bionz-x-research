@@ -2558,6 +2558,7 @@
         "C78",
         "C216",
         "C974",
+        "C938",
         "C932",
         "C931",
         "C2761"
@@ -15420,6 +15421,15 @@
         "kind": "hazard",
         "id": "H02",
         "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md"
+      }
+    ],
+    "E0814": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C938",
+        "file": "0814-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -33317,6 +33327,9 @@
     "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md": [
       "mods",
       "platform-multidevice"
+    ],
+    "0814-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md": [
+      "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
