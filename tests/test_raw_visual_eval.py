@@ -55,13 +55,51 @@ class TestRawVisualEval(unittest.TestCase):
                     ref, ours, de_map, title="scene2 | velvia", stats=stats, out_path=tmp_root / "s2.png"
                 )
                 ov = rve.build_overview_grid([sheet1, sheet2], tmp_root / "ov.png", cols=1)
-                im = Image.open(ov)
-                self.assertEqual(im.mode, "RGB")
-                self.assertGreater(im.width, 48 * 3)
-                self.assertGreater(im.height, 32 * 2)
+                with Image.open(ov) as im:
+                    self.assertEqual(im.mode, "RGB")
+                    self.assertGreater(im.width, 48 * 3)
+                    self.assertGreater(im.height, 32 * 2)
 
                 rc_bad = rve.main(["--arw", "dummy.arw", "--out-dir", "/tmp/outside-write-root"])
                 self.assertEqual(rc_bad, 2)
+
+    def test_decode_arw_linear_cache_keys_ev_and_distinct_dirs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            a_dir = tmp_root / "a"
+            b_dir = tmp_root / "b"
+            cache_dir = tmp_root / "cache"
+            a_dir.mkdir()
+            b_dir.mkdir()
+            arw_a = a_dir / "DSC00001.ARW"
+            arw_b = b_dir / "DSC00001.ARW"
+            arw_a.write_bytes(b"raw-a")
+            arw_b.write_bytes(b"raw-b")
+
+            calls: list[list[str]] = []
+
+            def fake_run(cmd, **_kwargs):
+                calls.append(list(cmd))
+                out_path = Path(cmd[cmd.index("-o") + 1])
+                np.save(out_path, np.full((2, 2, 3), float(cmd[cmd.index("--ev") + 1]), dtype=np.float32))
+
+            with unittest.mock.patch.object(vol, "WRITE_ROOT", tmp_root), unittest.mock.patch.object(
+                rve.subprocess, "run", side_effect=fake_run
+            ):
+                out_a0 = rve.decode_arw_linear(arw_a, cache_dir, max_side=64, ev=0.0, cli=Path("bionz-cli"))
+                out_a1 = rve.decode_arw_linear(arw_a, cache_dir, max_side=64, ev=1.0, cli=Path("bionz-cli"))
+                out_b0 = rve.decode_arw_linear(arw_b, cache_dir, max_side=64, ev=0.0, cli=Path("bionz-cli"))
+                self.assertEqual(len(calls), 3)
+                self.assertAlmostEqual(float(out_a0[0, 0, 0]), 0.0)
+                self.assertAlmostEqual(float(out_a1[0, 0, 0]), 1.0)
+                self.assertAlmostEqual(float(out_b0[0, 0, 0]), 0.0)
+
+    def test_compute_pixel_de_map_extreme_white_has_none_midtones(self) -> None:
+        white = np.ones((8, 8, 3), dtype=np.float64)
+        _, stats = rve.compute_pixel_de_map(white, white)
+        self.assertIsNone(stats["midtones_mean"])
+        self.assertIsNone(stats["shadows_mean"])
+        self.assertAlmostEqual(stats["highlights_mean"], 0.0, places=9)
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -337,6 +337,21 @@ class TestPairedStockSolver(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 main(["--fuji-kelvin-map", "x-e5", str(folder / "f.cube")])
 
+    def test_fit_cube_to_isp_skips_rust_preset_when_source_is_set(self):
+        from unittest import mock
+
+        cube = _cube_from_function(lambda u: u, n=9)
+        stock = {
+            "ec_stock": [((38 + i * 9) << 6) for i in range(96)],
+            "fc_stock": [min(1023, 9 + i * 11) for i in range(96)],
+            "a0_stock": [1241, -205, -12, 62, 1116, -154, 30, -251, 1245],
+            "a1_stock": [0] * 9,
+            "b2_stock": [0] * 9,
+        }
+        with mock.patch.object(lb, "_rust_preset", side_effect=AssertionError("should not be called")):
+            fitted = lb.fit_cube_to_isp(cube, stock, source="S-Log3 / S-Gamut3.Cine")
+        self.assertEqual(fitted.report["source"], "python")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -553,35 +553,40 @@ fn main() -> anyhow::Result<()> {
                 loaded_looks.push(load_bzlook(path)?);
             }
             let mut skipped = Vec::new();
-            let mut per_target = Vec::with_capacity(target_list.len());
+            let mut per_target: Vec<(String, Vec<(String, bionz_preset::CompiledTables)>)> = Vec::with_capacity(target_list.len());
             for tgt in &target_list {
+                let is_primary = tgt == &target_list[0];
                 let mut looks = Vec::new();
                 for look in &loaded_looks {
-                    if tgt == &target_list[0] {
-                        if !look.spatial.is_empty() {
+                    if !look.spatial.is_empty() {
+                        if is_primary {
                             skipped.push(format!("{} (spatial tables)", look.meta.name));
-                            continue;
                         }
-                    } else if !look.spatial.is_empty() {
                         continue;
                     }
                     let table = match resolve_live_table_for_target(look, tgt) {
                         Ok(t) => t,
                         Err(reason) => {
-                            if tgt == &target_list[0] {
-                                skipped.push(format!("{} ({reason})", look.meta.name));
-                            }
+                            let msg = if is_primary {
+                                format!("{} ({reason})", look.meta.name)
+                            } else {
+                                format!("{tgt}: {} ({reason})", look.meta.name)
+                            };
+                            skipped.push(msg);
                             continue;
                         }
                     };
                     if let Some(reason) = bionz_preset::smod_v2::live_picker_skip_reason(&look.meta.name, &table) {
-                        if tgt == &target_list[0] {
-                            skipped.push(format!("{} ({reason})", look.meta.name));
-                        }
+                        let msg = if is_primary {
+                            format!("{} ({reason})", look.meta.name)
+                        } else {
+                            format!("{tgt}: {} ({reason})", look.meta.name)
+                        };
+                        skipped.push(msg);
                         continue;
                     }
                     if looks.len() >= bionz_preset::smod_v2::LIVE_MAX_LOOKS {
-                        if tgt == &target_list[0] {
+                        if is_primary {
                             skipped.push(format!("{} (the picker carries at most {} looks)", look.meta.name, bionz_preset::smod_v2::LIVE_MAX_LOOKS));
                         }
                         continue;
@@ -589,6 +594,15 @@ fn main() -> anyhow::Result<()> {
                     looks.push((look.meta.name.clone(), table));
                 }
                 anyhow::ensure!(!looks.is_empty(), "no look in {} can go into the {tgt} Live Picker: {}", presets.display(), skipped.join(", "));
+                if !is_primary && looks.len() != per_target[0].1.len() {
+                    anyhow::bail!(
+                        "target {tgt} matched {} look(s) vs {} on {}; skipped: {}",
+                        looks.len(),
+                        per_target[0].1.len(),
+                        target_list[0],
+                        skipped.join(", ")
+                    );
+                }
                 per_target.push((tgt.clone(), looks));
             }
             let blob = if targets.is_some() {
@@ -1133,6 +1147,7 @@ fn main() -> anyhow::Result<()> {
             }
             let mut params = IntegerParams::default();
             params.legal_range = legal_range;
+            validate_still_eval_gamma_args(&gamma_path, fc_json.is_some())?;
             let use_srgb = gamma_path == "srgb";
             match gamma_path.as_str() {
                 "fc" | "srgb" => { params.bypass[6] = true; params.bypass[7] = false; }
@@ -1757,6 +1772,23 @@ mod tests {
             assert_eq!(fc_off, 0x03E7_84F0 - 0x035C_6000);
         }
     }
+
+    #[test]
+    fn still_eval_rejects_fc_json_with_ec_gamma_path() {
+        for bad in ["ec", "ec-fc", "fc-ec"] {
+            let err = validate_still_eval_gamma_args(bad, true).unwrap_err().to_string();
+            assert!(err.contains("--fc-json cannot be combined"), "{bad}: {err}");
+        }
+        validate_still_eval_gamma_args("fc", true).unwrap();
+        validate_still_eval_gamma_args("fc-ec", false).unwrap();
+    }
+}
+
+fn validate_still_eval_gamma_args(gamma_path: &str, has_fc_json: bool) -> anyhow::Result<()> {
+    if has_fc_json && matches!(gamma_path, "ec" | "ec-fc" | "fc-ec") {
+        anyhow::bail!("--fc-json cannot be combined with --gamma-path {gamma_path}; use --gamma-path fc");
+    }
+    Ok(())
 }
 
 /// Map a hash-verified ILCE-6400 `av-cam.bin` image to its `(ec_off, fc_off)` file offsets.
