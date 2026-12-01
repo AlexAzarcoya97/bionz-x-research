@@ -105,7 +105,7 @@ enum Command {
         /// Optional captured ILCE-6400 2.00 av-cam.bin for real stock FC/EC tables.
         #[arg(long)]
         avcam: Option<PathBuf>,
-        /// Gamma path: fc, ec, ec-fc, fc-ec, srgb.
+        /// Gamma path: fc, ec, ec-fc, fc-ec, srgb, standard-fc.
         #[arg(long, default_value = "fc")]
         gamma_path: String,
         /// Detail-crispening soft threshold on the still DCV high-pass delta (linear units).
@@ -1136,6 +1136,11 @@ fn main() -> anyhow::Result<()> {
             let use_srgb = gamma_path == "srgb";
             match gamma_path.as_str() {
                 "fc" | "srgb" => { params.bypass[6] = true; params.bypass[7] = false; }
+                "standard-fc" => {
+                    params.bypass[6] = true;
+                    params.bypass[7] = false;
+                    params.fc = bionz_core::STILL_STANDARD_FC;
+                }
                 "ec" => { params.bypass[6] = false; params.bypass[7] = true; }
                 "ec-fc" => { params.bypass[6] = false; params.bypass[7] = false; params.fc_before_ec = false; }
                 "fc-ec" => { params.bypass[6] = false; params.bypass[7] = false; params.fc_before_ec = true; }
@@ -1154,8 +1159,7 @@ fn main() -> anyhow::Result<()> {
             };
             if let Some(av_path) = &avcam {
                 let av = std::fs::read(av_path)?;
-                let fc_off = 0x03E8F154 - 0x035C6000;
-                let ec_off = 0x03E55330 - 0x035C6000;
+                let (ec_off, fc_off) = avcam_still_offsets(&av)?;
                 anyhow::ensure!(av.len() >= fc_off + 96 * 2 && av.len() >= ec_off + 96 * 4, "av-cam.bin too small");
                 for i in 0..96 {
                     params.fc[i] = u16::from_le_bytes([av[fc_off + i * 2], av[fc_off + i * 2 + 1]]) as i32;
@@ -1737,5 +1741,34 @@ mod tests {
         }
         let err = resolve_live_table_for_target(&bad_look, "a6400_8257").unwrap_err();
         assert!(err.contains("do not match a6400_8257"), "{err}");
+    }
+
+    #[test]
+    fn avcam_still_offsets_dispatches_by_sha256_and_fails_closed() {
+        let err = avcam_still_offsets(b"unverified-bytes").unwrap_err().to_string();
+        assert!(err.contains("unknown av-cam.bin SHA-256"), "{err}");
+
+        let packaged = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../../emulators/qemu-a6400/data/av-cam.bin");
+        if packaged.is_file() {
+            let av = std::fs::read(&packaged).unwrap();
+            let (ec_off, fc_off) = avcam_still_offsets(&av).unwrap();
+            assert_eq!(ec_off, 0x03E3_E6CC - 0x035C_6000);
+            assert_eq!(fc_off, 0x03E7_84F0 - 0x035C_6000);
+        }
+    }
+}
+
+/// Map a hash-verified ILCE-6400 `av-cam.bin` image to its `(ec_off, fc_off)` file offsets.
+fn avcam_still_offsets(av: &[u8]) -> anyhow::Result<(usize, usize)> {
+    let digest = bionz_compare::bytes_sha256(av);
+    match digest.as_str() {
+        "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e" => {
+            Ok((0x03E3_E6CC - 0x035C_6000, 0x03E7_84F0 - 0x035C_6000))
+        }
+        "dd8f8d0cc74ad4b70100e5728cf8b159b5155e7fb50eaf1147b99c9054740209" => {
+            Ok((0x03E5_5330 - 0x035C_6000, 0x03E8_F154 - 0x035C_6000))
+        }
+        _ => anyhow::bail!("unknown av-cam.bin SHA-256 {digest}; refusing unverified EC/FC offsets"),
     }
 }

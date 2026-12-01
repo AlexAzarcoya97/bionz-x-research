@@ -1651,6 +1651,7 @@ fn recipe_controls(ui: &mut egui::Ui, r: &mut Recipe) -> ControlEvents {
         slider(ui, &mut r.saturation, 0.0..=1.8, "Saturation", "Global chroma");
         slider(ui, &mut r.warmth, -0.2..=0.2, "Warmth", "Positive warms, negative cools");
         slider(ui, &mut r.highlight_desat, 0.0..=0.8, "Highlight desat.", "Chroma roll-off in highlights");
+        slider(ui, &mut r.shadow_desat, 0.0..=0.6, "Shadow desat.", "Chroma roll-off in shadows");
         slider(ui, &mut r.red_amber, -0.5..=0.5, "Red to amber", "Hue shift of reds");
         slider(ui, &mut r.green_olive, -0.5..=0.5, "Green to olive", "Hue shift of greens");
         slider(ui, &mut r.blue_cyan, -0.5..=0.5, "Blue to cyan", "Hue shift of blues");
@@ -1661,7 +1662,9 @@ fn recipe_controls(ui: &mut egui::Ui, r: &mut Recipe) -> ControlEvents {
         slider(ui, &mut r.foliage_luma, -0.5..=0.5, "Foliage luma", "");
         slider(ui, &mut r.foliage_sat, -0.5..=0.5, "Foliage saturation", "");
         slider(ui, &mut r.red_luma, -0.5..=0.5, "Red luma", "");
+        slider(ui, &mut r.red_sat, -0.5..=0.5, "Red saturation", "");
         slider(ui, &mut r.red_highlight_hue, -0.5..=0.5, "Bright red hue", "Push bright reds toward copper");
+        slider(ui, &mut r.yellow_hue, -0.5..=0.5, "Yellow hue", "Push yellows toward warm gold");
         slider(ui, &mut r.skin_protect, 0.0..=1.0, "Skin protection", "Reduces hue twist on skin");
     });
     section(ui, "Split toning", false, |ui| {
