@@ -7,6 +7,7 @@ The wiring checks always run and keep the C/assembly sources in step with zve10_
 
 import os
 import re
+import struct
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -59,6 +60,19 @@ class TestZve10Binaries(unittest.TestCase):
             data[layout.HOOKS[site]['zve10'] + 2] ^= 1
             with self.assertRaises(layout.LayoutMismatch):
                 layout.verify(bytes(data), expect_sha256=None)
+
+    def test_rx_segment_is_the_202_one(self):
+        # The harnesses map VIEW_RX_FILESZ bytes of the file; verify() pins it to the RX p_filesz.
+        phoff, phentsize, phnum = struct.unpack_from('<I', self.view, 0x1C)[0], *struct.unpack_from('<HH', self.view, 0x2A)
+        rx = [phoff + i * phentsize for i in range(phnum)
+              if struct.unpack_from('<I', self.view, phoff + i * phentsize)[0] == 1
+              and struct.unpack_from('<I', self.view, phoff + i * phentsize + 24)[0] & 1]
+        self.assertEqual(len(rx), 1)
+        self.assertEqual(struct.unpack_from('<I', self.view, rx[0] + 16)[0], layout.VIEW_RX_FILESZ)
+        data = bytearray(self.view)
+        struct.pack_into('<I', data, rx[0] + 16, layout.VIEW_RX_FILESZ - 0x100)
+        with self.assertRaises(layout.LayoutMismatch):
+            layout.verify(bytes(data), expect_sha256=None)
 
     def test_plt_entry_of_another_import_is_refused(self):
         # 0x10 below setTextDirect: the veneer of another import (same 4 bytes, wrong symbol).
