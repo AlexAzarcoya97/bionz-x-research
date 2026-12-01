@@ -656,7 +656,8 @@
         "C8528",
         "C8529",
         "C8527",
-        "C8530"
+        "C8530",
+        "C8534"
       ],
       "inactive_claims": [
         "R01",
@@ -28000,6 +28001,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8534": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8534",
+        "file": "8534-libobj-o1b-widgetlayouter-open.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -35928,6 +35938,9 @@
       "l3-userspace"
     ],
     "8530-libobj-o2b-blog-objmovierec.md": [
+      "l3-userspace"
+    ],
+    "8534-libobj-o1b-widgetlayouter-open.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
