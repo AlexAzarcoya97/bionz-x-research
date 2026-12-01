@@ -49,6 +49,34 @@ typedef unsigned short u16;
 #define MODULE_TEXT_LO 0x5f000000u
 #define MODULE_TEXT_HI 0x60000000u
 
+/* ---- E9287 M3 sub-gate 1: the movie CC row LutMode -------------------------
+ *
+ * `FUN_63ad4418` (the first dispatcher callee) selects the row byte through
+ * `FUN_63ad396c(mode, ctx)`: mode 0 uses +0x158/+0x15c (SA), mode 2 uses
+ * +0x154/+0x156 (CAP), and every other mode (MOV/MON) uses +0x150, or +0x152
+ * when `ctx[0x2e] == 1` (split). The table pointer comes from GOT slot
+ * 0x645a6d1c, which holds 0x6442d768 in this build (the same object the target
+ * profile records as `color_mode_va`). `FUN_63ad4418` then stores that byte to
+ * `cc_out + 4`; `FUN_63ad0fc8` reads it and selects `RefAdr[LutMode & 0xf]`
+ * (0x64490025 / 0x64490659 / 0x64490cf9) into `cc_out + 0x64`.
+ *
+ * Stock S-Log3 recording leaves the row at 0xFF (E0612), and the controller
+ * then writes `cc_out + 0x68 = 0`: no LUT bank is requested. The module writes
+ * a target LutMode only when built with -DMOVIE_CC_LUTMODE=<byte>; it also
+ * stages a deterministic 3-plane table into RefAdr[0] so a later dispatch's
+ * packer output can be compared byte-for-byte with the offline prediction.
+ * Only the two MOV/MON bytes are written, never the SA/CAP rows. The stock
+ * bytes are saved and restored on unload, and both objects are identity
+ * checked through their GOT slots before any write. */
+#define CC_TUNING_GOT_VA 0x645a6d1cu
+#define CC_TUNING_ROW_VA 0x6442d768u
+#define CC_LUTMODE_MOV 0x150u
+#define CC_LUTMODE_MOV_SPLIT 0x152u
+#define REFADR0_GOT_VA 0x645a4d64u
+#define REFADR0_VA 0x64490025u
+#define REFADR0_NODES 405u
+#define REFADR0_LEN (REFADR0_NODES * 3u)         /* three planar 405-byte pages */
+
 /* Diagnostic seam: a build with MOVIE_CC_DIAG_EXPECT defines a different push
  * halfword so the precheck must refuse and write nothing (fail-closed receipt). */
 #ifdef MOVIE_CC_DIAG_EXPECT
@@ -119,6 +147,87 @@ static int window_matches(volatile const u32 *p, const u32 *want)
     return 1;
 }
 
+#ifdef MOVIE_CC_LUTMODE
+/* Clean + invalidate the data lines covering [va, va+len). LIRO reads these
+ * buffers from the same physical memory through its own mapping. */
+static void sync_data_range(u32 va, u32 len)
+{
+    u32 line;
+
+    for (line = va & ~31u; line < va + len; line += 32u) {
+        __asm__ volatile("mcr p15, 0, %0, c7, c14, 1" :: "r"(line) : "memory");
+    }
+    barrier_dsb();
+    barrier_isb();
+}
+
+/* Deterministic 3-plane table: plane 0 = dY, plane 1 = dCb, plane 2 = dCr,
+ * each a signed 7-bit delta already inside [-64, 63] so no clamp fires.
+ * (y, cb, cr) = natural index 81*y + 9*cb + cr; the packer reads the three
+ * planes at [n], [n+405], [n+810] and permutes the node. */
+static unsigned char ref_delta(unsigned int n, unsigned int plane)
+{
+    unsigned int y = n / 81u, cb = (n % 81u) / 9u, cr = n % 9u;
+
+    if (plane == 0u) {
+        return (unsigned char)((7u * y + 3u * cb + 5u * cr) & 0x3fu);
+    }
+    if (plane == 1u) {
+        return (unsigned char)((3u * n) & 0x3fu);
+    }
+    return (unsigned char)((5u * n + 11u) & 0x3fu);
+}
+
+static unsigned char stock_refadr[REFADR0_LEN];
+static unsigned char stock_lutmode[2];
+static unsigned char cc_published;
+
+static int lutmode_is_known(unsigned char v)
+{
+    return v == 0x00u || v == 0x01u || v == 0x02u || v == 0xffu;
+}
+
+static int cc_row_matches(unsigned char target)
+{
+    return *(volatile unsigned char *)(CC_TUNING_ROW_VA + CC_LUTMODE_MOV) == target &&
+           *(volatile unsigned char *)(CC_TUNING_ROW_VA + CC_LUTMODE_MOV_SPLIT) == target;
+}
+
+static int publish_cc_row(void *data)
+{
+    unsigned char target = *(const unsigned char *)data;
+    volatile unsigned char *base = (volatile unsigned char *)REFADR0_VA;
+    unsigned int n, plane;
+
+    for (plane = 0; plane < 3u; plane++) {
+        for (n = 0; n < REFADR0_NODES; n++) {
+            base[plane * REFADR0_NODES + n] = ref_delta(n, plane);
+        }
+    }
+    *(volatile unsigned char *)(CC_TUNING_ROW_VA + CC_LUTMODE_MOV) = target;
+    *(volatile unsigned char *)(CC_TUNING_ROW_VA + CC_LUTMODE_MOV_SPLIT) = target;
+    sync_data_range(REFADR0_VA, REFADR0_LEN);
+    sync_data_range(CC_TUNING_ROW_VA + CC_LUTMODE_MOV, 4u);
+    return 0;
+}
+
+static int restore_cc_row(void *data)
+{
+    volatile unsigned char *base = (volatile unsigned char *)REFADR0_VA;
+    unsigned int i;
+
+    (void)data;
+    for (i = 0; i < REFADR0_LEN; i++) {
+        base[i] = stock_refadr[i];
+    }
+    *(volatile unsigned char *)(CC_TUNING_ROW_VA + CC_LUTMODE_MOV) = stock_lutmode[0];
+    *(volatile unsigned char *)(CC_TUNING_ROW_VA + CC_LUTMODE_MOV_SPLIT) = stock_lutmode[1];
+    sync_data_range(REFADR0_VA, REFADR0_LEN);
+    sync_data_range(CC_TUNING_ROW_VA + CC_LUTMODE_MOV, 4u);
+    return 0;
+}
+#endif /* MOVIE_CC_LUTMODE */
+
 /* Runs with every other CPU stopped and IRQs disabled on this one: the literal
  * is published before the branch, so no dispatch can observe a torn redirect. */
 static int publish_patch(void *data)
@@ -173,14 +282,73 @@ static int install(void)
     patch[0] = REDIRECT_W0;
     patch[1] = tramp;                          /* Thumb bit is part of the target */
 
+#ifdef MOVIE_CC_LUTMODE
+    /* E9287: identity-check both objects through their GOT slots before any
+     * LIRO write, then stage RefAdr[0] and the MOV/MON LutMode bytes. */
+    {
+        static unsigned char target = MOVIE_CC_LUTMODE;
+        unsigned int i;
+
+        if (*(volatile u32 *)CC_TUNING_GOT_VA != CC_TUNING_ROW_VA) {
+            printk("FILMCC refuse: CC tuning row is %08x\n",
+                   *(volatile u32 *)CC_TUNING_GOT_VA);
+            return -22;
+        }
+        if (*(volatile u32 *)REFADR0_GOT_VA != REFADR0_VA) {
+            printk("FILMCC refuse: RefAdr[0] is %08x\n",
+                   *(volatile u32 *)REFADR0_GOT_VA);
+            return -22;
+        }
+        stock_lutmode[0] = *(volatile unsigned char *)(CC_TUNING_ROW_VA + CC_LUTMODE_MOV);
+        stock_lutmode[1] = *(volatile unsigned char *)(CC_TUNING_ROW_VA + CC_LUTMODE_MOV_SPLIT);
+        if (!lutmode_is_known(stock_lutmode[0]) || !lutmode_is_known(stock_lutmode[1])) {
+            printk("FILMCC refuse: unknown LutMode %02x/%02x\n",
+                   stock_lutmode[0], stock_lutmode[1]);
+            return -22;
+        }
+        for (i = 0; i < REFADR0_LEN; i++) {
+            stock_refadr[i] = *(volatile unsigned char *)(REFADR0_VA + i);
+        }
+        if (stop_machine(publish_cc_row, &target, 0) != 0 ||
+            !cc_row_matches(target)) {
+            printk("FILMCC refuse: CC row publish failed\n");
+            stop_machine(restore_cc_row, 0, 0);
+            return -5;
+        }
+        for (i = 0; i < REFADR0_LEN; i++) {
+            unsigned int plane = i / REFADR0_NODES;
+            unsigned int node = i % REFADR0_NODES;
+
+            if (*(volatile unsigned char *)(REFADR0_VA + i) != ref_delta(node, plane)) {
+                printk("FILMCC refuse: RefAdr[0] readback at %u\n", i);
+                stop_machine(restore_cc_row, 0, 0);
+                return -5;
+            }
+        }
+        cc_published = 1u;
+        printk("FILMCC cc row=%02x/%02x -> %02x refadr=%08x len=%u\n",
+               stock_lutmode[0], stock_lutmode[1], target, REFADR0_VA, REFADR0_LEN);
+    }
+#endif
+
     if (stop_machine(publish_patch, patch, 0) != 0) {
         printk("FILMCC refuse: stop_machine failed\n");
+#ifdef MOVIE_CC_LUTMODE
+        if (cc_published) {
+            stop_machine(restore_cc_row, 0, 0);
+        }
+#endif
         return -5;                                         /* -EIO */
     }
 
     if (!window_matches(dst, patch)) {
         printk("FILMCC install readback mismatch, restoring\n");
         stop_machine(restore_stock, 0, 0);
+#ifdef MOVIE_CC_LUTMODE
+        if (cc_published) {
+            stop_machine(restore_cc_row, 0, 0);
+        }
+#endif
         return -5;                                         /* -EIO */
     }
     return 0;
@@ -251,7 +419,17 @@ void cleanup_module(void)
     volatile u32 *dst = (volatile u32 *)MOVIE_CC_PATCH_VA;
 
     stop_machine(restore_stock, 0, 0);
+#ifdef MOVIE_CC_LUTMODE
+    if (cc_published) {
+        stop_machine(restore_cc_row, 0, 0);
+    }
+#endif
     printk("FILMCC restore hits=%u ctx=%08x cc=%08x ok=%d\n",
            movie_cc_hits, movie_cc_ctx, movie_cc_cc,
            window_matches(dst, stock));
+#ifdef MOVIE_CC_LUTMODE
+    printk("FILMCC restore row=%02x/%02x\n",
+           *(volatile unsigned char *)(CC_TUNING_ROW_VA + CC_LUTMODE_MOV),
+           *(volatile unsigned char *)(CC_TUNING_ROW_VA + CC_LUTMODE_MOV_SPLIT));
+#endif
 }

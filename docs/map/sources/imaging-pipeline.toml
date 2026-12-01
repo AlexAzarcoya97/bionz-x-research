@@ -436,6 +436,7 @@ records = [
   "E9281",
   "E9282",
   "E9285",
+  "E9287",
   "E9252",
   "E9249",
   "E9246",
@@ -3503,3 +3504,10 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The E9281 continuation fault is the dispatcher frame's saved link word, and the hook now continues cleanly: the old 12-byte patch replaced the stock push {r4,r5,r6,lr} and entered through a patched BLX, so the trampoline's push saved the BLX return 0x63d8fed1 instead of the dispatcher entry LR (0x63d8f539); the tail pop restored 0x63d8fed1 and the tail-called continuation returned to the relocated mov r0,r5 (now a NOP) with r0 = the tail call's return (0), and ldr r3,[r0] at 0x63ad2178 faulted (page domain 0x01b at 0). Paired stock/hooked TCG captures show the stock contract (0x63d8fed2 and 0x63ad2178 receive the dispatcher entry r0, sp = entry-16, lr 0x63d8fed9) and the hooked arrival at the popped frame (sp = entry, r4/r5 caller-restored, r0=0). The fix keeps the stock push/mov r5/mov r4 and writes only 8 bytes at 0x63d8fecc: ldr.w pc,[pc,#0] plus the trampoline|1 literal at 0x63d8fed0; the trampoline replays 0x63ad4418, restores r0=r5/r1=r4 and resumes at 0x63d8fed4. Observer-free runs log five hooked dispatches (trace build entry LR 0x63d8f539) with the module Live and no fault; a probe boot records 57 trampoline entries with zero hits at the two clobbered PCs; the refusal control stays rc=22 with stock bytes intact; TestKernelRoute is 36/36. Residual boundary: a task preempted between the stock BL return and 0x63d8fed0 would resume on the literal (stop_machine does not retire saved PCs); not observed, not claimed safe, SMP/rmmod untested."
 evidence = ["E9285"]
+
+[[claim]]
+id = "C7942"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The movie CC-row LutMode is selected by FUN_63ad396c from the CC tuning object at GOT 0x645a6d1c (0x6442d768): MOV/MON reads +0x150 (or +0x152 when ctx[0x2e] == 1), CAP +0x154/+0x156 and SA +0x158/+0x15c; FUN_63ad4418 stores it at cc_out+4 (0x63ad4aa8) and FUN_63ad0fc8 maps (LutMode & 0xf) to RefAdr[0..2] (0x64490025/0x64490659/0x64490cf9) at cc_out+0x64, writes the LUT type at +0x68 and ConvSD = bit 4 at +0x69 (FUN_63ad08c8; only when LutMode != 0xFF and (LutMode & 0x60) == 0). The packaged QEMU boot runs the MOV/MON row at 0x02: 51 dispatches read cc_out+0x64 = RefAdr[2] and the live RefAdr[2] (679 nonzero bytes) packs byte-exactly to the SRAM bank (d0b9b04b...). A kernel-route write of +0x150/+0x152 = 0x00 with a staged 3-plane RefAdr[0] makes the dispatcher pack that table exactly as the image's 405-node permutation predicts (1ff51661..., observed and observer-free) at Level = 8 on the unscaled path; 0xFF selects nothing (cc_out+0x64 = 0, bank stays stock) while 0x10 sets ConvSD = 1 and runs the E0505 Q14 BT.601<->709 conversion for all 405 nodes per pack (3aa296c1...). Boundaries: the guest runs the monitor row, not 4K S-Log3 recording; the Level <= 7 scaling branch is unexercised; the live B8 block reads zero in this boot."
+evidence = ["E9287"]

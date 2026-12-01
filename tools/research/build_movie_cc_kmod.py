@@ -122,6 +122,10 @@ def main() -> int:
                         help='diagnostic build: printk the first dispatcher entries')
     parser.add_argument('--diag-expect-word', default=None,
                         help='diagnostic refusal build: expect this first word instead of stock')
+    parser.add_argument('--cc-row', default=None,
+                        help='E9287 activation build: MOV/MON LutMode byte to write (0x00/0x01/0x02 '
+                             '= 3D table, 0x10 = table 0 with ConvSD, 0xff = bypass) plus a staged '
+                             'RefAdr[0] table; omit for the E9285 baseline')
     parser.add_argument('--prepare-only', action='store_true')
     parser.add_argument('--audit-only', action='store_true')
     args = parser.parse_args()
@@ -131,6 +135,14 @@ def main() -> int:
     (out / 'final').mkdir(exist_ok=True)
     if digest(args.carrier) != CARRIER_SHA:
         raise SystemExit('carrier identity mismatch')
+    cc_row = None
+    if args.cc_row:
+        cc_row = int(args.cc_row, 0)
+        # Bits 5-6 = LUT type (0 = 3D), bits 0-3 = table index (0..2), bit 4 = ConvSD
+        # (FUN_63ad08c8: ConvSD = 1 only when LutMode != 0xFF, (LutMode & 0x60) == 0 and
+        # bit 4 is set). 0x10 therefore selects RefAdr[0] with the BT.601<->709 conversion.
+        if cc_row not in (0x00, 0x01, 0x02, 0x10, 0xFF):
+            raise SystemExit(f'--cc-row {args.cc_row}: not a known LutMode encoding')
     receipt = {
         'carrier': str(args.carrier), 'carrier_sha256': digest(args.carrier),
         'source': str(args.source), 'source_sha256': digest(args.source),
@@ -142,6 +154,7 @@ def main() -> int:
         'callee_va': f'0x{CALLEE_VA:08x}',
         'resume_thumb': f'0x{RESUME_VA | 1:08x}',
         'diag_expect_word': args.diag_expect_word,
+        'cc_row_lutmode': (f'0x{cc_row:02x}' if cc_row is not None else None),
     }
 
     if not args.audit_only:
@@ -158,6 +171,8 @@ def main() -> int:
         cflags = list(COMMON) + ARM
         if args.diag_expect_word:
             cflags.append(f'-DMOVIE_CC_DIAG_EXPECT={args.diag_expect_word}')
+        if cc_row is not None:
+            cflags.append(f'-DMOVIE_CC_LUTMODE={cc_row:#04x}')
         if args.trace:
             cflags.append('-DMOVIE_CC_TRACE')
         run(['zig', 'cc', *cflags, '-c', args.source, '-o', out / f'{args.name}.o'])

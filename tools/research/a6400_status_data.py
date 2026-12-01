@@ -221,27 +221,28 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-12-01",
     latest=EvidenceRef(
-        evidence_id="E9286",
-        path="docs/evidence/9286-qm4-dispatch-rate-and-q78-overflow.md",
+        evidence_id="E9287",
+        path="docs/evidence/9287-m3-subgates-lutmode-b8-live-verify.md",
         date="2026-12-01",
-        title="QM-4 dispatch rate arms and the q78 destination budget: the WriteStill patch is live in every no-entry run, and a single q65 pass fits the 620,589-byte slot",
+        title="M3 sub-gates: the movie CC-row LutMode selects RefAdr and the kernel route makes the dispatcher consume it; live Level/ConvSD/YCbCr capture; the camera B8 is baked into the movie header",
         demonstrated=(
-            "Twelve packaged capture boots split 2/6 (no extra panel input) and 4/6 (one MENU open+close before the "
-            "window), so the menu hypothesis is not supported at this N; a /proc/<pid>/mem read of the rebased "
-            "WriteStill prologue in every sample returns the patched bytes with entry = mod_on|1, including all six "
-            "arm no-entry runs, so the skip is downstream of an installed hook. The q78 overflow is the original JPEG "
-            "slot (0x9782d = 620,589 B), not the 3,637,248-byte working mmap, which is reproduced exactly from the "
-            "struct sizes; the q78 pass reaches the cap at <=448 of 500 MCU rows. A single FP_BASE_Q=65 pass writes "
-            "587,871 B in 10,331 ms with a decodable 6000x4000 export, the same size as the production ladder's "
-            "accepted rung."
+            "The row byte that drives the movie CC LutMode is decoded (FUN_63ad396c reads +0x150/+0x152 of the "
+            "tuning object at GOT 0x645a6d1c = 0x6442d768 for MOV/MON; FUN_63ad4418 stores it at cc_out+4 and "
+            "FUN_63ad0fc8 maps it to RefAdr[0..2] at cc_out+0x64). The packaged QEMU boot runs the row at 0x02 and "
+            "packs the live RefAdr[2] (679 nonzero bytes) byte-exactly to the SRAM bank; a kernel-route activation to "
+            "0x00 with a staged RefAdr[0] packs the staged table exactly as the image's 405-node permutation predicts "
+            "(1ff51661..., observed and observer-free), 0xFF selects nothing (cc_out+0x64 = 0, bank stays stock), and "
+            "0x10 sets ConvSD=1 and runs the E0505 Q14 BT.601<->709 conversion for all 405 nodes per pack. Level = 8 "
+            "is captured on every pack; pack --mode movie bakes the E9246 B8 matrix (COLOR_B8_PA 0x0442e8f8). "
+            "38/38 Unicorn, bionz-cli 9/9, knowledge map OK, ci 6/6."
         ),
         boundary=(
-            "QEMU-only, no camera/USB/physical SD, observer-free (no gdbstub, no TCG plugin). The single-pass q65 "
-            "build is a diagnostic configuration and the tracked default build is unchanged; the no-entry mode is "
-            "bounded, not solved (6 of 12 arm samples did not dispatch), and 4 of 20 boots carried a known "
-            "UTIMER/liro fault recorded but not chased."
+            "QEMU-only, no camera/USB/physical SD. The guest runs the MOV/MON monitor row, not the 4K S-Log3 "
+            "recording row (0xFF is the module control write); the Level <= 7 scaling branch is unexercised; the "
+            "live B8 block reads zero in this boot, so the constant rests on E9246's retained capture. The "
+            "publication race, SMP and rmmod boundaries of E9285 are unchanged."
         ),
-        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin, observer-free)",
+        tier="OFFLINE EMULATION (QEMU, packaged 8.2.5.7 av-cam.bin, TCG observer + observer-free controls)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(
