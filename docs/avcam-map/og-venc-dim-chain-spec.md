@@ -54,14 +54,14 @@ On 5/5 pass, `+0x35F450` allocates a `0x5C`-byte IPC message via `+0x35AED4` and
 - Searched by `0x6375523C` (map) / `0x63763F54` (camera), called by `0x63948138` / `0x63956E88` (`apl_mov_*` YC/APL config).
 - Miss logs `"YC: apl_mov_get_table(core:%d): table not found"`, does not block REC start, but prevented clip close in QEMU (`E0803` run `g4`).
 
-### 3.2 `buf_sel` Selection (`0x638F6B30` map / `0x638F6B70` camera) [OFFLINE]
+### 3.2 `buf_sel` Selection (`0x638F6B30` map / `0x63905880` camera) [OFFLINE]
 
 - `0x638F6B30` dispatches to `0x638FB130` (`90d515cf`), its sibling `0x638FB080..0x638FB126`, `0x63D3C034` (`dd8f8d0c`: `0x63D4DA60`), and `0x63D3C1A0`, which query capability/availability (`0x6378D4C4` + `0x63CDDBB4`) and select `buf_sel` IDs (`0x05`, `0x07`, `0x44`, etc.) passed to `0x638F69E0` -> `0x638F66B4`.
 - `og_hd_bufsel_full.spec` (`dd8f8d0c`) forces `buf_sel = 0x44` at `0x03909E74`, `0x03909FA6`, and `0x03D4DAC8`.
 
 ### 3.3 DMM / VPI Buffer Descriptor, Stride & Plane Sizing [OFFLINE]
 
-- `dmm_vpi_buf_desc_builder` (`0x6375F4F8` map / `0x6376E20C` camera) and `dmm_vpi_buf_desc_wrapper` (`0x63CD08FC` map / `0x63CE22C6` camera) read `[obj+0x60]` (mode) and `[obj+0x70]` (wide/4K flag; zeroed in `og_hd_bufsel_full.spec` at `0x0376E23E` and `0x03CE22CC`).
+- `dmm_vpi_buf_desc_builder` (`0x6375F4F8` map / `0x6376E210` camera) and `dmm_vpi_buf_desc_wrapper` (`0x63CD08FC` map / `0x63CE22C8` camera) read `[obj+0x60]` (mode) and `[obj+0x70]` (wide/4K flag; zeroed in `og_hd_bufsel_full.spec` at `0x0376E23E` and `0x03CE22CC`).
 - `dmm_vpi_plane_calc` (`0x63CD0866` / `0x63CE2232`) computes an 8-word (`0x20` B) descriptor using multipliers `(20, 14, 21, 12)` and `(3, 1, 2, 6)` and `dmm_vpi_tile_div` (`0x63CD07E4` / `0x63CE21B0`, using `__aeabi_uidivmod`/`__aeabi_uidiv`).
 - `vdf_width_1920_gate` (`0x63C9D13A` map / `0x63CAEADA` camera) gates on `r1 == 6` and `width/stride > 0x780` (`1920`).
 - `dram_stride_align_bank_avoid` (`0x63D3C23A` map / `0x63D4DC66` camera) aligns strides to 64 B and shifts `0x400`-aligned strides by `+0x80` to avoid DRAM bank collisions.
