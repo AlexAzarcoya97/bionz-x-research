@@ -2492,7 +2492,8 @@
       "active_claims": [
         "C12",
         "C815",
-        "C819"
+        "C819",
+        "C823"
       ],
       "inactive_claims": []
     },
@@ -2614,7 +2615,8 @@
         "C917",
         "C930",
         "C933",
-        "C813"
+        "C813",
+        "C822"
       ],
       "inactive_claims": []
     },
@@ -3566,7 +3568,10 @@
         "C814",
         "C816",
         "C817",
-        "C818"
+        "C818",
+        "C820",
+        "C821",
+        "C822"
       ],
       "inactive_claims": []
     },
@@ -15524,6 +15529,43 @@
         "id": "C818",
         "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
         "status": "open"
+      }
+    ],
+    "E0816": [
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C823",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C820",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C821",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C822",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -33427,6 +33469,10 @@
       "qemu-a6400"
     ],
     "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md": [
+      "platform-multidevice",
+      "qemu-a6400"
+    ],
+    "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md": [
       "platform-multidevice",
       "qemu-a6400"
     ],

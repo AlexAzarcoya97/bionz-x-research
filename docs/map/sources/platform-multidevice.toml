@@ -25,6 +25,7 @@ records = [
   "E0811",
   "E0812",
   "E0813",
+  "E0816",
   "E0663",
   "E0666",
   "cross_model/aes-key-blocks.tsv",
@@ -277,3 +278,10 @@ entities = ["platform.ilce7rm4a"]
 status = "verified-offline"
 text = "ILCE-7RM4A 1.13 mmc_drv maps its two PCI-bus SD slots to 1217:8750 and 1217:8751 on PCIe channel 1, not the 1217:8520 endpoint modelled for the ILCE-7C and a7 III; in QEMU the stock UI reaches the shooting screen from the rear keys and admits a hot-inserted card as SLOT 1."
 evidence = ["E0813"]
+
+[[claim]]
+id = "C823"
+entities = ["platform.ilce7rm4a"]
+status = "verified-offline"
+text = "ILCE-7RM4A 1.13 ships its own sabin/idt_cam.bin (45ffdff1, 176,528 B), not the ILCE-6400 / ILCE-7M3 file (d21e2c0b); in QEMU, with it and two front-end models, the stock firmware writes its folder tree to cards in both PCIe SD slots."
+evidence = ["E0816"]
