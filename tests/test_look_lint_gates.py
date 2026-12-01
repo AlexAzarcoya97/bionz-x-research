@@ -233,7 +233,7 @@ class TestSharedGateFixture(unittest.TestCase):
         self.assertEqual(self.fixture["schema"], "bionz-look-gate-fixture/1")
         self.assertEqual(self.fixture["chart_version"], ll.CHART_VERSION)
         self.assertEqual(self.fixture["chart"], {"width": ll.WIDTH, "height": ll.HEIGHT})
-        self.assertGreaterEqual(len(self.fixture["cases"]), 20)
+        self.assertEqual(len(self.fixture["cases"]), 22)
 
     def test_every_case_reads_the_expected_metric_and_status(self):
         for case in self.fixture["cases"]:
@@ -471,6 +471,83 @@ class TestBridgeGlue(unittest.TestCase):
         self.assertEqual(fitted.report["lint"]["verdict"], ll.WARN)
         gates = {row["gate"]: row for row in fitted.report["lint"]["results"]}
         self.assertEqual(gates["neutral-axis"]["status"], ll.WARN)
+
+
+def _load_export_golden():
+    """Import `apps/lut-converter/tools/export_golden.py` as the production export module."""
+    import importlib.util
+
+    path = ROOT / "apps/lut-converter/tools/export_golden.py"
+    spec = importlib.util.spec_from_file_location("export_golden", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@unittest.skipIf(np is None, "the production fit paths need numpy")
+class TestProductionLintPaths(unittest.TestCase):
+    """The shipped conversion paths are gated: a broken look cannot reach a preset or a header."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.export_golden = _load_export_golden()
+        cls.stock = {
+            "ec_stock": [((38 + i * 9) << 6) for i in range(96)],
+            "fc_stock": [min(1023, 9 + i * 11) for i in range(96)],
+            "a0_stock": [1241, -205, -12, 62, 1116, -154, 30, -251, 1245],
+            "a1_stock": [0] * 9,
+            "b2_stock": [0] * 9,
+        }
+
+    def _break_recipe(self, name="Classic Chrome"):
+        """Make one shipped recipe an all-black look, restoring it after the test."""
+        import dataclasses
+
+        from mods.film_sims.film_recipes_3d import RECIPES_3D
+
+        original = RECIPES_3D[name]
+        RECIPES_3D[name] = dataclasses.replace(
+            original, white_ceiling=0.0, black_fade=0.0, saturation=0.0
+        )
+        self.addCleanup(RECIPES_3D.__setitem__, name, original)
+
+    def test_export_golden_refuses_a_broken_look(self):
+        from mods.film_sims.look_lint import LookLintError
+
+        self._break_recipe()
+        with self.assertRaises(LookLintError) as caught:
+            self.export_golden.lint_all_looks()
+        self.assertIn("clipping", str(caught.exception))
+
+    def test_export_golden_warn_look_proceeds_and_is_disclosed(self):
+        report = self.export_golden.lint_shipped_look("Classic Chrome", "photo")
+        self.assertEqual(report["verdict"], ll.WARN)
+        gates = {row["gate"]: row for row in report["results"]}
+        self.assertEqual(gates["banding"]["status"], ll.WARN)
+        self.assertGreater(gates["banding"]["value"], ll.GATE_BY_NAME["banding"].warn)
+
+    def test_studio_core_refuses_a_broken_look(self):
+        from mods.film_sims import studio_core as sc
+        from mods.film_sims.look_lint import LookLintError
+
+        self._break_recipe()
+        with self.assertRaises(LookLintError):
+            sc.resolve_isp_tables(sc.FilmSimParams(name="Classic Chrome"), self.stock, pipeline="full")
+
+    def test_studio_core_warn_look_proceeds_and_is_disclosed(self):
+        from mods.film_sims import studio_core as sc
+
+        tables = sc.resolve_isp_tables(
+            sc.FilmSimParams(name="Classic Chrome"), self.stock, pipeline="full"
+        )
+        ec_sim, fc_sim, a0_sim, a1_sim, b2_sim, lut_bytes, report = tables
+        self.assertEqual(len(ec_sim), 96)
+        self.assertEqual(len(fc_sim), 96)
+        self.assertEqual(len(a0_sim), 9)
+        self.assertIsNotNone(report["lint"])
+        self.assertEqual(report["lint"]["verdict"], ll.WARN)
+        gates = {row["gate"]: row for row in report["lint"]["results"]}
+        self.assertEqual(gates["banding"]["status"], ll.WARN)
 
 
 def _ensure_cli():

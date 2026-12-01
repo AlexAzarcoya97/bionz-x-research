@@ -228,15 +228,17 @@ STATUS_SNAPSHOT = StatusSnapshot(
         demonstrated=(
             "The five Redlamp gates carry identical (warn, fail) constants in Swift, Rust and Python; "
             "preset-eval --lint-only lints the 52 real-stock Photo/Movie tables of the 13 shipped presets "
-            "(50 pass, 2 warn, 0 fail) and exits 1 on an unwaived failure. A 21-case synthetic fixture "
+            "(50 pass, 2 warn, 0 fail) and exits 1 on an unwaived failure. A 22-case synthetic fixture "
             "(mods/film_sims/fixtures/look_lint_gates.json) is read by both hosts, and lut_bridge.convert_fuji_look "
             "gates the M1 aces_fuji conversion: an unwaived fail raises LookLintError, a warn is disclosed. "
-            "Cargo is 131/131, the Python look-lint suite 32/32 and the M1 bridge suite 18/18."
+            "export_golden and studio_core gate every production recipe fit through the same wrapper. "
+            "Cargo is 131/131, the Python look-lint suite 36/36 and the M1 bridge suite 18/18."
         ),
         boundary=(
             "Host-only: no camera, USB, /dev/mem, QEMU or physical SD card. The fixture guards synthetic gate "
-            "measurements, not the two renderers on real presets (they intentionally differ); the lint stays opt-in "
-            "for direct fit_cube_to_isp callers. Reviewer LOW-2..LOW-5 folds (Sepia pin, waiver round-trip, waiver "
+            "measurements, not the two renderers on real presets (they intentionally differ); the direct "
+            "fit_cube_to_isp default stays opt-in, while export_golden, studio_core and convert_fuji_look are "
+            "fail-closed. Reviewer LOW-2..LOW-5 folds (Sepia pin, waiver round-trip, waiver "
             "count, README qualification) remain open, and the 13-vs-12 shipped-preset test failure is pre-existing."
         ),
         tier="HOST-ONLY (Rust integer chain + Python continuous model, no QEMU/camera)",

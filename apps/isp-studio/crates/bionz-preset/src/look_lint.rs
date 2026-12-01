@@ -885,8 +885,10 @@ mod tests {
         let fixture: serde_json::Value = serde_json::from_str(&text).expect("fixture json");
         assert_eq!(fixture["schema"], "bionz-look-gate-fixture/1");
         assert_eq!(fixture["chart_version"].as_u64(), Some(CHART_VERSION as u64));
+        assert_eq!(fixture["chart"]["width"].as_u64(), Some(CHART_WIDTH as u64));
+        assert_eq!(fixture["chart"]["height"].as_u64(), Some(CHART_HEIGHT as u64));
         let cases = fixture["cases"].as_array().expect("fixture cases");
-        assert!(cases.len() >= 20, "only {} fixture cases", cases.len());
+        assert_eq!(cases.len(), 22, "fixture case count changed");
         let baseline = chart();
         for case in cases {
             let name = case["name"].as_str().expect("case name");

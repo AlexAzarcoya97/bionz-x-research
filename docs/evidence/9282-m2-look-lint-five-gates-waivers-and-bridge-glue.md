@@ -48,7 +48,7 @@
      worktree"). This round does not touch either file; the pre-existing failure is left for the
      M4/M0 owners.
   5. **One shared fixture now holds the cross-host known answers.** `mods/film_sims/fixtures/`
-     `look_lint_gates.json` (`schema: bionz-look-gate-fixture/1`, 21 cases) is read by the Rust
+     `look_lint_gates.json` (`schema: bionz-look-gate-fixture/1`, 22 cases) is read by the Rust
      `look_lint::tests::shared_gate_fixture_matches_the_python_twin` test and by
      `tests/test_look_lint_gates.py::TestSharedGateFixture`. Each case names one gate, one
      declarative mutation of the chart, the expected metric, the expected status and a tolerance.
@@ -68,10 +68,15 @@
      converts, never a second fit; no gate logic is duplicated in the bridge. `warn` proceeds and
      is recorded in `report["lint"]`; the direct API default (`lint_waivers=None`) preserves every
      earlier caller, while `convert_fuji_look` defaults to an empty waiver list, i.e. fail closed.
+     The two production recipe paths are gated as well: `export_golden.lint_all_looks()` runs
+     before any golden or preset is written and `studio_core.resolve_isp_tables` gates the recipe
+     it emits, both through `look_lint.lint_recipe` (65³ intermediate,
+     `look_lint.waivers_for_recipe`), so an unwaived failure raises `LookLintError`.
 - **Status:** **PASS (host-only).** All five gates, the waiver model, the CLI, the shared fixture
   and the conversion glue are implemented and verified. No camera, USB, `/dev/mem`, QEMU or
   physical SD card was used. Findings MED Q1 is taken; LOW-2…LOW-5 are recorded as future folds
-  (below), not silently absorbed.
+  (below), not silently absorbed. The glue round's strike-1 findings are remediated (review chain
+  below); confirmation review is pending.
 - **Firmware / configuration:** none. This is a host-side linter and bridge change; the shipped
   presets' stock provenance is still the hash-identified `av-cam.bin` recorded in their BZLK
   headers (`real-stock`, 52/52 tables).
@@ -139,7 +144,7 @@
 
   | Command | Result |
   | --- | --- |
-  | `venv/bin/python -m unittest tests.test_look_lint_gates -v` | 32 tests, OK (27 previous + 2 fixture + 3 glue) |
+  | `venv/bin/python -m unittest tests.test_look_lint_gates -v` | 36 tests, OK (27 previous + 2 fixture + 3 glue + 4 production-path) |
   | `venv/bin/python -m unittest tests.test_lut_fuji_bridge_m1 -v` | 18 tests, OK (M1 suite unchanged) |
   | `cargo test --workspace` | 131 passed, 0 failed (130 previous + 1 fixture) |
   | `bionz-cli preset-eval --lint-only --presets mods/film_sims/presets` | rc 0, 52 tables over 13 presets, 0 unwaived failures |
@@ -147,7 +152,7 @@
   | `venv/bin/python -m unittest tests.test_research_status_sync tests.test_research_status_dashboard` | 29 tests, OK |
   | `venv/bin/python -m tools.research.knowledge_map check` | `knowledge map OK`, rc 0 |
 
-  Fixture agreement is by construction in this round: both hosts read the same 21 cases and the
+  Fixture agreement is by construction in this round: both hosts read the same 22 cases and the
   Rust test reported `ok` at the first attempt with the Python-derived tolerances, including the
   28-abrupt posterization and the 1/336, 11/336, 40/336 clipping fractions.
 - **Boundaries / unknowns:**
@@ -155,13 +160,30 @@
     renderers. `preset-eval` (integer chain, shipped tables) and `lut_bridge` (continuous model,
     65³ recipe rebuild) still read different numbers on real looks by design; a claim that they
     agree on a real preset would need a separately specified renderer, which is out of scope.
-  - The lint remains opt-in for callers of `fit_cube_to_isp`/`fit_fuji_cube_to_isp`
-    (`lint_waivers=None`), so only `convert_fuji_look` is fail-closed by default. Existing M1
-    callers (the CLI `--fuji-bridge`, `export_golden`, `studio_core`) are unchanged and were not
-    re-linted this round.
-  - A `warn` is disclosed in `report["lint"]` only; no CLI surface consumes the bridge report yet.
+  - The lint is opted in at every production recipe fit: `export_golden.lint_all_looks()` gates all
+    shipped Photo/Movie recipes at 65³ before any golden or preset is written, and
+    `studio_core.resolve_isp_tables` gates the recipe it emits (a caller-supplied cube is gated on
+    the fitted preset). `warn` proceeds and stays in `report["lint"]`; the direct
+    `fit_cube_to_isp` default (`lint_waivers=None`) still skips, so a new caller must opt in.
+  - A `warn` is disclosed in `report["lint"]` (and on the `export_golden` console); no CLI surface
+    consumes the bridge report yet.
   - The 13-vs-12 preset test failure belongs to `nostalgic-neg.bzlook` (M0) and is not fixed here.
   - No QEMU, camera, USB, `/dev/mem` or SD was used, so nothing in this record is a device or
     deployment-safety claim.
+
+- **Glue round review chain:**
+  - Reviewer `ses_dd015d5d3ffe1a9qys6n2H7zlk`, strike 1, verdict **changes-required**: production
+    fits bypassed the lint (only tests called `convert_fuji_look`); the fixture holds 22 cases
+    while this record, `BIONZ_LOOK_LAB.md` and the then-current status snapshot claimed 21, and
+    neither host's `>= 20` assertion could catch it; the Rust fixture test asserted `chart_version`
+    but not the 1024×400 chart geometry. (README carried no case count; verification of the
+    reviewer's README line found only the unrelated Unicorn `21/21`.)
+  - Remediation (this addendum): `export_golden.py` runs `lint_all_looks()` before any write and
+    `studio_core.resolve_isp_tables` gates every recipe look (all through
+    `look_lint.check_look`/`LookLintError`, no duplicated gate logic); both hosts assert exactly 22
+    cases; the Rust fixture test pins `chart.width`/`chart.height`; four production-path
+    fail/warn tests cover both paths. An attempted full `export_golden.py` run lints 24 look/domain
+    reports (18 pass, 6 warn, 0 fail) and then stops at the pre-existing missing hash-verified
+    `av-cam.bin` inputs without changing any preset or golden fixture. Confirmation review pending.
 
 provenance: agent=implementer model=opencode-go/deepseek-v4.1-flash#default
