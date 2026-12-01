@@ -31,6 +31,7 @@ PROFILES = ROOT / "mods/wifisync/camera_profiles"
 PROFILE_8257 = PROFILES / "ilce6400-fw200-8257.json"
 PROFILE_8260 = PROFILES / "ilce6400-fw200-8260.json"
 PROFILE_6400A = PROFILES / "ilce6400a-fw101-8276.json"
+PROFILE_7M3 = PROFILES / "ilce7m3-fw404-8276.json"
 
 
 def _firmware_dirs() -> list[Path]:
@@ -52,6 +53,7 @@ def firmware_of(profile: Path) -> dict | None:
 FW_8257 = firmware_of(PROFILE_8257)
 FW_8260 = firmware_of(PROFILE_8260)
 FW_6400A = firmware_of(PROFILE_6400A)
+FW_7M3 = firmware_of(PROFILE_7M3)
 PUBLIC_IM_ELF = FW_8257["im.elf"] if FW_8257 else LEGACY_USR / "bin/im.elf"
 
 UPM = 0x0092014F
@@ -593,6 +595,25 @@ class TestCommittedProfiles(unittest.TestCase):
         self.assertEqual(p["camera_id"], "0xa67af9ef")
         self.assertEqual(p["radio"], {"nvram": "high/bcm4339_H_14.txt"})
 
+    def test_the_7m3_values_of_the_404_updater(self):
+        # Sony's ILCE-7M3 4.04 updater: the ILCE-6400A's libInfraFsys.so offsets and im.elf (same
+        # SHA-256, so the same suspend-hook section and log id), its own libmpr.so.
+        p = json.loads(PROFILE_7M3.read_text(encoding="utf-8"))
+        a = json.loads(PROFILE_6400A.read_text(encoding="utf-8"))
+        lm, lf = p["files"]["libmpr.so"], p["files"]["libInfraFsys.so"]
+        self.assertEqual((lm["size"], lm["fnv1a32_first_4096"]), (12516292, "0x2e3cc03a"))
+        self.assertEqual((lf["size"], lf["fnv1a32_first_4096"]), (411536, "0x86badf8e"))
+        cap = p["sites"][hp.CON_PUT_SITE]
+        self.assertEqual((cap["value"], cap["literal_word"]), ("0x00857074", "0x00afa590"))
+        self.assertEqual({k: p["sites"][site] for k, site in hp.FSYS_SITES.items()},
+                         {k: a["sites"][site] for k, site in hp.FSYS_SITES.items()})
+        self.assertEqual(p["suspend_hook"], a["suspend_hook"])
+        self.assertEqual(p["identity"], {"body": "ILCE-7M3", "firmware": "4.04", "build": "8.2.7.6",
+                                         "target": "ilce_7m3", "system_version": "37114_13.2026020901"})
+        self.assertEqual(p["camera_id"], hp.hx(hp.camera_id_of(0x86BADF8E, 37114)))
+        self.assertEqual(p["camera_id"], "0xa6e50571")
+        self.assertEqual(p["radio"], {"nvram": "high/bcm4339_H_14.txt"})
+
     def test_camera_id_tells_bodies_apart(self):
         # The ILCE-6400 values stay those of the single-build packages; bodies that share its
         # libInfraFsys.so (the ILCE-6100 and ILCE-7RM3A have the 8.2.6.0 one) get their own.
@@ -633,7 +654,7 @@ class TestCommittedProfiles(unittest.TestCase):
                     self.assertIsInstance(site["found_by"], list)
 
 
-@unittest.skipUnless(FW_8257 or FW_8260 or FW_6400A,
+@unittest.skipUnless(FW_8257 or FW_8260 or FW_6400A or FW_7M3,
                      "no firmware folder of a committed profile (WIFISYNC_FIRMWARE_DIRS)")
 class TestCameraProfilesFromFirmware(unittest.TestCase):
     """analyze reproduces each committed profile from its firmware files; verify passes."""
@@ -645,6 +666,8 @@ class TestCameraProfilesFromFirmware(unittest.TestCase):
                                  "build": "8.2.6.0"}),
         (FW_6400A, PROFILE_6400A, {"target": "ilce_6400a", "body": "ILCE-6400A", "firmware": "1.01",
                                    "build": "8.2.7.6"}),
+        (FW_7M3, PROFILE_7M3, {"target": "ilce_7m3", "body": "ILCE-7M3", "firmware": "4.04",
+                               "build": "8.2.7.6"}),
     )
 
     def test_analyze_reproduces_and_verify_passes(self):
