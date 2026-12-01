@@ -429,6 +429,8 @@ enum class FileError {
     companion object {
         fun of(t: Throwable): FileError = when {
             CameraHttpClient.isWeakPassphrase(t) -> LINK
+            // The file changed while the camera computed its CRC: checked again later.
+            t is CameraHttpException && t.httpCode == 409 && t.errorCode == "file_changed" -> RETRY
             t is IllegalArgumentException -> PERMANENT
             t is CameraHttpException && t.httpCode in 400..499 -> PERMANENT
             t is CameraHttpException && t.httpCode >= 500 -> RETRY

@@ -228,6 +228,105 @@ class CatalogClientTest {
     }
 
     @Test
+    fun aFileThatChangedDuringTheCameraCrcIsCheckedAgainNotDownloadedAgain() {
+        FakeCatalogCamera(card(1, size = 10_000)).use { cam ->
+            cam.keepCrc = false
+            cam.cinfoChanged = 1
+            val part = File(Files.createTempDirectory("cfile").toFile(), "DSC00001.ARW.part")
+            val client = cam.client()
+            try {
+                client.downloadCardFile(entry(size = 10_000L), part, { _, _ -> })
+                fail("checked later")
+            } catch (e: CameraHttpException) {
+                assertEquals(409, e.httpCode)
+                assertEquals("file_changed", e.errorCode)
+                assertEquals("tried again later, never a bad-copy loop", FileError.RETRY, FileError.of(e))
+            }
+            assertEquals("the copy is kept", 10_000L, part.length())
+
+            cam.requests.clear()
+            val dl = client.downloadCardFile(entry(size = 10_000L), part, { _, _ -> })!!
+            assertTrue(dl.crcChecked)
+            assertEquals(
+                "checked again, not downloaded again",
+                listOf("GET /cinfo/100MSDCF/DSC00001.ARW", "GET /cinfo/100MSDCF/DSC00001.ARW?crc=1"),
+                cam.requests
+            )
+            assertArrayEquals(cam.files.getValue("100MSDCF/DSC00001.ARW"), part.readBytes())
+        }
+    }
+
+    @Test
+    fun aKeptCopyOfAFileThatChangedForRealIsDownloadedAgain() {
+        FakeCatalogCamera(card(1, size = 10_000)).use { cam ->
+            val key = "100MSDCF/DSC00001.ARW"
+            val part = File(Files.createTempDirectory("cfile").toFile(), "DSC00001.ARW.part")
+            // A whole copy kept from before; the camera's file is now another one.
+            part.writeBytes(ByteArray(10_000) { 9 })
+            val dl = cam.client().downloadCardFile(entry(size = 10_000L), part, { _, _ -> })!!
+            assertTrue(cam.requests.contains("GET /cfile/$key"))
+            assertEquals(0L, dl.resumedFromBytes)
+            assertArrayEquals(cam.files.getValue(key), part.readBytes())
+        }
+    }
+
+    @Test
+    fun theCameraSwitchedOffMidRequestIsADroppedLink() {
+        FakeCatalogCamera(card(4), pageLimit = 3).use { cam ->
+            val scan = CatalogScan("a6400test")
+            // OFF: the connection closes without an answer.
+            cam.hangUpOn = "/catalog"
+            try {
+                read(cam, scan)
+                fail("a dropped link")
+            } catch (e: java.io.IOException) {
+                assertFalse("not an answer from the camera", WifiSyncForegroundService.cameraAnswered(e))
+                assertEquals(FileError.LINK, FileError.of(e))
+            }
+            // OFF in the middle of an answer: the same, never a half page read.
+            cam.cutCatalogBody = true
+            try {
+                read(cam, scan)
+                fail("a dropped link")
+            } catch (e: java.io.IOException) {
+                assertFalse(WifiSyncForegroundService.cameraAnswered(e))
+            }
+            assertTrue("nothing taken from a cut answer", scan.listed.isEmpty())
+            // Back on: the read goes on.
+            assertTrue(read(cam, scan))
+            assertEquals(4, scan.listed.size)
+        }
+        FakeCatalogCamera(card(1, size = 10_000)).use { cam ->
+            cam.hangUpOn = "/cfile/"
+            val part = File(Files.createTempDirectory("cfile").toFile(), "DSC00001.ARW.part")
+            try {
+                cam.client().downloadCardFile(entry(size = 10_000L), part, { _, _ -> })
+                fail("a dropped link")
+            } catch (e: java.io.IOException) {
+                assertEquals(FileError.LINK, FileError.of(e))
+            }
+        }
+    }
+
+    @Test
+    fun aManifestEntrySaysItsFolderOrNone() {
+        val withFolder = CameraHttpClient.manifestEntryOf(
+            org.json.JSONObject("""{"seq_id":7,"name":"DSC00007.ARW","ext":"ARW","size":5,"mtime":1,"crc32":null,"folder":"100MSDCF"}""")
+        )
+        assertEquals("100MSDCF/DSC00007.ARW", withFolder.key)
+        // The watched folder is not a DCF folder: null, and the app's own rule applies.
+        val noFolder = CameraHttpClient.manifestEntryOf(
+            org.json.JSONObject("""{"seq_id":8,"name":"DSC00008.ARW","ext":"ARW","size":5,"mtime":1,"crc32":null,"folder":null}""")
+        )
+        assertEquals("", noFolder.folder)
+        assertEquals(
+            listOf("100MSDCF", "102MSDCF"),
+            withQueueFolder(listOf(withFolder, noFolder), "102MSDCF").map { it.folder }
+        )
+        assertEquals("", withQueueFolder(listOf(noFolder), queueFolderOf("A:/DCIM/MISC", false)).single().folder)
+    }
+
+    @Test
     fun aBadCopyIsCaughtByTheCameraCrcAndNotKept() {
         FakeCatalogCamera(card(1, size = 10_000)).use { cam ->
             cam.corruptAt["100MSDCF/DSC00001.ARW"] = 4_000

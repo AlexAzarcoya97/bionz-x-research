@@ -64,6 +64,18 @@ class FakeCatalogCamera(
     @Volatile
     var weakPassphrase = false
 
+    /** The next /cinfo?crc=1 answers 409 "file_changed" this many times (the file changed during the read). */
+    @Volatile
+    var cinfoChanged = 0
+
+    /** The next request whose path starts with this is cut: OFF closes the connection without an answer. */
+    @Volatile
+    var hangUpOn: String? = null
+
+    /** The next /catalog answer is cut after its headers and half its body. */
+    @Volatile
+    var cutCatalogBody = false
+
     /** The next /catalog page comes back empty and done although entries were walked. */
     @Volatile
     var emptyDone = false
@@ -108,7 +120,19 @@ class FakeCatalogCamera(
         val path = target.substringBefore('?')
         val query = target.substringAfter('?', "").split('&').filter { it.contains('=') }
             .associate { it.substringBefore('=') to it.substringAfter('=') }
+        hangUpOn?.let {
+            if (path.startsWith(it)) {
+                hangUpOn = null
+                return
+            }
+        }
         when {
+            path == "/catalog" && catalog && cutCatalogBody -> {
+                cutCatalogBody = false
+                val body = page("", 100).toString().toByteArray(StandardCharsets.UTF_8)
+                writeHead(out, 200, body.size.toLong(), mapOf("Content-Type" to "application/json"))
+                out.write(body, 0, body.size / 2)
+            }
             path == "/status" -> json(out, status())
             weakPassphrase && catalog && CARD_ROUTES.any { path.startsWith(it) } -> error(out, 403, "weak_passphrase")
             path == "/catalog" && catalog && busy > 0 -> {
@@ -195,6 +219,10 @@ class FakeCatalogCamera(
 
     private fun cinfo(out: OutputStream, key: String, compute: Boolean) {
         val data = files[key] ?: return error(out, 404, "not_found")
+        if (compute && cinfoChanged > 0) {
+            cinfoChanged--
+            return error(out, 409, "file_changed")
+        }
         if (compute) crcKnown.add(key)
         json(
             out,

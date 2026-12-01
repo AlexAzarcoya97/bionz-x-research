@@ -122,7 +122,13 @@ class CameraHttpClient(
      * when the length is not given. Refuses more than [maxBytes], before
      * reading when the length says so: [target] names the answer in the error.
      */
-    private fun readFixedBody(input: InputStream, contentLength: Long?, maxBytes: Int, target: String): ByteArray {
+    private fun readFixedBody(
+        input: InputStream,
+        contentLength: Long?,
+        maxBytes: Int,
+        target: String,
+        whole: Boolean = false
+    ): ByteArray {
         if (contentLength != null && contentLength > maxBytes) {
             throw CameraHttpException("$target: answer of $contentLength bytes, over the $maxBytes-byte limit")
         }
@@ -138,6 +144,11 @@ class CameraHttpClient(
             }
             out.write(buf, 0, n)
             total += n
+        }
+        // A JSON answer cut short (the camera switched off mid-answer) is a
+        // dropped link, never an answer to read.
+        if (whole && contentLength != null && total < contentLength) {
+            throw CameraHttpException("$target: answer cut after $total of $contentLength bytes")
         }
         return out.toByteArray()
     }
@@ -163,7 +174,9 @@ class CameraHttpClient(
         body: ByteArray? = null,
         readTimeoutMs: Int = DEFAULT_READ_TIMEOUT_MS,
         abortable: Boolean = false,
-        maxBodyBytes: Int = MAX_JSON_BYTES
+        maxBodyBytes: Int = MAX_JSON_BYTES,
+        /** The whole body or a failure (JSON answers of the card routes). */
+        whole: Boolean = false
     ): HttpResponse {
         openBoundSocket(readTimeoutMs).use { sock ->
             if (abortable) waitSocket = sock
@@ -186,7 +199,7 @@ class CameraHttpClient(
             val input = BufferedInputStream(sock.getInputStream(), 16384)
             val (code, headers) = readHeaderBlock(input)
             val len = headers["content-length"]?.toLongOrNull()
-            val bytes = readFixedBody(input, len, maxBodyBytes, target.substringBefore('?'))
+            val bytes = readFixedBody(input, len, maxBodyBytes, target.substringBefore('?'), whole)
             if (abortable) waitSocket = null
             return HttpResponse(code, headers, bytes)
         }
@@ -243,7 +256,7 @@ class CameraHttpClient(
             require(CATALOG_KEY.matches(after)) { "Not a card file key: $after" }
             query.append("&after=").append(after)
         }
-        val resp = requestText("GET", query.toString())
+        val resp = requestText("GET", query.toString(), whole = true)
         if (resp.statusCode != 200) {
             throw CameraHttpException(
                 "/catalog failed with HTTP ${resp.statusCode}",
@@ -264,7 +277,8 @@ class CameraHttpClient(
         val resp = requestText(
             "GET",
             "/cinfo/${cardPath(folder, name)}" + if (computeCrc) "?crc=1" else "",
-            readTimeoutMs = if (computeCrc) CRC_READ_TIMEOUT_MS else DEFAULT_READ_TIMEOUT_MS
+            readTimeoutMs = if (computeCrc) CRC_READ_TIMEOUT_MS else DEFAULT_READ_TIMEOUT_MS,
+            whole = true
         )
         if (resp.statusCode != 200) {
             throw CameraHttpException(
@@ -380,21 +394,42 @@ class CameraHttpClient(
         onProgress: (bytesReceived: Long, totalBytes: Long) -> Unit,
         shouldPause: () -> Boolean = { false }
     ): DownloadResult? {
+        // A whole copy kept from an attempt whose check was put off (the file
+        // changed on the camera while it computed the CRC): checked again,
+        // downloaded again only when the size or the CRC differs.
+        if (entry.sizeBytes > 0L && partFile.isFile && partFile.length() == entry.sizeBytes) {
+            val crc = computeFileCrc32Hex(partFile)
+            if (cameraHasCopy(entry, partFile.length(), crc, partFile)) {
+                return DownloadResult(partFile.length(), crc, partFile.length(), crcChecked = true)
+            }
+        }
         val dl = download("/cfile/${cardPath(entry.folder, entry.name)}", entry, partFile, onProgress, shouldPause)
             ?: return null
         if (dl.crcChecked) return dl
         // The camera said "pending": it learns the CRC as it streams the whole
         // file, so /cinfo has it now (else it reads the file once for it).
-        val info = fetchCardInfo(entry.folder, entry.name).let {
-            if (it.crc32Hex == null) fetchCardInfo(entry.folder, entry.name, computeCrc = true) else it
-        }
-        if (info.sizeBytes != dl.sizeBytes || info.crc32Hex != dl.crc32Hex) {
-            partFile.delete()
+        if (!cameraHasCopy(entry, dl.sizeBytes, dl.crc32Hex, partFile)) {
             throw CameraHttpException(
-                "CRC-32 mismatch: local=${dl.crc32Hex} (${dl.sizeBytes} B) camera=${info.crc32Hex} (${info.sizeBytes} B)"
+                "CRC-32 mismatch: local=${dl.crc32Hex} (${dl.sizeBytes} B) on ${entry.key}"
             )
         }
         return dl.copy(crcChecked = true)
+    }
+
+    /**
+     * The camera's /cinfo says [partFile] ([sizeBytes], [crc32Hex]) is its
+     * file. false: another size or CRC, and the copy is deleted (it comes
+     * again). A "file_changed" (409) while the camera computes the CRC
+     * throws and keeps the copy: it is checked again later, not taken for a
+     * bad copy.
+     */
+    private fun cameraHasCopy(entry: ManifestEntry, sizeBytes: Long, crc32Hex: String, partFile: File): Boolean {
+        val info = fetchCardInfo(entry.folder, entry.name).let {
+            if (it.crc32Hex == null) fetchCardInfo(entry.folder, entry.name, computeCrc = true) else it
+        }
+        if (info.sizeBytes == sizeBytes && info.crc32Hex == crc32Hex) return true
+        partFile.delete()
+        return false
     }
 
     private fun download(
