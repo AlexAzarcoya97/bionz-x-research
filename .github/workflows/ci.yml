@@ -142,7 +142,7 @@ jobs:
 
       - name: Run doc/status verification (docs-only PR)
         if: needs.changes.outputs.docs_only == 'true'
-        run: python -m unittest tests.test_knowledge_map tests.test_research_status_sync tests.test_research_status_dashboard tests.test_avcam_status_svg -q
+        run: python -m unittest tests.test_knowledge_map tests.test_research_status_sync tests.test_research_status_dashboard tests.test_avcam_status_svg tests.test_pages_site -q
 
       - name: Run full offline test suite
         if: needs.changes.outputs.docs_only != 'true'

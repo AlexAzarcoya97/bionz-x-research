@@ -80,6 +80,7 @@ If you have the camera:
 About 90 % of the work runs offline: a QEMU machine family that boots captured firmware to the real
 Sony menu ([`emulators/qemu-a6400/`](emulators/qemu-a6400/README.md)) and a fast Unicorn engine
 that checks mods and OS contracts in CI ([`src/a6400/`](src/a6400/README.md)). Start with
+the **[Interactive Contributor Portal](https://ivica00.github.io/bionz-x-research/)** or
 [docs/DEVELOPERS.md](docs/DEVELOPERS.md); USB video work is in [UVC / PTP](docs/CONTRIBUTING_UVC_PTP.md).
 
 ```bash
