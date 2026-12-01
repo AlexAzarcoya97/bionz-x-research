@@ -714,7 +714,7 @@ whether Mod Loader v2 can load WiFiSync there.
 | `ConPutWriteStill` first 12 bytes | the replayed ones | the replayed ones | the replayed ones | the replayed ones |
 | `im.elf` | the `8.2.6.0` file | the `8.2.6.0` file | its own; one writer at `0x94CC` | its own; one writer at `0x9548` |
 | `libWlanResource.so`, the six modules, `wpa_supplicant`, `wpa_cli`, `wl`, `dhcpd`, BusyBox, the 30 nvram files | the `8.2.6.0` files | the `8.2.6.0` files, but `compat`, `cfg80211`, `mmc_core` and `bcmdhd.ko` rebuilt (same vermagic; `mmc_core` differs only in its build ID) | new; no `wpa_cli` | new; no `wpa_cli`, no `iw` |
-| WL_REG_ON, Backup `0x00F905ED` / `0x00F905EE` | 9 / 18 (`Backup.bin` and `.bak`) | 9 / 18 (`Backup.bin` and `.bak`) | no settings partition in the dump | settings removed from the image |
+| WL_REG_ON, Backup `0x00F905ED` / `0x00F905EE` | 9 / 18 (`Backup.bin` and `.bak`) | 9 / 18 (`Backup.bin` and `.bak`) | 7 / 5, in all 26 factory presets of Sony's 2.00 updater (no settings partition in the dump) | not known: settings removed from the image (ON refused) |
 | Profile | `ilce6100-fwunk-8260` | `ilce7rm3a-fwunk-8260` | `ilce7c-fw200-8260`, offline proof only ([Fsys family B](#fsys-family-b-offline-proof-only)) | `zve10-fw202-8276`, offline proof only |
 
 **ILCE-7RM3A and ILCE-6100.** `analyze` made `ilce7rm3a-fwunk-8260.json` and
@@ -752,23 +752,37 @@ calling contract is the one the mod relies on, and the one place where it is not
   SHA-256 (`ccode=XR`, `regrev=88`). Nothing to change.
 - ILCE-7C and ZV-E10: there is no `high/` folder. The templates use
   `2_4GHz_high_5GHz_high/bcm4339_H_H_%02d.txt`, `2_4GHz_low_5GHz_high/bcm4339_L_H_%02d.txt`
-  and `2_4GHz_low_5GHz_low/bcm4339_L_L_%02d.txt` (27 files each, plus a `rank*.txt` the
-  templates never name). The file with the 6400 file's `ccode=XR` and `regrev=88`, at the
-  same index, is `2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt` on both. Every profile now
-  names its radio file (`radio.nvram`, default `high/bcm4339_H_14.txt`), and the mod passes
-  it to `ap.sh` as `nvram=` unless `wifisync.cfg` sets one
-  ([README, Camera profiles](../mods/wifisync/README.md#camera-profiles)); a 7C or ZV-E10
-  profile would carry `2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt`. On a camera,
+  and `2_4GHz_low_5GHz_low/bcm4339_L_L_%02d.txt` (26 radio files each, where the ILCE-6400
+  has 15 in `high/` and `low/`, plus a `rank*.txt` the templates never name). The file with
+  the 6400 file's `ccode=XR` and `regrev=88`, at the same index, is
+  `2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt` on both: the ILCE-6400's `high/bcm4339_H_14.txt`
+  with one line more, `ed_thresh5g=-80` on the 7C and `ed_thresh5g=-90` on the ZV-E10 (a
+  5 GHz energy-detect threshold), the same 110 lines before it (country, revision, the
+  2.4 and 5 GHz entries). `H_H` is high power on both bands, the counterpart of the
+  ILCE-6400's `high/`. Every profile names its radio file (`radio.nvram`, default
+  `high/bcm4339_H_14.txt`), and the mod passes it to `ap.sh` as `nvram=` unless
+  `wifisync.cfg` sets one ([README, Camera profiles](../mods/wifisync/README.md#camera-profiles));
+  the 7C and ZV-E10 profiles carry `2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt`. On a camera,
   `cat /sys/module/bcmdhd/parameters/nvram_path` while Sony's own Wi-Fi is on shows the
   file Sony chose.
 - Seen on the way, fixed since: `write_effective_cfg()` wrote `ssid`, `psk`, `channel`,
   `width` and `standby` only, so `nvram=`, `country=` and `allow_2g=` in
   `A:/mods/wifisync.cfg` never reached `ap.sh`. It now passes them on, in a safe shape only.
 
-**AP programs.** No body has `tee` or `printf`; all have `usleep`, `insmod`, `rmmod` and
-`ifconfig` as BusyBox applets. BusyBox is 1.29.3 (the ILCE-6400 binary) on the ILCE-6100 and
-ILCE-7RM3A, 1.29.3 rebuilt in 2021 on the ILCE-7C, 1.34.1 (the ILCE-6400A binary) on the
-ZV-E10. Every Wi-Fi module has the vermagic `3.0.27_nl-rt106+ SMP preempt mod_unload ARMv7`.
+**AP programs.** No body has `tee`, and `ap.sh` uses neither `tee` nor `printf`; all have
+`usleep`, `insmod`, `rmmod` and `ifconfig` as BusyBox applets. BusyBox is 1.29.3 (the
+ILCE-6400 binary) on the ILCE-6100 and ILCE-7RM3A, 1.29.3 rebuilt in 2021 on the ILCE-7C
+(192 applets), 1.34.1 (the ILCE-6400A binary, same SHA-256) on the ZV-E10. Every Wi-Fi
+module has the vermagic `3.0.27_nl-rt106+ SMP preempt mod_unload ARMv7`.
+
+Neither the ILCE-7C nor the ZV-E10 has `wpa_cli` (none in `/bin`, `/sbin`, `/usr/bin` or
+`/usr/sbin`), so `ap.sh up` checks the access point with `ap_seen()`, as on the ILCE-6400A.
+On the ILCE-7C (`debugfs` listings of the dump's root and `/usr` images, its BusyBox applet
+and built-in tables) that path has what it uses: `type` and `read` as ash built-ins, `cat`,
+`grep`, `usleep` and `sleep` in `/bin`, and a `wpa_supplicant` (v2.1-devel) that takes `-f`
+(log file) and `-P` (pid file) and logs `CTRL-EVENT-CONNECTED`; `/sys/class/net/wlan0/operstate`
+is the kernel's. On the ZV-E10 BusyBox is the ILCE-6400A file, so the path is the one that
+ran in the ILCE-6400A emulator (`no_wpa_cli: ap_completed (wpa_log)`).
 
 **WL_REG_ON.** The ILCE-6100 and ILCE-7RM3A `libWlanResource.so` is the ILCE-6400 `8.2.6.0`
 file. `initializePort_bcm4339` on the ILCE-7C is the 6400's but for its trace line number,
@@ -978,9 +992,13 @@ an Fsys question:
 
 - WL_REG_ON: group 7, bit 5 on the ILCE-7C, read in its 2.00 updater's factory presets (the
   dump has no settings partition); not known on the ZV-E10, where the mod refuses ON.
-- Radio file: the default `high/bcm4339_H_14.txt` is not on these bodies (see **Radio file**
-  above), so `ap.sh` as it stands cannot bring the access point up; `wpa_cli` is absent.
-- Mod Loader v2: an ILCE-7C target exists (not checked here); there is no ZV-E10 target.
+- Radio file: both profiles name `2_4GHz_high_5GHz_high/bcm4339_H_H_14.txt` (see **Radio
+  file** above); which index Sony itself picks on a given camera was not read on one.
+  `wpa_cli` is absent; `ap.sh` checks the access point without it (see **AP programs**).
+- Mod Loader v2: a first session needs the body's Mod Loader v2 running on real hardware. The
+  ILCE-7C's `a7c` target is another contributor's work, so far shown only in an emulator
+  ([E9203](evidence/9203-ilce-7c-qemu-and-mlv2-port.md), QEMU `sony-a7c`); this package was not
+  run there. There is no ZV-E10 target in this repository.
 
 Run it (Python with `unicorn` and `pyelftools`, folders read-only):
 
