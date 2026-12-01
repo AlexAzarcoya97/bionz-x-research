@@ -33,8 +33,11 @@
       "prior_evidence": [
         "E4006"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     },
     {
       "page": "0xfc098000",
@@ -42,8 +45,11 @@
       "prior_evidence": [
         "E4006"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     },
     {
       "page": "0xfc0a9000",
@@ -52,8 +58,11 @@
         "E0757:dfe",
         "E4003"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4003",
+        "E8103"
+      ]
     },
     {
       "page": "0xfc0ac000",
@@ -61,8 +70,11 @@
       "prior_evidence": [
         "E4003"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4003",
+        "E8103"
+      ]
     },
     {
       "page": "0xfc0e1000",
@@ -94,8 +106,11 @@
       "bases": 4,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4003",
+        "E8103"
+      ]
     },
     {
       "va": "0x63780bd8",
@@ -112,8 +127,11 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     },
     {
       "va": "0x63780cd4",
@@ -131,8 +149,11 @@
       "bases": 2,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     },
     {
       "va": "0x63780d54",
@@ -149,8 +170,11 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     },
     {
       "va": "0x63780dc8",
@@ -167,8 +191,11 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E4006",
+        "E8103"
+      ]
     }
   ],
   "strings": [
