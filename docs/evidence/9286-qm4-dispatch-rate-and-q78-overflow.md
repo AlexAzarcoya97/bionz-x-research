@@ -53,9 +53,16 @@
      encoder overflowed (`m1/film_post_poll_15.log:4, :60, :61`; 56 `fp_batch` lines). A linear
      row-rate extrapolation gives **≥ 692,621 B** (620,589 × 500/448) for the full pass: the q78
      rung is ~72 KB over the slot. An offline harness that drives the same header-only encoder
-     over the captured stock JPEG (no look pipeline, so absolute sizes are not the guest's)
-     overflows at row 458/500 for q78 and 429/500 for q92, reproducing the same "q78 does not
-     fit" ordering (`q78_accounting.log`, `host_qsize.c`).
+     over the captured stock JPEG overflows at row 458/500 for q78 and 429/500 for q92
+     (`q78_accounting.log`:3-4, `host_qsize.c`), reproducing the same "q78 does not fit"
+     ordering. **The harness is not a fit predictor and is subordinate here:**
+     `q78_accounting.log`:5 records the *same host model overflowing at q65 as well* (row
+     468/500, `fits=0`), because it runs a header-only encode of the 819,200-byte stock
+     capture with no look pipeline and no destination-constrained fallback, so its absolute
+     sizes are not the guest's and it cannot separate fitting from non-fitting rungs — it
+     only orders the three rungs by how early they overflow. The governing evidence for the
+     fitting rung is the **guest** measurement, the 587,871 B q65 core in b1; the no-look
+     host model is the weaker instrument.
   7. **b1 fix — a single quality-65 pass fits and is receipted.** Diagnostic build
      `FP_SINGLE_PASS + FP_BASE_Q=65` on the current tracked source
      (`build-base65/FilmPost_ilce6400_8257_base65.mod`, 40,432 B, `fb0387cc…de66`, flags `0x2C`,
@@ -70,7 +77,11 @@
      `ladder-r2` (20.486202 s) and logged `fp_jpg … sz=0009782d->0008f85f mm=001c1000 cfg=4000
      nw=3 sl=1 ms=005dbf`, i.e. the **same 587,871 B** as the single q65 pass, in 23,999 ms
      (2.32 single-pass times). The q92 and q78 rungs therefore fail on the slot and q65 is the
-     first rung that fits; the single q65 pass reproduces the ladder's output exactly.
+     first rung that fits; the single q65 pass is **core byte-identical** to the ladder's output
+     (SHA-256 `b4072756…d8fb73` over the `[DQT 100,352, EOI+2 688,223)` core, 587,871 B, in both
+     exports — `q65-core-hash.txt`). The two whole-JPEG digests differ (`bd00f3b3…9fc3` vs
+     `3a57a675…4067273`, `q65-r3/analysis.json`:94, `ladder-r2/analysis.json`:94), so identity is
+     claimed for the core range only, not the whole file.
   9. **Configuration honesty.** This round's diagnostic builds carry the current tracked
      submenu defaults, so the guest logs **`cfg=4000`** (halation Off, 35mm ISO 250 grain,
      quality High 92) and the working mmap shrinks to `mm=001c1000` (no halation planes).
@@ -99,11 +110,15 @@
 
   The entry word in each hook read equals that run's `mod_on|1`; the source table is
   `dispatch-summary.tsv`.
-- **Status:** **B is fixed** as a diagnostic configuration (single q65 pass fits the original slot
-  and is receipted with `fp_jpg` and the on-disk core); **A is bounded, not solved** — the
-  no-entry mode persists at 2/6 (a1) and 4/6 (a2b), the WriteStill patch is proven present in
-  every no-entry sample, and the menu-interaction hypothesis is not supported at this N.
-  QM-4 remains a reliability item: 6 of 12 arm samples did not dispatch.
+- **Status:** **q78 is root-caused, not fixed:** the full pass needs ≥ 692,621 B against the
+  620,589-byte original slot, so the q78 rung remains structurally unfit for that slot. The q65
+  **diagnostic configuration** produces a fitting single pass (587,871 B, 10,331 ms, core
+  byte-identical to the ladder's), but it dispatched in only **1 of 3** base65 boots (`q65-r2`
+  was a clean no-dispatch), so it is a fitting rung, not a reliability fix. **A is bounded, not
+  solved** — the no-entry mode persists at 2/6 (a1) and 4/6 (a2b), the WriteStill patch is
+  proven present in every no-entry sample, and the menu-interaction hypothesis is neither
+  supported nor excluded at this N. QM-4 remains a reliability item: 6 of 12 arm samples did
+  not dispatch, and the B arm contributes a clean no-dispatch of its own (`q65-r2`).
 - **Firmware hash / configuration:**
   - `emulators/qemu-a6400/data/av-cam.bin`, `16,674,456 B`, `90d515cf…`; packaged inputs
     fingerprint unchanged in every run (`data_dir_unchanged: true`).
@@ -119,7 +134,8 @@
   `matrix_dispatch.sh` / `matrix_dispatch2.sh` (arms), `matrix_b.sh` (B), `build_diag.sh`
   (diagnostic builds under `build-ladderlog/`, `build-base65/`), `host_qsize.c` +
   `host_qsize_m1.log`, `mmap_probe.c` + `q78_accounting.log`, `dispatch-summary.tsv`,
-  `dispatch-matrix.log`, `dispatch2-matrix.log`, `b-matrix.log`, and the per-run directories
+  `dispatch-matrix.log`, `dispatch2-matrix.log`, `b-matrix.log`, `q65-core-hash.txt` (MED-1
+  core SHA-256 comparison), and the per-run directories
   `a1-r1..r6/`, `a2b-r1..r6/`, `a2-r1..r2/`, `ladder-r1..r3/`, `q65-r1..r3/` with
   `analysis.json`, `serial.log`, `driver.log`, `polls.json`, `film_post_poll_*.log`,
   `mod_loader_open1.log`, `export_after/`.
@@ -135,22 +151,33 @@
     r1/r5 `"none"`.
   - `q65-r3` log: `fp_mode manual`, `fp_on cfg=4000`, `fp_jpg #0001 … sz=0009782d->0008f85f
     mm=001c1000 cfg=4000 nw=3 sl=1 ms=00285b`; `ladder-r2` the same line with `ms=005dbf`.
-  - Faults in the B arm: `ladder-r1` (UTIMER3, 21.817222 s, no dispatch), `q65-r1` (UTIMER2,
-    21.824175 s, no dispatch), `ladder-r3` (`uipc_dumper`, no dispatch); the accepted runs are
-    fault-free.
+  - B-arm attempt account (6 boots, 2 dispatched, each build **1 of 3**): `q65-r1` (UTIMER2
+    fault, 21.824175 s, no dispatch), `q65-r2` (**clean — no fault — and still no dispatch**:
+    `q65-r2/analysis.json`:92-100 has `"dispatch": "none"`, `fp_jpg_lines: 0`, and
+    `"photo": {"error": "Expected exactly one new DCIM JPEG, found 0"}`), `q65-r3` (dispatch,
+    587,871 B core); `ladder-r1` (UTIMER3, 21.817222 s, no dispatch), `ladder-r2` (dispatch,
+    587,871 B core), `ladder-r3` (`uipc_dumper` process fault at 20.387279 s, no dispatch).
+    `q65-r2` is therefore a no-dispatch independent of any fault, i.e. the QM-4 reliability
+    mode is present in the B arm too, not only in the a1/a2b arms.
   - The base65 and ladderlog builds were built with `build_diag.sh`; the Unicorn suite on
     `build-ladderlog` passes all five pipeline checks (4:2:2, 4:2:0, grain-only, halation-only,
     headerless; `ALL UNICORN CHECKS PASSED`, peak_mmap 524,288 B).
 - **Conclusion and its limits:**
-  - **A:** the no-entry mode is a dispatch skip, not a missing patch, and a pre-window menu
-    open/close neither removes it nor makes it worse beyond sampling noise (2/6 vs 4/6,
-    p ≈ 0.57). The menu hypothesis is bounded out at this N. The remaining call sites are the
-    shutter decision and the capture/release path inside av-cam; reading them needs a
-    shutter-time observer the current harness does not have.
+  - **A:** the no-entry mode is a dispatch skip, not a missing patch. At N = 6 per arm **both a
+    benefit and a harm from the pre-window menu open/close remain unresolved**: the observed
+    2/6 vs 4/6 difference is not statistically significant (Fisher's exact p ≈ 0.57) and a
+    sample this size cannot exclude a real effect in either direction, so the menu-interaction
+    hypothesis is neither supported nor ruled out at this N (see the N ≥ 12 item below). The
+    remaining call sites are the shutter decision and the capture/release path inside av-cam;
+    reading them needs a shutter-time observer the current harness does not have.
   - **B:** the overflow is a destination-capacity failure against the **620,589-byte original
-    slot**, not against the 3,637,248-byte working mmap (now reproduced exactly). A single q65
-    pass fits (587,871 B, 10,331 ms) and reproduces the production ladder's accepted output
-    byte for byte, so the q92/q78 rungs are the ones that fail.
+    slot**, not against the 3,637,248-byte working mmap (recomputed to the logged `0x378000`).
+    A single q65 pass fits (587,871 B, 10,331 ms) and its main core is byte-identical to the
+    production ladder's accepted core (SHA-256 `b4072756…d8fb73` over `[DQT, EOI+2)` in both
+    exports — `q65-core-hash.txt`; the whole-file digests differ, so only the core range is
+    claimed), so the q92/q78 rungs are the ones that fail. This is a fitting diagnostic
+    configuration, **not a q78 fix**: q78 still needs ≥ 692,621 B and remains unfit for the
+    slot.
   - The single-pass q65 build is a **diagnostic configuration**, not a proposal to replace the
     ladder: the ladder already delivers the same 587,871 B, and the nfc-rfdet-idle fix removed
     the ~36 s deadline that the single-pass flag was invented for.
