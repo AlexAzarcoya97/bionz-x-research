@@ -1562,7 +1562,8 @@
         "C8105",
         "C0814",
         "C8107",
-        "C8108"
+        "C8108",
+        "C8109"
       ],
       "inactive_claims": []
     },
@@ -24725,6 +24726,13 @@
         "id": "C5013",
         "file": "2865-avcam-9r-cmd-dfe-ec-out-sa-tag-consumers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8109",
+        "file": "2865-avcam-9r-cmd-dfe-ec-out-sa-tag-consumers.md",
+        "status": "verified-offline"
       }
     ],
     "E3000": [
@@ -28079,6 +28087,13 @@
         "id": "C8108",
         "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8109",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
       }
     ],
     "E8101": [
@@ -28143,6 +28158,13 @@
         "id": "C8107",
         "file": "8104-dfeout-o2c-rdcw0-contracts.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8109",
+        "file": "8104-dfeout-o2c-rdcw0-contracts.md",
+        "status": "verified-offline"
       }
     ],
     "E8105": [
@@ -28185,6 +28207,15 @@
         "kind": "claim",
         "id": "C8108",
         "file": "8108-dfeout-header-slot-players.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8109": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8109",
+        "file": "8109-dfeout-o2e-channel-start-order.md",
         "status": "verified-offline"
       }
     ],
@@ -36420,6 +36451,9 @@
       "imaging-pipeline"
     ],
     "8108-dfeout-header-slot-players.md": [
+      "imaging-pipeline"
+    ],
+    "8109-dfeout-o2e-channel-start-order.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

@@ -201,6 +201,16 @@ separate from this register-accessor census and is not changed here.
 4. **Arming order (O2E).** Resolve the live-view/mode-change roots through
    `service-roots.tsv`, the command table and vtables down to the O1/O2 writers. Emit a
    golden ordered write script per drive mode and the `standalone-diff-checklist`.
+   - **Start leg ([E8109](evidence/8109-dfeout-o2e-channel-start-order.md)).** The driver
+     API `Start` `0x63d1fc4e` reaches the channel start routine `0x6377f1d0`, which
+     starts each unit enabled in the channel mask `ch+0x28` in a fixed order: OutSgc
+     (`0xFC0A7C10`), OfSgc (`0xFC0AD610..F610`), the RdcW0 AIF channel (`0xFC0A9200`),
+     `Nr`, `Img`, `IfmtSub`, then `Ifmt` (`Ifmt_LnkSgc` `0xFC0A1310`, `Ifmt_RcvSgc`
+     `0xFC0A1210`), `Aif` type 4 and `TrsSgc`. The output side is started before the
+     input formatter. Mwrap, the DfeTop enables and the header scripts are not on this
+     path, and the mode-set `0x6377d57c` writes no registers. `preview-call-chain` is
+     `LOCATED`. The per-mode mask and the header-script caller are still open.
+
 5. **Replay.** Promote items to `SPEC_READY` only with original-code Unicorn replays
    (`stub_hits == []`, same harness as E4006).
 
