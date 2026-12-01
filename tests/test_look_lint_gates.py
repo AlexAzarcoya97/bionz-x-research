@@ -520,7 +520,7 @@ class TestProductionLintPaths(unittest.TestCase):
         self.assertIn("clipping", str(caught.exception))
 
     def test_export_golden_warn_look_proceeds_and_is_disclosed(self):
-        report = self.export_golden.lint_shipped_look("Classic Neg", "movie")
+        report = self.export_golden.lint_shipped_look("Acros", "movie")
         self.assertEqual(report["verdict"], ll.WARN)
         gates = {row["gate"]: row for row in report["results"]}
         self.assertEqual(gates["banding"]["status"], ll.WARN)

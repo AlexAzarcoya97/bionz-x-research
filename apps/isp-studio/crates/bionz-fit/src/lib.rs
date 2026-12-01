@@ -35,6 +35,8 @@ pub struct Recipe {
     #[serde(default)]
     pub highlight_desat: f64,
     #[serde(default)]
+    pub shadow_desat: f64,
+    #[serde(default)]
     pub sky_luma: f64,
     #[serde(default)]
     pub sky_sat: f64,
@@ -45,7 +47,11 @@ pub struct Recipe {
     #[serde(default)]
     pub red_luma: f64,
     #[serde(default)]
+    pub red_sat: f64,
+    #[serde(default)]
     pub red_highlight_hue: f64,
+    #[serde(default)]
+    pub yellow_hue: f64,
     #[serde(default = "default_skin")]
     pub skin_protect: f64,
     #[serde(default)]
@@ -130,6 +136,12 @@ pub fn evaluate_recipe(rgb: &[f64], recipe: &Recipe) -> Vec<f64> {
                 color[c] = y_out + (1.0 - hi) * (color[c] - y_out);
             }
         }
+        if recipe.shadow_desat > 0.0 {
+            let sh = recipe.shadow_desat * ((0.38 - y_out) / 0.35).clamp(0.0, 1.0);
+            for c in 0..3 {
+                color[c] = y_out + (1.0 - sh) * (color[c] - y_out);
+            }
+        }
         // Chromatic warmth: luminance-tapered midtone tint (see `_look_matrix` in the Python recipe).
         if recipe.warmth.abs() > 1e-9 {
             let ym = y_out.clamp(0.0, 1.0);
@@ -141,7 +153,7 @@ pub fn evaluate_recipe(rgb: &[f64], recipe: &Recipe) -> Vec<f64> {
         }
         let dy = (recipe.sky_luma * w_sky + recipe.foliage_luma * w_foliage + recipe.red_luma * w_red)
             * (0.25 + 0.75 * (std::f64::consts::PI * y_out.clamp(0.0, 1.0)).sin());
-        let sat_adj = 1.0 + (recipe.sky_sat * w_sky + recipe.foliage_sat * w_foliage) * (1.0 - 0.7 * skin);
+        let sat_adj = 1.0 + (recipe.sky_sat * w_sky + recipe.foliage_sat * w_foliage + recipe.red_sat * w_red) * (1.0 - 0.7 * skin);
         let y_adj = (y_out + dy).clamp(0.0, 1.0);
         for c in 0..3 {
             color[c] = y_adj + sat_adj * (color[c] - y_out);
@@ -151,6 +163,12 @@ pub fn evaluate_recipe(rgb: &[f64], recipe: &Recipe) -> Vec<f64> {
             let twist = recipe.red_highlight_hue * hi_w;
             color[1] = (color[1] + twist * 0.22 * (color[0] - color[1])).clamp(0.0, 1.0);
             color[2] = (color[2] - twist * 0.12 * (color[0] - color[2])).clamp(0.0, 1.0);
+        }
+        if recipe.yellow_hue.abs() > 1e-6 {
+            let w_yellow = hue_weight(hue, 275.0, 40.0) * sat_mask * (1.0 - 0.5 * skin);
+            let y_twist = recipe.yellow_hue * w_yellow;
+            color[0] = (color[0] + y_twist * 0.15 * (color[1] - color[2])).clamp(0.0, 1.0);
+            color[1] = (color[1] - y_twist * 0.10 * (color[1] - color[2])).clamp(0.0, 1.0);
         }
         let w_shad = (1.0 - y_adj / 0.45).clamp(0.0, 1.0).powf(1.4);
         let w_hi = ((y_adj - 0.48) / 0.48).clamp(0.0, 1.0).powf(1.3);
@@ -1124,7 +1142,7 @@ mod tests {
             .map(|i| u32::from_le_bytes([bytes[i * 4], bytes[i * 4 + 1], bytes[i * 4 + 2], bytes[i * 4 + 3]]))
             .collect();
         let knots = ec_knot_positions(&bionz_core::EC_RECORD31_EXPONENTS).unwrap();
-        let recipe = Recipe { name: "Gold 200".into(), shadow_toe: -0.06, mid_contrast: 1.10, crossover: 0.27, highlight_rolloff: 0.36, shoulder: 0.35, black_fade: 0.006, white_ceiling: 0.995, saturation: 1.08, warmth: 0.045, red_amber: 0.14, green_olive: 0.05, blue_cyan: 0.08, highlight_desat: 0.2, sky_luma: -0.07, sky_sat: -0.06, foliage_luma: 0.04, foliage_sat: 0.03, red_luma: 0.04, red_highlight_hue: 0.1, skin_protect: 0.88, shadow_warmth: 0.015, shadow_tint: 0.0, highlight_warmth: 0.038, highlight_tint: 0.0, monochrome: false, bw_weights: [0.3, 0.59, 0.11], sepia: false };
+        let recipe = Recipe { name: "Gold 200".into(), shadow_toe: -0.06, mid_contrast: 1.10, crossover: 0.27, highlight_rolloff: 0.36, shoulder: 0.35, black_fade: 0.006, white_ceiling: 0.995, saturation: 1.08, warmth: 0.045, red_amber: 0.14, green_olive: 0.05, blue_cyan: 0.08, highlight_desat: 0.2, shadow_desat: 0.0, sky_luma: -0.07, sky_sat: -0.06, foliage_luma: 0.04, foliage_sat: 0.03, red_luma: 0.04, red_sat: 0.0, red_highlight_hue: 0.1, yellow_hue: 0.0, skin_protect: 0.88, shadow_warmth: 0.015, shadow_tint: 0.0, highlight_warmth: 0.038, highlight_tint: 0.0, monochrome: false, bw_weights: [0.3, 0.59, 0.11], sepia: false };
         let cube = recipe_cube(&recipe, 17);
         let sample_gamma = |gamma: &[u16], x: f64| -> f64 {
             let pos = x.clamp(0.0, 1.0) * 95.0;
@@ -1179,7 +1197,7 @@ mod tests {
     #[test]
     fn filmic_curve_is_c1_monotone_and_anchored() {
         let recipes = [
-            Recipe { name: "gold".into(), shadow_toe: -0.06, mid_contrast: 1.10, crossover: 0.27, highlight_rolloff: 0.36, shoulder: 0.35, black_fade: 0.006, white_ceiling: 0.995, saturation: 1.08, warmth: 0.045, red_amber: 0.14, green_olive: 0.05, blue_cyan: 0.08, highlight_desat: 0.2, sky_luma: -0.07, sky_sat: -0.06, foliage_luma: 0.04, foliage_sat: 0.03, red_luma: 0.04, red_highlight_hue: 0.1, skin_protect: 0.88, shadow_warmth: 0.015, shadow_tint: 0.0, highlight_warmth: 0.038, highlight_tint: 0.0, monochrome: false, bw_weights: [0.3, 0.59, 0.11], sepia: false },
+            Recipe { name: "gold".into(), shadow_toe: -0.06, mid_contrast: 1.10, crossover: 0.27, highlight_rolloff: 0.36, shoulder: 0.35, black_fade: 0.006, white_ceiling: 0.995, saturation: 1.08, warmth: 0.045, red_amber: 0.14, green_olive: 0.05, blue_cyan: 0.08, highlight_desat: 0.2, shadow_desat: 0.0, sky_luma: -0.07, sky_sat: -0.06, foliage_luma: 0.04, foliage_sat: 0.03, red_luma: 0.04, red_sat: 0.0, red_highlight_hue: 0.1, yellow_hue: 0.0, skin_protect: 0.88, shadow_warmth: 0.015, shadow_tint: 0.0, highlight_warmth: 0.038, highlight_tint: 0.0, monochrome: false, bw_weights: [0.3, 0.59, 0.11], sepia: false },
             Recipe { name: "eterna".into(), shadow_toe: 0.12, mid_contrast: 0.85, crossover: 0.28, highlight_rolloff: 0.65, shoulder: 0.55, black_fade: 0.014, white_ceiling: 0.965, ..Recipe::default_for_test() },
             Recipe { name: "chrome".into(), shadow_toe: -0.15, mid_contrast: 1.18, crossover: 0.28, highlight_rolloff: 0.44, black_fade: 0.004, white_ceiling: 0.99, ..Recipe::default_for_test() },
         ];
@@ -1276,8 +1294,8 @@ impl Recipe {
         Recipe {
             name: String::new(), shadow_toe: 0.0, mid_contrast: 1.0, crossover: 0.28, highlight_rolloff: 0.0, shoulder: 0.0,
             black_fade: 0.0, white_ceiling: 1.0, saturation: 1.0, warmth: 0.0, red_amber: 0.0, green_olive: 0.0,
-            blue_cyan: 0.0, highlight_desat: 0.0, sky_luma: 0.0, sky_sat: 0.0, foliage_luma: 0.0, foliage_sat: 0.0,
-            red_luma: 0.0, red_highlight_hue: 0.0, skin_protect: 0.65, shadow_warmth: 0.0, shadow_tint: 0.0,
+            blue_cyan: 0.0, highlight_desat: 0.0, shadow_desat: 0.0, sky_luma: 0.0, sky_sat: 0.0, foliage_luma: 0.0, foliage_sat: 0.0,
+            red_luma: 0.0, red_sat: 0.0, red_highlight_hue: 0.0, yellow_hue: 0.0, skin_protect: 0.65, shadow_warmth: 0.0, shadow_tint: 0.0,
             highlight_warmth: 0.0, highlight_tint: 0.0, monochrome: false, bw_weights: [0.30, 0.59, 0.11], sepia: false,
         }
     }
