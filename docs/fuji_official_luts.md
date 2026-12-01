@@ -70,8 +70,11 @@ carry identical headers, so the content cannot decide.
 `metrics` runs only when the fit stage returned exactly `ok`; any other fit
 status (`unavailable`, `lint-fail`, `error`) records `metrics` as `unavailable`
 with the fit status and its reason, never a number. The fit additionally clears
-`task.preset` on every failure path, so there is no partially fitted look left
-for the metrics stage to measure.
+`task.preset` on every failure path through one `_clear_fit(task, reason)` helper
+(which also sets `metrics_allowed = False` and `metrics_reason`), including the
+stock-table and live-matrix refusals that return before any conversion is
+attempted, so there is no partially fitted look left for the metrics stage to
+measure.
 
 ### Stage statuses
 
@@ -177,14 +180,34 @@ in either case.
 
 ### Write confinement
 
-Every write the harness performs - the drop folder, `<drop>/extracted/`, the
-report directory/JSON/Markdown paths and the `--init` target - must resolve
+Every write the harness performs - the drop folder, its README, `<drop>/extracted/`,
+the report directory/JSON/Markdown paths and the `--init` target - must resolve
 inside the module constant `WRITE_ROOT` (default `<repo>/artifacts`, which is
 gitignored). Resolution follows symlinks, so a link pointing out of the root is
 refused too. A refused path produces an honest `refusing ... outside the write
 root ...` message on stderr, exit code `2`, and no files or directories.
 `emulators/` is never written. Tests monkeypatch `WRITE_ROOT` to a temporary
 directory, which is the same boundary rather than a bypass.
+
+Writes go through two helpers instead of raw `Path.write_text` / `Path.mkdir`
+calls:
+
+- `mkdir_confined(path, label)` - `confine_write` first, then `mkdir` on the
+  **returned resolved** path, so nothing is created before the check passes.
+- `write_text_confined(path, text, label)` - `confine_write`, then the write to
+  the resolved target, with one extra rule: **a path that is itself a symlink is
+  refused**, even when the link resolves inside `WRITE_ROOT` (`refusing ... is a
+  symlink`). Resolving first and writing second would let a retargetable link
+  swap the checked and the written target, so no link is ever written through:
+  a dangling or redirected `README.md` in the drop folder is refused rather than
+  followed, while an existing README (link or not) is still kept untouched.
+
+`extract_member` is the single documented exemption: it resolves its destination
+with `_inside()` after `confine_write` resolved the extraction root, and both its
+`mkdir` and its `open("wb")` use that resolved path. An AST invariant test
+(`TestRawWriteCallSites`) parses the harness and fails if any
+`write_text`/`write_bytes`/`mkdir`/write-mode `open` call site sits outside a
+`*_confined` helper or that exemption.
 
 Verification:
 
