@@ -40,8 +40,10 @@
         "E4003",
         "E4006"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "page": "0xfc0a7000",
@@ -927,8 +929,10 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "va": "0x63cd7956",
@@ -1104,8 +1108,10 @@
       "referencing_functions": [
         "0x637871da"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "va": "0x63ef42e5",
@@ -1113,8 +1119,10 @@
       "referencing_functions": [
         "0x637872b6"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "va": "0x63ef430a",
@@ -1122,15 +1130,19 @@
       "referencing_functions": [
         "0x637872b6"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "va": "0x63ef4325",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "va": "0x63ef44bc",
@@ -1150,8 +1162,10 @@
       "va": "0x63ef4cca",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     }
   ]
 }
