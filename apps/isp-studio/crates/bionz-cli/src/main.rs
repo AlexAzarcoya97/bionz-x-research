@@ -243,11 +243,100 @@ enum Command {
         /// Output folder for the JSON report and PNGs.
         #[arg(short, long)]
         output: PathBuf,
+        /// Run the five `RecipeChart` v2 look gates on every preset (Photo and Movie tables)
+        /// without any ARW. Writes `preset-lint.json` and fails on an unwaived gate failure.
+        #[arg(long)]
+        lint_only: bool,
+        /// Skip the five look gates in the ARW evaluation (dev escape hatch; the gates are on by
+        /// default and an unwaived failure fails the run).
+        #[arg(long)]
+        no_lint: bool,
     },
 }
 
 fn hex32(bytes: &[u8; 32]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Lint one preset's Photo and Movie tables through the five `RecipeChart` v2 gates.
+///
+/// The waivers come from the container's own `look.toml`; an unwaived failure is counted so the
+/// caller can fail the run (default deny).
+fn lint_preset_into(
+    look: &bionz_preset::Bzlook,
+    rows: &mut Vec<serde_json::Value>,
+    failures: &mut usize,
+) -> anyhow::Result<()> {
+    use bionz_preset::look_lint;
+    let waivers = look_lint::parse_waivers(&look.meta.lint_waivers).map_err(anyhow::Error::msg)?;
+    let mut jobs: Vec<(&str, &str, &bionz_preset::CompiledTables, bool)> = Vec::new();
+    for (target, table) in &look.compiled {
+        jobs.push((look.meta.name.as_str(), target.as_str(), table, false));
+    }
+    for (target, table) in &look.compiled_movie {
+        jobs.push((look.meta.name.as_str(), target.as_str(), table, true));
+    }
+    for (name, target, table, movie) in jobs {
+        let results = if movie {
+            look_lint::lint_movie_table(table, &waivers)
+        } else {
+            look_lint::lint_photo_table(table, &waivers)
+        };
+        let status = look_lint::verdict(&results);
+        if status == look_lint::Status::Fail {
+            *failures += 1;
+        }
+        let waived: Vec<&str> = results
+            .iter()
+            .filter(|r| r.status == look_lint::Status::Waived)
+            .map(|r| r.gate.name())
+            .collect();
+        let notable: Vec<String> = results
+            .iter()
+            .filter(|r| matches!(r.status, look_lint::Status::Warn | look_lint::Status::Fail))
+            .map(|r| format!("{}={:.3}({})", r.gate.name(), r.value, r.status.name()))
+            .collect();
+        let mode = if movie { "movie" } else { "photo" };
+        println!(
+            "  lint {name:24} {target} {mode}: {}{}{}",
+            status.name(),
+            if waived.is_empty() { String::new() } else { format!(" (waived: {})", waived.join(", ")) },
+            if notable.is_empty() { String::new() } else { format!(" [{}]", notable.join(" ")) },
+        );
+        rows.push(serde_json::json!({
+            "preset": name,
+            "target": target,
+            "mode": mode,
+            "verdict": status.name(),
+            "chart_version": look_lint::CHART_VERSION,
+            "source": if table.has_synthetic_stock() { "synthetic-stock" } else { "real-stock" },
+            "waivers": waived,
+            "results": results.iter().map(|r| {
+                let (warn, fail) = r.gate.thresholds();
+                serde_json::json!({
+                    "gate": r.gate.name(),
+                    "status": r.status.name(),
+                    "value": r.value,
+                    "warn": warn,
+                    "fail": fail,
+                    "detail": r.detail,
+                })
+            }).collect::<Vec<_>>(),
+        }));
+    }
+    Ok(())
+}
+
+fn write_lint_report(output: &Path, rows: &[serde_json::Value]) -> anyhow::Result<PathBuf> {
+    let path = output.join("preset-lint.json");
+    let document = serde_json::json!({
+        "schema": "bionz-look-lint/1",
+        "chart_version": bionz_preset::look_lint::CHART_VERSION,
+        "source": "mods/film_sims/presets (real-stock .bzlook containers)",
+        "tables": rows,
+    });
+    std::fs::write(&path, serde_json::to_string_pretty(&document)?)?;
+    Ok(path)
 }
 
 /// Refuse a packed header whose table was compiled against another `av-cam.bin`.
@@ -658,11 +747,50 @@ fn main() -> anyhow::Result<()> {
                 image.width, image.height, decoded_ms, gpu_ms, backend, image.note
             );
         }
-        Command::PresetEval { inputs, presets, target, camera, dcv, dcv_q, dcv_gain, iso_model, ev, png_side, output } => {
+        Command::PresetEval { inputs, presets, target, camera, dcv, dcv_q, dcv_gain, iso_model, ev, png_side, output, lint_only, no_lint } => {
             use bionz_core::spatial::{DcvLayout, DcvTable, DemosaicMode, FrontOptions};
-            anyhow::ensure!(!inputs.is_empty(), "pass at least one ARW");
             anyhow::ensure!(presets.is_dir(), "preset folder {} does not exist", presets.display());
             std::fs::create_dir_all(&output)?;
+            anyhow::ensure!(!(lint_only && no_lint), "--lint-only and --no-lint are exclusive");
+            let mut preset_paths: Vec<PathBuf> = std::fs::read_dir(&presets)?
+                .flatten()
+                .map(|e| e.path())
+                .filter(|p| p.extension().is_some_and(|x| x.eq_ignore_ascii_case("bzlook")))
+                .collect();
+            preset_paths.sort();
+            anyhow::ensure!(!preset_paths.is_empty(), "no .bzlook files in {}", presets.display());
+            // The five look gates run on every preset's Photo and Movie tables before (and
+            // without) any ARW: they are a property of the look, not of the scene.
+            let mut lint_rows = Vec::new();
+            let mut lint_failures = 0usize;
+            if !no_lint {
+                for path in &preset_paths {
+                    let look = load_bzlook(path)?;
+                    lint_preset_into(&look, &mut lint_rows, &mut lint_failures)?;
+                }
+                println!(
+                    "look lint: {} table(s) over {} preset(s), {lint_failures} unwaived failure(s)",
+                    lint_rows.len(),
+                    preset_paths.len()
+                );
+                let lint_path = write_lint_report(&output, &lint_rows)?;
+                println!("wrote {}", lint_path.display());
+            }
+            if lint_only {
+                anyhow::ensure!(lint_failures == 0, "{lint_failures} preset table(s) failed an unwaived look gate");
+                return Ok(());
+            }
+            anyhow::ensure!(!inputs.is_empty(), "pass at least one ARW (or --lint-only to just lint the presets)");
+            let lint_verdict = |name: &str, mode: &str| -> Option<String> {
+                lint_rows
+                    .iter()
+                    .find(|row| {
+                        row["preset"].as_str() == Some(name)
+                            && row["mode"].as_str() == Some(mode)
+                            && row["target"].as_str() == Some(target.as_str())
+                    })
+                    .and_then(|row| row["verdict"].as_str().map(str::to_string))
+            };
             // Stock still table: --dcv or the checkout's firmware extraction.
             let dcv_path = dcv.or_else(find_stock_still_table);
             let still_coef = match &dcv_path {
@@ -680,13 +808,6 @@ fn main() -> anyhow::Result<()> {
                     None
                 }
             };
-            let mut preset_paths: Vec<PathBuf> = std::fs::read_dir(&presets)?
-                .flatten()
-                .map(|e| e.path())
-                .filter(|p| p.extension().is_some_and(|x| x.eq_ignore_ascii_case("bzlook")))
-                .collect();
-            preset_paths.sort();
-            anyhow::ensure!(!preset_paths.is_empty(), "no .bzlook files in {}", presets.display());
             let mut report = Vec::new();
             for arw in &inputs {
                 let jpg = match &camera {
@@ -793,6 +914,7 @@ fn main() -> anyhow::Result<()> {
                         "highlight_retention": metrics.highlight_retention,
                         "lut_rail_abs": rail,
                         "lut_rail_nodes": rail_nodes,
+                        "lint_verdict": lint_verdict(&look.meta.name, "photo"),
                         "comparison_png": png.display().to_string(),
                     }));
                 }
@@ -800,6 +922,7 @@ fn main() -> anyhow::Result<()> {
             let path = output.join("preset-eval.json");
             std::fs::write(&path, serde_json::to_string_pretty(&report)?)?;
             println!("wrote {}", path.display());
+            anyhow::ensure!(lint_failures == 0, "{lint_failures} preset table(s) failed an unwaived look gate");
         }
         Command::Dcv { input, gain, output } => {
             let bytes = std::fs::read(&input)?;

@@ -15,6 +15,8 @@ pub const BZLK_MAGIC: &[u8; 4] = b"BZLK";
 /// compiler, WSL or Python on the user's machine.
 pub mod smod_v2;
 pub use smod_v2::{emit_live_smod_v2, emit_smod_v2, live_template_layout, mod_filename, template_layout};
+/// redlamp `RecipeChart` v2 five-gate look linter (see `look_lint.rs`).
+pub mod look_lint;
 /// Stock tables extracted from the hash-verified ILCE-6400 2.00 `av-cam.bin`
 /// (`apps/lut-converter/tools/emit_stock_rs.py`).
 pub mod stock_a6400;
@@ -95,6 +97,10 @@ pub struct LookMeta {
     pub created_with: String,
     #[serde(default)]
     pub cube_sha256: String,
+    /// Gate names this look may violate, for example `["neutral-axis", "skin-hue"]` on a B&W or
+    /// Sepia recipe. Empty means every gate is enforced (default deny).
+    #[serde(default)]
+    pub lint_waivers: Vec<String>,
 }
 
 fn one() -> u32 {
@@ -484,8 +490,14 @@ pub fn store_bzlook(path: &Path, look: &Bzlook) -> Result<()> {
 }
 
 fn toml_from_meta(meta: &LookMeta) -> String {
+    let waivers = meta
+        .lint_waivers
+        .iter()
+        .map(|w| format!("{w:?}"))
+        .collect::<Vec<_>>()
+        .join(", ");
     format!(
-        "name = {:?}\nauthor = {:?}\nversion = {}\nuuid = {:?}\nintent_kind = {:?}\ntags = [{}]\nnotes = {:?}\ncreated_with = {:?}\ncube_sha256 = {:?}\n",
+        "name = {:?}\nauthor = {:?}\nversion = {}\nuuid = {:?}\nintent_kind = {:?}\ntags = [{}]\nnotes = {:?}\ncreated_with = {:?}\ncube_sha256 = {:?}\nlint_waivers = [{}]\n",
         meta.name,
         meta.author,
         meta.version,
@@ -495,6 +507,7 @@ fn toml_from_meta(meta: &LookMeta) -> String {
         meta.notes,
         meta.created_with,
         meta.cube_sha256,
+        waivers,
     )
 }
 
@@ -1528,6 +1541,44 @@ pub fn integer_params_from_compiled(table: &CompiledTables) -> bionz_core::Integ
             params.delta[node * 3 + 2] = table.refadr[nodes * 2 + node] as i8;
         }
     }
+    params
+}
+
+/// The same chain built from the table's recorded *stock* arrays: the camera without the look.
+///
+/// This is the lint baseline (see [`look_lint`]) so the five gates measure what the look adds,
+/// and it is also the shape of the stock tables the mods restore when a look turns off.
+pub fn integer_params_from_stock(table: &CompiledTables) -> bionz_core::IntegerParams {
+    let mut params = bionz_core::IntegerParams::default();
+    if let Some(m) = &table.stock_base_matrix {
+        for (slot, v) in params.base_matrix.iter_mut().zip(m) {
+            *slot = *v as i32;
+        }
+    }
+    if let Some(knots) = table.ec_exponents.as_ref().and_then(bionz_core::ec_knot_positions) {
+        params.ec_knots = knots;
+    }
+    for (index, value) in table.stock_ec.iter().take(96).enumerate() {
+        params.ec[index] = ((*value >> 6) as i32).clamp(0, 1023) * 4095 / 1023;
+    }
+    for (index, value) in table.stock_fc.iter().take(96).enumerate() {
+        params.fc[index] = (*value as i32).clamp(0, 1023);
+    }
+    for index in 0..9 {
+        if let Some(value) = table.stock_a0.get(index) {
+            params.color_matrix[index] = *value as i32;
+        }
+    }
+    params
+}
+
+/// The Movie EC chain with the stock tables and the stock `B8` base matrix: the lint baseline for
+/// a Movie look.  Mirrors [`apply_movie_look`] so the two renders differ only by the look.
+pub fn movie_stock_params(table: &CompiledTables, legal: bool) -> bionz_core::IntegerParams {
+    let mut params = integer_params_from_stock(table);
+    params.bypass[6] = false;
+    params.bypass[7] = true;
+    params.legal_range = legal;
     params
 }
 

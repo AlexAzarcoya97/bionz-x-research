@@ -405,6 +405,7 @@ fn compose_look(name: &str, preset: &OraclePreset, base: &Bzlook, kind: &str) ->
             notes: String::new(),
             created_with: "BIONZ Look Lab".into(),
             cube_sha256: String::new(),
+            lint_waivers: base.meta.lint_waivers.clone(),
         },
         recipe_toml: String::new(),
         compiled,

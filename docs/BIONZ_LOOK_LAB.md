@@ -216,3 +216,34 @@ The controls panel starts with a **📷 Photo | 🎬 Movie** switch. Photo sets 
 Movie variants are fitted in their own domain: `decompose_movie` resamples the recipe cube through the record-31 EC before fitting, and `export_golden.py` uses the same `movie_domain_cube` transform. On the Gold 200 neutral ramp the Movie-domain error is 0.465 codes versus 2.010 when reusing the Photo fit (see [E0687](evidence/0687-photo-movie-fixes.md)).
 
 `bionz-cli render --mode photo|movie` mirrors the switch, and `pack --mode movie` is refused: Film Sims headers write still/live-view addresses, while Movie uses EC record 31 / B8 and belongs to the Arrivederci mod path.
+
+## Look lint: the five `RecipeChart` v2 gates (2026-11-30)
+
+`bionz-cli preset-eval` evaluates every `.bzlook` look through the five quality gates Redlamp ships in `packages/RedlampRecipes/Sources/Lint/RecipeLint.swift` (`dfcd8f54f2ab`, vendored under `artifacts/external/fuji-color-repos/redlamp`): `neutral-axis`, `skin-hue`, `monotonic-luminance`, `banding` and `clipping`, at the `(warn, fail)` thresholds `(0.025, 0.05)`, `(10, 20)`, `(0.004, 0.012)`, `(2.5, 4.5)` and `(0.03, 0.1)`. A gate renders the synthetic chart (`RecipeChart.swift`: a grey ramp, a hue/chroma sweep, eight skin patches and two gradients, 1024×400) through the look and through the stock chain, so it measures what the look does rather than what the pipeline does.
+
+The gates have one implementation per host: `bionz-preset::look_lint` renders the chart through the integer chain (`integer_pipeline`, pre-encode RGB at `gamma_max`) and `mods/film_sims/look_lint.py` renders it through `lut_core`'s continuous model. Both carry the same constants and the same hand-derived known-answer numbers in their suites, including the 28 abrupt changes an 8-step posterized ramp produces.
+
+**Waivers.** A look that legitimately leaves a gate (B&W toning, Sepia) carries the gate names in its container:
+
+```toml
+lint_waivers = ["neutral-axis", "skin-hue"]
+```
+
+`look.toml` is parsed with the field optional, so every existing preset keeps every gate enforced. A gate named in `lint_waivers` reports `waived` instead of `fail`; a name that is not a gate is refused (`unknown lint waiver`), so a typo neither waives nothing nor everything. `export_golden.py` writes the two waivers for `monochrome` and `sepia` recipes and nothing for colour looks; the shipped Acros preset carries them. `bionz-cli pack`, `smod` and `live-mod` are unaffected by the field.
+
+**Movie.** Movie tables go through the same five gates on the Movie EC record-31 chain (`movie_stock_params` / `apply_movie_look` in Rust, `movie_gamma_table` in Python). There is no Movie-specific threshold to cite: `RecipeLint.Check.thresholds` takes no mode input and Redlamp has no movie pipeline, so the thresholds and measurements are identical by construction.
+
+**Commands.**
+
+```powershell
+# lint every preset (Photo and Movie) without any ARW; exits 1 on an unwaived failure
+bionz-cli preset-eval --lint-only --presets mods/film_sims/presets -o artifacts/tests/lint
+# the ARW evaluation now lints first and records "lint_verdict" per row; --no-lint skips it
+bionz-cli preset-eval _DSC1479.ARW --presets mods/film_sims/presets -o artifacts/tests/eval
+```
+
+`preset-lint.json` records the container, target, mode, stock provenance (`real-stock` or `synthetic-stock`), the waivers applied and every gate's value, thresholds and status.
+
+**Fit resolution.** `look_lint.py` lints the look at 65³ (`preset_for_recipe(..., size=65)`): a 33³ fit quantizes the residual lattice and reports `banding` failures that the shipped table does not have — Classic Chrome reads 11 at 33³ and 4 (a warning) at 65³. This is the `65³` intermediate the M2 plan prescribes; the Rust side lints the shipped tables directly, so it needs no such substitution.
+
+Verification: `tests/test_look_lint_gates.py` (gates pass/warn/fail/waived, the waiver model, container headers, both domains, and the `--lint-only` CLI on the shipped presets plus a deliberately broken table that must exit 1) and `cargo test -p bionz-preset look_lint` (the same gate numbers, the real-stock Photo and Movie tables of all 13 shipped presets, and the Acros waivers).

@@ -238,6 +238,7 @@ pub fn import_arrivederci(path: &Path) -> Result<Entry, String> {
             ),
             created_with: "BIONZ Look Lab".into(),
             cube_sha256: String::new(),
+            lint_waivers: Vec::new(),
         },
         recipe_toml: String::new(),
         compiled: vec![("a6400".into(), table)],

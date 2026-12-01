@@ -325,6 +325,10 @@ def _write_bzlook(
     slug = name.lower().replace("&", "and").replace(" ", "-")
     targets = ",".join(sorted(fitted_by_target))
     origins = "; ".join(f"{t}: {stocks[t]['origin']}" for t in sorted(fitted_by_target))
+    # A B&W or Sepia recipe legitimately leaves the neutral axis (greys carry the toning) and may
+    # move skin hue by design, so those two gates are waived in the container. Every colour look
+    # keeps every gate enforced (default deny).
+    waivers = ["neutral-axis", "skin-hue"] if (recipe.monochrome or recipe.sepia) else []
     look = {
         "name": name,
         "author": "bionz-look-lab",
@@ -338,6 +342,7 @@ def _write_bzlook(
         ),
         "created_with": "export_golden.py",
         "cube_sha256": "",
+        "lint_waivers": waivers,
     }
     fields = {k: getattr(recipe, k) for k in recipe.__dataclass_fields__}
     if isinstance(fields["bw_weights"], tuple):
