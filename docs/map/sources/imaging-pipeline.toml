@@ -487,6 +487,7 @@ records = [
   "E8137",
   "E8129",
   "E8138",
+  "E8139",
   "E8111",
 ]
 
@@ -3993,3 +3994,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "A native formatter delay reaches the original kernel timer, programs the CPU-zero counter comparator and enters the real scheduler. The bounded replay stops on unavailable runqueue state before wakeup."
 evidence = ["E8138"]
+
+[[claim]]
+id = "C8139"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Thirteen additional string operands reach original register naming, trace-ring or filename consumers, including the native kernel tmonitor implementation."
+evidence = ["E8139"]

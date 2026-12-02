@@ -1595,7 +1595,8 @@
         "C8136",
         "C8137",
         "C8129",
-        "C8138"
+        "C8138",
+        "C8139"
       ],
       "inactive_claims": []
     },
@@ -28817,6 +28818,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8139": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8139",
+        "file": "8139-dfeout-register-names-trace-and-file-operands.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37280,6 +37290,9 @@
       "imaging-pipeline"
     ],
     "8138-dfeout-formatter-native-timer.md": [
+      "imaging-pipeline"
+    ],
+    "8139-dfeout-register-names-trace-and-file-operands.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

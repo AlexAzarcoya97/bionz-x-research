@@ -862,8 +862,10 @@
       "va": "0x63eb3d76",
       "keyword": "overflow",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8139"
+      ]
     },
     {
       "va": "0x63ec478a",
@@ -1745,22 +1747,28 @@
       "va": "0x63f135a5",
       "keyword": "dfe_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8139"
+      ]
     },
     {
       "va": "0x63f135b5",
       "keyword": "dfe_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8139"
+      ]
     },
     {
       "va": "0x63f135cb",
       "keyword": "dfe_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8139"
+      ]
     },
     {
       "va": "0x63f13986",
@@ -1991,8 +1999,10 @@
       "referencing_functions": [
         "0x63923c1c"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8139"
+      ]
     },
     {
       "va": "0x63f17dce",
@@ -2000,8 +2010,10 @@
       "referencing_functions": [
         "0x63923c1c"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8139"
+      ]
     },
     {
       "va": "0x63f17e9b",
@@ -2162,8 +2174,10 @@
       "va": "0x63f3d5fb",
       "keyword": "dfe",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8139"
+      ]
     },
     {
       "va": "0x63f46f63",
@@ -2196,8 +2210,10 @@
       "va": "0x63f56a4d",
       "keyword": "mailbox",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8139"
+      ]
     },
     {
       "va": "0x63f56ea8",
