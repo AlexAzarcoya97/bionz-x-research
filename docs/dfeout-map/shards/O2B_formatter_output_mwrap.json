@@ -54,11 +54,12 @@
         "E4003",
         "E4006"
       ],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E4003",
         "E4006",
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     }
   ],
