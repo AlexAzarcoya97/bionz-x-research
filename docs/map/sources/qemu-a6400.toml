@@ -6653,7 +6653,7 @@ evidence = ["E0819"]
 id = "C980"
 entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
-text = "On sony-a7rm4a, the E0819 recipe plus ZMA1_STARTUP=1, ZMA1_JPEG_FILL=1, ZMA1_JPEG_DECODE=1, CLKRST_MODEL=1, a 16384-pixel cxd90014-sa tanz_sort full-frame bound and CAIF_CAPTURE_SYNC=1 makes a full shutter press write DCIM/100MSDCF/DSC00001.JPG to the card in 7/8 runs (the eighth hit a guest kernel Oops in osal_uipc after the capture frames): baseline SOF0 9504x6336 4:2:2, MPF with a 1616x1080 second frame, EXIF thumbnail 160x120, EXIF SONY ILCE-7RM4A, Software ILCE-7RM4A v35.35, 30 s, ISO 12800. The pixels are the model's synthetic bars; headers, EXIF, MPO container, numbering and FAT write are the stock firmware's."
+text = "On sony-a7rm4a, the E0819 recipe plus ZMA1_STARTUP=1, ZMA1_JPEG_FILL=1, ZMA1_JPEG_DECODE=1, CLKRST_MODEL=1, a 16384-pixel cxd90014-sa tanz_sort full-frame bound and CAIF_CAPTURE_SYNC=1 makes a full shutter press write DCIM/100MSDCF/DSC00001.JPG to the card in 12/12 runs once caif-capture-sync=on also sends the (3,0) and (3,12) frames as 24 B (C983; before that 7/8, the eighth ended in a guest kernel Oops in osal_uipc): baseline SOF0 9504x6336 4:2:2, MPF with a 1616x1080 second frame, EXIF thumbnail 160x120, EXIF SONY ILCE-7RM4A, Software ILCE-7RM4A v35.35, 30 s, ISO 12800. The pixels are the model's synthetic bars; headers, EXIF, MPO container, numbering and FAT write are the stock firmware's."
 evidence = ["E0820"]
 
 [[claim]]
@@ -6669,6 +6669,13 @@ entities = ["qemu.a7rm4a-boot", "qemu.submicro"]
 status = "verified-offline"
 text = "With the default CAIF model about half of the ILCE-7RM4A presses stall before the capture starts because one sub-micro capture frame is lost, at a different frame each time: either av-cam takes the 8-byte header and never reads the body (no further SIO ch3 transfer), or it answers every CAIF strobe with slot-A exchanges and never takes the header. caif-capture-sync=on (opt-in, default off) re-strobes every 1 ms until the body starts, drops SM_REQ for one strobe in eight while a header waits, sends (3,12) EBC 500 us after CAP_DATA and keeps the 50 ms heartbeat off the shared lines while CAIF is busy; with it no frame was lost in 8/8 runs (one SM_REQ re-edge recovery observed). Default: 3/5; two partial drafts: 1/2 and 2/4."
 evidence = ["E0820"]
+[[claim]]
+id = "C983"
+entities = ["qemu.a7rm4a-boot", "qemu.submicro"]
+status = "verified-offline"
+text = "The ILCE-7RM4A guest kernel Oops after a still capture (osal_uipc: osal_lock <- get_bsem, or __k_is_user_cb <- free_cb, in uipc_dumper) is caused by the sub-micro CAIF model's frame lengths. av-cam receives each CAIF body at offset 8 of an osal_uipc message that it allocates with exactly the header length (SIO read called at 0x63AA2776). osal_uipc returns block + 12 of a 32-byte fblock (length <= 20) or of a (length + 0x2B) & ~0x1F vblock, so lengths with length mod 32 in 13..20 overrun the block. The model's (3,0) 20 B and (3,12) 14 B frames overran by 8 and 2 bytes in every probed run (w3-w5). The overrun zeroed the free-list link of the next block, a block in use was handed out again, allocations on the CAIF queue 0x1502C7 failed and the OOM dumper Oopsed while walking the corrupted tables. No QEMU device write through address_space_write/map reached the pool arena, and the overrunning stores were caught as guest CPU stores. Before the fix the pool was corrupted, or the run Oopsed, in 8 of 9 checked runs. With caif-capture-sync=on sending both frames as 24 B, the pool stayed intact with no OOM dump and no Oops, and the JPG was written in 12/12 runs. The real frame lengths are not known."
+evidence = ["E0820"]
+
 [[claim]]
 id = "C7950"
 entities = ["qemu.avcam-map"]
