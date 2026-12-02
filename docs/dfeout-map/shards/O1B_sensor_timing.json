@@ -676,9 +676,10 @@
         "0x02f80426",
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -690,9 +691,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -715,9 +717,10 @@
         "0x02f81021",
         "0x02f81033"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -729,9 +732,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -743,9 +747,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -758,9 +763,10 @@
         "0x00960410",
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -773,9 +779,10 @@
         "0x02640424",
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -788,9 +795,10 @@
         "0x0000000c",
         "0x0000000d"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -813,9 +821,10 @@
         "0x02f8101f",
         "0x02f81031"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -827,9 +836,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
