@@ -562,6 +562,11 @@ records = [
   "E2497",
   "E2498",
   "E2499",
+  "E2500",
+  "E2501",
+  "E2502",
+  "E2503",
+  "E2504",
 ]
 
 [[entity]]
@@ -4585,3 +4590,38 @@ entities = ["img.frame-geometry"]
 status = "verified-offline"
 text = "The packaged playback library projects four panorama metadata words in six original converter runs. A census of 787 stock companion files finds no exact reference linking eight fixed panorama or resize tags to that consumer."
 evidence = ["E2499"]
+
+[[claim]]
+id = "C2500"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock white-balance snapshot rounds two unsigned weighted coordinates. At 132 complete snapshot returns and 5,957 scalar pairs per entry per extract, its 52-byte unsigned division wrapper returns the quotient and stores the eight-byte remainder."
+evidence = ["E2500"]
+
+[[claim]]
+id = "C2501"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Six directed arithmetic cases and normalization bounds account for all 292 native instruction starts of the unsigned wide quotient for positive divisors. Both stock extracts reproduce 5,963 quotient comparisons and the targeted correction and carry branches."
+evidence = ["E2501"]
+
+[[claim]]
+id = "C2502"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "Three photographic routines blend packed color lanes, interpolate color coefficients and publish a pair of threshold bytes. Both stock extracts pass 1,648 direct and caller cases, including all local instruction starts and conditional branches."
+evidence = ["E2502"]
+
+[[claim]]
+id = "C2503"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The signed 52-byte wrapper stores the two-word remainder and returns the signed quotient. Each stock extract reproduces 11,810 comparisons at each scalar entry and 238 full original color-dot returns, with positive and negative accumulators."
+evidence = ["E2503"]
+
+[[claim]]
+id = "C2504"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The two original snapshot calls and 354 direct positive-divisor entries verify the four quotient and remainder return words, native scratch and restored stack. The existing E6012 adapter tail gains a single grade."
+evidence = ["E2504"]

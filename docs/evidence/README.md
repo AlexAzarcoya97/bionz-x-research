@@ -1012,6 +1012,11 @@ snapshot or its recorded test count.
 | [E2497](2497-avcam-white-balance-and-signed-calibration-ramps.md) | 2026-12-02 | White-balance and signed color-calibration ramps |
 | [E2498](2498-avcam-optical-grid-border-extrapolation.md) | 2026-12-02 | Optical-grid border extrapolation from four signed samples |
 | [E2499](2499-avcam-panorama-fields-and-fixed-tag-identities.md) | 2026-12-02 | Panorama metadata projection and eight fixed tag identities |
+| [E2500](2500-avcam-weighted-white-balance-quotient-and-remainder.md) | 2026-12-02 | Weighted white-balance quotient and remainder |
+| [E2501](2501-avcam-white-balance-positive-divisor-quotient-corrections.md) | 2026-12-02 | Unsigned quotient corrections in weighted white balance |
+| [E2502](2502-avcam-color-mixing-interpolation-and-quadratic-thresholds.md) | 2026-12-02 | Color mixing, coefficient interpolation and quadratic thresholds |
+| [E2503](2503-avcam-signed-quotient-and-remainder-for-color-dot-products.md) | 2026-12-02 | Signed quotient and remainder in calibrated color dot products |
+| [E2504](2504-avcam-white-balance-division-adapter-return-words.md) | 2026-12-02 | Four return words from the white-balance division adapter |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

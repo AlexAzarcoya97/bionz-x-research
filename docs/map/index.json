@@ -873,7 +873,12 @@
         "C2491",
         "C2494",
         "C2496",
-        "C2497"
+        "C2497",
+        "C2500",
+        "C2501",
+        "C2502",
+        "C2503",
+        "C2504"
       ],
       "inactive_claims": [
         "C7940"
@@ -3778,7 +3783,12 @@
         "C716",
         "C717",
         "C718",
-        "C719"
+        "C719",
+        "C720",
+        "C721",
+        "C722",
+        "C723",
+        "C724"
       ],
       "inactive_claims": [
         "R06",
@@ -26195,6 +26205,86 @@
         "status": "verified-offline"
       }
     ],
+    "E2500": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2500",
+        "file": "2500-avcam-weighted-white-balance-quotient-and-remainder.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C720",
+        "file": "2500-avcam-weighted-white-balance-quotient-and-remainder.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2501": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2501",
+        "file": "2501-avcam-white-balance-positive-divisor-quotient-corrections.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C721",
+        "file": "2501-avcam-white-balance-positive-divisor-quotient-corrections.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2502": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2502",
+        "file": "2502-avcam-color-mixing-interpolation-and-quadratic-thresholds.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C722",
+        "file": "2502-avcam-color-mixing-interpolation-and-quadratic-thresholds.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2503": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2503",
+        "file": "2503-avcam-signed-quotient-and-remainder-for-color-dot-products.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C723",
+        "file": "2503-avcam-signed-quotient-and-remainder-for-color-dot-products.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2504": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2504",
+        "file": "2504-avcam-white-balance-division-adapter-return-words.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C724",
+        "file": "2504-avcam-white-balance-division-adapter-return-words.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -38519,6 +38609,26 @@
       "qemu-a6400"
     ],
     "2499-avcam-panorama-fields-and-fixed-tag-identities.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2500-avcam-weighted-white-balance-quotient-and-remainder.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2501-avcam-white-balance-positive-divisor-quotient-corrections.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2502-avcam-color-mixing-interpolation-and-quadratic-thresholds.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2503-avcam-signed-quotient-and-remainder-for-color-dot-products.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2504-avcam-white-balance-division-adapter-return-words.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
