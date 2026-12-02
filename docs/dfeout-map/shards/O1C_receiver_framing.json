@@ -1043,8 +1043,10 @@
       "va": "0x63ef2361",
       "keyword": "ocma",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef23dd",
@@ -1052,8 +1054,10 @@
       "referencing_functions": [
         "0x6377ddfa"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef2943",
@@ -1070,8 +1074,10 @@
       "va": "0x63ef359f",
       "keyword": "ifmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef35c8",
@@ -1079,8 +1085,10 @@
       "referencing_functions": [
         "0x63784438"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef35f9",
@@ -1104,8 +1112,10 @@
       "va": "0x63ef366b",
       "keyword": "rcvsgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef4a2e",
@@ -1337,8 +1347,10 @@
       "va": "0x63ef533d",
       "keyword": "slvs",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef562d",
@@ -1355,8 +1367,10 @@
       "referencing_functions": [
         "0x6378adb4"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef56ab",
@@ -1364,8 +1378,10 @@
       "referencing_functions": [
         "0x6378adb4"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef56e4",
@@ -1564,8 +1580,10 @@
       "referencing_functions": [
         "0x639549b4"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63f22089",
