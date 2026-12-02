@@ -167,10 +167,14 @@ separate from this register-accessor census and is not changed here.
   E4003 Aif type 3/4 constructor) and `0x63780bd8..0x63780dc8`. Every register write
   happens in vtable methods that load the base from `this`. Phase 0 cannot see those
   writes.
-- **No literal reference reaches `0xFC0E1000` (standalone RdcW0 `0xFC0E1100`),
-  `0xFC0A1000` (DrvSGC0), `0xFC0AF000` or the P2S pages `0xFC088000/0xFC089000`.** Their
-  bases are computed or table-held. This matches E4003, where `0xFC002000` reaches
-  `0xFC0AF004..` through `Ofmt_OfSgc`.
+- The Phase 0 literal scan found no reference to `0xFC0E1000`. The
+  [local QEMU test](../tests/test_qemu_dfe_sensor.py) writes to `0xFC0E1100`.
+  The ZV-E10 standalone runner and the original ILCE-6400 AIF arm use
+  `0xFC0A9200`. The stock writer for `0xFC0E1000` remains unidentified.
+  [Register evidence and upstream sources](evidence/8136-dfeout-rdcw-aif-reporting.md#standalone-writer-page)
+- The same literal scan found no reference to `0xFC0A1000` (DrvSGC0),
+  `0xFC0AF000` or the P2S pages `0xFC088000/0xFC089000`. In E4003
+  `Ofmt_OfSgc` computes `0xFC0AF004` from `0xFC002000`.
 - The literal-resolved bulk sits in the DFE register dumpers (`0x63951742`,
   `0x63951bf6`: 276 reads over `0xFC0A3000..0xFC0A6000`) and in the SLVS-EC
   setter/dumper (`0x6378a462`: 48 writes, `0x6377ddfa`: 40 reads). The DfeTop/VIC setup
