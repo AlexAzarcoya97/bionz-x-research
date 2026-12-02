@@ -140,6 +140,7 @@ class SdImageSafetyTests(unittest.TestCase):
                 sd_image_file(Path(tmp))
             self.assertIn("directory", str(ctx.exception))
 
+    @unittest.skipIf(os.name == "nt" or not Path("/dev/null").exists(), "POSIX /dev/null required")
     def test_device_node_is_refused_after_symlink_resolution(self):
         with tempfile.TemporaryDirectory() as tmp:
             link = Path(tmp) / "sd.img"
@@ -156,6 +157,7 @@ class SdImageSafetyTests(unittest.TestCase):
             os.symlink(image, link)
             self.assertEqual(sd_image_file(link), image.resolve())
 
+    @unittest.skipIf(os.name == "nt" or not Path("/dev/null").exists(), "POSIX /dev/null required")
     def test_device_node_is_refused_before_any_digest(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = _packaged(tmp)
