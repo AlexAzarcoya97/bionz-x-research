@@ -1588,7 +1588,8 @@
         "C8123",
         "C8124",
         "C8125",
-        "C8127"
+        "C8127",
+        "C8126"
       ],
       "inactive_claims": []
     },
@@ -28738,6 +28739,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8126": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8126",
+        "file": "8126-dfeout-output-unit-linked-accessors.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8127": [
       {
         "area": "imaging-pipeline",
@@ -37186,6 +37196,9 @@
       "imaging-pipeline"
     ],
     "8125-dfeout-receiver-and-zpd-script-words.md": [
+      "imaging-pipeline"
+    ],
+    "8126-dfeout-output-unit-linked-accessors.md": [
       "imaging-pipeline"
     ],
     "8127-dfeout-help-row-format.md": [

@@ -480,6 +480,7 @@ records = [
   "E8124",
   "E8125",
   "E8127",
+  "E8126",
   "E8111",
 ]
 
@@ -3937,3 +3938,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "The original AIF registry supplies 69 command descriptions to a stock bounded formatter. Thirty-five DFE shard addresses are verified by the native row reads and rendered output."
 evidence = ["E8127"]
+
+[[claim]]
+id = "C8126"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Zero-stub original calls verify 42 register sites, 18 accessors and nine text operands across both OutSgc instances and three TrsSgc instances."
+evidence = ["E8126"]

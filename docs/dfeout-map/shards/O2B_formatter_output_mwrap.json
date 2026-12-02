@@ -1190,9 +1190,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1210,10 +1211,11 @@
       "bases": 2,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
         "E4003",
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1230,9 +1232,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1356,9 +1359,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1397,9 +1401,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1418,9 +1423,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
@@ -1437,9 +1443,10 @@
       "bases": 0,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1456,9 +1463,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
@@ -1475,9 +1483,10 @@
       "bases": 0,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     },
     {
