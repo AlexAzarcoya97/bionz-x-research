@@ -2529,9 +2529,10 @@
       "tag": "CallbackPointForMprAcsr",
       "occurrences": 1,
       "sample_vaddr": "0x0104d094",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8568"
       ]
     },
     {
@@ -2545,18 +2546,20 @@
       "tag": "MP4",
       "occurrences": 9,
       "sample_vaddr": "0x01004e7e",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8568"
       ]
     },
     {
       "tag": "MP4AVC",
       "occurrences": 1,
       "sample_vaddr": "0x01054328",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8568"
       ]
     },
     {
@@ -2570,9 +2573,10 @@
       "tag": "PARAMID_HAS_XAVC_ERROR",
       "occurrences": 1,
       "sample_vaddr": "0x00fa14d1",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8568"
       ]
     },
     {
@@ -2588,9 +2592,10 @@
       "tag": "SetMp4CompositeConfig",
       "occurrences": 1,
       "sample_vaddr": "0x01042af1",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8568"
       ]
     },
     {
