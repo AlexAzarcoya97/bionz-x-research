@@ -57,13 +57,39 @@ class HfrGolden(unittest.TestCase):
             (0x63783994, 0xFC0A1310, 1), (0x637846B4, 0xFC0A1210, 1)])
         self.assertEqual((allocations, guest.external, guest.service), ([24], [], []))
 
-    def test_hfr_iif_worker_methods(self):
+    def active_ram(self):
         image = CAPTURE.parent / "runHFR/active/active_oril.bin"
         if not image.is_file():
             self.skipTest("local E8143 paused HFR firmware RAM required")
         data = image.read_bytes()
         self.assertEqual(hashlib.sha256(data).hexdigest(),
                          "80e774222518305535b744d1d3def316ee1cd1a6be9cf05879d65ea477d4608b")
+        return data
+
+    def test_hfr_iif1_stream(self):
+        data = self.active_ram()
+        guest, _ = initialized_guest()
+        vm = guest.vm
+        lo, hi = 0x64000000, 0x645C6000
+        vm.mem_write(lo, data[lo - BASE:hi - BASE])
+        controller = 0x641D72CC
+        iif, stream = word(vm, controller + 4), word(vm, controller + 0x8C)
+        self.assertEqual((iif, stream, word(vm, iif + 4)), (0x640BD318, 0x641D77E4, 0xF3121000))
+        descriptor = bytes(vm.mem_read(stream, 136))
+        self.assertEqual(descriptor, vm.mem_read(0x63E04ED4, 136))
+        self.assertEqual(hashlib.sha256(descriptor).hexdigest(),
+                         "ea409f485bb76fa6b1c1823e817d4f165625ef0eec7a9477e4d96e4e04bc87ce")
+        self.assertEqual(guest.call(0x6375A3F4, iif, stream, 0x64341244, 0), 0xF3123000)
+        rows = writes(guest)
+        self.assertEqual(len(rows), 40)
+        self.assertEqual([pc for pc, _, _ in rows[:34]], [0x63762558] * 15 + [0x63762AC6] * 19)
+        self.assertEqual(trace_digest([rows[:34]]),
+                         "1da815a54333faeb2c951bac0cbaba93f5dbda6f2d283d8fbb8fb7beb9c88406")
+        self.assertEqual(trace_digest([rows]),
+                         "f6fd107c0a6686405d9cdae896f1d4845167bc3f307c6f20a9ae537028d4d28a")
+
+    def test_hfr_iif_worker_methods(self):
+        data = self.active_ram()
         iif0, iif1, shared, fields = 0x640BCAB8, 0x640BD318, 0x640BDB78, 0x640BDC40
         # The HFR callers pass the same five-word callback descriptor on their stacks.
         descriptor = 0x00443000
