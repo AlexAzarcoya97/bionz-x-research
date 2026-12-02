@@ -16,8 +16,10 @@
     {
       "id": "preview-call-chain",
       "description": "Call chain from the live-view / mode-change root to every O1/O2 writer, with order",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8109"
+      ]
     },
     {
       "id": "standalone-diff-checklist",
