@@ -358,22 +358,28 @@
       "va": "0x63eeb102",
       "keyword": "rdcw",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63eeb11a",
       "keyword": "rdcw",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63eebac9",
       "keyword": "rdcw",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63eecd44",
@@ -637,15 +643,19 @@
       "va": "0x63ef4c82",
       "keyword": "rdcw",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef4c9a",
       "keyword": "rdcw",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63f06b0e",
@@ -660,8 +670,10 @@
       "va": "0x63f1b137",
       "keyword": "rdcw",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63f3d8a1",
