@@ -22,7 +22,7 @@ records = [
   "cross_model/imaging-edge-mobile-control.json",
   "E2763",
   "E2760",
-  "E0812",
+  "E0812:zve10",
 ]
 
 [[entity]]
@@ -161,4 +161,4 @@ id = "C11"
 entities = ["wifi.netservice-5ghz-gate"]
 status = "verified-offline"
 text = "ZV-E10 2.03 libNetService.so exports isValidWifi5GHz at 0x00065AB9 (68 B, prefix 90b595b00e4900af) and CautionConfig.so holds 0x20 at 0x00D778E4, matching ZVE10-Plugin's 5 GHz gate. Neither ILCE-6400 2.00 nor ILCE-6400A 1.01 libNetService.so exports any symbol matching wifi5g/5ghz/isvalidwifi, and ZV-E10 Backup IDs (0x013E003A, 0x013E0061, 0x00A5000B, 0x00A5000C, 0x01071C54) are unverified on ILCE-6400."
-evidence = ["E0812"]
+evidence = ["E0812:zve10"]
