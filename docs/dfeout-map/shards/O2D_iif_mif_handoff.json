@@ -163,8 +163,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
     },
     {
       "address": "0xf3120414",
@@ -173,8 +175,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
     },
     {
       "address": "0xf3121214",
@@ -183,8 +187,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
     },
     {
       "address": "0xf3121314",
@@ -193,8 +199,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
     },
     {
       "address": "0xf3121414",
@@ -203,8 +211,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
     }
   ],
   "functions": [
@@ -244,8 +254,10 @@
       "bases": 6,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
     },
     {
       "va": "0x6375a090",
@@ -382,8 +394,10 @@
       "bases": 1,
       "direct_callers": 0,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8124"
+      ]
     },
     {
       "va": "0x6375b6d8",
@@ -440,8 +454,10 @@
       "bases": 1,
       "direct_callers": 3,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8124"
+      ]
     },
     {
       "va": "0x6375c0a8",
