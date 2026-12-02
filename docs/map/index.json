@@ -76,7 +76,7 @@
     "qemu-a6400": {
       "title": "QEMU sony-a6400 machine",
       "doc": "docs/map/qemu-a6400.md",
-      "reviewed": "2026-11-28",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "qemu-a6700": {
@@ -665,7 +665,9 @@
         "C8535",
         "C8538",
         "C8540",
-        "C8542"
+        "C8542",
+        "C8543",
+        "C8544"
       ],
       "inactive_claims": [
         "R01",
@@ -1567,7 +1569,8 @@
         "C8104",
         "C8105",
         "C0814",
-        "C8107"
+        "C8107",
+        "C8108"
       ],
       "inactive_claims": []
     },
@@ -2606,7 +2609,10 @@
       ],
       "anchor": "platform-multidevice.md#platform-ilce7rm4a",
       "active_claims": [
-        "C12"
+        "C12",
+        "C815",
+        "C819",
+        "C823"
       ],
       "inactive_claims": []
     },
@@ -2689,31 +2695,6 @@
         "C78",
         "C216",
         "C974",
-        "C975",
-        "C976",
-        "C977",
-        "C978",
-        "C979",
-        "C980",
-        "C981",
-        "C982",
-        "C983",
-        "C985",
-        "C986",
-        "C987",
-        "C988",
-        "C989",
-        "C990",
-        "C991",
-        "C992",
-        "C993",
-        "C994",
-        "C996",
-        "C984",
-        "C9936",
-        "C9937",
-        "C9938",
-        "C9942",
         "C932",
         "C931",
         "C2761"
@@ -2767,7 +2748,9 @@
         "C23",
         "C917",
         "C930",
-        "C933"
+        "C933",
+        "C813",
+        "C822"
       ],
       "inactive_claims": []
     },
@@ -3686,6 +3669,43 @@
       "anchor": "qemu-a6400.md#qemu-sd-media",
       "active_claims": [
         "C2762"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a7rm4a-boot": {
+      "area": "qemu-a6400",
+      "name": "ILCE-7RM4A 1.13 packaged boot on sony-a7rm4a",
+      "kind": "process",
+      "address": null,
+      "aliases": [
+        "sony-a7rm4a",
+        "ilce_7rm4a",
+        "a7R IVA",
+        "0x637A3328",
+        "0x637A3368",
+        "0x637A33A8",
+        "0x637A4070",
+        "0x034433A4",
+        "pcie_slot_ctrl",
+        "There is the latest software version",
+        "pcie-card-reader-device",
+        "1217:8750",
+        "1217:8751",
+        "pcie-sd0",
+        "mmc_pci_sd_probe",
+        "Not found a corresponding slot"
+      ],
+      "anchor": "qemu-a6400.md#qemu-a7rm4a-boot",
+      "active_claims": [
+        "C812",
+        "C813",
+        "C814",
+        "C816",
+        "C817",
+        "C818",
+        "C820",
+        "C821",
+        "C822"
       ],
       "inactive_claims": []
     },
@@ -15034,13 +15054,6 @@
       },
       {
         "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C975",
-        "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md",
-        "status": "verified-offline"
-      },
-      {
-        "area": "qemu-a6400",
         "kind": "frontier",
         "id": "F01",
         "file": "0785-qemu-f01-wbi-playback-capture-and-movie-flows.md"
@@ -15058,13 +15071,6 @@
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C930",
-        "file": "0786-qemu-f01-packaged-fsys-media-flows.md",
-        "status": "verified-offline"
-      },
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C975",
         "file": "0786-qemu-f01-packaged-fsys-media-flows.md",
         "status": "verified-offline"
       },
@@ -15116,13 +15122,6 @@
         "kind": "claim",
         "id": "C934",
         "file": "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md",
-        "status": "verified-offline"
-      },
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C975",
-        "file": "0789-qemu-f01-raw-jpeg-capture-and-shutter-determinism.md",
         "status": "verified-offline"
       },
       {
@@ -15693,9 +15692,37 @@
       },
       {
         "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C815",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
         "kind": "hazard",
         "id": "H03",
         "file": "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C812",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C813",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C814",
+        "file": "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md",
+        "status": "verified-offline"
       },
       {
         "area": "wifi-and-remote",
@@ -15719,6 +15746,41 @@
         "id": "C0813-2",
         "file": "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C819",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C814",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C816",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C817",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md",
+        "status": "open"
       }
     ],
     "E0814": [
@@ -15727,6 +15789,43 @@
         "kind": "claim",
         "id": "C8106",
         "file": "0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E0816": [
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C823",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C820",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C821",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C822",
+        "file": "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md",
         "status": "verified-offline"
       }
     ],
@@ -25663,6 +25762,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4006",
@@ -28133,6 +28239,13 @@
         "id": "C8101",
         "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
       }
     ],
     "E8101": [
@@ -28147,6 +28260,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8102",
+        "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
         "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
         "status": "verified-offline"
       }
@@ -28223,6 +28343,15 @@
         "kind": "claim",
         "id": "C8107",
         "file": "8107-dfeout-o1b-syncseq.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8108": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8108",
+        "file": "8108-dfeout-header-slot-players.md",
         "status": "verified-offline"
       }
     ],
@@ -28529,6 +28658,24 @@
         "kind": "claim",
         "id": "C8542",
         "file": "8542-libobj-o1b-widgetbase.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8543": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8543",
+        "file": "8543-libobj-o1c-gen-label-balloon.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8544": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8544",
+        "file": "8544-libobj-o1c-gen-label.md",
         "status": "verified-offline"
       }
     ],
@@ -29949,13 +30096,6 @@
         "status": "verified-offline"
       },
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C976",
-        "file": "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C75",
@@ -30005,20 +30145,6 @@
     ],
     "E9258": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C977",
-        "file": "9258-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md",
-        "status": "verified-offline"
-      },
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C978",
-        "file": "9258-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C77",
@@ -30040,13 +30166,6 @@
     ],
     "E9259": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C984",
-        "file": "9259-qm4-filmpost-auto-on-enable-and-capture-fault.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C79",
@@ -30055,13 +30174,6 @@
       }
     ],
     "E9260": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C979",
-        "file": "9260-qm4-fault-isolation-hook-executes-environment-race.md",
-        "status": "verified-offline"
-      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30078,13 +30190,6 @@
     ],
     "E9261": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C980",
-        "file": "9261-qm4-pipeline-bisect-worker-batch-then-fault.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C95",
@@ -30099,13 +30204,6 @@
       }
     ],
     "E9262": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C981",
-        "file": "9262-qm4-inline-encode-experiment-pool-exonerated.md",
-        "status": "verified-offline"
-      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30122,13 +30220,6 @@
     ],
     "E9263": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C982",
-        "file": "9263-qm4-stock-sustained-capture-control.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C95",
@@ -30143,13 +30234,6 @@
       }
     ],
     "E9264": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C983",
-        "file": "9264-bm42-loader-arm-matrix.md",
-        "status": "verified-offline"
-      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30166,13 +30250,6 @@
     ],
     "E9265": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C985",
-        "file": "9265-bm42-guard-only-arm.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C95",
@@ -30188,13 +30265,6 @@
     ],
     "E9266": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C986",
-        "file": "9266-bm42-restore-and-zero-write-arms.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "frontier",
         "id": "F23",
@@ -30202,13 +30272,6 @@
       }
     ],
     "E9267": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C987",
-        "file": "9267-bm42-cave-only-arm.md",
-        "status": "verified-offline"
-      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30218,13 +30281,6 @@
       }
     ],
     "E9268": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C988",
-        "file": "9268-bm42-per-signature-workflow-probe.md",
-        "status": "verified-offline"
-      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30241,13 +30297,6 @@
     ],
     "E9269": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C989",
-        "file": "9269-bm42-timed-qm4-attempt-deadline-blocked.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C95",
@@ -30263,13 +30312,6 @@
     ],
     "E9270": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C990",
-        "file": "9270-bm42-hook-dispatch-discriminator.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C88",
@@ -30279,13 +30321,6 @@
     ],
     "E9271": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C991",
-        "file": "9271-bm42-single-pass-endgame.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C90",
@@ -30294,13 +30329,6 @@
       }
     ],
     "E9272": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C992",
-        "file": "9272-bm42-quality-78-first-try.md",
-        "status": "verified-offline"
-      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30317,13 +30345,6 @@
     ],
     "E9273": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C993",
-        "file": "9273-bm42-batch-rate-measurement.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C82",
@@ -30332,13 +30353,6 @@
       }
     ],
     "E9274": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C994",
-        "file": "9274-bm42-image-size-menu-discovery.md",
-        "status": "verified-offline"
-      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30378,13 +30392,6 @@
         "status": "verified-offline"
       },
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C996",
-        "file": "9276-bm74-playback-ids-and-mode-dial-input-limit.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C84",
@@ -30393,13 +30400,6 @@
       }
     ],
     "E9277": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C9936",
-        "file": "9277-qm4-filmpost-2c-and-2d-movie-pass-with-nfc-rfdet-idle.md",
-        "status": "verified-offline"
-      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30416,13 +30416,6 @@
     ],
     "E9278": [
       {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C9937",
-        "file": "9278-qm4-nfc-rfdet-idle-confirmation-and-q78-overflow.md",
-        "status": "verified-offline"
-      },
-      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C100",
@@ -30437,13 +30430,6 @@
       }
     ],
     "E9279": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C9938",
-        "file": "9279-bm22-flush-ordering-probe-on-stable-guest.md",
-        "status": "verified-offline"
-      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -30558,13 +30544,6 @@
       }
     ],
     "E9286": [
-      {
-        "area": "qemu-a6400",
-        "kind": "claim",
-        "id": "C9942",
-        "file": "9286-qm4-dispatch-rate-and-q78-overflow.md",
-        "status": "verified-offline"
-      },
       {
         "area": "qemu-a6700",
         "kind": "claim",
@@ -33868,6 +33847,10 @@
       "mods",
       "platform-multidevice"
     ],
+    "0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md": [
+      "platform-multidevice",
+      "qemu-a6400"
+    ],
     "0812-zve10-plugin-cxd90045-cross-body-contract-verification.md": [
       "imaging-pipeline",
       "l3-userspace",
@@ -33878,8 +33861,16 @@
     "0813-a6400-camera-lab-opengate-hd-m10-and-tkhd-writers.md": [
       "imaging-pipeline"
     ],
+    "0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md": [
+      "platform-multidevice",
+      "qemu-a6400"
+    ],
     "0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md": [
       "imaging-pipeline"
+    ],
+    "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md": [
+      "platform-multidevice",
+      "qemu-a6400"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
@@ -36372,6 +36363,24 @@
     "4050-avcam-s2d-cmnhandler-nl-band-c.md": [
       "qemu-a6400"
     ],
+    "4051-avcam-s2d-imola-nl-opa-a.md": [
+      "qemu-a6400"
+    ],
+    "4052-avcam-s2d-imola-nl-opa-b.md": [
+      "qemu-a6400"
+    ],
+    "4053-avcam-s2d-imola-nl-opa-c.md": [
+      "qemu-a6400"
+    ],
+    "4054-avcam-s2d-imola-nl-prm.md": [
+      "qemu-a6400"
+    ],
+    "4055-avcam-s2d-imola-nl-state.md": [
+      "qemu-a6400"
+    ],
+    "4056-avcam-s2d-imola-nl-encstate.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -36699,6 +36708,9 @@
     "8107-dfeout-o1b-syncseq.md": [
       "imaging-pipeline"
     ],
+    "8108-dfeout-header-slot-players.md": [
+      "imaging-pipeline"
+    ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
       "l3-userspace"
     ],
@@ -36799,6 +36811,12 @@
       "l3-userspace"
     ],
     "8542-libobj-o1b-widgetbase.md": [
+      "l3-userspace"
+    ],
+    "8543-libobj-o1c-gen-label-balloon.md": [
+      "l3-userspace"
+    ],
+    "8544-libobj-o1c-gen-label.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
@@ -36990,14 +37008,12 @@
       "qemu-a6700"
     ],
     "9247-cp6-8257-power-off-event-and-backup-ordering-dead-end.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9248-a6700-cp-icdt-reply.md": [
       "qemu-a6700"
     ],
     "9248-cp8-8257-libobj-mapping-and-aslr-anchor.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9249-a6700-pciedma-cp-transfer.md": [
@@ -37011,14 +37027,12 @@
       "qemu-a6700"
     ],
     "9250-cp9-gdbstub-breakpoints-and-bm22-retry-negative.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9251-a6700-adf-async-completions.md": [
       "qemu-a6700"
     ],
     "9251-cp9-norandmaps-fixed-base-and-push-never-runs.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9252-a6700-panel-evf-geometry.md": [
@@ -37032,28 +37046,24 @@
       "qemu-a6700"
     ],
     "9253-cp11-app-ui-gated-on-ulogio-input.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9254-a6700-cp-link-transport.md": [
       "qemu-a6700"
     ],
     "9254-cp12-ulogio-input-absent-from-repo.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9255-a6700-link-both-sides.md": [
       "qemu-a6700"
     ],
     "9255-cp12-resumed-ui-gate-native-ulogio-and-macos-filmpost-build.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9256-a6700-dmatx-queue5.md": [
       "qemu-a6700"
     ],
     "9256-cp13-hub-live-power-off-ids-and-cc-out-pointers.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9257-a6700-cp-aif-family.md": [
@@ -37067,119 +37077,102 @@
       "qemu-a6700"
     ],
     "9258-qm4-filmpost-2c-negative-loader-enable-and-capture-exception.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9259-a6700-pcie-aspm-l0.md": [
       "qemu-a6700"
     ],
     "9259-qm4-filmpost-auto-on-enable-and-capture-fault.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9260-a6700-cp-f580-block.md": [
       "qemu-a6700"
     ],
     "9260-qm4-fault-isolation-hook-executes-environment-race.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9261-a6700-cp-zpd-window.md": [
       "qemu-a6700"
     ],
     "9261-qm4-pipeline-bisect-worker-batch-then-fault.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9262-a6700-cp-f340-block.md": [
       "qemu-a6700"
     ],
     "9262-qm4-inline-encode-experiment-pool-exonerated.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9263-a6700-cp-camtdl-window.md": [
       "qemu-a6700"
     ],
     "9263-qm4-stock-sustained-capture-control.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9264-a6700-cp-f3a2e800-block.md": [
       "qemu-a6700"
     ],
     "9264-bm42-loader-arm-matrix.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9265-a6700-cp-tdlaif-window.md": [
       "qemu-a6700"
     ],
     "9265-bm42-guard-only-arm.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9266-a6700-cp-f382e000-block.md": [
       "qemu-a6700"
     ],
     "9266-bm42-restore-and-zero-write-arms.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9267-a6700-adf-async-0118.md": [
       "qemu-a6700"
     ],
     "9267-bm42-cave-only-arm.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9268-a6700-cp-camtdl0-port-family.md": [
       "qemu-a6700"
     ],
     "9268-bm42-per-signature-workflow-probe.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9269-a6700-cp-camtdl0-port-window.md": [
       "qemu-a6700"
     ],
     "9269-bm42-timed-qm4-attempt-deadline-blocked.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9270-a6700-imaging-90030001.md": [
       "qemu-a6700"
     ],
     "9270-bm42-hook-dispatch-discriminator.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9271-a6700-display-scanout.md": [
       "qemu-a6700"
     ],
     "9271-bm42-single-pass-endgame.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9272-a6700-ghidra-crosscheck.md": [
       "qemu-a6700"
     ],
     "9272-bm42-quality-78-first-try.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9273-a6700-adf-rows-0159-013d-014c.md": [
       "qemu-a6700"
     ],
     "9273-bm42-batch-rate-measurement.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9274-a6700-img-set-ack.md": [
       "qemu-a6700"
     ],
     "9274-bm42-image-size-menu-discovery.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9275-a6700-adf-status-reply.md": [
@@ -37193,28 +37186,24 @@
       "qemu-a6700"
     ],
     "9276-bm74-playback-ids-and-mode-dial-input-limit.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9277-a6700-cp-tdlaif1-block.md": [
       "qemu-a6700"
     ],
     "9277-qm4-filmpost-2c-and-2d-movie-pass-with-nfc-rfdet-idle.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9278-a6700-cp-aif-alias-coupling.md": [
       "qemu-a6700"
     ],
     "9278-qm4-nfc-rfdet-idle-confirmation-and-q78-overflow.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9279-a6700-cp-tdlaif2-block.md": [
       "qemu-a6700"
     ],
     "9279-bm22-flush-ordering-probe-on-stable-guest.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9280-a6700-cp-boot-window-roadmap.md": [
@@ -37249,7 +37238,6 @@
       "qemu-a6700"
     ],
     "9284-qm1-packaged-runner-and-qm3-pp8-pp9.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9285-a6700-kernel-aspm-decode.md": [
@@ -37263,7 +37251,6 @@
       "qemu-a6700"
     ],
     "9286-qm4-dispatch-rate-and-q78-overflow.md": [
-      "qemu-a6400",
       "qemu-a6700"
     ],
     "9287-a6700-upm-queued-rows.md": [

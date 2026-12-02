@@ -4,7 +4,7 @@
 
 - **Scope:** Thirteen official updaters, nine kernels, command tables, IPC and call graphs, update-chain integrity, firmware signatures, additional bodies (ILCE-7RM4A, ILCE-7M3, ILCE-7RM3A QEMU profile) and the project checkpoint inventory.
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 30 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 33 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -95,6 +95,9 @@ Aliases: `054C:0D9D`
 Current knowledge:
 
 - **C12** `PHYSICAL` The ILCE-7RM4A GetModelInfo extcmd chain is byte-identical to the a6400A; physically, firmware 1.13 enumerates as Mass Storage 054C:0D9D and answers native GetModelInfo. ([E0645](../evidence/0645-ilce-7rm4a-getmodelinfo-extcmd-chain-identical.md), [E0646](../evidence/0646-ilce-7rm4a-physical-usb-identity-and-getmodelinfo.md))
+- **C815** `OFFLINE` The ILCE-7RM4A 1.13 packaged firmware boots in QEMU sony-a7rm4a past DMP_2D_Initialize (3/3) with four opt-in models whose register contracts were each read from this body's own kernel and av-cam, and with its own sub-micro frames draws its first stock OSD screen; no address was taken from another body. ([E0812](../evidence/0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md))
+- **C819** `OFFLINE` ILCE-7RM4A 1.13 mmc_drv maps its two PCI-bus SD slots to 1217:8750 and 1217:8751 on PCIe channel 1, not the 1217:8520 endpoint modelled for the ILCE-7C and a7 III; in QEMU the stock UI reaches the shooting screen from the rear keys and admits a hot-inserted card as SLOT 1. ([E0813](../evidence/0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md))
+- **C823** `OFFLINE` ILCE-7RM4A 1.13 ships its own sabin/idt_cam.bin (45ffdff1, 176,528 B), not the ILCE-6400 / ILCE-7M3 file (d21e2c0b); in QEMU, with it and two front-end models, the stock firmware writes its folder tree to cards in both PCIe SD slots. ([E0816](../evidence/0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md))
 
 ### <a id="platform-ilce7m3"></a>ILCE-7M3 (a7 III) reference body
 
@@ -136,7 +139,7 @@ Current knowledge:
 
 - **C21** `OFFLINE` Offline verification of ZVE10-Plugin (44d74f5b, GPL-3.0) across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01 confirms shared CXD90045 VPH 0xF3445300/0xF3445400 register counts (54 and 3), shared libObj.so GEN_CacheInsImg/sys_getInternalObject/onAnimate encodings, 32-byte avsystemsound .bin alignment, and EABI5 soft-float im.elf ABI, while proving body-specific VMAs, single-library viewUnified2.so menu layout on ILCE-6400/ILCE-6400A, and absence of isValidWifi5GHz on ILCE-6400/ILCE-6400A. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (41 files)
+## Record index (44 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -165,7 +168,10 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0789](../evidence/0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md) | 2026-11-28 | ILCE-7M3 4.04: macOS package qualification, host USB identity and the 2 MiB PMBP LUN |  | decoded, which corrects E0482's recorded build date: the banner reads **2026-02-09**, not 2026-05-02. / 2.3 Correction to E0482: build date |
 | [E0809](../evidence/0809-ilce-7m3-usb-connection-auto-enumerates-as-0c01.md) | 2026-11-30 | ILCE-7M3 4.04: USB Connection "Auto" enumerates as `054C:0C01`, "Mass Storage" as `054C:0C02` |  | menu and corrected it to Mass Storage; it is a repeat of run B and is kept as such. Run D is the |
 | [E0811](../evidence/0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md) | 2026-12-01 | ILCE-7M3 4.04 on the camera: a Jiritsu `SET_FILE2` libJit.so constructor runs a RAM-only worker, the four updater partitions are byte-identical, and the Mod Loader v2 reference layout holds |  |  |
+| [E0812](../evidence/0812-ilce-7rm4a-qemu-first-boot-dmp-and-submicro-ui.md) | 2026-12-01 | ILCE-7RM4A 1.13 in QEMU `sony-a7rm4a`: first boot, four per-body poll contracts, `DMP_2D_Initialize`, and the body's own sub-micro frames |  |  |
 | [E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md) | 2026-12-01 | `nolan2628/ZVE10-Plugin` (`44d74f5b`): offline cross-body verification across `ILCE-ZV-E10` 2.03, `ILCE-6400` 2.00, and `ILCE-6400A` 1.01 |  |  |
+| [E0813](../evidence/0813-ilce-7rm4a-rear-keys-menu-and-two-function-pcie-card-reader.md) | 2026-12-01 | ILCE-7RM4A 1.13 in QEMU `sony-a7rm4a`: the rear keys reach the shooting screen and drive the stock menu; this body's PCIe card reader is one two-function O2 Micro device, and a hot-inserted card is admitted as SLOT 1 |  |  |
+| [E0816](../evidence/0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md) | 2026-12-01 | ILCE-7RM4A 1.13 in QEMU `sony-a7rm4a`: both PCIe SD slots work — the card stall was the capture pipeline, and slot 2's sub-micro presence bit is byte 2 bit 6 |  |  |
 | [aes-key-blocks.tsv](../evidence/cross_model/aes-key-blocks.tsv) |  | attachment |  |  |
 | [command-delta.tsv](../evidence/cross_model/command-delta.tsv) |  | attachment |  |  |
 | [ipc-callgraph-bodies-e0663.tsv](../evidence/cross_model/ipc-callgraph-bodies-e0663.tsv) |  | attachment |  |  |

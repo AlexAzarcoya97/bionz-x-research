@@ -550,6 +550,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre téléphone n\'est pas encore sur le Wi-Fi de l\'appareil. Vérifiez le nom et le mot de passe du réseau, puis connectez-vous d\'ici.';
 
   @override
+  String get testPhoneWifiOff =>
+      'Le Wi-Fi du téléphone est coupé : il ne peut pas joindre l\'appareil. Activez-le, puis refaites le test.';
+
+  @override
   String get addressCustomNotice =>
       'L\'app utilise une autre adresse que celle de l\'appareil.';
 
@@ -1061,18 +1065,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get cameraLinkWifiOff =>
+      'Le Wi-Fi du téléphone est coupé. Activez-le pour rejoindre l\'appareil : l\'app s\'y connecte toute seule dès que le Wi-Fi revient.';
+
+  @override
+  String get cameraLinkTurnOnWifi => 'Activer le Wi-Fi';
+
+  @override
   String cameraLinkNotFound(String ssid) {
     return '$ssid est introuvable. L\'appareil est-il allumé, avec WiFiSync activé dans MENU → Mods ?';
   }
 
   @override
   String cameraLinkNotJoined(String ssid) {
-    return 'Le téléphone n\'a pas rejoint $ssid : la fenêtre d\'Android a été fermée, ou le mot de passe ne correspond pas à wifisync.cfg. Vérifiez le mot de passe, puis touchez Se connecter.';
+    return 'Le téléphone n\'a pas rejoint $ssid. Android ne dit pas pourquoi. Le plus souvent, la fenêtre d\'Android a été fermée, le mot de passe n\'est pas celui de wifisync.cfg, ou l\'appareil s\'est mis en veille ou est trop loin. Touchez Se connecter pour réessayer.';
   }
 
   @override
   String cameraLinkRefused(String ssid) {
-    return 'Android a redemandé et la demande a été refusée, ou le mot de passe est faux. Touchez Se connecter, puis choisissez $ssid dans la fenêtre d\'Android.';
+    return 'Android a refusé $ssid deux fois de suite, en quelques secondes. Le plus souvent, sa fenêtre est revenue et a été fermée. Touchez Se connecter, puis choisissez $ssid dans la fenêtre d\'Android. Si cela se reproduit, vérifiez le mot de passe dans wifisync.cfg.';
   }
 
   @override

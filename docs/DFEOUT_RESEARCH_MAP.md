@@ -65,11 +65,16 @@ cover registers the literal scan cannot see:
 - `objbase-script`: the per-drive-mode header records come from replaying the
   original lookup `0x637899bc` for drive IDs 0..255 (13 headers,
   [E8101](evidence/8101-dfeout-drive-mode-header-lookup-and-script-players.md)). Scripts
-  in the replay-verified header slots (`+0x08`/`+0x0c` `Ifmt_LnkSgc`, `+0x18`/`+0x1c`
-  `Img_imgSgc`, `+0x38`/`+0x3c`/`+0x44` `Ofmt_Mwrap`) become `write` sites of the player
-  `0x63789740`. Other pointer-referenced scripts on target pages are only counted
-  (`objbase.script_leads` in `dfeout_index_report.json`). Today these are 30 on
-  `0xFC0A1000` (mostly the unverified `+0x00` slot) and 3 on `0xFC099000` (`+0x54`).
+  in the replay-verified header slots become `write` sites of the player `0x63789740`.
+  Every slot is played by vtable slot [3] of one DFECore class
+  ([E8108](evidence/8108-dfeout-header-slot-players.md)): `+0x00`/`+0x04`
+  `Ifmt_RcvSgc`, `+0x08`/`+0x0c` `Ifmt_LnkSgc`, `+0x10`/`+0x14` `Ifmt_LnkSgcSub`,
+  `+0x18`/`+0x1c` `Img_imgSgc`, `+0x20` `Nr_nrSgc`, `+0x24..+0x2c` `Ofmt_OfSgc`,
+  `+0x30`/`+0x34` `Ofmt_OutSgc`, `+0x38`/`+0x3c`/`+0x44` `Ofmt_Mwrap`, `+0x48`/`+0x4c`
+  `TrsSgc` and `+0x54` `ZpdPre_PreSgc`. Other pointer-referenced scripts on target pages
+  are only counted (`objbase.script_leads` in `dfeout_index_report.json`). Today these
+  are 18 four-pair scripts on `0xFC0A1350..0xFC0A135C`, referenced from the per-header
+  `+0xb8 + 4*r2` table area, not from a slot [3] header word.
 
 **Register windows (`dfeout_domains.REGISTER_WINDOWS`).** A window is a register block
 smaller than a page with its own owning domain. It is a target range even on a page that
@@ -167,8 +172,15 @@ separate from this register-accessor census and is not changed here.
    - **Header lookup ([E8101](evidence/8101-dfeout-drive-mode-header-lookup-and-script-players.md)).**
      `0x637899bc(_, drive)` returns the 13 per-mode header records. The `Ifmt_LnkSgc`
      (`+0x08`) and `Img_imgSgc` (`+0x18`) header scripts add 144 registers on
-     `0xFC0A1000` (`O1B` by page). The Mwrap script is at `+0x38` (sub 0). The `+0x00`
-     and `+0x54` (sync) slot players are not verified yet.
+     `0xFC0A1000` (`O1B` by page). The Mwrap script is at `+0x38` (sub 0).
+   - **Header slot players ([E8108](evidence/8108-dfeout-header-slot-players.md)).**
+     Every header slot is played by vtable slot [3] of one DFECore class. `+0x00` is
+     `Ifmt_RcvSgc` [3] `0x63cd90ce` (35 pairs on `0xFC0A1208..0xFC0A12C0`, 13/13
+     headers), `+0x24` is `Ofmt_OfSgc` [3] (19 pairs on `0xFC0AD000`, not a target
+     page), and `+0x54` is `ZpdPre_PreSgc` [3] `0x63cd7c56` (12 pairs on
+     `0xFC099100..0xFC09913C`, 10/13). The other slots are 0 in every header. `O1B`
+     registers 168 → 215, overall 545 → 592, `LOCATED` with E8108; overall maturity
+     24.71 % → 24.81 %.
    - **`TrsSgc` ([E8102](evidence/8102-dfeout-o2b-trssgc-object-base-census.md)).**
      `0xFC00A000` is only the id 2 *bias*: the constructor `0x63787264` stores
      `0xFC000000`/`0xFC001000`/`0xFC00A000` and every helper adds `0xA1500`, so the
