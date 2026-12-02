@@ -75,11 +75,42 @@ distinguishing byte in the original name.
 ## Boundaries
 
 The TrsSgc instance-2 bias is a pointer component. All its observed unit
-transactions go to `0xfc0ab500` plus the offsets above. The separate dashboard
-page `0xfc00a000` has no demonstrated register transaction. A matched
-register access there would change the page result. The stock writers identify
+transactions go to `0xfc0ab500` plus the offsets above. For the dashboard page `0xfc00a000`, this resolves the block association
+as a constructor-held bias, following the identically scoped instance-bias
+entry in E8123. Every tested method either returns without a unit access or
+uses the effective bank above. Direct access to the page is unobserved. The stock writers identify
 the OutSgc selector byte width, source offset and destination register. A mapping
 from each selector to an active downstream transport requires a stock caller
 supplying the selector and an independently identified receiver for that
 setting. String `0x63ef28ad` occurs once in the image. An absolute pointer or
 valid PC-relative consumer for that exact address has yet to be demonstrated.
+
+## Routing selector at the enclosing dispatcher
+
+```sh
+python -m unittest -v tests.test_dfeout_output_selector_dispatch
+```
+
+This additional linked replay starts the stock resource constructor
+`0x6377fce8`. All 26 records in `0x6452c244` have identical mask words
+at +0x20/+0x28, and **none** includes bits 11 or 12. Registry entries 22/23
+in `0x6452c134` pair those bits with OutSgc objects
+`0x641e3ff4/0x641e4058`. Thus the built-in resource masks do not select
+either OutSgc unit in the loop at `0x6377ec6e..0x6377ec8a`.
+
+The earlier slot-4 interpretation in E8100 described +8 as a destination
+object ID. The stock caller at `0x6377d7e8..0x6377d7fc` passes a **stack
+configuration record**, built by `0x6377d318`. The builder stores the low
+byte of r3 at offset +8. Immediately before this, `0x6377d788` reads the
+candidate byte from the mode parameter block at +0x30. The upper nibble at
+offset +0x26 in a second input can override it with 0 (nibble 1) or 1
+(nibble 2). The caller's dispatcher passes the same record as r1 to every
+selected unit's slot 4 at `0x6377ec84`.
+
+With only mask bits 11/12 set in a fixture, the original constructor,
+configuration builder and dispatcher deliver input values 0, 1 and 0x97
+unchanged to `0xfc0a7c1c`, `0xfc0a7d1c` or both, in that order. Mask zero
+makes no write. All measured calls return with zero service/adapter visits.
+This establishes the software selection and propagation path. No mapping
+from these byte values to Mwrap versus RdcW0 versus AIF follows from it.
+The hardware destination contract reaches `DECOMPILED`.

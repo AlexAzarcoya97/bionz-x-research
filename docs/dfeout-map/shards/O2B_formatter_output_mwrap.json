@@ -28,9 +28,10 @@
     {
       "id": "outsgc-routing",
       "description": "Ofmt_OutSgc output routing selector: Mwrap vs RdcW0 vs AIF destinations",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E8100"
+        "E8100",
+        "E8126"
       ]
     }
   ],
@@ -42,9 +43,10 @@
         "E4003",
         "E4006"
       ],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8102"
+        "E8102",
+        "E8126"
       ]
     },
     {
