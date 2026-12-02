@@ -477,6 +477,7 @@ records = [
   "E8121",
   "E8122",
   "E8123",
+  "E8124",
   "E8111",
 ]
 
@@ -3913,3 +3914,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "Thirteen stock OfSgc instance-zero mode programs each write nineteen words. The third instance uses 0xfc002000 as the address bias for the 0xfc0af000 page. The adjacent CamCore diagnostic samples 22 words on six different ISP pages."
 evidence = ["E8123"]
+
+[[claim]]
+id = "C8124"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The IIF diagnostic starts at 0x63756cb4, writes 14 words, and reads 86 words. A separate three-word diagnostic preserves read-to-argument order. The CamPig constructor starts before its index key and selects the two bases from its incoming selector."
+evidence = ["E8124"]

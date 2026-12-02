@@ -1585,7 +1585,8 @@
         "C8120",
         "C8121",
         "C8122",
-        "C8123"
+        "C8123",
+        "C8124"
       ],
       "inactive_claims": []
     },
@@ -28717,6 +28718,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8124": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8124",
+        "file": "8124-dfeout-iif-reports-and-control.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37150,6 +37160,9 @@
       "imaging-pipeline"
     ],
     "8123-dfeout-formatter-timing-and-sampling.md": [
+      "imaging-pipeline"
+    ],
+    "8124-dfeout-iif-reports-and-control.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
