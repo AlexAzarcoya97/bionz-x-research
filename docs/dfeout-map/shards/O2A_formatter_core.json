@@ -84,8 +84,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8116"
+      ]
     },
     {
       "address": "0xfc0a3204",
@@ -94,8 +96,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8116"
+      ]
     },
     {
       "address": "0xfc0a3208",
@@ -104,8 +108,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8116"
+      ]
     },
     {
       "address": "0xfc0a3900",
@@ -1050,8 +1056,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8116"
+      ]
     },
     {
       "address": "0xfc0a4204",
@@ -1060,8 +1068,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8116"
+      ]
     },
     {
       "address": "0xfc0a4208",
@@ -1070,8 +1080,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8116"
+      ]
     },
     {
       "address": "0xfc0a4900",

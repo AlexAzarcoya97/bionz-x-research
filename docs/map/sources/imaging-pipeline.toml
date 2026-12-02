@@ -469,6 +469,7 @@ records = [
   "E8110:o2b",
   "E8114",
   "E8115",
+  "E8116",
   "E8111",
 ]
 
@@ -3849,3 +3850,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00, diagnostic entries 0x63951740 and 0x63951bf4 sample 120 and 162 words and pass every sample to an identified argument of the native logger. At PC 0x639520ba the observed address is 0xfc0a3988."
 evidence = ["E8115"]
+
+[[claim]]
+id = "C8116"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, valid selectors of 0x6378a460 issue three word writes at 0xfc0a3200 or 0xfc0a4200 plus offsets 0, 4 and 8, using two byte inputs and one word."
+evidence = ["E8116"]
