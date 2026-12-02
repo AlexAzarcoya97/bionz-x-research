@@ -13,7 +13,7 @@ reviewed = "2026-12-01"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0817:ilce-7rm4a"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -342,6 +342,7 @@ records = [
   "E7048",
   "E7047",
   "E7049",
+  "E7050",
   "E1888",
   "E1889",
   "E1890",
@@ -487,6 +488,8 @@ records = [
   "E0812:ilce-7rm4a",
   "E0813:ilce-7rm4a",
   "E0816",
+  "E0817:qemu-iif1",
+  "E0817:ilce-7rm4a",
   "E2005",
   "E2006",
   "E2007",
@@ -904,7 +907,9 @@ records = [
   "E6028",
   "E6029",
   "E0804",
-  "E0802",
+  "E0815",
+  "E0802:qemu-imola",
+  "E0802:qemu-imola",
   "E4020",
   "E4021",
   "E2762",
@@ -6250,6 +6255,20 @@ text = "Non-overlapping 4-State OSAL UIPC LinkedHarnessV4 execution (separating 
 evidence = ["E6015", "E6014", "E6013", "E7034"]
 
 [[claim]]
+id = "C938"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "4K XAVC S REC on sony-a6400 stopped at start because the CamCore start (blx r3 0x63CBA9D6 -> 0x63CBC83A -> 0x63CBB498) polls IIF1 (0xF3121000) SGC3 run bit +0x410 and QEMU modelled IIF0 only, so av-cam's per-frame one-shot start stayed set: CamCore Start Error 0x8208, S-Ele Refresh NG, assert 0x638F8B20. The opt-in cxd90045-campig.iif1-model=on clears IIF1 one-shot starts after one raster; stock 4K 24p/30p and BitrateBoost 4K tier 150 (145.5 Mbit/s) then record and close clips (n = 1 each, matched off controls fail). ENC_START for 4K 30p 100M matches a real ILCE-6400 4K clip (M 3, N 15, IDR every 30, 8 slices, L5.1, HRD 99,999,744 / CPB 104,000,000). 120p passes the CamCore check but still sends no ENC_START."
+evidence = ["E0817:qemu-iif1"]
+
+[[claim]]
+id = "C939"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "The opt-in cxd90045-imola gop-fidelity=on layer (needs codec-limits=on) writes the model stream with the structure of the av-cam AVC start message: I/P/B types with M, N and Nd (IDR every Nd), POC type 0 with 2 refs / 1 reorder / DPB 4, SliceNum slices, flat-12 scaling lists with the 8x8 transform, the tuning block's deblocking offsets (-6) and the message's VUI/HRD; av-cam's muxer then writes ctts. A 4K 29.97p start matches a real ILCE-6400 XAVC S 4K clip field for field (type string, POC, 8 slices, matrices, HRD 99,999,744 / 104,000,000). The stock HD 59.94p message asks for N 30, Nd 60, 4 slices, level 4.2, PictureQualityMode 3 and tuning table 0; a recording with the layer closes with 60 pictures (40 B) and 0 decode errors. CABAC, PPS 1-3 and rate-control QP are not modelled."
+evidence = ["E0815"]
+
+[[claim]]
 id = "C932"
 entities = ["qemu.board"]
 status = "verified-offline"
@@ -6261,7 +6280,7 @@ id = "C931"
 entities = ["qemu.board"]
 status = "verified-offline"
 text = "The opt-in cxd90045-imola codec-limits=on layer (CODEC_LIMITS=1, default off) decodes the IMOLA ENC_START parameters (w1 +0x0C/+0x10 width/height; w2 = the av-cam AVC start message from +0x88: M, N, Nd, slices, profile, level, target/peak/CPB rate words, NumUnitsInTick +0x36, TimeScale +0x38), pads access units to a nominal target/fps with filler-data NAL units (rounded, capped at a quarter of the ES ring; an IDR can exceed a small target), writes the requested size/profile/level/frame rate in the SPS with an IDR every N pictures, and reports the load against class B (a subset of H.264 Annex A Table A-1/A-2, SD UHS-3/V30 30 MB/s), class C and operator-set references without refusing or altering a recording. Stock HD 59.94p 50M gives a 49.997 Mbit/s video track (clip 12,586,585 B instead of 4,197,977 B); BitrateBoost 97/100/104M level 5.1 gives 96.996 Mbit/s with level_idc 51 and IDRs every 15 pictures under GOP Short. The encoder is fed 29.6-29.8 pictures per virtual second for 59.94p streams; without the XDMAC descriptor-chain fix (E0804) most P samples of a muxed clip are zero and the rest partial."
-evidence = ["E0802"]
+evidence = ["E0802:qemu-imola"]
 
 [[claim]]
 id = "C6016"
@@ -6584,8 +6603,8 @@ evidence = ["E0813:ilce-7rm4a"]
 id = "C818"
 entities = ["qemu.a7rm4a-boot"]
 status = "open"
-text = "Still open after E0816: a shutter press records no picture, a card present at cold boot was not re-tested with the live-view prerequisites, and the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6)."
-evidence = ["E0813:ilce-7rm4a", "E0816"]
+text = "Still open after E0817: a shutter press runs the whole still-capture chain but no file is written to the card; a card present at cold boot was not re-tested with the live-view prerequisites; and the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes at insertion (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6). Resolved by E0817: the capture front end (STILL_CAPTURE, FE_DMAC_POLL and the IIF1 model)."
+evidence = ["E0813:ilce-7rm4a", "E0816", "E0817:ilce-7rm4a"]
 
 [[claim]]
 id = "C820"
@@ -6607,3 +6626,30 @@ entities = ["qemu.a7rm4a-boot", "qemu.submicro"]
 status = "verified-offline"
 text = "The sub-micro slot A presence bit for the second PCIe SD slot (function 1, 1217:8751) is byte 2 bit 6: a sweep of byte 2 bits 0-4, 6 and 7 powered the reader only for bit 6, and bit 5 had no effect in two runs. With it the card is initialised as hw_id 1 and written (3/3), and slot 1 + slot 2 together both work."
 evidence = ["E0816"]
+
+[[claim]]
+id = "C977"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "ILCE-7RM4A 1.13 av-cam waits for its still capture with WaitCallback 0x6391A698 = twai_flg(0x16, pattern, 3000 ms), and arms the DFE path-end factors with setComplexCallBack 0x637A2CB8; the cond 0x13 callback 0x63D8E666 sets flag 0x16 bit 0x200. The factor words are DfeTop 0xFC0A0014/0xFC0A002C as on the ILCE-7M3 (E0801), at different code addresses."
+evidence = ["E0817:ilce-7rm4a"]
+
+[[claim]]
+id = "C978"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "On sony-a7rm4a with the E0816 recipe, a full shutter press runs the whole stock still-capture chain only with STILL_CAPTURE=1, FE_DMAC_POLL=1 and the IIF1 generator model (cxd90045-campig.iif1-model=on, PR #1096): 20 WaitCallback waits (0x100 ... 0x200, 0x18000, 0x440, 0x10, 0x4000) and 6 path-end registrations for the exposure and its Long Exposure NR dark frame, in the same order in 5/5 runs, with no WaitCallback timeout. Without the IIF1 model the second CamCore start fails with CamCore Start Error 0x8208 on every frame; with DFE_SENSOR/DFE_PATH_END instead of FE_DMAC_POLL the capture stops after the first registration; with STILL_CAPTURE alone none is reached."
+evidence = ["E0817:ilce-7rm4a"]
+
+[[claim]]
+id = "C979"
+entities = ["qemu.a7rm4a-boot"]
+status = "verified-offline"
+text = "After that chain the ILCE-7RM4A returns to live view with one image in its buffer and its recording state machine (LOGB) back in standby, but no file is written: 20 min wall (about 170 s guest) later the card has no DCIM, and sysrq w shows the av-cam tasks idle in their message waits and the card thread idle. CaifCom_WaitMkOpenEndCallback (flag 0x13 bit 0x200000, 500 ms) times out once without stopping the chain."
+evidence = ["E0817:ilce-7rm4a"]
+[[claim]]
+id = "C7950"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Order-independent (ascending and descending) 7-binary linked Unicorn replay batch 5 on av-cam.bin 90d515cf from the unpacked ILCE-6400 Ver. 2.00 updater (tests/test_avcam_s9r_7bin_tags_batch5.py: the E7048 VM with COW rollback extended to Python-service writes; eight plain consumers replayed to return with AAPCS r4..r11 preserved and stub_hits == []; the endless task loops 0x636d8348 and 0x6376400c replayed one iteration at a time with messages delivered through genuine OSAL calls; 0x63a84f7c replayed on the live SFRA state machine 0x643a64b0 with the DMM pool of block 0x273 genuinely exhausted, retry loop executing load site 0x63a84fe8 2501 times) promotes 3 Shard 9R tags (14 strings, 16 load sites, 11 consumer functions: HS, TOP, WARNING) from DECOMPILED to SPEC_READY (S9R tags 598 -> 601 SPEC_READY, 8 -> 5 DECOMPILED, overall maturity 95.97970229% -> 96.00376646%). 5 of the 16 load sites execute (0x636d8476, 0x636d84d8, 0x636d850e, 0x63764020, 0x63a84fe8); the other 11 are decoded statically and not forced. ddl_jpeg_analyze_stream_info and ddl_jpeg_decode stay DECOMPILED: their only consumer 0x639f5ab4 converts the immediate PA 0xb6000000 through arch_phys_to_noncache 0x6011f130, which rejects it (cmnls r2, #0x70000001 at 0x6011f160), so memcpy faults at 0x63ab8134 in all 48 argument combinations."
+evidence = ["E7050", "E7048", "E7046", "E7045", "E5011"]
