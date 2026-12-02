@@ -1581,7 +1581,8 @@
         "C8116",
         "C8117",
         "C8118",
-        "C8119"
+        "C8119",
+        "C8120"
       ],
       "inactive_claims": []
     },
@@ -28677,6 +28678,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8120": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8120",
+        "file": "8120-dfeout-type-name-equality.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37098,6 +37108,9 @@
       "imaging-pipeline"
     ],
     "8119-dfeout-diagnostic-operands.md": [
+      "imaging-pipeline"
+    ],
+    "8120-dfeout-type-name-equality.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

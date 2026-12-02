@@ -473,6 +473,7 @@ records = [
   "E8117",
   "E8118",
   "E8119",
+  "E8120",
   "E8111",
 ]
 
@@ -3881,3 +3882,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00, original Thumb producers pass the recorded string addresses to three native formatting wrappers or a diagnostic sink that restores SP and returns zero. Per-site receipts distinguish these outcomes and record two independent guest runs."
 evidence = ["E8119"]
+
+[[claim]]
+id = "C8120"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The stock type comparator reads each recorded name from a genuine class type descriptor and compares it through the terminating NUL. Changing its last byte changes the native result from one to zero."
+evidence = ["E8120"]
