@@ -89,6 +89,7 @@ records = [
   "E8546",
   "E8554",
   "E8565",
+  "E8556",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1127,6 +1128,11 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Menu categories inherit an icon through their selected descendants. Four O1C child and option getters advance to SPEC_READY. Seven exports returned 1,822 times, and nine probes stopped at a client resource callback. CmnViewMenuData::getIconResID reads a category cursor at 0x0040ca92, then recurses through 0x0040ca9c when the stored icon is -1. Explicit icons stop the search. The callback receives the item ID and a pointer to the default resource. Dynamic replacement remains open."
 evidence = ["E8565"]
+id = "C8556"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "ObjConverterUtil::JpgCnvInfo holds separate 28-byte source and destination descriptors at +0xa0 and +0xbc. The original source transfer 0x009b4c54 and output transfer 0x009b4d5e returned in ten fixtures. The 0x009b4f38 diagnostic reads rotation, file type and color space at descriptor offsets +8, +0x0c and +0x10. It also distinguishes conversion status, output size and camera or media. E8556 verifies every indexed use for nineteen O9R tags and the O2A CAMERA tag at the MonCtrl::ConPrintfMessage boundary. Pixel conversion and the live producer of the destination record remain open."
+evidence = ["E8556"]
 
 [[frontier]]
 id = "F01"

@@ -1697,9 +1697,10 @@
       "tag": "CAMERA",
       "occurrences": 1,
       "sample_vaddr": "0x010740b8",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8556"
       ]
     },
     {
