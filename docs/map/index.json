@@ -923,7 +923,11 @@
         "C2516",
         "C2519",
         "C2525",
-        "C2526"
+        "C2526",
+        "C2527",
+        "C2529",
+        "C2531",
+        "C2532"
       ],
       "inactive_claims": [
         "C7940"
@@ -1166,7 +1170,8 @@
         "C2521",
         "C2522",
         "C2523",
-        "C2524"
+        "C2524",
+        "C2530"
       ],
       "inactive_claims": []
     },
@@ -1459,7 +1464,8 @@
         "C2507",
         "C2508",
         "C2513",
-        "C2520"
+        "C2520",
+        "C2528"
       ],
       "inactive_claims": []
     },
@@ -3925,7 +3931,13 @@
         "C743",
         "C744",
         "C745",
-        "C746"
+        "C746",
+        "C747",
+        "C748",
+        "C749",
+        "C750",
+        "C751",
+        "C752"
       ],
       "inactive_claims": [
         "R06",
@@ -26898,6 +26910,102 @@
         "status": "verified-offline"
       }
     ],
+    "E2527": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2527",
+        "file": "2527-avcam-rounded-color-calibration-slope-and-original-paired-calls.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C747",
+        "file": "2527-avcam-rounded-color-calibration-slope-and-original-paired-calls.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2528": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2528",
+        "file": "2528-avcam-attribution-limits-for-five-image-geometry-tags.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C748",
+        "file": "2528-avcam-attribution-limits-for-five-image-geometry-tags.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2529": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2529",
+        "file": "2529-avcam-color-scalar-packing-and-finite-powered-returns.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C749",
+        "file": "2529-avcam-color-scalar-packing-and-finite-powered-returns.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2530": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2530",
+        "file": "2530-avcam-yc-acmp-mode-and-calibration-bucket-selection.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C750",
+        "file": "2530-avcam-yc-acmp-mode-and-calibration-bucket-selection.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2531": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2531",
+        "file": "2531-avcam-forward-color-calibration-through-three-photographic-callers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C751",
+        "file": "2531-avcam-forward-color-calibration-through-three-photographic-callers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2532": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2532",
+        "file": "2532-avcam-inverse-color-calibration-widths-segments-and-caller-stores.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C752",
+        "file": "2532-avcam-inverse-color-calibration-widths-segments-and-caller-stores.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40100,6 +40208,30 @@
       "qemu-a6400"
     ],
     "2526-avcam-color-dispatcher-return-through-endpoint-normalization.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2527-avcam-rounded-color-calibration-slope-and-original-paired-calls.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2528-avcam-attribution-limits-for-five-image-geometry-tags.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2529-avcam-color-scalar-packing-and-finite-powered-returns.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2530-avcam-yc-acmp-mode-and-calibration-bucket-selection.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2531-avcam-forward-color-calibration-through-three-photographic-callers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2532-avcam-inverse-color-calibration-widths-segments-and-caller-stores.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

@@ -1072,6 +1072,12 @@ snapshot or its recorded test count.
 | [E2524](2524-avcam-yc-sharpening-six-mode-parent-return.md) | 2026-12-02 | Sharpening gain and byte outputs for all six ordinary modes |
 | [E2525](2525-avcam-color-pair-threshold-width-and-calibrated-slopes.md) | 2026-12-02 | Color-pair threshold widths and calibrated slopes |
 | [E2526](2526-avcam-color-dispatcher-return-through-endpoint-normalization.md) | 2026-12-02 | Color dispatcher return through endpoint normalization |
+| [E2527](2527-avcam-rounded-color-calibration-slope-and-original-paired-calls.md) | 2026-12-03 | Rounded color calibration slopes at the three original call sites |
+| [E2528](2528-avcam-attribution-limits-for-five-image-geometry-tags.md) | 2026-12-03 | Attribution limits for five fixed image-geometry tags |
+| [E2529](2529-avcam-color-scalar-packing-and-finite-powered-returns.md) | 2026-12-03 | Scalar packing through rounded and saturated color returns |
+| [E2530](2530-avcam-yc-acmp-mode-and-calibration-bucket-selection.md) | 2026-12-03 | YC CalcAcmp output fields across six ordinary modes |
+| [E2531](2531-avcam-forward-color-calibration-through-three-photographic-callers.md) | 2026-12-03 | Forward color calibration through three photographic callers |
+| [E2532](2532-avcam-inverse-color-calibration-widths-segments-and-caller-stores.md) | 2026-12-03 | Inverse color calibration widths, segment selection and caller stores |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

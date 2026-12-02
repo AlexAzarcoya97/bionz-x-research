@@ -626,6 +626,12 @@ records = [
   "E2524",
   "E2525",
   "E2526",
+  "E2527",
+  "E2528",
+  "E2529",
+  "E2530",
+  "E2531",
+  "E2532",
 ]
 
 [[entity]]
@@ -5097,3 +5103,45 @@ entities = ["img.cc-lut"]
 status = "verified-offline"
 text = "The stock photographic caller returns the corrected color pair in both table-coordinate modes. Paired replays cover all 139 dispatcher instructions and all 24 explicit branch outcomes. One previously unbooked S9R dispatcher advances to SPEC_READY for the local numerical contract."
 evidence = ["E2526"]
+
+[[claim]]
+id = "C2527"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The photographic slope helper returns a rounded and narrowed magnitude ratio. Each stock extraction verifies 1,863 direct numerical cases and 400 original dispatcher or caller executions with and without observation. The existing E7027 row advances once."
+evidence = ["E2527"]
+
+[[claim]]
+id = "C2528"
+entities = ["img.panorama-geometry"]
+status = "verified-offline"
+text = "Nineteen stock strings name five image-geometry tags. Their indexed references and pointers are empty, and a census of 787 packaged companion files finds no matching tag names or absolute string addresses. All five retain UNMAPPED."
+evidence = ["E2528"]
+
+[[claim]]
+id = "C2529"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock seven-instruction packing wrapper zero-extends the low halfword and returns the original converter result. Finite powered controls cover decimal half-step boundaries and all four clipping combinations. The single E2364 wrapper row advances once."
+evidence = ["E2529"]
+
+[[claim]]
+id = "C2530"
+entities = ["img.yc-parameters"]
+status = "verified-offline"
+text = "The original YC CalcAcmp routine publishes its ordinary mode-specific fields. Per extract, 39,600 observed calls and 39,600 hook-free controls cover all 172 ordinary instructions, both five-way selector tables and repeated knots. One previously unbooked S9R row advances."
+evidence = ["E2530"]
+
+[[claim]]
+id = "C2531"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock forward color owner selects and transforms a scalar and returns the original packed result through all three indexed BLs. Paired replays cover all 100 instructions, both outcomes of six branches and every raw and reciprocal segment at counts three and twenty. Its existing grade advances once."
+evidence = ["E2531"]
+
+[[claim]]
+id = "C2532"
+entities = ["img.cc-lut"]
+status = "verified-offline"
+text = "The stock inverse color owner returns through seven local branch decisions and all twenty curve segments in both numerical modes. Width-discriminating fixtures verify signed raw arithmetic, equal knots and the bounded caller stores. The existing LOCATED row advances to SPEC_READY for the tested ordinary contract."
+evidence = ["E2532"]
