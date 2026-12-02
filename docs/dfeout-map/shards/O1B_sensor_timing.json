@@ -514,9 +514,10 @@
         "0x01c70010",
         "0x02f70010"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -528,9 +529,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -543,9 +545,10 @@
         "0x01c80010",
         "0x02f80010"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -569,9 +572,10 @@
       "constant_values": [
         "0x00000000"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -584,9 +588,10 @@
         "0x012f3ffe",
         "0x032a3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -609,9 +614,10 @@
         "0x00001021",
         "0x00001033"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -623,9 +629,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -637,9 +644,10 @@
       "constant_values": [
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
@@ -652,9 +660,10 @@
         "0x00000410",
         "0x3ffe3ffe"
       ],
-      "state": "LOCATED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8108"
+        "E8108",
+        "E8125"
       ]
     },
     {
