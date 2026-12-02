@@ -76,6 +76,7 @@ records = [
   "E8543",
   "E8544",
   "E8554",
+  "E8565",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1044,6 +1045,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Eight CmnViewMenuData exports reach SPEC_READY in E8554. The getSuperItemById and cursorMoveToById calls resolve a parent and move the cursor by child ID. The cursorMoveTo path deselects the old child, stores the new cursor index and selects the target. A greyed registered child changes from attribute 4 to 5 on selection and returns to 4 on deselection. The enable test reads byte 2 of the three-byte item record and requires exactly 1. getIndexCursor, both isItemGreyout overloads and both setGreyOut overloads agree across array and ordered-map backing. All 257 bounded calls returned through original code with zero stubbed calls. Menu registration, exclusive policy and executing the selected item remain open."
 evidence = ["E8554"]
+
+[[claim]]
+id = "C8565"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Menu categories inherit an icon through their selected descendants. Four O1C child and option getters advance to SPEC_READY. Seven exports returned 1,822 times, and nine probes stopped at a client resource callback. CmnViewMenuData::getIconResID reads a category cursor at 0x0040ca92, then recurses through 0x0040ca9c when the stored icon is -1. Explicit icons stop the search. The callback receives the item ID and a pointer to the default resource. Dynamic replacement remains open."
+evidence = ["E8565"]
 
 [[frontier]]
 id = "F01"

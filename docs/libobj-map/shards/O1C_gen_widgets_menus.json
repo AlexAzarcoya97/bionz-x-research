@@ -3482,9 +3482,10 @@
       "vaddr": "0x0040b680",
       "size": 32,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8565"
       ]
     },
     {
@@ -3492,9 +3493,10 @@
       "vaddr": "0x0040b6a0",
       "size": 32,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8565"
       ]
     },
     {
@@ -3504,7 +3506,8 @@
       "cpp_class": "CmnViewMenuData",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8565"
       ]
     },
     {
@@ -3514,7 +3517,8 @@
       "cpp_class": "CmnViewMenuData",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8565"
       ]
     },
     {
@@ -3524,7 +3528,8 @@
       "cpp_class": "CmnViewMenuData",
       "state": "DECOMPILED",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8565"
       ]
     },
     {
@@ -3532,9 +3537,10 @@
       "vaddr": "0x0040b902",
       "size": 24,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8565"
       ]
     },
     {
@@ -3542,9 +3548,10 @@
       "vaddr": "0x0040b91a",
       "size": 30,
       "cpp_class": "CmnViewMenuData",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8565"
       ]
     },
     {
