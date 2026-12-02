@@ -41,7 +41,7 @@ records = [
   "E2766",
   "E2768",
   "E2770",
-  "E0820",
+  "E0820:qemu-pc-remote",
 ]
 
 [[entity]]
@@ -128,7 +128,7 @@ id = "C942"
 entities = ["mod.remote-keypad"]
 status = "verified-offline"
 text = "The Remote Keypad guard (mods/remote_keypad, kpguard 7ec47540..., 8,664 B) adds 0x9207 codes 0xD2F1 MENU, 0xD2F2 Fn, 0xD2F3 C1, 0xD2F5 Enter, 0xD2F6 Play and 0xD2F7-0xD2FA body Up/Down/Left/Right to libInfraRemote.so (sha256 5e4685fb...) in RAM: 158 of the 274 bytes of CtrlCode2InputKey (0xb522) rewritten as a table lookup (Unicorn, 65,536 codes x 6 values: only the nine new codes differ, stock returns 0 for them), 9 tbh halfwords (0xb8f6) from the no-op 0xbc76 to the value-1 click handler 0xbbfc, and 9 entries of the heap copy of PhyKeyConfig(0x1A) (slots of indices 0x2F-0x34, never sent, and of 0x13/0x15/0x26). In QEMU sony-a6400 every key acted (menus, Fn panel, C1 dialog, Play refused by the firmware in PC Remote), stock codes behaved as without it, remove and a fresh boot gave stock, and after a VBUS cycle the text stayed patched, the heap copy came back stock and the new keys were inert until install ran again. Nothing is written to Backup, NAND, files or /tmp; power and format are excluded. Never run on a camera."
-evidence = ["E0820"]
+evidence = ["E0820:qemu-pc-remote"]
 
 [[entity]]
 id = "mod.bitrate-boost"

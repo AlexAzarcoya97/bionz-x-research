@@ -4269,6 +4269,8 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "The original P2S interrupt callback releases the firmware event wait for both explicit transfer triggers. All 19 native sensor-mode calls return with three payloads and four successful waits. Two packaged guest boots issue 12 and 15 uploads before the first observed OfSgc0 start. The software sequence does not measure optical output or when the sensor applied a command."
 evidence = ["E8135", "E8148", "E8157"]
+
+[[claim]]
 id = "C2378"
 entities = ["img.yc-parameters"]
 status = "verified-offline"

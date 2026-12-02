@@ -221,25 +221,18 @@ STATUS_SNAPSHOT = StatusSnapshot(
     schema_version=1,
     as_of="2026-12-01",
     latest=EvidenceRef(
-        evidence_id="E9316",
-        path="docs/evidence/9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md",
+        evidence_id="E9318",
+        path="docs/evidence/9318-ilce-7c-mod-loader-core-load-cpu-pin-and-menu-relayout.md",
         date="2026-12-01",
-        title="M4 FilmSims Round-4 hardening, per-recipe film_post_cfg wiring, and packaged QEMU Follow-mode IPC",
+        title="ILCE-7C Mod Loader v2: core load CPU pinning and menu list relayout",
         demonstrated=(
-            "Twenty-one Round-4 safety/memory/SMP fixes across mlv2, live_picker, template, FilmPost, "
-            "fuji_recipe_state.h, and smod_v2.rs; Layer 1-4 color evaluation with unscaled lut_level=8; "
-            "M4 per-recipe [film_post] -> film_post_cfg[21][4] producer/host wiring; Ubuntu Linux "
-            "test_mlv2_guard_host.py ptrace CI; and packaged sony-a6400 QEMU Follow-mode IPC "
-            "(FilmSimulations_auto.mod -> fuji_recipe_state.bin FRC1 32 B -> FilmPost fp_mode follow "
-            "frs_follow 00000001 cfg=00000002 -> fp_jpg #0001, DSC00002.JPG 6000x4000 decoded, 0 faults) (E9316)."
+            "In the sony-a7c QEMU machine (v1.21), pinning ml_flush_all to CPU 2 avoids the UI hang during "
+            "MLCR core load, and the menu list relayout restores submenu navigation (E9318)."
         ),
         boundary=(
-            "Offline host, Unicorn, Ubuntu CI ptrace, and packaged sony-a6400 QEMU verification; "
-            "QEMU emits synthetic frames rather than running hardware 3-stage ISP pixel math. Physical "
-            "camera A/B qualification (M6), Backup Unit 0x30001 power-off flush ordering (QM-2), and "
-            "kernel movie hook SMP/rmmod remain open."
+            "Offline sony-a7c QEMU verification only; no physical ILCE-7C camera run."
         ),
-        tier="OFFLINE + UNICORN + PACKAGED QEMU (TECHNICAL CONTRACT)",
+        tier="PACKAGED QEMU (TECHNICAL CONTRACT)",
     ),
     headline="ILCE-6700 kernel boot & partitions | ILCE-6400A SD boot & 10 mods | ILCE-6100 MLCR & Film Sims",
     cards=(

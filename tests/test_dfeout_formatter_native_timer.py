@@ -17,7 +17,10 @@ class FormatterNativeTimer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         banks.DriverBanks.setUpClass()
-        cls.kernel = _find_avcam_image().with_name("vmlinux.bin").read_bytes()
+        vmlinux_path = _find_avcam_image().with_name("vmlinux.bin")
+        if not vmlinux_path.is_file():
+            raise unittest.SkipTest("vmlinux.bin not available")
+        cls.kernel = vmlinux_path.read_bytes()
         if hashlib.sha256(cls.kernel).hexdigest() != "12eeec829407595e28265f7d0db3b88c56f63a9f0fdd725c9c53c66a49643707":
             raise ValueError("unexpected ILCE-6400 kernel image")
         cls.symbols = {s["name"]: s["address"] for s in decode(cls.kernel)["symbols"]}

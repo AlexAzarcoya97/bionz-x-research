@@ -25,7 +25,10 @@ def link_allocation(machine):
     from tools.research.decode_kernel_kallsyms import decode
 
     vm = machine.vm
-    kernel = _find_avcam_image().with_name("vmlinux.bin").read_bytes()
+    vmlinux_path = _find_avcam_image().with_name("vmlinux.bin")
+    if not vmlinux_path.is_file():
+        raise unittest.SkipTest("vmlinux.bin not available")
+    kernel = vmlinux_path.read_bytes()
     machine.assertEqual(hashlib.sha256(kernel).hexdigest(),
                         "12eeec829407595e28265f7d0db3b88c56f63a9f0fdd725c9c53c66a49643707")
     matches = [s["address"] for s in decode(kernel)["symbols"] if s["name"] == "__kmalloc"]
