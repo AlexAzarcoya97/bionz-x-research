@@ -246,21 +246,21 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
     ),
     BuiltinModSpec(
         id="movie_film_sims",
-        title="Fujifilm Movie Film Simulations (Standard & S-Log3)",
+        title="Fujifilm Movie Film Simulations (S-Log3 & Standard)",
         filename="MovieFilmSims.mod",
         summary=(
-            "13 Fujifilm & film looks for Movie mode: works out of the box in Standard (PP Off) "
-            "or with 1-tap S-Log3 (PP8) mode inside MENU -> Mods -> MovieFilmSims >."
+            "13 Fujifilm & film looks for Movie mode: 4-row MENU -> Mods -> MovieFilmSims > "
+            "submenu defaulting to S-Log3 (PP8) with 1-tap look selection."
         ),
         details=(
-            "Hookless SMOD v2 + SMNU submenu mod for ILCE-6400 FW 2.00 (8.2.5.7). Defaults to "
-            "Standard (PP Off) so no Picture Profile setup is required (EC_REC28, FC, A0/A1/B2, "
-            "RefAdr[0], MOV/MON LutMode). Switch Mode to S-Log3 (PP8) for exposure-calibrated "
-            "Record-31 EC + composed B8 matrix + +5 EV highlight rolloff. Zero hook conflict with "
-            "Photo FilmSimulations.mod."
+            "Hookless SMOD v2 + 4-row SMNU submenu mod for ILCE-6400 FW 2.00 (8.2.5.7). Defaults to "
+            "S-Log3 (PP8) with BT.709-remapped Record-31 EC (GAMMA_ARRI-calibrated 0.18 knee), "
+            "composed B8 matrix, RefAdr[0], and MOV/MON LutMode, plus optional Standard (PP Off) "
+            "mode. No Group row: tap Fuji Classic, Fuji Modern (--- -> ETERNA), or Film & B&W "
+            "(--- -> Acros) directly. Zero hook conflict with Photo FilmSimulations.mod."
         ),
         status="experimental",
-        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Movie Standard (PP Off) & S-Log3 (PP8)",
+        target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Movie S-Log3 (PP8) & Standard (PP Off)",
         candidate_paths=(
             "bundled_mods/MovieFilmSims.mod",
             "mods/film_sims/MovieFilmSims.mod",
@@ -268,9 +268,9 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         exclusive_group="movie_slog3",
         requires_ack=True,
         warning=(
-            "Experimental hookless SMNU Movie mod (Unicorn-verified; S-Log3 exposure & Standard "
-            "PP-Off mode ready for hardware check). Works in Standard (PP Off) by default; select "
-            "S-Log3 (PP8) in the submenu if using PP8. Turn Enable: OFF before power-off (Hazard H01)."
+            "Experimental hookless SMNU Movie mod (Unicorn-verified; BT.709 S-Log3 exposure & "
+            "4-row submenu ready for hardware check). Use Picture Profile PP8 (S-Log3) in Movie "
+            "mode. Turn Enable: OFF before power-off (Hazard H01)."
         ),
     ),
 )

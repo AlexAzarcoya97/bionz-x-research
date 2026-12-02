@@ -843,9 +843,11 @@ fn movie_group_for_name(name: &str) -> Option<usize> {
 }
 
 /// Remap a Movie Record-31 EC curve onto Sony's actual `RECORD31_EC_SLOG3` camera scene-linear
-/// reflectance scale (`slog3_decode(stock_slog3_ec[k] >> 6)`) with a C1-continuous hyperbolic
-/// highlight shoulder (`knee = 0.50`). This places 18% mid-gray at knot 32 instead of knot 62,
-/// fixing the ~2.85 EV underexposure while keeping +5 stops of S-Log3 highlight roll-off.
+/// reflectance scale (`slog3_decode(stock_slog3_ec[k] >> 6)`) with a C1-continuous 18% mid-gray
+/// filmic highlight shoulder (`knee = 0.18`) and exact sRGB-to-BT.709 OETF conversion.
+/// `compiled_movie.ec` is sRGB-encoded while Sony `Record-31` outputs BT.709 video; `KNEE = 0.18`
+/// aligns the shadow/midtone/highlight scale with hardware-verified `Arrivederci` `GAMMA_ARRI`
+/// (`k16≈259`, `k32≈408`, `k56≈761`).
 pub fn remap_slog3_ec_camera_scale(ec: &[u32], stock_slog3_ec: &[u32]) -> Result<[u32; 96]> {
     check_table("ec", ec.len(), 96)?;
     check_table("stock_ec", stock_slog3_ec.len(), 96)?;
@@ -878,7 +880,23 @@ pub fn remap_slog3_ec_camera_scale(ec: &[u32], stock_slog3_ec: &[u32]) -> Result
         }
     };
 
-    const KNEE: f64 = 0.50;
+    let srgb_eotf = |v: f64| -> f64 {
+        if v <= 0.04045 {
+            v / 12.92
+        } else {
+            ((v + 0.055) / 1.055).powf(2.4)
+        }
+    };
+
+    let bt709_oetf = |l: f64| -> f64 {
+        if l < 0.018 {
+            4.5 * l
+        } else {
+            1.099 * l.powf(0.45) - 0.099
+        }
+    };
+
+    const KNEE: f64 = 0.18;
     const HEAD: f64 = 1.0 - KNEE;
     let mut out = [0u32; 96];
     let mut prev: u32 = 0;
@@ -891,7 +909,9 @@ pub fn remap_slog3_ec_camera_scale(ec: &[u32], stock_slog3_ec: &[u32]) -> Result
             let u = x - KNEE;
             KNEE + HEAD * (u / (u + HEAD))
         };
-        let mut val = (sample_ec(x_eff).round() as i32).clamp(0, 1023) as u32;
+        let v_srgb = (sample_ec(x_eff) / 1023.0).clamp(0.0, 1.0);
+        let v_709 = bt709_oetf(srgb_eotf(v_srgb).max(0.0)).clamp(0.0, 1.0);
+        let mut val = ((v_709 * 1023.0).round() as i32).clamp(0, 1023) as u32;
         if k > 0 && val < prev {
             val = prev;
         }
@@ -904,10 +924,10 @@ pub fn remap_slog3_ec_camera_scale(ec: &[u32], stock_slog3_ec: &[u32]) -> Result
 /// `ILCE-6400` hookless `SMNU` dual-mode Movie `MovieFilmSims.mod` carrying `looks` (1..=16).
 ///
 /// Each entry is `(name, standard_table, slog3_table)`:
-///   - `Mode = 0` (`Standard (PP Off)`, default): writes `EC_REC28`, `FC`, `A0/A1/B2`,
-///     `RefAdr[0]`, and `MOV/MON LutMode` (`+0x150/+0x152`, E9287).
-///   - `Mode = 1` (`S-Log3 (PP8)`): writes exposure-remapped `Record-31 EC`, composed
-///     `COLOR_B8`, `RefAdr[0]`, and `MOV/MON LutMode`.
+///   - `Mode = 0` (`S-Log3 (PP8)`, default): writes BT.709-remapped `Record-31 EC`, composed
+///     `COLOR_B8`, `RefAdr[0]`, and `MOV/MON LutMode` (`+0x150/+0x152`, E9287).
+///   - `Mode = 1` (`Standard (PP Off)`): writes `EC_REC28`, `FC`, `A0/A1/B2`,
+///     `RefAdr[0]`, and `MOV/MON LutMode`.
 pub fn emit_movie_live_smod_v2(
     target: &str,
     looks: &[(String, CompiledTables, CompiledTables)],
@@ -1058,9 +1078,16 @@ pub fn emit_movie_live_smod_v2(
     let mut group_map = [[-1i8; MOVIE_SMNU_MAX_PER_GROUP]; MOVIE_SMNU_GROUPS];
     let mut group_opts: [Vec<String>; MOVIE_SMNU_GROUPS] = [Vec::new(), Vec::new(), Vec::new()];
     for g in 0..MOVIE_SMNU_GROUPS {
-        for (oi, &li) in groups[g].iter().enumerate() {
-            group_map[g][oi] = li as i8;
-            group_opts[g].push(short_smnu_opt(&packed_looks[li].name));
+        if g > 0 && groups[g].len() < MOVIE_SMNU_MAX_PER_GROUP {
+            group_map[g][0] = -1;
+            group_opts[g].push("---".to_string());
+        }
+        for &li in &groups[g] {
+            let oi = group_opts[g].len();
+            if oi < MOVIE_SMNU_MAX_PER_GROUP {
+                group_map[g][oi] = li as i8;
+                group_opts[g].push(short_smnu_opt(&packed_looks[li].name));
+            }
         }
         while group_opts[g].len() < 2 {
             let fallback = groups[g].first().copied().unwrap_or(0);
@@ -1146,8 +1173,7 @@ pub fn emit_movie_live_smod_v2(
     out[48..52].copy_from_slice(&checksum.to_le_bytes());
 
     let smnu_items = [
-        ("Mode", 0u8, vec!["Standard (PP Off)".to_string(), "S-Log3 (PP8)".to_string()]),
-        ("Group", 0u8, vec!["Fuji Classic".to_string(), "Fuji Modern".to_string(), "Film & B&W".to_string()]),
+        ("Mode", 0u8, vec!["S-Log3 (PP8)".to_string(), "Standard (PP Off)".to_string()]),
         ("Fuji Classic", 0u8, group_opts[0].clone()),
         ("Fuji Modern", 0u8, group_opts[1].clone()),
         ("Film & B&W", 0u8, group_opts[2].clone()),
@@ -2135,8 +2161,12 @@ mod tests {
         let look = crate::load_bzlook(&root.join("acros.bzlook")).unwrap();
         let table = crate::movie_variant_for("a6400_8257", &look).unwrap();
         let remapped = remap_slog3_ec_camera_scale(&table.ec, &table.stock_ec).unwrap();
+        let k16 = remapped[16] >> 6;
         let k32 = remapped[32] >> 6;
-        assert!((440..=490).contains(&k32), "expected 18% mid-gray at knot 32 in 440..=490, got {k32}");
+        let k56 = remapped[56] >> 6;
+        assert!((240..=275).contains(&k16), "expected shadow knot 16 in 240..=275, got {k16}");
+        assert!((390..=425).contains(&k32), "expected 18% mid-gray at knot 32 in 390..=425, got {k32}");
+        assert!((720..=790).contains(&k56), "expected highlight knot 56 in 720..=790, got {k56}");
         assert!(remapped.windows(2).all(|w| w[0] <= w[1] && (w[1] >> 6) <= 1023));
     }
 
@@ -2177,7 +2207,7 @@ mod tests {
         assert_eq!(u32_at("n_looks"), 1);
         let trailer_at = rec.code_offset + rec.code_len;
         assert_eq!(&blob[trailer_at..trailer_at + 4], b"SMNU");
-        assert_eq!(blob[trailer_at + 4], 5, "Mode + Group + 3 look rows");
+        assert_eq!(blob[trailer_at + 4], 4, "Mode + 3 look rows");
 
         // Unverified movie target (a6400 has record31_ec_pa == 0) must fail closed.
         let err_msg = emit_movie_live_smod_v2("a6400", &looks).unwrap_err().to_string();
