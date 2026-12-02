@@ -2234,7 +2234,23 @@
         "C36",
         "C37",
         "C39",
-        "C40"
+        "C40",
+        "C41"
+      ],
+      "inactive_claims": []
+    },
+    "mod.movie-film-sims": {
+      "area": "mods",
+      "name": "MovieFilmSims",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "MovieFilmSims.mod",
+        "movie_film_sims"
+      ],
+      "anchor": "mods.md#mod-movie-film-sims",
+      "active_claims": [
+        "C41"
       ],
       "inactive_claims": []
     },
@@ -15905,6 +15921,15 @@
         "kind": "claim",
         "id": "C40",
         "file": "0818-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md",
+        "status": "verified-physical"
+      }
+    ],
+    "E0819": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C41",
+        "file": "0819-a6400-8257-physical-hardware-movie-film-sims.md",
         "status": "verified-physical"
       }
     ],
@@ -34171,6 +34196,9 @@
       "qemu-a6400"
     ],
     "0818-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md": [
+      "mods"
+    ],
+    "0819-a6400-8257-physical-hardware-movie-film-sims.md": [
       "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [

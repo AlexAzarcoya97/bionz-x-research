@@ -16,6 +16,7 @@ records = [
   "E9283:m4",
   "E9316",
   "E0818",
+  "E0819",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -50,6 +51,14 @@ kind = "module"
 name = "Mod Loader v2"
 aliases = ["mlv2", "Mods tab"]
 summary = "RAM-only loader with a Mods tab, command items and hot reload, run in QEMU and on physical bodies."
+
+[[entity]]
+id = "mod.movie-film-sims"
+kind = "module"
+name = "MovieFilmSims"
+aliases = ["MovieFilmSims.mod", "movie_film_sims"]
+related = ["mod.loader-v2", "mod.film-sims-live-picker"]
+summary = "Hookless SMOD v2 + SMNU submenu mod delivering 13 Fujifilm & film looks for ILCE-6400 (8.2.5.7) Movie PP8 (S-Log3) and Standard (PP Off)."
 
 [[entity]]
 id = "mod.a6100-picture-profile"
@@ -459,6 +468,13 @@ entities = ["mod.film-sims-live-picker", "mod.loader-v2"]
 status = "verified-physical"
 text = "Universal FilmSimulations.mod (TGT1+LVT1, 13 looks, is_picker_event + SYS_sched_yield lock hardening, 45,556 B), universal Follow-mode FilmPost.mod (42,636 B), and mlv2 core.bin with 8.2.5.7 post_menu_key dispatch (g_pEvtMgr +0x1424d70, _Znwj +0x00fd974, Event::Event +0x0840fed, EventManager::push +0x0842599 on oril_b8=0x644d3380) passed physical ILCE-6400 2.00 (8.2.5.7) verification: MENU auto-close, all 13 looks cleanly rendered through the live BIONZ X ISP (DSC04062 Stock vs DSC04063..DSC04075; Acros chroma 3.51->0.35; Fujifilm looks 4.91-7.58 dE00 vs offline bionz-cli simulation against Stock 6.19 dE00, zero artifacts), rapid cycling soak, LCD/EVF banner switching, Playback disarm/re-arm, Mode Dial transitions, KEY_POWER_OFF H01 stock restore, and FilmPost Follow-mode single-shot/RAW+JPEG burst/fp_off detach."
 evidence = ["E0818"]
+
+[[claim]]
+id = "C41"
+entities = ["mod.movie-film-sims", "mod.loader-v2"]
+status = "verified-physical"
+text = "Hookless SMOD v2 + 4-row SMNU MovieFilmSims.mod (MVS2, 0 hooks, 0 relocs, 59,476 B, 9dd25059...) ran cleanly on physical ILCE-6400 2.00 (8.2.5.7, oril_id 644d3380) alongside FilmSimulations.mod and MenuTouchFull.mod without Movie-mode unavailable popups; remap_slog3_ec_camera_scale() (srgb_eotf -> bt709_oetf, KNEE=0.18, anchored to hardware-verified Arrivederci GAMMA_ARRI: Acros k16=259, k32=408, k56=761) resolved the PP8 washout, and /tmp_bt/mods/movie_film_sims.log verified live PP8 cycling across all 13 looks (0x00..0x0c) plus clean movie_off restore and movie_on resume (MP4 capture parity and Movie PP Off slot verification remain open)."
+evidence = ["E0819"]
 
 [[frontier]]
 id = "F02"

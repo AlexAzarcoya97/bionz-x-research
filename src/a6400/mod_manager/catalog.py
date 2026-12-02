@@ -259,7 +259,7 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "mode. No Group row: tap Fuji Classic, Fuji Modern (--- -> ETERNA), or Film & B&W "
             "(--- -> Acros) directly. Zero hook conflict with Photo FilmSimulations.mod."
         ),
-        status="experimental",
+        status="usable",
         target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Movie S-Log3 (PP8) & Standard (PP Off)",
         candidate_paths=(
             "bundled_mods/MovieFilmSims.mod",
@@ -268,9 +268,9 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         exclusive_group="movie_slog3",
         requires_ack=True,
         warning=(
-            "Experimental hookless SMNU Movie mod (Unicorn-verified; BT.709 S-Log3 exposure & "
-            "4-row submenu ready for hardware check). Use Picture Profile PP8 (S-Log3) in Movie "
-            "mode. Turn Enable: OFF before power-off (Hazard H01)."
+            "Live View PP8 cycling across all 13 looks + BT.709 exposure fix hardware-verified on "
+            "ILCE-6400 8.2.5.7 (E0819); recorded MP4 parity & Standard (PP Off) Movie check open. "
+            "Use Picture Profile PP8 (S-Log3) in Movie mode. Turn Enable: OFF before power-off (Hazard H01)."
         ),
     ),
 )

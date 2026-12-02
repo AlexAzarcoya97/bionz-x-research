@@ -4,7 +4,7 @@
 
 - **Scope:** Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, and the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP).
 - **Evidence span:** see record index; last reviewed 2026-12-02.
-- **Deep review:** 0 of 39 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 40 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -56,6 +56,21 @@ Current knowledge:
 - **C37** `OFFLINE` FilmSimulations.mod (universal TGT1+LVT1, a6400/a6400_8257, LIVE_PUBLISH_FILM_POST_CFG 1) packs per-recipe [film_post] settings into film_post_cfg[21][4] via bionz-preset/bionz-cli/bionz-app and publishes /tmp_bt/mods/fuji_recipe_state.bin (FRC1, 32 B) for FilmPost.mod Follow mode; verified with Round-4 safety hardening across Unicorn (62/62 LivePicker, 9/9 FilmPost), Ubuntu Linux ptrace (test_mlv2_guard_host.py), and packaged sony-a6400 QEMU Follow-mode IPC (DSC00002.JPG 6000x4000, frs_follow 00000001 cfg=00000002, fp_jpg #0001, 0 faults). No physical camera or hardware /dev/mem run. ([E9316](../evidence/9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md), [E9283](../evidence/9283-m4-recipe-state-ipc-publish-contract-and-grain-modes.md))
 - **C39** `OFFLINE` Mod Loader v2 has a target zv_e10 for the ZV-E10 2.02 (build 8.2.7.6). tools.fw_profiles resolves 11 of the loader's 13 sites; the two it flags were resolved by hand: the refresh hook is the PAS_MenuListTab row draw at viewUnified2.so +0x862320, whose only caller is the menu refresh +0x8629f8 (8th call, as on the ILCE-7C and 6400A), rebuilt with a 0x74/0x18 frame and the menu in r5, so the guard checks and the trampoline replays the 2.02 bytes; slot 6 of the second tab-rectangle table is +0xa8b2f8, read by the tab layout loop like table 1, with no other reference. Menu and row members are the ILCE-6400 ones. In Unicorn on the owner's dump the gcc guard passes 26 checks against the 2.02 libraries (the guards of the six other targets refuse them) and the shim and core pass 51 on the real hook sites, including a WiFiSync package relocated against libmpr.so; the five other targets build byte-identical. Not run on a ZV-E10; no emulator boots 2.02. ([E2770](../evidence/2770-zve10-202-mod-loader-v2-target-and-two-hand-resolved-sites.md))
 - **C40** `PHYSICAL` Universal FilmSimulations.mod (TGT1+LVT1, 13 looks, is_picker_event + SYS_sched_yield lock hardening, 45,556 B), universal Follow-mode FilmPost.mod (42,636 B), and mlv2 core.bin with 8.2.5.7 post_menu_key dispatch (g_pEvtMgr +0x1424d70, _Znwj +0x00fd974, Event::Event +0x0840fed, EventManager::push +0x0842599 on oril_b8=0x644d3380) passed physical ILCE-6400 2.00 (8.2.5.7) verification: MENU auto-close, all 13 looks cleanly rendered through the live BIONZ X ISP (DSC04062 Stock vs DSC04063..DSC04075; Acros chroma 3.51->0.35; Fujifilm looks 4.91-7.58 dE00 vs offline bionz-cli simulation against Stock 6.19 dE00, zero artifacts), rapid cycling soak, LCD/EVF banner switching, Playback disarm/re-arm, Mode Dial transitions, KEY_POWER_OFF H01 stock restore, and FilmPost Follow-mode single-shot/RAW+JPEG burst/fp_off detach. ([E0818](../evidence/0818-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md))
+- **C41** `PHYSICAL` Hookless SMOD v2 + 4-row SMNU MovieFilmSims.mod (MVS2, 0 hooks, 0 relocs, 59,476 B, 9dd25059...) ran cleanly on physical ILCE-6400 2.00 (8.2.5.7, oril_id 644d3380) alongside FilmSimulations.mod and MenuTouchFull.mod without Movie-mode unavailable popups; remap_slog3_ec_camera_scale() (srgb_eotf -> bt709_oetf, KNEE=0.18, anchored to hardware-verified Arrivederci GAMMA_ARRI: Acros k16=259, k32=408, k56=761) resolved the PP8 washout, and /tmp_bt/mods/movie_film_sims.log verified live PP8 cycling across all 13 looks (0x00..0x0c) plus clean movie_off restore and movie_on resume (MP4 capture parity and Movie PP Off slot verification remain open). ([E0819](../evidence/0819-a6400-8257-physical-hardware-movie-film-sims.md))
+
+### <a id="mod-movie-film-sims"></a>MovieFilmSims
+
+`mod.movie-film-sims` | module
+
+Hookless SMOD v2 + SMNU submenu mod delivering 13 Fujifilm & film looks for ILCE-6400 (8.2.5.7) Movie PP8 (S-Log3) and Standard (PP Off).
+
+Aliases: `MovieFilmSims.mod`, `movie_film_sims`
+
+Current knowledge:
+
+- **C41** `PHYSICAL` Hookless SMOD v2 + 4-row SMNU MovieFilmSims.mod (MVS2, 0 hooks, 0 relocs, 59,476 B, 9dd25059...) ran cleanly on physical ILCE-6400 2.00 (8.2.5.7, oril_id 644d3380) alongside FilmSimulations.mod and MenuTouchFull.mod without Movie-mode unavailable popups; remap_slog3_ec_camera_scale() (srgb_eotf -> bt709_oetf, KNEE=0.18, anchored to hardware-verified Arrivederci GAMMA_ARRI: Acros k16=259, k32=408, k56=761) resolved the PP8 washout, and /tmp_bt/mods/movie_film_sims.log verified live PP8 cycling across all 13 looks (0x00..0x0c) plus clean movie_off restore and movie_on resume (MP4 capture parity and Movie PP Off slot verification remain open). ([E0819](../evidence/0819-a6400-8257-physical-hardware-movie-film-sims.md))
+
+Related: [Mod Loader v2](#mod-loader-v2), [FilmSimulations Live Picker](#mod-film-sims-live-picker)
 
 ### <a id="mod-a6100-picture-profile"></a>ILCE-6100 Picture Profile unlock
 
@@ -255,7 +270,7 @@ Current knowledge:
 
 Related: [Mod Loader v2](#mod-loader-v2)
 
-## Record index (46 files)
+## Record index (47 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -276,6 +291,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E0807](../evidence/0807-ilce-7m3-mod-loader-v2-port-loads-smod-from-sd-in-qemu.md) | 2026-11-30 | ILCE-7M3 4.04 in QEMU `sony-a7m3`: Mod Loader v2 ported to 4.04 (guard, shim, core); the SD worker installs it on cold boot and SMOD v2 switch, action and submenu items from the virtual card work in a seventh "Mods" tab and stop when the card leaves |  |  |
 | [E0811](../evidence/0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md) | 2026-12-01 | ILCE-7M3 4.04 on the camera: a Jiritsu `SET_FILE2` libJit.so constructor runs a RAM-only worker, the four updater partitions are byte-identical, and the Mod Loader v2 reference layout holds |  |  |
 | [E0818](../evidence/0818-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md) | 2026-12-02 | Physical ILCE-6400 (8.2.5.7) Hardware Verification of `FilmSimulations.mod` (13 Looks) & `mlv2` `post_menu_key` 8.2.5.7 Fix |  |  |
+| [E0819](../evidence/0819-a6400-8257-physical-hardware-movie-film-sims.md) | 2026-12-02 | Physical ILCE-6400 (8.2.5.7) Hardware Verification of Hookless `SMNU` `MovieFilmSims.mod` (13 Looks in `PP8`) |  |  |
 | [E2766](../evidence/2766-mlv2-a7c-settextdirect-and-setmode-plt-offsets.md) | 2026-11-30 | Mod Loader v2 `a7c` target: the `setTextDirect` and `setMode` PLT offsets were 0x40 too low |  | Corrects the two `SET_TEXT` / `SET_MODE` rows of |
 | [E2768](../evidence/2768-ilce-7rm3a-mod-loader-v2-port.md) | 2026-12-01 | ILCE-7RM3A 8.2.6.0: Mod Loader v2 `ilce_7rm3a` target; the five sites `tools/fw_profiles` left to a person, proved from the 7RM3A files; guard, shim, core and WiFiSync load checked in Unicorn |  |  |
 | [E2770](../evidence/2770-zve10-202-mod-loader-v2-target-and-two-hand-resolved-sites.md) | 2026-12-01 | ZV-E10 2.02 Mod Loader v2 target `zv_e10`: the two sites the profile tool left to a person, resolved offline |  |  |
