@@ -1,17 +1,17 @@
 {
   "schema": "bionz-movie-smnu-template/1",
-  "mod_bytes": 58832,
-  "mod_sha256": "68fd09e4c79a23ea18bec6bf170d6c0f778e3fb2cb057e55f398f3a4c5c15450",
+  "mod_bytes": 58856,
+  "mod_sha256": "db149edbdb7be036b6b439bf8601df0a2ebc13eb8a1514103c985e1e1cb8a443",
   "name": "MovieFilmSims",
   "bss_size": 32,
   "on_off": "0x1",
   "off_off": "0x1",
   "code_offset": 68,
-  "code_len": 58764,
-  "code_fnv1a_32": "0xda322359",
+  "code_len": 58788,
+  "code_fnv1a_32": "0xc4aa3d42",
   "payload": {
     "magic": "0x4d565332",
-    "offset": 2084,
+    "offset": 2108,
     "size": 56596,
     "fields": {
       "magic": 0,
