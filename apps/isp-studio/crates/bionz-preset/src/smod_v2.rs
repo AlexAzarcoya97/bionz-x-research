@@ -702,6 +702,18 @@ fn write_live_film_post_cfgs(
     Ok(())
 }
 
+fn write_live_categories(buf: &mut [u8], cat_off: usize, looks: &[(String, CompiledTables)]) -> Result<()> {
+    let total = LIVE_MAX_LOOKS + 1;
+    if cat_off + total > buf.len() {
+        return Err(err("categories exceeds live template buffer"));
+    }
+    buf[cat_off..cat_off + total].fill(0);
+    for (i, (name, _)) in looks.iter().enumerate() {
+        buf[cat_off + 1 + i] = live_category_for_name(name);
+    }
+    Ok(())
+}
+
 fn write_live_names_and_lut_idx(
     buf: &mut [u8],
     names_off: usize,
@@ -789,7 +801,12 @@ struct MovieSmnuTemplateRecord {
     payload: MovieSmnuPayloadRecord,
 }
 
-fn pack_smnu_trailer(items: &[(&str, u8, Vec<String>)], bss_off: u8, cfg_off: u32) -> Result<Vec<u8>> {
+fn pack_smnu_trailer(
+    items: &[(&str, u8, u8, Vec<String>)],
+    bss_off: u8,
+    flags: u16,
+    cfg_off: u32,
+) -> Result<Vec<u8>> {
     if items.is_empty() || items.len() > 8 {
         return Err(err("SMNU trailer requires 1..=8 items"));
     }
@@ -797,15 +814,18 @@ fn pack_smnu_trailer(items: &[(&str, u8, Vec<String>)], bss_off: u8, cfg_off: u3
     body.extend_from_slice(&SUBMENU_MAGIC.to_le_bytes());
     body.push(items.len() as u8);
     body.push(bss_off);
-    body.extend_from_slice(&0u16.to_le_bytes());
+    body.extend_from_slice(&flags.to_le_bytes());
     body.extend_from_slice(&cfg_off.to_le_bytes());
-    for (label, default_idx, opts) in items {
-        if opts.len() < 2 || opts.len() > 6 {
-            return Err(err(format!("SMNU item {label:?} must have 2..=6 options, got {}", opts.len())));
+    let is_radio = (flags & 1) != 0;
+    for (label, default_idx, item_tag, opts) in items {
+        let min_opts = if is_radio && *item_tag == 0 { 1 } else { 2 };
+        if opts.len() < min_opts || opts.len() > 6 {
+            return Err(err(format!("SMNU item {label:?} must have {min_opts}..=6 options, got {}", opts.len())));
         }
         body.push(opts.len() as u8);
         body.push(*default_idx);
-        body.extend_from_slice(&[0u8; 2]);
+        body.push(*item_tag);
+        body.push(0u8);
         let mut lbl = [0u8; 24];
         let lb = label.as_bytes();
         let ln = lb.len().min(23);
@@ -833,13 +853,36 @@ fn short_smnu_opt(name: &str) -> String {
     }
 }
 
-fn movie_group_for_name(name: &str) -> Option<usize> {
+fn live_category_for_name(name: &str) -> u8 {
     match name {
-        "Classic Chrome" | "Classic Neg" | "Velvia" | "Astia" | "Pro Negative" => Some(0),
-        "ETERNA" | "Eterna Bleach Bypass" | "Reala Ace" | "Nostalgic Neg" => Some(1),
-        "Acros" | "Portra 400" | "Gold 200" | "Vision3 800T" => Some(2),
-        _ => None,
+        "Acros" => 1,
+        "Classic Chrome" | "Classic Neg" | "Velvia" | "Astia" | "Pro Negative" => 2,
+        "ETERNA" | "Eterna Bleach Bypass" | "Reala Ace" | "Nostalgic Neg" => 3,
+        "Portra 400" | "Gold 200" | "Vision3 800T" => 4,
+        _ => 2,
     }
+}
+
+fn movie_radio_order(looks_len: usize, name_at: impl Fn(usize) -> String) -> Vec<usize> {
+    let mut bw = Vec::new();
+    let mut classic = Vec::new();
+    let mut modern = Vec::new();
+    let mut film = Vec::new();
+    for i in 0..looks_len {
+        let nm = name_at(i);
+        match live_category_for_name(&nm) {
+            1 => bw.push(i),
+            2 => classic.push(i),
+            3 => modern.push(i),
+            _ => film.push(i),
+        }
+    }
+    let mut order = Vec::with_capacity(looks_len);
+    order.extend(bw);
+    order.extend(classic);
+    order.extend(modern);
+    order.extend(film);
+    order
 }
 
 /// Remap a Movie Record-31 EC curve onto Sony's actual `RECORD31_EC_SLOG3` camera scene-linear
@@ -1056,45 +1099,27 @@ pub fn emit_movie_live_smod_v2(
         });
     }
 
-    // Assign looks into 3 named submenu groups (up to 6 options each).
-    let mut groups: [Vec<usize>; MOVIE_SMNU_GROUPS] = [Vec::new(), Vec::new(), Vec::new()];
-    let mut unassigned = Vec::new();
-    for (idx, item) in packed_looks.iter().enumerate() {
-        if let Some(g) = movie_group_for_name(&item.name) {
-            if groups[g].len() < MOVIE_SMNU_MAX_PER_GROUP {
-                groups[g].push(idx);
-                continue;
-            }
-        }
-        unassigned.push(idx);
+    // Order looks in a single flat category-grouped radio list (max 13 looks so
+    // < Back + Off + looks + Mode <= MAX_MODS 16).
+    if packed_looks.len() > 13 {
+        return Err(err(format!(
+            "MovieFilmSims radio list supports at most 13 looks, got {}",
+            packed_looks.len()
+        )));
     }
-    for idx in unassigned {
-        if let Some(g) = (0..MOVIE_SMNU_GROUPS).min_by_key(|&g| groups[g].len()) {
-            if groups[g].len() < MOVIE_SMNU_MAX_PER_GROUP {
-                groups[g].push(idx);
-            }
-        }
-    }
-    let mut group_map = [[-1i8; MOVIE_SMNU_MAX_PER_GROUP]; MOVIE_SMNU_GROUPS];
-    let mut group_opts: [Vec<String>; MOVIE_SMNU_GROUPS] = [Vec::new(), Vec::new(), Vec::new()];
-    for g in 0..MOVIE_SMNU_GROUPS {
-        if g > 0 && groups[g].len() < MOVIE_SMNU_MAX_PER_GROUP {
-            group_map[g][0] = -1;
-            group_opts[g].push("---".to_string());
-        }
-        for &li in &groups[g] {
-            let oi = group_opts[g].len();
-            if oi < MOVIE_SMNU_MAX_PER_GROUP {
-                group_map[g][oi] = li as i8;
-                group_opts[g].push(short_smnu_opt(&packed_looks[li].name));
-            }
-        }
-        while group_opts[g].len() < 2 {
-            let fallback = groups[g].first().copied().unwrap_or(0);
-            let oi = group_opts[g].len();
-            group_map[g][oi] = fallback as i8;
-            group_opts[g].push(short_smnu_opt(&packed_looks[fallback].name));
-        }
+    let radio_order = movie_radio_order(packed_looks.len(), |i| packed_looks[i].name.clone());
+    let mut radio_map = [-1i8; MOVIE_SMNU_GROUPS * MOVIE_SMNU_MAX_PER_GROUP];
+    let mut radio_opts = Vec::with_capacity(1 + packed_looks.len());
+    radio_opts.push("Off (Stock PP8)".to_string());
+    for (ri, &li) in radio_order.iter().enumerate() {
+        radio_map[ri] = li as i8;
+        let nm = &packed_looks[li].name;
+        let disp = if live_category_for_name(nm) == 1 {
+            format!("[BW] {}", short_smnu_opt(nm))
+        } else {
+            short_smnu_opt(nm)
+        };
+        radio_opts.push(disp.chars().take(17).collect());
     }
 
     let mut out = MOVIE_SMNU_TEMPLATE_MOD.to_vec();
@@ -1135,10 +1160,8 @@ pub fn emit_movie_live_smod_v2(
         out[sl_lut_off + i] = if i < packed_looks.len() && packed_looks[i].slog3_lut_on { 1 } else { 0 };
     }
     let gm_off = at("group_map")?;
-    for g in 0..MOVIE_SMNU_GROUPS {
-        for o in 0..MOVIE_SMNU_MAX_PER_GROUP {
-            out[gm_off + g * MOVIE_SMNU_MAX_PER_GROUP + o] = group_map[g][o] as u8;
-        }
+    for (i, &v) in radio_map.iter().enumerate() {
+        out[gm_off + i] = v as u8;
     }
     write_u32s(&mut out, at("std_ec_stock")?, &std0.stock_ec);
     write_u16s(&mut out, at("std_fc_stock")?, &std0.stock_fc);
@@ -1172,13 +1195,13 @@ pub fn emit_movie_live_smod_v2(
     let checksum = fnv1a_32(&out[rec.code_offset..rec.code_offset + rec.code_len]);
     out[48..52].copy_from_slice(&checksum.to_le_bytes());
 
-    let smnu_items = [
-        ("Mode", 0u8, vec!["S-Log3 (PP8)".to_string(), "Standard (PP Off)".to_string()]),
-        ("Fuji Classic", 0u8, group_opts[0].clone()),
-        ("Fuji Modern", 0u8, group_opts[1].clone()),
-        ("Film & B&W", 0u8, group_opts[2].clone()),
-    ];
-    let trailer = pack_smnu_trailer(&smnu_items, 0, on_off)?;
+    let mut smnu_items: Vec<(&str, u8, u8, Vec<String>)> = Vec::new();
+    for (ci, chunk) in radio_opts.chunks(6).enumerate() {
+        let def = if ci == 0 { 1u8 } else { 0u8 };
+        smnu_items.push(("", def, 0u8, chunk.to_vec()));
+    }
+    smnu_items.push(("Mode", 0u8, 1u8, vec!["S-Log3 (PP8)".to_string(), "Standard (PP Off)".to_string()]));
+    let trailer = pack_smnu_trailer(&smnu_items, 0, 0x0003u16, on_off)?;
     out.extend_from_slice(&trailer);
     Ok(out)
 }
@@ -1285,6 +1308,9 @@ pub fn emit_live_smod_v2_with_cfgs(
     write_inline_bank0(&mut out, looks, at)?;
     if let Some(cfg_off) = layout.optional_code_field("film_post_cfg") {
         write_live_film_post_cfgs(&mut out, cfg_off, cfgs, looks.len())?;
+    }
+    if let Some(cat_off) = layout.optional_code_field("categories") {
+        write_live_categories(&mut out, cat_off, looks)?;
     }
 
     let checksum = fnv1a_32(&out[layout.code_offset..layout.code_offset + layout.code_len]);
@@ -1495,6 +1521,9 @@ pub fn emit_universal_live_smod_v2_with_cfgs(
     }
     if let Some(cfg_at) = layout.optional_code_field("film_post_cfg") {
         write_live_film_post_cfgs(&mut code, cfg_at - layout.code_offset, cfgs, first_looks.len())?;
+    }
+    if let Some(cat_at) = layout.optional_code_field("categories") {
+        write_live_categories(&mut code, cat_at - layout.code_offset, first_looks)?;
     }
 
     // Populate LVT1 tail inside live_payload.
@@ -1807,7 +1836,7 @@ mod tests {
         let blob = live_template_mod();
         assert_eq!(layout.mod_bytes, blob.len());
         assert_eq!(layout.hook_count, 1);
-        assert_eq!(layout.bss_size, 56);
+        assert_eq!(layout.bss_size, 96);
         assert_eq!(layout.smod_flags, FLAG_ACTION | FLAG_RELOC);
         assert_eq!(layout.off_off, 0, "the picker only runs on ON");
         assert_eq!(layout.on_off & 1, 1);
@@ -1836,7 +1865,7 @@ mod tests {
             assert_eq!(flags, FLAG_ACTION | FLAG_RELOC);
             assert_eq!(&name[..16], b"Film Simulations");
             assert_eq!(code_len as usize, layout.code_len);
-            assert_eq!(bss, 56);
+            assert_eq!(bss, 96);
             assert_eq!(hooks, 1);
             assert_eq!((on_off, off_off), (layout.on_off, 0));
             assert_eq!(blob.len(), layout.mod_bytes);
@@ -2032,7 +2061,7 @@ mod tests {
         assert_eq!(magic, SMOD_MAGIC);
         assert_eq!(ver, SMOD_VERSION);
         assert_eq!(flags, FLAG_ACTION | FLAG_TARGETS);
-        assert_eq!(bss_size, 56);
+        assert_eq!(bss_size, 96);
         assert_eq!(hook_count, 0);
 
         let layout = live_template_layout().unwrap();
@@ -2207,7 +2236,8 @@ mod tests {
         assert_eq!(u32_at("n_looks"), 1);
         let trailer_at = rec.code_offset + rec.code_len;
         assert_eq!(&blob[trailer_at..trailer_at + 4], b"SMNU");
-        assert_eq!(blob[trailer_at + 4], 4, "Mode + 3 look rows");
+        assert_eq!(blob[trailer_at + 4], 2, "1 radio chunk + 1 Mode toggle");
+        assert_eq!(u16::from_le_bytes(blob[trailer_at + 6..trailer_at + 8].try_into().unwrap()), 3, "RADIO | AUTO_CLOSE");
 
         // Unverified movie target (a6400 has record31_ec_pa == 0) must fail closed.
         let err_msg = emit_movie_live_smod_v2("a6400", &looks).unwrap_err().to_string();

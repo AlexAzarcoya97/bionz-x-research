@@ -249,15 +249,15 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
         title="Fujifilm Movie Film Simulations (S-Log3 & Standard)",
         filename="MovieFilmSims.mod",
         summary=(
-            "13 Fujifilm & film looks for Movie mode: 4-row MENU -> Mods -> MovieFilmSims > "
-            "submenu defaulting to S-Log3 (PP8) with 1-tap look selection."
+            "13 Fujifilm & film looks for Movie mode: 1-tap flat radio list inside "
+            "MENU -> Mods -> MovieFilmSims > defaulting to S-Log3 (PP8)."
         ),
         details=(
-            "Hookless SMOD v2 + 4-row SMNU submenu mod for ILCE-6400 FW 2.00 (8.2.5.7). Defaults to "
-            "S-Log3 (PP8) with BT.709-remapped Record-31 EC (GAMMA_ARRI-calibrated 0.18 knee), "
-            "composed B8 matrix, RefAdr[0], and MOV/MON LutMode, plus optional Standard (PP Off) "
-            "mode. No Group row: tap Fuji Classic, Fuji Modern (--- -> ETERNA), or Film & B&W "
-            "(--- -> Acros) directly. Zero hook conflict with Photo FilmSimulations.mod."
+            "Hookless SMOD v2 + flat radio-list SMNU mod for ILCE-6400 FW 2.00 (8.2.5.7). Shows "
+            "the active look on the top Mods row, lists all 13 looks in one category-ordered "
+            "vertical list with 1-tap selection + auto-return to Live View, and defaults to S-Log3 "
+            "(PP8) with BT.709-remapped Record-31 EC, composed B8 matrix, RefAdr[0], and MOV/MON "
+            "LutMode (plus optional Standard PP Off mode). Zero hook conflict with FilmSimulations.mod."
         ),
         status="usable",
         target_note="ILCE-6400 (FW 2.00, 8.2.5.7) · Movie S-Log3 (PP8) & Standard (PP Off)",
