@@ -1573,7 +1573,9 @@
         "C8108",
         "C8109",
         "C8110",
-        "C8111"
+        "C8111",
+        "C8112",
+        "C8113"
       ],
       "inactive_claims": []
     },
@@ -2230,7 +2232,8 @@
         "C38",
         "C35",
         "C36",
-        "C37"
+        "C37",
+        "C39"
       ],
       "inactive_claims": []
     },
@@ -2702,6 +2705,7 @@
         "C216",
         "C974",
         "C938",
+        "C939",
         "C932",
         "C931",
         "C2761"
@@ -3713,7 +3717,10 @@
         "C818",
         "C820",
         "C821",
-        "C822"
+        "C822",
+        "C977",
+        "C978",
+        "C979"
       ],
       "inactive_claims": []
     },
@@ -15807,6 +15814,15 @@
         "status": "verified-offline"
       }
     ],
+    "E0815": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C939",
+        "file": "0815-qemu-imola-gop-fidelity-matches-a-real-xavc-s-stream.md",
+        "status": "verified-offline"
+      }
+    ],
     "E0816": [
       {
         "area": "platform-multidevice",
@@ -15850,6 +15866,34 @@
         "kind": "claim",
         "id": "C938",
         "file": "0817-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C818",
+        "file": "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C977",
+        "file": "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C978",
+        "file": "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C979",
+        "file": "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md",
         "status": "verified-offline"
       }
     ],
@@ -24879,7 +24923,7 @@
       {
         "area": "mods",
         "kind": "claim",
-        "id": "C37",
+        "id": "C39",
         "file": "2770-zve10-202-mod-loader-v2-target-and-two-hand-resolved-sites.md",
         "status": "verified-offline"
       }
@@ -25700,6 +25744,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8113",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4003",
@@ -25814,6 +25865,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8108",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8113",
         "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
         "status": "verified-offline"
       },
@@ -28346,6 +28404,20 @@
         "id": "C8111",
         "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8112",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8113",
+        "file": "8100-dfeout-o2b-outsgc-mwrap-object-base-census.md",
+        "status": "verified-offline"
       }
     ],
     "E8101": [
@@ -28369,6 +28441,20 @@
         "id": "C8108",
         "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8112",
+        "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8113",
+        "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
+        "status": "verified-offline"
       }
     ],
     "E8102": [
@@ -28376,6 +28462,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8102",
+        "file": "8102-dfeout-o2b-trssgc-object-base-census.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8112",
         "file": "8102-dfeout-o2b-trssgc-object-base-census.md",
         "status": "verified-offline"
       }
@@ -28483,6 +28576,13 @@
         "id": "C8111",
         "file": "8109-dfeout-o2e-channel-start-order.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8112",
+        "file": "8109-dfeout-o1b-drvsgc-window.md",
+        "status": "verified-offline"
       }
     ],
     "E8110": [
@@ -28498,6 +28598,13 @@
         "kind": "claim",
         "id": "C8111",
         "file": "8110-dfeout-o2e-resources-and-default-start-order.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8113",
+        "file": "8110-dfeout-o2b-mwrap-spec-ready.md",
         "status": "verified-offline"
       }
     ],
@@ -34039,8 +34146,14 @@
     "0814-a6400-opengate-longterm-hd32-10bit-and-tkhd-unicorn.md": [
       "imaging-pipeline"
     ],
+    "0815-qemu-imola-gop-fidelity-matches-a-real-xavc-s-stream.md": [
+      "qemu-a6400"
+    ],
     "0816-ilce-7rm4a-sd-slot-1-and-2-admitted-with-live-view-prerequisites.md": [
       "platform-multidevice",
+      "qemu-a6400"
+    ],
+    "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md": [
       "qemu-a6400"
     ],
     "0817-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md": [
@@ -36894,7 +37007,13 @@
     "8108-dfeout-header-slot-players.md": [
       "imaging-pipeline"
     ],
+    "8109-dfeout-o1b-drvsgc-window.md": [
+      "imaging-pipeline"
+    ],
     "8109-dfeout-o2e-channel-start-order.md": [
+      "imaging-pipeline"
+    ],
+    "8110-dfeout-o2b-mwrap-spec-ready.md": [
       "imaging-pipeline"
     ],
     "8110-dfeout-o2e-resources-and-default-start-order.md": [
