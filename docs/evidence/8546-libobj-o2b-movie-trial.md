@@ -18,27 +18,27 @@ landing pad are literal or jump-table data and are not claimed as code.
 
 `XAVC` (both loading functions are `InfraSalvageStatus` printers, `MonCtrl` slot 0x138 or 0x134):
 
-- 0x0084df0c..0x0084e166 (602 B, body ends at `pop {...,pc}` 0x0084e166). Loads `[XAVC]` 0x01004b45 at the
+- 0x0084df0c..0x0084e16a (606 B, last instruction `pop {...,pc}` at 0x0084e166). Loads `[XAVC]` 0x01004b45 at the
   `add r1,pc` site 0x0084e0f6, reached through `cmp r3,#7` at 0x0084e0ec (contentType name of salvage entry
   index 7, loop `sb` over six entries). Other calls: `MonCtrl::GetFlagPtr` 0x000fffc8, `ConPrintfMessage`
   0x001036dc, `ConPutStr` 0x00104268, helper 0x0084de70, error path `PrintCallbackData` 0x0085195c.
-- 0x0084e3a8..0x0084e55e (body ends at `b.w` 0x0084e55e). Loads `[InfraSalvageStatus] - [XAVC] :` 0x01004eea at
+- 0x0084e3a8..0x0084e562 (442 B, last instruction `b.w` at 0x0084e55e). Loads `[InfraSalvageStatus]         - [XAVC]                :` 0x01004eea at
   site 0x0084e4f2, reached through `cmp r3,#7` / `beq 0x84e4ec` at 0x0084e4a4-0x0084e4a6. Prints the
   `PrintInfo` banner, `Version::PrintVersion(3)` 0x000fd078, the mp_*Acsr pointers at `this+0x120..0x130`
   and the `FirstMountInfo[]` / `ContentInfo[]` loops.
 
 `PARAMID_XAVC_REPAIR` (three `M_MEDIA` repair tests; the tag occurs once in each as `[PARAMID_XAVC_REPAIR]`):
 
-- `testGetRepairMedia`, 0x005d36c0..0x005d3856 (406 B, plus landing pad 0x005d385a-0x005d3860). Tag site
+- `testGetRepairMedia`, 0x005d36c0..0x005d3864 (420 B, including the landing pad at 0x005d385a). Tag site
   0x005d3800 (string 0x00f9e56f, `l_pNumber NULL[PARAMID_XAVC_REPAIR]`); the `:0x%X` form is loaded at
   0x005d37ee (0x00f9e537).
-- `testGetRepairStatusByMediaType`, 0x005d4c9c..0x005d509c (body end `b.w` 0x005d509c) plus landing pad
-  0x005d50a0-0x005d50aa. Tag site 0x005d4dd8 (string 0x00fa002e). The `:0x%X` form is loaded at 0x005d4dc6
+- `testGetRepairStatusByMediaType`, 0x005d4c9c..0x005d50ae (body ends with `b.w` at 0x005d509c; landing pad from
+  0x005d50a0). Tag site 0x005d4dd8 (string 0x00fa002e). The `:0x%X` form is loaded at 0x005d4dc6
   (0x00f9ffe1). Between 0x005d4fa0 and 0x005d501b the bytes are a data pool that no body branch reaches
   (forward branches out of the first block, `beq 0x005d501c` at 0x005d4f88 and `b 0x005d5028` at 0x005d4f9e,
   land past it).
-- `testGetRepairStatusOfBrowseRepairMedia`, 0x005d50c0..0x005d53c6 (body end `b.w` 0x005d53c6) plus landing
-  pad 0x005d53ca-0x005d53d0. Tag site 0x005d51a4 (string 0x00fa0aeb). The `:0x%X` form is loaded at 0x005d518c.
+- `testGetRepairStatusOfBrowseRepairMedia`, 0x005d50c0..0x005d53d4 (body ends with `b.w` at 0x005d53c6; landing
+  pad from 0x005d53ca). Tag site 0x005d51a4 (string 0x00fa0aeb). The `:0x%X` form is loaded at 0x005d518c.
 
 Every consumer calls the same helpers (`testmode_debugPrint` 0x000fe3c4, `ParamList` 0x001022c4/0x101c0c,
 parameter getters 0x003490d8/0x003490ee, 0x003490d0/0x003490e6 for the failure path). The tag only feeds
