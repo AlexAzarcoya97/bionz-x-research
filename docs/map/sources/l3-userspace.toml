@@ -104,6 +104,7 @@ records = [
   "E8581",
   "E8582",
   "E8583",
+  "E8584",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1215,6 +1216,11 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Two content queries verify distinct reply IDs before copying a 32-bit count. The group query reads an unsigned message value. The item query requires one result and reads the third word of its supplied result area. Two O9R tags and four caller-side imports advance to DECOMPILED. The send and receive status continuations preserve errors for translation. Provider delivery and a connection to the gallery widget remain open."
 evidence = ["E8583"]
+id = "C8584"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Two zoom crop paths differ on odd sizes and shifted centers. Eight O9R tags connect crop offsets, dimensions and normalized positions to their consumers. Both mode-zero calculators returned in 720 original-code replays. Property dispatch and display remain open."
+evidence = ["E8584"]
 
 [[frontier]]
 id = "F01"

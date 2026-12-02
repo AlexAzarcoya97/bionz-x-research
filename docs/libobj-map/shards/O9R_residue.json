@@ -16743,18 +16743,20 @@
       "tag": "CurClipPosX",
       "occurrences": 1,
       "sample_vaddr": "0x00e528d2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8584"
       ]
     },
     {
       "tag": "CurClipPosY",
       "occurrences": 1,
       "sample_vaddr": "0x00e528f5",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8584"
       ]
     },
     {
@@ -26077,18 +26079,20 @@
       "tag": "calc_clipOffsetX",
       "occurrences": 1,
       "sample_vaddr": "0x00e52840",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8584"
       ]
     },
     {
       "tag": "calc_clipOffsetY",
       "occurrences": 1,
       "sample_vaddr": "0x00e52868",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8584"
       ]
     },
     {
@@ -26113,18 +26117,20 @@
       "tag": "clipSizeX",
       "occurrences": 1,
       "sample_vaddr": "0x00e52890",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8584"
       ]
     },
     {
       "tag": "clipSizeY",
       "occurrences": 1,
       "sample_vaddr": "0x00e528b1",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8584"
       ]
     },
     {
@@ -26607,18 +26613,20 @@
       "tag": "shiftX",
       "occurrences": 1,
       "sample_vaddr": "0x00e527f7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8584"
       ]
     },
     {
       "tag": "shiftY",
       "occurrences": 1,
       "sample_vaddr": "0x00e527f7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8584"
       ]
     },
     {
