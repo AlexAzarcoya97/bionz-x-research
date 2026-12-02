@@ -107,6 +107,7 @@ records = [
   "E8584",
   "E8585",
   "E8586",
+  "E8587",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1235,6 +1236,11 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Thirteen O9R tags identify the filter words and entry identifiers of a media query. Four ID selections share the same all-items encoding. Sort order, filtering and highlight filtering have separate words. Message delivery and the result set remain open."
 evidence = ["E8586"]
+id = "C8587"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "GEN_BarScroll translates list lines into thumb pixels, enforces end-cap and last-page placement, and resizes five receivers. Four exports advance to DECOMPILED. Sixteen full original-code resize returns support one SPEC_READY export. Event delivery and rendering remain open."
+evidence = ["E8587"]
 
 [[frontier]]
 id = "F01"
