@@ -1088,6 +1088,11 @@ records = [
   "E2566",
   "E2567",
   "E2568",
+  "E2569",
+  "E2570",
+  "E2571",
+  "E2572",
+  "E2573",
 ]
 
 [[entity]]
@@ -8066,3 +8071,38 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Four original callers reproduce mode-dependent capture decisions, preserved output fields, the independent threshold byte and ordered writes to both history pairs. All 92 ordinary owner instructions execute at every call site."
 evidence = ["E2568"]
+
+[[claim]]
+id = "C789"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two photographic callers return from both four-knot shading gain branches. The 3,480 returns per extraction and profile verify each gain byte, per-color fallback, optional curve remap, and selected coefficient banks."
+evidence = ["E2569"]
+
+[[claim]]
+id = "C790"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On the selector-four weighted path, the parent and child return after publishing 128 calibrated halfwords. Both stock extracts reproduce 24,576 coefficient writes, including wrapped factors, saturation and null-bank unity."
+evidence = ["E2570"]
+
+[[claim]]
+id = "C791"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both photographic callers reproduce the four shading banks for selector two. Each stock extraction verifies 3,456 native returns, independent hook-free controls and 737,280 ordered bank stores across all six ordinary subtypes."
+evidence = ["E2571"]
+
+[[claim]]
+id = "C792"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both stock callers reproduce five signed steering terms, quadrant selection, duplicated center banks and optional per-channel gain. The two independent extraction paths reproduce all 264 local instructions and both level-selection continuations under the stated conditions."
+evidence = ["E2572"]
+
+[[claim]]
+id = "C793"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both original dispatch sites reach lens-mount profile generation. Across the six ordinary context values and all five stock curves, 756 frames per extraction reproduce the copied tables, transformed halfwords and the original arguments to the scalar helpers."
+evidence = ["E2573"]

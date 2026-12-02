@@ -1195,7 +1195,12 @@
         "C2565",
         "C2566",
         "C2567",
-        "C2568"
+        "C2568",
+        "C2569",
+        "C2570",
+        "C2571",
+        "C2572",
+        "C2573"
       ],
       "inactive_claims": []
     },
@@ -4007,7 +4012,12 @@
         "C785",
         "C786",
         "C787",
-        "C788"
+        "C788",
+        "C789",
+        "C790",
+        "C791",
+        "C792",
+        "C793"
       ],
       "inactive_claims": [
         "R06",
@@ -27638,6 +27648,86 @@
         "status": "verified-offline"
       }
     ],
+    "E2569": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2569",
+        "file": "2569-avcam-shading-gain-curves-through-both-optical-callers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C789",
+        "file": "2569-avcam-shading-gain-curves-through-both-optical-callers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2570": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2570",
+        "file": "2570-avcam-rounded-weighted-shading-bank-through-parent-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C790",
+        "file": "2570-avcam-rounded-weighted-shading-bank-through-parent-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2571": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2571",
+        "file": "2571-avcam-recursive-lens-shading-bank-through-both-optical-callers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C791",
+        "file": "2571-avcam-recursive-lens-shading-bank-through-both-optical-callers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2572": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2572",
+        "file": "2572-avcam-four-color-lens-shading-from-five-steering-values.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C792",
+        "file": "2572-avcam-four-color-lens-shading-from-five-steering-values.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2573": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2573",
+        "file": "2573-avcam-lens-mount-shading-profile-selection-and-knot-scaling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C793",
+        "file": "2573-avcam-lens-mount-shading-profile-selection-and-knot-scaling.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -41006,6 +41096,26 @@
       "qemu-a6400"
     ],
     "2568-avcam-capture-limit-mode-output-and-history-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2569-avcam-shading-gain-curves-through-both-optical-callers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2570-avcam-rounded-weighted-shading-bank-through-parent-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2571-avcam-recursive-lens-shading-bank-through-both-optical-callers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2572-avcam-four-color-lens-shading-from-five-steering-values.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2573-avcam-lens-mount-shading-profile-selection-and-knot-scaling.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

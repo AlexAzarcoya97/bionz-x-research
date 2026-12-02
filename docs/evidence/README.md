@@ -1114,6 +1114,11 @@ snapshot or its recorded test count.
 | [E2566](2566-avcam-shading-scale-and-four-color-coefficients.md) | 2026-12-03 | Scale selection and five-field shading coefficient publication |
 | [E2567](2567-avcam-movie-noise-reduction-six-output-lanes.md) | 2026-12-03 | Movie noise-reduction lane selection at all three original callers |
 | [E2568](2568-avcam-capture-limit-mode-output-and-history-publication.md) | 2026-12-03 | Capture limiter output fields and history publication |
+| [E2569](2569-avcam-shading-gain-curves-through-both-optical-callers.md) | 2026-12-03 | Calibrated shading gain curves through both optical callers |
+| [E2570](2570-avcam-rounded-weighted-shading-bank-through-parent-return.md) | 2026-12-03 | Rounded optical weighting in the original shading bank |
+| [E2571](2571-avcam-recursive-lens-shading-bank-through-both-optical-callers.md) | 2026-12-03 | Selector-two lens-shading curves, recursive update and gain application |
+| [E2572](2572-avcam-four-color-lens-shading-from-five-steering-values.md) | 2026-12-03 | Selector-three lens-shading banks from five steering values |
+| [E2573](2573-avcam-lens-mount-shading-profile-selection-and-knot-scaling.md) | 2026-12-03 | Lens-mount shading profile selection and knot scaling |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |
