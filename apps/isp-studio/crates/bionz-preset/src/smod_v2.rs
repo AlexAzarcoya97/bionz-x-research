@@ -748,6 +748,25 @@ fn write_inline_bank0(
 /// `looks`. Every look needs a table for the same body and the same stock tables, because the picker
 /// writes one stock set when it returns to Off.
 pub fn emit_live_smod_v2(target: &str, looks: &[(String, CompiledTables)]) -> Result<Vec<u8>> {
+    emit_live_smod_v2_with_cfgs(target, looks, None)
+}
+
+/// Like [`emit_live_smod_v2`], optionally populating per-look `FilmPost` `cfg[4]` entries
+/// (`cfgs.len() == looks.len()`, placed at `LP->film_post_cfg[1..=looks.len()]`).
+pub fn emit_live_smod_v2_with_cfgs(
+    target: &str,
+    looks: &[(String, CompiledTables)],
+    cfgs: Option<&[[u8; 4]]>,
+) -> Result<Vec<u8>> {
+    if let Some(c) = cfgs {
+        if c.len() != looks.len() {
+            return Err(err(format!(
+                "film_post_cfg count {} does not match look count {}",
+                c.len(),
+                looks.len()
+            )));
+        }
+    }
     let layout = live_template_layout()?;
     let profile = known_target(target).ok_or_else(|| err(format!("unknown target {target}: expected a6400, a6100, or a6400_8257")))?;
     if looks.is_empty() {
@@ -824,7 +843,7 @@ pub fn emit_live_smod_v2(target: &str, looks: &[(String, CompiledTables)]) -> Re
     write_live_names_and_lut_idx(&mut out, at("names")?, at("lut_idx")?, looks)?;
     write_inline_bank0(&mut out, looks, at)?;
     if let Some(cfg_off) = layout.optional_code_field("film_post_cfg") {
-        write_live_film_post_cfgs(&mut out, cfg_off, None, looks.len())?;
+        write_live_film_post_cfgs(&mut out, cfg_off, cfgs, looks.len())?;
     }
 
     let checksum = fnv1a_32(&out[layout.code_offset..layout.code_offset + layout.code_len]);
@@ -901,6 +920,14 @@ fn write_bank_tables(buf: &mut [u8], base: usize, looks: &[(String, CompiledTabl
 
 /// Emit one universal `FilmSimulations.mod` carrying `LVT1` + `TGT1` for multiple camera targets.
 pub fn emit_universal_live_smod_v2(targets: &[UniversalTargetLooks<'_>]) -> Result<Vec<u8>> {
+    emit_universal_live_smod_v2_with_cfgs(targets, None)
+}
+
+/// Like [`emit_universal_live_smod_v2`], optionally populating per-look `FilmPost` `cfg[4]` entries.
+pub fn emit_universal_live_smod_v2_with_cfgs(
+    targets: &[UniversalTargetLooks<'_>],
+    cfgs: Option<&[[u8; 4]]>,
+) -> Result<Vec<u8>> {
     if targets.is_empty() || targets.len() > 16 {
         return Err(err(format!("universal live mod supports 1..16 targets, got {}", targets.len())));
     }
@@ -910,6 +937,15 @@ pub fn emit_universal_live_smod_v2(targets: &[UniversalTargetLooks<'_>]) -> Resu
     }
 
     let first_looks = &targets[0].looks;
+    if let Some(c) = cfgs {
+        if c.len() != first_looks.len() {
+            return Err(err(format!(
+                "film_post_cfg count {} does not match look count {}",
+                c.len(),
+                first_looks.len()
+            )));
+        }
+    }
     if first_looks.is_empty() || first_looks.len() > LIVE_MAX_LOOKS {
         return Err(err(format!("Live Picker takes 1..={LIVE_MAX_LOOKS} looks, got {}", first_looks.len())));
     }
@@ -1017,7 +1053,7 @@ pub fn emit_universal_live_smod_v2(targets: &[UniversalTargetLooks<'_>]) -> Resu
         put_u32(&mut code, bss_rel_at - layout.code_offset, bss_rel);
     }
     if let Some(cfg_at) = layout.optional_code_field("film_post_cfg") {
-        write_live_film_post_cfgs(&mut code, cfg_at - layout.code_offset, None, first_looks.len())?;
+        write_live_film_post_cfgs(&mut code, cfg_at - layout.code_offset, cfgs, first_looks.len())?;
     }
 
     // Populate LVT1 tail inside live_payload.
@@ -1642,5 +1678,25 @@ mod tests {
         assert_eq!(film_post_cfg_for_recipe(custom), [2, 1, 3, 1]);
         let out_of_range = "[film_post]\nhalation = 99\ngrain = 5\n";
         assert_eq!(film_post_cfg_for_recipe(out_of_range), [4, 0, 0, 0]);
+
+        let layout = live_template_layout().unwrap();
+        let looks = shipped_looks("a6400");
+        let mut cfgs = vec![[4, 0, 0, 0]; looks.len()];
+        cfgs[0] = [4, 0, 1, 0];
+        let single = emit_live_smod_v2_with_cfgs("a6400", &looks, Some(&cfgs)).unwrap();
+        let cfg_off = layout.code_field("film_post_cfg").unwrap();
+        assert_eq!(&single[cfg_off..cfg_off + 4], &[4, 0, 0, 0]);
+        assert_eq!(&single[cfg_off + 4..cfg_off + 8], &[4, 0, 1, 0]);
+
+        let univ = emit_universal_live_smod_v2_with_cfgs(
+            &[
+                UniversalTargetLooks { target: "a6400", looks: looks.clone() },
+                UniversalTargetLooks { target: "a6400_8257", looks },
+            ],
+            Some(&cfgs),
+        ).unwrap();
+        let univ_cfg_off = HEADER_LEN + (cfg_off - layout.code_offset);
+        assert_eq!(&univ[univ_cfg_off..univ_cfg_off + 4], &[4, 0, 0, 0]);
+        assert_eq!(&univ[univ_cfg_off + 4..univ_cfg_off + 8], &[4, 0, 1, 0]);
     }
 }

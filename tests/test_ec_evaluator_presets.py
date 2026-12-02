@@ -11,9 +11,13 @@ import struct
 import unittest
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover - optional in stdlib-only CI
+    np = None  # type: ignore[assignment]
 
-from mods.film_sims.dynamic_eval import load_bzlook_tables
+if np is not None:
+    from mods.film_sims.dynamic_eval import load_bzlook_tables
 from project_paths import PROJECT_ROOT
 
 try:
@@ -96,6 +100,7 @@ class _EcEvaluatorMachine:
         return struct.unpack("<H", mu.mem_read(WREC + 0x6C0, 2))[0]
 
 
+@unittest.skipIf(np is None, "numpy is not installed")
 class TestEcEvaluatorPresets(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

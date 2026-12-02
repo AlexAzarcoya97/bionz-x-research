@@ -546,6 +546,7 @@ fn main() -> anyhow::Result<()> {
             }
             let mut skipped = Vec::new();
             let mut per_target: Vec<(String, Vec<(String, bionz_preset::CompiledTables)>)> = Vec::with_capacity(target_list.len());
+            let mut primary_cfgs: Vec<[u8; 4]> = Vec::new();
             for tgt in &target_list {
                 let is_primary = tgt == &target_list[0];
                 let mut looks = Vec::new();
@@ -583,6 +584,9 @@ fn main() -> anyhow::Result<()> {
                         }
                         continue;
                     }
+                    if is_primary {
+                        primary_cfgs.push(bionz_preset::film_post_cfg_for_recipe(&look.recipe_toml));
+                    }
                     looks.push((look.meta.name.clone(), table));
                 }
                 anyhow::ensure!(!looks.is_empty(), "no look in {} can go into the {tgt} Live Picker: {}", presets.display(), skipped.join(", "));
@@ -602,9 +606,9 @@ fn main() -> anyhow::Result<()> {
                     .iter()
                     .map(|(tgt, looks)| bionz_preset::UniversalTargetLooks { target: tgt, looks: looks.clone() })
                     .collect();
-                bionz_preset::emit_universal_live_smod_v2(&u)?
+                bionz_preset::emit_universal_live_smod_v2_with_cfgs(&u, Some(&primary_cfgs))?
             } else {
-                bionz_preset::emit_live_smod_v2(&target_list[0], &per_target[0].1)?
+                bionz_preset::emit_live_smod_v2_with_cfgs(&target_list[0], &per_target[0].1, Some(&primary_cfgs))?
             };
             ensure_parent_dir(&output)?;
             std::fs::write(&output, &blob)?;

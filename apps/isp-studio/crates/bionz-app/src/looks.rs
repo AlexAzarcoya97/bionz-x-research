@@ -6,9 +6,10 @@ use std::path::{Path, PathBuf};
 use bionz_core::{IntegerParams, OraclePreset, Profile};
 use bionz_fit::{decompose, recipe_cube, Recipe};
 use bionz_preset::{
-    apply_fitted_gamma, apply_movie_gamma, compose_stock_matrix, emit_film_sim_data, emit_live_header, emit_live_smod_v2,
-    emit_smod_v2, integer_params_from_compiled, load_bzlook, load_bzlook_bytes, pack_refadr, parse_cube,
-    stock_params_from_compiled, store_bzlook, unpack_a6lt, Bzlook, CompiledTables, LookMeta,
+    apply_fitted_gamma, apply_movie_gamma, compose_stock_matrix, emit_film_sim_data, emit_live_header,
+    emit_live_smod_v2_with_cfgs, emit_smod_v2, film_post_cfg_for_recipe, integer_params_from_compiled, load_bzlook,
+    load_bzlook_bytes, pack_refadr, parse_cube, stock_params_from_compiled, store_bzlook, unpack_a6lt, Bzlook,
+    CompiledTables, LookMeta,
 };
 
 use crate::bundled_presets;
@@ -266,7 +267,16 @@ pub fn export_live_mods(dir: &Path, all: &[Entry], targets: ModTargetSelection) 
             ));
         }
         let owned: Vec<(String, CompiledTables)> = looks.iter().map(|(name, table)| ((*name).to_string(), (*table).clone())).collect();
-        let blob = emit_live_smod_v2(target, &owned).map_err(|e| format!("{target}: {e}"))?;
+        let cfgs: Vec<[u8; 4]> = looks
+            .iter()
+            .map(|(name, _)| {
+                all.iter()
+                    .find(|e| e.name == *name)
+                    .map(|e| film_post_cfg_for_recipe(&e.look.recipe_toml))
+                    .unwrap_or(bionz_preset::smod_v2::DEFAULT_FILM_POST_CFG)
+            })
+            .collect();
+        let blob = emit_live_smod_v2_with_cfgs(target, &owned, Some(&cfgs)).map_err(|e| format!("{target}: {e}"))?;
         let folder = mod_folder(dir, target, both);
         std::fs::create_dir_all(&folder).map_err(|e| format!("{}: {e}", folder.display()))?;
         let path = folder.join(bionz_preset::smod_v2::LIVE_MOD_FILENAME);

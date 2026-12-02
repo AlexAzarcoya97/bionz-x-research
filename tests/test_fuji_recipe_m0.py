@@ -8,17 +8,21 @@ import unittest
 import zipfile
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover - optional in stdlib-only CI
+    np = None  # type: ignore[assignment]
 
-from mods.film_sims.film_recipes_3d import RECIPES_3D, build_recipe_cube
-from mods.film_sims.fuji_recipe import (
-    FujiRecipeOverlay,
-    RecipeValidationError,
-    build_recipe_lut,
-    encode_fr1,
-    export_recipe_cube,
-    parse_fuji_recipe,
-)
+if np is not None:
+    from mods.film_sims.film_recipes_3d import RECIPES_3D, build_recipe_cube
+    from mods.film_sims.fuji_recipe import (
+        FujiRecipeOverlay,
+        RecipeValidationError,
+        build_recipe_lut,
+        encode_fr1,
+        export_recipe_cube,
+        parse_fuji_recipe,
+    )
 
 
 def _import_parse_cube():
@@ -173,6 +177,7 @@ Strong\tAuto (Ambience Priority)
 """
 
 
+@unittest.skipIf(np is None, "numpy is not installed")
 class TestFujiRecipeM0(unittest.TestCase):
     def test_26_recipes_parse_across_all_4_formats(self) -> None:
         parsed = [parse_fuji_recipe(txt, name=title) for title, txt in SAMPLE_TEXT_RECIPES]

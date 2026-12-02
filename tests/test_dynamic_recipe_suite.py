@@ -10,32 +10,36 @@ import sys
 import unittest
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover - optional in stdlib-only CI
+    np = None  # type: ignore[assignment]
 
 ROOT = Path(__file__).resolve().parents[1]
 CONVERTER = ROOT / "apps/lut-converter"
 if str(CONVERTER) not in sys.path:
     sys.path.insert(0, str(CONVERTER))
 
-from lut_core.color import COLORCHECKER_SRGB, delta_e00, display_rgb_to_lab, srgb_eotf, srgb_oetf  # noqa: E402
-from lut_core.decompose import decompose  # noqa: E402
-from lut_core.model import apply_ycc, simulate_8bit  # noqa: E402
-from lut_profiles.a6400 import a6400_profile  # noqa: E402
+if np is not None:
+    from lut_core.color import COLORCHECKER_SRGB, delta_e00, display_rgb_to_lab, srgb_eotf, srgb_oetf  # noqa: E402
+    from lut_core.decompose import decompose  # noqa: E402
+    from lut_core.model import apply_ycc, simulate_8bit  # noqa: E402
+    from lut_profiles.a6400 import a6400_profile  # noqa: E402
 
-from mods.film_sims import look_lint  # noqa: E402
-from mods.film_sims.dynamic_eval import (  # noqa: E402
-    PROVENANCE_MODEL_CONSISTENCY,
-    build_probe_banks,
-    score_rgb_pair,
-)
-from mods.film_sims.fuji_recipe import (  # noqa: E402
-    FujiRecipe,
-    FujiRecipeOverlay,
-    build_recipe_lut,
-    parse_fuji_recipe,
-)
+    from mods.film_sims import look_lint  # noqa: E402
+    from mods.film_sims.dynamic_eval import (  # noqa: E402
+        PROVENANCE_MODEL_CONSISTENCY,
+        build_probe_banks,
+        score_rgb_pair,
+    )
+    from mods.film_sims.fuji_recipe import (  # noqa: E402
+        FujiRecipe,
+        FujiRecipeOverlay,
+        build_recipe_lut,
+        parse_fuji_recipe,
+    )
 
-PROVENANCE = PROVENANCE_MODEL_CONSISTENCY
+    PROVENANCE = PROVENANCE_MODEL_CONSISTENCY
 
 
 def _eval_overlay_linear(recipe: FujiRecipe, lin_rgb: np.ndarray) -> np.ndarray:
@@ -44,6 +48,7 @@ def _eval_overlay_linear(recipe: FujiRecipe, lin_rgb: np.ndarray) -> np.ndarray:
     return FujiRecipeOverlay(recipe=recipe).evaluate(srgb_in)
 
 
+@unittest.skipIf(np is None, "numpy is not installed")
 class TestSliderMonotonicity(unittest.TestCase):
     """Monotonicity invariants on DR100/200/400, Highlight/Shadow tone, and WB Shift."""
 
@@ -196,6 +201,7 @@ STACKED_RECIPES: tuple[tuple[str, str], ...] = (
 )
 
 
+@unittest.skipIf(np is None, "numpy is not installed")
 class TestStackedRecipesStress(unittest.TestCase):
     """Stress 12 stacked Fuji X Weekly-style recipes through decompose + look_lint."""
 
