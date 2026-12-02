@@ -1,7 +1,7 @@
 {
   "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
   "image_bytes": 16674456,
-  "overall_pct": 57.252582373658335,
+  "overall_pct": 57.53560124158286,
   "metrics": {
     "contracts": {
       "weight": 0.2,
@@ -49,10 +49,10 @@
     "strings": {
       "weight": 0.15,
       "denominator": 477,
-      "maturity_pct": 13.155136268343817,
+      "maturity_pct": 15.041928721174,
       "states": {
-        "SPEC_READY": 58,
-        "UNMAPPED": 407,
+        "SPEC_READY": 67,
+        "UNMAPPED": 398,
         "DECOMPILED": 5,
         "LOCATED": 7
       }
@@ -69,7 +69,7 @@
       "registers": 44,
       "functions": 6,
       "strings": 157,
-      "maturity_pct": 47.67441860465118
+      "maturity_pct": 51.86046511627909
     },
     {
       "id": "O1B",
