@@ -76,6 +76,7 @@ records = [
   "E8543",
   "E8544",
   "E8580",
+  "E8581",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1044,6 +1045,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Both gallery widgets map grid indices into a scrolled viewport. When saving a positive group with item zero, GEN_GridListContent stores −3 and GEN_ContentsListBase preserves zero. Seven O1C exports reach SPEC_READY after 2,568 original returns. The grid-to-display conversion checks both bounds. Display-to-grid checks the upper bound only. The catalog provider and visible meaning of the saved selection remain open."
 evidence = ["E8580"]
+
+[[claim]]
+id = "C8581"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "The touch gallery returns one-based item IDs from a cached group and marks trailing cells −2. For a group header its output list receives (0, 0), while the ordinary gallery appends (group, 0). Eight O1C exports have 1,876 original returns and four separate client callback stops. Six exports reach SPEC_READY on the verified paths. The two ordinary reverse conversions retain a provider count boundary at 0x0041588a."
+evidence = ["E8581"]
 
 [[frontier]]
 id = "F01"
