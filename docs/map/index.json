@@ -58,7 +58,7 @@
     "mods": {
       "title": "Mod Loader and firmware mods",
       "doc": "docs/map/mods.md",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-02",
       "evidence_span": "see record index"
     },
     "native-debugger": {
@@ -2233,7 +2233,8 @@
         "C35",
         "C36",
         "C37",
-        "C39"
+        "C39",
+        "C40"
       ],
       "inactive_claims": []
     },
@@ -2347,7 +2348,8 @@
       "active_claims": [
         "C997",
         "C998",
-        "C37"
+        "C37",
+        "C40"
       ],
       "inactive_claims": []
     },
@@ -15895,6 +15897,15 @@
         "id": "C979",
         "file": "0817-ilce-7rm4a-still-capture-chain-completes-write-not-issued.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0818": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C40",
+        "file": "0818-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md",
+        "status": "verified-physical"
       }
     ],
     "E1777": [
@@ -34158,6 +34169,9 @@
     ],
     "0817-qemu-iif1-sgc-run-bit-unblocks-4k-movie-start.md": [
       "qemu-a6400"
+    ],
+    "0818-a6400-8257-physical-hardware-filmsims-and-mlv2-post-menu-fix.md": [
+      "mods"
     ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"

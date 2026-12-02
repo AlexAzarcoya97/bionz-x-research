@@ -333,7 +333,9 @@ class ModManagerApi:
             except usb_driver.DriverMissing as exc:
                 self._emit_event("job_error", {"job": kind, "error": str(exc), **exc.to_dict()})
             except Exception as exc:
-                self._emit_event("job_error", {"job": kind, "error": str(exc)})
+                detail = str(exc).strip()
+                msg = detail if detail else type(exc).__name__
+                self._emit_event("job_error", {"job": kind, "error": msg})
             finally:
                 with self._lock:
                     self._job_active = False

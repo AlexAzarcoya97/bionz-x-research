@@ -8,13 +8,14 @@ title = "Mod Loader and firmware mods"
 scope = """
 Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, and the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP)."""
 evidence_span = "see record index"
-reviewed = "2026-12-01"
+reviewed = "2026-12-02"
 records = [
   "E9245:bm74",
   "E9257:bm74",
   "E0802:bm-blockers",
   "E9283:m4",
   "E9316",
+  "E0818",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -449,8 +450,15 @@ evidence = ["E9316", "E9283:m4"]
 id = "C39"
 entities = ["mod.loader-v2"]
 status = "verified-offline"
-text = "Mod Loader v2 has a target zv_e10 for the ZV-E10 2.02 (build 8.2.7.6). tools.fw_profiles resolves 11 of the loader's 13 sites; the two it flags were resolved by hand: the refresh hook is the PAS_MenuListTab row draw at viewUnified2.so +0x862320, whose only caller is the menu refresh +0x8629f8 (8th call, as on the ILCE-7C and 6400A), rebuilt with a 0x74/0x18 frame and the menu in r5, so the guard checks and the trampoline replays the 2.02 bytes; slot 6 of the second tab-rectangle table is +0xa8b2f8, read by the tab layout loop like table 1, with no other reference. Menu and row members are the ILCE-6400 ones. In Unicorn the gcc guard passes 26 checks against the 2.02 libraries (the guards of the six other targets refuse them) and the shim and core pass 51 on the real hook sites, including a WiFiSync package relocated against libmpr.so; the five other targets build byte-identical. Not run on a ZV-E10; no emulator boots 2.02."
+text = "Mod Loader v2 has a target zv_e10 for the ZV-E10 2.02 (build 8.2.7.6). tools.fw_profiles resolves 11 of the loader's 13 sites; the two it flags were resolved by hand: the refresh hook is the PAS_MenuListTab row draw at viewUnified2.so +0x862320, whose only caller is the menu refresh +0x8629f8 (8th call, as on the ILCE-7C and 6400A), rebuilt with a 0x74/0x18 frame and the menu in r5, so the guard checks and the trampoline replays the 2.02 bytes; slot 6 of the second tab-rectangle table is +0xa8b2f8, read by the tab layout loop like table 1, with no other reference. Menu and row members are the ILCE-6400 ones. In Unicorn on the owner's dump the gcc guard passes 26 checks against the 2.02 libraries (the guards of the six other targets refuse them) and the shim and core pass 51 on the real hook sites, including a WiFiSync package relocated against libmpr.so; the five other targets build byte-identical. Not run on a ZV-E10; no emulator boots 2.02."
 evidence = ["E2770"]
+
+[[claim]]
+id = "C40"
+entities = ["mod.film-sims-live-picker", "mod.loader-v2"]
+status = "verified-physical"
+text = "Universal FilmSimulations.mod (TGT1+LVT1, 13 looks, is_picker_event + SYS_sched_yield lock hardening, 45,556 B), universal Follow-mode FilmPost.mod (42,636 B), and mlv2 core.bin with 8.2.5.7 post_menu_key dispatch (g_pEvtMgr +0x1424d70, _Znwj +0x00fd974, Event::Event +0x0840fed, EventManager::push +0x0842599 on oril_b8=0x644d3380) passed physical ILCE-6400 2.00 (8.2.5.7) verification: MENU auto-close, all 13 looks cleanly rendered through the live BIONZ X ISP (DSC04062 Stock vs DSC04063..DSC04075; Acros chroma 3.51->0.35; Fujifilm looks 4.91-7.58 dE00 vs offline bionz-cli simulation against Stock 6.19 dE00, zero artifacts), rapid cycling soak, LCD/EVF banner switching, Playback disarm/re-arm, Mode Dial transitions, KEY_POWER_OFF H01 stock restore, and FilmPost Follow-mode single-shot/RAW+JPEG burst/fp_off detach."
+evidence = ["E0818"]
 
 [[frontier]]
 id = "F02"
