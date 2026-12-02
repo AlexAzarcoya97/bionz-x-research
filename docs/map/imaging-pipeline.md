@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 516 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 517 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -272,6 +272,7 @@ Current knowledge:
 - **C2406** `OFFLINE` Two original lens consumers use the calibration grid result for auxiliary curve scaling and reciprocal normalization. Each extraction verifies 7,322 complete returns per consumer using all 45 packaged lens records and constructed boundary controls. ([E2406](../evidence/2406-avcam-lens-calibration-numerics.md))
 - **C2412** `OFFLINE` Across 45 packaged lens records the X bound is at most 16 and the Y bound at most 274. The native interpolation replay reproduces 708 stock-value cases and 9,504 numerical controls per extraction. ([E2412](../evidence/2412-avcam-packaged-lens-grid-bounds.md))
 - **C2414** `OFFLINE` The native lens-profile scalar consumes the grid and auxiliary threshold and coefficient arrays. Each stock extraction produced 3,699 numerical returns and 216 zero-pitch logger handoffs across all 45 packaged profiles. ([E2414](../evidence/2414-avcam-lens-profile-normalization.md))
+- **C2422** `OFFLINE` The stock lens-state writer publishes the source word consumed by the optical scalar. Both stock extractions reproduced 90 native snapshot publications and 528 positive applied terms using private source-record values. The physical units and zero-pitch logger return remain open. ([E2422](../evidence/2422-avcam-lens-state-snapshot-correction.md))
 
 ### <a id="img-yc-parameters"></a>YC color parameter interpolation
 
@@ -875,7 +876,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (516 files)
+## Record index (517 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1352,6 +1353,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2412](../evidence/2412-avcam-packaged-lens-grid-bounds.md) |  | Packaged lens grid dimensions and interpolation bounds |  | Save this fence as `verify_e2412.py`. From the repository root, set `IMAGE` to an extracted 16,674,456-byte stock image and `INDEX` to the corrected 58,144-row SQLite index. Run with Python assertions enabled, Capstone 5 |
 | [E2414](../evidence/2414-avcam-lens-profile-normalization.md) |  | Packed lens scale normalization and auxiliary curve |  | Save the Python fence below as `verify.py` in a temporary directory named by `PACKET`. Use Capstone 5.0.7 and Unicorn 2.1.4. Supply two independent ILCE-6400 v2.00 stock extractions, each containing 16,674,456 ORIL bytes / The corrected index classifies exact key `0x6383144c` in S9R at 268 bytes. The pinned upstream ledgers at `2ed05404` reference it as a callee and grid caller. They contain no credit row keyed to it. E2371's isolated refe |
 | [E2416](../evidence/2416-avcam-parallel-stitch-geometry-query.md) |  | Parallel-stitch input geometry and native query handoff |  | Save the Python fence as `verify.py`. Use Python 3.15.2 with assertions enabled and Unicorn 2.1.4. Set `IMAGE_A` and `IMAGE_B` to independent stock ILCE-6400 2.00 extractions and `INDEX` to the corrected 58,144-row SQLit |
+| [E2422](../evidence/2422-avcam-lens-state-snapshot-correction.md) |  | Published lens-state snapshot and optical scalar correction |  | Save the Python fence as `verify.py` in a temporary directory named by `PACKET`. Use Capstone 5.0.7, Unicorn 2.1.4 and the corrected SQLite index with SHA-256 `14b13d2e57f5168716820139561cea87c5f685c61eb2d1189f6690a1fe72 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

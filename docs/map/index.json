@@ -1008,7 +1008,8 @@
         "C2404",
         "C2406",
         "C2412",
-        "C2414"
+        "C2414",
+        "C2422"
       ],
       "inactive_claims": []
     },
@@ -3643,7 +3644,12 @@
         "C639",
         "C640",
         "C641",
-        "C642"
+        "C642",
+        "C643",
+        "C644",
+        "C645",
+        "C646",
+        "C647"
       ],
       "inactive_claims": [
         "R06",
@@ -24973,6 +24979,58 @@
         "status": "verified-offline"
       }
     ],
+    "E2418": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C643",
+        "file": "2418-avcam-restored-function-prerequisites.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2419": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C644",
+        "file": "2419-avcam-four-historical-function-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2420": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C645",
+        "file": "2420-avcam-fixed-dashboard-ceiling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2421": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C646",
+        "file": "2421-avcam-prior-function-credit-audit.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2422": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2422",
+        "file": "2422-avcam-lens-state-snapshot-correction.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C647",
+        "file": "2422-avcam-lens-state-snapshot-correction.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37021,6 +37079,22 @@
       "qemu-a6400"
     ],
     "2417-avcam-restored-ledger-body-identities.md": [
+      "qemu-a6400"
+    ],
+    "2418-avcam-restored-function-prerequisites.md": [
+      "qemu-a6400"
+    ],
+    "2419-avcam-four-historical-function-upgrades.md": [
+      "qemu-a6400"
+    ],
+    "2420-avcam-fixed-dashboard-ceiling.md": [
+      "qemu-a6400"
+    ],
+    "2421-avcam-prior-function-credit-audit.md": [
+      "qemu-a6400"
+    ],
+    "2422-avcam-lens-state-snapshot-correction.md": [
+      "imaging-pipeline",
       "qemu-a6400"
     ],
     "2701-avcam-sysv-ccnr-cmp-fill-replays.md": [

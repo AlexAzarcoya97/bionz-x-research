@@ -941,6 +941,11 @@ snapshot or its recorded test count.
 | [E2415](2415-avcam-restored-function-ledger-credits.md) | 2026-12-02 | S9R first-parent function accounting |
 | [E2416](2416-avcam-parallel-stitch-geometry-query.md) | 2026-12-02 | Parallel-stitch input geometry and native query handoff |
 | [E2417](2417-avcam-restored-ledger-body-identities.md) | 2026-12-02 | Stock identity of 29 restored S9R ledger rows |
+| [E2418](2418-avcam-restored-function-prerequisites.md) | 2026-12-02 | Omitted S9R prerequisite credits |
+| [E2419](2419-avcam-four-historical-function-upgrades.md) | 2026-12-02 | Four E6019 upgrades with report provenance |
+| [E2420](2420-avcam-fixed-dashboard-ceiling.md) | 2026-12-02 | Verified non-code ceiling in the fixed av-cam dashboard |
+| [E2421](2421-avcam-prior-function-credit-audit.md) | 2026-12-02 | Remaining E7043 prior-credit audit |
+| [E2422](2422-avcam-lens-state-snapshot-correction.md) | 2026-12-02 | Published lens-state snapshot and optical scalar correction |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

@@ -949,6 +949,11 @@ records = [
   "E2415",
   "E2416",
   "E2417",
+  "E2418",
+  "E2419",
+  "E2420",
+  "E2421",
+  "E2422",
 ]
 
 [[entity]]
@@ -6933,3 +6938,38 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The corrected index and two stock images authenticate 29 additional previously merged function credits. Twenty-eight use the full indexed span and one has matching raw-span and ordered-instruction digests for the same entry."
 evidence = ["E2417"]
+
+[[claim]]
+id = "C643"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Nineteen previously omitted intermediate function grades have an independently booked later upgrade. Reconstructing the first-parent movements restores the missing UNMAPPED to DECOMPILED transitions and preserves their established final grades."
+evidence = ["E2418"]
+
+[[claim]]
+id = "C644"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The four remaining E6019 source citations cover tags, callers and earlier static analysis. Their historical bookings and matching ordered instruction digests support four further DECOMPILED to SPEC_READY corrections, completing the 42-row E6019 restoration."
+evidence = ["E2419"]
+
+[[claim]]
+id = "C645"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The fixed function inventory contains at least 252 verified data candidates explicitly retained at LOCATED. Their weights cap the overall dashboard at 99.9024834893 percent even if every other item reaches SPEC_READY."
+evidence = ["E2420"]
+
+[[claim]]
+id = "C646"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Thirty-six previously omitted E7043 contributions survive original-source, stock-identity and first-parent accounting checks. The combined audits cover 245 of the 247 E7043 rows and all 42 E6019 rows. Two E7043 keys retain unresolved native-entry attribution."
+evidence = ["E2421"]
+
+[[claim]]
+id = "C647"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock lens-state writer publishes the source word consumed by the optical scalar. Both stock extractions reproduced 90 native snapshot publications and 528 positive applied terms using private source-record values. The physical units and zero-pitch logger return remain open."
+evidence = ["E2422"]

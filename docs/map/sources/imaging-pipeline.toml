@@ -498,6 +498,7 @@ records = [
   "E2412",
   "E2414",
   "E2416",
+  "E2422",
 ]
 
 [[entity]]
@@ -4073,3 +4074,10 @@ entities = ["img.panorama-geometry"]
 status = "verified-offline"
 text = "The original parallel-stitch caller prepares a 24-byte descriptor and an 88-byte query from an ordinary selected row. Both stock extractions reproduce 96 native paths to the query entry. Its consumption and the complete stitch remain open."
 evidence = ["E2416"]
+
+[[claim]]
+id = "C2422"
+entities = ["img.optical-curve-fit"]
+status = "verified-offline"
+text = "The stock lens-state writer publishes the source word consumed by the optical scalar. Both stock extractions reproduced 90 native snapshot publications and 528 positive applied terms using private source-record values. The physical units and zero-pitch logger return remain open."
+evidence = ["E2422"]
