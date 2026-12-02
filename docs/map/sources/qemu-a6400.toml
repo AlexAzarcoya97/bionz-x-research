@@ -1000,6 +1000,11 @@ records = [
   "E2476",
   "E2478",
   "E2479",
+  "E2480",
+  "E2481",
+  "E2482",
+  "E2483",
+  "E2484",
 ]
 
 [[entity]]
@@ -7341,3 +7346,38 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Both stock capture callers now reach the exposure writer and return with independently matched record fields and lifetimes. Threshold, force-word and selector-26 controls support one SPEC_READY upgrade for the 1,228-byte writer."
 evidence = ["E2479"]
+
+[[claim]]
+id = "C700"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A prepared positive optical input and divisor produce the saturated reciprocal-square coefficient shared by distortion modes 4 and 5. All 270 scalar cases per extract reached the checked continuation."
+evidence = ["E2480"]
+
+[[claim]]
+id = "C701"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The optical child selects modes 4 and 5 and narrows both fallback input paths to 16 bits. Across 480 stock child returns per extract, both caller coordinate arrays and all 77,760 ordered grid stores match the independent model."
+evidence = ["E2481"]
+
+[[claim]]
+id = "C702"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two optical writer prefixes populate the mode and 304-byte calibration record. In shared private memory the stock child reads back the low-three-bit mode and, on modes 4 and 5, the divisor halfword and its four neighboring bytes."
+evidence = ["E2482"]
+
+[[claim]]
+id = "C703"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The mode-4/5 auxiliary gate publishes two signed centers, a scaled coefficient and an input halfword. All 1,344 gate pairs preserved the grid. The counter, auxiliary and cell writes matched over 2,688 original returns per extract."
+evidence = ["E2483"]
+
+[[claim]]
+id = "C704"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The ordinary distortion export writes three words and preserves the mode-4/5 halfword. Independent sign and counter fixtures verify the alternate center cases. The combined receipts cover all 308 executable child instructions and support one child function upgrade."
+evidence = ["E2484"]

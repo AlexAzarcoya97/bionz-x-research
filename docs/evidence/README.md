@@ -992,6 +992,11 @@ snapshot or its recorded test count.
 | [E2476](2476-avcam-exposure-dispatcher-gates-state-and-return.md) | 2026-12-02 | Exposure dispatcher gates, state and return |
 | [E2478](2478-avcam-exposure-record-matching-flags-and-expiry.md) | 2026-12-02 | Exposure record matching, flags and expiry |
 | [E2479](2479-avcam-second-exposure-caller-and-writer-contract.md) | 2026-12-02 | Second exposure caller and writer contract |
+| [E2480](2480-avcam-distortion-coefficient-integer-scaling.md) | 2026-12-02 | Distortion coefficients in optical modes 4 and 5 |
+| [E2481](2481-avcam-optical-mode-selection-and-grid-publication.md) | 2026-12-02 | Optical mode selection and grid publication |
+| [E2482](2482-avcam-optical-calibration-writer-field-readback.md) | 2026-12-02 | Optical calibration writer fields and selector readback |
+| [E2483](2483-avcam-auxiliary-distortion-outputs-and-counter-centers.md) | 2026-12-02 | Auxiliary distortion outputs and counter-driven centers |
+| [E2484](2484-avcam-distortion-grid-child-numerical-contract.md) | 2026-12-02 | Numerical contract for the distortion grid child |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

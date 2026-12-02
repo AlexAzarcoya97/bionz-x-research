@@ -1213,7 +1213,12 @@
         "C2448",
         "C2455",
         "C2456",
-        "C2466"
+        "C2466",
+        "C2480",
+        "C2481",
+        "C2482",
+        "C2483",
+        "C2484"
       ],
       "inactive_claims": []
     },
@@ -3738,7 +3743,12 @@
         "C695",
         "C696",
         "C698",
-        "C699"
+        "C699",
+        "C700",
+        "C701",
+        "C702",
+        "C703",
+        "C704"
       ],
       "inactive_claims": [
         "R06",
@@ -25835,6 +25845,86 @@
         "status": "verified-offline"
       }
     ],
+    "E2480": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2480",
+        "file": "2480-avcam-distortion-coefficient-integer-scaling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C700",
+        "file": "2480-avcam-distortion-coefficient-integer-scaling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2481": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2481",
+        "file": "2481-avcam-optical-mode-selection-and-grid-publication.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C701",
+        "file": "2481-avcam-optical-mode-selection-and-grid-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2482": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2482",
+        "file": "2482-avcam-optical-calibration-writer-field-readback.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C702",
+        "file": "2482-avcam-optical-calibration-writer-field-readback.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2483": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2483",
+        "file": "2483-avcam-auxiliary-distortion-outputs-and-counter-centers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C703",
+        "file": "2483-avcam-auxiliary-distortion-outputs-and-counter-centers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2484": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2484",
+        "file": "2484-avcam-distortion-grid-child-numerical-contract.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C704",
+        "file": "2484-avcam-distortion-grid-child-numerical-contract.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -38079,6 +38169,26 @@
       "qemu-a6400"
     ],
     "2479-avcam-second-exposure-caller-and-writer-contract.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2480-avcam-distortion-coefficient-integer-scaling.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2481-avcam-optical-mode-selection-and-grid-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2482-avcam-optical-calibration-writer-field-readback.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2483-avcam-auxiliary-distortion-outputs-and-counter-centers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2484-avcam-distortion-grid-child-numerical-contract.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
