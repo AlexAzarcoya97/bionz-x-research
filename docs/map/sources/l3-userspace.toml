@@ -75,7 +75,7 @@ records = [
   "E0812:zve10",
   "E8543",
   "E8544",
-  "E8568",
+  "E8580",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1039,11 +1039,11 @@ text = "Shard O1C (`docs/libobj-map/shards/O1C_gen_widgets_menus.json`) reads ei
 evidence = ["E8544"]
 
 [[claim]]
-id = "C8568"
+id = "C8580"
 entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Both gallery widgets map grid indices into a scrolled viewport. When saving a positive group with item zero, GEN_GridListContent stores −3 and GEN_ContentsListBase preserves zero. Seven O1C exports reach SPEC_READY after 2,568 original returns. The grid-to-display conversion checks both bounds. Display-to-grid checks the upper bound only. The catalog provider and visible meaning of the saved selection remain open."
-evidence = ["E8568"]
+evidence = ["E8580"]
 
 [[frontier]]
 id = "F01"

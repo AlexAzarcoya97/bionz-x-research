@@ -668,7 +668,7 @@
         "C8542",
         "C8543",
         "C8544",
-        "C8568"
+        "C8580"
       ],
       "inactive_claims": [
         "R01",
@@ -28942,12 +28942,12 @@
         "status": "verified-offline"
       }
     ],
-    "E8568": [
+    "E8580": [
       {
         "area": "l3-userspace",
         "kind": "claim",
-        "id": "C8568",
-        "file": "8568-libobj-gallery-coordinates.md",
+        "id": "C8580",
+        "file": "8580-libobj-gallery-coordinates.md",
         "status": "verified-offline"
       }
     ],
@@ -37140,7 +37140,7 @@
     "8544-libobj-o1c-gen-label.md": [
       "l3-userspace"
     ],
-    "8568-libobj-gallery-coordinates.md": [
+    "8580-libobj-gallery-coordinates.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

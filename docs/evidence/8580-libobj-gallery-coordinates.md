@@ -1,4 +1,4 @@
-# E8568 — Gallery viewport coordinates and saved content IDs
+# E8580 — Gallery viewport coordinates and saved content IDs
 
 Both stock gallery widgets number visible cells from zero at the first displayed row. With three cells per row and four rows starting at row two, grid indices 6 through 17 map to display cells 0 through 11. The ordinary grid also converts those cells back to grid indices. When saving a selection, the two widgets differ on item zero. For group 21 and item 0, GEN_ContentsListBase stores (21, 0) and GEN_GridListContent stores (21, −3).
 
@@ -31,7 +31,7 @@ Each setter takes the widget in r0 and a populated PrmCntInfoList pointer in r1.
 
 GEN_ContentsListBase writes each getter result directly. GEN_GridListContent reads both before writing either. At 0x00401072 or 0x004010a2 it tests whether the group is positive. Only on that path does an item equal to zero become 0xfffffffd at 0x0040107a or 0x004010aa. Every other tested pair is copied unchanged. The stock getters start at 0x004054cc (group) and 0x004054be (item). They index two independent word sequences starting with iterator descriptors at parameter+0x18 and +0x40. The final loads are at 0x004054d6 and 0x004054c8.
 
-Each setter returned on 48 constructed selections. These combine four group values, four item values and cursors at words 0, 7 and 127 of separate 512-byte blocks. The verifier checks the destination, order, width and value of every write outside the stack. The previous linked replay retained the setters at LOCATED with three faulting runs per setter and recorded the conversions as five-instruction wrappers. Its receipts remain available. E8568 supplies populated parameter iterators and follows the original manager and getter code to return. [Prior replay](2749-libmpr-libobj-linked-export-replay.md) · [Earlier receipts](../libobj-map/linked-functions.jsonl) · [Class hierarchy](2748-libobj-defroot-boot-and-menu-data-abi.md)
+Each setter returned on 48 constructed selections. These combine four group values, four item values and cursors at words 0, 7 and 127 of separate 512-byte blocks. The verifier checks the destination, order, width and value of every write outside the stack. The previous linked replay retained the setters at LOCATED with three faulting runs per setter and recorded the conversions as five-instruction wrappers. Its receipts remain available. E8580 supplies populated parameter iterators and follows the original manager and getter code to return. [Prior replay](2749-libmpr-libobj-linked-export-replay.md) · [Earlier receipts](../libobj-map/linked-functions.jsonl) · [Class hierarchy](2748-libobj-defroot-boot-and-menu-data-abi.md)
 
 ## Reproduction and limits
 
@@ -48,7 +48,7 @@ git status --porcelain=v1 --untracked-files=all -- docs/libobj-map
 export INDEX="$OUT/index/libobj_map.sqlite"
 python -c 'import json; print("\n".join(json.loads(s)["symbol"] for s in open("docs/libobj-map/O1C-gallery-coordinates.jsonl")))' > "$OUT/symbols"
 while read -r sym; do python -m tools.research.knowledge_map query "$sym"; done < "$OUT/symbols"
-awk '/^```python$/{p=1;next} p && /^```$/{exit} p' docs/evidence/8568-libobj-gallery-coordinates.md > "$OUT/check.py"
+awk '/^```python$/{p=1;next} p && /^```$/{exit} p' docs/evidence/8580-libobj-gallery-coordinates.md > "$OUT/check.py"
 PYTHONPATH=. python "$OUT/check.py" > "$OUT/replayed.jsonl"
 cmp "$OUT/replayed.jsonl" docs/libobj-map/O1C-gallery-coordinates.jsonl
 ```
@@ -166,6 +166,6 @@ for cursor in (0,7,127):
                 assert (emu.r32(widget+offset),emu.r32(widget+offset+4))==(group & mask,saved & mask)
                 assert (0x4054cc in emu.trace and 0x4054be in emu.trace and emu.r0 == saved & mask)
 for pc,size,_,_ in specs:
-    print(json.dumps(dict(symbol=symbols[pc],entry=hex(pc),size=size,state="SPEC_READY",evidence=["E8568"],
+    print(json.dumps(dict(symbol=symbols[pc],entry=hex(pc),size=size,state="SPEC_READY",evidence=["E8580"],
                           returns=counts[pc],maximum_instructions=longest[pc],stubbed_calls=0),separators=(",",":")))
 ```
