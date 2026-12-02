@@ -201,6 +201,34 @@ separate from this register-accessor census and is not changed here.
 4. **Arming order (O2E).** Resolve the live-view/mode-change roots through
    `service-roots.tsv`, the command table and vtables down to the O1/O2 writers. Emit a
    golden ordered write script per drive mode and the `standalone-diff-checklist`.
+   - **Start leg ([E8109](evidence/8109-dfeout-o2e-channel-start-order.md)).** The driver
+     API `Start` `0x63d1fc4e` reaches the channel start routine `0x6377f1d0`, which
+     starts each unit enabled in the channel mask `ch+0x28` in a fixed order: OutSgc
+     (`0xFC0A7C10`), OfSgc (`0xFC0AD610..F610`), the RdcW0 AIF channel (`0xFC0A9200`),
+     `Nr`, `Img`, `IfmtSub`, then `Ifmt` (`Ifmt_LnkSgc` `0xFC0A1310`, `Ifmt_RcvSgc`
+     `0xFC0A1210`), `Aif` type 4 and `TrsSgc`. The output side is started before the
+     input formatter. Mwrap, the DfeTop enables and the header scripts are not on this
+     path, and the mode-set `0x6377d57c` writes no registers. `preview-call-chain` is
+     `LOCATED`. The per-mode mask and the header-script caller are still open.
+   - **Per drive mode ([E8110](evidence/8110-dfeout-o2e-resources-and-default-start-order.md)).**
+     The channels are the 26 DFE resources constructed by `0x6377fce8`, each with a fixed
+     unit mask. `0x637898ac(drive)` picks the default resource: 19 drive IDs map to
+     `0x36`/`0x37`/`0x38`/`0x39`/`0x48`, identical to the ZV-E10 lookup. The firmware's
+     table `0x6452c134` names the unit of every mask bit (13..16 are `Ofmt_Mwrap`).
+     Every default resource starts OfSgc0, then (`0x38`/`0x39`) Img0, then the input
+     formatter, and enables Mwrap (0,0). None starts the RdcW0 AIF channel; only the
+     non-default resource `0x2f` does. `per-mode-arm-order` is `LOCATED`. Where Mwrap,
+     ZpdPre and Aif type 4 channels 0/1 start was open; see E8111.
+   - **Acquire ([E8111](evidence/8111-dfeout-o2e-resource-acquire.md)).** Acquire
+     `0x6377f56c` (via `0x63cd64b6(type, &id)`) assigns the id, writes the DfeTop
+     crossbar (`0xFC0A0150..018C`, matching the live ZV-E10 preview and `res=0x2f`
+     values), then calls `vptr[0]` of every unit in the mask, in bit-table order. This
+     is where Mwrap (0,0) starts (`0xFC0A0200 = 0x10`, `0xFC0A7000 = 1`), and where
+     Ifmt0 stores `0xFC0A13DC` (`bof`) = 0 before the formatter `Start`. ZpdPre
+     acquire writes `0xFC099100`/`0xFC098908`/`0xFC098008`, and `Start` with `flags[0]`
+     starts ZpdPre first. The stock order is acquire → `Start`. Where `SetSyncParam`
+     and the header scripts fall in it is still open.
+
 5. **Replay.** Promote items to `SPEC_READY` only with original-code Unicorn replays
    (`stub_hits == []`, same harness as E4006).
 
