@@ -87,6 +87,8 @@ records = [
   "E8552",
   "E8553",
   "E8546",
+  "E8554",
+  "E8565",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1113,6 +1115,18 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "The O2A model-camera-state ABI reaches DECOMPILED for the ModelCamera transitions in E8553 and the M_MEDIA readiness queries in E8552. ModelCameraToInstance constructs the receiver whose 0x004a52ec handler writes the requested state and action at model+0x0c and +0x10. For event 0x11004005, states 0 and 3 request state 1, and state 6 requests state 5 with action 1. The dispatcher at 0x00842f48 looks up the action before storing the requested state at 0x00842fd8 and calling the entry callback. Original selector runs returned in 48 fixtures. Admitted record deliveries stopped inside logging at memset. Separate callback runs reached snprintf, memcpy or a missing ModelManager context. Whole admitted transitions and physical shooting-mode effects remain open."
 evidence = ["E8552", "E8553"]
+id = "C8554"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Eight CmnViewMenuData exports reach SPEC_READY in E8554. The getSuperItemById and cursorMoveToById calls resolve a parent and move the cursor by child ID. The cursorMoveTo path deselects the old child, stores the new cursor index and selects the target. A greyed registered child changes from attribute 4 to 5 on selection and returns to 4 on deselection. The enable test reads byte 2 of the three-byte item record and requires exactly 1. getIndexCursor, both isItemGreyout overloads and both setGreyOut overloads agree across array and ordered-map backing. All 257 bounded calls returned through original code with zero stubbed calls. Menu registration, exclusive policy and executing the selected item remain open."
+evidence = ["E8554"]
+
+[[claim]]
+id = "C8565"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Menu categories inherit an icon through their selected descendants. Four O1C child and option getters advance to SPEC_READY. Seven exports returned 1,822 times, and nine probes stopped at a client resource callback. CmnViewMenuData::getIconResID reads a category cursor at 0x0040ca92, then recurses through 0x0040ca9c when the stored icon is -1. Explicit icons stop the search. The callback receives the item ID and a pointer to the default resource. Dynamic replacement remains open."
+evidence = ["E8565"]
 
 [[frontier]]
 id = "F01"
