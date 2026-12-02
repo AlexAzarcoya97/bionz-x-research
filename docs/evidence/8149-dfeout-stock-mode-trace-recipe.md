@@ -44,10 +44,10 @@ PY
 
 ## Observe a stock mode
 
-Select `MODE=movie60`, `MODE=movie120`, or `MODE=still` and use a fresh output directory for each run. The rear-panel inputs below operate the firmware's own menu. The 120p sequence follows the clean packaged settings through Camera Settings 2, Movie1, Record Setting. Confirm the selected on-screen value in `selected_setting.ppm`. Settlement times are host time, and the timestamps in `events.jsonl` and the TCG observer log use a common monotonic clock.
+Select `MODE=movie60`, `MODE=movie120`, `MODE=still` or `MODE=movie60-idle`. Set `WATCH_SCOPE=mode` for the first-arm traces or `WATCH_SCOPE=joint` for the combined receiver/DFE observation. The rear-panel inputs below operate the firmware's own menu. The 120p sequence follows the clean packaged settings through Camera Settings 2, Movie1, Record Setting. Confirm the selected on-screen value in `selected_setting.ppm`. Settlement times are host time, and the timestamps in `events.jsonl` and the TCG observer log use a common monotonic clock.
 
 ```sh
-export MODE=movie60
+export MODE=movie60 WATCH_SCOPE=mode
 python - <<'PY'
 import json, os, time
 from pathlib import Path
@@ -56,11 +56,18 @@ from tools.research import qemu_wbi_media_flows as flow
 
 base = Path(os.environ["RUNROOT"]).resolve()
 mode = os.environ["MODE"]
-assert mode in ("movie60", "movie120", "still")
-out = base / mode
+assert mode in ("movie60", "movie120", "still", "movie60-idle")
+scope = os.environ["WATCH_SCOPE"]
+watch_name, watch_hash = {
+    "mode": ("dfeout-mode-watch.txt",
+             "195c4472face3fea8241a4600d22ac7e20efb64f5e742ef7fba954d82b2401e3"),
+    "joint": ("dfeout-preview-joint-watch.txt",
+              "5fb32f0e410ef6598ceeb76d309f1b4beaa4a5c915500a7e8287011ae5910229"),
+}[scope]
+out = base / (mode if scope == "mode" else f"{scope}-{mode}")
 out.mkdir(exist_ok=False)
-watch = Path("emulators/qemu-a6400/tools/dfeout-mode-watch.txt").resolve()
-assert flow.digest(watch) == "195c4472face3fea8241a4600d22ac7e20efb64f5e742ef7fba954d82b2401e3"
+watch = (Path("emulators/qemu-a6400/tools") / watch_name).resolve()
+assert flow.digest(watch) == watch_hash
 assert flow.digest(base / "data/av-cam.bin") == "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e"
 sd = out / "card.img"
 flow.create_sdhc_fat32_image(sd, size_gib=4)
@@ -108,6 +115,9 @@ with patch.object(flow, "build_wbi_env", observe), flow.WbiQemuSession(
     if mode == "still":
         record("S1 down; S2 down after 1.5 s; release after another 1.5 s")
         guest.hold_shutter(half_s=1.5, full_s=1.5, settle_s=0)
+    elif mode == "movie60-idle":
+        record("no-movie")
+        time.sleep(1.5)
     else:
         press("movie")
     time.sleep(10)
@@ -116,7 +126,7 @@ with patch.object(flow, "build_wbi_env", observe), flow.WbiQemuSession(
 PY
 ```
 
-The [watch file](../../emulators/qemu-a6400/tools/dfeout-mode-watch.txt) records 32-bit pointer contents at the specified sites and all stores to virtual addresses in `[0xfc021000,0xfc0e2000)` from original PCs in `[0x635c6000,0x63dd0000)`. It contains no register, memory or return-value injection. The optional IIF1 model and idle no-field NFC input are QEMU device settings. Multiple guest CPUs can interleave stores during one call.
+The [mode watch file](../../emulators/qemu-a6400/tools/dfeout-mode-watch.txt) records 32-bit pointer contents at the specified sites and all stores to virtual addresses in `[0xfc021000,0xfc0e2000)` from original PCs in `[0x635c6000,0x63dd0000)`. Neither public watch file injects register values, memory or returns. The optional IIF1 model and idle no-field NFC input are QEMU device settings. Multiple guest CPUs can interleave stores during one call.
 
 Match the event timestamp to the requested mode, public request, selected resource, acquired channel, setup and start. For the 60p REC transition, look for a public request with key 5 at 0x63d1fd50, resource 0x39 in r0 at 0x63cd64b6, a channel written through r4 at 0x63cd64dc, setup at 0x63d1fff2 (r1 channel, r2 descriptor, r3 sync), and start at 0x63d20078 (r1 channel, r2 start argument). Timing flag updates also happen during live view. A later fault, duplicate acquisition, selection-only event or missing stage must be recorded with its own boundary. Follow the actual screens and trace for still or 120p. Actual sensor frames, measured physical frame rates and media persistence are outside this observation.
 
@@ -128,3 +138,11 @@ To repeat the still descriptor audit, add a second read-only watcher to a separa
 The two Python blocks above completed with a freshly compiled observer, a fresh virtual SD and the prepared matching QEMU build. The original menu showed XAVC S HD 60p 50M on Movie1. REC was dispatched at monotonic 936659.747568. The complete trace contains 46 contiguous acquisition triples at 936663.769329..936663.769699, 345 contiguous setup triples at 936663.771325..936663.773146 and four contiguous starts at 936663.836624..936663.836746. Every triple in each interval equals its E8143 native golden. The encoder message followed at 936667.091493. The run closed normally at the end of the recipe observation window.
 
 The local directory is `artifacts/analysis/dfeout-recipe-verification/movie60/`. SHA-256 for the completed `trace.txt` is `354a4d83f9a94e4b6589a71cf84190f2a7fc8fb412558f6c62e3d16a38a1e94b`, for `events.jsonl` it is `2bf6de46b5a6911e2521be1677f1f1a172bef3867a59fe6a54e68f7511f430d4` and for `selected_setting.ppm` it is `f1837c85802f7bf4b31432561793a22c9c37984cad3fc53df0c0588ee869fd9e`.
+
+## Joint receiver and DFE run with matched idle control
+
+Run the observation block twice from the same prepared workspace. In its first line select `export MODE=movie60 WATCH_SCOPE=joint` for the MOVIE press and `export MODE=movie60-idle WATCH_SCOPE=joint` for a fresh no-MOVIE run. Each creates its own card and output directory. Both take the same menu route and return to P preview. At the final control, the idle run records a `no-movie` marker and waits 1.5 s, the settle time used by the MOVIE press. Both observe another 10 s. Compare the selected-setting and before screens and the pre-marker writes before attributing post-marker differences to the key.
+
+The [joint watch file](../../emulators/qemu-a6400/tools/dfeout-preview-joint-watch.txt) is the original 133 instruction-probe definitions plus one `WSTORE` record. The unmodified observer covers virtual addresses `[0xf2a00000,0xfc100000)` for the same ORIL PC range. This includes both receiver candidates, the two IIF/MIF banks and the DFE blocks. The action produced 803,559 store events, including 1,004 in the active SLVS page. Use the actual host monotonic marker and per-CPU probe timestamps in each run. Look up `effective`, `iifgeom`, `sensor_mif_virtual`, `p2s_list_a`, `p2s_list_b`, `rx_row`, `acquire_resource`, `native_params`, `native_start` and `encoder` in the same trace. E8143 gives the event offsets, input identity, and output digests. [Combined trace receipt](8143-dfeout-mode-timing-and-preview-callers.md#joint-stock-preview-receiver-mif-and-formatter-trace)
+
+The separate `stock-families` and `stock-callers` recordings added a local read-only predicate to the `hit` callback of `inject_trace.c`. The unmodified source SHA-256 was `30db512444512a7865237cbb1fe41bfea8dffe8da0c1d00daf9566f0e7157dd2`. The locally compiled variant's source SHA-256 was `ac9047806e7642a3047cb4b3c6cc1bcb3022cab4682593eb966888dc5d926274`. Before incrementing the hit counter it read r0 at probes labelled `table_copy` or `table_copy_first` and returned unless `0xfc0a3000 <= r0 < 0xfc0a7000`. For `table_copy_first` it also required r0 equal to 0xfc0a3f00 or 0xfc0a5280. The entry PC 0x63ab8098 captured 32 SP words in the first run and 96 in the second. The inner PC 0x63ab80cc captured 16 in both. The full local watch files had SHA-256 `c8481ba373e0328c8d703dc613dd770910e32357fc15d3b4a4bde333bae57c7d` and `ed2c3e68c83adbbb74211d219b067a4192772adf915340e76971a5727a04d34c`, respectively. This filter applies only to the follow-up caller attribution. Both matched joint runs above used the unmodified public observer.

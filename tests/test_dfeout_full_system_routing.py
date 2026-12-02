@@ -1,14 +1,18 @@
 """E8146. Stock preview and recording resource selection on the a6400 emulator."""
 
 import hashlib
+import io
+from collections import Counter
 import re
 import struct
 import unittest
 from pathlib import Path
 
+from elftools.elf.elffile import ELFFile
 from unicorn import UC_MEM_WRITE
 
 from tests import test_dfeout_driver_banks as banks
+from tests.test_dfeout_diagnostic_references import _find_avcam_image
 from tests.test_dfeout_dfetop_linked import link_allocation, put, word
 from tests.test_dfeout_header_lookup_replay import HEADERS
 from tests.test_dfeout_o2e_resources_replay import RESOURCES, RESOURCE_TABLE
@@ -32,6 +36,43 @@ def capture_digest(events):
 
 
 class FullSystemRouting(unittest.TestCase):
+    def test_full_system_interrupt_caller(self):
+        image = _find_avcam_image()
+        ram = CAPTURE.parent / "full-idle/actual60.bin"
+        trace = CAPTURE.parent.parent / "dfeout-preview-census/stock-families/movie60/trace.txt"
+        if image is None or not ram.is_file() or not trace.is_file():
+            self.skipTest("local E8143 packaged inputs, firmware RAM and interrupt trace required")
+        module = (image.parents[1] / "nflasha15_unpacked/kmod/liro.ko").read_bytes()
+        self.assertEqual(hashlib.sha256(module).hexdigest(),
+                         "72cb5700d34ecac6f8a9475f05268e55c94bf972183884bdb0e6d95edc40d9f7")
+        memory = ram.read_bytes()
+        self.assertEqual(hashlib.sha256(memory).hexdigest(),
+                         "9c7ca8f75c9bec484e5b7e367b1cef0fd10b1c9d0f7d4be3756ac735acd8f26b")
+        elf = ELFFile(io.BytesIO(module))
+        text_index = elf.get_section_index(".text")
+        symbols = elf.get_section_by_name(".symtab")
+        initial = elf.get_section_by_name(".init.data").data()
+        bases = Counter()
+        for reloc in elf.get_section_by_name(".rel.init.data").iter_relocations():
+            symbol = symbols.get_symbol(reloc["r_info_sym"])
+            if symbol["st_shndx"] == text_index:
+                offset = reloc["r_offset"]
+                addend, = struct.unpack_from("<I", initial, offset)
+                resolved, = struct.unpack_from("<I", memory, 0xD8 + offset)
+                bases[resolved - addend - symbol["st_value"]] += 1
+        self.assertEqual(bases, {0x5F4E2000: 109})
+        wrapper, = symbols.get_symbol_by_name("isr_wrapper")
+        self.assertEqual((wrapper["st_value"], wrapper["st_size"]), (0x12E0, 100))
+        # Original A32 mov r0,r4 and blx r5. LR points just after this pair.
+        self.assertEqual(struct.unpack_from("<II", elf.get_section(text_index).data(), 0x1318),
+                         (0xE1A00004, 0xE12FFF35))
+        log = trace.read_bytes()
+        self.assertEqual(hashlib.sha256(log).hexdigest(),
+                         "7d200a50b343ab6aa5a265ef462a83a81585119aee27ae5087a4b64ea4adac96")
+        entries = re.findall(rb"\bt=[0-9.]+ cpu=\d+ o1c_6377dc08 +n=\d+ r0=(\w+)"
+                             rb".*? r5=(\w+).*? lr=(\w+)", log)
+        self.assertEqual(Counter(entries), {(b"00000088", b"6377dc09", b"5f4e3320"): 220})
+
     def test_native_routing_replay(self):
         banks.DriverBanks.setUpClass()
         for resource, expected in STAGES.items():

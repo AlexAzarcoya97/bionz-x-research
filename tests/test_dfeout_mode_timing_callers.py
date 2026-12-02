@@ -326,3 +326,67 @@ class ModeTimingCallers(unittest.TestCase):
         self.assertEqual((len(writes(guest)), trace_digest([writes(guest)])),
                          (8, "ac5e6dc9fb210b88a8a8da8d60a6d790650e4cb711d88aa47499085ba1d60956"))
         self.assertEqual((allocations, guest.external, guest.service), ([24], [], []))
+
+    def test_stock_sensor_mif_and_iif_transfer_callers(self):
+        guest, _ = initialized_guest()
+        vm = guest.vm
+        controller = 0x641E42A4
+        self.assertEqual(word(vm, word(vm, controller) + 0xFC), 0x63CDE837)
+        self.assertEqual(word(vm, controller + 0x258), 0)
+        expected = [
+            (0x63CDD79C, 0xF3122130, 0), (0x63CDD7A2, 0xF3122138, 0),
+            (0x63CDD7AE, 0xF3122148, 0), (0x63CDD7BC, 0xF3122160, 0),
+            (0x63CDD7CA, 0xF3122160, 0), (0x63CDD7A8, 0xF3122144, 0),
+            (0x6378A41A, 0xFC0A3200, 0), (0x6378A432, 0xFC0A3204, 1),
+            (0x6378A44A, 0xFC0A3208, 0x76543210),
+        ]
+        for row in (4, 9, 11, 0xFF):
+            with self.subTest(row=row):
+                vm.mem_write(controller + 0x128, bytes([row]))
+                vm.reg_write(arm.UC_ARM_REG_R4, controller)
+                vm.reg_write(arm.UC_ARM_REG_SP, 0x201C00)
+                guest.io.clear()
+                # Run through the sensor worker's own indirect call and return.
+                vm.emu_start(0x63790A81, 0x63790A8A, count=5_000_000)
+                self.assertEqual(vm.reg_read(arm.UC_ARM_REG_PC), 0x63790A8A)
+                self.assertEqual(writes(guest), [] if row == 0xFF else expected)
+                self.assertEqual((guest.external, guest.service), ([], []))
+
+        transfer = 0x640BCB70
+        self.assertEqual(word(vm, word(vm, transfer) + 0x1C), 0x63759E7D)
+        self.assertEqual(word(vm, word(vm, transfer) + 0x20), 0x63CC1A41)
+        guest.call(0x63CBE264, transfer)
+        self.assertEqual(writes(guest),
+                         [(0x63CC1A3C, 0xF3122404, 1), (0x63CC1A22, 0xF3122004, 0)])
+        self.assertEqual((guest.external, guest.service), ([], []))
+
+    def test_repeated_iif_stream_tables_and_formatter_copy(self):
+        guest, _ = initialized_guest()
+        vm = guest.vm
+        data = guest.scratch + 0x2000
+        # First 33 source words at the stock caller; the final source word
+        # at +0x84 is zero in both stable preview and recording RAM receipts.
+        params = (
+            0x0201025A, 1, 0x30000, 0x01F90259, 0x30000, 0x01F90259, 1,
+            0x40004, 0, 5, 0x03700001, 0, 0x201, 0, 1, 0x0208025A, 0,
+            0x01F80259, 0x1001C, 0x01F80259, 0, 0x01F80259, 0x0204025A,
+            0, 0, 1, 0x01F801F5, 0, 0x1F5, 0, 0, 0, 0x03700001, 0,
+        )
+        vm.mem_write(data, struct.pack("<34I", *params))
+        guest.call(0x63762548, 0xF3120000, data)
+        first = writes(guest)
+        guest.call(0x63762AB4, 0xF3120000, data)
+        second = writes(guest)
+        self.assertEqual((len(first), len(second)), (15, 19))
+        self.assertEqual(trace_digest([first + second]),
+                         "73b0fd7ce0d3e935815a21f8d8791140ffefba0d95212dd88c0e84978ab53ac4")
+
+        # Distinguishable halfwords establish packing order in the 64-word
+        # formatter table. This calibration input is a constructed fixture.
+        descriptor = guest.scratch + 0x1000
+        put(vm, descriptor + 4, 0xFC000000)
+        vm.mem_write(data, struct.pack("<128H", *range(128)))
+        guest.call(0x63CDBEDA, descriptor, data)
+        self.assertEqual([(address, value) for _, address, value in writes(guest)],
+                         [(0xFC0A3F00 + 4*i, ((2*i) << 16) | (2*i + 1)) for i in range(64)])
+        self.assertEqual((guest.external, guest.service), ([], []))
