@@ -1015,6 +1015,11 @@ records = [
   "E2492",
   "E2493",
   "E2494",
+  "E2495",
+  "E2496",
+  "E2497",
+  "E2498",
+  "E2499",
 ]
 
 [[entity]]
@@ -7461,3 +7466,38 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Fourteen full child returns per extract distinguish a bank switch from the matched-bank control. Reset changes later neighborhood or overlap scores and can change the countdown, result kind and snapshot decision."
 evidence = ["E2494"]
+
+[[claim]]
+id = "C715"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "All 64 positive-divisor mode-4/5 lens cases per extract return through the complete parent. The signed-byte selection, metadata stores, descriptor and both planes match independent models and fresh hook-free controls."
+evidence = ["E2495"]
+
+[[claim]]
+id = "C716"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "A frame guard and exact history class select the final ordinary-bank override. Two independent halfword subtractions can change the complemented Q8 from 0 to 256 at upper-knot equality. The complete result matches 43 observed and 43 hook-free returns per extract."
+evidence = ["E2496"]
+
+[[claim]]
+id = "C717"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two separately indexed ramps specify wrapped unsigned interpolation and signed interpolation with arithmetic half-span bias. Each extract reproduces 2,423 native cases and 2,423 hook-free controls, including the original white-balance and color-calibration call windows."
+evidence = ["E2497"]
+
+[[claim]]
+id = "C718"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "From eight original optical border sites, four signed halfwords yield a saturated 4a minus 6b plus 4c minus d. Per extract, 637 direct cases and 1,040 calls in complete two-plane returns verify the scalar and signed edge and corner stores."
+evidence = ["E2498"]
+
+[[claim]]
+id = "C719"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The packaged playback library projects four panorama metadata words in six original converter runs. A census of 787 stock companion files finds no exact reference linking eight fixed panorama or resize tags to that consumer."
+evidence = ["E2499"]

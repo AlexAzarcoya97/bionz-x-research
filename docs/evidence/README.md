@@ -1007,6 +1007,11 @@ snapshot or its recorded test count.
 | [E2492](2492-avcam-optical-focal-knot-indices-and-q16-fraction.md) | 2026-12-02 | Optical focal-knot indices and rounded Q16 fraction |
 | [E2493](2493-avcam-lens-feature-gates-without-override.md) | 2026-12-02 | Lens-grid selection with the coefficient override cleared |
 | [E2494](2494-avcam-white-balance-bank-switch-through-child-return.md) | 2026-12-02 | Switching white-balance banks through the native return |
+| [E2495](2495-avcam-mode-4-and-5-lens-parent-metadata.md) | 2026-12-02 | Mode-4/5 lens parent return and optical metadata |
+| [E2496](2496-avcam-white-balance-frame-override-and-halfword-ramps.md) | 2026-12-02 | White-balance frame override and halfword ramp boundaries |
+| [E2497](2497-avcam-white-balance-and-signed-calibration-ramps.md) | 2026-12-02 | White-balance and signed color-calibration ramps |
+| [E2498](2498-avcam-optical-grid-border-extrapolation.md) | 2026-12-02 | Optical-grid border extrapolation from four signed samples |
+| [E2499](2499-avcam-panorama-fields-and-fixed-tag-identities.md) | 2026-12-02 | Panorama metadata projection and eight fixed tag identities |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

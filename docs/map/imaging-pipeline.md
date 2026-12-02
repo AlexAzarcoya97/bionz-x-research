@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 575 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 580 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -149,6 +149,8 @@ Current knowledge:
 - **C2489** `OFFLINE` The alternate bank smooths a four-weight overlap and a separately normalized total ratio. Seventeen paired returns per stock extract verify both histories, strict versus inclusive cutoffs, the history latch gate and snapshot decisions. ([E2489](../evidence/2489-avcam-white-balance-overlap-ratio-and-alternate-return.md))
 - **C2491** `OFFLINE` The stock change-of-bank call clears five Q16 histories and seeds the countdown and weighted pair. Eight switches, eight matches and two gate-clear controls per extract verify the resulting first grid score. ([E2491](../evidence/2491-avcam-bank-change-history-reset.md))
 - **C2494** `OFFLINE` Fourteen full child returns per extract distinguish a bank switch from the matched-bank control. Reset changes later neighborhood or overlap scores and can change the countdown, result kind and snapshot decision. ([E2494](../evidence/2494-avcam-white-balance-bank-switch-through-child-return.md))
+- **C2496** `OFFLINE` A frame guard and exact history class select the final ordinary-bank override. Two independent halfword subtractions can change the complemented Q8 from 0 to 256 at upper-knot equality. The complete result matches 43 observed and 43 hook-free returns per extract. ([E2496](../evidence/2496-avcam-white-balance-frame-override-and-halfword-ramps.md))
+- **C2497** `OFFLINE` Two separately indexed ramps specify wrapped unsigned interpolation and signed interpolation with arithmetic half-span bias. Each extract reproduces 2,423 native cases and 2,423 hook-free controls, including the original white-balance and color-calibration call windows. ([E2497](../evidence/2497-avcam-white-balance-and-signed-calibration-ramps.md))
 
 Do not rely on:
 
@@ -488,6 +490,9 @@ Current knowledge:
 - **C2490** `OFFLINE` From the original lens call and parent entry, three optical profiles distinguish the two configuration-word sources. Twelve active and 24 disabled parent returns per extract reproduce both planes, including border extrapolation on the active path. ([E2490](../evidence/2490-avcam-active-distortion-parent-return.md))
 - **C2492** `OFFLINE` The focal-knot helper returns two bracketing indices and a nearest-rounded Q16 fraction. Five original BL sites, both clamps, duplicate knots and every reachable instruction support one DECOMPILED to SPEC_READY function transition. ([E2492](../evidence/2492-avcam-optical-focal-knot-indices-and-q16-fraction.md))
 - **C2493** `OFFLINE` With the override cleared, the ordinary optical feature and request enable a nonzero grid through parent return. Modes 4 and 5 use a separate byte and execute 162 ordered stores with the tested zero centers. ([E2493](../evidence/2493-avcam-lens-feature-gates-without-override.md))
+- **C2495** `OFFLINE` All 64 positive-divisor mode-4/5 lens cases per extract return through the complete parent. The signed-byte selection, metadata stores, descriptor and both planes match independent models and fresh hook-free controls. ([E2495](../evidence/2495-avcam-mode-4-and-5-lens-parent-metadata.md))
+- **C2498** `OFFLINE` From eight original optical border sites, four signed halfwords yield a saturated 4a minus 6b plus 4c minus d. Per extract, 637 direct cases and 1,040 calls in complete two-plane returns verify the scalar and signed edge and corner stores. ([E2498](../evidence/2498-avcam-optical-grid-border-extrapolation.md))
+- **C2499** `OFFLINE` The packaged playback library projects four panorama metadata words in six original converter runs. A census of 787 stock companion files finds no exact reference linking eight fixed panorama or resize tags to that consumer. ([E2499](../evidence/2499-avcam-panorama-fields-and-fixed-tag-identities.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -934,7 +939,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (575 files)
+## Record index (580 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1470,6 +1475,11 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2492](../evidence/2492-avcam-optical-focal-knot-indices-and-q16-fraction.md) |  | Optical focal-knot indices and rounded Q16 fraction |  | Use Python with assertions enabled and Unicorn 2.1.4 from the repository root. Set `IMAGE_A` and `IMAGE_B` to separate stock ILCE-6400 v2.00 extractions. Each image contains 16,674,456 bytes and has SHA-256 `90d515cfec8b |
 | [E2493](../evidence/2493-avcam-lens-feature-gates-without-override.md) |  | Lens-grid selection with the coefficient override cleared |  | Use Python with assertions enabled and Unicorn 2.1.4 from the repository root. Set `IMAGE_A` and `IMAGE_B` to separate stock ILCE-6400 v2.00 extractions. Each image contains 16,674,456 bytes and has SHA-256 `90d515cfec8b |
 | [E2494](../evidence/2494-avcam-white-balance-bank-switch-through-child-return.md) |  | Switching white-balance banks through the native return |  | Use Python with assertions enabled and Unicorn 2.1.4 from the repository root. Set `IMAGE_A` and `IMAGE_B` to separate stock ILCE-6400 v2.00 extractions. Each image contains 16,674,456 bytes and has SHA-256 `90d515cfec8b |
+| [E2495](../evidence/2495-avcam-mode-4-and-5-lens-parent-metadata.md) |  | Mode-4/5 lens parent return and optical metadata |  | Use Python with assertions and Unicorn 2.1.4 from the repository root. Set `IMAGE_A` and `IMAGE_B` to separately extracted 16,674,456-byte stock ILCE-6400 v2.00 images. Their SHA-256 is `90d515cfec8b936f1ba9a69dcac462816 |
+| [E2496](../evidence/2496-avcam-white-balance-frame-override-and-halfword-ramps.md) |  | White-balance frame override and halfword ramp boundaries |  |  |
+| [E2497](../evidence/2497-avcam-white-balance-and-signed-calibration-ramps.md) |  | White-balance and signed color-calibration ramps |  | Both fixed rows are `code` with origin `prologue`. The corrected index contains no second entry at either native address. The native body of each ends at the next independently identified function. The bytes after each n / The white-balance child at native `0x63aef858` has corrected index key `0x63aef860`. The staged, non-underflowing neighborhood window at `0x63af022a` takes the upper knot from the preceding division's return register and |
+| [E2498](../evidence/2498-avcam-optical-grid-border-extrapolation.md) |  | Optical-grid border extrapolation from four signed samples |  | The return at `0x63884f72` follows a stock signed clamp call at `0x63884f6c`. The word after the return supplies its signed lower bound. The four Thumb instructions before the indexed PUSH are part of the scalar. All eig |
+| [E2499](../evidence/2499-avcam-panorama-fields-and-fixed-tag-identities.md) |  | Panorama metadata projection and eight fixed tag identities |  | All eight fixed `av-cam` tag items remain UNMAPPED. The corrected ILCE-6400 v2.00 index gives zero `string_ref` and `string_pointer` rows for 20 distinct string starts shared across 24 tag memberships. The S2A items are  |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

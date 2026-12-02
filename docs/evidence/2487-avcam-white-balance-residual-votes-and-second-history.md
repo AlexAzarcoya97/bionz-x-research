@@ -90,6 +90,15 @@ def round_nonnegative(numerator, denominator):
     return (2 * numerator + denominator) // (2 * denominator)
 
 
+def inverse_q8(query, lower, upper):
+    """Complement the stock Q8 ramp; its first comparison uses the lower knot."""
+    if query < lower:
+        return 256
+    if query >= upper:
+        return 0
+    return 256 - round_nonnegative(256 * (query - lower), upper - lower)
+
+
 def residual_model(grid, labels, prior_labels, centers, thresholds, count_cutoff,
                    slope, span, history, weights):
     """Compute admitted residual votes, magnitude, inverse Q8, and Q16 history."""
@@ -109,12 +118,9 @@ def residual_model(grid, labels, prior_labels, centers, thresholds, count_cutoff
         xp, xn, yp, yn = votes
         magnitude = isqrt((xp - xn)**2 + (yp - yn)**2)
         upper = slope * count // 100
-        assert 0 < span <= upper
-        lower = upper - span
+        lower = (upper - span) & 0xffff
         knots = (lower, upper)
-        distance = min(span, max(0, magnitude - lower))
-        # Round the forward ramp before taking its complement.
-        q8 = 256 - round_nonnegative(256 * distance, span)
+        q8 = inverse_q8(magnitude, lower, upper)
     updated = (q8 << 16, *history[:3])
     if sum(weights):
         updated = (round_nonnegative(sum(w * v for w, v in zip(weights, updated)),

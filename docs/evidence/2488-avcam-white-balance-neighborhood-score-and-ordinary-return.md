@@ -57,7 +57,7 @@ import sys
 import unicorn as u
 from unicorn import arm_const as a
 from awb_regions import classify
-from awb_residual import residual_model, threshold_pair, round_nonnegative
+from awb_residual import inverse_q8, residual_model, threshold_pair, round_nonnegative
 from awb_history_reset import predict
 
 BASE, CAL, SLOT = 0x635c6000, 0x643349b8, 0x645a3cb4
@@ -95,16 +95,9 @@ def ordinary_tail(current, prior, *, bounds, delta, minimum, slope, span,
     q8 = 0
     if in_range >= minimum:
         upper = slope * in_range // 100
-        assert span <= upper
-        lower = upper - span
+        lower = (upper - span) & 0xffff
         knots = (lower, upper)
-        if mismatches < lower:
-            ramp = 0
-        elif mismatches >= upper:
-            ramp = 256
-        else:
-            ramp = round_nonnegative(256 * (mismatches - lower), span)
-        q8 = 256 - ramp
+        q8 = inverse_q8(mismatches, lower, upper)
     updated = (q8 << 16, *history[:3])
     if sum(weights):
         updated = (round_nonnegative(sum(w * v for w, v in zip(weights, updated)),
@@ -184,8 +177,11 @@ def run(image, enabled, mode, configured, invalid_count, weights, slope=80, span
     write(CONTROL+4, "I", CTX)
     write(CONTROL, '2B', 0x55, tail_settings["countdown"])
     write(CTX+0x12b, 'B', tail_settings["frame_indicator"])
-    write(FRAME+0x2e3, 'B', 1)
-    write(STATE+0x28, 'B', 2)
+    frame_guard = tail_settings.get("frame_guard", 1)
+    state_class = tail_settings.get("state_class", 2)
+    reset_count = tail_settings.get("reset_count", 8)
+    write(FRAME+0x2e3, 'B', frame_guard)
+    write(STATE+0x28, 'B', state_class)
     write(STATE+0x36, '5H', 444, 445, 446, 447, 0x5aa5)
     write(STATE+0x40, 'I', 1000)
     write(STATE+0x44, '4HIBB', 111, 222, 333, 444, 4321, 1, 0)
@@ -208,7 +204,7 @@ def run(image, enabled, mode, configured, invalid_count, weights, slope=80, span
     write(HIST, '4I', *tail_history)
     write(HIST+0x3b, 'B', tail_settings["previous_count"])
     write(HIST+0x3e, 'H', tail_settings["previous_average"])
-    write(CAL+0x34f, 'B', 8)
+    write(CAL+0x34f, 'B', reset_count)
     write(CAL+0x3ae, '4B2H4B', tail_settings["span"], tail_settings["difference_cutoff"],
           tail_settings["slope"], 0, *tail_settings["bounds"], tail_settings["delta"],
           0, tail_settings["minimum"], tail_settings["score_cutoff"])
@@ -225,7 +221,7 @@ def run(image, enabled, mode, configured, invalid_count, weights, slope=80, span
                  out=OUT, hist=HIST, bank=BANK, data=DATA, obj=OBJ)
     before = {name: vm.mem_read(address, 4096) for name, address in pages.items()}
     checkpoint, expected, first = predict(
-        before, 0, previous, True, 8, weighted_records, grid, caps,
+        before, 0, previous, True, reset_count, weighted_records, grid, caps,
         { 0: (0, slope, span) }, weights)
     first_pages = {name: bytes(page) for name, page in expected.items()}
     expected_frame, expected_ctx, expected_state, expected_control, expected_aux, expected_out, expected_hist = (
@@ -282,13 +278,18 @@ def run(image, enabled, mode, configured, invalid_count, weights, slope=80, span
         else:
             low = tail_settings["valid_cutoff"]
             x = residual["count"]
-            countdown = 0 if x < low else 8 if x >= 99 else round_nonnegative(8*(x-low), 99-low)
+            countdown = 0 if x < low else reset_count if x >= 99 else round_nonnegative(reset_count*(x-low), 99-low)
             expired = 0
+        override = frame_guard == 0 and state_class == 1
+        if override:
+            kind, countdown, expired = 3, reset_count, 0
         expected_control[:2] = bytes((kind, countdown))
         expected_ctx[0x1a8:0x1aa] = bytes((countdown, kind))
         pack_into('<H', expected_ctx, 0x1a0, tail["difference"])
         expected_out[0x471] = tail_settings["frame_indicator"]
         expected_out[0xa2] = 2 if expired and expected_out[0x471] else 0
+        if override:
+            expected_out[0xa2] = 3
         expected_out[0xa3] = int(expired and not expected_out[0x471])
         expected_out[0x470] = 1-expected_out[0xa3]
         if expected_out[0x470]:
@@ -337,6 +338,13 @@ def run(image, enabled, mode, configured, invalid_count, weights, slope=80, span
             assert vm.reg_read(a.UC_ARM_REG_R0) == tail["average"]
         if pc == 0x63af01ee:
             assert unpack_from("<I", vm.mem_read(vm.reg_read(a.UC_ARM_REG_SP)+0x1c, 4))[0] == tail["mismatch"]
+        if pc in (0x63aefe74, 0x63af023c):
+            ramp = residual if pc == 0x63aefe74 else tail
+            query = residual["magnitude"] if pc == 0x63aefe74 else tail["mismatch"]
+            actual = tuple(vm.reg_read(register) for register in (
+                a.UC_ARM_REG_R0, a.UC_ARM_REG_R1, a.UC_ARM_REG_R2, a.UC_ARM_REG_R3))
+            assert actual == (query, *ramp["knots"], 0)
+            assert unpack_from("<I", vm.mem_read(vm.reg_read(a.UC_ARM_REG_SP), 4)) == (256,)
         if pc == 0x63af024a:
             assert vm.reg_read(a.UC_ARM_REG_R0) == tail["q8"]
         if pc == 0x63aefd12:
@@ -376,6 +384,9 @@ def run(image, enabled, mode, configured, invalid_count, weights, slope=80, span
     if observe:
         assert trace.count(RESET) == trace.count(RESET_CALL) == int(previous != 0)
         assert trace.count(AFTER_RESET) == trace.count(0x63aefacc) == 1
+        assert trace.count(0x63af0434) == int(override)
+        assert trace.count(0x63af023c) == int(tail["knots"] is not None)
+        assert trace.count(0x63aefe74) == int(residual["knots"] is not None)
         assert trace.count(CHILD) == 1 and trace[-1] == 0x63af0598
         assert [vm.reg_read(reg) for reg in saved] == at_bl
     assert vm.reg_read(a.UC_ARM_REG_SP) == SP-16
