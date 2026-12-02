@@ -751,64 +751,82 @@
       "va": "0x63f3d955",
       "keyword": "aif_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
     },
     {
       "va": "0x63f3d968",
       "keyword": "aif_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
     },
     {
       "va": "0x63f3d976",
       "keyword": "aif_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
     },
     {
       "va": "0x63f3d983",
       "keyword": "aif_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
     },
     {
       "va": "0x63f3d997",
       "keyword": "aif_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
     },
     {
       "va": "0x63f3d9ab",
       "keyword": "aif_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
     },
     {
       "va": "0x63f3d9bb",
       "keyword": "aif_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
     },
     {
       "va": "0x63f3d9d3",
       "keyword": "aif_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
     },
     {
       "va": "0x63f3d9eb",
       "keyword": "aif_",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8127"
+      ]
     },
     {
       "va": "0x63f3d9fe",
