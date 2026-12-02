@@ -909,6 +909,7 @@ records = [
   "E0804",
   "E0815",
   "E0818",
+  "E0820",
   "E0802:qemu-imola",
   "E0802:qemu-imola",
   "E4020",
@@ -6275,6 +6276,13 @@ entities = ["qemu.board"]
 status = "verified-offline"
 text = "Stock PC Remote runs on sony-a6400 with the packaged ILCE-6400 2.00 inputs: with the body's own idt_cam.bin (IDT_CAM), NFC_RFDET_IDLE=1 and USB Connection set to PC Remote through the stock menu (Ctrl w/ Smartphone Off first), VBUS starts the original gadget and a host on the strict cxd90045-dwc3 socket completes a Sony PTP session: 054C:0CAA, GetDeviceInfo (ILCE-6400, ops 0x9201/02/05/07/09), OpenSession, SDIOConnect 1/2/3, 0x9202 (45 properties, 18 controls), 0x9209 (62 properties), SetControlDeviceA white balance 2 -> 6 read back and shown on the LCD, and a live-view JPEG from GetObject 0xFFFFC002 (10/10 rungs from cold boot, qemu_pc_remote_ptp). It needed a DWC3 model fix: Sony serves bulk OUT 0x02 from odd physical resource 3 (DEPCFG P1 bits 29:25 = 4, DALEPENA 0x9B indexed by USB endpoint), which the even-only strict resolver NAKed forever. Live view is the bars fixture (JPEG colours unqualified), ulogio.bin is a ZV-E10 stand-in, no lens/SD/HDMI, guest about 0.05x real time, only white balance tested; IDT -> ModelCamera readiness -> USB-key inhibit release is inferred, not observed."
 evidence = ["E0818"]
+
+[[claim]]
+id = "C941"
+entities = ["qemu.board"]
+status = "verified-offline"
+text = "On the E0818 PC Remote session (sony-a6400, packaged ILCE-6400 2.00 inputs, no lens, no SD card) the stock SetControlDeviceB 0x9207 codes take a 2-byte UINT16 value, 2 = press and 1 = release, and ControlDevice (libInfraRemote 0xde28) answers 0x2001 to every call, so the response proves nothing. Observed: S1 0xD2C1 shows ISO 6400 and 30 s; S1+S2 sets 0xD215 to 0x8001 and GetObjectInfo 0xFFFFC001 lists DSC00001.JPG (799,297 B) in camera RAM, but GetObject fails at the emulator's 256 KiB transfer cap; S2 alone or 0xD2C7 blanks the LCD and stops the session (emulator, cause not diagnosed); movie 0xD2C8 says No memory card; AEL 0xD2C3 shows the asterisk and 0xD217 1 -> 2 -> 1; magnifier 0xD2CB/0xD2CC x1.0, x5.9 and exit. The remote arrows 0xD2CD-0xD2D0 act only on value 1 (tbh handler 0xbbfc; libgphoto2 sends 2 then 1) and move only the magnifier frame. A cold-boot re-run with qemu_pc_remote_ptp --control repeated the AEL, magnifier and value-1-only arrow results and showed that 0xD2F1 is answered 0x2001 and does nothing on stock. Static only: ControlDevice copies the payload into a 2-byte stack slot (memcpy 0xde3e), so more than 6 bytes would overwrite saved registers; property 0xD232 sends remote index 0x19 (KEY_REMOTE_AF_AREA_POINT) from OsalSyncRcvMsgCb 0xa964."
+evidence = ["E0820"]
 
 [[claim]]
 id = "C932"

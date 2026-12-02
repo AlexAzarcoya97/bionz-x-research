@@ -2351,6 +2351,23 @@
       ],
       "inactive_claims": []
     },
+    "mod.remote-keypad": {
+      "area": "mods",
+      "name": "Remote Keypad (kpguard)",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "kpguard",
+        "remote_keypad",
+        "CtrlCode2InputKey",
+        "0xD2F1"
+      ],
+      "anchor": "mods.md#mod-remote-keypad",
+      "active_claims": [
+        "C942"
+      ],
+      "inactive_claims": []
+    },
     "mod.bitrate-boost": {
       "area": "mods",
       "name": "Bitrate Boost",
@@ -2707,6 +2724,7 @@
         "C938",
         "C939",
         "C940",
+        "C941",
         "C932",
         "C931",
         "C2761"
@@ -15911,6 +15929,22 @@
         "kind": "frontier",
         "id": "F01",
         "file": "0818-qemu-stock-pc-remote-ptp-session-on-packaged-inputs.md"
+      }
+    ],
+    "E0820": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C942",
+        "file": "0820-qemu-pc-remote-0x9207-controls-and-remote-keypad.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C941",
+        "file": "0820-qemu-pc-remote-0x9207-controls-and-remote-keypad.md",
+        "status": "verified-offline"
       }
     ],
     "E1777": [
@@ -34176,6 +34210,11 @@
       "qemu-a6400"
     ],
     "0818-qemu-stock-pc-remote-ptp-session-on-packaged-inputs.md": [
+      "qemu-a6400",
+      "usb-emulated"
+    ],
+    "0820-qemu-pc-remote-0x9207-controls-and-remote-keypad.md": [
+      "mods",
       "qemu-a6400",
       "usb-emulated"
     ],
