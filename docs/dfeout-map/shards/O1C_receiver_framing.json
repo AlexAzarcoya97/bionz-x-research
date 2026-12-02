@@ -1002,22 +1002,28 @@
       "referencing_functions": [
         "0x635e9f22"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63e852fc",
       "keyword": "oerr",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63e8539a",
       "keyword": "oerr",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef2361",
@@ -1041,8 +1047,10 @@
       "referencing_functions": [
         "0x6377ef40"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef359f",
@@ -1064,15 +1072,19 @@
       "va": "0x63ef35f9",
       "keyword": "rcvsgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef360e",
       "keyword": "rcvsgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef366b",
@@ -1169,22 +1181,28 @@
       "va": "0x63ef5071",
       "keyword": "slvs",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef50b2",
       "keyword": "slvs",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef50e8",
       "keyword": "slvs",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef5127",
