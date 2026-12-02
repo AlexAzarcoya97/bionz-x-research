@@ -1,34 +1,35 @@
 {
   "image_sha256": "60ffd2b0f31f4bc139a7c13a4f62c25cdeb6a531ad5ef35df48471e6e36e88b1",
   "image_bytes": 20860436,
-  "overall_pct": 36.593658010001135,
+  "overall_pct": 36.04583858246481,
   "metrics": {
     "abi": {
       "weight": 0.15,
       "denominator": 10,
-      "maturity_pct": 75.99999999999997,
+      "maturity_pct": 72.49999999999997,
       "states": {
         "SPEC_READY": 4,
-        "DECOMPILED": 6
+        "DECOMPILED": 5,
+        "LOCATED": 1
       }
     },
     "exports": {
       "weight": 0.2,
       "denominator": 1853,
-      "maturity_pct": 54.32541824069072,
+      "maturity_pct": 54.2282784673502,
       "states": {
-        "DECOMPILED": 794,
-        "SPEC_READY": 354,
-        "LOCATED": 705
+        "DECOMPILED": 791,
+        "SPEC_READY": 353,
+        "LOCATED": 709
       }
     },
     "tags": {
       "weight": 0.15,
       "denominator": 1548,
-      "maturity_pct": 24.977390180878555,
+      "maturity_pct": 24.954780361757106,
       "states": {
-        "LOCATED": 1501,
-        "DECOMPILED": 19,
+        "LOCATED": 1502,
+        "DECOMPILED": 18,
         "UNMAPPED": 28
       }
     },
@@ -100,7 +101,7 @@
       "imports": 0,
       "tags": 19,
       "functions": 188,
-      "maturity_pct": 35.707070707070706
+      "maturity_pct": 35.4419191919192
     },
     {
       "id": "O2B",
@@ -112,7 +113,7 @@
       "imports": 442,
       "tags": 9,
       "functions": 14,
-      "maturity_pct": 27.114583333333332
+      "maturity_pct": 27.260416666666668
     },
     {
       "id": "O2C",
@@ -172,7 +173,7 @@
       "imports": 1247,
       "tags": 1363,
       "functions": 58992,
-      "maturity_pct": 18.54841560611904
+      "maturity_pct": 18.54496079187556
     }
   ]
 }

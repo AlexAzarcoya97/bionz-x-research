@@ -2579,9 +2579,10 @@
       "tag": "PARAMID_XAVC_REPAIR",
       "occurrences": 3,
       "sample_vaddr": "0x00f9e56f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8546"
       ]
     },
     {
@@ -2597,9 +2598,10 @@
       "tag": "XAVC",
       "occurrences": 2,
       "sample_vaddr": "0x01004b45",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8546"
       ]
     }
   ],

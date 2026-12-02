@@ -86,6 +86,7 @@ records = [
   "E8551",
   "E8552",
   "E8553",
+  "E8546",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1148,3 +1149,10 @@ entities = ["l3.elf-abi-softfloat"]
 status = "verified-offline"
 text = "Across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01, im.elf is ET_EXEC EM_ARM with e_flags = 0x05000002 (EABI5, EF_ARM_ABI_FLOAT_HARD clear) and .gnu.version_r requiring only GLIBC_2.4 and GCC_3.5 (plus OPENSSL_3.0.0 on ZV-E10 2.03 and ILCE-6400A 1.01)."
 evidence = ["E0812:zve10"]
+
+[[claim]]
+id = "C8546"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Shard O2B (`docs/libobj-map/shards/O2B_movie_encoder_mpracsr.json`) moves the tags `XAVC` (2 occurrences) and `PARAMID_XAVC_REPAIR` (3) `LOCATED -> DECOMPILED` (E8546), because every code site that loads them sits in a function read in full from the updater 2.00 `libObj.so` (`60ffd2b0...`): `XAVC` at 0x0084df0c (`InfraSalvageStatus` contentType name, site 0x0084e0f6) and 0x0084e3a8 (site 0x0084e4f2); `PARAMID_XAVC_REPAIR` at 0x005d36c0 (site 0x005d3800), 0x005d4c9c (site 0x005d4dd8) and 0x005d50c0 (site 0x005d51a4), each only feeding a `testmode_debugPrint` label. Nothing is executed and no function row or `SPEC_READY` is raised; `InfMovieEncoder` (413), `MprAcsr` (244) and the `inf-movie-encoder-abi` item stay as they were, because their consumer sets are too large for this slice."
+evidence = ["E8546"]
