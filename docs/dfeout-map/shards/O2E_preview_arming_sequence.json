@@ -41,8 +41,10 @@
       "referencing_functions": [
         "0x63758988"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ee9f30",
@@ -64,8 +66,10 @@
       "va": "0x63ef2918",
       "keyword": "drivemode",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef2a7e",
@@ -73,29 +77,37 @@
       "referencing_functions": [
         "0x6377fc1c"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63ef7422",
       "keyword": "drive mode",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f051da",
       "keyword": "drivemode",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f0f210",
       "keyword": "drivemode",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f1bff1",
@@ -137,8 +149,10 @@
       "referencing_functions": [
         "0x63956de0"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f5fc38",
@@ -146,8 +160,10 @@
       "referencing_functions": [
         "0x63a7fe6e"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f5fd21",
