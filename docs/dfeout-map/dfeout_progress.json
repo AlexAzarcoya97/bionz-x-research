@@ -1,7 +1,7 @@
 {
   "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
   "image_bytes": 16674456,
-  "overall_pct": 45.420183556874356,
+  "overall_pct": 45.87626463795543,
   "metrics": {
     "contracts": {
       "weight": 0.2,
@@ -27,12 +27,12 @@
     "registers": {
       "weight": 0.3,
       "denominator": 592,
-      "maturity_pct": 70.05912162162163,
+      "maturity_pct": 71.57939189189189,
       "states": {
-        "SPEC_READY": 380,
+        "SPEC_READY": 389,
         "DECOMPILED": 20,
         "LOCATED": 91,
-        "UNMAPPED": 101
+        "UNMAPPED": 92
       }
     },
     "functions": {
@@ -105,7 +105,7 @@
       "registers": 168,
       "functions": 5,
       "strings": 23,
-      "maturity_pct": 75.98039215686275
+      "maturity_pct": 80.3921568627451
     },
     {
       "id": "O2B",
