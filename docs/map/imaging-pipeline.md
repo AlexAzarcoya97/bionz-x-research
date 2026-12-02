@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 487 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 488 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -774,6 +774,7 @@ Current knowledge:
 - **C8112** `OFFLINE` On ILCE-6400 2.00 av-cam.bin (90d515cf...), original-code Unicorn Cortex-A9 replays with zero stubbed calls (stub_hits == [], unstubbed logger 0x6393ff0c, tests.test_dfeout_o1b_drvsgc_window_replay) verify 0x637899bc over drive IDs 0..255 (13 headers), 0x63789740 directly on all 13 headers' +0x08/+0x0c and +0x18 scripts (all 144 0xfc0a1304..0xfc0a1ed0 registers written in table order), clean completion of Ifmt_LnkSgc slot [3] (0x63783ca4 with [ARG+0]/[ARG+8] populated and [struct+0xc] == 0, avoiding the E8101 0x63783dfc fault) and Img_imgSgc slot [3] (0x63784c9c on all 7 +0x18 headers), and DrvSGC window accessors 0x63cda926 (0xFC0A1500) and 0x63cda9a6 (0xFC0A1520 bits [13:0]), promoting drvsgc-window-per-mode, 0xfc0a1000, 0x63789740, and all 144 0xfc0a1xxx registers in O1B_sensor_timing.json to SPEC_READY. ([E8109](../evidence/8109-dfeout-o1b-drvsgc-window.md), [E8101](../evidence/8101-dfeout-drive-mode-header-lookup-and-script-players.md), [E8100](../evidence/8100-dfeout-o2b-outsgc-mwrap-object-base-census.md), [E8102](../evidence/8102-dfeout-o2b-trssgc-object-base-census.md))
 - **C8113** `OFFLINE` On ILCE-6400 2.00 av-cam.bin (90d515cf...), zero-stub 4-binary linked Unicorn Cortex-A9 replays (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == [], tests.test_dfeout_o2b_mwrap_linked_replay) execute all 6 Ofmt_Mwrap functions (0x63785d98 ctor, 0x63785c64 slot [0], 0x63cd9988 slot [6], 0x63785bd8 slot [7], 0x63785ddc stop, 0x63785d28 slot [10]), native 0x637856c8 pre-check (both precheck=1 and precheck=0 with [0x641e3c04+0x0c..0x13] and [0x641e3cac+0x0c..0x13] initialized), native liro.ko lock/unlock, native 0x6393ff0c logger, and slot [3] 0x63cd9906 across all 13 0x637899bc headers (+0x38), promoting mwrap-enable-sequence, mwrap-counter-semantics, all 6 Ofmt_Mwrap functions, all 38 0xfc0a7000..0xfc0a70ec / 0xfc0a7400..0xfc0a745c registers, and 3 log format strings (0x63ef4061, 0x63ef40bf, 0x63ef40f3) in O2B_formatter_output_mwrap.json to SPEC_READY. ([E8110](../evidence/8110-dfeout-o2b-mwrap-spec-ready.md), [E8100](../evidence/8100-dfeout-o2b-outsgc-mwrap-object-base-census.md), [E8101](../evidence/8101-dfeout-drive-mode-header-lookup-and-script-players.md), [E4003](../evidence/4003-avcam-s2b-dfe-mmio-and-pure-constructors.md), [E4006](../evidence/4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md))
 - **C8114** `OFFLINE` On ILCE-6400 2.00, a failed resource lookup in 0x6377ff28 and bit 0 of the OutSgc instance register at +0x10 select two distinct diagnostics. OutSgc and Mwrap type descriptors at 0x6452c344 and 0x6452c4ac identify two further O2B string records. ([E8114](../evidence/8114-dfeout-o2b-diagnostic-and-type-references.md))
+- **C8115** `OFFLINE` On ILCE-6400 2.00, diagnostic entries 0x63951740 and 0x63951bf4 sample 120 and 162 words and pass every sample to an identified argument of the native logger. At PC 0x639520ba the observed address is 0xfc0a3988. ([E8115](../evidence/8115-dfeout-formatter-report-operands.md))
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
@@ -844,7 +845,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (487 files)
+## Record index (488 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1327,6 +1328,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E8110](../evidence/8110-dfeout-o2e-resources-and-default-start-order.md) | 2026-12-01 | DFE resources, the default drive-mode → resource lookup, and the stock start order per drive mode (ILCE-6400 2.00) |  |  |
 | [E8111](../evidence/8111-dfeout-o2e-resource-acquire.md) | 2026-12-01 | DFE resource acquire `0x6377f56c`: routing, per-unit acquire, the Mwrap start and the `bof` store (ILCE-6400 2.00) |  |  |
 | [E8114](../evidence/8114-dfeout-o2b-diagnostic-and-type-references.md) | 2026-12-02 | OutSgc start and TrsSgc resource diagnostics, and two type descriptors |  |  |
+| [E8115](../evidence/8115-dfeout-formatter-report-operands.md) | 2026-12-02 | Formatter diagnostic registers and their variadic arguments |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
 | [E9246](../evidence/9246-cp5-8257-live-cc-tuning-and-color-mode-structure.md) | 2026-11-29 | CP-5: the 8.2.5.7 photo CC tuning is a live `0xFFFF` and the color-mode structure is VA `0x6442D768`; the CC output table stays unidentified in the stills-only packaged boot |  |  |
 | [E9249](../evidence/9249-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md) | 2026-11-29 | CP-7: the 8.2.5.7 stills boot never enters the CC dispatcher, so `cc_out_pa` stays unidentified |  |  |

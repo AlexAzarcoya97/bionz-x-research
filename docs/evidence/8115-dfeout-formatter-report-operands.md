@@ -1,0 +1,69 @@
+# E8115 — Formatter diagnostic registers and their variadic arguments
+
+2026-12-02. ILCE-6400 2.00, ORIL base `0x635c6000`, 16,674,456-byte
+`av-cam.bin`, SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`.
+
+## What the two diagnostics measure
+
+The compact routine starts at `0x63951740` and issues 34 reports from 120
+distinct 32-bit device reads. The extended routine starts at `0x63951bf4`
+and issues 48 reports from 162 distinct reads. Both start one Thumb instruction
+before the indexed function keys. Starting at the indexed push would skip the
+PC-relative load that supplies the first address. For example, the extended
+routine supplies the two banks' optical-window measurements in separate
+reports at format VAs `0x63f213c7` and `0x63f21401`. The table identifies
+the original load, report call, format address and one-based argument for
+each tracked register. Argument 1 is r1, 2 is r2, 3 is r3 and 4 is [sp].
+The two routines have overlapping footprints. The union includes genuine
+reads outside the tracked register list, which receive no dashboard credit.
+
+One static site is misattributed. The extended dump reads `0xfc0a3984` at
+`0x639520b6` and increments the base by four at `0x639520b8`. Consequently
+the load at `0x639520ba` reads `0xfc0a3988`. This yields arguments 2 and 3 of
+the same report, independently distinguished by both marker runs. The Phase 0
+access-site ledger assigns the latter PC to `0xfc0a3984` a second time.
+The published denominator and the original index metadata are preserved.
+
+## Inputs and verification
+
+From the repository root, unpack the official updater with
+`python -m tools.research.unpack_firmware /path/to/Update_ILCE6400V200.exe`.
+Run `python -m unittest -v tests.test_dfeout_report_operands`. A successful
+real-image run executes the test without skips. The existing S2B loader
+hash-checks the ORIL image, osal_uipc.ko, liro.ko, backup.ko and the stock
+CX62600_UC2 preset before building the linked Cortex-A9 instance.
+The observed toolchain was Unicorn 2.1.4 and Capstone distribution 5.0.9.
+
+Each experiment begins with a fresh VM and one cold call to initialize the
+firmware logger. That control reaches the modeled kernel external at
+`0x001f0020` once. The cold call and VM setup are outside the measured interval.
+The warm call runs with the original logger at `0x6393ff0c`. Both the external
+and service stub ranges are monitored. The warmed calls returned to
+`0x001ff000` with zero hits and zero device writes. An instruction-count
+limit of five million bounds each invocation. Reaching the limit without
+the return sentinel fails the check. Hooks are observation-only. The test
+flushes the translation cache after installing them. A preliminary run
+without the flush missed memory observations on already translated blocks.
+
+The register pages contain unique fixture values. For address A the word is
+`0x81230000 XOR (A & 0xfffff)` in one fresh run and
+`0x56540000 XOR (A & 0xfffff)` in the other. The check compares all native
+loads with exactly the arguments consumed by each numeric format, including
+stack operands. The ordered receipts agree across both seeds. The test pins
+the full receipt digest for each function and returns the rows for inspection.
+The SPEC_READY scope is the firmware's diagnostic sampling behavior. Sensor
+timing, electrical state and hardware effects of writes are separate questions.
+
+### Registers `0xfc0a3900..0xfc0a3924`
+
+| Register | Page offset | Compact dump (load / call / format / argument) | Extended dump (load / call / format / argument) |
+| --- | --- | --- | --- |
+| `0xfc0a3900` | `+0x900` | `0x6395174e` / `0x63951758` / `0x63f20f08` / 1 | `0x63951c02` / `0x63951c0c` / `0x63f213c7` / 1 |
+| `0xfc0a3904` | `+0x904` | `0x63951752` / `0x63951758` / `0x63f20f08` / 2 | `0x63951c06` / `0x63951c0c` / `0x63f213c7` / 2 |
+| `0xfc0a3908` | `+0x908` | `0x63951756` / `0x63951758` / `0x63f20f08` / 3 | `0x63951c0a` / `0x63951c0c` / `0x63f213c7` / 3 |
+| `0xfc0a3910` | `+0x910` | `0x639517d0` / `0x639517da` / `0x63f20fe8` / 1 | `0x63951d06` / `0x63951d10` / `0x63f2160b` / 1 |
+| `0xfc0a3914` | `+0x914` | `0x639517d4` / `0x639517da` / `0x63f20fe8` / 2 | `0x63951d0a` / `0x63951d10` / `0x63f2160b` / 2 |
+| `0xfc0a3918` | `+0x918` | `0x639517d8` / `0x639517da` / `0x63f20fe8` / 3 | `0x63951d0e` / `0x63951d10` / `0x63f2160b` / 3 |
+| `0xfc0a391c` | `+0x91c` | `0x639517c8` / `0x639517da` / `0x63f20fe8` / 4 | `0x63951cfe` / `0x63951d10` / `0x63f2160b` / 4 |
+| `0xfc0a3920` | `+0x920` | `0x639517ea` / `0x639517f4` / `0x63f21010` / 1 | `0x63951d20` / `0x63951d2a` / `0x63f21645` / 1 |
+| `0xfc0a3924` | `+0x924` | `0x639517ee` / `0x639517f4` / `0x63f21010` / 2 | `0x63951d24` / `0x63951d2a` / `0x63f21645` / 2 |
