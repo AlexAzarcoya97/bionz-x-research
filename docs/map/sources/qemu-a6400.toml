@@ -978,6 +978,9 @@ records = [
   "E2452",
   "E2453",
   "E2454",
+  "E2455",
+  "E2456",
+  "E2457",
 ]
 
 [[entity]]
@@ -7165,3 +7168,24 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Two original MakerNote caller suffixes reach their respective parent entries and assemble all 552 bytes under the packaged reset state. The results match for 32 observed runs and 32 hook-free controls per extraction at the feature query boundary."
 evidence = ["E2454"]
+
+[[claim]]
+id = "C675"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "From the original grid-generator call, a stock optical coefficient routine interpolates two signed nine-by-nine planes from adjacent slabs and conditionally applies Q14 attenuation. Both extractions reproduce 288 returns across all 125 local instructions, including signed halfword limits."
+evidence = ["E2455"]
+
+[[claim]]
+id = "C676"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The optical sampler reads the same planes populated and postprocessed by the stock grid generator in 96 paired fixtures. A separate stock caller produces 1,056 quadratic sampler returns from its two call sites."
+evidence = ["E2456"]
+
+[[claim]]
+id = "C677"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two distinct YC capture-frame callers use separate placements of the same three-by-three unsigned median routine. Each placement reproduces all 512 binary neighborhoods with each of two intensity pairs, plus mixed grids and hook-free controls."
+evidence = ["E2457"]

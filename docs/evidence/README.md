@@ -970,6 +970,9 @@ snapshot or its recorded test count.
 | [E2452](2452-avcam-photographic-color-coordinate-sine.md) | 2026-12-02 | Q30 sine in a photographic color-coordinate path |
 | [E2453](2453-avcam-yc-noise-reduction-coefficient-interpolation.md) | 2026-12-02 | YC noise-reduction coefficient interpolation and publication |
 | [E2454](2454-avcam-contiguous-makernote-record-assembly.md) | 2026-12-02 | Continuous assembly of two MakerNote records under packaged reset state |
+| [E2455](2455-avcam-two-plane-optical-distortion-grid-interpolation.md) | 2026-12-02 | Two-plane optical distortion grid interpolation |
+| [E2456](2456-avcam-optical-grid-bilinear-and-quadratic-sampling.md) | 2026-12-02 | Optical-grid sampling from original coefficient producers |
+| [E2457](2457-avcam-yc-capture-frame-median-kernels.md) | 2026-12-02 | Two YC capture-frame median kernels |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

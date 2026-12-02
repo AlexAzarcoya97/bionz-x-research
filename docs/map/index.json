@@ -1089,7 +1089,8 @@
         "C2378",
         "C2380",
         "C2446",
-        "C2453"
+        "C2453",
+        "C2457"
       ],
       "inactive_claims": []
     },
@@ -1198,7 +1199,9 @@
         "C2442",
         "C2443",
         "C2445",
-        "C2448"
+        "C2448",
+        "C2455",
+        "C2456"
       ],
       "inactive_claims": []
     },
@@ -3697,7 +3700,10 @@
         "C671",
         "C672",
         "C673",
-        "C674"
+        "C674",
+        "C675",
+        "C676",
+        "C677"
       ],
       "inactive_claims": [
         "R06",
@@ -25463,6 +25469,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2455": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2455",
+        "file": "2455-avcam-two-plane-optical-distortion-grid-interpolation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C675",
+        "file": "2455-avcam-two-plane-optical-distortion-grid-interpolation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2456": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2456",
+        "file": "2456-avcam-optical-grid-bilinear-and-quadratic-sampling.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C676",
+        "file": "2456-avcam-optical-grid-bilinear-and-quadratic-sampling.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2457": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2457",
+        "file": "2457-avcam-yc-capture-frame-median-kernels.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C677",
+        "file": "2457-avcam-yc-capture-frame-median-kernels.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37622,6 +37676,18 @@
       "qemu-a6400"
     ],
     "2454-avcam-contiguous-makernote-record-assembly.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2455-avcam-two-plane-optical-distortion-grid-interpolation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2456-avcam-optical-grid-bilinear-and-quadratic-sampling.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2457-avcam-yc-capture-frame-median-kernels.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
