@@ -1600,7 +1600,15 @@
         "C8131",
         "C8140",
         "C8135",
-        "C8141"
+        "C8141",
+        "C8142",
+        "C8143",
+        "C8144",
+        "C8145",
+        "C8146",
+        "C8147",
+        "C8148",
+        "C8149"
       ],
       "inactive_claims": []
     },
@@ -28867,6 +28875,78 @@
         "status": "verified-offline"
       }
     ],
+    "E8142": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8142",
+        "file": "8142-dfeout-formatter-warm-boot-timer-irq.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8143": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8143",
+        "file": "8143-dfeout-mode-timing-and-preview-callers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8144": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8144",
+        "file": "8144-dfeout-standalone-kernel-address-map.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8145": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8145",
+        "file": "8145-dfeout-warm-boot-string-addresses.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8146": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8146",
+        "file": "8146-dfeout-resource-mask-lifetime.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8147": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8147",
+        "file": "8147-dfeout-stock-preview-iif.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8148": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8148",
+        "file": "8148-dfeout-stock-p2s-and-receiver.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8149": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8149",
+        "file": "8149-dfeout-stock-mode-trace-recipe.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37345,6 +37425,30 @@
       "imaging-pipeline"
     ],
     "8141-dfeout-string-consumer-boundary.md": [
+      "imaging-pipeline"
+    ],
+    "8142-dfeout-formatter-warm-boot-timer-irq.md": [
+      "imaging-pipeline"
+    ],
+    "8143-dfeout-mode-timing-and-preview-callers.md": [
+      "imaging-pipeline"
+    ],
+    "8144-dfeout-standalone-kernel-address-map.md": [
+      "imaging-pipeline"
+    ],
+    "8145-dfeout-warm-boot-string-addresses.md": [
+      "imaging-pipeline"
+    ],
+    "8146-dfeout-resource-mask-lifetime.md": [
+      "imaging-pipeline"
+    ],
+    "8147-dfeout-stock-preview-iif.md": [
+      "imaging-pipeline"
+    ],
+    "8148-dfeout-stock-p2s-and-receiver.md": [
+      "imaging-pipeline"
+    ],
+    "8149-dfeout-stock-mode-trace-recipe.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

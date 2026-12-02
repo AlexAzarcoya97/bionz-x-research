@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 511 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 519 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -798,6 +798,14 @@ Current knowledge:
 - **C8140** `OFFLINE` The original link formatter reports bit zero of 0xfc0a13dc or 0xfc0a23dc and its acquire path clears that word. The retained ILCE-6400 capture lacks a latch transition. The final TrsSgc string has no demonstrated original consumer. ([E8140](../evidence/8140-dfeout-formatter-link-flag-and-residual-format.md))
 - **C8135** `OFFLINE` The original IMX284 controller stages its 125 code/value pairs for 19 modes and serializes 124 commands into two wire buffers. Completion of the second transfer and physical sensor acceptance are outstanding. ([E8135](../evidence/8135-dfeout-sensor-mode-wire-payloads.md))
 - **C8141** `OFFLINE` Sixteen DFE string addresses have no demonstrated consumer under the tested direct, table, offset and PIC reference searches. Positive controls reproduce prior matches. These entries carry zero dashboard credit. ([E8141](../evidence/8141-dfeout-string-consumer-boundary.md))
+- **C8142** `OFFLINE` The original a6400 formatter completes its busy-to-ready and thousand-poll timeout branches with the packaged kernel scheduler state, CPU-0 timer interrupt 158, and no substituted service calls. The device-ready change is an explicit input. ([E8142](../evidence/8142-dfeout-formatter-warm-boot-timer-irq.md))
+- **C8143** `OFFLINE` The first stock still, 59.94p and 119.88p formatter acquisitions, setup and starts match original-code replays. All three choose resource 0x39. Still setup has 791 stores and each movie setup has 345. ([E8143](../evidence/8143-dfeout-mode-timing-and-preview-callers.md))
+- **C8144** `OFFLINE` The stock a6400 kernel installs an identity mapping that covers 0xfc0e1100. A bounded scan of the kernel and 107 distinct modules identifies no writer for that page. ([E8144](../evidence/8144-dfeout-standalone-kernel-address-map.md))
+- **C8145** `OFFLINE` All 535 retained a6400 warm-boot memory ranges together contain zero little-endian address matches for the 17 outstanding DFE literals. Four controls match, and the ORIL load interval falls in a physical hole. ([E8145](../evidence/8145-dfeout-warm-boot-string-addresses.md))
+- **C8146** `OFFLINE` The original-code replay matches all 35 acquisition stores in preview on resource 0x37 and all 46 during recording on resource 0x39. Both stock paths set formatter input and enable before routing. Swrap forwards to its OutSgc child when selected. ([E8146](../evidence/8146-dfeout-resource-mask-lifetime.md))
+- **C8147** `OFFLINE` Stock P-mode preview programs IIF0 for 619 by 1940 timing counts and 60p REC programs 840 by 1430. Both use the low input-select bit, with bit 16 alternating. Two original replays match every observed IIF store in the controller and geometry windows. ([E8147](../evidence/8147-dfeout-stock-preview-iif.md))
+- **C8148** `OFFLINE` Stock preview and 60p recording select SLVS rows 9 and 11. All 33 stores match the original receiver replay per call. Three P2S payloads recur after formatter start. Peripheral completion comes from the QEMU model. ([E8148](../evidence/8148-dfeout-stock-p2s-and-receiver.md))
+- **C8149** `OFFLINE` The packaged a6400 boot and observation-only stock mode tracing procedure identifies the original inputs, watchpoints and user-interface actions for comparing still, 60p and 120p. ([E8149](../evidence/8149-dfeout-stock-mode-trace-recipe.md))
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
@@ -868,7 +876,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (511 files)
+## Record index (519 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1362,7 +1370,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E8123](../evidence/8123-dfeout-formatter-timing-and-sampling.md) |  | Formatter mode programs, bank bias and sampled pages |  | word, including the corrected 0xfc0a3988 read. Pages receive credit for their |
 | [E8124](../evidence/8124-dfeout-iif-reports-and-control.md) |  | IIF report arguments, trigger words and CamPig descriptor selection |  |  |
 | [E8125](../evidence/8125-dfeout-receiver-and-zpd-script-words.md) |  | E8125. Receiver and ZpdPre writes across all stock drive headers |  |  |
-| [E8126](../evidence/8126-dfeout-output-unit-linked-accessors.md) |  | Linked OutSgc and TrsSgc register accessors |  |  |
+| [E8126](../evidence/8126-dfeout-output-unit-linked-accessors.md) |  | Linked OutSgc and TrsSgc register accessors |  | 0x641e3fa4/0x641e3cdc`. The corrected replay keeps both wrapper and |
 | [E8127](../evidence/8127-dfeout-help-row-format.md) |  | E8127. AIF registry descriptions reach the native help formatter |  |  |
 | [E8128](../evidence/8128-dfeout-iif-controller-and-mif-selection.md) |  | E8128. IIF controller configuration and MIF selection on ILCE-6400 |  |  |
 | [E8129](../evidence/8129-dfeout-preview-setup-and-standalone-comparison.md) |  | E8129. DFE setup and start by drive ID, with a ranked standalone comparison |  |  |
@@ -1375,6 +1383,14 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E8139](../evidence/8139-dfeout-register-names-trace-and-file-operands.md) |  | E8139. Original lookup tables, kernel trace records and a stock request filename |  |  |
 | [E8140](../evidence/8140-dfeout-formatter-link-flag-and-residual-format.md) |  | Link-formatter flag provenance and residual TrsSgc diagnostic |  |  |
 | [E8141](../evidence/8141-dfeout-string-consumer-boundary.md) |  | E8141. Sixteen indexed literals without an identified stock consumer |  |  |
+| [E8142](../evidence/8142-dfeout-formatter-warm-boot-timer-irq.md) |  | Formatter wait returns through the warm-boot scheduler and IRQ 158 |  |  |
+| [E8143](../evidence/8143-dfeout-mode-timing-and-preview-callers.md) |  | E8143. Firmware mode records that reproduce the two stock REC timing words |  |  |
+| [E8144](../evidence/8144-dfeout-standalone-kernel-address-map.md) |  | The stock kernel mapping for 0xfc0e1100 |  |  |
+| [E8145](../evidence/8145-dfeout-warm-boot-string-addresses.md) |  | E8145. Outstanding DFE literal addresses in the packaged warm-boot image |  |  |
+| [E8146](../evidence/8146-dfeout-resource-mask-lifetime.md) |  | E8146. OutSgc resource masks during acquisition, parameter setting and disposal |  | is `0xfc0a7c00/0xfc0a7d00`. The corrected linked replay uses both levels |
+| [E8147](../evidence/8147-dfeout-stock-preview-iif.md) |  | E8147. IIF input selection and raster timing during stock preview |  |  |
+| [E8148](../evidence/8148-dfeout-stock-p2s-and-receiver.md) |  | E8148. Sensor serial transfers and receiver programming in stock preview and REC |  |  |
+| [E8149](../evidence/8149-dfeout-stock-mode-trace-recipe.md) |  | E8149. Repeating the stock ILCE-6400 mode trace from the packaged updater |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
 | [E9246](../evidence/9246-cp5-8257-live-cc-tuning-and-color-mode-structure.md) | 2026-11-29 | CP-5: the 8.2.5.7 photo CC tuning is a live `0xFFFF` and the color-mode structure is VA `0x6442D768`; the CC output table stays unidentified in the stills-only packaged boot |  |  |
 | [E9249](../evidence/9249-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md) | 2026-11-29 | CP-7: the 8.2.5.7 stills boot never enters the CC dispatcher, so `cc_out_pa` stays unidentified |  |  |

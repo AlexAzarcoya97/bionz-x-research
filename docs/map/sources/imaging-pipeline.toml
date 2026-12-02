@@ -492,6 +492,14 @@ records = [
   "E8140",
   "E8135",
   "E8141",
+  "E8142",
+  "E8143",
+  "E8144",
+  "E8145",
+  "E8146",
+  "E8147",
+  "E8148",
+  "E8149",
   "E8111",
 ]
 
@@ -4033,3 +4041,59 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "Sixteen DFE string addresses have no demonstrated consumer under the tested direct, table, offset and PIC reference searches. Positive controls reproduce prior matches. These entries carry zero dashboard credit."
 evidence = ["E8141"]
+
+[[claim]]
+id = "C8142"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original a6400 formatter completes its busy-to-ready and thousand-poll timeout branches with the packaged kernel scheduler state, CPU-0 timer interrupt 158, and no substituted service calls. The device-ready change is an explicit input."
+evidence = ["E8142"]
+
+[[claim]]
+id = "C8143"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The first stock still, 59.94p and 119.88p formatter acquisitions, setup and starts match original-code replays. All three choose resource 0x39. Still setup has 791 stores and each movie setup has 345."
+evidence = ["E8143"]
+
+[[claim]]
+id = "C8144"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The stock a6400 kernel installs an identity mapping that covers 0xfc0e1100. A bounded scan of the kernel and 107 distinct modules identifies no writer for that page."
+evidence = ["E8144"]
+
+[[claim]]
+id = "C8145"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "All 535 retained a6400 warm-boot memory ranges together contain zero little-endian address matches for the 17 outstanding DFE literals. Four controls match, and the ORIL load interval falls in a physical hole."
+evidence = ["E8145"]
+
+[[claim]]
+id = "C8146"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original-code replay matches all 35 acquisition stores in preview on resource 0x37 and all 46 during recording on resource 0x39. Both stock paths set formatter input and enable before routing. Swrap forwards to its OutSgc child when selected."
+evidence = ["E8146"]
+
+[[claim]]
+id = "C8147"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Stock P-mode preview programs IIF0 for 619 by 1940 timing counts and 60p REC programs 840 by 1430. Both use the low input-select bit, with bit 16 alternating. Two original replays match every observed IIF store in the controller and geometry windows."
+evidence = ["E8147"]
+
+[[claim]]
+id = "C8148"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Stock preview and 60p recording select SLVS rows 9 and 11. All 33 stores match the original receiver replay per call. Three P2S payloads recur after formatter start. Peripheral completion comes from the QEMU model."
+evidence = ["E8148"]
+
+[[claim]]
+id = "C8149"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The packaged a6400 boot and observation-only stock mode tracing procedure identifies the original inputs, watchpoints and user-interface actions for comparing still, 60p and 120p."
+evidence = ["E8149"]
