@@ -77,6 +77,7 @@ records = [
   "E8544",
   "E8545",
   "E8567",
+  "E8555",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1052,6 +1053,11 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "GEN_GridList returns container plus child coordinates for a visible match. A suppressed first match ends the lookup and preserves the orientation-dependent fallback. Three O1C exports advance to SPEC_READY after 3,802 original returns. The stock getListItem, getItemPos and calcItemIndex paths use the list at +0x350, suppression byte at +0x369 and item count at +0x320. Rendered placement and client-specific widget overrides remain open."
 evidence = ["E8567"]
+id = "C8555"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "GEN_IconBalloon and GEN_Balloon calcAnimePos (0x003c7d28, 0x003d6cac) use per-axis binary32 interpolation with byte progress/total and fall back to the endpoint for a truncated delta outside [-8388607,8388607] on the tested finite paths. GEN_Icon setPosOffset (0x003e16e2) writes both coordinates and the dirty byte on change. GEN_GridList setFitInterpRate (0x003e87dc) multiplies the input by binary32 0.2, and setStopAnimOffset (0x003e8872) stores only ordered nonnegative inputs. Thirty-two zero-stub original-code replays reached return."
+evidence = ["E8555"]
 
 [[frontier]]
 id = "F01"
