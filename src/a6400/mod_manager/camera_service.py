@@ -27,7 +27,7 @@ from tools.research.reload_mod import hook_bytes, parse_result, parse_smod_v2
 from tools.setup_usb_debugger import build_onboarding_bundle, detect_msc_camera
 
 from . import driver_broker, sd_sync, usb_driver
-from .ledger import KIND_DEBUGGER, KIND_TWEAK, CameraLedger, b64, unb64
+from .ledger import KIND_DEBUGGER, KIND_SD_BOOT, KIND_TWEAK, CameraLedger, b64, unb64
 from .smod import parse_smod, validate_mod_filename
 from .tools_bundle import (
     configure_libusb_backend,
@@ -74,6 +74,7 @@ GUARD_REMOTE = "/tmp_bt/mlv2_guard"
 REQ_REMOTE = "/tmp_bt/mlv2.req"
 PRELOAD_REMOTE = "/etc/ld.so.preload"
 SENSER_ABSENT_MARKER = "Senser file control error 130"
+SD_BOOT_HOOK = "/setting/mlv2_sd_boot_hook.so"
 
 
 def _build_per_property_tweak_manager(backend: Any) -> tuple[dict[str, tuple[str, Any]], Any]:
@@ -160,6 +161,34 @@ def _senser_file_absent(cam: Any, path: str) -> bool:
             return True
         raise
     return False
+
+
+def _remove_sd_boot(cam: Any, entries: list[dict[str, Any]]) -> dict[str, object]:
+    """Drop only the SD-Boot line from the preload, then delete its files, verified by read-back."""
+    preload, exists = read_preload_safe(cam)
+    hook = SD_BOOT_HOOK.encode()
+    if exists and hook in preload.split():
+        kept = [line for line in preload.splitlines() if line.strip() != hook]
+        desired = b"".join(line + b"\n" for line in kept)
+        if not desired.strip() and not entries[0]["before"]["preload_existed"]:
+            cam.deleteFile(PRELOAD_REMOTE)
+            if not _senser_file_absent(cam, PRELOAD_REMOTE):
+                raise RuntimeError("/etc/ld.so.preload still exists after delete")
+        else:
+            cam.writeFile(PRELOAD_REMOTE, desired)
+            if cam.readFile(PRELOAD_REMOTE) != desired:
+                raise RuntimeError("/etc/ld.so.preload read-back mismatch after removing the SD-Boot hook")
+        preload, exists = read_preload_safe(cam)
+    if exists and hook in preload:
+        raise RuntimeError("/etc/ld.so.preload still names the SD-Boot hook; its files were left in place")
+    removed = []
+    for path in sorted({p for e in entries for p in e.get("remote_files") or []}):
+        if not _senser_file_absent(cam, path):
+            cam.deleteFile(path)
+        if not _senser_file_absent(cam, path):
+            raise RuntimeError(f"{path} still exists after delete")
+        removed.append(path)
+    return {"removed": removed}
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -961,6 +990,22 @@ class CameraService:
                 }
             )
 
+        # Every runtime mod switched OFF: the card package must go, or it keeps loading the old mods.
+        sd_boot_remove_tar: str | None = None
+        if is_sd_boot and runtime_sel and not any(runtime_sel.values()):
+            cards = [d for d in sd_sync.list_sd_drives() if d.get("looks_like_sony_sd") and d.get("has_mlv2_tar")]
+            if len(cards) == 1:
+                sd_boot_remove_tar = str(Path(str(cards[0]["root"])) / "MLV2.TAR")
+                confirmation_items.append(
+                    {
+                        "kind": "sd_boot_remove",
+                        "title": f"Turn off SD-Boot mods (delete {sd_boot_remove_tar})",
+                        "message": "Deletes MLV2.TAR from the SD card so no mods load after the next power-cycle.",
+                    }
+                )
+            elif cards:
+                blocking_errors.append("Several SD cards hold MLV2.TAR; leave only the camera's card connected.")
+
         sd_boot_drive_root: str | None = None
         if needs_sd_boot_install:
             if not mlv2_status.get("available"):
@@ -984,10 +1029,11 @@ class CameraService:
                     )
             drives = sd_sync.list_sd_drives()
             sony_drives = [d for d in drives if d.get("looks_like_sony_sd")]
-            chosen = sony_drives[0] if sony_drives else (drives[0] if len(drives) == 1 else None)
+            chosen = sony_drives[0] if len(sony_drives) == 1 else None
             if chosen is None:
                 blocking_errors.append(
-                    "No Sony SD card drive found. Connect the camera in Mass Storage mode with an SD card inserted."
+                    "Exactly one Sony SD card drive is required (a card with DCIM, PRIVATE or AVF_INFO). "
+                    "Connect the camera in Mass Storage mode and remove other camera cards."
                 )
             else:
                 sd_boot_drive_root = str(chosen["root"])
@@ -1021,6 +1067,7 @@ class CameraService:
             tweak_changes
             or needs_debugger_bootstrap
             or needs_sd_boot_install
+            or sd_boot_remove_tar
             or mods_to_add
             or mods_to_update
             or mods_to_remove
@@ -1036,6 +1083,7 @@ class CameraService:
             "needs_debugger_bootstrap": needs_debugger_bootstrap,
             "needs_sd_boot_install": needs_sd_boot_install,
             "sd_boot_drive_root": sd_boot_drive_root,
+            "sd_boot_remove_tar": sd_boot_remove_tar,
             "sd_boot_mods": [
                 {
                     "id": mod["id"],
@@ -1462,12 +1510,21 @@ class CameraService:
                 raise RuntimeError(f"SD-Boot payload {remote} exceeds 32 KiB Senser transfer bound ({len(blob)} B)")
 
         senser_files: dict[str, dict[str, object]] = {}
+        group = str(plan.get("ledger_group") or datetime.now().isoformat(timespec="seconds"))
 
         def _on_senser(cam: Any) -> None:
             emit("sd_boot_senser", "running", "Installing SD-Boot hook & script into /setting via Senser...")
             previous_preload, preload_existed = read_preload_safe(cam)
             ledger = CameraLedger(self.data_dir, identity)
             ledger.ensure_snapshot(preload=previous_preload, preload_existed=preload_existed)
+            # Recorded before the first write so that a partial install can be restored too.
+            ledger.append(
+                KIND_SD_BOOT,
+                group,
+                {"preload_b64": b64(previous_preload), "preload_existed": preload_existed},
+                None,
+                remote_files=[remote for remote, _ in uploads],
+            )
             for remote, blob in uploads:
                 cam.writeFile(remote, blob)
                 if cam.readFile(remote) != blob:
@@ -1478,7 +1535,7 @@ class CameraService:
                     "readback_verified": True,
                 }
             desired = previous_preload
-            hook_line = b"/setting/mlv2_sd_boot_hook.so"
+            hook_line = SD_BOOT_HOOK.encode()
             if hook_line not in previous_preload.split():
                 prefix = previous_preload.rstrip()
                 desired = (prefix + b"\n" + hook_line + b"\n") if prefix else (hook_line + b"\n")
@@ -1596,9 +1653,16 @@ class CameraService:
                 receipt["receipt_path"] = str(out_path)
                 return receipt
 
+        if plan.get("sd_boot_remove_tar"):
+            tar = Path(str(plan["sd_boot_remove_tar"]))
+            tar.unlink(missing_ok=True)
+            emit("sd_boot_tar", "done", f"Deleted {tar}. Power-cycle the camera to run without mods.")
+
         if needs_sd_boot:
             assert msc_identity is not None
-            receipt["sd_boot"] = self._execute_sd_boot_install(plan, mlv2_status, emit, msc_identity)
+            receipt["sd_boot"] = self._execute_sd_boot_install(
+                {**plan, "ledger_group": receipt["timestamp"]}, mlv2_status, emit, msc_identity
+            )
 
         if plan.get("needs_runtime_sync"):
             if tweak_changes and not needs_bootstrap and not self._can_reach_debugger():
@@ -1677,6 +1741,7 @@ class CameraService:
             if e["kind"] == KIND_TWEAK and str(e["tweak_id"]) not in tweak_target:
                 tweak_target[str(e["tweak_id"])] = bool(e["before"])
         debugger_entries = [e for e in entries if e["kind"] == KIND_DEBUGGER]
+        sd_boot_entries = [e for e in entries if e["kind"] == KIND_SD_BOOT]
         result: dict[str, object] = {}
 
         def _on_senser(cam: Any) -> None:
@@ -1704,11 +1769,16 @@ class CameraService:
                         raise RuntimeError(f"{path} still exists after delete")
                     removed.append(path)
                 result["debugger"] = {"preload_restored": existed, "preload_deleted": not existed, "removed": removed}
+            # After the debugger: its recorded preload may still name the SD-Boot hook.
+            if sd_boot_entries:
+                emit("restore", "running", "Removing SD-Boot (unhooking /etc/ld.so.preload first)...")
+                result["sd_boot"] = _remove_sd_boot(cam, sd_boot_entries)
 
         emit("restore", "running", "Entering service mode to restore stock state...")
         self.transport.run_senser(_on_senser)
         receipt["tweaks"] = result.get("tweaks")
         receipt["debugger"] = result.get("debugger")
+        receipt["sd_boot"] = result.get("sd_boot")
         receipt["status"] = "restored"
         out_path = self._write_restore_receipt(receipt)
         ledger.mark_reverted([int(e["id"]) for e in entries], out_path)

@@ -1957,6 +1957,8 @@ class TestIlce6100Support(unittest.TestCase):
             self.assertEqual(info.version, 2)
             self.assertGreater(info.code_size, 0)
             self.assertTrue(info.flags & 0x20)
+            if p.name == "PhotonBin6MP.mod":
+                self.assertEqual(info.hook_count, 1)
 
         with tempfile.TemporaryDirectory() as tmp:
             cat = build_catalog(root=PROJECT_ROOT, data_dir=Path(tmp) / "data", target_id="ilce_6100")
@@ -2056,7 +2058,16 @@ class TestIlce6100Support(unittest.TestCase):
                 def writeFile(self, path: str, data: bytes) -> None:
                     self.files[path] = data
 
-            fake_cam = _FakeSdBootCam()
+                def deleteFile(self, path: str) -> None:
+                    del self.files[path]
+
+            class _FakeSdBootCamAbsent(_FakeSdBootCam):
+                def readFile(self, path: str) -> bytes:
+                    if path not in self.files:
+                        raise RuntimeError("Senser file control error 130")
+                    return self.files[path]
+
+            fake_cam = _FakeSdBootCamAbsent()
             sd_transport = _FakeTransport(
                 debugger=None,
                 msc_identity={"model_name": "ILCE-6100", "model_code": "4", "firmware_version": "1.00"},
@@ -2084,6 +2095,40 @@ class TestIlce6100Support(unittest.TestCase):
             self.assertTrue((sd_root / "MLV2.TAR").is_file())
             self.assertIn(b"/setting/mlv2_sd_boot_hook.so", fake_cam.files["/etc/ld.so.preload"])
             self.assertIn("/setting/mlv2_sd_boot.sh", fake_cam.files)
+
+            # All mods OFF deletes the card package.
+            with mock.patch(
+                "src.a6400.mod_manager.sd_sync.list_sd_drives",
+                return_value=[{"root": str(sd_root), "looks_like_sony_sd": True, "has_mlv2_tar": True}],
+            ):
+                off_plan = svc_sd.plan_install(
+                    {"runtime_mods": {"photon_bin_6mp": False}, "pmca_tweaks": {}},
+                    cat_6100,
+                    cam_msc,
+                    mlv2_6100,
+                )
+            self.assertTrue(off_plan["has_changes"])
+            svc_sd.execute_install(off_plan, cat_6100, mlv2_6100, confirmed_permanent=True)
+            self.assertFalse((sd_root / "MLV2.TAR").exists())
+
+            # A lone removable drive without Sony folders is never written.
+            with mock.patch(
+                "src.a6400.mod_manager.sd_sync.list_sd_drives",
+                return_value=[{"root": str(sd_root), "looks_like_sony_sd": False}],
+            ):
+                other_plan = svc_sd.plan_install(
+                    {"runtime_mods": {"photon_bin_6mp": True}, "pmca_tweaks": {}},
+                    cat_6100,
+                    cam_msc,
+                    mlv2_6100,
+                )
+            self.assertTrue(other_plan["blocking_errors"])
+
+            # Restore removes the hook line and every SD-Boot file.
+            restored = svc_sd.restore_stock()
+            self.assertEqual(restored["status"], "restored")
+            self.assertNotIn(b"mlv2_sd_boot_hook", fake_cam.files.get("/etc/ld.so.preload", b""))
+            self.assertFalse([f for f in fake_cam.files if f.startswith("/setting/")])
 
             # When a native debugger session is active (e.g. SD-boot / QEMU), install succeeds.
             dbg_6100 = _FakeDebugger(
