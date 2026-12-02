@@ -1097,64 +1097,82 @@
       "va": "0x63ef4a2e",
       "keyword": "ifmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef4a50",
       "keyword": "ifmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef4a67",
       "keyword": "ifmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef4a81",
       "keyword": "ifmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef4a9d",
       "keyword": "ifmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef4abc",
       "keyword": "ifmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef4ce3",
       "keyword": "ifmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef4d1f",
       "keyword": "ifmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef4d40",
       "keyword": "ifmt",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8120"
+      ]
     },
     {
       "va": "0x63ef4d61",
