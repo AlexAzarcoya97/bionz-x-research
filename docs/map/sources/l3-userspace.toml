@@ -1042,7 +1042,7 @@ evidence = ["E8544"]
 id = "C8547"
 entities = ["lib.libobj"]
 status = "verified-offline"
-text = "On ILCE-6400 v2.00, the recorder and ImageMgr handlers (0x0099d280 and 0x00df0614) interpret still metadata parameter 0x1005 as JPEG quality at +4, file format at +12 and mode-dependent size/aspect at +24/+28. For parameter 0x100e, color-space word zero selects sRGB and every other word selects Adobe RGB. The GPS helpers (0x0099ccac and 0x00df0054) each check seven presence bytes before selecting reference labels from parameter 0x1007. In 7,740 bounded word selections the original fragments agree on tag and logger arguments. Forty-one tags reach DECOMPILED. The log call and message producers remain open."
+text = "On ILCE-6400 v2.00, the recorder and ImageMgr handlers (0x0099d280 and 0x00df0614) interpret still metadata parameter 0x1005 as JPEG quality at +4, file format at +12 and mode-dependent size/aspect at +24/+28. For parameter 0x100e, color-space word zero selects sRGB and every other word selects Adobe RGB. The GPS helpers (0x0099ccac and 0x00df0054) each check seven presence bytes before selecting reference labels from parameter 0x1007. The independent recorder object diagnostic (0x0098c3c0) reads its own mode, processing, quality and image-size fields. At +0x110 its +0xf8 context word selects direction for 1 and dimensions for 5. Across all five consumers, 9,804 bounded word selections reached the expected logger arguments. Sixty-six tags reach DECOMPILED. The log call and message producers remain open."
 evidence = ["E8547"]
 
 [[frontier]]

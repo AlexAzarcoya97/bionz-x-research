@@ -14589,9 +14589,10 @@
       "tag": "1920x1080",
       "occurrences": 1,
       "sample_vaddr": "0x01067ea4",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -14661,18 +14662,20 @@
       "tag": "640x360",
       "occurrences": 1,
       "sample_vaddr": "0x01067ed2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "640x480",
       "occurrences": 1,
       "sample_vaddr": "0x01067efe",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -14778,9 +14781,10 @@
       "tag": "APSC",
       "occurrences": 1,
       "sample_vaddr": "0x0106794f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -15093,9 +15097,10 @@
       "tag": "BRACKET",
       "occurrences": 1,
       "sample_vaddr": "0x01067153",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -15462,9 +15467,10 @@
       "tag": "CONTINUATION",
       "occurrences": 1,
       "sample_vaddr": "0x01067122",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -18654,9 +18660,10 @@
       "tag": "HORIZONTAL",
       "occurrences": 1,
       "sample_vaddr": "0x01067b81",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -18699,72 +18706,80 @@
       "tag": "IMAGE_QUALITY_EXFINE",
       "occurrences": 1,
       "sample_vaddr": "0x010674dd",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "IMAGE_QUALITY_FINE",
       "occurrences": 1,
       "sample_vaddr": "0x010674a6",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "IMAGE_QUALITY_STD",
       "occurrences": 1,
       "sample_vaddr": "0x01067470",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "IMAGE_SIZE_AUTO",
       "occurrences": 1,
       "sample_vaddr": "0x0106743c",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "IMAGE_SIZE_L",
       "occurrences": 1,
       "sample_vaddr": "0x01067376",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "IMAGE_SIZE_M",
       "occurrences": 1,
       "sample_vaddr": "0x010673a7",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "IMAGE_SIZE_S",
       "occurrences": 1,
       "sample_vaddr": "0x010673d8",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "IMAGE_SIZE_VGA",
       "occurrences": 1,
       "sample_vaddr": "0x01067409",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -21082,9 +21097,10 @@
       "tag": "NONE",
       "occurrences": 1,
       "sample_vaddr": "0x01067926",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -22893,9 +22909,10 @@
       "tag": "RECMODE_RECORD_IMAGE",
       "occurrences": 1,
       "sample_vaddr": "0x01066eb1",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -22974,45 +22991,50 @@
       "tag": "RIM_FOCUS_REVISION",
       "occurrences": 1,
       "sample_vaddr": "0x01067311",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "RIM_PAINT",
       "occurrences": 1,
       "sample_vaddr": "0x01067348",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "RIM_PB_CAP",
       "occurrences": 1,
       "sample_vaddr": "0x01067286",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "RIM_REDEYE",
       "occurrences": 1,
       "sample_vaddr": "0x010672e2",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
       "tag": "RIM_TRIM",
       "occurrences": 1,
       "sample_vaddr": "0x010672b5",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -25326,9 +25348,10 @@
       "tag": "Unknown",
       "occurrences": 1,
       "sample_vaddr": "0x0106717f",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
@@ -25452,9 +25475,10 @@
       "tag": "VERTICAL",
       "occurrences": 1,
       "sample_vaddr": "0x01067b54",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8547"
       ]
     },
     {
