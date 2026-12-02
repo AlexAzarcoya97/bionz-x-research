@@ -810,8 +810,10 @@
       "referencing_functions": [
         "0x63671388"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63eaf892",
@@ -819,15 +821,19 @@
       "referencing_functions": [
         "0x63671406"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63eb034b",
       "keyword": "overflow",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63eb24a0",
@@ -835,8 +841,10 @@
       "referencing_functions": [
         "0x6367cf34"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63eb2eb1",
@@ -845,8 +853,10 @@
         "0x63684e1c",
         "0x636854f2"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63eb3d76",
@@ -879,8 +889,10 @@
       "referencing_functions": [
         "0x636a2166"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ed8740",
@@ -987,9 +999,10 @@
       "referencing_functions": [
         "0x6377dc08"
       ],
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E8105"
+        "E8105",
+        "E8137"
       ]
     },
     {
@@ -1174,8 +1187,10 @@
       "va": "0x63ef5d53",
       "keyword": "_dfe",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8137"
+      ]
     },
     {
       "va": "0x63ef5dc6",
