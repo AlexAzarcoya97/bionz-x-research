@@ -1009,7 +1009,9 @@
         "C2406",
         "C2412",
         "C2414",
-        "C2422"
+        "C2422",
+        "C2426",
+        "C2431"
       ],
       "inactive_claims": []
     },
@@ -1179,7 +1181,9 @@
         "C490",
         "C2394",
         "C2405",
-        "C2409"
+        "C2409",
+        "C2429",
+        "C2430"
       ],
       "inactive_claims": []
     },
@@ -1337,7 +1341,8 @@
         "C2402",
         "C2408",
         "C2411",
-        "C2416"
+        "C2416",
+        "C2428"
       ],
       "inactive_claims": []
     },
@@ -3649,7 +3654,12 @@
         "C644",
         "C645",
         "C646",
-        "C647"
+        "C647",
+        "C648",
+        "C649",
+        "C650",
+        "C651",
+        "C652"
       ],
       "inactive_claims": [
         "R06",
@@ -25031,6 +25041,86 @@
         "status": "verified-offline"
       }
     ],
+    "E2426": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2426",
+        "file": "2426-avcam-packaged-q7-curve-coordinate-preparation.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C648",
+        "file": "2426-avcam-packaged-q7-curve-coordinate-preparation.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2428": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2428",
+        "file": "2428-avcam-panorama-query-numeric-normalization.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C649",
+        "file": "2428-avcam-panorama-query-numeric-normalization.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2429": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2429",
+        "file": "2429-avcam-metering-history-point-initialization.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C650",
+        "file": "2429-avcam-metering-history-point-initialization.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2430": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2430",
+        "file": "2430-avcam-face-and-human-part-frame-initialization.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C651",
+        "file": "2430-avcam-face-and-human-part-frame-initialization.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2431": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2431",
+        "file": "2431-avcam-q7-coordinate-and-q11-lens-normalization.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C652",
+        "file": "2431-avcam-q7-coordinate-and-q11-lens-normalization.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37094,6 +37184,26 @@
       "qemu-a6400"
     ],
     "2422-avcam-lens-state-snapshot-correction.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2426-avcam-packaged-q7-curve-coordinate-preparation.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2428-avcam-panorama-query-numeric-normalization.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2429-avcam-metering-history-point-initialization.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2430-avcam-face-and-human-part-frame-initialization.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2431-avcam-q7-coordinate-and-q11-lens-normalization.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],

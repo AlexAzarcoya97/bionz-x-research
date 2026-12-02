@@ -946,6 +946,11 @@ snapshot or its recorded test count.
 | [E2420](2420-avcam-fixed-dashboard-ceiling.md) | 2026-12-02 | Verified non-code ceiling in the fixed av-cam dashboard |
 | [E2421](2421-avcam-prior-function-credit-audit.md) | 2026-12-02 | Remaining E7043 prior-credit audit |
 | [E2422](2422-avcam-lens-state-snapshot-correction.md) | 2026-12-02 | Published lens-state snapshot and optical scalar correction |
+| [E2426](2426-avcam-packaged-q7-curve-coordinate-preparation.md) | 2026-12-02 | Packaged Q7 curve coordinate preparation |
+| [E2428](2428-avcam-panorama-query-numeric-normalization.md) | 2026-12-02 | Panorama query normalization before allocation |
+| [E2429](2429-avcam-metering-history-point-initialization.md) | 2026-12-02 | Three-point initialization in the metering history record |
+| [E2430](2430-avcam-face-and-human-part-frame-initialization.md) | 2026-12-02 | Face and human-part rectangle initialization |
+| [E2431](2431-avcam-q7-coordinate-and-q11-lens-normalization.md) | 2026-12-02 | Lens Q7 coordinate return and Q11 publication |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

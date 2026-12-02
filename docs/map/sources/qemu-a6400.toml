@@ -954,6 +954,11 @@ records = [
   "E2420",
   "E2421",
   "E2422",
+  "E2426",
+  "E2428",
+  "E2429",
+  "E2430",
+  "E2431",
 ]
 
 [[entity]]
@@ -6929,7 +6934,7 @@ evidence = ["E2415"]
 id = "C641"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
-text = "The original parallel-stitch caller prepares a 24-byte descriptor and an 88-byte query from an ordinary selected row. Both stock extractions reproduce 96 native paths to the query entry. Its consumption and the complete stitch remain open."
+text = "The original parallel-stitch caller prepares a 24-byte descriptor and an 88-byte query from an ordinary selected row. Both stock extractions reproduce 96 native paths to the query entry. E2428 follows this query through normalization. The complete stitch remains open."
 evidence = ["E2416"]
 
 [[claim]]
@@ -6973,3 +6978,38 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock lens-state writer publishes the source word consumed by the optical scalar. Both stock extractions reproduced 90 native snapshot publications and 528 positive applied terms using private source-record values. The physical units and zero-pitch logger return remain open."
 evidence = ["E2422"]
+
+[[claim]]
+id = "C648"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The lens caller builds the Q7 curve coordinate and forwards the independent consumer phase. Across ten active profiles on each stock extraction, 27,120 equal-phase and 180 distinct-phase calls returned. Eighty inactive calls passed through. The caller covered all 23 instructions and both edges of each gate."
+evidence = ["E2426"]
+
+[[claim]]
+id = "C649"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The stock panorama query normalizes an 88-byte descriptor to a 92-byte local record. Both extracts reproduced the 23 ordered writes and the final record in 192 cases, stopping before allocation. The fixed entry 0x63d2b860 earns DECOMPILED for the numerical path."
+evidence = ["E2428"]
+
+[[claim]]
+id = "C650"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The metering history constructor initializes three typed position records and returns its input pointer. Both stock extracts reproduced all nine ordered stores and the original returns in 32 cases, including the two original singleton caller sites."
+evidence = ["E2429"]
+
+[[claim]]
+id = "C651"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The FaceBase and HumanPartImpl constructors install their native type tables and initialize unsigned-halfword frame records at different offsets. Both stock extracts reproduced all writes and the original returns in 40 cases."
+evidence = ["E2430"]
+
+[[claim]]
+id = "C652"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original direct lens caller returns a Q7 coordinate after four stock tail branches. Each extract completed 210 active and 80 inactive calls through that path. The Q11 normalizer also returned 1,050 active and 80 inactive results through its original wrapper. The packaged keys exclude equal endpoints."
+evidence = ["E2431"]
