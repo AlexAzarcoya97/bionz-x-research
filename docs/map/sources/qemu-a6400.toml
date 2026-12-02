@@ -1029,6 +1029,9 @@ records = [
   "E2507",
   "E2508",
   "E2505",
+  "E2512",
+  "E2513",
+  "E2514",
 ]
 
 [[entity]]
@@ -7573,3 +7576,24 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The signed 892-byte quotient returns division toward zero for nonzero divisors with representable quotient. Five double-correction constructions, one exact carry and 238 original color-dot cases account for every observed outcome or domain exclusion."
 evidence = ["E2505"]
+
+[[claim]]
+id = "C732"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original packed-color wrapper returns two rounded and capped powers or a selector-clear coefficient pair. The two stock extracts reproduce 600 enabled and 736 fallback cases per observation mode. A separate table alternative remains open."
+evidence = ["E2512"]
+
+[[claim]]
+id = "C733"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Panorama geometry windows verify two-pixel aspect alignment and side-dependent edge fields. Each stock extract reproduces 1,728 prepared crop-origin windows, 105 fits and 192 edge cases per observation mode."
+evidence = ["E2513"]
+
+[[claim]]
+id = "C734"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Two YC interpolation functions use a signed 32-bit multiply-add and halfword or byte narrowing. Stock GNR and CalcSk publish the modeled coefficients, including the 37,644 and 27,891 outputs of a wide calibration fixture. Both exact rows receive numerical credit."
+evidence = ["E2514"]

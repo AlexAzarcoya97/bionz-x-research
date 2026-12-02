@@ -879,7 +879,8 @@
         "C2502",
         "C2503",
         "C2504",
-        "C2505"
+        "C2505",
+        "C2512"
       ],
       "inactive_claims": [
         "C7940"
@@ -1115,7 +1116,8 @@
         "C2461",
         "C2465",
         "C2467",
-        "C2468"
+        "C2468",
+        "C2514"
       ],
       "inactive_claims": []
     },
@@ -1406,7 +1408,8 @@
         "C2464",
         "C2506",
         "C2507",
-        "C2508"
+        "C2508",
+        "C2513"
       ],
       "inactive_claims": []
     },
@@ -3796,7 +3799,10 @@
         "C726",
         "C727",
         "C728",
-        "C725"
+        "C725",
+        "C732",
+        "C733",
+        "C734"
       ],
       "inactive_claims": [
         "R06",
@@ -26357,6 +26363,54 @@
         "status": "verified-offline"
       }
     ],
+    "E2512": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2512",
+        "file": "2512-avcam-color-scalar-powered-lanes-and-selector-clear-return.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C732",
+        "file": "2512-avcam-color-scalar-powered-lanes-and-selector-clear-return.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2513": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2513",
+        "file": "2513-avcam-panorama-aspect-fit-edge-fields-and-crop-inputs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C733",
+        "file": "2513-avcam-panorama-aspect-fit-edge-fields-and-crop-inputs.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2514": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2514",
+        "file": "2514-avcam-yc-byte-and-halfword-calibration-interpolators.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C734",
+        "file": "2514-avcam-yc-byte-and-halfword-calibration-interpolators.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -38717,6 +38771,18 @@
       "qemu-a6400"
     ],
     "2508-avcam-panorama-cell-strength-sector-and-crop-origins.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2512-avcam-color-scalar-powered-lanes-and-selector-clear-return.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2513-avcam-panorama-aspect-fit-edge-fields-and-crop-inputs.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2514-avcam-yc-byte-and-halfword-calibration-interpolators.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
