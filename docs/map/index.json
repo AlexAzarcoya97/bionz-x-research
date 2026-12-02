@@ -668,7 +668,8 @@
         "C8542",
         "C8543",
         "C8544",
-        "C8549"
+        "C8549",
+        "C8550"
       ],
       "inactive_claims": [
         "R01",
@@ -28951,6 +28952,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8550": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8550",
+        "file": "8550-libobj-playback-model-bases.md",
+        "status": "verified-offline"
+      }
+    ],
     "E9001": [
       {
         "area": "l3-userspace",
@@ -37141,6 +37151,9 @@
       "l3-userspace"
     ],
     "8549-libobj-photo-model-factories.md": [
+      "l3-userspace"
+    ],
+    "8550-libobj-playback-model-bases.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [

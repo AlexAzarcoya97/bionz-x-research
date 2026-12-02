@@ -395,8 +395,10 @@
       "vaddr": "0x0042fdb8",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8550"
+      ]
     },
     {
       "symbol": "ModelCameraToInstance",
@@ -467,8 +469,10 @@
       "vaddr": "0x004fcecc",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8550"
+      ]
     },
     {
       "symbol": "ModelContentPositionToInstance",
@@ -759,8 +763,10 @@
       "vaddr": "0x0058d32c",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8550"
+      ]
     },
     {
       "symbol": "ModelHandoverToInstance",
@@ -775,8 +781,10 @@
       "vaddr": "0x0058f0ac",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8550"
+      ]
     },
     {
       "symbol": "ModelHighlightPointEditToInstance",
@@ -811,8 +819,10 @@
       "vaddr": "0x005b86b8",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8550"
+      ]
     },
     {
       "symbol": "ModelIndivRecognitionToInstance",
@@ -979,8 +989,10 @@
       "vaddr": "0x0061744c",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8550"
+      ]
     },
     {
       "symbol": "ModelMvPbToInstance",
@@ -1181,8 +1193,10 @@
       "vaddr": "0x006c08a0",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8550"
+      ]
     },
     {
       "symbol": "ModelSelectEditToInstance",
@@ -1205,8 +1219,10 @@
       "vaddr": "0x006c7034",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8550"
+      ]
     },
     {
       "symbol": "ModelSircsToInstance",
@@ -1221,8 +1237,10 @@
       "vaddr": "0x006c7be8",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8550"
+      ]
     },
     {
       "symbol": "ModelTouchPanelToInstance",

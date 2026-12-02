@@ -76,6 +76,7 @@ records = [
   "E8543",
   "E8544",
   "E8549",
+  "E8550",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1044,6 +1045,13 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "The ModelFocusToInstance, ModelFocusRevisionToInstance, ModelHighlightPointEditToInstance, ModelHistogramToInstance, ModelPaintToInstance, ModelPbZoomToInstance, ModelRedEyeToInstance, ModelRetouchArtFilterToInstance, ModelRotateToInstance and ModelTrimmingToInstance exports each allocate a typed object, call its matched constructor, store incoming r1 at object+0x20 and return that object. The constructors install class-specific address points at +0 and +0x24. E8549 identifies all ten classes by relocated RTTI and records allocation sizes and cleanup PCs. Ten O2A exports advance to DECOMPILED. The allocation and subobject constructor behavior remain open."
 evidence = ["E8549"]
+
+[[claim]]
+id = "C8550"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "ModelCalendarToInstance, ModelContShotsPbToInstance, ModelGroupingBrowseToInstance, ModelHighlightToInstance, ModelIndexPbToInstance, ModelMixPbToInstance, ModelScrollSinglePbToInstance, ModelSinglePbToInstance and ModelSlideshowToInstance return the ModelBase subobject at a class-specific offset inside the allocation. They store the incoming r1 word at returned base+0x20. The word at primary vptr-0x10 gives the offset. Nine original constructor prefixes and 27 factory suffix replays agree with the static offsets. E8550 credits nine O2A exports at DECOMPILED."
+evidence = ["E8550"]
 
 [[frontier]]
 id = "F01"
