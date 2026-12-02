@@ -467,6 +467,47 @@ records = [
   "E8109:o1b",
   "E8110:o2e",
   "E8110:o2b",
+  "E8114",
+  "E8115",
+  "E8116",
+  "E8117",
+  "E8118",
+  "E8119",
+  "E8120",
+  "E8121",
+  "E8122",
+  "E8123",
+  "E8124",
+  "E8125",
+  "E8127",
+  "E8126",
+  "E8128",
+  "E8130",
+  "E8136",
+  "E8137",
+  "E8129",
+  "E8138",
+  "E8139",
+  "E8131",
+  "E8140",
+  "E8135",
+  "E8141",
+  "E8142",
+  "E8143",
+  "E8144",
+  "E8145",
+  "E8146",
+  "E8147",
+  "E8148",
+  "E8149",
+  "E8150",
+  "E8151",
+  "E8152",
+  "E8153",
+  "E8154",
+  "E8155",
+  "E8156",
+  "E8157",
   "E8111",
 ]
 
@@ -653,7 +694,7 @@ kind = "device"
 name = "CXD90045 DFE sensor front-end: DrvSGC0, SyncSeq, DfeTop, SLVS-EC and RdcW0"
 aliases = ["DrvSGC0", "SyncSeq", "DfeTop", "RdcW0", "SLVS-EC", "0xFC0A1100", "0xFC080000", "0xFC0E1100", "0xFC0F00B0", "dfe_dat.bin"]
 related = ["img.recording-paths", "img.rcraw"]
-summary = "72 MHz CXD90045/CXD90057 DFE sensor timing generator (DrvSGC0 at 0xFC0A1100..0xFC0A1BE0), SYSV-qualified frame sequencer (SyncSeq at 0xFC080000..0xFC080114), DfeTop W1S/W1C core/IRQ router (0xFC0A0000..0xFC0A0208, GIC IRQs 135/136), 64 KiB DFE ARM mailbox (0xFC0300F4..FC), SLVS-EC receiver (a6400 diagnostic: OCMA_LOCK at 0xFC0F0080/0xFC0F0180, OERR_VAL at 0xFC0F00B0/0xFC0F01B0), and RdcW0 Bayer RAW DMA writers (0xFC0E1100 and 0xFC0A9200)."
+summary = "72 MHz CXD90045/CXD90057 DFE sensor timing generator (DrvSGC0 at 0xFC0A1100..0xFC0A1BE0), SYSV-qualified frame sequencer (SyncSeq at 0xFC080000..0xFC080114), DfeTop W1S/W1C core/IRQ router (0xFC0A0000..0xFC0A0208, GIC IRQs 135/136), 64 KiB DFE ARM mailbox (0xFC0300F4..FC), SLVS-EC receiver (a6400 diagnostic: OCMA_LOCK at 0xFC0F0080/0xFC0F0180, OERR_VAL at 0xFC0F00B0/0xFC0F01B0), and the stock RdcW0 AIF arm at 0xFC0A9200. The proposed 0xFC0E1100 writer is a modeled address with unresolved stock identity (E8136)."
 
 [[claim]]
 id = "C01"
@@ -813,7 +854,7 @@ evidence = ["E0758"]
 id = "C23"
 entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
-text = "Across ILCE-6400 2.00 (av-cam.bin 90d515cf...), ILCE-6400A 1.01 (3029a174...), and ZV-E10 2.02/2.03 (bc6cba98..., qn06142/zv-e10-re@9b5debdd5f), dfe_dat.bin (703f457a..., 65,536 B) and dfe_app.bin (8f9a8d3f..., 1,956 B) are bit-identical and DrvSgc (0xFC0A1100..0xFC0A1BE0: +0x1108[0] internal trig_mode=0 start, +0x1130[16] trig_mode=1 SYSV/SyncSeq VD0 vs trig_mode=2 EXT_SYNC mux, +0x113C[0] Vd0Mask, +0x1194[16]/+0x1198[16] HD0/VD0 pad commits, +0x119C[16] secondary sync, +0x11A8/+0x11AC 17/97 fractional NLR -> 1,201,200 ticks = 0x00125430 @ 72 MHz, +0x1B80..1BE0 NLR LUT), SyncSeq (0xFC080000..0xFC080114: +0x030 live interval, +0x038 = 0x00125430, +0x0F4 = 0x00012AC8 -> P2S Ch 1 run-mode-0 burst #7), DfeTop W1S/W1C (0xFC0A0000/004, GIC IRQs 135/136 via 0xFC01FF00 VIC), SLVS-EC receiver, and RdcW0 (0xFC0E1100 and 0xFC0A9200) replay identically in bounded Unicorn Thumb-2 execution (338 insns DrvSgc Mode-1, 583 insns SyncSeq_Setup)."
+text = "Across ILCE-6400 2.00 (av-cam.bin 90d515cf...), ILCE-6400A 1.01 (3029a174...), and ZV-E10 2.02/2.03 (bc6cba98..., qn06142/zv-e10-re@9b5debdd5f), dfe_dat.bin (703f457a..., 65,536 B) and dfe_app.bin (8f9a8d3f..., 1,956 B) are bit-identical and DrvSgc (0xFC0A1100..0xFC0A1BE0: +0x1108[0] internal trig_mode=0 start, +0x1130[16] trig_mode=1 SYSV/SyncSeq VD0 vs trig_mode=2 EXT_SYNC mux, +0x113C[0] Vd0Mask, +0x1194[16]/+0x1198[16] HD0/VD0 pad commits, +0x119C[16] secondary sync, +0x11A8/+0x11AC 17/97 fractional NLR -> 1,201,200 ticks = 0x00125430 @ 72 MHz, +0x1B80..1BE0 NLR LUT), SyncSeq (0xFC080000..0xFC080114: +0x030 live interval, +0x038 = 0x00125430, +0x0F4 = 0x00012AC8 -> P2S Ch 1 run-mode-0 burst #7), DfeTop W1S/W1C (0xFC0A0000/004, GIC IRQs 135/136 via 0xFC01FF00 VIC), SLVS-EC receiver, and the modeled RdcW0 paths (0xFC0E1100 and 0xFC0A9200) replay identically in bounded Unicorn Thumb-2 execution (338 insns DrvSgc Mode-1, 583 insns SyncSeq_Setup)."
 evidence = ["E0757:dfe"]
 
 [[claim]]
@@ -3833,3 +3874,290 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), zero-stub 4-binary linked Unicorn Cortex-A9 replays (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == [], tests.test_dfeout_o2b_mwrap_linked_replay) execute all 6 Ofmt_Mwrap functions (0x63785d98 ctor, 0x63785c64 slot [0], 0x63cd9988 slot [6], 0x63785bd8 slot [7], 0x63785ddc stop, 0x63785d28 slot [10]), native 0x637856c8 pre-check (both precheck=1 and precheck=0 with [0x641e3c04+0x0c..0x13] and [0x641e3cac+0x0c..0x13] initialized), native liro.ko lock/unlock, native 0x6393ff0c logger, and slot [3] 0x63cd9906 across all 13 0x637899bc headers (+0x38), promoting mwrap-enable-sequence, mwrap-counter-semantics, all 6 Ofmt_Mwrap functions, all 38 0xfc0a7000..0xfc0a70ec / 0xfc0a7400..0xfc0a745c registers, and 3 log format strings (0x63ef4061, 0x63ef40bf, 0x63ef40f3) in O2B_formatter_output_mwrap.json to SPEC_READY."
 evidence = ["E8110:o2b", "E8100", "E8101", "E4003", "E4006"]
+
+[[claim]]
+id = "C8114"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, a failed resource lookup in 0x6377ff28 and bit 0 of the OutSgc instance register at +0x10 select two distinct diagnostics. OutSgc and Mwrap type descriptors at 0x6452c344 and 0x6452c4ac identify two further O2B string records."
+evidence = ["E8114"]
+
+[[claim]]
+id = "C8115"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, diagnostic entries 0x63951740 and 0x63951bf4 sample 120 and 162 words and pass every sample to an identified argument of the native logger. At PC 0x639520ba the observed address is 0xfc0a3988."
+evidence = ["E8115"]
+
+[[claim]]
+id = "C8116"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, valid selectors of 0x6378a460 issue three word writes at 0xfc0a3200 or 0xfc0a4200 plus offsets 0, 4 and 8, using two byte inputs and one word."
+evidence = ["E8116"]
+
+[[claim]]
+id = "C8117"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, 0x6377ddf8 reports 41 receiver samples in three argument vectors of lengths 13, 16 and 12. Four setters at 0x6378a69c through 0x6378a6d0 each preserve every bit outside their own field at 0xfc0f0000."
+evidence = ["E8117"]
+
+[[claim]]
+id = "C8118"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The DFE index shares IIF0/IIF1 geometry and MIF0/MIF1 mode setters with the CamPig map. Replays confirm two bank selections, the 64 IIF register leaves and the MIF mode writes. The stock preview producer remains open."
+evidence = ["E8118"]
+
+[[claim]]
+id = "C8119"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, original Thumb producers pass the recorded string addresses to three native formatting wrappers or a diagnostic sink that restores SP and returns zero. Per-site receipts distinguish these outcomes and record two independent guest runs."
+evidence = ["E8119"]
+
+[[claim]]
+id = "C8120"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The stock type comparator reads each recorded name from a genuine class type descriptor and compares it through the terminating NUL. Changing its last byte changes the native result from one to zero."
+evidence = ["E8120"]
+
+[[claim]]
+id = "C8121"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The stock P2S transfer helper indexes two DFE pages through three table rows, writes zero-extended bytes at four-byte intervals up to 256 bytes and rejects 257 without a write. Two selectors share the payload window and use distinct control banks."
+evidence = ["E8121"]
+
+[[claim]]
+id = "C8122"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Original linked replays separate the ZpdPre page, the AIF channel-pair dispatch and the five Ifmt receiver timing pairs. Invalid timing and formatter selectors return without a device access."
+evidence = ["E8122"]
+
+[[claim]]
+id = "C8123"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Thirteen stock OfSgc instance-zero mode programs each write nineteen words. The third instance uses 0xfc002000 as the address bias for the 0xfc0af000 page. The adjacent CamCore diagnostic samples 22 words on six different ISP pages."
+evidence = ["E8123"]
+
+[[claim]]
+id = "C8124"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The IIF diagnostic starts at 0x63756cb4, writes 14 words, and reads 86 words. A separate three-word diagnostic preserves read-to-argument order. The CamPig constructor starts before its index key and selects the two bases from its incoming selector."
+evidence = ["E8124"]
+
+[[claim]]
+id = "C8125"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Original receiver and ZpdPre scripts issue 575 verified word writes across 13 drive headers. The address and value ledger covers 47 register sites and excludes three null scripts."
+evidence = ["E8125"]
+
+[[claim]]
+id = "C8127"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original AIF registry supplies 69 command descriptions to a stock bounded formatter. Thirty-five DFE shard addresses are verified by the native row reads and rendered output."
+evidence = ["E8127"]
+
+[[claim]]
+id = "C8126"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Zero-stub original calls verify 42 register sites, 18 accessors and nine text operands across both OutSgc instances and three TrsSgc instances."
+evidence = ["E8126"]
+
+[[claim]]
+id = "C8128"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original IIF controller configures two instances. The original MIF path selects banks from its stock records, while its audited direct caller supplies a zero lookup length. Five O2D functions return with zero measured stubs."
+evidence = ["E8128"]
+
+[[claim]]
+id = "C8130"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Original DFE initialization calls the stock kernel allocator 70 times. Six resource routes reproduce fifteen crossbar registers, and the two native DrvSgc reports and clock timeout return without measured stub calls."
+evidence = ["E8130"]
+
+[[claim]]
+id = "C8136"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Seven original RdcW and AIF diagnostic operands have zero-stub receipts. The retained physical observation at 0xfc0e1100 contains zero words throughout the sampled window, and the stock writer identity for this address is unresolved."
+evidence = ["E8136"]
+
+[[claim]]
+id = "C8137"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Sixty-eight original DFE caller operands are distinguished by 136 zero-stub replays of native formatting, argument discard and filename lookup."
+evidence = ["E8137"]
+
+[[claim]]
+id = "C8129"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Nineteen default drive IDs reach original mode parameter programming and start. All twenty experiments, including a dedicated AIF comparison, record 10188 ordered writes. A source comparison locates differences from the separate ZV-E10 standalone path."
+evidence = ["E8129"]
+
+[[claim]]
+id = "C8138"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "A native formatter delay reaches the original kernel timer, programs the CPU-zero counter comparator and enters the real scheduler. The bounded replay stops on unavailable runqueue state before wakeup."
+evidence = ["E8138"]
+
+[[claim]]
+id = "C8139"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Thirteen additional string operands reach original register naming, trace-ring or filename consumers, including the native kernel tmonitor implementation."
+evidence = ["E8139"]
+
+[[claim]]
+id = "C8131"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Original receiver code programs two ports from 19 mode rows and four runtime overrides. None of the 26 populated resource masks enables Ofmt2, and all 19 default replayed drive programs leave its register page untouched."
+evidence = ["E8131"]
+
+[[claim]]
+id = "C8140"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original link formatter reports bit zero of 0xfc0a13dc or 0xfc0a23dc and its acquire path clears that word. The retained ILCE-6400 capture lacks a latch transition. The final TrsSgc string has no demonstrated original consumer."
+evidence = ["E8140"]
+
+[[claim]]
+id = "C8135"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original IMX284 controller stages its 125 code/value pairs for 19 modes and serializes 124 commands into two wire buffers. Completion of the second transfer and physical sensor acceptance are outstanding."
+evidence = ["E8135"]
+
+[[claim]]
+id = "C8141"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Sixteen DFE string addresses have no demonstrated consumer under the tested direct, table, offset and PIC reference searches. The corrected Thumb search extends to the end of the last routine at 0x63dca6ee, confirmed by the exception index and an original branch-table replay in the added interval. These entries carry zero dashboard credit."
+evidence = ["E8141"]
+
+[[claim]]
+id = "C8142"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original a6400 formatter completes its busy-to-ready and thousand-poll timeout branches with the packaged kernel scheduler state, CPU-0 timer interrupt 158, and no substituted service calls. The device-ready change is an explicit input."
+evidence = ["E8142"]
+
+[[claim]]
+id = "C8143"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The first stock still, 59.94p and 119.88p formatter acquisitions, setup and starts match original-code replays. All three choose resource 0x39. Still setup has 791 stores and each movie setup has 345. A matched idle comparison separates periodic writers from recording-specific configurations. One recording run orders IIF geometry, MIF row 11, SLVS row 11 and formatter start."
+evidence = ["E8143"]
+
+[[claim]]
+id = "C8144"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The stock a6400 kernel installs an identity mapping that covers 0xfc0e1100. A bounded scan of the kernel and 107 distinct modules identifies no writer for that page."
+evidence = ["E8144"]
+
+[[claim]]
+id = "C8145"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "All 535 retained a6400 warm-boot memory ranges together contain zero little-endian address matches for the 17 outstanding DFE literals. Four controls match, and the ORIL load interval falls in a physical hole."
+evidence = ["E8145"]
+
+[[claim]]
+id = "C8146"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original-code replay matches all 35 acquisition stores in preview on resource 0x37 and all 46 during recording on resource 0x39. Both stock paths set formatter input and enable before routing. Swrap forwards to its OutSgc child when selected."
+evidence = ["E8146"]
+
+[[claim]]
+id = "C8147"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Stock P-mode preview programs IIF0 for 619 by 1940 timing counts and 60p REC programs 840 by 1430. Both use the low input-select bit, with bit 16 alternating. Two original replays match every observed IIF store in the controller and geometry windows."
+evidence = ["E8147"]
+
+[[claim]]
+id = "C8148"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Stock preview and 60p recording select SLVS rows 9 and 11. All 33 stores match the original receiver replay per call. Three P2S payloads recur after formatter start. Peripheral completion comes from the QEMU model."
+evidence = ["E8148"]
+
+[[claim]]
+id = "C8149"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The packaged a6400 boot and observation-only stock mode tracing procedure identifies the original inputs, watchpoints and user-interface actions for comparing still, 60p and 120p."
+evidence = ["E8149"]
+
+[[claim]]
+id = "C8150"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Among 19 native receiver programs, key 3 uniquely matches all 36 corresponding words in the physical M-mode sample under one uniform byte projection. The same rule matches all 23 SLVS setup addresses and 83 of 85 input/link addresses in two stock preview runs. The input precision field is 11 and the profile is 1996 by 800."
+evidence = ["E8150"]
+
+[[claim]]
+id = "C8151"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "A second key-3 link-window program matches the physical M-mode register profile at all 85 compared addresses under the E8150 byte rule. Two observed guest transactions and an independent original-code replay reach that state. Physical shutter state and accepted sensor frames are unresolved."
+evidence = ["E8150", "E8151"]
+
+[[claim]]
+id = "C8152"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On the stock P-preview to 60p transition, resource 0x39 binds two formatter slots. The frame workers reach six recording-only table copies through these slots, once through a cross-CPU publication. The matched idle run reaches the periodic seventh copy."
+evidence = ["E8152"]
+
+[[claim]]
+id = "C8153"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Public modes 3 and 5 select different 136-byte IIF0 stream records. The stock request ring connects the original mode builder to the consumer, and original-code replays reproduce all 34 ordered hardware writes for each mode. A separate frame task delivers the same seven-word head-parameter request through queue 0x46."
+evidence = ["E8153"]
+
+[[claim]]
+id = "C8154"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Two stock guest sessions, one reaching the red REC screen, record zero CPU data reads across the 811 bytes occupied by the 17 unresolved DFE strings. The original logger and formatter use two positive-control strings in both sessions."
+evidence = ["E8154"]
+
+[[claim]]
+id = "C8155"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Stock P preview, still, 59.94p and first-arm 119.88p establish the ordered firmware origins of all 436 writer instructions observed across the three action windows. The 60p reference has 355 writer PCs and 1205 writer-address pairs. A fresh public-observer replay attributes all 1534 sampled contexts, including 65 LIRO interrupts. The startup census separately identifies 172 writer PCs absent from the 60p action window."
+evidence = ["E8143", "E8152", "E8153", "E8155"]
+
+[[claim]]
+id = "C8156"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The ILCE-6400 schematic routes eight differential pairs in two groups. All 19 original receiver modes select eight lanes. A single-field differential reproduces masks for eight, six, four, two and one. A separate native lookup distinguishes three mode classes and the original initializer publishes them in the mode packet. Varying the class changes the exported value with identical MIF setup stores. One class covers different sensor precisions."
+evidence = ["E8131", "E8150", "E8156"]
+
+[[claim]]
+id = "C8157"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "The original P2S interrupt callback releases the firmware event wait for both explicit transfer triggers. All 19 native sensor-mode calls return with three payloads and four successful waits. Two packaged guest boots issue 12 and 15 uploads before the first observed OfSgc0 start. The software sequence does not measure optical output or when the sensor applied a command."
+evidence = ["E8135", "E8148", "E8157"]
