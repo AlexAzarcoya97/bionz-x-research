@@ -1610,7 +1610,10 @@
         "C8148",
         "C8149",
         "C8150",
-        "C8151"
+        "C8151",
+        "C8152",
+        "C8153",
+        "C8154"
       ],
       "inactive_claims": []
     },
@@ -28974,6 +28977,33 @@
         "status": "verified-offline"
       }
     ],
+    "E8152": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8152",
+        "file": "8152-dfeout-frame-worker-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8153": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8153",
+        "file": "8153-dfeout-iif-stream-mode-publication.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8154": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8154",
+        "file": "8154-dfeout-stock-string-read-observation.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37482,6 +37512,15 @@
       "imaging-pipeline"
     ],
     "8151-dfeout-preview-link-window-selector.md": [
+      "imaging-pipeline"
+    ],
+    "8152-dfeout-frame-worker-publication.md": [
+      "imaging-pipeline"
+    ],
+    "8153-dfeout-iif-stream-mode-publication.md": [
+      "imaging-pipeline"
+    ],
+    "8154-dfeout-stock-string-read-observation.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

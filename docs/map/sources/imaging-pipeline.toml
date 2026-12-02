@@ -502,6 +502,9 @@ records = [
   "E8149",
   "E8150",
   "E8151",
+  "E8152",
+  "E8153",
+  "E8154",
   "E8111",
 ]
 
@@ -4113,3 +4116,24 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "A second key-3 link-window program matches the physical M-mode register profile at all 85 compared addresses under the E8150 byte rule. Two observed guest transactions and an independent original-code replay reach that state. Physical shutter state and accepted sensor frames are unresolved."
 evidence = ["E8150", "E8151"]
+
+[[claim]]
+id = "C8152"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On the stock P-preview to 60p transition, resource 0x39 binds two formatter slots. The frame workers reach six recording-only table copies through these slots, once through a cross-CPU publication. The matched idle run reaches the periodic seventh copy."
+evidence = ["E8152"]
+
+[[claim]]
+id = "C8153"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Public modes 3 and 5 select different 136-byte IIF0 stream records. The stock request ring connects the original mode builder to the consumer, and original-code replays reproduce all 34 ordered hardware writes for each mode."
+evidence = ["E8153"]
+
+[[claim]]
+id = "C8154"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Two stock guest sessions, one reaching the red REC screen, record zero CPU data reads across the 811 bytes occupied by the 17 unresolved DFE strings. The original logger and formatter use two positive-control strings in both sessions."
+evidence = ["E8154"]
