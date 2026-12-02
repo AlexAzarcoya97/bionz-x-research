@@ -298,6 +298,37 @@ class TestReadinessEvaluation(unittest.TestCase):
             self.assertEqual(res["sps"]["width"], 1620)
             self.assertEqual(res["sps"]["height"], 1080)
 
+    def test_analyze_mmio_trace_q12_dual_stripe_resizer(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            og_trace = self._write_trace(
+                tdir / "og_q12.jsonl",
+                [
+                    {"type": "mem", "pa": "0xf3011204", "rw": "W", "size": 4, "val": hex((4016 << 16) | 3096)},
+                    {"type": "mem", "pa": "0xf301120c", "rw": "W", "size": 4, "val": hex((2388 << 16) | 2016)},
+                    {"type": "mem", "pa": "0xf3011210", "rw": "W", "size": 4, "val": hex((6888 << 16) | 6281)},
+                    {"type": "mem", "pa": "0xf3111204", "rw": "W", "size": 4, "val": hex((4016 << 16) | 3096)},
+                    {"type": "mem", "pa": "0xf311120c", "rw": "W", "size": 4, "val": hex((2388 << 16) | 2016)},
+                    {"type": "mem", "pa": "0xf3111210", "rw": "W", "size": 4, "val": hex((6888 << 16) | 6281)},
+                ],
+            )
+            ok = runner.analyze_mmio_trace(og_trace, expected_v_step_min=6500, expected_v_step_max=7200)
+            self.assertTrue(ok["passed"], ok)
+            self.assertEqual(ok["tracked_writes"]["campig+0x11210"], "0x1ae81889")
+            self.assertEqual(ok["tracked_writes"]["camcore+0x11210"], "0x1ae81889")
+
+            stock_trace = self._write_trace(
+                tdir / "stock_q12.jsonl",
+                [
+                    {"type": "mem", "pa": "0xf3111204", "rw": "W", "size": 4, "val": hex((3392 << 16) | 3096)},
+                    {"type": "mem", "pa": "0xf311120c", "rw": "W", "size": 4, "val": hex((2388 << 16) | 2016)},
+                    {"type": "mem", "pa": "0xf3111210", "rw": "W", "size": 4, "val": hex((5818 << 16) | 6281)},
+                ],
+            )
+            fail = runner.analyze_mmio_trace(stock_trace, expected_v_step_min=6500, expected_v_step_max=7200)
+            self.assertFalse(fail["passed"])
+            self.assertIn("v_step_q12=5818", fail["detail"])
+
 
 if __name__ == "__main__":
     unittest.main()

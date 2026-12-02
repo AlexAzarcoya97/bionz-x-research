@@ -66,11 +66,16 @@ REG_RESIZER_PHASE_OFF = 0x150D4
 REG_RESIZER_STEP_OFF = 0x150D8
 REG_CROP_PACK_A_OFF = 0x150CC
 REG_CROP_PACK_B_OFF = 0x150D0
+REG_RSZ6K_IN_OFF = 0x11204
+REG_RSZ6K_CROP_OFF = 0x11208
+REG_RSZ6K_OUT_OFF = 0x1120C
+REG_RSZ6K_STEP_OFF = 0x11210
 TRACKED_CAM_OFFSETS = {
     0x00434, 0x00438, 0x0043C, 0x00440, 0x00444, 0x00448, 0x0044C, 0x00450,
     0x00F08, 0x00F20, 0x00F24, 0x00F28, 0x00F2C, 0x00F30, 0x00F34, 0x00F38, 0x00F3C,
     0x13014,
     REG_CROP_PACK_A_OFF, REG_CROP_PACK_B_OFF, REG_RESIZER_PHASE_OFF, REG_RESIZER_STEP_OFF,
+    REG_RSZ6K_IN_OFF, REG_RSZ6K_CROP_OFF, REG_RSZ6K_OUT_OFF, REG_RSZ6K_STEP_OFF,
 }
 
 FATAL_LOG_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
@@ -405,13 +410,27 @@ def analyze_mmio_trace(
         if rw == "W" and off is not None:
             if off in TRACKED_CAM_OFFSETS:
                 tracked_writes[f"{bank}+0x{off:05x}"] = f"0x{val:08x}"
-            if off == REG_RESIZER_STEP_OFF:
+            if off == REG_RSZ6K_STEP_OFF:
                 h_step = val & 0xFFFF
                 v_step = (val >> 16) & 0xFFFF
                 resizer_writes.append(
                     {
                         "bank": bank,
                         "pa": f"0x{pa:08x}",
+                        "format": "q12",
+                        "h_step_q12": h_step,
+                        "v_step_q12": v_step,
+                        "val": f"0x{val:08x}",
+                    }
+                )
+            elif off == REG_RESIZER_STEP_OFF:
+                h_step = val & 0xFFFF
+                v_step = (val >> 16) & 0xFFFF
+                resizer_writes.append(
+                    {
+                        "bank": bank,
+                        "pa": f"0x{pa:08x}",
+                        "format": "q14",
                         "h_step_q14": h_step,
                         "v_step_q14": v_step,
                         "val": f"0x{val:08x}",
@@ -433,17 +452,24 @@ def analyze_mmio_trace(
         if not resizer_writes:
             return {
                 "passed": False,
-                "detail": "Expected resizer v_step_q14 write at +0x150D8, but none observed",
+                "detail": "Expected resizer v_step write at +0x11210 or +0x150D8, but none observed",
                 "campig_events": campig_events,
                 "camcore_events": camcore_events,
                 "resizer_writes": resizer_writes,
                 "tracked_writes": tracked_writes,
             }
-        last_v_step = resizer_writes[-1]["v_step_q14"]
+        q12_writes = [w for w in resizer_writes if w.get("format") == "q12"]
+        chosen = q12_writes[-1] if q12_writes else resizer_writes[-1]
+        if chosen.get("format") == "q12":
+            last_v_step = chosen["v_step_q12"]
+            step_label = "v_step_q12"
+        else:
+            last_v_step = chosen["v_step_q14"]
+            step_label = "v_step_q14"
         if expected_v_step_min is not None and last_v_step < expected_v_step_min:
             return {
                 "passed": False,
-                "detail": f"v_step_q14={last_v_step} < expected_min={expected_v_step_min} (unscaled/wrap-around risk)",
+                "detail": f"{step_label}={last_v_step} < expected_min={expected_v_step_min} (unscaled/wrap-around risk)",
                 "campig_events": campig_events,
                 "camcore_events": camcore_events,
                 "resizer_writes": resizer_writes,
@@ -452,7 +478,7 @@ def analyze_mmio_trace(
         if expected_v_step_max is not None and last_v_step > expected_v_step_max:
             return {
                 "passed": False,
-                "detail": f"v_step_q14={last_v_step} > expected_max={expected_v_step_max}",
+                "detail": f"{step_label}={last_v_step} > expected_max={expected_v_step_max}",
                 "campig_events": campig_events,
                 "camcore_events": camcore_events,
                 "resizer_writes": resizer_writes,

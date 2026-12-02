@@ -108,3 +108,15 @@ When explicitly authorized by the user for a supervised live camera run (`tools/
 4. **Restore & cleanup (`ram_patch_ctl restore <spec>`):**
    - Confirm `STATE=STOCK` and `ram_patch_ctl check` passes.
    - Remove `/tmp_bt/ro_page` and temporary `.spec` files, then verify `/proc/uptime` is monotonic and `ping` succeeds.
+
+## 5. Offline QEMU Dual-Stripe 4K 24p Verification (`Patch B v2`)
+
+- **Target QEMU image:** `ILCE-6400 2.00 av-cam.bin` (`SHA-256: 90d515cf...`, `ORIL PA 0x035C6000`).
+- **Packaged E0786 WBI baseline (`1080p60`):** `tools.research.qemu_wbi_media_flows.run_movie_flow` records closed `1920x1080` `PRIVATE/M4ROOT/CLIP/C0001.MP4` (`12,586,585 B`, `frames: 90`, `size_follows_bitrate: true`).
+- **Dual-stripe 4K 24p (`Mode 16`) TCG MMIO trace (`stage2_patchb2_fulltrace/tcg-trace.jsonl`):**
+  - `analyze_mmio_trace` (`expected_v_step_min=6500`, `expected_v_step_max=7200`) **PASS** (`885` CamPig/CamCore events, `126` resizer step writes).
+  - **Stock 4K 24p:** `0xF3011204`/`0xF3111204 = 0x0D400C18` (`3392x3096`), `0xF301120C`/`0xF311120C = 0x095407E0` (`2388x2016`), `0xF3011210`/`0xF3111210 = 0x16BA1889` (`v_step_q12 = 5818`, `h_step_q12 = 6281`).
+  - **Patch B v2 (`patch_b_v2_90d515cf.spec`):** BOTH left (`0xF3011204..10`) and right (`0xF3111204..10`) stripes are automatically computed by the firmware FPU resizer builder (`0x6375f1c0` / `0x6375f334..0x6375f3e4`) as `in_h = 4016` (`0x0FB0`), `crop_h = 4016`, `out_h = 2388` (`0x0954`), `v_step_q12 = 6888` (`0x1AE8`, `1.1839x` stock `5818`), `h_step_q12 = 6281` (`0x1889`).
+  - `FE` `0xFC0A1120 = 0x02DA1007` (`4104` total vertical lines), zero `Lost CAMOUT_V`, zero vertical geometry/wrap-around mismatch, LiveView active (`recording_nonblack = 302902`, `stopped_nonblack = 304123`, zero crash or blackout).
+- **Fail-closed camera translation (`90d515cf` -> `dd8f8d0c`):** `tools.research.qemu_opengate_runner translate-spec` matched `176/176` sites (`0` unmatched: `data-bracketed: 173`, `function-aligned: 1`, `function-exact: 2`) with 100% stock-byte verification against `artifacts/hardware/av-cam-camera-original.bin`.
+- **Recorded QEMU hardware-model boundary:** In QEMU, both Stock 4K 24p and Patch B v2 complete `ImolaCreateCh(3840, 2160)`, `VIDEO_ENC_INITIALIZE_COMP`, `AUDIO_ENC_ACTIVATE`, `RC0`+`RC1` frame #1 (`0x1a000000` + `0x1a0007c0`), and `ENC_START -> ENC_WAIT_ENCODE -> [TIMING] state yc pin waiting.`, and cleanly `ENC_CLOSE` on stop; the dual-stripe 4K -> `SPICA`/`CCNR` (`0xF3810000`/`0xF3850000`) `YC_PIN` handoff in QEMU remains an open QEMU-only boundary (not a Patch B v2 defect).
