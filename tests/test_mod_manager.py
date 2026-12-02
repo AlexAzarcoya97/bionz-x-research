@@ -1951,12 +1951,12 @@ class TestIlce6100Support(unittest.TestCase):
     def test_parses_ilce_6100_shipped_mods_and_catalog(self):
         a6100_dir = PROJECT_ROOT / "mods" / "ilce_6100"
         mod_files = sorted(a6100_dir.glob("*.mod"), key=lambda p: p.name)
-        self.assertEqual([p.name for p in mod_files], ["PhotonBin6MP.mod"])
-        info = parse_smod(mod_files[0].read_bytes(), filename=mod_files[0].name)
-        self.assertEqual(info.version, 2)
-        self.assertGreater(info.code_size, 0)
-        self.assertEqual(info.hook_count, 1)
-        self.assertTrue(info.flags & 0x20)
+        self.assertEqual([p.name for p in mod_files], ["OpenGate32.mod", "OpenGateSensor.mod", "PhotonBin6MP.mod"])
+        for p in mod_files:
+            info = parse_smod(p.read_bytes(), filename=p.name)
+            self.assertEqual(info.version, 2)
+            self.assertGreater(info.code_size, 0)
+            self.assertTrue(info.flags & 0x20)
 
         with tempfile.TemporaryDirectory() as tmp:
             cat = build_catalog(root=PROJECT_ROOT, data_dir=Path(tmp) / "data", target_id="ilce_6100")
@@ -2025,15 +2025,65 @@ class TestIlce6100Support(unittest.TestCase):
                 ),
             )
             cam_msc = svc_msc.detect_camera(mlv2_status=mlv2_6100)
-            self.assertEqual(cam_msc["state"], "msc_blocked")
+            self.assertEqual(cam_msc["state"], "msc_sd_boot")
             self.assertEqual(cam_msc["bootstrap_mode"], "sd_boot_only")
-            msc_plan = svc_msc.plan_install(
-                {"runtime_mods": {"photon_bin_6mp": True}, "pmca_tweaks": {}},
-                cat_6100,
-                cam_msc,
-                mlv2_6100,
-            )
+            # Without SD card / companion binaries, SD-boot plan blocks fail-closed.
+            with mock.patch("src.a6400.mod_manager.sd_sync.list_sd_drives", return_value=[]):
+                msc_plan = svc_msc.plan_install(
+                    {"runtime_mods": {"photon_bin_6mp": True}, "pmca_tweaks": {}},
+                    cat_6100,
+                    cam_msc,
+                    mlv2_6100,
+                )
             self.assertTrue(msc_plan["blocking_errors"])
+            self.assertTrue(msc_plan["needs_sd_boot_install"])
+            self.assertFalse(msc_plan["needs_debugger_bootstrap"])
+
+            # With SD card + companion binaries + Senser, SD-boot install writes MLV2.TAR and /setting/*.
+            comp_dir = dir_6100 / "companion"
+            comp_dir.mkdir(parents=True, exist_ok=True)
+            (comp_dir / "mlv2_sd_boot_hook.so").write_bytes(b"HOOK_ELF")
+            (comp_dir / "mlv2_card_read.elf").write_bytes(b"READ_ELF")
+            sd_root = tmp_path / "sd_card"
+            (sd_root / "DCIM").mkdir(parents=True)
+            class _FakeSdBootCam:
+                def __init__(self) -> None:
+                    self.files: dict[str, bytes] = {"/etc/ld.so.preload": b""}
+
+                def readFile(self, path: str) -> bytes:
+                    return self.files[path]
+
+                def writeFile(self, path: str, data: bytes) -> None:
+                    self.files[path] = data
+
+            fake_cam = _FakeSdBootCam()
+            sd_transport = _FakeTransport(
+                debugger=None,
+                msc_identity={"model_name": "ILCE-6100", "model_code": "4", "firmware_version": "1.00"},
+            )
+            sd_transport.run_senser = lambda cb: cb(fake_cam)  # type: ignore[method-assign]
+            svc_sd = CameraService(
+                root=PROJECT_ROOT,
+                data_dir=tmp_path / "data",
+                transport=sd_transport,
+            )
+            with mock.patch(
+                "src.a6400.mod_manager.sd_sync.list_sd_drives",
+                return_value=[{"root": str(sd_root), "looks_like_sony_sd": True}],
+            ):
+                sd_plan = svc_sd.plan_install(
+                    {"runtime_mods": {"photon_bin_6mp": True}, "pmca_tweaks": {}},
+                    cat_6100,
+                    cam_msc,
+                    mlv2_6100,
+                )
+            self.assertFalse(sd_plan["blocking_errors"])
+            self.assertTrue(sd_plan["needs_sd_boot_install"])
+            sd_res = svc_sd.execute_install(sd_plan, cat_6100, mlv2_6100, confirmed_permanent=True)
+            self.assertEqual(sd_res["status"], "success")
+            self.assertTrue((sd_root / "MLV2.TAR").is_file())
+            self.assertIn(b"/setting/mlv2_sd_boot_hook.so", fake_cam.files["/etc/ld.so.preload"])
+            self.assertIn("/setting/mlv2_sd_boot.sh", fake_cam.files)
 
             # When a native debugger session is active (e.g. SD-boot / QEMU), install succeeds.
             dbg_6100 = _FakeDebugger(

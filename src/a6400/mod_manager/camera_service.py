@@ -26,7 +26,7 @@ from tools.research.reload_mod import IM_PID, REQ as RELOAD_REQ, RESULT as RELOA
 from tools.research.reload_mod import hook_bytes, parse_result, parse_smod_v2
 from tools.setup_usb_debugger import build_onboarding_bundle, detect_msc_camera
 
-from . import driver_broker, usb_driver
+from . import driver_broker, sd_sync, usb_driver
 from .ledger import KIND_DEBUGGER, KIND_TWEAK, CameraLedger, b64, unb64
 from .smod import parse_smod, validate_mod_filename
 from .tools_bundle import (
@@ -651,6 +651,24 @@ class CameraService:
             model_name = msc_identity.get("model_name") or "Unknown Sony Camera"
             firmware_version = msc_identity.get("firmware_version") or ""
             spec = find_debugger_target_by_model(model_name, firmware_version or None)
+            if spec is not None and spec.bootstrap_mode == "sd_boot_only":
+                return {
+                    "connected": True,
+                    "state": "msc_sd_boot",
+                    "transport": "msc",
+                    "debugger_active": False,
+                    "model_name": model_name,
+                    "model_code": msc_identity.get("model_code", ""),
+                    "firmware_version": firmware_version,
+                    "qualification": spec.qualification,
+                    "bootstrap_mode": spec.bootstrap_mode,
+                    "mlv2_hook_state": "none",
+                    "staged_mods": [],
+                    "detail": (
+                        f"{model_name} detected in Mass Storage mode. 1-Click Install will write MLV2.TAR "
+                        "to the SD card and install SD-Boot (/setting/mlv2_sd_boot.sh) via Senser."
+                    ),
+                }
             if spec is not None and spec.bootstrap_mode != "senser_ff01":
                 return {
                     "connected": True,
@@ -874,14 +892,22 @@ class CameraService:
 
         wants_runtime_ops = bool(mods_to_add or mods_to_update or mods_to_remove or enabled_mods)
         hook_state = camera.get("mlv2_hook_state")
+        is_sd_boot = camera.get("state") == "msc_sd_boot"
+        needs_sd_boot_install = bool(is_sd_boot and wants_runtime_ops)
         needs_runtime_sync = bool(
-            mods_to_add
-            or mods_to_update
-            or mods_to_remove
-            or (enabled_mods and hook_state != "v2")
+            (not is_sd_boot)
+            and (
+                mods_to_add
+                or mods_to_update
+                or mods_to_remove
+                or (enabled_mods and hook_state != "v2")
+            )
         )
         needs_debugger_bootstrap = bool(
-            wants_runtime_ops and camera.get("connected") and not camera.get("debugger_active")
+            wants_runtime_ops
+            and camera.get("connected")
+            and not camera.get("debugger_active")
+            and not is_sd_boot
         )
 
         if (
@@ -935,6 +961,47 @@ class CameraService:
                 }
             )
 
+        sd_boot_drive_root: str | None = None
+        if needs_sd_boot_install:
+            if not mlv2_status.get("available"):
+                blocking_errors.append(
+                    str(
+                        mlv2_status.get("error")
+                        or "No verified Mod Loader v2 build (core.bin, mlv2.req, mlv2_guard_arm) available."
+                    )
+                )
+            else:
+                mlv2_target = str(mlv2_status.get("target_id") or "ilce_6400")
+                cat_target = str(catalog.get("target_id") or "ilce_6400")
+                if mlv2_target != cat_target:
+                    blocking_errors.append(
+                        f"Mod Loader v2 build target {mlv2_target!r} does not match catalog target {cat_target!r}."
+                    )
+                comp_dir = Path(str(mlv2_status["path"])) / "companion"
+                if not ((comp_dir / "mlv2_sd_boot_hook.so").is_file() and (comp_dir / "mlv2_card_read.elf").is_file()):
+                    blocking_errors.append(
+                        f"SD-Boot companion binaries missing under {comp_dir}; rebuild Mod Loader v2."
+                    )
+            drives = sd_sync.list_sd_drives()
+            sony_drives = [d for d in drives if d.get("looks_like_sony_sd")]
+            chosen = sony_drives[0] if sony_drives else (drives[0] if len(drives) == 1 else None)
+            if chosen is None:
+                blocking_errors.append(
+                    "No Sony SD card drive found. Connect the camera in Mass Storage mode with an SD card inserted."
+                )
+            else:
+                sd_boot_drive_root = str(chosen["root"])
+                confirmation_items.append(
+                    {
+                        "kind": "sd_boot_install",
+                        "title": f"SD-Boot Setup ({sd_boot_drive_root}MLV2.TAR + /setting/mlv2_sd_boot*)",
+                        "message": (
+                            f"Writes MLV2.TAR to {sd_boot_drive_root} and installs mlv2_sd_boot_hook.so, "
+                            "mlv2_card_read.elf, mlv2_sd_boot.sh, and /etc/ld.so.preload via Senser."
+                        ),
+                    }
+                )
+
         if needs_runtime_sync and not mlv2_status.get("available"):
             blocking_errors.append(
                 str(
@@ -953,6 +1020,7 @@ class CameraService:
         has_changes = bool(
             tweak_changes
             or needs_debugger_bootstrap
+            or needs_sd_boot_install
             or mods_to_add
             or mods_to_update
             or mods_to_remove
@@ -966,6 +1034,19 @@ class CameraService:
             "requires_confirmation": bool(confirmation_items),
             "confirmation_items": confirmation_items,
             "needs_debugger_bootstrap": needs_debugger_bootstrap,
+            "needs_sd_boot_install": needs_sd_boot_install,
+            "sd_boot_drive_root": sd_boot_drive_root,
+            "sd_boot_mods": [
+                {
+                    "id": mod["id"],
+                    "title": mod["title"],
+                    "filename": str(mod["filename"]),
+                    "path": mod["path"],
+                    "sha256": (mod.get("smod") or {}).get("sha256"),
+                }
+                for mod in enabled_mods
+            ],
+            "target_id": str(catalog.get("target_id") or "ilce_6400"),
             "needs_runtime_sync": needs_runtime_sync,
             "mods_to_add": mods_to_add,
             "mods_to_update": mods_to_update,
@@ -1344,6 +1425,71 @@ class CameraService:
                 receipt["ping"] = self._probe_debugger_info(dbg)
         return receipt
 
+    def _execute_sd_boot_install(
+        self,
+        plan: dict[str, object],
+        mlv2_status: dict[str, object],
+        emit: Callable[[str, str, str], None],
+        identity: dict[str, str],
+    ) -> dict[str, object]:
+        drive_root = Path(str(plan["sd_boot_drive_root"]))
+        target_id = str(plan.get("target_id") or "ilce_6100")
+        build_dir = Path(str(mlv2_status["path"]))
+        desired_mods = list(plan.get("sd_boot_mods") or [])
+
+        emit("sd_boot_tar", "running", f"Writing MLV2.TAR to {drive_root}...")
+        pkg_receipt = sd_sync.export_sd_boot_package(
+            drive_root,
+            build_dir,
+            desired_mods,
+            target_id=target_id,
+            data_dir=self.data_dir,
+        )
+        emit(
+            "sd_boot_tar",
+            "done",
+            f"Wrote {pkg_receipt['tar_path']} ({pkg_receipt['tar_bytes']} B, SHA-256 {str(pkg_receipt['tar_sha256'])[:12]}...).",
+        )
+
+        comp_dir = build_dir / "companion"
+        uploads = [
+            ("/setting/mlv2_sd_boot_hook.so", (comp_dir / "mlv2_sd_boot_hook.so").read_bytes()),
+            ("/setting/mlv2_card_read.elf", (comp_dir / "mlv2_card_read.elf").read_bytes()),
+            ("/setting/mlv2_sd_boot.sh", Path(str(pkg_receipt["script_path"])).read_bytes()),
+        ]
+        for remote, blob in uploads:
+            if len(blob) >= 32768:
+                raise RuntimeError(f"SD-Boot payload {remote} exceeds 32 KiB Senser transfer bound ({len(blob)} B)")
+
+        senser_files: dict[str, dict[str, object]] = {}
+
+        def _on_senser(cam: Any) -> None:
+            emit("sd_boot_senser", "running", "Installing SD-Boot hook & script into /setting via Senser...")
+            previous_preload, preload_existed = read_preload_safe(cam)
+            ledger = CameraLedger(self.data_dir, identity)
+            ledger.ensure_snapshot(preload=previous_preload, preload_existed=preload_existed)
+            for remote, blob in uploads:
+                cam.writeFile(remote, blob)
+                if cam.readFile(remote) != blob:
+                    raise RuntimeError(f"SD-Boot readback verification failed for {remote}")
+                senser_files[remote] = {
+                    "bytes": len(blob),
+                    "sha256": _sha256_bytes(blob),
+                    "readback_verified": True,
+                }
+            desired = previous_preload
+            hook_line = b"/setting/mlv2_sd_boot_hook.so"
+            if hook_line not in previous_preload.split():
+                prefix = previous_preload.rstrip()
+                desired = (prefix + b"\n" + hook_line + b"\n") if prefix else (hook_line + b"\n")
+                cam.writeFile("/etc/ld.so.preload", desired)
+                if cam.readFile("/etc/ld.so.preload") != desired:
+                    raise RuntimeError("Preload read-back mismatch for SD-Boot hook")
+            emit("sd_boot_senser", "done", "SD-Boot installed in /setting. Power-cycle the camera to load mods.")
+
+        self.transport.run_senser(_on_senser)
+        return {"sd_boot_tar": pkg_receipt, "senser_files": senser_files}
+
     def execute_install(
         self,
         plan: dict[str, object],
@@ -1390,6 +1536,7 @@ class CameraService:
 
         tweak_changes = list(plan.get("tweak_changes") or [])
         needs_bootstrap = bool(plan.get("needs_debugger_bootstrap"))
+        needs_sd_boot = bool(plan.get("needs_sd_boot_install"))
         if tweak_changes:
             cam_bootstrap = str(plan.get("camera_bootstrap_mode") or "senser_ff01")
             if cam_bootstrap not in ("senser_ff01", "senser"):
@@ -1399,7 +1546,7 @@ class CameraService:
         desired_map = {str(t["id"]): bool(t["enabled"]) for t in tweak_changes}
         tweak_result: dict[str, object] = {}
         msc_identity: dict[str, str] | None = None
-        if tweak_changes or needs_bootstrap:
+        if tweak_changes or needs_bootstrap or needs_sd_boot:
             msc_identity = self.transport.detect_msc_identity()
 
         def _record_tweak_ledger() -> None:
@@ -1448,6 +1595,10 @@ class CameraService:
                 out_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
                 receipt["receipt_path"] = str(out_path)
                 return receipt
+
+        if needs_sd_boot:
+            assert msc_identity is not None
+            receipt["sd_boot"] = self._execute_sd_boot_install(plan, mlv2_status, emit, msc_identity)
 
         if plan.get("needs_runtime_sync"):
             if tweak_changes and not needs_bootstrap and not self._can_reach_debugger():
