@@ -36,6 +36,38 @@ def capture_digest(events):
 
 
 class FullSystemRouting(unittest.TestCase):
+    def test_native_iif_interrupt_and_bank_update(self):
+        from tests.test_dfeout_mode_timing_callers import initialized_guest, writes
+
+        ram = CAPTURE.parent / "full-idle/actual60.bin"
+        if not ram.is_file():
+            self.skipTest("local stock E8143 recording RAM required")
+        data = ram.read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "9c7ca8f75c9bec484e5b7e367b1cef0fd10b1c9d0f7d4be3756ac735acd8f26b")
+        banks.DriverBanks.setUpClass()
+        for status_48, status_4c in ((0, 0), (0, 1), (1, 0), (1, 1)):
+            with self.subTest(status_48=status_48, status_4c=status_4c):
+                guest, _ = initialized_guest()
+                for start, end, _ in guest.vm.mem_regions():
+                    low, high = max(start, 0x64000000), min(end + 1, 0x645C6000)
+                    if low < high:
+                        guest.vm.mem_write(low, data[low - 0x635C6000:high - 0x635C6000])
+                put(guest.vm, 0xF3120048, status_48)
+                put(guest.vm, 0xF312004C, status_4c)
+                self.assertEqual(guest.call(0x6375B08C, 35, 0x6375B08D), status_48)
+                expected = []
+                if status_4c:
+                    expected.append((0x6375A9DE, 0xF312004C, 1))
+                if status_48:
+                    expected.extend([
+                        (0x6375A9D2, 0xF3120048, 1),
+                        (0x6375BA32, 0xF3120038, 0x101),
+                        (0x63CC3B76, 0xF3000038, 1),
+                        (0x63CC3B76, 0xF3100038, 0),
+                    ])
+                self.assertEqual(writes(guest), expected)
+
     def test_full_system_interrupt_caller(self):
         image = _find_avcam_image()
         ram = CAPTURE.parent / "full-idle/actual60.bin"
