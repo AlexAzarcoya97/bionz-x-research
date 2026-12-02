@@ -1484,8 +1484,10 @@
       "vaddr": "0x003e8430",
       "size": 18,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList20getScrollAreaStepNumEv",
@@ -1502,8 +1504,10 @@
       "vaddr": "0x003e844c",
       "size": 18,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList14getListItemNumEv",
@@ -1608,8 +1612,10 @@
       "vaddr": "0x003e8802",
       "size": 34,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList17setSkipDispLineNoEj",
@@ -1626,16 +1632,20 @@
       "vaddr": "0x003e882e",
       "size": 32,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList15isSeparatorLineEj",
       "vaddr": "0x003e884e",
       "size": 36,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList17setStopAnimOffsetEf",
@@ -1680,32 +1690,40 @@
       "vaddr": "0x003e8e6c",
       "size": 26,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList13setSelectModeENS_10SelectModeE",
       "vaddr": "0x003e8e90",
       "size": 26,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList21setScrollLastPageModeENS_18ScrollLastPageModeE",
       "vaddr": "0x003e8eb4",
       "size": 26,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList7setLoopEb",
       "vaddr": "0x003e8ed8",
       "size": 26,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList10setItemFitEb",
@@ -1730,8 +1748,10 @@
       "vaddr": "0x003e9418",
       "size": 16,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8545"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList20reqScrollByBarScrollEiii",
@@ -1786,9 +1806,10 @@
       "vaddr": "0x003ea84a",
       "size": 52,
       "cpp_class": "GEN_GridList",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8567"
       ]
     },
     {
@@ -1804,8 +1825,10 @@
       "vaddr": "0x003eab72",
       "size": 178,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8567"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList13unsetListItemEi",
@@ -1820,9 +1843,10 @@
       "vaddr": "0x003eb1c8",
       "size": 68,
       "cpp_class": "GEN_GridList",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8567"
       ]
     },
     {
