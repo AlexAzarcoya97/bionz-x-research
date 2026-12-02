@@ -967,6 +967,7 @@ records = [
   "E2440",
   "E2441",
   "E2442",
+  "E2443",
 ]
 
 [[entity]]
@@ -7077,3 +7078,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The original rectangle update selects a byte step for each of four slots, applies two unsigned thresholds, and passes the result with doubled-center coordinates. Both stock extracts reproduce 288 numerical calls and argument handoffs."
 evidence = ["E2442"]
+
+[[claim]]
+id = "C663"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original rectangle update computes doubled centers and applies four signed history counters. The center and extent calls use different reset flags. Both stock extracts reproduce 1,296 four-call paths and 5,184 returns from positive-area rectangle fixtures."
+evidence = ["E2443"]

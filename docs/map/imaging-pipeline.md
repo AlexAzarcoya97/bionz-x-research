@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 530 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 531 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -451,6 +451,7 @@ Current knowledge:
 - **C2437** `OFFLINE` The original autofocus overlap caller copies the input rectangle, loads its orientation selector, and returns with the measured clipped result. Both stock extracts reproduced 81 cases across selectors 0, 1 and 2. The remaining selector route enters diagnostics. ([E2437](../evidence/2437-avcam-af-overlap-orientation-caller.md))
 - **C2441** `OFFLINE` Original callers construct typed signed and unsigned frame copies, fit a centered 20-by-20 focus box, and clip a positive-area rectangle. Both stock extracts reproduce 81 caller-window returns and 108 method returns across three canvas sizes. ([E2441](../evidence/2441-avcam-typed-focus-frame-copies-and-axis-constraints.md))
 - **C2442** `OFFLINE` The original rectangle update selects a byte step for each of four slots, applies two unsigned thresholds, and passes the result with doubled-center coordinates. Both stock extracts reproduce 288 numerical calls and argument handoffs. ([E2442](../evidence/2442-avcam-numerical-rectangle-update-step.md))
+- **C2443** `OFFLINE` The original rectangle update computes doubled centers and applies four signed history counters. The center and extent calls use different reset flags. Both stock extracts reproduce 1,296 four-call paths and 5,184 returns from positive-area rectangle fixtures. ([E2443](../evidence/2443-avcam-rectangle-update-history-for-centers-and-extents.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -889,7 +890,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (530 files)
+## Record index (531 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1380,6 +1381,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2440](../evidence/2440-avcam-white-balance-grid-contrast.md) |  | White-balance grid activity and two inverse Q8 weights |  | The corrected index gives `0x63aed91c` one exact 232-byte S9R code/prologue row. The original entry equals the fixed key. The 220-byte body through the native return has SHA-256 `00de01021581976bea30a5f6804c01fea26fddd90 / Save the Python fence as `verify.py` in a temporary directory named by `PACKET`. From the repository root, run with assertions enabled, Capstone 5.0.7 and Unicorn 2.1.4. Supply two independent ILCE-6400 v2.00 stock extra |
 | [E2441](../evidence/2441-avcam-typed-focus-frame-copies-and-axis-constraints.md) |  | Typed focus-frame copies and two axis constraints |  | Four corrected S9R prologue keys behind the original AF overlap and centered-box routes qualify for **UNMAPPED → SPEC_READY**. The original callers enter ahead of the indexed prologues. Each prefix belongs to the method, / Save the Python fence as `verify.py` in a temporary directory named by `PACKET`. Run from the repository root with Python assertions enabled and Unicorn 2.1.4. The stock ILCE-6400 v2.00 image is 16,674,456 bytes at `0x63 |
 | [E2442](../evidence/2442-avcam-numerical-rectangle-update-step.md) |  | Numerical rectangle update step selection |  | The stock replay supports the S9R transition at `0x63da2ac4` **UNMAPPED → SPEC_READY**. The corrected 58,144-row index identifies a 72-byte prologue. The sole indexed incoming BL, at `0x63da2bb6` in the rectangle update  / Save the Python fence as `verify.py` in a temporary directory named by `PACKET`. From the repository root, run with assertions enabled and Unicorn 2.1.4. The stock ILCE-6400 v2.00 image is 16,674,456 bytes at `0x635c6000 |
+| [E2443](../evidence/2443-avcam-rectangle-update-history-for-centers-and-extents.md) |  | Rectangle update history for centers and extents |  | The evidence supports **DECOMPILED → SPEC_READY** for S9R key `0x63da2b0c`. The stock native entry is `0x63da2b0a`. Its initial comparison supplies flags across the indexed prologue. The corrected 88-byte index interval  / Save the Python fence as `verify.py` in a temporary directory named by `PACKET`. From the repository root, run with assertions enabled, Capstone 5.0.7 and Unicorn 2.1.4. The stock ILCE-6400 v2.00 image is 16,674,456 byte |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

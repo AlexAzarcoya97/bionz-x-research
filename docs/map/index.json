@@ -1191,7 +1191,8 @@
         "C2433",
         "C2437",
         "C2441",
-        "C2442"
+        "C2442",
+        "C2443"
       ],
       "inactive_claims": []
     },
@@ -3675,7 +3676,8 @@
         "C658",
         "C660",
         "C661",
-        "C662"
+        "C662",
+        "C663"
       ],
       "inactive_claims": [
         "R06",
@@ -25265,6 +25267,22 @@
         "status": "verified-offline"
       }
     ],
+    "E2443": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2443",
+        "file": "2443-avcam-rectangle-update-history-for-centers-and-extents.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C663",
+        "file": "2443-avcam-rectangle-update-history-for-centers-and-extents.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37380,6 +37398,10 @@
       "qemu-a6400"
     ],
     "2442-avcam-numerical-rectangle-update-step.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2443-avcam-rectangle-update-history-for-centers-and-extents.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
