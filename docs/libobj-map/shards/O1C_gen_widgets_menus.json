@@ -1806,9 +1806,10 @@
       "vaddr": "0x003ea84a",
       "size": 52,
       "cpp_class": "GEN_GridList",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8567"
       ]
     },
     {
@@ -1824,8 +1825,10 @@
       "vaddr": "0x003eab72",
       "size": 178,
       "cpp_class": "GEN_GridList",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8567"
+      ]
     },
     {
       "symbol": "_ZN12GEN_GridList13unsetListItemEi",
@@ -1840,9 +1843,10 @@
       "vaddr": "0x003eb1c8",
       "size": 68,
       "cpp_class": "GEN_GridList",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "evidence": [
-        "E2749"
+        "E2749",
+        "E8567"
       ]
     },
     {
