@@ -485,6 +485,7 @@ records = [
   "E8130",
   "E8136",
   "E8137",
+  "E8129",
   "E8111",
 ]
 
@@ -3977,3 +3978,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "Sixty-eight original DFE caller operands are distinguished by 136 zero-stub replays of native formatting, argument discard and filename lookup."
 evidence = ["E8137"]
+
+[[claim]]
+id = "C8129"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Nineteen default drive IDs reach original mode parameter programming and start. All twenty experiments, including a dedicated AIF comparison, record 10188 ordered writes. A source comparison locates differences from the separate ZV-E10 standalone path."
+evidence = ["E8129"]

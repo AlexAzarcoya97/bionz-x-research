@@ -1593,7 +1593,8 @@
         "C8128",
         "C8130",
         "C8136",
-        "C8137"
+        "C8137",
+        "C8129"
       ],
       "inactive_claims": []
     },
@@ -28770,6 +28771,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8129": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8129",
+        "file": "8129-dfeout-preview-setup-and-standalone-comparison.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8130": [
       {
         "area": "imaging-pipeline",
@@ -37245,6 +37255,9 @@
       "imaging-pipeline"
     ],
     "8128-dfeout-iif-controller-and-mif-selection.md": [
+      "imaging-pipeline"
+    ],
+    "8129-dfeout-preview-setup-and-standalone-comparison.md": [
       "imaging-pipeline"
     ],
     "8130-dfeout-crossbar-clocks-and-native-graph.md": [

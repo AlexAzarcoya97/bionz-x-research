@@ -3,11 +3,11 @@
 - image `av-cam.bin` (`16,674,456` B)
 - sha256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`
 
-**Overall maturity: 92.08 %**
+**Overall maturity: 93.32 %**
 
 | Metric | Weight | Maturity | Denominator |
 | --- | ---: | ---: | ---: |
-| Research contracts | 20% | 67.62 % | 21 |
+| Research contracts | 20% | 73.81 % | 21 |
 | Target MMIO pages | 10% | 96.55 % | 29 |
 | Register sites | 30% | 100.00 % | 592 |
 | Accessor functions | 25% | 99.39 % | 66 |
@@ -24,5 +24,5 @@
 | O2B Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 2 | 3 | 2 | 80 | 25 | 13 | 98.86 % |
 | O2C RdcW0 & AIF RAW DMA writers | 2 | 3 | 5 | 0 | 5 | 97 | 99.09 % |
 | O2D IIF/MIF handoff into the ISP | 2 | 2 | 4 | 12 | 16 | 10 | 95.91 % |
-| O2E Stock preview arming sequence | 2 | 3 | 0 | 0 | 0 | 60 | 94.44 % |
+| O2E Stock preview arming sequence | 2 | 3 | 0 | 0 | 0 | 60 | 96.51 % |
 | O9R Residue: unattributed DFE-path items | 2 | 0 | 0 | 0 | 0 | 0 | 0.00 % |

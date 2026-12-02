@@ -10,25 +10,29 @@
     {
       "id": "per-mode-arm-order",
       "description": "Golden ordered register-write script per drive mode (movie, still, HFR)",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E8110"
+        "E8110",
+        "E8129"
       ]
     },
     {
       "id": "preview-call-chain",
       "description": "Call chain from the live-view / mode-change root to every O1/O2 writer, with order",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
         "E8109",
-        "E8111"
+        "E8111",
+        "E8129"
       ]
     },
     {
       "id": "standalone-diff-checklist",
       "description": "Checklist of stock writes a standalone bring-up must reproduce, ranked by position in the sequence",
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8129"
+      ]
     }
   ],
   "pages": [],
