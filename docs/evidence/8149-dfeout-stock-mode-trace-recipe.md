@@ -44,7 +44,7 @@ PY
 
 ## Observe a stock mode
 
-Select `MODE=movie60`, `MODE=movie120`, `MODE=still` or `MODE=movie60-idle`. Set `WATCH_SCOPE=mode` for the first-arm traces or `WATCH_SCOPE=joint` for the combined receiver/DFE observation. The rear-panel inputs below operate the firmware's own menu. The 120p sequence follows the clean packaged settings through Camera Settings 2, Movie1, Record Setting. Confirm the selected on-screen value in `selected_setting.ppm`. Settlement times are host time, and the timestamps in `events.jsonl` and the TCG observer log use a common monotonic clock.
+Select `MODE=movie60`, `MODE=movie120`, `MODE=still` or `MODE=movie60-idle`. Set `WATCH_SCOPE=mode` for the first-arm traces or `WATCH_SCOPE=joint` for the combined receiver/DFE observation. The [E8152 publication trace](8152-dfeout-frame-worker-publication.md) uses `WATCH_SCOPE=publication`. The rear-panel inputs below operate the firmware's own menu. The 120p sequence follows the clean packaged settings through Camera Settings 2, Movie1, Record Setting. Confirm the selected on-screen value in `selected_setting.ppm`. Settlement times are host time, and the timestamps in `events.jsonl` and the TCG observer log use a common monotonic clock.
 
 ```sh
 export MODE=movie60 WATCH_SCOPE=mode
@@ -63,6 +63,8 @@ watch_name, watch_hash = {
              "195c4472face3fea8241a4600d22ac7e20efb64f5e742ef7fba954d82b2401e3"),
     "joint": ("dfeout-preview-joint-watch.txt",
               "5fb32f0e410ef6598ceeb76d309f1b4beaa4a5c915500a7e8287011ae5910229"),
+    "publication": ("dfeout-formatter-publication-watch.txt",
+                    "b1bd701c94ce52ef88e87cbb3a405b478f80e49cd5d5fdf159e7d0fefaefdf8c"),
 }[scope]
 out = base / (mode if scope == "mode" else f"{scope}-{mode}")
 out.mkdir(exist_ok=False)
@@ -126,7 +128,7 @@ with patch.object(flow, "build_wbi_env", observe), flow.WbiQemuSession(
 PY
 ```
 
-The [mode watch file](../../emulators/qemu-a6400/tools/dfeout-mode-watch.txt) records 32-bit pointer contents at the specified sites and all stores to virtual addresses in `[0xfc021000,0xfc0e2000)` from original PCs in `[0x635c6000,0x63dd0000)`. Neither public watch file injects register values, memory or returns. The optional IIF1 model and idle no-field NFC input are QEMU device settings. Multiple guest CPUs can interleave stores during one call.
+The [mode watch file](../../emulators/qemu-a6400/tools/dfeout-mode-watch.txt) records 32-bit pointer contents at the specified sites and all stores to virtual addresses in `[0xfc021000,0xfc0e2000)` from original PCs in `[0x635c6000,0x63dd0000)`. No public watch file injects register values, memory or returns. The optional IIF1 model and idle no-field NFC input are QEMU device settings. Multiple guest CPUs can interleave stores during one call.
 
 Match the event timestamp to the requested mode, public request, selected resource, acquired channel, setup and start. For the 60p REC transition, look for a public request with key 5 at 0x63d1fd50, resource 0x39 in r0 at 0x63cd64b6, a channel written through r4 at 0x63cd64dc, setup at 0x63d1fff2 (r1 channel, r2 descriptor, r3 sync), and start at 0x63d20078 (r1 channel, r2 start argument). Timing flag updates also happen during live view. A later fault, duplicate acquisition, selection-only event or missing stage must be recorded with its own boundary. Follow the actual screens and trace for still or 120p. Actual sensor frames, measured physical frame rates and media persistence are outside this observation.
 
