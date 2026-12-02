@@ -1888,8 +1888,10 @@
       "referencing_functions": [
         "0x63922d40"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f17c00",
@@ -1897,8 +1899,10 @@
       "referencing_functions": [
         "0x63923874"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f17c4e",
@@ -1940,8 +1944,10 @@
       "referencing_functions": [
         "0x639258c4"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f18255",
@@ -1949,15 +1955,19 @@
       "referencing_functions": [
         "0x63926108"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f182a7",
       "keyword": "overflow",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f18301",
@@ -1965,8 +1975,10 @@
       "referencing_functions": [
         "0x63926108"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f18411",
@@ -2031,8 +2043,10 @@
       "va": "0x63f27eda",
       "keyword": "_dfe",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f2801e",
@@ -2040,8 +2054,10 @@
       "referencing_functions": [
         "0x6398d2bc"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f29477",
@@ -2049,8 +2065,10 @@
       "referencing_functions": [
         "0x6398e370"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8119"
+      ]
     },
     {
       "va": "0x63f3d5fb",
