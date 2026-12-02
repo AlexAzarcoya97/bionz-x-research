@@ -96,6 +96,7 @@ records = [
   "E8561",
   "E8562",
   "E8563",
+  "E8564",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1173,6 +1174,11 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "The OSD caller walks 32-byte layers in descending index order and passes distinct source dimensions and target rectangles. Only the full input word 1 sets the mute byte. Twenty-two O9R caller-side import contracts advance to DECOMPILED. The Thumb caller at 0x00711ec4 passes OsdImageSize records to the dataflow provider. A zero count still publishes an empty image entry. The three target cache halfwords start at context+0x3c. The OsdMute path starts at 0x0071168c. Provider behavior and visible results remain open."
 evidence = ["E8563"]
+id = "C8564"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Sixteen playback and editing callers resolve a media ID through one catalog. A matched zero type selects the unknown-media branch. Fifteen O9R subsystem tags advance to DECOMPILED. The lookup at 0x0038a410 returns the first matching descriptor word. On-screen playback zoom, panorama and other consumers use two columns of the 20-row media-type table. Missing IDs can reach an external iterator. The physical catalog and playback output remain open."
+evidence = ["E8564"]
 
 [[frontier]]
 id = "F01"
