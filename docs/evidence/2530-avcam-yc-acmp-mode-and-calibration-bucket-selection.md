@@ -1,6 +1,6 @@
 # E2530 — YC CalcAcmp output fields across six ordinary modes
 
-The named stock routine `YC: CalcAcmp` at `0x6399f51a` writes two or four fields in a six-byte destination record. Its corrected-index row is 510 bytes. The packaged name reference and original BL at `0x6399f6b8` link it to the byte-producing child already verified in [E1870](1870-avcam-yc-interpolated-byte-outputs.md).
+The named stock routine `YC: CalcAcmp` writes two or four fields in a six-byte destination record. This replay starts at the 510-byte fixed index key `0x6399f51a`, with mode and source already in r1 and r2. For the native entry at `0x6399f514` and its two photographic callers, see [E2537](2537-avcam-yc-acmp-native-entry-and-photographic-callers.md). The packaged name reference and original BL at `0x6399f6b8` link it to the byte-producing child already verified in [E1870](1870-avcam-yc-interpolated-byte-outputs.md).
 
 | Mode | Ordinary outputs |
 | --- | --- |
@@ -12,7 +12,7 @@ The packaged remap for profiles 0, 1, 2 and 3 is 0, 1, 1 and 0. For modes 1 and 
 
 The nibble override in modes 1 and 2 requires the bank byte to equal 1, the full word at source +0x2c to equal zero, source +0x79 to equal 1 and the selector at +0x7c to be at most four. The fixtures discriminate a nonzero upper half of the source word. Each of the two five-way switch tables supplies the low nibble to +4 and high nibble to +5. Modes 3, 4 and 6 omit the +0x2c test. The tests cover all five selectors and the out-of-range fallback, both table orders, flat and repeated knots, and twelve child-input patterns.
 
-Each extract passed **39,600 observed calls and 39,600 hook-free calls** with independent expected destination pages. Both profiles check the source bytes, surrounding canaries, SP and r4–r11. All 172 ordinary instruction starts executed. In the 16 explicit conditional branches, the only two untaken outcomes enter invalid-mode reporting. Each five-way switch reached all five destinations. Two embedded jump tables are excluded from the instruction count.
+Each extract passed **39,600 observed calls and 39,600 hook-free calls** with independent expected destination pages. Both profiles check the source bytes, surrounding canaries, SP and r4–r11. All 172 ordinary instruction starts from the indexed prologue executed. In the 16 explicit conditional branches, the only two untaken outcomes enter invalid-mode reporting. Each five-way switch reached all five destinations. Two embedded jump tables are excluded from the instruction count.
 
 The S9R row advances once from **UNMAPPED to SPEC_READY** for the six ordinary modes, profile indices 0–3, ordered valid calibration and disjoint buffers. E1870 identified this caller as provenance for `0x6399f428` and graded that child and a separate routine. It booked no grade for the CalcAcmp parent. The earlier strengthening of the separate sharpening parent in [E2524](2524-avcam-yc-sharpening-six-mode-parent-return.md) also has its own row. Photographic effects on a running camera remain unmeasured.
 

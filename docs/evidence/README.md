@@ -1078,6 +1078,12 @@ snapshot or its recorded test count.
 | [E2530](2530-avcam-yc-acmp-mode-and-calibration-bucket-selection.md) | 2026-12-03 | YC CalcAcmp output fields across six ordinary modes |
 | [E2531](2531-avcam-forward-color-calibration-through-three-photographic-callers.md) | 2026-12-03 | Forward color calibration through three photographic callers |
 | [E2532](2532-avcam-inverse-color-calibration-widths-segments-and-caller-stores.md) | 2026-12-03 | Inverse color calibration widths, segment selection and caller stores |
+| [E2533](2533-avcam-inverse-color-projection-normalization-and-matrix.md) | 2026-12-03 | Inverse color lookup through piecewise, table and matrix projection |
+| [E2534](2534-avcam-autofocus-rectangle-assignment-and-history-copies.md) | 2026-12-03 | Autofocus rectangle assignment and history copies |
+| [E2535](2535-avcam-photographic-report-operands-and-tag-attribution.md) | 2026-12-03 | Recording and proxy geometry reports and six unresolved photographic tags |
+| [E2536](2536-avcam-noise-reduction-profile-and-repeated-knot-outputs.md) | 2026-12-03 | Noise-reduction profiles, repeated knots and fixed-bank outputs |
+| [E2537](2537-avcam-yc-acmp-native-entry-and-photographic-callers.md) | 2026-12-03 | Native CalcAcmp entry and both photographic caller windows |
+| [E2538](2538-avcam-yc-coring-clamp-publication-through-both-photographic-callers.md) | 2026-12-03 | YC coring publication through both photographic callers |
 | [E1790](1790-avcam-main-yc-jpeg-request.md) | 2026-11-28 | Two original JPEG selectors and an exact source-format correction for the Main YC registrar. |
 | [E1789](1789-avcam-apsc-and-frame-size-crop.md) | 2026-11-28 | Original crop computation, checker gates and three named camera-setting diagnostics. |
 | [E1788](1788-avcam-color-lut-and-gamma-inverse.md) | 2026-11-28 | Original per-node color LUT packing and local inverse gamma interpolation against independent scalar formulas. |

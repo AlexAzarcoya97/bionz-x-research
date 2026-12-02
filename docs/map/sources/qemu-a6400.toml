@@ -1052,6 +1052,12 @@ records = [
   "E2530",
   "E2531",
   "E2532",
+  "E2533",
+  "E2534",
+  "E2535",
+  "E2536",
+  "E2537",
+  "E2538",
 ]
 
 [[entity]]
@@ -7762,7 +7768,7 @@ evidence = ["E2529"]
 id = "C750"
 entities = ["qemu.avcam-map"]
 status = "verified-offline"
-text = "The original YC CalcAcmp routine publishes its ordinary mode-specific fields. Per extract, 39,600 observed calls and 39,600 hook-free controls cover all 172 ordinary instructions, both five-way selector tables and repeated knots. One previously unbooked S9R row advances."
+text = "The original YC CalcAcmp routine publishes its ordinary mode-specific fields. Per extract, 39,600 observed calls and 39,600 hook-free controls cover all 172 ordinary instructions from the indexed prologue, both five-way selector tables and repeated knots. One previously unbooked S9R row advances."
 evidence = ["E2530"]
 
 [[claim]]
@@ -7778,3 +7784,45 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The stock inverse color owner returns through seven local branch decisions and all twenty curve segments in both numerical modes. Width-discriminating fixtures verify signed raw arithmetic, equal knots and the bounded caller stores. The existing LOCATED row advances to SPEC_READY for the tested ordinary contract."
 evidence = ["E2532"]
+
+[[claim]]
+id = "C753"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The inverse color lookup returns independently predicted packed levels and residues under three ordinary calibration routes. Each stock extract reproduces 492 observed and 492 hook-free returns, including all table buckets and signed matrix width boundaries. One existing S9R grade advances."
+evidence = ["E2533"]
+
+[[claim]]
+id = "C754"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Three fixed S9R functions copy four rectangle halfwords and preserve the other destination fields. Six original photographic caller windows reproduce 384 returns with hooks and 384 without hooks per extraction."
+evidence = ["E2534"]
+
+[[claim]]
+id = "C755"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Stock geometry-writer and report windows reproduce four unsigned fields for recording and proxy rows. The paired extracts produce eight formatted messages and 48 bypasses each in both observer profiles. Six other photographic tags still lack an attributable consumer in the checked representations."
+evidence = ["E2535"]
+
+[[claim]]
+id = "C756"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Stock CalcSk returns full coefficient records in all eight ordinary profiles. Each extract reproduces 6,084 observed returns and 6,084 hook-free controls, including mixed repeated knots, full-word ignored selectors and both original photographic call sites. One S9R row advances."
+evidence = ["E2536"]
+
+[[claim]]
+id = "C757"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both photographic callers pass the source pointer and the six-byte destination to CalcAcmp. A six-byte prefix loads the mode from source +0x88 before the indexed prologue. Paired replays verify the returned destination through all six modes with zero additional grade movement."
+evidence = ["E2537"]
+
+[[claim]]
+id = "C758"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Both photographic callers execute native CalcCoring through return. Each stock extraction reproduces 44 observed returns and 44 hook-free controls across six modes, including both destinations and all 80 ordinary parent instruction starts. One S9R grade advances."
+evidence = ["E2538"]

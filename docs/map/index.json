@@ -927,7 +927,8 @@
         "C2527",
         "C2529",
         "C2531",
-        "C2532"
+        "C2532",
+        "C2533"
       ],
       "inactive_claims": [
         "C7940"
@@ -1171,7 +1172,9 @@
         "C2522",
         "C2523",
         "C2524",
-        "C2530"
+        "C2530",
+        "C2536",
+        "C2537"
       ],
       "inactive_claims": []
     },
@@ -1331,7 +1334,8 @@
       "active_claims": [
         "C41",
         "C401",
-        "C409"
+        "C409",
+        "C2538"
       ],
       "inactive_claims": []
     },
@@ -1408,7 +1412,8 @@
         "C95",
         "C98",
         "C259",
-        "C399"
+        "C399",
+        "C2534"
       ],
       "inactive_claims": []
     },
@@ -1502,7 +1507,8 @@
         "C76",
         "C265",
         "C269",
-        "C5011"
+        "C5011",
+        "C2535"
       ],
       "inactive_claims": []
     },
@@ -3937,7 +3943,13 @@
         "C749",
         "C750",
         "C751",
-        "C752"
+        "C752",
+        "C753",
+        "C754",
+        "C755",
+        "C756",
+        "C757",
+        "C758"
       ],
       "inactive_claims": [
         "R06",
@@ -27006,6 +27018,102 @@
         "status": "verified-offline"
       }
     ],
+    "E2533": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2533",
+        "file": "2533-avcam-inverse-color-projection-normalization-and-matrix.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C753",
+        "file": "2533-avcam-inverse-color-projection-normalization-and-matrix.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2534": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2534",
+        "file": "2534-avcam-autofocus-rectangle-assignment-and-history-copies.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C754",
+        "file": "2534-avcam-autofocus-rectangle-assignment-and-history-copies.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2535": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2535",
+        "file": "2535-avcam-photographic-report-operands-and-tag-attribution.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C755",
+        "file": "2535-avcam-photographic-report-operands-and-tag-attribution.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2536": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2536",
+        "file": "2536-avcam-noise-reduction-profile-and-repeated-knot-outputs.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C756",
+        "file": "2536-avcam-noise-reduction-profile-and-repeated-knot-outputs.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2537": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2537",
+        "file": "2537-avcam-yc-acmp-native-entry-and-photographic-callers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C757",
+        "file": "2537-avcam-yc-acmp-native-entry-and-photographic-callers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2538": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2538",
+        "file": "2538-avcam-yc-coring-clamp-publication-through-both-photographic-callers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C758",
+        "file": "2538-avcam-yc-coring-clamp-publication-through-both-photographic-callers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40232,6 +40340,30 @@
       "qemu-a6400"
     ],
     "2532-avcam-inverse-color-calibration-widths-segments-and-caller-stores.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2533-avcam-inverse-color-projection-normalization-and-matrix.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2534-avcam-autofocus-rectangle-assignment-and-history-copies.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2535-avcam-photographic-report-operands-and-tag-attribution.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2536-avcam-noise-reduction-profile-and-repeated-knot-outputs.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2537-avcam-yc-acmp-native-entry-and-photographic-callers.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2538-avcam-yc-coring-clamp-publication-through-both-photographic-callers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
