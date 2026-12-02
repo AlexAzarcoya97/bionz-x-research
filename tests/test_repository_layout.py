@@ -38,7 +38,7 @@ MOVED_LAUNCHERS = {
 # Top-level layout (docs/LAYOUT_MIGRATION.md): products in apps/, emulators in
 # emulators/, preserved research in research/. Old top-level homes must not return.
 TOP_LEVEL_DIRECTORIES = (
-    ".agent", ".github", ".opencode", "apps", "docs", "emulators", "installer", "mods", "research", "scripts", "src", "tests", "tools",
+    ".github", "apps", "docs", "emulators", "installer", "mods", "research", "scripts", "src", "tests", "tools",
 )
 ALLOWED_ROOT_FILES = (
     ".gitattributes",
@@ -46,7 +46,6 @@ ALLOWED_ROOT_FILES = (
     ".mcp.json.example",
     ".stignore",
     "AGENTS.MD",
-    "BM_BLOCKERS_TODO.md",
     "CONTRIBUTING.MD",
     "LICENSE",
     "README.md",
