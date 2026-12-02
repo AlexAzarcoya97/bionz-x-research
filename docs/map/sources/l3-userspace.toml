@@ -64,6 +64,7 @@ records = [
   "E8529",
   "E8530",
   "E8532",
+  "E8569",
   "E8533",
   "E8534",
   "E8535",
@@ -1072,3 +1073,10 @@ entities = ["l3.elf-abi-softfloat"]
 status = "verified-offline"
 text = "Across ZV-E10 2.03, ILCE-6400 2.00, and ILCE-6400A 1.01, im.elf is ET_EXEC EM_ARM with e_flags = 0x05000002 (EABI5, EF_ARM_ABI_FLOAT_HARD clear) and .gnu.version_r requiring only GLIBC_2.4 and GCC_3.5 (plus OPENSSL_3.0.0 on ZV-E10 2.03 and ILCE-6400A 1.01)."
 evidence = ["E0812:zve10"]
+
+[[claim]]
+id = "C8569"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Shard O2A (`docs/libobj-map/shards/O2A_model_camera_media.json`) reads seven libObj.so camera/media init exports in full from the updater 2.00 image (SHA-256 `60ffd2b0...`, load base 0): `InfraMediaConfig_Init`, `InfraAdjMedia_Init`, `CameraBackground_act`, `CameraBackground_init`, `CameraBackground_inact`, `initializeModelConfig` and `initializeModelTree`, raising them `LOCATED -> DECOMPILED` (E8569). The tag `CAMPRF_SRV` (seven strings, one consumer function `0x003e4a00`) also moves `LOCATED -> DECOMPILED` after that consumer is read in full. Each export allocates or tail-calls through a pc-relative data word; helper targets are not graded. Nothing is `SPEC_READY`: no original byte was executed."
+evidence = ["E8569"]

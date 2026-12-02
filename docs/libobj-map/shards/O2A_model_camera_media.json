@@ -43,8 +43,10 @@
       "vaddr": "0x0011f8f8",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8569"
+      ]
     },
     {
       "symbol": "InfraMediaConfig_Exit",
@@ -81,8 +83,10 @@
       "vaddr": "0x0014f61c",
       "size": 44,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8569"
+      ]
     },
     {
       "symbol": "InfraAdjMedia_Exit",
@@ -99,32 +103,40 @@
       "vaddr": "0x0019bfd4",
       "size": 20,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8569"
+      ]
     },
     {
       "symbol": "CameraBackground_init",
       "vaddr": "0x0019c164",
       "size": 20,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8569"
+      ]
     },
     {
       "symbol": "CameraBackground_inact",
       "vaddr": "0x0019c5a0",
       "size": 20,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8569"
+      ]
     },
     {
       "symbol": "initializeModelConfig",
       "vaddr": "0x0038e608",
       "size": 28,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8569"
+      ]
     },
     {
       "symbol": "terminateModelConfig",
@@ -151,8 +163,10 @@
       "vaddr": "0x0039cc98",
       "size": 28,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8569"
+      ]
     },
     {
       "symbol": "terminateModelTree",
@@ -1692,9 +1706,10 @@
       "tag": "CAMPRF_SRV",
       "occurrences": 7,
       "sample_vaddr": "0x00f24002",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8569"
       ]
     },
     {
@@ -1803,8 +1818,8 @@
   "functions": {
     "total": 188,
     "unmapped": 0,
-    "located": 136,
-    "decompiled": 48,
+    "located": 129,
+    "decompiled": 55,
     "spec_ready": 4,
     "sample_entries": [
       {
