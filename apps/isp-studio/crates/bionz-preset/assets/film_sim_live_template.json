@@ -1,7 +1,7 @@
 {
   "schema": "bionz-live-picker-template/1",
   "source": "mods/film_sims/live_picker/film_sim_live_template.c",
-  "source_sha256": "3810a7a80f04863b018fb40694c4008c9d94871a9549683248db80c52455da8c",
+  "source_sha256": "a6fb9b19a2bfa184ade15568bd221676676d85928146aeddd2a4df9d62036154",
   "compiler": "Homebrew clang version 22.1.8",
   "flags": "--target=thumbv7-linux-gnueabi -mthumb -mcpu=cortex-a5 -mfloat-abi=softfp -mfpu=vfpv4-d16 -mno-movt -Os -ffreestanding -fno-builtin -nostdlib -fno-stack-protector -fomit-frame-pointer -Wall -Wextra -Werror -fpie -fvisibility=hidden -Imods/film_sims/live_picker",
   "hook": "0x0655a528",

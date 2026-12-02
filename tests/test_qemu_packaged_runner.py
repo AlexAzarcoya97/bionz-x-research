@@ -222,6 +222,49 @@ class ReceiptHelpersTests(unittest.TestCase):
             info = runner.jpeg_core_size(path)
             self.assertIsNone(info["core_bytes"])
 
+    def test_extra_mod_parser_and_session_wiring(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            a = root / "a.mod"
+            b = root / "b.mod"
+            a.write_bytes(b"A")
+            b.write_bytes(b"B")
+            args = runner.build_parser().parse_args([
+                "--out-dir", str(root / "out"),
+                "--mod", str(a),
+                "--extra-mod", str(b),
+                "--extra-mod", str(a),
+            ])
+            self.assertEqual(args.extra_mods, [b, a])
+            sess = runner.PackagedSession(
+                root / "out", root / "data", mod=a, extra_mods=[b], attach_sd=False)
+            self.assertEqual(sess.extra_mods, [b])
+
+    def test_extra_mod_rejects_missing_and_no_loader(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data_dir = root / "data"
+            data_dir.mkdir()
+            loader = root / "loader"
+            loader.mkdir()
+            (loader / "core.bin").write_bytes(b"C")
+            extra = root / "extra.mod"
+            extra.write_bytes(b"E")
+            with self.assertRaises(SystemExit):
+                runner.main([
+                    "--out-dir", str(root / "out"),
+                    "--data-dir", str(data_dir),
+                    "--loader", str(loader),
+                    "--extra-mod", str(root / "missing.mod"),
+                ])
+            with self.assertRaises(SystemExit):
+                runner.main([
+                    "--out-dir", str(root / "out"),
+                    "--data-dir", str(data_dir),
+                    "--no-loader",
+                    "--extra-mod", str(extra),
+                ])
+
 
 if __name__ == "__main__":
     unittest.main()

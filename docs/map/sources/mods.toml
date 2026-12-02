@@ -14,6 +14,7 @@ records = [
   "E9257:bm74",
   "E0802:bm-blockers",
   "E9283:m4",
+  "E9316",
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
@@ -427,6 +428,13 @@ entities = ["mod.loader-v2"]
 status = "verified-offline"
 text = "The anonymous mapping that follows a library in a maps capture is not always its bss: for 27 of the 90 ILCE-7M3 reference libraries it differs between QEMU and the camera because the kernel merges a neighbour into it (libInfraHdmi.so: none vs 200,704 bytes). pack_mod_v2.read_layout now caps that extension at the library's own ELF bss (page_up(p_vaddr+p_memsz) - page_up(p_vaddr+p_filesz) of the last PT_LOAD) from a <layout>.bss.json sidecar pinned to the layout's SHA-256 (tools/research/layout_bss_caps.py); in the ILCE-7M3 reference this removes 520,192 bytes from 12 library ranges, leaves libObj.so and RearLcd60fps's relocation unchanged, and layouts without a sidecar behave as before. The core uses a library's reference end only to classify hook targets."
 evidence = ["E0811"]
+
+[[claim]]
+id = "C37"
+entities = ["mod.film-sims-live-picker", "mod.loader-v2"]
+status = "verified-offline"
+text = "FilmSimulations.mod (universal TGT1+LVT1, a6400/a6400_8257, LIVE_PUBLISH_FILM_POST_CFG 1) packs per-recipe [film_post] settings into film_post_cfg[21][4] via bionz-preset/bionz-cli/bionz-app and publishes /tmp_bt/mods/fuji_recipe_state.bin (FRC1, 32 B) for FilmPost.mod Follow mode; verified with Round-4 safety hardening across Unicorn (62/62 LivePicker, 9/9 FilmPost), Ubuntu Linux ptrace (test_mlv2_guard_host.py), and packaged sony-a6400 QEMU Follow-mode IPC (DSC00002.JPG 6000x4000, frs_follow 00000001 cfg=00000002, fp_jpg #0001, 0 faults). No physical camera or hardware /dev/mem run."
+evidence = ["E9316", "E9283:m4"]
 
 [[frontier]]
 id = "F02"

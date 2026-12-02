@@ -255,6 +255,7 @@ class PackagedSession:
 
     def __init__(self, out: Path, data_dir: Path, *, sd_image: Path | None = None,
                  loader: Path | None = None, mod: Path | None = None,
+                 extra_mods: list[Path] | None = None,
                  norandmaps: bool = True, nfc_rfdet_idle: bool = True,
                  attach_sd: bool = True,
                  snapshot_overlay: Path | None = None, loadvm: str | None = None,
@@ -266,6 +267,7 @@ class PackagedSession:
         self.sd = sd_image_file(sd_image) if sd_image is not None else None
         self.loader = loader
         self.mod = mod
+        self.extra_mods = list(extra_mods) if extra_mods else []
         self.norandmaps = norandmaps
         self.nfc_rfdet_idle = nfc_rfdet_idle
         self.attach_sd = attach_sd
@@ -479,16 +481,18 @@ class PackagedSession:
 
     # --- mod staging ---------------------------------------------------------
     def load_mod(self, out: Path) -> dict[str, Any]:
-        """Install MLV2 and open the MENU until the auto-on mod is enabled."""
+        """Install MLV2 and open the MENU until the auto-on mod(s) are enabled."""
         rear_panel, moddev = load_frontends()
         if self.loader is None:
             raise RuntimeError("load_mod needs a loader build")
-        dev = moddev.ModDev(self.console, self.loader, [self.mod] if self.mod else [],
+        mods = ([self.mod] if self.mod else []) + list(self.extra_mods)
+        dev = moddev.ModDev(self.console, self.loader, mods,
                             nudge=lambda: rear_panel.press_control(self.qmp, "menu"),
                             staged=self.staged)
         dev.wait_menu(240)
         dev.install()
-        result: dict[str, Any] = {"installed": True, "events": list(dev.status.get("events", []))}
+        result: dict[str, Any] = {"installed": True, "mods": [str(m) for m in mods],
+                                  "events": list(dev.status.get("events", []))}
 
         def read(tag: str) -> str:
             text = self.sh("cat /tmp_bt/mods/mod_loader.log 2>/dev/null") or ""
@@ -501,10 +505,11 @@ class PackagedSession:
             return text
 
         text = ""
+        need = max(1, len(mods))
         for attempt in range(3):
             self.press("menu", settle=6)
             text = read(f"open{attempt + 1}")
-            if "mod_on" in text or "auto_on" in text:
+            if text.count("auto_on") >= need or (need == 1 and "mod_on" in text):
                 break
             self.press("menu", settle=3)
         result["loader_log"] = text
@@ -514,6 +519,17 @@ class PackagedSession:
         fp = mod_log("on")
         result["fp_on"] = "fp_on" in fp
         result["film_post_on_log"] = fp
+        live_log = (self.sh("cat /tmp_bt/mods/film_sim_live.log 2>/dev/null") or "").strip()
+        if live_log:
+            frs_magic = (self.sh("dd if=/tmp_bt/mods/fuji_recipe_state.bin bs=1 count=4 2>/dev/null") or "").strip()
+            ls_out = (self.sh("ls -l /tmp_bt/mods/fuji_recipe_state.bin 2>/dev/null") or "").strip()
+            frs_bytes = 32 if re.search(r"\b32\b", ls_out) else 0
+            result["live_picker"] = {
+                "log": live_log,
+                "frs_magic": frs_magic,
+                "frs_bytes": frs_bytes,
+                "frs_magic_ok": frs_magic == "FRC1" and frs_bytes == 32,
+            }
         self.press("menu", settle=4)
         return result
 
@@ -685,6 +701,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="use this packaged directory instead of --packaged's default")
     ap.add_argument("--mode", choices=("boot", "capture"), default="boot")
     ap.add_argument("--mod", type=Path, default=None, help="mod to stage and load")
+    ap.add_argument("--extra-mod", dest="extra_mods", action="append", type=Path, default=[],
+                    help="additional .mod to push/load alongside --mod (repeatable)")
     ap.add_argument("--loader", type=Path, default=None,
                     help="MLV2 build dir (default: the fw200 build when --mod is given)")
     ap.add_argument("--no-loader", action="store_true", help="do not stage MLV2")
@@ -724,15 +742,19 @@ def main(argv: list[str] | None = None) -> int:
     if args.loadvm and snapshot_overlay is None:
         raise SystemExit("--loadvm needs --snapshot-overlay")
     loader = None
-    if not args.no_loader and (args.mod is not None or args.mode == "capture"):
+    extra_mods = [p.resolve() for p in args.extra_mods]
+    if not args.no_loader and (args.mod is not None or extra_mods or args.mode == "capture"):
         loader = (args.loader or DEFAULT_LOADER).resolve()
         if not (loader / "core.bin").is_file():
             raise SystemExit(f"MLV2 loader build is incomplete: {loader}")
     mod = args.mod.resolve() if args.mod is not None else None
     if mod is not None and not mod.is_file():
         raise SystemExit(f"mod not found: {mod}")
-    if mod is not None and args.no_loader:
-        raise SystemExit("--mod needs the MLV2 loader (drop --no-loader)")
+    for em in extra_mods:
+        if not em.is_file():
+            raise SystemExit(f"extra mod not found: {em}")
+    if (mod is not None or extra_mods) and args.no_loader:
+        raise SystemExit("--mod / --extra-mod needs the MLV2 loader (drop --no-loader)")
     shutter_uptime = None
     if args.shutter_uptime:
         try:
@@ -760,6 +782,7 @@ def main(argv: list[str] | None = None) -> int:
                 "gdbstub": False, "tcg_plugin": False},
         "inputs": {
             "mod": {"path": str(mod), "sha256": sha256_file(mod)} if mod else None,
+            "extra_mods": [{"path": str(em), "sha256": sha256_file(em)} for em in extra_mods],
             "loader": str(loader) if loader else None,
             "ulogio": {"path": str(DEFAULT_ULOGIO), "sha256": sha256_file(DEFAULT_ULOGIO)}
             if DEFAULT_ULOGIO.is_file() else None,
@@ -772,7 +795,8 @@ def main(argv: list[str] | None = None) -> int:
     rc = 0
     try:
         with PackagedSession(out, data_dir, sd_image=sd_image,
-                             loader=loader, mod=mod, norandmaps=args.norandmaps,
+                             loader=loader, mod=mod, extra_mods=extra_mods,
+                             norandmaps=args.norandmaps,
                              nfc_rfdet_idle=args.nfc_rfdet_idle,
                              attach_sd=(args.mode == "capture" or sd_image is not None),
                              snapshot_overlay=snapshot_overlay,
@@ -790,7 +814,7 @@ def main(argv: list[str] | None = None) -> int:
             if args.savevm:
                 dest = snapshot_out or (out / f"snapshot-{args.savevm}.qcow2")
                 analysis["snapshot"] = session.save_snapshot(args.savevm, dest)
-            if mod is not None:
+            if mod is not None or extra_mods:
                 analysis["loader"] = session.load_mod(out)
             if args.mode == "capture":
                 analysis["capture"] = capture(session, out, session.sd, settle=args.settle,

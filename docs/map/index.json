@@ -2225,7 +2225,8 @@
         "C22",
         "C31",
         "C35",
-        "C36"
+        "C36",
+        "C37"
       ],
       "inactive_claims": []
     },
@@ -2338,7 +2339,8 @@
       "anchor": "mods.md#mod-film-sims-live-picker",
       "active_claims": [
         "C997",
-        "C998"
+        "C998",
+        "C37"
       ],
       "inactive_claims": []
     },
@@ -30499,6 +30501,13 @@
     ],
     "E9283": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C37",
+        "file": "9283-m4-recipe-state-ipc-publish-contract-and-grain-modes.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6700",
         "kind": "claim",
         "id": "C92",
@@ -31035,6 +31044,15 @@
         "kind": "frontier",
         "id": "F25",
         "file": "9315-a6700-bk4-idt-cam-preload.md"
+      }
+    ],
+    "E9316": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C37",
+        "file": "9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md",
+        "status": "verified-offline"
       }
     ],
     "README": [
@@ -37343,6 +37361,9 @@
     ],
     "9315-a6700-bk4-idt-cam-preload.md": [
       "qemu-a6700"
+    ],
+    "9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md": [
+      "mods"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
