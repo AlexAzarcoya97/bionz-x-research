@@ -9,7 +9,7 @@
 | --- | ---: | ---: | ---: |
 | ELF ABI & Init | 15% | 72.50 % | 10 |
 | Exported C++ API | 20% | 54.23 % | 1,853 |
-| `[TAG]` Subsystems | 15% | 24.91 % | 1,548 |
+| `[TAG]` Subsystems | 15% | 25.02 % | 1,548 |
 | `.ARM.exidx` Functions | 30% | 18.68 % | 60,213 |
 | External `UND` Imports | 20% | 24.99 % | 1,919 |
 
