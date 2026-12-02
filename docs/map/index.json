@@ -85,6 +85,12 @@
       "reviewed": "2026-11-30",
       "evidence_span": "E9201-E9202, E9205-E9315"
     },
+    "qemu-a7c": {
+      "title": "QEMU sony-a7c machine",
+      "doc": "docs/map/qemu-a7c.md",
+      "reviewed": "2026-12-02",
+      "evidence_span": "E9317-E9318"
+    },
     "storage-sd-backup": {
       "title": "Storage, SD card and backup service",
       "doc": "docs/map/storage-sd-backup.md",
@@ -4794,6 +4800,113 @@
         "C71",
         "C90",
         "C92"
+      ],
+      "inactive_claims": []
+    },
+    "qemu.a7c-board": {
+      "area": "qemu-a7c",
+      "name": "QEMU sony-a7c board",
+      "kind": "tool",
+      "address": null,
+      "aliases": [
+        "sony-a7c",
+        "qemu-a7c",
+        "ILCE-7C"
+      ],
+      "anchor": "qemu-a7c.md#qemu-a7c-board",
+      "active_claims": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "inactive_claims": []
+    },
+    "a7c.s-ele-refresh-limit": {
+      "area": "qemu-a7c",
+      "name": "S-Ele Refresh limit (ILCE-7C av-cam)",
+      "kind": "problem",
+      "address": null,
+      "aliases": [
+        "0x643fe0dc",
+        "0x6393c808",
+        "0x64547231",
+        "S-Ele Refresh"
+      ],
+      "anchor": "qemu-a7c.md#a7c-s-ele-refresh-limit",
+      "active_claims": [
+        "C1"
+      ],
+      "inactive_claims": []
+    },
+    "a7c.iif0-sgc3": {
+      "area": "qemu-a7c",
+      "name": "IIF0 SGC3 run bit 0xF3120410",
+      "kind": "address",
+      "address": null,
+      "aliases": [
+        "0xF3120410",
+        "0xF3120418",
+        "0xF3120420",
+        "SGC3"
+      ],
+      "anchor": "qemu-a7c.md#a7c-iif0-sgc3",
+      "active_claims": [
+        "C1",
+        "C3"
+      ],
+      "inactive_claims": []
+    },
+    "a7c.f304-stop-wait": {
+      "area": "qemu-a7c",
+      "name": "DRO/RCRAW stop and busy 0xF3040100/0xF3040110",
+      "kind": "address",
+      "address": null,
+      "aliases": [
+        "0xF3040100",
+        "0xF3040110",
+        "0x6379B89A"
+      ],
+      "anchor": "qemu-a7c.md#a7c-f304-stop-wait",
+      "active_claims": [
+        "C2",
+        "C5"
+      ],
+      "inactive_claims": []
+    },
+    "a7c.aif-busy": {
+      "area": "qemu-a7c",
+      "name": "AIF busy bits checked by pbl_aif_set_func",
+      "kind": "address",
+      "address": null,
+      "aliases": [
+        "0xF3441300",
+        "AIF59",
+        "0xF3002280",
+        "0xF3002400",
+        "0xF3002480",
+        "0x639fa1a8"
+      ],
+      "anchor": "qemu-a7c.md#a7c-aif-busy",
+      "active_claims": [
+        "C1",
+        "C3"
+      ],
+      "inactive_claims": []
+    },
+    "mod.loader-v2-a7c": {
+      "area": "qemu-a7c",
+      "name": "Mod Loader v2 a7c target",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "MLV2_FLUSH_CPU_MASK",
+        "MLV2_MENU_REFRESH_OFF",
+        "ml_flush_all"
+      ],
+      "anchor": "qemu-a7c.md#mod-loader-v2-a7c",
+      "active_claims": [
+        "C5"
       ],
       "inactive_claims": []
     },
@@ -15078,6 +15191,15 @@
         "id": "R05",
         "file": "0759-avcam-phase0-index-shards-and-research-map.md",
         "status": "retracted"
+      }
+    ],
+    "E0761": [
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C2",
+        "file": "0761-qemu-f304-cpu2-wait-clear.md",
+        "status": "inference"
       }
     ],
     "E0764": [
@@ -33947,6 +34069,51 @@
         "status": "verified-offline"
       }
     ],
+    "E9317": [
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C1",
+        "file": "9317-ilce-7c-camcore-sequence-errors-and-s-ele-refresh-assert.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C2",
+        "file": "9317-ilce-7c-camcore-sequence-errors-and-s-ele-refresh-assert.md",
+        "status": "inference"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C3",
+        "file": "9317-ilce-7c-camcore-sequence-errors-and-s-ele-refresh-assert.md",
+        "status": "inference"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C4",
+        "file": "9317-ilce-7c-camcore-sequence-errors-and-s-ele-refresh-assert.md",
+        "status": "open"
+      },
+      {
+        "area": "qemu-a7c",
+        "kind": "frontier",
+        "id": "F1",
+        "file": "9317-ilce-7c-camcore-sequence-errors-and-s-ele-refresh-assert.md"
+      }
+    ],
+    "E9318": [
+      {
+        "area": "qemu-a7c",
+        "kind": "claim",
+        "id": "C5",
+        "file": "9318-ilce-7c-mod-loader-core-load-cpu-pin-and-menu-relayout.md",
+        "status": "verified-offline"
+      }
+    ],
     "README": [
       {
         "area": "a6000-emulator",
@@ -40895,6 +41062,12 @@
     ],
     "9316-m4-filmsims-round4-hardening-and-qemu-follow-ipc.md": [
       "mods"
+    ],
+    "9317-ilce-7c-camcore-sequence-errors-and-s-ele-refresh-assert.md": [
+      "qemu-a7c"
+    ],
+    "9318-ilce-7c-mod-loader-core-load-cpu-pin-and-menu-relayout.md": [
+      "qemu-a7c"
     ],
     "cross_model/a6400-scalarwebapi-2026-11-20-transcript.jsonl": [
       "wifi-and-remote"
