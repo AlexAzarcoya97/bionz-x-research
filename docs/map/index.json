@@ -1184,7 +1184,8 @@
         "C2549",
         "C2552",
         "C2554",
-        "C2555"
+        "C2555",
+        "C2557"
       ],
       "inactive_claims": []
     },
@@ -1659,7 +1660,8 @@
         "C5019",
         "C5020",
         "C0813",
-        "C2384"
+        "C2384",
+        "C2556"
       ],
       "inactive_claims": []
     },
@@ -3981,7 +3983,9 @@
         "C772",
         "C773",
         "C774",
-        "C775"
+        "C775",
+        "C776",
+        "C777"
       ],
       "inactive_claims": [
         "R06",
@@ -27404,6 +27408,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2556": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2556",
+        "file": "2556-avcam-recording-geometry-tag-at-packaged-reset.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C776",
+        "file": "2556-avcam-recording-geometry-tag-at-packaged-reset.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2557": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2557",
+        "file": "2557-avcam-chroma-noise-reduction-coefficient-producers.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C777",
+        "file": "2557-avcam-chroma-noise-reduction-coefficient-producers.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -40720,6 +40756,14 @@
       "qemu-a6400"
     ],
     "2555-avcam-yc-signed-word-calibration-interpolation-and-publication.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2556-avcam-recording-geometry-tag-at-packaged-reset.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2557-avcam-chroma-noise-reduction-coefficient-producers.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
