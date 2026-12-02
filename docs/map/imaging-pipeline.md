@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 673 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 674 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -408,6 +408,7 @@ Current knowledge:
 - **C2554** `OFFLINE` Two original YC calibration callers consume the signed quotient. On each stock extraction, 10,002 native returns and their hook-free controls verify all four result words, the signed remainder and the original stack restoration. ([E2554](../evidence/2554-avcam-signed-division-result-words-in-yc-calibration.md))
 - **C2555** `OFFLINE` One original YC caller builds the four-knot bracket and publishes six companion bytes followed by a signed word. Across 1,215 caller windows and 1,443 direct returns per extraction, the signed-word reader reproduces every ordinary instruction and all eleven admitted conditional outcomes. ([E2555](../evidence/2555-avcam-yc-signed-word-calibration-interpolation-and-publication.md))
 - **C2557** `OFFLINE` Four original caller windows show how three chroma noise-reduction routines select their calibration bank and publish byte, halfword and word coefficients. Each stock extraction completes 3,072 windows, including 1,728 across the two bank routes in the largest routine. ([E2557](../evidence/2557-avcam-chroma-noise-reduction-coefficient-producers.md))
+- **C2558** `OFFLINE` One of the three E2557 routines now returns through its original caller after both knot lookups, coefficient scaling, ratio selection and final publication. On each stock extraction, 6,048 observed runs cover all 348 owner instructions and match hook-free controls. ([E2558](../evidence/2558-avcam-chroma-noise-reduction-coefficient-production-to-native-return.md))
 
 ### <a id="img-frame-geometry"></a>Frame coordinates for distortion, subject detection, and exposure metering
 
@@ -1032,7 +1033,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (673 files)
+## Record index (674 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1625,6 +1626,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2555](../evidence/2555-avcam-yc-signed-word-calibration-interpolation-and-publication.md) |  | Signed-word YC calibration interpolation from bracket selection to publication |  | The corrected index has three additional incoming BLs to the same reader at `0x63977892`, `0x6397b040` and `0x6397b41e`. The membership check records all four incoming edges. The continuous replay above verifies the firs / The corrected index assigns one prologue-origin code row of 210 bytes at `0x6397724e`. It has no separate row at `0x6397724c`. Both pinned revisions identify the key as [E7020](../evidence/7020-avcam-linked-scale-engine- |
 | [E2556](../evidence/2556-avcam-recording-geometry-tag-at-packaged-reset.md) |  | Recording geometry reports and the normal return at packaged reset |  | The corrected ILCE-6400 v2.00 index identifies the 4,464-byte owner and its indexed caller at `0x638f922a`. Original literal-load and PC-add pairs resolve the four ready words to `0x643599f8` and the separate geometry ro / Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E2557](../evidence/2557-avcam-chroma-noise-reduction-coefficient-producers.md) |  | Chroma noise-reduction coefficient production in three stock callers |  | The corrected index gives each owner its own exact-code prologue row. [E1988](../evidence/1988-avcam-chroma-gain-and-capture-interpolation.md) identifies `0x63977750` as YC CalcCnr using its original format reference. [E / The corrected index and both revision ledgers separate the six typed readers from their owners. [E2514](../evidence/2514-avcam-yc-byte-and-halfword-calibration-interpolators.md) grants the unsigned-byte and unsigned-half |
+| [E2558](../evidence/2558-avcam-chroma-noise-reduction-coefficient-production-to-native-return.md) |  | Chroma noise-reduction calibration through the full stock return |  | Set `IMAGE_A` and `IMAGE_B` to two separate extractions of the stock ILCE-6400 v2.00 image. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`, loaded at `0x635c6000 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

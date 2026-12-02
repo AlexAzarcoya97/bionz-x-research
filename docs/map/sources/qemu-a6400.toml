@@ -1077,6 +1077,7 @@ records = [
   "E2555",
   "E2556",
   "E2557",
+  "E2558",
 ]
 
 [[entity]]
@@ -7978,3 +7979,10 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "Four original caller windows show how three chroma noise-reduction routines select their calibration bank and publish byte, halfword and word coefficients. Each stock extraction completes 3,072 windows, including 1,728 across the two bank routes in the largest routine."
 evidence = ["E2557"]
+
+[[claim]]
+id = "C778"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "One of the three E2557 routines now returns through its original caller after both knot lookups, coefficient scaling, ratio selection and final publication. On each stock extraction, 6,048 observed runs cover all 348 owner instructions and match hook-free controls."
+evidence = ["E2558"]
