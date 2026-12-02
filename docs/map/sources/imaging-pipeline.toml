@@ -4391,5 +4391,5 @@ evidence = ["E2472"]
 id = "C2473"
 entities = ["img.exposure-arithmetic"]
 status = "verified-offline"
-text = "The stock exposure owner visits eight prepared records, preserves inactive bytes and publishes 255 or the rounded result at +0x11. Each extract reproduced 28 configured native returns and four packaged-configuration loop stops."
+text = "The stock exposure owner visits eight prepared records, preserves inactive bytes and publishes 255 or the rounded result at +0x11. Each extract reproduced 28 configured native returns and four packaged-configuration loop stops. The downstream aggregate reads a 32-bit word at +0x14. The exposure tail updates a halfword at +0x1a."
 evidence = ["E2473"]

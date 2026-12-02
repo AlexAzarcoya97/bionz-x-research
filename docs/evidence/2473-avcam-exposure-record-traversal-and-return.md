@@ -14,13 +14,15 @@ The packaged pointer from `0x645a450c` targets `0x6442fd48`. Its three curve fie
 
 ## Boundaries and accounting
 
-Active producer entries, record allocation or matching, other tail states including record clearing, and subsequent caller publication remain open. The fixture getter and subtraction clamp execute native instructions inside the limited numerical path. They and the alternate upper clamp have no separate exact or odd fixed key in the corrected index. The subsequent indexed child `0x63ba4ad8` aggregates the separate `+0x1a` fields via a divide and has global override branches before publication. Its disassembly is a photographic arithmetic lead with no execution or grade claim here. The other E2471 interpolation owners retain their earlier window evidence.
+Active producer entries, record allocation or matching, other tail states including record clearing, and subsequent caller publication remain open. The fixture getter and subtraction clamp execute native instructions inside the limited numerical path. They and the alternate upper clamp have no separate exact or odd fixed key in the corrected index. The other E2471 interpolation owners retain their earlier window evidence.
+
+**Field correction.** The previous revision attributed the downstream average to the halfword at `+0x1a`. The caller passes the same record base from r6 in r3 to `0x63ba4c04` and then in r0 to `0x63ba4ad8`. The downstream loop selects records with status byte 1, loads a **32-bit word at +0x14** at `0x63ba4af8` and advances the record pointer by 0x24. The preceding exposure tail updates a **16-bit field at +0x1a**. The writer of the averaged word remains open in this replay. The 144-byte aggregate already carries an E6023 SPEC_READY upgrade. [E6023 grade ledger](../avcam-map/s4-band-upgrades-9.jsonl#L29)
 
 The corrected index has one 1,228-byte row at the owner and no odd-address alias. Both `dcb07874` and `2ed05404` retain the historical DECOMPILED grade. The loops and prepared normal return yield zero new credits. The longest case took 1,443 instructions under a cap of 5,000. The first attempted replay stopped at the tail getter, which the completed replay executes from the stock image.
 
 ## Reproduction
 
-Save the Python fence as `exposure_records.py` under a temporary directory named by `PACKET`. Place the shared `index_identity.py` from [E2450](2450-avcam-makernote-parent-field-windows.md) in the same directory. From the repository root, use assertion-enabled Python with Unicorn 2.1.4. Set `IMAGE_A` and `IMAGE_B` to separately extracted ILCE-6400 v2.00 stock images. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The loader maps them at `0x635c6000`. The full corrected index has logical SHA-256 `e41c44f2695b38229bee2d5c1c0ccb3c0a0e9636251550bf07e862eb5eeb22b1`.
+Save the Python fence as `exposure_records.py` under a temporary directory named by `PACKET`. Place the shared `index_identity.py` from [E2450](2450-avcam-makernote-parent-field-windows.md) in the same directory. From the repository root, use assertion-enabled Python with Unicorn 2.1.4 and Capstone 5.0.7. Set `IMAGE_A` and `IMAGE_B` to separately extracted ILCE-6400 v2.00 stock images. Both have 16,674,456 bytes and SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The loader maps them at `0x635c6000`. The full corrected index has logical SHA-256 `e41c44f2695b38229bee2d5c1c0ccb3c0a0e9636251550bf07e862eb5eeb22b1`.
 
 ```sh
 python -B -m tools.research.avcam_indexer index "$IMAGE_A" --out "$PACKET/index"
@@ -38,6 +40,7 @@ The two JSON receipts have SHA-256 `266abd543354bf9acf3e276f6e2cd92363cef97288e7
 """Execute the original caller BL and complete callee in the prepared-record domain."""
 from hashlib import sha256
 from pathlib import Path
+import capstone
 import unicorn
 import itertools
 import json
@@ -165,6 +168,20 @@ def main(image, index):
     assert unicorn.__version__ == "2.1.4"
     raw = Path(image).read_bytes()
     assert len(raw) == 16674456 and sha256(raw).hexdigest() == IMAGE_SHA256
+    assert capstone.__version__ == "5.0.7"
+    thumb = capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_THUMB)
+    # Pin the two caller arguments and the distinct field access widths.
+    for site, operation, operands in (
+        (0x63ba51bc, "mov", "r3, r6"),
+        (0x63ba51c2, "bl", "#0x63ba4c04"),
+        (0x63ba51c6, "mov", "r0, r6"),
+        (0x63ba51ce, "bl", "#0x63ba4ad8"),
+        (0x63ba4af8, "ldr", "r1, [r0, #0x14]"),
+        (0x63ba4b0c, "adds", "r0, #0x24"),
+        (0x63ba503c, "strh", "r0, [r6, #0x1a]"),
+    ):
+        instruction = next(thumb.disasm(raw[site-BASE:site-BASE+4], site, count=1))
+        assert (instruction.mnemonic, instruction.op_str) == (operation, operands)
     identity = verify_index(index)
     with sqlite3.connect(Path(index).resolve().as_uri()+'?mode=ro', uri=True) as db:
         assert db.execute('select va,size from function where va in (?,?)',
