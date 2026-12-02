@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 527 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 529 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -139,6 +139,7 @@ Current knowledge:
 - **C2407** `OFFLINE` The original EC inverse gamma caller publishes the interpolated result from a prepared work record. Replay verifies 12,572 stock queries across all 36 nonnull packaged rows and separately tests the signed threshold operator. ([E2407](../evidence/2407-avcam-photometric-table-arithmetic.md))
 - **C2436** `OFFLINE` Two original callers reach the white-balance dispatcher. A separate suffix tests calibration bit 5, conditionally runs the native history reduction, and hands the working object to the next stage. Both extracts reproduced 48 enabled and 48 disabled cases. ([E2436](../evidence/2436-avcam-white-balance-history-enable.md))
 - **C2438** `OFFLINE` The first ordinary white-balance child maps a sensor halfword to Q8 and applies ordered mode and calibration overrides. Two original caller windows produced 690 complete child returns per extract, covering 71 local instructions and both edges of all nine branches. ([E2438](../evidence/2438-avcam-white-balance-q8-ramp-and-overrides.md))
+- **C2440** `OFFLINE` The original white-balance child sums the absolute four-neighbor differences over a seven-by-nine interior and converts the sum into two Q8 weights. Both stock extracts reproduce 40 returns and all 12,600 ordered sample reads. ([E2440](../evidence/2440-avcam-white-balance-grid-contrast.md))
 
 Do not rely on:
 
@@ -448,6 +449,7 @@ Current knowledge:
 - **C2430** `OFFLINE` The FaceBase and HumanPartImpl constructors install their native type tables and initialize unsigned-halfword frame records at different offsets. Both stock extracts reproduced all writes and the original returns in 40 cases. ([E2430](../evidence/2430-avcam-face-and-human-part-frame-initialization.md))
 - **C2433** `OFFLINE` Seven original distortion-fallback assignments copy four numerical halfwords per rectangle while preserving the original type words. Both stock extracts reproduced all 28 ordered writes in 24 full returns. ([E2433](../evidence/2433-avcam-distortion-fallback-typed-frame-assignment.md))
 - **C2437** `OFFLINE` The original autofocus overlap caller copies the input rectangle, loads its orientation selector, and returns with the measured clipped result. Both stock extracts reproduced 81 cases across selectors 0, 1 and 2. The remaining selector route enters diagnostics. ([E2437](../evidence/2437-avcam-af-overlap-orientation-caller.md))
+- **C2441** `OFFLINE` Original callers construct typed signed and unsigned frame copies, fit a centered 20-by-20 focus box, and clip a positive-area rectangle. Both stock extracts reproduce 81 caller-window returns and 108 method returns across three canvas sizes. ([E2441](../evidence/2441-avcam-typed-focus-frame-copies-and-axis-constraints.md))
 
 ### <a id="img-fc-makernote"></a>FC MakerNote metadata fields
 
@@ -886,7 +888,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (527 files)
+## Record index (529 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1374,6 +1376,8 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E2436](../evidence/2436-avcam-white-balance-history-enable.md) |  | Calibration flag for white-balance history reduction |  | The corrected index gives the S9R key `0x63aee5fa` a 308-byte prologue row. Both incoming BLs target `0x63aee5f8`, where the instruction immediately before the indexed prologue loads the context pointer. Two independentl / The corrected index has SHA-256 `14b13d2e57f5168716820139561cea87c5f685c61eb2d1189f6690a1fe72b4dd`. The matching receipts have SHA-256 `a83fb5f4561363eb1a3a4749ff7ec7820b6d0d0c82293f05797a91745aeee4e3`. |
 | [E2437](../evidence/2437-avcam-af-overlap-orientation-caller.md) |  | Native caller for the ordinary AF overlap orientation modes |  | The two 16,674,456-byte originals have SHA-256 `90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e`. The corrected 58,144-row SQLite index has SHA-256 `14b13d2e57f5168716820139561cea87c5f685c61eb2d1189f6690 |
 | [E2438](../evidence/2438-avcam-white-balance-q8-ramp-and-overrides.md) |  | White-balance Q8 ramp and mode overrides |  | The corrected index gives one 196-byte S9R key at `0x63aed39a`, with the native entry two bytes earlier at `0x63aed398`. Its executed body through the native return is 178 bytes. The E7020/E7024 ledger at line 1233 of `l / Save the Python fence as `verify.py` in a temporary directory named by `PACKET`. From the repository root, run with assertions enabled, Capstone 5.0.7 and Unicorn 2.1.4. Supply two independent ILCE-6400 v2.00 stock extra |
+| [E2440](../evidence/2440-avcam-white-balance-grid-contrast.md) |  | White-balance grid activity and two inverse Q8 weights |  | The corrected index gives `0x63aed91c` one exact 232-byte S9R code/prologue row. The original entry equals the fixed key. The 220-byte body through the native return has SHA-256 `00de01021581976bea30a5f6804c01fea26fddd90 / Save the Python fence as `verify.py` in a temporary directory named by `PACKET`. From the repository root, run with assertions enabled, Capstone 5.0.7 and Unicorn 2.1.4. Supply two independent ILCE-6400 v2.00 stock extra |
+| [E2441](../evidence/2441-avcam-typed-focus-frame-copies-and-axis-constraints.md) |  | Typed focus-frame copies and two axis constraints |  | Four corrected S9R prologue keys behind the original AF overlap and centered-box routes qualify for **UNMAPPED → SPEC_READY**. The original callers enter ahead of the indexed prologues. Each prefix belongs to the method, / Save the Python fence as `verify.py` in a temporary directory named by `PACKET`. Run from the repository root with Python assertions enabled and Unicorn 2.1.4. The stock ILCE-6400 v2.00 image is 16,674,456 bytes at `0x63 |
 | [E5000](../evidence/5000-avcam-s2c-mif-pages-and-isp-contracts.md) | 2026-11-29 | S2C MIF0/MIF1 register pages (`0xF3122000`, `0xF3123000`) and 13 ISP/checker function contracts |  |  |
 | [E5001](../evidence/5001-avcam-s2c-aif-pqd-pages-and-trk-contracts.md) | 2026-11-29 | S2C AIF0/AIF1 (`0xF3002000`, `0xF3102000`) & PQD0/PQD1 (`0xF3015000`, `0xF3115000`) register contracts and 9 S2C functions |  |  |
 | [E5002](../evidence/5002-avcam-s2c-iif-arc-and-camcore-subblock-contracts.md) | 2026-11-29 | S2C IIF0/IIF1 (`0xF3120000`, `0xF3121000`), ARC0/ARC1 (`0xF3011000`, `0xF3111000`), & CamCore Sub-Block (`0xF300C000`, `0xF300D000`) Contracts and 8 S2C Functions |  |  |

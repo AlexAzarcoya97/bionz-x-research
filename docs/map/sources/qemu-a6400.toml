@@ -964,6 +964,8 @@ records = [
   "E2436",
   "E2437",
   "E2438",
+  "E2440",
+  "E2441",
 ]
 
 [[entity]]
@@ -7053,3 +7055,17 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "The first ordinary white-balance child maps a sensor halfword to Q8 and applies ordered mode and calibration overrides. Two original caller windows produced 690 complete child returns per extract, covering 71 local instructions and both edges of all nine branches."
 evidence = ["E2438"]
+
+[[claim]]
+id = "C660"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "The original white-balance child sums the absolute four-neighbor differences over a seven-by-nine interior and converts the sum into two Q8 weights. Both stock extracts reproduce 40 returns and all 12,600 ordered sample reads."
+evidence = ["E2440"]
+
+[[claim]]
+id = "C661"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "Original callers construct typed signed and unsigned frame copies, fit a centered 20-by-20 focus box, and clip a positive-area rectangle. Both stock extracts reproduce 81 caller-window returns and 108 method returns across three canvas sizes."
+evidence = ["E2441"]

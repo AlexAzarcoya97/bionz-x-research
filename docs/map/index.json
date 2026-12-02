@@ -861,7 +861,8 @@
         "C2403",
         "C2407",
         "C2436",
-        "C2438"
+        "C2438",
+        "C2440"
       ],
       "inactive_claims": [
         "C7940"
@@ -1188,7 +1189,8 @@
         "C2429",
         "C2430",
         "C2433",
-        "C2437"
+        "C2437",
+        "C2441"
       ],
       "inactive_claims": []
     },
@@ -3669,7 +3671,9 @@
         "C654",
         "C656",
         "C657",
-        "C658"
+        "C658",
+        "C660",
+        "C661"
       ],
       "inactive_claims": [
         "R06",
@@ -25211,6 +25215,38 @@
         "status": "verified-offline"
       }
     ],
+    "E2440": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2440",
+        "file": "2440-avcam-white-balance-grid-contrast.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C660",
+        "file": "2440-avcam-white-balance-grid-contrast.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E2441": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C2441",
+        "file": "2441-avcam-typed-focus-frame-copies-and-axis-constraints.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C661",
+        "file": "2441-avcam-typed-focus-frame-copies-and-axis-constraints.md",
+        "status": "verified-offline"
+      }
+    ],
     "E2701": [
       {
         "area": "qemu-a6400",
@@ -37314,6 +37350,14 @@
       "qemu-a6400"
     ],
     "2438-avcam-white-balance-q8-ramp-and-overrides.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2440-avcam-white-balance-grid-contrast.md": [
+      "imaging-pipeline",
+      "qemu-a6400"
+    ],
+    "2441-avcam-typed-focus-frame-copies-and-axis-constraints.md": [
       "imaging-pipeline",
       "qemu-a6400"
     ],
