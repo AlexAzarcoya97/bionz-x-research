@@ -197,6 +197,7 @@ jobs:
           T="$RUNNER_TEMP"
           CI_SKIP_SYSROOT=1 bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2
           python tools/native_camera/mlv2/test_mlv2_unicorn.py $T/ci-mlv2
+          python tools/native_camera/mlv2/test_mlv2_guard_host.py $T/ci-mlv2 $T/ci-mlv2-guard
           CI_SKIP_SYSROOT=1 MLV2_TARGET=a6100 bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a6100
           # ILCE-7M3 4.04 (E0807): gcc build, cave/core size checks in package.py, NEON check in build_wsl.sh
           CI_SKIP_SYSROOT=1 MLV2_TARGET=ilce_7m3 bash tools/native_camera/mlv2/build_wsl.sh $T/ci-mlv2-a7m3
