@@ -105,6 +105,8 @@ records = [
   "E8582",
   "E8583",
   "E8584",
+  "E8585",
+  "E8586",
 ]
 deep_reviewed = [
   "E0015-E0020",
@@ -1221,6 +1223,18 @@ entities = ["lib.libobj"]
 status = "verified-offline"
 text = "Two zoom crop paths differ on odd sizes and shifted centers. Eight O9R tags connect crop offsets, dimensions and normalized positions to their consumers. Both mode-zero calculators returned in 720 original-code replays. Property dispatch and display remain open."
 evidence = ["E8584"]
+id = "C8585"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Fourteen O9R tags identify the calendar fields in two distinct start and end parameters. The original consumers store two halfwords and five byte fields per date. Message delivery and the result set remain open."
+evidence = ["E8585"]
+
+[[claim]]
+id = "C8586"
+entities = ["lib.libobj"]
+status = "verified-offline"
+text = "Thirteen O9R tags identify the filter words and entry identifiers of a media query. Four ID selections share the same all-items encoding. Sort order, filtering and highlight filtering have separate words. Message delivery and the result set remain open."
+evidence = ["E8586"]
 
 [[frontier]]
 id = "F01"
