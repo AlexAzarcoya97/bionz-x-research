@@ -1,7 +1,7 @@
 {
   "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
   "image_bytes": 16674456,
-  "overall_pct": 81.22700378686065,
+  "overall_pct": 83.78382196867884,
   "metrics": {
     "contracts": {
       "weight": 0.2,
@@ -37,11 +37,10 @@
     "functions": {
       "weight": 0.25,
       "denominator": 66,
-      "maturity_pct": 80.68181818181819,
+      "maturity_pct": 90.9090909090909,
       "states": {
         "DECOMPILED": 5,
-        "SPEC_READY": 48,
-        "LOCATED": 9,
+        "SPEC_READY": 57,
         "UNMAPPED": 4
       }
     },
@@ -116,7 +115,7 @@
       "registers": 80,
       "functions": 25,
       "strings": 13,
-      "maturity_pct": 61.91056910569105
+      "maturity_pct": 67.39837398373983
     },
     {
       "id": "O2C",
