@@ -721,8 +721,10 @@
       "writes": 0,
       "functions": 2,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8117"
+      ]
     },
     {
       "address": "0xfc0f0180",
@@ -731,8 +733,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8117"
+      ]
     },
     {
       "address": "0xfc0f0184",
@@ -741,8 +745,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8117"
+      ]
     },
     {
       "address": "0xfc0f0188",
@@ -751,8 +757,10 @@
       "writes": 1,
       "functions": 2,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8117"
+      ]
     },
     {
       "address": "0xfc0f018c",
@@ -761,8 +769,10 @@
       "writes": 1,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8117"
+      ]
     },
     {
       "address": "0xfc0f0198",
@@ -771,8 +781,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8117"
+      ]
     },
     {
       "address": "0xfc0f019c",
@@ -781,8 +793,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8117"
+      ]
     },
     {
       "address": "0xfc0f01a0",
@@ -791,8 +805,10 @@
       "writes": 0,
       "functions": 1,
       "constant_values": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8117"
+      ]
     },
     {
       "address": "0xfc0f01a4",
