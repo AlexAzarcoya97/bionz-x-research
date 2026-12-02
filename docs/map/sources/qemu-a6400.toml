@@ -13,7 +13,7 @@ reviewed = "2026-12-01"
 deep_reviewed = ["E0521", "E0522:qemu", "E0524:reproducible", "E0525:qemu", "E0526:qemu", "E0527:real", "E0527:task43",
   "E0528", "E0529", "E0530:qemu", "E0531", "E0532:qemu", "E0533:qemu", "E0534:qemu", "E0535-E0544",
   "E0549-E0551", "E0553", "E0557", "E0561", "E0563-E0569", "E0571-E0574", "E0591",
-  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0817:ilce-7rm4a"]
+  "E0614-E0618", "E0636", "E0637", "E0638-E0642", "E0644", "E0650", "E0651", "E0652", "E0665", "E0700", "E0705", "E0706", "E0715", "E0729", "E0757:dfe", "E0785", "E0786", "E0789:qemu-f01", "E0791", "E0812:ilce-7rm4a", "E0813:ilce-7rm4a", "E0816", "E0817:qemu-iif1", "E0819"]
 records = [
   "E0791",
   "E0789:qemu-f01",
@@ -489,7 +489,7 @@ records = [
   "E0813:ilce-7rm4a",
   "E0816",
   "E0817:qemu-iif1",
-  "E0817:ilce-7rm4a",
+  "E0819",
   "E2005",
   "E2006",
   "E2007",
@@ -6603,8 +6603,8 @@ evidence = ["E0813:ilce-7rm4a"]
 id = "C818"
 entities = ["qemu.a7rm4a-boot"]
 status = "open"
-text = "Still open after E0817: a shutter press runs the whole still-capture chain but no file is written to the card; a card present at cold boot was not re-tested with the live-view prerequisites; and the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes at insertion (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6). Resolved by E0817: the capture front end (STILL_CAPTURE, FE_DMAC_POLL and the IIF1 model)."
-evidence = ["E0813:ilce-7rm4a", "E0816", "E0817:ilce-7rm4a"]
+text = "Still open after E0819: a shutter press runs the whole still-capture chain but no file is written to the card; a card present at cold boot was not re-tested with the live-view prerequisites; and the code that reads sub-micro slot A byte 2 bits 4 and 6 on this body is not identified (the link-mode-1 decoder 0x63AAD9F0 is idle, mode 0 at run time). Resolved by E0816: the missing card writes at insertion (the capture pipeline, not the card path) and slot 2 detection (byte 2 bit 6). Resolved by E0817: the capture front end (STILL_CAPTURE, FE_DMAC_POLL and the IIF1 model)."
+evidence = ["E0813:ilce-7rm4a", "E0816", "E0819"]
 
 [[claim]]
 id = "C820"
@@ -6632,21 +6632,21 @@ id = "C977"
 entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
 text = "ILCE-7RM4A 1.13 av-cam waits for its still capture with WaitCallback 0x6391A698 = twai_flg(0x16, pattern, 3000 ms), and arms the DFE path-end factors with setComplexCallBack 0x637A2CB8; the cond 0x13 callback 0x63D8E666 sets flag 0x16 bit 0x200. The factor words are DfeTop 0xFC0A0014/0xFC0A002C as on the ILCE-7M3 (E0801), at different code addresses."
-evidence = ["E0817:ilce-7rm4a"]
+evidence = ["E0819"]
 
 [[claim]]
 id = "C978"
 entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
 text = "On sony-a7rm4a with the E0816 recipe, a full shutter press runs the whole stock still-capture chain only with STILL_CAPTURE=1, FE_DMAC_POLL=1 and the IIF1 generator model (cxd90045-campig.iif1-model=on, PR #1096): 20 WaitCallback waits (0x100 ... 0x200, 0x18000, 0x440, 0x10, 0x4000) and 6 path-end registrations for the exposure and its Long Exposure NR dark frame, in the same order in 5/5 runs, with no WaitCallback timeout. Without the IIF1 model the second CamCore start fails with CamCore Start Error 0x8208 on every frame; with DFE_SENSOR/DFE_PATH_END instead of FE_DMAC_POLL the capture stops after the first registration; with STILL_CAPTURE alone none is reached."
-evidence = ["E0817:ilce-7rm4a"]
+evidence = ["E0819"]
 
 [[claim]]
 id = "C979"
 entities = ["qemu.a7rm4a-boot"]
 status = "verified-offline"
 text = "After that chain the ILCE-7RM4A returns to live view with one image in its buffer and its recording state machine (LOGB) back in standby, but no file is written: 20 min wall (about 170 s guest) later the card has no DCIM, and sysrq w shows the av-cam tasks idle in their message waits and the card thread idle. CaifCom_WaitMkOpenEndCallback (flag 0x13 bit 0x200000, 500 ms) times out once without stopping the chain."
-evidence = ["E0817:ilce-7rm4a"]
+evidence = ["E0819"]
 [[claim]]
 id = "C7950"
 entities = ["qemu.avcam-map"]
