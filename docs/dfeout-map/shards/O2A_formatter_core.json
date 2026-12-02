@@ -10,9 +10,10 @@
     {
       "id": "ofmt-input-select",
       "description": "Formatter input selection and enable bits written before output routing in stock preview",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E8123"
+        "E8123",
+        "E8130"
       ]
     },
     {
