@@ -1575,7 +1575,8 @@
         "C8110",
         "C8111",
         "C8112",
-        "C8113"
+        "C8113",
+        "C8114"
       ],
       "inactive_claims": []
     },
@@ -28617,6 +28618,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8114": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8114",
+        "file": "8114-dfeout-o2b-diagnostic-and-type-references.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37020,6 +37030,9 @@
       "imaging-pipeline"
     ],
     "8111-dfeout-o2e-resource-acquire.md": [
+      "imaging-pipeline"
+    ],
+    "8114-dfeout-o2b-diagnostic-and-type-references.md": [
       "imaging-pipeline"
     ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [

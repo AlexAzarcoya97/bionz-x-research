@@ -467,6 +467,7 @@ records = [
   "E8109:o1b",
   "E8110:o2e",
   "E8110:o2b",
+  "E8114",
   "E8111",
 ]
 
@@ -3833,3 +3834,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), zero-stub 4-binary linked Unicorn Cortex-A9 replays (av-cam.bin + osal_uipc.ko + liro.ko + backup.ko, stub_hits == [], tests.test_dfeout_o2b_mwrap_linked_replay) execute all 6 Ofmt_Mwrap functions (0x63785d98 ctor, 0x63785c64 slot [0], 0x63cd9988 slot [6], 0x63785bd8 slot [7], 0x63785ddc stop, 0x63785d28 slot [10]), native 0x637856c8 pre-check (both precheck=1 and precheck=0 with [0x641e3c04+0x0c..0x13] and [0x641e3cac+0x0c..0x13] initialized), native liro.ko lock/unlock, native 0x6393ff0c logger, and slot [3] 0x63cd9906 across all 13 0x637899bc headers (+0x38), promoting mwrap-enable-sequence, mwrap-counter-semantics, all 6 Ofmt_Mwrap functions, all 38 0xfc0a7000..0xfc0a70ec / 0xfc0a7400..0xfc0a745c registers, and 3 log format strings (0x63ef4061, 0x63ef40bf, 0x63ef40f3) in O2B_formatter_output_mwrap.json to SPEC_READY."
 evidence = ["E8110:o2b", "E8100", "E8101", "E4003", "E4006"]
+
+[[claim]]
+id = "C8114"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00, a failed resource lookup in 0x6377ff28 and bit 0 of the OutSgc instance register at +0x10 select two distinct diagnostics. OutSgc and Mwrap type descriptors at 0x6452c344 and 0x6452c4ac identify two further O2B string records."
+evidence = ["E8114"]

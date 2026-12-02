@@ -1700,15 +1700,19 @@
       "va": "0x63ef2ad1",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8114"
+      ]
     },
     {
       "va": "0x63ef2d55",
       "keyword": "outsgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8114"
+      ]
     },
     {
       "va": "0x63ef4061",
@@ -1790,15 +1794,19 @@
       "va": "0x63ef44bc",
       "keyword": "outsgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8114"
+      ]
     },
     {
       "va": "0x63ef4be3",
       "keyword": "mwrap",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8114"
+      ]
     },
     {
       "va": "0x63ef4cca",
