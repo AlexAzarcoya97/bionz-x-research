@@ -491,6 +491,7 @@ records = [
   "E8131",
   "E8140",
   "E8135",
+  "E8141",
   "E8111",
 ]
 
@@ -4025,3 +4026,10 @@ entities = ["img.dfe-sgc0-syncseq"]
 status = "verified-offline"
 text = "The original IMX284 controller stages its 125 code/value pairs for 19 modes and serializes 124 commands into two wire buffers. Completion of the second transfer and physical sensor acceptance are outstanding."
 evidence = ["E8135"]
+
+[[claim]]
+id = "C8141"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "Sixteen DFE string addresses have no demonstrated consumer under the tested direct, table, offset and PIC reference searches. Positive controls reproduce prior matches. These entries carry zero dashboard credit."
+evidence = ["E8141"]

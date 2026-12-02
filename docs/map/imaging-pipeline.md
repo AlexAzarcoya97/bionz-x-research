@@ -4,7 +4,7 @@
 
 - **Scope:** av-cam CC 3D LUT and gamma, the Arrivederci/ARRI color work, debayer/PSF/detail stages, RAW develop, IMX284, CXD90045 DFE sensor front-end (DrvSGC0, SyncSeq, DfeTop, SLVS-EC, RdcW0), Open Gate and high-bit-depth paths, AIF DMA, the RCRAW probes, and the candidate mobile GPU 36-exposure ARW roll pipelines (SpektraFilm and fotufilm-engine).
 - **Evidence span:** see record index; last reviewed 2026-12-01.
-- **Deep review:** 0 of 510 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
+- **Deep review:** 0 of 511 records read in full and checked claim by claim ([curation plan](CURATION_PLAN.md)); the rest are curated from titles, lead paragraphs and consolidated documents.
 - **Status legend:** PHYSICAL = observed on the camera/host; OFFLINE = disassembly, Unicorn or static proof; INFERENCE = argued from evidence, not observed directly; RETRACTED/REFUTED = do not rely on, kept to prevent re-derivation.
 
 The evidence records are authoritative; follow the links before acting on a claim.
@@ -797,6 +797,7 @@ Current knowledge:
 - **C8131** `OFFLINE` Original receiver code programs two ports from 19 mode rows and four runtime overrides. None of the 26 populated resource masks enables Ofmt2, and all 19 default replayed drive programs leave its register page untouched. ([E8131](../evidence/8131-dfeout-receiver-mode-descriptors-and-formatter-banks.md))
 - **C8140** `OFFLINE` The original link formatter reports bit zero of 0xfc0a13dc or 0xfc0a23dc and its acquire path clears that word. The retained ILCE-6400 capture lacks a latch transition. The final TrsSgc string has no demonstrated original consumer. ([E8140](../evidence/8140-dfeout-formatter-link-flag-and-residual-format.md))
 - **C8135** `OFFLINE` The original IMX284 controller stages its 125 code/value pairs for 19 modes and serializes 124 commands into two wire buffers. Completion of the second transfer and physical sensor acceptance are outstanding. ([E8135](../evidence/8135-dfeout-sensor-mode-wire-payloads.md))
+- **C8141** `OFFLINE` Sixteen DFE string addresses have no demonstrated consumer under the tested direct, table, offset and PIC reference searches. Positive controls reproduce prior matches. These entries carry zero dashboard credit. ([E8141](../evidence/8141-dfeout-string-consumer-boundary.md))
 
 Related: [Open Gate, high-bit-depth and RAW video paths](#img-recording-paths), [RCRAW block (0xF3031xxx) and its probes](#img-rcraw)
 
@@ -867,7 +868,7 @@ Current knowledge:
 
 - **C0812-2** `OFFLINE` All 20 ZV-E10 2.03 .data/vtable slot pointers in ZVE10-Plugin zvp_craw_shm.h match local ZV-E10 2.03 av-cam.bin (20/20, image end 0x646430AC). The 8 corresponding class/module strings (SplitEEController, EEController, SplitCapController, Sequence_Movie.cpp, RdcW0, RdcW1, CamAif, hsMovieRec) are present in ILCE-6400 2.00 (0x63EA1C63..0x63F163AC, end 0x645ACE98) and ILCE-6400A 1.01 (0x63EBB986..0x63F30483, end 0x645D106C) at build-specific VMAs. ([E0812](../evidence/0812-zve10-plugin-cxd90045-cross-body-contract-verification.md))
 
-## Record index (510 files)
+## Record index (511 files)
 
 Extracted from the files themselves: title, first date, and up to two lines that mention a correction, retraction or supersession. Every file under `docs/evidence/` belongs to at least one area.
 
@@ -1373,6 +1374,7 @@ Extracted from the files themselves: title, first date, and up to two lines that
 | [E8138](../evidence/8138-dfeout-formatter-native-timer.md) |  | Formatter readiness wait through the stock timer and scheduler |  |  |
 | [E8139](../evidence/8139-dfeout-register-names-trace-and-file-operands.md) |  | E8139. Original lookup tables, kernel trace records and a stock request filename |  |  |
 | [E8140](../evidence/8140-dfeout-formatter-link-flag-and-residual-format.md) |  | Link-formatter flag provenance and residual TrsSgc diagnostic |  |  |
+| [E8141](../evidence/8141-dfeout-string-consumer-boundary.md) |  | E8141. Sixteen indexed literals without an identified stock consumer |  |  |
 | [E9105](../evidence/9105-a6100-rcraw-aif-w2-and-fopd-gates.md) | 2026-11-26 | ILCE-6100 `RCRAW` / `AIF0 W2` (`0xF3002480`) and `S_SetFOPD` Gate Chain |  |  |
 | [E9246](../evidence/9246-cp5-8257-live-cc-tuning-and-color-mode-structure.md) | 2026-11-29 | CP-5: the 8.2.5.7 photo CC tuning is a live `0xFFFF` and the color-mode structure is VA `0x6442D768`; the CC output table stays unidentified in the stills-only packaged boot |  |  |
 | [E9249](../evidence/9249-cp7-8257-cc-dispatcher-never-runs-in-stills-boot.md) | 2026-11-29 | CP-7: the 8.2.5.7 stills boot never enters the CC dispatcher, so `cc_out_pa` stays unidentified |  |  |

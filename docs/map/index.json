@@ -1599,7 +1599,8 @@
         "C8139",
         "C8131",
         "C8140",
-        "C8135"
+        "C8135",
+        "C8141"
       ],
       "inactive_claims": []
     },
@@ -28857,6 +28858,15 @@
         "status": "verified-offline"
       }
     ],
+    "E8141": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8141",
+        "file": "8141-dfeout-string-consumer-boundary.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8501": [
       {
         "area": "l3-userspace",
@@ -37334,6 +37344,9 @@
     "8140-dfeout-formatter-link-flag-and-residual-format.md": [
       "imaging-pipeline"
     ],
+    "8141-dfeout-string-consumer-boundary.md": [
+      "imaging-pipeline"
+    ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
       "l3-userspace"
     ],
@@ -38100,6 +38113,9 @@
       "platform-multidevice"
     ],
     "manifests/8129-dfeout-driver-sequences.csv": [
+      "platform-multidevice"
+    ],
+    "manifests/8135-dfeout-sensor-wire.csv": [
       "platform-multidevice"
     ],
     "mods/2026-11-19-firmware-qualification.md": [
